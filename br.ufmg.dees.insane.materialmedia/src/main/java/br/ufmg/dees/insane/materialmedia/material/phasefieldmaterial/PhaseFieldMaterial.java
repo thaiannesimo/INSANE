@@ -1,37 +1,72 @@
-package br.ufmg.dees.insane.materialmedia.material;
+package br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class PhaseFieldIsotropic extends Material implements PhaseFieldMaterial {
+/**
+ * This class represents a Phase-Field Material.
+ * @author Hugo Mouro Leão
+ * @since May, 2020
+ *
+ */
+public class PhaseFieldMaterial extends Material {
 
   private static final long serialVersionUID = 1L;
-
   
   /**
-   * Constructs a Phase Field Elastic Isotropic Material and sets it label to "PhaseFieldIsotropic".
+   * The length scale parameter.
    */
-  public PhaseFieldIsotropic() {
-    super();
+  public static final String LENTH_SCALE = "LENTH_SCALE";
+  
+  /**
+   * The energy fracture.
+   */
+  public static final String FRACTURE_ENERGY = "FRACTURE_ENERGY";
+  
+  /**
+   * C_0 parameter of phase-field material.
+   */
+  public static final String C_0 = "C_0";
+
+  private EnergeticDegradationFunction g;
+  private GeometricCrackFunction alpha;
+  
+  /**
+   * Constructs a Phase Field Material.
+   * @param elasticity The modulus of elasticity.
+   * @param poisson The Poisson's ratio.
+   * @param shearModulus The shear modulus.
+   * @param l0 The length scale parameter.
+   * @param gf The energy fracture.
+   */
+  public PhaseFieldMaterial(double elasticity, double poisson, double shearModulus, double l0, double gf) {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(9));
+    this.setMaterialValues(Material.ELASTICITY, elasticity);
+    this.setMaterialValues(Material.POISSON, poisson);
+    this.setMaterialValues(PhaseFieldMaterial.LENTH_SCALE, l0);
+    this.setMaterialValues(PhaseFieldMaterial.C_0, this.alpha.getC0());
+    this.setMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY, gf);
+    this.setMaterialValues(Material.SHEAR_MODULUS, shearModulus);
   }
   
   /**
-   * Constructs a Phase Field Elastic Isotropic Material and sets it label to "PhaseFieldIsotropic".
+   * Constructs a Phase Field Material.
    * @param elasticity The modulus of elasticity.
    * @param poisson The Poisson's ratio.
    * @param l0 The length scale parameter.
    * @param c0 The parameter C0 of the phase-field model.
    * @param gf The energy fracture.
    */
-  public PhaseFieldIsotropic(double elasticity, double poisson, double l0, double c0, double gf) {
-    super();
+  public PhaseFieldMaterial(double elasticity, double poisson, double l0, double gf) {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(9));
@@ -39,30 +74,8 @@ public class PhaseFieldIsotropic extends Material implements PhaseFieldMaterial 
     this.setMaterialValues(Material.POISSON, poisson);
     this.setMaterialValues(Material.SHEAR_MODULUS, this.getShearModulus());
     this.setMaterialValues(PhaseFieldMaterial.LENTH_SCALE, l0);
-    this.setMaterialValues(PhaseFieldMaterial.C_0, c0);
+    this.setMaterialValues(PhaseFieldMaterial.C_0, this.alpha.getC0());
     this.setMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY, gf);
-  }
-  
-  /**
-   * Constructs a Phase Field Elastic Isotropic Material and sets it label to "PhaseFieldIsotropic".
-   * @param elasticity The modulus of elasticity.
-   * @param poisson The Poisson's ratio.
-   * @param shearModulus The shear modulus.
-   * @param l0 The length scale parameter.
-   * @param c0 The parameter C0 of the phase-field model.
-   * @param gf The energy fracture.
-   */
-  public PhaseFieldIsotropic(double elasticity, double poisson, double shearModulus, double l0, double c0, double gf) {
-    super();
-    String label = this.getClass().getSimpleName();
-    this.setLabel(label);
-    this.setMaterialValues(new HashMap<String, Double>(9));
-    this.setMaterialValues(Material.ELASTICITY, elasticity);
-    this.setMaterialValues(Material.POISSON, poisson);
-    this.setMaterialValues(PhaseFieldMaterial.LENTH_SCALE, l0);
-    this.setMaterialValues(PhaseFieldMaterial.C_0, c0);
-    this.setMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY, gf);
-    this.setMaterialValues(Material.SHEAR_MODULUS, shearModulus);
   }
   
   @Override
@@ -139,24 +152,47 @@ public class PhaseFieldIsotropic extends Material implements PhaseFieldMaterial 
     return pt;
   }
   
-  
-  //#####VERIFICAR SE A IMPLEMENTACAO É ASSIM MESMO#####
+  /**
+   * Get Energetic Degradation Function of this phase-field material.
+   * @return The Energetic Degradation Function.
+   */
+  public EnergeticDegradationFunction getG() {
+    return g;
+  }
+
+  /**
+   * Modify Energetic Degradation Function of this phase-field material.
+   * @param g The new energetic degradation function.
+   */
+  public void setG(EnergeticDegradationFunction g) {
+    this.g = g;
+  }
+
+  /**
+   * Get Geometric Crack Function of this phase-field material.
+   * @return The geometric crack function.
+   */
+  public GeometricCrackFunction getAlpha() {
+    return alpha;
+  }
+
+  /**
+   * Modify geometric crack function of this phase-field material.
+   * @param alpha The new geometric crack function.
+   */
+  public void setAlpha(GeometricCrackFunction alpha) {
+    this.alpha = alpha;
+  }
+
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-    ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
-    
-    //#####verificar#####
-    //al.add(new PhaseFieldConstModel());
-    return al;
+    // TODO Auto-generated method stub
+    return null;
   }
 
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    
-    //##VERIFICAR
-    //if (constModel instanceof PhaseFieldConstModel && am instanceof PlanePhaseField) {
-     // return true;
-    //}
+    // TODO Auto-generated method stub
     return false;
   }
 
