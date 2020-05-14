@@ -5758,9 +5758,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			double eyyAn = strainsAn.getElement(1);
 			double exyAn = strainsAn.getElement(2);
 			
-			strainEnergy += (exx - exxAn) * (sxx - sxxAn) 
+			strainEnergy += ((exx - exxAn) * (sxx - sxxAn) 
 					+ (eyy - eyyAn) * (syy - syyAn) 
-					+ 2.0 * (exy - exyAn) * (sxy - sxyAn);
+					+ 2.0 * (exy - exyAn) * (sxy - sxyAn)) * area;
 
 		}
 		
