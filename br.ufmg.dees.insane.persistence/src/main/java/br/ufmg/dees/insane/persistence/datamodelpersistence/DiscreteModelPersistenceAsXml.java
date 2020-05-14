@@ -5709,8 +5709,6 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 		double elasticModulus = 20000;
 		double poisson = 0.3;
-		double shearMod = elasticModulus / (2.0 * (1.0 + poisson));
-		double kMod = (3.0 - poisson) / (1.0 + poisson);
 		double load = 1.0;
 		double holeRadius = 1.0;
 		
