@@ -5604,8 +5604,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			fileWriter = new FileWriter(this.dispErrorOutputFile, true);
 
 			//TODO
-//			RPimShape shape = (RPimShape) this.getDiscreteModel().getShape();
-			RPimPolyReproductionShape shape = (RPimPolyReproductionShape) this.getDiscreteModel().getShape();
+			RPimShape shape = (RPimShape) this.getDiscreteModel().getShape();
+//			RPimPolyReproductionShape shape = (RPimPolyReproductionShape) this.getDiscreteModel().getShape();
 			RadialBasisFunctions2D radialBasisFunction = (RadialBasisFunctions2D) shape.getBasisFunction();
 			double expCoeff = ((ExponentialRf) radialBasisFunction.getRf()).getcParameter();
 			fileWriter.append(String.valueOf(fmt.format(expCoeff)));

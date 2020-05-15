@@ -161,8 +161,8 @@ public class MeshfreeSolverClass implements Runnable {
 					while (expCoeff <= expLev8) {
 						//Setting the shape function parameter
 						//TODO
-//						RPimShape shape = (RPimShape) dmP.getDiscreteModel().getShape();
-						RPimPolyReproductionShape shape = (RPimPolyReproductionShape) dmP.getDiscreteModel().getShape();
+						RPimShape shape = (RPimShape) dmP.getDiscreteModel().getShape();
+//						RPimPolyReproductionShape shape = (RPimPolyReproductionShape) dmP.getDiscreteModel().getShape();
 						RadialBasisFunctions2D radialBasisFunction = (RadialBasisFunctions2D) shape.getBasisFunction();
 						((ExponentialRf) radialBasisFunction.getRf()).setcParameter(expCoeff);
 

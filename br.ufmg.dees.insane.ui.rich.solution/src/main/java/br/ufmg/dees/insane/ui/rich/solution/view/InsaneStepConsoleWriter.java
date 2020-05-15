@@ -333,8 +333,8 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			s = bundle.getString("swSteadyState") + " \n";
 
 			//TODO
-//			RPimShape shape = (RPimShape) ((MeshfreeModel) o).getShape();
-			RPimPolyReproductionShape shape = (RPimPolyReproductionShape) ((MeshfreeModel) o).getShape();
+			RPimShape shape = (RPimShape) ((MeshfreeModel) o).getShape();
+//			RPimPolyReproductionShape shape = (RPimPolyReproductionShape) ((MeshfreeModel) o).getShape();
 			RadialBasisFunctions2D radialBasisFunction = (RadialBasisFunctions2D) shape.getBasisFunction();
 			double expCoeff = ((ExponentialRf) radialBasisFunction.getRf()).getcParameter();
 
