@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions2D;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
@@ -173,11 +174,23 @@ public class MeshfreeSolverClass implements Runnable {
 
 						//Cleaning the results before repeating the analysis
 						//Reset the model degenerations
-						ListIterator<IntegrationDomain> smoothingDomains = dmP.getDiscreteModel().getIntegrationDomains().listIterator();
-						while (smoothingDomains.hasNext()) {
-							SmoothingDomain smoothingDomain = (SmoothingDomain) smoothingDomains.next();
-							Degeneration degeneration = smoothingDomain.getDg();
-							degeneration.init();
+						ListIterator<IntegrationDomain> integrationDomains = dmP.getDiscreteModel().getIntegrationDomains().listIterator();
+						while (integrationDomains.hasNext()) {
+							IntegrationDomain integrationDomain = integrationDomains.next();
+							if (integrationDomain instanceof IntegrationDomain) {
+								ListIterator<IntegrationCell> integrationCells = integrationDomain.getIntegrationCells().listIterator();
+								while (integrationCells.hasNext()) {
+									IntegrationCell integrationCell = integrationCells.next();
+									ListIterator<Degeneration> degenerations = integrationCell.getDegenerations().listIterator();
+									while (degenerations.hasNext()) {
+										Degeneration degeneration = degenerations.next();
+										degeneration.init();
+									}
+								}
+							} else if (integrationDomain instanceof SmoothingDomain) {
+								Degeneration degeneration = ((SmoothingDomain) integrationDomain).getDg();
+								degeneration.init();
+							}
 						}
 
 						//Reset the nodes
