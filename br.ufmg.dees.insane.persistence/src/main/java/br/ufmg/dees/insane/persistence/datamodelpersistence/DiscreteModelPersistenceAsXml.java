@@ -5731,13 +5731,17 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			double sxxAn = - load * (length - x) * y / inertia;
 			double syyAn = 0.0;
 			double sxyAn = load * (height * height / 4.0 - y * y) / (2.0 * inertia);
+			IVector stresses = new IVector(3);
+			stresses.setElement(0, sxxAn);
+			stresses.setElement(1, syyAn);
+			stresses.setElement(2, sxyAn);
 			IMatrix constMatrix = new IMatrix(3, 3);
 			constMatrix.setElement(0, 0, 1/elasticModulus);
 			constMatrix.setElement(0, 1, -poisson/elasticModulus);
 			constMatrix.setElement(1, 0, -poisson / elasticModulus);
 			constMatrix.setElement(1, 1, 1/elasticModulus);
 			constMatrix.setElement(2, 2, 1.0 / shearMod);
-			IVector strainsAn = constMatrix.mul(dualIntVar);
+			IVector strainsAn = constMatrix.mul(stresses);
 			double exxAn = strainsAn.getElement(0);
 			double eyyAn = strainsAn.getElement(1);
 			double gammaxyAn = strainsAn.getElement(2);
