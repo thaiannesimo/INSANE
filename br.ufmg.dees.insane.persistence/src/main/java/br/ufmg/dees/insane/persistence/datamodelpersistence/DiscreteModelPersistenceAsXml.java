@@ -5709,10 +5709,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 		double elasticModulus = 20000;
 		double poisson = 0.3;
+		double shearMod = elasticModulus / (2.0 * (1.0 + poisson));
 		double load = 1.0;
 		double holeRadius = 1.0;
 		
 		double strainEnergy = 0.0;
+		double totalArea = 0.0;
 
 		ListIterator<IntegrationDomain> smoothingDomains = this.getDiscreteModel().getIntegrationDomains().listIterator();
 		while (smoothingDomains.hasNext()) {
@@ -5734,7 +5736,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			IVector intVar = ((SmoothingDomain) smoothingDomain).getPointInternalVariables();
 			double exx = intVar.getElement(0);
 			double eyy = intVar.getElement(1);
-			double exy = intVar.getElement(2);
+			double gammaxy = intVar.getElement(2);
 			IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
 			double sxx = dualIntVar.getElement(0);
 			double syy = dualIntVar.getElement(1);
@@ -5743,8 +5745,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			//Analytical stresses and strains
 			double sxxAn = load * (1.0 - Math.pow(holeRadius, 2) * (3.0 * cos2Theta / 2.0 + cos4Theta) / Math.pow(r, 2) 
 					+ 3.0 * Math.pow(holeRadius, 4) * cos4Theta / (2.0 * Math.pow(r, 4)));
-			double syyAn = -load * Math.pow(holeRadius, 2) * (0.5 * sin2Theta + sin4Theta) / Math.pow(r, 2) 
-					+ 3.0 * Math.pow(holeRadius, 4) * sin4Theta / (2.0 * Math.pow(r, 4));
+			double syyAn = -load * Math.pow(holeRadius, 2) * (0.5 * cos2Theta - cos4Theta) / Math.pow(r, 2) 
+					- 3.0 * Math.pow(holeRadius, 4) * cos4Theta / (2.0 * Math.pow(r, 4));
 			double sxyAn = -load * Math.pow(holeRadius, 2) * (0.5 * sin2Theta + sin4Theta) / Math.pow(r, 2) 
 					+ 3.0 * Math.pow(holeRadius, 4) * sin4Theta / (2.0 * Math.pow(r, 4));
 			IMatrix constMatrix = new IMatrix(3, 3);
@@ -5752,20 +5754,21 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			constMatrix.setElement(0, 1, -poisson/elasticModulus);
 			constMatrix.setElement(1, 0, -poisson / elasticModulus);
 			constMatrix.setElement(1, 1, 1/elasticModulus);
-			constMatrix.setElement(2, 2, (1.0 + poisson) / elasticModulus);
+			constMatrix.setElement(2, 2, 1.0 / shearMod);
 			IVector strainsAn = constMatrix.mul(dualIntVar);
 			double exxAn = strainsAn.getElement(0);
 			double eyyAn = strainsAn.getElement(1);
-			double exyAn = strainsAn.getElement(2);
+			double gammaxyAn = strainsAn.getElement(2);
 			
 			strainEnergy += ((exx - exxAn) * (sxx - sxxAn) 
 					+ (eyy - eyyAn) * (syy - syyAn) 
-					+ 2.0 * (exy - exyAn) * (sxy - sxyAn)) * area;
+					+ (gammaxy - gammaxyAn) * (sxy - sxyAn)) * area;
+			totalArea += area;
 
 		}
 		
 		strainEnergy = 0.5 * strainEnergy;
-		strainEnergy = Math.sqrt(strainEnergy);
+		strainEnergy = Math.sqrt(strainEnergy) / totalArea;
 
 		return strainEnergy;
 	}
