@@ -212,13 +212,19 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingCyclic extends MlfoCmTens
             k1prev = kappaIncrement * k1prev;
             cv.put(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.KAPPA_RELOAD_1, k1cur);
           }
-          System.out.println("Reload - D1+");
-          cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k1cur);
-          cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k1cur);
-          if (ev1Cur > (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.KAPPA_UNLOAD_1)) {
-            if (cW1 > dv[0]) {
-              dv[0] = cW1;
-            }
+          if (mat instanceof PopovicsLaw) {
+              System.out.println("Reload D1+");
+              cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k1cur);
+              cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k1cur);
+              if (ev1Cur > (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.KAPPA_UNLOAD_1)) {
+                if (cW1 > dv[0]) {
+                  dv[0] = cW1;
+                }
+              } 
+          } else {
+              System.out.println("Reload D1+");
+              cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k1cur);
+              cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k1cur);
           }
         }
       } else {
@@ -297,13 +303,19 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingCyclic extends MlfoCmTens
               k1prev = kappaIncrement * k1prev;
               cv.put(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.KAPPA_RELOAD_1, k1cur);
             }
-            System.out.println("Reload D1-");   
-            cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, -k1cur);
-            cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, -k1cur);
-            if (ev1Cur > (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.KAPPA_UNLOAD_1)) {
-              if (cW1 > dv[0]) {
-                dv[0] = cW1;
-              }
+            if (mat instanceof PopovicsLaw) {
+                System.out.println("Reload D1-");
+                cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, -k1cur);//se der erro tirar o sinal do kappa
+                cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, -k1cur);//se der erro tirar o sinal do kappa
+                if (ev1Cur > (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.KAPPA_UNLOAD_1)) {
+                  if (cW1 > dv[0]) {
+                    dv[0] = cW1;
+                  }
+                } 
+            } else {
+                System.out.println("Reload D1-");
+                cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, -k1cur);
+                cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, -k1cur);
             }
           }
         }
@@ -376,7 +388,7 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingCyclic extends MlfoCmTens
           cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusUnload(aux, k2cur);
           
           cv.put(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.STRAIN_RELOAD_2, aux);
-        }         else {
+        } else {
           ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_2, auxReloadPrev);
           if (mat instanceof PopovicsLaw && ((Boolean) cv.get(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.RELOAD_STARTS_2) == false)) {
             System.out.println("Reload - changing kappa D2+");
@@ -390,13 +402,19 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingCyclic extends MlfoCmTens
             k2prev = kappaIncrement * k2prev;
             cv.put(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.KAPPA_RELOAD_2, k2cur);
           }
-          System.out.println("Reload D2+");
-          cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k2cur);
-          cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k2cur);
-          if (ev2Cur > (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.KAPPA_UNLOAD_2)) {
-            if (cW2 > dv[1]) {
-              dv[1] = cW2;
-            }
+          if (mat instanceof PopovicsLaw) {
+              System.out.println("Reload D2+");
+              cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k2cur);
+              cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k2cur);
+              if (ev2Cur > (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.KAPPA_UNLOAD_2)) {
+                if (cW2 > dv[1]) {
+                  dv[1] = cW2;
+                }
+              } 
+          } else {
+              System.out.println("Reload D2+");
+              cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k2cur);
+              cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k2cur);
           }
         }
       } else {
@@ -477,13 +495,19 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingCyclic extends MlfoCmTens
               k2prev = kappaIncrement * k2prev;
               cv.put(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.KAPPA_RELOAD_2, k2cur);
             }
-            System.out.println("Reload D2-");
-            cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, -k2cur);
-            cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, -k2cur);
-            if (ev2Cur > (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.KAPPA_UNLOAD_2)) {
-              if (cW2 > dv[1]) {
-                dv[1] = cW2;
-              }
+            if (mat instanceof PopovicsLaw) {
+                System.out.println("Reload D2-");
+                cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, -k2cur);//se der erro tirar o sinal do kappa
+                cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, -k2cur);//se der erro tirar o sinal do kappa
+                if (ev2Cur > (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.KAPPA_UNLOAD_2)) {
+                  if (cW2 > dv[1]) {
+                    dv[1] = cW2;
+                  }
+                } 
+            } else {
+                System.out.println("Reload D2-");
+                cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, -k2cur);
+                cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, -k2cur);
             }
           }
         }
