@@ -119,12 +119,14 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
+import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions2D;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.Radial;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmoothingDomain;
@@ -136,6 +138,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -234,6 +237,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   protected File csvElementsOutputFile;
   
   protected File csvStepsInfoFile;
+  
+  protected File csvDisplacementAndEnergyErrorOutputFile;
 
   final String NEW_LINE_SEPARATOR = "\n";
 
@@ -5892,6 +5897,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.fillCsvIntegrationPointsListFromOutputData();
     this.fillCsvElementsListFromOutputData();
     this.fillCsvForLocalizationAnalysis();
+    this.writeDisplacementAndEnergyError();
     
     this.fillCsvStepsInfo();
     //this.fillCsvLinearSystem();
@@ -5993,6 +5999,271 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     } // end of else
 
   }
+  
+  private void writeDisplacementAndEnergyError() {
+		FileWriter fileWriter;
+
+		if (this.csvDisplacementAndEnergyErrorOutputFile == null) {
+			//If it doesn't exist, ceate a new file
+			this.csvDisplacementAndEnergyErrorOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-errorResults.csv");
+
+			try {
+
+				//Initialization of the file writer
+				fileWriter = new FileWriter(this.csvDisplacementAndEnergyErrorOutputFile);
+
+				//Setting the header of the file
+				String header = "";
+				header += "exponential coefficient" + this.COMMA_DELIMITER;
+				header += "error Dx" + this.COMMA_DELIMITER;
+				header += "error Dx (log10)" + this.COMMA_DELIMITER;
+				header += "error Dy" + this.COMMA_DELIMITER;
+				header += "error Dy (log10)" + this.COMMA_DELIMITER;
+				header += "squared error Dx" + this.COMMA_DELIMITER;
+				header += "squared error Dx (log10)" + this.COMMA_DELIMITER;
+				header += "squared error Dy" + this.COMMA_DELIMITER;
+				header += "squared error Dy (log10)" + this.COMMA_DELIMITER;
+				header += "energy error" + this.COMMA_DELIMITER;
+				header += "energy error (log 10)" + this.NEW_LINE_SEPARATOR;
+
+				//Append the header
+				fileWriter.append(header);
+
+				fileWriter.flush();
+				fileWriter.close();
+
+			} catch (Exception e) {
+				// TODO: handle exception
+			}
+
+		} //End of existence check
+
+		try {
+
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+			fmt.applyPattern("0.0000E00");
+
+			//Setting the file writer 
+			fileWriter = new FileWriter(this.csvDisplacementAndEnergyErrorOutputFile, true);
+
+			//TODO
+			MeshfreeShape shape = this.getDiscreteModel().getShape();
+			RadialBasisFunctions2D radialBasisFunction = null;
+			if (shape instanceof RPimShape) {
+				radialBasisFunction = (RadialBasisFunctions2D) ((RPimShape) shape).getBasisFunction();
+			} else if (shape instanceof RPimPolyReproductionShape ) {
+				radialBasisFunction = (RadialBasisFunctions2D) ((RPimPolyReproductionShape) shape).getBasisFunction();
+			}
+			double expCoeff = ((ExponentialRf) radialBasisFunction.getRf()).getcParameter();
+			fileWriter.append(String.valueOf(fmt.format(expCoeff)));
+			fileWriter.append(this.COMMA_DELIMITER);
+
+			double[] error = this.computeTimoshenkoGoodierBeamDisplacementError();
+			fileWriter.append(String.valueOf(fmt.format(error[0])));
+			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(Math.log10(error[0]))));
+			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(error[1])));
+			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(Math.log10(error[1]))));
+			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(error[2])));
+			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(Math.log10(error[2]))));
+			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(error[3])));
+			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(Math.log10(error[3]))));
+			fileWriter.append(this.COMMA_DELIMITER);
+
+			double energyError = this.computeTimoshenkoGoodierBeamEnergyError();
+			fileWriter.append(String.valueOf(fmt.format(energyError)));
+			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(Math.log10(energyError))));
+			fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+			fileWriter.flush();
+			fileWriter.close();
+
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+	}
+
+	private double[] computeTimoshenkoGoodierBeamDisplacementError() {
+
+		double numeratorDx = 0.0;
+		double denominatorDx = 0.0;
+		double numeratorDy = 0.0;
+		double denominatorDy = 0.0;
+
+		double squaredNumeratorDx = 0.0;
+		double squaredDenominatorDx = 0.0;
+		double squaredNumeratorDy = 0.0;
+		double squaredDenominatorDy = 0.0;
+
+		double elasticModulus = 3.0E7;
+		double poisson = 0.3;
+		double load = -1000.0;
+		double height = 10.0;
+		double length = 50.0;
+		double inertia = height * height * height / 12.0;
+
+		ListIterator<Node> nodes = this.getDiscreteModel().getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			double x = node.getX();
+			double y = node.getY();
+
+			//analytical displacement
+			double ux = (-load * y / (6.0 * elasticModulus * inertia)) 
+					* ((6.0 * length - 3.0 * x) * x + (2.0 + poisson) * (y * y - height * height / 4.0)); 
+			double uy = (load / (6.0 * elasticModulus * inertia)) 
+					* (3.0 * poisson * y * y * (length - x) + (4.0 + 5.0 * poisson) * height * height * x / 4.0 
+							+ (3.0 * length - x) * x * x); 
+
+			denominatorDx += Math.abs(ux);
+			denominatorDy += Math.abs(uy);
+
+			squaredDenominatorDx += ux * ux;
+			squaredDenominatorDy += uy * uy;
+
+			ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
+			numeratorDx += Math.abs(ux - stateVariables.get(0));
+			numeratorDy += Math.abs(uy - stateVariables.get(1));
+
+			squaredNumeratorDx += Math.pow((ux - stateVariables.get(0)), 2);
+			squaredNumeratorDy += Math.pow((uy - stateVariables.get(1)), 2);
+		}
+
+		double[] error = {numeratorDx/denominatorDx, numeratorDy/denominatorDy, 
+				Math.sqrt(squaredNumeratorDx / squaredDenominatorDx), 
+				Math.sqrt(squaredNumeratorDy / squaredDenominatorDy)};
+		return error;
+	}
+
+	private double computeTimoshenkoGoodierBeamEnergyError() throws Exception {
+
+		double elasticModulus = 3.0E7;
+		double poisson = 0.3;
+		double shearMod = elasticModulus / (2.0 * (1.0 + poisson));
+		double load = -1000.0;
+		double height = 10.0;
+		double length = 50.0;
+		double inertia = height * height * height / 12.0;
+		
+		double strainEnergy = 0.0;
+		double totalArea = 500;
+
+		ListIterator<IntegrationDomain> smoothingDomains = this.getDiscreteModel().getIntegrationDomains().listIterator();
+		while (smoothingDomains.hasNext()) {
+			IntegrationDomain smoothingDomain = smoothingDomains.next();
+			Degeneration dg = ((SmoothingDomain) smoothingDomain).getDg();
+			
+			double area = (double) smoothingDomain.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+			double x = dg.getRepresentation().getCartesianCoords().getX();
+			double y = dg.getRepresentation().getCartesianCoords().getY();
+			
+			//Numerical stresses and strains
+			IVector intVar = ((SmoothingDomain) smoothingDomain).getPointInternalVariables();
+			double exx = intVar.getElement(0);
+			double eyy = intVar.getElement(1);
+			double gammaxy = intVar.getElement(2);
+			IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+			double sxx = dualIntVar.getElement(0);
+			double syy = dualIntVar.getElement(1);
+			double sxy = dualIntVar.getElement(2);
+			
+			//Analytical stresses and strains
+			double sxxAn = - load * (length - x) * y / inertia;
+			double syyAn = 0.0;
+			double sxyAn = load * (height * height / 4.0 - y * y) / (2.0 * inertia);
+			IVector stresses = new IVector(3);
+			stresses.setElement(0, sxxAn);
+			stresses.setElement(1, syyAn);
+			stresses.setElement(2, sxyAn);
+			IMatrix constMatrix = new IMatrix(3, 3);
+			constMatrix.setElement(0, 0, 1/elasticModulus);
+			constMatrix.setElement(0, 1, -poisson/elasticModulus);
+			constMatrix.setElement(1, 0, -poisson / elasticModulus);
+			constMatrix.setElement(1, 1, 1/elasticModulus);
+			constMatrix.setElement(2, 2, 1.0 / shearMod);
+			IVector strainsAn = constMatrix.mul(stresses);
+			double exxAn = strainsAn.getElement(0);
+			double eyyAn = strainsAn.getElement(1);
+			double gammaxyAn = strainsAn.getElement(2);
+			
+			strainEnergy += ((exx - exxAn) * (sxx - sxxAn) 
+					+ (eyy - eyyAn) * (syy - syyAn) 
+					+ (gammaxy - gammaxyAn) * (sxy - sxyAn)) * area;
+//			totalArea += area;
+
+		}
+		
+		ListIterator<Element> elements = this.getDiscreteModel().getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			IMatrix cartesianNodalCoordsMatrix = element.getLocalCartesianNodalCoordsMatrix();
+			AnalysisModel analysisModel = element.getAnalysisModel();
+		    Shape shape = element.getShape();
+			ListIterator<Degeneration> degenerations = element.getDegenerations().listIterator();
+			while (degenerations.hasNext()) {
+				Degeneration dg = degenerations.next();
+				//The coordinates
+				double x = dg.getRepresentation().getCartesianCoords().getX();
+				double y = dg.getRepresentation().getCartesianCoords().getY();
+				//Analytical stresses and strains
+				double sxxAn = - load * (length - x) * y / inertia;
+				double syyAn = 0.0;
+				double sxyAn = load * (height * height / 4.0 - y * y) / (2.0 * inertia);
+				IVector stresses = new IVector(3);
+				stresses.setElement(0, sxxAn);
+				stresses.setElement(1, syyAn);
+				stresses.setElement(2, sxyAn);
+				IMatrix constMatrix = new IMatrix(3, 3);
+				constMatrix.setElement(0, 0, 1/elasticModulus);
+				constMatrix.setElement(0, 1, -poisson/elasticModulus);
+				constMatrix.setElement(1, 0, -poisson / elasticModulus);
+				constMatrix.setElement(1, 1, 1/elasticModulus);
+				constMatrix.setElement(2, 2, 1.0 / shearMod);
+				IVector strainsAn = constMatrix.mul(stresses);
+				double exxAn = strainsAn.getElement(0);
+				double eyyAn = strainsAn.getElement(1);
+				double gammaxyAn = strainsAn.getElement(2);
+				//Numerical stresses and strains
+				IVector intVar = element.getPointInternalVariables(dg);
+				double exx = intVar.getElement(0);
+				double eyy = intVar.getElement(1);
+				double gammaxy = intVar.getElement(2);
+				IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+				double sxx = dualIntVar.getElement(0);
+				double syy = dualIntVar.getElement(1);
+				double sxy = dualIntVar.getElement(2);
+				
+				//Shape functions
+				double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
+				IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+				//The jacobian and other integration factors
+				double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, dg.getGeometricProperties());
+				double weight = dg.getRepresentation().getWeight();
+				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				double coeff = element.getElmCoefficient();
+				
+				strainEnergy += ((exx - exxAn) * (sxx - sxxAn) 
+						+ (eyy - eyyAn) * (syy - syyAn) 
+						+ (gammaxy - gammaxyAn) * (sxy - sxyAn)) * intFactor * weight * jac * coeff;
+			}
+		}
+		
+		strainEnergy = 0.5 * strainEnergy;
+		strainEnergy = Math.sqrt(strainEnergy) / totalArea;
+
+		return strainEnergy;
+	}
 
   /**
    * Initialize this persistence.
