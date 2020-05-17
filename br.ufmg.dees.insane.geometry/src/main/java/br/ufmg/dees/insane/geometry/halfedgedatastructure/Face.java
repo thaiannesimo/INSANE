@@ -48,7 +48,7 @@ public class Face implements Serializable {
   private LinkedList<Loop> loopList = new LinkedList<Loop>();
   private HashMap<String, Object> values;
   private ArrayList<String> keys;
-  private Solid planarSubdivision;
+  private Solid solid;
   private String id;
   private LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
   private ArrayList<Face> facesVizinhas = new ArrayList<Face>();
@@ -81,16 +81,16 @@ public class Face implements Serializable {
    * getPlanarSubdivision.
    * @return Returns the planarSubdivision.
    */
-  public Solid getPlanarSubdivision() {
-    return planarSubdivision;
+  public Solid getSolid() {
+    return solid;
   }
 
   /**
    * setPlanarSubdivision.
    * @param planarSubdivision The planarSubdivision to set.
    */
-  public void setPlanarSubdivision(Solid planarSubdivision) {
-    this.planarSubdivision = planarSubdivision;
+  public void setSolid(Solid planarSubdivision) {
+    this.solid = planarSubdivision;
   }
 
   /**
@@ -105,7 +105,7 @@ public class Face implements Serializable {
    * setIndex.
    * @param id The index to set.
    */
-  public void setIndex(String id) {
+  public void setId(String id) {
     this.id = id;
   }
 

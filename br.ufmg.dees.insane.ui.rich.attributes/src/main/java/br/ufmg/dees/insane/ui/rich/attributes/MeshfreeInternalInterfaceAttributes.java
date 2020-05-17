@@ -727,11 +727,11 @@ public class MeshfreeInternalInterfaceAttributes extends InternalInterfaceAttrib
         model.getEdgesList().get(i).setId((i + 1) + "");
       }
       for (int i = 0; i < model.getFacesList().size(); i++) {
-        model.getFacesList().get(i).setIndex("E" + (i + 1) + "");
+        model.getFacesList().get(i).setId("" + (i + 1));
       }
     } else {
       for (int i = 0; i < model.getEdgesList().size(); i++) {
-        model.getEdgesList().get(i).setId("E" + (i + 1) + "");
+        model.getEdgesList().get(i).setId("" + (i + 1));
       }
     }
 

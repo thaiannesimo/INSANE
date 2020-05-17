@@ -172,7 +172,7 @@ public class MeshJoglController extends Controller {
     ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
     while (itrF.hasNext()) {
       face = itrF.next();
-      face.setIndex("E" + cont);
+      face.setId("" + cont);
       for (int i = 0; i < face.getLoopList().size(); i++) {
         Loop loop = face.getLoopList().get(i);
         loop.setId("L" + i + "-E" + cont);
@@ -223,7 +223,7 @@ public class MeshJoglController extends Controller {
       ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
       while (itrF.hasNext()) {
         face = itrF.next();
-        face.setIndex("E" + cont);
+        face.setId("" + cont);
         for (int i = 0; i < face.getLoopList().size(); i++) {
           Loop loop = face.getLoopList().get(i);
           loop.setId("L" + i + "-E" + cont);
