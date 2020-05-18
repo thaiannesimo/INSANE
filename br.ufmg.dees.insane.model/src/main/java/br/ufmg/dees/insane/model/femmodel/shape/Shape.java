@@ -79,6 +79,17 @@ public abstract class Shape {
     // TODO Auto-generated method stub
     return null;
   }
+  
+  /**
+   * Returns the IVector containing the values of shape function evaluated in provided points.
+   * 
+   * @param g The array containing the natural coordinates in which the shape function will be evaluated.
+   * @param cN The matrix containing nodal coordinates in Cartesian system.
+   * @return The IVector containing the values of shape function evaluated in provided points.
+   */
+  public IVector getGeometricShapeFunction(double[] g, IMatrix cN) {
+    return getShapeFunction(g, cN);
+  }
 
   /**
    * Returns the IVector containing the values of shape function evaluated in provided points (calculated in global
@@ -126,6 +137,17 @@ public abstract class Shape {
   public IMatrix getDerivedShapeFunction(double[] naturalCoords, IVector natCoordsInGlobCoords, IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
     // TODO Auto-generated method stub
     return null;
+  }
+  
+  /**
+   * Returns the IMatrix containing the values of shape function derived and evaluated in provided points.
+   * 
+   * @param g The array containing the natural coordinates in which the shape function will be evaluated.
+   * @param cN The matrix containing nodal coordinates in Cartesian system.
+   * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
+   */
+  public IMatrix getGeometricDerivedShapeFunction(double[] g, IMatrix cN) {
+    return getDerivedShapeFunction(g, cN);
   }
 
   /**

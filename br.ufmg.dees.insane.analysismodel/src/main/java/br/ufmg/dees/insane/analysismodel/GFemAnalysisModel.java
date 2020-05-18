@@ -79,5 +79,12 @@ public interface GFemAnalysisModel {
    * @return State Variables Operator
    */
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c);
+  
+  /**
+   * @param d IMatrix
+   * @param n IMatrix
+   * @return IMatrix
+   */
+  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n);
 
 }

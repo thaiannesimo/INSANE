@@ -127,7 +127,6 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureLa
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTorcionalLaw;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.CentralDifference;
@@ -459,7 +458,6 @@ public abstract class Persistence extends Observable implements Observer {
     IterativeStrategy[] isVector;
     ArrayList<IterativeStrategy> isList;
     ToleranceControl toleranceControl;
-    ComputeInteractionIntegral interacInteg;
 
     try {
 
