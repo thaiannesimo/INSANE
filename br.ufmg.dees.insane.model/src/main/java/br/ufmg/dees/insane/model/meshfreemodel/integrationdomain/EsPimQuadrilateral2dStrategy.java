@@ -78,7 +78,7 @@ public class EsPimQuadrilateral2dStrategy extends Smoothed2dStrategy {
        * to the vertex. It is assumed that the degeneration is the same for the whole 
        * smoohing domain.
        */
-      ArrayList<Face> faces = this.getDomainDataStructure().getFacesWithTheEdge(edge);
+      ArrayList<Face> faces = this.getDomainDataStructure().getFaces(edge);
       Face aux = faces.get(0);
       domain.setDg((Degeneration) aux.getValue(DataModel.DEGENERATION));
       
