@@ -50,34 +50,38 @@ public class HomogenizationProcessManager {
 
     long startTime = System.currentTimeMillis();
 
-    double[] rveSize = {100.0};
+    double[] rveSize = {60.0};
 
     String distributionType = MesoModelTags.CONTINUOUS;
 
     String mappingType = "Transfinite"; //Transfinite or Random
     //		String mappingType = "Random";
 
-    double[] elementSize = {4, 4, 2, 2, 1, 1};
+    double[] elementSize =
+       {15, 12, 10, 6, 5, 4, 3, 2, 1, 0.5, 0.25, 
+        15, 12, 10, 6, 5, 4, 3, 2, 1, 0.5, 0.25,   
+        15, 12, 10, 6, 5, 4, 3, 2, 1, 0.5,  
+        15, 12, 10, 6, 5, 4, 3, 2, 1, 0.5};
 
     /*
      * Complete ABNT sieve series:
      * 75.0, 63.0, 50.0, 37.5, 31.5, 25.0, 19.0, 12.5, 9.5, 6.3,
      * 4.75, 2.36, 1.18, 0.60, 0.30, 0.15
      */
-    double minSieveSize = 4.75;
-    double maxSieveSize = 25.0;
+    double minSieveSize = 6.3;
+    double maxSieveSize = 19.0;
 
     double fullerExp = 0.5;
-    double particleFraction = 0.3;
+    double particleFraction = 0.2;
 
-    double distributionFactor = 0.3;
+    double distributionFactor = 0.2;
     String particleType = MesoModelTags.SPHERICAL;
 
-    double matrixE = 15000.0;
+    double matrixE = 32000.0;
     double matrixNu = 0.2;
 
-    double particlesE = 30000.0;
-    double particlesNu = 0.3;
+    double particlesE = 100000.0;
+    double particlesNu = 0.2;
 
     for (int i = 0; i < rveSize.length; i++) {
       for (int j = 0; j < elementSize.length; j++) {
@@ -87,11 +91,15 @@ public class HomogenizationProcessManager {
           generateParticles = false;
         } 
 
-        if (j % 2 == 0) {
-          mappingType = "Transfinite";
+        if (j < 11) {
+          mappingType = "Transfinite1";
+        } else  if (j < 22) {
+          mappingType = "Transfinite2";
+        } else  if (j < 32) {
+          mappingType = "Random1";
         } else {
-          mappingType = "Random";
-        }
+          mappingType = "Random3";
+        };
 
 
         PlaneRepresentativeVolumeElement planeRve = RveFactory.generateRve(rveSize[i], distributionType, mappingType, minSieveSize, 
