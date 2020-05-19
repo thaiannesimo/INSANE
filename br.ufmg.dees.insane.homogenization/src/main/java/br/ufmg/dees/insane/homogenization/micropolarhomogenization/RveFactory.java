@@ -144,7 +144,7 @@ public class RveFactory {
 
     HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
 
-    if (mappingType.equals("Random")) { //Random distribution
+    if (mappingType.equals("Random1")) { //Random distribution
       RandomDistribution nodalDistribution = new RandomDistribution();
       nodalDistribution.setSubdivisionSize(elementSize);
       heds = nodalDistribution.generateVertices(boundary);
@@ -154,7 +154,17 @@ public class RveFactory {
       shapes.add(new T3());
       comb.setShapeList(shapes);
 
-    } else if (mappingType.equals("Transfinite")) { //Transfinite mapping
+    } else if (mappingType.equals("Random3")) { //Random distribution
+      RandomDistribution nodalDistribution = new RandomDistribution();
+      nodalDistribution.setSubdivisionSize(elementSize);
+      heds = nodalDistribution.generateVertices(boundary);
+
+      //Setting the triangular shape function into the combinable
+      ArrayList<Shape> shapes = new ArrayList<Shape>();
+      shapes.add(new T3());
+      comb.setShapeList(shapes);
+
+    }  else if (mappingType.equals("Transfinite1")) { //Transfinite mapping
       int numberOfDivisions = (int) (rveSize / elementSize);
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge(), numberOfDivisions);
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(1).getEdge(), numberOfDivisions);
@@ -167,7 +177,22 @@ public class RveFactory {
       ArrayList<Shape> shapes = new ArrayList<Shape>();
       shapes.add(new Q4());
       comb.setShapeList(shapes);
-    }
+
+    } else if (mappingType.equals("Transfinite2")) { //Transfinite mapping
+      int numberOfDivisions = (int) (rveSize / elementSize);
+      Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge(), numberOfDivisions);
+      Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(1).getEdge(), numberOfDivisions);
+      Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(2).getEdge(), numberOfDivisions);
+      TransfiniteMapping transfiniteMapping = new TransfiniteMapping(boundary);
+      transfiniteMapping.generateMesh();
+      heds = transfiniteMapping.getNewDataStructure();
+
+      //Setting the Q4 shape function into the combinable
+      ArrayList<Shape> shapes = new ArrayList<Shape>();
+      shapes.add(new Q4());
+      comb.setShapeList(shapes);
+
+    } 
 
     //Creating the FEM model
 
@@ -213,14 +238,38 @@ public class RveFactory {
     String modelLabel = "rve-" + rveSize + "_" + mappingType + "-mesh-" + elementSize;
     model.setLabel(modelLabel);
 
-    if (mappingType.equals("Random")) {
-      int[] intOrd = {4, 0, 0};
+    if (mappingType.equals("Random1")) {
+      int[] intOrd = {1, 0, 0};
       ListIterator<Element> elements = model.getElementsList().listIterator();
       while (elements.hasNext()) {
         ParametricElement element = (ParametricElement) elements.next();
         element.setIntegrationOrder(intOrd);
       }
-    }
+
+    } else if (mappingType.equals("Random3")) {
+      int[] intOrd = {3, 0, 0};
+      ListIterator<Element> elements = model.getElementsList().listIterator();
+      while (elements.hasNext()) {
+        ParametricElement element = (ParametricElement) elements.next();
+        element.setIntegrationOrder(intOrd);
+      }
+
+    } else if (mappingType.equals("Transfinite1")) {
+      int[] intOrd = {1, 1, 0};
+      ListIterator<Element> elements = model.getElementsList().listIterator();
+      while (elements.hasNext()) {
+        ParametricElement element = (ParametricElement) elements.next();
+        element.setIntegrationOrder(intOrd);
+      }
+
+    } else if (mappingType.equals("Transfinite2")) {
+      int[] intOrd = {2, 2, 0};
+      ListIterator<Element> elements = model.getElementsList().listIterator();
+      while (elements.hasNext()) {
+        ParametricElement element = (ParametricElement) elements.next();
+        element.setIntegrationOrder(intOrd);
+      }
+    } 
 
     model.init();
     System.out.println("FEM model created");
