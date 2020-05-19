@@ -463,7 +463,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
         solution.execute();
         System.out.println("SUCCESS");
 
-        super.writeFemModelToXml(this.getFemModel(), i);
+        //super.writeFemModelToXml(this.getFemModel(), i);
 
         for (int j = 0; j < 6; j++) {
           constMatrix.addElement(j, i, getMacroscopicStresses().get(j));  
