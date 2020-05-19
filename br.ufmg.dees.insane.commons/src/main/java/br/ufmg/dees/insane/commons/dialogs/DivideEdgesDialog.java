@@ -298,7 +298,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
               vList.add(edge.getVEnd());
 
               // getting the faces that use the divided edge
-              ArrayList<Face> facesList = dataStructure.getFacesWithTheEdge(edge);
+              ArrayList<Face> facesList = dataStructure.getFaces(edge);
 
               // getting the id of the edge
               String idEdge = edge.getId();
@@ -342,7 +342,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
                 ConstructFace opMf = new ConstructFace(dataStructure);
                 opMf.addFace(heList);
                 String id = facesList.get(j).getId();
-                dataStructure.getFacesList().getLast().setIndex(id);
+                dataStructure.getFacesList().getLast().setId(id);
 
               } // end of "for j"
 

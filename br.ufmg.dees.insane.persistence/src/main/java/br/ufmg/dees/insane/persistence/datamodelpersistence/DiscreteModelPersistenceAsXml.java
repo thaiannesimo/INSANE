@@ -112,6 +112,7 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscretePointValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteVolumeValue;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -122,6 +123,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.Radial;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
@@ -185,45 +187,47 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   /**
    * A list of loadings.
    */
-  private ArrayList<DiscreteValues> loadingsList = new ArrayList<>();
+  protected ArrayList<DiscreteValues> loadingsList = new ArrayList<>();
 
   /**
    * A list of restraints.
    */
-  private ArrayList<DiscreteValues> restraintsList = new ArrayList<>();
+  protected ArrayList<DiscreteValues> restraintsList = new ArrayList<>();
 
   /**
    * The child for discrete model.
    */
-  private OMElement elmDiscreteModel;
+  protected OMElement elmDiscreteModel;
 
   /**
    * The child for the discrete model parameters.
    */
-  private OMElement elmDiscreteModelParameters;
+  protected OMElement elmDiscreteModelParameters;
 
   /**
    * Integer used in the update method.
    */
-  private int q = 0;
+  protected int q = 0;
 
   /**
    * A counter used in the update method.
    */
-  private int cont = 0;
+  protected int cont = 0;
 
-  private static int printSteps = 1;
+  protected static int printSteps = 1;
 
   /**
    * The path pointing to the directory where the csv files will be saved to.
    */
-  private String csvPath;
+  protected String csvPath;
 
-  private String csvBaseFileName;
+  protected String csvBaseFileName;
 
-  private File csvNodesOutputFile;
+  protected File csvNodesOutputFile;
 
-  private File csvIntPointsOutputFile;
+  protected File csvIntPointsOutputFile;
+  
+  protected File csvElementsOutputFile;
 
   final String NEW_LINE_SEPARATOR = "\n";
 
@@ -287,7 +291,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
     if (!(elmDiscreteModel == null)) {
       //Read the model type
-      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "model")).trim();
+      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
 
       //Model instance
       this.discreteModel = (MeshfreeModel) Model.createInstance(discreteModelType);
@@ -549,7 +553,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       if (!(elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
         text = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")).getText().trim();
         ProblemDriver pbd = ProblemDriver.createInstance(text);
-
+        if (pbd == null) {
+          throw new Exception("Invalid ProblemDriver");
+        }
         //Adding the problem driver to the discrete model
         this.discreteModel.setProblemDriver(pbd);
 
@@ -919,6 +925,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   ((EdgeBasedSmoothingDomain) intDom).setEdge(this.discreteModel.getDomainTopology().getEdge(text));
+                }
+              } else if (intDom instanceof CellBasedSmoothingDomain) {
+                //The <Face>
+                xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Face"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  ((CellBasedSmoothingDomain) intDom).setFace(this.discreteModel.getDomainTopology().getFace(text));
                 }
               }
 
@@ -3665,6 +3678,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             elmIntDom.addChild(elmNode);
           } 
 
+          if (intDom instanceof CellBasedSmoothingDomain) {
+            //Create the <Fece>
+            OMElement elmNode = fac.createOMElement("Face", Persistence.getOmNs());
+            elmNode.addChild(fac.createOMText(((CellBasedSmoothingDomain) intDom).getFace().getId()));
+            elmIntDom.addChild(elmNode);
+          } 
+
           //Create the <Degeneration>
           OMElement elmDegeneration = fac.createOMElement("Degeneration", Persistence.getOmNs());
           elmDegeneration.addChild(fac.createOMText(((SmoothingDomain) intDom).getDg().getOriginalLabel()));
@@ -5243,6 +5263,181 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
 
   }
+  
+  public void fillCsvElementsListFromOutputData() {
+    
+    FileWriter fileWriter;
+
+    if (this.csvElementsOutputFile == null) {
+      //If it doesn't exist, create a new file and set its header
+      this.csvElementsOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-elementsresults.csv");
+
+      try {
+
+        //Initialization of the file writer
+        fileWriter = new FileWriter(this.csvElementsOutputFile);
+
+        //Setting the header
+        String header = "";
+        header += "step" + this.COMMA_DELIMITER;
+        header += "load-factor" + this.COMMA_DELIMITER;
+        header += "element" + this.COMMA_DELIMITER;
+        header += "number of i.p." + this.COMMA_DELIMITER;
+        header += "i.p." + this.COMMA_DELIMITER;
+        header += "x" + this.COMMA_DELIMITER;
+        header += "y" + this.COMMA_DELIMITER;
+        header += "z" + this.COMMA_DELIMITER;
+
+        String[] spv;
+        spv = this.discreteModel.getGlobalAnalysisModel().getInternalVariablesLabels();
+        for (int i = 0; i < spv.length; i++) {
+          header += spv[i] + this.COMMA_DELIMITER;
+        }
+
+        spv = this.discreteModel.getGlobalAnalysisModel().getDualInternalVariablesLabels();
+        for (int i = 0; i < spv.length; i++) {
+          header += spv[i] + this.COMMA_DELIMITER;
+        }
+
+        header += "Constitutive variables labels" + this.COMMA_DELIMITER;
+        header += "Constitutive variables values" + this.NEW_LINE_SEPARATOR;
+
+        //Appending the header
+        fileWriter.append(header);
+
+        fileWriter.flush();
+        fileWriter.close();
+
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+    } //End of existence check
+
+    try {
+
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      fmt.applyPattern("0.00000000000000E00");
+
+      //Setting the file writer 
+      fileWriter = new FileWriter(this.csvElementsOutputFile, true);
+
+      //Auxiliary variables
+      Element element;
+      Degeneration dg;
+      String step = "0";
+      String constVarLabels = "";
+      String constVarValues = "";
+      String loadFactor = "";
+      
+
+      //Setting the step
+      if (this.getSolution() instanceof SteadyState) {
+        step = "0";
+        loadFactor = "1";
+      } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+        step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+        loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
+      }
+
+      //Loop over the elements
+      ListIterator<Element> elements = this.discreteModel.getElementsList().listIterator();
+      while (elements.hasNext()) {
+        //This integration domain
+        element = elements.next();
+        
+        //Loop over the integration points
+        ListIterator<Degeneration> dgs = element.getDegenerations().listIterator();
+        while (dgs.hasNext()) {
+          dg = dgs.next();
+          
+          //Appending the step
+          fileWriter.append(step);
+          fileWriter.append(COMMA_DELIMITER);
+
+          //Appending the load factor
+          fileWriter.append(loadFactor);
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the element name
+          fileWriter.append(element.getLabel());
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the number of integration points
+          fileWriter.append(String.valueOf(element.getDegenerations().size()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the integration point name
+          fileWriter.append(dg.getLabel());
+          fileWriter.append(this.COMMA_DELIMITER);
+
+          //Appending the coordinates
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getX())));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getY())));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getZ())));
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the internal variables
+          IVector intVar = element.getPointInternalVariables(dg);
+          for (int i = 0; i < intVar.getSize(); i++) {
+            fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
+            fileWriter.append(COMMA_DELIMITER);
+          }
+
+          //Appending the dual internal variables
+          IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+          for (int i = 0; i < dualIntVar.getSize(); i++) {
+            fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
+            fileWriter.append(COMMA_DELIMITER);
+          }
+
+          //Appending the constitutive variables
+          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+
+            //The constitutive variables labels
+            String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
+            //Setting the field "Constitutive variables labels"
+            constVarLabels = "";
+            for (int i = 0; i < cvLabels.length; i++) {
+              constVarLabels += cvLabels[i] + " ";
+            }
+            constVarLabels = constVarLabels.trim();
+
+            //Appending the labels
+            fileWriter.append(constVarLabels);
+            fileWriter.append(this.COMMA_DELIMITER);
+
+            //The constitutive variables
+            constVarValues = "";
+            for (int i = 0; i < cvLabels.length; i++) {
+              double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+              constVarValues += fmt.format(value) + " ";
+            }
+            fileWriter.append(constVarValues);
+            fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+          } else {
+            fileWriter.append("none");
+            fileWriter.append(this.COMMA_DELIMITER);
+            fileWriter.append("none");
+            fileWriter.append(this.NEW_LINE_SEPARATOR);
+          }
+          
+        }
+      }
+
+      fileWriter.flush();
+      fileWriter.close();
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+    
+  }
 
   public void fillCsvLinearSystem() {
 
@@ -5350,6 +5545,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     //Fill csv files from output data
     this.fillCsvNodesListFromOutputData();
     this.fillCsvIntegrationPointsListFromOutputData();
+    this.fillCsvElementsListFromOutputData();
     this.fillCsvForLocalizationAnalysis();
     //this.fillCsvLinearSystem();
 

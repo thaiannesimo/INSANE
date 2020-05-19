@@ -391,7 +391,7 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
             Vertex v = dataStructure.getVerticesList().getLast();
 
             // removing the original edge
-            final ArrayList<Face> facesList = dataStructure.getFacesWithTheEdge(edge);
+            final ArrayList<Face> facesList = dataStructure.getFaces(edge);
             RemoveEdge opKe = new RemoveEdge(dataStructure);
             opKe.removeEdge(edge.getId());
 
@@ -428,7 +428,7 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
               heList = dataStructure.getHalfEdgesToFace(eList);
               ConstructFace opMf = new ConstructFace(dataStructure);
               opMf.addFace(heList);
-              dataStructure.getFacesList().getLast().setIndex(id);
+              dataStructure.getFacesList().getLast().setId(id);
 
             } // end of "for j"
 

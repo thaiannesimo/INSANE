@@ -40,7 +40,7 @@ public abstract class IterativeStrategyAdapter implements IterativeStrategy{
    */
   private static final long serialVersionUID = 1L;
   
-  private boolean isControlOn = true;
+  private boolean isControlOn = false;
   
   private int iterationCounter;
   private int innerCounter=0;

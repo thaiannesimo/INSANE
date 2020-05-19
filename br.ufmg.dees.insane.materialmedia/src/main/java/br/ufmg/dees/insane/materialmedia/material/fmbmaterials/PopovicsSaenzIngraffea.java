@@ -1020,6 +1020,11 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     double auxD = 0.0;
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     auxD = 1.0 - (this.getAuxPsUnload(eps, kappa) / e0);
+    
+    if(auxD<0.01) {
+      auxD = 0.01;
+    }
+    
     return auxD;
   }  
   
@@ -1032,6 +1037,11 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     double auxD = 0.0;
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     auxD = 1.0 - (this.getAuxPsReload(eps, kappa) / e0);
+    
+    if(auxD<0.01) {
+      auxD = 0.01;
+    }
+    
     return auxD;
   }  
   

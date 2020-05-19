@@ -224,8 +224,10 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
   public double getAuxDamageUnload(double eps, double kappa) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double auxD = 0.0;
-    
     auxD = 1 - (this.getAuxPsUnloadReload(eps, kappa) / e0);
+    if(auxD<0.01) {
+      auxD = 0.01;
+    }
     return auxD;
   }  
   
@@ -237,8 +239,10 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
   public double getAuxDamageReload(double eps, double kappa) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double auxD = 0.0;
-    
     auxD = 1 - (this.getAuxPsUnloadReload(eps, kappa) / e0);
+    if(auxD<0.01) {
+      auxD = 0.01;
+    }
     return auxD;
   } 
 
@@ -461,8 +465,12 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
     double x = 0.0;  
     x = 1.0 - (this.getPs(e11) / e0);
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
-      x = FractureMechanicsBasedMaterials.getZero();
+//    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+//      x = FractureMechanicsBasedMaterials.getZero();
+//    }
+    
+    if(x<0.01) {
+      x = 0.01;
     }
 
     return x;

@@ -57,7 +57,8 @@ public class SlfiCmNonLocalDeVree extends SlfiCmDeVree implements Serializable, 
   @Override
   public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
+    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    cv.put(SlfiCmDeVree.STRAIN_TENSOR, strainTensor);
 
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
     cv.put(SlfiCmDeVree.EQUIVALENT_STRAIN, eqvs);

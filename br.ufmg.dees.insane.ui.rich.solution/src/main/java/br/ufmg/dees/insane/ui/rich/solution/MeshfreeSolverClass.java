@@ -26,11 +26,18 @@
 
 package br.ufmg.dees.insane.ui.rich.solution;
 
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledMeshfreeFemAssembler;
+import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledMeshfreeFemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledSmoothedMeshfreeFemAssembler;
+import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledSmoothedMeshfreeFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
@@ -74,12 +81,24 @@ public class MeshfreeSolverClass implements Runnable {
     try {
 
       //Initialization of the assembler
-      MeshfreeAssembler a = null;
-      if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel) {
+      Assembler a = null;
+      if (this.dmP.getDiscreteModel() instanceof CoupledSmoothedPimMeshfreeFemModel) {
+        if (dmP.getSolution().getSolverType().getIndex() == 200) {
+          a = new CoupledSmoothedMeshfreeFemAssemblerSparse();
+        } else {
+          a = new CoupledSmoothedMeshfreeFemAssembler();
+        }
+      } else if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel) {
         if (dmP.getSolution().getSolverType().getIndex() == 200) {
           a = new SmoothedMeshfreeAssemblerSparse();
         } else {
           a = new SmoothedMeshfreeAssembler();
+        }
+      } else if (this.dmP.getDiscreteModel() instanceof CoupledMeshfreeFemModel) {
+        if (dmP.getSolution().getSolverType().getIndex() == 200) {
+          a = new CoupledMeshfreeFemAssemblerSparse();
+        } else {
+          a = new CoupledMeshfreeFemAssembler();
         }
       } else if (this.dmP.getDiscreteModel() instanceof MeshfreeModel) {
         if (dmP.getSolution().getSolverType().getIndex() == 200) {
@@ -87,7 +106,7 @@ public class MeshfreeSolverClass implements Runnable {
         } else {
           a = new MeshfreeAssembler();
         }
-      } 
+      }
 
       dmP.setId("Main");
       dmP.init();

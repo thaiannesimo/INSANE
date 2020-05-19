@@ -100,7 +100,7 @@ public class DeleteVertexFace {
       for (int i = 0; i < vertexBoundary.size(); i++) {
         Vertex vb = vertexBoundary.get(i);
         LinkedList<Face> facesWithThisVertex = new LinkedList<Face>();
-        facesWithThisVertex = dataStructure.getFacesWithTheVertex(vb.getId());
+        facesWithThisVertex = dataStructure.getFaces(vb.getId());
 
         if (facesWithThisVertex.isEmpty()) {
           this.verifyEdgesToRemove(vb.getId());
@@ -190,7 +190,7 @@ public class DeleteVertexFace {
       for (int j = 0; j < vertexBoundary.size(); j++) {
         Vertex vb = vertexBoundary.get(j);
         LinkedList<Face> facesWithThisVertex = new LinkedList<Face>();
-        facesWithThisVertex = dataStructure.getFacesWithTheVertex(vb.getId());
+        facesWithThisVertex = dataStructure.getFaces(vb.getId());
 
         if (facesWithThisVertex.isEmpty()) {
           this.verifyEdgesToRemove(vb.getId());

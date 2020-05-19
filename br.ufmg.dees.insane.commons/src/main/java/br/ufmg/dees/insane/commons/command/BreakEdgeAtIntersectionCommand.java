@@ -88,8 +88,8 @@ public class BreakEdgeAtIntersectionCommand implements Command {
       // getting the original edges and its faces (if they exist)
       Edge edge1 = controller.getSelectedEdgesList().get(0);
       Edge edge2 = controller.getSelectedEdgesList().get(1);
-      ArrayList<Face> facesListE1 = controller.getModel().getFacesWithTheEdge(edge1);
-      ArrayList<Face> facesListE2 = controller.getModel().getFacesWithTheEdge(edge2);
+      ArrayList<Face> facesListE1 = controller.getModel().getFaces(edge1);
+      ArrayList<Face> facesListE2 = controller.getModel().getFaces(edge2);
 
       if (intersects(edge1, edge2)) {
         // making the intersection point
@@ -138,7 +138,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
           ConstructFace opMf = new ConstructFace(controller.getModel());
           opMf.addFace(heList);
           String id = facesListE1.get(j).getId();
-          controller.getModel().getFacesList().getLast().setIndex(id);
+          controller.getModel().getFacesList().getLast().setId(id);
 
         } // end of "for j"
 
@@ -166,7 +166,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
           ConstructFace opMf = new ConstructFace(controller.getModel());
           opMf.addFace(heList);
           String id = facesListE2.get(j).getId();
-          controller.getModel().getFacesList().getLast().setIndex(id);
+          controller.getModel().getFacesList().getLast().setId(id);
 
         } // end of "for j"
 

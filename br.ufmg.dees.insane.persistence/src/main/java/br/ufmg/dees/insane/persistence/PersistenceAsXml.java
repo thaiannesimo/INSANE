@@ -14248,8 +14248,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     this.init();
 
     // Fill csv files from output data
-    this.fillCsvNodesListFromOutputData();
-    this.fillCsvIntegrationPointsListFromOutputData();
+//    this.fillCsvNodesListFromOutputData();
+//    this.fillCsvIntegrationPointsListFromOutputData();
 
     if (path.equals("")) {
       File newdir0 = new File("RESULTS");
@@ -14912,7 +14912,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     if (this.csvNodesOutputFile == null) {
       // If it doesn't exist, ceate a new file
-      this.csvNodesOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv");
+      String pathAux = this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv";
+      this.csvNodesOutputFile = new File(pathAux);
 
       try {
 

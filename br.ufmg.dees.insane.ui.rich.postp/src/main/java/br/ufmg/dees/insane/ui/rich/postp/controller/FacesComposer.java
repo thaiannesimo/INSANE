@@ -127,7 +127,7 @@ public class FacesComposer implements Composable {
       Face face = faces.get(k);
 
       boolean isLine = false;
-      String aux = (String) face.getPlanarSubdivision().getValue("AnalysisModel");
+      String aux = (String) face.getSolid().getValue("AnalysisModel");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("EulerSpaceFrame")) {
@@ -169,8 +169,8 @@ public class FacesComposer implements Composable {
             this.facesDraw.add(draw);
           }
         } else {
-          if (face.getPlanarSubdivision().getValues().containsKey("info")) {
-            String info = (String) face.getPlanarSubdivision().getValue("info");
+          if (face.getSolid().getValues().containsKey("info")) {
+            String info = (String) face.getSolid().getValue("info");
             if (info.equals("Reinforcement_Bar")) {
               LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
               line.setWidth(3.0f);
