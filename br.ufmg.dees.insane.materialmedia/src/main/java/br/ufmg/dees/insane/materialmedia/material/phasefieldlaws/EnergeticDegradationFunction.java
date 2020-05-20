@@ -36,13 +36,13 @@ public abstract class EnergeticDegradationFunction {
    */
   public static EnergeticDegradationFunction createInstance(String description) {
     EnergeticDegradationFunction g = null;
-    if (description.equals(BourdinQuadraticEnergeticFunction.DESCRIPTION)) {
+    if (description.equals("BourdinQuadraticEnergeticFunction")) {
       g = new BourdinQuadraticEnergeticFunction();
     }
-    if (description.equals(KarmaCubicEnergeticFunction.DESCRIPTION)) {
+    if (description.equals("KarmaCubicEnergeticFunction")) {
       g = new KarmaCubicEnergeticFunction();
     }
-    if (description.equals(KuhnQuarticEnergeticFunction.DESCRIPTION)) {
+    if (description.equals("KuhnQuarticEnergeticFunction")) {
       g = new KuhnQuarticEnergeticFunction();
     }
     return g;
@@ -54,16 +54,7 @@ public abstract class EnergeticDegradationFunction {
    * @return The description of the EnergeticDegradationFunction.
    */
   public static String getDescription(EnergeticDegradationFunction g) {
-    String description = null;
-    if (g instanceof BourdinQuadraticEnergeticFunction) {
-      description = BourdinQuadraticEnergeticFunction.DESCRIPTION;
-    }
-    if (g instanceof KarmaCubicEnergeticFunction) {
-      description = KarmaCubicEnergeticFunction.DESCRIPTION;
-    }
-    if (g instanceof KuhnQuarticEnergeticFunction) {
-      description = KuhnQuarticEnergeticFunction.DESCRIPTION;
-    }
+    String description = g.getClass().getSimpleName();
     return description;
   }
 

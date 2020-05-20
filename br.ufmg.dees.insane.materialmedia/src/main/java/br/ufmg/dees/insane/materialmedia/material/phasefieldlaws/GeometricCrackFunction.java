@@ -47,16 +47,16 @@ public abstract class GeometricCrackFunction {
    */
   public static GeometricCrackFunction createInstance(String description) {
     GeometricCrackFunction alpha = null;
-    if (description.equals(AlessiQuadraticCrackFunction.DESCRIPTION)) {
+    if (description.equals("AlessiQuadraticCrackFunction")) {
       alpha = new AlessiQuadraticCrackFunction();
     }
-    if (description.equals(BourdinQuadraticCrackFunction.DESCRIPTION)) {
+    if (description.equals("BourdinQuadraticCrackFunction")) {
       alpha = new BourdinQuadraticCrackFunction();
     }
-    if (description.equals(KarmaQuarticCrackFunction.DESCRIPTION)) {
+    if (description.equals("KarmaQuarticCrackFunction")) {
       alpha = new KarmaQuarticCrackFunction();
     }
-    if (description.equals(PhamLinearCrackFunction.DESCRIPTION)) {
+    if (description.equals("PhamLinearCrackFunction")) {
       alpha = new PhamLinearCrackFunction();
     }
     return alpha;
@@ -68,19 +68,7 @@ public abstract class GeometricCrackFunction {
    * @return The description of the GeometricCrackFunction.
    */
   public static String getDescription(GeometricCrackFunction alpha) {
-    String description = null;
-    if (alpha instanceof AlessiQuadraticCrackFunction) {
-      description = AlessiQuadraticCrackFunction.DESCRIPTION;
-    }
-    if (alpha instanceof BourdinQuadraticCrackFunction) {
-      description = BourdinQuadraticCrackFunction.DESCRIPTION;
-    }
-    if (alpha instanceof KarmaQuarticCrackFunction) {
-      description = KarmaQuarticCrackFunction.DESCRIPTION;
-    }
-    if (alpha instanceof PhamLinearCrackFunction) {
-      description = PhamLinearCrackFunction.DESCRIPTION;
-    }
+    String description = alpha.getClass().getSimpleName();
     return description;
   }
   
