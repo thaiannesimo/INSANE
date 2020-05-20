@@ -50,8 +50,18 @@ import java.util.ArrayList;
 public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerationCriteria {
 
   private static double newElementScaleFactor = 1.0;
+  
+  // -------------------------------------------------------------
+  private static double newElementScaleFactor01 = 1.0;
+  private static double newElementScaleFactor02 = 1.0;
+  // -------------------------------------------------------------
 
   private static boolean stopGrowingElementSize = false;
+  
+  // -------------------------------------------------------------
+  private static boolean stopGrowingElementSize01 = false;
+  private static boolean stopGrowingElementSize02 = false;
+  // -------------------------------------------------------------
 
   /** Returns a List of new internal elements.
    * @param model A BemModel.
@@ -114,7 +124,8 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (node.getPoint().getY() > 200.0) { 
+      if (node.getPoint().getY() > 300.0) { 
+        //node.getPoint().getX() < 5.0 || node.getPoint().getX() > 55.0
         //node.getPoint().getY() > 158.0
         //node.getPoint().getX() > 498.0 Painel L
         //node.getPoint().getY() < 7.0 || node.getPoint().getY() > 193.0 Bocca1990
@@ -193,12 +204,39 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
     // ---------- Cells growth control: needs improvement ----------
     
-    if (refDirection.norm() >= 2.0) { // refDirection.norm() >= 8.0 - original
+    // -------------------------------------------------------------
+    
+//    if((refElem.getIncidence().get(0).getY() > 66.5 && refElem.getIncidence().get(0).getX() > 30.0) ||
+//        (refElem.getIncidence().get(0).getY() > 53.5 && refElem.getIncidence().get(0).getX() < 30.0)) {
+//      
+//      if (refDirection.norm() <= 1.0) { // refDirection.norm() >= 8.0 - original
+//        stopGrowingElementSize01 = true;
+//      }
+//      if (!stopGrowingElementSize01) {
+//        refDirection.scale(newElementScaleFactor01);
+//        newElementScaleFactor01 = newElementScaleFactor01 * 0.995;
+//      }
+//      
+//    } else {
+//      
+//      if (refDirection.norm() <= 1.0) { // refDirection.norm() >= 8.0 - original
+//        stopGrowingElementSize02 = true;
+//      }
+//      if (!stopGrowingElementSize02) {
+//        refDirection.scale(newElementScaleFactor02);
+//        newElementScaleFactor02 = newElementScaleFactor02 * 0.995;
+//      }
+//      
+//    }
+    
+    // -------------------------------------------------------------
+    
+    if (refDirection.norm() >= 8.0) { // refDirection.norm() >= 8.0 - original
       stopGrowingElementSize = true;
     }
     if (!stopGrowingElementSize) {
       refDirection.scale(newElementScaleFactor);
-      newElementScaleFactor = newElementScaleFactor * 1.000;
+      newElementScaleFactor = newElementScaleFactor * 1.001;
     }
     
     // -------------------------------------------------------------

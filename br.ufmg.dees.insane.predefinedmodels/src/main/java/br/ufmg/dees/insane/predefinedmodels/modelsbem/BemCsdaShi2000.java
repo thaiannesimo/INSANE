@@ -76,8 +76,7 @@ public class BemCsdaShi2000 extends BemModelInstance {
   private static double h = 120.0;
   private static double b = 60.0;
   private static double t = 10.0;
-  //private static double w = 2.0; //Original
-  private static double w = 1.2;
+  private static double w = 2.0;
   private static double a = 10.0;
   private static double s = 15.0;
   
@@ -137,13 +136,22 @@ public class BemCsdaShi2000 extends BemModelInstance {
     GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, new IPoint3d(b, 0.5 * (h + d))); 
     cornersGeometryI.add(c08);
     
-    GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_FT, new IPoint3d(b, h)); 
+//    GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_FT, new IPoint3d(b, h)); 
+//    cornersGeometryI.add(c09);
+//    
+//    GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_FT, new IPoint3d(0.5 * b, h)); 
+//    cornersGeometryI.add(c10);
+//    
+//    GeometryCorner c11 = new GeometryCorner("c11", Mesh.BPV_FT, new IPoint3d(0.0, h)); 
+//    cornersGeometryI.add(c11);
+    
+    GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_TT, new IPoint3d(b, h)); 
     cornersGeometryI.add(c09);
     
-    GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_FT, new IPoint3d(0.5 * b, h)); 
+    GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_TT, new IPoint3d(0.5 * b, h)); 
     cornersGeometryI.add(c10);
     
-    GeometryCorner c11 = new GeometryCorner("c11", Mesh.BPV_FT, new IPoint3d(0.0, h)); 
+    GeometryCorner c11 = new GeometryCorner("c11", Mesh.BPV_TT, new IPoint3d(0.0, h)); 
     cornersGeometryI.add(c11);
     
     GeometryCorner c12 = new GeometryCorner("c12", Mesh.BPV_FF, new IPoint3d(0.0, 0.5 * (h + d))); 
@@ -204,11 +212,18 @@ public class BemCsdaShi2000 extends BemModelInstance {
     GeometryEdge edgeC08C09 = new GeometryLine("edgeC08C09", Mesh.BPV_FF, c08, c09, neHcoarse, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC08C09);
     
-    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_FT, c09, c10, neBsup, Shapes.LINEAR); 
+//    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_FT, c09, c10, neBsup, Shapes.LINEAR); 
+//    edgesGeometryI.add(edgeC09C10);
+//    
+//    GeometryEdge edgeC10C11 = new GeometryLine("edgeC10C11", Mesh.BPV_FT, c10, c11, neBsup, Shapes.LINEAR); 
+//    edgesGeometryI.add(edgeC10C11);
+    
+    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_TT, c09, c10, neBsup, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC09C10);
     
-    GeometryEdge edgeC10C11 = new GeometryLine("edgeC10C11", Mesh.BPV_FT, c10, c11, neBsup, Shapes.LINEAR); 
+    GeometryEdge edgeC10C11 = new GeometryLine("edgeC10C11", Mesh.BPV_TT, c10, c11, neBsup, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC10C11);
+    
     
     GeometryEdge edgeC11C12 = new GeometryLine("edgeC11C12", Mesh.BPV_FF, c11, c12, neHcoarse, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC11C12);
@@ -268,6 +283,14 @@ public class BemCsdaShi2000 extends BemModelInstance {
 
   @Override
   public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
+    
+//    BemModel model = mesh.get(0).getModel();
+//    
+//    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, 
+//        new IPoint3d(b, h), Mesh.BPV_TT);
+//    
+//    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, 
+//        new IPoint3d(0.0, h), Mesh.BPV_TT);
 
   }
 

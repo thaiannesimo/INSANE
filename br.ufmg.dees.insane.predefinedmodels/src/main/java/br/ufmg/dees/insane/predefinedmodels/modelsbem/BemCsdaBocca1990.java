@@ -81,25 +81,21 @@ public class BemCsdaBocca1990 extends BemModelInstance {
   private static double t = 100.0;
   
   // Initial notch tip dimensions (in mm):
-//  private static double e1 = 3.0; Original
-//  private static double e2 = 3.0; Original
-  private static double e1 = 3.0;
-  private static double e2 = (-2*e1) + w;
+  private static double e1 = 3.0; //Original
+  private static double e2 = 3.0; //Original
+//  private static double e1 = 3.0;
+//  private static double e2 = (-2*e1) + w;
   
   
   private static double ld = 5.0; //Linear size for loads distribution
   
 //  private static double ld2 = 1.08; //Linear size for loads distribution
 //  private static double ld2 = 1.5; //Linear size for loads distribution
-//  private static double ld2 = 3.0; //Linear size for loads distribution
-//  private static double ld2 = 2.0; //Linear size for loads distribution
-//  private static double ld2 = 2.5; //Linear size for loads distribution
-//  private static double ld2 = 3.0; //Linear size for loads distribution
-  private static double ld2 = 1.5; //Linear size for loads distribution
-  
-  //private static double ld2 = 1.15; //Linear size for loads distribution Original
-  //private static double ld2 = 2.0; //Linear size for loads distribution
-//  private static double ld2 = 1.5; //Linear size for loads distribution
+//  private static double ld2 = 1.2; //Linear size for loads distribution
+//  private static double ld2 = 1.1; //Linear size for loads distribution
+//  private static double ld2 = 1.0; //Linear size for loads distribution
+//  private static double ld2 = 1.05; //Linear size for loads distribution
+  private static double ld2 = 1.08; //Linear size for loads distribution
 
 
   private static int ne01 = 20; //Number of elements between c01 and c02
@@ -120,12 +116,12 @@ public class BemCsdaBocca1990 extends BemModelInstance {
 
   private static double p = 1000.0;
 
-//  private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.13 };
- // private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.26 };
-  
-  private static Double[] dispCtrlParameters = new Double[] { 23., 2., -0.13 };
- // private static Double[] dispCtrlParameters = new Double[] { 3., 1., -0.13 };
- // private static Double[] dispCtrlParameters = new Double[] { 2., 1., -0.13 };
+  // private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.13 };
+  // private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.26 };
+  // private static Double[] dispCtrlParameters = new Double[] { 3., 1., -0.13 };
+    private static Double[] dispCtrlParameters = new Double[] { 2., 1., -0.13 };
+//  private static Double[] dispCtrlParameters = new Double[] { 8., 2., -0.13 };
+//   private static Double[] dispCtrlParameters = new Double[] { 23., 2., -0.26 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -519,7 +515,7 @@ public class BemCsdaBocca1990 extends BemModelInstance {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after
       // the elastic regime and no bifurcation analysis is performed.
-      boolean sd = false;
+      boolean sd = true;
       double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;

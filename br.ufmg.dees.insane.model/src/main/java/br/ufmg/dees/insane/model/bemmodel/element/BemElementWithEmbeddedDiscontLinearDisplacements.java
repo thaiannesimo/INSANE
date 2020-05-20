@@ -1973,7 +1973,30 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 //    
 //    mFunction = auxCalcMFunction - phiFunction; 
     
-    mFunction = 1.0 - phiFunction; 
+    //mFunction = 0.5 - phiFunction; 
+    
+//    if((this.getIncidence().get(0).getY() > 66.5 && this.getIncidence().get(0).getX() > 30.0) ||
+//       (this.getIncidence().get(0).getY() > 53.5 && this.getIncidence().get(0).getX() < 30.0)) {
+//      
+//      mFunction = 1.0 - phiFunction;
+//      
+//    } else {
+//      
+//      mFunction = 0.0 - phiFunction;
+//      
+//    }
+    
+//    if(this.getIncidence().get(0).getX() > 400.0){
+//
+//      mFunction = 0.0 - phiFunction;
+//
+//    } else {
+//
+//      mFunction = 1.0 - phiFunction;
+//
+//    }
+    
+    mFunction = 0.0 - phiFunction;
     
     return mFunction;
 
@@ -2007,6 +2030,10 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 //    normal.setElement(1, 0.0);
     //---------------------------------
     normal.scale(1.0 / normal.norm());
+    
+//    System.out.printf("nx = %2f  ", normal.getElement(0));
+//    System.out.printf("ny = %2f  ", normal.getElement(1));
+    
 
     this.setDiscontinuityNormalVector(normal);
 
