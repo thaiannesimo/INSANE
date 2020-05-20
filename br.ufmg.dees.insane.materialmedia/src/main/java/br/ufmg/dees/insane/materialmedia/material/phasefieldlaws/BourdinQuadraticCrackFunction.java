@@ -10,8 +10,6 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  */
 public class BourdinQuadraticCrackFunction extends GeometricCrackFunction {
 
-  public static final String DESCRIPTION = "BourdinQuadraticFunction";
-
   @Override
   public double getFunctionValue(double fi) {
     return fi * fi;

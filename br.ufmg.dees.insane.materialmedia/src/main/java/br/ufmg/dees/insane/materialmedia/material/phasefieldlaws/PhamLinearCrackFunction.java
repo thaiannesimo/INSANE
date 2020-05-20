@@ -11,8 +11,6 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  */
 public class PhamLinearCrackFunction extends GeometricCrackFunction {
   
-  public static final String DESCRIPTION = "PhamLinearFunction";
-
   @Override
   public double getFunctionValue(double fi) {
     return fi;
