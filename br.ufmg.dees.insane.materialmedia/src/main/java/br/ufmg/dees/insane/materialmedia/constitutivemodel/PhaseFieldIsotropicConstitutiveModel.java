@@ -58,20 +58,21 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
     
     IVector dYde = this.mountCs(am, mat, cv).mul((IVector) cv.get(PhaseFieldIsotropicConstitutiveModel.STRAINS));
     IVector dsdphi = this.mountCs(am, mat, cv).mul((IVector) cv.get(PhaseFieldIsotropicConstitutiveModel.STRAINS));
-    double yBarra = IVector.mul(dYde, dsdphi);
+    
+    double yBarra = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.PSI_0);
     
     c.setElement(3, 3, g.getSecondDerivative(phi) * yBarra + alpha.getSecondDerivative(phi) * gc / (c0 * l0)); 
     
     dsdphi.scale(g.getFirstDerivative(phi));
-    dYde.scale(g.getFunctionValue(phi));
+    dYde.scale(g.getFirstDerivative(phi));
 
     c.setElement(3, 0, dYde.getElement(0));
     c.setElement(3, 1, dYde.getElement(1));
     c.setElement(3, 2, dYde.getElement(2));
     
-    c.setElement(0, 3, dYde.getElement(0));
-    c.setElement(1, 3, dYde.getElement(1));
-    c.setElement(2, 3, dYde.getElement(2));
+    c.setElement(0, 3, dsdphi.getElement(0));
+    c.setElement(1, 3, dsdphi.getElement(1));
+    c.setElement(2, 3, dsdphi.getElement(2));
     
     return c;
   }
@@ -87,8 +88,8 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
         dSl.setElement(i, j, aux.getElement(i, j));
       }
     }
-    dSl.scale(((PhaseFieldMaterial) mat).getG().getFunctionValue(phi));
     EnergeticDegradationFunction g = ((PhaseFieldMaterial) mat).getG();
+    dSl.scale(g.getFunctionValue(phi));
     double psi0 = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.PSI_0);
     double c0 = ((PhaseFieldMaterial) mat).getAlpha().getC0();
     double l0 = mat.getMaterialValues(PhaseFieldMaterial.LENTH_SCALE);
@@ -114,11 +115,11 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
     IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
     IMatrix values = r3.getD();
-    double aux = values.getElement(1, 1) + values.getElement(2, 2) + values.getElement(3, 3);
-    double psi0 = 0.5 * lambda * aux * aux;
-    aux = values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2) + values.getElement(3, 3) * values.getElement(3, 3);
+    double tr = values.getElement(0, 0) + values.getElement(1, 1) + values.getElement(2, 2);
+    double psi0 = 0.5 * lambda * tr * tr;
+    double ei2 = values.getElement(0, 0) * values.getElement(0, 0) + values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2);
     double mi = (Double) mat.getMaterialValues(Material.SHEAR_FACTOR);
-    psi0 = psi0 + mi * aux;
+    psi0 = psi0 + mi * ei2;
     cv.put(PhaseFieldIsotropicConstitutiveModel.PSI_0, psi0);
     
     //Computing historical variable
@@ -156,7 +157,7 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
     double f = ycur - gc * deltaPhi;
     
     double ymaxcur = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.Y_MAX);
-    double ymaxprev = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.Y_MAX);
+    double ymaxprev = (Double) previous.get(PhaseFieldIsotropicConstitutiveModel.Y_MAX);
     double yp = ymaxcur - ymaxprev;
     double fp = f - (Double) previous.get(PhaseFieldIsotropicConstitutiveModel.LOADING_FUNCTION);
     double y0 = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.Y_0);
