@@ -2,33 +2,19 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlanePhaseField;
-import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.HashMap;
 
 public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
-
-  public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
-  
-  public static final String STRAIN_EIGENVECTORS = "STRAIN_EIGENVECTORS";
   
   public static final String STRAINS = "STRAINS";
-  
-  public static final String STRESS_EIGENVECTORS = "STRESS_EIGENVECTORS";
-  
-  public static final String STRESS_EIGENVALUES = "STRESS_EIGENVALUES";
-  
-  public static final String STRESS = "STRESS";
-  
-  public static final String CRACK_DRIVING_FORCE = "CRACK_DRIVING_FORCE";
-  
-  public static final String MAX_CRACK_DRIVING_FORCE = "MAX_CRACK_DRIVING_FORCE";
   
   public static final String PHI = "PHI";
   
@@ -38,6 +24,15 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
   
   public static final String Y_MAX = "Y_MAX";
   
+  public static final String Y = "Y";
+  
+  public static final String Y_0 = "Y_0";
+  
+  public static final String PSI_0 = "PSI_0";
+  
+  public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
+  
+  public static final double ZERO = 0.00000000001;
   
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
@@ -49,18 +44,20 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
         c.setElement(i, j, aux.getElement(i, j));
       }
     }
+    
+    EnergeticDegradationFunction g = ((PhaseFieldMaterial) mat).getG();
+    double phi = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.PHI);
+    c.scale(g.getFunctionValue(phi));
         
     double gc = mat.getMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY);
     double l0 = mat.getMaterialValues(PhaseFieldMaterial.LENTH_SCALE);
     GeometricCrackFunction alpha = ((PhaseFieldMaterial) mat).getAlpha();
-    EnergeticDegradationFunction g = ((PhaseFieldMaterial) mat).getG();
     double c0 = alpha.getC0();
     c.setElement(4, 4, 2 * l0 * gc / c0);
     c.setElement(5, 5, 2 * l0 * gc / c0);
     
-    double phi = (Double) cv.get(PHI);
-    IVector dYde = this.mountCs(am, mat, cv).mul((IVector) cv.get(STRAINS));
-    IVector dsdphi = this.mountCs(am, mat, cv).mul((IVector) cv.get(STRAINS));
+    IVector dYde = this.mountCs(am, mat, cv).mul((IVector) cv.get(PhaseFieldIsotropicConstitutiveModel.STRAINS));
+    IVector dsdphi = this.mountCs(am, mat, cv).mul((IVector) cv.get(PhaseFieldIsotropicConstitutiveModel.STRAINS));
     double yBarra = IVector.mul(dYde, dsdphi);
     
     c.setElement(3, 3, g.getSecondDerivative(phi) * yBarra + alpha.getSecondDerivative(phi) * gc / (c0 * l0)); 
@@ -82,39 +79,59 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     // Local secant matrix
-    double phi = (Double) cv.get(PHI); 
-    IMatrix dSl = am.getDualInternalVariablesOperator(mat.getPs());
+    double phi = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.PHI); 
+    IMatrix aux = am.getDualInternalVariablesOperator(mat.getPs());
+    IMatrix dSl = new IMatrix(6,6);
+    for (int i = 0; i < 3; i++) {
+      for (int j = 0; j < 3; j++) {
+        dSl.setElement(i, j, aux.getElement(i, j));
+      }
+    }
     dSl.scale(((PhaseFieldMaterial) mat).getG().getFunctionValue(phi));
+    EnergeticDegradationFunction g = ((PhaseFieldMaterial) mat).getG();
+    double psi0 = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.PSI_0);
+    double c0 = ((PhaseFieldMaterial) mat).getAlpha().getC0();
+    double l0 = mat.getMaterialValues(PhaseFieldMaterial.LENTH_SCALE);
+    double gc = mat.getMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY);
+    GeometricCrackFunction alpha = ((PhaseFieldMaterial) mat).getAlpha();
+    dSl.setElement(3, 3, g.getFirstDerivative(phi) * psi0 + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
+    dSl.setElement(4, 4, 2 * l0 * gc / c0);
+    dSl.setElement(5, 5, 2 * l0 * gc / c0);
     return dSl;
   }
   
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    //Computing variables
     cv.put(PhaseFieldIsotropicConstitutiveModel.STRAINS, e);
-    
-    double fi =0.0;//deverá ser calculado
+    double fi = e.getElement(3);
     cv.put(PhaseFieldIsotropicConstitutiveModel.PHI, fi);
-    
     double gFi = ((PhaseFieldMaterial)mat).getG().getFunctionValue(fi);
-    cv.put(PhaseFieldIsotropicConstitutiveModel.G_PHI, fi);
-        
-    //Calcular todas as variaveis do processo
+    cv.put(PhaseFieldIsotropicConstitutiveModel.G_PHI, gFi);
+    //Calculating psi0
+    double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
+    double v = (Double) mat.getMaterialValues(Material.POISSON);
+    double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
+    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
+    IMatrix values = r3.getD();
+    double aux = values.getElement(1, 1) + values.getElement(2, 2) + values.getElement(3, 3);
+    double psi0 = 0.5 * lambda * aux * aux;
+    aux = values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2) + values.getElement(3, 3) * values.getElement(3, 3);
+    double mi = (Double) mat.getMaterialValues(Material.SHEAR_FACTOR);
+    psi0 = psi0 + mi * aux;
+    cv.put(PhaseFieldIsotropicConstitutiveModel.PSI_0, psi0);
     
-    
-    //Calcular as variaveis historicas
-    double ycur = 0.0;
-    double ymax = (Double)previous.get("Y_MAX");
-    if(ycur>ymax) {
-      ymax = ycur;
+    //Computing historical variable
+    EnergeticDegradationFunction g = ((PhaseFieldMaterial) mat).getG();
+    double ycur = -g.getFirstDerivative(fi) * psi0;
+    double ymax = (Double)previous.get(PhaseFieldIsotropicConstitutiveModel.Y_MAX);
+    if (ycur > ymax) {
+      cv.put(PhaseFieldIsotropicConstitutiveModel.Y_MAX, ycur);
+    } else {
+      cv.put(PhaseFieldIsotropicConstitutiveModel.Y_MAX, ymax);
     }
-    cv.put("Y_MAX",ymax);
-    //ver SIDamge para maiores detalhes
-    
-    
+   
     unLoadLaw(e, am, mat, cv, previous);
-    
-    
-    
     
     IMatrix dCs = mountCs(am, mat, cv);
     IVector res = dCs.mul(e);
@@ -130,13 +147,44 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
    * @param previous constitutive variables.
    */
   protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double curY = (Double) cv.get(CRACK_DRIVING_FORCE);
+    EnergeticDegradationFunction g = ((PhaseFieldMaterial) mat).getG();
+    double fi = (Double) cv.get(PHI);
+    double psi0 = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.PSI_0);
+    double ycur = -g.getFirstDerivative(fi) * psi0;
     double gc = (Double) mat.getMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY);
     double deltaPhi = (Double) cv.get(DELTA_PHI);
-    double f = curY - gc * deltaPhi;
+    double f = ycur - gc * deltaPhi;
     
-    //??????????????????????????????????????
+    double ymaxcur = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.Y_MAX);
+    double ymaxprev = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.Y_MAX);
+    double yp = ymaxcur - ymaxprev;
+    double fp = f - (Double) previous.get(PhaseFieldIsotropicConstitutiveModel.LOADING_FUNCTION);
+    double y0 = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.Y_0);
     
+    
+    if (f <= 0.0 && Math.abs(yp) <= 0.0 && fp >= 0.0 && Math.abs(ycur - y0) < ZERO) {
+      // Elastic behavior
+      fi = 0.0;
+    } else if (Math.abs(f) < ZERO && yp >= 0.0 && Math.abs(fp) < ZERO) {
+      // Loading with crack opening
+      if (fi < (Double) previous.get(PhaseFieldIsotropicConstitutiveModel.PHI)) {
+        fi = (Double) previous.get(PhaseFieldIsotropicConstitutiveModel.PHI);
+      }
+      if (fi > 1) {
+        fi = 1;
+      }
+    } else if (f <= 0.0 && Math.abs(yp) < ZERO && fp < 0.0) {
+      // Unloading
+      fi = (Double) previous.get(PhaseFieldIsotropicConstitutiveModel.PHI);
+    } else if (f <= 0.0 && Math.abs(yp) < ZERO && fp > 0.0 && Math.abs(ycur - y0) > ZERO)  {
+      // Reloading
+      fi = (Double) previous.get(PhaseFieldIsotropicConstitutiveModel.PHI);
+    } else {
+      System.out.println("Tilt");
+    }
+    
+    cv.put(PhaseFieldIsotropicConstitutiveModel.LOADING_FUNCTION, f);
+    cv.put(PhaseFieldIsotropicConstitutiveModel.PHI, fi);
   }
   
 
@@ -148,16 +196,40 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    previous.put(PhaseFieldIsotropicConstitutiveModel.STRAINS, new IVector(6));
+    previous.put(PhaseFieldIsotropicConstitutiveModel.PHI, 0.0);
+    previous.put(PhaseFieldIsotropicConstitutiveModel.DELTA_PHI, 0.0);
+    previous.put(PhaseFieldIsotropicConstitutiveModel.G_PHI, 0.0);
+    double gc = mat.getMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY);
+    double y0 = gc * (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.DELTA_PHI);
+    previous.put(PhaseFieldIsotropicConstitutiveModel.Y_0, y0);
+    previous.put(PhaseFieldIsotropicConstitutiveModel.Y, 0.0);
+    previous.put(PhaseFieldIsotropicConstitutiveModel.Y_MAX, 0.0);
+    previous.put(PhaseFieldIsotropicConstitutiveModel.PSI_0, 0.0);
+    previous.put(PhaseFieldIsotropicConstitutiveModel.LOADING_FUNCTION, 0.0);
+    
+    cv.put(PhaseFieldIsotropicConstitutiveModel.STRAINS, new IVector(6));
+    cv.put(PhaseFieldIsotropicConstitutiveModel.PHI, 0.0);
+    cv.put(PhaseFieldIsotropicConstitutiveModel.DELTA_PHI, 0.0);
+    cv.put(PhaseFieldIsotropicConstitutiveModel.G_PHI, 0.0);
+    cv.put(PhaseFieldIsotropicConstitutiveModel.Y_0, y0);
+    cv.put(PhaseFieldIsotropicConstitutiveModel.Y, 0.0);
+    cv.put(PhaseFieldIsotropicConstitutiveModel.Y_MAX, 0.0);
+    cv.put(PhaseFieldIsotropicConstitutiveModel.PSI_0, 0.0);
+    cv.put(PhaseFieldIsotropicConstitutiveModel.LOADING_FUNCTION, 0.0);
 
-    
-    //Ver init do SIDamage
-    
   }
   
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    // TODO Auto-generated method stub
-    
+    previous.put(PhaseFieldIsotropicConstitutiveModel.STRAINS, cv.get(PhaseFieldIsotropicConstitutiveModel.STRAINS));
+    previous.put(PhaseFieldIsotropicConstitutiveModel.Y_MAX, cv.get(PhaseFieldIsotropicConstitutiveModel.Y_MAX));
+    previous.put(PhaseFieldIsotropicConstitutiveModel.PHI, cv.get(PhaseFieldIsotropicConstitutiveModel.PHI));
+    previous.put(PhaseFieldIsotropicConstitutiveModel.G_PHI, cv.get(PhaseFieldIsotropicConstitutiveModel.G_PHI));
+    previous.put(PhaseFieldIsotropicConstitutiveModel.PSI_0, cv.get(PhaseFieldIsotropicConstitutiveModel.PSI_0));
+    previous.put(PhaseFieldIsotropicConstitutiveModel.LOADING_FUNCTION, cv.get(PhaseFieldIsotropicConstitutiveModel.LOADING_FUNCTION));
+    previous.put(PhaseFieldIsotropicConstitutiveModel.Y, cv.get(PhaseFieldIsotropicConstitutiveModel.Y));
+
   }
 
   @Override
