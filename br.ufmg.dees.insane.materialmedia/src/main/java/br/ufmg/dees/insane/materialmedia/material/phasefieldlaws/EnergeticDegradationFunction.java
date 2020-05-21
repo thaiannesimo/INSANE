@@ -8,6 +8,8 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  */
 public abstract class EnergeticDegradationFunction {
   
+  public static final double ZERO = 0.00000000001;
+  
   /**
    * Calculate function value.
    * @param fi A double that represents the phase-field value.

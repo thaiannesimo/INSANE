@@ -13,13 +13,13 @@ public class BourdinQuadraticEnergeticFunction extends EnergeticDegradationFunct
   @Override
   public double getFunctionValue(double fi) {
     double res = (1 - fi) * (1 - fi);
-    return res;
+    return res + EnergeticDegradationFunction.ZERO;
   }
 
   @Override
   public double getFirstDerivative(double fi) {
     double res = -2 * (1 - fi);
-    return res;
+    return res + EnergeticDegradationFunction.ZERO;
   }
 
   @Override

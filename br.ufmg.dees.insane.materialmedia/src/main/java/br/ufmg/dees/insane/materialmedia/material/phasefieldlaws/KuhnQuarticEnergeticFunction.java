@@ -13,19 +13,19 @@ public class KuhnQuarticEnergeticFunction extends EnergeticDegradationFunction {
   @Override
   public double getFunctionValue(double fi) {
     double res = 4 * Math.pow((1 - fi), 3) - 3 * Math.pow((1 - fi), 4);
-    return res;
+    return res + EnergeticDegradationFunction.ZERO;
   }
 
   @Override
   public double getFirstDerivative(double fi) {
     double res = -12 * fi * (1 - fi) * (1 - fi);
-    return res;
+    return res + EnergeticDegradationFunction.ZERO;
   }
 
   @Override
   public double getSecondDerivative(double fi) {
     double res = 12 * (1 - fi) * (3 * fi - 1);
-    return res;
+    return res + EnergeticDegradationFunction.ZERO;
   }
 
 }

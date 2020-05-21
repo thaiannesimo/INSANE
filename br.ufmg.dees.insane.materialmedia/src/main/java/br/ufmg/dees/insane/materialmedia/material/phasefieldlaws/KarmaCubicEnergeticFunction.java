@@ -16,19 +16,19 @@ public class KarmaCubicEnergeticFunction extends EnergeticDegradationFunction {
   @Override
   public double getFunctionValue(double fi) {
     double res = 3 * (1 - fi) * (1 - fi) - 2 * (1 - fi) * (1 - fi) * (1 - fi);
-    return res;
+    return res + EnergeticDegradationFunction.ZERO;
   }
 
   @Override
   public double getFirstDerivative(double fi) {
     double res = -6 * fi * (1 - fi);
-    return res;
+    return res + EnergeticDegradationFunction.ZERO;
   }
 
   @Override
   public double getSecondDerivative(double fi) {
     double res = 12 * fi - 6;
-    return res;
+    return res + EnergeticDegradationFunction.ZERO;
   }
 
 }

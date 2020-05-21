@@ -8,10 +8,6 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  */
 public abstract class GeometricCrackFunction {
 
-  /**
-   * A label that identifies witch Geometric Crack Function is used.
-   */
-  protected String label;
   
   /**
    * Calculate function value.
