@@ -155,17 +155,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
       //Assembling Cuu System
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
-      
-    /*  PrintWriter out = new PrintWriter(new FileWriter("C:\\Users\\karli\\saida.txt"));
-      for(int r=0;r<cuu.getNumRow();r++)
-      {
-        for (int c=0; c<cuu.getNumCol(); c++)
-        {
-          out.printf("%10.1f", cuu.getElement(r, c));
-        }
-        out.println();
-      }
-      out.close();*/
    
       long endTime = System.currentTimeMillis();
       System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
@@ -178,7 +167,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.solveEquations();
 
       endTime = System.currentTimeMillis();
-      System.out.println("\nSolver type: " + sel.getSolverType() + " took " + (endTime - startTime) + "ms");
+      System.out.println("\nSolver type: " + sel.getSolver().getClass().getSimpleName() + " took " + (endTime - startTime) + "ms");
      
   //  System.out.println(((SparseMatrix) cuu).getConditionNumber());
       
@@ -187,12 +176,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       sel.setAMatrix(assembler.getCpu());
       sel.setXVector(assembler.getXu());
-      //sel.solverB();
-      //sel.subFromBVector(assembler.getEu());
-      //sel.addToBVector(this.getCppXp());
-      
+      sel.solverB();
+      sel.subFromBVector(assembler.getEu());
+      sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
       sel.subFromBVector(assembler.getNu());
+
       
       // Printing the condition number
       // System.out.println("-----------------------------------------------");
@@ -315,7 +304,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
    * <p>The data is stored in the same order of equations.<br>
    * Ex.: CupXp[0] is related to equation -1.
    * @return The Cup*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when ran by web Service -
    *           substitution of system.exit)
    */
   private IVector getCupXp() throws Exception {
@@ -332,7 +321,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
    * <p>The data is stored in the same order of equations.<br>
    * Ex.: CppXp[0] is related to equation -1.
    * @return The Cpp*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when ran by web Service -
    *           substitution of system.exit)
    */
   private IVector getCppXp() throws Exception {

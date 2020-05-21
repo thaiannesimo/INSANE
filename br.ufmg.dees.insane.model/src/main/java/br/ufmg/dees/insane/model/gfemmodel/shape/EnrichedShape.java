@@ -36,8 +36,8 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementVolume;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichment3DModeI;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichment3DModeII;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichment3DMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichment3DMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -194,9 +194,9 @@ public class EnrichedShape extends Shape implements Serializable {
 				
 				
 				
-       }  else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DModeI) {
+       }  else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DMode1) {
          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-       } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DModeII) {
+       } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DMode2) {
          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
        }
        
@@ -653,7 +653,7 @@ public class EnrichedShape extends Shape implements Serializable {
           
           
           
-        }  else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DModeI){
+        }  else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DMode1){
           
           multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
           xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
@@ -662,7 +662,7 @@ public class EnrichedShape extends Shape implements Serializable {
           
           
           
-        }  else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DModeII){
+        }  else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DMode2){
           
           multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
           xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);

@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -53,7 +52,7 @@ import java.util.ArrayList;
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since Aug 2011
  */
-public class CrackEnrichment3DModeI extends EnrichmentType {
+public class CrackEnrichment3DMode2 extends EnrichmentType {
 	
 	private String label;
 	private ArrayList<Double> initialPoint = new ArrayList<Double>();
@@ -93,14 +92,14 @@ public class CrackEnrichment3DModeI extends EnrichmentType {
 		IMatrix cosSen = new IMatrix(3,3);
 		
 		cosSen.setElement(0, 0, this.getDirection().get(0).get(0));
-		cosSen.setElement(0, 1, this.getDirection().get(0).get(1));
-		cosSen.setElement(0, 2, this.getDirection().get(0).get(2));
-		cosSen.setElement(1, 0, this.getDirection().get(1).get(0));
-		cosSen.setElement(1, 1, this.getDirection().get(1).get(1));
-		cosSen.setElement(1, 2, this.getDirection().get(1).get(2));
-		cosSen.setElement(2, 0, this.getDirection().get(2).get(0));
-		cosSen.setElement(2, 1, this.getDirection().get(2).get(1));
-		cosSen.setElement(2, 2, this.getDirection().get(2).get(2));
+    cosSen.setElement(0, 1, this.getDirection().get(0).get(1));
+    cosSen.setElement(0, 2, this.getDirection().get(0).get(2));
+    cosSen.setElement(1, 0, this.getDirection().get(1).get(0));
+    cosSen.setElement(1, 1, this.getDirection().get(1).get(1));
+    cosSen.setElement(1, 2, this.getDirection().get(1).get(2));
+    cosSen.setElement(2, 0, this.getDirection().get(2).get(0));
+    cosSen.setElement(2, 1, this.getDirection().get(2).get(1));
+    cosSen.setElement(2, 2, this.getDirection().get(2).get(2));
 		
 		IMatrix cosSenT = cosSen.transpose3();
 		
@@ -168,13 +167,12 @@ public class CrackEnrichment3DModeI extends EnrichmentType {
 			thetai = thetai + 2 * Math.PI;
 		}
 		
-		double phiEps = ((Math.pow(r, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.cos(lambda * theta)) - lambda * Math.cos((lambda - 2) * theta));
-		double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.cos(lambda * thetai)) - lambda * Math.cos((lambda - 2) * thetai));
-		double phiEta = ((Math.pow(r, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.sin(lambda * theta)) + lambda * Math.sin((lambda - 2) * theta));
-		double phiIEta = ((Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.sin(lambda * thetai)) + lambda * Math.sin((lambda - 2) * thetai));
+		double phiEps = ((Math.pow(r, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.sin(lambda * theta)) - lambda * Math.sin((lambda - 2) * theta));
+    double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.sin(lambda * thetai)) - lambda * Math.sin((lambda - 2) * thetai));
+    double phiEta = ((-1)*(Math.pow(r, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.cos(lambda * theta)) + lambda * Math.cos((lambda - 2) * theta));
+    double phiIEta = ((-1)*(Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.cos(lambda * thetai)) + lambda * Math.cos((lambda - 2) * thetai));
 
-
-    double phiZeta = Math.pow(r, lambda) * Math.sin(lambda * theta) / (2 * g);
+    double phiZeta = Math.pow(r, (2 * lambda)) * Math.cos(theta * 2 * lambda) / (2 * g);
     double phiIZeta = phiZeta;
     
     IVector deslocLocal = new IVector(3);
@@ -298,7 +296,7 @@ public class CrackEnrichment3DModeI extends EnrichmentType {
     
     IVector coordenadasNoLocal = new IVector(3);
     
-IVector naturalCoordsInGlobalCoordsMenosInicial = new IVector(3);
+    IVector naturalCoordsInGlobalCoordsMenosInicial = new IVector(3);
     
     naturalCoordsInGlobalCoordsMenosInicial.sub(naturalCoordsInGlobalCoords,inicialPointInVector);
     
@@ -336,9 +334,9 @@ IVector naturalCoordsInGlobalCoordsMenosInicial = new IVector(3);
 			thetaI = thetaI + 2 * Math.PI;
 		}
 
-		double phiIEps = (Math.pow(ri, lambda)) / (2 * g) * ((k - q * (lambda + 1)) * Math.cos(lambda * thetaI) - lambda * Math.cos((lambda - 2) * thetaI));
-		double phiIEta = (Math.pow(ri, lambda)) / (2 * g) * ((k + q * (lambda + 1)) * Math.sin(lambda * thetaI) + lambda * Math.sin((lambda - 2) * thetaI));
-		double phiIZeta = (Math.pow(ri, lambda)) / (2 * g) * Math.sin((lambda*thetaI));
+		double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.sin(lambda * thetaI)) - lambda * Math.sin((lambda - 2) * thetaI));
+		double phiIEta = ((-1)*(Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.cos(lambda * thetaI)) + lambda * Math.cos((lambda - 2) * thetaI));
+		double phiIZeta = Math.pow(ri, (lambda)) * Math.sin(thetaI * 3 * lambda) / (2 * g);
 		
 	//	double dr = (coordenadasNoLocal.getElement(0) * Math.cos(theta) + coordenadasNoLocal.getElement(1) * Math.sin(theta)) / r; // derivadas com
 															 // relacao a epsilon
@@ -347,14 +345,14 @@ IVector naturalCoordsInGlobalCoordsMenosInicial = new IVector(3);
 		double dtheta = - coordenadasNoLocal.getElement(1)/Math.pow(r, 2);
 		//double dtheta = -(-coordenadasNoLocal.getElement(0) * Math.sin(theta) + coordenadasNoLocal.getElement(1) * Math.cos(theta)) / Math.pow(r, 2);
 
-		double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - 
-				lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * 
-						(-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+		double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.sin(lambda * theta) - 
+        lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) - 
+            lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
 		
-		double dPHIetaDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + 
-				lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * 
-						(lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-		double dPHIzetaDeps = 1/( 2 * g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((lambda * theta)) * dr + Math.pow(r, lambda)/(2*g)*Math.cos((lambda*theta))*lambda*dtheta;
+		double dPHIetaDeps = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
+        lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
+            lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+		double dPHIzetaDeps =1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
 		
 		//dr = (-coordenadasNoLocal.getElement(0) * Math.sin(theta) + coordenadasNoLocal.getElement(1) * Math.cos(theta)) / r; // derivadas com
 													   // relacao a eta
@@ -362,14 +360,14 @@ IVector naturalCoordsInGlobalCoordsMenosInicial = new IVector(3);
 		dtheta=coordenadasNoLocal.getElement(0)/Math.pow(r, 2);
 		//dtheta = (coordenadasNoLocal.getElement(0) * Math.cos(theta) + coordenadasNoLocal.getElement(1) * Math.sin(theta)) / Math.pow(r, 2);
 
-		double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - 
-				lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * 
-						(-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+		double dPHIepsDeta =1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.sin(lambda * theta) - 
+        lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) - 
+            lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
 		
-		double dPHIetaDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + 
-				lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * 
-						(lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-		double dPHIzetaDeta = 1/( 2 * g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((lambda * theta)) * dr + Math.pow(r, lambda)/(2*g)*Math.cos((lambda*theta))*lambda*dtheta;
+		double dPHIetaDeta = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
+        lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
+            lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+		double dPHIzetaDeta =  1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
 		
 		
 		
@@ -536,9 +534,9 @@ IVector naturalCoordsInGlobalCoordsMenosInicial = new IVector(3);
       thetaI = thetaI + 2 * Math.PI;
     }
 
-    double phiIEps = (Math.pow(ri, lambda)) / (2 * g) * ((k - q * (lambda + 1)) * Math.cos(lambda * thetaI) - lambda * Math.cos((lambda - 2) * thetaI));
-    double phiIEta = (Math.pow(ri, lambda)) / (2 * g) * ((k + q * (lambda + 1)) * Math.sin(lambda * thetaI) + lambda * Math.sin((lambda - 2) * thetaI));
-    double phiIZeta = (Math.pow(ri, lambda)) / (2 * g) * Math.sin((lambda*thetaI));
+    double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.sin(lambda * thetaI)) - lambda * Math.sin((lambda - 2) * thetaI));
+    double phiIEta = (-1*(Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.cos(lambda * thetaI)) + lambda * Math.cos((lambda - 2) * thetaI));
+    double phiIZeta = Math.pow(ri, (lambda)) * Math.sin(thetaI * 3 * lambda) / (2 * g);
     
   //  double dr = (coordenadasNoLocal.getElement(0) * Math.cos(theta) + coordenadasNoLocal.getElement(1) * Math.sin(theta)) / r; // derivadas com
                                // relacao a epsilon
@@ -547,14 +545,14 @@ IVector naturalCoordsInGlobalCoordsMenosInicial = new IVector(3);
     double dtheta = - coordenadasNoLocal.getElement(1)/Math.pow(r, 2);
     //double dtheta = -(-coordenadasNoLocal.getElement(0) * Math.sin(theta) + coordenadasNoLocal.getElement(1) * Math.cos(theta)) / Math.pow(r, 2);
 
-    double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - 
-        lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * 
-            (-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+    double dPHIepsDeps =  1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.sin(lambda * theta) - 
+        lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) - 
+            lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
     
-    double dPHIetaDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + 
-        lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * 
-            (lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-    double dPHIzetaDeps = 1/( 2 * g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((lambda * theta)) * dr + Math.pow(r, lambda)/(2*g)*Math.cos((lambda*theta))*lambda*dtheta;
+    double dPHIetaDeps = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
+        lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
+            lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+    double dPHIzetaDeps = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
     
     //dr = (-coordenadasNoLocal.getElement(0) * Math.sin(theta) + coordenadasNoLocal.getElement(1) * Math.cos(theta)) / r; // derivadas com
                              // relacao a eta
@@ -562,14 +560,14 @@ IVector naturalCoordsInGlobalCoordsMenosInicial = new IVector(3);
     dtheta=coordenadasNoLocal.getElement(0)/Math.pow(r, 2);
     //dtheta = (coordenadasNoLocal.getElement(0) * Math.cos(theta) + coordenadasNoLocal.getElement(1) * Math.sin(theta)) / Math.pow(r, 2);
 
-    double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - 
-        lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * 
-            (-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+    double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.sin(lambda * theta) - 
+        lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) - 
+            lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
     
-    double dPHIetaDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + 
-        lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * 
-            (lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-    double dPHIzetaDeta = 1/( 2 * g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((lambda * theta)) * dr + Math.pow(r, lambda)/(2*g)*Math.cos((lambda*theta))*lambda*dtheta;
+    double dPHIetaDeta =-1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
+        lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
+            lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+    double dPHIzetaDeta =  1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
     
     
     
@@ -828,7 +826,7 @@ IVector naturalCoordsInGlobalCoordsMenosInicial = new IVector(3);
 		double b = coordinates.getElement(1);
 	//	double c = coordinates.getElement(2);
 
-		double lx, ly, lz;
+		double lx, ly;
 
 		double x0 = 0;
 		double y0 = 0;
@@ -1400,6 +1398,7 @@ IVector naturalCoordsInGlobalCoordsMenosInicial = new IVector(3);
   public void setDirection(ArrayList<ArrayList<Double>> direction) {
     this.direction = direction;
   }
+  
   
 	
 }

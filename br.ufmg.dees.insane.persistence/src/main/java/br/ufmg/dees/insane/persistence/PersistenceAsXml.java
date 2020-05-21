@@ -213,8 +213,8 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.PlaneSurfaceDiscontinuityOnCentroid;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichment3DModeI;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichment3DModeII;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichment3DMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichment3DMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -7651,7 +7651,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
             
             if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichment3DModeII")) {
-              enrich = new CrackEnrichment3DModeII();
+              enrich = new CrackEnrichment3DMode2();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
               if (!(xmlElement == null)) {
@@ -7662,7 +7662,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichment3DModeII) enrich).setInitialPoint(initialPointCoordinates);
+                ((CrackEnrichment3DMode2) enrich).setInitialPoint(initialPointCoordinates);
               }
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
               if (!(xmlElement == null)) {
@@ -7673,7 +7673,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   q.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichment3DModeII) enrich).setLambda(q.get(0));
+                ((CrackEnrichment3DMode2) enrich).setLambda(q.get(0));
               }
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
               if (!(xmlElement == null)) {
@@ -7684,7 +7684,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   q.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichment3DModeII) enrich).setQ(q.get(0));
+                ((CrackEnrichment3DMode2) enrich).setQ(q.get(0));
               }
               
               ArrayList<ArrayList<Double>> direction = new ArrayList<ArrayList<Double>>();
@@ -7721,11 +7721,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                               
                
                
-               ((CrackEnrichment3DModeII) enrich).setDirection(direction);
+               ((CrackEnrichment3DMode2) enrich).setDirection(direction);
             }
             
             if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichment3DModeI")) {
-              enrich = new CrackEnrichment3DModeI();
+              enrich = new CrackEnrichment3DMode1();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
               if (!(xmlElement == null)) {
@@ -7736,7 +7736,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichment3DModeI) enrich).setInitialPoint(initialPointCoordinates);
+                ((CrackEnrichment3DMode1) enrich).setInitialPoint(initialPointCoordinates);
               }
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
               if (!(xmlElement == null)) {
@@ -7747,7 +7747,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   q.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichment3DModeI) enrich).setLambda(q.get(0));
+                ((CrackEnrichment3DMode1) enrich).setLambda(q.get(0));
               }
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
               if (!(xmlElement == null)) {
@@ -7758,7 +7758,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   q.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichment3DModeI) enrich).setQ(q.get(0));
+                ((CrackEnrichment3DMode1) enrich).setQ(q.get(0));
               }
               
              
@@ -7796,7 +7796,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                               
                
                
-               ((CrackEnrichment3DModeI) enrich).setDirection(direction);
+               ((CrackEnrichment3DMode1) enrich).setDirection(direction);
             }
             //Karla doutorado
             
