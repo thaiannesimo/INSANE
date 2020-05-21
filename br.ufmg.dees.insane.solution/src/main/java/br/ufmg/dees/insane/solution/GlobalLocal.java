@@ -84,8 +84,8 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * A class representing a Linear Solver using a Global-Local strategy.
- * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
- * @since June 2011, last modified June 2018
+ * @author Felicio Bruzzi, Phillipe Alves, Mohammad Malekan
+ * @since June 2011, last modified May 2020
  */
 public class GlobalLocal extends Solution implements Observer, Serializable {
 
@@ -261,12 +261,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     }
     // end solve global problem
     
-    for (int glIter = 0; glIter < this.getGlobalLocalIterations(); glIter++) {
+    int totalGLiterations = this.getGlobalLocalIterations();
+//    
+    for (int glIter = 0; glIter < totalGLiterations; glIter++) {
       this.iterNumber = glIter + 1;
-      System.out.println("\n---------------------------------------------");
-      System.out.println("----  Global-Local iteration number " + String.format("%02d", this.iterNumber) + "   ----");
-      System.out.println("---------------------------------------------");
+      if (totalGLiterations > 1) {
+        System.out.println("\n---------------------------------------------");
+        System.out.println("----  Global-Local iteration number " + String.format("%02d", this.iterNumber) + "   ----");
+        System.out.println("---------------------------------------------");
+      }
       
+      //erase GL DOFs created in the last iteration to write down them again using new information obtained from the last iteration!
       if (this.iterNumber > 1) {
          this.eraseGFemGlobalDofs();
       }
@@ -496,7 +501,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    * @return The Cup*Xp of this Assembler FemModel.
    * @throws Exception
    *           (Added by Luciana, 08/07/07, in order to not break the execution
-   *           when runned by web Service - substitution of system.exit)
+   *           when ran by web Service - substitution of system.exit)
    */
   private IVector getCupXp() throws Exception {
     IMatrix cup = globalAssembler.getCup();
@@ -513,7 +518,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    * @return The Cup*Xp of this Assembler FemModel.
    * @throws Exception
    *           (Added by Luciana, 08/07/07, in order to not break the execution
-   *           when runned by web Service - substitution of system.exit)
+   *           when ran by web Service - substitution of system.exit)
    */
   
   private IVector getLocalCupXp() throws Exception {
@@ -531,7 +536,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    * @return The Cpp*Xp of this Assembler FemModel.
    * @throws Exception
    *           (Added by Luciana, 08/07/07, in order to not break the execution
-   *           when runned by web Service - substitution of system.exit)
+   *           when ran by web Service - substitution of system.exit)
    */
   private IVector getCppXp() throws Exception {
     IMatrix cpp = globalAssembler.getCpp();
@@ -547,7 +552,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    * @return The Cpp*Xp of this Assembler FemModel.
    * @throws Exception
    *           (Added by Luciana, 08/07/07, in order to not break the execution
-   *           when runned by web Service - substitution of system.exit)
+   *           when ran by web Service - substitution of system.exit)
    */
   private IVector getLocalCppXp() throws Exception {
     IMatrix cpp = localAssembler.getCpp();

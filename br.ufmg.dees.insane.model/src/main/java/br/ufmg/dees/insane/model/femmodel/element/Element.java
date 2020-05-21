@@ -1451,7 +1451,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
       IMatrix tangent = shape.getDerivedShapeFunction(stepRst.toDoubleArray(), cn);
       tangent.mul(cn);
       double detOfTangent = tangent.determinantLu();
-      if (Math.abs(detOfTangent) < 1.0e-8) {
+      if (Math.abs(detOfTangent) < 1.0e-10) {
         System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getLabel() + "): determinant of this matrix (" + tangent.getNumRow() + "x" + tangent.getNumCol() + ") = " + detOfTangent
             + " < 10^-8 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
       }
