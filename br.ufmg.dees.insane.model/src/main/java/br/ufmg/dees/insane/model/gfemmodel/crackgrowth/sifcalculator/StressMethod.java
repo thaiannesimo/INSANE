@@ -112,15 +112,9 @@ public class StressMethod {
   }
   
   /**
-<<<<<<< HEAD
    * A method to obtain Sigma22(Sigma_yy) for each Gauss point of each element. 
    * @return list of doubles, first element of the inner array is the Sigma_yy, second one is r and third one is theta.
    * @throws Exception
-=======
-   * A method to obtain Sigma22(Sigma_yy) for each Gauss point of each element.
-   * @return list of doubles, first element of the inner array is the Sigma_yy, second one is r and third one is theta.
-   * @throws Exception exception
->>>>>>> refs/remotes/origin/master
    */
   public ArrayList<ArrayList<Double>> getSigma22() throws Exception {
     ArrayList<ArrayList<Double>> sigma22 = new ArrayList<ArrayList<Double>>();
@@ -186,7 +180,6 @@ public class StressMethod {
   }
   
   /**
-<<<<<<< HEAD
    * A method to calculate modeI SIF from the M_yy around the crack for Mindlin-Reissner plate.
    * @return double KI
    * @throws Exception
@@ -294,7 +287,6 @@ public class StressMethod {
   }
   
   /**
-<<<<<<< HEAD
    * A method to calculate modeII SIF from the M_xy around the crack for Mindlin-Reissner plate.
    * @return double KII
    * @throws Exception

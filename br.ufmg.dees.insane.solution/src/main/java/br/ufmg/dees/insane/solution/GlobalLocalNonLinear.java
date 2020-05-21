@@ -654,13 +654,13 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
     this.crackTipPoint = crackTipPoint;
   }
 
-  /**
-   * @param iM
-   *          IMatrix
-   * @param m
-   *          Matrix
-   */
-  public void iMatrixToMatrix(IMatrix iM, IMatrix m) {
+//  /**
+//   * @param iM
+//   *          IMatrix
+//   * @param m
+//   *          Matrix
+//   */
+//  public void iMatrixToMatrix(IMatrix iM, Matrix m) {
 //    for (int i = 0; i < m.numRows(); i++) {
 //      for (int j = 0; j < m.numColumns(); j++) {
 //        if (iM.getElement(i, j) != 0) {
@@ -668,21 +668,21 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
 //        }
 //      }
 //    }
-  }
-
-  /**
-   * @param iV
-   *          IVector
-   * @param v
-   *          vector
-   */
-  public void iVectorToVector(IVector iV, IVector v) {
+//  }
+//
+//  /**
+//   * @param iV
+//   *          IVector
+//   * @param v
+//   *          vector
+//   */
+//  public void iVectorToVector(IVector iV, Vector v) {
 //    for (int i = 0; i < v.size(); i++) {
 //      if (iV.getElement(i) != 0) {
 //        v.set(i, iV.getElement(i));
 //      }
 //    }
-  }
+//  }
 
   /**
    * @return path of the global file.

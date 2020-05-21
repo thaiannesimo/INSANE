@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -31,8 +31,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a generalized Reissner Mindlin Plate.
- * @author Felicio Bruzzi, Roque Pitangueira
- * @since 10/28/2013, last modified October 2013
+ * @author Felicio Bruzzi, Roque Pitangueira, Mohammad Malekan
+ * @since 10/28/2013, last modified May 2020
  */
 public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GFemAnalysisModel {
   private static final long serialVersionUID = 1L;
@@ -44,11 +44,13 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     super();
   }
 
+  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "GFemReissnerMindlinPlate";
   }
 
+  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
     int nNos = dG.getNumCol();
@@ -71,8 +73,10 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return b;
   }
 
+  /** {@inheritDoc} */
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c,
+      IMatrix u) {
     int nNos = dG.getNumCol();
     IMatrix b = new IMatrix(5, (3 * nNos));
     int j = 0;
@@ -93,7 +97,7 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return b;
   }
 
-  @Override
+  /** {@inheritDoc} */
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
     int nNos = dG.getNumCol();
     IMatrix b = new IMatrix(5, (3 * nNos));
@@ -115,6 +119,7 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return b;
   }
 
+  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     int nDoF = n.getNumCol();

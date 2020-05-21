@@ -52,6 +52,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudNodalIntegrationCell;
@@ -1445,7 +1446,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IVector stepRst = new IVector(numberOfComponents); // Natural coordinates
     IVector rstInc = new IVector(numberOfComponents); // Natural coordinates increment
 
-    double tol = 1.0e-8; // Tolerance for convergence
+    double tol = 1.0e-10; // Tolerance for convergence
     int numberOfIterations = 100;
     for (int j = 0; j < numberOfIterations; j++) {
       IMatrix tangent = shape.getDerivedShapeFunction(stepRst.toDoubleArray(), cn);
@@ -1453,7 +1454,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
       double detOfTangent = tangent.determinantLu();
       if (Math.abs(detOfTangent) < 1.0e-10) {
         System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getLabel() + "): determinant of this matrix (" + tangent.getNumRow() + "x" + tangent.getNumCol() + ") = " + detOfTangent
-            + " < 10^-8 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
+            + " < 10^-10 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
       }
       IMatrix inverseOfTangent = tangent.pseudoInverse();
 

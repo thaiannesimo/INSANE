@@ -52,6 +52,8 @@ import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValueCase;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
+import java.io.FileWriter;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -143,6 +145,20 @@ public class GFemAssembler extends FemAssembler {
       Element element = elements.next();
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
+      
+      if(element.getLabel().equals("E21")) {
+      PrintWriter out = new PrintWriter(new FileWriter("C:\\Users\\karli\\saida.txt"));
+      for(int r=0;r<c.getNumRow();r++)
+      {
+        for (int co=0; co<c.getNumCol(); co++)
+        {
+          out.printf("%10.1f", c.getElement(r, co));
+        }
+        out.println();
+      }
+      out.close();
+    }
+      
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
@@ -445,7 +461,7 @@ public class GFemAssembler extends FemAssembler {
         Element element = elements.next();
         int[] redEquations = this.getElementEquations(element);
         IVector rpm = ((GFemElement) element).getRpmCauchy();
-        // rpm.scale(kappaFactor);
+        rpm.scale(kappaFactor);
         // Adding elements' equivalent DualVariable vector to model's
         // equivalent DualVariable vector
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {

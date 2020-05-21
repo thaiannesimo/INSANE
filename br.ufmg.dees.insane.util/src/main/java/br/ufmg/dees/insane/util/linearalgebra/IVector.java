@@ -960,7 +960,7 @@ public class IVector implements Serializable, Cloneable {
 
   @Override
   public String toString() {
-    DecimalFormat exp = new DecimalFormat("0.00E00");
+    DecimalFormat exp = new DecimalFormat("0.0000E00");
     String str = exp.format(this.vector[0]);
     for (int i = 1; i < this.size; i++) {
       str = str + " " + exp.format(this.vector[i]);

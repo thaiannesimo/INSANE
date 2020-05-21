@@ -26,12 +26,15 @@
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
 
+//import no.uib.cipr.matrix.Matrix;
+//import no.uib.cipr.matrix.Vector;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
@@ -39,6 +42,7 @@ import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Heterosis;
@@ -64,6 +68,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.NewStressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
@@ -164,21 +169,24 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
- 
-//    double theta = 3.14159265358;
-//    StressIntensityFactors interacIntegral;
-//    StressMethod stressMeth;
-//    double KI = 0;
-//    double KII = 0;
-//    double integralRadiusMultiplier = 2.0;
-//    int[] fracModes = {1, 2};
-//    this.crackTipPoint = new IPoint3d(4.5, 5.0, 0.0);
+    
+    double theta = 3.14159265358;
+    double KI = 0;
+    double KII = 0;
+    double integralRadiusMultiplier = 2.0;
+    int[] fracModes = {1, 2};
+    this.crackTipPoint = new IPoint3d(4.5, 5.0, 0.0);
     
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
       System.out.println("\nSolving Global, 1st step");
+      
+      //Karla Inicio
+      globalAssembler.numberEquations(globalAssembler.getModel().getNodesList());
+      //Karla Fim
 
       // begin - init global elements in GFemElement
+      // Karla Fala nesse momento que Elemento Global � Local dele mesmo
       for (int i = 0; i < globalAssembler.getModel().getNumberOfElements(); i++) {
         ArrayList<Element> localElements = new ArrayList<Element>();
         localElements.add(globalAssembler.getModel().getElementsList().get(i));
@@ -203,24 +211,31 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
       globalAssembler.setXu(sel.getXVector());
 
-      sel.setAMatrix(globalAssembler.getCpu());
+     // sel.setAMatrix(globalAssembler.getCpu());
       sel.setXVector(globalAssembler.getXu());
-      sel.solverB();
-      sel.subFromBVector(globalAssembler.getEu());
-      sel.addToBVector(this.getCppXp());
+     // sel.solverB();
+     // sel.subFromBVector(globalAssembler.getEu());
+     // sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
-      sel.subFromBVector(globalAssembler.getNu());
+     // sel.subFromBVector(globalAssembler.getNu());
 
-      globalAssembler.setNu(sel.getBVector());
-      globalAssembler.setXp();
-      globalAssembler.update();
+   //   globalAssembler.setNu(sel.getBVector());
+    //  globalAssembler.setXp();
+      //globalAssembler.update();
 
       IVector desl = globalAssembler.getXu();
       IVector forc = globalAssembler.getFp();
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
       
-//      interacIntegral = new NewStressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+/*      System.out.println("Deslocamentos:");
+      for (int i=0;i<desl.getSize();i++)
+      {
+        System.out.println("Grau de liberdade " + (i+1) +": "+desl.getElement(i));
+      }*/
+      
+//    interacIntegral = new NewStressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+//      interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
 //      KI = interacIntegral.getInteractionIntegral().get(0);
 //      KII = interacIntegral.getInteractionIntegral().get(1);
 //      System.out.println("mode-I SIF is " + KI);
@@ -283,6 +298,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         this.setLocalAssembler(localAssemblerList.get(j));
         
         // LOCAL PROBLEM
+        
+       /* //Karla inicio
+        localAssembler.numberEquations(localAssembler.getModel().getNodesList());
+        //Karla Fim
+*/        
         if (localAssembler.getSizeOfXu() != 0) {
           // begin - init local elements in GFemElement
           for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
@@ -329,17 +349,19 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           sel.addToBVector(this.getLocalCupXp());
           IMatrix cuu = localAssembler.getCuu();
           sel.setAMatrix(cuu);
+
           sel.solveEquations();
+
 
           localAssembler.setXu(sel.getXVector());
 
-          sel.setAMatrix(localAssembler.getCpu());
+         // sel.setAMatrix(localAssembler.getCpu());
           sel.setXVector(localAssembler.getXu());
-          sel.solverB();
-          sel.subFromBVector(localAssembler.getEu());
-          sel.addToBVector(this.getLocalCppXp());
+        //  sel.solverB();
+       //   sel.subFromBVector(localAssembler.getEu());
+      //    sel.addToBVector(this.getLocalCppXp());
           // Subtracting possibles dual variables previously set.
-          sel.subFromBVector(localAssembler.getNu());
+        //  sel.subFromBVector(localAssembler.getNu());
 
           localAssembler.setNu(sel.getBVector());
           localAssembler.setXp();
@@ -350,6 +372,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           IVector forc = localAssembler.getFp();
           double strainEnergy = (desl.dot(forc)) / 2;
           System.out.println("\nStrain Energy, 2nd step = " + strainEnergy);
+          
+/*          System.out.println("Deslocamentos:");
+          for (int i=0;i<desl.getSize();i++)
+          {
+            System.out.println("Grau de liberdade " + (i+1) +": "+desl.getElement(i));
+          }*/
           
 //          interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, localAssembler.getModel());
 //          KI = interacIntegral.getInteractionIntegralPlate().get(0);
@@ -406,6 +434,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the
                                                             // sparse pattern. Thus, rebuild it.
         ((GFemAssemblerSparse) globalAssembler).setSparseDs();
+
       }
       // rps
       // end - setting elements from fatherInfo labels and informing the node
@@ -435,22 +464,37 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
         globalAssembler.setXu(sel.getXVector());
 
-        sel.setAMatrix(globalAssembler.getCpu());
+       // sel.setAMatrix(globalAssembler.getCpu());
         sel.setXVector(globalAssembler.getXu());
-        sel.solverB();
-        sel.subFromBVector(globalAssembler.getEu());
-        sel.addToBVector(this.getCppXp());
+       // sel.solverB();
+       // sel.subFromBVector(globalAssembler.getEu());
+       // sel.addToBVector(this.getCppXp());
         // Subtracting possibles dual variables previously set.
-        sel.subFromBVector(globalAssembler.getNu());
+       // sel.subFromBVector(globalAssembler.getNu());
 
-        globalAssembler.setNu(sel.getBVector());
-        globalAssembler.setXp();
-        globalAssembler.update();
+       // globalAssembler.setNu(sel.getBVector());
+       // globalAssembler.setXp();
+        //globalAssembler.update();
 
         IVector desl = globalAssembler.getX();
+        
+/*        for (int k=0; k<desl.getSize();k++) {
+          System.out.println((k+1) + ":  " +desl.getElement(k));
+          }*/
+        
+        
         IVector forc = globalAssembler.getE();
         double strainEnergy = (desl.dot(forc)) / 2;
         System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
+        
+   /*     System.out.println("Deslocamentos:");
+        for (int i=0;i<desl.getSize();i++)
+        {
+          System.out.println("Grau de liberdade " + (i+1) +": "+desl.getElement(i));
+        }*/
+	    
+	    
+        
         
 //        interacIntegral = new StressIntensityFactors(crackTipPoint, theta, integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
 //        KI = interacIntegral.getInteractionIntegral().get(0);
@@ -686,9 +730,34 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   public void setCrackTipPoint(IPoint3d crackTipPoint) {
     this.crackTipPoint = crackTipPoint;
   }
+//
+//  /**
+//   * @param iM IMatrix
+//   * @param m Matrix
+//   */
+//  public void iMatrixToMatrix(IMatrix iM, Matrix m) {
+//    for (int i = 0; i < m.numRows(); i++) {
+//      for (int j = 0; j < m.numColumns(); j++) {
+//        if (iM.getElement(i, j) != 0) {
+//          m.set(i, j, iM.getElement(i, j));
+//        }
+//      }
+//    }
+//  }
+//
+//  /**
+//   * @param iV IVector
+//   * @param v vector
+//   */
+//  public void iVectorToVector(IVector iV, Vector v) {
+//    for (int i = 0; i < v.size(); i++) {
+//      if (iV.getElement(i) != 0) {
+//        v.set(i, iV.getElement(i));
+//      }
+//    }
+//  }
 
   /**
-   * getLocalPath.
    * @return path of the global file.
    */
   public ArrayList<String> getLocalPath() {
@@ -1095,11 +1164,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           StringPointValues localEnricher = ((StringPointValues) currentNode.getNodeValues("LOCAL_ENRICHER"));
           localEnricher.addPointValue(this.localEnricherList.get(m));
-          
+
           //Karla Doutorado
           StringPointValues approach = ((StringPointValues) currentNode.getNodeValues("APPROACH"));
           approach.addPointValue(this.getApproach());
           //Karla Doutorado
+          
 
           enrichmentArray = ((ArrayList<EnrichmentType>) this.globalAssembler.getModel().getNode(this.globalEnrichedNodes.get(m)).getArrayNodeValues("ENRICHMENT_TYPE"));
         }
@@ -1434,10 +1504,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     }
   }
 
-  /**
-   * setLocalInGlobal.
-   * @param fatherInfo info.
-   */
   @SuppressWarnings("unchecked")
   public void updateGLNodalDisplacement() {
     GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
@@ -1626,6 +1692,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         // se o elemento deve ser enriquecido eu descubro qual sao os filhos
         if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
           // removendo o primeiro elemento da lista - sobra so os elementos filhos
+          
           fatherInfo.get(j).remove(0);
           ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
         }
@@ -1681,8 +1748,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     return sonListElement;
   }
 
-  // b is global coordinate and e1 is the element where global coordinate lies on that
-  @SuppressWarnings("static-access")
   /**
    * giveMeDisplacement.
    * @param b global coordinate
@@ -1690,6 +1755,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    * @return Ivector.
    */
   public IVector giveMeDisplacement(double[] b, GFemElement e1) {
+    // b is global coordinate and e1 is the element where global coordinate lies on that
     GFemElement e2 = e1;
     if (((GFemElement) e1).isStep3()) {
       e2 = ((GFemElement) e1.getElementValues("GLOBAL_ELEMENT"));
@@ -1735,4 +1801,5 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   public void setApproach(String approach) {
     this.approach = approach;
   }
+
 }

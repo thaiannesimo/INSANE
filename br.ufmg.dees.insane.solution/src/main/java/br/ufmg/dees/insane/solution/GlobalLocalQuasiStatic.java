@@ -1457,7 +1457,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
               }
               currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
             }
-            
+
             ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
             for (int k = 0; k < numberOfEnrichTypes; k++) {
               if (!enrichmentArray.get(k).getLabel().equals("GlobalLocalEnrichment")

@@ -4114,6 +4114,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(ThermalIsotropicMaterial.EMISSIVITY, Double.parseDouble(text));
             }
+            // Read "<FRACTURE_TOUGHNESS ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureToughness"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(Material.FRACTURE_TOUGHNESS, Double.parseDouble(text));
+            }
 
             // Read "<MomentCurvatureList ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MomentCurvatureList"));

@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+
 /**
  * A class representing a linear equation system.
  * 

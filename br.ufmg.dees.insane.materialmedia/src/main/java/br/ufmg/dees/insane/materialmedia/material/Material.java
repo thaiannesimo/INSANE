@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -69,6 +68,29 @@ import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmTrilinear;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzBilinear;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzIngraffea;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzIngraffeaPsSecant;
+import br.ufmg.dees.insane.materialmedia.material.BilinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteCarreira;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteEC2;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteIzzudin2002;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteNB1;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteSun1993;
+import br.ufmg.dees.insane.materialmedia.material.DruckerPrager;
+import br.ufmg.dees.insane.materialmedia.material.ExponentialSoftening;
+import br.ufmg.dees.insane.materialmedia.material.Leukart;
+import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticOrthotropic;
+import br.ufmg.dees.insane.materialmedia.material.LinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.MazarsMicropolarDamage;
+import br.ufmg.dees.insane.materialmedia.material.Ottosen;
+import br.ufmg.dees.insane.materialmedia.material.Ozbolt;
+import br.ufmg.dees.insane.materialmedia.material.PolarLinearElasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
+import br.ufmg.dees.insane.materialmedia.material.StretchPolarLinearElasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -81,7 +103,8 @@ import java.util.HashMap;
  * A class representing Material.
  * 
  * @author Marcos Fonseca, Jamile Fuina, Flavio Fonseca, Samuel Silva Penna
- * @since 04/05/2005, last modified 27/11/2015
+ * @since 04/05/2005, last modified 27/11/2016
+ * 
  */
 public abstract class Material implements Serializable, Documentable {
 
@@ -316,7 +339,8 @@ public abstract class Material implements Serializable, Documentable {
   public abstract boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am);
 
   /**
-   * Generates a list of the materials that combine with a given analysis model.
+   * Generates a list of the materials that combine with a given analysis
+   * model.
    * 
    * @param constModel The given Constitutive model
    * @param am am.
@@ -429,7 +453,7 @@ public abstract class Material implements Serializable, Documentable {
     return dmats;
   }
 
-  @Override
+  /** {@inheritDoc} */
   public HashMap<String, String> getDocument() {
     return null;
   }
@@ -887,7 +911,12 @@ public abstract class Material implements Serializable, Documentable {
    * Return if the material requires damage law.
    * 
    * @param mat The material to which it is determined whether damage law is
+<<<<<<< HEAD
    *          required.
+=======
+   *            required.
+   * 
+>>>>>>> refs/remotes/origin/GFEM_GlobalLocal_Karla
    * @return If damage law is required
    */
   public static boolean requiresDamageLaw(Material mat) {
@@ -1058,9 +1087,6 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof MazarsMaterial) {
       return true;
     }
-    if (mat instanceof MazarsMicropolarMaterial) {
-      return true;
-    }
     if (mat instanceof MazarsLemaitreMaterial) {
       return true;
     }
@@ -1105,7 +1131,6 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the damageLaw the DamageLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -1114,16 +1139,15 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Set the DamageLaw to damageLaw.
-   * 
    * @param damageLaw the damageLaw to set
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
     throw new UnsupportedOperationException("Operation not supported");
   }
-
+  
   /**
-   * Return the bulk modulus of this material according to the analysis model.
-   * 
+   * Return the bulk modulus of this material according to 
+   * the analysis model.
    * @param am The analysis model
    * @return the bulk modulus
    */

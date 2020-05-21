@@ -47,12 +47,15 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -158,7 +161,26 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
       }
+      
+//      computeInteractionIntegral interacIntegral;
+//      double thetaCrack = 3.14159265359;
+//      IPoint3d crackTipPoint = new IPoint3d(2.7, 1.6, 0.0);
+//      double integRadius = 1.25;
+//      int[] fractureModes = {1};
+//      interacIntegral = new computeInteractionIntegral(crackTipPoint, thetaCrack, integRadius, fractureModes, this.getAssembler().getModel());
+//      System.out.println("mode I SIF = " + interacIntegral.getInteractionIntegralPlate().get(0));
+//      System.out.println("mode II SIF = " + interacIntegral.getInteractionIntegralPlate().get(1));
+//      System.out.println("mode III SIF = " + interacIntegral.getInteractionIntegralPlate().get(2));
     } while (this.getCurrentStep() <= this.getNumMaxSteps());
+    
+    
+    
+//    stressMethod stressMeth;
+//    ArrayList<Element> listOfCrackTipElements = new ArrayList<Element>();
+//    listOfCrackTipElements.add(this.getAssembler().getModel().getElement("E93"));
+//    stressMeth = new stressMethod(crackTipPoint, thetaCrack, listOfCrackTipElements, this.getAssembler().getModel(), 0, 0.6);
+//    System.out.println("\nmodeI SIF is, stress method " + stressMeth.getKI());
+//    System.out.println("modeII SIF is, stress method " + stressMeth.getKII());
   }
 
   /**

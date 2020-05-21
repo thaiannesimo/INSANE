@@ -694,14 +694,12 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
       ArrayList<ArrayList<Double>> nodalTotalZDevMultipliers = new ArrayList<ArrayList<Double>>();
 
       for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) {
-
         ArrayList<ArrayList<Double>> nodalPartialMultipliers = new ArrayList<ArrayList<Double>>();
         ArrayList<ArrayList<Double>> xDevMultipliers = new ArrayList<ArrayList<Double>>();
         ArrayList<ArrayList<Double>> yDevMultipliers = new ArrayList<ArrayList<Double>>();
         ArrayList<ArrayList<Double>> zDevMultipliers = new ArrayList<ArrayList<Double>>();
 
         if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichment) {
-
           nodalPartialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
           xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
           yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
@@ -712,6 +710,7 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
           xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
           yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
           zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
+          
         } else {
 
           // // nodalParcialMultipliers =

@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
+import br.ufmg.dees.insane.solution.GlobalLocalNonLinear;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -84,7 +85,7 @@ public class SolverClass implements Runnable {
       Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
    
       ArrayList<Assembler> al = new ArrayList<Assembler>();
-
+      
       p.setId("Main");
       p.init();
       a.setModel(p.getModel());
@@ -164,6 +165,70 @@ public class SolverClass implements Runnable {
           // finish adding load and restraint
         }
         ((GlobalLocal) p.getSolution()).setLocalAssemblerList(al);
+      
+      //For GlobalLocalNonLinear analysis
+      } else if (p.getSolution() instanceof GlobalLocalNonLinear) {
+
+        // directory where is located the global Model
+        String globalPath = ((GlobalLocalNonLinear) p.getSolution()).getGlobalPath();
+        String s = globalPath.replace(".xml", "");
+
+        for (int i = 0; i < ((GlobalLocalNonLinear) p.getSolution()).getLocalPath().size(); i++) {
+          String currentLocalPath = s + ((GlobalLocalNonLinear) p.getSolution()).getLocalPath().get(i) + ".xml";
+
+          File file = new File(currentLocalPath);
+
+          PersistenceAsXml pl = new PersistenceAsXml();
+          pl.setId("local");
+          pl.setPath(p.getPath());
+          pl.setSubPath(p.getSubPath());
+          String aux2 = file.getName().replace(".xml", "");
+          pl.setFileName(aux2);
+          pl.fillInsaneFromFile(currentLocalPath);
+
+          Assembler currentLocalAssembler;
+
+          if (pl.getModel() instanceof XFemModel) {
+            currentLocalAssembler = new XFemAssembler();
+          } else if (pl.getModel() instanceof NonLocalFemModel) {
+            currentLocalAssembler = new NonLocalFemAssembler();
+          } else if (pl.getModel() instanceof GFemModel) {
+              currentLocalAssembler = new GFemAssembler();
+          } else {
+            currentLocalAssembler = new FemAssembler();
+          }
+
+          pl.init();
+          currentLocalAssembler.setModel(pl.getModel());
+          pl.getModel().addObserver(pl);
+
+          // adding local name
+          pl.getModel().setLabel(((GlobalLocalNonLinear) p.getSolution()).getLocalPath().get(i));
+
+          al.add(currentLocalAssembler);
+
+          // adding load and restraint combination from local element
+          Iterator<LoadCombination> itl = pl.getModel().getLoadCombinationsList().iterator();
+
+          while (itl.hasNext()) {
+            LoadCombination loadCombination = itl.next();
+            ((GlobalLocalNonLinear) p.getSolution()).addLoadCombinationList(loadCombination);
+            Iterator<ValueCombination> ite;
+            ValueCombination restraintCombination;
+
+            // adding restraints (related with penalty method)
+            if ((pl.getModel() instanceof GFemModel)
+                && (!((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) {
+              ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().iterator();
+              restraintCombination = ite.next();
+            } else {
+              restraintCombination = null;
+            }
+            ((GlobalLocalNonLinear) p.getSolution()).addRestraintCombinationList(restraintCombination);
+          }
+          // finish adding load and restraint
+        }
+        ((GlobalLocalNonLinear) p.getSolution()).setLocalAssemblerList(al);
       }
 
       Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();

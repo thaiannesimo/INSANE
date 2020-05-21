@@ -31,8 +31,10 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A interface representing a GFem Analysis Model.
- * @author Phillipe Alves
+ * A interface representing a GFem Ananlysisi Model.
+ * 
+ * @author Phillipe Alves, Mohammad Malekan
+ * @since 2011, last modified Oct 2016
  */
 public interface GFemAnalysisModel {
 
@@ -86,5 +88,4 @@ public interface GFemAnalysisModel {
    * @return IMatrix
    */
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n);
-
 }
