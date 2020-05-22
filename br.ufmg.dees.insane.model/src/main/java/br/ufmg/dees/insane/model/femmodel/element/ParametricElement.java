@@ -76,6 +76,10 @@ public abstract class ParametricElement extends Element {
   public void setIntegrationOrder(int[] io) {
     this.integrationOrder = io;
   }
+  
+  public void setIntegrationOrder(int i, int io) {
+    this.integrationOrder[i] = io;
+  }
 
   @Override
   public IVector getDegenerationInternalVariables(Degeneration dg) {
