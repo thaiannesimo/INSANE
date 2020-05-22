@@ -26,6 +26,30 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
+import java.awt.geom.Rectangle2D;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.Locale;
+import java.util.Observable;
+import java.util.ResourceBundle;
+
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JMenu;
+import javax.swing.JTextField;
+import javax.swing.JToolBar;
+import javax.swing.KeyStroke;
+import javax.swing.WindowConstants;
+import javax.swing.event.InternalFrameEvent;
+import javax.swing.event.InternalFrameListener;
+
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.Plate;
 import br.ufmg.dees.insane.commons.CmdButton;
@@ -40,6 +64,7 @@ import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.ListElementsCommand;
 import br.ufmg.dees.insane.commons.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllBarsCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllFacesCommand;
@@ -60,6 +85,7 @@ import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationXCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationYCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationZCommand;
+import br.ufmg.dees.insane.commons.command.SetSelectBarCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
@@ -90,6 +116,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCom
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateDiscontinuityCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateEnrichmentCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateSteelReinforcingBarsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsAreaLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsConcentradedLoadsCommand;
@@ -110,30 +137,6 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.ShowElementLoadsComma
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ShowNodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.VerifyDataConsistenceCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.VisibleLoadCombinationCommand;
-
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.KeyEvent;
-import java.awt.geom.Rectangle2D;
-import java.text.DecimalFormat;
-import java.text.NumberFormat;
-import java.util.ArrayList;
-import java.util.Locale;
-import java.util.Observable;
-import java.util.ResourceBundle;
-
-import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
-import javax.swing.JMenu;
-import javax.swing.JTextField;
-import javax.swing.JToolBar;
-import javax.swing.KeyStroke;
-import javax.swing.WindowConstants;
-import javax.swing.event.InternalFrameEvent;
-import javax.swing.event.InternalFrameListener;
 
 /**
  * This class makes an Intenalframe for a Desktop.
@@ -195,12 +198,14 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
   private Command cmdSelectByWindow = new SelectWindowCommand(this);
   private Command cmdSelectByName = new SelectByNameCommand(this, true);
   private Command cmdSelectAllFaces = new SelectAllFacesCommand(this);
+  private Command cmdSelectAllBars = new SelectAllBarsCommand(this);  
   private Command cmdSelectAllEdges = new SelectAllEdgesCommand(this);
   private Command cmdSelectAllVertex = new SelectAllVerticesCommand(this);
   private Command cmdSelectAll = new SelectAllCommand(this);
   private Command cmdSelectClear = new SelectClearCommand(this);
   private Command cmdSelectOnlyVertex = new SetSelectVertexCommand(this);
   private Command cmdSelectOnlyEdges = new SetSelectEdgeCommand(this);
+  private Command cmdSelectOnlyBars = new SetSelectBarCommand(this);
   private Command cmdSelectOnlyFaces = new SetSelectFaceCommand(this);
 
   private Command cmdSelectOnlyInterfaces = new SelectInterfacesCommand(this);
@@ -215,6 +220,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 
   private Command cmdEnrichmentList = new CreateEnrichmentCommand(this);
   private Command cmdDiscontinuityList = new CreateDiscontinuityCommand(this);
+  private Command cmdReinforcingBars = new CreateSteelReinforcingBarsCommand(this);
+  
   // Adicionando o comando
   private Command cmdFunctions = new SetDistributionFunctionCommand(this);
   // Element Attribute Commands
@@ -312,7 +319,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 
   private static CmdMenu itemSelInterfaces = new CmdMenu("Select Interfaces");
 
-  private static CmdMenu itemSelAllBoundaries = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
+  private static CmdMenu itemSelAllBoundaries = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));;
+  private static CmdMenu itemSelAllBars = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RemoveElem.gif")));
   private static CmdMenu itemSelectAll = new CmdMenu();
   private static CmdMenu itemDeSelectAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
@@ -354,6 +362,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
   private static CmdMenu itemSetConstitutiveModel = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Db.png")));
   private static CmdMenu itemModelEnrList = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
   private static CmdMenu itemDiscontinuityList = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceDSelection.gif")));
+  private static CmdMenu itemReinforcingBars = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Elemento16.gif")));
 
   // Menu Node
   private static JMenu menuNode = new JMenu();
@@ -430,6 +439,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
   private static CmdButton btnSelectFace = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
   private static CmdButton btnSelectBoundary = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
   private static CmdButton btnSelectClear = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+  private static CmdButton btnSelectBar = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
 
   // ToolBar Inquiry
   private static JToolBar inquiryToolBar = new JToolBar();
@@ -475,6 +485,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
   private static CmdButton btnSetConstitutiveModel = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Db.png")));
   private static CmdButton btnEnrichmentList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
   private static CmdButton btnDiscontinuityList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceDSelection.gif")));
+  private static CmdButton btnReinforcingBars = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Elemento16.gif")));
 
   // ToolBar OnOff
   private static JToolBar onOffToolBar = new JToolBar();
@@ -599,9 +610,9 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     this.halfEdgeModelList = new ArrayList<HalfEdgeDataStructure>();
     this.halfEdgeModelList.add(model);
 
+    ((AttributesController) ((AttributesView) this.view).getController()).setIntFrame(this);
     ((AttributesController) ((AttributesView) this.view).getController()).setModel(model);
     ((AttributesController) ((AttributesView) this.view).getController()).setVertices(model.getVerticesList());
-    ((AttributesController) ((AttributesView) this.view).getController()).setIntFrame(this);
     ((AttributesController) ((AttributesView) this.view).getController()).setView(((AttributesView) this.view));
     ((AttributesController) ((AttributesView) this.view).getController()).init();
 
@@ -841,12 +852,14 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     itemSetConstitutiveModel.setText("Define constitutive model");
     itemModelEnrList.setText(bundle.getString("uiFem_EnrichmentList"));
     itemDiscontinuityList.setText("Create discontinuities");
+    itemReinforcingBars.setText("Create steel reinforcing bars");
 
     btnCheckData.setToolTipText(bundle.getString("uiModel_CheckDate"));
     btnExportXMLFem.setToolTipText(bundle.getString("uiModel_ExportFEM"));
     btnSetConstitutiveModel.setToolTipText("Define constitutive model");
     btnEnrichmentList.setToolTipText(bundle.getString("uiFem_EnrichmentList"));
     btnDiscontinuityList.setToolTipText("Create discontinuities");
+    btnReinforcingBars.setToolTipText("Create steel reinforcing bars");
 
     // Menu Element
     menuElement.setText(bundle.getString("uiFem_Element"));
@@ -943,7 +956,12 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     itemSelectAll.setText(bundle.getString("uiSelectAll"));
     itemDeSelectAll.setText(bundle.getString("uiUnselectAll"));
     itemSelAllVertex.setText(bundle.getString("uiSelectAllNodes"));
-    itemSelAllEdges.setText(bundle.getString("uiSelectAllBarElem"));
+    if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+      itemSelAllEdges.setText("All edges");
+    } else {
+      itemSelAllEdges.setText(bundle.getString("uiSelectAllBarElem"));
+    }
+    itemSelAllBars.setText("All bar elements");
     itemSelAllFaces.setText(bundle.getString("uiSelectAllParElem"));
     itemSelAllBoundaries.setText(bundle.getString("uiSelectAllBoundary"));
 
@@ -951,6 +969,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     btnSelect.setToolTipText(bundle.getString("uiMnuSelect"));
     btnSelectVertex.setToolTipText(bundle.getString("cmdSelect_msg23"));
     btnSelectEdge.setToolTipText(bundle.getString("cmdSelect_msg24"));
+    btnSelectBar.setToolTipText("Select only bar element");
     btnSelectFace.setToolTipText(bundle.getString("cmdSelect_msg25"));
     btnSelectBoundary.setToolTipText(bundle.getString("cmdSelect_msg29"));
     btnSelectClear.setToolTipText(bundle.getString("uiUnselectAll"));
@@ -1286,7 +1305,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 
     menuEdit.add(itemCopy);
     itemCopy.setEnabled(true);
-    itemRemoveElem.addActionListener(this);
+    itemCopy.addActionListener(this);
 
     menuEdit.add(itemPaste);
     itemPaste.setEnabled(true);
@@ -1340,13 +1359,23 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     itemSelAllEdges.setCommand(cmdSelectAllEdges);
     itemSelAllEdges.addActionListener(this);
     itemSelAllEdges.setAccelerator(KeyStroke.getKeyStroke("F6"));
+    
+    if (this.getCombinable().getAnalysisModel() instanceof Plane) {
+      menuSelect.add(itemSelAllBars);
+      itemSelAllBars.removeListeners();
+      itemSelAllBars.setCommand(cmdSelectAllBars);
+      itemSelAllBars.addActionListener(this);
+      itemSelAllBars.setAccelerator(KeyStroke.getKeyStroke("F7"));    
+    }
 
-    menuSelect.add(itemSelAllFaces);
-    itemSelAllFaces.removeListeners();
-    itemSelAllFaces.setCommand(cmdSelectAllFaces);
-    itemSelAllFaces.addActionListener(this);
-    itemSelAllFaces.setAccelerator(KeyStroke.getKeyStroke("F7"));
-    itemSelAllFaces.setEnabled(true);
+    if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+      menuSelect.add(itemSelAllFaces);
+      itemSelAllFaces.removeListeners();
+      itemSelAllFaces.setCommand(cmdSelectAllFaces);
+      itemSelAllFaces.addActionListener(this);
+      itemSelAllFaces.setAccelerator(KeyStroke.getKeyStroke("F8"));
+      itemSelAllFaces.setEnabled(true);      
+    }
 
     menuSelect.add(itemSelInterfaces);
     itemSelInterfaces.removeListeners();
@@ -1361,7 +1390,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     itemSelectAll.removeListeners();
     itemSelectAll.setCommand(cmdSelectAll);
     itemSelectAll.addActionListener(this);
-    itemSelectAll.setAccelerator(KeyStroke.getKeyStroke("F8"));
+    itemSelectAll.setAccelerator(KeyStroke.getKeyStroke("F9"));
 
     menuSelect.addSeparator();
 
@@ -1369,7 +1398,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     itemDeSelectAll.removeListeners();
     itemDeSelectAll.setCommand(cmdSelectClear);
     itemDeSelectAll.addActionListener(this);
-    itemDeSelectAll.setAccelerator(KeyStroke.getKeyStroke("F9"));
+    itemDeSelectAll.setAccelerator(KeyStroke.getKeyStroke("F10"));
 
     return menuSelect;
   }
@@ -1414,6 +1443,12 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
       itemDiscontinuityList.setCommand(cmdDiscontinuityList);
       itemDiscontinuityList.addActionListener(this);
       itemDiscontinuityList.setEnabled(true);
+      
+      menuModel.add(itemReinforcingBars);
+      itemReinforcingBars.removeListeners();
+      itemReinforcingBars.setCommand(cmdReinforcingBars);
+      itemReinforcingBars.addActionListener(this);
+      itemReinforcingBars.setEnabled(true);
     }
 
     menuModel.addSeparator();
@@ -1772,6 +1807,12 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
       btnDiscontinuityList.removeListeners();
       btnDiscontinuityList.setCommand(cmdDiscontinuityList);
       btnDiscontinuityList.addActionListener(this);
+      
+      secmatToolBar.add(btnReinforcingBars);
+      setDimensionButtons(btnReinforcingBars);
+      btnReinforcingBars.removeListeners();
+      btnReinforcingBars.setCommand(cmdReinforcingBars);
+      btnReinforcingBars.addActionListener(this);
 
       // Adicionando o botão F
       secmatToolBar.add(btnfunctions);
@@ -2091,7 +2132,15 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     btnSelectEdge.removeListeners();
     btnSelectEdge.setCommand(cmdSelectOnlyEdges);
     btnSelectEdge.addActionListener(this);
-
+    
+    if (this.getCombinable() instanceof PlaneStaticAnalysis) {
+        selectToolBar.add(btnSelectBar);
+        setDimensionButtons(btnSelectBar);
+        btnSelectBar.removeListeners();
+        btnSelectBar.setCommand(cmdSelectOnlyBars);
+        btnSelectBar.addActionListener(this);    	
+    }
+    
     selectToolBar.add(btnSelectFace);
     setDimensionButtons(btnSelectFace);
     btnSelectFace.removeListeners();
@@ -2276,8 +2325,18 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
   }
 
   /**
+<<<<<<< HEAD
    * Returns the btnSelectFace.
    * 
+=======
+   * @return the btnSelectEdge
+   */
+  public static CmdButton getBtnSelectBar() {
+    return btnSelectBar;
+  }
+  
+  /**
+>>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
    * @return the btnSelectFace
    */
   public static CmdButton getBtnSelectFace() {
@@ -2384,8 +2443,18 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
   }
 
   /**
+<<<<<<< HEAD
    * Returns the itemSelAllFaces.
    * 
+=======
+   * @return the itemSelAllBars
+   */
+  public static CmdMenu getItemSelAllBars() {
+    return itemSelAllBars;
+  }
+  
+  /**
+>>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
    * @return the itemSelAllFaces
    */
   public static CmdMenu getItemSelAllFaces() {

@@ -26,6 +26,11 @@
 
 package br.ufmg.dees.insane.model;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -41,13 +46,11 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-
-import java.util.ArrayList;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
 
 /**
  * Class representing Model.
@@ -105,8 +108,16 @@ public abstract class Model extends Observable {
   private final ArrayList<ConstitutiveModel> constitutiveModels = new ArrayList<ConstitutiveModel>();
 
   /**
-   * This Model's constraint imposition method, such Penalty Method and Lagrange Multipliers Method. Empty for Standard
-   * FEM (Shape Functions with Kronecker Delta property).
+   * This Model's parameters for computing SIFs
+   */
+  private IPoint3d crackTipPoint;
+  private double theta0;
+  private boolean sifsComputationOn;
+
+  /**
+   * This Model's constraint imposition method, such Penalty Method and Lagrange
+   * Multipliers Method. Empty for Standard FEM (Shape Functions with Kronecker
+   * Delta property).
    */
   private String constraintImpositionMethod = "";
 
@@ -133,6 +144,9 @@ public abstract class Model extends Observable {
 
   /** Variable that warns if elements and nodes are indexed in its lists for faster search. */
   private boolean indexed;
+  
+  /** This Model's NumericalIntegrationDataManager. */
+  private NumericalIntegrationDataManager NumericalIntegrationDataManager;
 
   /**
    * Returns the integration scheme.
@@ -796,7 +810,13 @@ public abstract class Model extends Observable {
 
   /**
    * Sets the global AnalysisModel of this Model.
+<<<<<<< HEAD
    * @param a The global AnalysisModel of this Model.
+=======
+   * 
+   * @param a
+   *          The global AnalysisModel of this Model.
+>>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
    */
   public void setGlobalAnalysisModel(AnalysisModel a) {
     globalAnalysisModel = a;
@@ -812,7 +832,13 @@ public abstract class Model extends Observable {
 
   /**
    * Sets the ProblemDriver of this Model.
+<<<<<<< HEAD
    * @param a The ProblemDriver of this Model.
+=======
+   * 
+   * @param a
+   *          The ProblemDriver of this Model.
+>>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
    */
   public void setProblemDriver(ProblemDriver a) {
     probDriver = a;
@@ -1030,4 +1056,55 @@ public abstract class Model extends Observable {
     LocalizationDataManager = localizationDataManager;
   }
 
+  /**
+   * Getters and setters of parameters needed to computate SIFs
+   */
+
+  public IPoint3d getCrackTipPoint() {
+    return crackTipPoint;
+  }
+
+  public void setCrackTipPoint(IPoint3d crackTipPoint) {
+    this.crackTipPoint = crackTipPoint;
+  }
+
+  public double getTheta0() {
+    return theta0;
+  }
+
+  public void setTheta0(double theta0) {
+    this.theta0 = theta0;
+  }
+
+  public boolean isSifsComputationOn() {
+    return sifsComputationOn;
+  }
+
+  public void setSifsComputationOn(boolean sifsComputationOn) {
+    this.sifsComputationOn = sifsComputationOn;
+  }
+
+  /**
+   * Gets the numerical integration data manager.
+   * 
+   * @return The numerical integration data manager
+   */
+  public NumericalIntegrationDataManager getNumericalIntegrationDataManager() {
+    return NumericalIntegrationDataManager;
+  }
+
+  /**
+   * @param numericalIntegrationDataManager
+   *          The numerical integration data manager to set
+   */
+  public void setNumericalIntegrationDataManager(NumericalIntegrationDataManager numericalIntegrationDataManager) {
+    NumericalIntegrationDataManager = numericalIntegrationDataManager;
+  }
+
+  /**
+   * @return the discontinuities for a GFem Model.
+   */
+  public ArrayList<DiscontinuityByGfem> getDiscontinuities() {
+    return null;
+  }
 }

@@ -40,6 +40,7 @@
         <xs:element minOccurs="0" ref="ReturnMappingAlgorithm" />
         <xs:element minOccurs="0" ref="StepNumber" />
         <xs:element minOccurs="0" ref="FinalLoadFactor" />
+		<xs:element minOccurs="0" ref="ConditionNumber" />
         <xs:element minOccurs="0" ref="ModalProblem" />
         <xs:element minOccurs="0" ref="StepStartTime" />
         <xs:element minOccurs="0" ref="StepEndTime" />
@@ -190,6 +191,7 @@
   <xs:element name="DirectionControl" type="xs:string" />
   <xs:element name="StepNumber" type="xs:integer" />
   <xs:element name="FinalLoadFactor" type="xs:double" />
+  <xs:element name="ConditionNumber" type="xs:double" />
   <xs:element name="ReturnMappingAlgorithm" type="xs:string" />
 
   <xs:element name="ModalProblem">
@@ -253,6 +255,7 @@
         <xs:element minOccurs="0" ref="EnrichmentList" />
         <xs:element minOccurs="0" ref="DiscontinuityList" />
         <xs:element minOccurs="0" ref="IsWithCrackPropagation" />
+		<xs:element minOccurs="0" ref="SifsParametersList" />
         <xs:element minOccurs="0" ref="PenaltyParameter" />
         <xs:element minOccurs="0" ref="IntegrationScheme" />
         <xs:element minOccurs="0" ref="VoronoiCellPostProcessor" />
@@ -269,6 +272,7 @@
         <xs:element minOccurs="0" ref="CrackGrowthDirectionLaw" />
         <xs:element minOccurs="0" ref="CrackGrowthIncrementLaw" />
         <xs:element minOccurs="0" ref="CrackPropagation" />
+        <xs:element minOccurs="0" ref="NumIntegrationRedefinition" />
         <xs:element minOccurs="0" ref="NonLinearConstitutiveModel" />
         <xs:element minOccurs="0" ref="MfreeNodeList" />
         <xs:element minOccurs="0" ref="InfluenceDomainList" />
@@ -366,6 +370,41 @@
   <xs:element name="GlobalAnalysisModel" type="xs:string" />
 
   <xs:element name="Indexed" type="xs:string" />
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for NUMERICAL INTEGRATION REDEFINITION -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="NumIntegrationRedefinition">
+  <xs:complexType>
+  	<xs:all>
+  		<xs:element minOccurs="1" ref="SplitStrategy" />
+		<xs:element minOccurs="0" ref="CrackTipStrategy"/>
+	</xs:all>
+
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="SplitStrategy">
+  <xs:complexType>
+   	<xs:all>
+  		<xs:element minOccurs="1" ref="Type" />
+		<xs:element minOccurs="0" ref="IPNumber"/>
+	</xs:all>
+  </xs:complexType>
+  </xs:element>
+
+  <xs:element name="CrackTipStrategy">
+  <xs:complexType>
+   	<xs:all>
+  		<xs:element minOccurs="1" ref="Type" />
+		<xs:element minOccurs="0" ref="IPNumber"/>
+	</xs:all>
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="Type" type="xs:string"/>
+  <xs:element name="IPNumber" type="xs:string"/>
+
+
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for MATERIAL_LIST -->
   <!-- ************************************************************************************************************************** -->
@@ -708,12 +747,12 @@
   <xs:element name="EPS_FOCAL_1" type="xs:double" />
   <xs:element name="S_FOCAL_2" type="xs:double" />
   <xs:element name="EPS_FOCAL_2" type="xs:double" />
-    <xs:element name="S_FOCAL_C" type="xs:double" />
+  <xs:element name="S_FOCAL_C" type="xs:double" />
   <xs:element name="EPS_FOCAL_C" type="xs:double" />
   <xs:element name="S_FOCAL_T" type="xs:double" />
   <xs:element name="EPS_FOCAL_T" type="xs:double" />
   <xs:element name="ED" type="xs:double" />
-  
+
   <xs:element name="ShearProperties">
     <xs:complexType>
       <xs:all>
@@ -1383,6 +1422,7 @@
         <xs:element minOccurs="0" ref="Y" />
         <xs:element minOccurs="0" ref="Z" />
         <xs:element minOccurs="0" ref="InitialPoint" />
+        <xs:element minOccurs="0" ref="CrackIntersectionPoint" />
         <xs:element minOccurs="0" ref="Lambda" />
         <xs:element minOccurs="0" ref="Q" />
         <xs:element minOccurs="0" ref="Theta" />
@@ -1407,6 +1447,7 @@
   <xs:element name="Y" type="xs:string" />
   <xs:element name="Z" type="xs:string" />
   <xs:element name="InitialPoint" type="xs:string" />
+  <xs:element name="CrackIntersectionPoint" type="xs:string" />
   <xs:element name="Lambda" type="xs:string" />
   <xs:element name="Q" type="xs:string" />
   <xs:element name="Theta" type="xs:string" />
@@ -1439,10 +1480,14 @@
 			<xs:element minOccurs="0" ref="InteractIntegRadiusMultiplier"/>
 			<xs:element minOccurs="0" ref="SingleOrDoubleCrackTip"/>
 			<xs:element minOccurs="0" ref="crackIncrement"/>
-		</xs:sequence>
-		<xs:attribute name="class" type="xs:NCName" use="required"/>
-		<xs:attribute name="label" type="xs:string" use="required"/>
-	</xs:complexType>
+			<xs:element maxOccurs="1" minOccurs="1" ref="MethodApproach" />
+			<xs:element maxOccurs="1" minOccurs="1" ref="HeavisideApproach" />
+	        <xs:element maxOccurs="unbounded" minOccurs="0" ref="PathPoint" />
+									   
+      </xs:sequence>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+      <xs:attribute name="label" type="xs:string" use="required" />
+    </xs:complexType>
   </xs:element>
 
   <xs:element name="FirstPoint">
@@ -1484,6 +1529,9 @@
   <xs:element name="secondQ" type="xs:string"/>
   <xs:element name="secondLambda" type="xs:string"/>
 
+  <xs:element name="MethodApproach" type="xs:string" />
+  <xs:element name="HeavisideApproach" type="xs:string" /> 
+														
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->
   <!-- ************************************************************************************************************************** -->
@@ -1491,7 +1539,9 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" ref="OnlyOneCrack" />
-	<xs:element minOccurs="0" ref="crackPropagationType"/>
+		<xs:element minOccurs="0" ref="crackPropagationType"/>
+		<xs:element minOccurs="0" ref="EnrichmentMethod" />
+		<xs:element minOccurs="0" ref="HeavisideType" />		
       </xs:sequence>
       <xs:attribute name="boolean" type="xs:NCName" use="required" />
     </xs:complexType>
@@ -1499,6 +1549,34 @@
 
   <xs:element name="OnlyOneCrack" type="xs:string" />
   <xs:element name="crackPropagationType" type="xs:string"/>
+  <xs:element name="EnrichmentMethod" type="xs:string" />  
+  <xs:element name="HeavisideType" type="xs:string" />  
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for SIFsParametersList_LIST -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="SifsParametersList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="SifsParameters" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="SifsParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="CrackTipPoint" />
+        <xs:element minOccurs="0" ref="Theta0" />
+											   
+      </xs:sequence>
+	  <xs:attribute name="class" type="xs:NCName" use="required" />
+      <xs:attribute name="label" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="CrackTipPoint" type="xs:string" />
+  <xs:element name="Theta0" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for NODE_LIST -->

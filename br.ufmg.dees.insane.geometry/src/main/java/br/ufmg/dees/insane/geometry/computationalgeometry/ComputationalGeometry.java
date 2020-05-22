@@ -50,7 +50,8 @@ public final class ComputationalGeometry {
   /**
    * The method sort by coordinate x the set of vertices passed as parameters.
    * 
-   * @param vertices The vertices
+   * @param vertices
+   *          The vertices
    * @return sort The vertices list sorted
    */
   public static ArrayList<Vertex> sortBySelectionX(ArrayList<Vertex> vertices) {
@@ -82,7 +83,8 @@ public final class ComputationalGeometry {
   /**
    * The method sort by coordinates y the set of vertices passed as parameters.
    * 
-   * @param vertices The vertices
+   * @param vertices
+   *          The vertices
    * @return sort The vertices list sorted
    */
   public static ArrayList<Vertex> sortBySelectionY(ArrayList<Vertex> vertices) {
@@ -114,12 +116,15 @@ public final class ComputationalGeometry {
   /**
    * The method sort by coordinates y the set of vertices passed as parameters.
    * 
-   * @param ov The reference vertex.
-   * @param vertices The vertices
+   * @param ov
+   *          The reference vertex.
+   * @param vertices
+   *          The vertices
    * @return sort The vertices list sorted.
    */
   public static ArrayList<Vertex> polarSort(Vertex ov, ArrayList<Vertex> vertices) {
     ArrayList<Vertex> sort = new ArrayList<Vertex>();
+    // ArrayList<Vertex> auxList = vertices;
     Iterator<Vertex> it = vertices.iterator();
     while (it.hasNext()) {
       if (vertices.size() != 1) {
@@ -140,8 +145,10 @@ public final class ComputationalGeometry {
    * method run through the list computing the relative angle and put them into
    * a HashMap that the key is the vertex and the value is the angle.
    * 
-   * @param ov The reference vertex.
-   * @param vertices The vertices list.
+   * @param ov
+   *          The reference vertex.
+   * @param vertices
+   *          The vertices list.
    * @return A hash map that contains the vertices and the relative angle
    */
   public static HashMap<Vertex, Double> relativeAngles(Vertex ov, ArrayList<Vertex> vertices) {
@@ -159,8 +166,10 @@ public final class ComputationalGeometry {
   /**
    * The method return the vertex associated with the min angle.
    * 
-   * @param ov The reference vertex
-   * @param map The map that contains a vertex as key and an angle as value.
+   * @param ov
+   *          The reference vertex
+   * @param map
+   *          The map that contains a vertex as key and an angle as value.
    * @return The vertex associated with the min angle.
    */
   public static Vertex getMinAngle(Vertex ov, HashMap<Vertex, Double> map) {
@@ -174,7 +183,8 @@ public final class ComputationalGeometry {
           angleCur = map.get(map.keySet().toArray()[i]);
           vCur = (Vertex) map.keySet().toArray()[i];
         } else if (angleCur == map.get(map.keySet().toArray()[i])) {
-          if (ov.getCoords().distanceSquared(vCur.getCoords()) > ov.getCoords().distanceSquared(((Vertex) map.keySet().toArray()[i]).getCoords())) {
+          if (ov.getCoords().distanceSquared(vCur.getCoords()) > ov.getCoords()
+              .distanceSquared(((Vertex) map.keySet().toArray()[i]).getCoords())) {
             continue;
           } else {
             angleCur = map.get(map.keySet().toArray()[i]);
@@ -190,7 +200,8 @@ public final class ComputationalGeometry {
   /**
    * The method sort an array of double by insertion.
    * 
-   * @param arrElements The array of double
+   * @param arrElements
+   *          The array of double
    * @return The array sorted.
    */
   public static double[] sortByInsertion(double[] arrElements) {
@@ -214,8 +225,10 @@ public final class ComputationalGeometry {
    * The method return the relative angle between two vectors passed by
    * parameters.
    * 
-   * @param v1 First vector.
-   * @param v2 Second vector
+   * @param v1
+   *          First vector.
+   * @param v2
+   *          Second vector
    * @return angle The relative angle between two vectors.
    */
   public static double angle(IVector v1, IVector v2) {
@@ -238,15 +251,20 @@ public final class ComputationalGeometry {
   /**
    * The method return the angle formed by three vertices.
    * 
-   * @param vrt1 The first vertex.
-   * @param vrt2 The second vertex.
-   * @param vrt3 The third vertex.
+   * @param vrt1
+   *          The first vertex.
+   * @param vrt2
+   *          The second vertex.
+   * @param vrt3
+   *          The third vertex.
    * @return The angle in degrees.
    */
   public static double angle(Vertex vrt1, Vertex vrt2, Vertex vrt3) {
-    double[] vector1 = { (vrt1.getCoords().getX() - vrt2.getCoords().getX()), (vrt1.getCoords().getY() - vrt2.getCoords().getY()) };
+    double[] vector1 = { (vrt1.getCoords().getX() - vrt2.getCoords().getX()),
+        (vrt1.getCoords().getY() - vrt2.getCoords().getY()) };
     IVector v1 = new IVector(vector1);
-    double[] vector2 = { (vrt3.getCoords().getX() - vrt2.getCoords().getX()), (vrt3.getCoords().getY() - vrt2.getCoords().getY()) };
+    double[] vector2 = { (vrt3.getCoords().getX() - vrt2.getCoords().getX()),
+        (vrt3.getCoords().getY() - vrt2.getCoords().getY()) };
     IVector v2 = new IVector(vector2);
     if (v2.getElement(1) >= 0) {
       double dot = v1.dot(v2);
@@ -266,8 +284,10 @@ public final class ComputationalGeometry {
   /**
    * The method return the pseudoAngle between two vectors passed by parameters.
    * 
-   * @param v1 First vector.
-   * @param v2 Second vector
+   * @param v1
+   *          First vector.
+   * @param v2
+   *          Second vector
    * @return pseudoAngle The pseudoAngle between two vectors in rad.
    */
   public static double pseudoAngle(IVector v1, IVector v2) {
@@ -289,15 +309,20 @@ public final class ComputationalGeometry {
   /**
    * The method computes the pseudo angle.
    * 
-   * @param vrt1 The first vertex.
-   * @param vrt2 The second vertex.
-   * @param vrt3 The third vertex.
+   * @param vrt1
+   *          The first vertex.
+   * @param vrt2
+   *          The second vertex.
+   * @param vrt3
+   *          The third vertex.
    * @return the pseudo angle in rad.
    */
   public static double pseudoAngle(Vertex vrt1, Vertex vrt2, Vertex vrt3) {
-    double[] vector1 = { (vrt1.getCoords().getX() - vrt2.getCoords().getX()), (vrt1.getCoords().getY() - vrt2.getCoords().getY()) };
+    double[] vector1 = { (vrt1.getCoords().getX() - vrt2.getCoords().getX()),
+        (vrt1.getCoords().getY() - vrt2.getCoords().getY()) };
     IVector v1 = new IVector(vector1);
-    double[] vector2 = { (vrt3.getCoords().getX() - vrt2.getCoords().getX()), (vrt3.getCoords().getY() - vrt2.getCoords().getY()) };
+    double[] vector2 = { (vrt3.getCoords().getX() - vrt2.getCoords().getX()),
+        (vrt3.getCoords().getY() - vrt2.getCoords().getY()) };
     IVector v2 = new IVector(vector2);
     if (v2.getElement(1) >= 0) {
       double dot = v1.dot(v2);
@@ -317,7 +342,8 @@ public final class ComputationalGeometry {
   /**
    * The method return the Barycentre of a set of vertices.
    * 
-   * @param vertices The set of vertices
+   * @param vertices
+   *          The set of vertices
    * @return vertex The vertex of Barycentre .
    */
   public static Vertex barycentre(ArrayList<Vertex> vertices) {
@@ -339,32 +365,10 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * The method return the barycenter of a set of vertices.
-   * 
-   * @param vertices The set of vertices
-   * @return vertex The vertex of barycenter .
-   */
-  public static Vertex barycentre(LinkedList<Vertex> vertices) {
-    double x = 0.0;
-    double y = 0.0;
-    double z = 0.0;
-    for (int i = 0; i < vertices.size(); i++) {
-      x += (vertices.get(i)).getCoords().getX();
-    }
-    for (int i = 0; i < vertices.size(); i++) {
-      y += (vertices.get(i)).getCoords().getY();
-    }
-    for (int i = 0; i < vertices.size(); i++) {
-      z += (vertices.get(i)).getCoords().getZ();
-    }
-    Vertex o = new Vertex("o", new IPoint3d(x / vertices.size(), y / vertices.size(), z / vertices.size()));
-    return o;
-  }
-
-  /**
    * The method return the Barycentre of a set of vertices.
    * 
-   * @param points The set of vertices
+   * @param points
+   *          The set of vertices
    * @return vertex The vertex of Barycentre .
    */
   public static Vertex barycentre2(ArrayList<IPoint3d> points) {
@@ -386,9 +390,34 @@ public final class ComputationalGeometry {
   }
 
   /**
+   * The method return the barycenter of a set of vertices.
+   * 
+   * @param vertices
+   *          The set of vertices
+   * @return vertex The vertex of barycenter .
+   */
+  public static Vertex barycentre(LinkedList<Vertex> vertices) {
+    double x = 0.0;
+    double y = 0.0;
+    double z = 0.0;
+    for (int i = 0; i < vertices.size(); i++) {
+      x += (vertices.get(i)).getCoords().getX();
+    }
+    for (int i = 0; i < vertices.size(); i++) {
+      y += (vertices.get(i)).getCoords().getY();
+    }
+    for (int i = 0; i < vertices.size(); i++) {
+      z += (vertices.get(i)).getCoords().getZ();
+    }
+    Vertex o = new Vertex("o", new IPoint3d(x / vertices.size(), y / vertices.size(), z / vertices.size()));
+    return o;
+  }
+
+  /**
    * The method is incorrect and need conference.
    * 
-   * @param vertices the vertices
+   * @param vertices
+   *          the vertices
    * @return the vertex of a convex hull
    */
   public static ArrayList<Vertex> convexHullJarvis(ArrayList<Vertex> vertices) {
@@ -407,8 +436,10 @@ public final class ComputationalGeometry {
 
       for (int j = 0; j < sortY.size(); j++) {
         if (!convex.contains(next) && sortY.get(j) != next) {
-          if (angle >= angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, sortY.get(j))) {
-            angle = angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, sortY.get(j));
+          if (angle >= angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o,
+              sortY.get(j))) {
+            angle = angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o,
+                sortY.get(j));
             vHull = sortY.get(j);
           }
         }
@@ -424,7 +455,8 @@ public final class ComputationalGeometry {
   /**
    * The method is incorrect and need conference.
    * 
-   * @param points the points
+   * @param points
+   *          the points
    * @return the vertex of a convex hull
    */
   public static ArrayList<Vertex> convexHullGraham(ArrayList<Vertex> points) {
@@ -479,9 +511,12 @@ public final class ComputationalGeometry {
    * The method return the result of a cross product between two vector p1p2 and
    * p2p3 composed by three vertices p1, p2 and p3.
    * 
-   * @param p1 The vertex p1.
-   * @param p2 The vertex p2.
-   * @param p3 The vertex p3.
+   * @param p1
+   *          The vertex p1.
+   * @param p2
+   *          The vertex p2.
+   * @param p3
+   *          The vertex p3.
    * @return cross product The result of the cross product.
    */
   public static double crossProduct(Vertex p1, Vertex p2, Vertex p3) {
@@ -502,9 +537,12 @@ public final class ComputationalGeometry {
    * The method return the result of a cross product between two vector p1p2 and
    * p2p3 composed by three vertices p1, p2 and p3.
    * 
-   * @param p1 The vertex p1.
-   * @param p2 The vertex p2.
-   * @param p3 The vertex p3.
+   * @param p1
+   *          The vertex p1.
+   * @param p2
+   *          The vertex p2.
+   * @param p3
+   *          The vertex p3.
    * @return cross product The result of the cross product.
    */
   public static double[] crossProductSpace(Vertex p1, Vertex p2, Vertex p3) {
@@ -534,9 +572,12 @@ public final class ComputationalGeometry {
   /**
    * Cross product to normal's face generation.
    * 
-   * @param v1 the first vertex.
-   * @param v2 the second vertex.
-   * @param v3 the third vertex
+   * @param v1
+   *          the first vertex.
+   * @param v2
+   *          the second vertex.
+   * @param v3
+   *          the third vertex
    * @return An array with the components of the normal.
    */
   public static double[] crossProductSpaceNormalized(Vertex v1, Vertex v2, Vertex v3) {
@@ -565,9 +606,12 @@ public final class ComputationalGeometry {
   /**
    * Cross product to normal's face generation.
    * 
-   * @param v1 the first vertex.
-   * @param v2 the second vertex.
-   * @param v3 the third vertex
+   * @param v1
+   *          the first vertex.
+   * @param v2
+   *          the second vertex.
+   * @param v3
+   *          the third vertex
    * @return An array with the components of the normal.
    */
   public static double[] crossProductSpaceNormalized(IPoint3d v1, IPoint3d v2, IPoint3d v3) {
@@ -594,11 +638,15 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * Returns the cross product on the plane formed by the vectors v1v2 and v2v3.
+   * This method returns the cross product on the plane formed by the vectors
+   * v1v2 and v2v3.
    * 
-   * @param v1 The vertex v1.
-   * @param v2 The vertex v2.
-   * @param v3 The vertex v3.
+   * @param v1
+   *          The vertex v1.
+   * @param v2
+   *          The vertex v2.
+   * @param v3
+   *          The vertex v3.
    * @return cross product The result of the cross product.
    */
   public static double crossProductAtVectorPlane(Vertex v1, Vertex v2, Vertex v3) {
@@ -641,19 +689,23 @@ public final class ComputationalGeometry {
   /**
    * Test if a point is in a polygon.
    * 
-   * @param xp x coordinates of polygon
-   * @param yp y coordinates of polygon
-   * @param x x coordinate of point
-   * @param y y coordinate of point
+   * @param xp
+   *          x coordinates of polygon
+   * @param yp
+   *          y coordinates of polygon
+   * @param x
+   *          x coordinate of point
+   * @param y
+   *          y coordinate of point
    * @return true or false
    */
   public boolean pointInPolygon(double[] xp, double[] yp, double x, double y) {
-    int i;
-    int j;
+    int i, j;
     boolean c = false;
     for (i = 0, j = xp.length - 2; i < xp.length - 1; j = i++) {
 
-      if ((((yp[i] <= y) && (y < yp[j])) || ((yp[j] <= y) && (y < yp[i]))) && (x < (xp[j] - xp[i]) * (y - yp[i]) / (yp[j] - yp[i]) + xp[i])) {
+      if ((((yp[i] <= y) && (y < yp[j])) || ((yp[j] <= y) && (y < yp[i])))
+          && (x < (xp[j] - xp[i]) * (y - yp[i]) / (yp[j] - yp[i]) + xp[i])) {
         c = !c;
       }
     }
@@ -663,10 +715,13 @@ public final class ComputationalGeometry {
   /**
    * Returns a boolean according if the point is in or out of the polygon.
    * 
-   * @param p The point to be analyzed
-   * @param shape The polygon that may contain the point
-   * @return A boolean according if the point is in or out of the polygon Stolen
-   *         from
+   * @param p
+   *          The point to be analyzed
+   * @param shape
+   *          The polygon that may contain the point
+   * @return A boolean according if the point is in or out of the polygon
+   * 
+   *         Stolen from
    *         http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
    */
   public static boolean pointInPolygon(Point p, Polygon shape) {
@@ -688,13 +743,21 @@ public final class ComputationalGeometry {
   /**
    * The method...
    * 
-   * @param x x
-   * @param y y
-   * @param xa xa
-   * @param ya ya
-   * @param xe xe
-   * @param ye ye
-   * @return true or false Stolen from
+   * @param x
+   *          x
+   * @param y
+   *          y
+   * @param xa
+   *          xa
+   * @param ya
+   *          ya
+   * @param xe
+   *          xe
+   * @param ye
+   *          ye
+   * @return true or false
+   * 
+   *         Stolen from
    *         http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
    */
   private static boolean steigungs(int x, int y, int xa, int ya, int xe, int ye) {
@@ -715,9 +778,12 @@ public final class ComputationalGeometry {
   /**
    * Return true if the given point is on the straight line.
    * 
-   * @param point The point to check.
-   * @param pInitial The initial point of the straight line
-   * @param pFinal The final point of the straight line
+   * @param point
+   *          The point to check.
+   * @param pInitial
+   *          The initial point of the straight line
+   * @param pFinal
+   *          The final point of the straight line
    * @return true if the point is on the straight line, false otherwise.
    *         Developed by Leandro Lopes
    */
@@ -726,15 +792,17 @@ public final class ComputationalGeometry {
     if (pFinal.getX() == pInitial.getX() && pFinal.getY() == pInitial.getY() && pFinal.getZ() == pInitial.getZ()) {
       return false;
     } else {
-      double[] v1 = { pFinal.getX() - pInitial.getX(), pFinal.getY() - pInitial.getY(), pFinal.getZ() - pInitial.getZ() };
+      double[] v1 = { pFinal.getX() - pInitial.getX(), pFinal.getY() - pInitial.getY(),
+          pFinal.getZ() - pInitial.getZ() };
       double[] v2 = { point.getX() - pInitial.getX(), point.getY() - pInitial.getY(), point.getZ() - pInitial.getZ() };
 
-      double tolerance = 1.0e-6;
+      double tolerance = 2.0e-6;
 
       // Checks whether the straight line formed by "pInitial" and "pFinal"
       // belongs to one of the planes formed by basis vectors and, if so,
       // whether the "point" is outside of this plane.
-      if ((Math.abs(v1[0]) < tolerance && Math.abs(v2[0]) > tolerance) || (Math.abs(v1[1]) < tolerance && Math.abs(v2[1]) > tolerance)
+      if ((Math.abs(v1[0]) < tolerance && Math.abs(v2[0]) > tolerance)
+          || (Math.abs(v1[1]) < tolerance && Math.abs(v2[1]) > tolerance)
           || (Math.abs(v1[2]) < tolerance && Math.abs(v2[2]) > tolerance)) {
         return false;
       } else {
@@ -769,8 +837,10 @@ public final class ComputationalGeometry {
    * Return true if the given point is contained inside the boundary of the
    * given polygon.
    * 
-   * @param point The point to check.
-   * @param vertices The polygon to check.
+   * @param point
+   *          The point to check.
+   * @param vertices
+   *          The polygon to check.
    * @return true if the point is inside the boundary, false otherwise. Adapted
    *         from the class IPoint3d.
    */
@@ -801,8 +871,7 @@ public final class ComputationalGeometry {
     boolean oddNodes = false;
     double x2 = vertices.get(verticesNum - 1).getX();
     double y2 = vertices.get(verticesNum - 1).getY();
-    double x1;
-    double y1;
+    double x1, y1;
     for (int i = 0; i < verticesNum; x2 = x1, y2 = y1, ++i) {
       x1 = vertices.get(i).getX();
       y1 = vertices.get(i).getY();
@@ -819,8 +888,10 @@ public final class ComputationalGeometry {
    * Return true if the given point is contained inside or on the boundary of
    * the given polygon.
    * 
-   * @param point The point to check.
-   * @param vertices The polygon to check.
+   * @param point
+   *          The point to check.
+   * @param vertices
+   *          The polygon to check.
    * @return true if the point is inside or on the boundary, false otherwise.
    *         Developed by Leandro Lopes
    */
@@ -845,6 +916,38 @@ public final class ComputationalGeometry {
 
     return false;
   }
+  
+  // BRUNA BEGIN
+  /**
+   * Return true if the given point is contained on the boundary of
+   * the given polygon.
+   * 
+   * @param point
+   *          The point to check.
+   * @param vertices
+   *          The polygon to check.
+   * @return true if the point on the boundary, false otherwise.
+   *         Adapted from *isPointInOrOnPolygon* Developed by Leandro Lopes
+   */
+  public static boolean isPointOnPolygon(IPoint3d point, List<? extends IPoint3d> vertices) {
+
+    IPoint3d pInitial;
+    IPoint3d pFinal;
+    for (int i = 0; i < vertices.size(); i++) {
+      pInitial = vertices.get(i);
+      if ((i + 1) != vertices.size()) {
+        pFinal = vertices.get(i + 1);
+      } else {
+        pFinal = vertices.get(0);
+      }
+      if (isPointOnStraightLine(point, pInitial, pFinal)) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+  // BRUNA END
 
   /**
    * Returns True if there is intersection between the straight line defined by
@@ -853,10 +956,14 @@ public final class ComputationalGeometry {
    * straight lines in the xy plane. Note2: If a line only touches the other
    * there is no intersection and the return is false.
    * 
-   * @param pInitialL1 The initial point of the straight line L1
-   * @param pFinalL1 The final point of the straight line L1
-   * @param pInitialL2 The initial point of the straight line L2
-   * @param pFinalL2 The final point of the straight line L2
+   * @param pInitialL1
+   *          The initial point of the straight line L1
+   * @param pFinalL1
+   *          The final point of the straight line L1
+   * @param pInitialL2
+   *          The initial point of the straight line L2
+   * @param pFinalL2
+   *          The final point of the straight line L2
    * @return True if there is intersection between the straight line defined by
    *         pInitialL1 and pFinalL1 and the straight line defined by pInitialL2
    *         and pFinalL2 or False if there isn't intersection. Included by
@@ -865,16 +972,23 @@ public final class ComputationalGeometry {
    *         Carvalho)
    */
   public static boolean intersects(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
-    if (isPointOnStraightLine(pInitialL1, pInitialL2, pFinalL2) || isPointOnStraightLine(pFinalL1, pInitialL2, pFinalL2)) {
+    if (isPointOnStraightLine(pInitialL1, pInitialL2, pFinalL2)
+        || isPointOnStraightLine(pFinalL1, pInitialL2, pFinalL2)) {
       return false;
     }
-    IPoint3d ab = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(), pFinalL1.getZ() - pInitialL1.getZ());
-    IPoint3d ac = new IPoint3d(pInitialL2.getX() - pInitialL1.getX(), pInitialL2.getY() - pInitialL1.getY(), pInitialL2.getZ() - pInitialL1.getZ());
-    IPoint3d ad = new IPoint3d(pFinalL2.getX() - pInitialL1.getX(), pFinalL2.getY() - pInitialL1.getY(), pFinalL2.getZ() - pInitialL1.getZ());
+    IPoint3d ab = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(),
+        pFinalL1.getZ() - pInitialL1.getZ());
+    IPoint3d ac = new IPoint3d(pInitialL2.getX() - pInitialL1.getX(), pInitialL2.getY() - pInitialL1.getY(),
+        pInitialL2.getZ() - pInitialL1.getZ());
+    IPoint3d ad = new IPoint3d(pFinalL2.getX() - pInitialL1.getX(), pFinalL2.getY() - pInitialL1.getY(),
+        pFinalL2.getZ() - pInitialL1.getZ());
 
-    IPoint3d cd = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(), pFinalL2.getZ() - pInitialL2.getZ());
-    IPoint3d ca = new IPoint3d(pInitialL1.getX() - pInitialL2.getX(), pInitialL1.getY() - pInitialL2.getY(), pInitialL1.getZ() - pInitialL2.getZ());
-    IPoint3d cb = new IPoint3d(pFinalL1.getX() - pInitialL2.getX(), pFinalL1.getY() - pInitialL2.getY(), pFinalL1.getZ() - pInitialL2.getZ());
+    IPoint3d cd = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(),
+        pFinalL2.getZ() - pInitialL2.getZ());
+    IPoint3d ca = new IPoint3d(pInitialL1.getX() - pInitialL2.getX(), pInitialL1.getY() - pInitialL2.getY(),
+        pInitialL1.getZ() - pInitialL2.getZ());
+    IPoint3d cb = new IPoint3d(pFinalL1.getX() - pInitialL2.getX(), pFinalL1.getY() - pInitialL2.getY(),
+        pFinalL1.getZ() - pInitialL2.getZ());
 
     double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
     double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
@@ -894,10 +1008,14 @@ public final class ComputationalGeometry {
    * pFinalL2 if exists intersection between them. Note: Applicable to straight
    * lines in the xy plane.
    * 
-   * @param pInitialL1 The initial point of the straight line L1
-   * @param pFinalL1 The final point of the straight line L1
-   * @param pInitialL2 The initial point of the straight line L2
-   * @param pFinalL2 The final point of the straight line L2
+   * @param pInitialL1
+   *          The initial point of the straight line L1
+   * @param pFinalL1
+   *          The final point of the straight line L1
+   * @param pInitialL2
+   *          The initial point of the straight line L2
+   * @param pFinalL2
+   *          The final point of the straight line L2
    * @return The intersection point between the straight line defined by
    *         pInitialL1 and pFinalL1 and the straight line defined by pInitialL2
    *         and pFinalL2 if exists intersection between them. Adapted from the
@@ -905,16 +1023,18 @@ public final class ComputationalGeometry {
    */
   public static IPoint3d intersection(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
     if (intersects(pInitialL1, pFinalL1, pInitialL2, pFinalL2)) {
-      IPoint3d vectorL1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(), pFinalL1.getZ() - pInitialL1.getZ());
-      IPoint3d vectorL2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(), pFinalL2.getZ() - pInitialL2.getZ());
+      IPoint3d vectorL1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(),
+          pFinalL1.getZ() - pInitialL1.getZ());
+      IPoint3d vectorL2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(),
+          pFinalL2.getZ() - pInitialL2.getZ());
 
       IMatrix m = new IMatrix(2, 2);
+      IVector v = new IVector(2);
+
       m.setElement(0, 0, vectorL1.getX());
       m.setElement(0, 1, -vectorL2.getX());
       m.setElement(1, 0, vectorL1.getY());
       m.setElement(1, 1, -vectorL2.getY());
-
-      IVector v = new IVector(2);
       v.setElement(0, pInitialL2.getX() - pInitialL1.getX());
       v.setElement(1, pInitialL2.getY() - pInitialL1.getY());
 
@@ -934,60 +1054,30 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * intersec2d.
-   * @param pInitialL1 pInitialL1
-   * @param pFinalL1 pFinalL1
-   * @param pInitialL2 pInitialL2
-   * @param pFinalL2 pFinalL2
-   * @return IPoint3d
-   */
-  public static IPoint3d intersec2d(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
-    if (intersects(pInitialL1, pFinalL1, pInitialL2, pFinalL2)) {
-
-      double x1i = pInitialL1.getX();
-      double y1i = pInitialL1.getY();
-      double x1f = pFinalL1.getX();
-      double y1f = pFinalL1.getY();
-      double x2i = pInitialL2.getX();
-      double y2i = pInitialL2.getY();
-      double x2f = pFinalL2.getX();
-      double y2f = pFinalL2.getY();
-
-      double a1 = (y1f - y1i) / (x1f - x1i);
-      double b1 = (x1f * y1i - x1i * y1f) / (x1f - x1i);
-      double a2 = (y2f - y2i) / (x2f - x2i);
-      double b2 = (x2f * y2i - x2i * y2f) / (x2f - x2i);
-
-      double x = (b2 - b1) / (a1 - a2);
-      double y = (a1 * x) + b1;
-
-      IPoint3d iPoint = new IPoint3d(x, y);
-
-      return iPoint;
-    } else {
-      return null;
-    }
-
-  }
-
-  /**
    * Returns the intersection point between the straight line defined by
    * pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and
    * pFinalL2, including intersection in the extension, if exists intersection
    * between them. Note: Applicable to straight lines in the xy plane.
    * 
-   * @param pInitialL1 The initial point of the straight line L1
-   * @param pFinalL1 The final point of the straight line L1
-   * @param pInitialL2 The initial point of the straight line L2
-   * @param pFinalL2 The final point of the straight line L2
+   * @param pInitialL1
+   *          The initial point of the straight line L1
+   * @param pFinalL1
+   *          The final point of the straight line L1
+   * @param pInitialL2
+   *          The initial point of the straight line L2
+   * @param pFinalL2
+   *          The final point of the straight line L2
    * @return The intersection point between the straight line defined by
    *         pInitialL1 and pFinalL1 and the straight line defined by pInitialL2
    *         and pFinalL2, including intersection in the extension, if exists
    *         intersection between them. Adapted from the class Segment.
    */
-  public static IPoint3d intersectionIncludingExtension(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
-    IPoint3d vectorL1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(), pFinalL1.getZ() - pInitialL1.getZ());
-    IPoint3d vectorL2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(), pFinalL2.getZ() - pInitialL2.getZ());
+  public static IPoint3d intersectionIncludingExtension(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2,
+      IPoint3d pFinalL2) {
+    IPoint3d vectorL1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(),
+        pFinalL1.getZ() - pInitialL1.getZ());
+    IPoint3d vectorL2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(),
+        pFinalL2.getZ() - pInitialL2.getZ());
 
     IMatrix m = new IMatrix(2, 2);
     IVector v = new IVector(2);
@@ -1016,73 +1106,249 @@ public final class ComputationalGeometry {
     }
   }
   
-  
   /**
-   * Returns the area of a polygon.
-   * @param points list of vertices of a polygon
-   * @return area 
-   */
-  public static double polygonArea(ArrayList<IPoint3d> points) {
-    points.add(points.get(0));
-    double sum = 0.0;
-    for (int i = 0; i < points.size() - 1; ++i) {
-      sum += (points.get(i).getX() * points.get(i + 1).getY()) - (points.get(i + 1).getX() * points.get(i).getY());
-    }
-    double area = Math.abs(sum / 2);
-    return area;
-  }
-  
-  /**
+   * Returns the intersection point between the straight line defined by a point and an angle
+   * and the straight line defined by pInitialL2 and pFinalL2, including intersection in the extension, 
+   * if exists intersection between them. Note: Applicable to straight lines in the xy plane.
    * 
+   * Adapted from method above, modified by Bruna Caroline
+   * 
+   * @param pInitialL1
+   *          The initial point of the straight line L1
+   * @param pFinalL1
+   *          The final point of the straight line L1
+   * @param pInitialL2
+   *          The initial point of the straight line L2
+   * @param pFinalL2
+   *          The final point of the straight line L2
+   * @return The intersection point between the straight line defined by
+   *         pInitialL1 and pFinalL1 and the straight line defined by pInitialL2
+   *         and pFinalL2, including intersection in the extension, if exists
+   *         intersection between them. Adapted from the class Segment.
    */
-  public static boolean isTwoLineParallel(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
+  public static IPoint3d intersectionIncludingExtension(IPoint3d pInitialL1, double theta, IPoint3d pInitialL2,
+      IPoint3d pFinalL2) {
+    
+    double a = Math.tan(theta);
+    double b = pInitialL1.getY() - a * pInitialL1.getX();
+    
+    // arbitrary point contained on the straight line with equation y = ax + b
+    double x2 = 2 * pInitialL1.getX();
+    double y2 = a * x2 + b;
+    
+    IPoint3d pFinalL1 = new IPoint3d(x2, y2, 0);
+    
+    IPoint3d vectorL1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(),
+        pFinalL1.getZ() - pInitialL1.getZ());
+    IPoint3d vectorL2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(),
+        pFinalL2.getZ() - pInitialL2.getZ());
+
+    IMatrix m = new IMatrix(2, 2);
+    IVector v = new IVector(2);
+
+    m.setElement(0, 0, vectorL1.getX());
+    m.setElement(0, 1, -vectorL2.getX());
+    m.setElement(1, 0, vectorL1.getY());
+    m.setElement(1, 1, -vectorL2.getY());
+
+    if (Math.abs(m.getElement(0, 0) * m.getElement(1, 1) - m.getElement(1, 0) * m.getElement(0, 1)) > 1.0e-6) {
+      v.setElement(0, pInitialL2.getX() - pInitialL1.getX());
+      v.setElement(1, pInitialL2.getY() - pInitialL1.getY());
+
+      IMatrix cho = new IMatrix(2, 2);
+      IVector perm = new IVector(2);
+      m.lud(cho, perm);
+      IVector fac = new IVector(2);
+      fac.ludBackSolve(cho, v, perm);
+
+      double x = pInitialL1.getX() + fac.getElement(0) * vectorL1.getX();
+      double y = pInitialL1.getY() + fac.getElement(0) * vectorL1.getY();
+      IPoint3d iPoint = new IPoint3d(x, y);
+      return iPoint;
+    } else {
+      return null;
+    }
+  }
+
+  /**
+   * Verifies if the line made by the points pInitialL1 and pFinalL1 is part
+   * of/belongs to the line made by pInitialL2 e pFinalL2. Note: Applicable to
+   * straight lines in the xy plane.
+   * 
+   * @see https://math.stackexchange.com/questions/1858274/how-to-determine-if-two-lines-are-parallel-almost-parallel
+   * 
+   * @param pInitialL1
+   *          The initial point of the straight line L1
+   * @param pFinalL1
+   *          The final point of the straight line L1
+   * @param pInitialL2
+   *          The initial point of the straight line L2
+   * @param pFinalL2
+   *          The final point of the straight line L2
+   * @return True if the line 1 is part of/belongs to line 2 and false if it
+   *         doesn't. Developed by Thaianne Oliveira
+   */
+
+  public static boolean isSegmentOnStraightLine(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2,
+      IPoint3d pFinalL2) {
+    boolean isSegmentOnStraightLine = false;
+    double tolerance = 2.0E-6;
+    if (ComputationalGeometry.isPointOnStraightLine(pInitialL1, pInitialL2, pFinalL2)
+        && ComputationalGeometry.isPointOnStraightLine(pFinalL1, pInitialL2, pFinalL2)) {
+      isSegmentOnStraightLine = true;
+    } else if (ComputationalGeometry.isPointOnStraightLine(pInitialL1, pInitialL2, pFinalL2)) {
+
+      // Verifying if the lines are paralallel/almost paralallel (if they are,
+      // their cross product is zero)
+
+      IPoint3d v1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(),
+          pFinalL1.getZ() - pInitialL1.getZ());
+      IPoint3d v2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(),
+          pFinalL2.getZ() - pInitialL2.getZ());
+      double v1xv2 = v1.getX() * v2.getY() - v1.getY() * v2.getX();
+      if (Math.abs(v1xv2) <= 1.0E-10 && !((Math.abs(pInitialL1.getX() - pInitialL2.getX()) <= tolerance
+          && Math.abs(pInitialL1.getY() - pInitialL2.getY()) <= tolerance
+          && Math.abs(pInitialL1.getZ() - pInitialL2.getZ()) <= tolerance)
+          || (Math.abs(pInitialL1.getX() - pFinalL2.getX()) <= tolerance
+              && Math.abs(pInitialL1.getY() - pFinalL2.getY()) <= tolerance
+              && Math.abs(pInitialL1.getZ() - pFinalL2.getZ()) <= tolerance))) {
+        isSegmentOnStraightLine = true;
+      }
+    } else if (ComputationalGeometry.isPointOnStraightLine(pFinalL1, pInitialL2, pFinalL2)) {
+
+      // Verifying if the lines are paralallel/almost paralallel (if they are,
+      // their cross product is zero)
+
+      IPoint3d v1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(),
+          pFinalL1.getZ() - pInitialL1.getZ());
+      IPoint3d v2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(),
+          pFinalL2.getZ() - pInitialL2.getZ());
+      double v1xv2 = v1.getX() * v2.getY() - v1.getY() * v2.getX();
+      if (Math.abs(v1xv2) <= 1.0E-10 && !((Math.abs(pFinalL1.getX() - pInitialL2.getX()) <= tolerance
+          && Math.abs(pFinalL1.getY() - pInitialL2.getY()) <= tolerance
+          && Math.abs(pFinalL1.getZ() - pInitialL2.getZ()) <= tolerance)
+          || (Math.abs(pFinalL1.getX() - pFinalL2.getX()) <= tolerance
+              && Math.abs(pFinalL1.getY() - pFinalL2.getY()) <= tolerance
+              && Math.abs(pFinalL1.getZ() - pFinalL2.getZ()) <= tolerance))) {
+        isSegmentOnStraightLine = true;
+      }
+
+    }
+    return isSegmentOnStraightLine;
+
+  }
+
+  /**
+   * Verifies if two lines are parallel
+   * 
+   * @param pInitialL1
+   *          initial point of line 1
+   * @param pFinalL1
+   *          final point of line 1
+   * @param pInitialL2
+   *          initial point of line 2
+   * @param pFinalL2
+   *          final point of line 2
+   * @return true if the lines are parallel and false if they're not. Developed
+   *         by Malekan (as the following two methods).
+   */
+
+  public static boolean areTwoLineParallel(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2,
+      IPoint3d pFinalL2) {
     double x1 = pInitialL1.getX(), x2 = pFinalL1.getX(), x3 = pInitialL2.getX(), x4 = pFinalL2.getX();
     double y1 = pInitialL1.getX(), y2 = pFinalL1.getX(), y3 = pInitialL2.getX(), y4 = pFinalL2.getX();
-    
+
     double d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
     if (d == 0) {
       return true;
     }
-    
+
     return false;
   }
-  
+
   /**
    * compute the distance from AB to P.
+   * 
    * @param pointA
    * @param pointB
    * @param pointP
    * @param isSegment
-   * @return the distance
-   * borrowed from http://www.ahristov.com/tutorial/geometry-games/point-line-distance.html
+   * @return the distance borrowed from
+   *         http://www.ahristov.com/tutorial/geometry-games/point-line-distance.html
    */
-  public static double PointToLineDistance(IPoint3d pointA, IPoint3d pointB, IPoint3d pointP) {
-    double normalLength = Math.sqrt((pointB.getX() - pointA.getX()) * (pointB.getX() - pointA.getX()) + 
-        (pointB.getY() - pointA.getY()) * (pointB.getY() - pointA.getY()));
-      return Math.abs((pointP.getX()-pointA.getX())*(pointB.getY()-pointA.getY())-(pointP.getY()-pointA.getY())*(pointB.getX()-pointA.getX()))/normalLength;
+  public static double pointToLineDistance(IPoint3d pointA, IPoint3d pointB, IPoint3d pointP) {
+    double normalLength = Math.sqrt((pointB.getX() - pointA.getX()) * (pointB.getX() - pointA.getX())
+        + (pointB.getY() - pointA.getY()) * (pointB.getY() - pointA.getY()));
+    return Math.abs((pointP.getX() - pointA.getX()) * (pointB.getY() - pointA.getY())
+        - (pointP.getY() - pointA.getY()) * (pointB.getX() - pointA.getX())) / normalLength;
   }
-  
+
   /**
-   * To find orientation of ordered triplet (p, q, r). The function returns following values
-   * 0 --> p, q and r are colinear
-   * 1 --> Clockwise
-   * 2 --> Counterclockwise
+   * To find orientation of ordered triplet (p, q, r). The function returns
+   * following values 0 --> p, q and r are colinear 1 --> Clockwise 2 -->
+   * Counterclockwise
+   * 
    * @param p
    * @param q
    * @param r
-   * @return orientation angle
-   * Borrowed from https://github.com/genekogan/ofxPointInPolyline/blob/master/src/ofxPointInPolyline.cpp
+   * @return orientation angle Borrowed from
+   *         https://github.com/genekogan/ofxPointInPolyline/blob/master/src/ofxPointInPolyline.cpp
    */
   public static int orientation(IPoint3d p, IPoint3d q, IPoint3d r) {
-//     int val = (int) ((q.getY() - p.getY()) * (r.getX() - q.getX()) - (q.getX() - p.getX()) * (r.getY() - q.getY()));
-     double val = Math.signum((q.getX() - p.getX()) * (r.getY() - p.getY()) - (q.getY() - p.getY()) * (r.getX() - p.getX()));
-      if (val == 0){
-        return 0;  // colinear
-      } else if (val > 0) {
-        return 1; //clockwise
-      } else {
-        return 2; //counterclock wise
-      }
+    // int val = (int) ((q.getY() - p.getY()) * (r.getX() - q.getX()) -
+    // (q.getX() - p.getX()) * (r.getY() - q.getY()));
+    double val = Math
+        .signum((q.getX() - p.getX()) * (r.getY() - p.getY()) - (q.getY() - p.getY()) * (r.getX() - p.getX()));
+    if (val == 0) {
+      return 0; // colinear
+    } else if (val > 0) {
+      return 1; // clockwise
+    } else {
+      return 2; // counterclock wise
+    }
   }
   
+  /** Returns TRUE if a point is above a reference line or FALSE otherwise,
+   * considering a two dimensional space. Adapted from class IPoint3d.
+   * @param p Point to be checked
+   * @param ref Reference line
+   * @return true or false
+   * 
+   * @author Bruna Caroline
+   */
+  public static boolean isPointLeft(IPoint3d p, IPoint3d firstPLine, IPoint3d secondPLine) {
+    double calc = ((secondPLine.getX() - firstPLine.getX()) * (p.getY() - firstPLine.getY())
+        - (p.getX() - firstPLine.getX()) * (secondPLine.getY() - firstPLine.getY()));
+    if (calc < 0) {
+      return true;
+    }   
+    return false;
+  }
+  
+  /** Returns the area of a convex polygon. 
+   * @param vertexList List of vertices ordered in a clock-wise or anti clock-wise
+   * manner
+   * @param n Number of edges
+   * @return Polygon area
+   */
+  public static double getPolygonArea(List<? extends IPoint3d> vertexList, int n) {
+    double areaAux = 0.0;
+    double [] coordsX = new double[vertexList.size()];
+    double [] coordsY = new double[vertexList.size()];
+    
+    for (int i=0; i<vertexList.size(); i++) {
+      coordsX[i] = vertexList.get(i).getX();
+      coordsY[i] = vertexList.get(i).getY();
+    }
+    
+    int j = n-1;
+    for(int k=0; k<n; k++) {
+      areaAux += (coordsX[j] + coordsX[k]) * (coordsY[j] - coordsY[k]);
+      j = k;
+    }
+    double area = Math.abs(areaAux/2);
+    
+    return area;
+  }
+
 } // end of this class

@@ -28,11 +28,13 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -273,6 +275,16 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
    */
   public void setSymmetrized(boolean isSymmetrized) {
     this.isSymmetrized = isSymmetrized;
+  }
+
+  @Override
+  public void getDegenerationAverageValues(Degeneration dgn, ArrayList<Degeneration> previousDegenerations) {
+    // TODO Auto-generated method stub
+  }
+
+  @Override
+  public void extrapolate(Degeneration dgn, ArrayList<Degeneration> previousDegenerations) {
+    // TODO Auto-generated method stub
   }
 
 }

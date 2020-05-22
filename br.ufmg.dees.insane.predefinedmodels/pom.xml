@@ -45,13 +45,89 @@
       <groupId>${project.groupId}</groupId>
       <artifactId>solution</artifactId>
       <version>${project.version}</version>
+<<<<<<< HEAD
+=======
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
       <artifactId>util</artifactId>
       <version>${project.version}</version>
     </dependency>
+        <!-- Axis 2 dependencies -->
+    <dependency>
+      <groupId>org.apache.axis2</groupId>
+      <artifactId>axis2</artifactId>
+      <version>1.6.1</version>
+>>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>util</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+<<<<<<< HEAD
+=======
+    <dependency>
+      <groupId>org.apache.ws.commons.axiom</groupId>
+      <artifactId>axiom-api</artifactId>
+      <version>1.2.4</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.ws.commons.axiom</groupId>
+      <artifactId>axiom-impl</artifactId>
+      <version>1.2.4</version>
+    </dependency>
+
+    <!-- Others dependencies -->
+    <dependency>
+      <groupId>javax.activation</groupId>
+      <artifactId>activation</artifactId>
+      <version>1.1</version>
+    </dependency>
+    <dependency>
+      <groupId>javax.xml.bind</groupId>
+      <artifactId>jsr173_api</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.bea.xml</groupId>
+      <artifactId>jsr173-ri</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>commons-logging</groupId>
+      <artifactId>commons-logging</artifactId>
+      <version>1.1</version>
+    </dependency>
+    <dependency>
+      <groupId>net.java.dev.stax-utils</groupId>
+      <artifactId>stax-utils</artifactId>
+      <version>20060502</version>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+    </dependency>
+
+    <!-- JOGL dependencies -->
+    <dependency>
+      <groupId>org.jogamp.gluegen</groupId>
+      <artifactId>gluegen-rt-main</artifactId>
+      <version>2.3.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.jogl</groupId>
+      <artifactId>jogl-all-main</artifactId>
+      <version>2.3.0</version>
+    </dependency>
+    <!-- JOGL dependencies -->
+>>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
 
   </dependencies>
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
   </project>

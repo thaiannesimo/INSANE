@@ -57,7 +57,7 @@ public class EligehausenBondLawTest extends TestCase {
     eligehausenTest.setS3(11);
     eligehausenTest.setTmax(13.5);
     eligehausenTest.setTf(5);
-    eligehausenTest.setAlpha(0.4);
+    eligehausenTest.setAlfa(0.4);
 
     slip.setElement(0, 0.5);
     slip.setElement(1, 2);

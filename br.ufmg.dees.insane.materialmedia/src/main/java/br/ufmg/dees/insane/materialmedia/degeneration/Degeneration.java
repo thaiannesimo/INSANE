@@ -473,6 +473,7 @@ public abstract class Degeneration implements Serializable {
     idgs.add(new MicroplaneDegenerationLeukartSimo());
     idgs.add(new MicroplaneDegenerationOzbolt());
     idgs.add(new PrescribedDegeneration());
+    idgs.add(new PrescribedDegenerationBar());    
     idgs.add(new Solid());
     idgs.add(new Thickness());
     return idgs;
@@ -487,7 +488,7 @@ public abstract class Degeneration implements Serializable {
     ArrayList<Degeneration> all = Degeneration.getInstanciables();
     for (int i = 0; i < all.size(); i++) {
       Degeneration d = all.get(i);
-      if (d.getLabel().equals(s.trim())) {
+      if (d.getClass().getName().substring(47).equals(s.trim())) {
         return d;
       }
     }
@@ -569,6 +570,9 @@ public abstract class Degeneration implements Serializable {
     }
     if (deg instanceof MicroplaneDegenerationOzbolt) {
       return MicroplaneDegenerationOzbolt.class.getSimpleName();
+    }
+    if (deg instanceof PrescribedDegenerationBar) {
+      return PrescribedDegenerationBar.class.getSimpleName();
     }
     if (deg instanceof PrescribedDegeneration) {
       return PrescribedDegeneration.class.getSimpleName();

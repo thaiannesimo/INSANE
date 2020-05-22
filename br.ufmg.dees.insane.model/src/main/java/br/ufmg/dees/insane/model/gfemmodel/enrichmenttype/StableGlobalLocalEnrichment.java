@@ -971,100 +971,105 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
 		return null;
 	}
 
-	@Override
-	public void setEnrichmentParameterX(ArrayList<Integer> parX) {
-		// TODO Auto-generated method stub
-		
-	}
+  @Override
+  public void setEnrichmentParameterX(ArrayList<Integer> parX) {
+    // TODO Auto-generated method stub
 
-	@Override
-	public void setEnrichmentParameterY(ArrayList<Integer> parY) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void setEnrichmentParameters(ArrayList<Integer> parX,
-			ArrayList<Integer> parY, ArrayList<Integer> parZ) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode currentMfreeNode, Element element,
-			ParametricElement parametricElement, AnalysisModel analysisModel) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode, Element element,
-			ParametricElement parametricElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode, Element element,
-			ParametricElement parametricElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode, Element element,
-			ParametricElement parametricElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  }
 
   @Override
-  public int getAddedDofs() {
+  public void setEnrichmentParameterY(ArrayList<Integer> parY) {
     // TODO Auto-generated method stub
-    return 0;
+
+  }
+
+  @Override
+  public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
+      Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
+      Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
+      Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
+      Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+  
+  @Override
+  public int getAddedDofs() {
+    return 2;
+  }
+
+
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
   }
 }

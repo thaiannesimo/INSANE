@@ -27,16 +27,21 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
+ * 
  * Class that represents the linear bond law.
+ * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since September 2012
  */
 
-public class LinearBondLaw implements BondLaw, Serializable {
+public class LinearBondLaw extends BondLaw implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  public static final String DESCRIPTION = "Linear Bond Law";
 
   private double e = 1;
   private String label = "LinearBondLaw";
@@ -50,15 +55,38 @@ public class LinearBondLaw implements BondLaw, Serializable {
 
   /**
    * Constructor with parameters.
+   * 
    * @param el el
    */
   public LinearBondLaw(double el) {
     this.setLabel("LinearBondLaw");
     this.e = el;
   }
+  
+  /**
+   * Constructor with map.
+   * 
+   * @param parameters The parameters of the Bond Law
+   */
+  public LinearBondLaw(HashMap<String, Double> parameters) {
+    this.setLabel("LinearBondLaw");
+    super.setBondLawValues(parameters);
+    
+    this.e = parameters.get(BondLaw.e);
+  } 
+  
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(1);
+    parametersDefault.put(BondLaw.e, 0.0);
+    return parametersDefault;   
+  }
 
   /**
-   * Returns E.
    * @return the e
    */
   public double getE() {
@@ -66,25 +94,30 @@ public class LinearBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * Sets E.
    * @param e e
+   * 
    */
   public void setE(double e) {
     this.e = e;
   }
 
-  @Override
+  /**
+   * @return label
+   */
   public String getLabel() {
     return label;
   }
 
-  @Override
+  /**
+   * @param label the label to set
+   */
   public void setLabel(String label) {
     this.label = label;
   }
 
   /**
    * Returns the value of tangent modulus for a given slip.
+   * 
    * @param slip slip
    * @return Tangent modulus
    */
@@ -94,6 +127,7 @@ public class LinearBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of secant modulus for a given slip.
+   * 
    * @param slip Slip
    * @return Secant modulus
    */
@@ -103,6 +137,7 @@ public class LinearBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of stress for a given slip.
+   * 
    * @param slip slip
    * @return stress
    */
@@ -111,5 +146,4 @@ public class LinearBondLaw implements BondLaw, Serializable {
     double stress = this.getE() * slip;
     return stress;
   }
-
 }

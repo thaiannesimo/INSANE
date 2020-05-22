@@ -179,6 +179,8 @@ public class LineBasedMeshConstructor implements Runnable {
       controller.deSelectAll();
       controller.getView().getDrawingArea().recompose();
       controller.getView().getDrawingArea().display();
+      
+      controller.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
 
       try {
         dlg.dispose();

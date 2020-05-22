@@ -32,12 +32,14 @@ import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScalarDamageConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -176,6 +178,18 @@ public class SoFixedDamageFilter extends ConstitutiveModelFilter implements Seri
     deltaD.scale(-1.0);
 
     return deltaD;
+  }
+
+  @Override
+  public void getDegenerationAverageValues(Degeneration dgn, ArrayList<Degeneration> previousDegenerations) {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void extrapolate(Degeneration dgn, ArrayList<Degeneration> previousDegenerations) {
+    // TODO Auto-generated method stub
+    
   }
 
 }

@@ -83,6 +83,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   private ToleranceControl toleranceControl = new ToleranceControl();
   private double loadFactorMultiplier;
   private SolverType solverType;
+  private double conditionNumber;
 
   /**
    * Constructor method.
@@ -740,5 +741,14 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
     return this.solverType;
   }
 
+  public double getConditionNumber() {
+    return this.conditionNumber;
+  }
+
+  @Override
+  public void setConditionNumber(double cN) {
+    this.conditionNumber = cN;
+    
+  }
 
 }

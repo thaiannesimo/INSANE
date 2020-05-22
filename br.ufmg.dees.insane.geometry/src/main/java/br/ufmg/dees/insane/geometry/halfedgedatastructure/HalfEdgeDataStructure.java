@@ -43,6 +43,7 @@ import java.awt.geom.GeneralPath;
 import java.io.Serializable;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -2314,6 +2315,7 @@ public class HalfEdgeDataStructure implements Serializable {
       opMv.addVertex(coords);
       newV = opMv.getVertex();
       newV.setId(v.getId());
+      newV.getValues().putAll(v.getValues());
     } else {
       newV = newDataStructure.getVertex(coords);
     }
@@ -2454,8 +2456,19 @@ public class HalfEdgeDataStructure implements Serializable {
         opMe.addEdge(p1, p4, e.getShapeCurve());
         edge = opMe.getEdge();
       }
+      
+      // copy internal vertices
+      LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
+      for (int i = 0; i < e.getRightHalfEdge().getInternalVertices().size(); i++) {
+        internalVertices.add(this.copyVertex(e.getRightHalfEdge().getInternalVertices().get(i)));
+        newVerticesList.remove(e.getRightHalfEdge().getInternalVertices().get(i));
+      }
+      edge.getRightHalfEdge().getInternalVertices().addAll(internalVertices);
+      Collections.reverse(internalVertices);
+      edge.getLeftHalfEdge().getInternalVertices().addAll(internalVertices);
 
       edge.setId(e.getId());
+      edge.getValues().putAll(e.getValues());
     } else {
       edge = newDataStructure.getEdge(e.getId());
     }
@@ -2470,6 +2483,8 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param f the face to copy
    */
   private void copyFace(Face f) {
+    Face face = new Face();
+    
     for (int i = 0; i < f.getLoopList().size(); i++) {
       boolean isCircle = false;
       Edge e = new Edge();
@@ -2510,7 +2525,7 @@ public class HalfEdgeDataStructure implements Serializable {
           newEdgesList.remove((Edge) edgesOfFaceList.get(j));
         }
       }
-      Face face = new Face();
+
       // composing the face
       LinkedList<HalfEdge> heList = newDataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
       if (i == 0) { // if external loop, create new face

@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.DeleteVertexFace;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -70,6 +71,7 @@ public class AttributesController extends Controller {
   private NodalLoadsComposer nodalLoadsComposer;
   private ElementLoadsComposer elementLoadsComposer;
   private DiscontinuityComposer discontinuitiesComposer;
+  private SteelReinforcingBarsComposer steelReinforcingBarsComposer;
   private InternalInterfaceAttributes intFrame;
   private LinkedList<Vertex> vertices;
 
@@ -95,6 +97,12 @@ public class AttributesController extends Controller {
     edgesComposer = new EdegesComposer(this.view, this.getModel());
     edgesComposer.getVisualizable().setIsOn(true);
     this.addComposer(edgesComposer);
+
+    if (intFrame.getCombinable() instanceof PlaneStaticAnalysis) {
+      steelReinforcingBarsComposer = new SteelReinforcingBarsComposer(this.view, ((PlaneStaticAnalysis) intFrame.getCombinable()).getBarsDataStructure());
+      steelReinforcingBarsComposer.getVisualizable().setIsOn(true);
+      this.addComposer(steelReinforcingBarsComposer);      
+    }
 
     nodesComposer = new VerticesComposer(this.view, this.getModel());
     nodesComposer.getVisualizable().setIsOn(true);
@@ -135,7 +143,7 @@ public class AttributesController extends Controller {
     discontinuitiesComposer = new DiscontinuityComposer(this.view, this.getModel());
     discontinuitiesComposer.getVisualizable().setIsOn(true);
     this.addComposer(discontinuitiesComposer);
-
+    
   }
 
   /** Composes the lists of draws. */

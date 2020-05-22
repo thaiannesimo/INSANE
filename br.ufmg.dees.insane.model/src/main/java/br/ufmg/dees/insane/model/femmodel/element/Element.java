@@ -212,7 +212,16 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /** Checker if this element is divided by a crack. */
   private boolean isSplit = false;
-
+  
+  /** Checker if the element is fully divided by a crack. */
+  private boolean isFullyDivided = false;
+  
+  /** Checker if this element contains a crack tip. */
+  private boolean isCrackTipInside = false;
+  
+  /** Check if this element has its numerical integration redefined. */
+  private boolean isRedefined = false;
+  
   private int integrationPointType = 0;
 
   /**
@@ -1142,11 +1151,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @return nodalInternalVar The Extrapolated Internal Variables in all element
    *         nodes.
    */
-  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue,
+      double infValue, ArrayList<Degeneration> dgs) {
     ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
     IMatrix allValues = new IMatrix(nRow, nCols);
     for (int i = 0; i < nCols; i++) {
-      Degeneration dg = (this.getDegenerations().get(i));
+      Degeneration dg = (dgs.get(i));
       coords.add(dg.getRepresentation().getNaturalcoords());
       IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
       for (int j = 0; j < iv.getSize(); j++) {
@@ -1475,6 +1485,39 @@ public abstract class Element implements Serializable, Comparable<Element> {
     }
     stepRst.setSize(3);
     return (new IPoint3d(stepRst.getElement(0), stepRst.getElement(1), stepRst.getElement(2)));
+  }
+
+  /**
+   * METHOD IMPLEMENTED IN HUMBERTOS'S BRANCH - JUST COPIED HERE
+   * 
+   * Returns the natural coordinates of a given point.
+   * 
+   * <p>*NOTE 1*: This method is equal to {@link #getNaturalCoords(IPoint3d)},
+   * but returns a INaturalCoords object, instead of a IPoint3d, which makes
+   * more sense. Like {@link #getNaturalCoords(IPoint3d)}, it assumes that
+   * 'point' belongs to the element.
+   * 
+   * <p>*NOTE 2*: As {@link #getNaturalCoords(IPoint3d)} works properly just for
+   * quadrilateral/tetrahedral elements, which have regular quadratures, this
+   * method will fail for triangular-like elements. So, it might be override by
+   * these element types.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param point The XYZ coordinates of the point.
+   * @return naturalCoords The natural coordinates of the point.
+   */
+  public INaturalCoords getNaturalCoords2(IPoint3d point) {
+    /*
+     * This is a workaround to transform the IPoint3d object to a INaturalCoords
+     * object.
+     */
+    IPoint3d naturalCoordsInPoint3d = getNaturalCoords(point);
+    INaturalCoords naturalCoords = new INaturalCoords();
+    naturalCoords.setCsi1(naturalCoordsInPoint3d.getX());
+    naturalCoords.setCsi2(naturalCoordsInPoint3d.getY());
+    naturalCoords.setCsi3(naturalCoordsInPoint3d.getZ());
+    return naturalCoords;
   }
 
   /**
@@ -2137,6 +2180,35 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
+   * @return the isCrackTipInside
+   */
+  public boolean isCrackTipInside() {
+    return isCrackTipInside;
+  }
+
+  /**
+   * @param isSplit the isCrackTipInside to set
+   */
+  public void setCrackTipInside(boolean isCrackTipInside) {
+    this.isCrackTipInside = isCrackTipInside;
+  }
+  
+  
+  /**
+   * @return isFullyDivided
+   */
+  public boolean isFullyDivided() {
+    return isFullyDivided;
+  }
+
+  /**
+   * @param isFullyDivided the isFullyDivided to set
+   */
+  public void setFullyDivided(boolean isFullyDivided) {
+    this.isFullyDivided = isFullyDivided;
+  }
+  
+  /**
    * Returns the IntegrationPointType of this Element (working for
    * ParametricElement.Bar).
    * 
@@ -2155,6 +2227,39 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;
+  }
+  
+  /** Return true if the element had his numerical integration redefined or false
+   * otherwise. Utilized for numerical integration strategies associated with elements
+   * that are cut by a crack.
+   * 
+   * @return the isRedefined
+   */
+  public boolean isRedefined() {
+    return isRedefined;
+  }
+  
+  /** Sets true if the element had his numerical integration redefined or false
+   * otherwise. Utilized for numerical integration strategies associated with elements
+   * that are cut by a crack.
+   * 
+   * @param isRedefined the isRedefined to set
+   */
+  public void setRedefined(boolean isRedefined) {
+    this.isRedefined = isRedefined;
+  }
+  
+  /** Return the list of element's corner vertices.
+ * @return the corner vertices list
+ */
+  public ArrayList<ElementNode> getCornerVertices(){
+	  throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue,
+      double infValue) {
+    // TODO Auto-generated method stub
+    return null;
   }
 
 }

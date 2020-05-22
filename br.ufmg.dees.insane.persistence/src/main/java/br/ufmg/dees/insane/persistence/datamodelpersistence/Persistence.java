@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration
 import br.ufmg.dees.insane.materialmedia.material.BondLaw;
 import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgEs;
-import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgLs;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgLS;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawXu;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
@@ -2767,7 +2767,7 @@ public abstract class Persistence extends Observable implements Observer {
       bl = new CohesiveLawHillerborgEs();
     }
     if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveLawHillerborgLS")) {
-      bl = new CohesiveLawHillerborgLs();
+      bl = new CohesiveLawHillerborgLS();
     }
     if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveLawXu")) {
       bl = new CohesiveLawXu();
@@ -2816,7 +2816,7 @@ public abstract class Persistence extends Observable implements Observer {
       internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA"));
       if (!(internalXmlElement == null)) {
         text = internalXmlElement.getText().trim();
-        ((EligehausenBondLaw) bl).setAlpha(Double.parseDouble(text));
+        ((EligehausenBondLaw) bl).setAlfa(Double.parseDouble(text));
       }
     }
     if (bl instanceof HawkinsBondLaw) {
@@ -2862,22 +2862,22 @@ public abstract class Persistence extends Observable implements Observer {
       internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA1"));
       if (!(internalXmlElement == null)) {
         text = internalXmlElement.getText().trim();
-        ((DoerrBondLaw) bl).setAlpha1(Double.parseDouble(text));
+        ((DoerrBondLaw) bl).setAlfa1(Double.parseDouble(text));
       }
       internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA2"));
       if (!(internalXmlElement == null)) {
         text = internalXmlElement.getText().trim();
-        ((DoerrBondLaw) bl).setAlpha2(Double.parseDouble(text));
+        ((DoerrBondLaw) bl).setAlfa2(Double.parseDouble(text));
       }
       internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA3"));
       if (!(internalXmlElement == null)) {
         text = internalXmlElement.getText().trim();
-        ((DoerrBondLaw) bl).setAlpha3(Double.parseDouble(text));
+        ((DoerrBondLaw) bl).setAlfa3(Double.parseDouble(text));
       }
       internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA4"));
       if (!(internalXmlElement == null)) {
         text = internalXmlElement.getText().trim();
-        ((DoerrBondLaw) bl).setAlpha4(Double.parseDouble(text));
+        ((DoerrBondLaw) bl).setAlfa4(Double.parseDouble(text));
       }
       internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "fct"));
       if (!(internalXmlElement == null)) {
@@ -2919,22 +2919,22 @@ public abstract class Persistence extends Observable implements Observer {
       }
     }
 
-    if (bl instanceof CohesiveLawHillerborgLs) {
+    if (bl instanceof CohesiveLawHillerborgLS) {
 
       internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "ft"));
       if (!(internalXmlElement == null)) {
         text = internalXmlElement.getText().trim();
-        ((CohesiveLawHillerborgLs) bl).setFt(Double.parseDouble(text));
+        ((CohesiveLawHillerborgLS) bl).setFt(Double.parseDouble(text));
       }
       internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "we"));
       if (!(internalXmlElement == null)) {
         text = internalXmlElement.getText().trim();
-        ((CohesiveLawHillerborgLs) bl).setWe(Double.parseDouble(text));
+        ((CohesiveLawHillerborgLS) bl).setWe(Double.parseDouble(text));
       }
       internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "wc"));
       if (!(internalXmlElement == null)) {
         text = internalXmlElement.getText().trim();
-        ((CohesiveLawHillerborgLs) bl).setWc(Double.parseDouble(text));
+        ((CohesiveLawHillerborgLS) bl).setWc(Double.parseDouble(text));
       }
     }
 

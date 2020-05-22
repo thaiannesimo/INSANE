@@ -131,8 +131,7 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     }
     return matrixN;
   }
-
-  @Override
+  
   public IMatrix getStateVariablesOperator(IMatrix matrixD, IMatrix n) {
     int nNodes = matrixD.getNumCol();
     IMatrix matrixDn = new IMatrix(6, (3 * nNodes));

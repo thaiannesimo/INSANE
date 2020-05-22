@@ -164,7 +164,8 @@ public class PlaneStrain extends Plane implements Serializable {
     ds.setElement(2, 2, gxy / k);
     
     ds.setScale(k);
-
+    
+   
     return ds;
   }
 

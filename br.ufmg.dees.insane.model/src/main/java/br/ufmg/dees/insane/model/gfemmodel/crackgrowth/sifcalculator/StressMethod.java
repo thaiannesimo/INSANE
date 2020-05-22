@@ -303,6 +303,7 @@ public class StressMethod {
   }
   
   /**
+<<<<<<< HEAD
    * A method to calculate modeI SIF from the Sigma_xy around the crack.
    * @return ArrayList<ArrayList<Double>> KII
    * @throws Exception
@@ -475,4 +476,19 @@ public class StressMethod {
     return area;
   }
 
+  public IPoint3d getCrackTipPoint() {
+    return crackTipPoint;
+  }
+
+  public void setCrackTipPoint(IPoint3d crackTipPoint) {
+    this.crackTipPoint = crackTipPoint;
+  }
+
+  public ArrayList<Element> getListOfCrackedElements() {
+    return listOfCrackedElements;
+  }
+
+  public void setListOfCrackedElements(ArrayList<Element> listOfCrackedElements) {
+    this.listOfCrackedElements = listOfCrackedElements;
+  }
 }

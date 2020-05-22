@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.predefinedmodels;
 
+import org.junit.Ignore;
+
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemmodel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemmodel.integration.BemRegularIntegrator;
@@ -52,10 +54,7 @@ import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ShapeTypeSelector;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import junit.framework.TestCase;
-
-import org.junit.Ignore;
 
 /**
  * A test for the preDefinedModels RectangularStrip1 problem with PURE BENDING boundary conditions. This class tests and

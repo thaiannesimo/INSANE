@@ -27,136 +27,167 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
- * Class that represents the bond law proposed by Eligehausen for monotonic loading.
+ * 
+ * Class that represents the bond law proposed by Eligehausen for monotonic
+ * loading.
+ * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since August 2012,last modified July 2012
  */
 
-public class DoerrBondLaw implements BondLaw, Serializable {
+public class DoerrBondLaw extends BondLaw implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  public static final String DESCRIPTION = "Doerr Bond Law";
 
-  private double alpha1 = 0.001;
+  private double alfa1 = 0.001;
 
-  private double alpha2 = 0.003;
+  private double alfa2 = 0.003;
 
-  private double alpha3 = 0.011;
+  private double alfa3 = 0.011;
 
-  private double alpha4 = 0.4;
+  private double alfa4 = 0.4;
 
-  private double alpha;
+  private double alfa;
 
   private double fct = 13500;
 
   private double sf = 5000;
 
-  private String label = "";
+  private String label = "DoerrBondLaw";
 
   /**
    * Constructor without parameters.
    */
   public DoerrBondLaw() {
     this.setLabel("DoerrBondLaw");
-    alpha = alpha1 * alpha2 * alpha3 * alpha4;
+    alfa = alfa1 * alfa2 * alfa3 * alfa4;
   }
 
   /**
    * Constructor with parameters.
-   * @param alpha1 alpha1
-   * @param alpha2 alpha2
-   * @param alpha3 alpha3
-   * @param alpha4 alpha4
+   * 
+   * @param alfa1 alfa1
+   * @param alfa2 alfa2
+   * @param alfa3 alfa3
+   * @param alfa4 alfa4
    * @param sf sf
    * @param fct fct
    */
-  public DoerrBondLaw(double alpha1, double alpha2, double alpha3, double alpha4, double sf, double fct) {
+  public DoerrBondLaw(double alfa1, double alfa2, double alfa3, double alfa4, double sf, double fct) {
     this.setLabel("DoerrBondLaw");
-    this.alpha1 = alpha1;
-    this.alpha2 = alpha2;
-    this.alpha3 = alpha3;
-    this.alpha4 = alpha4;
+    this.alfa1 = alfa1;
+    this.alfa2 = alfa2;
+    this.alfa3 = alfa3;
+    this.alfa4 = alfa4;
     this.sf = sf;
     this.fct = fct;
-    alpha = alpha1 * alpha2 * alpha3 * alpha4;
+    alfa = alfa1 * alfa2 * alfa3 * alfa4;
 
   }
-
+  
   /**
-   * Returns the alpha1.
-   * @return the alpha1
+   * Constructor with map.
+   * 
+   * @param parameters The parameters of the Bond Law
    */
-  public double getAlpha1() {
-    return alpha1;
-  }
-
+  public DoerrBondLaw(HashMap<String, Double> parameters) {
+    this.setLabel("DoerrBondLaw");
+    super.setBondLawValues(parameters);
+    
+    this.alfa1 = parameters.get(BondLaw.alfa1);
+    this.alfa2 = parameters.get(BondLaw.alfa2);
+    this.alfa3 = parameters.get(BondLaw.alfa3);
+    this.alfa4 = parameters.get(BondLaw.alfa4);
+    this.sf = parameters.get(BondLaw.sf);
+    this.fct = parameters.get(BondLaw.fct);
+    alfa = alfa1 * alfa2 * alfa3 * alfa4;
+  }   
+  
   /**
-   * Sets the alpha1.
-   * @param alpha1 the alpha1 to set
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
    */
-  public void setAlpha1(double alpha1) {
-    this.alpha1 = alpha1;
-  }
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(6);
+    parametersDefault.put(BondLaw.alfa1, 0.0);
+    parametersDefault.put(BondLaw.alfa2, 0.0);
+    parametersDefault.put(BondLaw.alfa3, 0.0);
+    parametersDefault.put(BondLaw.alfa4, 0.0);
+    parametersDefault.put(BondLaw.sf, 0.0);
+    parametersDefault.put(BondLaw.fct, 0.0);
+    return parametersDefault;   
+  }  
 
   /**
-   * Returns the alpha2.
-   * @return the alpha2
+   * @return the alfa1
    */
-  public double getAlpha2() {
-    return alpha2;
+  public double getAlfa1() {
+    return alfa1;
   }
 
   /**
-   * Sets the alpha2.
-   * @param alpha2 the alpha2 to set
+   * @param alfa1 the alfa1 to set
    */
-  public void setAlpha2(double alpha2) {
-    this.alpha2 = alpha2;
+  public void setAlfa1(double alfa1) {
+    this.alfa1 = alfa1;
   }
 
   /**
-   * Returns the alpha3.
-   * @return the alpha3
+   * @return the alfa2
    */
-  public double getAlpha3() {
-    return alpha3;
+  public double getAlfa2() {
+    return alfa2;
   }
 
   /**
-   * Sets the alpha3.
-   * @param alpha3 the alpha3 to set
+   * @param alfa2 the alfa2 to set
    */
-  public void setAlpha3(double alpha3) {
-    this.alpha3 = alpha3;
+  public void setAlfa2(double alfa2) {
+    this.alfa2 = alfa2;
   }
 
   /**
-   * Returns the alpha4.
-   * @return the alpha4
+   * @return the alfa3
    */
-  public double getAlpha4() {
-    return alpha4;
+  public double getAlfa3() {
+    return alfa3;
   }
 
   /**
-   * Sets the alpha4.
-   * @param alpha4 the alpha4 to set
+   * @param alfa3 the alfa3 to set
    */
-  public void setAlpha4(double alpha4) {
-    this.alpha4 = alpha4;
+  public void setAlfa3(double alfa3) {
+    this.alfa3 = alfa3;
   }
 
   /**
-   * Returns the alpha.
-   * @return the alpha
+   * @return the alfa4
    */
-  public double getAlpha() {
-    return alpha;
+  public double getAlfa4() {
+    return alfa4;
   }
 
   /**
-   * Returns the fct.
+   * @param alfa4 the alfa4 to set
+   */
+  public void setAlfa4(double alfa4) {
+    this.alfa4 = alfa4;
+  }
+
+  /**
+   * @return the alfa
+   */
+  public double getAlfa() {
+    return alfa;
+  }
+
+  /**
    * @return the fct
    */
   public double getFct() {
@@ -164,7 +195,6 @@ public class DoerrBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the fct.
    * @param fct the tmax to set
    */
   public void setFct(double fct) {
@@ -172,7 +202,6 @@ public class DoerrBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the sf.
    * @return the sf
    */
   public double getSf() {
@@ -180,25 +209,29 @@ public class DoerrBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the sf.
    * @param sf the sf to set
    */
   public void setSf(double sf) {
     this.sf = sf;
   }
 
-  @Override
+  /**
+   * @return the label
+   */
   public String getLabel() {
     return label;
   }
 
-  @Override
+  /**
+   * @param label the label to set
+   */
   public void setLabel(String label) {
     this.label = label;
   }
 
   /**
    * Returns the value of tangent modulus for a given slip.
+   * 
    * @param slip slip
    * @return Tangent modulus
    */
@@ -208,7 +241,7 @@ public class DoerrBondLaw implements BondLaw, Serializable {
     double s = Math.abs(slip);
 
     if (s < sf) {
-      tm = alpha * fct * (4.2 * Math.pow(s, 2) - 9 * s * sf + 5 * Math.pow(sf, 2)) / Math.pow(sf, 3);
+      tm = alfa * fct * (4.2 * Math.pow(s, 2) - 9 * s * sf + 5 * Math.pow(sf, 2)) / Math.pow(sf, 3);
 
     } else {
       tm = 0.000000000000000000000000001;
@@ -218,6 +251,7 @@ public class DoerrBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of secant modulus for a given slip.
+   * 
    * @param slip Slip
    * @return Secant modulus
    */
@@ -233,6 +267,7 @@ public class DoerrBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of stress for a given slip.
+   * 
    * @param slip slip
    * @return stress
    */
@@ -241,13 +276,12 @@ public class DoerrBondLaw implements BondLaw, Serializable {
     double s = Math.abs(slip);
     double stress = 0;
     if (s < sf) {
-      stress = fct * (alpha * (5 * (s / sf) - 4.5 * Math.pow((s / sf), 2) + 1.4 * Math.pow(s / sf, 3)));
+      stress = fct * (alfa * (5 * (s / sf) - 4.5 * Math.pow((s / sf), 2) + 1.4 * Math.pow(s / sf, 3)));
     } else {
 
-      stress = 0.9 * alpha;
+      stress = 0.9 * alfa;
     }
 
     return stress;
   }
-
 }

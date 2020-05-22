@@ -36,8 +36,10 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -113,6 +115,7 @@ public class GFemElement extends ParametricElement {
    */
   public static final String LOCAL_TWINS = "LOCAL_TWINS";
 
+  /** DiscontinuityType. */
   private String discontinuityType;
   
   private String discontTypeLabel;
@@ -298,11 +301,11 @@ public class GFemElement extends ParametricElement {
    *         nodes.
    */
   public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue,
-      double infValue) {
+      double infValue, ArrayList<Degeneration> dgs) {
     ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
     IMatrix allValues = new IMatrix(nRow, nCols);
     for (int i = 0; i < nCols; i++) {
-      Degeneration dg = (this.elm.getDegenerations().get(i));
+      Degeneration dg = (dgs.get(i));
       coords.add(dg.getRepresentation().getNaturalcoords());
       IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
       // IVector iv = getPointInternalVariables(dg);
@@ -1695,6 +1698,80 @@ public class GFemElement extends ParametricElement {
    *         of the surfaces of the analyzed crack at provided point.
    * 
    */
+  public IVector getCrackOpening(double[] p, String crackLabel) {
+    IMatrix cN = this.getCartesianNodalCoordsMatrix();
+    // IMatrix localDerivates = ((EnrichedShape)
+    // this.getShape()).getOriginalShape().getDerivedShapeFunction(p, cN);
+    // IVector shape = ((EnrichedShape)
+    // this.getShape()).getOriginalShape().getShapeFunction(p, cN);
+    // IMatrix n =
+    // this.getAnalysisModel().getStateVariablesOperator(localDerivates, shape,
+    // cN);
+    IMatrix nCrack = this.getStatesVariablesOperatorOnCrack(p, crackLabel);
+
+    // IVector crackDOFs = new IVector(n.getNumCol());
+    IVector crackTest = new IVector(nCrack.getNumCol());
+
+    int dominion = this.getAnalysisModel().getDominion();
+
+    // PointValues dofLabels;
+    // PointValues degreesOfFreedom;
+    // for (int i = 0; i < this.getIncidence().size(); i++) {
+    // dofLabels =
+    // this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS);
+    // degreesOfFreedom =
+    // this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE);
+    // int k = 0;
+    // for (int j = 0; j < dofLabels.getSize(); j++) {
+    // if (dofLabels.getStringPointValue(j).contains("-" + crackLabel + "-")) {
+    // crackDOFs.setElement(dominion * i + k,
+    // degreesOfFreedom.getDoublePointValue(j));
+    // k++;
+    // }
+    // }
+    // }
+
+    PointValues dofLabels;
+    PointValues degreesOfFreedom;
+
+    int k = 0;
+    for (int i = 0; i < this.getIncidence().size(); i++) {
+      dofLabels = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS);
+      degreesOfFreedom = this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE);
+      for (int j = 0; j < dofLabels.getSize(); j++) {
+        crackTest.setElement(k, degreesOfFreedom.getDoublePointValue(j));
+        k++;
+      }
+    }
+
+//    IVector globalDisplacements = n.mul(crackDOFs);
+    IVector globalTest = nCrack.mul(crackTest);
+    IPoint3d pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+    IPoint3d pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+
+    IMatrix l = DiscontinuityByGfem.getLocalCrackMatrixTransformation(pIni, pFin, dominion);
+
+    IVector localDisplacements = l.mul(globalTest);
+
+    return localDisplacements;
+  }
+
+  /**
+   * Returns the normal and tangential displacements associated with separation
+   * of the surfaces of the crack in analysis at provided point. Note: The
+   * normal and tangential displacements are computed in a local system
+   * coordinates relative to normal and tangential direction, respectively, of
+   * the crack surface.
+   * 
+   * @param p
+   *          The provided point, in local coordinates of this element, located
+   *          at crack line domain.
+   * @param crackLabel
+   *          The label of the crack in analysis.
+   *
+   * @return The normal and tangential displacements associated with separation
+   *         of the surfaces of the analyzed crack at provided point. By Malekan
+   */
   public IVector getCrackOpening(double[] p, String crackLabel, String discontinuityType) {
     IMatrix cN = this.getCartesianNodalCoordsMatrix();
     IMatrix localDerivates = ((EnrichedShape) this.getShape()).getOriginalShape().getDerivedShapeFunction(p, cN);
@@ -1738,6 +1815,9 @@ public class GFemElement extends ParametricElement {
     } else if (discontinuityType.equals(LEFMcrackGrowthByGfem.class.getSimpleName())) {
       pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT);
       pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
+    } else if (discontinuityType.equals(LefmCrackGrowthByGfem.class.getSimpleName())) {
+      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT);
+      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT);
     }
 
     IVector crackOrientation = new IVector(
@@ -1771,7 +1851,7 @@ public class GFemElement extends ParametricElement {
   public void setDiscontinuityType(String discontinuityType) {
     this.discontinuityType = discontinuityType;
   }
-  
+
   public String getDiscontTypeLabel() {
     return discontTypeLabel;
   }
@@ -1779,4 +1859,58 @@ public class GFemElement extends ParametricElement {
   public void setDiscontTypeLabel(String discontTypeLabel) {
     this.discontTypeLabel = discontTypeLabel;
   }
+
+  /**
+   * Mounts states variables operator matrix for representing the jump produced
+   * by the crack in a cohesive model of a 2-D problem
+   * 
+   * @param crackNaturalCoords
+   *          integration point on crack
+   * @param keys
+   *          arrayList containing the keys for crack enrichment
+   * @param i
+   *          integer used to determine position in the loop of arrayList keys
+   * @return nCrack states variables operator matrix representing the jump on
+   *         crack
+   * @by Thaianne Oliveira
+   */
+
+  public IMatrix getStatesVariablesOperatorOnCrack(double[] crackNaturalCoords, String key) {
+    IMatrix nCrack = new IMatrix(2, this.getNumberOfDegreesOfFreedom());
+    IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+    IVector naturalCoordsInGlobalCoords = this.getCartesianPointCoords(crackNaturalCoords);
+    IVector shapeFunction = ((EnrichedShape) this.getShape()).getOriginalShape().getShapeFunction(crackNaturalCoords,
+        cartesianNodalCoordsMatrix);
+    PointValues dofLabels;
+    ArrayList<EnrichmentType> enrichmentArray;
+    EnrichmentType enrich;
+    ArrayList<Double> jumpFunction = new ArrayList<Double>();
+    int column = 0;
+    for (int j = 0; j < this.getIncidence().size(); j++) {
+      dofLabels = this.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
+      enrichmentArray = this.getIncidence().get(j).getNode().getArrayNodeValues(Node.ENRICHMENT_TYPE);
+      int contEnrichArray = enrichmentArray.size();
+      for (int n = 0; n < contEnrichArray; n++) {
+        enrich = enrichmentArray.get(n);
+        if (enrich.isThisACohesiveCrackEnrichment()) {
+          jumpFunction = enrich.getJumpAtEnrichmentFunctionOnCrack(naturalCoordsInGlobalCoords,
+              this.getIncidence().get(j));
+        }
+      }
+      int m = 0;
+      for (int k = 0; k < dofLabels.getSize(); k++) {
+        if (dofLabels.getStringPointValue(k).contains("-" + key + "-")) {
+          if (k % 2 == 0) {
+            nCrack.setElement(0, column, shapeFunction.getElement(j) * jumpFunction.get(m));
+          } else {
+            nCrack.setElement(1, column, shapeFunction.getElement(j) * jumpFunction.get(m));
+          }
+          m++;
+        }
+        column++;
+      }
+    }
+    return nCrack;
+  }
+
 }

@@ -469,9 +469,18 @@ public abstract class Material implements Serializable, Documentable {
     if (ConcreteCohesiveCrack.class.getSimpleName().equals(mat)) {
       material = new ConcreteCohesiveCrack();
     }
+    if (BondSlipBySpring.class.getSimpleName().equals(mat)) {
+      material = new BondSlipBySpring();
+    }
+    if (BondSlipByContact.class.getSimpleName().equals(mat)) {
+      material = new BondSlipByContact();
+    } 
+    if (BondSlipByEmbeddedBar.class.getSimpleName().equals(mat)) {
+      material = new BondSlipByEmbeddedBar();
+    } 
     if (LinearElasticIsotropic.class.getSimpleName().equals(mat)) {
       material = new LinearElasticIsotropic();
-    }
+    } 
     if (PolarLinearElasticIsotropic.class.getSimpleName().equals(mat)) {
       material = new PolarLinearElasticIsotropic();
     }
@@ -696,6 +705,15 @@ public abstract class Material implements Serializable, Documentable {
   public static String getNameOfInstance(Material mat) {
     if (mat instanceof ConcreteCohesiveCrack) {
       return ConcreteCohesiveCrack.class.getSimpleName();
+    }
+    if (mat instanceof BondSlipBySpring) {
+      return BondSlipBySpring.class.getSimpleName();
+    }
+    if (mat instanceof BondSlipByContact) {
+      return BondSlipByContact.class.getSimpleName();
+    }
+    if (mat instanceof BondSlipByEmbeddedBar) {
+      return BondSlipByEmbeddedBar.class.getSimpleName();
     }
     if (mat instanceof LinearElasticIsotropic) {
       return LinearElasticIsotropic.class.getSimpleName();
@@ -922,6 +940,9 @@ public abstract class Material implements Serializable, Documentable {
   public static boolean requiresDamageLaw(Material mat) {
     if (mat instanceof ConcreteCohesiveCrack) {
       return false;
+    }
+    if (mat instanceof LinearElasticIsotropicBondSlip) {
+      return false; // requer mais de uma
     }
     if (mat instanceof LinearElasticIsotropic) {
       return false;

@@ -930,7 +930,7 @@ public class NewLefmCrackGrowthByGfem {
             // first
             // point near to outer boundary of the problem
             if (this.isFirstElemOnOuterBoundary) {
-              double distance = ComputationalGeometry.PointToLineDistance(
+              double distance = ComputationalGeometry.pointToLineDistance(
                   this.FirstElemOnOuterBoundEdges.getNodes().get(0),
                   this.FirstElemOnOuterBoundEdges.getNodes().get(this.FirstElemOnOuterBoundEdges.getNodes().size() - 1),
                   firstElementPoint);
@@ -1375,7 +1375,7 @@ public class NewLefmCrackGrowthByGfem {
           // last point
           // near to outer boundary of the problem
           if (this.isLastElemOnOuterBoundary) {
-            double distance = ComputationalGeometry.PointToLineDistance(
+            double distance = ComputationalGeometry.pointToLineDistance(
                 this.LastElemOnOuterBoundEdges.getNodes().get(0),
                 this.LastElemOnOuterBoundEdges.getNodes().get(this.LastElemOnOuterBoundEdges.getNodes().size() - 1),
                 secondElementPoint);

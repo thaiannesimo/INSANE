@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
@@ -138,18 +139,20 @@ public abstract class EnrichmentType {
 	 * @param s The string label of the EnrichmentType to be created
 	 * @return A instance of PEnrichmentType according with its label
 	 */
-	public static EnrichmentType createInstance(String s) {
-		if (s.equals("CrackEnrichment")) {
-			return new CrackEnrichmentMode1();
-		} else if (s.equals("GlobalLocalEnrichment")) {
-			return new GlobalLocalEnrichment();
-		} else if (s.equals("PolynomialEnrichment")) {
-			return new PolynomialEnrichment();
-		} else if (s.equals("TrigonometricEnrichment")) {
-			return new TrigonometricEnrichment();
-		}
-		return null;
-	}
+  public static EnrichmentType createInstance(String s) {
+    if (s.equals("CrackEnrichment")) {
+      return new CrackEnrichmentMode1();
+    } else if (s.equals("GlobalLocalEnrichment")) {
+      return new GlobalLocalEnrichment();
+    } else if (s.equals("PolynomialEnrichment")) {
+      return new PolynomialEnrichment();
+    } else if (s.equals("TrigonometricEnrichment")) {
+      return new TrigonometricEnrichment();
+    } else if (s.equals("StableEnrichmentType")) {
+      return new StableEnrichmentType();
+    }
+    return null;
+  }
 
 	/**
 	 * @return NumberOfParameters
@@ -320,8 +323,117 @@ public abstract class EnrichmentType {
 	
   /**
    * @return the number of dofs added by the enrichment multipliers
-   */
- 
+   */ 
   public abstract int getAddedDofs ();
+
+  /**
+   * Computes the jump on the value of the enrichment multipliers on a crack
+   * 
+   * @param naturalCoordsInGlobalCoords
+   *          vector with global coordinates of crack point
+   * @param currentNode
+   *          current node
+   * @return an ArrayList containing the value of jump of the enrichment
+   *         function (difference between the values of multipliers on the
+   *         crack, since the function is doubly defined). It was supposed that
+   *         the problem dimension is 2
+   */
+
+  public abstract ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode);
+
+  /**
+   * Method create to identify the types of enrichment functions used in the
+   * simulation of cohesive crack growth, in order to construct the variables
+   * states operator correctly on the jump
+   * 
+   * @return true if the enrichment is used in that kind of model, and false if
+   *         it is not
+   */
+
+  public abstract boolean isThisACohesiveCrackEnrichment();
+
+  /**
+   * Method to get initial point of a crack in order to apply the integration
+   * strategy. Suitable only for CrackEnrichmentMode1, CrackEnrichmentMode2 and
+   * CohesiveCrackEnrichment
+   * 
+   * @by Bruna Caroline
+   * @return initialPoint
+   */
+
+  public ArrayList<Double> getInitialPoint() {
+    return null;
+  }
+
+  /**
+   * Method to get the intersection point of a crack with an edge in order to
+   * apply the integration strategy. Suitable only for CrackEnrichmentMode1,
+   * CrackEnrichmentMode2 and CohesiveCrackEnrichment
+   * 
+   * @by Bruna Caroline
+   * @return intersectionPoint
+   */
+
+  public IPoint3d getCrackIntersectionPoint() {
+    return null;
+  }
+
+  /**
+   * Method to set the intersection point of a crack with an edge in order to
+   * apply the integration strategy. Suitable only for CrackEnrichmentMode1,
+   * CrackEnrichmentMode2 and CohesiveCrackEnrichment
+   * 
+   * @by Bruna Caroline
+   * @param intersectionPoint
+   */
+
+  public void setCrackIntersectionPoint(IPoint3d crackMouth) {
+  }
+
+  /**
+   * Method to get the orientation of a crack in order to apply the integration
+   * strategy. Suitable only for CrackEnrichmentMode1, CrackEnrichmentMode2 and
+   * CohesiveCrackEnrichment
+   * 
+   * @by Bruna Caroline
+   * @return theta0
+   */
+
+  public double getTheta0() {
+    return 0.0;
+  }
+
+  /**
+   * Method to set the orientation of a crack in order to apply the integration
+   * strategy. Suitable only for CrackEnrichmentMode1, CrackEnrichmentMode2 and
+   * CohesiveCrackEnrichment
+   * 
+   * @by Bruna Caroline
+   * @param theta0
+   */
+
+  public void setTheta0(double theta0) {
+  }
+
+  /**
+   * Sets the stable enrichment.
+   * 
+   * @param elm
+   * 
+   */
+  public void setStableEnrichment(EnrichmentType enrich) {
+    // TODO Auto-generated method stub
+  }
+
+  /**
+   * Gets the stable enrichment. * @return null
+   */
+  public EnrichmentType getStableEnrichment() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  // BRUNA END
 
 }

@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegenerat
 import br.ufmg.dees.insane.materialmedia.material.BondLaw;
 import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgEs;
-import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgLs;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgLS;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawXu;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
@@ -2829,7 +2829,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       elmBlv.addChild(elmBondPar);
 
       elmBondPar = fac.createOMElement("BOND_ALPHA", Persistence.getOmNs());
-      elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getAlpha())));
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getAlfa())));
       elmBlv.addChild(elmBondPar);
 
     }
@@ -2866,19 +2866,19 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
     if (bondLaw instanceof DoerrBondLaw) {
       OMElement elmBondPar = fac.createOMElement("BOND_ALPHA1", Persistence.getOmNs());
-      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getAlpha1())));
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getAlfa1())));
       elmBlv.addChild(elmBondPar);
 
       elmBondPar = fac.createOMElement("BOND_ALPHA2", Persistence.getOmNs());
-      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getAlpha2())));
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getAlfa2())));
       elmBlv.addChild(elmBondPar);
 
       elmBondPar = fac.createOMElement("BOND_ALPHA3", Persistence.getOmNs());
-      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getAlpha3())));
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getAlfa3())));
       elmBlv.addChild(elmBondPar);
 
       elmBondPar = fac.createOMElement("BOND_ALPHA4", Persistence.getOmNs());
-      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getAlpha4())));
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getAlfa4())));
       elmBlv.addChild(elmBondPar);
 
       elmBondPar = fac.createOMElement("fct", Persistence.getOmNs());
@@ -2919,18 +2919,18 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     }
 
-    if (bondLaw instanceof CohesiveLawHillerborgLs) {
+    if (bondLaw instanceof CohesiveLawHillerborgLS) {
 
       OMElement elmBondPar = fac.createOMElement("ft", Persistence.getOmNs());
-      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgLs) bondLaw).getFt())));
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgLS) bondLaw).getFt())));
       elmBlv.addChild(elmBondPar);
 
       elmBondPar = fac.createOMElement("we", Persistence.getOmNs());
-      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgLs) bondLaw).getWe())));
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgLS) bondLaw).getWe())));
       elmBlv.addChild(elmBondPar);
 
       elmBondPar = fac.createOMElement("wc", Persistence.getOmNs());
-      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgLs) bondLaw).getWc())));
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgLS) bondLaw).getWc())));
       elmBlv.addChild(elmBondPar);
     }
 

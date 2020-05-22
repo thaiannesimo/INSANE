@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpBarCell;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
@@ -63,11 +64,13 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
 	// --> more information see pag 170 Finite Element
 	// Analysis B. Szabo and I. Babuska 1991
 	private double lambda;
-
-	/** {@inheritDoc} */
-	public String getLabel() {
-		return this.label;
-	}
+  private LefmCrackGrowthByGfem crackGrowthByGFEM;
+  private IPoint3d crackIntersectionPoint;
+  
+  /** {@inheritDoc} */
+  public String getLabel() {
+    return this.label;
+  }
 
 	/** {@inheritDoc} */
 	public void setLabel(String label) {
@@ -1143,8 +1146,34 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
 
   @Override
   public int getAddedDofs() {
-    // TODO Auto-generated method stub
-    return 0;
+    return 2;
   }
-	
-}
+
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
+
+  public IPoint3d getCrackIntersectionPoint() {
+    return crackIntersectionPoint;
+  }
+
+  public void setCrackIntersectionPoint(IPoint3d crackIntersectionPoint) {
+    this.crackIntersectionPoint = crackIntersectionPoint;
+  }
+
+  public void setDiscontinuity(LefmCrackGrowthByGfem lefmCrackGrowthByGfem, IPoint3d lastPoint, double q2,
+      double lambda2, double lastTheta0) {
+    // TODO Auto-generated method stub
+    
+  }
+  
+ }

@@ -1,5 +1,5 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
+ * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -27,55 +27,90 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
+ * 
  * Class that represents the linear bond law.
+ * 
  * @author Saulo Silvestre,
  * @since December 2012
  */
 
-public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
+public class CohesiveLawHillerborgLS extends BondLaw implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  public static final String DESCRIPTION = "Cohesive Law Hillerborg LS";
 
   private double ft = 1;
   private double we = 1;
   private double wc = 1;
-  private String label = "HillerborgESCohesiveLaw";
+  private String label = "CohesiveLawHillerborgLS";
 
   /**
    * Constructor without parameters.
    */
-  public CohesiveLawHillerborgLs() {
-    this.setLabel("HillerborgESCohesiveLaw");
+  public CohesiveLawHillerborgLS() {
+    this.setLabel("CohesiveLawHillerborgLS");
   }
 
   /**
    * Constructor with parameters.
+   * 
    * @param ft ft
    * @param we we
    * @param wc wc
-   * @param gf gf
    */
-  public CohesiveLawHillerborgLs(double ft, double gf, double we, double wc) {
-    this.setLabel("HillerborgESCohesiveLaw");
+  public CohesiveLawHillerborgLS(double ft, double we, double wc) {
+    this.setLabel("CohesiveLawHillerborgLS");
     this.ft = ft;
     this.we = we;
     this.wc = wc;
   }
 
-  @Override
+  /**
+   * Constructor with map.
+   * 
+   * @param parameters The parameters of the Bond Law
+   */
+  public CohesiveLawHillerborgLS(HashMap<String, Double> parameters) {
+    this.setLabel("CohesiveLawHillerborgLS");
+    super.setBondLawValues(parameters);
+    
+    this.ft = parameters.get(BondLaw.ft);
+    this.we = parameters.get(BondLaw.we);
+    this.wc = parameters.get(BondLaw.wc);
+  } 
+  
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+    parametersDefault.put(BondLaw.ft, 0.0);
+    parametersDefault.put(BondLaw.we, 0.0);
+    parametersDefault.put(BondLaw.wc, 0.0);
+    return parametersDefault;   
+  } 
+  
+  /**
+   * @return label
+   */
   public String getLabel() {
     return label;
   }
 
-  @Override
+  /**
+   * @param label the label to set
+   */
   public void setLabel(String label) {
     this.label = label;
   }
 
   /**
-   * Returns the ft.
    * @return the ft
    */
   public double getFt() {
@@ -83,7 +118,6 @@ public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the ft.
    * @param ft the ft to set
    */
   public void setFt(double ft) {
@@ -91,7 +125,6 @@ public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the we.
    * @return the we
    */
   public double getWe() {
@@ -99,7 +132,6 @@ public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the we.
    * @param we the we to set
    */
   public void setWe(double we) {
@@ -107,7 +139,6 @@ public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the wc.
    * @return the wc
    */
   public double getWc() {
@@ -115,7 +146,6 @@ public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the wc.
    * @param wc the wc to set
    */
   public void setWc(double wc) {
@@ -124,6 +154,7 @@ public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
 
   /**
    * Returns the value of tangent modulus for a given w.
+   * 
    * @param w w
    * @return Tangent modulus
    */
@@ -144,6 +175,7 @@ public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
 
   /**
    * Returns the value of secant modulus for a given w.
+   * 
    * @param w w
    * @return Secant modulus
    */
@@ -155,6 +187,7 @@ public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
 
   /**
    * Returns the value of stress for a given w.
+   * 
    * @param w w
    * @return stress
    */
@@ -174,5 +207,4 @@ public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
     }
     return stress;
   }
-
 }

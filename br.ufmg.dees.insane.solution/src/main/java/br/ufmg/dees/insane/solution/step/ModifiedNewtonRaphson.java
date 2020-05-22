@@ -79,6 +79,7 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
   private SolverAdapter solverAdapter;
   private double loadFactorMultiplier;
   private SolverType solverType;
+  private double conditionNumber;
 
   /**
    * Constructor method.
@@ -622,6 +623,17 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
   @Override
   public SolverType getSolverType() {
     return this.solverType;
+  }
+  
+  @Override
+  public double getConditionNumber() {
+    return this.conditionNumber;
+  }
+
+  @Override
+  public void setConditionNumber(double cN) {
+    this.conditionNumber = cN;
+    
   }
 
 }

@@ -76,11 +76,14 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
   private final int w;
   private JList<String> constModelList;
   private Combinable combinable;
+  private JCheckBox heavisideApproach;
+  private JCheckBox heavisideMethodApproach;
 
   /**
    * Default constructor.
    * 
-   * @param parent The InternalInterfaceAttributes
+   * @param parent
+   *          The InternalInterfaceAttributes
    */
   public ChooseConstitutiveModelDialog(InternalInterfaceAttributes parent) {
     this.intFrame = parent;
@@ -170,24 +173,44 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
       public void actionPerformed(ActionEvent event) {
         if (!isWithCrackPropagation.isSelected()) {
           isOnlyOneCrack.setSelected(false);
+          heavisideApproach.setSelected(false);
+          heavisideMethodApproach.setSelected(false);
           isOnlyOneCrack.setEnabled(false);
+          heavisideApproach.setEnabled(false);
+          heavisideMethodApproach.setEnabled(false);
         } else {
           isOnlyOneCrack.setEnabled(true);
+          heavisideApproach.setEnabled(true);
+          heavisideMethodApproach.setEnabled(true);
         }
       }
     });
+
+    heavisideApproach = new JCheckBox();
+    heavisideApproach.setText("Linear Heaviside On / Off");
+    heavisideApproach.setSelected(((PlaneStaticAnalysis) combinable).isHeavisideLinear());
+
+    heavisideMethodApproach = new JCheckBox();
+    heavisideMethodApproach.setText("Stable Analysis On / Off");
+    heavisideMethodApproach.setSelected(((PlaneStaticAnalysis) combinable).isHeavisideStable());
 
     isOnlyOneCrack = new JCheckBox();
     isOnlyOneCrack.setText("Only one crack");
     isOnlyOneCrack.setSelected(((PlaneStaticAnalysis) combinable).isOnlyOneCrack());
     if (!isWithCrackPropagation.isSelected()) {
       isOnlyOneCrack.setEnabled(false);
+      heavisideApproach.setEnabled(false);
+      heavisideMethodApproach.setEnabled(false);
     } else {
       isOnlyOneCrack.setEnabled(true);
+      heavisideApproach.setEnabled(true);
+      heavisideMethodApproach.setEnabled(true);
     }
 
     checkCrackPropagationPanel.add(isWithCrackPropagation);
     checkCrackPropagationPanel.add(isOnlyOneCrack);
+    checkCrackPropagationPanel.add(heavisideMethodApproach);
+    checkCrackPropagationPanel.add(heavisideApproach);
 
     return checkCrackPropagationPanel;
   }
@@ -241,6 +264,8 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
       public void actionPerformed(ActionEvent event) {
         boolean withCrackPropagation = isWithCrackPropagation.isSelected();
         boolean onlyOneCrack = isOnlyOneCrack.isSelected();
+        boolean isHeavisideLinear = heavisideApproach.isSelected();
+        boolean isHeavisideStable = heavisideMethodApproach.isSelected();
 
         boolean hasChanged = false;
         if (withCrackPropagation != ((PlaneStaticAnalysis) combinable).isWithCrackPropagation()) {
@@ -249,6 +274,8 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
 
         ((PlaneStaticAnalysis) combinable).setWithCrackPropagation(withCrackPropagation);
         ((PlaneStaticAnalysis) combinable).setOnlyOneCrack(onlyOneCrack);
+        ((PlaneStaticAnalysis) combinable).setHeavisideLinear(isHeavisideLinear);
+        ((PlaneStaticAnalysis) combinable).setHeavisideStable(isHeavisideStable);
 
         boolean localization = isLocalizationAnalysisOn.isSelected();
         ((PlaneStaticAnalysis) combinable).setLocalizationAnalysisOn(localization);
@@ -286,8 +313,10 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
   /**
    * Sets the dimensions for the components.
    * 
-   * @param comp the component that will be dimensioned.
-   * @param dim the value of dimension.
+   * @param comp
+   *          the component that will be dimensioned.
+   * @param dim
+   *          the value of dimension.
    */
   private void setDimensionComponent(Component comp, Dimension dim) {
     comp.setSize(dim);

@@ -27,16 +27,21 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
+ * 
  * Class that represents the bond law proposed by Hawkins for monotonic loading.
+ * 
  * @author Saulo Silvestre de Castro
  * @since September 2012
  */
 
-public class HawkinsBondLaw implements BondLaw, Serializable {
+public class HawkinsBondLaw extends BondLaw implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  public static final String DESCRIPTION = "Hawkins Bond Law";
 
   private double s1 = 0.001;
   private double s2 = 0.003;
@@ -55,6 +60,7 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
 
   /**
    * Constructor with parameters.
+   * 
    * @param s1 s1
    * @param s2 s2
    * @param s3 s3
@@ -63,7 +69,7 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
    * @param tf tf
    */
   public HawkinsBondLaw(double s1, double s2, double s3, double t1, double tmax, double tf) {
-    this.setLabel("Eligehausen Bond Law");
+    this.setLabel("HawkinsBondLaw");
     this.s1 = s1;
     this.s2 = s2;
     this.s3 = s3;
@@ -71,9 +77,41 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
     this.tf = tf;
     this.tmax = tmax;
   }
-
+  
   /**
-   * getS1.
+   * Constructor with map.
+   * 
+   * @param parameters The parameters of the Bond Law
+   */
+  public HawkinsBondLaw(HashMap<String, Double> parameters) {
+    this.setLabel("HawkinsBondLaw");
+    super.setBondLawValues(parameters);
+    
+    this.s1 = parameters.get(BondLaw.s1);
+    this.s2 = parameters.get(BondLaw.s2);
+    this.s3 = parameters.get(BondLaw.s3);
+    this.t1 = parameters.get(BondLaw.t1);
+    this.tf = parameters.get(BondLaw.tf);
+    this.tmax = parameters.get(BondLaw.tmax);
+  } 
+  
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(6);
+    parametersDefault.put(BondLaw.s1, 0.0);
+    parametersDefault.put(BondLaw.s2, 0.0);
+    parametersDefault.put(BondLaw.s3, 0.0);
+    parametersDefault.put(BondLaw.t1, 0.0);
+    parametersDefault.put(BondLaw.tf, 0.0);
+    parametersDefault.put(BondLaw.tmax, 0.0);
+    return parametersDefault;   
+  }
+  
+  /**
    * @return the s1
    */
   public double getS1() {
@@ -81,7 +119,6 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * setS1.
    * @param s1 the s1 to set
    */
   public void setS1(double s1) {
@@ -89,7 +126,6 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * getS2.
    * @return the s2
    */
   public double getS2() {
@@ -97,7 +133,6 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * setS2.
    * @param s2 the s2 to set
    */
   public void setS2(double s2) {
@@ -105,7 +140,6 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * getS3.
    * @return the s3
    */
   public double getS3() {
@@ -113,7 +147,6 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * setS3.
    * @param s3 the s3 to set
    */
   public void setS3(double s3) {
@@ -121,7 +154,6 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * getT1.
    * @return the t1
    */
   public double getT1() {
@@ -129,7 +161,6 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * setT1.
    * @param t1 the t1 to set
    */
   public void setT1(double t1) {
@@ -137,7 +168,6 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the tmax.
    * @return the tmax
    */
   public double getTmax() {
@@ -145,7 +175,6 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the tmax.
    * @param tmax the tmax to set
    */
   public void setTmax(double tmax) {
@@ -153,7 +182,6 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the tf.
    * @return the tf
    */
   public double getTf() {
@@ -161,25 +189,29 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the tf.
    * @param tf the tf to set
    */
   public void setTf(double tf) {
     this.tf = tf;
   }
 
-  @Override
+  /**
+   * @return the label
+   */
   public String getLabel() {
     return label;
   }
 
-  @Override
+  /**
+   * @param label the label to set
+   */
   public void setLabel(String label) {
     this.label = label;
   }
 
   /**
    * Returns the value of tangent modulus for a given slip.
+   * 
    * @param slip slip
    * @return Tangent modulus
    */
@@ -208,6 +240,7 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of secant modulus for a given slip.
+   * 
    * @param slip Slip
    * @return secantmodulus secantmodulus
    */
@@ -225,6 +258,7 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of stress for a given slip.
+   * 
    * @param slip slip
    * @return stress
    */
@@ -249,5 +283,4 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
 
     return stress;
   }
-
 }

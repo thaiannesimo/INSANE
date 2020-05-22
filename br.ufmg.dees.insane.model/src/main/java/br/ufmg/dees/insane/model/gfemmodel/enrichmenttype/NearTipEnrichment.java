@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -39,13 +40,13 @@ import java.util.ArrayList;
 
 /**
  * A class representing a near tip enrichment.
- * 
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
  * @see Enriched element-free galerkin methods for crack tip fields, Fleming  et al., Int. J. Numer. Meth. Engng, 40(8):1483-1504, 1997.
  */
 public class NearTipEnrichment extends EnrichmentType {
-	
+  
+  private LefmCrackGrowthByGfem crackgrowthByGFEM;
 	private String label;
 	private ArrayList<Double> initialPoint = new ArrayList<Double>();
 	private double theta0; // distance between direction of the crack (in the
@@ -679,10 +680,28 @@ public class NearTipEnrichment extends EnrichmentType {
 		return null;
 	}
 
-  @Override
-  public int getAddedDofs() {
-    // TODO Auto-generated method stub
-    return 0;
+  public void setDiscontinuity(LefmCrackGrowthByGfem crackgrowthByGFEM, IPoint3d initialPoint) {
+    this.crackgrowthByGFEM = crackgrowthByGFEM;
+    for (int i = 0; i < initialPoint.getCoords().length; i++) {
+      this.initialPoint.add(i, initialPoint.getCoords()[i]);
+    }
   }
 
+  @Override
+  public int getAddedDofs() {
+    return 8;
+  }
+
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
 }

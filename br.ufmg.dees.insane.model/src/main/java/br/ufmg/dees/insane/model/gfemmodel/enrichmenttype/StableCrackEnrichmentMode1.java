@@ -1121,4 +1121,17 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
     // TODO Auto-generated method stub
     return 0;
   }
+
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
 }

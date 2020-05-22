@@ -1,5 +1,5 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
+ * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -27,16 +27,21 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
+ * 
  * Class that represents the linear bond law.
+ * 
  * @author Saulo Silvestre,
  * @since December 2012
  */
 
-public class CohesiveLawXu implements BondLaw, Serializable {
+public class CohesiveLawXu extends BondLaw implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  public static final String DESCRIPTION = "Cohesive Law Xu";
 
   private double ft = 1;
   private double gf = 1;
@@ -46,7 +51,7 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   private double lambda = 1;
   private double ni = 0;
   private double d = 1;
-  private double alpha = 1;
+  private double alfa = 1;
   private String label = "XuCohesiveLaw";
 
   /**
@@ -58,6 +63,7 @@ public class CohesiveLawXu implements BondLaw, Serializable {
 
   /**
    * Constructor with parameters.
+   * 
    * @param ft ft
    * @param gf gf
    * @param we we
@@ -75,21 +81,52 @@ public class CohesiveLawXu implements BondLaw, Serializable {
     this.upDate();
 
   }
-
+ 
+  /**
+   * Constructor with map.
+   * 
+   * @param parameters The parameters of the Bond Law
+   */
+  public CohesiveLawXu(HashMap<String, Double> parameters) {
+    this.setLabel("XuCohesiveLaw");
+    super.setBondLawValues(parameters);
+    
+    this.ft = parameters.get(BondLaw.ft);
+    this.gf = parameters.get(BondLaw.gf);
+    this.we = parameters.get(BondLaw.we);
+    this.fck = parameters.get(BondLaw.fck);
+    this.d = parameters.get(BondLaw.d);
+    this.upDate();
+  } 
+  
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(5);
+    parametersDefault.put(BondLaw.ft, 0.0);
+    parametersDefault.put(BondLaw.gf, 0.0);
+    parametersDefault.put(BondLaw.we, 0.0);
+    parametersDefault.put(BondLaw.fck, 0.0);
+    parametersDefault.put(BondLaw.d, 0.0);
+    return parametersDefault;   
+  }  
+  
   /**
    * gfddfgdf.
    */
   public void upDate() {
 
     lambda = 10 - Math.pow(fck / 20, 0.7);
-    alpha = lambda - (Math.pow(d, 0.9) / 8);
-    ni = alpha * (1 - Math.exp(-alpha));
-    wc = alpha * gf / ft;
+    alfa = lambda - (Math.pow(d, 0.9) / 8);
+    ni = alfa * (1 - Math.exp(-alfa));
+    wc = alfa * gf / ft;
 
-  }
+  };
 
   /**
-   * Returns the fck.
    * @return the fck
    */
   public double getFck() {
@@ -97,7 +134,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the fck.
    * @param fck the fck to set
    */
   public void setFck(double fck) {
@@ -106,7 +142,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the lambda.
    * @return the lambda
    */
   public double getLambda() {
@@ -114,7 +149,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the lambda.
    * @param lambda the lambda to set
    */
   public void setLambda(double lambda) {
@@ -122,7 +156,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the ni.
    * @return the ni
    */
   public double getNi() {
@@ -130,7 +163,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the ni.
    * @param ni the ni to set
    */
   public void setNi(double ni) {
@@ -138,7 +170,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the d.
    * @return the d
    */
   public double getD() {
@@ -146,7 +177,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the d.
    * @param d the d to set
    */
   public void setD(double d) {
@@ -155,33 +185,34 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the alpha.
-   * @return the alpha
+   * @return the alfa
    */
-  public double getAlpha() {
-    return alpha;
+  public double getAlfa() {
+    return alfa;
   }
 
   /**
-   * Sets the alpha.
-   * @param alpha the alpha to set
+   * @param alfa the alfa to set
    */
-  public void setAlpha(double alpha) {
-    this.alpha = alpha;
+  public void setAlfa(double alfa) {
+    this.alfa = alfa;
   }
 
-  @Override
+  /**
+   * @return label
+   */
   public String getLabel() {
     return label;
   }
 
-  @Override
+  /**
+   * @param label the label to set
+   */
   public void setLabel(String label) {
     this.label = label;
   }
 
   /**
-   * Returns the ft.
    * @return the ft
    */
   public double getFt() {
@@ -189,7 +220,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the ft.
    * @param ft the ft to set
    */
   public void setFt(double ft) {
@@ -198,7 +228,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the gf.
    * @return the gf
    */
   public double getGf() {
@@ -206,7 +235,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the gf.
    * @param gf the gf to set
    */
   public void setGf(double gf) {
@@ -215,7 +243,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the we.
    * @return the we
    */
   public double getWe() {
@@ -223,7 +250,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the we.
    * @param we the we to set
    */
   public void setWe(double we) {
@@ -231,7 +257,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the wc.
    * @return the wc
    */
   public double getWc() {
@@ -239,7 +264,6 @@ public class CohesiveLawXu implements BondLaw, Serializable {
   }
 
   /**
-   * Sets the wc.
    * @param wc the wc to set
    */
   public void setWc(double wc) {
@@ -248,6 +272,7 @@ public class CohesiveLawXu implements BondLaw, Serializable {
 
   /**
    * Returns the value of tangent modulus for a given w.
+   * 
    * @param w w
    * @return Tangent modulus
    */
@@ -269,6 +294,7 @@ public class CohesiveLawXu implements BondLaw, Serializable {
 
   /**
    * Returns the value of secant modulus for a given w.
+   * 
    * @param w w
    * @return Secant modulus
    */
@@ -280,6 +306,7 @@ public class CohesiveLawXu implements BondLaw, Serializable {
 
   /**
    * Returns the value of stress for a given w.
+   * 
    * @param w w
    * @return stress
    */
@@ -300,5 +327,4 @@ public class CohesiveLawXu implements BondLaw, Serializable {
     }
     return stress;
   }
-
 }

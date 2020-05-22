@@ -64,10 +64,11 @@ public class ObjectsInfoCommand implements Command {
     boolean v = controller.getSelectedVerticesList().size() == 0;
     boolean e = controller.getSelectedEdgesList().size() == 0;
     boolean f = controller.getSelectedFacesList().size() == 0;
+    boolean b = controller.getSelectedBarsList().size() == 0;
 
     da.removeAllCommands();
 
-    if (v && e && f) {
+    if (v && e && f && b) {
       new ObjectsInfoNoneSelectedCommand(intFrame, hasFaces).execute();
     } else {
       new ObjectsInfoSelectedCommand(intFrame, hasFaces);

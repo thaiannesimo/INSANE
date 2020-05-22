@@ -418,7 +418,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
           e[p - 2] = f;
           iter = iter + 1;
         }
-          break;
+        break;
 
         // Convergence.
         case 4: {
@@ -460,15 +460,16 @@ public class SingularValueDecomposition implements java.io.Serializable {
           iter = 0;
           p--;
         }
-          break;
+        break;
         default:
-          break;
+        break;
       }
     }
   }
 
   /**
    * Returns the left singular vectors.
+   * 
    * @return U
    */
   public IMatrix getU() {
@@ -477,6 +478,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   /**
    * Returns the right singular vectors.
+   * 
    * @return V
    */
   public IMatrix getV() {
@@ -493,6 +495,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   /**
    * Returns the diagonal matrix of singular values.
+   * 
    * @return S
    */
   public IMatrix getS() {
@@ -508,7 +511,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
   }
 
   /**
-   * Two norm. *
+   * Two norm.   * 
    * @return max(S)
    */
   public double norm2() {

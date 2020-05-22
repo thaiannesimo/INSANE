@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
@@ -34,13 +36,12 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.ArrayList;
 
 /**
  * A class representing a crack enrichment for mode II.
@@ -53,6 +54,8 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
   private String label;
   private ArrayList<Double> initialPoint = new ArrayList<Double>();
+  private IPoint3d crackIntersectionPoint;
+  private LefmCrackGrowthByGfem crackGrowthByGFEM;
   private double q;
   private double theta0; // distance between direction of the crack (in the
   // way of crack growing) and cartesian coordinate x
@@ -267,13 +270,11 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
     double k = 0;
     if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
-      k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / 
-          (1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
+      k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"))
+          / (1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
+    } else if(localElement.getAnalysisModel() instanceof GFemPlaneStrain){
+     k = 3 - 4*localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
     }
-    // else if(localElement.getAnalysisModel() instanceof GfemPlaneStrain){
-    // double k = 3 -
-    // 4*localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
-    // }
 
     double sint = Math.sin(this.theta0);
     double cost = Math.cos(this.theta0);
@@ -729,10 +730,41 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
-
+  
+  public void setDiscontinuity(LefmCrackGrowthByGfem crackGrowthByGFEM, IPoint3d initialPoint, double Q, double lambda, double theta) {
+    for (int i = 0; i < initialPoint.getCoords().length; i++) {
+      this.initialPoint.add(i, initialPoint.getCoords()[i]);
+    }
+    this.setQ(Q);
+    this.setLambda(lambda);
+    this.setTheta0(theta);
+  }
+  
   @Override
   public int getAddedDofs() {
-    // TODO Auto-generated method stub
-    return 0;
+    return 2;
   }
+
+
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
+
+  public IPoint3d getCrackIntersectionPoint() {
+    return crackIntersectionPoint;
+  }
+
+  public void setCrackIntersectionPoint(IPoint3d crackMouth) {
+    this.crackIntersectionPoint = crackMouth;
+  }
+
 }

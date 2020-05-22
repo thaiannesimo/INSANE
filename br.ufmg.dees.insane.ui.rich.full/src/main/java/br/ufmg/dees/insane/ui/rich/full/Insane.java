@@ -328,7 +328,7 @@ public class Insane {
     System.out.println(System.getProperty("java.class.path"));
     System.out.println(System.getProperty("os.arch"));
     System.out.println(System.getProperty("os.name"));
-
+    
     try {
       Class<ClassLoader> clazz = ClassLoader.class;
       Field field = clazz.getDeclaredField("sys_paths");
@@ -344,7 +344,7 @@ public class Insane {
         System.setProperty("java.library.path",
             System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
         System.setProperty("java.class.path",
-            new File("").getAbsolutePath() + File.separator + "jre8" + File.separator + "bin");
+        new File("").getAbsolutePath() + File.separator + "jre8" + File.separator + "bin");
         System.setProperty("java.home", new File("").getAbsolutePath() + File.separator + "jre11");
 
         System.out.println(System.getProperty("java.library.path"));

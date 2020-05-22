@@ -67,12 +67,21 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
+import br.ufmg.dees.insane.materialmedia.material.BondLaw;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropicBondSlip;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+
 /**
  * This class allows the user to create new materials.
  * 
  * @author Cordeiro, Debora & Pitangueira, Roque & Lopes, Leandro
  * @since 01/10/2007
- * @version 01/04/2015
+ * @version 07/04/2017
  */
 public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
@@ -93,6 +102,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   private TwoPanelsTable tableTensionLaw;
   private TwoPanelsTable tableCompressionLaw;
   private TwoPanelsTable tableDeviatoricLaw;
+  private TwoPanelsTable tableBondLawX;
+  private TwoPanelsTable tableBondLawY;   
   private InternalInterface intFrame;
   private InsaneInterface frame;
   private Combinable combinable;
@@ -110,6 +121,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   private JComboBox<String> cmbTensionLaw;
   private JComboBox<String> cmbCompressionLaw;
   private JComboBox<String> cmbDeviatoricLaw;
+  private JComboBox<String> cmbBondLawX;
+  private JComboBox<String> cmbBondLawY;
 
   /**
    * Default constructor.
@@ -131,7 +144,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     init();
     this.setTitle(bundle.getString("dlgMaterial_msg0"));
     if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
-      this.setDimensionComponent(this, new Dimension(w, 455));
+      this.setDimensionComponent(this, new Dimension(w, 550));
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       this.setDimensionComponent(this, new Dimension(w, 550));
     } else {
@@ -165,7 +178,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   private JPanel getMaterialPanel() {
     JPanel sectionPanel = new JPanel();
     if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
-      this.setDimensionComponent(sectionPanel, new Dimension(w, 320));
+      this.setDimensionComponent(sectionPanel, new Dimension(w, 415));
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       this.setDimensionComponent(sectionPanel, new Dimension(w, 415));
     } else {
@@ -187,9 +200,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     Dimension dimPanelList;
     Dimension dimScrollPanel;
     if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
-      dimMaterialPanel = new Dimension(200, 320);
-      dimPanelList = new Dimension(200, 260);
-      dimScrollPanel = new Dimension(180, 225);
+      dimMaterialPanel = new Dimension(200, 415);
+      dimPanelList = new Dimension(200, 355);
+      dimScrollPanel = new Dimension(180, 320);
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       dimMaterialPanel = new Dimension(200, 415);
       dimPanelList = new Dimension(200, 355);
@@ -243,6 +256,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
           ArrayList<String> matList = materialsList;
           String mat = matList.get(matIndex);
           setMaterialMediaToShow(mat);
+          updateMatPropertiesPanelComponents(mat);
           updateMatPropertiesPanel(mat);
         }
       }
@@ -275,7 +289,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   private JPanel getPropertiesPanel() {
     Dimension dimPanelC2;
     if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
-      dimPanelC2 = new Dimension(290, 320);
+      dimPanelC2 = new Dimension(290, 415);
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       dimPanelC2 = new Dimension(290, 415);
     } else {
@@ -286,11 +300,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
     propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
     this.setDimensionComponent(propertiesPanel, dimPanelC2);
-
-    if (materialsList.isEmpty()) {
-      intFrame.getCombinable().addMaterial("Material", "LinearElasticIsotropic",
-          intFrame.getCombinable().getValidMaterialMap("LinearElasticIsotropic"));
-    }
 
     ArrayList<String> keys = new ArrayList<String>();
     HashMap<String, Double> matValues = combinable.getMaterialValues(materialsList.get(0));
@@ -579,6 +588,142 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         }
       }
     }
+    
+    if (combinable.getMaterialsMap().get(materialsList.get(0)) instanceof LinearElasticIsotropicBondSlip) {
+      
+      Dimension dimPanelCombo = new Dimension(290, 50);
+      Dimension dimComboBox = new Dimension(270, 20);
+      
+      ArrayList<String> idBondLawList = combinable.getValidBondLawTypes();
+ 
+      // BondLawX
+      // ---------------------------------------------------------------------      
+
+      JPanel panel1 = new JPanel();
+      panel1.setBorder(BorderFactory.createTitledBorder("Bond Law X"));
+      panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+      this.setDimensionComponent(panel1, dimPanelCombo);
+
+      // ComboBox
+      cmbBondLawX = new JComboBox<String>();
+      for (int i = 0; i < idBondLawList.size(); i++) {
+        cmbBondLawX.addItem(idBondLawList.get(i));
+      }
+
+      try {
+        cmbBondLawX.setSelectedItem(BondLaw.getDescription(((LinearElasticIsotropicBondSlip) combinable.getMaterialsMap().get(materialsList.get(0))).getBondLawX()));
+      } catch (NullPointerException e) {
+        // cmbBondLawX.setSelectedIndex(0);
+      }
+
+      cmbBondLawX.setPreferredSize(dimComboBox);
+      cmbBondLawX.setEnabled(false);
+      cmbBondLawX.addActionListener(this);
+      panel1.add(cmbBondLawX);
+
+      propertiesPanel.add(panel1);
+
+      // ----------------------------------------------------------------------
+
+      ArrayList<String> keys1 = new ArrayList<String>();
+      HashMap<String, Double> bondLawXValues;
+
+      try {
+        bondLawXValues = ((LinearElasticIsotropicBondSlip) combinable.getMaterialsMap().get(materialsList.get(0))).getBondLawX().getBondLawValues();
+        Iterator<String> itr1 = bondLawXValues.keySet().iterator();
+        while (itr1.hasNext()) {
+          String st = itr1.next();
+          keys1.add(st);
+        }
+      } catch (NullPointerException e) {
+        bondLawXValues = null;
+        for (int i = 0; i < 6; i++) {
+          keys1.add(" ");
+        }
+      }
+
+      Collections.sort(keys1);
+
+      tableBondLawX = new TwoPanelsTable(propertiesPanel, keys1, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+      tableBondLawX.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+      tableBondLawX.setColors(Color.BLACK, Color.GREEN);
+      tableBondLawX.enable();
+      tableBondLawX.setEnabled(false);
+
+      try {
+        for (int i = 0; i < keys1.size(); i++) {
+          tableBondLawX.setComponentValue(i, bondLawXValues.get(keys1.get(i)));
+        }
+      } catch (NullPointerException e) {
+        for (int i = 0; i < keys1.size(); i++) {
+          tableBondLawX.setComponentValue(i, keys1.get(i));
+        }
+      }   
+      
+      // BondLawY
+      // ---------------------------------------------------------------------
+
+      JPanel panel2 = new JPanel();
+      panel2.setBorder(BorderFactory.createTitledBorder("Bond Law Y"));
+      panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+      this.setDimensionComponent(panel2, dimPanelCombo);
+
+      // ComboBox
+      cmbBondLawY = new JComboBox<String>();
+      for (int i = 0; i < idBondLawList.size(); i++) {
+        cmbBondLawY.addItem(idBondLawList.get(i));
+      }
+
+      try {
+        cmbBondLawY.setSelectedItem(BondLaw.getDescription(((LinearElasticIsotropicBondSlip) combinable.getMaterialsMap().get(materialsList.get(0))).getBondLawY()));
+      } catch (NullPointerException e) {
+        // cmbBondLawY.setSelectedIndex(0);
+      }
+
+      cmbBondLawY.setPreferredSize(dimComboBox);
+      cmbBondLawY.setEnabled(false);
+      cmbBondLawY.addActionListener(this);
+      panel2.add(cmbBondLawY);
+
+      propertiesPanel.add(panel2);
+
+      // ----------------------------------------------------------------------
+
+      ArrayList<String> keys2 = new ArrayList<String>();
+      HashMap<String, Double> bondLawYValues;
+
+      try {
+        bondLawYValues = ((LinearElasticIsotropicBondSlip) combinable.getMaterialsMap().get(materialsList.get(0))).getBondLawY().getBondLawValues();
+        Iterator<String> itr2 = bondLawYValues.keySet().iterator();
+        while (itr2.hasNext()) {
+          String st = itr2.next();
+          keys2.add(st);
+        }
+      } catch (NullPointerException e) {
+        bondLawYValues = null;
+        for (int i = 0; i < 6; i++) {
+          keys2.add(" ");
+        }
+      }
+
+      Collections.sort(keys2);
+
+      tableBondLawY = new TwoPanelsTable(propertiesPanel, keys2, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+      tableBondLawY.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+      tableBondLawY.setColors(Color.BLACK, Color.GREEN);
+      tableBondLawY.enable();
+      tableBondLawY.setEnabled(false);
+
+      try {
+        for (int i = 0; i < keys2.size(); i++) {
+          tableBondLawY.setComponentValue(i, bondLawYValues.get(keys2.get(i)));
+        }
+      } catch (NullPointerException e) {
+        for (int i = 0; i < keys2.size(); i++) {
+          tableBondLawY.setComponentValue(i, keys2.get(i));
+        }
+      }  
+    }
 
     return propertiesPanel;
   }
@@ -660,6 +805,235 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     return materialNames;
   }
 
+  /**
+   * Updates the material properties panel components.
+   * 
+   * @param mat The Material
+   */
+  private void updateMatPropertiesPanelComponents(String mat) {
+    
+    propertiesPanel.removeAll();
+    
+    ArrayList<String> keys = new ArrayList<String>();
+    tableMaterial = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+    tableMaterial.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+    tableMaterial.setColors(Color.BLACK, Color.GREEN);
+    tableMaterial.enable();
+    tableMaterial.setEnabled(false);
+    
+    if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(mat))) {
+      
+      // ---------------------------------------------------------------------
+      Dimension dimPanelCombo = new Dimension(290, 50);
+      Dimension dimComboBox = new Dimension(270, 20);
+
+      JPanel panel1 = new JPanel();
+      panel1.setBorder(BorderFactory.createTitledBorder("Inelastic Law"));
+      panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+      this.setDimensionComponent(panel1, dimPanelCombo);
+
+      // ComboBox
+      ArrayList<String> idDamageLawList = combinable.getValidInelasticLawTypes();
+
+      cmbDamageLaw = new JComboBox<String>();
+      for (int i = 0; i < idDamageLawList.size(); i++) {
+        cmbDamageLaw.addItem(idDamageLawList.get(i));
+      }    
+      
+      cmbDamageLaw.setPreferredSize(dimComboBox);
+      cmbDamageLaw.setEnabled(false);
+      cmbDamageLaw.addActionListener(this);
+      panel1.add(cmbDamageLaw);
+
+      propertiesPanel.add(panel1);
+
+      // ----------------------------------------------------------------------      
+      
+      ArrayList<String> keys1 = new ArrayList<String>();   
+      tableDamageLaw = new TwoPanelsTable(propertiesPanel, keys1, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+      tableDamageLaw.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+      tableDamageLaw.setColors(Color.BLACK, Color.GREEN);
+      tableDamageLaw.enable();
+      tableDamageLaw.setEnabled(false);      
+         
+    }
+    
+    if (combinable.getMaterialsMap().get(mat) instanceof VolumetricMaterial) {
+      
+      Dimension dimPanelCombo = new Dimension(290, 50);
+      Dimension dimComboBox = new Dimension(270, 20);
+
+      ArrayList<String> idDamageLawList = combinable.getValidInelasticLawTypes();
+
+      // VolumetricTensionLaw
+      // ---------------------------------------------------------------------
+
+      JPanel panel1 = new JPanel();
+      panel1.setBorder(BorderFactory.createTitledBorder("Volumetric Tension Law"));
+      panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+      this.setDimensionComponent(panel1, dimPanelCombo);
+
+      // ComboBox
+      cmbTensionLaw = new JComboBox<String>();
+      for (int i = 0; i < idDamageLawList.size(); i++) {
+        cmbTensionLaw.addItem(idDamageLawList.get(i));
+      }      
+      
+      cmbTensionLaw.setPreferredSize(dimComboBox);
+      cmbTensionLaw.setEnabled(false);
+      cmbTensionLaw.addActionListener(this);
+      panel1.add(cmbTensionLaw);
+
+      propertiesPanel.add(panel1);
+
+      // ----------------------------------------------------------------------      
+      
+      ArrayList<String> keys1 = new ArrayList<String>();
+      tableTensionLaw = new TwoPanelsTable(propertiesPanel, keys1, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+      tableTensionLaw.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+      tableTensionLaw.setColors(Color.BLACK, Color.GREEN);
+      tableTensionLaw.enable();
+      tableTensionLaw.setEnabled(false);     
+
+      // VolumetricCompressionLaw
+      // ---------------------------------------------------------------------
+
+      JPanel panel2 = new JPanel();
+      panel2.setBorder(BorderFactory.createTitledBorder("Volumetric Compression Law"));
+      panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+      this.setDimensionComponent(panel2, dimPanelCombo);
+
+      // ComboBox
+      cmbCompressionLaw = new JComboBox<String>();
+      for (int i = 0; i < idDamageLawList.size(); i++) {
+        cmbCompressionLaw.addItem(idDamageLawList.get(i));
+      }      
+
+      cmbCompressionLaw.setPreferredSize(dimComboBox);
+      cmbCompressionLaw.setEnabled(false);
+      cmbCompressionLaw.addActionListener(this);
+      panel2.add(cmbCompressionLaw);
+
+      propertiesPanel.add(panel2);
+
+      // ----------------------------------------------------------------------
+
+      ArrayList<String> keys2 = new ArrayList<String>();      
+      tableCompressionLaw = new TwoPanelsTable(propertiesPanel, keys2, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+      tableCompressionLaw.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+      tableCompressionLaw.setColors(Color.BLACK, Color.GREEN);
+      tableCompressionLaw.enable();
+      tableCompressionLaw.setEnabled(false);      
+
+      // DeviatoricLaw
+      // ---------------------------------------------------------------------
+      if (combinable.getMaterialsMap().get(mat) instanceof VolumetricDeviatoricMaterial) {
+
+        JPanel panel3 = new JPanel();
+        panel3.setBorder(BorderFactory.createTitledBorder("Deviatoric Law"));
+        panel3.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+        this.setDimensionComponent(panel3, dimPanelCombo);
+
+        // ComboBox
+        cmbDeviatoricLaw = new JComboBox<String>();
+        for (int i = 0; i < idDamageLawList.size(); i++) {
+          cmbDeviatoricLaw.addItem(idDamageLawList.get(i));
+        }
+
+        cmbDeviatoricLaw.setPreferredSize(dimComboBox);
+        cmbDeviatoricLaw.setEnabled(false);
+        cmbDeviatoricLaw.addActionListener(this);
+        panel3.add(cmbDeviatoricLaw);
+
+        propertiesPanel.add(panel3);
+
+        // ----------------------------------------------------------------------
+
+        ArrayList<String> keys3 = new ArrayList<String>();
+        tableDeviatoricLaw = new TwoPanelsTable(propertiesPanel, keys3, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+        tableDeviatoricLaw.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+        tableDeviatoricLaw.setColors(Color.BLACK, Color.GREEN);
+        tableDeviatoricLaw.enable();
+        tableDeviatoricLaw.setEnabled(false);      
+      
+      }
+      
+    }
+    
+    if (combinable.getMaterialsMap().get(mat) instanceof LinearElasticIsotropicBondSlip) {
+      
+      Dimension dimPanelCombo = new Dimension(290, 50);
+      Dimension dimComboBox = new Dimension(270, 20);
+      
+      ArrayList<String> idBondLawList = combinable.getValidBondLawTypes();
+ 
+      // BondLawX
+      // ---------------------------------------------------------------------      
+
+      JPanel panel1 = new JPanel();
+      panel1.setBorder(BorderFactory.createTitledBorder("Bond Law X"));
+      panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+      this.setDimensionComponent(panel1, dimPanelCombo);
+
+      // ComboBox
+      cmbBondLawX = new JComboBox<String>();
+      for (int i = 0; i < idBondLawList.size(); i++) {
+        cmbBondLawX.addItem(idBondLawList.get(i));
+      }      
+
+      cmbBondLawX.setPreferredSize(dimComboBox);
+      cmbBondLawX.setEnabled(false);
+      cmbBondLawX.addActionListener(this);
+      panel1.add(cmbBondLawX);
+
+      propertiesPanel.add(panel1);
+
+      // ----------------------------------------------------------------------
+
+      ArrayList<String> keys1 = new ArrayList<String>();      
+      tableBondLawX = new TwoPanelsTable(propertiesPanel, keys1, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+      tableBondLawX.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+      tableBondLawX.setColors(Color.BLACK, Color.GREEN);
+      tableBondLawX.enable();
+      tableBondLawX.setEnabled(false);      
+      
+      // BondLawY
+      // ---------------------------------------------------------------------
+
+      JPanel panel2 = new JPanel();
+      panel2.setBorder(BorderFactory.createTitledBorder("Bond Law Y"));
+      panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+      this.setDimensionComponent(panel2, dimPanelCombo);
+
+      // ComboBox
+      cmbBondLawY = new JComboBox<String>();
+      for (int i = 0; i < idBondLawList.size(); i++) {
+        cmbBondLawY.addItem(idBondLawList.get(i));
+      }      
+
+      cmbBondLawY.setPreferredSize(dimComboBox);
+      cmbBondLawY.setEnabled(false);
+      cmbBondLawY.addActionListener(this);
+      panel2.add(cmbBondLawY);
+
+      propertiesPanel.add(panel2);
+
+      // ----------------------------------------------------------------------
+
+      ArrayList<String> keys2 = new ArrayList<String>();
+      tableBondLawY = new TwoPanelsTable(propertiesPanel, keys2, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+      tableBondLawY.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+      tableBondLawY.setColors(Color.BLACK, Color.GREEN);
+      tableBondLawY.enable();
+      tableBondLawY.setEnabled(false);
+      
+    }
+    
+    this.validate();
+    
+  }
+  
+  
   /**
    * Updates the material properties.
    * 
@@ -881,6 +1255,104 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
         }
       }
+      
+      if (combinable.getMaterialsMap().get(mat) instanceof LinearElasticIsotropicBondSlip) {
+        
+        // BondLawX
+        // ---------------------------------------------------------------------
+        try {
+          cmbBondLawX.setSelectedItem(BondLaw.getDescription(((LinearElasticIsotropicBondSlip) combinable.getMaterialsMap().get(mat)).getBondLawX()));
+        } catch (NullPointerException e) {
+          // cmbBondLawX.setSelectedIndex(0);
+        }
+
+        // ----------------------------------------------------------------------
+
+        ArrayList<String> keys1 = new ArrayList<String>();
+        HashMap<String, Double> bondLawXValues;
+
+        try {
+          bondLawXValues = ((LinearElasticIsotropicBondSlip) combinable.getMaterialsMap().get(mat)).getBondLawX().getBondLawValues();
+          Iterator<String> itr1 = bondLawXValues.keySet().iterator();
+          while (itr1.hasNext()) {
+            String st = itr1.next();
+            keys1.add(st);
+          }
+        } catch (NullPointerException e) {
+          bondLawXValues = null;
+          for (int i = 0; i < 6; i++) {
+            keys1.add(" ");
+          }
+        }
+
+        Collections.sort(keys1);
+
+        tableBondLawX.updateLeftList(keys1);
+
+        try {
+          for (int i = 0; i < keys1.size(); i++) {
+            tableBondLawX.setComponentValue(i, bondLawXValues.get(keys1.get(i)));
+          }
+        } catch (NullPointerException e) {
+          for (int i = 0; i < keys1.size(); i++) {
+            tableBondLawX.setComponentValue(i, keys1.get(i));
+          }
+        }
+
+        tableBondLawX.setEnabled(false);
+        tableBondLawX.setForeground(new Color(0, 255, 0));
+        tableBondLawX.setBackground(new Color(0, 0, 0));
+
+        tableBondLawX.repaint();
+
+        // BondLawY
+        // ---------------------------------------------------------------------
+        try {
+          cmbBondLawY.setSelectedItem(BondLaw.getDescription(((LinearElasticIsotropicBondSlip) combinable.getMaterialsMap().get(mat)).getBondLawY()));
+        } catch (NullPointerException e) {
+          // cmbBondLawY.setSelectedIndex(0);
+        }
+
+        // ----------------------------------------------------------------------
+
+        ArrayList<String> keys2 = new ArrayList<String>();
+        HashMap<String, Double> bondLawYValues;
+
+        try {
+          bondLawYValues = ((LinearElasticIsotropicBondSlip) combinable.getMaterialsMap().get(mat)).getBondLawY().getBondLawValues();
+          Iterator<String> itr2 = bondLawYValues.keySet().iterator();
+          while (itr2.hasNext()) {
+            String st = itr2.next();
+            keys2.add(st);
+          }
+        } catch (NullPointerException e) {
+          bondLawYValues = null;
+          for (int i = 0; i < 6; i++) {
+            keys2.add(" ");
+          }
+        }
+
+        Collections.sort(keys2);
+
+        tableBondLawY.updateLeftList(keys2);
+
+        try {
+          for (int i = 0; i < keys2.size(); i++) {
+            tableBondLawY.setComponentValue(i, bondLawYValues.get(keys2.get(i)));
+          }
+        } catch (NullPointerException e) {
+          for (int i = 0; i < keys2.size(); i++) {
+            tableBondLawY.setComponentValue(i, keys2.get(i));
+          }
+        }
+
+        tableBondLawY.setEnabled(false);
+        tableBondLawY.setForeground(new Color(0, 255, 0));
+        tableBondLawY.setBackground(new Color(0, 0, 0));
+
+        tableBondLawY.repaint();        
+           
+      }
     }
   }
 
@@ -1044,6 +1516,80 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Updates the parameters of the bond law X.
+   * 
+   * @param bondLaw The BondLawX description
+   */
+  private void updateBondLawXParameters(String bondLaw) {
+    HashMap<String, Double> bondLawXValues;
+
+    try {
+      if (bondLaw.equals(BondLaw.getDescription(((LinearElasticIsotropicBondSlip) combinable.getMaterialsMap().get(materialsList.get(matIndex))).getBondLawX()))) {
+        bondLawXValues = ((LinearElasticIsotropicBondSlip) combinable.getMaterialsMap().get(materialsList.get(matIndex))).getBondLawX().getBondLawValues();
+      } else {
+        bondLawXValues = combinable.getBondLawParametersDefault(bondLaw);
+      }
+    } catch (NullPointerException e) {
+      bondLawXValues = combinable.getBondLawParametersDefault(bondLaw);
+    }
+
+    if (bondLawXValues != null) {
+      ArrayList<String> keys1 = new ArrayList<String>();
+
+      Iterator<String> itr = bondLawXValues.keySet().iterator();
+      while (itr.hasNext()) {
+        String st = itr.next();
+        keys1.add(st);
+      }
+
+      Collections.sort(keys1);
+
+      tableBondLawX.updateLeftList(keys1);
+
+      for (int i = 0; i < keys1.size(); i++) {
+        tableBondLawX.setComponentValue(i, bondLawXValues.get(keys1.get(i)));
+      }
+    }
+  }
+
+  /**
+   * Updates the parameters of the bond law Y.
+   * 
+   * @param bondLaw The BondLawY description
+   */
+  private void updateBondLawYParameters(String bondLaw) {
+    HashMap<String, Double> bondLawYValues;
+
+    try {
+      if (bondLaw.equals(BondLaw.getDescription(((LinearElasticIsotropicBondSlip) combinable.getMaterialsMap().get(materialsList.get(matIndex))).getBondLawY()))) {
+        bondLawYValues = ((LinearElasticIsotropicBondSlip) combinable.getMaterialsMap().get(materialsList.get(matIndex))).getBondLawY().getBondLawValues();
+      } else {
+        bondLawYValues = combinable.getBondLawParametersDefault(bondLaw);
+      }
+    } catch (NullPointerException e) {
+      bondLawYValues = combinable.getBondLawParametersDefault(bondLaw);
+    }
+
+    if (bondLawYValues != null) {
+      ArrayList<String> keys2 = new ArrayList<String>();
+
+      Iterator<String> itr = bondLawYValues.keySet().iterator();
+      while (itr.hasNext()) {
+        String st = itr.next();
+        keys2.add(st);
+      }
+
+      Collections.sort(keys2);
+
+      tableBondLawY.updateLeftList(keys2);
+
+      for (int i = 0; i < keys2.size(); i++) {
+        tableBondLawY.setComponentValue(i, bondLawYValues.get(keys2.get(i)));
+      }
+    }
+  }  
+
+  /**
    * Adds a new material.
    */
   private void addMaterial() {
@@ -1089,6 +1635,18 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
           tableDeviatoricLaw.setForeground(new Color(0, 0, 0));
           tableDeviatoricLaw.setBackground(Color.WHITE);
         }
+      }
+      
+      if (combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof LinearElasticIsotropicBondSlip) {
+        cmbBondLawX.setEnabled(true);
+        tableBondLawX.setEnabled(true);
+        tableBondLawX.setForeground(new Color(0, 0, 0));
+        tableBondLawX.setBackground(Color.WHITE);
+
+        cmbBondLawY.setEnabled(true);
+        tableBondLawY.setEnabled(true);
+        tableBondLawY.setForeground(new Color(0, 0, 0));
+        tableBondLawY.setBackground(Color.WHITE);     
       }
 
       btnApply.setEnabled(true);
@@ -1182,6 +1740,18 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
           tableDeviatoricLaw.setForeground(new Color(0, 0, 0));
           tableDeviatoricLaw.setBackground(Color.WHITE);
         }
+      }
+      
+      if (combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof LinearElasticIsotropicBondSlip) {
+        cmbBondLawX.setEnabled(true);
+        tableBondLawX.setEnabled(true);
+        tableBondLawX.setForeground(new Color(0, 0, 0));
+        tableBondLawX.setBackground(Color.WHITE);
+
+        cmbBondLawY.setEnabled(true);
+        tableBondLawY.setEnabled(true);
+        tableBondLawY.setForeground(new Color(0, 0, 0));
+        tableBondLawY.setBackground(Color.WHITE);      
       }
 
       btnApply.setEnabled(true);
@@ -1321,7 +1891,54 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
           }
         }
       }
+      
+      if (combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof LinearElasticIsotropicBondSlip) {
+        // BondLawX
+        if (cmbBondLawX.getSelectedItem() != null) {
+          String bondLawX = (String) cmbBondLawX.getSelectedItem();
 
+          HashMap<String, Double> parametersBondLawX = new HashMap<String, Double>();
+
+          ArrayList<String> keys1 = new ArrayList<String>();
+          Iterator<String> itr1 = BondLaw.getParameters(bondLawX).keySet().iterator();
+          while (itr1.hasNext()) {
+            keys1.add(itr1.next());
+          }
+
+          Collections.sort(keys1);
+
+          for (int i = 0; i < keys1.size(); i++) {
+            Double value = ((Double) tableBondLawX.getComponentValue(i));
+            parametersBondLawX.put(keys1.get(i), value);
+          }
+
+          ((LinearElasticIsotropicBondSlip) this.combinable.getMaterialsMap().get(mat)).setBondLawX(BondLaw.createInstance(bondLawX, parametersBondLawX));
+        }
+
+        // BondLawY
+        if (cmbBondLawY.getSelectedItem() != null) {
+          String bondLawY = (String) cmbBondLawY.getSelectedItem();
+
+          HashMap<String, Double> parametersBondLawY = new HashMap<String, Double>();
+
+          ArrayList<String> keys2 = new ArrayList<String>();
+          Iterator<String> itr2 = BondLaw.getParameters(bondLawY).keySet().iterator();
+          while (itr2.hasNext()) {
+            keys2.add(itr2.next());
+          }
+
+          Collections.sort(keys2);
+
+          for (int i = 0; i < keys2.size(); i++) {
+            Double value = ((Double) tableBondLawY.getComponentValue(i));
+            parametersBondLawY.put(keys2.get(i), value);
+          }
+
+          ((LinearElasticIsotropicBondSlip) this.combinable.getMaterialsMap().get(mat)).setBondLawY(BondLaw.createInstance(bondLawY, parametersBondLawY));
+        }       
+          
+      }
+      
       tableMaterial.setEnabled(false);
 
       if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
@@ -1340,6 +1957,14 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
           cmbDeviatoricLaw.setEnabled(false);
           tableDeviatoricLaw.setEnabled(false);
         }
+      }
+      
+      if (combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof LinearElasticIsotropicBondSlip) {
+        cmbBondLawX.setEnabled(false);
+        tableBondLawX.setEnabled(false);
+
+        cmbBondLawY.setEnabled(false);
+        tableBondLawY.setEnabled(false);       
       }
 
       btnApply.setEnabled(false);
@@ -1372,6 +1997,12 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     } else if (e.getSource() == cmbDeviatoricLaw) {
       this.updateDeviatoricLawParameters((String) cmbDeviatoricLaw.getSelectedItem());
 
+    } else if (e.getSource() == cmbBondLawX) {
+      this.updateBondLawXParameters((String) cmbBondLawX.getSelectedItem());
+      
+    } else if (e.getSource() == cmbBondLawY) {
+      this.updateBondLawYParameters((String) cmbBondLawY.getSelectedItem());
+          
     } else {
       this.setVisible(false);
       this.dispose();

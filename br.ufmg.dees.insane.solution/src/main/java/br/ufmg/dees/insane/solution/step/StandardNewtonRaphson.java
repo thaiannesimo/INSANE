@@ -85,6 +85,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
   protected int stepCount = 0;
   
+  protected double conditionNumber;
+  
   /**
    * Constructor method.
    */
@@ -118,6 +120,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
   @Override
   public void execute() throws Exception {
+    int tempCount = 1;
+    
     x = assembler.getXu();
     initialX = x;
     dx = new IVector(x.getSize());
@@ -180,10 +184,23 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       this.setChanged();
       this.notifyObservers();
       if (!convResult) {
+        if (tempCount == 50) {
+          tempCount = 0;
+          System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
+        }
         currentIteration++;
+        tempCount++;
       } else {
+        System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter."
+            + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor) + "\nTotal load factor = "
+            + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
+
+        // Computing condition number in G/XFEM Analysis
+
+        double scn = cuu.getScaledConditionNumberMatrixByEigenValues();
+        this.setConditionNumber(scn);
         return;
       }
     }
@@ -679,5 +696,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   public SolverType getSolverType() {
     return this.solverType;
   }
+  
+  @Override
+  public double getConditionNumber() {
+    return this.conditionNumber;
+  }
+
+  @Override
+  public void setConditionNumber(double cN) {
+    this.conditionNumber = cN;
+
+  }
+
 
 }

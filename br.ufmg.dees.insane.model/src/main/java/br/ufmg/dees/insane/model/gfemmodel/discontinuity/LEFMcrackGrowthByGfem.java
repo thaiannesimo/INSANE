@@ -559,7 +559,7 @@ public class LEFMcrackGrowthByGfem {
         } else {
           pFin = elemDiscontinuity.get(0).getVertices().get(0);
         }
-        if (!firstPointInsideElem && !ComputationalGeometry.isTwoLineParallel(firstPoint, lastPoint, pIni, pFin) && 
+        if (!firstPointInsideElem && !ComputationalGeometry.areTwoLineParallel(firstPoint, lastPoint, pIni, pFin) && 
             (ComputationalGeometry.isPointOnStraightLine(firstPoint, pIni, pFin) || ComputationalGeometry.isPointOnStraightLine(lastPoint, pIni, pFin))) {
           if (ComputationalGeometry.isPointOnStraightLine(firstPoint, pIni, pFin)) {
             elemDiscontinuity.get(0).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT, firstPoint);
@@ -1111,7 +1111,7 @@ public class LEFMcrackGrowthByGfem {
           
           //if current element is FirstElemOnOuterBoundary, so we have to stop the crack first point near to outer boundary of the problem
           if (this.isFirstElemOnOuterBoundary) {
-            double distance = ComputationalGeometry.PointToLineDistance(this.FirstElemOnOuterBoundEdges.getNodes().get(0), 
+            double distance = ComputationalGeometry.pointToLineDistance(this.FirstElemOnOuterBoundEdges.getNodes().get(0), 
                 this.FirstElemOnOuterBoundEdges.getNodes().get(this.FirstElemOnOuterBoundEdges.getNodes().size() - 1), firstElementPoint);
             if (distance <= this.crackIncrement) {
               propagationFirstPoint = false;
@@ -1461,7 +1461,7 @@ public class LEFMcrackGrowthByGfem {
         
         //if current element is LastElemOnOuterBoundary, so we have to stop the crack last point near to outer boundary of the problem
         if (this.isLastElemOnOuterBoundary) {
-          double distance = ComputationalGeometry.PointToLineDistance(this.LastElemOnOuterBoundEdges.getNodes().get(0), 
+          double distance = ComputationalGeometry.pointToLineDistance(this.LastElemOnOuterBoundEdges.getNodes().get(0), 
               this.LastElemOnOuterBoundEdges.getNodes().get(this.LastElemOnOuterBoundEdges.getNodes().size() - 1), secondElementPoint);
           if (distance <= this.crackIncrement) {
             propagationLastPoint = false;

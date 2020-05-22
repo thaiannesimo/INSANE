@@ -92,8 +92,7 @@ public class MaterialNameDialog extends JDialog implements ActionListener {
     this.setDimensionComponent(lblName, dimLabels);
 
     // TextFields
-    int next = (materialNames.length + 1);
-    txtfName = new JTextField("M" + next + "-" + currentMatMedia);
+    txtfName = new JTextField("Material" + (materialNames.length + 1));
     this.setDimensionComponent(txtfName, dimTxtFields);
 
     // Buttons

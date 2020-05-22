@@ -192,7 +192,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
     } else if (am instanceof PlaneStress) {
       materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
       materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
-      materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+      // materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
       // materialValues.put(Material.SHEAR_FACTOR,
       // this.getMaterialValues(Material.SHEAR_FACTOR));
       // materialValues.put(Material.DENSITY,
@@ -200,7 +200,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
     } else if (am instanceof PlaneStrain) {
       materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
       materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
-      materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+      // materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
       // materialValues.put(Material.SHEAR_FACTOR,
       // this.getMaterialValues(Material.SHEAR_FACTOR));
       // materialValues.put(Material.DENSITY,
@@ -208,7 +208,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
     } else if (am instanceof Axisymmetric) {
       materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
       materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
-      materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+      // materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
       // materialValues.put(Material.SHEAR_FACTOR,
       // this.getMaterialValues(Material.SHEAR_FACTOR));
       // materialValues.put(Material.DENSITY,
@@ -216,7 +216,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
     } else if (am instanceof ReissnerMindlinPlate) {
       materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
       materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
-      materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+      // materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
       // materialValues.put(Material.SHEAR_FACTOR,
       // this.getMaterialValues(Material.SHEAR_FACTOR));
       // materialValues.put(Material.DENSITY,

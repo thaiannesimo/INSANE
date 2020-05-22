@@ -71,6 +71,8 @@ public abstract class Controller {
   private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
   private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
   private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
+  
+  private ArrayList<Edge> selectedBarsList = new ArrayList<Edge>();
 
   /** Controls the calculation of the limits. */
   private boolean first = true;
@@ -460,6 +462,22 @@ public abstract class Controller {
    */
   public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
     this.selectedFacesList = selectedFacesList;
+  }
+ 
+  /**
+   * Return the list of selected steel reinforcing bars
+   * @return The list of selected bars
+   */
+  public ArrayList<Edge> getSelectedBarsList() {
+    return selectedBarsList;
+  }
+
+  /**
+   * Set the list of selected steel reinforcing bars
+   * @param selectedBarsList The list of selected bars
+   */
+  public void setSelectedBarsList(ArrayList<Edge> selectedBarsList) {
+    this.selectedBarsList = selectedBarsList;
   }
 
   /**
