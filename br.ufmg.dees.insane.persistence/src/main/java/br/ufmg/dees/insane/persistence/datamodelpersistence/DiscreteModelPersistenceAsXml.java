@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.BondLaw;
 import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
-import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgEs;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgES;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgLS;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawXu;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
@@ -2934,22 +2934,22 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       elmBlv.addChild(elmBondPar);
     }
 
-    if (bondLaw instanceof CohesiveLawHillerborgEs) {
+    if (bondLaw instanceof CohesiveLawHillerborgES) {
 
       OMElement elmBondPar = fac.createOMElement("ft", Persistence.getOmNs());
-      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgEs) bondLaw).getFt())));
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgES) bondLaw).getFt())));
       elmBlv.addChild(elmBondPar);
 
       elmBondPar = fac.createOMElement("gf", Persistence.getOmNs());
-      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgEs) bondLaw).getGf())));
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgES) bondLaw).getGf())));
       elmBlv.addChild(elmBondPar);
 
       elmBondPar = fac.createOMElement("we", Persistence.getOmNs());
-      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgEs) bondLaw).getWe())));
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgES) bondLaw).getWe())));
       elmBlv.addChild(elmBondPar);
 
       elmBondPar = fac.createOMElement("wc", Persistence.getOmNs());
-      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgEs) bondLaw).getWc())));
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgES) bondLaw).getWc())));
       elmBlv.addChild(elmBondPar);
     }
 
