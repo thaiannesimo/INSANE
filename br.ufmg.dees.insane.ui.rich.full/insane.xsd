@@ -68,6 +68,7 @@
         <xs:element minOccurs="0" ref="LocalSolverType" />
         <xs:element minOccurs="0" ref="GlobalLocalSolverType" />
         <xs:element minOccurs="0" ref="GlobalLocalIterations" />
+        <xs:element minOccurs="0" ref="GlobalLocalEnrichmentType" />
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
@@ -238,6 +239,7 @@
   <xs:element name="LocalSolverType" type="xs:string" />
   <xs:element name="GlobalLocalSolverType" type="xs:string" />
   <xs:element name="GlobalLocalIterations" type="xs:string" />
+  <xs:element name="GlobalLocalEnrichmentType" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for Model -->

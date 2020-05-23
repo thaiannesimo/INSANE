@@ -175,7 +175,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     double KII = 0;
     double integralRadiusMultiplier = 2.0;
     int[] fracModes = {1, 2};
-    this.crackTipPoint = new IPoint3d(4.5, 5.0, 0.0);
+    this.crackTipPoint = new IPoint3d(5, 20, 0.0);
     
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
@@ -211,17 +211,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
       globalAssembler.setXu(sel.getXVector());
 
-     // sel.setAMatrix(globalAssembler.getCpu());
+      sel.setAMatrix(globalAssembler.getCpu());
       sel.setXVector(globalAssembler.getXu());
-     // sel.solverB();
-     // sel.subFromBVector(globalAssembler.getEu());
-     // sel.addToBVector(this.getCppXp());
+      sel.solverB();
+      sel.subFromBVector(globalAssembler.getEu());
+      sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
-     // sel.subFromBVector(globalAssembler.getNu());
+      sel.subFromBVector(globalAssembler.getNu());
 
-   //   globalAssembler.setNu(sel.getBVector());
-    //  globalAssembler.setXp();
-      //globalAssembler.update();
+      globalAssembler.setNu(sel.getBVector());
+      globalAssembler.setXp();
+      globalAssembler.update();
 
       IVector desl = globalAssembler.getXu();
       IVector forc = globalAssembler.getFp();
@@ -234,8 +234,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         System.out.println("Grau de liberdade " + (i+1) +": "+desl.getElement(i));
       }*/
       
-//    interacIntegral = new NewStressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-//      interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+//      NewStressIntensityFactors interacIntegral = new NewStressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+////      interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
 //      KI = interacIntegral.getInteractionIntegral().get(0);
 //      KII = interacIntegral.getInteractionIntegral().get(1);
 //      System.out.println("mode-I SIF is " + KI);
@@ -355,13 +355,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           localAssembler.setXu(sel.getXVector());
 
-         // sel.setAMatrix(localAssembler.getCpu());
+          sel.setAMatrix(localAssembler.getCpu());
           sel.setXVector(localAssembler.getXu());
-        //  sel.solverB();
-       //   sel.subFromBVector(localAssembler.getEu());
-      //    sel.addToBVector(this.getLocalCppXp());
+          sel.solverB();
+          sel.subFromBVector(localAssembler.getEu());
+          sel.addToBVector(this.getLocalCppXp());
           // Subtracting possibles dual variables previously set.
-        //  sel.subFromBVector(localAssembler.getNu());
+          sel.subFromBVector(localAssembler.getNu());
 
           localAssembler.setNu(sel.getBVector());
           localAssembler.setXp();
@@ -379,7 +379,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             System.out.println("Grau de liberdade " + (i+1) +": "+desl.getElement(i));
           }*/
           
-//          interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, localAssembler.getModel());
+//          NewStressIntensityFactors interacIntegral = new NewStressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, localAssembler.getModel());
 //          KI = interacIntegral.getInteractionIntegralPlate().get(0);
 //          KII = interacIntegral.getInteractionIntegralPlate().get(1);
 //          System.out.println("\nmode-I SIF is " + KI);
@@ -464,17 +464,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
         globalAssembler.setXu(sel.getXVector());
 
-       // sel.setAMatrix(globalAssembler.getCpu());
+        sel.setAMatrix(globalAssembler.getCpu());
         sel.setXVector(globalAssembler.getXu());
-       // sel.solverB();
-       // sel.subFromBVector(globalAssembler.getEu());
-       // sel.addToBVector(this.getCppXp());
+        sel.solverB();
+        sel.subFromBVector(globalAssembler.getEu());
+        sel.addToBVector(this.getCppXp());
         // Subtracting possibles dual variables previously set.
-       // sel.subFromBVector(globalAssembler.getNu());
+        sel.subFromBVector(globalAssembler.getNu());
 
-       // globalAssembler.setNu(sel.getBVector());
-       // globalAssembler.setXp();
-        //globalAssembler.update();
+        globalAssembler.setNu(sel.getBVector());
+        globalAssembler.setXp();
+        globalAssembler.update();
 
         IVector desl = globalAssembler.getX();
         
@@ -496,7 +496,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 	    
         
         
-//        interacIntegral = new StressIntensityFactors(crackTipPoint, theta, integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+//        NewStressIntensityFactors interacIntegral = new NewStressIntensityFactors(crackTipPoint, theta, integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
 //        KI = interacIntegral.getInteractionIntegral().get(0);
 //        KII = interacIntegral.getInteractionIntegral().get(1);
 //        System.out.println("mode-I SIF is " + KI);
