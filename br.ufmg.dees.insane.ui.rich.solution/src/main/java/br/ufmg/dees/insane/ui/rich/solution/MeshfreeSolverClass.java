@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.radialfunction.ExponentialRf;
+import br.ufmg.dees.insane.util.radialfunction.UnitaryRadius;
 
 import java.awt.Toolkit;
 import java.util.Iterator;
@@ -138,28 +139,17 @@ public class MeshfreeSolverClass implements Runnable {
 
 				try {
 					//Loop over shape function parameters
-					double expLev1 = 1.0E-5;
-					double expStep1 = 1.0E-6;
-					double expLev2 = 1.0E-4;
-					double expStep2 = 1.0E-5;
-					double expLev3 = 1.0E-3;
-					double expStep3 = 1.0E-4;
-					double expLev4 = 1.0E-2;
-					double expStep4 = 1.0E-3;
-					double expLev5 = 1.0E-1;
-					double expStep5 = 1.0E-2;
-					double expLev6 = 1.0;
-					double expStep6 = 1.0E-1;
-					double expLev7 = 10.0;
-					double expStep7 = 1.0;
-					double expLev8 = 100;
+					double nodalDistance = 2.5;
+//					double nodalDistance = 1.25;
+//					double nodalDistance = 1.0;
+//					double nodalDistance = 0.5;
 					
-//					double minExpCoeff = 1E-3;
-//					double maxExpCoeff = 100;
-//					double expCoeffStep1 = 0.001;
-//					double expCoeffStep2 = 0.1;
-					double expCoeff = expLev1;
-					while (expCoeff <= expLev8) {
+					double minSupportSize = 0.5 * nodalDistance;
+					double maxSupportSize = 25.0 * nodalDistance;
+					double supportSizeStep = 0.1;
+					
+					double supportSize = minSupportSize;
+					while (supportSize <= maxSupportSize) {
 						//Setting the shape function parameter
 						//TODO
 						MeshfreeShape shape = dmP.getDiscreteModel().getShape();
@@ -169,7 +159,7 @@ public class MeshfreeSolverClass implements Runnable {
 						} else if (shape instanceof RPimPolyReproductionShape ) {
 							radialBasisFunction = (RadialBasisFunctions2D) ((RPimPolyReproductionShape) shape).getBasisFunction();
 						}
-						((ExponentialRf) radialBasisFunction.getRf()).setcParameter(expCoeff);
+						((UnitaryRadius) radialBasisFunction.getRf()).setSupportSize(supportSize);
 
 						//Calculation of the shape function
 						dmP.getDiscreteModel().computeShapeFunctions();
@@ -210,27 +200,7 @@ public class MeshfreeSolverClass implements Runnable {
 							node.setNodeValues(Node.STATE_VARIABLE, stateVar);        			
 						}
 
-//						if (expCoeff < 1.0) {
-//							expCoeff += expCoeffStep1;
-//						} else {
-//							expCoeff += expCoeffStep2;
-//						}
-						
-						if (expCoeff < expLev2) {
-							expCoeff += expStep1;
-						} else if (expCoeff < expLev3) {
-							expCoeff += expStep2;
-						} else if (expCoeff < expLev4) {
-							expCoeff += expStep3;
-						} else if (expCoeff < expLev5) {
-							expCoeff += expStep4;
-						} else if (expCoeff < expLev6) {
-							expCoeff += expStep5;
-						} else if (expCoeff < expLev7) {
-							expCoeff += expStep6;
-						} else {
-							expCoeff += expStep7;
-						}
+						supportSize += supportSizeStep;
 						
 					}
 				} catch (Exception e) {

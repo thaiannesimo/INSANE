@@ -5568,7 +5568,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 				//Setting the header of the file
 				String header = "";
-				header += "exponential coefficient" + this.COMMA_DELIMITER;
+				header += "support size" + this.COMMA_DELIMITER;
 				header += "error Dx" + this.COMMA_DELIMITER;
 				header += "error Dx (log10)" + this.COMMA_DELIMITER;
 				header += "error Dy" + this.COMMA_DELIMITER;
@@ -5611,8 +5611,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			} else if (shape instanceof RPimPolyReproductionShape ) {
 				radialBasisFunction = (RadialBasisFunctions2D) ((RPimPolyReproductionShape) shape).getBasisFunction();
 			}
-			double expCoeff = ((ExponentialRf) radialBasisFunction.getRf()).getcParameter();
-			fileWriter.append(String.valueOf(fmt.format(expCoeff)));
+			double supportSize = ((UnitaryRadius) radialBasisFunction.getRf()).getSupportSize();
+			fileWriter.append(String.valueOf(fmt.format(supportSize)));
 			fileWriter.append(this.COMMA_DELIMITER);
 
 			double[] error = this.computeDisplacementError();

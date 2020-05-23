@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.radialfunction.ExponentialRf;
+import br.ufmg.dees.insane.util.radialfunction.UnitaryRadius;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -341,9 +342,9 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			} else if (shape instanceof RPimPolyReproductionShape ) {
 				radialBasisFunction = (RadialBasisFunctions2D) ((RPimPolyReproductionShape) shape).getBasisFunction();
 			}
-			double expCoeff = ((ExponentialRf) radialBasisFunction.getRf()).getcParameter();
+			double supportSize = ((UnitaryRadius) radialBasisFunction.getRf()).getSupportSize();
 
-			s += bundle.getString("swSolvingFor") + " EXP-" + expCoeff + " \n";
+			s += bundle.getString("swSolvingFor") + " EXP-" + supportSize + " \n";
 			//      s += bundle.getString("gmFile") + " \"" + "LoadComb" + ((Model) o).getLoadCombinationsList().get(cont).getLabel()
 			//          + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 
