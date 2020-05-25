@@ -119,14 +119,16 @@ public class DamageLawBiLinearElastic extends InelasticLaw implements Serializab
   
     double sigmaUnload = this.getSigmaMonotonic(kappa);
 
-    double eps0 = this.getEps0();
-    double sigma0 = this.getSigma0();
+//    double eps0 = this.getEps0();
+//    double sigma0 = this.getSigma0();
+//    
+//    double epsElastic = sigmaUnload * eps0 / sigma0;
+//    
+//    double epsPlastic = kappa - epsElastic;
+//    
+//    sigma = (sigmaUnload * (eps - epsPlastic)) / epsElastic;
     
-    double epsElastic = sigmaUnload * eps0 / sigma0;
-    
-    double epsPlastic = kappa - epsElastic;
-    
-    sigma = (sigmaUnload * (eps - epsPlastic)) / epsElastic;
+    sigma = sigmaUnload - (kappa - eps) * e0;
     
     return sigma;
   }
@@ -186,18 +188,25 @@ public class DamageLawBiLinearElastic extends InelasticLaw implements Serializab
    */
   public double getAuxInelasticModulusUnload(double eps, double kappa) {
     double auxIm = 0.0;
-    double e0 = this.getE0();
+    double tol = 0.000000001;
 
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getEps0();
-    double sigma0 = this.getSigma0();
+//    double eps0 = this.getEps0();
+//    double sigma0 = this.getSigma0();
+//    
+//    double epsElastic = sigmaUnload * eps0 / sigma0;
+//    double epsPlastic = kappa - epsElastic;
+//    
+//    auxIm = sigmaUnload / (epsElastic * eps);
+//    auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
+//    auxIm = -auxIm / e0;
     
-    double epsElastic = sigmaUnload * eps0 / sigma0;
-    double epsPlastic = kappa - epsElastic;
-    
-    auxIm = sigmaUnload / (epsElastic * eps);
-    auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
-    auxIm = -auxIm / e0;
+    if(Math.abs(eps) <= tol) {
+      auxIm = 0.0;
+    } else { 
+        auxIm = sigmaUnload / (eps * eps * e0);
+        auxIm = auxIm - (kappa / (eps * eps));
+    }
     
     return auxIm;
   }  
@@ -209,18 +218,25 @@ public class DamageLawBiLinearElastic extends InelasticLaw implements Serializab
    */
   public double getAuxInelasticModulusReload(double eps, double kappa) {
     double auxIm = 0.0;
-    double e0 = this.getE0();
+    double tol = 0.000000001;
    
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getEps0();
-    double sigma0 = this.getSigma0();
+//    double eps0 = this.getEps0();
+//    double sigma0 = this.getSigma0();
+//    
+//    double epsElastic = sigmaUnload * eps0 / sigma0;
+//    double epsPlastic = kappa - epsElastic;
+//    
+//    auxIm = sigmaUnload / (epsElastic * eps);
+//    auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
+//    auxIm = -auxIm / e0;
     
-    double epsElastic = sigmaUnload * eps0 / sigma0;
-    double epsPlastic = kappa - epsElastic;
-    
-    auxIm = sigmaUnload / (epsElastic * eps);
-    auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
-    auxIm = -auxIm / e0;
+    if(Math.abs(eps) <= tol) {
+      auxIm = 0.0;
+    } else { 
+        auxIm = sigmaUnload / (eps * eps * e0);
+        auxIm = auxIm - (kappa / (eps * eps));
+    }
     
     return auxIm;
   } 
