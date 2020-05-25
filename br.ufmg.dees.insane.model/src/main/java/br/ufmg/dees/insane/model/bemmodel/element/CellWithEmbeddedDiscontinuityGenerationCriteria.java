@@ -124,7 +124,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (node.getPoint().getY() > 300.0) { 
+      if (true) { 
         //node.getPoint().getX() < 5.0 || node.getPoint().getX() > 55.0
         //node.getPoint().getY() > 158.0
         //node.getPoint().getX() > 498.0 Painel L
@@ -214,7 +214,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 //      }
 //      if (!stopGrowingElementSize01) {
 //        refDirection.scale(newElementScaleFactor01);
-//        newElementScaleFactor01 = newElementScaleFactor01 * 0.995;
+//        newElementScaleFactor01 = newElementScaleFactor01 * 0.997;
 //      }
 //      
 //    } else {
@@ -224,7 +224,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 //      }
 //      if (!stopGrowingElementSize02) {
 //        refDirection.scale(newElementScaleFactor02);
-//        newElementScaleFactor02 = newElementScaleFactor02 * 0.995;
+//        newElementScaleFactor02 = newElementScaleFactor02 * 0.997;
 //      }
 //      
 //    }
@@ -236,7 +236,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     }
     if (!stopGrowingElementSize) {
       refDirection.scale(newElementScaleFactor);
-      newElementScaleFactor = newElementScaleFactor * 1.001;
+      newElementScaleFactor = newElementScaleFactor * 1.000;
     }
     
     // -------------------------------------------------------------

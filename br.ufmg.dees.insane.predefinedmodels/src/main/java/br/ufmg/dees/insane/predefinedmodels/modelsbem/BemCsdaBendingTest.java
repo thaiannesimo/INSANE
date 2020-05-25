@@ -63,20 +63,20 @@ import java.util.ArrayList;
  * */
 public class BemCsdaBendingTest extends BemModelInstance {
 
-//  private static double dE = 30000.0;
-//  private static double dNu = 0.2;
-//
-//  private static double ft = 3.0;
-//  private static double gf = 0.1;
-  
-  private static double dE = 100.0;
+  private static double dE = 30000.0;
   private static double dNu = 0.1;
 
-  private static double ft = 1.0;
+  private static double ft = 3.0;
   private static double gf = 0.1;
+  
+//  private static double dE = 100.0;
+//  private static double dNu = 0.1;
+//
+//  private static double ft = 1.0;
+//  private static double gf = 0.02;
 
-  private static Double l = 1.0;
-  private static Double w = l/100;
+  private static Double l = 200.0;
+  private static Double w = 5.0;
 
   private static int neL = 1;
   private static int neW = 1;
@@ -103,16 +103,16 @@ public class BemCsdaBendingTest extends BemModelInstance {
     GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FF, new IPoint3d(w, 0.0)); 
     cornersGeometryI.add(c02);
     
-    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d(w+l, 0.0)); 
+    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d(l-w, 0.0)); 
     cornersGeometryI.add(c03);
     
-    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_TT, new IPoint3d(2*w+l, 0.0)); 
+    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_TT, new IPoint3d(l, 0.0)); 
     cornersGeometryI.add(c04);
     
-    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_TF, new IPoint3d(2*w+l, l)); 
+    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_TF, new IPoint3d(l, l)); 
     cornersGeometryI.add(c05);
     
-    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(w+l, l)); 
+    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(l-w, l)); 
     cornersGeometryI.add(c06);
     
     GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(w, l)); 
@@ -193,20 +193,24 @@ public class BemCsdaBendingTest extends BemModelInstance {
 
     BemModel model = mesh.get(0).getModel();
 
-    double[] dDisp1 = new double[] { 0.300, 0.0 };
-    double[] dDisp2 = new double[] { 0.315, 0.0 };
+//    double[] dDisp1 = new double[] { 0.1, 0.0 };
+//    double[] dDisp2 = new double[] { 0.09, 0.0 };
     
-    BemLoadings.applyLinearVaryingDisplacementOnEdge(dDisp1, dDisp2, Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
+//    BemLoadings.applyLinearVaryingDisplacementOnEdge(dDisp1, dDisp2, Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
+    
+    double[] dDisp1 = new double[] { 0.09, 0.0 };
+    
+    BemLoadings.applyConstantDisp(dDisp1, Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
 
   }
 
   @Override
   public void activateParticularCells(BemModel model) {
 
-    double tol = 0.001;
+    double tol = 0.00001;
 
     double x1 = w - tol;
-    double x2 = l + w + tol;
+    double x2 = l - w + tol;
     double y1 = 0.0 - tol;
     double y2 = 0.0 + tol;
 
@@ -305,7 +309,7 @@ public class BemCsdaBendingTest extends BemModelInstance {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after 
       // the elastic regime and no bifurcation analysis is performed.
-      boolean sd = false;
+      boolean sd = true;
       double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;
