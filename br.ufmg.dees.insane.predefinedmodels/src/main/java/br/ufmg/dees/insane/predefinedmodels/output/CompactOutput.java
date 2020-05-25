@@ -1145,7 +1145,7 @@ private static void writeTempFile(Model model, String path, int currentStep, dou
     String r = "";
     String disp = "";
     
-    double displParam = 0.09;
+    double displParam = 0.08;
     
     ArrayList<Double> array4 = new ArrayList<>();
     ArrayList<Double> array5 = new ArrayList<>();
