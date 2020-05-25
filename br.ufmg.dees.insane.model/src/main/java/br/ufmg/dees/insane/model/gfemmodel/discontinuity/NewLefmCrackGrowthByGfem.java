@@ -225,38 +225,7 @@ public class NewLefmCrackGrowthByGfem {
     this.lastPoint = lastPoint;
     this.label = label;
     this.model = model;
-    // this.elements = this.model.getElementsList();
-
-    // // Geo - 16x72
-    this.elements = new ArrayList<Element>();
-    
-    for (int a = 0; a < 52; a++) {
-      elements.add(this.model.getElementsList().get(60 + a));
-    }
-
-    for (int a = 0; a < 52; a++) {
-      elements.add(this.model.getElementsList().get(279 + a));
-    }
-
-    for (int a = 0; a < 52; a++) {
-      elements.add(this.model.getElementsList().get(499 + a));
-    }
-
-    for (int a = 0; a < 52; a++) {
-      elements.add(this.model.getElementsList().get(729 + a));
-    }
-
-    for (int a = 0; a < 52; a++) {
-      elements.add(this.model.getElementsList().get(949 + a));
-    }
-
-    for (int a = 0; a < 52; a++) {
-      elements.add(this.model.getElementsList().get(1179 + a));
-    }
-
-    for (int a = 0; a < 52; a++) {
-      elements.add(this.model.getElementsList().get(1389 + a));
-    }
+    this.elements = this.model.getElementsList();
 
     this.firstTheta0 = firstTheta0;
     this.lastTheta0 = lastTheta0;

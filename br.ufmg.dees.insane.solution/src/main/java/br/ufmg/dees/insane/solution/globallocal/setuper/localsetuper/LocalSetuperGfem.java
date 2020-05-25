@@ -201,7 +201,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       for (Element localElement : localModel.getElementsList()) {
 
-        ArrayList<Integer> boundaryInformation = new ArrayList<Integer>(4);
+        ArrayList<Integer> boundaryInformation = new ArrayList<Integer>();
 
         // Heds of the local element
         HalfEdgeDataStructure localElementHeds = simulationManager.getGlobalLocalDataManager().getElementHalfEdgeDataStructure(localElement);
@@ -209,53 +209,57 @@ public class LocalSetuperGfem extends LocalSetuper {
         // All the edges of the local element
         LinkedList<Edge> localElementEdges = localElementHeds.getEdgesList();
 
+        // All the boundary edges of the local models
+        ArrayList<ArrayList<Edge>> allLocalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getAllLocalModelsBoundaryEdges();
+
+        // All the boundary edges of the global model
+        ArrayList<Edge> allGlobalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
+
         for (Edge localEdge : localElementEdges) {
 
-          // If the edge does not belong to the local boundary, it will not
-          // receive the boundary conditions from the global problem:
-          if (!this.isLocalBoundaryEdge(localEdge)) {
-            boundaryInformation.add(0);
+          for (ArrayList<Edge> localModelBoundaryEdges : allLocalModelBoundaryEdges) {
 
-            // If the edge belongs to the local boundary, check if it also
-            // belongs to the global boundary:
-          } else {
-
-            IPoint3d localPIni = localEdge.getVerticesList().get(0).getCoords();
-            IPoint3d localPFin = localEdge.getVerticesList().get(1).getCoords();
-
-            boolean isOuterEdge = false;
-
-            IPoint3d globalPIniE = new IPoint3d(0, 0, 0);
-            IPoint3d globalPFinE = new IPoint3d(0, 4.5, 0);
-
-            IPoint3d globalPIniD = new IPoint3d(1.0, 0, 0);
-            IPoint3d globalPFinD = new IPoint3d(1.0, 4.5, 0);
-
-            if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIniE, globalPFinE) && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIniE, globalPFinE)) {
-              isOuterEdge = true;
-            }
-
-            else if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIniD, globalPFinD) && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIniD, globalPFinD)) {
-              isOuterEdge = true;
-            }
-            // If the edge belongs to the global boundary, it will not receive
-            // the boundary conditions from the global problem.
-            if (isOuterEdge) {
+            // If the edge does not belong to the local boundary, it will not
+            // receive the boundary conditions from the global problem:
+            if (!this.isLocalBoundaryEdge(localEdge, localModelBoundaryEdges)) {
               boundaryInformation.add(0);
-              // If the edge does not belong to the global boundary, it will
-              // receive the boundary conditions from the global problem.
-            } else if (!isOuterEdge) {
-              boundaryInformation.add(simulationManager.getBoundaryInformationNumber());
+
+              // If the edge belongs to the local boundary, check if it also
+              // belongs to the global boundary:
+            } else {
+
+              IPoint3d localPIni = localEdge.getVerticesList().get(0).getCoords();
+              IPoint3d localPFin = localEdge.getVerticesList().get(1).getCoords();
+
+              boolean isOuterEdge = false;
+              for (Edge globalBoundaryEdge : allGlobalModelBoundaryEdges) {
+
+                IPoint3d globalPIni = globalBoundaryEdge.getVerticesList().get(0).getCoords();
+                IPoint3d globalPFin = globalBoundaryEdge.getVerticesList().get(1).getCoords();
+
+                if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIni, globalPFin) && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIni, globalPFin)) {
+                  isOuterEdge = true;
+                  break;
+                }
+              }
+              // If the edge belongs to the global boundary, it will not receive
+              // the boundary conditions from the global problem.
+              if (isOuterEdge) {
+                boundaryInformation.add(0);
+                // If the edge does not belong to the global boundary, it will
+                // receive the boundary conditions from the global problem.
+              } else if (!isOuterEdge) {
+                boundaryInformation.add(simulationManager.getBoundaryInformationNumber());
+              }
             }
+
           }
 
         }
         localElement.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation);
-        // System.out.println("Elemento " + localElement.getLabel() + " " +
-        // boundaryInformation.get(0) + boundaryInformation.get(1) +
-        // boundaryInformation.get(2) + boundaryInformation.get(3));
       }
     }
+
   }
 
   /**
@@ -268,20 +272,20 @@ public class LocalSetuperGfem extends LocalSetuper {
    * @return <code>true</code> if the edge belongs to the set or
    *         <code>false</code> otherwise.
    */
-  // public boolean isLocalBoundaryEdge(Edge localEdge, ArrayList<Edge>
-  // localModelBoundaryEdgesList) {
-  // boolean a = false;
-  // String idLocalEdge = localEdge.getId();
-  // for (int i = 0; i < localModelBoundaryEdgesList.size(); i++) {
-  // Edge auxEdge = localModelBoundaryEdgesList.get(i);
-  //
-  // if (idLocalEdge.equals(auxEdge.getId())) {
-  // a = true;
-  // break;
-  // }
-  // }
-  // return a;
-  // }
+   public boolean isLocalBoundaryEdge(Edge localEdge, ArrayList<Edge>
+   localModelBoundaryEdgesList) {
+   boolean a = false;
+   String idLocalEdge = localEdge.getId();
+   for (int i = 0; i < localModelBoundaryEdgesList.size(); i++) {
+   Edge auxEdge = localModelBoundaryEdgesList.get(i);
+  
+   if (idLocalEdge.equals(auxEdge.getId())) {
+   a = true;
+   break;
+   }
+   }
+   return a;
+   }
 
   public boolean isLocalBoundaryEdge(Edge localEdge) {
     boolean a = false;

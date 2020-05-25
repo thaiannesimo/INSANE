@@ -26,7 +26,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\gabri\\Documents\\ArquivosEntrada";
+  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\ArquivoEntrada";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -81,8 +81,8 @@ public class GlobalLocalCrackPropagationPersistence {
     // Local Model properties
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
-    simulationManager.setLocalSolverType(201);
-    simulationManager.setGlobalSolverType(201);
+    simulationManager.setLocalSolverType(1);
+    simulationManager.setGlobalSolverType(1);
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
@@ -90,10 +90,10 @@ public class GlobalLocalCrackPropagationPersistence {
     // simulationManager.setKappaParameter(1E7);
 
     // MALHA LOCAL
-    simulationManager.setAdaptiveLocalModel(false);
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.45, 3.25, 0.0));
-    simulationManager.setLocalProblemHeight(1.42);
-    simulationManager.setLocalProblemWidth(1.044);
+    simulationManager.setAdaptiveLocalModel(true);
+//    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.45, 3.25, 0.0));
+//    simulationManager.setLocalProblemHeight(1.42);
+//    simulationManager.setLocalProblemWidth(1.044);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
@@ -186,7 +186,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.083;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 1;
+    int crackPropagationSteps = 10;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp

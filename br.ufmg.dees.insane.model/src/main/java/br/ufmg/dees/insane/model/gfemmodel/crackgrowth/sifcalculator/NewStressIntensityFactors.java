@@ -66,17 +66,6 @@ public class NewStressIntensityFactors {
 
   // ## BEGIN CLASS METHODS #
 
-  public ArrayList<Element> getElements() {
-    ArrayList<Element> list = new ArrayList<Element>();
-
-    for (int a = 0; a < 600; a++) {
-      list.add(this.model.getElementsList().get(900 + a));
-    }
-
-   
-    return list;
-  }
-
   /**
    * Computes the Interaction Integral for SIF calculation.
    * 
@@ -497,7 +486,7 @@ public class NewStressIntensityFactors {
 
     ArrayList<Element> integrationElements = new ArrayList<Element>();
 
-    for (Element element : this.getElements()) {
+    for (Element element : this.model.getElementsList()) {
 
       for (int i = 0; i < element.getIncidence().size(); i++) {
 
@@ -525,7 +514,7 @@ public class NewStressIntensityFactors {
 
     Element crackTipElement = null;
 
-    ListIterator<Element> elements = this.getElements().listIterator();
+    ListIterator<Element> elements = this.model.getElementsList().listIterator();
 
     while (elements.hasNext()) {
       Element element = elements.next();
