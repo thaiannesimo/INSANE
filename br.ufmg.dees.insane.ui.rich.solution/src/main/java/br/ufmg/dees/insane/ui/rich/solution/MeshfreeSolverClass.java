@@ -139,10 +139,10 @@ public class MeshfreeSolverClass implements Runnable {
 
 				try {
 					//Loop over shape function parameters
-					double nodalDistance = 2.5;
+//					double nodalDistance = 2.5;
 //					double nodalDistance = 1.25;
 //					double nodalDistance = 1.0;
-//					double nodalDistance = 0.5;
+					double nodalDistance = 0.5;
 					
 					double minSupportSize = 0.5 * nodalDistance;
 					double maxSupportSize = 25.0 * nodalDistance;
