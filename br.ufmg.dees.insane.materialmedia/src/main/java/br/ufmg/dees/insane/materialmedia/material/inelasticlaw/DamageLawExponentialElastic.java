@@ -122,14 +122,16 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
   
     double sigmaUnload = this.getSigmaMonotonic(kappa);
 
-    double eps0 = this.getInelasticLawValues().get(EPS_0);
-    double sigma0 = this.getInelasticLawValues().get(SIGMA_0);
+//    double eps0 = this.getInelasticLawValues().get(EPS_0);
+//    double sigma0 = this.getInelasticLawValues().get(SIGMA_0);
+//    
+//    double epsElastic = sigmaUnload * eps0 / sigma0;
+//    
+//    double epsPlastic = kappa - epsElastic;
+//    
+//    sigma = (sigmaUnload * (eps - epsPlastic)) / epsElastic;
     
-    double epsElastic = sigmaUnload * eps0 / sigma0;
-    
-    double epsPlastic = kappa - epsElastic;
-    
-    sigma = (sigmaUnload * (eps - epsPlastic)) / epsElastic;
+    sigma = sigmaUnload - (kappa - eps) * e0;
     
     return sigma;
   }
@@ -189,23 +191,30 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
    */
   public double getAuxInelasticModulusUnload(double eps, double kappa) {
     double auxIm = 0.0;
-    double e0 = this.getE0();
+    double tol = 0.000000001;
 
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getInelasticLawValues().get(EPS_0);
-    double sigma0 = this.getInelasticLawValues().get(SIGMA_0);
+//    double eps0 = this.getInelasticLawValues().get(EPS_0);
+//    double sigma0 = this.getInelasticLawValues().get(SIGMA_0);
+//    
+//    double epsElastic = sigmaUnload * eps0 / sigma0;
+//    double epsPlastic = kappa - epsElastic;
+//    
+//    if(eps != 0.0) {
+//      auxIm = sigmaUnload / (epsElastic * eps);
+//      auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
+//      auxIm = -auxIm / e0;
+//    } else {
+//      auxIm = 0.0;
+//    }
     
-    double epsElastic = sigmaUnload * eps0 / sigma0;
-    double epsPlastic = kappa - epsElastic;
-    
-    if(eps != 0.0) {
-      auxIm = sigmaUnload / (epsElastic * eps);
-      auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
-      auxIm = -auxIm / e0;
-    } else {
+    if(Math.abs(eps) <= tol) {
       auxIm = 0.0;
+    } else { 
+        auxIm = sigmaUnload / (eps * eps * e0);
+        auxIm = auxIm - (kappa / (eps * eps));
     }
-
+    
     
     return auxIm;
   }  
@@ -217,21 +226,28 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
    */
   public double getAuxInelasticModulusReload(double eps, double kappa) {
     double auxIm = 0.0;
-    double e0 = this.getE0();
+    double tol = 0.000000001;
    
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getInelasticLawValues().get(EPS_0);
-    double sigma0 = this.getInelasticLawValues().get(SIGMA_0);
+//    double eps0 = this.getInelasticLawValues().get(EPS_0);
+//    double sigma0 = this.getInelasticLawValues().get(SIGMA_0);
+//    
+//    double epsElastic = sigmaUnload * eps0 / sigma0;
+//    double epsPlastic = kappa - epsElastic;
+//    
+//    if(eps != 0.0) {
+//      auxIm = sigmaUnload / (epsElastic * eps);
+//      auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
+//      auxIm = -auxIm / e0;
+//    } else {
+//      auxIm = 0.0;
+//    }
     
-    double epsElastic = sigmaUnload * eps0 / sigma0;
-    double epsPlastic = kappa - epsElastic;
-    
-    if(eps != 0.0) {
-      auxIm = sigmaUnload / (epsElastic * eps);
-      auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
-      auxIm = -auxIm / e0;
-    } else {
+    if(Math.abs(eps) <= tol) {
       auxIm = 0.0;
+    } else { 
+        auxIm = sigmaUnload / (eps * eps * e0);
+        auxIm = auxIm - (kappa / (eps * eps));
     }
     
     return auxIm;
