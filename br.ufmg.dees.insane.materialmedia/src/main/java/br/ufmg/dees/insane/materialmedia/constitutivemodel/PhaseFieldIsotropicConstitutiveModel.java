@@ -118,7 +118,7 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
     double tr = values.getElement(0, 0) + values.getElement(1, 1) + values.getElement(2, 2);
     double psi0 = 0.5 * lambda * tr * tr;
     double ei2 = values.getElement(0, 0) * values.getElement(0, 0) + values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2);
-    double mi = (Double) mat.getMaterialValues(Material.SHEAR_FACTOR);
+    double mi = (Double) mat.getMaterialValues(Material.SHEAR_MODULUS);
     psi0 = psi0 + mi * ei2;
     cv.put(PhaseFieldIsotropicConstitutiveModel.PSI_0, psi0);
     
