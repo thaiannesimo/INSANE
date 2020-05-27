@@ -1977,7 +1977,12 @@ public class DiscontinuityByGfem {
    *          segment of the crack that it contains.
    */
   protected void setsCohesion(Element element) {
+    
     int nPoints = element.getShape().getLineShape().getNumberOfNodes();
+    
+    // Correcting approximation for other kinds of enrichment
+    
+//    int nPoints = 3;
 
     IPoint3d pIni = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
     IPoint3d pFin = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
@@ -2381,86 +2386,86 @@ public class DiscontinuityByGfem {
    */
   protected IPoint3d getDiscontinuityDirectionByNonLocalPrincipalStrain(Element currentElement, IPoint3d previousPoint,
       IPoint3d tip) {
-//    ArrayList<ElementLine> currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
-//
-//    IMatrix coordsVertices = new IMatrix(currentElementEdges.size() + 1, 2);
-//    for (int i = 0; i < currentElementEdges.size(); i++) {
-//      coordsVertices.addElement(i, 0, currentElementEdges.get(i).getNodes().get(0).getX());
-//      coordsVertices.addElement(i, 1, currentElementEdges.get(i).getNodes().get(0).getY());
-//    }
-//    coordsVertices.addElement(currentElementEdges.size(), 0, currentElementEdges.get(0).getNodes().get(0).getX());
-//    coordsVertices.addElement(currentElementEdges.size(), 1, currentElementEdges.get(0).getNodes().get(0).getY());
-//
-//    double principalDiagonal = 0.0;
-//    double secundaryDiagonal = 0.0;
-//    for (int i = 0; i < currentElementEdges.size(); i++) {
-//      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
-//      secundaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
-//    }
-//
-//    double area = Math.abs(principalDiagonal - secundaryDiagonal) / 2;
-//
-//    double lc = Math.sqrt(area);
-//
-//    double l = 1.5 * lc;
-//
-//    double radius = 2 * lc;
-//
-//    ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
-//    ArrayList<Double> weights = new ArrayList<Double>();
-//
-//    ListIterator<Element> elms = this.elements.listIterator();
-//    Element element;
-//    ListIterator<Degeneration> mps;
-//    IPoint3d p;
-//    double r;
-//    while (elms.hasNext()) {
-//      element = elms.next();
-//      mps = element.getDegenerations().listIterator();
-//      while (mps.hasNext()) {
-//        Degeneration degeneration = mps.next();
-//        p = new IPoint3d(element.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble())
-//            .toDoubleArray());
-//        r = tip.distance(p);
-//        if (r <= radius) {
-//          degenerations.add(degeneration);
-//          weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0))
-//              * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
-//        }
-//      }
-//    }
-//
-//    double sumW = 0.0;
-//    for (int i = 0; i < weights.size(); i++) {
-//      sumW += weights.get(i);
-//    }
-//
-//    mps = degenerations.listIterator();
-//    IVector eNonLocal = new IVector(currentElement.getAnalysisModel().getNumberOfInternalVariables());
-//    IVector e;
-//    while (mps.hasNext()) {
-//      Degeneration degeneration = mps.next();
-//      e = (IVector) degeneration.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
-//      e.scale(weights.get(mps.previousIndex()) / sumW);
-//      eNonLocal.add(e);
-//    }
-//
-//    IMatrix nonLocalStrainTensor = currentElement.getAnalysisModel().getActiveInternalVariablesTensor(eNonLocal);
-//    IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(nonLocalStrainTensor);
-//    IMatrix eigenvalues = ievd.getD();
-//    IMatrix eigenvectors = ievd.getV();
-//    IPoint3d discontinuityDirection;
-//    if (eigenvalues.getElement(0, 0) >= eigenvalues.getElement(1, 1)) {
-//      discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(1).toDoubleArray());
-//    } else {
-//      discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
-//    }
-//    
+    ArrayList<ElementLine> currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
+
+    IMatrix coordsVertices = new IMatrix(currentElementEdges.size() + 1, 2);
+    for (int i = 0; i < currentElementEdges.size(); i++) {
+      coordsVertices.addElement(i, 0, currentElementEdges.get(i).getNodes().get(0).getX());
+      coordsVertices.addElement(i, 1, currentElementEdges.get(i).getNodes().get(0).getY());
+    }
+    coordsVertices.addElement(currentElementEdges.size(), 0, currentElementEdges.get(0).getNodes().get(0).getX());
+    coordsVertices.addElement(currentElementEdges.size(), 1, currentElementEdges.get(0).getNodes().get(0).getY());
+
+    double principalDiagonal = 0.0;
+    double secundaryDiagonal = 0.0;
+    for (int i = 0; i < currentElementEdges.size(); i++) {
+      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
+      secundaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
+    }
+
+    double area = Math.abs(principalDiagonal - secundaryDiagonal) / 2;
+
+    double lc = Math.sqrt(area);
+
+    double l = 1.5 * lc;
+
+    double radius = 2 * lc;
+
+    ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+    ArrayList<Double> weights = new ArrayList<Double>();
+
+    ListIterator<Element> elms = this.elements.listIterator();
+    Element element;
+    ListIterator<Degeneration> mps;
+    IPoint3d p;
+    double r;
+    while (elms.hasNext()) {
+      element = elms.next();
+      mps = element.getDegenerations().listIterator();
+      while (mps.hasNext()) {
+        Degeneration degeneration = mps.next();
+        p = new IPoint3d(element.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble())
+            .toDoubleArray());
+        r = tip.distance(p);
+        if (r <= radius) {
+          degenerations.add(degeneration);
+          weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0))
+              * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
+        }
+      }
+    }
+
+    double sumW = 0.0;
+    for (int i = 0; i < weights.size(); i++) {
+      sumW += weights.get(i);
+    }
+
+    mps = degenerations.listIterator();
+    IVector eNonLocal = new IVector(currentElement.getAnalysisModel().getNumberOfInternalVariables());
+    IVector e;
+    while (mps.hasNext()) {
+      Degeneration degeneration = mps.next();
+      e = (IVector) degeneration.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+      e.scale(weights.get(mps.previousIndex()) / sumW);
+      eNonLocal.add(e);
+    }
+
+    IMatrix nonLocalStrainTensor = currentElement.getAnalysisModel().getActiveInternalVariablesTensor(eNonLocal);
+    IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(nonLocalStrainTensor);
+    IMatrix eigenvalues = ievd.getD();
+    IMatrix eigenvectors = ievd.getV();
+    IPoint3d discontinuityDirection;
+    if (eigenvalues.getElement(0, 0) >= eigenvalues.getElement(1, 1)) {
+      discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(1).toDoubleArray());
+    } else {
+      discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
+    }
+    
     //Test for Peterson Beam
     
-    IPoint3d discontinuityDirection = new IPoint3d();
-    discontinuityDirection.setX(0.0);
-    discontinuityDirection.setY(-1.0);
+//    IPoint3d discontinuityDirection = new IPoint3d();
+//    discontinuityDirection.setX(0.0);
+//    discontinuityDirection.setY(-1.0);
 
     // The change in direction of the previous segment to the current segment is
     // limited to 30 degrees.
