@@ -50,18 +50,15 @@ public class HomogenizationProcessManager {
 
     long startTime = System.currentTimeMillis();
 
-    double[] rveSize = {60.0};
+    double[] rveSize = {120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 
+        120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0};
 
     String distributionType = MesoModelTags.CONTINUOUS;
 
-    String mappingType = "Transfinite"; //Transfinite or Random
+    String mappingType = "Transfinite2"; //Transfinite or Random
     //		String mappingType = "Random";
 
-    double[] elementSize =
-       {15, 12, 10, 6, 5, 4, 3, 2, 1, 0.5, 0.25, 
-        15, 12, 10, 6, 5, 4, 3, 2, 1, 0.5, 0.25,   
-        15, 12, 10, 6, 5, 4, 3, 2, 1, 0.5,  
-        15, 12, 10, 6, 5, 4, 3, 2, 1, 0.5};
+    double[] elementSize = {0.5};
 
     /*
      * Complete ABNT sieve series:
@@ -90,17 +87,6 @@ public class HomogenizationProcessManager {
         if (j != 0) {
           generateParticles = false;
         } 
-
-        if (j < 11) {
-          mappingType = "Transfinite1";
-        } else  if (j < 22) {
-          mappingType = "Transfinite2";
-        } else  if (j < 32) {
-          mappingType = "Random1";
-        } else {
-          mappingType = "Random3";
-        };
-
 
         PlaneRepresentativeVolumeElement planeRve = RveFactory.generateRve(rveSize[i], distributionType, mappingType, minSieveSize, 
             maxSieveSize, elementSize[j], fullerExp, particleFraction, distributionFactor, particleType,
