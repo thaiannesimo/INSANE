@@ -70,6 +70,7 @@ import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzBili
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzIngraffea;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzIngraffeaPsSecant;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -439,6 +440,9 @@ public abstract class Material implements Serializable, Documentable {
    */
   public static Material createInstance(String mat) {
     Material material = null;
+    if (PhaseFieldMaterial.class.getSimpleName().equals(mat)) {
+      material = new PhaseFieldMaterial();
+    }
     if (ConcreteCohesiveCrack.class.getSimpleName().equals(mat)) {
       material = new ConcreteCohesiveCrack();
     }

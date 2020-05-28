@@ -23,7 +23,7 @@ public class PhaseFieldMaterial extends Material {
   /**
    * The length scale parameter.
    */
-  public static final String LENTH_SCALE = "LENTH_SCALE";
+  public static final String LENGTH_SCALE = "LENGTH_SCALE";
   
   /**
    * The energy fracture.
@@ -32,6 +32,12 @@ public class PhaseFieldMaterial extends Material {
 
   private EnergeticDegradationFunction g;
   private GeometricCrackFunction alpha;
+  
+  public PhaseFieldMaterial() {
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
+    this.setMaterialValues(new HashMap<String, Double>(9));
+  }
   
   /**
    * Constructs a Phase Field Material.
@@ -47,7 +53,7 @@ public class PhaseFieldMaterial extends Material {
     this.setMaterialValues(new HashMap<String, Double>(9));
     this.setMaterialValues(Material.ELASTICITY, elasticity);
     this.setMaterialValues(Material.POISSON, poisson);
-    this.setMaterialValues(PhaseFieldMaterial.LENTH_SCALE, l0);
+    this.setMaterialValues(PhaseFieldMaterial.LENGTH_SCALE, l0);
     this.setMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY, gf);
     this.setMaterialValues(Material.SHEAR_MODULUS, shearModulus);
   }
@@ -66,7 +72,7 @@ public class PhaseFieldMaterial extends Material {
     this.setMaterialValues(Material.ELASTICITY, elasticity);
     this.setMaterialValues(Material.POISSON, poisson);
     this.setMaterialValues(Material.SHEAR_MODULUS, this.getShearModulus());
-    this.setMaterialValues(PhaseFieldMaterial.LENTH_SCALE, l0);
+    this.setMaterialValues(PhaseFieldMaterial.LENGTH_SCALE, l0);
     this.setMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY, gf);
   }
   
@@ -89,8 +95,8 @@ public class PhaseFieldMaterial extends Material {
     } else {
       g = this.getShearModulus();
     }
-    if (this.getMaterialValues().containsKey(PhaseFieldMaterial.LENTH_SCALE)) {
-      l0 = this.getMaterialValues(PhaseFieldMaterial.LENTH_SCALE);
+    if (this.getMaterialValues().containsKey(PhaseFieldMaterial.LENGTH_SCALE)) {
+      l0 = this.getMaterialValues(PhaseFieldMaterial.LENGTH_SCALE);
     }
     if (this.getMaterialValues().containsKey(PhaseFieldMaterial.FRACTURE_ENERGY)) {
       gf = this.getMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY);
