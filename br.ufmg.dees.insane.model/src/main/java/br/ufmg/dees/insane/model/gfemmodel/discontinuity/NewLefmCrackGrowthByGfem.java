@@ -2043,8 +2043,10 @@ public class NewLefmCrackGrowthByGfem {
 
       System.out.println("Mode " + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + ":  " + kI);
 
-      if (Math.abs(kI) >= kC) {
+      if (Math.abs(kI) >= kC && kC > 0) {
         canPropagate = 1;
+      } else if (kC == 0) {
+        System.out.println("Provide K_IC value, it sould be larger than 0!");
       }
 
       if (this.fractureMode == 1) {
@@ -2074,7 +2076,7 @@ public class NewLefmCrackGrowthByGfem {
       System.out.println("Mode I SIF of the " + pointName + ":  " + kI);
       System.out.println("Mode II SIF of the " + pointName + ":  " + kII);
 
-      if ((Math.pow(kI, 2) + Math.pow(kII, 2)) >= Math.pow(kC, 2)) {
+      if ((Math.pow(kI, 2) + Math.pow(kII, 2)) >= Math.pow(kC, 2) && kC > 0) {
 
         canPropagate = 1;
 
@@ -2138,6 +2140,9 @@ public class NewLefmCrackGrowthByGfem {
         crackPropagationData.add(canPropagate);
         crackPropagationData.add(theta);
 
+      } else if (kC == 0) {
+        System.out.println("Provide K_IC value, it sould be larger than 0!");
+        
       } else {
 
         // No propagation
@@ -3152,6 +3157,14 @@ public class NewLefmCrackGrowthByGfem {
 
   public void setCrackIncrement(double crackIncrement) {
     this.crackIncrement = crackIncrement;
+  }
+  
+  public Model getModel() {
+    return model;
+  }
+
+  public void setModel(Model model) {
+    this.model = model;
   }
 
   // ## END GETTERS AND SETTERS #

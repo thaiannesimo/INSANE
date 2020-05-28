@@ -2047,7 +2047,7 @@ public class LefmCrackGrowthByGfem {
       evaluationModel = this.model;
     }
 
-    // The change in direction angle is limited 15 degrees
+    // The change in direction angle is limited to 15 degrees
     double deltaThetaLimit = Math.toRadians(15);
 
     String pointName = "";

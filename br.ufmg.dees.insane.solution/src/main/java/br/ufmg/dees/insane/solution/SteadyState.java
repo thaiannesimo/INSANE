@@ -68,6 +68,7 @@ import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.NewStressIn
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -283,7 +284,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
           crackTipPoint.setY(this.assembler.getModel().getCrackTipPoint().getY());
           crackTipPoint.setZ(this.assembler.getModel().getCrackTipPoint().getZ());
           double integRadius = 2.0;
-          LefmCrackGrowthByGfem sif = new LefmCrackGrowthByGfem();
+          NewLefmCrackGrowthByGfem sif = new NewLefmCrackGrowthByGfem();
           sif.setFractureMode(4);
           sif.setIntegralRadiusMultiplier(integRadius);
           sif.setModel(this.assembler.getModel());
