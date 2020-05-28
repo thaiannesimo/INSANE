@@ -120,9 +120,10 @@ public class BemCsdaBocca1990 extends BemModelInstance {
   // private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.26 };
   // private static Double[] dispCtrlParameters = new Double[] { 3., 1., -0.13 };
 //    private static Double[] dispCtrlParameters = new Double[] { 2., 1., -0.13 };
-  private static Double[] dispCtrlParameters = new Double[] { 20., 1., -0.13 };
-//  private static Double[] dispCtrlParameters = new Double[] { 8., 2., -0.13 };
-//   private static Double[] dispCtrlParameters = new Double[] { 23., 2., -0.26 };
+//  private static Double[] dispCtrlParameters = new Double[] { 20., 1., -0.13 };
+//  private static Double[] dispCtrlParameters = new Double[] { 1., 2., -0.2 };
+  //  private static Double[] dispCtrlParameters = new Double[] { 8., 2., -0.13 };
+   private static Double[] dispCtrlParameters = new Double[] { 23., 2., -0.26 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------

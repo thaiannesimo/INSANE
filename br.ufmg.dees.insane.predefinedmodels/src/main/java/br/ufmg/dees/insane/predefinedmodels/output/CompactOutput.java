@@ -1147,27 +1147,27 @@ private static void writeTempFile(Model model, String path, int currentStep, dou
     
     double displParam = 0.08;
     
-    ArrayList<Double> array4 = new ArrayList<>();
-    ArrayList<Double> array5 = new ArrayList<>();
+    ArrayList<Double> array6 = new ArrayList<>();
+    ArrayList<Double> array7 = new ArrayList<>();
 
     for (Element element : model.getElementsList()) {
 
       BemElement be = ((BemElement) element);
 
-      if (be.getLabel().equals("E4")) {
+      if (be.getLabel().equals("E6") || be.getLabel().equals("E7")) {
         
         for (int i = 0; i < element.getIncidence().size(); i++) {
           
           if (element.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
             
-            if (element.getIncidence().get(i).getNode().getLabel().equals("4")) {
+            if (element.getIncidence().get(i).getNode().getLabel().equals("6")) {
               
-              array4 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
+              array6 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
                   .getDoublePointValue();
 
-            } else if (element.getIncidence().get(i).getNode().getLabel().equals("5")) {
+            } else if (element.getIncidence().get(i).getNode().getLabel().equals("7")) {
               
-              array5 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
+              array7 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
                   .getDoublePointValue();
 
             }
@@ -1183,10 +1183,10 @@ private static void writeTempFile(Model model, String path, int currentStep, dou
     r += fmt.format(loadFactorTotal * displParam);
     r += " \t";
     
-    r += fmt.format(array4.get(0));
+    r += fmt.format(array6.get(0));
     r += " \t";
 
-    r += fmt.format(array5.get(0));
+    r += fmt.format(array7.get(0));
     r += " \t";
       
 
@@ -1206,7 +1206,7 @@ private static void writeTempFile(Model model, String path, int currentStep, dou
 //        out.write("Traction results:" + "\n\n");
         String spaces22 = "                      ";
         String spaces23 = "                    ";
-        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX4 " + spaces23 + "RX5"
+        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX6 " + spaces23 + "RX7"
             + "\n");
         out.close();
 

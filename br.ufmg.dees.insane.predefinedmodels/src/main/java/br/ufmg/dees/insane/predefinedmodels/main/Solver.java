@@ -55,7 +55,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_BENDING_TEST;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_BENDING_TRACTION_TEST;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -1335,7 +1335,8 @@ public class Solver {
     BEM_CSDA_BOCCA1990,
     BEM_CSDA_GALVEZ1998,
     BEM_CSDA_INGRAFFEAGRIGORIU1990,
-    BEM_CSDA_SALEHALIABADI1995
+    BEM_CSDA_SALEHALIABADI1995,
+    BEM_CSDA_BENDING_TRACTION_TEST
   }
 
 }

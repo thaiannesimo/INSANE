@@ -191,6 +191,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_SALEHALIABADI1995)) {
       modI = new BemCsdaSalehAliabadi1995();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_BENDING_TRACTION_TEST)) {
+      modI = new BemCsdaBendingAndTractionTest();
+    }
 
     // ----------------------------------------------------------------
 
