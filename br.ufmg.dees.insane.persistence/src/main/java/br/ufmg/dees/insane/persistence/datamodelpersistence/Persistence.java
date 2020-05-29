@@ -1193,7 +1193,7 @@ public abstract class Persistence extends Observable implements Observer {
                 LinkedList<HalfEdge> hEdgesOriginalFaceList = this.geometricModel.getHalfEdgesToFace(edgesList);
                 opMf.addFace(hEdgesOriginalFaceList);
                 //Adding this line to maintain the original labelling of the faces
-                this.geometricModel.getFacesList().getLast().setIndex(label);
+                this.geometricModel.getFacesList().getLast().setId(label);
 
               }
               // end of Read "<Incidence>"

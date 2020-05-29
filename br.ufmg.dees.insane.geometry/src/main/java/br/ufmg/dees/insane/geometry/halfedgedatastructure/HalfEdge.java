@@ -62,6 +62,7 @@ public class HalfEdge implements Serializable {
     this.vertex = vertex;
     this.loop = loop;
     this.edge = edge;
+    this.id = vertex.getId();
   }
 
   /**
@@ -73,6 +74,7 @@ public class HalfEdge implements Serializable {
   public HalfEdge(Vertex vertex, Edge edge) {
     this.vertex = vertex;
     this.edge = edge;
+    this.id = vertex.getId();
   }
 
   /**

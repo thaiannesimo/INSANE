@@ -188,7 +188,7 @@ public class GeoJoglPrepController extends Controller {
     ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
     while (itrF.hasNext()) {
       face = itrF.next();
-      face.setIndex("R" + cont);
+      face.setId("R" + cont);
       for (int i = 0; i < face.getLoopList().size(); i++) {
         Loop loop = face.getLoopList().get(i);
         loop.setId("L" + i + "-R" + cont);
@@ -239,7 +239,7 @@ public class GeoJoglPrepController extends Controller {
       ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
       while (itrF.hasNext()) {
         face = itrF.next();
-        face.setIndex("F" + cont);
+        face.setId("F" + cont);
         for (int i = 0; i < face.getLoopList().size(); i++) {
           Loop loop = face.getLoopList().get(i);
           loop.setId("L" + i + "-F" + cont);
