@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions2D;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
@@ -163,11 +164,11 @@ public class MeshfreeSolverClass implements Runnable {
 						//Setting the shape function parameter
 						//TODO
 						MeshfreeShape shape = dmP.getDiscreteModel().getShape();
-						RadialBasisFunctions2D radialBasisFunction = null;
+						RadialBasisFunctions radialBasisFunction = null;
 						if (shape instanceof RPimShape) {
-							radialBasisFunction = (RadialBasisFunctions2D) ((RPimShape) shape).getBasisFunction();
+							radialBasisFunction = (RadialBasisFunctions) ((RPimShape) shape).getBasisFunction();
 						} else if (shape instanceof RPimPolyReproductionShape ) {
-							radialBasisFunction = (RadialBasisFunctions2D) ((RPimPolyReproductionShape) shape).getBasisFunction();
+							radialBasisFunction = (RadialBasisFunctions) ((RPimPolyReproductionShape) shape).getBasisFunction();
 						}
 						((ExponentialRf) radialBasisFunction.getRf()).setcParameter(expCoeff);
 

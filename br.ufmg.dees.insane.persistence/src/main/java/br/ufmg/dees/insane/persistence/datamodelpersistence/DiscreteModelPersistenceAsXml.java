@@ -5605,11 +5605,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 			//TODO
 			MeshfreeShape shape = this.getDiscreteModel().getShape();
-			RadialBasisFunctions2D radialBasisFunction = null;
+			RadialBasisFunctions radialBasisFunction = null;
 			if (shape instanceof RPimShape) {
-				radialBasisFunction = (RadialBasisFunctions2D) ((RPimShape) shape).getBasisFunction();
+				radialBasisFunction = (RadialBasisFunctions) ((RPimShape) shape).getBasisFunction();
 			} else if (shape instanceof RPimPolyReproductionShape ) {
-				radialBasisFunction = (RadialBasisFunctions2D) ((RPimPolyReproductionShape) shape).getBasisFunction();
+				radialBasisFunction = (RadialBasisFunctions) ((RPimPolyReproductionShape) shape).getBasisFunction();
 			}
 			double expCoeff = ((ExponentialRf) radialBasisFunction.getRf()).getcParameter();
 			fileWriter.append(String.valueOf(fmt.format(expCoeff)));
