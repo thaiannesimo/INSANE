@@ -62,34 +62,31 @@ public class ScaledRadialBasisFunctions2D extends ScaledRadialBasisFunctions {
 
 		//Initialization of the matrix of derivatives
 		IMatrix df = new IMatrix(this.getCenters().size(), 2);
-
-		throw new UnsupportedOperationException("Operation not supported: "
-				+ "The definition of the ScaledRadialBasisFunctions2D derivative "
-				+ "must be checked"); 
 		
 		//Evaluation of the radial basis functions derivatives
-//		ListIterator<MeshfreeNode> centers = this.getCenters().listIterator();
-//		int counter = 0;
-//		while (centers.hasNext()) {
-//			IPoint3d center = centers.next().getPoint();
-//
-//			double radius = center.distance(point);
-//
-//			//The derivative of the radial function with respect to the radius
-//			double dr = this.getRf().getDerivedRadialFunction(radius);
-//
-//			//The derivative of the radial function with respect to x
-//			double dx = (point.getX() - center.getX()) * dr / (radius * maxRadius);
-//			df.setElement(counter, 0, dx);
-//
-//			//The derivative of the radial function with respect to y
-//			double dy = (point.getY() - center.getY()) * dr / (radius * maxRadius);
-//			df.setElement(counter, 1, dy);
-//
-//			counter++;
-//		}
+		ListIterator<MeshfreeNode> centers = this.getCenters().listIterator();
+		int counter = 0;
+		while (centers.hasNext()) {
+			IPoint3d center = centers.next().getPoint();
 
-//		return df;
+			double radius = center.distance(point);
+			double scaledRadius = radius / maxRadius;
+
+			//The derivative of the radial function with respect to the scaled
+			double dr = this.getRf().getDerivedRadialFunction(scaledRadius);
+
+			//The derivative of the radial function with respect to x
+			double dx = (point.getX() - center.getX()) * dr / (radius * maxRadius);
+			df.setElement(counter, 0, dx);
+
+			//The derivative of the radial function with respect to y
+			double dy = (point.getY() - center.getY()) * dr / (radius * maxRadius);
+			df.setElement(counter, 1, dy);
+
+			counter++;
+		}
+
+		return df;
 	}
 
 }
