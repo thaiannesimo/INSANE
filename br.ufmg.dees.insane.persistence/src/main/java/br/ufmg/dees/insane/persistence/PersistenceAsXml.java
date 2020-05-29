@@ -226,12 +226,12 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.LinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.RmPlateBendingEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -8175,6 +8175,32 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 ((NearTipEnrichment) enrich).setTheta0(theta.get(0));
               }
             }
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("RmPlateBendingEnrichment")) {
+              enrich = new RmPlateBendingEnrichment();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((RmPlateBendingEnrichment) enrich).setInitialPoint(initialPointCoordinates);
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> theta = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  theta.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((RmPlateBendingEnrichment) enrich).setTheta0(theta.get(0));
+              }
+            }
 
             // if (enrichNode.getAttributeValue(new QName(null,
             // "class")).trim().equals("StableNearTipEnrichment")) {
@@ -11701,6 +11727,27 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             OMElement elmTheta = fac.createOMElement("Theta", omNs);
             fmt.applyPattern("###0.00000000000");
             elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((NearTipEnrichment) enr).getTheta0()))));
+            elmEnrichment.addChild(elmTheta);
+          }
+        }  else if (enr instanceof RmPlateBendingEnrichment) {
+
+          // Creating element "initialPoint"
+          if (((RmPlateBendingEnrichment) enr).getInitialPoint() != null) {
+            OMElement elmInitialPoint = fac.createOMElement("InitialPoint", omNs);
+            fmt.applyPattern("###0.000000");
+            for (int i = 0; i < ((RmPlateBendingEnrichment) enr).getInitialPoint().size(); i++) {
+              elmInitialPoint.addChild(fac.createOMText(String.valueOf(fmt.format(((RmPlateBendingEnrichment) enr).getInitialPoint().get(i)))));
+              if (i != ((RmPlateBendingEnrichment) enr).getInitialPoint().size() - 1) {
+                elmInitialPoint.addChild(fac.createOMText(" "));
+              }
+            }
+            elmEnrichment.addChild(elmInitialPoint);
+          }
+          // Creating elements "Theta"
+          if (((RmPlateBendingEnrichment) enr).getTheta0() != 0) {
+            OMElement elmTheta = fac.createOMElement("Theta", omNs);
+            fmt.applyPattern("###0.00000000000");
+            elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((RmPlateBendingEnrichment) enr).getTheta0()))));
             elmEnrichment.addChild(elmTheta);
           }
         } else if (enr instanceof GlobalLocalEnrichment) {
