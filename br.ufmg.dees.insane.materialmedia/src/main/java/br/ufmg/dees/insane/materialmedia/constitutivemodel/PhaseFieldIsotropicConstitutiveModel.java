@@ -28,8 +28,6 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
   
   public static final String PSI_0 = "PSI_0";
   
-  public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
-  
   public static final double ZERO = 0.00000000001;
   
   @Override
@@ -163,7 +161,6 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
     previous.put(PhaseFieldIsotropicConstitutiveModel.Y, 0.0);
     previous.put(PhaseFieldIsotropicConstitutiveModel.Y_MAX, 0.0);
     previous.put(PhaseFieldIsotropicConstitutiveModel.PSI_0, 0.0);
-    previous.put(PhaseFieldIsotropicConstitutiveModel.LOADING_FUNCTION, 0.0);
     
     cv.put(PhaseFieldIsotropicConstitutiveModel.STRAINS, new IVector(6));
     cv.put(PhaseFieldIsotropicConstitutiveModel.PHI, 0.0);
@@ -172,7 +169,6 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
     cv.put(PhaseFieldIsotropicConstitutiveModel.Y, 0.0);
     cv.put(PhaseFieldIsotropicConstitutiveModel.Y_MAX, 0.0);
     cv.put(PhaseFieldIsotropicConstitutiveModel.PSI_0, 0.0);
-    cv.put(PhaseFieldIsotropicConstitutiveModel.LOADING_FUNCTION, 0.0);
 
   }
   
@@ -183,19 +179,18 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
     previous.put(PhaseFieldIsotropicConstitutiveModel.PHI, cv.get(PhaseFieldIsotropicConstitutiveModel.PHI));
     previous.put(PhaseFieldIsotropicConstitutiveModel.G_PHI, cv.get(PhaseFieldIsotropicConstitutiveModel.G_PHI));
     previous.put(PhaseFieldIsotropicConstitutiveModel.PSI_0, cv.get(PhaseFieldIsotropicConstitutiveModel.PSI_0));
-    previous.put(PhaseFieldIsotropicConstitutiveModel.LOADING_FUNCTION, cv.get(PhaseFieldIsotropicConstitutiveModel.LOADING_FUNCTION));
     previous.put(PhaseFieldIsotropicConstitutiveModel.Y, cv.get(PhaseFieldIsotropicConstitutiveModel.Y));
 
   }
 
   @Override
   public int getNumberOfVariables() {
-    return 11;
+    return 7;
   }
 
   @Override
   public int getNumberOfPreviousVariables() {
-    return 11;
+    return 7;
   }
 
   /**
