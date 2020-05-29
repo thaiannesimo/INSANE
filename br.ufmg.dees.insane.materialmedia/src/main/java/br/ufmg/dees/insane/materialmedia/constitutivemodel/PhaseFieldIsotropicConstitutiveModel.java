@@ -30,6 +30,14 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
   
   public static final double ZERO = 0.00000000001;
   
+  //Matriz secante fazendo g = 1
+  @Override
+  public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    cv.put(PhaseFieldIsotropicConstitutiveModel.PHI, 0.0);
+    IMatrix c = mountCs(am, mat,  cv);
+    return c;
+  }
+  
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
@@ -114,7 +122,7 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
     double tr = values.getElement(0, 0) + values.getElement(1, 1) + values.getElement(2, 2);
     double psi0 = 0.5 * lambda * tr * tr;
     double ei2 = values.getElement(0, 0) * values.getElement(0, 0) + values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2);
-    double mi = (Double) mat.getMaterialValues(Material.SHEAR_MODULUS);
+    double mi = (Double) mat.getShearModulus();
     psi0 = psi0 + mi * ei2;
     cv.put(PhaseFieldIsotropicConstitutiveModel.PSI_0, psi0);
     

@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.analysismodel;
 
+import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
@@ -104,6 +105,11 @@ public class PlanePhaseField extends Plane {
   }
   
   @Override
+  public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
+    return e;
+  }
+  
+  @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
     tensor.setElement(0, 0, a.getElement(0));
@@ -111,6 +117,13 @@ public class PlanePhaseField extends Plane {
     tensor.setElement(1, 1, a.getElement(1));
     tensor.setElement(1, 0, a.getElement(2) / 2.0);
     return tensor;
+  }
+  
+  @Override
+  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+    IMatrix transf = new IMatrix(cN.getNumRow() * 3, cN.getNumRow() * 3);
+    transf.setIdentity();
+    return transf;
   }
 
   

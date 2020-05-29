@@ -112,7 +112,7 @@ public class PhaseFieldMaterial extends Material {
      * [ 0 0 0 0 0  l0 ] 
      */
     
-    IMatrix pt = new IMatrix(5,5);
+    IMatrix pt = new IMatrix(6,6);
     pt.setElement(0, 0, elasticity);
     pt.setElement(0, 1, poisson);
     pt.setElement(0, 2, poisson);
