@@ -31,65 +31,77 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
 
-import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
  * A class representing a generic scaled radial basis function. With respect to the 
  * class RadialBasisFunctions, this one evaluates the radial basis functions at an 
  * informed point using a scaled radius. The scaling parameter is the maximum distance 
- * of that point from the centers of the basis function. 
+ * between the nodes of this radial basis function. 
  * @author Lapo Gori
  * @since may 2020
  *
  */
 public abstract class ScaledRadialBasisFunctions extends RadialBasisFunctions {
 
-  /**
-   * Constructs and empty radial basis function.
-   */
-  public ScaledRadialBasisFunctions() {
-    super();
-  }
+	/**
+	 * Constructs and empty radial basis function.
+	 */
+	public ScaledRadialBasisFunctions() {
+		super();
+	}
 
-  /**
-   * Construct a radial basis function and set its radial function.
-   * @param rf the radial function
-   */
-  public ScaledRadialBasisFunctions(RadialFunction rf) {
-    super(rf);
-  }
+	/**
+	 * Construct a radial basis function and set its radial function.
+	 * @param rf the radial function
+	 */
+	public ScaledRadialBasisFunctions(RadialFunction rf) {
+		super(rf);
+	}
 
-  @Override
-  public IVector getBasisFunctions(IPoint3d point) {
+	/**
+	 * Evaluates the maximum nodal distance among the nodes of 
+	 * this radial basis function.
+	 * @return a double value
+	 */
+	protected double getMaxNodalDistance() {
 
-    //Initialization of the vector of basis functions values
-    IVector f = new IVector(this.getCenters().size());
-    
-    //Evaluation of the scaling parameter, that is the maximum distance 
-    //of the point from the centers
-    double maxRadius = 0.0;
-    ListIterator<MeshfreeNode> centralpoints = this.getCenters().listIterator();
-    while (centralpoints.hasNext()) {
-    	IPoint3d center = centralpoints.next().getPoint();
-    	double distance = center.distance(point);
-    	if (distance > maxRadius) {
-    		maxRadius = distance;
-    	}
-    }
+		double maxRadius = 0.0;
+		
+		for (int i = 0; i < this.getCenters().size(); i++) {
+			for (int j = 0; j < this.getCenters().size(); j++) {
+				IPoint3d firstPoint = this.getCenters().get(i);
+				IPoint3d secondPoint = this.getCenters().get(j);
+				double distance = firstPoint.distance(secondPoint);
+				if (distance > maxRadius) {
+					maxRadius = distance;
+				}
+			}
+		}
+		return maxRadius;
+	}
 
-    //Evaluation of the radial functions
-    centralpoints = this.getCenters().listIterator();
-    int counter = 0;
+	@Override
+	public IVector getBasisFunctions(IPoint3d point) {
 
-    while (centralpoints.hasNext()) {
-      IPoint3d center = centralpoints.next().getPoint();
-      f.setElement(counter, this.getRf().getRadialFunction(
-    		  center.distance(point) / maxRadius));
-      counter++;
-    }
+		//Initialization of the vector of basis functions values
+		IVector f = new IVector(this.getCenters().size());
 
-    return f;
-  }
+		//Evaluation of the scaling parameter
+		double maxRadius = this.getMaxNodalDistance();
+
+		//Evaluation of the radial functions
+		ListIterator<MeshfreeNode> centralpoints = this.getCenters().listIterator();
+		int counter = 0;
+
+		while (centralpoints.hasNext()) {
+			IPoint3d center = centralpoints.next().getPoint();
+			f.setElement(counter, this.getRf().getRadialFunction(
+					center.distance(point) / maxRadius));
+			counter++;
+		}
+
+		return f;
+	}
 
 }

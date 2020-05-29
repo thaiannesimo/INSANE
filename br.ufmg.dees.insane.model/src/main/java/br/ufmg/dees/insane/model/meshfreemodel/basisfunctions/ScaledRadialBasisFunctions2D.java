@@ -57,23 +57,14 @@ public class ScaledRadialBasisFunctions2D extends ScaledRadialBasisFunctions {
 	@Override
 	public IMatrix getDerivedBasisFunctions(IPoint3d point) {
 
-		//Evaluation of the scaling parameter, that is the maximum distance 
-		//of the point from the centers
-		double maxRadius = 0.0;
-		ListIterator<MeshfreeNode> centers = this.getCenters().listIterator();
-		while (centers.hasNext()) {
-			IPoint3d center = centers.next().getPoint();
-			double distance = center.distance(point);
-			if (distance > maxRadius) {
-				maxRadius = distance;
-			}
-		}
+		//Evaluation of the scaling parameter
+		double maxRadius = this.getMaxNodalDistance();
 
 		//Initialization of the matrix of derivatives
 		IMatrix df = new IMatrix(this.getCenters().size(), 2);
 
 		//Evaluation of the radial basis functions derivatives
-		centers = this.getCenters().listIterator();
+		ListIterator<MeshfreeNode> centers = this.getCenters().listIterator();
 		int counter = 0;
 		while (centers.hasNext()) {
 			IPoint3d center = centers.next().getPoint();
