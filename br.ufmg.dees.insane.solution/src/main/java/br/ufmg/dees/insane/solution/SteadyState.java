@@ -1,27 +1,22 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2007
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
+ * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas
  * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
+ * Author's email : insane@dees.ufmg.br Author's website : http://www.insane.dees.ufmg.br
  * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
+ * This program is free software; you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation; either version 2 of the
+ * License, or any later version.
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * You should have received a copy of the GNU General Public License along with this program; if
+ * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.solution;
@@ -31,6 +26,10 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
+
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.text.DecimalFormat;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
@@ -82,13 +81,11 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
-import java.io.FileWriter;
-import java.io.PrintWriter;
-import java.text.DecimalFormat;
-
 /**
  * A class representing a Linear Solver.
- * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix, Alexandre Lopes
+ * 
+ * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix,
+ *         Alexandre Lopes
  * @since July 2005, last modified August 2010
  */
 public class SteadyState extends Solution implements Observer, Serializable {
@@ -112,20 +109,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   /**
    * Returns keys.
+   * 
    * @return keys
    */
   public String[] getKeys() {
     String[] keys = new String[1];
     keys[0] = "Not Supported";
     return keys;
-  }
-
-  @Override
-
-  public void update(Observable o, Object arg) {
-    this.hasChanged();
-    this.setChanged();
-    this.notifyObservers(this);
   }
 
   @Override
@@ -160,12 +150,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
       //Assembling Cuu System
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
-   
+
       long endTime = System.currentTimeMillis();
       System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
+            
       sel.setAMatrix(cuu);
-
-      // Choice of the solver:
+      
+      // 
       startTime = System.currentTimeMillis();
 
       //Solving Cuu System
@@ -212,13 +203,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
           desl = assembler.getX();
         }
         IVector forc = assembler.getE();
-        IConsole.println("Force = [" + forc + "]");
+        // IConsole.println("Force = [" + forc + "]");
 
         startTime = System.currentTimeMillis();
         forc.add(assembler.getN());
         double strainEnergy = (desl.dot(forc)) / 2;
         int ngl = forc.getSize();
-        System.out.println("Strain Energy = " + strainEnergy);
+        System.out.println("\nStrain Energy = " + strainEnergy);
         System.out.println("Degrees of freedom = " + ngl);
        
 /*        System.out.println("Deslocamentos:");
@@ -334,6 +325,47 @@ public class SteadyState extends Solution implements Observer, Serializable {
         // strainEnergyElement +=u;
         // }
 
+
+        // double strainEnergy2 = 0.0;
+        // IMatrix originalDerivedShapeFunction = new IMatrix();
+        // for (int i = 0; i <
+        // this.getAssembler().getModel().getElementsList().size(); i++) {
+        // Element aux =
+        // this.getAssembler().getModel().getElementsList().get(i);
+        // ListIterator<Degeneration> gns =
+        // aux.getDegenerations().listIterator();
+        // GFemAnalysisModel analysisModel = (GFemAnalysisModel)
+        // aux.getAnalysisModel();
+        // IMatrix cartesianNodalCoordsMatrix =
+        // aux.getLocalCartesianNodalCoordsMatrix();
+        // EnrichedShape shape = (EnrichedShape) aux.getShape();
+        // double strainEnergyElement = 0;
+        // while (gns.hasNext()) {
+        // Degeneration degeneration = gns.next();
+        // double[] naturalCoords =
+        // degeneration.getRepresentation().getNaturalcoords().toDouble();
+        // originalDerivedShapeFunction =
+        // shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
+        // cartesianNodalCoordsMatrix);
+        // double integrationFactor = analysisModel.getIntegrationFactor(null,
+        // cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+        // double weight = degeneration.getRepresentation().getWeight();
+        // double jac =
+        // analysisModel.getJacobianTransformation(originalDerivedShapeFunction,
+        // cartesianNodalCoordsMatrix);
+        // double coeff = aux.getElmCoefficient();
+        // IVector stresses = aux.getPointDualInternalVariables(naturalCoords);
+        // IVector strains = aux.getPointInternalVariables(naturalCoords);
+        // double u = stresses.getElement(0) * strains.getElement(0) +
+        // stresses.getElement(1) * strains.getElement(1) +
+        // stresses.getElement(2) * strains.getElement(2);
+        // u = u * 0.5 * jac * weight * coeff * integrationFactor;
+        // strainEnergy2 += u;
+        // strainEnergyElement += u;
+        // }
+        // System.out.println( strainEnergyElement);
+        // }
+        //// System.out.println("Strain Energy new = " + strainEnergy2);
       }
 
     } else {
@@ -357,9 +389,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   /**
    * Returns the Cup*Xp of this Assembler FemModel.
-   * 
-   * <p>The data is stored in the same order of equations.<br>
+   * <p>
+   * The data is stored in the same order of equations.<br>
    * Ex.: CupXp[0] is related to equation -1.
+   * 
    * @return The Cup*Xp of this Assembler FemModel.
    * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when ran by web Service -
    *           substitution of system.exit)
@@ -374,12 +407,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   /**
    * Returns the Cpp*Xp of this Assembler FemModel.
-   * 
-   * <p>The data is stored in the same order of equations.<br>
+   * <p>
+   * The data is stored in the same order of equations.<br>
    * Ex.: CppXp[0] is related to equation -1.
+   * 
    * @return The Cpp*Xp of this Assembler FemModel.
    * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when ran by web Service -
-   *           substitution of system.exit)gation_Thaianne
+   *           substitution of system.exit)
    */
   private IVector getCppXp() throws Exception {
     IMatrix cpp = assembler.getCpp();
@@ -390,6 +424,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   @Override
   public void addObserver(Observer arg0) {
+    super.addObserver(arg0); // HM
   }
 
   @Override
@@ -427,6 +462,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   /**
    * giveMeDisplacement.
+   * 
    * @param b global coordinate
    * @param e1 is the element that b lies on it
    * @return Ivector.

@@ -79,48 +79,48 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   }
 
   /** The area of this Degeneration. */
-  private double area = 0.0;
+  protected double area = 0.0;
 
   /**
    * The moment of inertia about the local X axis of this Degeneration. It is also known as the torsional moment of the
    * Degeneration.
    */
-  private double ix = 0.0;
+  protected double ix = 0.0;
 
   /** The moment of inertia about the local Y axis of this Degeneration. */
-  private double iy = 0.0;
+  protected double iy = 0.0;
 
   /** The moment of inertia about the local Z axis of this Degeneration. */
-  private double iz = 0.0;
+  protected double iz = 0.0;
 
   /**
    * The height of the Degeneration.<br>
    * It's is initialized with the value 1 to avoid problems when calculating the equivalent nodal force for temperature
    * changes.
    */
-  private double height = 1.0;
+  protected double height = 1.0;
 
   /**
    * The thickness of the Degeneration.<br>
    * It's is initialized with the value 1 to avoid problems when calculating the equivalent nodal force for temperature
    * changes.
    */
-  private double thickness = 1.0;
+  protected double thickness = 1.0;
 
   /**
    * The form factor related to displacement in y direction.<br>
    * If its value is 0, the shear deformations are ignored.
    */
-  private double formFactorY = 0;
+  protected double formFactorY = 0;
 
   /**
    * The form factor related to displacement in z direction.<br>
    * If its value is 0, the shear deformations are ignored.
    */
-  private double formFactorZ = 0;
+  protected double formFactorZ = 0;
 
   /** The material of this Degeneration. */
-  private Material material;
+  protected Material material;
 
   /**
    * Returns the area of this Degeneration.

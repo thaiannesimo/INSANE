@@ -259,6 +259,7 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.MappingAndSubdivisionOfElements;
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
@@ -306,6 +307,7 @@ import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.solution.cyclecontrol.CountingStepsCycleControl;
 import br.ufmg.dees.insane.solution.cyclecontrol.LoadFactorCycleControl;
 import br.ufmg.dees.insane.solution.cyclecontrol.LoadLimitCycleControl;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.GeneralizedDisplacementControl;
@@ -482,11 +484,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /** Define the DiscontinuityType. */
   String discontinuityType = "";
-
+  String DiscontinuityType = "NewLefmCrackGrowthByGfem";
   GFemElement element;
   
   //globl-local step counter, for crack propagation using GFEM
   private int step_GL_counter = 0;
+  
+  /** Indicator of MesostructureModel. */
+  public static boolean isRandomParticleModel = false;
+
+  /** A data manager which helps some models in the pre/post-processing stage/s. */
+  private ModelDataManager dataManager;
+  
+  /** The Simulation Manager class. It runs some special analysis (such as Global-Local)*/
+  private SimulationManager simulationManager;
 
   /**
    * The path pointing to the directory where the csv files will be saved to.
@@ -16605,6 +16616,32 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void setCsvBaseFileName(String csvBaseFileName) {
     this.csvBaseFileName = csvBaseFileName;
+  }
+  
+  /**
+   * Returns the model data manager.
+   * 
+   * @return The data manager.
+   */
+  public ModelDataManager getDataManager() {
+    return dataManager;
+  }
+
+  /**
+   * Sets the data manager.
+   * 
+   * @param dm A data manager.
+   */
+  public void setDataManager(ModelDataManager dm) {
+    this.dataManager = dm;
+  }
+
+  public String getDiscontinuityType() {
+    return DiscontinuityType;
+  }
+
+  public void setDiscontinuityType(String discontinuityType) {
+    DiscontinuityType = discontinuityType;
   }
 
 }

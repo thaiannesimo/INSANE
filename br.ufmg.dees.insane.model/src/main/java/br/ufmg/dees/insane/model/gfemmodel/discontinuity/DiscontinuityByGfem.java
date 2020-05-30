@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import java.util.ArrayList;
@@ -133,25 +132,11 @@ public class DiscontinuityByGfem {
   }
 
   /**
-<<<<<<< HEAD
    * The constructor of a "linear" Discontinuity (Suitable to represent a notch).
    * @param firstPoint The first point of this linear Discontinuity (notch).
    * @param lastPoint The last point of this linear Discontinuity (notch).
    * @param label Discontinuity's label.
    * @param model The Model.
-=======
-   * The original constructor of a "linear" Discontinuity (Suitable to represent
-   * a notch).
-   * 
-   * @param firstPoint
-   *          The first point of this linear Discontinuity (notch).
-   * @param lastPoint
-   *          The last point of this linear Discontinuity (notch).
-   * @param label
-   *          Discontinuity's label.
-   * @param model
-   *          The Model.
->>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
    */
 
   public DiscontinuityByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model) {
@@ -167,27 +152,17 @@ public class DiscontinuityByGfem {
   }
 
   /**
-<<<<<<< HEAD
-   * Build a notch through the representation of a "linear" Discontinuity by the nodal enrichment with discontinuous
-   * function.
-=======
    * The constructor of a "linear" Discontinuity (Suitable to represent a notch
    * in SGFEM and GFEM approaches, using standard Heaviside Function or Linear
    * Heaviside Function).
    * 
-   * @param firstPoint
-   *          The first point of this linear Discontinuity (notch).
-   * @param lastPoint
-   *          The last point of this linear Discontinuity (notch).
-   * @param label
-   *          Discontinuity's label.
-   * @param model
-   *          The Model.
-   * @param methodApproach
-   *          The String that distinguishes which method is used (GFEM or
+   * @param firstPoint The first point of this linear Discontinuity (notch).
+   * @param lastPoint The last point of this linear Discontinuity (notch).
+   * @param label Discontinuity's label.
+   * @param model The Model.
+   * @param methodApproach The String that distinguishes which method is used (GFEM or
    *          SGFEM).
-   * @param heavisideApproach
-   *          The String that distinguishes which heaviside function is used
+   * @param heavisideApproach The String that distinguishes which heaviside function is used
    *          (Standard or Linear).
    * 
    **/
@@ -245,7 +220,6 @@ public class DiscontinuityByGfem {
   /**
    * Build a notch through the representation of a "linear" Discontinuity by the
    * nodal enrichment with discontinuous function.
->>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
    */
   public void buildNotch() {
     boolean onlyOneElement = false;

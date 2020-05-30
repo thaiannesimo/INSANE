@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 
@@ -226,6 +227,7 @@ public class Edge implements Serializable, Comparable<Edge> {
    * @return Returns the id.
    */
   public String getId() {
+    this.id = vStart.getId() + "-" + vEnd.getId(); // HM
     return id;
   }
 
@@ -460,4 +462,60 @@ public class Edge implements Serializable, Comparable<Edge> {
 
     return intersec;
   }
+  
+  /**
+   * Return the two half edges of this edge.
+   * 
+   * @return heList The list with the half edges.
+   */
+  public ArrayList<HalfEdge> getHalfEdgesList() {
+    ArrayList<HalfEdge> heList = new ArrayList<>();
+    heList.add(this.leftHalfEdge);
+    heList.add(this.rightHalfEdge);
+    return heList;
+  }
+  
+  /**
+   * Return the two half edges of some edge.
+   * 
+   * @param edge The edge.
+   * @return heList The list with the half edges.
+   */
+  public ArrayList<HalfEdge> getHalfEdgesList(Edge edge) {
+    ArrayList<HalfEdge> heList = new ArrayList<>();
+    heList.add(edge.getLeftHalfEdge());
+    heList.add(edge.getRightHalfEdge());
+    return heList;
+  }
+  
+  /**
+   * Returns the vertices of this edge.
+   * 
+   * @return edgeVertices List containing the start and end vertices
+   *         of the edge.
+   */
+  public ArrayList<Vertex> getVerticesList() {
+    ArrayList<Vertex> edgeVertices = new ArrayList<Vertex>();
+    edgeVertices.add(this.getVStart());
+    edgeVertices.add(this.getVEnd());
+    
+    return edgeVertices;
+  }
+  
+  /**
+   * Returns the vertices of an edge passed as a parameter.
+   * 
+   * @param edge The edge.
+   * @return edgeVertices List containing the start and end vertices
+   *         of the edge.
+   */
+  public ArrayList<Vertex> getVerticesList(Edge edge) {
+    ArrayList<Vertex> edgeVertices = new ArrayList<Vertex>();
+    edgeVertices.add(edge.getVStart());
+    edgeVertices.add(edge.getVEnd());
+    
+    return edgeVertices;
+  }
+
 }
+

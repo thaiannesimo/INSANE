@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.PolarPlane;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartSimo;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartVree;
@@ -68,7 +69,13 @@ public class Triangular extends ParametricElement {
 
   @Override
   public void addDegeneration(Degeneration dg) {
-    if (dg instanceof PrescribedDegeneration) {
+    if (dg instanceof GlobalLocalDegeneration) {
+      try {
+        this.getDegenerations().add((GlobalLocalDegeneration) (((GlobalLocalDegeneration) dg).clone1()));
+      } catch (CloneNotSupportedException e) {
+        e.printStackTrace();
+      }
+    } else if (dg instanceof PrescribedDegeneration) {
       try {
         this.getDegenerations().add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
       } catch (CloneNotSupportedException e) {
@@ -226,6 +233,21 @@ public class Triangular extends ParametricElement {
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
     // TODO Auto-generated method stub
+  }
+  
+  @Override
+  public INaturalCoords getNaturalCoords2(IPoint3d point) {
+    /* Likewise super.getNaturalCoords2(IPoint3d), this is a workaround to 
+     * translate IPoint3d to INaturalCoords and to get the natural coordinates
+     * of the point (following Insane order), which are not fully determined by the 
+     * nonlinear algorithm of super.getNaturalCoords(IPoint3d) .
+     */
+    INaturalCoords naturalCoords = new INaturalCoords();
+    IPoint3d naturalCoordsInPoint3d = super.getNaturalCoords(point);
+    naturalCoords.setCsi1(1 - naturalCoordsInPoint3d.getX() - naturalCoordsInPoint3d.getY());
+    naturalCoords.setCsi2(naturalCoordsInPoint3d.getX());
+    naturalCoords.setCsi3(naturalCoordsInPoint3d.getY());
+    return naturalCoords;
   }
 
 }

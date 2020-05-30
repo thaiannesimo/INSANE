@@ -3,11 +3,15 @@ package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -33,6 +37,9 @@ public class StableEnrichmentType extends EnrichmentType {
   private String label;
   private EnrichmentType enrich;
   private double k = 1.0;
+  
+  /** The local model - GFEMgl analysis. */
+  private Model localModel;
 
   public StableEnrichmentType() {
 
@@ -50,8 +57,27 @@ public class StableEnrichmentType extends EnrichmentType {
     ArrayList<ArrayList<Double>> originalMultipliers = this.enrich.getEnrichmentMultipliers(naturalCoordsInGlobalCoords,
         currentNode, element);
 
+    // GMF
+    GFemElement elementSon = (GFemElement) element;
+    GFemElement globalElement = new GFemElement();
+
+    if (((GFemElement) elementSon).isStep3()) {
+      globalElement = ((GFemElement) elementSon.getElementValues(GFemElement.GLOBAL_ELEMENT));
+      element = globalElement;
+
+    }
+
     IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
     IVector originalShapeFunction = originalShape.getShapeFunction(integPoint, cN);
+
+    // GMF
+    if (((GFemElement) elementSon).isStep3()) {
+
+      IVector nCgC = naturalCoordsInGlobalCoords;
+      double[] natCoordInGlobalElement = element.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
+    }
+    
     ArrayList<ElementNode> incidence = element.getIncidence();
     int problemDimension = cN.getNumCol();
 
@@ -94,28 +120,147 @@ public class StableEnrichmentType extends EnrichmentType {
 
     int numberOfNodes = incidence.size();
 
-    this.setFeInterpolant(shapeIX, shapeIY, shapeIZ, numberOfNodes, incidence, currentNode, element,
-        originalShapeFunction, problemDimension, originalMultipliersAuxX, originalMultipliersAuxY,
-        originalMultipliersAuxZ);
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over nodes of
+                                                                    // the local element
+
+      ElementNode currentNodeNew = incidence.get(contNode);
+      
+      IVector nodeCoords = new IVector(currentNodeNew.getCoords());
+      
+      ArrayList<ArrayList<Double>> multipliersNew = null;
+      
+      // GMF
+      if (this.enrich instanceof GlobalLocalEnrichment) {
+      
+        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+      
+      } else {
+      
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
+      
+      }
+      // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
+      
+      ArrayList<Double> multipliersNewAuxX = new ArrayList<Double>();
+      ArrayList<Double> multipliersNewAuxY = new ArrayList<Double>();
+      ArrayList<Double> multipliersNewAuxZ = new ArrayList<Double>();
+      
+      if (problemDimension == 1) {
+        multipliersNewAuxX = multipliersNew.get(0);
+      }
+      if (problemDimension == 2) {
+        multipliersNewAuxX = multipliersNew.get(0);
+        multipliersNewAuxY = multipliersNew.get(1);
+      }
+      if (problemDimension == 3) {
+        multipliersNewAuxX = multipliersNew.get(0);
+        multipliersNewAuxY = multipliersNew.get(1);
+        multipliersNewAuxZ = multipliersNew.get(2);
+      }
+      
+      if (problemDimension == 1) {
+        for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
+          double newValue = originalShapeFunction.getElement(contNode) * multipliersNewAuxX.get(i);
+          shapeIX.set(i, newValue + shapeIX.get(i));
+        }
+      }
+      if (problemDimension == 2) {
+        for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
+          double newValue = originalShapeFunction.getElement(contNode) * multipliersNewAuxX.get(i);
+          shapeIX.set(i, newValue + shapeIX.get(i));
+        }
+        for (int i = 0; i < originalMultipliersAuxY.size(); i++) {
+          double newValue = originalShapeFunction.getElement(contNode) * multipliersNewAuxY.get(i);
+          shapeIY.set(i, newValue + shapeIY.get(i));
+        }
+      }
+      if (problemDimension == 3) {
+        for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
+          double newValue = originalShapeFunction.getElement(contNode) * multipliersNewAuxX.get(i);
+          shapeIX.set(i, newValue + shapeIX.get(i));
+        }
+        for (int i = 0; i < originalMultipliersAuxY.size(); i++) {
+          double newValue = originalShapeFunction.getElement(contNode) * multipliersNewAuxY.get(i);
+          shapeIY.set(i, newValue + shapeIY.get(i));
+        }
+        for (int i = 0; i < originalMultipliersAuxZ.size(); i++) {
+          double newValue = originalShapeFunction.getElement(contNode) * multipliersNewAuxZ.get(i);
+          shapeIZ.set(i, newValue + shapeIZ.get(i));
+        }
+      }
+    }
 
     ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
-
-    this.setSgfemModifiedEnrichment(problemDimension, originalMultipliersAuxX, originalMultipliersAuxY,
-        originalMultipliersAuxZ, shapeIX, shapeIY, shapeIZ, multipliers, currentNode, element);
-
+    
+    ArrayList<Double> stableMultiplyFuncX = new ArrayList<Double>();
+    ArrayList<Double> stableMultiplyFuncY = new ArrayList<Double>();
+    ArrayList<Double> stableMultiplyFuncZ = new ArrayList<Double>();
+    
+    // Calculating the modified enrichment for SGFEM
+    
+    if (problemDimension == 1) {
+      for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
+        stableMultiplyFuncX.add(originalMultipliersAuxX.get(i) - shapeIX.get(i));
+      }
+      multipliers.add(stableMultiplyFuncX);
+    }
+    if (problemDimension == 2) {
+      for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
+        stableMultiplyFuncX.add(originalMultipliersAuxX.get(i) - shapeIX.get(i));
+      }
+      multipliers.add(stableMultiplyFuncX);
+      for (int i = 0; i < originalMultipliersAuxY.size(); i++) {
+        stableMultiplyFuncY.add(originalMultipliersAuxY.get(i) - shapeIY.get(i));
+      }
+      multipliers.add(stableMultiplyFuncY);
+    }
+    if (problemDimension == 3) {
+      for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
+        stableMultiplyFuncX.add(originalMultipliersAuxX.get(i) - shapeIX.get(i));
+      }
+      multipliers.add(stableMultiplyFuncX);
+      for (int i = 0; i < originalMultipliersAuxY.size(); i++) {
+        stableMultiplyFuncY.add(originalMultipliersAuxY.get(i) - shapeIY.get(i));
+      }
+      multipliers.add(stableMultiplyFuncY);
+      for (int i = 0; i < originalMultipliersAuxZ.size(); i++) {
+        stableMultiplyFuncZ.add(originalMultipliersAuxZ.get(i) - shapeIZ.get(i));
+      }
+      multipliers.add(stableMultiplyFuncZ);
+    }
+    
     return multipliers;
   }
 
   @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] integPoint, ElementNode currentNode, Element localElement) {
+      double[] integPoint, ElementNode currentNode, Element element) {
 
     ArrayList<ArrayList<Double>> originalXDerived = this.enrich
-        .getXDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, localElement);
+        .getXDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, element);
 
-    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    // GMF
+    GFemElement elementSon = (GFemElement) element;
+    GFemElement globalElement = new GFemElement();
+
+    if (((GFemElement) elementSon).isStep3()) {
+      globalElement = ((GFemElement) elementSon.getElementValues(GFemElement.GLOBAL_ELEMENT));
+      element = globalElement;
+    }
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
     IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
-    ArrayList<ElementNode> incidence = localElement.getIncidence();
+
+    // GMF
+    if (((GFemElement) elementSon).isStep3()) {
+      IVector nCgC = naturalCoordsInGlobalCoords;
+      double[] natCoordInGlobalElement = element
+          .getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+      derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
+    }
+
+    ArrayList<ElementNode> incidence = element.getIncidence();
     int problemDimension = cN.getNumCol();
 
     // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
@@ -138,22 +283,61 @@ public class StableEnrichmentType extends EnrichmentType {
     }
 
     // Calculating PU gradient
-
+    // Calculating jacobian
     int jacobianNumRows = derivedOrigShapeFunction.getNumRow();
     int jacobianNumCol = cN.getNumCol();
-
-    // Matrix of the inverse of jacobian
+    IMatrix jacobian = new IMatrix(jacobianNumRows, jacobianNumCol);
+    jacobian.mul(derivedOrigShapeFunction, cN);
 
     IMatrix j1 = new IMatrix(jacobianNumRows, jacobianNumCol);
 
-    this.setJacobianInverse(jacobianNumRows, jacobianNumCol, derivedOrigShapeFunction, cN, j1, problemDimension);
+    // inverse of jacobian
+    if (jacobianNumRows == jacobianNumCol) {
+      if (problemDimension == 1) {
+        j1.setElement(0, 0, (1 / jacobian.getElement(0, 0)));
+      } else if (problemDimension == 2) {
+        j1.setElement(0, 0, jacobian.getElement(1, 1));
+        j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
+        j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
+        j1.setElement(1, 1, jacobian.getElement(0, 0));
+        j1.transpose();
+        j1.setScale(1.0 / jacobian.determinantLu());
+      } else if (problemDimension == 3) {
+        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
+            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2)))
+            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1)))
+            - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2)))
+            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2)))
+            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1)))
+            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2)))
+            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
+        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2)))
+            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1)))
+            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
-    // Calculating PUGlobalDerived
+        j1.transpose();
+        j1.setScale((1.0 / (jacobian.determinantLu())));
+      }
+    } else {
+      j1 = new IMatrix(1, 1);
+      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0)
+          + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
 
+      problemDimension = 1;
+    }
+
+    // calculating PUGlobalDerived
     IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, derivedOrigShapeFunction.getNumCol());
     puGlobalDerivedShapeFunction.mul(j1, derivedOrigShapeFunction);
 
-    // Creating new ArrayLists (final DerivedShapeFunction)
+    // creating new ArrayLists (final DerivedShapeFunction)
 
     ArrayList<Double> xDerivedShape1 = new ArrayList<Double>();
     ArrayList<Double> xDerivedShape2 = new ArrayList<Double>();
@@ -166,35 +350,157 @@ public class StableEnrichmentType extends EnrichmentType {
       xDerivedShape2.add(0.0);
     }
     for (int i = 0; i < originalXDerived3.size(); i++) {
-      xDerivedShape3.add(0.0);
+//      xDerivedShape3.add(0.0);
     }
 
     // Gradient of the piecewise linear/bi-linear FE interpolant
 
     int numberOfNodes = incidence.size();
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over
+                                                                   // nodes of
+                                                                   // the local
+                                                                   // element
 
-    this.setFeInterpolantGradient(xDerivedShape1, xDerivedShape2, xDerivedShape3, numberOfNodes, incidence, currentNode,
-        localElement, puGlobalDerivedShapeFunction, problemDimension, originalXDerived1, originalXDerived2,
-        originalXDerived3, 0);
+      // Calculating the enrichment function in the node coords
+
+      ElementNode currentNodeNew = incidence.get(contNode);
+      IVector nodeCoords = new IVector(currentNodeNew.getCoords());
+
+      ArrayList<ArrayList<Double>> multipliersNew = null;
+
+      // GMF
+      if (this.enrich instanceof GlobalLocalEnrichment) {
+
+        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+
+      } else {
+
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
+      }
+
+      // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
+
+      ArrayList<Double> multipliersNewAuxX = new ArrayList<Double>();
+      ArrayList<Double> multipliersNewAuxY = new ArrayList<Double>();
+      ArrayList<Double> multipliersNewAuxZ = new ArrayList<Double>();
+
+      if (problemDimension == 1) {
+        multipliersNewAuxX = multipliersNew.get(0);
+      }
+      if (problemDimension == 2) {
+        multipliersNewAuxX = multipliersNew.get(0);
+        multipliersNewAuxY = multipliersNew.get(1);
+      }
+      if (problemDimension == 3) {
+        multipliersNewAuxX = multipliersNew.get(0);
+        multipliersNewAuxY = multipliersNew.get(1);
+        multipliersNewAuxZ = multipliersNew.get(2);
+      }
+      // Interpolant gradient
+      if (problemDimension == 1) {
+        for (int i = 0; i < originalXDerived1.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * multipliersNewAuxX.get(i);
+          xDerivedShape1.set(i, newValue + xDerivedShape1.get(i));
+        }
+      }
+      if (problemDimension == 2) {
+        for (int i = 0; i < originalXDerived1.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * multipliersNewAuxX.get(i);
+          xDerivedShape1.set(i, newValue + xDerivedShape1.get(i));
+        }
+        for (int i = 0; i < originalXDerived2.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * multipliersNewAuxY.get(i);
+          xDerivedShape2.set(i, newValue + xDerivedShape2.get(i));
+        }
+      }
+      if (problemDimension == 3) {
+        for (int i = 0; i < originalXDerived1.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * multipliersNewAuxX.get(i);
+          xDerivedShape1.set(i, newValue + xDerivedShape1.get(i));
+        }
+        for (int i = 0; i < originalXDerived2.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * multipliersNewAuxY.get(i);
+          xDerivedShape2.set(i, newValue + xDerivedShape2.get(i));
+        }
+        for (int i = 0; i < originalXDerived3.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * multipliersNewAuxZ.get(i);
+          xDerivedShape3.set(i, newValue + xDerivedShape3.get(i));
+        }
+      }
+
+    }
 
     ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    this.setSgfemModifiedEnrichmentDerivatives(problemDimension, originalXDerived1, originalXDerived2,
-        originalXDerived3, xDerivedShape1, xDerivedShape2, xDerivedShape3, xDerivedMult);
+    ArrayList<Double> stableMultiplyFuncX = new ArrayList<Double>();
+    ArrayList<Double> stableMultiplyFuncY = new ArrayList<Double>();
+    ArrayList<Double> stableMultiplyFuncZ = new ArrayList<Double>();
+
+    // Calculating the gradient of modified enrichment for SGFEM
+
+    if (problemDimension == 1) {
+      for (int i = 0; i < originalXDerived1.size(); i++) {
+        stableMultiplyFuncX.add(originalXDerived1.get(i) - xDerivedShape1.get(i));
+      }
+      xDerivedMult.add(stableMultiplyFuncX);
+    }
+    if (problemDimension == 2) {
+      for (int i = 0; i < originalXDerived1.size(); i++) {
+        stableMultiplyFuncX.add(originalXDerived1.get(i) - xDerivedShape1.get(i));
+      }
+      xDerivedMult.add(stableMultiplyFuncX);
+      for (int i = 0; i < originalXDerived2.size(); i++) {
+        stableMultiplyFuncY.add(originalXDerived2.get(i) - xDerivedShape2.get(i));
+      }
+      xDerivedMult.add(stableMultiplyFuncY);
+    }
+    if (problemDimension == 3) {
+      for (int i = 0; i < originalXDerived1.size(); i++) {
+        stableMultiplyFuncX.add(originalXDerived1.get(i) - xDerivedShape1.get(i));
+      }
+      xDerivedMult.add(stableMultiplyFuncX);
+      for (int i = 0; i < originalXDerived2.size(); i++) {
+        stableMultiplyFuncY.add(originalXDerived2.get(i) - xDerivedShape2.get(i));
+      }
+      xDerivedMult.add(stableMultiplyFuncY);
+      for (int i = 0; i < originalXDerived3.size(); i++) {
+        stableMultiplyFuncZ.add(originalXDerived3.get(i) - xDerivedShape3.get(i));
+      }
+      xDerivedMult.add(stableMultiplyFuncZ);
+    }
 
     return xDerivedMult;
   }
 
   @Override
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] integPoint, ElementNode currentNode, Element localElement) {
+      double[] integPoint, ElementNode currentNode, Element element) {
 
     ArrayList<ArrayList<Double>> originalYDerived = this.enrich
-        .getYDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, localElement);
+        .getYDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, element);
 
-    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    // GMF
+    GFemElement elementSon = (GFemElement) element;
+    GFemElement globalElement = new GFemElement();
+
+    if (((GFemElement) elementSon).isStep3()) {
+      globalElement = ((GFemElement) elementSon.getElementValues(GFemElement.GLOBAL_ELEMENT));
+      element = globalElement;
+    }
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
     IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
-    ArrayList<ElementNode> incidence = localElement.getIncidence();
+
+    // GMF
+    if (((GFemElement) elementSon).isStep3()) {
+      IVector nCgC = naturalCoordsInGlobalCoords;
+      double[] natCoordInGlobalElement = element
+          .getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+      derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
+    }
+
+    ArrayList<ElementNode> incidence = element.getIncidence();
     int problemDimension = cN.getNumCol();
 
     // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
@@ -214,22 +520,59 @@ public class StableEnrichmentType extends EnrichmentType {
     }
 
     // Calculating PU gradient
-
+    // Calculating jacobian
     int jacobianNumRows = derivedOrigShapeFunction.getNumRow();
     int jacobianNumCol = cN.getNumCol();
-
-    // Matrix of the inverse of jacobian
+    IMatrix jacobian = new IMatrix(jacobianNumRows, jacobianNumCol);
+    jacobian.mul(derivedOrigShapeFunction, cN);
 
     IMatrix j1 = new IMatrix(jacobianNumRows, jacobianNumCol);
 
-    this.setJacobianInverse(jacobianNumRows, jacobianNumCol, derivedOrigShapeFunction, cN, j1, problemDimension);
+    // inverse of jacobian
+    if (jacobianNumRows == jacobianNumCol) {
+      if (problemDimension == 2) {
+        j1.setElement(0, 0, jacobian.getElement(1, 1));
+        j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
+        j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
+        j1.setElement(1, 1, jacobian.getElement(0, 0));
+        j1.transpose();
+        j1.setScale(1.0 / jacobian.determinantLu());
+      } else if (problemDimension == 3) {
+        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
+            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2)))
+            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1)))
+            - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2)))
+            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2)))
+            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1)))
+            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2)))
+            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
+        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2)))
+            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1)))
+            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
-    // Calculating PUGlobalDerived
+        j1.transpose();
+        j1.setScale((1.0 / (jacobian.determinantLu())));
+      }
+    } else {
+      j1 = new IMatrix(1, 1);
+      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0)
+          + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
 
+      problemDimension = 1;
+    }
+
+    // calculating PUGlobalDerived
     IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, derivedOrigShapeFunction.getNumCol());
     puGlobalDerivedShapeFunction.mul(j1, derivedOrigShapeFunction);
 
-    // Creating new ArrayLists (final DerivedShapeFunction)
+    // creating new ArrayLists (final DerivedShapeFunction)
 
     ArrayList<Double> yDerivedShape1 = new ArrayList<Double>();
     ArrayList<Double> yDerivedShape2 = new ArrayList<Double>();
@@ -248,18 +591,104 @@ public class StableEnrichmentType extends EnrichmentType {
     // Gradient of the piecewise linear/bi-linear FE interpolant
 
     int numberOfNodes = incidence.size();
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over
+                                                                   // nodes of
+                                                                   // the local
+                                                                   // element
 
-    if (problemDimension == 2 || problemDimension == 3) {
-      this.setFeInterpolantGradient(yDerivedShape1, yDerivedShape2, yDerivedShape3, numberOfNodes, incidence,
-          currentNode, localElement, puGlobalDerivedShapeFunction, problemDimension, originalYDerived1,
-          originalYDerived2, originalYDerived3, 1);
+      // Calculating the enrichment function in the node coords
+
+      ElementNode currentNodeNew = incidence.get(contNode);
+      IVector nodeCoords = new IVector(currentNodeNew.getCoords());
+
+      ArrayList<ArrayList<Double>> multipliersNew = null;
+
+      // GMF
+      if (this.enrich instanceof GlobalLocalEnrichment) {
+
+        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+
+      } else {
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
+
+      }
+
+      // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
+
+      ArrayList<Double> multipliersNewAuxX = new ArrayList<Double>();
+      ArrayList<Double> multipliersNewAuxY = new ArrayList<Double>();
+      ArrayList<Double> multipliersNewAuxZ = new ArrayList<Double>();
+
+      if (problemDimension == 2) {
+        multipliersNewAuxX = multipliersNew.get(0);
+        multipliersNewAuxY = multipliersNew.get(1);
+      }
+      if (problemDimension == 3) {
+        multipliersNewAuxX = multipliersNew.get(0);
+        multipliersNewAuxY = multipliersNew.get(1);
+        multipliersNewAuxZ = multipliersNew.get(2);
+      }
+      // Interpolant gradient
+
+      if (problemDimension == 2) {
+        for (int i = 0; i < originalYDerived1.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * multipliersNewAuxX.get(i);
+          yDerivedShape1.set(i, newValue + yDerivedShape1.get(i));
+        }
+        for (int i = 0; i < originalYDerived2.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * multipliersNewAuxY.get(i);
+          yDerivedShape2.set(i, newValue + yDerivedShape2.get(i));
+        }
+      }
+      if (problemDimension == 3) {
+        for (int i = 0; i < originalYDerived1.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * multipliersNewAuxX.get(i);
+          yDerivedShape1.set(i, newValue + yDerivedShape1.get(i));
+        }
+        for (int i = 0; i < originalYDerived2.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * multipliersNewAuxY.get(i);
+          yDerivedShape2.set(i, newValue + yDerivedShape2.get(i));
+        }
+        for (int i = 0; i < originalYDerived3.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * multipliersNewAuxZ.get(i);
+          yDerivedShape3.set(i, newValue + yDerivedShape3.get(i));
+        }
+      }
+
     }
 
     ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    if (problemDimension == 2 || problemDimension == 3) {
-      this.setSgfemModifiedEnrichmentDerivatives(problemDimension, originalYDerived1, originalYDerived2,
-          originalYDerived3, yDerivedShape1, yDerivedShape2, yDerivedShape3, yDerivedMult);
+    ArrayList<Double> stableMultiplyFuncX = new ArrayList<Double>();
+    ArrayList<Double> stableMultiplyFuncY = new ArrayList<Double>();
+    ArrayList<Double> stableMultiplyFuncZ = new ArrayList<Double>();
+
+    // Calculating the gradient of modified enrichment for SGFEM
+
+    if (problemDimension == 2) {
+      for (int i = 0; i < originalYDerived1.size(); i++) {
+        stableMultiplyFuncX.add(originalYDerived1.get(i) - yDerivedShape1.get(i));
+      }
+      yDerivedMult.add(stableMultiplyFuncX);
+      for (int i = 0; i < originalYDerived2.size(); i++) {
+        stableMultiplyFuncY.add(originalYDerived2.get(i) - yDerivedShape2.get(i));
+      }
+      yDerivedMult.add(stableMultiplyFuncY);
+    }
+    if (problemDimension == 3) {
+      for (int i = 0; i < originalYDerived1.size(); i++) {
+        stableMultiplyFuncX.add(originalYDerived1.get(i) - yDerivedShape1.get(i));
+      }
+      yDerivedMult.add(stableMultiplyFuncX);
+      for (int i = 0; i < originalYDerived2.size(); i++) {
+        stableMultiplyFuncY.add(originalYDerived2.get(i) - yDerivedShape2.get(i));
+      }
+      yDerivedMult.add(stableMultiplyFuncY);
+      for (int i = 0; i < originalYDerived3.size(); i++) {
+        stableMultiplyFuncZ.add(originalYDerived3.get(i) - yDerivedShape3.get(i));
+      }
+      yDerivedMult.add(stableMultiplyFuncZ);
     }
 
     return yDerivedMult;
@@ -267,14 +696,32 @@ public class StableEnrichmentType extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] integPoint, ElementNode currentNode, Element localElement) {
+      double[] integPoint, ElementNode currentNode, Element element) {
 
     ArrayList<ArrayList<Double>> originalZDerived = this.enrich
-        .getZDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, localElement);
+        .getZDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, element);
 
-    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    // GMF
+    GFemElement elementSon = (GFemElement) element;
+    GFemElement globalElement = new GFemElement();
+
+    if (((GFemElement) elementSon).isStep3()) {
+      globalElement = ((GFemElement) elementSon.getElementValues(GFemElement.GLOBAL_ELEMENT));
+      element = globalElement;
+    }
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
     IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
-    ArrayList<ElementNode> incidence = localElement.getIncidence();
+
+    // GMF
+    if (((GFemElement) elementSon).isStep3()) {
+      IVector nCgC = naturalCoordsInGlobalCoords;
+      double[] natCoordInGlobalElement = element
+          .getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+      derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
+    }
+
+    ArrayList<ElementNode> incidence = element.getIncidence();
     int problemDimension = cN.getNumCol();
 
     // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
@@ -290,18 +737,48 @@ public class StableEnrichmentType extends EnrichmentType {
     }
 
     // Calculating PU gradient
-
+    // Calculating jacobian
     int jacobianNumRows = derivedOrigShapeFunction.getNumRow();
     int jacobianNumCol = cN.getNumCol();
-
-    // Matrix of the inverse of jacobian
+    IMatrix jacobian = new IMatrix(jacobianNumRows, jacobianNumCol);
+    jacobian.mul(derivedOrigShapeFunction, cN);
 
     IMatrix j1 = new IMatrix(jacobianNumRows, jacobianNumCol);
 
-    this.setJacobianInverse(jacobianNumRows, jacobianNumCol, derivedOrigShapeFunction, cN, j1, problemDimension);
+    // inverse of jacobian
+    if (jacobianNumRows == jacobianNumCol) {
+      if (problemDimension == 3) {
+        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
+            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2)))
+            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1)))
+            - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2)))
+            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2)))
+            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1)))
+            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2)))
+            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
+        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2)))
+            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1)))
+            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
-    // Calculating PUGlobalDerived
+        j1.transpose();
+        j1.setScale((1.0 / (jacobian.determinantLu())));
+      }
+    } else {
+      j1 = new IMatrix(1, 1);
+      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0)
+          + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
 
+      problemDimension = 1;
+    }
+
+    // calculating PUGlobalDerived
     IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, derivedOrigShapeFunction.getNumCol());
     puGlobalDerivedShapeFunction.mul(j1, derivedOrigShapeFunction);
 
@@ -324,51 +801,140 @@ public class StableEnrichmentType extends EnrichmentType {
     // Gradient of the piecewise linear/bi-linear FE interpolant
 
     int numberOfNodes = incidence.size();
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over
+                                                                   // nodes of
+                                                                   // the local
+                                                                   // element
 
-    if (problemDimension == 3) {
-      this.setFeInterpolantGradient(zDerivedShape1, zDerivedShape2, zDerivedShape3, numberOfNodes, incidence,
-          currentNode, localElement, puGlobalDerivedShapeFunction, problemDimension, originalZDerived1,
-          originalZDerived2, originalZDerived3, 2);
+      // Calculating the enrichment function in the node coords
+
+      ElementNode currentNodeNew = incidence.get(contNode);
+      IVector nodeCoords = new IVector(currentNodeNew.getCoords());
+
+      ArrayList<ArrayList<Double>> multipliersNew = null;
+
+      // GMF
+      if (this.enrich instanceof GlobalLocalEnrichment) {
+        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+
+      } else {
+
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
+      }
+
+      // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
+
+      ArrayList<Double> multipliersNewAuxX = new ArrayList<Double>();
+      ArrayList<Double> multipliersNewAuxY = new ArrayList<Double>();
+      ArrayList<Double> multipliersNewAuxZ = new ArrayList<Double>();
+
+      if (problemDimension == 2) {
+        multipliersNewAuxX = multipliersNew.get(0);
+        multipliersNewAuxY = multipliersNew.get(1);
+      }
+      if (problemDimension == 3) {
+        multipliersNewAuxX = multipliersNew.get(0);
+        multipliersNewAuxY = multipliersNew.get(1);
+        multipliersNewAuxZ = multipliersNew.get(2);
+      }
+      // Interpolant gradient
+
+      if (problemDimension == 3) {
+        for (int i = 0; i < originalZDerived1.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(2, contNode) * multipliersNewAuxX.get(i);
+          zDerivedShape1.set(i, newValue + zDerivedShape1.get(i));
+        }
+        for (int i = 0; i < originalZDerived2.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(2, contNode) * multipliersNewAuxY.get(i);
+          zDerivedShape2.set(i, newValue + zDerivedShape2.get(i));
+        }
+        for (int i = 0; i < originalZDerived3.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(2, contNode) * multipliersNewAuxZ.get(i);
+          zDerivedShape3.set(i, newValue + zDerivedShape3.get(i));
+        }
+      }
+
     }
 
     ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();
 
+    ArrayList<Double> stableMultiplyFuncX = new ArrayList<Double>();
+    ArrayList<Double> stableMultiplyFuncY = new ArrayList<Double>();
+    ArrayList<Double> stableMultiplyFuncZ = new ArrayList<Double>();
+
+    // Calculating the gradient of modified enrichment for SGFEM
+
     if (problemDimension == 3) {
-      this.setSgfemModifiedEnrichmentDerivatives(problemDimension, originalZDerived1, originalZDerived2,
-          originalZDerived3, zDerivedShape1, zDerivedShape2, zDerivedShape3, zDerivedMult);
+      for (int i = 0; i < originalZDerived1.size(); i++) {
+        stableMultiplyFuncX.add(originalZDerived1.get(i) - zDerivedShape1.get(i));
+      }
+      zDerivedMult.add(stableMultiplyFuncX);
+      for (int i = 0; i < originalZDerived2.size(); i++) {
+        stableMultiplyFuncY.add(originalZDerived2.get(i) - zDerivedShape2.get(i));
+      }
+      zDerivedMult.add(stableMultiplyFuncY);
+      for (int i = 0; i < originalZDerived3.size(); i++) {
+        stableMultiplyFuncZ.add(originalZDerived3.get(i) - zDerivedShape3.get(i));
+      }
+      zDerivedMult.add(stableMultiplyFuncZ);
     }
 
     return zDerivedMult;
+  }
+  
+  /**
+   * Returns the local element that contains a node with the same coordinates of
+   * the global node.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @param globalNodeCoords The coordinates of the global node.
+   * 
+   * @return A local element.
+   */
+  public Element getLocalElement(IPoint3d globalNodeCoords) {
+
+    Element localElement = new GFemElement();
+
+    for (Element auxLocalElement : this.getLocalModel().getElementsList()) {
+
+      ArrayList<ElementNode> incidence = auxLocalElement.getIncidence();
+      for (ElementNode elmNode : incidence) {
+        Node auxLocalNode = elmNode.getNode();
+        if (auxLocalNode.getPoint().isTheSame(globalNodeCoords)) {
+          localElement = auxLocalElement;
+        }
+      }
+
+    }
+    return localElement;
+  }
+  
+  public Model getLocalModel() {
+    return localModel;
+  }
+
+  public void setLocalModel(Model localModel) {
+    this.localModel = localModel;
   }
 
   /**
    * Method to compute FE interpolant in order to get modified enrichment in
    * SGFEM.
    * 
-   * @param shapeIX
-   *          FE interpolant value in x direction to be setted
-   * @param shapeIY
-   *          FE interpolant value in y direction to be setted
-   * @param shapeIZ
-   *          FE interpolant value in z direction to be setted
-   * @param numberOfNodes
-   *          number of nodes of element
-   * @param incidence
-   *          nodes incidence of finite element
-   * @param currentNode
-   *          node to be enriched
-   * @param element
-   *          element in analysis
-   * @param originalShapeFunction
-   *          FE original Shape Function
-   * @param problemDimension
-   *          dimension of the problem (1, 2 or 3)
-   * @param originalMultipliersX
-   *          original enrichment from G/XFEM in x direction
-   * @param originalMultipliersY
-   *          original enrichment from G/XFEM in y direction
-   * @param originalMultipliersZ
-   *          original enrichment from G/XFEM in z direction
+   * @param shapeIX  FE interpolant value in x direction to be setted
+   * @param shapeIY  FE interpolant value in y direction to be setted
+   * @param shapeIZ  FE interpolant value in z direction to be setted
+   * @param numberOfNodes  number of nodes of element
+   * @param incidence  nodes incidence of finite element
+   * @param currentNode  node to be enriched
+   * @param element  element in analysis
+   * @param originalShapeFunction  FE original Shape Function
+   * @param problemDimension  dimension of the problem (1, 2 or 3)
+   * @param originalMultipliersX  original enrichment from G/XFEM in x direction
+   * @param originalMultipliersY  original enrichment from G/XFEM in y direction
+   * @param originalMultipliersZ  original enrichment from G/XFEM in z direction
    */
 
   public void setFeInterpolant(ArrayList<Double> shapeIX, ArrayList<Double> shapeIY, ArrayList<Double> shapeIZ,
@@ -447,26 +1013,16 @@ public class StableEnrichmentType extends EnrichmentType {
    * Method to compute SGFEM modified enrichment, setting the resulting values
    * at the ArrayList multipliers
    * 
-   * @param problemDimension
-   *          dimension of the problem (1, 2 or 3)
-   * @param originalMultipliersX
-   *          original enrichment from G/XFEM in x direction
-   * @param originalMultipliersY
-   *          original enrichment from G/XFEM in y direction
-   * @param originalMultipliersZ
-   *          original enrichment from G/XFEM in z direction
-   * @param shapeIX
-   *          FE interpolant value in x direction
-   * @param shapeIY
-   *          FE interpolant value in y direction
-   * @param shapeIZ
-   *          FE interpolant value in z direction
-   * @param multipliers
-   *          final values of SGFEM enrichment
-   * @param currentNode
-   *          node to be enriched
-   * @param element
-   *          finite element in analysis
+   * @param problemDimension  dimension of the problem (1, 2 or 3)
+   * @param originalMultipliersX  original enrichment from G/XFEM in x direction
+   * @param originalMultipliersY  original enrichment from G/XFEM in y direction
+   * @param originalMultipliersZ  original enrichment from G/XFEM in z direction
+   * @param shapeIX  FE interpolant value in x direction
+   * @param shapeIY  FE interpolant value in y direction
+   * @param shapeIZ  FE interpolant value in z direction
+   * @param multipliers  final values of SGFEM enrichment
+   * @param currentNode  node to be enriched
+   * @param element  finite element in analysis
    */
 
   public void setSgfemModifiedEnrichment(int problemDimension, ArrayList<Double> originalMultipliersX,
@@ -642,32 +1198,19 @@ public class StableEnrichmentType extends EnrichmentType {
    * Method to compute FE interpolant gradient in order to get modified
    * enrichment derivatives in SGFEM.
    * 
-   * @param derivedShape1
-   *          FE interpolant gradient value in x direction to be setted
-   * @param derivedShape2
-   *          FE interpolant gradient value in y direction to be setted
-   * @param derivedShape3
-   *          FE interpolant gradient value in z direction to be setted
-   * @param numberOfNodes
-   *          number of nodes of the element
-   * @param incidence
-   *          nodes incidence of finite element
-   * @param currentNode
-   *          node to be enriched
-   * @param element
-   *          element in analysis
-   * @param puGlobalDerivedShapeFunction
-   *          matrix of gradients of FEM shape functions
-   * @param problemDimension
-   *          dimension of the problem (1, 2 or 3)
-   * @param originalDerived1
-   *          original derivatives of enrichment from G/XFEM in x direction
-   * @param originalDerived2
-   *          original derivatives of enrichment from G/XFEM in y direction
-   * @param originalDerived3
-   *          original derivatives of enrichment from G/XFEM in z direction
-   * @param direction
-   *          direction of derivative (0 for x, 1 for y, 2 for z)
+   * @param derivedShape1  FE interpolant gradient value in x direction to be setted
+   * @param derivedShape2  FE interpolant gradient value in y direction to be setted
+   * @param derivedShape3  FE interpolant gradient value in z direction to be setted
+   * @param numberOfNodes  number of nodes of the element
+   * @param incidence  nodes incidence of finite element
+   * @param currentNode  node to be enriched
+   * @param element  element in analysis
+   * @param puGlobalDerivedShapeFunction  matrix of gradients of FEM shape functions
+   * @param problemDimension  dimension of the problem (1, 2 or 3)
+   * @param originalDerived1  original derivatives of enrichment from G/XFEM in x direction
+   * @param originalDerived2  original derivatives of enrichment from G/XFEM in y direction
+   * @param originalDerived3  original derivatives of enrichment from G/XFEM in z direction
+   * @param direction  direction of derivative (0 for x, 1 for y, 2 for z)
    */
 
   public void setFeInterpolantGradient(ArrayList<Double> derivedShape1, ArrayList<Double> derivedShape2,
@@ -743,22 +1286,14 @@ public class StableEnrichmentType extends EnrichmentType {
    * Method to compute SGFEM modified enrichment derivatives, setting the
    * resulting values at the ArrayList derivedMultipliers
    * 
-   * @param problemDimension
-   *          dimension of the problem (1, 2 or 3)
-   * @param originalDerived1
-   *          original enrichment derivative from G/XFEM in x direction
-   * @param originalDerived2
-   *          original enrichment derivative from G/XFEM in y direction
-   * @param originalDerived3
-   *          original enrichment derivative from G/XFEM in z direction
-   * @param derivedShape1
-   *          FE interpolant gradient value in x direction
-   * @param derivedShape2
-   *          FE interpolant gradient value in y direction
-   * @param derivedShape3
-   *          FE interpolant gradient value in z direction
-   * @param derivedMultipliers
-   *          final values of SGFEM enrichment
+   * @param problemDimension  dimension of the problem (1, 2 or 3)
+   * @param originalDerived1  original enrichment derivative from G/XFEM in x direction
+   * @param originalDerived2  original enrichment derivative from G/XFEM in y direction
+   * @param originalDerived3  original enrichment derivative from G/XFEM in z direction
+   * @param derivedShape1  FE interpolant gradient value in x direction
+   * @param derivedShape2  FE interpolant gradient value in y direction
+   * @param derivedShape3  FE interpolant gradient value in z direction
+   * @param derivedMultipliers  final values of SGFEM enrichment
    */
 
   public void setSgfemModifiedEnrichmentDerivatives(int problemDimension, ArrayList<Double> originalDerived1,
@@ -878,6 +1413,26 @@ public class StableEnrichmentType extends EnrichmentType {
 
   public void setK(double k) {
     this.k = k;
+  }
+  
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    return this.enrich.getJumpAtEnrichmentFunctionOnCrack(naturalCoordsInGlobalCoords, currentNode);
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    return this.enrich.isThisACohesiveCrackEnrichment();
+  }
+
+  // BRUNA BEGIN
+  public void setStableEnrichment(EnrichmentType enrich) {
+    this.enrich = ((StableEnrichmentType) enrich);
+  }
+
+  public EnrichmentType getStableEnrichment() {
+    return this.enrich;
   }
 
   @Override
@@ -1006,26 +1561,6 @@ public class StableEnrichmentType extends EnrichmentType {
   public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
     // TODO Auto-generated method stub
 
-  }
-
-  @Override
-  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    return this.enrich.getJumpAtEnrichmentFunctionOnCrack(naturalCoordsInGlobalCoords, currentNode);
-  }
-
-  @Override
-  public boolean isThisACohesiveCrackEnrichment() {
-    return this.enrich.isThisACohesiveCrackEnrichment();
-  }
-
-  // BRUNA BEGIN
-  public void setStableEnrichment(EnrichmentType enrich) {
-    this.enrich = ((StableEnrichmentType) enrich);
-  }
-
-  public EnrichmentType getStableEnrichment() {
-    return this.enrich;
   }
 
   @Override

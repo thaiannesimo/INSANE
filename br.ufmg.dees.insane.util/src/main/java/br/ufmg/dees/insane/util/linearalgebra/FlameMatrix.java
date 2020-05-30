@@ -233,4 +233,20 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
       }
     }
   }
+  
+  /**
+   * LU Solve utilizing FLAME Library; this method takes the IVector and the
+   * permutation vector produced and solves the equation (LU)*x = b by placing
+   * the solution vector x into this vector. This vector should be the same
+   * length or longer than b.
+   * 
+   * @param b The double vector b in the equation A*x = b;
+   * @param x The double vector x in the equation A*x = b;
+   * @param m The order of the linear system.
+   * @param nb The number of right hand sides.
+   * @return x the solution vector.
+   */
+  public double[] flameSolve(double[] b, double[] x, int m, int nb) {
+    return flameLu(this.flameVector, b, x, m, nb);
+  }
 }

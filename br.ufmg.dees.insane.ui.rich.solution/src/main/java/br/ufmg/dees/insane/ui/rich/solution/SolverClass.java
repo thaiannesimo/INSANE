@@ -35,6 +35,10 @@ import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.GlobalLocal;
@@ -79,21 +83,43 @@ public class SolverClass implements Runnable {
   /**
    * Runs the solver.
    */
+  @SuppressWarnings("static-access")
   public void run() {
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {
       Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
    
       ArrayList<Assembler> al = new ArrayList<Assembler>();
-      
       p.setId("Main");
-      p.init();
-      a.setModel(p.getModel());
-      p.getModel().addObserver(p);
+      p.init(); 
+      // TODO tenho que passar o modelo ja configurado pro assembler
+      // entao tenho que chamar o datamanager e o setupper fora do mesomodel
+      if (p.getModel() instanceof RandomParticleDistributionModel) {
+        ((RandomParticleDistributionModel) p.getModel()).initDataManager();
+        // ((RandomParticleDistributionModel) p.getModel()).setupNumericalModel();
+        ((RandomParticleDistributionModel) p.getModel()).mirror();
+        a.setModel(((RandomParticleDistributionModel) p.getModel()).getNumericalModel());
+        ((RandomParticleDistributionModel) p.getModel()).getNumericalModel().addObserver(p);
+        
+      } else { // original
+        a.setModel(p.getModel());
+        p.getModel().addObserver(p);
+      }    
       if (isSynchSolver) {
         p.addObserver(syncSolverManager);
       }
       p.getSolution().setAssembler(a);
+      
+      // chamar setuper aqui (após o setAssembler->assembler.init->model.init->elem.init (cria degenearacoes)
+      // Setting up the numerical model
+      // RandomParticleDistributionModel
+      if (p.isRandomParticleModel) {
+        ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
+      }
+      // RandomDegenerationModel
+      if (p.getModel() instanceof RandomDegenerationModel) {
+        ((RandomDegenerationModel) p.getModel()).setUp();
+      }
 
       // Reading Local Models from file (local models files may be located at
       // the same folder where Global Model is located)

@@ -282,8 +282,11 @@
         <!-- BEM begin -->
         <xs:element minOccurs="0" ref="BemNodeList" />
         <!-- BEM end -->
+      	<xs:element minOccurs="0" ref="ParticleParameters" />
+        <xs:element minOccurs="0" ref="RandomDegenerationParameters" />
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
+      <xs:attribute name="label" type="xs:string" use="optional" /> <!-- For SimulationManager - HM -->
     </xs:complexType>
   </xs:element>
 
@@ -2681,5 +2684,196 @@
 
   <xs:element name="Internal" type="xs:boolean" />
   <!-- Bem Model end -->
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for PARTICLE_PARAMETERS -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="ParticleParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <!-- Both Continuous and Prescribed Type -->
+        <xs:element minOccurs="0" name="NumericalModel" type="xs:string" />
+        <xs:element minOccurs="0" name="NumericalTreatType" type="xs:string" />
+        <xs:element minOccurs="0" name="DistributionType" type="xs:string" />
+        <xs:element minOccurs="0" name="ParticleFraction" type="xs:double" />
+        <xs:element minOccurs="0" name="DistributionFactor" type="xs:double" />
+        <xs:element minOccurs="0" name="ParticleType" type="xs:string" />
+        <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="IrregularityParameters" type="xs:string" />
+        <xs:element minOccurs="0" name="PrescribedMesoRegion" type="xs:string" />
+        <!-- Continuous Curve -->
+        <xs:element minOccurs="0" name="MaxSieveSize" type="xs:double" />
+        <xs:element minOccurs="0" name="MinSieveSize" type="xs:double" />
+        <xs:element minOccurs="0" name="FullerCurveExp" type="xs:double" />
+        <!-- Prescribed Curve -->
+        <xs:element minOccurs="0" name="Sizes" type="xs:string" />
+        <xs:element minOccurs="0" name="Percentage" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+ 
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for RANDOM_DEGENERATION_MODEL_PARAMETERS (PITANGUEIRA 1998) -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="RandomDegenerationParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MixtureProportions" type="xs:string" />
+        <xs:element minOccurs="0" name="BasicCellSize" type="xs:double" />
+        <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="IsWithMaterialCombination" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for SETUPER -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="Setuper">
+    <xs:complexType>
+        <xs:attribute name="class" type="xs:string" use="required" />
+        <xs:attribute name="model" type="xs:string" use="optional" />
+    </xs:complexType>
+  </xs:element>
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for SETUPER_INFO -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="SetuperInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="Setuper"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+    
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for ADAPTIVITY_INFO -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="AdaptivityInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="AdaptivityCriterion" />
+        <xs:element minOccurs="1" ref="Window" />
+        <xs:element minOccurs="1" ref="MeshRefinementType" />
+        <xs:element minOccurs="0" ref="NumberOfDivisions" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="Window">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" ref="WindowWidth" />
+        <xs:element minOccurs="1" ref="WindowHeight" />
+        <xs:element minOccurs="1" ref="WindowCenterPoint" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="AdaptivityCriterion" type="xs:string"/>
+  <xs:element name="WindowWidth" type="xs:double"/>
+  <xs:element name="WindowHeight" type="xs:double"/>
+  <xs:element name="WindowCenterPoint" type="xs:string"/>
+  <xs:element name="MeshRefinementType" type="xs:string"/>
+  <xs:element name="NumberOfDivisions" type="xs:integer"/>
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MODEL_INFO -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="ModelInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="ProblemDriver"/>
+        <xs:element minOccurs="0" ref="GlobalAnalysisModel"/>
+        <xs:element minOccurs="0" ref="MaterialList"/>
+        <xs:element minOccurs="0" ref="DegenerationList"/>
+        <xs:element minOccurs="0" ref="ConstitutiveModel" />
+      </xs:sequence>
+      <xs:attribute name="sameAsGlobal" type="xs:boolean" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for CRACK_PROPAGATION_INFO -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="CrackPropagationInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" ref="FractureMode" />
+        <xs:element minOccurs="1" ref="InteractIntegRadiusMultiplier" />
+        <xs:element minOccurs="1" ref="SingleOrDoubleCrackTip1" />
+        <xs:element minOccurs="1" ref="CrackIncrement" />
+        <xs:element minOccurs="1" ref="NumMaxSteps" />
+        <xs:element minOccurs="1" ref="InitialNotch" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="InitialNotch">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" ref="FirstPoint" />       
+        <xs:element minOccurs="1" ref="FirstTheta" />       
+        <xs:element minOccurs="1" ref="SecondPoint" />
+        <xs:element minOccurs="1" ref="SecondTheta" />        
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="FractureMode" type="xs:integer"/>
+  <xs:element name="SingleOrDoubleCrackTip1" type="xs:string"/>
+  <xs:element name="CrackIncrement" type="xs:string"/>
+  <xs:element name="FirstTheta" type="xs:double"/>
+  <xs:element name="SecondTheta" type="xs:double"/>
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for SOLVER_INFO -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="SolverInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="GlobalLocalCycles" />
+        <xs:element minOccurs="0" ref="PenaltyParameter"/>
+        <xs:element minOccurs="0" ref="KappaParameter"/>
+        <xs:element minOccurs="0" ref="BoundaryCondition" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>      
+  
+  <xs:element name="GlobalLocalCycles" type="xs:integer"/>
+  <xs:element name="BoundaryCondition" type="xs:integer"/>
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for LOCAL_PROBLEM_PARAMETERS_LIST -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="LocalProblemParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" ref="AdaptivityInfo" />       
+        <xs:element minOccurs="1" ref="ModelInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for SIMULATION_MANAGER -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="SimulationManager">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" ref="Solution"/>
+        <xs:element minOccurs="1" ref="LocalProblemParameters"/>
+        <xs:element minOccurs="0" ref="EnrichedGlobalNodes"/>
+        <xs:element minOccurs="0" ref="SolverInfo"/>
+        <xs:element minOccurs="0" ref="SetuperInfo"/>
+        <xs:element minOccurs="0" ref="CrackPropagationInfo"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="EnrichedGlobalNodes" type="xs:string"/>
 
 </xs:schema>

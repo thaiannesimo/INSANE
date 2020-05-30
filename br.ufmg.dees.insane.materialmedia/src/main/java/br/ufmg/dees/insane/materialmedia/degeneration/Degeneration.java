@@ -73,7 +73,7 @@ public abstract class Degeneration implements Serializable {
   public static final String W = "W";
 
   public static final String J = "J";
-
+  
   /* The keys for mesh free data */
   /**
    * A key for the identification of the label of the 
@@ -151,6 +151,8 @@ public abstract class Degeneration implements Serializable {
   
   /** The mesh free values of this Degeneration. */
   private HashMap<String, Object> meshFreeValues = new HashMap<>();
+  
+  private String phaseOfThisDgn; // related to RandomDegenerationModel
   
   /** 
    * Constructs a Prescribed Degeneration.
@@ -586,7 +588,7 @@ public abstract class Degeneration implements Serializable {
     return null;
   }
   
-  //BEGIN_CHANGE
+  //BEGIN_CHANGE by Gabriela MF
   public IVector getDiscontinuitySurface(String s) {
     throw new UnsupportedOperationException("Operation not supported");
   }
@@ -595,4 +597,13 @@ public abstract class Degeneration implements Serializable {
     throw new UnsupportedOperationException("Operation not supported");
   }
   //END_CHANGE
+
+  public String getPhaseOfThisDgn() {
+    return phaseOfThisDgn;
+  }
+
+  public void setPhaseOfThisDgn(String phaseOfThisDgn) {
+    this.phaseOfThisDgn = phaseOfThisDgn;
+  }
+  
 }

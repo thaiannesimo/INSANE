@@ -671,7 +671,7 @@ public abstract class ProblemDriver implements Serializable {
       return new CohesiveCrackProblemDriver();
     }
 
-    if (s.equals("HeatTransferPD")) {
+    if (s.equals("HeatTransferPd")) {
       return new HeatTransferPd();
     }
 

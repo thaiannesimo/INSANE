@@ -1,33 +1,31 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2007
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
+ * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de
+ * Engenharia Departamento de Engenharia de Estruturas
  * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
+ * Author's email : insane@dees.ufmg.br Author's website :
+ * http://www.insane.dees.ufmg.br
  * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
+ * This program is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License as published by the Free Software
+ * Foundation; either version 2 of the License, or any later version.
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+ * details.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * You should have received a copy of the GNU General Public License along with
+ * this program; if not, write to the Free Software Foundation, Inc., 59 Temple
+ * Place - Suite 330, Boston, MA 02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
@@ -52,6 +50,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
@@ -223,6 +222,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   private boolean isRedefined = false;
   
   private int integrationPointType = 0;
+
+  /** Tag that indicates whether any dgn of this element had changed or not. */
+  private boolean hasChangedDegeneration = false; // RandomParticleDistributionModel
 
   /**
    * Returns the label of this Element.
@@ -783,7 +785,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
     while (nds.hasNext()) {
       Node node = nds.next();
       for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
-        cN.setElement((position), i, node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+        cN.setElement((position), i,
+            node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
       }
       position++;
     }
@@ -806,7 +809,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
       ElementNode node = nodes.next();
       // for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
       for (int i = 0; i < 3; i++) {
-        elmNodeCoords.setElement(i + j, node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+        elmNodeCoords.setElement(i + j,
+            node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
       }
       // j = j + this.getAnalysisModel().getDominion();
       j = j + 3;
@@ -912,10 +916,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
     if (analysisModel instanceof PlaneShell) {
       Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
       Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
-      matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, b), ms.getSecondDerivedShapeFunction(a, b), ms.getShapeFunction(a, b),
-          bs.getDerivedShapeFunction(a, b), bs.getSecondDerivedShapeFunction(a, b), bs.getShapeFunction(a, b), b);
+      matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, b),
+          ms.getSecondDerivedShapeFunction(a, b), ms.getShapeFunction(a, b), bs.getDerivedShapeFunction(a, b),
+          bs.getSecondDerivedShapeFunction(a, b), bs.getShapeFunction(a, b), b);
     } else {
-      matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
+      matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b),
+          shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
     }
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     IVector res = (matrixB.mul(t.mul(displ)));
@@ -938,10 +944,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
       Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
       Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
       IMatrix cl = ((PlaneShell) analysisModel).getLocalCoords(analysisModel.getRotationMatrix(null, c), c);
-      matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),
-          bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
+      matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl),
+          ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl), bs.getDerivedShapeFunction(a, cl),
+          bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
     } else {
-      matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, c), shape.getSecondDerivedShapeFunction(a, c), shape.getShapeFunction(a, c), c);
+      matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, c),
+          shape.getSecondDerivedShapeFunction(a, c), shape.getShapeFunction(a, c), c);
     }
     matrixB = this.degenerations.get(0).internalVariableOperatorModifier(matrixB);
     IVector res = (matrixB.mul(t.mul(displ)));
@@ -999,7 +1007,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
       int nDof = dofLabels.getSize();
       for (int i = 0; i < nDof; i++) {
         if (nDof == this.globalAnalysisModel.getNumberOfDof(1)) {
-          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE)
+              .getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
         } else {
           elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
         }
@@ -1024,66 +1033,78 @@ public abstract class Element implements Serializable, Comparable<Element> {
     // Verify if there are initial strains to be subtracted:
     if (this.elementValuesContainsKey(LINE_INITIAL_INTERNAL_VARIABLE)) {
       // prescribed initial strain fields
-      ArrayList<ElementLineInitialStrainLoad> initialInternalVariables = (ArrayList<ElementLineInitialStrainLoad>) this.getElementValues().get(Element.LINE_INITIAL_INTERNAL_VARIABLE);
+      ArrayList<ElementLineInitialStrainLoad> initialInternalVariables = (ArrayList<ElementLineInitialStrainLoad>) this
+          .getElementValues().get(Element.LINE_INITIAL_INTERNAL_VARIABLE);
       Iterator<ElementLineInitialStrainLoad> it = initialInternalVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        LineInitialStrainEquivalentNodalValue equivalenteNodalValues = new LineInitialStrainEquivalentNodalValue(this, el);
+        LineInitialStrainEquivalentNodalValue equivalenteNodalValues = new LineInitialStrainEquivalentNodalValue(this,
+            el);
         IVector initialStrainInternalVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         pointInternalVariables.sub(initialStrainInternalVar);
       }
     }
     if (this.elementValuesContainsKey(AREA_INITIAL_INTERNAL_VARIABLE)) {
       // prescribed initial strain fields
-      ArrayList<ElementAreaInitialStrainLoad> initialInternalVariables = (ArrayList<ElementAreaInitialStrainLoad>) this.getElementValues().get(Element.AREA_INITIAL_INTERNAL_VARIABLE);
+      ArrayList<ElementAreaInitialStrainLoad> initialInternalVariables = (ArrayList<ElementAreaInitialStrainLoad>) this
+          .getElementValues().get(Element.AREA_INITIAL_INTERNAL_VARIABLE);
       Iterator<ElementAreaInitialStrainLoad> it = initialInternalVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        AreaInitialStrainEquivalentNodalValue equivalenteNodalValues = new AreaInitialStrainEquivalentNodalValue(this, el);
+        AreaInitialStrainEquivalentNodalValue equivalenteNodalValues = new AreaInitialStrainEquivalentNodalValue(this,
+            el);
         IVector initialStrainInternalVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         pointInternalVariables.sub(initialStrainInternalVar);
       }
     }
     if (this.elementValuesContainsKey(VOLUME_INITIAL_INTERNAL_VARIABLE)) {
       // prescribed initial strain fields
-      ArrayList<ElementVolumeInitialStrainLoad> initialInternalVariables = (ArrayList<ElementVolumeInitialStrainLoad>) this.getElementValues().get(Element.VOLUME_INITIAL_INTERNAL_VARIABLE);
+      ArrayList<ElementVolumeInitialStrainLoad> initialInternalVariables = (ArrayList<ElementVolumeInitialStrainLoad>) this
+          .getElementValues().get(Element.VOLUME_INITIAL_INTERNAL_VARIABLE);
       Iterator<ElementVolumeInitialStrainLoad> it = initialInternalVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        VolumeInitialStrainEquivalentNodalValue equivalenteNodalValues = new VolumeInitialStrainEquivalentNodalValue(this, el);
+        VolumeInitialStrainEquivalentNodalValue equivalenteNodalValues = new VolumeInitialStrainEquivalentNodalValue(
+            this, el);
         IVector initialStrainInternalVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         pointInternalVariables.sub(initialStrainInternalVar);
       }
     }
     if (this.elementValuesContainsKey(LINE_TEMPERATURE_VARIATION)) {
       // strain fields due to temperature variation
-      ArrayList<ElementLineTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementLineTemperatureVariationLoad>) this.getElementValues().get(Element.LINE_TEMPERATURE_VARIATION);
+      ArrayList<ElementLineTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementLineTemperatureVariationLoad>) this
+          .getElementValues().get(Element.LINE_TEMPERATURE_VARIATION);
       Iterator<ElementLineTemperatureVariationLoad> iterator = temperatureVariation.iterator();
       while (iterator.hasNext()) {
         ElementLoad el = iterator.next();
-        LineTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new LineTemperatureVariationEquivalentNodalValue(this, el);
+        LineTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new LineTemperatureVariationEquivalentNodalValue(
+            this, el);
         IVector initialStrainTempVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         pointInternalVariables.sub(initialStrainTempVar);
       }
     }
     if (this.elementValuesContainsKey(AREA_TEMPERATURE_VARIATION)) {
       // strain fields due to temperature variation
-      ArrayList<ElementAreaTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementAreaTemperatureVariationLoad>) this.getElementValues().get(Element.AREA_TEMPERATURE_VARIATION);
+      ArrayList<ElementAreaTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementAreaTemperatureVariationLoad>) this
+          .getElementValues().get(Element.AREA_TEMPERATURE_VARIATION);
       Iterator<ElementAreaTemperatureVariationLoad> iterator = temperatureVariation.iterator();
       while (iterator.hasNext()) {
         ElementLoad el = iterator.next();
-        AreaTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new AreaTemperatureVariationEquivalentNodalValue(this, el);
+        AreaTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new AreaTemperatureVariationEquivalentNodalValue(
+            this, el);
         IVector initialStrainTempVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         pointInternalVariables.sub(initialStrainTempVar);
       }
     }
     if (this.elementValuesContainsKey(VOLUME_TEMPERATURE_VARIATION)) {
       // strain fields due to temperature variation
-      ArrayList<ElementVolumeTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementVolumeTemperatureVariationLoad>) this.getElementValues().get(Element.VOLUME_TEMPERATURE_VARIATION);
+      ArrayList<ElementVolumeTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementVolumeTemperatureVariationLoad>) this
+          .getElementValues().get(Element.VOLUME_TEMPERATURE_VARIATION);
       Iterator<ElementVolumeTemperatureVariationLoad> iterator = temperatureVariation.iterator();
       while (iterator.hasNext()) {
         ElementLoad el = iterator.next();
-        VolumeTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new VolumeTemperatureVariationEquivalentNodalValue(this, el);
+        VolumeTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new VolumeTemperatureVariationEquivalentNodalValue(
+            this, el);
         IVector initialStrainTempVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         pointInternalVariables.sub(initialStrainTempVar);
       }
@@ -1142,7 +1163,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * each node in one column of output matrix.
    * 
    * @param key The key of the internal values of the element (ex: strains ->
-   *          Key = IVAR, stresses -> Key = DIVAR).
+   *        Key = IVAR, stresses -> Key = DIVAR).
    * @param nRow number of values
    * @param nCols number of integration points
    * @param isNormalized indicates if the extrapolated values are normalized
@@ -1242,66 +1263,78 @@ public abstract class Element implements Serializable, Comparable<Element> {
     // Verify if there are initial strains to be subtracted:
     if (this.elementValuesContainsKey(LINE_INITIAL_INTERNAL_VARIABLE)) {
       // prescribed initial strain fields
-      ArrayList<ElementLineInitialStrainLoad> initialInternalVariables = (ArrayList<ElementLineInitialStrainLoad>) this.getElementValues().get(Element.LINE_INITIAL_INTERNAL_VARIABLE);
+      ArrayList<ElementLineInitialStrainLoad> initialInternalVariables = (ArrayList<ElementLineInitialStrainLoad>) this
+          .getElementValues().get(Element.LINE_INITIAL_INTERNAL_VARIABLE);
       Iterator<ElementLineInitialStrainLoad> it = initialInternalVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        LineInitialStrainEquivalentNodalValue equivalenteNodalValues = new LineInitialStrainEquivalentNodalValue(this, el);
+        LineInitialStrainEquivalentNodalValue equivalenteNodalValues = new LineInitialStrainEquivalentNodalValue(this,
+            el);
         IVector initialStrainInternalVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         mpInternalVariables.sub(initialStrainInternalVar);
       }
     }
     if (this.elementValuesContainsKey(AREA_INITIAL_INTERNAL_VARIABLE)) {
       // prescribed initial strain fields
-      ArrayList<ElementAreaInitialStrainLoad> initialInternalVariables = (ArrayList<ElementAreaInitialStrainLoad>) this.getElementValues().get(Element.AREA_INITIAL_INTERNAL_VARIABLE);
+      ArrayList<ElementAreaInitialStrainLoad> initialInternalVariables = (ArrayList<ElementAreaInitialStrainLoad>) this
+          .getElementValues().get(Element.AREA_INITIAL_INTERNAL_VARIABLE);
       Iterator<ElementAreaInitialStrainLoad> it = initialInternalVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        AreaInitialStrainEquivalentNodalValue equivalenteNodalValues = new AreaInitialStrainEquivalentNodalValue(this, el);
+        AreaInitialStrainEquivalentNodalValue equivalenteNodalValues = new AreaInitialStrainEquivalentNodalValue(this,
+            el);
         IVector initialStrainInternalVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         mpInternalVariables.sub(initialStrainInternalVar);
       }
     }
     if (this.elementValuesContainsKey(VOLUME_INITIAL_INTERNAL_VARIABLE)) {
       // prescribed initial strain fields
-      ArrayList<ElementVolumeInitialStrainLoad> initialInternalVariables = (ArrayList<ElementVolumeInitialStrainLoad>) this.getElementValues().get(Element.VOLUME_INITIAL_INTERNAL_VARIABLE);
+      ArrayList<ElementVolumeInitialStrainLoad> initialInternalVariables = (ArrayList<ElementVolumeInitialStrainLoad>) this
+          .getElementValues().get(Element.VOLUME_INITIAL_INTERNAL_VARIABLE);
       Iterator<ElementVolumeInitialStrainLoad> it = initialInternalVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        VolumeInitialStrainEquivalentNodalValue equivalenteNodalValues = new VolumeInitialStrainEquivalentNodalValue(this, el);
+        VolumeInitialStrainEquivalentNodalValue equivalenteNodalValues = new VolumeInitialStrainEquivalentNodalValue(
+            this, el);
         IVector initialStrainInternalVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         mpInternalVariables.sub(initialStrainInternalVar);
       }
     }
     if (this.elementValuesContainsKey(LINE_TEMPERATURE_VARIATION)) {
       // strain fields due to temperature variation
-      ArrayList<ElementLineTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementLineTemperatureVariationLoad>) this.getElementValues().get(Element.LINE_TEMPERATURE_VARIATION);
+      ArrayList<ElementLineTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementLineTemperatureVariationLoad>) this
+          .getElementValues().get(Element.LINE_TEMPERATURE_VARIATION);
       Iterator<ElementLineTemperatureVariationLoad> iterator = temperatureVariation.iterator();
       while (iterator.hasNext()) {
         ElementLoad el = iterator.next();
-        LineTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new LineTemperatureVariationEquivalentNodalValue(this, el);
+        LineTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new LineTemperatureVariationEquivalentNodalValue(
+            this, el);
         IVector initialStrainTempVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         mpInternalVariables.sub(initialStrainTempVar);
       }
     }
     if (this.elementValuesContainsKey(AREA_TEMPERATURE_VARIATION)) {
       // strain fields due to temperature variation
-      ArrayList<ElementAreaTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementAreaTemperatureVariationLoad>) this.getElementValues().get(Element.AREA_TEMPERATURE_VARIATION);
+      ArrayList<ElementAreaTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementAreaTemperatureVariationLoad>) this
+          .getElementValues().get(Element.AREA_TEMPERATURE_VARIATION);
       Iterator<ElementAreaTemperatureVariationLoad> iterator = temperatureVariation.iterator();
       while (iterator.hasNext()) {
         ElementLoad el = iterator.next();
-        AreaTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new AreaTemperatureVariationEquivalentNodalValue(this, el);
+        AreaTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new AreaTemperatureVariationEquivalentNodalValue(
+            this, el);
         IVector initialStrainTempVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         mpInternalVariables.sub(initialStrainTempVar);
       }
     }
     if (this.elementValuesContainsKey(VOLUME_TEMPERATURE_VARIATION)) {
       // strain fields due to temperature variation
-      ArrayList<ElementVolumeTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementVolumeTemperatureVariationLoad>) this.getElementValues().get(Element.VOLUME_TEMPERATURE_VARIATION);
+      ArrayList<ElementVolumeTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementVolumeTemperatureVariationLoad>) this
+          .getElementValues().get(Element.VOLUME_TEMPERATURE_VARIATION);
       Iterator<ElementVolumeTemperatureVariationLoad> iterator = temperatureVariation.iterator();
       while (iterator.hasNext()) {
         ElementLoad el = iterator.next();
-        VolumeTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new VolumeTemperatureVariationEquivalentNodalValue(this, el);
+        VolumeTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new VolumeTemperatureVariationEquivalentNodalValue(
+            this, el);
         IVector initialStrainTempVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         mpInternalVariables.sub(initialStrainTempVar);
       }
@@ -1326,66 +1359,78 @@ public abstract class Element implements Serializable, Comparable<Element> {
     // Verify if there are initial strains to be subtracted:
     if (this.elementValuesContainsKey(LINE_INITIAL_INTERNAL_VARIABLE)) {
       // prescribed initial strain fields
-      ArrayList<ElementLineInitialStrainLoad> initialInternalVariables = (ArrayList<ElementLineInitialStrainLoad>) this.getElementValues().get(Element.LINE_INITIAL_INTERNAL_VARIABLE);
+      ArrayList<ElementLineInitialStrainLoad> initialInternalVariables = (ArrayList<ElementLineInitialStrainLoad>) this
+          .getElementValues().get(Element.LINE_INITIAL_INTERNAL_VARIABLE);
       Iterator<ElementLineInitialStrainLoad> it = initialInternalVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        LineInitialStrainEquivalentNodalValue equivalenteNodalValues = new LineInitialStrainEquivalentNodalValue(this, el);
+        LineInitialStrainEquivalentNodalValue equivalenteNodalValues = new LineInitialStrainEquivalentNodalValue(this,
+            el);
         IVector initialStrainInternalVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         mpInternalVariables.sub(initialStrainInternalVar);
       }
     }
     if (this.elementValuesContainsKey(AREA_INITIAL_INTERNAL_VARIABLE)) {
       // prescribed initial strain fields
-      ArrayList<ElementAreaInitialStrainLoad> initialInternalVariables = (ArrayList<ElementAreaInitialStrainLoad>) this.getElementValues().get(Element.AREA_INITIAL_INTERNAL_VARIABLE);
+      ArrayList<ElementAreaInitialStrainLoad> initialInternalVariables = (ArrayList<ElementAreaInitialStrainLoad>) this
+          .getElementValues().get(Element.AREA_INITIAL_INTERNAL_VARIABLE);
       Iterator<ElementAreaInitialStrainLoad> it = initialInternalVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        AreaInitialStrainEquivalentNodalValue equivalenteNodalValues = new AreaInitialStrainEquivalentNodalValue(this, el);
+        AreaInitialStrainEquivalentNodalValue equivalenteNodalValues = new AreaInitialStrainEquivalentNodalValue(this,
+            el);
         IVector initialStrainInternalVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         mpInternalVariables.sub(initialStrainInternalVar);
       }
     }
     if (this.elementValuesContainsKey(VOLUME_INITIAL_INTERNAL_VARIABLE)) {
       // prescribed initial strain fields
-      ArrayList<ElementVolumeInitialStrainLoad> initialInternalVariables = (ArrayList<ElementVolumeInitialStrainLoad>) this.getElementValues().get(Element.VOLUME_INITIAL_INTERNAL_VARIABLE);
+      ArrayList<ElementVolumeInitialStrainLoad> initialInternalVariables = (ArrayList<ElementVolumeInitialStrainLoad>) this
+          .getElementValues().get(Element.VOLUME_INITIAL_INTERNAL_VARIABLE);
       Iterator<ElementVolumeInitialStrainLoad> it = initialInternalVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        VolumeInitialStrainEquivalentNodalValue equivalenteNodalValues = new VolumeInitialStrainEquivalentNodalValue(this, el);
+        VolumeInitialStrainEquivalentNodalValue equivalenteNodalValues = new VolumeInitialStrainEquivalentNodalValue(
+            this, el);
         IVector initialStrainInternalVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         mpInternalVariables.sub(initialStrainInternalVar);
       }
     }
     if (this.elementValuesContainsKey(LINE_TEMPERATURE_VARIATION)) {
       // strain fields due to temperature variation
-      ArrayList<ElementLineTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementLineTemperatureVariationLoad>) this.getElementValues().get(Element.LINE_TEMPERATURE_VARIATION);
+      ArrayList<ElementLineTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementLineTemperatureVariationLoad>) this
+          .getElementValues().get(Element.LINE_TEMPERATURE_VARIATION);
       Iterator<ElementLineTemperatureVariationLoad> iterator = temperatureVariation.iterator();
       while (iterator.hasNext()) {
         ElementLoad el = iterator.next();
-        LineTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new LineTemperatureVariationEquivalentNodalValue(this, el);
+        LineTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new LineTemperatureVariationEquivalentNodalValue(
+            this, el);
         IVector initialStrainTempVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         mpInternalVariables.sub(initialStrainTempVar);
       }
     }
     if (this.elementValuesContainsKey(AREA_TEMPERATURE_VARIATION)) {
       // strain fields due to temperature variation
-      ArrayList<ElementAreaTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementAreaTemperatureVariationLoad>) this.getElementValues().get(Element.AREA_TEMPERATURE_VARIATION);
+      ArrayList<ElementAreaTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementAreaTemperatureVariationLoad>) this
+          .getElementValues().get(Element.AREA_TEMPERATURE_VARIATION);
       Iterator<ElementAreaTemperatureVariationLoad> iterator = temperatureVariation.iterator();
       while (iterator.hasNext()) {
         ElementLoad el = iterator.next();
-        AreaTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new AreaTemperatureVariationEquivalentNodalValue(this, el);
+        AreaTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new AreaTemperatureVariationEquivalentNodalValue(
+            this, el);
         IVector initialStrainTempVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         mpInternalVariables.sub(initialStrainTempVar);
       }
     }
     if (this.elementValuesContainsKey(VOLUME_TEMPERATURE_VARIATION)) {
       // strain fields due to temperature variation
-      ArrayList<ElementVolumeTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementVolumeTemperatureVariationLoad>) this.getElementValues().get(Element.VOLUME_TEMPERATURE_VARIATION);
+      ArrayList<ElementVolumeTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementVolumeTemperatureVariationLoad>) this
+          .getElementValues().get(Element.VOLUME_TEMPERATURE_VARIATION);
       Iterator<ElementVolumeTemperatureVariationLoad> iterator = temperatureVariation.iterator();
       while (iterator.hasNext()) {
         ElementLoad el = iterator.next();
-        VolumeTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new VolumeTemperatureVariationEquivalentNodalValue(this, el);
+        VolumeTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new VolumeTemperatureVariationEquivalentNodalValue(
+            this, el);
         IVector initialStrainTempVar = equivalenteNodalValues.getInitialStrainAtElementNaturalCoordinate(a);
         mpInternalVariables.sub(initialStrainTempVar);
       }
@@ -1449,12 +1494,14 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public IPoint3d getNaturalCoords(IPoint3d aPoint) {
     IMatrix cn = this.getCartesianNodalCoordsMatrix(); // Nodes Coordinates
-    IMatrix dl = shape.getDerivedShapeFunction(new double[3], cn); // Local derivatives
+    IMatrix dl = shape.getDerivedShapeFunction(new double[3], cn); // Local
+                                                                   // derivatives
     int numberOfComponents = dl.getNumRow();
     IVector stepXyz = aPoint.toVector(); // Cartesian coordinates
     stepXyz.setSize(numberOfComponents);
     IVector stepRst = new IVector(numberOfComponents); // Natural coordinates
-    IVector rstInc = new IVector(numberOfComponents); // Natural coordinates increment
+    IVector rstInc = new IVector(numberOfComponents); // Natural coordinates
+                                                      // increment
 
     double tol = 1.0e-10; // Tolerance for convergence
     int numberOfIterations = 100;
@@ -1486,40 +1533,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     stepRst.setSize(3);
     return (new IPoint3d(stepRst.getElement(0), stepRst.getElement(1), stepRst.getElement(2)));
   }
-
-  /**
-   * METHOD IMPLEMENTED IN HUMBERTOS'S BRANCH - JUST COPIED HERE
-   * 
-   * Returns the natural coordinates of a given point.
-   * 
-   * <p>*NOTE 1*: This method is equal to {@link #getNaturalCoords(IPoint3d)},
-   * but returns a INaturalCoords object, instead of a IPoint3d, which makes
-   * more sense. Like {@link #getNaturalCoords(IPoint3d)}, it assumes that
-   * 'point' belongs to the element.
-   * 
-   * <p>*NOTE 2*: As {@link #getNaturalCoords(IPoint3d)} works properly just for
-   * quadrilateral/tetrahedral elements, which have regular quadratures, this
-   * method will fail for triangular-like elements. So, it might be override by
-   * these element types.
-   * 
-   * @author Humberto Monteiro
-   * 
-   * @param point The XYZ coordinates of the point.
-   * @return naturalCoords The natural coordinates of the point.
-   */
-  public INaturalCoords getNaturalCoords2(IPoint3d point) {
-    /*
-     * This is a workaround to transform the IPoint3d object to a INaturalCoords
-     * object.
-     */
-    IPoint3d naturalCoordsInPoint3d = getNaturalCoords(point);
-    INaturalCoords naturalCoords = new INaturalCoords();
-    naturalCoords.setCsi1(naturalCoordsInPoint3d.getX());
-    naturalCoords.setCsi2(naturalCoordsInPoint3d.getY());
-    naturalCoords.setCsi3(naturalCoordsInPoint3d.getZ());
-    return naturalCoords;
-  }
-
+  
   /**
    * convergence.
    * 
@@ -1557,18 +1571,27 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * Method must be called after the method init() of the element.
    */
   public void setProblemDriver() {
-    if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) {
+    if (this.problemDriver.getLabel().equals(GFemParametric.class.getSimpleName())
+        || this.problemDriver.getLabel().equals(GFemPhysicallyNonLinear.class.getSimpleName())) {
       // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
-      Shape newShape = new EnrichedShape(); // make the new shape (now the shape is enriched)
-      newShape.setOriginalShape(oldShape); // store the old shape into the enrichedShape (will be important to construct the shapeFuction)
+      Shape newShape = new EnrichedShape(); // make the new shape (now the shape
+                                            // is enriched)
+      newShape.setOriginalShape(oldShape); // store the old shape into the
+                                           // enrichedShape (will be important
+                                           // to construct the shapeFuction)
       this.shape = newShape; // now the shape is enriched too
-    } else if (this.problemDriver.getLabel().equals("HpCloudParametric") || this.problemDriver.getLabel().equals("HpCloudParametricSCNI")
+    } else if (this.problemDriver.getLabel().equals("HpCloudParametric")
+        || this.problemDriver.getLabel().equals("HpCloudParametricSCNI")
         || this.problemDriver.getLabel().equals("HpCloudPhysicallyNonLinear")) {
       // changing simple shape to enriched shape
       MfreeShape oldShape = this.getMfreeShape(); // store the old shape
-      MfreeShape newShape = new HpCloudEnrichedShape(); // make the new shape (now the shape is enriched)
-      newShape.setOriginalShape(oldShape); // store the old shape into the enrichedShape (will be important to construct the shapeFuction)
+      MfreeShape newShape = new HpCloudEnrichedShape(); // make the new shape
+                                                        // (now the shape is
+                                                        // enriched)
+      newShape.setOriginalShape(oldShape); // store the old shape into the
+                                           // enrichedShape (will be important
+                                           // to construct the shapeFuction)
       this.mfShape = newShape; // now the shape is enriched too
     }
   }
@@ -1831,8 +1854,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
-    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
-    ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node iterator
+    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
+                                                      // the cell's support
+                                                      // domain
+    ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
+                                                                // iterator
 
     // Asks each domain node whether it is inside the influence domain of cell's
     // incidence nodes
@@ -1850,7 +1876,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
             Segment seg = segments.next();
             if (sAb.intersects(seg)) {
               intersects = true; // intersects || true;
-              System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") intercepts segment ([" + seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["
+              System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel()
+                  + ") intercepts segment ([" + seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["
                   + seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "])");
             } else {
               // System.out.println("Segment (" + node.getLabel() + "," +
@@ -2126,7 +2153,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public boolean checksStrainLocalization() {
     ListIterator<Degeneration> mps = getDegenerations().listIterator();
     if (this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack) {
-      double ft = this.getDegenerations().get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+      double ft = this.getDegenerations().get(0).getMaterial()
+          .getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
       while (mps.hasNext()) {
         Degeneration degeneration = mps.next();
         IVector stress = null;
@@ -2260,6 +2288,98 @@ public abstract class Element implements Serializable, Comparable<Element> {
       double infValue) {
     // TODO Auto-generated method stub
     return null;
+  }
+
+  public boolean hasChangedDegeneration() {
+    return hasChangedDegeneration;
+  }
+
+  public void setHasChangedDegeneration(boolean hasChangedDegeneration) {
+    this.hasChangedDegeneration = hasChangedDegeneration;
+  }
+
+  /**
+   * Returns the volume of the element.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @return The volume of the element.
+   */
+  public double getVolume() {
+    ArrayList<IPoint3d> elmPts = new ArrayList<IPoint3d>();
+    double volume = 0.0;
+    // Checking if element is 2D or 3D
+    int[] integrationOrder = this.getShape().getDerivedIntegrationOrder();
+    // 2D; intOrder = [x,x]
+    if (integrationOrder.length == 2) {
+      for (ElementNode elmNode : this.getIncidence()) {
+        elmPts.add(elmNode.getPoint());
+      }
+      // Picking thickness and computing the volume
+      double thick = this.getDegenerations().get(0).getDegenerationValues().get(Degeneration.THICKNESS);
+      volume = thick * ComputationalGeometry.getPolygonArea(elmPts);
+
+      // 3D; intOrder = [x,x,x]
+    } else if (integrationOrder.length == 3) {
+      // TODO
+    }
+
+    return volume;
+  }
+
+  /**
+   * Returns the vertices of this Element in a IPoint3d list
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @return The vertices of this Element (IPoint3d).
+   */
+  public ArrayList<IPoint3d> getVertices2() {
+    // Same as this.getVertices()
+    ArrayList<ElementNode> verticesElementNode = new ArrayList<ElementNode>();
+    ArrayList<ElementLine> edges = this.getShape().getLines(this.getIncidence());
+    for (int i = 0; i < edges.size(); i++) {
+      verticesElementNode.add(edges.get(i).getNodes().get(0));
+    }
+
+    // Changing ElmentNode to IPoint3d
+    ArrayList<IPoint3d> verticesIPoint = new ArrayList<IPoint3d>();
+    for (int i = 0; i < verticesElementNode.size(); i++) {
+      verticesIPoint.add(verticesElementNode.get(i).getPoint());
+    }
+
+    return verticesIPoint;
+  }
+
+  /**
+   * Returns the natural coordinates of a given point.
+   * 
+   * <p>*NOTE 1*: This method is equal to {@link #getNaturalCoords(IPoint3d)},
+   * but returns a INaturalCoords object, instead of a IPoint3d, which makes
+   * more sense. Like {@link #getNaturalCoords(IPoint3d)}, it assumes that
+   * 'point' belongs to the element.
+   * 
+   * <p>*NOTE 2*: As {@link #getNaturalCoords(IPoint3d)} works properly just for
+   * quadrilateral/tetrahedral elements, which have regular quadratures, this
+   * method will fail for triangular-like elements. So, it might be override by
+   * these element types.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param point The XYZ coordinates of the point.
+   * @return naturalCoords The natural coordinates of the point.
+   */
+  public INaturalCoords getNaturalCoords2(IPoint3d point) {
+    /*
+     * This is a workaround to transform the IPoint3d object to a INaturalCoords
+     * object.
+     */
+    IPoint3d naturalCoordsInPoint3d = getNaturalCoords(point);
+    INaturalCoords naturalCoords = new INaturalCoords();
+    naturalCoords.setCsi1(naturalCoordsInPoint3d.getX());
+    naturalCoords.setCsi2(naturalCoordsInPoint3d.getY());
+    naturalCoords.setCsi3(naturalCoordsInPoint3d.getZ());
+    return naturalCoords;
   }
 
 }

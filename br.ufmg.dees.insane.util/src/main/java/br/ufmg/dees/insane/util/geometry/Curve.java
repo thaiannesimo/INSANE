@@ -1,27 +1,22 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2007
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
+ * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas
  * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
+ * Author's email : insane@dees.ufmg.br Author's website : http://www.insane.dees.ufmg.br
  * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
+ * This program is free software; you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation; either version 2 of the
+ * License, or any later version.
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * You should have received a copy of the GNU General Public License along with this program; if
+ * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.util.geometry;
@@ -41,6 +36,7 @@ public class Curve implements Serializable, Cloneable {
 
   /**
    * Returns the control.
+   * 
    * @return the control
    */
   public IPoint3d getControl() {
@@ -49,6 +45,7 @@ public class Curve implements Serializable, Cloneable {
 
   /**
    * Sets the control.
+   * 
    * @param control the control to set
    */
   public void setControl(IPoint3d control) {
@@ -64,8 +61,7 @@ public class Curve implements Serializable, Cloneable {
   /**
    * Sets the number of parts to discrete this curve.
    * 
-   * @param np
-   *          number of parts
+   * @param np number of parts
    */
   public void setNParts(int np) {
     this.nParts = np;
@@ -83,8 +79,7 @@ public class Curve implements Serializable, Cloneable {
   /**
    * Sets the discrete of this curve.
    * 
-   * @param discret
-   *          an array of IPoint3d.
+   * @param discret an array of IPoint3d.
    */
   public void setDiscrete(IPoint3d[] discret) {
     this.discrete = new IPoint3d[this.getNParts() + 1];
@@ -103,8 +98,7 @@ public class Curve implements Serializable, Cloneable {
   /**
    * Returns a point in the curve given the parameter 0 <= t >= 1.
    * 
-   * @param t
-   *          the parameterized variable.
+   * @param t the parameterized variable.
    * @return an array of IPoint3d with the discrete points of this curve
    */
   public IPoint3d getPoint(double t) {
@@ -114,12 +108,9 @@ public class Curve implements Serializable, Cloneable {
   /**
    * Returns a point in the curve given the parameter 0 <= t <= 1.
    * 
-   * @param n
-   *          The number of divisions
-   * @param d1
-   *          The reference in the first node.
-   * @param dn
-   *          The reference in the last node.
+   * @param n The number of divisions
+   * @param d1 The reference in the first node.
+   * @param dn The reference in the last node.
    */
   public void setVariableDiscrete(int n, double d1, double dn) {
     double nD = (double) n;
@@ -160,10 +151,10 @@ public class Curve implements Serializable, Cloneable {
     double l1 = 2.0 / (nD * (1 + dn / d1));
     double dl = (2.0 / (nD * (nD - 1.0))) * ((dn - d1) / (dn + d1));
     double t = 0.0;
-    System.out.println(t);
+    // System.out.println(t);
     mapping[0] = this.getPoint(t);
     t = l1;
-    System.out.println(t);
+    // System.out.println(t);
     mapping[1] = this.getPoint(t);
     for (int i = 2; i < n; i++) {
       double iD = (double) i - 1;
@@ -172,7 +163,7 @@ public class Curve implements Serializable, Cloneable {
       mapping[i] = this.getPoint(t);
     }
     t = 1.0;
-    System.out.println(t);
+    // System.out.println(t);
     mapping[n] = this.getPoint(t);
 
     setDiscrete(mapping);
@@ -180,6 +171,7 @@ public class Curve implements Serializable, Cloneable {
 
   /**
    * Returns if this curve is similar to the given curve.
+   * 
    * @param curve curve
    * @return true or false
    */

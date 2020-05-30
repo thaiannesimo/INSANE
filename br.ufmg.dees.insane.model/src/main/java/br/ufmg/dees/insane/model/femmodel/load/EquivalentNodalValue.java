@@ -958,5 +958,5 @@ public abstract class EquivalentNodalValue {
     double[] result = new double[] { x, y, z };
     return result;
   }
-
+  
 }

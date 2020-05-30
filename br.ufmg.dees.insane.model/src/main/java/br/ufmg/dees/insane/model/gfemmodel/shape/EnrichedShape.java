@@ -51,7 +51,6 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentM
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -185,30 +184,31 @@ public class EnrichedShape extends Shape implements Serializable {
 					
 				} else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
           ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
-        }
+          // GMF
+          ((StableEnrichmentType) enrichmentArray.get(contEnrich)).getEnrich().setOriginalShape(elementSon.getShape().getOriginalShape());
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+        } 
 				
-			//Karla doutorado
-        
-       else if (enrichmentArray.get(contEnrich) instanceof SignEnrichment3D) {
-        nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-				
-       }  else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DMode1) {
-         nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-       } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DMode2) {
-         nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-       }
-       
-       else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
-         ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-         nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
-             incidence.get(contNode), elementSon);
-       } 
-       
-			//Karla doutorado 
-       
-       else {
+  			//Karla doutorado
+          
+         else if (enrichmentArray.get(contEnrich) instanceof SignEnrichment3D) {
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+  				
+         }  else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DMode1) {
+           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+         } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DMode2) {
+           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+         }
+         
+         else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
+           ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
+               incidence.get(contNode), elementSon);
+         } 
+         
+  			//Karla doutorado 
+         
+         else {
 					// nodalParcialMultipliers =
 					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
 					// incidence.get(contNode), elementSon);
@@ -621,14 +621,10 @@ public class EnrichedShape extends Shape implements Serializable {
 
         else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
           ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode),
-              elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
         } 
 
         //karla doutorado

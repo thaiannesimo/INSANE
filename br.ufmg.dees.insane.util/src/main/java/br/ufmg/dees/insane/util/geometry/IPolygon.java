@@ -99,6 +99,33 @@ public class IPolygon implements Serializable {
   public void setLabel(String label) {
     this.label = label;
   }
+  
+  /**
+   * Returns the area of this IPolygon.
+   * 
+   * <p>Adapted from: http://www.mathopenref.com/coordpolygonarea.html
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @return The area of this polygon.
+   */
+  public double getArea() {
+    int numPoints = this.pointsList.size();
+    double cumulativeArea = 0.0;
+    for (int i = 0; i < numPoints; i++) {
+      if (i + 1 == numPoints) {
+        cumulativeArea += this.pointsList.get(numPoints - 1).getX() * this.pointsList.get(0).getY() 
+            - this.pointsList.get(0).getX() * this.pointsList.get(numPoints - 1).getY();
+        
+      } else {
+        cumulativeArea += this.pointsList.get(i).getX() * this.pointsList.get(i + 1).getY() 
+            - this.pointsList.get(i + 1).getX() * this.pointsList.get(i).getY();
+      }    
+    }
+    double area = Math.abs(cumulativeArea) / 2.0;
+    
+    return area;
+  }
 
   /**
    * Returns the centroid of a polygon in the plane x-y.
@@ -143,23 +170,6 @@ public class IPolygon implements Serializable {
     IPoint3d p2 = points.get(0);
     area = area + p1.getX() * p2.getY() - p2.getX() * p1.getY();
     return 0.5 * area;
-  }
-
-  /**
-   * Returns the area of a polygon in the plane x-y, calculated with the Shoelace Formula.
-   * @return a {@link Double} value
-   */
-  public double getArea() {
-    ArrayList<IPoint3d> points = this.pointsList;
-    double area = 0.0;
-    int j = points.size() - 1;
-    for (int i = 0; i < points.size(); i++) {
-      IPoint3d pointJ = points.get(j);
-      IPoint3d pointI = points.get(i);
-      area += (pointJ.getX() + pointI.getX()) * (pointJ.getY() - pointI.getY());
-      j = i;
-    }
-    return Math.abs(0.5 * area);
   }
 
 }

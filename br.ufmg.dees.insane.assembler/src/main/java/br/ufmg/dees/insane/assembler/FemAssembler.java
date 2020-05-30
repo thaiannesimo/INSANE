@@ -575,7 +575,7 @@ public class FemAssembler implements Assembler, Serializable {
 
   @Override
   public IMatrix getIncrementalCup() throws Exception {
-    IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
+    IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -679,7 +679,7 @@ public class FemAssembler implements Assembler, Serializable {
 
   @Override
   public IMatrix getTotalCup() throws Exception {
-    IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
+    IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();

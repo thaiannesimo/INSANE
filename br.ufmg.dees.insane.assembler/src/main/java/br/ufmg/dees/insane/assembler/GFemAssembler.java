@@ -280,6 +280,26 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
+    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking kappa - cauchy boundary condition
+    if (kappa != 0) {
+      elements = this.getModel().getElementsList().listIterator();
+      while (elements.hasNext()) {
+        Element element = elements.next();
+        int[] redEquations = this.getElementEquations(element);
+        IMatrix cpmCauchy = ((GFemElement) element).getCpmCauchy();
+        cpmCauchy.scale(kappa);
+        // Adding elements' stiffness matrix to model's stiffness matrix
+        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+            int a = redEquations[i];
+            int b = redEquations[j];
+            if (a > 0 && b > 0) {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpmCauchy.getElement(i, j));
+            }
+          }
+        }
+      }
+    }
     return (kr);
   }
 
@@ -331,6 +351,26 @@ public class GFemAssembler extends FemAssembler {
             int b = redEquations[j];
             if (a > 0 && b > 0) {
               kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpm.getElement(i, j));
+            }
+          }
+        }
+      }
+    }
+    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking kappa - cauchy boundary condition
+    if (kappa != 0) {
+      elements = this.getModel().getElementsList().listIterator();
+      while (elements.hasNext()) {
+        Element element = elements.next();
+        int[] redEquations = this.getElementEquations(element);
+        IMatrix cpmCauchy = ((GFemElement) element).getCpmCauchy();
+        cpmCauchy.scale(kappa);
+        // Adding elements' stiffness matrix to model's stiffness matrix
+        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+            int a = redEquations[i];
+            int b = redEquations[j];
+            if (a > 0 && b > 0) {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpmCauchy.getElement(i, j));
             }
           }
         }
@@ -461,7 +501,7 @@ public class GFemAssembler extends FemAssembler {
         Element element = elements.next();
         int[] redEquations = this.getElementEquations(element);
         IVector rpm = ((GFemElement) element).getRpmCauchy();
-        rpm.scale(kappaFactor);
+        //rpm.scale(kappaFactor); // Gabriela Finseca
         // Adding elements' equivalent DualVariable vector to model's
         // equivalent DualVariable vector
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
@@ -752,14 +792,14 @@ public class GFemAssembler extends FemAssembler {
         // int dof = node.getNumberOfDegreesOfFreedom();
         DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
         dpv.scale(lcase.getValue(time));
-        // DoublePointValues dpvEnrich = new DoublePointValues();
-        // for (int j = 0; j < dpv.getSize(); j++) {
-        // dpvEnrich.setPointValueAsDouble(j,
-        // dpv.getDoublePointValue(j));
-        // }
-        // for (int i = dpv.getSize(); i < dof; i++) {
-        // dpvEnrich.setPointValueAsDouble(i, 0.0);
-        // }
+//         DoublePointValues dpvEnrich = new DoublePointValues();
+//         for (int j = 0; j < dpv.getSize(); j++) {
+//         dpvEnrich.setPointValueAsDouble(j,
+//         dpv.getDoublePointValue(j));
+//         }
+//         for (int i = dpv.getSize(); i < dof; i++) {
+//         dpvEnrich.setPointValueAsDouble(i, 0.0);
+//         }
         node.addNodeValues(Node.DUAL_VARIABLE, dpv);
       }
 

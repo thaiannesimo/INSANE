@@ -600,4 +600,127 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     return vector;
   }
   
+  /**
+   * This method solves a linear system by the Babuska procedure TKT U = TF. The
+   * internal linear systems are solved by the native sparse solver (umfpack).
+   * 
+   * @param f the right hand side vector.
+   * @param x the vector that will store the solution.
+   * @return the solution vector.
+   */
+  public double[] babuskaSparseSolver(double[] f, double[] x) {
+
+    SparseMatrix ke = new SparseMatrix(this);
+    int n = this.getNumRow();
+    double[] tij = new double[n];
+    double[] fn = new double[n];
+    int i = 0;
+    double aii = 0;
+
+    // Compute normalized terms
+    try {
+      for (i = 0; i < n; i++) {
+        aii = ke.getElement(i, i);
+        if (aii < 0) {
+          throw new Exception();
+        } else if (aii > 0) {
+          tij[i] = 1.0 / Math.sqrt(aii);
+        } else {
+          tij[i] = 0;
+        }
+      }
+    } catch (Exception e) {
+      System.out.println("babuskaSparseSolver(): element(" + i + "," + i + ")= " + aii);
+      System.exit(-1);
+    }
+
+    // Normalizes the right hand side vector
+    for (i = 0; i < n; i++) {
+      fn[i] = f[i] * tij[i];
+    }
+
+    // Normalizes this matrix, storing the result into the matrix ke
+    for (int j = 0; j < n; j++) {
+      for (int k = ap[j]; k < ap[j + 1]; k++) {
+        i = ai[k];
+        ke.getAx()[k] *= tij[i] * tij[j];
+      }
+    }
+
+    // Normalized matrix
+    SparseMatrix kn = new SparseMatrix(ke);
+
+    // Perturbed matrix
+    double babuskaPerturb = 1e-10;
+    ke.addPerturbDiag(babuskaPerturb);
+
+    // Setup
+    x = ke.sparseSolver(fn, x); // x = ke^-1 fn
+    IVector ui = new IVector(x); // u0 = ke^-1 fn
+    x = kn.vecMul(x); // x = kn u0
+    IVector t = new IVector(x); // t = kn u0
+    IVector ri = new IVector(fn); // r0 = fn
+    ri.sub(t); // r0 = fn - kn u0
+    double eps;
+    eps = 1.0 / t.dot(ui); // eps = 1 / (kn u0).u0;
+
+    x = ke.sparseSolver(ri.toDoubleArray(), x); // x = ke^-1 r0
+    IVector ei = new IVector(x); // e0 = ke^-1 r0
+    x = kn.vecMul(x); // x = kn e0
+    t = new IVector(x); // t = kn e0
+    eps *= t.dot(ei); // eps = (kn e0).e0 / (kn u0).u0;
+
+    // Iterative refinement
+    double babuskaTol = 1e-10;
+    while (Math.abs(eps) > babuskaTol) {
+      x = kn.vecMul(ei.toDoubleArray()); // x = kn ei
+      t = new IVector(x); // t = x
+      ri.sub(t); // ri = ri - kn ei
+      x = ke.sparseSolver(ri.toDoubleArray(), x); // x = ke^-1 ri
+      ei = new IVector(x); // ei = x
+      ui.add(ei); // ui = ui + ei
+      t = new IVector(kn.vecMul(x)); // t = kn ei
+      eps = t.dot(ei); // eps = (kn ei).ei
+      x = ui.toDoubleArray(); // x = ui
+      t = new IVector(kn.vecMul(x)); // t = kn ui
+      eps /= t.dot(ui); // eps = (kn ei).ei / (kn ui).ui;
+      System.out.println(" Babuska= " + Math.abs(eps));
+    }
+
+    // Solution vector
+    for (i = 0; i < n; i++) {
+      x[i] = ui.getElement(i) * tij[i];
+    }
+
+    double a = this.getConditionNumber();
+    System.out.println("CN = " + a);
+
+    return x;
+  }
+  
+  /**
+   * Native sparse solver (umfpack) from the SuiteSparse.
+   * 
+   * @param b the right hand side vector.
+   * @param x the vector that will store the solution.
+   * @return the solution vector.
+   */
+  public double[] sparseSolver(double[] b, double[] x) {
+    return suiteSparseSolver(this.ap, this.ai, this.ax, b, x);
+  }
+  
+  /**
+   * A native solver based on the SuiteSparse library by Tim Davis. It uses its
+   * umfpack package.
+   * 
+   * @param ap The column pointer, size n+1.
+   * @param ai A vector of integers, size nnz, containing the row pointer within
+   *          each column.
+   * @param ax A vector of doubles, size nnz, containing the value of the sparse
+   *          matrix at the position specified by ap(j), ai(k).
+   * @param b The right hand side, a vector of doubles with size n.
+   * @param x The solution vector, size n. The java code should allocate it.
+   * @return x The solution vector.
+   */
+  native double[] suiteSparseSolver(int[] ap, int[] ai, double[] ax, double[] b, double[] x);
 }

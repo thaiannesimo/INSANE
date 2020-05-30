@@ -64,6 +64,7 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.NewStressIntensityFactors;
@@ -205,11 +206,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       sel.addToBVector(globalAssembler.getEp());
       sel.addToBVector(this.getCupXp());
       IMatrix cuu = globalAssembler.getCuu();
+//      System.out.println(cuu);
       sel.setAMatrix(cuu);
 
       sel.solveEquations();
 
       globalAssembler.setXu(sel.getXVector());
+
+//      System.out.println(" Displacement, 1st step: \n" + sel.getXVector());
 
       sel.setAMatrix(globalAssembler.getCpu());
       sel.setXVector(globalAssembler.getXu());
@@ -348,12 +352,15 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           sel.addToBVector(localAssembler.getEp());
           sel.addToBVector(this.getLocalCupXp());
           IMatrix cuu = localAssembler.getCuu();
+//          System.out.println(cuu);
           sel.setAMatrix(cuu);
 
           sel.solveEquations();
 
 
           localAssembler.setXu(sel.getXVector());
+          
+//          System.out.println(" Displacement, 2st step: \n" + sel.getXVector());
 
           sel.setAMatrix(localAssembler.getCpu());
           sel.setXVector(localAssembler.getXu());
@@ -456,6 +463,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         sel.addToBVector(globalAssembler.getEp());
         sel.addToBVector(this.getCupXp());
         IMatrix cuu = globalAssembler.getCuu();
+//        System.out.println(cuu);
         sel.setAMatrix(cuu);
 
         sel.solveEquations();
@@ -463,6 +471,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         System.out.println("Condition Number is = " + cuu.norm1() * cuu.inverse().norm1());
 
         globalAssembler.setXu(sel.getXVector());
+
+//         System.out.println("Displacement, 3rd step: \n" + sel.getXVector());
 
         sel.setAMatrix(globalAssembler.getCpu());
         sel.setXVector(globalAssembler.getXu());
@@ -958,9 +968,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
     ArrayList<ArrayList<Element>> fatherInfoElm = new ArrayList<ArrayList<Element>>();
 
-    for (int i = 0; i < this.localAssemblerList.size(); i++) {
-
-      Assembler localAssembler = this.localAssemblerList.get(i);
+    
+//    for (int i = 0; i < this.localAssemblerList.size(); i++) {
+//
+//      Assembler localAssembler = this.localAssemblerList.get(i);
+      Model localModel = this.localAssembler.getModel();
       ArrayList<String> elementsLocked = new ArrayList<String>();
       ArrayList<Integer> elementsLockedDiv = new ArrayList<Integer>();
       int contElm = 0;
@@ -974,15 +986,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         elementsLockedDiv.add(fatherInfo.get(j).size() - 1);
       }
 
-      for (int j = 0; j < localAssembler.getModel().getNumberOfElements(); j++) {
+      for (int j = 0; j < localModel.getNumberOfElements(); j++) {
 
         // setting the local model name from the current element
-        String localName = localAssembler.getModel().getLabel();
-        ((GFemElement) localAssembler.getModel().getElementsList().get(j)).setElementValues("LOCAL_NAME", localName);
+        String localName = localModel.getLabel();
+        ((Element) localModel.getElementsList().get(j)).setElementValues("LOCAL_NAME", localName);
 
         // getting the global element from the current element
-        Element fatherElement = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j)).getElementValues("GLOBAL_ELEMENT"));
-        String fatherElementLabel = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j)).getElementValues("GLOBAL_ELEMENT")).getLabel();
+        Element fatherElement = ((Element) ((Element) localModel.getElementsList().get(j))
+            .getElementValues("GLOBAL_ELEMENT"));
+        String fatherElementLabel = ((Element) ((Element) localModel.getElementsList().get(j))
+            .getElementValues("GLOBAL_ELEMENT")).getLabel();
 
         boolean createLine = true;
         if (fatherInfo.size() != 0) {
@@ -999,7 +1013,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                   int numDiv = elementsLockedDiv.get(m);
                   while (contElm < numDiv) {
                     Element mainElementTwin = fatherInfoElm.get(k).get(contElm + 1);
-                    ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS")).add(localAssembler.getModel().getElementsList().get(j));
+                    ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS"))
+                        .add(localModel.getElementsList().get(j));
                     contElm++;
                   }
                   if (contElm == numDiv) {
@@ -1010,17 +1025,23 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
               // se nao for um dos elementos locked
               if (locked == false) {
-                fatherInfo.get(k).add(localAssembler.getModel().getElementsList().get(j).getLabel());
-                fatherInfoElm.get(k).add(localAssembler.getModel().getElementsList().get(j));
+//                fatherInfo.get(k).add(localAssembler.getModel().getElementsList().get(j).getLabel());
+//                fatherInfoElm.get(k).add(localAssembler.getModel().getElementsList().get(j));
+                fatherInfo.get(k).add(localModel.getElementsList().get(j).getLabel());
+                fatherInfoElm.get(k).add(localModel.getElementsList().get(j));
 
                 // Element mainElementTwin = fatherInfoElm.get(k).get(contElm);
-                Element mainElementTwin = localAssembler.getModel().getElementsList().get(j);
+                
+//                Element mainElementTwin = localAssembler.getModel().getElementsList().get(j);
+                Element mainElementTwin = localModel.getElementsList().get(j);
+                
                 if (((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS")) != null) {
-                  ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS")).add(localAssembler.getModel().getElementsList().get(j));
+                  ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS"))
+                      .add(localModel.getElementsList().get(j));
                 } else {
                   ArrayList<Element> createMainTwin = new ArrayList<Element>();
-                  createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-                  localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+                  createMainTwin.add(localModel.getElementsList().get(j));
+                  localModel.getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
                 }
 
               }
@@ -1035,12 +1056,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             newLine.add(fatherElementLabel);
             newLineElm.add(fatherElement);
 
-            newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
-            newLineElm.add(localAssembler.getModel().getElementsList().get(j));
+            newLine.add(localModel.getElementsList().get(j).getLabel());
+            newLineElm.add(localModel.getElementsList().get(j));
 
             ArrayList<Element> createMainTwin = new ArrayList<Element>();
-            createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-            localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+            createMainTwin.add(localModel.getElementsList().get(j));
+            localModel.getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
 
             fatherInfo.add(newLine);
             fatherInfoElm.add(newLineElm);
@@ -1053,22 +1074,23 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           newLine.add(fatherElementLabel);
           newLineElm.add(fatherElement);
 
-          newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
-          newLineElm.add(localAssembler.getModel().getElementsList().get(j));
+          newLine.add(localModel.getElementsList().get(j).getLabel());
+          newLineElm.add(localModel.getElementsList().get(j));
 
           ArrayList<Element> createMainTwin = new ArrayList<Element>();
-          createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-          localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+          createMainTwin.add(localModel.getElementsList().get(j));
+          localModel.getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
 
           fatherInfo.add(newLine);
           fatherInfoElm.add(newLineElm);
 
         }
       }
-    }
+    
 
     return fatherInfo;
   }
+
 
   /**
    * Creating GL.
@@ -1670,9 +1692,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             }
           }
         }
-      }
+      
     }
   }
+}
 
   /**
    * removeLocalInGlobal method.

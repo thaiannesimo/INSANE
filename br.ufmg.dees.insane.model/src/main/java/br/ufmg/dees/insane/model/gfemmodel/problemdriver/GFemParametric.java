@@ -101,13 +101,15 @@ public class GFemParametric extends SolidMech {
       GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
       // ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
       // incidence = e.getIncidence();
-      EnrichedShape shape = (EnrichedShape) aux.getShape();
+      EnrichedShape shape = (EnrichedShape) e.getShape();
+      EnrichedShape shapeSon = (EnrichedShape) aux.getShape();
+      
       IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
         IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, aux);
-        final IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        final IMatrix originalDerivedShapeFunction = shapeSon.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, aux);
         IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
@@ -843,8 +845,6 @@ public class GFemParametric extends SolidMech {
         internalForce.add(f);
       }
     }
-    
-      
     return internalForce;
   }
 

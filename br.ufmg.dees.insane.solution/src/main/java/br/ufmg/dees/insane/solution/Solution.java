@@ -30,8 +30,10 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.notifications.EventNotifier;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
+import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
@@ -40,15 +42,17 @@ import java.util.Observer;
  * A class defining a solution for the discretized equation Ax" + Bx' + Cx = R - F.
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
- */
-public abstract class Solution extends Observable {
+ *///                                         HM  implements Observer
+public abstract class Solution extends Observable implements Observer {
 
   private SolverType solverType;
   private SolverType GlobalSolverType;
   private SolverType LocalSolverType;
   private SolverType GlobalLocalSolverType;
   private int GlobalLocalIterations;
-
+  
+  /** Instance who mail events to the classes who listen to this one. */
+  protected EventNotifier eventNotifier = new EventNotifier(this);
 
   /**
    * Solves the discretized equation Ax" + Bx' + Cx = R - F.
@@ -236,7 +240,6 @@ public abstract class Solution extends Observable {
     GlobalLocalIterations = globalLocalIterations;
   }
   
-
   /** Assembler Factory class.
    * @author gabriela
    */
@@ -282,4 +285,17 @@ public abstract class Solution extends Observable {
       }
     }
   }
+
+  // HM
+  @Override
+  public void update(Observable o, Object arg) {
+    this.hasChanged();
+    this.setChanged();
+    this.notifyObservers(arg);
+  }
+  
+  public void addPropertyChangeListener(PropertyChangeListener pcl) {
+    eventNotifier.addPropertyChangeListener(pcl);
+  }
+  
 }
