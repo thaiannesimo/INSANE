@@ -70,8 +70,8 @@ public abstract class ScaledRadialBasisFunctions extends RadialBasisFunctions {
 		
 		for (int i = 0; i < this.getCenters().size(); i++) {
 			for (int j = 0; j < this.getCenters().size(); j++) {
-				IPoint3d firstPoint = this.getCenters().get(i);
-				IPoint3d secondPoint = this.getCenters().get(j);
+				IPoint3d firstPoint = this.getCenters().get(i).getPoint();
+				IPoint3d secondPoint = this.getCenters().get(j).getPoint();
 				double distance = firstPoint.distance(secondPoint);
 				if (distance > maxRadius) {
 					maxRadius = distance;
