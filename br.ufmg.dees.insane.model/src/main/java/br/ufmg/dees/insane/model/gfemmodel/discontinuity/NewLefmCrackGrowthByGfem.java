@@ -807,19 +807,20 @@ public class NewLefmCrackGrowthByGfem {
     }
 
     // Enriching the nodes.
+    
     this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
         nodesToBeEnrichedWithCrackEnrichmentLastPoint);
 
-    for (Element elem : elemDiscontinuity) {
-      for (ElementNode elmNode : elem.getIncidence()) {
-        Node node = elmNode.getNode();
-        ArrayList<EnrichmentType> enrichArray = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
-        for (EnrichmentType enrich : enrichArray) {
-          System.out.println("Elemento: " + elem.getLabel() + " Nó: " + node.getLabel() + " "
-              + EnrichmentType.getNameOfInstance(enrich));
-        }
-      }
-    }
+//    for (Element elem : elemDiscontinuity) {
+//      for (ElementNode elmNode : elem.getIncidence()) {
+//        Node node = elmNode.getNode();
+//        ArrayList<EnrichmentType> enrichArray = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+//        for (EnrichmentType enrich : enrichArray) {
+//          System.out.println("Elemento: " + elem.getLabel() + " Nó: " + node.getLabel() + " "
+//              + EnrichmentType.getNameOfInstance(enrich));
+//        }
+//      }
+//    }
 
   }
 
@@ -1342,7 +1343,7 @@ public class NewLefmCrackGrowthByGfem {
             }
 
             // Enriching the nodes
-
+System.out.println("\n Nodes to be enriched (update):");
             this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint,
                 nodesToBeEnrichedByCrackEnrLastPoint);
 
@@ -1781,22 +1782,22 @@ public class NewLefmCrackGrowthByGfem {
           }
 
           // Enriching the nodes
-
+          System.out.println("\n Nodes to be enriched (update):");
           this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint,
               nodesToBeEnrichedByCrackEnrLastPoint);
 
           // Prints all the enriched nodes of this discontinuity
 
-          for (Element elem : this.elemDiscontinuity) {
-            for (ElementNode elmNode : elem.getIncidence()) {
-              Node node = elmNode.getNode();
-              ArrayList<EnrichmentType> enrichArray = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
-              for (EnrichmentType enrich : enrichArray) {
-                System.out.println("Elemento: " + elem.getLabel() + " Nó: " + node.getLabel() + " "
-                    + EnrichmentType.getNameOfInstance(enrich));
-              }
-            }
-          }
+//          for (Element elem : this.elemDiscontinuity) {
+//            for (ElementNode elmNode : elem.getIncidence()) {
+//              Node node = elmNode.getNode();
+//              ArrayList<EnrichmentType> enrichArray = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+//              for (EnrichmentType enrich : enrichArray) {
+//                System.out.println("Elemento: " + elem.getLabel() + " Nó: " + node.getLabel() + " "
+//                    + EnrichmentType.getNameOfInstance(enrich));
+//              }
+//            }
+//          }
 
           propagationLastPoint = false;
         } else {
@@ -2017,7 +2018,8 @@ public class NewLefmCrackGrowthByGfem {
     double theta = 0;
     double kI = 0;
     double kII = 0;
-    double kC = this.model.getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
+    double kC =1e-5;
+//    double kC = this.model.getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
 
     // The change in direction angle is limited 15 degrees
     double deltaThetaLimit = Math.toRadians(15);

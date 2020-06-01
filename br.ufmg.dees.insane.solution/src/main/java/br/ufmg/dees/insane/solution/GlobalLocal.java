@@ -243,17 +243,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
       
-      interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-      KI = interacIntegral.getInteractionIntegral().get(0);
-      KII = interacIntegral.getInteractionIntegral().get(1);
-      System.out.println("mode-I SIF is " + KI);
-      System.out.println("mode-II SIF is " + KII);
-      
-      NewStressIntensityFactors interacIntegral1 = new NewStressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-      KI = interacIntegral1.getInteractionIntegral().get(0);
-      KII = interacIntegral1.getInteractionIntegral().get(1);
-      System.out.println("\nmode-I SIF is " + KI);
-      System.out.println("mode-II SIF is " + KII);
+//      interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+//      KI = interacIntegral.getInteractionIntegral().get(0);
+//      KII = interacIntegral.getInteractionIntegral().get(1);
+//      System.out.println("mode-I SIF is " + KI);
+//      System.out.println("mode-II SIF is " + KII);
+//      
+//      NewStressIntensityFactors interacIntegral1 = new NewStressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+//      KI = interacIntegral1.getInteractionIntegral().get(0);
+//      KII = interacIntegral1.getInteractionIntegral().get(1);
+//      System.out.println("\nmode-I SIF is " + KI);
+//      System.out.println("mode-II SIF is " + KII);
 //      
 //      ArrayList<Element> elem = new ArrayList<Element>();
 ////      elem.add(this.getAssembler().getModel().getElement("F312"));
@@ -524,12 +524,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         double strainEnergy = (desl.dot(forc)) / 2;
         System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
         
-        interacIntegral = new StressIntensityFactors(crackTipPoint, theta, integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-        KI = interacIntegral.getInteractionIntegral().get(0);
-        KII = interacIntegral.getInteractionIntegral().get(1);
-        System.out.println("mode-I SIF is " + KI);
-        System.out.println("mode-II SIF is " + KII);
-        
+//        interacIntegral = new StressIntensityFactors(crackTipPoint, theta, integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+//        KI = interacIntegral.getInteractionIntegral().get(0);
+//        KII = interacIntegral.getInteractionIntegral().get(1);
+//        System.out.println("mode-I SIF is " + KI);
+//        System.out.println("mode-II SIF is " + KII);
+//        
 //        NewStressIntensityFactors interacIntegral1 = new NewStressIntensityFactors(crackTipPoint, theta, integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
 //        KI = interacIntegral1.getInteractionIntegral().get(0);
 //        KII = interacIntegral1.getInteractionIntegral().get(1);
