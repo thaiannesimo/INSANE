@@ -33,9 +33,9 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
   //Matriz secante fazendo g = 1
   @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    cv.put(PhaseFieldIsotropicConstitutiveModel.PHI, 0.0);
-    IMatrix c = mountCs(am, mat,  cv);
-    return c;
+    //cv.put(PhaseFieldIsotropicConstitutiveModel.PHI, 0.0);
+    //IMatrix c = mountCs(am, mat, cv);
+    return null;
   }
   
   @Override
@@ -60,23 +60,26 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
     c.setElement(4, 4, 2 * l0 * gc / c0);
     c.setElement(5, 5, 2 * l0 * gc / c0);
     
-    IVector dYde = this.mountCs(am, mat, cv).mul((IVector) cv.get(PhaseFieldIsotropicConstitutiveModel.STRAINS));
-    IVector dsdphi = this.mountCs(am, mat, cv).mul((IVector) cv.get(PhaseFieldIsotropicConstitutiveModel.STRAINS));
+    IVector auxStrains = new IVector(3);
+    auxStrains.setElement(0, ((IVector) cv.get(PhaseFieldIsotropicConstitutiveModel.STRAINS)).getElement(0));
+    auxStrains.setElement(1, ((IVector) cv.get(PhaseFieldIsotropicConstitutiveModel.STRAINS)).getElement(1));
+    auxStrains.setElement(2, ((IVector) cv.get(PhaseFieldIsotropicConstitutiveModel.STRAINS)).getElement(2));
+    IVector dYde = aux.mul(auxStrains);
+
+    double ymax = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.Y_MAX);
     
-    double yBarra = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.PSI_0);
+    c.setElement(3, 3, g.getSecondDerivative(phi) * ymax + alpha.getSecondDerivative(phi) * gc / (c0 * l0)); 
     
-    c.setElement(3, 3, g.getSecondDerivative(phi) * yBarra + alpha.getSecondDerivative(phi) * gc / (c0 * l0)); 
-    
-    dsdphi.scale(g.getFirstDerivative(phi));
     dYde.scale(g.getFirstDerivative(phi));
 
     c.setElement(3, 0, dYde.getElement(0));
     c.setElement(3, 1, dYde.getElement(1));
     c.setElement(3, 2, dYde.getElement(2));
     
-    c.setElement(0, 3, dsdphi.getElement(0));
-    c.setElement(1, 3, dsdphi.getElement(1));
-    c.setElement(2, 3, dsdphi.getElement(2));
+    //dsdphi in therms below (symetric)
+    c.setElement(0, 3, dYde.getElement(0));
+    c.setElement(1, 3, dYde.getElement(1));
+    c.setElement(2, 3, dYde.getElement(2));
     
     return c;
   }
@@ -94,12 +97,12 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
     }
     EnergeticDegradationFunction g = ((PhaseFieldMaterial) mat).getG();
     dSl.scale(g.getFunctionValue(phi));
-    double psi0 = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.PSI_0);
+    double ymax = (Double) cv.get(PhaseFieldIsotropicConstitutiveModel.Y_MAX);
     double c0 = ((PhaseFieldMaterial) mat).getAlpha().getC0();
     double l0 = mat.getMaterialValues(PhaseFieldMaterial.LENGTH_SCALE);
     double gc = mat.getMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY);
     GeometricCrackFunction alpha = ((PhaseFieldMaterial) mat).getAlpha();
-    dSl.setElement(3, 3, g.getFirstDerivative(phi) * psi0 + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
+    dSl.setElement(3, 3, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
     dSl.setElement(4, 4, 2 * l0 * gc / c0);
     dSl.setElement(5, 5, 2 * l0 * gc / c0);
     return dSl;
@@ -127,8 +130,7 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
     cv.put(PhaseFieldIsotropicConstitutiveModel.PSI_0, psi0);
     
     //Computing historical variable
-    EnergeticDegradationFunction g = ((PhaseFieldMaterial) mat).getG();
-    double ycur = -g.getFirstDerivative(fi) * psi0;
+    double ycur = psi0;
     double ymax = (Double)previous.get(PhaseFieldIsotropicConstitutiveModel.Y_MAX);
     if (ycur > ymax) {
       cv.put(PhaseFieldIsotropicConstitutiveModel.Y_MAX, ycur);
@@ -137,7 +139,10 @@ public class PhaseFieldIsotropicConstitutiveModel extends ConstitutiveModel {
     }
        
     IMatrix dCs = mountCs(am, mat, cv);
-    IVector res = dCs.mul(e);
+    IVector eaux = new IVector(e.getSize());
+    eaux.set(e);
+    eaux.setElement(3, 1.0);
+    IVector res = dCs.mul(eaux);
     return res;
   }
   
