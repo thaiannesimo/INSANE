@@ -146,18 +146,18 @@ public class GFemAssembler extends FemAssembler {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       
-      if(element.getLabel().equals("E21")) {
-      PrintWriter out = new PrintWriter(new FileWriter("C:\\Users\\karli\\saida.txt"));
-      for(int r=0;r<c.getNumRow();r++)
-      {
-        for (int co=0; co<c.getNumCol(); co++)
-        {
-          out.printf("%10.1f", c.getElement(r, co));
-        }
-        out.println();
-      }
-      out.close();
-    }
+//      if(element.getLabel().equals("E21")) {
+//      PrintWriter out = new PrintWriter(new FileWriter("C:\\Users\\karli\\saida.txt"));
+//      for(int r=0;r<c.getNumRow();r++)
+//      {
+//        for (int co=0; co<c.getNumCol(); co++)
+//        {
+//          out.printf("%10.1f", c.getElement(r, co));
+//        }
+//        out.println();
+//      }
+//      out.close();
+//    }
       
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {

@@ -14452,6 +14452,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // }
             // }
 
+            ArrayList<Degeneration> dgs = null;
+            if (this.getModel().getNumericalIntegrationDataManager() != null) {
+              if (elm.isFullyDivided() || elm.isCrackTipInside()) {
+                dgs = this.getModel().getNumericalIntegrationDataManager().getSelectedDegenerations(elm);
+              } else {
+                dgs = elm.getDegenerations();
+              }
+            } else {
+              dgs = elm.getDegenerations();
+            }
+            
             if (this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis)) {
               // if (model instanceof GFemModel || model instanceof MfreeModel
               // || model instanceof BemModel) {
@@ -14472,8 +14483,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
                 }
                 int nCols = elm.getDegenerations().size();
-                intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
-                intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+                intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0, dgs);
+                intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0, dgs);
               }
               if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
                 int nRows = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
@@ -14482,7 +14493,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   intDamageVar = ((BemConstantElement) elm).getExtrapolatedVerticesValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
                 } else {
                   int nCols = elm.getDegenerations().size();
-                  intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
+                  intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0, dgs);
                 }
               }
 
@@ -14493,7 +14504,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   constVar = ((BemConstantElement) elm).getExtrapolatedVerticesValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
                 } else {
                   int nCols = elm.getDegenerations().size();
-                  constVar = elm.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
+                  constVar = elm.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0, dgs);
                 }
               }
             } else if (this.getSolution() instanceof GlobalLocalNonLinear) {
@@ -14518,8 +14529,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 IMatrix intDualVarLoc = null;
                 
                 int nCols = locElement.getDegenerations().size();
-                intVarLoc = locElement.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
-                intDualVarLoc = locElement.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+                intVarLoc = locElement.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0, dgs);
+                intDualVarLoc = locElement.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0, dgs);
                 
                 for (int i = 0; i < intVarLoc.getNumRow(); i++) {
                   for (int j = 0; j < intVarLoc.getNumCol(); j++) {
@@ -14538,7 +14549,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       .get(Degeneration.DAMAGE_VALUES)).getSize();
                   intDamageVar = new IMatrix(nRows, colCounter);
                   IMatrix intDamageVarLoc = null;
-                  intDamageVarLoc = locElement.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
+                  intDamageVarLoc = locElement.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0, dgs);
                   for (int i = 0; i < intDamageVarLoc.getNumRow(); i++) {
                     for (int j = 0; j < intDamageVarLoc.getNumCol(); j++) {
                       intDamageVar.setElement(i, j + counter, intDamageVarLoc.getElement(i, j));
@@ -14551,7 +14562,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   nRows = locElement.getConstitutiveModel().getConstitutiveVariablesLabels().length;
                   constVar = new IMatrix(nRows, colCounter);
                   IMatrix constVarLoc = null;
-                  constVarLoc = locElement.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
+                  constVarLoc = locElement.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0, dgs);
                   for (int i = 0; i < constVarLoc.getNumRow(); i++) {
                     for (int j = 0; j < constVarLoc.getNumCol(); j++) {
                       constVar.setElement(i, j + counter, constVarLoc.getElement(i, j));
@@ -14664,8 +14675,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 // intDualVar = elm.getNodalPointDualInternalVariables();
                 int nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
                 int nCols = elm.getDegenerations().size();
-                intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
-                intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+                intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0, dgs);
+                intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0, dgs);
               } else {
                 intVar = elm.getNodalPointInternalVariables();
                 intDualVar = elm.getNodalPointDualInternalVariables();
