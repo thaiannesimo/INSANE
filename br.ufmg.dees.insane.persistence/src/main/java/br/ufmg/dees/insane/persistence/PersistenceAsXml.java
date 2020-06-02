@@ -3976,7 +3976,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
             
             //Read "<LenghtScale ...>" used in Phase Field materials
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthScale"));
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LENGTH_SCALE"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               mat.setMaterialValues(PhaseFieldMaterial.LENGTH_SCALE, Double.parseDouble(text));
