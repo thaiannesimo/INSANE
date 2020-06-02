@@ -573,6 +573,10 @@
         <xs:element minOccurs="0" ref="S_FOCAL_T" />
         <xs:element minOccurs="0" ref="EPS_FOCAL_T" />
         <xs:element minOccurs="0" ref="ED" />
+        <xs:element minOccurs="0" ref="LENGTH_SCALE" />
+        <xs:element minOccurs="0" ref="EnergeticDegradationFunction" />
+        <xs:element minOccurs="0" ref="GeometricCrackFunction" />
+       
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -713,6 +717,9 @@
   <xs:element name="SpecificHeat" type="xs:double" />
   <xs:element name="Emissivity" type="xs:double" />
   <xs:element name="BETHA_REF" type="xs:double" />
+  <xs:element name="LENGTH_SCALE" type="xs:double" />
+  <xs:element name="EnergeticDegradationFunction" type="xs:string" />
+  <xs:element name="GeometricCrackFunction" type="xs:string" />
   <xs:element name="K_REF" type="xs:double" />
   <xs:element name="ALPHA_DAMAGE" type="xs:double" />
   <xs:element name="R" type="xs:double" />
