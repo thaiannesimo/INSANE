@@ -129,26 +129,24 @@ public class PlanePhaseField extends Plane {
   
   @Override
   public int getNumberOfInternalVariables() {
-    // TODO Auto-generated method stub
-    return 0;
+    return 6;
   }
 
   @Override
   public int getNumberOfDualInternalVariables() {
-    // TODO Auto-generated method stub
-    return 0;
+    return 6;
   }
 
   @Override
   public String[] getInternalVariablesLabels() {
-    // TODO Auto-generated method stub
-    return null;
+    String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_exy", "Phi", "Phi,x", "Phi,y" };
+    return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    // TODO Auto-generated method stub
-    return null;
+    String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Sxy", "Sigma_Phi", "Sigma_Phi,x", "Sigma_Phi,y" };
+    return dLabels;
   }
 
   @Override
