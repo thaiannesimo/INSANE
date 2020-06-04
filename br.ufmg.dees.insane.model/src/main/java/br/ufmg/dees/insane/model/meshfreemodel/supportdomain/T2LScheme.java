@@ -28,7 +28,9 @@ package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
@@ -73,13 +75,17 @@ public class T2LScheme extends SupportNodesStrategy {
     //Search for the face associated to this integration point
     if (dg.getMeshFreeValues().containsKey(Degeneration.FACE_ID)) {
       face = domainTopology.getFace((String) dg.getMeshFreeValues().get(Degeneration.FACE_ID));
-      //Loop over the edges of the topological structure
-      ListIterator<Edge> edges = domainTopology.getEdgesList().listIterator();
-      while (edges.hasNext() && !isInsideEdge) {
-        edge = edges.next();
-        //Check if the degeneration lies on the edge
-        isInsideEdge = edge.isPointOnEdge(dg.getRepresentation().getCartesianCoords());
+      // Loop over the edges of the face
+      ListIterator<Loop> loops = face.getLoopList().listIterator();
+      while (loops.hasNext() && !isInsideEdge) {
+        ListIterator<HalfEdge> halfEdges = loops.next().getHalfEdgeList().listIterator();
+        while (halfEdges.hasNext() && !isInsideEdge) {
+          edge = halfEdges.next().getEdge();
+          //Check if the degeneration lies on the edge
+          isInsideEdge = edge.isPointOnEdge(dg.getRepresentation().getCartesianCoords());
+        }
       } //End if condition on face ID
+
       if (!isInsideEdge) {
         isInsideFace = true;
       }
