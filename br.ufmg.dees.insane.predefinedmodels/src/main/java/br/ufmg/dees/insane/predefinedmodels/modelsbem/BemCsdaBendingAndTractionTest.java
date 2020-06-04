@@ -409,7 +409,7 @@ public class BemCsdaBendingAndTractionTest extends BemModelInstance {
 
     BemModel model = mesh.get(0).getModel();
 
-    double[] dDisp1 = new double[] { 0.1, 0.0 };
+    double[] dDisp1 = new double[] { 0.25, 0.0 };
     double[] dDisp2 = new double[] { 0.05, 0.0 };
    
     BemLoadings.applyLinearVaryingDisplacementOnEdge(dDisp1, dDisp2, Geometry.getGeometryEdge("edgeC06C07", mesh.get(0).getEdgesGeometry()), model);
