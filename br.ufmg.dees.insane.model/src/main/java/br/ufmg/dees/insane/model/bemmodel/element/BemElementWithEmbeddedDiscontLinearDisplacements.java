@@ -1996,17 +1996,21 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 //
 //    }
     
-    double l = 200;
-    double w = l/2;
-    double y = this.getIncidence().get(0).getY();
+//    double l = 200;
+//    double w = l/10;
+//    double y = this.getIncidence().get(0).getY();
+//    
+//    if((y < w)
+//        || ((y > 2*w) && (y <3*w))
+//        || ((y > 4*w) && (y <5*w))
+//        || ((y > 6*w) && (y <7*w))
+//        || ((y > 8*w) && (y <9*w))) {
+//      mFunction = 1.0 - phiFunction;
+//    }else {
+//      mFunction = 0.0 - phiFunction;
+//    }
     
-    if(y < w) {
-      mFunction = 1.0 - phiFunction;
-    }else {
-      mFunction = 0.0 - phiFunction;
-    }
-    
-//    mFunction = 1.0 - phiFunction;
+    mFunction = 1.0 - phiFunction;
     
     return mFunction;
 

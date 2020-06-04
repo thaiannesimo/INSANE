@@ -1145,7 +1145,7 @@ private static void writeTempFile(Model model, String path, int currentStep, dou
     String r = "";
     String disp = "";
     
-    double displParam = 0.08;
+    double displParam = 0.05;
     
     ArrayList<Double> array6 = new ArrayList<>();
     ArrayList<Double> array7 = new ArrayList<>();
@@ -1235,7 +1235,7 @@ private static void writeTempFile(Model model, String path, int currentStep, dou
    * @param currentStep An integer.
    * @param loadFactorTotal A double.
    */
-//  @SuppressWarnings("unused")
+  @SuppressWarnings("unused")
 //  private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
 //
 //    double tol = 0.000001;

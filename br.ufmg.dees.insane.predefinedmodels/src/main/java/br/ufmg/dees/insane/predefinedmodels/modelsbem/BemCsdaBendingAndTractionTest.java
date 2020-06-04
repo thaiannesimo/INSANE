@@ -70,7 +70,7 @@ public class BemCsdaBendingAndTractionTest extends BemModelInstance {
   private static double gf = 0.1;
 
   private static Double l = 200.0;
-  private static Double w = l/2;//l/12;//l/14;//l/16;//l/8;//l/4;
+  private static Double w = l/8;//l/4;
 
   private static int neL = 2;
   private static int neW = 1;
@@ -128,12 +128,50 @@ public class BemCsdaBendingAndTractionTest extends BemModelInstance {
     cornersGeometryI.add(c12);
     
     
+    
     GeometryCorner c13 = new GeometryCorner("c13", new IPoint3d((l-w)/2 + w, w)); 
     cornersGeometryI.add(c13);
     
-    GeometryCorner c14 = new GeometryCorner("c14", new IPoint3d((l-w)/2, w)); 
+    GeometryCorner c14 = new GeometryCorner("c14", new IPoint3d((l-w)/2 + w, 2*w)); 
     cornersGeometryI.add(c14);
     
+    GeometryCorner c15 = new GeometryCorner("c15", new IPoint3d((l-w)/2 + w, 3*w)); 
+    cornersGeometryI.add(c15);
+    
+    GeometryCorner c16 = new GeometryCorner("c16", new IPoint3d((l-w)/2 + w, 4*w)); 
+    cornersGeometryI.add(c16);
+    
+    GeometryCorner c17 = new GeometryCorner("c17", new IPoint3d((l-w)/2 + w, 5*w)); 
+    cornersGeometryI.add(c17);
+    
+    GeometryCorner c18 = new GeometryCorner("c18", new IPoint3d((l-w)/2 + w, 6*w)); 
+    cornersGeometryI.add(c18);
+    
+    GeometryCorner c19 = new GeometryCorner("c19", new IPoint3d((l-w)/2 + w, 7*w)); 
+    cornersGeometryI.add(c19);
+    
+    
+    
+    GeometryCorner c20 = new GeometryCorner("c20", new IPoint3d((l-w)/2, w)); 
+    cornersGeometryI.add(c20);
+    
+    GeometryCorner c21 = new GeometryCorner("c21", new IPoint3d((l-w)/2, 2*w)); 
+    cornersGeometryI.add(c21);
+    
+    GeometryCorner c22 = new GeometryCorner("c22", new IPoint3d((l-w)/2, 3*w)); 
+    cornersGeometryI.add(c22);
+    
+    GeometryCorner c23 = new GeometryCorner("c23", new IPoint3d((l-w)/2, 4*w)); 
+    cornersGeometryI.add(c23);
+    
+    GeometryCorner c24 = new GeometryCorner("c24", new IPoint3d((l-w)/2, 5*w)); 
+    cornersGeometryI.add(c24);
+    
+    GeometryCorner c25 = new GeometryCorner("c25", new IPoint3d((l-w)/2, 6*w)); 
+    cornersGeometryI.add(c25);
+    
+    GeometryCorner c26 = new GeometryCorner("c26", new IPoint3d((l-w)/2, 7*w)); 
+    cornersGeometryI.add(c26);
     
     // Instantiating geometry edges:
 
@@ -192,44 +230,164 @@ public class BemCsdaBendingAndTractionTest extends BemModelInstance {
         Shapes.LINEAR);
     edgesGeometryI.add(edgeC04C13);
     
-    GeometryEdge edgeC13C09 = new GeometryLine("edgeC13C09", c13, c09, 1, 
-        Shapes.LINEAR);
-    edgesGeometryI.add(edgeC13C09);
-    
-    
-    
-    GeometryEdge edgeC10C14 = new GeometryLine("edgeC10C14", c10, c14, 1, 
-        Shapes.LINEAR);
-    edgesGeometryI.add(edgeC10C14);
-    
-    GeometryEdge edgeC14C03 = new GeometryLine("edgeC14C03", c14, c03, 1, 
-        Shapes.LINEAR);
-    edgesGeometryI.add(edgeC14C03);
-    
- 
-    
     GeometryEdge edgeC13C14 = new GeometryLine("edgeC13C14", c13, c14, 1, 
         Shapes.LINEAR);
     edgesGeometryI.add(edgeC13C14);
     
-    GeometryEdge edgeC14C13 = new GeometryLine("edgeC14C13", c14, c13, 1, 
+    GeometryEdge edgeC14C15 = new GeometryLine("edgeC14C15", c14, c15, 1, 
         Shapes.LINEAR);
-    edgesGeometryI.add(edgeC14C13);
+    edgesGeometryI.add(edgeC14C15);
     
+    GeometryEdge edgeC15C16 = new GeometryLine("edgeC15C16", c15, c16, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC15C16);
+    
+    GeometryEdge edgeC16C17 = new GeometryLine("edgeC16C17", c16, c17, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC16C17);
+    
+    GeometryEdge edgeC17C18 = new GeometryLine("edgeC17C18", c17, c18, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC17C18);
+    
+    GeometryEdge edgeC18C19 = new GeometryLine("edgeC18C19", c18, c19, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC18C19);
+    
+    GeometryEdge edgeC19C09 = new GeometryLine("edgeC19C09", c19, c09, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC19C09);
+    
+    
+    
+    GeometryEdge edgeC10C26 = new GeometryLine("edgeC10C26", c10, c26, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC10C26);
+    
+    GeometryEdge edgeC26C25 = new GeometryLine("edgeC26C25", c26, c25, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC26C25);
+    
+    GeometryEdge edgeC25C24 = new GeometryLine("edgeC25C24", c25, c24, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC25C24);
+    
+    GeometryEdge edgeC24C23 = new GeometryLine("edgeC24C23", c24, c23, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC24C23);
+    
+    GeometryEdge edgeC23C22 = new GeometryLine("edgeC23C22", c23, c22, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC23C22);
+    
+    GeometryEdge edgeC22C21 = new GeometryLine("edgeC22C21", c22, c21, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC22C21);
+    
+    GeometryEdge edgeC21C20 = new GeometryLine("edgeC21C20", c21, c20, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC21C20);
+    
+    GeometryEdge edgeC20C03 = new GeometryLine("edgeC20C03", c20, c03, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC20C03);
+    
+    
+    
+    GeometryEdge edgeC13C20 = new GeometryLine("edgeC13C20", c13, c20, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC13C20);
+    
+    GeometryEdge edgeC14C21 = new GeometryLine("edgeC14C21", c14, c21, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC14C21);
+    
+    GeometryEdge edgeC15C22 = new GeometryLine("edgeC15C22", c15, c22, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC15C22);
+    
+    GeometryEdge edgeC16C23 = new GeometryLine("edgeC16C23", c16, c23, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC16C23);
+    
+    GeometryEdge edgeC17C24 = new GeometryLine("edgeC17C24", c17, c24, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC17C24);
+    
+    GeometryEdge edgeC18C25 = new GeometryLine("edgeC18C25", c18, c25, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC18C25);
+
+    GeometryEdge edgeC19C26 = new GeometryLine("edgeC19C26", c19, c26, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC19C26);
+    
+    
+    
+    GeometryEdge edgeC20C13 = new GeometryLine("edgeC20C13", c20, c13, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC20C13);
+    
+    GeometryEdge edgeC21C14 = new GeometryLine("edgeC21C14", c21, c14, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC21C14);
+    
+    GeometryEdge edgeC22C15 = new GeometryLine("edgeC22C15", c22, c15, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC22C15);
+    
+    GeometryEdge edgeC23C16 = new GeometryLine("edgeC23C16", c23, c16, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC23C16);
+    
+    GeometryEdge edgeC24C17 = new GeometryLine("edgeC24C17", c24, c17, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC24C17);
+    
+    GeometryEdge edgeC25C18 = new GeometryLine("edgeC25C18", c25, c18, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC25C18);
+    
+    GeometryEdge edgeC26C19 = new GeometryLine("edgeC26C19", c26, c19, 1, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC26C19);
 
     // Instantiating geometry surfaces:
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
     GeometrySurface surfA = new GeometrySurface("sA", 
-        edgeC03C04, edgeC04C13, edgeC13C14, edgeC14C03, +1, +1, +1, +1);
+        edgeC03C04, edgeC04C13, edgeC13C20, edgeC20C03, +1, +1, +1, +1);
     surfacesGeometryI.add(surfA);
     
     GeometrySurface surfB = new GeometrySurface("sB", 
-        edgeC14C13, edgeC13C09, edgeC09C10, edgeC10C14, +1, +1, +1, +1);
+        edgeC20C13, edgeC13C14, edgeC14C21, edgeC21C20, +1, +1, +1, +1);
     surfacesGeometryI.add(surfB);
     
-  
+    GeometrySurface surfC = new GeometrySurface("sC", 
+        edgeC21C14, edgeC14C15, edgeC15C22, edgeC22C21, +1, +1, +1, +1);
+    surfacesGeometryI.add(surfC);
+    
+    GeometrySurface surfD = new GeometrySurface("sD", 
+        edgeC22C15, edgeC15C16, edgeC16C23, edgeC23C22, +1, +1, +1, +1);
+    surfacesGeometryI.add(surfD);
+    
+    GeometrySurface surfE = new GeometrySurface("sE", 
+        edgeC23C16, edgeC16C17, edgeC17C24, edgeC24C23, +1, +1, +1, +1);
+    surfacesGeometryI.add(surfE);
+    
+    GeometrySurface surfF = new GeometrySurface("sF", 
+        edgeC24C17, edgeC17C18, edgeC18C25, edgeC25C24, +1, +1, +1, +1);
+    surfacesGeometryI.add(surfF);
+    
+    GeometrySurface surfG = new GeometrySurface("sG", 
+        edgeC25C18, edgeC18C19, edgeC19C26, edgeC26C25, +1, +1, +1, +1);
+    surfacesGeometryI.add(surfG);
+    
+    GeometrySurface surfH = new GeometrySurface("sH", 
+        edgeC26C19, edgeC19C09, edgeC09C10, edgeC10C26, +1, +1, +1, +1);
+    surfacesGeometryI.add(surfH);
+
     // Instantiating geometry to mesh:
 
     BemMesh toMeshI = new BemMesh2D(model, discretizationFactor, 
@@ -252,7 +410,7 @@ public class BemCsdaBendingAndTractionTest extends BemModelInstance {
     BemModel model = mesh.get(0).getModel();
 
     double[] dDisp1 = new double[] { 0.1, 0.0 };
-    double[] dDisp2 = new double[] { 0.08, 0.0 };
+    double[] dDisp2 = new double[] { 0.05, 0.0 };
    
     BemLoadings.applyLinearVaryingDisplacementOnEdge(dDisp1, dDisp2, Geometry.getGeometryEdge("edgeC06C07", mesh.get(0).getEdgesGeometry()), model);
     
@@ -361,7 +519,293 @@ public class BemCsdaBendingAndTractionTest extends BemModelInstance {
 
     }
     
+    x1 = (l - w)/2 - tol;
+    x2 = (l - w)/2 + w + tol;
+    y1 = (2*w) - tol;
+    y2 = (2*w) + tol;
     
+    for (int i = 0; i < model.getElementsList().size(); i++) {
+
+      BemElement elem = (BemElement) model.getElementsList().get(i);
+
+      if (elem.isInternal() && elem.getLabel().equals("E17")) {
+
+        int count = 0;
+        int lastInc = 0;
+
+        for (int j = 0; j < elem.getIncidence().size(); j++) {
+          IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
+          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2) {
+            count++;
+            lastInc = j;
+          }
+        }
+
+        if (count > 1) {
+
+          elem.setActive(true);
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
+          }
+
+          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+            ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
+            if (lastInc == 0) {
+              initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
+            } else {
+              initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
+            }
+            initDiscontEdge.add(elem.getIncidence().get(lastInc));
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+          }
+
+        }
+
+      }
+
+    }
+    
+    x1 = (l - w)/2 - tol;
+    x2 = (l - w)/2 + w + tol;
+    y1 = (3*w) - tol;
+    y2 = (3*w) + tol;
+    
+    
+    for (int i = 0; i < model.getElementsList().size(); i++) {
+
+      BemElement elem = (BemElement) model.getElementsList().get(i);
+
+      if (elem.isInternal() && elem.getLabel().equals("E18")) {
+
+        int count = 0;
+        int lastInc = 0;
+
+        for (int j = 0; j < elem.getIncidence().size(); j++) {
+          IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
+          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2) {
+            count++;
+            lastInc = j;
+          }
+        }
+
+        if (count > 1) {
+
+          elem.setActive(true);
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
+          }
+
+          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+            ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
+            if (lastInc == 0) {
+              initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
+            } else {
+              initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
+            }
+            initDiscontEdge.add(elem.getIncidence().get(lastInc));
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+          }
+
+        }
+
+      }
+
+    }
+    
+    x1 = (l - w)/2 - tol;
+    x2 = (l - w)/2 + w + tol;
+    y1 = (4*w) - tol;
+    y2 = (4*w) + tol;
+    
+    
+    for (int i = 0; i < model.getElementsList().size(); i++) {
+
+      BemElement elem = (BemElement) model.getElementsList().get(i);
+
+      if (elem.isInternal() && elem.getLabel().equals("E19")) {
+
+        int count = 0;
+        int lastInc = 0;
+
+        for (int j = 0; j < elem.getIncidence().size(); j++) {
+          IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
+          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2) {
+            count++;
+            lastInc = j;
+          }
+        }
+
+        if (count > 1) {
+
+          elem.setActive(true);
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
+          }
+
+          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+            ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
+            if (lastInc == 0) {
+              initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
+            } else {
+              initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
+            }
+            initDiscontEdge.add(elem.getIncidence().get(lastInc));
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+          }
+
+        }
+
+      }
+
+    }
+    
+    x1 = (l - w)/2 - tol;
+    x2 = (l - w)/2 + w + tol;
+    y1 = (5*w) - tol;
+    y2 = (5*w) + tol;
+    
+    
+    for (int i = 0; i < model.getElementsList().size(); i++) {
+
+      BemElement elem = (BemElement) model.getElementsList().get(i);
+
+      if (elem.isInternal() && elem.getLabel().equals("E20")) {
+
+        int count = 0;
+        int lastInc = 0;
+
+        for (int j = 0; j < elem.getIncidence().size(); j++) {
+          IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
+          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2) {
+            count++;
+            lastInc = j;
+          }
+        }
+
+        if (count > 1) {
+
+          elem.setActive(true);
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
+          }
+
+          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+            ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
+            if (lastInc == 0) {
+              initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
+            } else {
+              initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
+            }
+            initDiscontEdge.add(elem.getIncidence().get(lastInc));
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+          }
+
+        }
+
+      }
+
+    }
+    
+    x1 = (l - w)/2 - tol;
+    x2 = (l - w)/2 + w + tol;
+    y1 = (6*w) - tol;
+    y2 = (6*w) + tol;
+    
+    
+    for (int i = 0; i < model.getElementsList().size(); i++) {
+
+      BemElement elem = (BemElement) model.getElementsList().get(i);
+
+      if (elem.isInternal() && elem.getLabel().equals("E21")) {
+
+        int count = 0;
+        int lastInc = 0;
+
+        for (int j = 0; j < elem.getIncidence().size(); j++) {
+          IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
+          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2) {
+            count++;
+            lastInc = j;
+          }
+        }
+
+        if (count > 1) {
+
+          elem.setActive(true);
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
+          }
+
+          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+            ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
+            if (lastInc == 0) {
+              initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
+            } else {
+              initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
+            }
+            initDiscontEdge.add(elem.getIncidence().get(lastInc));
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+          }
+
+        }
+
+      }
+
+    }
+    
+    x1 = (l - w)/2 - tol;
+    x2 = (l - w)/2 + w + tol;
+    y1 = (7*w) - tol;
+    y2 = (7*w) + tol;
+    
+    
+    for (int i = 0; i < model.getElementsList().size(); i++) {
+
+      BemElement elem = (BemElement) model.getElementsList().get(i);
+
+      if (elem.isInternal() && elem.getLabel().equals("E22")) {
+
+        int count = 0;
+        int lastInc = 0;
+
+        for (int j = 0; j < elem.getIncidence().size(); j++) {
+          IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
+          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2) {
+            count++;
+            lastInc = j;
+          }
+        }
+
+        if (count > 1) {
+
+          elem.setActive(true);
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
+          }
+
+          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+            ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
+            if (lastInc == 0) {
+              initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
+            } else {
+              initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
+            }
+            initDiscontEdge.add(elem.getIncidence().get(lastInc));
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+          }
+
+        }
+
+      }
+
+    }
+
   }
 
   @Override
