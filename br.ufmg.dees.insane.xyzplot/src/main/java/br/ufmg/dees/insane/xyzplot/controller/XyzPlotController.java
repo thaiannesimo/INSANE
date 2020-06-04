@@ -77,6 +77,9 @@ public class XyzPlotController extends Controller {
 
   private double scaleX = 1.0;
   private double scaleY = 1.0;
+  
+  //Index to navigate in sequence Steps
+  private int index = 0;
 
   /**
    * The constructor of this class.
@@ -90,7 +93,7 @@ public class XyzPlotController extends Controller {
    * Creates all drawings necessary to display the model.
    */
   public synchronized void compose() {
-
+   
   }
 
   /**
@@ -129,7 +132,22 @@ public class XyzPlotController extends Controller {
     for (int i = 0; i < sequences.size(); i++) {
       ISequence seq = sequences.get(i);
       List<IPoint3d> points = seq.getPointsList();
-      for (int j = 0; j < points.size(); j++) {
+      
+      int count = index;
+      if((points.size()+index)>points.size()) {
+        count = 0;
+        index-=1;
+        if(index<0) {
+          index = 0;
+        }
+      } 
+      
+      if((points.size()+index)<0) {
+        count = -(points.size());
+        index = 0;
+      } 
+      
+      for (int j = 0; j < points.size()+count; j++) {
         IPoint3d point = points.get(j);
         if (point.getX() >= xmx) {
           xmx = point.getX();
@@ -572,7 +590,23 @@ public class XyzPlotController extends Controller {
 
       ISequence seq = model.getSequencesList().get(i);
       List<IPoint3d> points = seq.getPointsList();
-      for (int j = 0; j < points.size() - 1; j++) {
+      
+      int count = index;
+      if((points.size()+index)>points.size()) {
+        count = 0;
+        index-=1;
+        if(index<0) {
+          index = 0;
+        }
+      } 
+      
+      if((points.size()+index)<0) {
+        count = -(points.size()+1);
+        index = 0;
+      } 
+      
+      for (int j = 0; j < ((points.size()+count) - 1); j++) {
+//      for (int j = 0; j < points.size() - 1; j++) {
         IPoint3d pi = toView(points.get(j));
         IPoint3d pf = toView(points.get(j + 1));
 
@@ -614,7 +648,22 @@ public class XyzPlotController extends Controller {
 
       ISequence seq = model.getSequencesList().get(i);
       List<IPoint3d> points = seq.getPointsList();
-      for (int j = 0; j < points.size(); j++) {
+      
+      int count = index;
+      if((points.size()+index)>points.size()) {
+        count = 0;
+        index-=1;
+        if(index<0) {
+          index = 0;
+        }
+      } 
+      
+      if((points.size()+index)<0) {
+        count = -(points.size());
+        index = 0;
+      } 
+      
+      for (int j = 0; j < points.size()+count; j++) {
         IPoint3d pi = toView(points.get(j));
         MarkDraw draw = new MarkDraw(pi, scaleX, scaleY, (byte) mark, view, pi);
         draw.setSize(5.0);
@@ -779,6 +828,14 @@ public class XyzPlotController extends Controller {
     return null;
   }
 
+  public int getIndex() {
+    return index;
+  }
+
+  public void setIndex(int index) {
+    this.index = index;
+  }
+  
   /**
    * Plot Model.
    * @return the xyPlotModel
