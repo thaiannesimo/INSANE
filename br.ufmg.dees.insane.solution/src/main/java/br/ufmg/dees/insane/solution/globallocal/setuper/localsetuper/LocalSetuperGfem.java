@@ -78,11 +78,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   public void setUpLocalProblem() {
     // this.buildLocalProblem() - // faz mais sentido - HM
     this.setGlobalElement();
-    System.out.println("\n setGlobalElement finalizado. \n");
     this.setBoundaryInformation();
-    System.out.println("\n setBoundaryInfo finalizado. \n");
     this.setLocalElementsStage2();
-    System.out.println("\n setLocalElements finalizado. \n");
   }
 
   /**
@@ -272,20 +269,19 @@ public class LocalSetuperGfem extends LocalSetuper {
    * @return <code>true</code> if the edge belongs to the set or
    *         <code>false</code> otherwise.
    */
-   public boolean isLocalBoundaryEdge(Edge localEdge, ArrayList<Edge>
-   localModelBoundaryEdgesList) {
-   boolean a = false;
-   String idLocalEdge = localEdge.getId();
-   for (int i = 0; i < localModelBoundaryEdgesList.size(); i++) {
-   Edge auxEdge = localModelBoundaryEdgesList.get(i);
-  
-   if (idLocalEdge.equals(auxEdge.getId())) {
-   a = true;
-   break;
-   }
-   }
-   return a;
-   }
+  public boolean isLocalBoundaryEdge(Edge localEdge, ArrayList<Edge> localModelBoundaryEdgesList) {
+    boolean a = false;
+    String idLocalEdge = localEdge.getId();
+    for (int i = 0; i < localModelBoundaryEdgesList.size(); i++) {
+      Edge auxEdge = localModelBoundaryEdgesList.get(i);
+
+      if (idLocalEdge.equals(auxEdge.getId())) {
+        a = true;
+        break;
+      }
+    }
+    return a;
+  }
 
   public boolean isLocalBoundaryEdge(Edge localEdge) {
     boolean a = false;
@@ -604,9 +600,9 @@ public class LocalSetuperGfem extends LocalSetuper {
    * that will be enriched with the local solution); (3) The local domain is
    * defined by the union of global elements sharing a "crackNode".
    * @see"A Two-Scale Approach for the Analysis of Propagating Three-Dimensional Fractures",
-   * J.P.A Pereira, D.J. Kim, C.A. Duarte - 2012.
-   * <p>
-   * NOTE: This method also sets the global enriched nodes.
+   *        J.P.A Pereira, D.J. Kim, C.A. Duarte - 2012.
+   *        <p>
+   *        NOTE: This method also sets the global enriched nodes.
    * 
    * @author Gabriela Fonseca
    * @return globalElementsForLocalModel A list with global elements that will

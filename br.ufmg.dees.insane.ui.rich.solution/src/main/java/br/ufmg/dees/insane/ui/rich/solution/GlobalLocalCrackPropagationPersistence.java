@@ -87,8 +87,8 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setEvaluationModel("Local");
-    // simulationManager.setKappaParameter(1E7);
 
+    
     // MALHA LOCAL
     simulationManager.setAdaptiveLocalModel(true);
 //    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.45, 3.25, 0.0));
@@ -100,7 +100,7 @@ public class GlobalLocalCrackPropagationPersistence {
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // CONVERGÊNCIA DE KII: true apenas para modo misto
-    simulationManager.setConvergencekII(true);
+    simulationManager.setConvergencekII(false);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
@@ -161,17 +161,17 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 3.5, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 10.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 2.356194;
+    double firstTheta = 0.0;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(0.3535001, 3.1465001, 0.0);
+    IPoint3d secondPoint = new IPoint3d(0.835, 10.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 5.497787;
+    double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;
@@ -183,7 +183,7 @@ public class GlobalLocalCrackPropagationPersistence {
     int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 0.083;
+    double crackIncrement = 0.556;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
     int crackPropagationSteps = 10;
