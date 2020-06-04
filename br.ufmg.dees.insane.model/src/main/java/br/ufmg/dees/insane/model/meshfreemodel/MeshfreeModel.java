@@ -790,9 +790,9 @@ public class MeshfreeModel extends Model {
           sd.setDegeneration(dg);
           //Set the support node inside the degeneration
           dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
-          //Find the support nodess
-          T3Scheme t3scheme = new T3Scheme();
-          t3scheme.findSupportDomain(sd, this.domainTopology);
+          //Find the support nodes of the load integration points
+          T3Scheme t3Scheme = new T3Scheme();
+          t3Scheme.findSupportDomain(sd, domainTopology);
           //Initialization of the support domain
           sd.init();
         }
