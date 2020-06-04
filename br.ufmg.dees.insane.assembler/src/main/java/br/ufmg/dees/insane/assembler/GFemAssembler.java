@@ -150,7 +150,7 @@ public class GFemAssembler extends FemAssembler {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       
-      if(element.getLabel().equals("E21")) {
+      if(element.getLabel().equals("E1")) {
       PrintWriter out = new PrintWriter(new FileWriter("C:\\Users\\karli\\saida.txt"));
       for(int r=0;r<c.getNumRow();r++)
       {
