@@ -196,15 +196,10 @@ public class EnrichedShape extends Shape implements Serializable {
   				
          }  else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DMode1) {
            nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+           
          } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment3DMode2) {
            nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
          }
-         
-         else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
-           ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
-               incidence.get(contNode), elementSon);
-         } 
          
   			//Karla doutorado 
          

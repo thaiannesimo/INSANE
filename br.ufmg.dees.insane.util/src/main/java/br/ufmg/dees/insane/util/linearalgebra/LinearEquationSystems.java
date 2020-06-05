@@ -26,13 +26,10 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
-
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
-import br.ufmg.dees.insane.util.io.IConsole;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 /**
  * A class representing a linear equation system.
