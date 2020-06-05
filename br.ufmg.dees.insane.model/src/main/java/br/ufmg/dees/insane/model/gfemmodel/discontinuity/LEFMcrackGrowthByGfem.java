@@ -197,6 +197,14 @@ public class LEFMcrackGrowthByGfem {
   private int stepCounter = 0;
   
   /**
+   * Strings that define the approach method used in the Heaviside enrichment
+   * (GFEM or SGFEM) and the Heaviside Function used (standard or linear)
+   */
+
+  private String methodApproach = "GFEM";
+  private String heavisideApproach = "Standard";
+  
+  /**
    * The default constructor of this Discontinuity.
    */ 
   public LEFMcrackGrowthByGfem() {
@@ -3983,6 +3991,51 @@ public class LEFMcrackGrowthByGfem {
   
   public void setCrackIncrement(double crackIncrement) {
     this.crackIncrement = crackIncrement;
+  }
+  
+  /**
+   * Determines if the notch/crack is modeled by G/XFEM or SGFEM
+   * 
+   * @return methodApproach string that identifies the method used to simulate
+   *         the notch/crack
+   */
+
+  public String getMethodApproach() {
+    return methodApproach;
+  }
+
+  /**
+   * Modifies the string used to identify if the notch/crack is modeled by G/XFEM or SGFEM
+   * 
+   * @param methodApproach string that identifies the method used to simulate the notch/crack
+   */
+
+  public void setMethodApproach(String methodApproach) {
+    this.methodApproach = methodApproach;
+  }
+
+  /**
+   * Determines if the notch/crack is modeled using Standard Heaviside functions
+   * or linear Heaviside functions
+   * 
+   * @return heavisideApproach string that identifies the kind of Heaviside
+   *         functions used to simulate the notch/crack
+   */
+
+  public String getHeavisideApproach() {
+    return heavisideApproach;
+  }
+
+  /**
+   * Modifies the string used to identify if the notch/crack is modeled using
+   * Standard Heaviside functions or linear Heaviside functions
+   * 
+   * @param heavisideApproach string that identifies the kind of Heaviside functions used to
+   *          simulate the notch/crack
+   */
+
+  public void setHeavisideApproach(String heavisideApproach) {
+    this.heavisideApproach = heavisideApproach;
   }
 
 }

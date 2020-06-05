@@ -1163,24 +1163,11 @@ public class DiscontinuityByGfem {
   }
 
   /**
-<<<<<<< HEAD
    * The constructor of a "not necessarily linear" Discontinuity (Suitable to represent a crack identified by nucleation
    * phenomenon).
    * @param label Discontinuity's label.
    * @param model The Model.
    * @param element An any element that is crossed by this discontinuity (Identified by nucleation phenomenon).
-=======
-   * The constructor of a "not necessarily linear" Discontinuity (Suitable to
-   * represent a crack identified by nucleation phenomenon).
-   * 
-   * @param label
-   *          Discontinuity's label.
-   * @param model
-   *          The Model.
-   * @param element
-   *          An any element that is crossed by this discontinuity (Identified
-   *          by nucleation phenomenon).
->>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
    */
   public DiscontinuityByGfem(String label, Model model, Element element) {
     this.label = label;
@@ -1242,18 +1229,9 @@ public class DiscontinuityByGfem {
   }
 
   /**
-<<<<<<< HEAD
    * Build a crack through the representation of a "not necessarily linear" Discontinuity by the nodal enrichment with
    * discontinuous function.
    * @param element An any element that is crossed by this discontinuity (Identified by nucleation phenomenon).
-=======
-   * Build a crack through the representation of a "not necessarily linear"
-   * Discontinuity by the nodal enrichment with discontinuous function.
-   * 
-   * @param element
-   *          An any element that is crossed by this discontinuity (Identified
-   *          by nucleation phenomenon).
->>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
    */
   protected void buildCrack(Element element) {
     ArrayList<ElementLine> elementEdges = element.getShape().getLines(element.getIncidence());
@@ -1906,26 +1884,12 @@ public class DiscontinuityByGfem {
   }
 
   /**
-<<<<<<< HEAD
    * Sets the parameters for consideration of cohesion in the segment of the crack that splits this element. Note:
    * Number of integration points in the segment of the crack that splits this element: 2 * nPoints - 1 = 2 * (N - 1)
    * --> nPoints ~= N nPoints: Number of points in one direction to exact integration of the element shape function
    * times itself. (N - 1): Degree of the element shape function in one direction. N: Number of nodes of the line shape
    * of the element.
    * @param element The element that will take into account the cohesion in the segment of the crack that it contains.
-=======
-   * Sets the parameters for consideration of cohesion in the segment of the
-   * crack that splits this element. Note: Number of integration points in the
-   * segment of the crack that splits this element: 2 * nPoints - 1 = 2 * (N -
-   * 1) --> nPoints ~= N nPoints: Number of points in one direction to exact
-   * integration of the element shape function times itself. (N - 1): Degree of
-   * the element shape function in one direction. N: Number of nodes of the line
-   * shape of the element.
-   *
-   * @param element
-   *          The element that will take into account the cohesion in the
-   *          segment of the crack that it contains.
->>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
    */
   protected void setsCohesion(Element element) {
     int nPoints = element.getShape().getLineShape().getNumberOfNodes();
@@ -2494,13 +2458,8 @@ protected IPoint3d getDiscontinuityDirectionByNonLocalPrincipalStrain(Element cu
   }
 
   /**
-<<<<<<< HEAD
    * Sets the label.
    * @param label the label to set
-=======
-   * @param label
-   *          the label to set
->>>>>>> refs/remotes/origin/GFEM_CracksPropagation_Thaianne
    */
   public void setLabel(String label) {
     this.label = label;

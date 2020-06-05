@@ -69,6 +69,7 @@
         <xs:element minOccurs="0" ref="GlobalLocalSolverType" />
         <xs:element minOccurs="0" ref="GlobalLocalIterations" />
         <xs:element minOccurs="0" ref="GlobalLocalEnrichmentType" />
+        <xs:element minOccurs="0" ref="Approach"/>
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
@@ -1476,10 +1477,14 @@
 	<xs:complexType>
 		<xs:sequence>
 			<xs:element maxOccurs="1" minOccurs="1" ref="FirstPoint"/>
+			<xs:element minOccurs="0" ref="firstTheta0"/>
+			<xs:element minOccurs="0" ref="firstQ"/>
+			<xs:element minOccurs="0" ref="firstLambda"/>
 			<xs:element maxOccurs="1" minOccurs="1" ref="SecondPoint"/>
+			<xs:element minOccurs="0" ref="secondTheta0"/>
+			<xs:element minOccurs="0" ref="secondQ"/>
+			<xs:element minOccurs="0" ref="secondLambda"/>
 			<xs:element maxOccurs="unbounded" minOccurs="0" ref="PathPoint"/>
-			<xs:element minOccurs="0" ref="numberOfElementLayers"/>
-			<xs:element minOccurs="0" ref="elementsIntersectedByCrack"/>
 			<xs:element minOccurs="0" ref="fractureModes"/>
 			<xs:element minOccurs="0" ref="InteractIntegRadiusMultiplier"/>
 			<xs:element minOccurs="0" ref="SingleOrDoubleCrackTip"/>
@@ -1493,41 +1498,17 @@
       <xs:attribute name="label" type="xs:string" use="required" />
     </xs:complexType>
   </xs:element>
-
-  <xs:element name="FirstPoint">
-	<xs:complexType>
-		<xs:sequence>
-			<xs:element minOccurs="1" ref="coordinateFirst"/>
-			<xs:element minOccurs="0" ref="firstTheta0"/>
-			<xs:element minOccurs="0" ref="firstQ"/>
-			<xs:element minOccurs="0" ref="firstLambda"/>
-		</xs:sequence>
-	</xs:complexType>
-  </xs:element>
 	
-  <xs:element name="SecondPoint">
-	<xs:complexType>
-		<xs:sequence>
-			<xs:element minOccurs="1" ref="coordinateSecond"/>
-			<xs:element minOccurs="0" ref="secondTheta0"/>
-			<xs:element minOccurs="0" ref="secondQ"/>
-			<xs:element minOccurs="0" ref="secondLambda"/>
-		</xs:sequence>
-	</xs:complexType>
-  </xs:element>
-	
+  <xs:element name="FirstPoint" type="xs:string" />
+  <xs:element name="SecondPoint" type="xs:string" />
   <xs:element name="PathPoint" type="xs:string"/>
-  <xs:element name="numberOfElementLayers" type="xs:string"/>
-  <xs:element name="elementsIntersectedByCrack" type="xs:string"/>
   <xs:element name="fractureModes" type="xs:string"/>
   <xs:element name="InteractIntegRadiusMultiplier" type="xs:string"/>
   <xs:element name="SingleOrDoubleCrackTip" type="xs:string"/>
   <xs:element name="crackIncrement" type="xs:string"/>
-  <xs:element name="coordinateFirst" type="xs:string"/>
   <xs:element name="firstTheta0" type="xs:string"/>
   <xs:element name="firstQ" type="xs:string"/>
   <xs:element name="firstLambda" type="xs:string"/>
-  <xs:element name="coordinateSecond" type="xs:string"/>
   <xs:element name="secondTheta0" type="xs:string"/>
   <xs:element name="secondQ" type="xs:string"/>
   <xs:element name="secondLambda" type="xs:string"/>

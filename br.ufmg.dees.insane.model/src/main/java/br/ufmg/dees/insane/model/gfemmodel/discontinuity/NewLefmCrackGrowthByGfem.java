@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.LinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -82,6 +83,7 @@ public class NewLefmCrackGrowthByGfem {
   private Element lastElement;
 
   /** The discontinuous enrichment. */
+  private EnrichmentType enrich;
   private DiscontinuousEnrichment enrichmentDiscontinuous = new DiscontinuousEnrichment();
 
   /** The crack enrichments for last crack tip point. */
@@ -215,6 +217,13 @@ public class NewLefmCrackGrowthByGfem {
   /** Lists containing the SIFs - to be calculated later. */
   ArrayList<Double> sifsFirstCrackTip = new ArrayList<Double>();
   ArrayList<Double> sifsSecondCrackTip = new ArrayList<Double>();
+  
+  /**
+   * Strings that define the approach method used in the Heaviside enrichment
+   * (GFEM or SGFEM) and the Heaviside Function used (standard or linear)
+   */
+  private String methodApproach = "GFEM";
+  private String heavisideApproach = "Standard";
 
   // ## END ATTRIBUTES #
 
@@ -242,14 +251,18 @@ public class NewLefmCrackGrowthByGfem {
    *          StressIntensityFactors class)
    * @param singleOrDoubleCrackTip Integer to define one or two crack tips
    * @param crackInc The crack increment for propagation
+   * @param methodApproach The String that distinguishes which method is used (GFEM or SGFEM).
+   * @param heavisideApproach The String that distinguishes which heaviside function is used (Standard or Linear).
    */
   public NewLefmCrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, double firstTheta0, double lastTheta0, int fracModes, double integRadiusMult,
-      int singleOrDoubleCrackTip, double crackInc) {
+      int singleOrDoubleCrackTip, double crackInc, String methodApproach, String heavisideApproach) {
 
     this.firstPoint = firstPoint;
     this.lastPoint = lastPoint;
     this.label = label;
     this.model = model;
+    this.methodApproach = methodApproach;
+    this.heavisideApproach = heavisideApproach;
     this.elements = this.model.getElementsList();
 
     this.firstTheta0 = firstTheta0;
@@ -258,6 +271,27 @@ public class NewLefmCrackGrowthByGfem {
     this.integralRadiusMultiplier = integRadiusMult;
     this.SingleOrDoubleCrackTip = singleOrDoubleCrackTip;
     this.crackIncrement = crackInc;
+    
+//    if (this.methodApproach.trim().equals("GFEM") && this.heavisideApproach.trim().equals("Standard")) {
+//      enrich = new DiscontinuousEnrichment();
+//      ((DiscontinuousEnrichment) enrich).setLabel(label);
+//      ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
+//    } else if (this.methodApproach.trim().equals("GFEM") && this.heavisideApproach.trim().equals("Linear")) {
+//      enrich = new LinearDiscontinuousEnrichment();
+//      ((LinearDiscontinuousEnrichment) enrich).setLabel(label);
+//      ((LinearDiscontinuousEnrichment) enrich).setDiscontinuity(this);
+//    } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Standard")) {
+//      enrich = new DiscontinuousEnrichment();
+//      ((DiscontinuousEnrichment) enrich).setLabel(label);
+//      ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
+//      enrich = new StableEnrichmentType(enrich);
+//      ((StableEnrichmentType) enrich).setK(0.1);
+//    } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Linear")) {
+//      enrich = new LinearDiscontinuousEnrichment();
+//      ((LinearDiscontinuousEnrichment) enrich).setLabel(label);
+//      ((LinearDiscontinuousEnrichment) enrich).setDiscontinuity(this);
+//      enrich = new StableEnrichmentType(enrich);
+//    }
 
     this.enrichmentDiscontinuous.setLabel(label + "-discEnr");
     this.enrichmentDiscontinuous.setDiscontinuity(this);
@@ -3316,6 +3350,51 @@ public class NewLefmCrackGrowthByGfem {
 
   public void setModel(Model model) {
     this.model = model;
+  }
+  
+  /**
+   * Determines if the notch/crack is modeled by G/XFEM or SGFEM
+   * 
+   * @return methodApproach string that identifies the method used to simulate
+   *         the notch/crack
+   */
+
+  public String getMethodApproach() {
+    return methodApproach;
+  }
+
+  /**
+   * Modifies the string used to identify if the notch/crack is modeled by G/XFEM or SGFEM
+   * 
+   * @param methodApproach string that identifies the method used to simulate the notch/crack
+   */
+
+  public void setMethodApproach(String methodApproach) {
+    this.methodApproach = methodApproach;
+  }
+
+  /**
+   * Determines if the notch/crack is modeled using Standard Heaviside functions
+   * or linear Heaviside functions
+   * 
+   * @return heavisideApproach string that identifies the kind of Heaviside
+   *         functions used to simulate the notch/crack
+   */
+
+  public String getHeavisideApproach() {
+    return heavisideApproach;
+  }
+
+  /**
+   * Modifies the string used to identify if the notch/crack is modeled using
+   * Standard Heaviside functions or linear Heaviside functions
+   * 
+   * @param heavisideApproach string that identifies the kind of Heaviside functions used to
+   *          simulate the notch/crack
+   */
+
+  public void setHeavisideApproach(String heavisideApproach) {
+    this.heavisideApproach = heavisideApproach;
   }
 
 
