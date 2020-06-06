@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions2D;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
@@ -146,7 +147,7 @@ public class MeshfreeSolverClass implements Runnable {
 						//TODO
 //						RPimShape shape = (RPimShape) dmP.getDiscreteModel().getShape();
 						RPimPolyReproductionShape shape = (RPimPolyReproductionShape) dmP.getDiscreteModel().getShape();
-						RadialBasisFunctions2D radialBasisFunction = (RadialBasisFunctions2D) shape.getBasisFunction();
+						RadialBasisFunctions radialBasisFunction = (RadialBasisFunctions) shape.getBasisFunction();
 						((ExponentialRf) radialBasisFunction.getRf()).setcParameter(expCoeff);
 
 						//Calculation of the shape function

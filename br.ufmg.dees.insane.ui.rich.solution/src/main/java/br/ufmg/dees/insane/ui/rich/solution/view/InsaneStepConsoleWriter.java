@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions2D;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimShape;
@@ -335,7 +336,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			//TODO
 //			RPimShape shape = (RPimShape) ((MeshfreeModel) o).getShape();
 			RPimPolyReproductionShape shape = (RPimPolyReproductionShape) ((MeshfreeModel) o).getShape();
-			RadialBasisFunctions2D radialBasisFunction = (RadialBasisFunctions2D) shape.getBasisFunction();
+			RadialBasisFunctions radialBasisFunction = (RadialBasisFunctions) shape.getBasisFunction();
 			double expCoeff = ((ExponentialRf) radialBasisFunction.getRf()).getcParameter();
 
 			s += bundle.getString("swSolvingFor") + " EXP-" + expCoeff + " \n";
