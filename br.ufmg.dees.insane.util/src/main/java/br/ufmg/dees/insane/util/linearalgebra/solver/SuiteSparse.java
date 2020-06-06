@@ -12,8 +12,8 @@ public class SuiteSparse extends Solver {
   public IVector solveX() {
     
     double[] w = new double[this.b.getSize()];
-    SparseMatrix a = (SparseMatrix) this.a;
-//    SparseMatrix a = new SparseMatrix(this.a);
+//    SparseMatrix a = (SparseMatrix) this.a;
+    SparseMatrix a = new SparseMatrix((SparseMatrix) this.a);
     UmfpackJni.solver(a.getAp(), a.getAi(), a.getAx(), this.b.getVector(), w);
     this.x = new IVector(w);
     return this.x;

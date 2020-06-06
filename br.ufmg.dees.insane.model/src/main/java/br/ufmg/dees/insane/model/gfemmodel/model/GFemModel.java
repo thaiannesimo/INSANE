@@ -455,18 +455,20 @@ public class GFemModel extends FemModel {
    */
   private void evaluateCracksPropagationNewLefm() throws Exception {
     for (int i = 0; i < discontinuitiesNewLefmCrack.size(); i++) {
+      
+      discontinuitiesNewLefmCrack.get(i).update();
 
-      NewLefmCrackGrowthByGfem crack = discontinuitiesNewLefmCrack.get(i);
-
-      if (!crack.isDoubleCrackTipAnalysis()) {
-        if (i == discontinuitiesNewLefmCrack.size() - 1) {
-          crack.update();
-        }
-      } else if (crack.isDoubleCrackTipAnalysis()) {
-        if (i == discontinuitiesNewLefmCrack.size() - 1 || i == discontinuitiesNewLefmCrack.size() - 2) {
-          crack.update();
-        }
-      }
+//      NewLefmCrackGrowthByGfem crack = discontinuitiesNewLefmCrack.get(i);
+//
+//      if (!crack.isDoubleCrackTipAnalysis()) {
+//        if (i == discontinuitiesNewLefmCrack.size() - 1) {
+//          crack.update();
+//        }
+//      } else if (crack.isDoubleCrackTipAnalysis()) {
+//        if (i == discontinuitiesNewLefmCrack.size() - 1 || i == discontinuitiesNewLefmCrack.size() - 2) {
+//          crack.update();
+//        }
+//      }
     }
   }
 

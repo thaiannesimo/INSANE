@@ -8617,9 +8617,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 heavisideApproach = stk.nextToken();
               } // end of Read "<HeavisideApproach ... >
 
-              ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
-                  .add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0,
-                      fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement, methodApproach, heavisideApproach));
+              ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0,
+                      fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement));
               ((GFemModel) model).setDiscontinuityType(discontinuityType);
             }
 
