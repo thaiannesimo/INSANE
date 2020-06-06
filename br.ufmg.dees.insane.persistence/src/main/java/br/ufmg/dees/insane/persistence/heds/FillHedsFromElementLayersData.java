@@ -502,7 +502,7 @@ public class FillHedsFromElementLayersData {
 
     }
     Face face = new Face(faceId, loop);
-    face.setPlanarSubdivision(planarSubdivision);
+    face.setSolid(planarSubdivision);
     loop.setFace(face);
     planarSubdivision.getFacesList().add(face);
     LinkedList<Face> faces = heModel.getFacesList();

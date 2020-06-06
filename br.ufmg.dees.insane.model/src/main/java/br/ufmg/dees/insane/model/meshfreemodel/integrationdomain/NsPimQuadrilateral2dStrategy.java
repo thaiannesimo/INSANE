@@ -88,7 +88,7 @@ public class NsPimQuadrilateral2dStrategy extends Smoothed2dStrategy {
        * to the vertex. It is assumed that the degeneration is the same for the whole 
        * smoohing domain.
        */
-      Face aux = this.getDomainDataStructure().getFacesWithTheVertex(vertex.getId()).getFirst();
+      Face aux = this.getDomainDataStructure().getFaces(vertex.getId()).getFirst();
       domain.setDg((Degeneration) aux.getValue(DataModel.DEGENERATION));
       
       /*
@@ -101,7 +101,7 @@ public class NsPimQuadrilateral2dStrategy extends Smoothed2dStrategy {
       
       //Loop over the faces connected to this vertex
       ListIterator<Face> faces = this.getDomainDataStructure()
-          .getFacesWithTheVertex(vertex.getId()).listIterator();
+          .getFaces(vertex.getId()).listIterator();
       while (faces.hasNext()) {
         Face face = faces.next();
         

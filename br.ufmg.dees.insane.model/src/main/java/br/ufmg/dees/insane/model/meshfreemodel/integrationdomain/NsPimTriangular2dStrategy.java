@@ -117,7 +117,7 @@ public class NsPimTriangular2dStrategy extends Smoothed2dStrategy {
        * to the vertex. It is assumed that the degeneration is the same for the whole 
        * smoohing domain.
        */
-      Face aux = this.getDomainDataStructure().getFacesWithTheVertex(vertex.getId()).getFirst();
+      Face aux = this.getDomainDataStructure().getFaces(vertex.getId()).getFirst();
       domain.setDg((Degeneration) aux.getValue(DataModel.DEGENERATION));
       
       /*
@@ -141,7 +141,7 @@ public class NsPimTriangular2dStrategy extends Smoothed2dStrategy {
       double area = 0.0; //The area of the domain
       
       //Loop over the faces connected by this vertex
-      ListIterator<Face> faces = this.getDomainDataStructure().getFacesWithTheVertex(vertex.getId()).listIterator();
+      ListIterator<Face> faces = this.getDomainDataStructure().getFaces(vertex.getId()).listIterator();
       while (faces.hasNext()) {
         face = faces.next();
         

@@ -143,8 +143,8 @@ public class ContoursNodalLayersResultsComposer implements Composable {
               Face t = polygons.get(k);
 
               boolean isLine = false;
-              String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-              String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+              String aux = (String) t.getSolid().getValue("AnalysisModel");
+              String aux1 = (String) t.getSolid().getValue("Shape");
               if (aux.trim().equals("TimoshenkoSpaceFrame")) {
                 isLine = true;
               } else if (aux.trim().equals("GFemTimoSpaceFrame")) {

@@ -115,7 +115,7 @@ public class T3Scheme extends SupportNodesStrategy {
        */
       if (isInsideEdge) {
         //Iteration over the list of faces containing this edge
-        ListIterator<Face> edgeFaces = domainTopology.getFacesWithTheEdge(edge).listIterator();
+        ListIterator<Face> edgeFaces = domainTopology.getFaces(edge).listIterator();
         Face edgeFace;
         while (edgeFaces.hasNext()) {
           edgeFace = edgeFaces.next();

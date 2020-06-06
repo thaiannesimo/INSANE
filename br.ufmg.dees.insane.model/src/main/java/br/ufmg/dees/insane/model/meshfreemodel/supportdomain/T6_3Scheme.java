@@ -131,7 +131,7 @@ public class T6_3Scheme extends SupportNodesStrategy {
             Face newFace = null;
 
             //Get the face associated to this edge that is not the current face
-            ListIterator<Face> edgeFaces = domainTopology.getFacesWithTheEdge(edge).listIterator();
+            ListIterator<Face> edgeFaces = domainTopology.getFaces(edge).listIterator();
             while (edgeFaces.hasNext()) {
               newFace = edgeFaces.next();
               if (!(newFace == face)) {
@@ -177,7 +177,7 @@ public class T6_3Scheme extends SupportNodesStrategy {
        */
       if (isInsideEdge) {
         //Iteration over the list of faces containing this edge
-        ListIterator<Face> edgeFaces = domainTopology.getFacesWithTheEdge(edge).listIterator();
+        ListIterator<Face> edgeFaces = domainTopology.getFaces(edge).listIterator();
         Face edgeFace;
         while (edgeFaces.hasNext()) {
           edgeFace = edgeFaces.next();

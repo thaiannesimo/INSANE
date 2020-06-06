@@ -173,8 +173,8 @@ public class ListElementsCommand implements Command {
 
     if (v1 != null && v2 != null && vDelete != null) {
       // getting the common faces
-      ArrayList<Face> f1 = controller.getModel().getFacesWithTheEdge(e1);
-      ArrayList<Face> f2 = controller.getModel().getFacesWithTheEdge(e2);
+      ArrayList<Face> f1 = controller.getModel().getFaces(e1);
+      ArrayList<Face> f2 = controller.getModel().getFaces(e2);
       ArrayList<Face> commonFacesList = new ArrayList<Face>();
 
       for (int i = 0; i < f1.size(); i++) { // for each face of the edge 1
@@ -232,7 +232,7 @@ public class ListElementsCommand implements Command {
           ConstructFace opMf = new ConstructFace(controller.getModel());
           opMf.addFace(heList);
           String id = commonFacesList.get(j).getId();
-          controller.getModel().getFacesList().getLast().setIndex(id);
+          controller.getModel().getFacesList().getLast().setId(id);
 
         } // end of "for j"
       }

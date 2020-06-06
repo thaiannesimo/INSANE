@@ -162,8 +162,8 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = faces.get(k);
 
       boolean isLine = false;
-      String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-      String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+      String aux = (String) t.getSolid().getValue("AnalysisModel");
+      String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
@@ -284,8 +284,8 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = modelFemMesh.getFace(faces.get(k).getId());
 
       boolean isLine = false;
-      String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-      String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+      String aux = (String) t.getSolid().getValue("AnalysisModel");
+      String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
@@ -396,8 +396,8 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = faces.get(k);
 
       boolean isLine = false;
-      String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-      String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+      String aux = (String) t.getSolid().getValue("AnalysisModel");
+      String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
@@ -534,8 +534,8 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = modelFemMesh.getFace(faces.get(k).getId());
 
       boolean isLine = false;
-      String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-      String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+      String aux = (String) t.getSolid().getValue("AnalysisModel");
+      String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
