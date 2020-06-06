@@ -1460,7 +1460,21 @@ public class FemAssembler implements Assembler, Serializable {
 
   @Override
   public IVector setProportionalLoad() throws Exception {
-    return this.setProportionalLoad(0.0);
+    IVector efv = new IVector(this.getSizeOfXu());
+    efv.zero();
+    LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
+    Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+    while (ite.hasNext()) {
+      LoadCase lcase = ite.next();
+      if (lcase.isIncremental()) {
+        this.setLoading(lcase, 0.0);
+        efv = this.getEp();
+        //IVector aux = new IVector(this.getSizeOfXu());
+        //aux.sub(this.getNp(), new IVector(this.getSizeOfXu()); //need to be fixed to perform non linear analysis with prescribed displacements
+        efv.add(this.getNp());
+      }
+    }
+    return efv;
   }
 
   @Override

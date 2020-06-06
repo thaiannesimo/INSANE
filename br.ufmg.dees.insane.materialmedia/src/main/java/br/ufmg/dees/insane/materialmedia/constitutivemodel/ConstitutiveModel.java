@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensor;
@@ -60,12 +63,15 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmThemodyn
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfgiCmDeviatoricVolumetricMicroPolarMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVree;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVreeCyclic;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmIfiDamage;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmKPlateSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChaboche;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChabocheCyclic;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMaterialPointLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsCyclic;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsDruckerPrager;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsMisesDruckerPrager;
@@ -83,6 +89,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmOliver;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmRmPlateSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCsda;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCyclic;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMicropolarMazarsA;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMicropolarMazarsB;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJu;
@@ -126,9 +133,6 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * A class representing a Constitutive Model.
@@ -515,6 +519,12 @@ public abstract class ConstitutiveModel {
       SlfiCmMazars filter = new SlfiCmMazars();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_Mazars_Cyclic")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Mazars_Cyclic");
+      SlfiCmMazarsCyclic filter = new SlfiCmMazarsCyclic();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     if (constModel.equals("SLFICM_Modified_Mazars")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Modified_Mazars");
@@ -545,6 +555,12 @@ public abstract class ConstitutiveModel {
       SlfiCmDeVree filter = new SlfiCmDeVree();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_SIDamage_DeVree_Cyclic")) {
+        cm = new UcmSingleLoadingFunction();
+        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_DeVree_Cyclic");
+        SlfiCmDeVreeCyclic filter = new SlfiCmDeVreeCyclic();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      }
     if (constModel.equals("SLFICM_NonLocal_SIDamage_DeVree")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SIDamage_DeVree");
@@ -569,6 +585,14 @@ public abstract class ConstitutiveModel {
       SlfiCmLemaitreChaboche filter = new SlfiCmLemaitreChaboche();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    // BRUNA BEGIN
+    if(constModel.equals("SLFICM_SIDamage_LemaitreChaboche_Cyclic")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_LemaitreChaboche_Cyclic");
+      SlfiCmLemaitreChabocheCyclic filter = new SlfiCmLemaitreChabocheCyclic();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    // BRUNA END
     if (constModel.equals("SLFICM_SIDamage_Micropolar_LemaitreChaboche")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micropolar_LemaitreChaboche");
@@ -694,6 +718,12 @@ public abstract class ConstitutiveModel {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Mazars");
       SlfiCmSiDamageMazars filter = new SlfiCmSiDamageMazars();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_SIDamage_Mazars_Cyclic")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Mazars_Cyclic");
+      SlfiCmSiDamageMazarsCyclic filter = new SlfiCmSiDamageMazarsCyclic();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_SIDamage_Mazars_CrackCSDA")) {
