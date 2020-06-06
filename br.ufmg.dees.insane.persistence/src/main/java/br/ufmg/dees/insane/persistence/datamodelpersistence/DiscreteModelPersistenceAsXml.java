@@ -5676,38 +5676,54 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			Node node = nodes.next();
 			double x = node.getX();
 			double y = node.getY();
-			
+
 			double r = Math.sqrt(x*x + y*y);
-			double sinTheta = y / r;
-			double cosTheta = x / r;
-			double sin2Theta = 2.0 * sinTheta * cosTheta;
-			double cos2Theta = 1.0 - 2.0 * sinTheta * sinTheta;
 
-			//analytical displacements
-			double ur = load * (r * ((kMod - 1.0) / 2.0 + cos2Theta) 
-					+ holeRadius * holeRadius * (1.0 + (1.0 + kMod) * cos2Theta) / r 
-					- Math.pow(holeRadius, 4) * cos2Theta / Math.pow(r, 3)) 
-					/ (4.0 * shearMod);
-			double uTheta = load * ((1.0 - kMod) * Math.pow(holeRadius, 2) / r 
-					- r - Math.pow(holeRadius, 4) / Math.pow(r, 3)) 
-					* sin2Theta / (4.0 * shearMod);
-			double ux = ur * cosTheta - uTheta * sinTheta;
-			double uy = ur * sinTheta + uTheta * cosTheta;
+			if (r <= 2.0) {
 
-			denominatorDx += Math.abs(ux);
-			denominatorDy += Math.abs(uy);
+				double sinTheta = y / r;
+				double cosTheta = x / r;
+				double sin2Theta = 2.0 * sinTheta * cosTheta;
+				double cos2Theta = 1.0 - 2.0 * sinTheta * sinTheta;
+				double sin3Theta = 3.0 * sinTheta - 4.0 * Math.pow(sinTheta, 3);
+				double cos3Theta = 4.0 * Math.pow(cosTheta, 3) - 3.0 * cosTheta;
 
-			squaredDenominatorDx += ux * ux;
-			squaredDenominatorDy += uy * uy;
+				//analytical displacements
+				/*
+				 * double ur = load * (r * ((kMod - 1.0) / 2.0 + cos2Theta) + holeRadius *
+				 * holeRadius * (1.0 + (1.0 + kMod) * cos2Theta) / r - Math.pow(holeRadius, 4) *
+				 * cos2Theta / Math.pow(r, 3)) / (4.0 * shearMod); double uTheta = load * ((1.0
+				 * - kMod) * Math.pow(holeRadius, 2) / r - r - Math.pow(holeRadius, 4) /
+				 * Math.pow(r, 3)) sin2Theta / (4.0 * shearMod); double ux = ur * cosTheta -
+				 * uTheta * sinTheta; double uy = ur * sinTheta + uTheta * cosTheta;
+				 */
+				/*
+				 * Analytical displacement from the book "SMOOTHED POINT INTERPOLATION METHODS:
+				 * G Space Theory and Weakened Weak Forms", by G.R. Liu and G.Y. Zhang
+				 */
+				double ux = load * holeRadius * (r * (kMod + 1.0) * cosTheta / holeRadius 
+						+ 2.0 * holeRadius * ((1.0 + kMod) * cosTheta + cos3Theta) / r 
+						- 2.0 * Math.pow(holeRadius, 3) * cos3Theta / Math.pow(r, 3)) / (8.0 * shearMod);
+				double uy = load * holeRadius * (r * (kMod - 3.0) * sinTheta / holeRadius 
+						+ 2.0 * holeRadius * ((1.0 - kMod) * sinTheta + sin3Theta) / r 
+						- 2.0 * Math.pow(holeRadius, 3) * sin3Theta / Math.pow(r, 3)) / (8.0 * shearMod); 
 
-			ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
-			numeratorDx += Math.abs(ux - stateVariables.get(0));
-			numeratorDy += Math.abs(uy - stateVariables.get(1));
+				denominatorDx += Math.abs(ux);
+				denominatorDy += Math.abs(uy);
 
-			squaredNumeratorDx += Math.pow((ux - stateVariables.get(0)), 2);
-			squaredNumeratorDy += Math.pow((uy - stateVariables.get(1)), 2);
+				squaredDenominatorDx += ux * ux;
+				squaredDenominatorDy += uy * uy;
+
+				ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
+				numeratorDx += Math.abs(ux - stateVariables.get(0));
+				numeratorDy += Math.abs(uy - stateVariables.get(1));
+
+				squaredNumeratorDx += Math.pow((ux - stateVariables.get(0)), 2);
+				squaredNumeratorDy += Math.pow((uy - stateVariables.get(1)), 2);
+			}
+
+
 		}
-
 		double[] error = {numeratorDx/denominatorDx, numeratorDy/denominatorDy, 
 				Math.sqrt(squaredNumeratorDx / squaredDenominatorDx), 
 				Math.sqrt(squaredNumeratorDy / squaredDenominatorDy)};
@@ -5721,7 +5737,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		double shearMod = elasticModulus / (2.0 * (1.0 + poisson));
 		double load = 1.0;
 		double holeRadius = 1.0;
-		
+
 		double strainEnergy = 0.0;
 		double totalArea = 0.0;
 
@@ -5729,57 +5745,62 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		while (smoothingDomains.hasNext()) {
 			IntegrationDomain smoothingDomain = smoothingDomains.next();
 			Degeneration dg = ((SmoothingDomain) smoothingDomain).getDg();
-			
-			double area = (double) smoothingDomain.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+
 			double x = dg.getRepresentation().getCartesianCoords().getX();
 			double y = dg.getRepresentation().getCartesianCoords().getY();
 			double r = Math.sqrt(x*x + y*y);
-			double sinTheta = y / r;
-			double cosTheta = x / r;
-			double sin2Theta = 2.0 * sinTheta * cosTheta;
-			double cos2Theta = 1.0 - 2.0 * sinTheta * sinTheta;
-			double sin4Theta = 2.0 * sin2Theta * cos2Theta;
-			double cos4Theta = 1.0 - 2.0 * sin2Theta * sin2Theta;
-			
-			//Numerical stresses and strains
-			IVector intVar = ((SmoothingDomain) smoothingDomain).getPointInternalVariables();
-			double exx = intVar.getElement(0);
-			double eyy = intVar.getElement(1);
-			double gammaxy = intVar.getElement(2);
-			IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-			double sxx = dualIntVar.getElement(0);
-			double syy = dualIntVar.getElement(1);
-			double sxy = dualIntVar.getElement(2);
-			
-			//Analytical stresses and strains
-			double sxxAn = load * (1.0 - Math.pow(holeRadius, 2) * (3.0 * cos2Theta / 2.0 + cos4Theta) / Math.pow(r, 2) 
-					+ 3.0 * Math.pow(holeRadius, 4) * cos4Theta / (2.0 * Math.pow(r, 4)));
-			double syyAn = -load * Math.pow(holeRadius, 2) * (0.5 * cos2Theta - cos4Theta) / Math.pow(r, 2) 
-					- 3.0 * Math.pow(holeRadius, 4) * cos4Theta / (2.0 * Math.pow(r, 4));
-			double sxyAn = -load * Math.pow(holeRadius, 2) * (0.5 * sin2Theta + sin4Theta) / Math.pow(r, 2) 
-					+ 3.0 * Math.pow(holeRadius, 4) * sin4Theta / (2.0 * Math.pow(r, 4));
-			IVector stresses = new IVector(3);
-			stresses.setElement(0, sxxAn);
-			stresses.setElement(1, syyAn);
-			stresses.setElement(2, sxyAn);
-			IMatrix constMatrix = new IMatrix(3, 3);
-			constMatrix.setElement(0, 0, 1/elasticModulus);
-			constMatrix.setElement(0, 1, -poisson/elasticModulus);
-			constMatrix.setElement(1, 0, -poisson / elasticModulus);
-			constMatrix.setElement(1, 1, 1/elasticModulus);
-			constMatrix.setElement(2, 2, 1.0 / shearMod);
-			IVector strainsAn = constMatrix.mul(stresses);
-			double exxAn = strainsAn.getElement(0);
-			double eyyAn = strainsAn.getElement(1);
-			double gammaxyAn = strainsAn.getElement(2);
-			
-			strainEnergy += ((exx - exxAn) * (sxx - sxxAn) 
-					+ (eyy - eyyAn) * (syy - syyAn) 
-					+ (gammaxy - gammaxyAn) * (sxy - sxyAn)) * area;
-			totalArea += area;
 
+			if (r <= 2.0) {
+
+				double area = (double) smoothingDomain.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+
+				double sinTheta = y / r;
+				double cosTheta = x / r;
+				double sin2Theta = 2.0 * sinTheta * cosTheta;
+				double cos2Theta = 1.0 - 2.0 * sinTheta * sinTheta;
+				double sin4Theta = 2.0 * sin2Theta * cos2Theta;
+				double cos4Theta = 1.0 - 2.0 * sin2Theta * sin2Theta;
+
+				//Numerical stresses and strains
+				IVector intVar = ((SmoothingDomain) smoothingDomain).getPointInternalVariables();
+				double exx = intVar.getElement(0);
+				double eyy = intVar.getElement(1);
+				double gammaxy = intVar.getElement(2);
+				IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+				double sxx = dualIntVar.getElement(0);
+				double syy = dualIntVar.getElement(1);
+				double sxy = dualIntVar.getElement(2);
+
+				//Analytical stresses and strains
+				double sxxAn = load * (1.0 - Math.pow(holeRadius, 2) * (3.0 * cos2Theta / 2.0 + cos4Theta) / Math.pow(r, 2) 
+						+ 3.0 * Math.pow(holeRadius, 4) * cos4Theta / (2.0 * Math.pow(r, 4)));
+				double syyAn = -load * Math.pow(holeRadius, 2) * (0.5 * cos2Theta - cos4Theta) / Math.pow(r, 2) 
+						- 3.0 * Math.pow(holeRadius, 4) * cos4Theta / (2.0 * Math.pow(r, 4));
+				double sxyAn = -load * Math.pow(holeRadius, 2) * (0.5 * sin2Theta + sin4Theta) / Math.pow(r, 2) 
+						+ 3.0 * Math.pow(holeRadius, 4) * sin4Theta / (2.0 * Math.pow(r, 4));
+				IVector stresses = new IVector(3);
+				stresses.setElement(0, sxxAn);
+				stresses.setElement(1, syyAn);
+				stresses.setElement(2, sxyAn);
+				IMatrix constMatrix = new IMatrix(3, 3);
+				constMatrix.setElement(0, 0, 1/elasticModulus);
+				constMatrix.setElement(0, 1, -poisson/elasticModulus);
+				constMatrix.setElement(1, 0, -poisson / elasticModulus);
+				constMatrix.setElement(1, 1, 1/elasticModulus);
+				constMatrix.setElement(2, 2, 1.0 / shearMod);
+				IVector strainsAn = constMatrix.mul(stresses);
+				double exxAn = strainsAn.getElement(0);
+				double eyyAn = strainsAn.getElement(1);
+				double gammaxyAn = strainsAn.getElement(2);
+
+				strainEnergy += ((exx - exxAn) * (sxx - sxxAn) 
+						+ (eyy - eyyAn) * (syy - syyAn) 
+						+ (gammaxy - gammaxyAn) * (sxy - sxyAn)) * area;
+				totalArea += area;
+
+			}
 		}
-		
+
 		strainEnergy = 0.5 * strainEnergy;
 		strainEnergy = Math.sqrt(strainEnergy) / totalArea;
 
