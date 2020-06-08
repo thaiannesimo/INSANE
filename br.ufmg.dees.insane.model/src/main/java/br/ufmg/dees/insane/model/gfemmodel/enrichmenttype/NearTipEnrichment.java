@@ -26,35 +26,75 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.ArrayList;
 
 /**
  * A class representing a near tip enrichment.
  * 
- * @author Mohammad Malekan, Felicio Barros
- * @since June 2016
- * @see Enriched element-free galerkin methods for crack tip fields, Fleming et
- *      al., Int. J. Numer. Meth. Engng, 40(8):1483-1504, 1997.
+ * @author Thaianne Oliveira, Felicio Barros
+ * @since June 2020
+ * @see BELYTSCHKO, T. and BLACK, T. Elastic crack growth in finite elements
+ *      with minimal remeshing. International Journal for Numerical Methods in
+ *      Engineering 45, 601-620, 1999.
  */
 public class NearTipEnrichment extends EnrichmentType {
 
-  private LefmCrackGrowthByGfem crackgrowthByGFEM;
+  /** The label of this Enrichment. */
   private String label;
+
+  /**
+   * Crack tip coordinates point
+   */
+
   private ArrayList<Double> initialPoint = new ArrayList<Double>();
-  private double theta0; // distance between direction of the crack (in the
-  // way of crack growing) and cartesian coordinate x
-  // --> more information see pag 170 Finite Element Analysis B. Szabo and I.
-  // Babuska 1991
+
+  /**
+   * Distance between direction of the crack (in the way of crack growing) and
+   * cartesian coordinate x --> more information see pag 170 Finite Element
+   * Analysis B. Szabo and I. Babuska 1991
+   */
+
+  private double theta0;
+
+  /**
+   * Polar coordinate r of an analysis point, measured relatively to the crack
+   * tip.
+   */
+
+  private double r;
+
+  /**
+   * Polar coordinate theta of an analysis point, measured relatively to the
+   * crack tip.
+   */
+
+  private double theta;
+
+  /**
+   * Arraylist that saves the value of all enrichment functions at a node
+   */
+
+  private ArrayList<Double> functionAtTheNode;
+
+  /**
+   * IPoint3d used to represent the intersection point of the crack line with an
+   * elements edge. Used to allow numerical integration with triangular
+   * subdivision.
+   */
+
+  private IPoint3d crackIntersectionPoint;
 
   @Override
   public String getLabel() {
@@ -67,78 +107,88 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   @Override
+  public int getNumberOfParameters() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
+      ElementNode currentNode, Element element) {
+
+    IPoint3d firstPoint = null;
+    IPoint3d secondPoint = null;
+    // this.setCrackTipCoordsByElementKeys(firstPoint, secondPoint, element,
+    // currentNode);
 
     double xi = currentNode.getX();
     double yi = currentNode.getY();
 
-    // double cost = Math.cos(this.theta0);
-    // double sint = Math.sin(this.theta0);
+    double cost = Math.cos(this.theta0);
+    double sent = Math.sin(this.theta0);
 
-    double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
-    double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
+    double rP = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
+    double thetaP = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
 
-    theta = theta - this.theta0;
-    if (theta > Math.PI) {
-      theta = theta - 2 * Math.PI;
-    } else if (theta < -Math.PI) {
-      theta = theta + 2 * Math.PI;
+    thetaP = thetaP - this.theta0;
+    if (thetaP > Math.PI) {
+      thetaP = thetaP - 2 * Math.PI;
+    } else if (thetaP < -Math.PI) {
+      thetaP = thetaP + 2 * Math.PI;
     }
 
-    // IVector coordinates = new IVector(2);
-    // coordinates.setElement(0, xi);
-    // coordinates.setElement(1, yi);
-    //
-    // double ri = this.geometricProperties(coordinates).get(0);
-    // double thetai = this.geometricProperties(coordinates).get(1);
-    //
-    // thetai = thetai - this.theta0;
-    // if (thetai > Math.PI) {
-    // thetai = thetai - 2 * Math.PI;
-    // } else if (thetai < (-Math.PI)) {
-    // thetai = thetai + 2 * Math.PI;
-    // }
+    this.setR(rP);
+    this.setTheta(thetaP);
 
-    double B1 = Math.sqrt(r) * Math.sin(theta / 2);
-    // double B1IEps = Math.sqrt(ri) * Math.sin(thetai / 2);
+    IVector coordinates = new IVector(2);
+    coordinates.setElement(0, xi);
+    coordinates.setElement(1, yi);
 
-    double B2 = Math.sqrt(r) * Math.cos(theta / 2);
-    // double B2IEps = Math.sqrt(ri) * Math.cos(thetai / 2);
+    double rI = this.geometricProperties(coordinates).get(0);
+    double thetaI = this.geometricProperties(coordinates).get(1);
 
-    double B3 = Math.sqrt(r) * Math.sin(theta / 2) * Math.sin(theta);
-    // double B3IEps = Math.sqrt(ri) * Math.sin(thetai / 2) * Math.sin(thetai);
+    thetaI = thetaI - this.theta0;
+    if (thetaI > Math.PI) {
+      thetaI = thetaI - 2 * Math.PI;
+    } else if (thetaI < (-Math.PI)) {
+      thetaI = thetaI + 2 * Math.PI;
+    }
 
-    double B4 = Math.sqrt(r) * Math.cos(theta / 2) * Math.sin(theta);
-    // double B4IEps = Math.sqrt(ri) * Math.cos(thetai / 2) * Math.sin(thetai);
+    ArrayList<Double> fI = new ArrayList<Double>();
+    this.fillEnrichmentFunctionsArray(fI);
+    this.functionAtTheNode = new ArrayList<Double>();
+    this.setFunctionAtTheNode(rI, thetaI);
 
-    ArrayList<Double> multipliersBx = new ArrayList<Double>();
-    ArrayList<Double> multipliersBy = new ArrayList<Double>();
-    // ArrayList<Double> multipliersB3 = new ArrayList<Double>();
-    // ArrayList<Double> multipliersB4 = new ArrayList<Double>();
+    ArrayList<Double> phiI = new ArrayList<Double>();
+    ArrayList<Double> phiIAtTheNode = new ArrayList<Double>();
 
-    // double B1, B2, B3, B4;
-    // B1 = B1Eps * cost - phiEta * sent;
-    // phiI = phiIEps * cost - phiIEta * sent;
-    multipliersBx.add(B1);
-    multipliersBx.add(B2);
-    multipliersBx.add(B3);
-    multipliersBx.add(B4);
+    // X Direction
 
-    multipliersBy.add(B1);
-    multipliersBy.add(B2);
-    multipliersBy.add(B3);
-    multipliersBy.add(B4);
-    // multipliersB3.add(B3);
-    // multipliersB4.add(B4);
+    this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, fI, phiI);
+    this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, this.functionAtTheNode,
+        phiIAtTheNode);
 
-    // all nodal dofs have the same multiplier, then:
+    ArrayList<Double> multipliersX = new ArrayList<Double>();
+
+    this.normalizeAndMakeFunctionZeroAtThetNode(phiI, phiIAtTheNode, multipliersX);
+
+    // Y Direction
+
+    phiI = new ArrayList<Double>();
+    phiIAtTheNode = new ArrayList<Double>();
+
+    this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, fI, phiI);
+    this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, this.functionAtTheNode,
+        phiIAtTheNode);
+
+    ArrayList<Double> multipliersY = new ArrayList<Double>();
+
+    this.normalizeAndMakeFunctionZeroAtThetNode(phiI, phiIAtTheNode, multipliersY);
+
     ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
 
-    multipliers.add(multipliersBx);
-    multipliers.add(multipliersBy);
-    // multipliers.add(multipliersB3);
-    // multipliers.add(multipliersB4);
+    multipliers.add(multipliersX);
+    multipliers.add(multipliersY);
 
     return multipliers;
   }
@@ -150,130 +200,87 @@ public class NearTipEnrichment extends EnrichmentType {
     double x0 = initialPoint.get(0);
     double y0 = initialPoint.get(1);
 
-    double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
-    double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
+    double a = naturalCoordsInGlobalCoords.getElement(0);
+    double b = naturalCoordsInGlobalCoords.getElement(1);
 
-    double sint = Math.sin(this.theta0);
+    double sent = Math.sin(this.theta0);
     double cost = Math.cos(this.theta0);
 
-    theta = theta - this.theta0;
-    if (theta > Math.PI) {
-      theta = theta - 2 * Math.PI;
-    } else if (theta < ((-1) * Math.PI)) {
-      theta = theta + 2 * Math.PI;
+    ArrayList<Double> dfDr = new ArrayList<Double>();
+    ArrayList<Double> dfDtheta = new ArrayList<Double>();
+
+    this.fillEnrichmentFunctionsDerivativesArrays(dfDr, dfDtheta);
+
+    ArrayList<Double> dfDksi = new ArrayList<Double>();
+    ArrayList<Double> dfDeta = new ArrayList<Double>();
+
+    // Derivatives related to ksi
+
+    double dr = ((a - x0) * cost + (b - y0) * sent) / r;
+    double dtheta = -(-(a - x0) * sent + (b - y0) * cost) / Math.pow(r, 2);
+
+    for (int i = 0; i < dfDr.size(); i++) {
+      dfDksi.add(dfDr.get(i) * dr + dfDtheta.get(i) * dtheta);
     }
 
-    IVector nodalPointCoordsInGlobalCoords = new IVector(2);
-    nodalPointCoordsInGlobalCoords.setElement(0, currentNode.getX());
-    nodalPointCoordsInGlobalCoords.setElement(1, currentNode.getY());
+    dfDksi.trimToSize();
 
-    double ri = this.geometricProperties(nodalPointCoordsInGlobalCoords).get(0);
-    double thetaI = this.geometricProperties(nodalPointCoordsInGlobalCoords).get(1);
+    // Derivatives related to eta
 
-    thetaI = thetaI - this.theta0;
-    if (thetaI > Math.PI) {
-      thetaI = thetaI - 2 * Math.PI;
-    } else if (thetaI < -Math.PI) {
-      thetaI = thetaI + 2 * Math.PI;
+    dr = (-(a - x0) * sent + (b - y0) * cost) / r;
+    dtheta = ((a - x0) * cost + (b - y0) * sent) / Math.pow(r, 2);
+
+    for (int i = 0; i < dfDr.size(); i++) {
+      dfDeta.add(dfDr.get(i) * dr + dfDtheta.get(i) * dtheta);
     }
 
-    // derivatives w.r.t the Epsilon
-    double B1_I = Math.sqrt(ri) * Math.sin(thetaI / 2);
-    double dB1Deps = -Math.pow(r, -1 / 2) * Math.sin(theta / 2) / 2;
+    dfDeta.trimToSize();
 
-    double B2_I = Math.sqrt(ri) * Math.cos(thetaI / 2);
-    double dB2Deps = Math.pow(r, -1 / 2) * Math.cos(theta / 2) / 2;
+    ArrayList<Double> dPhiIDx = new ArrayList<Double>();
+    ArrayList<Double> phiIAtTheNode = new ArrayList<Double>();
 
-    double B3_I = Math.sqrt(ri) * Math.sin(thetaI / 2) * Math.sin(thetaI);
-    double dB3Deps = -Math.pow(r, -1 / 2) * Math.sin(3 * theta / 2) * Math.sin(theta) / 2;
+    // X Direction
 
-    double B4_I = Math.sqrt(ri) * Math.cos(thetaI / 2) * Math.sin(thetaI);
-    double dB4Deps = -Math.pow(r, -1 / 2) * Math.cos(3 * theta / 2) * Math.sin(theta) / 2;
+    this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, this.functionAtTheNode,
+        phiIAtTheNode);
 
-    // derivatives w.r.t the eta
-    double dB1Deta = Math.pow(r, -1 / 2) * Math.cos(theta / 2) / 2;
-    double dB2Deta = Math.pow(r, -1 / 2) * Math.sin(theta / 2) / 2;
-    double dB3Deta = Math.pow(r, -1 / 2) * (Math.sin(theta / 2) + Math.sin(3 * theta / 2) * Math.cos(theta)) / 2;
-    double dB4Deta = Math.pow(r, -1 / 2) * (Math.cos(theta / 2) + Math.cos(3 * theta / 2) * Math.cos(theta)) / 2;
+    ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
 
-    double phiI = 0;
-    double dBdx = 0;
-
-    // w.r.t X
-    ArrayList<Double> multipliersDBx = new ArrayList<Double>();
-    // B1
-    dBdx = dB1Deps * cost - dB1Deta * sint;
-    phiI = B1_I * cost - B1_I * sint;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI; // !Normalizing on the point (x_i, y_i)
+    for (int i = 0; i < dfDksi.size(); i++) {
+      dPhiIDx.add(dfDksi.get(i) * Math.pow(cost, 2) + dfDeta.get(i) * Math.pow(sent, 2)
+          - (dfDeta.get(i) + dfDksi.get(i)) * sent * cost);
     }
-    multipliersDBx.add(dBdx);
 
-    // B2
-    dBdx = dB2Deps * cost - dB2Deta * sint;
-    phiI = B2_I * cost - B2_I * sint;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
+    dPhiIDx.trimToSize();
+
+    this.normalizeDerivatives(dPhiIDx, phiIAtTheNode, xDerivedMult1);
+
+    // Y Direction
+
+    dPhiIDx = new ArrayList<Double>();
+    phiIAtTheNode = new ArrayList<Double>();
+
+    this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, this.functionAtTheNode,
+        phiIAtTheNode);
+
+    ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
+
+    for (int i = 0; i < dfDksi.size(); i++) {
+      dPhiIDx.add((dfDksi.get(i) - dfDeta.get(i)) * (sent * cost) - dfDeta.get(i) * Math.pow(sent, 2)
+          + dfDksi.get(i) * Math.pow(cost, 2));
     }
-    multipliersDBx.add(dBdx);
 
-    // B3
-    dBdx = dB3Deps * cost - dB3Deta * sint;
-    phiI = B3_I * cost - B3_I * sint;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
-    }
-    multipliersDBx.add(dBdx);
+    dPhiIDx.trimToSize();
 
-    // B4
-    dBdx = dB4Deps * cost - dB4Deta * sint;
-    phiI = B4_I * cost - B4_I * sint;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
-    }
-    multipliersDBx.add(dBdx);
+    this.normalizeDerivatives(dPhiIDx, phiIAtTheNode, xDerivedMult2);
 
-    // w.r.t Y
-    ArrayList<Double> multipliersDBy = new ArrayList<Double>();
-    // B1
-    dBdx = dB1Deps * sint + dB1Deta * cost;
-    phiI = B1_I * sint + B1_I * cost;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
-    }
-    multipliersDBy.add(dBdx);
-
-    // B2
-    dBdx = dB2Deps * sint + dB2Deta * cost;
-    phiI = B2_I * sint + B2_I * cost;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
-    }
-    multipliersDBy.add(dBdx);
-
-    // B3
-    dBdx = dB3Deps * sint + dB3Deta * cost;
-    phiI = B3_I * sint + B3_I * cost;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
-    }
-    multipliersDBy.add(dBdx);
-
-    // B4
-    dBdx = dB4Deps * sint + dB4Deta * cost;
-    phiI = B4_I * sint + B4_I * cost;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
-    }
-    multipliersDBy.add(dBdx);
-
-    // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    xDerivedMult.add(multipliersDBx);
-    xDerivedMult.add(multipliersDBy);
+    xDerivedMult.add(xDerivedMult1);
+    xDerivedMult.add(xDerivedMult2);
 
     return xDerivedMult;
+
   }
 
   @Override
@@ -283,134 +290,128 @@ public class NearTipEnrichment extends EnrichmentType {
     double x0 = initialPoint.get(0);
     double y0 = initialPoint.get(1);
 
-    double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
-    double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
+    double a = naturalCoordsInGlobalCoords.getElement(0);
+    double b = naturalCoordsInGlobalCoords.getElement(1);
 
-    double sint = Math.sin(this.theta0);
+    double sent = Math.sin(this.theta0);
     double cost = Math.cos(this.theta0);
 
-    theta = theta - this.theta0;
-    if (theta > Math.PI) {
-      theta = theta - 2 * Math.PI;
-    } else if (theta < ((-1) * Math.PI)) {
-      theta = theta + 2 * Math.PI;
+    ArrayList<Double> dfDr = new ArrayList<Double>();
+    ArrayList<Double> dfDtheta = new ArrayList<Double>();
+
+    this.fillEnrichmentFunctionsDerivativesArrays(dfDr, dfDtheta);
+
+    ArrayList<Double> dfDksi = new ArrayList<Double>();
+    ArrayList<Double> dfDeta = new ArrayList<Double>();
+
+    // Derivatives related to ksi
+
+    double dr = ((a - x0) * cost + (b - y0) * sent) / r;
+    double dtheta = -(-(a - x0) * sent + (b - y0) * cost) / Math.pow(r, 2);
+
+    for (int i = 0; i < dfDr.size(); i++) {
+      dfDksi.add(dfDr.get(i) * dr + dfDtheta.get(i) * dtheta);
     }
 
-    IVector nodalPointCoordsInGlobalCoords = new IVector(2);
-    nodalPointCoordsInGlobalCoords.setElement(0, currentNode.getX());
-    nodalPointCoordsInGlobalCoords.setElement(1, currentNode.getY());
+    dfDksi.trimToSize();
 
-    double ri = this.geometricProperties(nodalPointCoordsInGlobalCoords).get(0);
-    double thetaI = this.geometricProperties(nodalPointCoordsInGlobalCoords).get(1);
+    // Derivatives related to eta
 
-    thetaI = thetaI - this.theta0;
-    if (thetaI > Math.PI) {
-      thetaI = thetaI - 2 * Math.PI;
-    } else if (thetaI < -Math.PI) {
-      thetaI = thetaI + 2 * Math.PI;
+    dr = (-(a - x0) * sent + (b - y0) * cost) / r;
+    dtheta = ((a - x0) * cost + (b - y0) * sent) / Math.pow(r, 2);
+
+    for (int i = 0; i < dfDr.size(); i++) {
+      dfDeta.add(dfDr.get(i) * dr + dfDtheta.get(i) * dtheta);
     }
 
-    // derivatives w.r.t the Epsilon
-    double B1_I = Math.sqrt(ri) * Math.sin(thetaI / 2);
-    double dB1Deps = -Math.pow(r, -1 / 2) * Math.sin(theta / 2) / 2;
+    dfDeta.trimToSize();
 
-    double B2_I = Math.sqrt(ri) * Math.cos(thetaI / 2);
-    double dB2Deps = Math.pow(r, -1 / 2) * Math.cos(theta / 2) / 2;
+    ArrayList<Double> dPhiIDy = new ArrayList<Double>();
+    ArrayList<Double> phiIAtTheNode = new ArrayList<Double>();
 
-    double B3_I = Math.sqrt(ri) * Math.sin(thetaI / 2) * Math.sin(thetaI);
-    double dB3Deps = -Math.pow(r, -1 / 2) * Math.sin(3 * theta / 2) * Math.sin(theta) / 2;
+    // X Direction
 
-    double B4_I = Math.sqrt(ri) * Math.cos(thetaI / 2) * Math.sin(thetaI);
-    double dB4Deps = -Math.pow(r, -1 / 2) * Math.cos(3 * theta / 2) * Math.sin(theta) / 2;
+    this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, this.functionAtTheNode,
+        phiIAtTheNode);
 
-    // derivatives w.r.t the eta
-    double dB1Deta = Math.pow(r, -1 / 2) * Math.cos(theta / 2) / 2;
-    double dB2Deta = Math.pow(r, -1 / 2) * Math.sin(theta / 2) / 2;
-    double dB3Deta = Math.pow(r, -1 / 2) * (Math.sin(theta / 2) + Math.sin(3 * theta / 2) * Math.cos(theta)) / 2;
-    double dB4Deta = Math.pow(r, -1 / 2) * (Math.cos(theta / 2) + Math.cos(3 * theta / 2) * Math.cos(theta)) / 2;
+    ArrayList<Double> yDerivedMult1 = new ArrayList<Double>();
 
-    double phiI = 0;
-    double dBdx = 0;
-
-    // w.r.t X
-    ArrayList<Double> multipliersDBx = new ArrayList<Double>();
-    // B1
-    dBdx = dB1Deps * cost - dB1Deta * sint;
-    phiI = B1_I * cost - B1_I * sint;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI; // !Normalizing on the point (x_i, y_i)
+    for (int i = 0; i < dfDksi.size(); i++) {
+      dPhiIDy.add((dfDksi.get(i) - dfDeta.get(i)) * (sent * cost) - dfDksi.get(i) * Math.pow(sent, 2)
+          + dfDeta.get(i) * Math.pow(cost, 2));
     }
-    multipliersDBx.add(dBdx);
 
-    // B2
-    dBdx = dB2Deps * cost - dB2Deta * sint;
-    phiI = B2_I * cost - B2_I * sint;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
+    dPhiIDy.trimToSize();
+
+    this.normalizeDerivatives(dPhiIDy, phiIAtTheNode, yDerivedMult1);
+
+    // Y Direction
+
+    dPhiIDy = new ArrayList<Double>();
+    phiIAtTheNode = new ArrayList<Double>();
+
+    // X Direction
+
+    this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, this.functionAtTheNode,
+        phiIAtTheNode);
+
+    ArrayList<Double> yDerivedMult2 = new ArrayList<Double>();
+
+    for (int i = 0; i < dfDksi.size(); i++) {
+      dPhiIDy.add(dfDeta.get(i) * Math.pow(cost, 2) + dfDksi.get(i) * Math.pow(sent, 2)
+          + (dfDeta.get(i) + dfDksi.get(i)) * sent * cost);
     }
-    multipliersDBx.add(dBdx);
 
-    // B3
-    dBdx = dB3Deps * cost - dB3Deta * sint;
-    phiI = B3_I * cost - B3_I * sint;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
-    }
-    multipliersDBx.add(dBdx);
+    dPhiIDy.trimToSize();
 
-    // B4
-    dBdx = dB4Deps * cost - dB4Deta * sint;
-    phiI = B4_I * cost - B4_I * sint;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
-    }
-    multipliersDBx.add(dBdx);
+    this.normalizeDerivatives(dPhiIDy, phiIAtTheNode, yDerivedMult2);
 
-    // w.r.t Y
-    ArrayList<Double> multipliersDBy = new ArrayList<Double>();
-    // B1
-    dBdx = dB1Deps * sint + dB1Deta * cost;
-    phiI = B1_I * sint + B1_I * cost;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
-    }
-    multipliersDBy.add(dBdx);
-
-    // B2
-    dBdx = dB2Deps * sint + dB2Deta * cost;
-    phiI = B2_I * sint + B2_I * cost;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
-    }
-    multipliersDBy.add(dBdx);
-
-    // B3
-    dBdx = dB3Deps * sint + dB3Deta * cost;
-    phiI = B3_I * sint + B3_I * cost;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
-    }
-    multipliersDBy.add(dBdx);
-
-    // B4
-    dBdx = dB4Deps * sint + dB4Deta * cost;
-    phiI = B4_I * sint + B4_I * cost;
-    if (phiI != 0) {
-      dBdx = dBdx / phiI;
-    }
-    multipliersDBy.add(dBdx);
-
-    // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    yDerivedMult.add(multipliersDBx);
-    yDerivedMult.add(multipliersDBy);
+    yDerivedMult.add(yDerivedMult1);
+    yDerivedMult.add(yDerivedMult2);
 
     return yDerivedMult;
+
+  }
+
+  @Override
+  public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element localElement) {
+
+    ArrayList<Double> zDerivedMult = new ArrayList<Double>();
+
+    double a = naturalCoordsInGlobalCoords.getElement(0);
+    double b = naturalCoordsInGlobalCoords.getElement(1);
+    double c = naturalCoordsInGlobalCoords.getElement(2);
+
+    double[] g = new double[3];
+    g[0] = a;
+    g[1] = b;
+    g[2] = c;
+
+    IMatrix derivedShapeFunction = ((EnrichedShape) localElement.getShape()).getDerivedShapeFunction(g, localElement);
+
+    double[] nodalDisplacementOnDouble = localElement.getStateVariables();
+    IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+    for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
+      nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
+      nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i + 1]);
+    }
+
+    IMatrix derivedShapeFunctionZ = derivedShapeFunction.getRow2(2);
+
+    IMatrix zDevMultMatrix = derivedShapeFunctionZ.mul2(nodalDisplacement);
+
+    for (int i = 0; i < zDevMultMatrix.getNumCol(); i++) {
+      zDerivedMult.set(i, zDevMultMatrix.getElement(0, i));
+    }
+
+    return zDerivedMult;
   }
 
   /**
-   * @param coordinates coordinates.
+   * @param coordinates
+   *          coordinates.
    * @return list.
    */
   public ArrayList<Double> geometricProperties(IVector coordinates) {
@@ -454,12 +455,166 @@ public class NearTipEnrichment extends EnrichmentType {
         }
       }
     }
+
     // storing r and theta at ArrayList
     ArrayList<Double> geoProp = new ArrayList<Double>();
     geoProp.add(r);
     geoProp.add(theta);
 
     return geoProp;
+  }
+
+  /**
+   * Evaluates the enrichment functions values at the crack local system
+   * 
+   * @param fI
+   *          ArrayList to be filled with those values
+   */
+
+  public void fillEnrichmentFunctionsArray(ArrayList<Double> fI) {
+    fI.add(Math.sqrt(this.r) * Math.cos(this.theta / 2));
+    fI.add(Math.sqrt(this.r) * Math.sin(this.theta / 2));
+    fI.add(Math.sqrt(this.r) * Math.sin(this.theta / 2) * Math.sin(this.theta));
+    fI.add(Math.sqrt(this.r) * Math.cos(this.theta / 2) * Math.sin(this.theta));
+
+    fI.trimToSize();
+
+  }
+
+  /**
+   * Computes the enrichment functions derivatives values at the crack local
+   * system
+   * 
+   * @param dFdR
+   *          derivatives respectively to r
+   * @param dFdTheta
+   *          derivatives respectively to theta
+   */
+
+  public void fillEnrichmentFunctionsDerivativesArrays(ArrayList<Double> dFdR, ArrayList<Double> dFdTheta) {
+
+    dFdR.add(0.5 * Math.pow(this.r, -0.5) * Math.cos(this.theta / 2));
+    dFdTheta.add(-0.5 * Math.sqrt(this.r) * Math.sin(this.theta / 2));
+    dFdR.add(0.5 * Math.pow(this.r, -0.5) * Math.sin(this.theta / 2));
+    dFdTheta.add(0.5 * Math.sqrt(this.r) * Math.cos(this.theta / 2));
+    dFdR.add(0.5 * Math.pow(this.r, -0.5) * Math.sin(this.theta / 2) * Math.sin(this.theta));
+    dFdTheta.add(Math.sqrt(this.r)
+        * (0.5 * Math.cos(this.theta / 2) * Math.sin(this.theta) + Math.sin(this.theta / 2) * Math.cos(this.theta)));
+    dFdR.add(0.5 * Math.pow(this.r, -0.5) * Math.cos(this.theta / 2) * Math.sin(this.theta));
+    dFdTheta.add(Math.sqrt(this.r)
+        * (-0.5 * Math.sin(this.theta / 2) * Math.sin(this.theta) + Math.cos(this.theta / 2) * Math.cos(this.theta)));
+
+    dFdR.trimToSize();
+    dFdTheta.trimToSize();
+
+  }
+
+  /**
+   * Evaluates the enrichment functions values at the node to be enriched
+   * 
+   * @param rI
+   *          node polar coordinate, referred to the crack tip local system
+   * @param thetaI
+   *          node polar coordinate, referred to the crack tip local system
+   */
+
+  public void setFunctionAtTheNode(double rI, double thetaI) {
+
+    this.functionAtTheNode.add(Math.sqrt(rI) * Math.cos(thetaI / 2));
+    this.functionAtTheNode.add(Math.sqrt(rI) * Math.sin(thetaI / 2));
+    this.functionAtTheNode.add(Math.sqrt(rI) * Math.sin(thetaI / 2) * Math.sin(thetaI));
+    this.functionAtTheNode.add(Math.sqrt(rI) * Math.cos(thetaI / 2) * Math.sin(thetaI));
+
+    this.functionAtTheNode.trimToSize();
+
+  }
+
+  /**
+   * This method makes the transformation of enrichment functions values from
+   * local crack system to global cartesian system
+   * 
+   * @param direction
+   *          1, for X direction, 2 for Y direction
+   * @param cost
+   *          the cosine of theta0
+   * @param sent
+   *          the sine of theta0
+   * @param localFunctionsValues
+   *          ArrayList with the local value of enrichment functions
+   * @param globalFunctionsValues
+   *          ArrayList with the global value of enrichment functions
+   */
+
+  public void turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(int direction, double cost, double sent,
+      ArrayList<Double> localFunctionsValues, ArrayList<Double> globalFunctionsValues) {
+
+    if (direction == 1) {
+      for (int i = 0; i < localFunctionsValues.size(); i++) {
+        globalFunctionsValues.add(localFunctionsValues.get(i) * cost - localFunctionsValues.get(i) * sent);
+      }
+    } else if ((direction == 2)) {
+      for (int i = 0; i < localFunctionsValues.size(); i++) {
+        globalFunctionsValues.add(localFunctionsValues.get(i) * sent + localFunctionsValues.get(i) * cost);
+      }
+    }
+    globalFunctionsValues.trimToSize();
+
+  }
+
+  /**
+   * This method normalizes the enrichment functions multipliers respectively to
+   * their nodal values and the subtraction ensures that the enrichment function
+   * will be zero at the node. This allows the direct prescription of Dirichlet
+   * Boundary Conditions.
+   * 
+   * @param phiI
+   *          ArrayList with enrichment functions values at the Gauss point
+   * @param phiIAtTheNode
+   *          ArrayList with enrichment functions values at the node
+   * @param multipliers
+   *          Enrichment multipliers
+   */
+
+  public void normalizeAndMakeFunctionZeroAtThetNode(ArrayList<Double> phiI, ArrayList<Double> phiIAtTheNode,
+      ArrayList<Double> multipliers) {
+
+    double phi = 0.0;
+    for (int i = 0; i < phiI.size(); i++) {
+      if (phiIAtTheNode.get(i) != 0) {
+        phi = (phiI.get(i) / phiIAtTheNode.get(i)) - 1;
+      } else {
+        phi = phiI.get(i);
+      }
+      multipliers.add(phi);
+    }
+  }
+
+  /**
+   * This method normalizes the derivatives of enrichment functions multipliers
+   * respectively to their nodal values. This is done to maintain the
+   * consistency with the normalizeAndMakeFunctionZeroAtThetNode method.
+   * 
+   * @param dPhiI
+   *          ArrayList with enrichment functions derivatives values at the
+   *          Gauss point
+   * @param phiIAtTheNode
+   *          ArrayList with enrichment functions values at the node
+   * @param derivedMultipliers
+   *          X or Y Derived Enrichment multipliers
+   */
+
+  public void normalizeDerivatives(ArrayList<Double> dPhiI, ArrayList<Double> phiIAtTheNode,
+      ArrayList<Double> derivedMultipliers) {
+
+    double dPhi = 0.0;
+    for (int i = 0; i < dPhiI.size(); i++) {
+      if (phiIAtTheNode.get(i) != 0) {
+        dPhi = (dPhiI.get(i) / phiIAtTheNode.get(i));
+      } else {
+        dPhi = dPhiI.get(i);
+      }
+      derivedMultipliers.add(dPhi);
+    }
   }
 
   /**
@@ -470,7 +625,8 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   /**
-   * @param theta0 theta0
+   * @param theta0
+   *          theta0
    */
   public void setTheta0(double theta0) {
     this.theta0 = theta0;
@@ -484,23 +640,85 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   /**
-   * @param initialPoint points.
+   * @param initialPoint
+   *          points.
    */
   public void setInitialPoint(ArrayList<Double> initialPoint) {
     this.initialPoint = initialPoint;
   }
 
-  public void setDiscontinuity(LefmCrackGrowthByGfem crackgrowthByGFEM, IPoint3d initialPoint) {
-    this.crackgrowthByGFEM = crackgrowthByGFEM;
-    for (int i = 0; i < initialPoint.getCoords().length; i++) {
-      this.initialPoint.add(i, initialPoint.getCoords()[i]);
-    }
+  @Override
+  public int getAddedDofs() {
+    return 8;
   }
 
   @Override
-  public int getNumberOfParameters() {
-    // TODO Auto-generated method stub
-    return 0;
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+
+    return null;
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    return false;
+  }
+
+  /**
+   * @return r polar coordinate
+   */
+
+  public double getR() {
+    return r;
+  }
+
+  /**
+   * Set r polar coordinate value
+   * 
+   * @param r
+   *          polar coordinate
+   */
+
+  public void setR(double r) {
+    this.r = r;
+  }
+
+  /**
+   * @return theta polar coordinate
+   */
+
+  public double getTheta() {
+    return theta;
+  }
+
+  /**
+   * Set theta polar coordinate value
+   * 
+   * @param theta
+   *          polar coordinate angle
+   */
+
+  public void setTheta(double theta) {
+    this.theta = theta;
+  }
+
+  /**
+   * Enrichment function values computed at a node, in order to normalize
+   * enrichment multipliers
+   * 
+   * @return functionAtTheNode
+   */
+
+  public ArrayList<Double> getFunctionAtTheNode() {
+    return functionAtTheNode;
+  }
+
+  public IPoint3d getCrackIntersectionPoint() {
+    return crackIntersectionPoint;
+  }
+
+  public void setCrackIntersectionPoint(IPoint3d crackIntersectionPoint) {
+    this.crackIntersectionPoint = crackIntersectionPoint;
   }
 
   @Override
@@ -620,12 +838,6 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
       Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
     // TODO Auto-generated method stub
@@ -645,26 +857,5 @@ public class NearTipEnrichment extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
-
-  @Override
-  public int getAddedDofs() {
-    return 8;
-  }
-
-  @Override
-  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public boolean isThisACohesiveCrackEnrichment() {
-    // TODO Auto-generated method stub
-    return false;
-  }
-  
-  
-
 
 }
