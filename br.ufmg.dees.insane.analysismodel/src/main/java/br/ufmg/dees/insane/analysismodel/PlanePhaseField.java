@@ -11,6 +11,17 @@ public class PlanePhaseField extends Plane {
   private static final long serialVersionUID = 1L;
 
   @Override
+  public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
+    IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
+    for (int i = 0; i < (n.getSize()); i++) {
+      for (int j = 0; j < 3; j++) {
+        matrixN.setElement(j, (3 * i) + j, (n.getElement(i)));
+      }
+    }
+    return matrixN;
+  }
+  
+  @Override
   public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
