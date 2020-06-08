@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  *      with minimal remeshing. International Journal for Numerical Methods in
  *      Engineering 45, 601-620, 1999.
  */
-public class NearTipEnrichment extends EnrichmentType {
+public class BBCrackEnrichment extends EnrichmentType {
 
   /** The label of this Enrichment. */
   private String label;
@@ -67,20 +67,6 @@ public class NearTipEnrichment extends EnrichmentType {
    */
 
   private double theta0;
-
-  /**
-   * Polar coordinate r of an analysis point, measured relatively to the crack
-   * tip.
-   */
-
-  private double r;
-
-  /**
-   * Polar coordinate theta of an analysis point, measured relatively to the
-   * crack tip.
-   */
-
-  private double theta;
 
   /**
    * Arraylist that saves the value of all enrichment functions at a node
@@ -127,18 +113,15 @@ public class NearTipEnrichment extends EnrichmentType {
     double cost = Math.cos(this.theta0);
     double sent = Math.sin(this.theta0);
 
-    double rP = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
-    double thetaP = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
+    double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
+    double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
 
-    thetaP = thetaP - this.theta0;
-    if (thetaP > Math.PI) {
-      thetaP = thetaP - 2 * Math.PI;
-    } else if (thetaP < -Math.PI) {
-      thetaP = thetaP + 2 * Math.PI;
+    theta = theta - this.theta0;
+    if (theta > Math.PI) {
+      theta = theta - 2 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2 * Math.PI;
     }
-
-    this.setR(rP);
-    this.setTheta(thetaP);
 
     IVector coordinates = new IVector(2);
     coordinates.setElement(0, xi);
@@ -155,7 +138,7 @@ public class NearTipEnrichment extends EnrichmentType {
     }
 
     ArrayList<Double> fI = new ArrayList<Double>();
-    this.fillEnrichmentFunctionsArray(fI);
+    this.fillEnrichmentFunctionsArray(fI, r, theta);
     this.functionAtTheNode = new ArrayList<Double>();
     this.setFunctionAtTheNode(rI, thetaI);
 
@@ -202,14 +185,44 @@ public class NearTipEnrichment extends EnrichmentType {
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
+    
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
 
     double sent = Math.sin(this.theta0);
     double cost = Math.cos(this.theta0);
+    
+    double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
+    double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
+
+    theta = theta - this.theta0;
+    if (theta > Math.PI) {
+      theta = theta - 2 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2 * Math.PI;
+    }
+
+    IVector coordinates = new IVector(2);
+    coordinates.setElement(0, xi);
+    coordinates.setElement(1, yi);
+
+    double rI = this.geometricProperties(coordinates).get(0);
+    double thetaI = this.geometricProperties(coordinates).get(1);
+
+    thetaI = thetaI - this.theta0;
+    if (thetaI > Math.PI) {
+      thetaI = thetaI - 2 * Math.PI;
+    } else if (thetaI < (-Math.PI)) {
+      thetaI = thetaI + 2 * Math.PI;
+    }
+
+    this.functionAtTheNode = new ArrayList<Double>();
+    this.setFunctionAtTheNode(rI, thetaI);
 
     ArrayList<Double> dfDr = new ArrayList<Double>();
     ArrayList<Double> dfDtheta = new ArrayList<Double>();
 
-    this.fillEnrichmentFunctionsDerivativesArrays(dfDr, dfDtheta);
+    this.fillEnrichmentFunctionsDerivativesArrays(dfDr, dfDtheta, r, theta);
 
     ArrayList<Double> dfDksi = new ArrayList<Double>();
     ArrayList<Double> dfDeta = new ArrayList<Double>();
@@ -292,14 +305,44 @@ public class NearTipEnrichment extends EnrichmentType {
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
+    
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
 
     double sent = Math.sin(this.theta0);
     double cost = Math.cos(this.theta0);
+    
+    double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
+    double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
 
+    theta = theta - this.theta0;
+    if (theta > Math.PI) {
+      theta = theta - 2 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2 * Math.PI;
+    }
+
+    IVector coordinates = new IVector(2);
+    coordinates.setElement(0, xi);
+    coordinates.setElement(1, yi);
+
+    double rI = this.geometricProperties(coordinates).get(0);
+    double thetaI = this.geometricProperties(coordinates).get(1);
+
+    thetaI = thetaI - this.theta0;
+    if (thetaI > Math.PI) {
+      thetaI = thetaI - 2 * Math.PI;
+    } else if (thetaI < (-Math.PI)) {
+      thetaI = thetaI + 2 * Math.PI;
+    }
+
+    this.functionAtTheNode = new ArrayList<Double>();
+    this.setFunctionAtTheNode(rI, thetaI);
+    
     ArrayList<Double> dfDr = new ArrayList<Double>();
     ArrayList<Double> dfDtheta = new ArrayList<Double>();
 
-    this.fillEnrichmentFunctionsDerivativesArrays(dfDr, dfDtheta);
+    this.fillEnrichmentFunctionsDerivativesArrays(dfDr, dfDtheta, r, theta);
 
     ArrayList<Double> dfDksi = new ArrayList<Double>();
     ArrayList<Double> dfDeta = new ArrayList<Double>();
@@ -471,11 +514,11 @@ public class NearTipEnrichment extends EnrichmentType {
    *          ArrayList to be filled with those values
    */
 
-  public void fillEnrichmentFunctionsArray(ArrayList<Double> fI) {
-    fI.add(Math.sqrt(this.r) * Math.cos(this.theta / 2));
-    fI.add(Math.sqrt(this.r) * Math.sin(this.theta / 2));
-    fI.add(Math.sqrt(this.r) * Math.sin(this.theta / 2) * Math.sin(this.theta));
-    fI.add(Math.sqrt(this.r) * Math.cos(this.theta / 2) * Math.sin(this.theta));
+  public void fillEnrichmentFunctionsArray(ArrayList<Double> fI, double r, double theta) {
+    fI.add(Math.sqrt(r) * Math.cos(theta / 2));
+    fI.add(Math.sqrt(r) * Math.sin(theta / 2));
+    fI.add(Math.sqrt(r) * Math.sin(theta / 2) * Math.sin(theta));
+    fI.add(Math.sqrt(r) * Math.cos(theta / 2) * Math.sin(theta));
 
     fI.trimToSize();
 
@@ -491,18 +534,18 @@ public class NearTipEnrichment extends EnrichmentType {
    *          derivatives respectively to theta
    */
 
-  public void fillEnrichmentFunctionsDerivativesArrays(ArrayList<Double> dFdR, ArrayList<Double> dFdTheta) {
+  public void fillEnrichmentFunctionsDerivativesArrays(ArrayList<Double> dFdR, ArrayList<Double> dFdTheta, double r, double theta) {
 
-    dFdR.add(0.5 * Math.pow(this.r, -0.5) * Math.cos(this.theta / 2));
-    dFdTheta.add(-0.5 * Math.sqrt(this.r) * Math.sin(this.theta / 2));
-    dFdR.add(0.5 * Math.pow(this.r, -0.5) * Math.sin(this.theta / 2));
-    dFdTheta.add(0.5 * Math.sqrt(this.r) * Math.cos(this.theta / 2));
-    dFdR.add(0.5 * Math.pow(this.r, -0.5) * Math.sin(this.theta / 2) * Math.sin(this.theta));
-    dFdTheta.add(Math.sqrt(this.r)
-        * (0.5 * Math.cos(this.theta / 2) * Math.sin(this.theta) + Math.sin(this.theta / 2) * Math.cos(this.theta)));
-    dFdR.add(0.5 * Math.pow(this.r, -0.5) * Math.cos(this.theta / 2) * Math.sin(this.theta));
-    dFdTheta.add(Math.sqrt(this.r)
-        * (-0.5 * Math.sin(this.theta / 2) * Math.sin(this.theta) + Math.cos(this.theta / 2) * Math.cos(this.theta)));
+    dFdR.add(0.5 * Math.pow(r, -0.5) * Math.cos(theta / 2));
+    dFdTheta.add(-0.5 * Math.sqrt(r) * Math.sin(theta / 2));
+    dFdR.add(0.5 * Math.pow(r, -0.5) * Math.sin(theta / 2));
+    dFdTheta.add(0.5 * Math.sqrt(r) * Math.cos(theta / 2));
+    dFdR.add(0.5 * Math.pow(r, -0.5) * Math.sin(theta / 2) * Math.sin(theta));
+    dFdTheta.add(Math.sqrt(r)
+        * (0.5 * Math.cos(theta / 2) * Math.sin(theta) + Math.sin(theta / 2) * Math.cos(theta)));
+    dFdR.add(0.5 * Math.pow(r, -0.5) * Math.cos(theta / 2) * Math.sin(theta));
+    dFdTheta.add(Math.sqrt(r)
+        * (-0.5 * Math.sin(theta / 2) * Math.sin(theta) + Math.cos(theta / 2) * Math.cos(theta)));
 
     dFdR.trimToSize();
     dFdTheta.trimToSize();
@@ -621,7 +664,7 @@ public class NearTipEnrichment extends EnrichmentType {
    * @return theta0
    */
   public double getTheta0() {
-    return theta0;
+    return this.theta0;
   }
 
   /**
@@ -664,43 +707,6 @@ public class NearTipEnrichment extends EnrichmentType {
     return false;
   }
 
-  /**
-   * @return r polar coordinate
-   */
-
-  public double getR() {
-    return r;
-  }
-
-  /**
-   * Set r polar coordinate value
-   * 
-   * @param r
-   *          polar coordinate
-   */
-
-  public void setR(double r) {
-    this.r = r;
-  }
-
-  /**
-   * @return theta polar coordinate
-   */
-
-  public double getTheta() {
-    return theta;
-  }
-
-  /**
-   * Set theta polar coordinate value
-   * 
-   * @param theta
-   *          polar coordinate angle
-   */
-
-  public void setTheta(double theta) {
-    this.theta = theta;
-  }
 
   /**
    * Enrichment function values computed at a node, in order to normalize
