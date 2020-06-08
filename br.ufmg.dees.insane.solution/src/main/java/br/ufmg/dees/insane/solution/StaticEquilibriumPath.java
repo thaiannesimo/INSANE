@@ -159,8 +159,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
       long startTime = System.currentTimeMillis();
       step.execute();
       long endTime = System.currentTimeMillis();
-      System.out.printf("\nStep: " + this.getCurrentStep() + " took %d ms\n",
-          (endTime - startTime));
+      System.out.printf("\nStep: " + this.getCurrentStep() + " took %d ms\n", (endTime - startTime));
       step.getAssembler().setIterationEnd();
       if (!(step.getConvergence())) {
         break;
