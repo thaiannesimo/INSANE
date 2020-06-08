@@ -16,10 +16,10 @@ import br.ufmg.dees.insane.model.femmodel.shape.T10;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.femmodel.shape.T6;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CohesiveCrackTipEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.ODCrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.ODCrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BBCrackEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
@@ -132,8 +132,8 @@ public class NumericalIntegrationDataManager extends ModelDataManager {
       if (enrich instanceof StableEnrichmentType) {
         enrich = enrich.getStableEnrichment();
       }
-      if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2
-          || enrich instanceof CohesiveCrackTipEnrichment || enrich instanceof NearTipEnrichment) {
+      if (enrich instanceof ODCrackEnrichmentMode1 || enrich instanceof ODCrackEnrichmentMode2
+          || enrich instanceof CohesiveCrackTipEnrichment || enrich instanceof BBCrackEnrichment) {
 
         IPoint3d initialPoint = new IPoint3d();
         initialPoint.setX(enrich.getInitialPoint().get(0));

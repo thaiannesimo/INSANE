@@ -242,13 +242,13 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T6QP;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CohesiveCrackTipEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.ODCrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.ODCrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.LinearDiscontinuousEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BBCrackEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
@@ -7323,8 +7323,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 enrich.setEnrichmentParameterZ(enrichZ);
               }
             }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentMode1")) {
-              enrich = new CrackEnrichmentMode1();
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("ODCrackEnrichmentMode1")) {
+              enrich = new ODCrackEnrichmentMode1();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
               if (!(xmlElement == null)) {
@@ -7335,7 +7335,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichmentMode1) enrich).setInitialPoint(initialPointCoordinates);
+                ((ODCrackEnrichmentMode1) enrich).setInitialPoint(initialPointCoordinates);
               } // BRUNA BEGIN
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "CrackIntersectionPoint"));
               if (!(xmlElement == null)) {
@@ -7348,7 +7348,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 double z = Double.parseDouble(stk.nextToken());
                 crackIntersectionPointCoordinates = new IPoint3d(x, y, z);
 
-                ((CrackEnrichmentMode1) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
+                ((ODCrackEnrichmentMode1) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
               }
               // BRUNA END
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
@@ -7360,7 +7360,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   q.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichmentMode1) enrich).setLambda(q.get(0));
+                ((ODCrackEnrichmentMode1) enrich).setLambda(q.get(0));
                 this.lambda = q.get(0);
               }
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
@@ -7372,7 +7372,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   q.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichmentMode1) enrich).setQ(q.get(0));
+                ((ODCrackEnrichmentMode1) enrich).setQ(q.get(0));
                 this.qCrack = q.get(0);
               }
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
@@ -7384,12 +7384,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   theta.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichmentMode1) enrich).setTheta0(theta.get(0));
+                ((ODCrackEnrichmentMode1) enrich).setTheta0(theta.get(0));
                 this.theta0 = theta.get(0);
               }
             }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentMode2")) {
-              enrich = new CrackEnrichmentMode2();
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("ODCrackEnrichmentMode2")) {
+              enrich = new ODCrackEnrichmentMode2();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
               if (!(xmlElement == null)) {
@@ -7400,7 +7400,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichmentMode2) enrich).setInitialPoint(initialPointCoordinates);
+                ((ODCrackEnrichmentMode2) enrich).setInitialPoint(initialPointCoordinates);
               }
               // BRUNA BEGIN
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "CrackIntersectionPoint"));
@@ -7414,7 +7414,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 double z = Double.parseDouble(stk.nextToken());
                 crackIntersectionPointCoordinates = new IPoint3d(x, y, z);
 
-                ((CrackEnrichmentMode2) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
+                ((ODCrackEnrichmentMode2) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
               }
               // BRUNA END
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
@@ -7426,7 +7426,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   q.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichmentMode2) enrich).setLambda(q.get(0));
+                ((ODCrackEnrichmentMode2) enrich).setLambda(q.get(0));
               }
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
               if (!(xmlElement == null)) {
@@ -7437,7 +7437,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   q.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichmentMode2) enrich).setQ(q.get(0));
+                ((ODCrackEnrichmentMode2) enrich).setQ(q.get(0));
               }
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
               if (!(xmlElement == null)) {
@@ -7448,7 +7448,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   theta.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichmentMode2) enrich).setTheta0(theta.get(0));
+                ((ODCrackEnrichmentMode2) enrich).setTheta0(theta.get(0));
               }
             }
             if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("TrigonometricEnrichment")) {
@@ -7466,8 +7466,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 ((TrigonometricEnrichment) enrich).setAssossiateFrequency(freq);
               }
             }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("NearTipEnrichment")) {
-              enrich = new NearTipEnrichment();
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("BBCrackEnrichment")) {
+              enrich = new BBCrackEnrichment();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
               if (!(xmlElement == null)) {
@@ -7478,7 +7478,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((NearTipEnrichment) enrich).setInitialPoint(initialPointCoordinates);
+                ((BBCrackEnrichment) enrich).setInitialPoint(initialPointCoordinates);
               } // BRUNA BEGIN
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "CrackIntersectionPoint"));
               if (!(xmlElement == null)) {
@@ -7491,7 +7491,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 double z = Double.parseDouble(stk.nextToken());
                 crackIntersectionPointCoordinates = new IPoint3d(x, y, z);
 
-                ((NearTipEnrichment) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
+                ((BBCrackEnrichment) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
               }
               // BRUNA END
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
@@ -7503,7 +7503,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   theta.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((NearTipEnrichment) enrich).setTheta0(theta.get(0));
+                ((BBCrackEnrichment) enrich).setTheta0(theta.get(0));
               }
             }
 
@@ -10545,100 +10545,100 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           approach = ((StableEnrichmentType) enrichAux).getApproach();
         }
 
-        if (enr instanceof CrackEnrichmentMode1) {
+        if (enr instanceof ODCrackEnrichmentMode1) {
 
           // Creating element "initialPoint"
-          if (((CrackEnrichmentMode1) enr).getInitialPoint() != null) {
+          if (((ODCrackEnrichmentMode1) enr).getInitialPoint() != null) {
             OMElement elmInitialPoint = fac.createOMElement("InitialPoint", "http://www.dees.ufmg.br", null);
             fmt.applyPattern("###0.000000");
-            for (int i = 0; i < ((CrackEnrichmentMode1) enr).getInitialPoint().size(); i++) {
+            for (int i = 0; i < ((ODCrackEnrichmentMode1) enr).getInitialPoint().size(); i++) {
               elmInitialPoint.addChild(
-                  fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentMode1) enr).getInitialPoint().get(i)))));
-              if (i != ((CrackEnrichmentMode1) enr).getInitialPoint().size() - 1) {
+                  fac.createOMText(String.valueOf(fmt.format(((ODCrackEnrichmentMode1) enr).getInitialPoint().get(i)))));
+              if (i != ((ODCrackEnrichmentMode1) enr).getInitialPoint().size() - 1) {
                 elmInitialPoint.addChild(fac.createOMText(" "));
               }
             }
             elmEnrichment.addChild(elmInitialPoint);
           }
           // Creating elements "Lambda"
-          if (((CrackEnrichmentMode1) enr).getLambda() != 0) {
+          if (((ODCrackEnrichmentMode1) enr).getLambda() != 0) {
             OMElement elmLambda = fac.createOMElement("Lambda", "http://www.dees.ufmg.br", null);
             fmt.applyPattern("###0.000000");
-            elmLambda.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentMode1) enr).getLambda()))));
+            elmLambda.addChild(fac.createOMText(String.valueOf(fmt.format(((ODCrackEnrichmentMode1) enr).getLambda()))));
             elmEnrichment.addChild(elmLambda);
           }
           // Creating elements "Q"
-          if (((CrackEnrichmentMode1) enr).getQ() != 0) {
+          if (((ODCrackEnrichmentMode1) enr).getQ() != 0) {
             OMElement elmQ = fac.createOMElement("Q", "http://www.dees.ufmg.br", null);
             fmt.applyPattern("###0.000000000");
-            elmQ.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentMode1) enr).getQ()))));
+            elmQ.addChild(fac.createOMText(String.valueOf(fmt.format(((ODCrackEnrichmentMode1) enr).getQ()))));
             elmEnrichment.addChild(elmQ);
           }
           // Creating elements "Theta"
-          if (((CrackEnrichmentMode1) enr).getTheta0() != 0) {
+          if (((ODCrackEnrichmentMode1) enr).getTheta0() != 0) {
             OMElement elmTheta = fac.createOMElement("Theta", "http://www.dees.ufmg.br", null);
             fmt.applyPattern("###0.00000000000");
-            elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentMode1) enr).getTheta0()))));
+            elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((ODCrackEnrichmentMode1) enr).getTheta0()))));
             elmEnrichment.addChild(elmTheta);
           }
 
-        } else if (enr instanceof CrackEnrichmentMode2) {
+        } else if (enr instanceof ODCrackEnrichmentMode2) {
 
           // Creating element "initialPoint"
-          if (((CrackEnrichmentMode2) enr).getInitialPoint() != null) {
+          if (((ODCrackEnrichmentMode2) enr).getInitialPoint() != null) {
             OMElement elmInitialPoint = fac.createOMElement("InitialPoint", "http://www.dees.ufmg.br", null);
             fmt.applyPattern("###0.000000");
-            for (int i = 0; i < ((CrackEnrichmentMode2) enr).getInitialPoint().size(); i++) {
+            for (int i = 0; i < ((ODCrackEnrichmentMode2) enr).getInitialPoint().size(); i++) {
               elmInitialPoint.addChild(
-                  fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentMode2) enr).getInitialPoint().get(i)))));
-              if (i != ((CrackEnrichmentMode2) enr).getInitialPoint().size() - 1) {
+                  fac.createOMText(String.valueOf(fmt.format(((ODCrackEnrichmentMode2) enr).getInitialPoint().get(i)))));
+              if (i != ((ODCrackEnrichmentMode2) enr).getInitialPoint().size() - 1) {
                 elmInitialPoint.addChild(fac.createOMText(" "));
               }
             }
             elmEnrichment.addChild(elmInitialPoint);
           }
           // Creating elements "Lambda"
-          if (((CrackEnrichmentMode2) enr).getLambda() != 0) {
+          if (((ODCrackEnrichmentMode2) enr).getLambda() != 0) {
             OMElement elmLambda = fac.createOMElement("Lambda", "http://www.dees.ufmg.br", null);
             fmt.applyPattern("###0.000000");
-            elmLambda.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentMode2) enr).getLambda()))));
+            elmLambda.addChild(fac.createOMText(String.valueOf(fmt.format(((ODCrackEnrichmentMode2) enr).getLambda()))));
             elmEnrichment.addChild(elmLambda);
           }
           // Creating elements "Q"
-          if (((CrackEnrichmentMode2) enr).getQ() != 0) {
+          if (((ODCrackEnrichmentMode2) enr).getQ() != 0) {
             OMElement elmQ = fac.createOMElement("Q", "http://www.dees.ufmg.br", null);
             fmt.applyPattern("###0.000000000");
-            elmQ.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentMode2) enr).getQ()))));
+            elmQ.addChild(fac.createOMText(String.valueOf(fmt.format(((ODCrackEnrichmentMode2) enr).getQ()))));
             elmEnrichment.addChild(elmQ);
           }
           // Creating elements "Theta"
-          if (((CrackEnrichmentMode2) enr).getTheta0() != 0) {
+          if (((ODCrackEnrichmentMode2) enr).getTheta0() != 0) {
             OMElement elmTheta = fac.createOMElement("Theta", "http://www.dees.ufmg.br", null);
             fmt.applyPattern("###0.00000000000");
-            elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentMode2) enr).getTheta0()))));
+            elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((ODCrackEnrichmentMode2) enr).getTheta0()))));
             elmEnrichment.addChild(elmTheta);
           }
 
-        } else if (enr instanceof NearTipEnrichment) {
+        } else if (enr instanceof BBCrackEnrichment) {
 
           // Creating element "initialPoint"
-          if (((NearTipEnrichment) enr).getInitialPoint() != null) {
+          if (((BBCrackEnrichment) enr).getInitialPoint() != null) {
             OMElement elmInitialPoint = fac.createOMElement("InitialPoint", "http://www.dees.ufmg.br", null);
             fmt.applyPattern("###0.000000");
-            for (int i = 0; i < ((NearTipEnrichment) enr).getInitialPoint().size(); i++) {
+            for (int i = 0; i < ((BBCrackEnrichment) enr).getInitialPoint().size(); i++) {
               elmInitialPoint.addChild(
-                  fac.createOMText(String.valueOf(fmt.format(((NearTipEnrichment) enr).getInitialPoint().get(i)))));
-              if (i != ((NearTipEnrichment) enr).getInitialPoint().size() - 1) {
+                  fac.createOMText(String.valueOf(fmt.format(((BBCrackEnrichment) enr).getInitialPoint().get(i)))));
+              if (i != ((BBCrackEnrichment) enr).getInitialPoint().size() - 1) {
                 elmInitialPoint.addChild(fac.createOMText(" "));
               }
             }
             elmEnrichment.addChild(elmInitialPoint);
           }
           // Creating elements "Theta"
-          if (((NearTipEnrichment) enr).getTheta0() != 0) {
+          if (((BBCrackEnrichment) enr).getTheta0() != 0) {
             OMElement elmTheta = fac.createOMElement("Theta", "http://www.dees.ufmg.br", null);
             fmt.applyPattern("###0.00000000000");
-            elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((NearTipEnrichment) enr).getTheta0()))));
+            elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((BBCrackEnrichment) enr).getTheta0()))));
             elmEnrichment.addChild(elmTheta);
           }
         } else if (enr instanceof GlobalLocalEnrichment) {
