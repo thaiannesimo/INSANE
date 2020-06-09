@@ -2004,6 +2004,7 @@ public class NewLefmCrackGrowthByGfem {
 
       crackPropagationData.add(canPropagate);
       crackPropagationData.add(theta);
+      crackPropagationData.add(kI);
 
     }
 
@@ -2084,6 +2085,8 @@ public class NewLefmCrackGrowthByGfem {
 
         crackPropagationData.add(canPropagate);
         crackPropagationData.add(theta);
+        crackPropagationData.add(kI);
+        crackPropagationData.add(kII);
 
       } else if (kC == 0) {
         System.out.println("Provide K_IC value, it sould be larger than 0!");
@@ -2093,6 +2096,8 @@ public class NewLefmCrackGrowthByGfem {
         // No propagation
         crackPropagationData.add(canPropagate);
         theta = theta0;
+        crackPropagationData.add(kI);
+        crackPropagationData.add(kII);
       }
 
     }

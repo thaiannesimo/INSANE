@@ -70,6 +70,12 @@
         <xs:element minOccurs="0" ref="GlobalLocalIterations" />
         <xs:element minOccurs="0" ref="GlobalLocalEnrichmentType" />
         <xs:element minOccurs="0" ref="Approach"/>
+        <!-- Fatigue begin -->
+        <xs:element minOccurs="0" ref="ParisC"/>
+        <xs:element minOccurs="0" ref="ParisM"/>
+        <xs:element minOccurs="0" ref="FatigueLaw"/>
+        <xs:element minOccurs="0" ref="LoadRatio"/>
+        <!-- Fatigue begin -->
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
@@ -241,6 +247,12 @@
   <xs:element name="GlobalLocalSolverType" type="xs:string" />
   <xs:element name="GlobalLocalIterations" type="xs:string" />
   <xs:element name="GlobalLocalEnrichmentType" type="xs:string" />
+  <!-- Fatigue begin -->
+  <xs:element name="ParisC" type="xs:string" />
+  <xs:element name="ParisM" type="xs:string" />
+  <xs:element name="FatigueLaw" type="xs:string" />
+  <xs:element name="LoadRatio" type="xs:string" />
+  <!-- Fatigue begin -->
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for Model -->
@@ -591,7 +603,7 @@
         <xs:element minOccurs="0" ref="Conductivity" />
         <xs:element minOccurs="0" ref="SpecificHeat" />
         <xs:element minOccurs="0" ref="Emissivity" />
-	<xs:element minOccurs="0" ref="FractureToughness"/>
+		<xs:element minOccurs="0" ref="FractureToughness"/>
         <xs:element minOccurs="0" ref="BETHA_REF" />
         <xs:element minOccurs="0" ref="K_REF" />
         <xs:element minOccurs="0" ref="ALPHA_DAMAGE" />
@@ -1669,7 +1681,7 @@
         <xs:element minOccurs="0" ref="ValuesInterpolationFrom" />
         <xs:element minOccurs="0" ref="GlobalElement" />
         <xs:element minOccurs="0" ref="BoundaryInformation" />
-	<xs:element minOccurs="0" ref="SubGlobalElement"/>
+		<xs:element minOccurs="0" ref="SubGlobalElement"/>
         <xs:element minOccurs="0" ref="ProblemDriver" />
         <xs:element minOccurs="0" ref="LayerList" />
         <xs:element minOccurs="0" ref="Angle" />

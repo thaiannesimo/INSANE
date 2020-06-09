@@ -194,8 +194,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
           for (int i = 0; i < globalAssembler.getModel().getNumberOfElements(); i++) {
             ArrayList<Element> localElements = new ArrayList<Element>();
             localElements.add(globalAssembler.getModel().getElementsList().get(i));
-            ((GFemElement) globalAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
-                localElements);
+            ((GFemElement) globalAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS", localElements);
           }
           // end - creating ArrayList with labels
 
@@ -272,12 +271,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
         }
       }
       // end solve global problem
-      
-//      if (this.stepNumber == 1) {
-//        GL_Iterations = 10;
-//      } else {
-//        GL_Iterations = this.getGlobalLocalIterations();
-//      }
+
       
       for (int glIter = 0; glIter < this.getGlobalLocalIterations(); glIter++) {
 //      for (int glIter = 0; glIter < GL_Iterations; glIter++) {
@@ -305,8 +299,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
             for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
               ArrayList<Element> localElements = new ArrayList<Element>();
               localElements.add(localAssembler.getModel().getElementsList().get(i));
-              ((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
-                  localElements);
+              ((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS", localElements);
             }
             // end - creating ArrayList with labels
 
@@ -332,8 +325,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
             //
             if (this.iterNumber > 1) {
               for (int i = 0; i < localAssembler.getModel().getElementsList().size(); i++) {
-                GFemElement fatherElem = (GFemElement) localAssembler.getModel().getElementsList().get(i)
-                    .getElementValues("GLOBAL_ELEMENT");
+                GFemElement fatherElem = (GFemElement) localAssembler.getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
                 fatherElem.setElementValues(fatherElem.STEP_GL, 2);
               }
             }
@@ -353,13 +345,6 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
                 ((GFemModel) this.getLocalAssembler().getModel()).setWithCrackPropagation(true);
               }
             }
-//            if (this.stepNumber == 1) {
-//              if (this.iterNumber < this.GL_Iterations) {
-//                ((GFemModel) this.getLocalAssembler().getModel()).setWithCrackPropagation(false);
-//              } else {
-//                ((GFemModel) this.getLocalAssembler().getModel()).setWithCrackPropagation(true);
-//              } 
-//            }
             
             //
             LinearEquationSystems sel = new LinearEquationSystems(this.GlobalSolverType);
@@ -487,34 +472,9 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
           double strainEnergy = (desl.dot(forc)) / 2;
           System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
 
-          // integRadius = 0.1;
-          // interacIntegral = new computeInteractionIntegral(crackTipPoint,
-          // thetaCrack, integRadius, fractureModes,
-          // this.globalAssembler.getModel());
-          // System.out.println("mode I SIF = " +
-          // interacIntegral.getInteractionIntegral().get(0));
-          // System.out.println("mode II SIF = " +
-          // interacIntegral.getInteractionIntegral().get(1));
-
-          // if (this.iterNumber > 1) {
-          // if (listOfElement != null) {
-          // for (int k = 0; k < listOfElement.size(); k++) {
-          // System.out.println(listOfElement.get(k).getLabel());
-          // for (int l = 0; l <
-          // listOfElement.get(k).getStateVariables().length;
-          // l++) {
-          // System.out.print(listOfElement.get(k).getStateVariables()[l] + "
-          // ");
-          // }
-          // System.out.println("\n");
-          // }
-          // }
-          // }
-
           if (this.getNumMaxSteps() > 1) {
             for (int i = 0; i < localAssembler.getModel().getElementsList().size(); i++) {
-              GFemElement fatherElem = (GFemElement) localAssembler.getModel().getElementsList().get(i)
-                  .getElementValues("GLOBAL_ELEMENT");
+              GFemElement fatherElem = (GFemElement) localAssembler.getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
               fatherElem.setElementValues(fatherElem.STEP_GL, 2);
             }
           }
@@ -672,8 +632,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   }
 
   /**
-   * @param GlobalSolverType
-   *          GlobalSolverType
+   * @param GlobalSolverType GlobalSolverType
    */
   public void setGlobalSolverType(SolverType GlobalSolverType) {
     this.GlobalSolverType = GlobalSolverType;
@@ -687,8 +646,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   }
 
   /**
-   * @param LocalSolverType
-   *          LocalSolverType
+   * @param LocalSolverType LocalSolverType
    */
   public void setLocalSolverType(SolverType LocalSolverType) {
     this.LocalSolverType = LocalSolverType;
@@ -702,8 +660,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   }
 
   /**
-   * @param solverType
-   *          solverType
+   * @param solverType solverType
    */
   public void setGlobalLocalSolverType(SolverType GlobalLocalSolverType) {
     this.GlobalLocalSolverType = GlobalLocalSolverType;
@@ -720,8 +677,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   }
 
   /**
-   * @param globalLocalIterations
-   *          globalLocalIterations
+   * @param globalLocalIterations globalLocalIterations
    */
   public void setGlobalLocalIterations(int globalLocalIterations) {
     this.GlobalLocalIterations = globalLocalIterations;
@@ -738,8 +694,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   }
 
   /**
-   * @param numMaxSteps
-   *          numMaxSteps
+   * @param numMaxSteps numMaxSteps
    */
   public void setNumMaxSteps(int numMaxSteps) {
     this.numMaxSteps = numMaxSteps;
@@ -753,8 +708,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   }
 
   /**
-   * @param step
-   *          int
+   * @param step int
    */
   public void setStepNumber(int step) {
     this.stepNumber = step;
@@ -776,8 +730,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   }
 
   /**
-   * @param localPath
-   *          path of global file.
+   * @param localPath path of global file.
    */
   public void setLocalPath(ArrayList<String> localPath) {
     this.localPath = localPath;
@@ -791,16 +744,14 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   }
 
   /**
-   * @param globalEnrichedNodes
-   *          globalEnrichedNodes.
+   * @param globalEnrichedNodes globalEnrichedNodes.
    */
   public void setGlobalEnrichedNodes(ArrayList<String> globalEnrichedNodes) {
     this.globalEnrichedNodes = globalEnrichedNodes;
   }
 
   /**
-   * @param localEnricherList
-   *          localEnricherList.
+   * @param localEnricherList localEnricherList.
    */
   public void setLocalEnricher(ArrayList<String> localEnricherList) {
     this.localEnricherList = localEnricherList;
@@ -1657,8 +1608,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   }
 
   /**
-   * @param removeFatherInfo
-   *          info.
+   * @param removeFatherInfo info.
    */
   @SuppressWarnings({ "unchecked", "static-access" })
   public void removeLocalInGlobal(ArrayList<ArrayList<String>> fatherInfo) {

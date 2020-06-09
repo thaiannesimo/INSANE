@@ -290,6 +290,7 @@ import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
+import br.ufmg.dees.insane.solution.Fatigue;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinear;
 import br.ufmg.dees.insane.solution.GlobalLocalQuasiStatic;
@@ -1054,10 +1055,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         ((GlobalLocal) solution).setGlobalPath(fileName);
       } else if (solution instanceof GlobalLocalQuasiStatic) {
         ((GlobalLocalQuasiStatic) solution).setGlobalPath(fileName);
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalNonLinear")) {
+      } else if (solution instanceof GlobalLocalNonLinear) {
         solution = new GlobalLocalNonLinear();
         ((GlobalLocalNonLinear) solution).setGlobalPath(fileName);
-      }
+      } else if (solution instanceof Fatigue) {
+        ((Fatigue) solution).setGlobalPath(fileName);
+      } 
 
 
       // Read "<NumMaxSteps ...>"
@@ -1070,6 +1073,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((GlobalLocalNonLinear) solution).setNumMaxSteps(Integer.parseInt(text));
         } else if (solution instanceof GlobalLocal) {
           ((GlobalLocalQuasiStatic) solution).setNumMaxSteps(Integer.parseInt(text));
+        } else if (solution instanceof Fatigue) {
+          ((Fatigue) solution).setNumMaxSteps(Integer.parseInt(text));
         }
 
       }
@@ -1185,7 +1190,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       
       //Karla doutorado
       
-      // Read "<StableGlobalLocal ...>"
+      // Read "<Approach ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "Approach"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
@@ -1195,6 +1200,41 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
 
       //Karla doutorado
+      
+      
+      //Fatigue
+
+      // Read "<FatigueLaw ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "FatigueLaw"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        String approach = stk.nextToken();
+        ((Fatigue) solution).setFatigueLaw(approach);
+      }
+
+      // Read "<ParisC ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "ParisC"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((Fatigue) solution).setParisC(Double.parseDouble(text));
+      }
+
+      // Read "<ParisM ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "ParisM"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((Fatigue) solution).setParisM(Double.parseDouble(text));
+      }
+
+      // Read "<LoadRatio ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "LoadRatio"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((Fatigue) solution).setLoadRatio(Double.parseDouble(text));
+      }
+      //end of Fatigue
+      
 
       // Read "<PrintSteps ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "PrintSteps"));
@@ -15822,7 +15862,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if (solution instanceof GlobalLocal) {
         this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
         fileName += "-GlobalEnriched";
-      }
+        
+      } else if (solution instanceof Fatigue) {
+        //for fatigue analysis
+        if (q % 3 == 0) {
+          //step 1 of fatigue analysis
+          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
+              + "001-STEP-" + fmt.format((step_GL_counter + 1)) + ".xml");
+          step_GL_counter++;
+        } else if (q % 3 == 1) {
+          //step 2 of fatigue analysis
+          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
+              + "001-STEP-" + fmt.format((step_GL_counter)) + ".xml");
+        } else {
+          //step 3 of fatigue analysis
+          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-GlobalCracked" + 
+              "-LOAD_COMBINATION-" + "001-STEP-" + fmt.format((step_GL_counter)) + ".xml");
+        }
+        q++;        
+      } 
 
       this.setChanged();
       this.notifyObservers();
