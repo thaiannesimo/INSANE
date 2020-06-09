@@ -127,6 +127,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions2D;
+import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.ScaledRadialBasisFunctions2D;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.Radial;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmoothingDomain;
@@ -6051,11 +6052,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 			//TODO
 			MeshfreeShape shape = this.getDiscreteModel().getShape();
-			RadialBasisFunctions2D radialBasisFunction = null;
+			ScaledRadialBasisFunctions2D radialBasisFunction = null;
 			if (shape instanceof RPimShape) {
-				radialBasisFunction = (RadialBasisFunctions2D) ((RPimShape) shape).getBasisFunction();
+				radialBasisFunction = (ScaledRadialBasisFunctions2D) ((RPimShape) shape).getBasisFunction();
 			} else if (shape instanceof RPimPolyReproductionShape ) {
-				radialBasisFunction = (RadialBasisFunctions2D) ((RPimPolyReproductionShape) shape).getBasisFunction();
+				radialBasisFunction = (ScaledRadialBasisFunctions2D) ((RPimPolyReproductionShape) shape).getBasisFunction();
 			}
 			double expCoeff = ((ExponentialRf) radialBasisFunction.getRf()).getcParameter();
 			fileWriter.append(String.valueOf(fmt.format(expCoeff)));

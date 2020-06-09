@@ -74,7 +74,7 @@ public class RPimPolyReproductionShape extends MeshfreeShape {
     this.getPolynomialBasis().setnBasisFunctions(this.numPolynomialTerms);
     
     //Computing the inverse of the radial moment matrix, Rq^(-1)
-    IMatrix rqInv = this.computeRadialMomentMatrix(supportNodes).pseudoInverse();
+    IMatrix rqInv = this.computeRadialMomentMatrix(supportNodes).inverseJama();
     
     //Computing the polynomial moment matrix Pm and its transpose Pm^T
     IMatrix pm = this.computePolynomialMomentMatrix(supportNodes);
