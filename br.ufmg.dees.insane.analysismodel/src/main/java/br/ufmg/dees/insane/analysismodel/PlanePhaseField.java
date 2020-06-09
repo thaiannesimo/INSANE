@@ -75,18 +75,27 @@ public class PlanePhaseField extends Plane {
     IMatrix b = new IMatrix(6, (3 * nNos));
     IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
     dG.mul(j1, d);
+    // [ ni,x   0     0   ]
+    // [ 0      ni,y  0   ]
+    // [ Ni,y   ni,x  0   ]
+    // [ 0      0     ni  ]
+    // [ 0      0     ni,x]
+    // [ 0      0     ni,y]
     for (int i = 0; i < nNos; i++) {
-      b.setElement(0, (2 * i), dG.getElement(0, i));
-      b.setElement(1, ((2 * i) + 1), dG.getElement(1, i));
-      b.setElement(2, (2 * i), dG.getElement(1, i));
-      b.setElement(2, ((2 * i) + 1), dG.getElement(0, i));
+      b.setElement(0, (3 * i), dG.getElement(0, i));
+      b.setElement(1, ((3 * i) + 1), dG.getElement(1, i));
+      b.setElement(2, (3 * i), dG.getElement(1, i));
+      b.setElement(2, ((3 * i) + 1), dG.getElement(0, i));
+      b.setElement(3, ((3 * i) + 2), n.getElement(i));
+      b.setElement(4, ((3 * i) + 2), dG.getElement(0, i));
+      b.setElement(5, ((3 * i) + 2), dG.getElement(1, i));
     }
-    for (int i = 0; i < nNos; i++) {
-      int column = 2 * nNos + i;
-      b.setElement(3, column, n.getElement(i));
-      b.setElement(4, column, dG.getElement(0, i));
-      b.setElement(5, column, dG.getElement(1, i));
-    }
+    //for (int i = 0; i < nNos; i++) {
+    //  int column = 2 * nNos + i;
+    //  b.setElement(3, column, n.getElement(i));
+    //  b.setElement(4, column, dG.getElement(0, i));
+    //  b.setElement(5, column, dG.getElement(1, i));
+    //}
     return b;
 
   }
