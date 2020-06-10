@@ -52,7 +52,7 @@ public class XyzPlotViewState extends ViewState implements Serializable {
   private GridVisualizable gridVisualizable = new GridVisualizable();
   private TitleVisualizable titleViewState = new TitleVisualizable();
   private CaptionVisualizable captionState = new CaptionVisualizable();
-
+  
   private char decimalSeparator = ',';
 
   /**

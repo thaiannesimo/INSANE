@@ -106,7 +106,7 @@ public class FmbmCarreiraIngraffeaModifiedLinearFocus extends FractureMechanicsB
         sigma = e0 * e11;
       }
       if (e11 >= ft / e0) {
-        sigma = (ft * (1.0 - alpha + Math.exp(-k * (e11 - et))));
+        sigma = (ft * (1.0 - alpha + alpha * Math.exp(-k * (e11 - et))));
       }
     }
 
