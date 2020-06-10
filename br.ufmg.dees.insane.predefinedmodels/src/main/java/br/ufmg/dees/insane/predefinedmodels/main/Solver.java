@@ -55,7 +55,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_BENDING_TRACTION_TEST;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -71,7 +71,7 @@ public class Solver {
 
   private static String solverType = AnalysisSelector.CROUT;
 
-  private static String iterativeStrategy = IterativeStrategySelector.LOAD_CONTROL;
+  private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
   private static int maxNumberOfIterations = 1000000000;
   private static double convergenceTolerance = 1E-4;
@@ -135,7 +135,7 @@ public class Solver {
 
   private static boolean domainDiscretization = true;
 
-  private static boolean progressiveCellActivation = false;
+  private static boolean progressiveCellActivation = true;
 
   private static boolean allowStrayNodes = false;
   

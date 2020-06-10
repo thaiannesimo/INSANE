@@ -98,7 +98,9 @@ public class BemCsdaBocca1990 extends BemModelInstance {
 //  private static double ld2 = 1.08; //Linear size for loads distribution
 //  private static double ld2 = 1.15; //Linear size for loads distribution
 //  private static double ld2 = 1.0; //Linear size for loads distribution
-  private static double ld2 = 1.1; //Linear size for loads distribution
+//  private static double ld2 = 1.15; //Linear size for loads distribution
+//  private static double ld2 = 1.14; //Linear size for loads distribution
+  private static double ld2 = 1.135; //Linear size for loads distribution
 
 
   private static int ne01 = 20; //Number of elements between c01 and c02
@@ -131,7 +133,7 @@ public class BemCsdaBocca1990 extends BemModelInstance {
 //private static Double[] dispCtrlParameters = new Double[] { 17., 2., -0.13 };
 //  private static Double[] dispCtrlParameters = new Double[] { 7., 2., -0.13 };
 //  private static Double[] dispCtrlParameters = new Double[] { 8., 2., -0.13 };
-private static Double[] dispCtrlParameters = new Double[] { 20., 1., -0.13 };
+private static Double[] dispCtrlParameters = new Double[] { 24., 1., -0.13 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
