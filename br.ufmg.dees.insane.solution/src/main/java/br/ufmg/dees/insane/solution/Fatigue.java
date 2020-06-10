@@ -30,7 +30,6 @@ import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -61,32 +60,22 @@ import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.NewStressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw.ParisLawXfem;
+import br.ufmg.dees.insane.solution.fatiguelaw.ParisLaw;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
-import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
-import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
- * A class representing a Fatigue crack propagation and life prediction using LEFM approach.
+ * A class representing a Fatigue crack propagation and life estimation using LEFM approach.
  * 
  * @author Mohammad Malekan
  * @since June 2020
@@ -104,11 +93,8 @@ public class Fatigue extends Solution implements Observer, Serializable {
   private ArrayList<ValueCombination> restraintCombinationList = new ArrayList<ValueCombination>();
   private double stepNumber;
   private int numMaxSteps;
-  private boolean isWithCrackPropagationLocal = false;
   
-  private String fatigueLaw; //fatigue life prediction law type
-  private double parisC;
-  private double parisM;
+  private String fatigueLaw; //fatigue life estimation law type
   private double loadRatio;
   private ArrayList<Double> maximumKi =  new ArrayList<Double>();
   private ArrayList<Double> minimumKi =  new ArrayList<Double>();
@@ -346,9 +332,15 @@ public class Fatigue extends Solution implements Observer, Serializable {
         double deltaKii = this.maximumKii.get(stpNum) - this.minimumKii.get(stpNum);
         double deltaKtmp = Math.max(deltaKi, deltaKii);
         this.deltaK.add(deltaKtmp);
-        
         double deltaA = sif.getCrackIncrement();
-        this.deltaN.add(deltaA / (this.parisC * Math.pow(this.deltaK.get(stpNum), this.parisM)));
+        
+        if (fatigueLaw.equals(ParisLaw.class.getSimpleName())) {
+          ParisLaw parLaw = new ParisLaw();
+          double parisC = parLaw.getParameterC();
+          double parisM = parLaw.getParameterM();
+          
+          this.deltaN.add(deltaA / (parisC * Math.pow(this.deltaK.get(stpNum), parisM)));
+        }
         System.out.println("deltaN for step " + (stpNum + 1) + " is: " + df.format(this.deltaN.get(stpNum)) + " cycles");
         
         this.totalN += this.deltaN.get(stpNum);
@@ -525,22 +517,6 @@ public class Fatigue extends Solution implements Observer, Serializable {
 
   public void setFatigueLaw(String fatigueLaw) {
     this.fatigueLaw = fatigueLaw;
-  }
-
-  public double getParisC() {
-    return parisC;
-  }
-
-  public void setParisC(double parisC) {
-    this.parisC = parisC;
-  }
-
-  public double getParisM() {
-    return parisM;
-  }
-
-  public void setParisM(double parisM) {
-    this.parisM = parisM;
   }
   
   public double getLoadRatio() {

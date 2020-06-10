@@ -30,14 +30,14 @@ package br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw;
  * ParisLaw.
  * @author Kelson Wolff
  */
-public class ParisLaw extends CrackGrowthIncrementLaw {
+public class ParisLawXfem extends CrackGrowthIncrementLaw {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constructor.
    */
-  public ParisLaw() {
+  public ParisLawXfem() {
     // TODO Auto-generated constructor stub
   }
 
