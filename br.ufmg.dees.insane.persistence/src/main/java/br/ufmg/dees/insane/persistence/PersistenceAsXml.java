@@ -1058,8 +1058,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if (solution instanceof GlobalLocalNonLinear) {
         solution = new GlobalLocalNonLinear();
         ((GlobalLocalNonLinear) solution).setGlobalPath(fileName);
-      } else if (solution instanceof Fatigue) {
-        ((Fatigue) solution).setGlobalPath(fileName);
       } 
 
 
@@ -15872,7 +15870,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step_GL_counter++;
         } else if (q % 3 == 1) {
           //step 2 of fatigue analysis
-          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
+          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-Minimum_LOAD-"
               + "001-STEP-" + fmt.format((step_GL_counter)) + ".xml");
         } else {
           //step 3 of fatigue analysis

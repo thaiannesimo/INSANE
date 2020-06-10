@@ -26,6 +26,8 @@
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
@@ -95,7 +97,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
 
   private Assembler globalAssembler;
   // private String localPath;
-  private String globalPath;
+//  private String globalPath;
   private LoadCombination loadCombination;
   private ArrayList<LoadCombination> loadCombinationList = new ArrayList<LoadCombination>();
   private ValueCombination restraintCombination;
@@ -108,12 +110,12 @@ public class Fatigue extends Solution implements Observer, Serializable {
   private double parisC;
   private double parisM;
   private double loadRatio;
-  private ArrayList<Double> maximumKi;
-  private ArrayList<Double> minimumKi;
-  private ArrayList<Double> maximumKii;
-  private ArrayList<Double> minimumKii;
-  private ArrayList<Double> deltaK;
-  private ArrayList<Double> deltaN;
+  private ArrayList<Double> maximumKi =  new ArrayList<Double>();
+  private ArrayList<Double> minimumKi =  new ArrayList<Double>();
+  private ArrayList<Double> maximumKii =  new ArrayList<Double>();
+  private ArrayList<Double> minimumKii =  new ArrayList<Double>();
+  private ArrayList<Double> deltaK =  new ArrayList<Double>();
+  private ArrayList<Double> deltaN =  new ArrayList<Double>();
   private double totalN = 0;
 
   /** {@inheritDoc} */
@@ -151,12 +153,12 @@ public class Fatigue extends Solution implements Observer, Serializable {
       this.setStepNumber((int) this.stepNumber);
 
       System.out.println("\n---------------------------------------------------------------");
-      System.out.println("----------------         Step number " + String.format("%02d", (int) this.stepNumber) + "        ----------------");
+      System.out.println("--------------        Increment number " + String.format("%02d", (int) this.stepNumber) + "        --------------");
       System.out.println("---------------------------------------------------------------");
 
       // solving problem with maximum load value
       if (globalAssembler.getSizeOfXu() != 0) {
-        System.out.println("\nSolving 1st step");
+        System.out.println("Solving 1st step");
 
         // no crack propagation in the first step of global-local analysis
         if (((GFemModel) this.getAssembler().getModel()).isWithCrackPropagation()) {
@@ -194,10 +196,14 @@ public class Fatigue extends Solution implements Observer, Serializable {
         globalAssembler.setXp();
         globalAssembler.update();
 
+        //
+        DecimalFormat df = new DecimalFormat("#.###");
+        df.setRoundingMode(RoundingMode.CEILING);
+        
         IVector desl = globalAssembler.getXu();
         IVector forc = globalAssembler.getFp();
         double strainEnergy = (desl.dot(forc)) / 2;
-        System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
+        System.out.println("Strain Energy, 1st step = " + df.format(strainEnergy) + "\n");
         
         // Calculation of SIF by JIntegral
         long startTime = System.currentTimeMillis();
@@ -216,6 +222,9 @@ public class Fatigue extends Solution implements Observer, Serializable {
         double kI = interactionIntegral.getInteractionIntegral().get(0);
         double kII = interactionIntegral.getInteractionIntegral().get(1);
         
+        System.out.println("Maximum mode I SIF = " + df.format(kI));
+        System.out.println("Maximum mode II SIF = " + df.format(kII));
+        
         long endTime = System.currentTimeMillis();
         System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
         
@@ -225,7 +234,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
         
         //------------------------------------------------------------------------------
         //------------------------------------------------------------------------------
-        System.out.println("\n---------------------------------------------");
+        System.out.println("\n------------------------");
         System.out.println("Solving 2nd step");
         
         sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
@@ -269,7 +278,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
         desl = globalAssembler.getX();
         forc = globalAssembler.getE();
         strainEnergy = (desl.dot(forc)) / 2;
-        System.out.println("\nStrain Energy, 2nd step = " + strainEnergy + "\n");
+        System.out.println("\nStrain Energy, 2nd step = " + df.format(strainEnergy) + "\n");
         
 
         // Calculation of SIF by JIntegral
@@ -280,6 +289,9 @@ public class Fatigue extends Solution implements Observer, Serializable {
         kI = interactionIntegral.getInteractionIntegral().get(0);
         kII = interactionIntegral.getInteractionIntegral().get(1);
         
+        System.out.println("Minimum mode I SIF = " + df.format(kI));
+        System.out.println("Minimum mode II SIF = " + df.format(kII));
+        
         endTime = System.currentTimeMillis();
         System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
         
@@ -289,7 +301,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
         
         //------------------------------------------------------------------------------
         //------------------------------------------------------------------------------
-        System.out.println("\n---------------------------------------------");
+        System.out.println("\n------------------------");
         System.out.println("Solving 3rd step");
         
         sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
@@ -328,7 +340,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
         desl = globalAssembler.getX();
         forc = globalAssembler.getE();
         strainEnergy = (desl.dot(forc)) / 2;
-        System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
+        System.out.println("\nStrain Energy, 3rd step = " + df.format(strainEnergy) + "\n");
         
         double deltaKi = this.maximumKi.get(stpNum) - this.minimumKi.get(stpNum);
         double deltaKii = this.maximumKii.get(stpNum) - this.minimumKii.get(stpNum);
@@ -337,10 +349,10 @@ public class Fatigue extends Solution implements Observer, Serializable {
         
         double deltaA = sif.getCrackIncrement();
         this.deltaN.add(deltaA / (this.parisC * Math.pow(this.deltaK.get(stpNum), this.parisM)));
-        System.out.println("deltaN for step " + (stpNum + 1) + " is: " + this.deltaN.get(stpNum) + " cycles");
+        System.out.println("deltaN for step " + (stpNum + 1) + " is: " + df.format(this.deltaN.get(stpNum)) + " cycles");
         
         this.totalN += this.deltaN.get(stpNum);
-        System.out.println("Total life until step " + (stpNum + 1) + " is: " + this.totalN + " cycles\n");
+        System.out.println("Total life until step " + (stpNum + 1) + " is: " + df.format(this.totalN) + " cycles\n");
 
       } else {
         Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
@@ -475,13 +487,13 @@ public class Fatigue extends Solution implements Observer, Serializable {
     this.stepNumber = step;
   }
 
-  public String getGlobalPath() {
-    return globalPath;
-  }
-
-  public void setGlobalPath(String globalPath) {
-    this.globalPath = globalPath;
-  }
+//  public String getGlobalPath() {
+//    return globalPath;
+//  }
+//
+//  public void setGlobalPath(String globalPath) {
+//    this.globalPath = globalPath;
+//  }
 
   public ArrayList<LoadCombination> getLoadCombinationList() {
     return loadCombinationList;

@@ -280,7 +280,9 @@ public abstract class Solution extends Observable implements Observer {
         return new GlobalLocal();
       } else if (solutionName.equals(BemSteadyState.class.getSimpleName())) {
         return new BemSteadyState();
-      } else {
+      } else if (solutionName.equals(Fatigue.class.getSimpleName())) {
+        return new Fatigue();
+      }  else {
         throw new Exception("Invalid Solution Class");
       }
     }
