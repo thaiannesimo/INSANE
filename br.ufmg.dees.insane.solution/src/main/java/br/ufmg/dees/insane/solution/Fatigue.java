@@ -66,7 +66,9 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw.ParisLawXfem;
+import br.ufmg.dees.insane.solution.fatiguelaw.FatigueLaw;
 import br.ufmg.dees.insane.solution.fatiguelaw.ParisLaw;
+import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -94,7 +96,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
   private double stepNumber;
   private int numMaxSteps;
   
-  private String fatigueLaw; //fatigue life estimation law type
+  private FatigueLaw fatigueLaw;
   private double loadRatio;
   private ArrayList<Double> maximumKi =  new ArrayList<Double>();
   private ArrayList<Double> minimumKi =  new ArrayList<Double>();
@@ -334,10 +336,10 @@ public class Fatigue extends Solution implements Observer, Serializable {
         this.deltaK.add(deltaKtmp);
         double deltaA = sif.getCrackIncrement();
         
-        if (fatigueLaw.equals(ParisLaw.class.getSimpleName())) {
-          ParisLaw parLaw = new ParisLaw();
-          double parisC = parLaw.getParameterC();
-          double parisM = parLaw.getParameterM();
+        if (this.fatigueLaw.getFatigueLawType().equals(ParisLaw.class.getSimpleName())) {
+          double parisC = this.fatigueLaw.getParameterC();
+          double parisM = this.fatigueLaw.getParameterM();
+          double deltaKthrsh = ((ParisLaw) this.fatigueLaw).getDeltaKthreshold();
           
           this.deltaN.add(deltaA / (parisC * Math.pow(this.deltaK.get(stpNum), parisM)));
         }
@@ -511,14 +513,6 @@ public class Fatigue extends Solution implements Observer, Serializable {
     this.restraintCombinationList.add(restraintCombination);
   }
   
-  public String getFatigueLaw() {
-    return fatigueLaw;
-  }
-
-  public void setFatigueLaw(String fatigueLaw) {
-    this.fatigueLaw = fatigueLaw;
-  }
-  
   public double getLoadRatio() {
     return loadRatio;
   }
@@ -526,6 +520,36 @@ public class Fatigue extends Solution implements Observer, Serializable {
   public void setLoadRatio(double loadRatio) {
     this.loadRatio = loadRatio;
   }
+  
+  /**
+   * Returns the FatigueLaw.
+   * 
+   * @return the fatigueLaw
+   */
+  public FatigueLaw getFatigueLaw() {
+    return fatigueLaw;
+  }
+
+  /**
+   * Sets the FatigueLaw.
+   * 
+   * @param fatLaw the FatigueLaw to set
+   */
+  public void setFatigueLaw(FatigueLaw fatLaw) {
+    this.fatigueLaw = fatLaw;
+  }
+//  
+//  public void setParameterC(double paramC) {
+//    this.fatigueLaw.setParameterC(paramC);
+//  }
+//
+//  public void setParameterM(double paramM) {
+//    this.fatigueLaw.setParameterM(paramM);
+//  }
+//
+//  public void setDeltaKthreshold(double deltaKthreshold) {
+//    ((ParisLaw) this.fatigueLaw).setDeltaKthreshold(deltaKthreshold);
+//  }
 
   // b is global coordinate and e1 is the element where global coordinate lies
   // on that

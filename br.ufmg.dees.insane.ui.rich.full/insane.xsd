@@ -71,8 +71,6 @@
         <xs:element minOccurs="0" ref="GlobalLocalEnrichmentType" />
         <xs:element minOccurs="0" ref="Approach"/>
         <!-- Fatigue begin -->
-        <xs:element minOccurs="0" ref="ParisC"/>
-        <xs:element minOccurs="0" ref="ParisM"/>
         <xs:element minOccurs="0" ref="FatigueLaw"/>
         <xs:element minOccurs="0" ref="LoadRatio"/>
         <!-- Fatigue begin -->
@@ -248,9 +246,19 @@
   <xs:element name="GlobalLocalIterations" type="xs:string" />
   <xs:element name="GlobalLocalEnrichmentType" type="xs:string" />
   <!-- Fatigue begin -->
-  <xs:element name="ParisC" type="xs:string" />
-  <xs:element name="ParisM" type="xs:string" />
-  <xs:element name="FatigueLaw" type="xs:string" />
+  <xs:element name="FatigueLaw">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="0" ref="ParameterC" />
+        <xs:element minOccurs="0" ref="ParameterM" />
+        <xs:element minOccurs="0" ref="DeltaKthreshold" />
+      </xs:all>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ParameterC" type="xs:string" />
+  <xs:element name="ParameterM" type="xs:string" />
+  <xs:element name="DeltaKthreshold" type="xs:string" /> 
   <xs:element name="LoadRatio" type="xs:string" />
   <!-- Fatigue begin -->
 
