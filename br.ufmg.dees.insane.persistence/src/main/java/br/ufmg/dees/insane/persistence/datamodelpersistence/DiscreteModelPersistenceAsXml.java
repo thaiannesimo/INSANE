@@ -4673,6 +4673,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     //Fill the integration domains list
     this.fillCsvIntegrationDomainsListFromInputData();
+    
+    //Fill the finite elements list
+    this.fillCsvFiniteElementsListFromInputData();
 
     //Fill the geometric boundary
     this.fillCsvBoundary();
@@ -5021,6 +5024,54 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       // TODO: handle exception
     }
 
+  }
+  
+  public void fillCsvFiniteElementsListFromInputData() {
+	  
+	  try {
+
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+	      fmt.applyPattern("0.00000000000000E00");
+
+	      //Creates the file
+	      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-finiteelements.csv");
+
+	      //Setting the file writer 
+	      FileWriter fileWriter = new FileWriter(file, false);
+
+	      //Setting the header of the file
+	      String header = "";
+	      header += "element" + this.COMMA_DELIMITER;
+	      header += "number_of_nodes" + this.COMMA_DELIMITER;
+	      header += "incidence" + this.NEW_LINE_SEPARATOR;
+	      
+	      //Append the header
+	      fileWriter.append(header);
+	      
+	      //Loop over the elements
+	      for (Element element : this.discreteModel.getElementsList()) {
+	    	  fileWriter.append(element.getLabel());
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          fileWriter.append(String.valueOf(element.getIncidence().size()));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          String incidence = "";
+	          for (Node node : element.getIncidence()) {
+	        	  incidence += node.getLabel() + " ";
+	          }
+	          fileWriter.append(incidence);
+	          fileWriter.append(this.NEW_LINE_SEPARATOR);
+	      }
+
+	      fileWriter.flush();
+	      fileWriter.close();
+
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+	  
   }
 
   /**
