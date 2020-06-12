@@ -1021,6 +1021,482 @@ public class MicromorphicMediaSolid extends MicromorphicMedia {
 
   }
   
+  @Override
+  public IMatrix reduceToMatrix(Tensor tensor) {
+    
+    IMatrix s = new IMatrix(45, 45);
+
+    /*
+     * Reduces a fourth-order generalized tensor with dimension equal to 9 to a 45 x 45 matrix
+     * containing the constitutive matrixes A, E, B e C.
+     */
+
+    // definition of the matrixes A and E
+    IMatrix matrixA = new IMatrix(9,9);
+    IMatrix matrixE = new IMatrix(9,9);
+    
+    int row = 0;
+    int column = 0;
+
+    for (int b = 1; b <= 3; b++) {
+
+      for (int v = 1; v <= 3; v++) {
+
+        for (int i = 1; i <= 6; i++) {
+
+          for (int j = 1; j <= 6; j++) {
+
+            // set row for the constitutive matrixes A and E
+            if (b == 1 && v == 1) {
+
+              row = 0;
+
+            } else if (b == 2 && v == 2) {
+
+              row = 1;
+
+            } else if (b == 3 && v == 3) {
+
+              row = 2;
+
+            } else if (b == 2 && v == 3) {
+
+              row = 3;
+
+            } else if (b == 3 && v == 2) {
+
+              row = 4;
+
+            } else if (b == 3 && v == 1) {
+
+              row = 5;
+
+            } else if (b == 1 && v == 3) {
+
+              row = 6;
+
+            } else if (b == 1 && v == 2) {
+
+              row = 7;
+
+            } else if (b == 2 && v == 1) {
+
+              row = 8;
+
+            }
+
+            // set column for the constitutive matrixes A and E
+            if (i == 1 && j == 1 || i == 4 && j == 4) {
+
+              column = 0;
+
+            } else if (i == 2 && j == 2 || i == 5 && j == 5) {
+
+              column = 1;
+
+            } else if (i == 3 && j == 3 || i == 6 && j == 6) {
+
+              column = 2;
+
+            } else if (i == 2 && j == 3 || i == 5 && j == 6) {
+
+              column = 3;
+
+            } else if (i == 3 && j == 2 || i == 6 && j == 5) {
+
+              column = 4;
+
+            } else if (i == 3 && j == 1 || i == 6 && j == 4) {
+
+              column = 5;
+
+            } else if (i == 1 && j == 3 || i == 4 && j == 6) {
+
+              column = 6;
+
+            } else if (i == 1 && j == 2 || i == 4 && j == 5) {
+
+              column = 7;
+
+            } else if (i == 2 && j == 1 || i == 5 && j == 4) {
+
+              column = 8;
+
+            }
+
+            // set value
+            if (i <= 3 && j <= 3) {
+              matrixA.setElement(row, column, tensor.getValue(b, v, i, j));
+            } else if (i >= 4 && i <= 6 && j >= 4 && j <= 6) {
+              matrixE.setElement(row, column, tensor.getValue(b, v, i, j));
+            }
+            
+          }
+        }
+      }
+    }
+
+    // definition of the matrix B
+    IMatrix matrixB = new IMatrix(9,9);
+
+    row = 0;
+    column = 0;
+
+    for (int b = 4; b <= 6; b++) {
+
+      for (int v = 4; v <= 6; v++) {
+
+        for (int i = 4; i <= 6; i++) {
+
+          for (int j = 4; j <= 6; j++) {
+            
+            // set row for the constitutive matrix B
+            if (b == 4 && v == 4) {
+
+              row = 0;
+
+            } else if (b == 5 && v == 5) {
+              
+              row = 1;
+              
+            } else if (b == 6 && v == 6) {
+              
+              row = 2;
+              
+            } else if (b == 5 && v == 6) {
+              
+              row = 3;
+              
+            } else if (b == 6 && v == 5) {
+              
+              row = 4;
+              
+            } else if (b == 6 && v == 4) {
+              
+              row = 5;
+              
+            } else if (b == 4 && v == 6) {
+              
+              row = 6;
+              
+            } else if (b == 4 && v == 5) {
+              
+              row = 7;
+              
+            } else if (b == 5 && v == 4) {
+              
+              row = 8;
+              
+            }
+            
+            // set column for the constitutive matrix B
+            if (i == 4 && j == 4) {
+
+              column = 0;
+
+            } else if (i == 5 && j == 5) {
+              
+              column = 1;
+              
+            } else if (i == 6 && j == 6) {
+
+              column = 2;
+              
+            } else if (i == 5 && j == 6) {
+              
+              column = 3;
+              
+            } else if (i == 6 && j == 5) {
+              
+              column = 4;
+              
+            } else if (i == 6 && j == 4) {
+              
+              column = 5;
+              
+            } else if (i == 4 && j == 6) {
+              
+              column = 6;
+              
+            } else if (i == 4 && j == 5) {
+              
+              column = 7;
+              
+            } else if (i == 5 && j == 4) {
+              
+              column = 8;
+              
+            }
+            
+            // set value
+            matrixB.setElement(row, column, tensor.getValue(b, v, i, j));
+            
+          }
+        }
+      }
+    }
+  
+    // Definition of the matrix C
+    
+    IMatrix matrixC = new IMatrix(27,27);
+
+    row = 0;
+    column = 0;
+    
+    for (int b = 7; b <= 9; b++) {
+
+      for (int v = 1; v <= 9; v++) {
+
+        for (int i = 7; i <= 9; i++) {
+
+          for (int j = 1; j <= 9; j++) {
+
+            // set row for the constitutive matrix C
+            if (b == 6 && v == 1 ) {
+              
+              row = 0;
+              
+            } else if (b == 7 && v == 5) {
+              
+              row = 1;
+              
+            } else if (b == 8 && v == 4) {
+              
+              row = 2;
+              
+            } else if (b == 8 && v == 2) {
+              
+              row = 3;
+              
+            } else if (b == 7 && v == 9) {
+              
+              row = 4;
+              
+            } else if (b == 9 && v == 7) {
+              
+              row = 5;
+              
+            } else if (b == 9 && v == 3) {
+              
+              row = 6;
+              
+            } else if (b == 8 && v == 5) {
+              
+              row = 7;
+              
+            } else if (b == 8 && v == 1) {
+              
+              row = 8;
+              
+            } else if (b == 7 && v == 2) {
+              
+              row = 9;
+              
+            } else if (b == 7 && v == 4) {
+              
+              row = 10;
+              
+            } else if (b == 8 && v == 9) {
+              
+              row = 11;
+              
+            } else if (b == 9 && v == 8) {
+              
+              row = 12;
+              
+            } else if (b == 9 && v == 6) {
+              
+              row = 13;
+              
+            } else if (b == 9 && v == 9) {
+              
+              row = 14;
+              
+            } else if (b == 9 && v == 1) {
+              
+              row = 15;
+              
+            } else if (b == 7 && v == 3) {
+              
+              row = 16;
+              
+            } else if (b == 7 && v == 7) {
+              
+              row = 17;
+              
+            } else if (b == 9 && v == 5) {
+              
+              row = 18;
+              
+            } else if (b == 8 && v == 6) {
+              
+              row = 19;
+              
+            } else if (b == 8 && v == 8) {
+              
+              row = 20;
+              
+            } else if (b == 7 && v == 8) {
+              
+              row = 21;
+              
+            } else if (b == 7 && v == 6) {
+              
+              row = 22;
+              
+            } else if (b == 8 && v == 3) {
+              
+              row = 23;
+              
+            } else if (b == 8 && v == 7) {
+              
+              row = 24;
+              
+            } else if (b == 9 && v == 4) {
+              
+              row = 25;
+              
+            } else if (b == 9 && v == 2) {
+              
+              row = 26;
+              
+            }
+            
+            // set column for the constitutive matrix C
+            if (i == 7 && j == 1) {
+
+              column = 0;
+
+            } else if (i == 8 && j == 4) {
+
+              column = 1;
+
+            } else if (i == 8 && j == 2) {
+
+              column = 2;
+
+            } else if (i == 7 && j == 5) {
+
+              column = 3;
+
+            } else if (i == 9 && j == 7) {
+
+              column = 4;
+
+            } else if (i == 9 && j == 3) {
+
+              column = 5;
+
+            } else if (i == 7 && j == 9) {
+
+              column = 6;
+
+            } else if (i == 8 && j == 5) {
+
+              column = 7;
+
+            } else if (i == 7 && j == 2) {
+
+              column = 8;
+
+            } else if (i == 7 && j == 4) {
+
+              column = 9;
+
+            } else if (i == 8 && j == 1) {
+
+              column = 10;
+
+            } else if (i == 9 && j == 8) {
+
+              column = 11;
+
+            } else if (i == 9 && j == 6) {
+
+              column = 12;
+
+            } else if (i == 8 && j == 9) {
+
+              column = 13;
+
+            } else if (i == 9 && j == 9) {
+
+              column = 14;
+
+            } else if (i == 7 && j == 3) {
+
+              column = 15;
+
+            } else if (i == 7 && j == 7) {
+
+              column = 16;
+
+            } else if (i == 9 && j == 1) {
+
+              column = 17;
+
+            } else if (i == 8 && j == 6) {
+
+              column = 18;
+
+            } else if (i == 8 && j == 8) {
+
+              column = 19;
+
+            } else if (i == 9 && j == 5) {
+
+              column = 20;
+
+            } else if (i == 9 && j == 4) {
+
+              column = 21;
+
+            } else if (i == 8 && j == 7) {
+
+              column = 22;
+
+            } else if (i == 7 && j == 8) {
+
+              column = 23;
+
+            } else if (i == 9 && j == 2) {
+
+              column = 24;
+
+            } else if (i == 8 && j == 3) {
+
+              column = 25;
+
+            } else if (i == 7 && j == 6) {
+
+              column = 26;
+
+            }
+            
+            // set value
+            matrixC.setElement(row, column, tensor.getValue(b, v, i, j));
+
+          }
+        }
+      }
+    }
+    
+    // set the constitutive matrixes on the 45x45 matrix
+    
+    s.set(matrixA, 0, 0);
+   
+    s.set(matrixE, 0, 9);
+    
+    IMatrix matrixEt = matrixE.transpose3();
+    s.set(matrixEt, 9, 0);
+    
+    s.set(matrixB, 9, 9);
+    
+    s.set(matrixC, 18, 18);
+        
+    return s;
+  }
+  
   // Tensors and Vectors of Internal Variables
 
   @Override
