@@ -25,12 +25,18 @@
  */
 package br.ufmg.dees.insane.solution.fatiguelaw;
 
+/**
+ * A class representing the Paris' Law for fatigue crack growth life cycle estimation.
+ * @author Mohammad Malekan
+ * @since June 2020
+ */
 public class ParisLaw implements FatigueLaw {
   
   private String fatigueLaw; //fatigue life estimation law type
-  private double parisC;
-  private double parisM;
+  private double paramC;
+  private double paramM;
   private double deltaKthreshold;
+  private double loadRatio;
 
   @Override
   public String getFatigueLawType() {
@@ -44,30 +50,42 @@ public class ParisLaw implements FatigueLaw {
 
   @Override
   public double getParameterC() {
-    return this.parisC;
+    return this.paramC;
   }
 
   @Override
   public void setParameterC(double paramC) {
-    this.parisC = paramC;
+    this.paramC = paramC;
   }
 
   @Override
   public double getParameterM() {
-    return this.parisM;
+    return this.paramM;
   }
 
   @Override
   public void setParameterM(double paramM) {
-    this.parisM = paramM;
+    this.paramM = paramM;
   }
   
+  @Override
   public double getDeltaKthreshold() {
     return deltaKthreshold;
   }
 
+  @Override
   public void setDeltaKthreshold(double deltaKthreshold) {
     this.deltaKthreshold = deltaKthreshold;
+  }
+
+  @Override
+  public double getLoadRatio() {
+    return loadRatio;
+  }
+
+  @Override
+  public void setLoadRatio(double loadRatio) {
+    this.loadRatio = loadRatio;
   }
 
 }

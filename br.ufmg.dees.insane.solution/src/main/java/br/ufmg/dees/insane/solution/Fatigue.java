@@ -60,15 +60,18 @@ import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.NewStressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
-import br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw.ParisLawXfem;
+import br.ufmg.dees.insane.solution.fatiguelaw.ErdoganLaw;
 import br.ufmg.dees.insane.solution.fatiguelaw.FatigueLaw;
+import br.ufmg.dees.insane.solution.fatiguelaw.FormanLaw;
+import br.ufmg.dees.insane.solution.fatiguelaw.NasgroLaw;
 import br.ufmg.dees.insane.solution.fatiguelaw.ParisLaw;
-import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.solution.fatiguelaw.WalkerLaw;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -87,8 +90,6 @@ public class Fatigue extends Solution implements Observer, Serializable {
   private static final long serialVersionUID = 1L;
 
   private Assembler globalAssembler;
-  // private String localPath;
-//  private String globalPath;
   private LoadCombination loadCombination;
   private ArrayList<LoadCombination> loadCombinationList = new ArrayList<LoadCombination>();
   private ValueCombination restraintCombination;
@@ -97,14 +98,15 @@ public class Fatigue extends Solution implements Observer, Serializable {
   private int numMaxSteps;
   
   private FatigueLaw fatigueLaw;
+  private String DeltaSifType;
   private double loadRatio;
-  private ArrayList<Double> maximumKi =  new ArrayList<Double>();
-  private ArrayList<Double> minimumKi =  new ArrayList<Double>();
-  private ArrayList<Double> maximumKii =  new ArrayList<Double>();
-  private ArrayList<Double> minimumKii =  new ArrayList<Double>();
-  private ArrayList<Double> deltaK =  new ArrayList<Double>();
-  private ArrayList<Double> deltaN =  new ArrayList<Double>();
-  private double totalN = 0;
+//  private ArrayList<Double> maximumKi =  new ArrayList<Double>();
+//  private ArrayList<Double> minimumKi =  new ArrayList<Double>();
+//  private ArrayList<Double> maximumKii =  new ArrayList<Double>();
+//  private ArrayList<Double> minimumKii =  new ArrayList<Double>();
+//  private ArrayList<Double> deltaK =  new ArrayList<Double>();
+//  private ArrayList<Integer> deltaN =  new ArrayList<Integer>();
+  private int totalN = 0;
 
   /** {@inheritDoc} */
   public Assembler getAssembler() {
@@ -135,7 +137,10 @@ public class Fatigue extends Solution implements Observer, Serializable {
 
   /** {@inheritDoc} */
   public void execute() throws Exception {
-
+    //
+    DecimalFormat df = new DecimalFormat("#.####");
+    df.setRoundingMode(RoundingMode.CEILING);
+    
     for (int stpNum = 0; stpNum < this.getNumMaxSteps(); stpNum++) {
       this.stepNumber = stpNum + 1;
       this.setStepNumber((int) this.stepNumber);
@@ -183,10 +188,6 @@ public class Fatigue extends Solution implements Observer, Serializable {
         globalAssembler.setNu(sel.getBVector());
         globalAssembler.setXp();
         globalAssembler.update();
-
-        //
-        DecimalFormat df = new DecimalFormat("#.###");
-        df.setRoundingMode(RoundingMode.CEILING);
         
         IVector desl = globalAssembler.getXu();
         IVector forc = globalAssembler.getFp();
@@ -197,27 +198,20 @@ public class Fatigue extends Solution implements Observer, Serializable {
         long startTime = System.currentTimeMillis();
         
         NewLefmCrackGrowthByGfem sif = ((GFemModel) this.globalAssembler.getModel()).getDiscontinuitiesNewLefmCrack().get(0);
-        
-//        IPoint3d crackTipPoint = new IPoint3d();
-//        crackTipPoint.setX(this.globalAssembler.getModel().getCrackTipPoint().getX());
-//        crackTipPoint.setY(this.globalAssembler.getModel().getCrackTipPoint().getY());
-//        crackTipPoint.setZ(this.globalAssembler.getModel().getCrackTipPoint().getZ());
-//        double integRadius = 2.0;
-//        double theta0 = this.globalAssembler.getModel().getTheta0();
         int[] fracModes = {1, 2}; //fracture mode 4
         NewStressIntensityFactors interactionIntegral = new NewStressIntensityFactors(sif.getLastPoint(), sif.getLastTheta0(), 
             sif.getIntegralRadiusMultiplier(), fracModes, this.globalAssembler.getModel());
-        double kI = interactionIntegral.getInteractionIntegral().get(0);
-        double kII = interactionIntegral.getInteractionIntegral().get(1);
+        double maxkI = interactionIntegral.getInteractionIntegral().get(0);
+        double maxkII = interactionIntegral.getInteractionIntegral().get(1);
         
-        System.out.println("Maximum mode I SIF = " + df.format(kI));
-        System.out.println("Maximum mode II SIF = " + df.format(kII));
+        System.out.println("Maximum mode I SIF = " + df.format(maxkI));
+        System.out.println("Maximum mode II SIF = " + df.format(maxkII));
         
         long endTime = System.currentTimeMillis();
         System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
         
-        this.maximumKi.add(kI);
-        this.maximumKii.add(kII);
+//        this.maximumKi.add(kI);
+//        this.maximumKii.add(kII);
         //
         
         //------------------------------------------------------------------------------
@@ -274,17 +268,17 @@ public class Fatigue extends Solution implements Observer, Serializable {
 
         interactionIntegral = new NewStressIntensityFactors(sif.getLastPoint(), sif.getLastTheta0(), 
             sif.getIntegralRadiusMultiplier(), fracModes, this.globalAssembler.getModel());
-        kI = interactionIntegral.getInteractionIntegral().get(0);
-        kII = interactionIntegral.getInteractionIntegral().get(1);
+        double minkI = interactionIntegral.getInteractionIntegral().get(0);
+        double minkII = interactionIntegral.getInteractionIntegral().get(1);
         
-        System.out.println("Minimum mode I SIF = " + df.format(kI));
-        System.out.println("Minimum mode II SIF = " + df.format(kII));
+        System.out.println("Minimum mode I SIF = " + df.format(minkI));
+        System.out.println("Minimum mode II SIF = " + df.format(minkII));
         
         endTime = System.currentTimeMillis();
         System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
         
-        this.minimumKi.add(kI);
-        this.minimumKii.add(kII);
+//        this.minimumKi.add(kI);
+//        this.minimumKii.add(kII);
         //
         
         //------------------------------------------------------------------------------
@@ -330,23 +324,101 @@ public class Fatigue extends Solution implements Observer, Serializable {
         strainEnergy = (desl.dot(forc)) / 2;
         System.out.println("\nStrain Energy, 3rd step = " + df.format(strainEnergy) + "\n");
         
-        double deltaKi = this.maximumKi.get(stpNum) - this.minimumKi.get(stpNum);
-        double deltaKii = this.maximumKii.get(stpNum) - this.minimumKii.get(stpNum);
-        double deltaKtmp = Math.max(deltaKi, deltaKii);
-        this.deltaK.add(deltaKtmp);
-        double deltaA = sif.getCrackIncrement();
+        // Calculation of the Fatigue Life Cycle for each Increment
+        //----------------------------------------------------------------------------------
+//        double deltaKi = this.maximumKi.get(stpNum) - this.minimumKi.get(stpNum);
+        double deltaKi = maxkI - maxkII;
+        double deltaKii = minkI - minkII;
+        double deltaK = this.calculateDeltaK(deltaKi, deltaKii, this.DeltaSifType);
+//        this.deltaK.add(deltaKtmp);
+        
+        double deltaA = sif.getCrackIncrement();       
+        int deltaNtmp = 0;
+        double R = this.loadRatio;
         
         if (this.fatigueLaw.getFatigueLawType().equals(ParisLaw.class.getSimpleName())) {
           double parisC = this.fatigueLaw.getParameterC();
           double parisM = this.fatigueLaw.getParameterM();
-          double deltaKthrsh = ((ParisLaw) this.fatigueLaw).getDeltaKthreshold();
+          double deltaKth = this.fatigueLaw.getDeltaKthreshold();
           
-          this.deltaN.add(deltaA / (parisC * Math.pow(this.deltaK.get(stpNum), parisM)));
-        }
-        System.out.println("deltaN for step " + (stpNum + 1) + " is: " + df.format(this.deltaN.get(stpNum)) + " cycles");
+          deltaNtmp = (int) (deltaA / (parisC * Math.pow(deltaK - deltaKth, parisM)));     
+//          this.deltaN.add(deltaNtmp);
+          
+        } else if (this.fatigueLaw.getFatigueLawType().equals(FormanLaw.class.getSimpleName())) {
+          double paramC = this.fatigueLaw.getParameterC();
+          double paramM = this.fatigueLaw.getParameterM();
+          double kIC = this.globalAssembler.getModel().getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
+          
+          deltaNtmp = (int) (deltaA * (1 - R) * kIC * deltaK / (paramC * Math.pow(deltaK, paramM)));    
         
-        this.totalN += this.deltaN.get(stpNum);
-        System.out.println("Total life until step " + (stpNum + 1) + " is: " + df.format(this.totalN) + " cycles\n");
+        } else if (this.fatigueLaw.getFatigueLawType().equals(WalkerLaw.class.getSimpleName())) {
+          double paramC = this.fatigueLaw.getParameterC();
+          double paramM = this.fatigueLaw.getParameterM();
+          double paramGamma = ((WalkerLaw) this.fatigueLaw).getParameterGamma();
+          
+          deltaNtmp = (int) (deltaA * Math.pow(1 - R, paramM * (1-paramGamma)) / (paramC * Math.pow(deltaK, paramM)));    
+        
+        } else if (this.fatigueLaw.getFatigueLawType().equals(ErdoganLaw.class.getSimpleName())) {
+          double paramC = this.fatigueLaw.getParameterC();
+          double paramM = this.fatigueLaw.getParameterM();
+          double paramQ = ((ErdoganLaw) this.fatigueLaw).getParameterQ();
+          double deltaKth = this.fatigueLaw.getDeltaKthreshold();
+          double beta = ((ErdoganLaw) this.fatigueLaw).getParameterBeta();
+          double kIC = this.globalAssembler.getModel().getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
+          
+          deltaNtmp = (int) (deltaA * (1 + beta) * kIC * deltaK / (paramC * Math.pow(1+beta, paramQ) * Math.pow(deltaK - deltaKth, paramM)));    
+        
+        } else if (this.fatigueLaw.getFatigueLawType().equals(NasgroLaw.class.getSimpleName())) {
+          double paramC = this.fatigueLaw.getParameterC();
+          double paramM = this.fatigueLaw.getParameterM();
+          double paramAk = ((NasgroLaw) this.fatigueLaw).getParameterAk();
+          double paramBk = ((NasgroLaw) this.fatigueLaw).getParameterBk();
+          double paramPn = ((NasgroLaw) this.fatigueLaw).getParameterPn();
+          double paramQn = ((NasgroLaw) this.fatigueLaw).getParameterQn();
+          double deltaKth = this.fatigueLaw.getDeltaKthreshold();
+          double paramSigmaY = ((NasgroLaw) this.fatigueLaw).getParameterSigmaY();
+          
+          double kIC = this.globalAssembler.getModel().getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
+          double thickness = this.globalAssembler.getModel().getDegenerationsList().get(0).getGeometricProperties().getThickness();
+          
+          // calculation of the f parameter
+          double paramF = ((NasgroLaw) this.fatigueLaw).getParameterF();
+          if (paramF == 0) {
+            double paramAlpha = ((NasgroLaw) this.fatigueLaw).getParameterAlpha();
+            double paramSmaxSigma0 = ((NasgroLaw) this.fatigueLaw).getParameterSmaxSigmaZero();
+            
+            if (R >= 0) {
+              double A0 = (0.825 - 0.34*paramAlpha + 0.05*Math.pow(paramAlpha, 2) * Math.pow(Math.acos(paramSmaxSigma0*Math.PI/2), paramAlpha));
+              double A1 = (0.415 - 0.071 * paramAlpha) * paramSmaxSigma0;
+              double A2 = 2 * A0 + A1 - 1;
+              double A3 = 1 - A0 - A1 - A2;
+              
+              paramF = Math.max(R, A0 + A1*R + A2*Math.pow(R, 3) + A3*Math.pow(R, 2));
+              
+            } else if (R < 0 && R >= -2) {
+              double A0 = (0.825 - 0.34*paramAlpha + 0.05*Math.pow(paramAlpha, 2) * Math.pow(Math.acos(paramSmaxSigma0*Math.PI/2), paramAlpha));
+              double A1 = (0.415 - 0.071 * paramAlpha) * paramSmaxSigma0;
+              
+              paramF = A0 + A1 * R;
+            }
+          }
+          
+          double t0 = 2.5 * Math.pow(kIC/paramSigmaY, 2);
+          double kCritical = kIC * (1 + paramBk * Math.exp(-(Math.pow(paramAk * thickness/t0, 2))));
+          double kMax = Math.max(maxkI, maxkII);
+          
+          deltaNtmp = (int) (deltaA / (paramC * Math.pow((1 - paramF) * deltaK / (1 - R), paramM) * 
+              Math.pow(1 - deltaKth/deltaK, paramPn) / Math.pow(1 - kMax/kCritical, paramQn)));    
+        }
+        
+        if (deltaNtmp < 1) {
+          deltaNtmp = 1;
+        }
+        System.out.println("deltaN for step " + (stpNum + 1) + " is: " + deltaNtmp + " cycles");
+        
+//        this.totalN += this.deltaN.get(stpNum);
+        this.totalN += deltaNtmp;
+        System.out.println("Total life until step " + (stpNum + 1) + " is: " + this.totalN + " cycles");
 
       } else {
         Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
@@ -481,14 +553,6 @@ public class Fatigue extends Solution implements Observer, Serializable {
     this.stepNumber = step;
   }
 
-//  public String getGlobalPath() {
-//    return globalPath;
-//  }
-//
-//  public void setGlobalPath(String globalPath) {
-//    this.globalPath = globalPath;
-//  }
-
   public ArrayList<LoadCombination> getLoadCombinationList() {
     return loadCombinationList;
   }
@@ -538,28 +602,52 @@ public class Fatigue extends Solution implements Observer, Serializable {
   public void setFatigueLaw(FatigueLaw fatLaw) {
     this.fatigueLaw = fatLaw;
   }
-//  
-//  public void setParameterC(double paramC) {
-//    this.fatigueLaw.setParameterC(paramC);
-//  }
-//
-//  public void setParameterM(double paramM) {
-//    this.fatigueLaw.setParameterM(paramM);
-//  }
-//
-//  public void setDeltaKthreshold(double deltaKthreshold) {
-//    ((ParisLaw) this.fatigueLaw).setDeltaKthreshold(deltaKthreshold);
-//  }
+
+  public String getDeltaSifType() {
+    return DeltaSifType;
+  }
+
+  public void setDeltaSifType(String deltaSifType) {
+    DeltaSifType = deltaSifType;
+  }
+  
+  /**
+   * Calculates DeltaK based on different approach, defined by the user.
+   * @param deltaK1
+   * @param deltaK2
+   * @param deltaKType
+   * @return deltaK
+   */
+  public double calculateDeltaK(double deltaK1, double deltaK2, String deltaKType) {
+    double deltaK = 0;
+    if (deltaKType.equals("SimpleDeltaK")) {
+      deltaK = Math.max(deltaK1, deltaK2);
+      
+    } else if (deltaKType.equals("ErrDeltaK")) {
+      deltaK = Math.sqrt(Math.pow(deltaK1, 2) + Math.pow(deltaK2, 2));
+      
+    } else if (deltaKType.equals("TanakaDeltaK")) {
+      deltaK = Math.pow(Math.pow(deltaK1, 4) + 8 * Math.pow(deltaK2, 4), 0.25);
+      
+    } else if (deltaKType.equals("MtsDeltaK")) {
+      double thetaCrack = 0;
+      if (deltaK2 > 0) {
+        thetaCrack = 2 * Math.atan(0.25 * (deltaK1/deltaK2 - Math.sqrt(Math.pow(deltaK1/deltaK2, 2) + 8)));
+        
+      } else if (deltaK2 > 0) {
+        thetaCrack = 2 * Math.atan(0.25 * (deltaK1/deltaK2 + Math.sqrt(Math.pow(deltaK1/deltaK2, 2) + 8)));
+      }
+      
+      deltaK = deltaK1 * Math.pow(Math.cos(thetaCrack/2), 3) - 3 * deltaK2 * Math.pow(Math.cos(thetaCrack/2), 2) * Math.sin(thetaCrack/2);
+      
+    } 
+    return deltaK;
+  }
 
   // b is global coordinate and e1 is the element where global coordinate lies
   // on that
   @SuppressWarnings("static-access")
   public IVector giveMeDisplacement(double[] b, GFemElement e1) {
-    GFemElement e2 = e1;
-    if (((GFemElement) e1).isStep3()) {
-      e2 = ((GFemElement) e1.getElementValues("GLOBAL_ELEMENT"));
-      e2.setElementValues(e2.STEP_GL, 2);
-    }
     double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
     double[] nodalDisplacementOnDouble = e1.getStateVariables();
     IVector displacement = null;
@@ -587,9 +675,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
       IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
       displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
     }
-    if (((GFemElement) e1).isStep3()) {
-      e2.setElementValues(e2.STEP_GL, 3);
-    }
+    
     return displacement;
   }
 }

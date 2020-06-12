@@ -1352,7 +1352,9 @@ public class NewLefmCrackGrowthByGfem {
             }
 
             // Enriching the nodes
-            System.out.println("\n Nodes to be enriched (update):");
+            System.out.println("\n        +++++++++++++++++++++++++++++++++++++++++");
+            System.out.println("        +++   Nodes to be enriched (update)   +++");
+            System.out.println("        +++++++++++++++++++++++++++++++++++++++++");
             this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint, nodesToBeEnrichedByCrackEnrLastPoint);
 
             propagationFirstPoint = false;
@@ -1746,7 +1748,9 @@ public class NewLefmCrackGrowthByGfem {
           }
 
           // Enriching the nodes
-          System.out.println("\n Nodes to be enriched (update):");
+          System.out.println("\n        +++++++++++++++++++++++++++++++++++++++++");
+          System.out.println("        +++   Nodes to be enriched (update)   +++");
+          System.out.println("        +++++++++++++++++++++++++++++++++++++++++");
           this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint, nodesToBeEnrichedByCrackEnrLastPoint);
 
           // Prints all the enriched nodes of this discontinuity
@@ -2103,11 +2107,10 @@ public class NewLefmCrackGrowthByGfem {
     }
 
     // Updates the first and last crack tips of this class
-
     if (firstOrLastPoint == 1) {
-      this.firstTheta0 = theta;
+      this.nextFirstTheta = theta;
     } else if (firstOrLastPoint == 2) {
-      this.lastTheta0 = theta;
+      this.nextLastTheta = theta;
     }
 
     return crackPropagationData;

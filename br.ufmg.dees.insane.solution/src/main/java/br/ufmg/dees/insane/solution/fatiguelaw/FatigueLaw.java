@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.solution.fatiguelaw;
 
 /**
- * A class defining a Fatigue Life Cycle Estimation Law.
+ * A class defining a Fatigue crack growth Life Cycle Estimation Law.
  * @author Mohammad Malekan
  * @since June 2020
  */
@@ -67,16 +67,29 @@ public interface FatigueLaw {
    * @param paramM M parameter
    */
   public void setParameterM(double paramM);
-//  
-//  /**
-//   * Returns Load Ratio parameter R
-//   * @return R parameter
-//   */
-//  public double getLoadRatio();
-//  
-//  /**
-//   * Sets Load Ratio R
-//   * @param loadRatio Load Ratio
-//   */
-//  public void setLoadRatio(double loadRatio);
+
+  /**
+   * Returns deltaKthreshold
+   * @return deltaKthreshold
+   */
+  public double getDeltaKthreshold();
+
+  /**
+   * Sets deltaKthreshold
+   * @param deltaKthreshold
+   */
+  public void setDeltaKthreshold(double deltaKthreshold);
+  
+  /**
+   * Returns load ratio
+   * @return loadRatio
+   */
+  public double getLoadRatio();
+
+  /**
+   * Sets loadRatio
+   * @param loadRatio
+   */
+  public void setLoadRatio(double loadRatio);
+  
 }

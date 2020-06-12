@@ -72,7 +72,7 @@
         <xs:element minOccurs="0" ref="Approach"/>
         <!-- Fatigue begin -->
         <xs:element minOccurs="0" ref="FatigueLaw"/>
-        <xs:element minOccurs="0" ref="LoadRatio"/>
+        <xs:element minOccurs="0" ref="DeltaSifType"/>
         <!-- Fatigue begin -->
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
@@ -246,19 +246,41 @@
   <xs:element name="GlobalLocalIterations" type="xs:string" />
   <xs:element name="GlobalLocalEnrichmentType" type="xs:string" />
   <!-- Fatigue begin -->
+  <xs:element name="DeltaSifType" type="xs:string" />
   <xs:element name="FatigueLaw">
     <xs:complexType>
       <xs:all>
         <xs:element minOccurs="0" ref="ParameterC" />
         <xs:element minOccurs="0" ref="ParameterM" />
         <xs:element minOccurs="0" ref="DeltaKthreshold" />
+        <xs:element minOccurs="0" ref="ParameterQ" />
+        <xs:element minOccurs="0" ref="ParameterGamma" />
+        <xs:element minOccurs="0" ref="ParameterQn" />
+        <xs:element minOccurs="0" ref="ParameterPn" />
+        <xs:element minOccurs="0" ref="ParameterF" />
+        <xs:element minOccurs="0" ref="ParameterAk" />
+        <xs:element minOccurs="0" ref="ParameterBk" />
+        <xs:element minOccurs="0" ref="ParameterSigmaY" />
+        <xs:element minOccurs="0" ref="ParameterAlpha" />
+        <xs:element minOccurs="0" ref="ParameterSmaxSigmaZero" />
+        <xs:element minOccurs="0" ref="LoadRatio"/>
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
   <xs:element name="ParameterC" type="xs:string" />
   <xs:element name="ParameterM" type="xs:string" />
-  <xs:element name="DeltaKthreshold" type="xs:string" /> 
+  <xs:element name="DeltaKthreshold" type="xs:string" />
+  <xs:element name="ParameterQ" type="xs:string" />
+  <xs:element name="ParameterGamma" type="xs:string" />
+  <xs:element name="ParameterQn" type="xs:string" />
+  <xs:element name="ParameterPn" type="xs:string" />
+  <xs:element name="ParameterF" type="xs:string" />
+  <xs:element name="ParameterAk" type="xs:string" />
+  <xs:element name="ParameterBk" type="xs:string" />
+  <xs:element name="ParameterSigmaY" type="xs:string" />
+  <xs:element name="ParameterAlpha" type="xs:string" />
+  <xs:element name="ParameterSmaxSigmaZero" type="xs:string" />
   <xs:element name="LoadRatio" type="xs:string" />
   <!-- Fatigue begin -->
 

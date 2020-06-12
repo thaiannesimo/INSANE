@@ -308,8 +308,12 @@ import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.solution.cyclecontrol.CountingStepsCycleControl;
 import br.ufmg.dees.insane.solution.cyclecontrol.LoadFactorCycleControl;
 import br.ufmg.dees.insane.solution.cyclecontrol.LoadLimitCycleControl;
+import br.ufmg.dees.insane.solution.fatiguelaw.ErdoganLaw;
 import br.ufmg.dees.insane.solution.fatiguelaw.FatigueLaw;
+import br.ufmg.dees.insane.solution.fatiguelaw.FormanLaw;
+import br.ufmg.dees.insane.solution.fatiguelaw.NasgroLaw;
 import br.ufmg.dees.insane.solution.fatiguelaw.ParisLaw;
+import br.ufmg.dees.insane.solution.fatiguelaw.WalkerLaw;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
@@ -1203,6 +1207,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       
       
       //Fatigue
+
+      // Read "<DeltaSifType ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "DeltaSifType"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((Fatigue) solution).setDeltaSifType(text);
+      }
+      
       // Read "<FatigueLaw ...>"
       OMElement fatigueElement = solElement.getFirstChildWithName(new QName(ns, "FatigueLaw"));
       if (!(fatigueElement == null)) {
@@ -1211,6 +1223,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         String lawType = (fatigueElement.getAttributeValue(new QName(null, "class"))).trim();
         if (lawType.equals("ParisLaw")) {
           fatigueLaw = new ParisLaw();
+        } else if (lawType.equals("FormanLaw")) {
+          fatigueLaw = new FormanLaw();
+        } else if (lawType.equals("WalkerLaw")) {
+          fatigueLaw = new WalkerLaw();
+        } else if (lawType.equals("ErdoganLaw")) {
+          fatigueLaw = new ErdoganLaw();
+        } else if (lawType.equals("NasgroLaw")) {
+          fatigueLaw = new NasgroLaw();
         } else {
           throw new Exception("Invalid Faigue Law Class");
         }
@@ -1219,34 +1239,105 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fatigueLaw.setFatigueLawType(lawType);
   
         // Read "<ParisC ...>"
-        xmlElement = solElement.getFirstChildWithName(new QName(ns, "ParameterC"));
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "ParameterC"));
         if (!(xmlElement == null)) {
           text = xmlElement.getText().trim();
           fatigueLaw.setParameterC(Double.parseDouble(text));
         }
         
         // Read "<ParisM ...>"
-        xmlElement = solElement.getFirstChildWithName(new QName(ns, "ParameterM"));
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "ParameterM"));
         if (!(xmlElement == null)) {
           text = xmlElement.getText().trim();
           fatigueLaw.setParameterM(Double.parseDouble(text));
         }
 
         // Read "<DeltaKthreshold ...>"
-        xmlElement = solElement.getFirstChildWithName(new QName(ns, "DeltaKthreshold"));
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "DeltaKthreshold"));
         if (!(xmlElement == null)) {
           text = xmlElement.getText().trim();
-          ((ParisLaw) fatigueLaw).setDeltaKthreshold(Double.parseDouble(text));
+          fatigueLaw.setDeltaKthreshold(Double.parseDouble(text));
+        }
+
+        // Read "<ParameterQ ...>"
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "ParameterQ"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((ErdoganLaw) fatigueLaw).setParameterQ(Double.parseDouble(text));
+        }
+
+        // Read "<ParameterGamma ...>"
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "ParameterGamma"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((WalkerLaw) fatigueLaw).setParameterGamma(Double.parseDouble(text));
+        }
+
+        // Read "<ParameterQn ...>"
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "ParameterQn"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((NasgroLaw) fatigueLaw).setParameterQn(Double.parseDouble(text));
+        }
+
+        // Read "<ParameterPn ...>"
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "ParameterPn"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((NasgroLaw) fatigueLaw).setParameterPn(Double.parseDouble(text));
+        }
+
+        // Read "<ParameterF ...>"
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "ParameterF"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((NasgroLaw) fatigueLaw).setParameterF(Double.parseDouble(text));
+        }
+
+        // Read "<ParameterAk ...>"
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "ParameterAk"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((NasgroLaw) fatigueLaw).setParameterAk(Double.parseDouble(text));
+        }
+
+        // Read "<ParameterBk ...>"
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "ParameterBk"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((NasgroLaw) fatigueLaw).setParameterBk(Double.parseDouble(text));
+        }
+
+        // Read "<ParameterSigmaY ...>"
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "ParameterSigmaY"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((NasgroLaw) fatigueLaw).setParameterSigmaY(Double.parseDouble(text));
+        }
+
+        // Read "<ParameterAlpha ...>"
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "ParameterAlpha"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((NasgroLaw) fatigueLaw).setParameterAlpha(Double.parseDouble(text));
+        }
+
+        // Read "<ParameterSmaxSigmaZero ...>"
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "ParameterSmaxSigmaZero"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((NasgroLaw) fatigueLaw).setParameterSmaxSigmaZero(Double.parseDouble(text));
+        }
+        
+        // Read "<LoadRatio ...>"
+        xmlElement = fatigueElement.getFirstChildWithName(new QName(ns, "LoadRatio"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          fatigueLaw.setLoadRatio(Double.parseDouble(text));
+          ((Fatigue) solution).setLoadRatio(Double.parseDouble(text));
         }
         
         ((Fatigue) solution).setFatigueLaw(fatigueLaw);
-      }
-
-      // Read "<LoadRatio ...>"
-      xmlElement = solElement.getFirstChildWithName(new QName(ns, "LoadRatio"));
-      if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        ((Fatigue) solution).setLoadRatio(Double.parseDouble(text));
       }
       //end of Fatigue
       
