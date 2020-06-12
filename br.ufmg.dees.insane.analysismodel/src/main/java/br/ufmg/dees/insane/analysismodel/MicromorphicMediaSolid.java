@@ -1020,5 +1020,66 @@ public class MicromorphicMediaSolid extends MicromorphicMedia {
     return s;
 
   }
+  
+  // Tensors and Vectors of Internal Variables
+
+  @Override
+  public IMatrix getActiveInternalVariablesTensor(IVector a) {
+
+    /*
+     * Returns the 9 x 9 matrix taking the values from the strain vector 
+     */
+
+    IMatrix tensor = new IMatrix(9, 9);
+    
+    tensor.setElement(0, 0, a.getElement(0)); //txx
+    tensor.setElement(1, 1, a.getElement(1)); //tyy
+    tensor.setElement(2, 2, a.getElement(2)); //tzz
+    tensor.setElement(1, 2, a.getElement(3)); //tyz
+    tensor.setElement(2, 1, a.getElement(4)); //tzy
+    tensor.setElement(2, 0, a.getElement(5)); //tzx
+    tensor.setElement(0, 2, a.getElement(6)); //txz
+    tensor.setElement(0, 1, a.getElement(7)); //txy
+    tensor.setElement(1, 0, a.getElement(8)); //tyx
+    tensor.setElement(3, 3, a.getElement(9)); //sxx
+    tensor.setElement(4, 4, a.getElement(10)); //syy
+    tensor.setElement(5, 5, a.getElement(11)); //szz
+    tensor.setElement(4, 5, a.getElement(12)); //syz
+    tensor.setElement(5, 4, a.getElement(13)); //szy
+    tensor.setElement(5, 3, a.getElement(14)); //szx
+    tensor.setElement(1, 3, a.getElement(15)); //sxz
+    tensor.setElement(3, 4, a.getElement(16)); //sxy
+    tensor.setElement(4, 3, a.getElement(17)); //syx
+    tensor.setElement(6, 0, a.getElement(18)); //mxxx
+    tensor.setElement(7, 1, a.getElement(19)); //mxyy
+    tensor.setElement(6, 4, a.getElement(20)); //myxy
+    tensor.setElement(7, 3, a.getElement(21)); //myyx
+    tensor.setElement(8, 2, a.getElement(22)); //mxzz
+    tensor.setElement(6, 8, a.getElement(23)); //mzxz
+    tensor.setElement(8, 6, a.getElement(24)); //mzzx
+    tensor.setElement(7, 4, a.getElement(25)); //myyy
+    tensor.setElement(6, 3, a.getElement(26)); //myxx
+    tensor.setElement(7, 0, a.getElement(27)); //mxyx
+    tensor.setElement(6, 1, a.getElement(28)); //mxxy
+    tensor.setElement(8, 5, a.getElement(29)); //myzz
+    tensor.setElement(7, 8, a.getElement(30)); //mzyz
+    tensor.setElement(8, 7, a.getElement(31)); //mzzy
+    tensor.setElement(8, 8, a.getElement(32)); //mzzz
+    tensor.setElement(6, 6, a.getElement(33)); //mzxx
+    tensor.setElement(8, 0, a.getElement(34)); //mxzx
+    tensor.setElement(6, 2, a.getElement(35)); //mxxz
+    tensor.setElement(7, 7, a.getElement(36)); //mzyy
+    tensor.setElement(8, 4, a.getElement(37)); //myzy
+    tensor.setElement(7, 5, a.getElement(38)); //myyz
+    tensor.setElement(7, 2, a.getElement(39)); //mxyz
+    tensor.setElement(8, 1, a.getElement(40)); //mxzy
+    tensor.setElement(8, 3, a.getElement(41)); //myzx
+    tensor.setElement(6, 5, a.getElement(42)); //myxz
+    tensor.setElement(6, 7, a.getElement(43)); //mzxy
+    tensor.setElement(7, 6, a.getElement(44)); //mzyx
+
+    return tensor;
+
+ }
 
 }

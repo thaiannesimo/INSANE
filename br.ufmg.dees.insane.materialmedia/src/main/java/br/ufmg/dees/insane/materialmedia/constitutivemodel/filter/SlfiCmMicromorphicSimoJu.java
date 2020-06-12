@@ -50,6 +50,8 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
   public static final String GENERALIZED_STRAIN_TENSOR = "GENERALIZED_STRAIN_TENSOR";
 
   public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
+  
+  public static final String GENERALIZED_ELASTIC_TENSOR = "GENERALIZED_ELASTIC_TENSOR";
 
   /** Constructs this Constitutive Model. */
   public SlfiCmMicromorphicSimoJu() {
@@ -58,8 +60,7 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
 
   @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); /*verificar quem fornecerá a matriz constitutiva agrupada
-                                                                                                            para a montagem do tensor constitutivo generalizado*/
+    Tensor generalizedElasticTensor = this.getElasticTensor(am, mat, cv);
     
     Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SlfiCmMicromorphicSimoJu.GENERALIZED_STRAIN_TENSOR)));
     Tensor m = new Tensor(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor));
@@ -69,7 +70,8 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
 
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+    Tensor generalizedElasticTensor = this.getElasticTensor(am, mat, cv);
+    
     Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SlfiCmMicromorphicSimoJu.GENERALIZED_STRAIN_TENSOR)));
     Tensor generalizedStressTensor = new Tensor(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor));
     double eqvs = (Double) cv.get(SlfiCmMicromorphicSimoJu.EQUIVALENT_STRAIN);
@@ -101,9 +103,24 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
    */
   protected double getEquivalentStrain(Tensor generalizedStrainTensor, AnalysisModel am, Material mat) {
     Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+    
     Tensor aux = generalizedStrainTensor.ijdotij(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor));
     double value = Math.sqrt(aux.getTensor().getElement(0, 0));
     return value;
+  }
+  
+  @Override
+  public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor elasticOperator = new Tensor((Tensor) cv.get(GENERALIZED_ELASTIC_TENSOR));
+    return elasticOperator;
+  }
+  
+  @Override
+  public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor elasticTensor = new Tensor((Tensor) cv.get(GENERALIZED_ELASTIC_TENSOR));
+    double damage = (Double) cv.get(IsotropicConstitutiveModelFilter.SDAMAGE);
+    Tensor secantTensor = new Tensor(elasticTensor.scale(1.0 - damage));
+    return secantTensor;
   }
 
   @Override
@@ -217,7 +234,7 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
     Tensor strp = new Tensor(2, 6);
     previous.put(SlfiCmMicromorphicSimoJu.GENERALIZED_STRAIN_TENSOR, strp);
 
-    previous.put(SlfiCmMicromorphicSimoJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); //////////
+    previous.put(SlfiCmMicromorphicSimoJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); 
 
     previous.put(SlfiCmMicromorphicSimoJu.LOADING_FUNCTION, new Double(0.0));
     double k0 = ((SimoJuMicropolarMaterial) mat).getDamageLaw().getKappa0();
@@ -237,6 +254,8 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
+    
+    cv.put(SlfiCmMicromorphicSimoJu.GENERALIZED_ELASTIC_TENSOR, am.getDualInternalVariablesOperatorTensor(am.getDualInternalVariablesOperator(mat.getPs())));
   }
 
   @Override
@@ -248,7 +267,7 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
     previous.put(SlfiCmMicromorphicSimoJu.LOADING_FUNCTION, cv.get(SlfiCmMicromorphicSimoJu.LOADING_FUNCTION));
     previous.put(SlfiCmMicromorphicSimoJu.KAPPA, cv.get(SlfiCmMicromorphicSimoJu.KAPPA));
 
-    previous.put(SlfiCmMicromorphicSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmMicromorphicSimoJu.HARDENING_SOFTENING_POTENTIAL)); ///////
+    previous.put(SlfiCmMicromorphicSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmMicromorphicSimoJu.HARDENING_SOFTENING_POTENTIAL));
   }
 
 }
