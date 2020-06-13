@@ -390,6 +390,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           localAssembler.setNu(sel.getBVector());
           localAssembler.setXp();
+          
           localAssembler.update();
 
           IVector desl = localAssembler.getXu();
