@@ -18,14 +18,13 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * A class to compute Interaction Integral, I, aiming to calculate mode I & II SIF for planes stress
- * and plane strain problems.
+ * A class to compute Interaction Integral, I, aiming to calculate mode I & II
+ * SIF for planes stress and plane strain problems.
  * 
- * @see A Finite Element Method for Crack Growth Without Remeshing (Moes, Dolbow and Belytschko
- *      (1999)).
- * 
- * @author Mohammad Malekan and Gabriela Fonseca
- *
+ * @see A Finite Element Method for Crack Growth Without Remeshing (Moes, Dolbow
+ *      and Belytschko (1999)).
+ * @author Gabriela Fonseca - based on StressIntensityFactors class from
+ *         Mohammad Malekan.
  */
 public class NewStressIntensityFactors {
 
@@ -40,12 +39,15 @@ public class NewStressIntensityFactors {
   /** The crack tip point. */
   private IPoint3d crackTipPoint;
 
-  /** The multiplier (defined by user) used to compute the interaction integral radius. */
+  /**
+   * The multiplier (defined by user) used to compute the interaction integral
+   * radius.
+   */
   private double integRadius;
 
   /**
-   * The fracture modes of the analysis (1 for Mode I, 2 for Mode II, 3 for Mode III, 4 for modes I
-   * and II).
+   * The fracture modes of the analysis (1 for Mode I, 2 for Mode II, 3 for Mode
+   * III, 4 for modes I and II).
    */
   private int[] fractureModes;
 
@@ -54,8 +56,7 @@ public class NewStressIntensityFactors {
   /**
    * The class constructor.
    */
-  public NewStressIntensityFactors(IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes,
-      Model model) {
+  public NewStressIntensityFactors(IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model) {
     this.crackTipPoint = crackTip;
     this.thetaCrack = theta;
     this.integRadius = integrationRadius;
@@ -68,18 +69,15 @@ public class NewStressIntensityFactors {
   /**
    * Computes the Interaction Integral for SIF calculation.
    * 
-   * @see Equation (41) from A Finite Element Method for Crack Growth Without Remeshing (Moes,
-   *      Dolbow and Belytschko (1999)).
-   * 
+   * @see Equation (41) from A Finite Element Method for Crack Growth Without
+   *      Remeshing (Moes, Dolbow and Belytschko (1999)).
    * @author Mohammad Malekan - modified by Gabriela Fonseca
-   * 
-   * @throws Exception
    */
-  public ArrayList<Double> getInteractionIntegral() throws Exception {
+  public ArrayList<Double> getInteractionIntegral() {
 
     double[] interactionIntegralAux = { 0, 0 };
 
-    double radius = this.integRadius * this.getRadius();
+    double radius = this.getRadius();
 
     ArrayList<Element> integrationElements = this.getIntegrationElements(radius);
 
@@ -111,36 +109,29 @@ public class NewStressIntensityFactors {
         for (int k = 0; k < this.fractureModes.length; k++) {
           auxEpslonState2 = this.getAuxEpslonState2(element, naturalCoords, this.fractureModes[k]);
           auxStressState2 = this.getAuxStressState2(element, naturalCoords, this.fractureModes[k]);
-          auxGradDisplacementsState2 = this.getAuxGradDisplacementsState2(element, naturalCoords,
-              this.fractureModes[k]);
+          auxGradDisplacementsState2 = this.getAuxGradDisplacementsState2(element, naturalCoords, this.fractureModes[k]);
 
-          // Computing the interaction strain energy W(1,2)= sigma_{ij}*epslon_{ij}
-          double w = sigmaCrackTipSystem.getElement(0) * auxEpslonState2.getElement(0)
-              + 2 * sigmaCrackTipSystem.getElement(2) * auxEpslonState2.getElement(2)
+          // Computing the interaction strain energy W(1,2)=
+          // sigma_{ij}*epslon_{ij}
+          double w = sigmaCrackTipSystem.getElement(0) * auxEpslonState2.getElement(0) + 2 * sigmaCrackTipSystem.getElement(2) * auxEpslonState2.getElement(2)
               + sigmaCrackTipSystem.getElement(1) * auxEpslonState2.getElement(1);
 
           // Computing terms in the interaction integral I1
-          double i1 = (sigmaCrackTipSystem.getElement(0) * auxGradDisplacementsState2.getElement(0, 0)
-              + sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(1, 0))
+          double i1 = (sigmaCrackTipSystem.getElement(0) * auxGradDisplacementsState2.getElement(0, 0) + sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(1, 0))
               * dqCrackTipSystem.getElement(0)
-              + (sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(0, 0)
-                  + sigmaCrackTipSystem.getElement(1) * auxGradDisplacementsState2.getElement(1, 0))
+              + (sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(0, 0) + sigmaCrackTipSystem.getElement(1) * auxGradDisplacementsState2.getElement(1, 0))
                   * dqCrackTipSystem.getElement(1);
 
           // Computing terms in the interaction integral I2
-          double i2 = (auxStressState2.getElement(0) * dUdx1 + auxStressState2.getElement(2) * dVdx1)
-              * dqCrackTipSystem.getElement(0)
-              + (auxStressState2.getElement(2) * dUdx1 + auxStressState2.getElement(1) * dVdx1)
-                  * dqCrackTipSystem.getElement(1);
+          double i2 = (auxStressState2.getElement(0) * dUdx1 + auxStressState2.getElement(2) * dVdx1) * dqCrackTipSystem.getElement(0)
+              + (auxStressState2.getElement(2) * dUdx1 + auxStressState2.getElement(1) * dVdx1) * dqCrackTipSystem.getElement(1);
 
           // Calculating the jacobian for the numerical integration
           IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-          double jac = element.getAnalysisModel().getJacobianTransformation(
-              element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoords, cN), cN);
+          double jac = element.getAnalysisModel().getJacobianTransformation(element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoords, cN), cN);
 
           // Final expression of the Interaction Integral
-          interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0))
-              * degeneration.getRepresentation().getWeight() * jac;
+          interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) * degeneration.getRepresentation().getWeight() * jac;
         }
       }
 
@@ -148,19 +139,19 @@ public class NewStressIntensityFactors {
 
     // Calculating SIFs
 
-    double E = this.getElasticModule();
-    
+    double e = this.getElasticModule();
+
     ArrayList<Double> stressIntensityFactors = new ArrayList<Double>();
 
     for (int i = 0; i < interactionIntegralAux.length; i++) {
 
       // K_I
       if (i == 0) {
-        stressIntensityFactors.add(E * interactionIntegralAux[0] / 2);
+        stressIntensityFactors.add(e * interactionIntegralAux[0] / 2);
       }
       // K_II
       else if (i == 1) {
-        stressIntensityFactors.add(E * interactionIntegralAux[1] / 2);
+        stressIntensityFactors.add(e * interactionIntegralAux[1] / 2);
       }
     }
     return stressIntensityFactors;
@@ -172,28 +163,22 @@ public class NewStressIntensityFactors {
    * @see Table A.1 from
    *      "Crack Propagation Modeling in Plane Structures Using Two-Scale Generalized/Extended Finite Element Method"
    *      (Malekan, 2017 - PhD Thesis).
-   * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
-   * 
-   * @param e The element for witch the deformation componentes are evaluated.
-   * 
+   * @param element The element for witch the deformation componentes are
+   *          evaluated.
    * @param g The natural coordinates of the gauss point.
-   * 
    * @param n Integer that represents the fracture mode (1 or 2).
-   * 
    * @return IVector
    */
-  public IVector getAuxEpslonState2(Element e, double[] g, int n) {
+  public IVector getAuxEpslonState2(Element element, double[] g, int n) {
 
     IVector auxEpslon = new IVector(3);
-
-    double E = this.getElasticModule();
 
     double poisson = this.getModel().getMaterialsList().get(0).getMaterialValues(Material.POISSON);
 
     double[] crackTipCoords = { this.crackTipPoint.getX(), this.crackTipPoint.getY() };
 
-    double[] natCoordsInCartesian = e.getCartesianPointCoords(g).getVector();
+    double[] natCoordsInCartesian = element.getCartesianPointCoords(g).getVector();
 
     ArrayList<Double> geometricProperties = this.geometricProperties(crackTipCoords, natCoordsInCartesian);
 
@@ -220,14 +205,17 @@ public class NewStressIntensityFactors {
     double dtdx = -sinT / r;
     double dtdy = cosT / r;
 
+    // double e = this.getElasticModule();
+    double e = this.getModel().getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
+
     // The Kolosov coefficient
     double k = 0;
-    if (e.getAnalysisModel() instanceof PlaneStress) {
+    if (element.getAnalysisModel() instanceof PlaneStress) {
       k = (3 - poisson) / (1 + poisson);
-    } else if (e.getAnalysisModel() instanceof PlaneStrain) {
+    } else if (element.getAnalysisModel() instanceof PlaneStrain) {
       k = 3 - 4 * poisson;
     }
-    double mu = E / (2 * (1 + poisson));
+    double mu = e / (2 * (1 + poisson));
 
     double constant = Math.sqrt(1 / (2 * Math.PI)) / (2 * mu);
 
@@ -271,30 +259,24 @@ public class NewStressIntensityFactors {
    * Returns the IMatrix containing the displacements derivatives from State 2.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
-   * 
    * @see Table A.1 from
    *      "Crack Propagation Modeling in Plane Structures Using Two-Scale Generalized/Extended Finite Element Method"
    *      (Malekan, 2017 - PhD Thesis).
-   * 
-   * @param e The element for witch the displacements derivatives are evaluated.
-   * 
+   * @param element The element for witch the displacements derivatives are
+   *          evaluated.
    * @param g The natural coordinates of the gauss point.
-   * 
    * @param n Integer that represents the fracture mode (1 or 2).
-   * 
    * @return IMatrix
    */
-  public IMatrix getAuxGradDisplacementsState2(Element e, double[] g, int n) {
+  public IMatrix getAuxGradDisplacementsState2(Element element, double[] g, int n) {
 
     IMatrix auxGradDisplacements = new IMatrix(2, 2);
-
-    double E = this.getElasticModule();
 
     double nu = this.getModel().getMaterialsList().get(0).getMaterialValues("POISSON");
 
     double[] crackTipCoords = { this.crackTipPoint.getX(), this.crackTipPoint.getY() };
 
-    double[] natCoordsInCartesian = e.getCartesianPointCoords(g).getVector();
+    double[] natCoordsInCartesian = element.getCartesianPointCoords(g).getVector();
 
     ArrayList<Double> geometricProperties = this.geometricProperties(crackTipCoords, natCoordsInCartesian);
 
@@ -322,16 +304,19 @@ public class NewStressIntensityFactors {
     double dtdx = -sinT / r;
     double dtdy = cosT / r;
 
+    // double e = this.getElasticModule();
+    double e = this.getModel().getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
+
     // the Kolosov coefficient
     double k = 0;
-    if (e.getAnalysisModel() instanceof PlaneStress) {
+    if (element.getAnalysisModel() instanceof PlaneStress) {
       k = (3 - nu) / (1 + nu);
-    } else if (e.getAnalysisModel() instanceof PlaneStrain) {
+    } else if (element.getAnalysisModel() instanceof PlaneStrain) {
       k = 3 - 4 * nu;
     }
-    double mu = E / (2 * (1 + nu));
+    double mu = e / (2 * (1 + nu));
 
-    double FACDisp = Math.sqrt(1 / (2 * Math.PI)) / (2 * mu);
+    double constant = Math.sqrt(1 / (2 * Math.PI)) / (2 * mu);
 
     double du1dr;
     double du1dt;
@@ -340,11 +325,11 @@ public class NewStressIntensityFactors {
 
     if (n == 1) {
       // Mode I
-      du1dr = FACDisp * 0.5 / sqr * cosT2 * (k - cosT);
-      du1dt = FACDisp * sqr * -0.5 * sinT2 * (k + 2 * sinT2 * sinT2 - 4 * cosT2 * cosT2 - 1);
+      du1dr = constant * 0.5 / sqr * cosT2 * (k - cosT);
+      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2 * sinT2 * sinT2 - 4 * cosT2 * cosT2 - 1);
 
-      du2dr = FACDisp * 0.5 / sqr * sinT2 * (k - cosT);
-      du2dt = FACDisp * sqr * 0.5 * cosT2 * (k + 4 * sinT2 * sinT2 - 2 * cosT2 * cosT2 + 1);
+      du2dr = constant * 0.5 / sqr * sinT2 * (k - cosT);
+      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4 * sinT2 * sinT2 - 2 * cosT2 * cosT2 + 1);
 
       auxGradDisplacements.setElement(0, 0, du1dr * drdx + du1dt * dtdx);
       auxGradDisplacements.setElement(0, 1, du1dr * drdy + du1dt * dtdy);
@@ -353,11 +338,11 @@ public class NewStressIntensityFactors {
 
     } else if (n == 2) {
       // Mode II
-      du1dr = FACDisp * 0.5 / sqr * sinT2 * (k + 2 + cosT);
-      du1dt = FACDisp * sqr * 0.5 * cosT2 * (k - 4 * sinT2 * sinT2 + 2 * cosT2 * cosT2 + 1);
+      du1dr = constant * 0.5 / sqr * sinT2 * (k + 2 + cosT);
+      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4 * sinT2 * sinT2 + 2 * cosT2 * cosT2 + 1);
 
-      du2dr = -FACDisp * 0.5 * (1 / sqr) * cosT2 * (k - 2 + cosT);
-      du2dt = -FACDisp * sqr * 0.5 * sinT2 * (-k + 2 * sinT2 * sinT2 - 4 * cosT2 * cosT2 + 1);
+      du2dr = -constant * 0.5 * (1 / sqr) * cosT2 * (k - 2 + cosT);
+      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2 * sinT2 * sinT2 - 4 * cosT2 * cosT2 + 1);
 
       auxGradDisplacements.setElement(0, 0, du1dr * drdx + du1dt * dtdx);
       auxGradDisplacements.setElement(0, 1, du1dr * drdy + du1dt * dtdy);
@@ -372,17 +357,12 @@ public class NewStressIntensityFactors {
    * Returns the IVector containing the stress field from State 2.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
-   * 
    * @see Table A.1 from
    *      "Crack Propagation Modeling in Plane Structures Using Two-Scale Generalized/Extended Finite Element Method"
    *      (Malekan, 2017 - PhD Thesis).
-   * 
    * @param e The element for witch the stress field is evaluated.
-   * 
    * @param g The natural coordinates of the Gauss point.
-   * 
    * @param n Integer that represents the fracture mode (1 or 2).
-   * 
    * @return IVector
    */
   public IVector getAuxStressState2(Element e, double[] g, int n) {
@@ -439,9 +419,7 @@ public class NewStressIntensityFactors {
    * Return r & theta of a point in relation to the crack tip coordinate system.
    * 
    * @author Phillipe Alves - modified by Gabriela Fonseca
-   * 
    * @param coordinates Cartesian coordinates of the point.
-   * 
    * @return ArrayList<Double> (r is the first term and theta is the second).
    */
   public ArrayList<Double> geometricProperties(double[] crackTip, double[] coordinates) {
@@ -452,7 +430,8 @@ public class NewStressIntensityFactors {
     double a = coordinates[0];
     double b = coordinates[1];
 
-    double lx, ly;
+    double lx;
+    double ly;
 
     double x0 = crackTip[0];
     double y0 = crackTip[1];
@@ -487,6 +466,7 @@ public class NewStressIntensityFactors {
     }
 
     // Storing r and theta at ArrayList
+
     ArrayList<Double> geoProp = new ArrayList<Double>();
     geoProp.add(r);
     geoProp.add(theta);
@@ -495,14 +475,12 @@ public class NewStressIntensityFactors {
   }
 
   /**
-   * Returns the elements selected to compute the Interaction Integral. These elements are the ones
-   * inside the circle defined by the radius.
+   * Returns the elements selected to compute the Interaction Integral. These
+   * elements are the ones inside the circle defined by the radius.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
-   * 
    * @param radius the interaction integral radius
-   * 
-   * @return ArrayList<Element>
+   * @return The elements to compute the Interaction Integral.
    */
   public ArrayList<Element> getIntegrationElements(double radius) {
 
@@ -515,8 +493,7 @@ public class NewStressIntensityFactors {
         double xp = element.getIncidence().get(i).getX();
         double yp = element.getIncidence().get(i).getY();
 
-        double rad = Math
-            .sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
+        double rad = Math.sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
 
         if (rad <= radius) {
           integrationElements.add(element);
@@ -531,7 +508,6 @@ public class NewStressIntensityFactors {
    * Returns the element that contains the crack tip point.
    * 
    * @author Mohammad Malekan
-   * 
    * @return The crack tip element.
    */
   public Element getCrackTipElement() {
@@ -542,8 +518,7 @@ public class NewStressIntensityFactors {
 
     while (elements.hasNext()) {
       Element element = elements.next();
-      if (ComputationalGeometry.isPointInOrOnPolygon(new IPoint3d(this.crackTipPoint.getX(), this.crackTipPoint.getY()),
-          element.getVertices())) {
+      if (ComputationalGeometry.isPointInOrOnPolygon(new IPoint3d(this.crackTipPoint.getX(), this.crackTipPoint.getY()), element.getVertices())) {
         crackTipElement = element;
         break;
       }
@@ -552,11 +527,15 @@ public class NewStressIntensityFactors {
   }
 
   /**
-   * Returns the diameter of the element, defined as the square root of the area.
+   * Returns the radius used to select the elements for the Interaction
+   * Integral.
+   * <p>
+   * The radius is defined as the diameter of the crack tip element (square root
+   * of the area) multiplied by the "Interaction Integral radius multiplier"
+   * (factor defined by the user).
    * 
-   * @author Gabriela Fonseca
-   * 
-   * @return the diameter of the element.
+   * @author Mohammad Malekan - modified by Gabriela Fonseca
+   * @return The radius for the Interaction Integral.
    */
   public double getRadius() {
 
@@ -597,17 +576,16 @@ public class NewStressIntensityFactors {
    * Returns the elastic module corrected for the current analysis model.
    * 
    * @author Mohammad Malekan
-   * 
-   * @return double
+   * @return The elastic module.
    */
   public double getElasticModule() {
 
     double e = 0;
 
     if (this.getModel().getElementsList().get(0).getAnalysisModel() instanceof GFemPlaneStrain) {
-      e = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase()) / (1 - Math.pow(
-          this.getModel().getElementsList().get(0).getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"),
-          2));
+
+      e = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase())
+          / (1 - Math.pow(this.getModel().getElementsList().get(0).getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"), 2));
     } else {
       e = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
     }
@@ -616,15 +594,14 @@ public class NewStressIntensityFactors {
   }
 
   /**
-   * Returns the IMatrix containing the displacement derivatives from State 1 with respect to crack
-   * tip local coordinate system.
+   * Returns the IMatrix containing the displacement derivatives from State 1
+   * with respect to crack tip local coordinate system.
    * 
    * @author Gabriela Fonseca
-   * 
-   * @param elm The element for witch the displacement derivatives are evaluated.
-   * 
-   * @param dg The degeneration for witch the displacement derivatives are evaluated.
-   * 
+   * @param elm The element for witch the displacement derivatives are
+   *          evaluated.
+   * @param dg The degeneration for witch the displacement derivatives are
+   *          evaluated.
    * @return IMatrix
    */
   public IMatrix getDisplacementsDerivativesState1(Element elm, Degeneration dg) {
@@ -633,9 +610,9 @@ public class NewStressIntensityFactors {
 
     IVector displ = new IVector(elm.getStateVariables());
 
-    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(
-        ((EnrichedShape) elm.getShape()).getDerivedShapeFunction(naturalCoords, elm),
-        elm.getCartesianNodalCoordsMatrix());
+    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((EnrichedShape) elm.getShape()).getDerivedShapeFunction(naturalCoords, elm), elm.getCartesianNodalCoordsMatrix());
+
+    // DG matrix (considering enrichment)
 
     IMatrix dG = ((EnrichedShape) elm.getShape()).getDerivedShapeFunction(naturalCoords, elm);
 
@@ -674,11 +651,10 @@ public class NewStressIntensityFactors {
   }
 
   /**
-   * Returns the rotation matrix between the local crack tip system (x1, x2) and the global
-   * coordinates system (X, Y).
+   * Returns the rotation matrix between the local crack tip system (x1, x2) and
+   * the global coordinates system (X, Y).
    * 
    * @author Gabriela Fonseca
-   * 
    * @return The rotation Matrix.
    */
   public IMatrix getRotationMatrix() {
@@ -694,20 +670,18 @@ public class NewStressIntensityFactors {
   }
 
   /**
-   * Returns the IVector containing the local derivatives (with respect to crack tip coordinate
-   * system) of the weight function q. This function is taken to have a value of unity for all nodes
-   * within the circle defined by the radius of the interaction integral and zero on the outer
-   * contour.
+   * Returns the IVector containing the local derivatives (with respect to crack
+   * tip coordinate system) of the weight function q. This function is taken to
+   * have a value of unity for all nodes within the circle defined by the radius
+   * of the interaction integral and zero on the outer contour.
    * 
    * @author Gabriela Fonseca
-   * 
-   * @param element The element for witch the q function is calculated
-   * 
+   * @param element The element for witch the q function is calculated.
    * @return IVector
    */
   public IVector getdQ(Element element, Degeneration deg) {
 
-    double[] q = new double[4];
+    ArrayList<Double> q = new ArrayList<Double>();
 
     for (int i = 0; i < element.getIncidence().size(); i++) {
 
@@ -716,18 +690,23 @@ public class NewStressIntensityFactors {
       double xp = element.getIncidence().get(i).getX();
       double yp = element.getIncidence().get(i).getY();
 
-      double rad = Math
-          .sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
+      double rad = Math.sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
 
       if (rad <= this.getRadius()) {
-        q[i] = 1.0;
+        q.add(1.0);
 
       } else {
-        q[i] = 0.0;
+        q.add(0.0);
       }
     }
 
-    IVector qNodalVector = new IVector(q);
+    IVector qNodalVector = new IVector(q.size());
+    for (int i = 0; i < q.size(); i++) {
+      qNodalVector.setElement(i, q.get(i));
+
+    }
+
+    // Calculating the local derivatives:
 
     double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
 
@@ -765,37 +744,39 @@ public class NewStressIntensityFactors {
   }
 
   /**
-   * Returns a IVector containing the values of the stress field computed in the Gauss point.
+   * Returns a IVector containing the values of the stress field computed in the
+   * Gauss point.
    * 
    * @author Gabriela Fonseca
-   * 
    * @param element The element for witch the stresses will be evaluated.
-   * 
    * @param deg The degeneration for witch the stresses will be evaluated.
-   *
    * @return IVector
-   * 
-   * @throws Exception
    */
-  public IVector getStressState1(Element element, Degeneration deg) throws Exception {
+  public IVector getStressState1(Element element, Degeneration deg) {
 
     double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
-    // COMPUTE THE STRESS OF ELEM AT GAUSS POINT
-    IVector sigma = element.getPointDualInternalVariables(naturalCoords);
+
+    IVector sigma = null;
+    ;
+
+    try {
+      sigma = element.getPointDualInternalVariables(naturalCoords);
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+
     IVector sigmaCrackTipSystem = new IVector(3);
     double cos2T = Math.cos(2 * thetaCrack);
     double sin2T = Math.sin(2 * thetaCrack);
 
-    // Rotation to local crack tip system
+    // Rotation to local crack tip system:
 
-    sigmaCrackTipSystem.setElement(0, 0.5 * (sigma.getElement(0) + sigma.getElement(1))
-        + 0.5 * (sigma.getElement(0) - sigma.getElement(1)) * cos2T + sigma.getElement(2) * sin2T);
+    sigmaCrackTipSystem.setElement(0, 0.5 * (sigma.getElement(0) + sigma.getElement(1)) + 0.5 * (sigma.getElement(0) - sigma.getElement(1)) * cos2T + sigma.getElement(2) * sin2T);
 
-    sigmaCrackTipSystem.setElement(1, 0.5 * (sigma.getElement(0) + sigma.getElement(1))
-        - 0.5 * (sigma.getElement(0) - sigma.getElement(1)) * cos2T - sigma.getElement(2) * sin2T);
+    sigmaCrackTipSystem.setElement(1, 0.5 * (sigma.getElement(0) + sigma.getElement(1)) - 0.5 * (sigma.getElement(0) - sigma.getElement(1)) * cos2T - sigma.getElement(2) * sin2T);
 
-    sigmaCrackTipSystem.setElement(2,
-        sigma.getElement(2) * cos2T - 0.5 * (sigma.getElement(0) - sigma.getElement(1)) * sin2T);
+    sigmaCrackTipSystem.setElement(2, sigma.getElement(2) * cos2T - 0.5 * (sigma.getElement(0) - sigma.getElement(1)) * sin2T);
 
     return sigmaCrackTipSystem;
   }

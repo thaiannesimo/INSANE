@@ -85,6 +85,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * A class representing a Linear Solver using a Global-Local strategy.
+ * 
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
  * @since June 2011, last modified June 2018
  */
@@ -114,7 +115,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   // if information "0" local comes from global element
   private ArrayList<String> localEnricherList;
   private String enrichmentType;
-  //If your model contains any crack, please fill this variable with the coordinate of the crack-tip point.
+  // If your model contains any crack, please fill this variable with the
+  // coordinate of the crack-tip point.
   private IPoint3d crackTipPoint;
 
   /** {@inheritDoc} */
@@ -143,6 +145,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns keys.
+   * 
    * @return keys
    */
   public String[] getKeys() {
@@ -162,15 +165,15 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
- 
+
     double theta = 3.14159265358;
     StressIntensityFactors interacIntegral;
     double KI = 0;
     double KII = 0;
     double integralRadiusMultiplier = 2.0;
-    int[] fracModes = {1, 2};
+    int[] fracModes = { 1, 2 };
     this.crackTipPoint = new IPoint3d(8, 0, 0.0);
-    
+
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
       System.out.println("\nSolving Global, 1st step");
@@ -203,9 +206,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       } else if (this.GlobalSolverType == 2) { // Crout method
         sel.croutSolver(cuu, sel.getBVector());
 
-      } else if (this.GlobalSolverType == 3) { // Pre-Conditioned Conjugate Gradients method
+      } else if (this.GlobalSolverType == 3) { // Pre-Conditioned Conjugate
+                                               // Gradients method
         sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-        
+
       } else if (this.getGlobalSolverType() == 4) { // Babuska Method with PCCG
         sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
@@ -238,35 +242,44 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       globalAssembler.setXp();
       globalAssembler.update();
 
-      IVector desl = globalAssembler.getXu();
-      IVector forc = globalAssembler.getFp();
+      IVector desl = globalAssembler.getX();
+
+      IVector forc = globalAssembler.getE();
+
+      forc.add(globalAssembler.getN());
       double strainEnergy = (desl.dot(forc)) / 2;
-      System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
-      
-//      interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-//      KI = interacIntegral.getInteractionIntegral().get(0);
-//      KII = interacIntegral.getInteractionIntegral().get(1);
-//      System.out.println("mode-I SIF is " + KI);
-//      System.out.println("mode-II SIF is " + KII);
-//      
-//      NewStressIntensityFactors interacIntegral1 = new NewStressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-//      KI = interacIntegral1.getInteractionIntegral().get(0);
-//      KII = interacIntegral1.getInteractionIntegral().get(1);
-//      System.out.println("\nmode-I SIF is " + KI);
-//      System.out.println("mode-II SIF is " + KII);
-//      
-//      ArrayList<Element> elem = new ArrayList<Element>();
-////      elem.add(this.getAssembler().getModel().getElement("F312"));
-////      elem.add(this.getAssembler().getModel().getElement("F313"));
-////      elem.add(this.getAssembler().getModel().getElement("E22"));
-////      elem.add(this.getAssembler().getModel().getElement("E27"));
-//      elem.add(this.getAssembler().getModel().getElement("E93"));
-//      elem.add(this.getAssembler().getModel().getElement("E103"));
-//      stressMeth = new StressMethod(crackTipPoint, theta, elem, this.getAssembler().getModel(), 0.5, 0.3);
-//      double KI_SM = stressMeth.getKI();
-//      double KII_SM = stressMeth.getKII();
-//      System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
-//      System.out.println("mode-II SIF is, stress method: " + KII_SM);
+      int ngl = forc.getSize();
+      System.out.println("\nStrain Energy 1st step = " + strainEnergy);
+      System.out.println("Degrees of freedom = " + ngl);
+
+      // interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5
+      // * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+      // KI = interacIntegral.getInteractionIntegral().get(0);
+      // KII = interacIntegral.getInteractionIntegral().get(1);
+      // System.out.println("mode-I SIF is " + KI);
+      // System.out.println("mode-II SIF is " + KII);
+      //
+      // NewStressIntensityFactors interacIntegral1 = new
+      // NewStressIntensityFactors(crackTipPoint, theta, 2.5 *
+      // integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+      // KI = interacIntegral1.getInteractionIntegral().get(0);
+      // KII = interacIntegral1.getInteractionIntegral().get(1);
+      // System.out.println("\nmode-I SIF is " + KI);
+      // System.out.println("mode-II SIF is " + KII);
+      //
+      // ArrayList<Element> elem = new ArrayList<Element>();
+      //// elem.add(this.getAssembler().getModel().getElement("F312"));
+      //// elem.add(this.getAssembler().getModel().getElement("F313"));
+      //// elem.add(this.getAssembler().getModel().getElement("E22"));
+      //// elem.add(this.getAssembler().getModel().getElement("E27"));
+      // elem.add(this.getAssembler().getModel().getElement("E93"));
+      // elem.add(this.getAssembler().getModel().getElement("E103"));
+      // stressMeth = new StressMethod(crackTipPoint, theta, elem,
+      // this.getAssembler().getModel(), 0.5, 0.3);
+      // double KI_SM = stressMeth.getKI();
+      // double KII_SM = stressMeth.getKII();
+      // System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
+      // System.out.println("mode-II SIF is, stress method: " + KII_SM);
 
     } else {
       Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
@@ -288,15 +301,15 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       }
     }
     // end solve global problem
-    
+
     for (int glIter = 0; glIter < this.getGlobalLocalIterations(); glIter++) {
       this.iterNumber = glIter + 1;
       System.out.println("\n---------------------------------------------");
       System.out.println("----  Global-Local iteration number " + String.format("%02d", this.iterNumber) + "   ----");
       System.out.println("---------------------------------------------");
-      
+
       if (this.iterNumber > 1) {
-         this.eraseGFemGlobalDofs();
+        this.eraseGFemGlobalDofs();
       }
 
       for (int j = 0; j < localAssemblerList.size(); j++) {
@@ -304,7 +317,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         System.out.println("\nSolving Local, 2nd step\nLocal problem number " + locNum);
 
         this.setLocalAssembler(localAssemblerList.get(j));
-        
+
         // LOCAL PROBLEM
         if (localAssembler.getSizeOfXu() != 0) {
           // begin - init local elements in GFemElement
@@ -333,12 +346,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             localElements.get(i).setElementValues("GLOBAL_ELEMENT_LABEL", e.getLabel());
           }
           // }
-          
+
           //
           if (this.iterNumber > 1) {
             for (int i = 0; i < localAssembler.getModel().getElementsList().size(); i++) {
-              GFemElement fatherElem = (GFemElement)
-              localAssembler.getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
+              GFemElement fatherElem = (GFemElement) localAssembler.getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
               fatherElem.setElementValues(fatherElem.STEP_GL, 2);
             }
           }
@@ -359,7 +371,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           } else if (this.LocalSolverType == 2) { // Crout method
             sel.croutSolver(cuu, sel.getBVector());
 
-          } else if (this.LocalSolverType == 3) { // Pre-Conditioned Conjugate Gradients method
+          } else if (this.LocalSolverType == 3) { // Pre-Conditioned Conjugate
+                                                  // Gradients method
             sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
           } else if (this.LocalSolverType == 4) { // Babuska Method with PCCG
@@ -390,33 +403,38 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           localAssembler.setNu(sel.getBVector());
           localAssembler.setXp();
-          
+
           localAssembler.update();
 
           IVector desl = localAssembler.getXu();
           // Internal forces
           IVector forc = localAssembler.getFp();
+          int ngl = forc.getSize();
           double strainEnergy = (desl.dot(forc)) / 2;
           System.out.println("\nStrain Energy, 2nd step = " + strainEnergy);
-          
-//          interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, localAssembler.getModel());
-//          KI = interacIntegral.getInteractionIntegralPlate().get(0);
-//          KII = interacIntegral.getInteractionIntegralPlate().get(1);
-//          System.out.println("\nmode-I SIF is " + KI);
-//          System.out.println("mode-II SIF is " + KII);
-//          
-//          ArrayList<Element> elem = new ArrayList<Element>();
-////          elem.add(this.getLocalAssembler().getModel().getElement("E121"));
-////          elem.add(this.getLocalAssembler().getModel().getElement("E193"));
-////          elem.add(this.getLocalAssembler().getModel().getElement("E315"));
-////          elem.add(this.getLocalAssembler().getModel().getElement("E335"));
-////          elem.add(this.getLocalAssembler().getModel().getElement("E1"));
-//          elem.add(this.getLocalAssembler().getModel().getElement("E143"));
-//          stressMeth = new StressMethod(crackTipPoint, theta, elem, localAssembler.getModel(), 0.25, 0.75);
-//          double KI_SM = stressMeth.getKiPlate();
-//          double KII_SM = stressMeth.getKiiPlate();
-//          System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
-//          System.out.println("mode-II SIF is, stress method: " + KII_SM);
+          System.out.println("Number of degrees of freedom =  " + ngl);
+
+          // interacIntegral = new StressIntensityFactors(crackTipPoint, theta,
+          // 2.5 * integralRadiusMultiplier, fracModes,
+          // localAssembler.getModel());
+          // KI = interacIntegral.getInteractionIntegralPlate().get(0);
+          // KII = interacIntegral.getInteractionIntegralPlate().get(1);
+          // System.out.println("\nmode-I SIF is " + KI);
+          // System.out.println("mode-II SIF is " + KII);
+          //
+          // ArrayList<Element> elem = new ArrayList<Element>();
+          //// elem.add(this.getLocalAssembler().getModel().getElement("E121"));
+          //// elem.add(this.getLocalAssembler().getModel().getElement("E193"));
+          //// elem.add(this.getLocalAssembler().getModel().getElement("E315"));
+          //// elem.add(this.getLocalAssembler().getModel().getElement("E335"));
+          //// elem.add(this.getLocalAssembler().getModel().getElement("E1"));
+          // elem.add(this.getLocalAssembler().getModel().getElement("E143"));
+          // stressMeth = new StressMethod(crackTipPoint, theta, elem,
+          // localAssembler.getModel(), 0.25, 0.75);
+          // double KI_SM = stressMeth.getKiPlate();
+          // double KII_SM = stressMeth.getKiiPlate();
+          // System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
+          // System.out.println("mode-II SIF is, stress method: " + KII_SM);
 
         } else {
           Iterator<LoadCombination> it = this.localAssembler.getModel().getLoadCombinationsList().iterator();
@@ -447,11 +465,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       fatherInfo = this.getFatherInfo();
       this.setLocalInGlobal(fatherInfo);
       this.createGlDofs();
-      
+
       globalAssembler.numberEquations();
       // rps
-      if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the
-                                                            // sparse pattern. Thus, rebuild it.
+      if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs()
+                                                            // changes the
+                                                            // sparse pattern.
+                                                            // Thus, rebuild it.
         ((GFemAssemblerSparse) globalAssembler).setSparseDs();
       }
       // rps
@@ -487,7 +507,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         } else if (this.GlobalLocalSolverType == 3) { // PCCG method
           sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-        } else if (this.getGlobalLocalSolverType() == 4) { // Babuska Method with PCCG
+        } else if (this.getGlobalLocalSolverType() == 4) { // Babuska Method
+                                                           // with PCCG
           sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
         } else if (this.GlobalLocalSolverType == 200) { // SuiteSparse
@@ -521,34 +542,43 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         globalAssembler.update();
 
         IVector desl = globalAssembler.getX();
+
         IVector forc = globalAssembler.getE();
+
+        forc.add(globalAssembler.getN());
         double strainEnergy = (desl.dot(forc)) / 2;
-        System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
-        
-//        interacIntegral = new StressIntensityFactors(crackTipPoint, theta, integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-//        KI = interacIntegral.getInteractionIntegral().get(0);
-//        KII = interacIntegral.getInteractionIntegral().get(1);
-//        System.out.println("mode-I SIF is " + KI);
-//        System.out.println("mode-II SIF is " + KII);
-//        
-//        NewStressIntensityFactors interacIntegral1 = new NewStressIntensityFactors(crackTipPoint, theta, integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-//        KI = interacIntegral1.getInteractionIntegral().get(0);
-//        KII = interacIntegral1.getInteractionIntegral().get(1);
-//        System.out.println("\nmode-I SIF is " + KI);
-//        System.out.println("mode-II SIF is " + KII);
-//        
-//        ArrayList<Element> elem = new ArrayList<Element>();
-////      elem.add(this.getAssembler().getModel().getElement("F312"));
-////      elem.add(this.getAssembler().getModel().getElement("F313"));
-////        elem.add(this.getAssembler().getModel().getElement("E22"));
-////        elem.add(this.getAssembler().getModel().getElement("E27"));
-//        elem.add(this.getAssembler().getModel().getElement("E93"));
-//        elem.add(this.getAssembler().getModel().getElement("E103"));
-//        stressMeth = new StressMethod(crackTipPoint, theta, elem, this.getAssembler().getModel(), 0.5, 0.3);
-//        double KI_SM = stressMeth.getKI();
-//        double KII_SM = stressMeth.getKII();
-//        System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
-//        System.out.println("mode-II SIF is, stress method: " + KII_SM);
+        int ngl = forc.getSize();
+        System.out.println("\nStrain Energy 3rd step = " + strainEnergy);
+        System.out.println("Degrees of freedom = " + ngl);
+
+        // interacIntegral = new StressIntensityFactors(crackTipPoint, theta,
+        // integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+        // KI = interacIntegral.getInteractionIntegral().get(0);
+        // KII = interacIntegral.getInteractionIntegral().get(1);
+        // System.out.println("mode-I SIF is " + KI);
+        // System.out.println("mode-II SIF is " + KII);
+        //
+        // NewStressIntensityFactors interacIntegral1 = new
+        // NewStressIntensityFactors(crackTipPoint, theta,
+        // integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+        // KI = interacIntegral1.getInteractionIntegral().get(0);
+        // KII = interacIntegral1.getInteractionIntegral().get(1);
+        // System.out.println("\nmode-I SIF is " + KI);
+        // System.out.println("mode-II SIF is " + KII);
+        //
+        // ArrayList<Element> elem = new ArrayList<Element>();
+        //// elem.add(this.getAssembler().getModel().getElement("F312"));
+        //// elem.add(this.getAssembler().getModel().getElement("F313"));
+        //// elem.add(this.getAssembler().getModel().getElement("E22"));
+        //// elem.add(this.getAssembler().getModel().getElement("E27"));
+        // elem.add(this.getAssembler().getModel().getElement("E93"));
+        // elem.add(this.getAssembler().getModel().getElement("E103"));
+        // stressMeth = new StressMethod(crackTipPoint, theta, elem,
+        // this.getAssembler().getModel(), 0.5, 0.3);
+        // double KI_SM = stressMeth.getKI();
+        // double KII_SM = stressMeth.getKII();
+        // System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
+        // System.out.println("mode-II SIF is, stress method: " + KII_SM);
 
       } else {
         Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
@@ -574,12 +604,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns the Cup*Xp of global Assembler FemModel.
-   * <p>The data is stored in the same order of equations.<br>
+   * <p>
+   * The data is stored in the same order of equations.<br>
    * Ex.: CupXp[0] is related to equation -1.
+   * 
    * @return The Cup*Xp of this Assembler FemModel.
-   * @throws Exception
-   *           (Added by Luciana, 08/07/07, in order to not break the execution
-   *           when runned by web Service - substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   private IVector getCupXp() throws Exception {
     IMatrix cup = globalAssembler.getCup();
@@ -591,14 +623,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns the Cup*Xp of local Assembler FemModel.
-   * <p>The data is stored in the same order of equations.<br>
+   * <p>
+   * The data is stored in the same order of equations.<br>
    * Ex.: CupXp[0] is related to equation -1.
+   * 
    * @return The Cup*Xp of this Assembler FemModel.
-   * @throws Exception
-   *           (Added by Luciana, 08/07/07, in order to not break the execution
-   *           when runned by web Service - substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
-  
+
   private IVector getLocalCupXp() throws Exception {
     IMatrix cup = localAssembler.getCup();
     IVector fed = new IVector(cup.getNumRow());
@@ -609,12 +643,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns the Cpp*Xp of this Assembler FemModel.
-   * <p>The data is stored in the same order of equations.<br>
+   * <p>
+   * The data is stored in the same order of equations.<br>
    * Ex.: CppXp[0] is related to equation -1.
+   * 
    * @return The Cpp*Xp of this Assembler FemModel.
-   * @throws Exception
-   *           (Added by Luciana, 08/07/07, in order to not break the execution
-   *           when runned by web Service - substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   private IVector getCppXp() throws Exception {
     IMatrix cpp = globalAssembler.getCpp();
@@ -625,12 +661,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns the Cpp*Xp of localAssembler FemModel.
-   * <p>The data is stored in the same order of equations.<br>
+   * <p>
+   * The data is stored in the same order of equations.<br>
    * Ex.: CppXp[0] is related to equation -1.
+   * 
    * @return The Cpp*Xp of this Assembler FemModel.
-   * @throws Exception
-   *           (Added by Luciana, 08/07/07, in order to not break the execution
-   *           when runned by web Service - substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   private IVector getLocalCppXp() throws Exception {
     IMatrix cpp = localAssembler.getCpp();
@@ -684,6 +722,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns GlobalSolvertupe.
+   * 
    * @return GlobalSolvertupe
    */
   public int getGlobalSolverType() {
@@ -692,6 +731,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Sets GlobalSolvertupe.
+   * 
    * @param globalSolverType GlobalSolverType
    */
   public void setGlobalSolverType(int globalSolverType) {
@@ -700,6 +740,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns LocalSolvertupe.
+   * 
    * @return LocalSolvertupe
    */
   public int getLocalSolverType() {
@@ -708,6 +749,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Sets LocalSolvertupe.
+   * 
    * @param localSolverType LocalSolverType
    */
   public void setLocalSolverType(int localSolverType) {
@@ -716,6 +758,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns GlobalLocalSolvertype.
+   * 
    * @return GlobalLocalSolvertype
    */
   public int getGlobalLocalSolverType() {
@@ -724,6 +767,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Sets GlobalLocalSolvertype.
+   * 
    * @param globalLocalSolverType globalLocalSolverType
    */
   public void setGlobalLocalSolverType(int globalLocalSolverType) {
@@ -732,6 +776,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns GlobalLocalIterations.
+   * 
    * @return GlobalLocalIterations
    */
   public int getGlobalLocalIterations() {
@@ -743,11 +788,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Sets GlobalLocalIterations.
+   * 
    * @param globalLocalIterations globalLocalIterations
    */
   public void setGlobalLocalIterations(int globalLocalIterations) {
     this.GlobalLocalIterations = globalLocalIterations;
-  }  
+  }
 
   public String getEnrichmentType() {
     return enrichmentType;
@@ -767,6 +813,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns the sel.
+   * 
    * @return the sel
    */
   public LinearEquationSystems getSel() {
@@ -775,6 +822,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * getLocalPath.
+   * 
    * @return path of the global file.
    */
   public ArrayList<String> getLocalPath() {
@@ -783,6 +831,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * setLocalPath.
+   * 
    * @param localPath path of global file.
    */
   public void setLocalPath(ArrayList<String> localPath) {
@@ -791,6 +840,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * getGlobalEnrichedNodes.
+   * 
    * @return globalEnrichedNodes.
    */
   public ArrayList<String> getGlobalEnrichedNodes() {
@@ -799,6 +849,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * setGlobalEnrichedNodes.
+   * 
    * @param globalEnrichedNodes globalEnrichedNodes.
    */
   public void setGlobalEnrichedNodes(ArrayList<String> globalEnrichedNodes) {
@@ -807,6 +858,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * setLocalEnricher.
+   * 
    * @param localEnricherList localEnricherList.
    */
   public void setLocalEnricher(ArrayList<String> localEnricherList) {
@@ -815,6 +867,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns localEnricherList.
+   * 
    * @return localEnricherList
    */
   public ArrayList<String> getLocalEnricher() {
@@ -823,6 +876,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns local assembler.
+   * 
    * @return local assembler
    */
   public ArrayList<Assembler> getLocalAssemblerList() {
@@ -831,6 +885,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Sets LocalAssemblerList.
+   * 
    * @param localAssemblerList assembler
    */
   public void setLocalAssemblerList(ArrayList<Assembler> localAssemblerList) {
@@ -839,6 +894,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Returns global path.
+   * 
    * @return the global path
    */
   public String getGlobalPath() {
@@ -847,6 +903,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * Sets the global path.
+   * 
    * @param globalPath path
    */
   public void setGlobalPath(String globalPath) {
@@ -855,6 +912,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * getLoadCombinationList.
+   * 
    * @return list.
    */
   public ArrayList<LoadCombination> getLoadCombinationList() {
@@ -863,6 +921,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * setLoadCombinationList.
+   * 
    * @param loadCombinationList loading.
    */
   public void setLoadCombinationList(ArrayList<LoadCombination> loadCombinationList) {
@@ -871,6 +930,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * addLoadCombinationList.
+   * 
    * @param loadCombination loading.
    */
   public void addLoadCombinationList(LoadCombination loadCombination) {
@@ -879,6 +939,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * getRestraintCombinationList.
+   * 
    * @return values list.
    */
   public ArrayList<ValueCombination> getRestraintCombinationList() {
@@ -887,6 +948,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * setRestraintCombinationList.
+   * 
    * @param restraintCombinationList list.
    */
   public void setRestraintCombinationList(ArrayList<ValueCombination> restraintCombinationList) {
@@ -895,6 +957,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * addRestraintCombinationList.
+   * 
    * @param restraintCombination restraints.
    */
   public void addRestraintCombinationList(ValueCombination restraintCombination) {
@@ -903,6 +966,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * getFatherInfo.
+   * 
    * @param localAssembler assembler.
    * @param fatherInfo info.
    * @return list.
@@ -967,6 +1031,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * getFatherInfo.
+   * 
    * @return info.
    */
   @SuppressWarnings("unchecked")
@@ -1111,7 +1176,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     int problemDimension = cN.getNumCol();
-    
+
     // GL cycle number
     String glCycle = "-" + String.format("%02d", this.iterNumber);
 
@@ -1182,7 +1247,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           StringPointValues localEnricher = ((StringPointValues) currentNode.getNodeValues("LOCAL_ENRICHER"));
           localEnricher.addPointValue(this.localEnricherList.get(m));
 
-          enrichmentArray = ((ArrayList<EnrichmentType>) this.globalAssembler.getModel().getNode(this.globalEnrichedNodes.get(m)).getArrayNodeValues("ENRICHMENT_TYPE"));
+          // enrichmentArray = ((ArrayList<EnrichmentType>)
+          // this.globalAssembler.getModel().getNode(this.globalEnrichedNodes.get(m)).getArrayNodeValues("ENRICHMENT_TYPE"));
         }
       }
     }
@@ -1194,7 +1260,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     int problemDimension = cN.getNumCol();
-    
+
     // GL cycle number
     String glCycle = "-" + String.format("%02d", this.iterNumber - 1);
 
@@ -1203,7 +1269,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         if (this.globalAssembler.getModel().getNodesList().get(i).getLabel().equals(this.globalEnrichedNodes.get(j))) {
           Node currentNode = this.getAssembler().getModel().getNode(this.globalEnrichedNodes.get(j));
 
-          ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE"); // storing the enrichment matrix
+          ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE"); // storing
+                                                                                                         // the
+                                                                                                         // enrichment
+                                                                                                         // matrix
           int numberOfEnrichTypes = enrichmentArray.size();
 
           GFemElement auxElemGlobal = null;
@@ -1254,7 +1323,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 newDofLabel.addPointValue(dof2);
                 newDofLabel.addPointValue(dof3);
                 currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-                
+
                 double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
                 // nodal enriched displacement
                 double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 3);
@@ -1272,19 +1341,19 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
                 finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
                 stateVariable.addDoublePointValue(2, finalNodalDisp);
-                
+
                 currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
 
-                //add restraints
+                // add restraints
                 BooleanPointValues newRestraints = new BooleanPointValues();
                 for (int k = 0; k < numberOfNodalDofLabels - 3; k++) {
                   newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
                 }
                 currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-                
+
                 ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
                 currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-                
+
               } else {
                 StringPointValues newDofLabel = new StringPointValues();
                 String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
@@ -1293,13 +1362,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 newDofLabel.addPointValue(dof2);
                 currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
 
-                //add restraints
+                // add restraints
                 BooleanPointValues newRestraints = new BooleanPointValues();
                 for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
                   newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
                 }
                 currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-                
+
                 ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
                 currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
 
@@ -1317,9 +1386,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
                 currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
 
-//                for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
-//                  currentNode.setNodeValues(Node.STATE_VARIABLE, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-//                }
+                // for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
+                // currentNode.setNodeValues(Node.STATE_VARIABLE,
+                // currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+                // }
               }
             }
             if (problemDimension == 3) {
@@ -1349,16 +1419,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
               glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
               finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
               stateVariable.addDoublePointValue(2, finalNodalDisp);
-              
+
               currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-              
-              //add restraints
+
+              // add restraints
               BooleanPointValues newRestraints = new BooleanPointValues();
               for (int k = 0; k < numberOfNodalDofLabels - 3; k++) {
                 newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
               }
               currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-              
+
               ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
               currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
             }
@@ -1404,10 +1474,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 for (int k = 3; k < numberOfNodalDofLabels - 3; k++) {
                   stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
                 }
-                
+
                 currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
 
-                //add restraints
+                // add restraints
                 BooleanPointValues newRestraints = new BooleanPointValues();
                 for (int k = 0; k < numberOfNodalDofLabels - 3; k++) {
                   newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
@@ -1426,7 +1496,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                   }
                 }
                 currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-                
+
                 double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
                 // nodal enriched displacement
                 double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
@@ -1442,10 +1512,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
                   stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
                 }
-                
+
                 currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-                
-                //add restraints
+
+                // add restraints
                 BooleanPointValues newRestraints = new BooleanPointValues();
                 for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
                   newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
@@ -1491,17 +1561,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
               for (int k = 3; k < numberOfNodalDofLabels - 3; k++) {
                 stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
               }
-              
+
               currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
 
-              //add restraints
+              // add restraints
               BooleanPointValues newRestraints = new BooleanPointValues();
               for (int k = 0; k < numberOfNodalDofLabels - 3; k++) {
                 newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
               }
               currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
             }
-            
+
             ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
             for (int k = 0; k < numberOfEnrichTypes; k++) {
               if (!enrichmentArray.get(k).getLabel().equals("GlobalLocalEnrichment") && !enrichmentArray.get(k).getLabel().equals("StableGlobalLocalEnrichment")) {
@@ -1517,6 +1587,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * setLocalInGlobal.
+   * 
    * @param fatherInfo info.
    */
   @SuppressWarnings("unchecked")
@@ -1534,8 +1605,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           boolean stop = false;
           for (int k = 0; k < this.globalAssembler.getModel().getElementsList().size(); k++) {
             for (int l = 0; l < this.globalAssembler.getModel().getElementsList().get(k).getIncidence().size(); l++) {
-              if (this.globalAssembler.getModel().getElementsList().get(k).getIncidence().get(l).getNode()
-                  .equals(currentNode)) {
+              if (this.globalAssembler.getModel().getElementsList().get(k).getIncidence().get(l).getNode().equals(currentNode)) {
                 auxElemGlobal = (GFemElement) this.globalAssembler.getModel().getElementsList().get(k);
                 stop = true;
                 break;
@@ -1546,8 +1616,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             }
           }
 
-          ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS"))
-              .listIterator();
+          ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS")).listIterator();
           stop = false;
           GFemElement auxElement = null;
           do {
@@ -1595,8 +1664,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
 
                 for (int k = 3; k < numberOfNodalDofLabels - 3; k++) {
-                  currentNode.setNodeValues(Node.STATE_VARIABLE,
-                      currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+                  currentNode.setNodeValues(Node.STATE_VARIABLE, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
                 }
               }
             } else {
@@ -1671,15 +1739,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       for (int j = 0; j < fatherInfo.size(); j++) {
         // se o elemento deve ser enriquecido eu descubro qual sao os filhos
         if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
-          // removendo o primeiro elemento da lista - sobra so os elementos filhos
+          // removendo o primeiro elemento da lista - sobra so os elementos
+          // filhos
           fatherInfo.get(j).remove(0);
           if (this.iterNumber == 1) {
             ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
-          
-            // depois de descobrir o label dos filhos eu busco os filhos atraves dos varios modelos locais
+
+            // depois de descobrir o label dos filhos eu busco os filhos atraves
+            // dos varios modelos locais
             ArrayList<String> sonListString = fatherInfo.get(j);
             ArrayList<Element> sonListElement = this.stringToElement(sonListString);
-  
+
             for (int m = 0; m < sonListElement.size(); m++) {
               ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).add(sonListElement.get(m));
             }
@@ -1691,6 +1761,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * removeLocalInGlobal method.
+   * 
    * @param fatherInfo info
    */
   @SuppressWarnings({ "unchecked", "static-access" })
@@ -1706,7 +1777,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       for (int j = 0; j < fatherInfo.size(); j++) {
         // se o elemento deve ser enriquecido eu descubro qual sao os filhos
         if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
-          // removendo o primeiro elemento da lista - sobra so os elementos filhos
+          // removendo o primeiro elemento da lista - sobra so os elementos
+          // filhos
           fatherInfo.get(j).remove(0);
           ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
         }
@@ -1731,7 +1803,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           // filhos
           fatherInfo.get(j).remove(0);
           //
-          // depois de descobrir o label dos filhos eu busco os filhos atraves dos varios modelos locais
+          // depois de descobrir o label dos filhos eu busco os filhos atraves
+          // dos varios modelos locais
           ArrayList<String> sonListString = fatherInfo.get(j);
           ArrayList<Element> sonListElement = this.stringToElement(sonListString);
 
@@ -1745,6 +1818,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   /**
    * stringToElement.
+   * 
    * @param sonListString list.
    * @return elements.
    */
@@ -1762,10 +1836,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     return sonListElement;
   }
 
-  // b is global coordinate and e1 is the element where global coordinate lies on that
+  // b is global coordinate and e1 is the element where global coordinate lies
+  // on that
   @SuppressWarnings("static-access")
   /**
    * giveMeDisplacement.
+   * 
    * @param b global coordinate
    * @param e1 is the element that b lies on it
    * @return Ivector.
