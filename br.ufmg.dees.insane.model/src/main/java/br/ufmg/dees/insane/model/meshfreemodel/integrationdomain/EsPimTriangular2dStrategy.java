@@ -85,26 +85,30 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 			vertex.setNodeVertex(((MeshfreeNode) node).getVertex().getId());
 			this.getModel().addIntegrationCellsVertex(vertex);
 		}
-		
+
 		/*
 		 * Generation of the vertices associated to the controids of the 
 		 * triangular faces.
 		 */
-		
+
 		for (Face face : this.getDomainDataStructure().getFacesList()) {
-			IPolygon polygon = face.faceToPolygon();
-	        IPoint3d centroid = polygon.getCentroid();
-	        IntegrationCellVertex vertex = new IntegrationCellVertex();
-	        vertex.setPoint(centroid);
-	        /*
-	         * These vertices are numbered progressively, starting from the 
-	         * last number of the vertices associated to the nodes.
-	         */
-	        String label = "" + (this.getModel().getIntegrationCellsVertices().size() + 1);
-	        vertex.setLabel(label);
-	        vertex.setFace(face.getId());
-	        face.setValue("CENTROID", vertex);
-	        this.getModel().addIntegrationCellsVertex(vertex);
+			ArrayList<Vertex> vertices = face.getVertices();
+			double x = (vertices.get(0).getCoords().getX() + vertices.get(1).getCoords().getX() 
+					+ vertices.get(2).getCoords().getX()) / 3.0;
+			double y = (vertices.get(0).getCoords().getY() + vertices.get(1).getCoords().getY() 
+					+ vertices.get(2).getCoords().getY()) / 3.0;
+			IPoint3d centroid = new IPoint3d(x, y);
+			IntegrationCellVertex vertex = new IntegrationCellVertex();
+			vertex.setPoint(centroid);
+			/*
+			 * These vertices are numbered progressively, starting from the 
+			 * last number of the vertices associated to the nodes.
+			 */
+			String label = "" + (this.getModel().getIntegrationCellsVertices().size() + 1);
+			vertex.setLabel(label);
+			vertex.setFace(face.getId());
+			face.setValue("CENTROID", vertex);
+			this.getModel().addIntegrationCellsVertex(vertex);
 		}
 	}
 
@@ -120,7 +124,7 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 		for (Edge edge : this.getDomainDataStructure().getEdgesList()) {
 			EdgeBasedSmoothingDomain smoothingDomain = new EdgeBasedSmoothingDomain("SD-" + edge.getId());
 			smoothingDomain.setEdge(edge);
-			
+
 			/*
 			 * Setting the degeneration, analysis model, and constitutive model. These 
 			 * informations are taken from one of the faces connected to the current 
@@ -132,23 +136,23 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 			smoothingDomain.setDg((Degeneration) aux.getValue(DataModel.DEGENERATION));
 			smoothingDomain.setAnalysisModel((AnalysisModel) aux.getValue(DataModel.ANALYSIS_MODEL));
 			smoothingDomain.setConstitutiveModel((ConstitutiveModel) aux.getValue(DataModel.CONSTITUTIVE_MODEL));
-			
+
 			//Checking if the smoothing domain is a boundary smoothing domain
 			boolean isOuter = edge.isOuter();
-			
+
 			//Getting the edge midpoint 
 			IPoint3d edgeMidpoint = edge.getMidPoint().getCoords();
-			
+
 			//Initialization of the area of the smoothing domain
 			double area = 0.0;
-			
+
 			if (isOuter) {
 				//Getting the vertices to build the integration cells
 				ArrayList<IntegrationCellVertex> vertices = new ArrayList<IntegrationCellVertex>();
 				vertices.add(this.getModel().getIntegrationCellsVertexByNodeVertex(edge.getVStart().getId()));
 				vertices.add(this.getModel().getIntegrationCellsVertexByNodeVertex(edge.getVEnd().getId()));
 				vertices.add((IntegrationCellVertex) faces.get(0).getValue("CENTROID"));
-				
+
 				//Creating the integration cells
 				//1 - Boundary cell
 				this.addIntegrationCell("1", vertices.get(0), vertices.get(1), faces.get(0), 
@@ -159,11 +163,11 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 				//3 - Internal cell
 				this.addIntegrationCell("3", vertices.get(2), vertices.get(0), faces.get(0), 
 						smoothingDomain, edgeMidpoint);
-				
+
 				area = 0.5 * Math.abs(vertices.get(0).getPoint().getX() * (vertices.get(1).getPoint().getY() - vertices.get(2).getPoint().getY()) 
 						+ vertices.get(1).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(0).getPoint().getY())
-						+ vertices.get(2).getPoint().getX() * (vertices.get(0).getPoint().getY() - vertices.get(1).getPoint().getY())) / 3;
-				
+						+ vertices.get(2).getPoint().getX() * (vertices.get(0).getPoint().getY() - vertices.get(1).getPoint().getY()));
+
 			} else {
 				//Getting the vertices to build the integration cells
 				ArrayList<IntegrationCellVertex> vertices = new ArrayList<IntegrationCellVertex>();
@@ -171,7 +175,7 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 				vertices.add((IntegrationCellVertex) faces.get(0).getValue("CENTROID"));
 				vertices.add(this.getModel().getIntegrationCellsVertexByNodeVertex(edge.getVEnd().getId()));
 				vertices.add((IntegrationCellVertex) faces.get(1).getValue("CENTROID"));
-				
+
 				//Creating the integration cells
 				this.addIntegrationCell("1", vertices.get(0), vertices.get(1), faces.get(0), 
 						smoothingDomain, edgeMidpoint);
@@ -181,15 +185,15 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 						smoothingDomain, edgeMidpoint);
 				this.addIntegrationCell("4", vertices.get(3), vertices.get(0), faces.get(1), 
 						smoothingDomain, edgeMidpoint);
-				
+
 				area = 0.5 * Math.abs(vertices.get(0).getPoint().getX() * (vertices.get(1).getPoint().getY() - vertices.get(2).getPoint().getY()) 
 						+ vertices.get(1).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(0).getPoint().getY())
-						+ vertices.get(2).getPoint().getX() * (vertices.get(0).getPoint().getY() - vertices.get(1).getPoint().getY())) / 3;
+						+ vertices.get(2).getPoint().getX() * (vertices.get(0).getPoint().getY() - vertices.get(1).getPoint().getY()));
 				area += 0.5 * Math.abs(vertices.get(2).getPoint().getX() * (vertices.get(3).getPoint().getY() - vertices.get(0).getPoint().getY()) 
 						+ vertices.get(3).getPoint().getX() * (vertices.get(0).getPoint().getY() - vertices.get(2).getPoint().getY())
-						+ vertices.get(0).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(3).getPoint().getY())) / 3;
+						+ vertices.get(0).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(3).getPoint().getY()));
 			}
-			
+
 			//Setting the area into the integration domain values
 			smoothingDomain.setValue(SmoothingDomain.SMOOTHING_AREA, area);
 
@@ -198,11 +202,11 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 
 			//Adding the domain to the list in the model
 			this.getModel().addIntegrationDomain(smoothingDomain);
-			
+
 		}//End loop over the edges
 
 	}
-	
+
 	private void addIntegrationCell(String index, IntegrationCellVertex vertex1, IntegrationCellVertex vertex2, 
 			Face face, SmoothingDomain smoothingDomain, IPoint3d normalVectorControlPoint) {
 		UnidimensionalIntCell cell = new UnidimensionalIntCell();

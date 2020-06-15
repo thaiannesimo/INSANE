@@ -222,12 +222,15 @@ public class TestEsPim2dStrategy {
     n2 = (double[]) ic2.getValues().get(IntegrationCell.OUTWARD_NORMAL);
     n3 = (double[]) ic3.getValues().get(IntegrationCell.OUTWARD_NORMAL);
     
-    assertEquals(-5.68009449971500E-01, n1[0], toll);
-    assertEquals(8.23022031748284E-01, n1[1], toll);
-    assertEquals(-9.99649865157598E-01, n2[0], toll);
-    assertEquals(2.64602927118292E-02, n2[1], toll);
-    assertEquals(8.94200847941696E-01, n3[0], toll);
-    assertEquals(-4.47665995514905E-01, n3[1], toll);
+    assertEquals(8.94200847941696E-01, n1[0], toll);
+    assertEquals(-4.47665995514905E-01, n1[1], toll);
+    assertEquals(-5.68009449971500E-01, n2[0], toll);
+    assertEquals(8.23022031748284E-01, n2[1], toll);
+    assertEquals(-9.99649865157598E-01, n3[0], toll);
+    assertEquals(2.64602927118292E-02, n3[1], toll);
+    
+    
+    
     
     area = (double) sdE5.getValues().get(SmoothingDomain.SMOOTHING_AREA);
     assertEquals(6.32217236852070E-01, area, toll);
