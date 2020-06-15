@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
@@ -68,6 +69,11 @@ public class MeshfreeModel extends Model {
    * integration domains of the boundary of the physical domain of the model. 
    */
   private ArrayList<IntegrationDomain> integrationDomains = new ArrayList<IntegrationDomain>();
+  
+  /**
+   * The list of vertices of the integration cells of this model. 
+   */
+  private ArrayList<IntegrationCellVertex> integrationCellsVertices = new ArrayList<IntegrationCellVertex>(); 
 
   //  /**
   //   * The list of integration domains of this model placed on the boundary.
@@ -246,6 +252,45 @@ public class MeshfreeModel extends Model {
    */
   public void addIntegrationDomain(IntegrationDomain qd) {
     this.integrationDomains.add(qd);
+  }
+  
+  /**
+   * It returns the list of the vertices of the integration cells. 
+   * @return an {@link ArrayList} of instances of the class {@link IntegrationCellVertex}
+   */
+  public ArrayList<IntegrationCellVertex> getIntegrationCellsVertices() {
+	  return this.integrationCellsVertices;
+  }
+  
+  /**
+   * It set the list of the vertices of the integration cells.
+   * @param vertices an {@link ArrayList} of instances of the class {@link IntegrationCellVertex}
+   */
+  public void setIntegrationCellsVertices(ArrayList<IntegrationCellVertex> vertices) {
+	  this.integrationCellsVertices = vertices;
+  }
+  
+  /**
+   * It returns the vertex corresponding to the informed label, among the 
+   * vertices of the integration cells.
+   * @param label a {@link String}
+   * @return an instance of the class {@link IntegrationCellVertex}
+   */
+  public IntegrationCellVertex getIntegrationCellsVertex(String label) {
+	  for (IntegrationCellVertex vertex : this.getIntegrationCellsVertices()) {
+		  if (vertex.getLabel().equals(label)) {
+			  return vertex;
+		  }
+	  }
+	  return null;
+  }
+  
+  /**
+   * Add the informed vertex to the list of integration cells vertices. 
+   * @param vertex an instance of the class {@link IntegrationCellVertex}
+   */
+  public void addIntegrationCellsVertex(IntegrationCellVertex vertex) {
+	  this.getIntegrationCellsVertices().add(vertex);
   }
 
   //  /**
