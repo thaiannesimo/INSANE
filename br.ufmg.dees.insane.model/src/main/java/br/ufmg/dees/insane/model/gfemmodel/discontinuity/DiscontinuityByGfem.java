@@ -1178,6 +1178,10 @@ public class DiscontinuityByGfem {
         }
       }
     }
+    
+    for (Element element : this.elemDiscontinuity) {
+      ((GFemElement) element).getListOfCracks().add(this);
+    }
 
     // Enriching the nodes.
     this.enrichingNodes(nodesToBeEnriched);
