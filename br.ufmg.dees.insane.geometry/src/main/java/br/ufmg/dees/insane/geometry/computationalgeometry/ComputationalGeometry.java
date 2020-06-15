@@ -1308,6 +1308,35 @@ public final class ComputationalGeometry {
     }
   }
   
+  /**
+   * Returns the orthogonal projection of a point on a line.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param linePoint1 First point of the line.
+   * @param linePoint2 Second point of the line.
+   * @param externalPoint The external point which one would project on the line.
+   * @return The projection of the external point on the line.
+   */
+  public static IPoint3d getProjectionPoint(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d externalPoint) {
+    IVector p1 = new IVector(linePoint1);
+    IVector p2 = new IVector(linePoint2);
+    IVector p3 = new IVector(externalPoint);
+
+    IVector p1p2 = p2.sub2(p1);
+    IVector p1p3 = p3.sub2(p1);
+
+    double dot1 = p1p2.dot(p1p3);
+    double dot2 = p1p2.dot(p1p2);
+    IVector proj = p1p2.scale2(dot1 / dot2);
+
+    IVector p4 = p1.add2(proj);
+
+    IPoint3d pp = new IPoint3d(p4);
+
+    return pp;
+  }
+  
   /** Returns TRUE if a point is above a reference line or FALSE otherwise,
    * considering a two dimensional space. Adapted from class IPoint3d.
    * @param p Point to be checked
