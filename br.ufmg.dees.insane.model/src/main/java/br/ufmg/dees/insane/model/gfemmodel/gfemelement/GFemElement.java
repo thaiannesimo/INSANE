@@ -119,6 +119,8 @@ public class GFemElement extends ParametricElement {
   private String discontinuityType;
 
   private String discontTypeLabel;
+  
+  private ArrayList<DiscontinuityByGfem> listOfCracks;
 
   /**
    * Return the Internal Variables in a provided point.
@@ -1621,5 +1623,15 @@ public class GFemElement extends ParametricElement {
     }
     return nCrack;
   }
+
+  public ArrayList<DiscontinuityByGfem> getListOfCracks() {
+    return listOfCracks;
+  }
+
+  public void setListOfCracks(ArrayList<DiscontinuityByGfem> listOfCracks) {
+    this.listOfCracks = listOfCracks;
+  }
+  
+  
 
 }
