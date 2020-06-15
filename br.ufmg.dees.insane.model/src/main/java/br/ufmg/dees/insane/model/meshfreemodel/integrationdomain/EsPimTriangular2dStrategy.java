@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 
@@ -73,22 +74,32 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 	 * discrete model.
 	 */
 	private void generateVertices() {
-		//Loop over the nodes
+		/*
+		 * Generation of the vertices associated to the nodes 
+		 * of the discrete mode.
+		 */
 		for (Node node : this.getModel().getNodesList()) {
 			IntegrationCellVertex vertex = new IntegrationCellVertex();
 			vertex.setPoint(node.getPoint());
 			vertex.setLabel(node.getLabel());
-			vertex.setNode(node.getLabel());
+			vertex.setNodeVertex(((MeshfreeNode) node).getVertex().getId());
 			this.getModel().addIntegrationCellsVertex(vertex);
 		}
 		
-		//Loop over the background cells
+		/*
+		 * Generation of the vertices associated to the controids of the 
+		 * triangular faces.
+		 */
+		
 		for (Face face : this.getDomainDataStructure().getFacesList()) {
-			//Getting the centroid of the face
 			IPolygon polygon = face.faceToPolygon();
 	        IPoint3d centroid = polygon.getCentroid();
 	        IntegrationCellVertex vertex = new IntegrationCellVertex();
 	        vertex.setPoint(centroid);
+	        /*
+	         * These vertices are numbered progressively, starting from the 
+	         * last number of the vertices associated to the nodes.
+	         */
 	        String label = "" + (this.getModel().getIntegrationCellsVertices().size() + 1);
 	        vertex.setLabel(label);
 	        vertex.setFace(face.getId());
@@ -134,8 +145,8 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 			if (isOuter) {
 				//Getting the vertices to build the integration cells
 				ArrayList<IntegrationCellVertex> vertices = new ArrayList<IntegrationCellVertex>();
-				vertices.add(this.getModel().getIntegrationCellsVertex(edge.getVStart().getId()));
-				vertices.add(this.getModel().getIntegrationCellsVertex(edge.getVEnd().getId()));
+				vertices.add(this.getModel().getIntegrationCellsVertexByNodeVertex(edge.getVStart().getId()));
+				vertices.add(this.getModel().getIntegrationCellsVertexByNodeVertex(edge.getVEnd().getId()));
 				vertices.add((IntegrationCellVertex) faces.get(0).getValue("CENTROID"));
 				
 				//Creating the integration cells
@@ -156,9 +167,9 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 			} else {
 				//Getting the vertices to build the integration cells
 				ArrayList<IntegrationCellVertex> vertices = new ArrayList<IntegrationCellVertex>();
-				vertices.add(this.getModel().getIntegrationCellsVertex(edge.getVStart().getId()));
+				vertices.add(this.getModel().getIntegrationCellsVertexByNodeVertex(edge.getVStart().getId()));
 				vertices.add((IntegrationCellVertex) faces.get(0).getValue("CENTROID"));
-				vertices.add(this.getModel().getIntegrationCellsVertex(edge.getVEnd().getId()));
+				vertices.add(this.getModel().getIntegrationCellsVertexByNodeVertex(edge.getVEnd().getId()));
 				vertices.add((IntegrationCellVertex) faces.get(1).getValue("CENTROID"));
 				
 				//Creating the integration cells
@@ -174,9 +185,9 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 				area = 0.5 * Math.abs(vertices.get(0).getPoint().getX() * (vertices.get(1).getPoint().getY() - vertices.get(2).getPoint().getY()) 
 						+ vertices.get(1).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(0).getPoint().getY())
 						+ vertices.get(2).getPoint().getX() * (vertices.get(0).getPoint().getY() - vertices.get(1).getPoint().getY())) / 3;
-				area += 0.5 * Math.abs(vertices.get(2).getPoint().getX() * (vertices.get(3).getPoint().getY() - vertices.get(1).getPoint().getY()) 
-						+ vertices.get(3).getPoint().getX() * (vertices.get(1).getPoint().getY() - vertices.get(2).getPoint().getY())
-						+ vertices.get(1).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(3).getPoint().getY())) / 3;
+				area += 0.5 * Math.abs(vertices.get(2).getPoint().getX() * (vertices.get(3).getPoint().getY() - vertices.get(0).getPoint().getY()) 
+						+ vertices.get(3).getPoint().getX() * (vertices.get(0).getPoint().getY() - vertices.get(2).getPoint().getY())
+						+ vertices.get(0).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(3).getPoint().getY())) / 3;
 			}
 			
 			//Setting the area into the integration domain values

@@ -286,6 +286,34 @@ public class MeshfreeModel extends Model {
   }
   
   /**
+   * 
+   * @param label
+   * @return
+   */
+  public IntegrationCellVertex getIntegrationCellsVertexByNodeVertex(String label) {
+	  for (IntegrationCellVertex vertex : this.getIntegrationCellsVertices()) {
+		  if (vertex.getNodeVertex().equals(label)) {
+			  return vertex;
+		  }
+	  }
+	  return null;
+  }
+  
+  /**
+   * 
+   * @param label
+   * @return
+   */
+  public IntegrationCellVertex getIntegrationCellsVertexByFace(String label) {
+	  for (IntegrationCellVertex vertex : this.getIntegrationCellsVertices()) {
+		  if (vertex.getFace().equals(label)) {
+			  return vertex;
+		  }
+	  }
+	  return null;
+  }
+  
+  /**
    * Add the informed vertex to the list of integration cells vertices. 
    * @param vertex an instance of the class {@link IntegrationCellVertex}
    */

@@ -21,7 +21,7 @@ public class IntegrationCellVertex {
 
 	private IPoint3d point;
 
-	private String node;
+	private String nodeVertex;
 
 	private String face;
 
@@ -50,12 +50,12 @@ public class IntegrationCellVertex {
 		this.point = point;
 	}
 
-	public String getNode() {
-		return node;
+	public String getNodeVertex() {
+		return nodeVertex;
 	}
 
-	public void setNode(String node) {
-		this.node = node;
+	public void setNodeVertex(String node) {
+		this.nodeVertex = node;
 	}
 
 	public String getFace() {
