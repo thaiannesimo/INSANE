@@ -180,20 +180,20 @@ public class TestPim2DStrategy {
     
     System.out.println("Testing the integration cells vertices: ");
     
-    IPoint3d dom1Cell1Vert1 = dom1.getIntegrationCells().get(0).getIncidence().get(0);
-    IPoint3d dom1Cell1Vert2 = dom1.getIntegrationCells().get(0).getIncidence().get(1);
-    IPoint3d dom1Cell2Vert1 = dom1.getIntegrationCells().get(1).getIncidence().get(0);
-    IPoint3d dom1Cell2Vert2 = dom1.getIntegrationCells().get(1).getIncidence().get(1);
+    IPoint3d dom1Cell1Vert1 = dom1.getIntegrationCells().get(0).getIncidence().get(0).getPoint();
+    IPoint3d dom1Cell1Vert2 = dom1.getIntegrationCells().get(0).getIncidence().get(1).getPoint();
+    IPoint3d dom1Cell2Vert1 = dom1.getIntegrationCells().get(1).getIncidence().get(0).getPoint();
+    IPoint3d dom1Cell2Vert2 = dom1.getIntegrationCells().get(1).getIncidence().get(1).getPoint();
     
-    IPoint3d dom2Cell1Vert1 = dom2.getIntegrationCells().get(0).getIncidence().get(0);
-    IPoint3d dom2Cell1Vert2 = dom2.getIntegrationCells().get(0).getIncidence().get(1);
-    IPoint3d dom2Cell2Vert1 = dom2.getIntegrationCells().get(1).getIncidence().get(0);
-    IPoint3d dom2Cell2Vert2 = dom2.getIntegrationCells().get(1).getIncidence().get(1);
+    IPoint3d dom2Cell1Vert1 = dom2.getIntegrationCells().get(0).getIncidence().get(0).getPoint();
+    IPoint3d dom2Cell1Vert2 = dom2.getIntegrationCells().get(0).getIncidence().get(1).getPoint();
+    IPoint3d dom2Cell2Vert1 = dom2.getIntegrationCells().get(1).getIncidence().get(0).getPoint();
+    IPoint3d dom2Cell2Vert2 = dom2.getIntegrationCells().get(1).getIncidence().get(1).getPoint();
     
-    IPoint3d dom3Cell1Vert1 = dom3.getIntegrationCells().get(0).getIncidence().get(0);
-    IPoint3d dom3Cell1Vert2 = dom3.getIntegrationCells().get(0).getIncidence().get(1);
-    IPoint3d dom3Cell2Vert1 = dom3.getIntegrationCells().get(1).getIncidence().get(0);
-    IPoint3d dom3Cell2Vert2 = dom3.getIntegrationCells().get(1).getIncidence().get(1);
+    IPoint3d dom3Cell1Vert1 = dom3.getIntegrationCells().get(0).getIncidence().get(0).getPoint();
+    IPoint3d dom3Cell1Vert2 = dom3.getIntegrationCells().get(0).getIncidence().get(1).getPoint();
+    IPoint3d dom3Cell2Vert1 = dom3.getIntegrationCells().get(1).getIncidence().get(0).getPoint();
+    IPoint3d dom3Cell2Vert2 = dom3.getIntegrationCells().get(1).getIncidence().get(1).getPoint();
     
     //Testing the first domain
     

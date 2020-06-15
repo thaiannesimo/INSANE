@@ -31,7 +31,7 @@ public abstract class Smoothed2dStrategy extends IntegrationDomainStrategy {
    * @param face the face where the integration cells are constructed
    * @return the X and Y components of the outward normal
    */
-  protected double[] computeOutwardNormal(IPoint3d pointA, IPoint3d pointB, Vertex pointO, double area, Face face) {
+  protected double[] computeOutwardNormal(IPoint3d pointA, IPoint3d pointB, IPoint3d pointO) {
     
     //Initialization of the outward normal
     double[] normal = new double[2];
@@ -48,8 +48,8 @@ public abstract class Smoothed2dStrategy extends IntegrationDomainStrategy {
     double midPointX = (pointA.getX() + pointB.getX()) / 2.0;
     double midPointY = (pointA.getY() + pointB.getY()) / 2.0;
     
-    double vx = pointO.getCoords().getX() - midPointX;
-    double vy = pointO.getCoords().getY() - midPointY;
+    double vx = pointO.getX() - midPointX;
+    double vy = pointO.getY() - midPointY;
     
     //The scalar product between the trial normal and the vector VO
     double scalar = nx * vx + ny * vy;

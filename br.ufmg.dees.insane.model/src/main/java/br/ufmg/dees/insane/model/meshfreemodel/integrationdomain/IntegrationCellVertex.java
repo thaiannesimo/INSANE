@@ -74,6 +74,11 @@ public class IntegrationCellVertex {
 		this.edge = edge;
 	}
 
+	/**
+	 * Sort the vertices in a counterclockwise order.
+	 * @param points
+	 * @return
+	 */
 	public static ArrayList<IntegrationCellVertex> sortVertices(ArrayList<IntegrationCellVertex> points) {
 
 		//Set the list of vertices and calculating the center
@@ -91,7 +96,7 @@ public class IntegrationCellVertex {
 		center.getPoint().setX(x / vertices.size());
 		center.getPoint().setY(y / vertices.size());
 
-		Collections.shuffle(vertices, new Random(0));
+//		Collections.shuffle(vertices, new Random(0));
 
 		Collections.sort(vertices, byAngleComparator(center));
 
