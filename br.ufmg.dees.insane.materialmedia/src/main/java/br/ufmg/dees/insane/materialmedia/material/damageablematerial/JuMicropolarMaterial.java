@@ -46,7 +46,7 @@ import java.util.HashMap;
  * @author Lapo Gori
  * @since september 2015
  */
-public class JuMicropolarMaterial extends Material implements MicromorphicMaterial, Damageable, Serializable {
+public class JuMicropolarMaterial extends DamageableMaterial implements MicromorphicMaterial, Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
