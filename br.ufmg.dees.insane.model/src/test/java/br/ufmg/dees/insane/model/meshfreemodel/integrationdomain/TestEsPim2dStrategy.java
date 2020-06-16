@@ -65,7 +65,7 @@ public class TestEsPim2dStrategy {
 
   private SmoothedPimMeshfreeModel model;
 
-  private EsPimTriangular2dStrategy intDomStrategy;
+  private Smoothed2dStrategy intDomStrategy;
   
   private final double toll = 1.0E-14;
   

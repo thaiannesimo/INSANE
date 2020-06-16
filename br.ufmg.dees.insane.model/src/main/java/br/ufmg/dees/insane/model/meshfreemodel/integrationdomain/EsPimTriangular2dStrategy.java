@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
@@ -60,6 +59,10 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 	@Override
 	public void generateIntegrationDomains() {
 
+		/*
+		 * Generates the vertices defining the boundaries of the edge-based 
+		 * smoothing domains.
+		 */
 		this.generateVertices();
 
 		//Generation of the smoothing domains
@@ -205,26 +208,6 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 
 		}//End loop over the edges
 
-	}
-
-	private void addIntegrationCell(String index, IntegrationCellVertex vertex1, IntegrationCellVertex vertex2, 
-			Face face, SmoothingDomain smoothingDomain, IPoint3d normalVectorControlPoint) {
-		UnidimensionalIntCell cell = new UnidimensionalIntCell();
-		cell.setLabel("IC-" + index);
-		cell.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
-		cell.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
-		cell.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
-		cell.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
-		cell.addVertex(vertex1);
-		cell.addVertex(vertex2);
-		cell.setShape(new L2());
-		cell.setIntegrationDomain(smoothingDomain);
-		//Setting the outward normal of the cells
-		cell.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(vertex1.getPoint(), 
-				vertex2.getPoint(), normalVectorControlPoint));
-
-		//Adding the cells to the domain
-		smoothingDomain.addIntegrationCell(cell);
 	}
 
 }
