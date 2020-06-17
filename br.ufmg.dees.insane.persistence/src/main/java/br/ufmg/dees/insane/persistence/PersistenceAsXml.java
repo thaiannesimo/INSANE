@@ -26,6 +26,38 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -132,6 +164,7 @@ import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialmedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.SimoJuMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.SimoJuMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Steel;
 import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
@@ -353,40 +386,7 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.OMXMLBuilderFactory;
-import org.apache.axiom.om.OMXMLParserWrapper;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and
@@ -3480,6 +3480,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
               fillInelasticLaw(ns, xmlElement, mat, dl);
               ((SimoJuMicropolarMaterial) mat).setDamageLaw(dl);
+            }
+            // Read "<SimoJuMicromorphicDamageLaw ...>" used in materials
+            // DamageLaw
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SimoJuMicromorphicDamageLaw"));
+            if (!(xmlElement == null)) {
+              InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+              fillInelasticLaw(ns, xmlElement, mat, dl);
+              ((SimoJuMicromorphicMaterial) mat).setDamageLaw(dl);
             }
             // Read "<JuDamageLaw ...>" used in materials DamageLaw
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "JuDamageLaw"));
@@ -9118,6 +9126,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmTagDamLaw);
 
           InelasticLaw damLaw = ((SimoJuMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+        
+        if (material instanceof SimoJuMicropolarMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("SimoJuMicropolarDamageLaw", omNs);
+          elmTagDamLaw.addAttribute("class", "" + ((SimoJuMicropolarMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((SimoJuMicropolarMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+        
+        if (material instanceof SimoJuMicromorphicMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("SimoJuMicromorphicDamageLaw", omNs);
+          elmTagDamLaw.addAttribute("class", "" + ((SimoJuMicromorphicMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((SimoJuMicromorphicMaterial) material).getDamageLaw();
           fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
         }
 

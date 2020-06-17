@@ -61,7 +61,6 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
   @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor generalizedElasticTensor = this.getElasticTensor(am, mat, cv);
-    
     Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SlfiCmMicromorphicSimoJu.GENERALIZED_STRAIN_TENSOR)));
     Tensor m = new Tensor(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor));
     m.scale(-1.0);
@@ -71,7 +70,6 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor generalizedElasticTensor = this.getElasticTensor(am, mat, cv);
-    
     Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SlfiCmMicromorphicSimoJu.GENERALIZED_STRAIN_TENSOR)));
     Tensor generalizedStressTensor = new Tensor(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor));
     double eqvs = (Double) cv.get(SlfiCmMicromorphicSimoJu.EQUIVALENT_STRAIN);
@@ -94,16 +92,15 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
     return h;
   }
 
+
   /**
-   * getEquivalentStrain.
+   * getEquivalentStrain
    * @param generalizedStrainTensor strain
-   * @param am am
-   * @param mat mat
+   * @param cv constitutive variables
    * @return eqv strain
    */
-  protected double getEquivalentStrain(Tensor generalizedStrainTensor, AnalysisModel am, Material mat) {
-    Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-    
+  protected double getEquivalentStrain(Tensor generalizedStrainTensor, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor generalizedElasticTensor = this.getElasticTensor(am, mat, cv);    
     Tensor aux = generalizedStrainTensor.ijdotij(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor));
     double value = Math.sqrt(aux.getTensor().getElement(0, 0));
     return value;
@@ -129,7 +126,7 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
     generalizedStrainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     cv.put(SlfiCmMicromorphicSimoJu.GENERALIZED_STRAIN_TENSOR, generalizedStrainTensor);
 
-    double eqvs = this.getEquivalentStrain(generalizedStrainTensor, am, mat);
+    double eqvs = this.getEquivalentStrain(generalizedStrainTensor, am, mat, cv);
     cv.put(SlfiCmMicromorphicSimoJu.EQUIVALENT_STRAIN, eqvs);
 
     // Persist the hardening softening potential
