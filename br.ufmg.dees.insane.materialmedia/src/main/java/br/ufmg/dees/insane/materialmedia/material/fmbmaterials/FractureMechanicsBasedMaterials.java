@@ -113,10 +113,13 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public static final String T_U = "tu";
 
   /** The fracture energy in mode II of this material. */
-  public static final String GF_S = "Gf_s";
+  public static final String GF_S = "Gf_s";  
+  
+  /** The kappa increment between kappa unload and kappa reload. */
+  public static final String KAPPA_INCREMENT = "KAPPA_INCREMENT";
   
   /**
-   * Varianble from damage - FmbmCarreiraDamage;
+   * Varianble from damage - FmbmCarreiraDamage.
    */
   public static final String ALPHA_DAMAGE = "ALPHA_DAMAGE";
   
@@ -134,6 +137,16 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
    * Stress constant R - Popovics e Saenz.
    */
   public static final String R = "R";
+  
+  /**
+   * Factor that multiplies R in unload regime - Popovics e Saenz.
+   */
+  public static final String R_FACTOR_UNLOAD = "R_FACTOR_UNLOAD";
+  
+  /**
+   * Factor that multiplies R in reload regime - Popovics e Saenz.
+   */
+  public static final String R_FACTOR_RELOAD = "R_FACTOR_RELOAD";
   
   /**
    * Stress on the focal point - Popovics e Saenz - COMPRESSION.
@@ -214,6 +227,46 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
    * Last elastic stress using as reference in elastic reload/unload in direction 2. //TESTING
    */
   public static final String SIGMA_02 = "SIGMA_02";
+  
+  /**
+   * Strain in the B point - direction 1.
+   */
+  public static final String EPS_B1 = "EPS_B1";
+  
+  /**
+   * Strain in the B point - direction 2.
+   */
+  public static final String EPS_B2 = "EPS_B2";
+  
+  /**
+   * Maximum strain - direction 1.
+   */
+  public static final String EPS_MAX1 = "EPS_MAX1";
+  
+  /**
+   * Maximum strain - direction 2.
+   */
+  public static final String EPS_MAX2 = "EPS_MAX2";
+  
+  /**
+   * E_D_PREV1 - degraded previous modulus in the direction 1.
+   */
+  public static final String E_D_PREV1 = "E_D_PREV1";
+  
+  /**
+   * E_D_PREV2 - degraded previous modulus in the direction 2.
+   */
+  public static final String E_D_PREV2 = "E_D_PREV2";
+  
+  /**
+   * EPS_FOCAL_PREV1 - eps focal previous in the direction 1.
+   */
+  public static final String EPS_FOCAL_PREV1 = "EPS_FOCAL_PREV1";
+  
+  /**
+   * EPS_FOCAL_PREV2 - eps focal previous in the direction 2.
+   */
+  public static final String EPS_FOCAL_PREV2 = "EPS_FOCAL_PREV2";
   
   /**
    * Show the direction of the material that is evaluating - 1 or 2.
