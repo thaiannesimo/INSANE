@@ -120,7 +120,7 @@ public class GFemElement extends ParametricElement {
 
   private String discontTypeLabel;
   
-  private ArrayList<DiscontinuityByGfem> listOfCracks;
+  private ArrayList<DiscontinuityByGfem> listOfCracks = new ArrayList<DiscontinuityByGfem>();
 
   /**
    * Return the Internal Variables in a provided point.
