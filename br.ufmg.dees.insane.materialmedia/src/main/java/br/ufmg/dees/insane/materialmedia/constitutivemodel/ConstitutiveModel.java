@@ -66,6 +66,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsDruckerPrager;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsMisesDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicromorphicSimoJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarDeVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarLemaitreChaboche;
@@ -605,6 +606,12 @@ public abstract class ConstitutiveModel {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micropolar_SimoJu");
       SlfiCmMicropolarSimoJu filter = new SlfiCmMicropolarSimoJu();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_Micromorphic_SimoJu")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micromorphic_SimoJu");
+      SlfiCmMicromorphicSimoJu filter = new SlfiCmMicromorphicSimoJu();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Oliver")) {
