@@ -67,6 +67,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element) {
+    
     ArrayList<Double> multipliers = new ArrayList<Double>();
 
     double abxac = this.locateIntegPoint(element, naturalCoordsInGlobalCoords, currentNode);
