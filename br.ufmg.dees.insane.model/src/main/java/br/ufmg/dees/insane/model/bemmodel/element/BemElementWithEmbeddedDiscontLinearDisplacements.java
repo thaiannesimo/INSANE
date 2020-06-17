@@ -1975,16 +1975,16 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     //mFunction = 0.5 - phiFunction; 
     
-//    if((this.getIncidence().get(0).getY() > 66.5 && this.getIncidence().get(0).getX() > 30.0) ||
-//       (this.getIncidence().get(0).getY() > 53.5 && this.getIncidence().get(0).getX() < 30.0)) {
-//      
-//      mFunction = 0.0 - phiFunction;
-//      
-//    } else {
-//      
-//      mFunction = 1.0 - phiFunction;
-//      
-//    }
+    if((this.getIncidence().get(0).getY() > 66.5 && this.getIncidence().get(0).getX() > 30.0) ||
+       (this.getIncidence().get(0).getY() > 53.5 && this.getIncidence().get(0).getX() < 30.0)) {
+      
+      mFunction = 0.0 - phiFunction;
+      
+    } else {
+      
+      mFunction = 1.0 - phiFunction; 
+      
+    }
     
 //    if(this.getIncidence().get(0).getX() > 400.0){
 //
@@ -1996,20 +1996,20 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 //
 //    }
     
-    double l = 200;
-    double w = l/8;
-    double y = this.getIncidence().get(0).getY();
-//    
-    if((y < w)
-        || ((y > 2*w) && (y <3*w))
-        || ((y > 4*w) && (y <5*w))
-        || ((y > 6*w) && (y <7*w))) {
-      mFunction = 1.0 - phiFunction;
-    }else {
-      mFunction = 0.0 - phiFunction;
-    }
+//    double l = 200;
+//    double w = l/8;
+//    double y = this.getIncidence().get(0).getY();
+////    
+//    if((y < w)
+//        || ((y > 2*w) && (y <3*w))
+//        || ((y > 4*w) && (y <5*w))
+//        || ((y > 6*w) && (y <7*w))) {
+//      mFunction = 1.0 - phiFunction;
+//    }else {
+//      mFunction = 0.0 - phiFunction;
+//    }
     
-//    mFunction = 0.5 - phiFunction;
+//    mFunction = 1.0 - phiFunction;
     
     return mFunction;
 
@@ -2036,11 +2036,11 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
 
     IVector normal = new IVector(am.getDominion());
-//    normal.setElement(0, n1);
-//    normal.setElement(1, n2);
+    normal.setElement(0, n1);
+    normal.setElement(1, n2);
     //---------------------------------
-    normal.setElement(0, +1.0);  
-    normal.setElement(1, 0.0);
+//    normal.setElement(0, +1.0);  
+//    normal.setElement(1, 0.0);
     //---------------------------------
     normal.scale(1.0 / normal.norm());
     
