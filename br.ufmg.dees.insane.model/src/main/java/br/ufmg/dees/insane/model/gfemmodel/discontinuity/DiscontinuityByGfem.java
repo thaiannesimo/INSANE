@@ -66,7 +66,9 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
  * 
  * @author Leandro Lopes, Roque Pitangueira
  * @since May 2015
+ * @modified by Thaianne Oliveira
  */
+
 public class DiscontinuityByGfem {
 
   /** The label of this Discontinuity. */

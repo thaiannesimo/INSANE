@@ -206,7 +206,7 @@ public class LefmCrackGrowthByGfem {
     this.crackIncrement = crackInc;
 
     this.enrichmentDiscontinuous.setLabel(label + "-discEnr");
-    this.enrichmentDiscontinuous.setDiscontinuity(this);
+//    this.enrichmentDiscontinuous.setDiscontinuity(this);
 
     if (this.SingleOrDoubleCrackTip == 1) {
 
