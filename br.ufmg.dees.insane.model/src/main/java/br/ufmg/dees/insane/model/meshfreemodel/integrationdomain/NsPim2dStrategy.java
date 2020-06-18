@@ -49,7 +49,7 @@ import java.util.ArrayList;
  * @version june 2020
  *
  */
-public class NsPimTriangular2dStrategy extends Smoothed2dStrategy {
+public class NsPim2dStrategy extends Smoothed2dStrategy {
 
 	/**
 	 * The integration order for the triangular background integration cells.

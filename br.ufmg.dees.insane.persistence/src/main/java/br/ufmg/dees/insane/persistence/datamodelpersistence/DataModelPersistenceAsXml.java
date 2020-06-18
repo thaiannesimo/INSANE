@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPimQuadrilate
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPimQuadrilateral2dStrategy;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPimTriangular2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularCellBased2D;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
@@ -240,8 +240,8 @@ public class DataModelPersistenceAsXml extends Persistence {
         //Reading the integration domains strategy
         OMElement intDomStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.INTEGRATION_DOMAINS_STRATEGY));
         String intDomStrategyType = intDomStrategyElement.getAttributeValue(new QName(null, "type")).trim();
-        if (intDomStrategyType.equals(NsPimTriangular2dStrategy.class.getSimpleName())) {
-          intDomStrategy = new NsPimTriangular2dStrategy();
+        if (intDomStrategyType.equals(NsPim2dStrategy.class.getSimpleName())) {
+          intDomStrategy = new NsPim2dStrategy();
           //The integration order
           int[] intOrder = {0, 0, 0};
           if (!(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")) == null)) {
