@@ -8,7 +8,7 @@ import java.util.HashMap;
 
 /** A class representing a Damage Effect Tensor using Dawin & Pecknold, 1977 formulation.
  * SecantTensor = damageEffectTensor.getElasticTensor
- * @author Lívia Ramos Santos Pereira.
+ * @author Lï¿½via Ramos Santos Pereira.
  * @since 23/04/2019
  */
 public class DamageEffectTensorDarwinPecknoldAlternative extends DamageEffectTensor {
@@ -58,7 +58,9 @@ public class DamageEffectTensorDarwinPecknoldAlternative extends DamageEffectTen
     double aux1122 = (v * (Math.sqrt(fi1 * fi2) - fi1)) / aux1;
     double aux2211 = (v * (Math.sqrt(fi1 * fi2) - fi2)) / aux1;
     
-    double aux1212 = (fi1 + fi2 - 2.0 * v * Math.sqrt(fi1 * fi2)) / 4.0;
+    double aux3 = fi1 + fi2 + (2 * v * fi1 * fi2);
+    //double aux1212 = (fi1 + fi2 - 2.0 * v * Math.sqrt(fi1 * fi2)) / 4.0; //G ORIGINAL PECKNOLD
+    double aux1212 = ((fi1 * fi2) * (1 + v)) / aux3;//test G PITANGUEIRA
     
     damageEffectTensor.setValue(1, 1, 1, 1, aux1111);
     damageEffectTensor.setValue(2, 2, 2, 2, aux2222);
