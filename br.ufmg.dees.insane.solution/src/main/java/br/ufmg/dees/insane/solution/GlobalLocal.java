@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
+import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -68,8 +69,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.NewStressIntensityFactors;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
-import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
@@ -80,6 +80,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -170,13 +171,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
-    
-    double theta = 3.14159265358;
-    double KI = 0;
-    double KII = 0;
-    double integralRadiusMultiplier = 2.0;
-    int[] fracModes = {1, 2};
-    this.crackTipPoint = new IPoint3d(5, 20, 0.0);
+    //
+    DecimalFormat df = new DecimalFormat("#.####");
+    df.setRoundingMode(RoundingMode.CEILING);
     
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
@@ -187,7 +184,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       //Karla Fim
 
       // begin - init global elements in GFemElement
-      // Karla Fala nesse momento que Elemento Global � Local dele mesmo
+      // Karla Fala nesse momento que Elemento Global Local dele mesmo
       for (int i = 0; i < globalAssembler.getModel().getNumberOfElements(); i++) {
         ArrayList<Element> localElements = new ArrayList<Element>();
         localElements.add(globalAssembler.getModel().getElementsList().get(i));
@@ -227,36 +224,41 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       globalAssembler.setXp();
       globalAssembler.update();
 
-      IVector desl = globalAssembler.getXu();
+      IVector disp = globalAssembler.getXu();
       IVector forc = globalAssembler.getFp();
-      double strainEnergy = (desl.dot(forc)) / 2;
-      System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
+      double strainEnergy = (disp.dot(forc)) / 2;
+      System.out.println("Strain Energy, 1st step = " + df.format(strainEnergy) + "\n");
       
 /*      System.out.println("Deslocamentos:");
-      for (int i=0;i<desl.getSize();i++)
+      for (int i=0;i<disp.getSize();i++)
       {
-        System.out.println("Grau de liberdade " + (i+1) +": "+desl.getElement(i));
+        System.out.println("Grau de liberdade " + (i+1) +": "+disp.getElement(i));
       }*/
       
-//      NewStressIntensityFactors interacIntegral = new NewStressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-////      interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-//      KI = interacIntegral.getInteractionIntegral().get(0);
-//      KII = interacIntegral.getInteractionIntegral().get(1);
-//      System.out.println("mode-I SIF is " + KI);
-//      System.out.println("mode-II SIF is " + KII);
-//      
-//      ArrayList<Element> elem = new ArrayList<Element>();
-////      elem.add(this.getAssembler().getModel().getElement("F312"));
-////      elem.add(this.getAssembler().getModel().getElement("F313"));
-////      elem.add(this.getAssembler().getModel().getElement("E22"));
-////      elem.add(this.getAssembler().getModel().getElement("E27"));
-//      elem.add(this.getAssembler().getModel().getElement("E93"));
-//      elem.add(this.getAssembler().getModel().getElement("E103"));
-//      stressMeth = new StressMethod(crackTipPoint, theta, elem, this.getAssembler().getModel(), 0.5, 0.3);
-//      double KI_SM = stressMeth.getKI();
-//      double KII_SM = stressMeth.getKII();
-//      System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
-//      System.out.println("mode-II SIF is, stress method: " + KII_SM);
+      
+      // Calculation of SIF by JIntegral
+      if (this.globalAssembler.getModel().isSifsComputationOn()) {
+        long startTime = System.currentTimeMillis();
+        
+        IPoint3d crackTipPoint = new IPoint3d();
+        crackTipPoint.setX(this.globalAssembler.getModel().getCrackTipPoint().getX());
+        crackTipPoint.setY(this.globalAssembler.getModel().getCrackTipPoint().getY());
+        crackTipPoint.setZ(this.globalAssembler.getModel().getCrackTipPoint().getZ());
+        double integRadius = 2.0;
+        int[] fracModes = {1, 2}; //fracture mode 4
+        double theta0 = this.globalAssembler.getModel().getTheta0();
+        
+        NewStressIntensityFactors interactionIntegral = new NewStressIntensityFactors(crackTipPoint, theta0, 
+            integRadius, fracModes, this.globalAssembler.getModel());
+        double kI = interactionIntegral.getInteractionIntegral().get(0);
+        double kII = interactionIntegral.getInteractionIntegral().get(1);
+        
+        System.out.println("Mode I SIF = " + df.format(kI));
+        System.out.println("Mode II SIF = " + df.format(kII));
+        
+        long endTime = System.currentTimeMillis();
+        System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
+      }
 
     } else {
       Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
@@ -372,13 +374,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           localAssembler.setNu(sel.getBVector());
           localAssembler.setXp();
-          localAssembler.update();
+//          localAssembler.update();
 
-          IVector desl = localAssembler.getXu();
+          IVector disp = localAssembler.getXu();
           // Internal forces
           IVector forc = localAssembler.getFp();
-          double strainEnergy = (desl.dot(forc)) / 2;
-          System.out.println("\nStrain Energy, 2nd step = " + strainEnergy);
+          double strainEnergy = (disp.dot(forc)) / 2;
+          System.out.println("\nStrain Energy, 2nd step = " + df.format(strainEnergy));
           
 /*          System.out.println("Deslocamentos:");
           for (int i=0;i<desl.getSize();i++)
@@ -386,24 +388,30 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             System.out.println("Grau de liberdade " + (i+1) +": "+desl.getElement(i));
           }*/
           
-//          NewStressIntensityFactors interacIntegral = new NewStressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, localAssembler.getModel());
-//          KI = interacIntegral.getInteractionIntegralPlate().get(0);
-//          KII = interacIntegral.getInteractionIntegralPlate().get(1);
-//          System.out.println("\nmode-I SIF is " + KI);
-//          System.out.println("mode-II SIF is " + KII);
-//          
-//          ArrayList<Element> elem = new ArrayList<Element>();
-////          elem.add(this.getLocalAssembler().getModel().getElement("E121"));
-////          elem.add(this.getLocalAssembler().getModel().getElement("E193"));
-////          elem.add(this.getLocalAssembler().getModel().getElement("E315"));
-////          elem.add(this.getLocalAssembler().getModel().getElement("E335"));
-////          elem.add(this.getLocalAssembler().getModel().getElement("E1"));
-//          elem.add(this.getLocalAssembler().getModel().getElement("E143"));
-//          stressMeth = new StressMethod(crackTipPoint, theta, elem, localAssembler.getModel(), 0.25, 0.75);
-//          double KI_SM = stressMeth.getKiPlate();
-//          double KII_SM = stressMeth.getKiiPlate();
-//          System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
-//          System.out.println("mode-II SIF is, stress method: " + KII_SM);
+
+          // Calculation of SIF by JIntegral
+          if (this.localAssembler.getModel().isSifsComputationOn()) {
+            long startTime = System.currentTimeMillis();
+            
+            IPoint3d crackTipPoint = new IPoint3d();
+            crackTipPoint.setX(this.localAssembler.getModel().getCrackTipPoint().getX());
+            crackTipPoint.setY(this.localAssembler.getModel().getCrackTipPoint().getY());
+            crackTipPoint.setZ(this.localAssembler.getModel().getCrackTipPoint().getZ());
+            double integRadius = 2.0;
+            int[] fracModes = {1, 2}; //fracture mode 4
+            double theta0 = this.localAssembler.getModel().getTheta0();
+            
+            NewStressIntensityFactors interactionIntegral = new NewStressIntensityFactors(crackTipPoint, theta0, 
+                integRadius, fracModes, this.localAssembler.getModel());
+            double kI = interactionIntegral.getInteractionIntegral().get(0);
+            double kII = interactionIntegral.getInteractionIntegral().get(1);
+            
+            System.out.println("Mode I SIF = " + df.format(kI));
+            System.out.println("Mode II SIF = " + df.format(kII));
+            
+            long endTime = System.currentTimeMillis();
+            System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
+          }
 
         } else {
           Iterator<LoadCombination> it = this.localAssembler.getModel().getLoadCombinationsList().iterator();
@@ -486,16 +494,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         globalAssembler.setXp();
         globalAssembler.update();
 
-        IVector desl = globalAssembler.getX();
+        IVector disp = globalAssembler.getX();
         
-/*        for (int k=0; k<desl.getSize();k++) {
-          System.out.println((k+1) + ":  " +desl.getElement(k));
+/*        for (int k=0; k<disp.getSize();k++) {
+          System.out.println((k+1) + ":  " +disp.getElement(k));
           }*/
         
         
         IVector forc = globalAssembler.getE();
-        double strainEnergy = (desl.dot(forc)) / 2;
-        System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
+        double strainEnergy = (disp.dot(forc)) / 2;
+        System.out.println("\nStrain Energy, 3rd step = " + df.format(strainEnergy) + "\n");
         
    /*     System.out.println("Deslocamentos:");
         for (int i=0;i<desl.getSize();i++)
@@ -503,27 +511,30 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           System.out.println("Grau de liberdade " + (i+1) +": "+desl.getElement(i));
         }*/
 	    
-	    
-        
-        
-//        NewStressIntensityFactors interacIntegral = new NewStressIntensityFactors(crackTipPoint, theta, integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-//        KI = interacIntegral.getInteractionIntegral().get(0);
-//        KII = interacIntegral.getInteractionIntegral().get(1);
-//        System.out.println("mode-I SIF is " + KI);
-//        System.out.println("mode-II SIF is " + KII);
-//        
-//        ArrayList<Element> elem = new ArrayList<Element>();
-////      elem.add(this.getAssembler().getModel().getElement("F312"));
-////      elem.add(this.getAssembler().getModel().getElement("F313"));
-////        elem.add(this.getAssembler().getModel().getElement("E22"));
-////        elem.add(this.getAssembler().getModel().getElement("E27"));
-//        elem.add(this.getAssembler().getModel().getElement("E93"));
-//        elem.add(this.getAssembler().getModel().getElement("E103"));
-//        stressMeth = new StressMethod(crackTipPoint, theta, elem, this.getAssembler().getModel(), 0.5, 0.3);
-//        double KI_SM = stressMeth.getKI();
-//        double KII_SM = stressMeth.getKII();
-//        System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
-//        System.out.println("mode-II SIF is, stress method: " + KII_SM);
+
+        // Calculation of SIF by JIntegral
+        if (this.globalAssembler.getModel().isSifsComputationOn()) {
+          long startTime = System.currentTimeMillis();
+          
+          IPoint3d crackTipPoint = new IPoint3d();
+          crackTipPoint.setX(this.globalAssembler.getModel().getCrackTipPoint().getX());
+          crackTipPoint.setY(this.globalAssembler.getModel().getCrackTipPoint().getY());
+          crackTipPoint.setZ(this.globalAssembler.getModel().getCrackTipPoint().getZ());
+          double integRadius = 2.0;
+          int[] fracModes = {1, 2}; //fracture mode 4
+          double theta0 = this.globalAssembler.getModel().getTheta0();
+          
+          NewStressIntensityFactors interactionIntegral = new NewStressIntensityFactors(crackTipPoint, theta0, 
+              integRadius, fracModes, this.globalAssembler.getModel());
+          double kI = interactionIntegral.getInteractionIntegral().get(0);
+          double kII = interactionIntegral.getInteractionIntegral().get(1);
+          
+          System.out.println("Mode I SIF = " + df.format(kI));
+          System.out.println("Mode II SIF = " + df.format(kII));
+          
+          long endTime = System.currentTimeMillis();
+          System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
+        }
 
       } else {
         Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();

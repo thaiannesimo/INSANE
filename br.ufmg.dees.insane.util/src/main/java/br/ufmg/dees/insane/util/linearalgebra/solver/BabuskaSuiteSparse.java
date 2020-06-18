@@ -9,8 +9,9 @@ public class BabuskaSuiteSparse extends Solver {
 
   @Override
   public IVector solveX() {
-    SparseMatrix a = (SparseMatrix) this.a;
-    SparseMatrix ke = new SparseMatrix((SparseMatrix) this.a);
+//    SparseMatrix a = (SparseMatrix) this.a;
+    SparseMatrix a = new SparseMatrix(this.a);
+    SparseMatrix ke = new SparseMatrix(this.a);
     int n = ke.getNumRow();
     double[] tij = new double[n];
     double[] fn = new double[n];

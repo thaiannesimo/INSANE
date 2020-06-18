@@ -22,6 +22,7 @@
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.Observable;
@@ -192,24 +193,27 @@ public class SteadyState extends Solution implements Observer, Serializable {
       assembler.update();
 
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
-        IVector desl = null;
+        IVector disp = null;
         IVector desl1 = null;
         if (this.assembler.getModel() instanceof HpCloudModel) {
-          desl = xuEn;
+          disp = xuEn;
           IConsole.println("Displacement parameter = [" + xuEn + "]");
           desl1 = assembler.getX();
           IConsole.println("Displacement = [" + desl1 + "]");
         } else {
-          desl = assembler.getX();
+          disp = assembler.getX();
         }
         IVector forc = assembler.getE();
         // IConsole.println("Force = [" + forc + "]");
 
+        DecimalFormat df = new DecimalFormat("#.####");
+        df.setRoundingMode(RoundingMode.CEILING);
+        
         startTime = System.currentTimeMillis();
         forc.add(assembler.getN());
-        double strainEnergy = (desl.dot(forc)) / 2;
+        double strainEnergy = (disp.dot(forc)) / 2;
         int ngl = forc.getSize();
-        System.out.println("\nStrain Energy = " + strainEnergy);
+        System.out.println("\nStrain Energy = " + df.format(strainEnergy));
         System.out.println("Degrees of freedom = " + ngl);
        
 /*        System.out.println("Deslocamentos:");
@@ -275,11 +279,16 @@ public class SteadyState extends Solution implements Observer, Serializable {
           crackTipPoint.setY(this.assembler.getModel().getCrackTipPoint().getY());
           crackTipPoint.setZ(this.assembler.getModel().getCrackTipPoint().getZ());
           double integRadius = 2.0;
-          NewLefmCrackGrowthByGfem sif = new NewLefmCrackGrowthByGfem();
-          sif.setFractureMode(4);
-          sif.setIntegralRadiusMultiplier(integRadius);
-          sif.setModel(this.assembler.getModel());
-          sif.getCrackPropagationStatus(crackTipPoint, this.assembler.getModel().getTheta0(), 2);
+          int[] fracModes = {1, 2}; //fracture mode 4
+          
+          NewStressIntensityFactors interactionIntegral = new NewStressIntensityFactors(crackTipPoint, this.assembler.getModel().getTheta0(), 
+              integRadius, fracModes, this.assembler.getModel());
+          double kI = interactionIntegral.getInteractionIntegral().get(0);
+          double kII = interactionIntegral.getInteractionIntegral().get(1);
+          
+          System.out.println("Mode I SIF = " + df.format(kI));
+          System.out.println("Mode II SIF = " + df.format(kII));
+          
           endTime = System.currentTimeMillis();
           System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
         }
