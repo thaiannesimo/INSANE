@@ -200,12 +200,12 @@ public class TestEsPim2dStrategy {
     double[] n3 = (double[]) ic3.getValues().get(IntegrationCell.OUTWARD_NORMAL);
     double[] n4 = (double[]) ic4.getValues().get(IntegrationCell.OUTWARD_NORMAL);
     
-    assertEquals(-5.82334084880478E-01, n1[0], toll);
-    assertEquals(8.12949576287740E-01, n1[1], toll);
+    assertEquals(5.68009449971500E-01, n1[0], toll);
+    assertEquals(-8.23022031748284E-01, n1[1], toll);
     assertEquals(5.68009449971500E-01, n2[0], toll);
     assertEquals(8.23022031748284E-01, n2[1], toll);
-    assertEquals(5.68009449971500E-01, n3[0], toll);
-    assertEquals(-8.23022031748284E-01, n3[1], toll);
+    assertEquals(-5.82334084880478E-01, n3[0], toll);
+    assertEquals(8.12949576287740E-01, n3[1], toll);
     assertEquals(-5.82334084880478E-01, n4[0], toll);
     assertEquals(-8.12949576287740E-01, n4[1], toll);
     
