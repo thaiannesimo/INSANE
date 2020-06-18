@@ -64,8 +64,8 @@ public class PhaseFieldTest {
     assertEquals(-0.5, b.getElement(2, 3), 1.0e-7);
     
     assertEquals(0.3333333333333, b.getElement(3, 5), 1.0e-7);
-    assertEquals(0.0, b.getElement(4, 5), 1.0e-7);
-    assertEquals(1.0, b.getElement(5, 5), 1.0e-7);
+    assertEquals(1.0, b.getElement(4, 5), 1.0e-7);
+    assertEquals(-0.5, b.getElement(5, 5), 1.0e-7);
     
     assertEquals(0.0, b.getElement(0, 6), 1.0e-7);
     assertEquals(1.0, b.getElement(1, 7), 1.0e-7);
@@ -73,8 +73,8 @@ public class PhaseFieldTest {
     assertEquals(1.0, b.getElement(2, 6), 1.0e-7);
         
     assertEquals(0.3333333333333, b.getElement(3, 8), 1.0e-7);
-    assertEquals(1.0, b.getElement(4, 8), 1.0e-7);
-    assertEquals(-0.5, b.getElement(5, 8), 1.0e-7);
+    assertEquals(0.0, b.getElement(4, 8), 1.0e-7);
+    assertEquals(1.0, b.getElement(5, 8), 1.0e-7);
 
   }
 
