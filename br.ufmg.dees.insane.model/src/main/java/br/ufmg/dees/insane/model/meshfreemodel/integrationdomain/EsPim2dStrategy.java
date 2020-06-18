@@ -33,23 +33,20 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * The class {@link EsPim2dStrategy} represents a strategy for the 
  * generation of two-dimensional smoothing domains of the edge-based 
- * smoothed point interpolation method (ES-PIM/ES/RPIM), using background 
- * triangular cells. 
+ * smoothed point interpolation method (ES-PIM/ES/RPIM).
  * 
  * @author Lapo Gori
  * @since january 2018
+ * @version june 2020
  *
  */
 public class EsPim2dStrategy extends Smoothed2dStrategy {
@@ -121,10 +118,10 @@ public class EsPim2dStrategy extends Smoothed2dStrategy {
 
 	/**
 	 * Generates the smoothing domains of the edge-based point interpolation method 
-	 * (ES-PIM). The domains are generated using the background triangulation of 
-	 * the model domain. A smoothing domains is created for each edge of the 
-	 * triangulation, connecting the vertices at the ends of the edge to the 
-	 * centroids of the two adjacent triangular faces. 
+	 * (ES-PIM). The domains are generated using the background cells composing the 
+	 * the model domain. A smoothing domain is created for each edge of the 
+	 * background cells, connecting the vertices at the ends of the edge to the 
+	 * centroids of the two adjacent faces. 
 	 */
 	private void generateSmoothingDomains() {
 
