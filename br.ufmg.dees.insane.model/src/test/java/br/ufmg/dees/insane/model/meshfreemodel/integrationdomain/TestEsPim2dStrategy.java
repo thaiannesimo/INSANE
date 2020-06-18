@@ -52,7 +52,7 @@ import org.junit.Test;
 
 /**
  * The class {@link TestEsPim2dStrategy} represents a unit test for the 
- * class {@link EsPimTriangular2dStrategy}, responsible for the generation of smoothing 
+ * class {@link EsPim2dStrategy}, responsible for the generation of smoothing 
  * domains of the edge-based smoothing point interpolation method. 
  * 
  * @author Lapo Gori
@@ -170,7 +170,7 @@ public class TestEsPim2dStrategy {
     model.add(node4);
     
     //Creating the integration domain strategy
-    this.intDomStrategy = new EsPimTriangular2dStrategy();
+    this.intDomStrategy = new EsPim2dStrategy();
     intDomStrategy.setModel(this.model);
     
     //Setting the integration order

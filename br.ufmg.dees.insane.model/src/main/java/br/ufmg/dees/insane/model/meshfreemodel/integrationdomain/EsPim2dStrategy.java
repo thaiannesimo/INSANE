@@ -43,7 +43,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * The class {@link EsPimTriangular2dStrategy} represents a strategy for the 
+ * The class {@link EsPim2dStrategy} represents a strategy for the 
  * generation of two-dimensional smoothing domains of the edge-based 
  * smoothed point interpolation method (ES-PIM/ES/RPIM), using background 
  * triangular cells. 
@@ -52,9 +52,9 @@ import java.util.ListIterator;
  * @since january 2018
  *
  */
-public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
+public class EsPim2dStrategy extends Smoothed2dStrategy {
 
-	public EsPimTriangular2dStrategy() {
+	public EsPim2dStrategy() {
 	}
 
 	@Override
@@ -80,7 +80,7 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 	private void generateVertices() {
 		/*
 		 * Generation of the vertices associated to the vertices 
-		 * of the triangulation.
+		 * of the background cells.
 		 */
 		for (Vertex vertex : this.getDomainDataStructure().getVerticesList()) {
 			IntegrationCellVertex integrationCellVertex = new IntegrationCellVertex();
@@ -92,17 +92,19 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 		}
 
 		/*
-		 * Generation of the vertices associated to the controids of the 
-		 * triangular faces.
+		 * Generation of the vertices associated to the centroids of the 
+		 * faces of the background cells.
 		 */
 
 		for (Face face : this.getDomainDataStructure().getFacesList()) {
-			ArrayList<Vertex> vertices = face.getVertices();
-			double x = (vertices.get(0).getCoords().getX() + vertices.get(1).getCoords().getX() 
-					+ vertices.get(2).getCoords().getX()) / 3.0;
-			double y = (vertices.get(0).getCoords().getY() + vertices.get(1).getCoords().getY() 
-					+ vertices.get(2).getCoords().getY()) / 3.0;
-			IPoint3d centroid = new IPoint3d(x, y);
+			IPolygon polygon = face.faceToPolygon();
+			IPoint3d centroid = polygon.getCentroid();
+//			ArrayList<Vertex> vertices = face.getVertices();
+//			double x = (vertices.get(0).getCoords().getX() + vertices.get(1).getCoords().getX() 
+//					+ vertices.get(2).getCoords().getX()) / 3.0;
+//			double y = (vertices.get(0).getCoords().getY() + vertices.get(1).getCoords().getY() 
+//					+ vertices.get(2).getCoords().getY()) / 3.0;
+//			IPoint3d centroid = new IPoint3d(x, y);
 			IntegrationCellVertex integrationCellVertex = new IntegrationCellVertex();
 			integrationCellVertex.setPoint(centroid);
 			/*
