@@ -158,6 +158,14 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 				vertices.add((IntegrationCellVertex) edge.getVEnd().getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
 				vertices.add((IntegrationCellVertex) faces.get(0).getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
 				
+				//Evaluating the area of the smoothing domain
+				area = 0.5 * Math.abs(vertices.get(0).getPoint().getX() 
+						* (vertices.get(1).getPoint().getY() - vertices.get(2).getPoint().getY()) 
+						+ vertices.get(1).getPoint().getX() 
+						* (vertices.get(2).getPoint().getY() - vertices.get(0).getPoint().getY())
+						+ vertices.get(2).getPoint().getX() 
+						* (vertices.get(0).getPoint().getY() - vertices.get(1).getPoint().getY()));
+				
 				//Sorting the vertices in a counterclockwise manner
 				ArrayList<IntegrationCellVertex> sortedVertices = IntegrationCellVertex.sortVertices(vertices);
 				
@@ -189,20 +197,28 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 					}
 				}
 
-				area = 0.5 * Math.abs(sortedVertices.get(0).getPoint().getX() 
-						* (sortedVertices.get(1).getPoint().getY() - sortedVertices.get(2).getPoint().getY()) 
-						+ sortedVertices.get(1).getPoint().getX() 
-						* (sortedVertices.get(2).getPoint().getY() - sortedVertices.get(0).getPoint().getY())
-						+ sortedVertices.get(2).getPoint().getX() 
-						* (sortedVertices.get(0).getPoint().getY() - sortedVertices.get(1).getPoint().getY()));
-
 			} else {
-				//Getting the vertices to build the integration cells
+				/*
+				 * Getting the vertices to build the integration cells. The list of vertices is filled 
+				 * alternating vertices associated to nodes and vertices associated to faces. This is to 
+				 * evaluate correctly the area of the smoothing domain.
+				 */
 				ArrayList<IntegrationCellVertex> vertices = new ArrayList<IntegrationCellVertex>();
 				vertices.add((IntegrationCellVertex) edge.getVStart().getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
-				vertices.add((IntegrationCellVertex) edge.getVEnd().getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
 				vertices.add((IntegrationCellVertex) faces.get(0).getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+				vertices.add((IntegrationCellVertex) edge.getVEnd().getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
 				vertices.add((IntegrationCellVertex) faces.get(1).getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+				
+				/*
+				 * Calculating the area of the smoothing domain, as the sum of the areas of the two 
+				 * triangular parts built on the edge.
+				 */
+				area = 0.5 * Math.abs(vertices.get(0).getPoint().getX() * (vertices.get(1).getPoint().getY() - vertices.get(2).getPoint().getY()) 
+						+ vertices.get(1).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(0).getPoint().getY())
+						+ vertices.get(2).getPoint().getX() * (vertices.get(0).getPoint().getY() - vertices.get(1).getPoint().getY()));
+				area += 0.5 * Math.abs(vertices.get(2).getPoint().getX() * (vertices.get(3).getPoint().getY() - vertices.get(0).getPoint().getY()) 
+						+ vertices.get(3).getPoint().getX() * (vertices.get(0).getPoint().getY() - vertices.get(2).getPoint().getY())
+						+ vertices.get(0).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(3).getPoint().getY()));
 				
 				//Sorting the vertices in a counterclockwise manner
 				ArrayList<IntegrationCellVertex> sortedVertices = IntegrationCellVertex.sortVertices(vertices);
@@ -226,13 +242,6 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 					this.addIntegrationCell(String.valueOf(cellCounter), firstVertex, secondVertex, 
 							face, smoothingDomain, edgeMidpoint);
 				}
-
-				area = 0.5 * Math.abs(vertices.get(0).getPoint().getX() * (vertices.get(1).getPoint().getY() - vertices.get(2).getPoint().getY()) 
-						+ vertices.get(1).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(0).getPoint().getY())
-						+ vertices.get(2).getPoint().getX() * (vertices.get(0).getPoint().getY() - vertices.get(1).getPoint().getY()));
-				area += 0.5 * Math.abs(vertices.get(2).getPoint().getX() * (vertices.get(3).getPoint().getY() - vertices.get(0).getPoint().getY()) 
-						+ vertices.get(3).getPoint().getX() * (vertices.get(0).getPoint().getY() - vertices.get(2).getPoint().getY())
-						+ vertices.get(0).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(3).getPoint().getY()));
 			}
 
 			//Setting the area into the integration domain values
