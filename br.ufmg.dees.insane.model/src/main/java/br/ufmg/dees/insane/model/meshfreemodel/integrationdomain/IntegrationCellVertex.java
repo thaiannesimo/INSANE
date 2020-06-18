@@ -9,6 +9,9 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.Random;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -21,11 +24,11 @@ public class IntegrationCellVertex {
 
 	private IPoint3d point;
 
-	private String nodeVertex;
+	private Vertex vertex;
 
-	private String face;
+	private Face face;
 
-	private String edge;
+	private Edge edge;
 
 	/**
 	 * 
@@ -50,27 +53,27 @@ public class IntegrationCellVertex {
 		this.point = point;
 	}
 
-	public String getNodeVertex() {
-		return nodeVertex;
+	public Vertex getContainingVertex() {
+		return vertex;
 	}
 
-	public void setNodeVertex(String node) {
-		this.nodeVertex = node;
+	public void setContainingVertex(Vertex vertex) {
+		this.vertex = vertex;
 	}
 
-	public String getFace() {
+	public Face getContainingFace() {
 		return face;
 	}
 
-	public void setFace(String face) {
+	public void setContainingFace(Face face) {
 		this.face = face;
 	}
 
-	public String getEdge() {
+	public Edge getContainingEdge() {
 		return edge;
 	}
 
-	public void setEdge(String edge) {
+	public void setContainingEdge(Edge edge) {
 		this.edge = edge;
 	}
 
@@ -93,10 +96,12 @@ public class IntegrationCellVertex {
 			x += vertex.getPoint().getX();
 			y += vertex.getPoint().getY();
 		}
-		center.getPoint().setX(x / vertices.size());
-		center.getPoint().setY(y / vertices.size());
+		IPoint3d centerPoint = new IPoint3d(x / vertices.size(), y / vertices.size());
+//		center.getPoint().setX(x / vertices.size());
+//		center.getPoint().setY(y / vertices.size());
+		center.setPoint(centerPoint);
 
-//		Collections.shuffle(vertices, new Random(0));
+		Collections.shuffle(vertices, new Random(0));
 
 		Collections.sort(vertices, byAngleComparator(center));
 

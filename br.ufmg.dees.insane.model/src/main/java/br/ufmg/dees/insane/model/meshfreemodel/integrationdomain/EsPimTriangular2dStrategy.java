@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
@@ -78,15 +79,16 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 	 */
 	private void generateVertices() {
 		/*
-		 * Generation of the vertices associated to the nodes 
-		 * of the discrete mode.
+		 * Generation of the vertices associated to the vertices 
+		 * of the triangulation.
 		 */
-		for (Node node : this.getModel().getNodesList()) {
-			IntegrationCellVertex vertex = new IntegrationCellVertex();
-			vertex.setPoint(node.getPoint());
-			vertex.setLabel(node.getLabel());
-			vertex.setNodeVertex(((MeshfreeNode) node).getVertex().getId());
-			this.getModel().addIntegrationCellsVertex(vertex);
+		for (Vertex vertex : this.getDomainDataStructure().getVerticesList()) {
+			IntegrationCellVertex integrationCellVertex = new IntegrationCellVertex();
+			integrationCellVertex.setPoint(vertex.getCoords());
+			integrationCellVertex.setLabel(vertex.getId());
+			integrationCellVertex.setContainingVertex(vertex);
+			vertex.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+			this.getModel().addIntegrationCellsVertex(integrationCellVertex);
 		}
 
 		/*
@@ -101,17 +103,17 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 			double y = (vertices.get(0).getCoords().getY() + vertices.get(1).getCoords().getY() 
 					+ vertices.get(2).getCoords().getY()) / 3.0;
 			IPoint3d centroid = new IPoint3d(x, y);
-			IntegrationCellVertex vertex = new IntegrationCellVertex();
-			vertex.setPoint(centroid);
+			IntegrationCellVertex integrationCellVertex = new IntegrationCellVertex();
+			integrationCellVertex.setPoint(centroid);
 			/*
 			 * These vertices are numbered progressively, starting from the 
 			 * last number of the vertices associated to the nodes.
 			 */
 			String label = "" + (this.getModel().getIntegrationCellsVertices().size() + 1);
-			vertex.setLabel(label);
-			vertex.setFace(face.getId());
-			face.setValue("CENTROID", vertex);
-			this.getModel().addIntegrationCellsVertex(vertex);
+			integrationCellVertex.setLabel(label);
+			integrationCellVertex.setContainingFace(face);
+			face.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+			this.getModel().addIntegrationCellsVertex(integrationCellVertex);
 		}
 	}
 
@@ -152,42 +154,78 @@ public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 			if (isOuter) {
 				//Getting the vertices to build the integration cells
 				ArrayList<IntegrationCellVertex> vertices = new ArrayList<IntegrationCellVertex>();
-				vertices.add(this.getModel().getIntegrationCellsVertexByNodeVertex(edge.getVStart().getId()));
-				vertices.add(this.getModel().getIntegrationCellsVertexByNodeVertex(edge.getVEnd().getId()));
-				vertices.add((IntegrationCellVertex) faces.get(0).getValue("CENTROID"));
-
+				vertices.add((IntegrationCellVertex) edge.getVStart().getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+				vertices.add((IntegrationCellVertex) edge.getVEnd().getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+				vertices.add((IntegrationCellVertex) faces.get(0).getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+				
+				//Sorting the vertices in a counterclockwise manner
+				ArrayList<IntegrationCellVertex> sortedVertices = IntegrationCellVertex.sortVertices(vertices);
+				
 				//Creating the integration cells
-				//1 - Boundary cell
-				this.addIntegrationCell("1", vertices.get(0), vertices.get(1), faces.get(0), 
-						smoothingDomain, ((IntegrationCellVertex) faces.get(0).getValue("CENTROID")).getPoint());
-				//2 - Internal cell
-				this.addIntegrationCell("2", vertices.get(1), vertices.get(2), faces.get(0), 
-						smoothingDomain, edgeMidpoint);
-				//3 - Internal cell
-				this.addIntegrationCell("3", vertices.get(2), vertices.get(0), faces.get(0), 
-						smoothingDomain, edgeMidpoint);
+				int cellCounter = 0;
+				for (int i = 0; i < 3; i++) {
+					cellCounter++;
+					int j = i + 1;
+					if (i == 2) {
+						j = 0;
+					}
+					IntegrationCellVertex firstVertex = sortedVertices.get(i);
+					IntegrationCellVertex secondVertex = sortedVertices.get(j);
+					if (firstVertex.getContainingVertex() != null && secondVertex.getContainingVertex() != null) {
+						/*
+						 * Boundary cell. It must use the centroid of the face as control 
+						 * point for the generation of the normal vector.
+						 */
+						this.addIntegrationCell(String.valueOf(cellCounter), firstVertex, secondVertex, 
+								faces.get(0), smoothingDomain, 
+								((IntegrationCellVertex) faces.get(0).getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX)).getPoint());
+					} else {
+						/*
+						 * Internal cell. It must use the midpoint of the edge as control 
+						 * point for the generation of the normal vector
+						 */
+						this.addIntegrationCell(String.valueOf(cellCounter), firstVertex, secondVertex, 
+								faces.get(0), smoothingDomain, edgeMidpoint);
+					}
+				}
 
-				area = 0.5 * Math.abs(vertices.get(0).getPoint().getX() * (vertices.get(1).getPoint().getY() - vertices.get(2).getPoint().getY()) 
-						+ vertices.get(1).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(0).getPoint().getY())
-						+ vertices.get(2).getPoint().getX() * (vertices.get(0).getPoint().getY() - vertices.get(1).getPoint().getY()));
+				area = 0.5 * Math.abs(sortedVertices.get(0).getPoint().getX() 
+						* (sortedVertices.get(1).getPoint().getY() - sortedVertices.get(2).getPoint().getY()) 
+						+ sortedVertices.get(1).getPoint().getX() 
+						* (sortedVertices.get(2).getPoint().getY() - sortedVertices.get(0).getPoint().getY())
+						+ sortedVertices.get(2).getPoint().getX() 
+						* (sortedVertices.get(0).getPoint().getY() - sortedVertices.get(1).getPoint().getY()));
 
 			} else {
 				//Getting the vertices to build the integration cells
 				ArrayList<IntegrationCellVertex> vertices = new ArrayList<IntegrationCellVertex>();
-				vertices.add(this.getModel().getIntegrationCellsVertexByNodeVertex(edge.getVStart().getId()));
-				vertices.add((IntegrationCellVertex) faces.get(0).getValue("CENTROID"));
-				vertices.add(this.getModel().getIntegrationCellsVertexByNodeVertex(edge.getVEnd().getId()));
-				vertices.add((IntegrationCellVertex) faces.get(1).getValue("CENTROID"));
-
+				vertices.add((IntegrationCellVertex) edge.getVStart().getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+				vertices.add((IntegrationCellVertex) edge.getVEnd().getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+				vertices.add((IntegrationCellVertex) faces.get(0).getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+				vertices.add((IntegrationCellVertex) faces.get(1).getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+				
+				//Sorting the vertices in a counterclockwise manner
+				ArrayList<IntegrationCellVertex> sortedVertices = IntegrationCellVertex.sortVertices(vertices);
+				
 				//Creating the integration cells
-				this.addIntegrationCell("1", vertices.get(0), vertices.get(1), faces.get(0), 
-						smoothingDomain, edgeMidpoint);
-				this.addIntegrationCell("2", vertices.get(1), vertices.get(2), faces.get(0), 
-						smoothingDomain, edgeMidpoint);
-				this.addIntegrationCell("3", vertices.get(2), vertices.get(3), faces.get(1), 
-						smoothingDomain, edgeMidpoint);
-				this.addIntegrationCell("4", vertices.get(3), vertices.get(0), faces.get(1), 
-						smoothingDomain, edgeMidpoint);
+				int cellCounter = 0;
+				for (int i = 0; i < 4; i++) {
+					int j = i + 1;
+					if (i == 3) {
+						j = 0;
+					}
+					IntegrationCellVertex firstVertex = sortedVertices.get(i);
+					IntegrationCellVertex secondVertex = sortedVertices.get(j);
+					//Getting the face which this cell belongs to
+					Face face;
+					if (firstVertex.getContainingFace() != null) {
+						face = firstVertex.getContainingFace();
+					} else {
+						face = secondVertex.getContainingFace();
+					}
+					this.addIntegrationCell(String.valueOf(cellCounter), firstVertex, secondVertex, 
+							face, smoothingDomain, edgeMidpoint);
+				}
 
 				area = 0.5 * Math.abs(vertices.get(0).getPoint().getX() * (vertices.get(1).getPoint().getY() - vertices.get(2).getPoint().getY()) 
 						+ vertices.get(1).getPoint().getX() * (vertices.get(2).getPoint().getY() - vertices.get(0).getPoint().getY())

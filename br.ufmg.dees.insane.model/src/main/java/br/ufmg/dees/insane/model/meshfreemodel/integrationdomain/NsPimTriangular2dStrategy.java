@@ -112,7 +112,7 @@ public class NsPimTriangular2dStrategy extends Smoothed2dStrategy {
 			vertex.setPoint(centroid);
 			vertexCounter += 1;
 			vertex.setLabel(String.valueOf(vertexCounter));
-			vertex.setFace(face.getId());
+			vertex.setContainingFace(face.getId());
 			face.setValue("CENTROID", vertex);
 			this.getModel().addIntegrationCellsVertex(vertex);
 		}
@@ -127,7 +127,7 @@ public class NsPimTriangular2dStrategy extends Smoothed2dStrategy {
 			vertex.setPoint(midpoint.getCoords());
 			vertexCounter += 1;
 			vertex.setLabel(String.valueOf(vertexCounter));
-			vertex.setEdge(edge.getId());
+			vertex.setContainingEdge(edge.getId());
 			edge.setValue("MIDPOINT", vertex);
 			this.getModel().addIntegrationCellsVertex(vertex);
 		}

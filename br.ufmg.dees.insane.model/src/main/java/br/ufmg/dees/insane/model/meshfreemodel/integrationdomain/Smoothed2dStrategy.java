@@ -71,7 +71,8 @@ public abstract class Smoothed2dStrategy extends IntegrationDomainStrategy {
     return normal;
   }
 
-protected void addIntegrationCell(String index, IntegrationCellVertex vertex1, IntegrationCellVertex vertex2, Face face, SmoothingDomain smoothingDomain, IPoint3d normalVectorControlPoint) {
+protected void addIntegrationCell(String index, IntegrationCellVertex vertex1, IntegrationCellVertex vertex2, 
+		Face face, SmoothingDomain smoothingDomain, IPoint3d normalVectorControlPoint) {
 	UnidimensionalIntCell cell = new UnidimensionalIntCell();
 	cell.setLabel("IC-" + index);
 	cell.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));

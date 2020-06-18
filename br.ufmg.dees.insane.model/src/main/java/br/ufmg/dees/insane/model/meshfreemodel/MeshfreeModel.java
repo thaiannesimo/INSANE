@@ -181,6 +181,12 @@ public class MeshfreeModel extends Model {
    * of a vertex of the half-edge data structure.
    */
   public static final String NODE = "NODE";
+  
+  /**
+   * A key for the integration cell vertex definition in the values list 
+   * of a component of the half-edge data structure.
+   */
+  public static final String INTEGRATION_CELL_VERTEX = "INTEGRATION_CELL_VERTEX";
 
   //  /**
   //   * Returns the input topology of the domain boundary.
@@ -292,7 +298,7 @@ public class MeshfreeModel extends Model {
    */
   public IntegrationCellVertex getIntegrationCellsVertexByNodeVertex(String label) {
 	  for (IntegrationCellVertex vertex : this.getIntegrationCellsVertices()) {
-		  if (vertex.getNodeVertex().equals(label)) {
+		  if (vertex.getContainingVertex().equals(label)) {
 			  return vertex;
 		  }
 	  }
@@ -306,7 +312,7 @@ public class MeshfreeModel extends Model {
    */
   public IntegrationCellVertex getIntegrationCellsVertexByFace(String label) {
 	  for (IntegrationCellVertex vertex : this.getIntegrationCellsVertices()) {
-		  if (vertex.getFace().equals(label)) {
+		  if (vertex.getContainingFace().equals(label)) {
 			  return vertex;
 		  }
 	  }
