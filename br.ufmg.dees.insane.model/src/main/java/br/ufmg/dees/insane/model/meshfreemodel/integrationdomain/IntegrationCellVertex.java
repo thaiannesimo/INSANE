@@ -36,6 +36,16 @@ public class IntegrationCellVertex {
 	public IntegrationCellVertex() {
 		// TODO Auto-generated constructor stub
 	}
+	
+	/**
+	 * 
+	 * @param label
+	 * @param point
+	 */
+	public IntegrationCellVertex(String label, IPoint3d point) {
+		this.label = label;
+		this.point = point;
+	}
 
 	public String getLabel() {
 		return label;
@@ -101,7 +111,7 @@ public class IntegrationCellVertex {
 //		center.getPoint().setY(y / vertices.size());
 		center.setPoint(centerPoint);
 
-		Collections.shuffle(vertices, new Random(0));
+//		Collections.shuffle(vertices, new Random(0));
 
 		Collections.sort(vertices, byAngleComparator(center));
 
