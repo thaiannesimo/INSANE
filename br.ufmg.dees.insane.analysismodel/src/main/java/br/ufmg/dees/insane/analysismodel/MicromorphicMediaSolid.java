@@ -545,10 +545,10 @@ public class MicromorphicMediaSolid extends MicromorphicMedia {
 
     Tensor s = new Tensor(4, 9);
 
-    IMatrix matrixA = e.getMatrix(0, 0, 8, 8);
-    IMatrix matrixE = e.getMatrix(0, 9, 8, 17);
-    IMatrix matrixB = e.getMatrix(9, 9, 17, 17);
-    IMatrix matrixC = e.getMatrix(18, 18, 44, 44);
+    IMatrix matrixA = e.getMatrix(0, 0, 9, 9);
+    IMatrix matrixE = e.getMatrix(0, 9, 9, 18);
+    IMatrix matrixB = e.getMatrix(9, 9, 18, 18);
+    IMatrix matrixC = e.getMatrix(18, 18, 45, 45);
 
     // Definition of the first subtensor
     int row = 0;
