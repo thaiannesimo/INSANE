@@ -180,7 +180,7 @@ public class NsPimTriangular2dStrategy extends Smoothed2dStrategy {
 			//Also checking if one of the edges is on the boundary. If it is, also the node 
 			//is added to the vertices list
 			boolean isOuter = false;
-			for (Edge edge : this.getDomainDataStructure().getEdgesList()) {
+			for (Edge edge : this.getDomainDataStructure().getEdges(nodalVertex)) {
 				vertices.add((IntegrationCellVertex) edge.getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
 				if (edge.isOuter()) {
 					isOuter = true;
@@ -194,6 +194,7 @@ public class NsPimTriangular2dStrategy extends Smoothed2dStrategy {
 			if (isOuter) {
 				IntegrationCellVertex integrationCellVertex = new IntegrationCellVertex();
 				integrationCellVertex.setLabel(String.valueOf(this.getModel().getIntegrationCellsVertices().size() + 1));
+				integrationCellVertex.setPoint(nodalVertex.getCoords());
 				integrationCellVertex.setContainingVertex(nodalVertex);
 				nodalVertex.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
 				vertices.add(integrationCellVertex);
@@ -304,8 +305,15 @@ public class NsPimTriangular2dStrategy extends Smoothed2dStrategy {
 				}
 			}//End generation of integration cells
 			
-			
+			//Setting the area into the integration domain values
+			smoothingDomain.setValue(SmoothingDomain.SMOOTHING_AREA, area);
 
+			//Setting the integration order
+			smoothingDomain.setIntegrationOrder(this.getIntegrationOrder());
+
+			//Adding the domain to the list in the model
+			this.getModel().addIntegrationDomain(smoothingDomain);
+			
 		} //End loop over the vertices of the background cells
 	}
 
