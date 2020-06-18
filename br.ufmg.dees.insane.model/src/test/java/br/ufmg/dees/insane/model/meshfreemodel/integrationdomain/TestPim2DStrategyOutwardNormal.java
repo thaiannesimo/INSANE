@@ -26,8 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
@@ -62,8 +61,6 @@ public class TestPim2DStrategyOutwardNormal {
 
   private IntegrationDomainStrategy intDomStrategy;
   
-  private final double toll = 1.0E-14;
-
   /**
    * @throws java.lang.Exception
    */
@@ -144,48 +141,30 @@ public class TestPim2DStrategyOutwardNormal {
     
     this.intDomStrategy.generateIntegrationDomains();
     
-    Vertex v1 = this.intDomStrategy.getDomainDataStructure().getVertex("1");
-    Vertex v2 = this.intDomStrategy.getDomainDataStructure().getVertex("2");
-    Vertex v3 = this.intDomStrategy.getDomainDataStructure().getVertex("3");
+    final double tollerance = 1.0E-10;
     
-    IPoint3d centroid = new IPoint3d(
-        (v1.getCoords().getX() + v2.getCoords().getX() + v3.getCoords().getX()) / 3.0, 
-        (v1.getCoords().getY() + v2.getCoords().getY() + v3.getCoords().getY()) / 3.0);
-    
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method for computing the outward normal in the class Pim2dStrategy");
-    String string1 = "Data structure composed by a single triangle with vertices: \n";
-    string1 += "v1 = (" + v1.getCoords().getX() + ", " + v1.getCoords().getY() + ") \n";
-    string1 += "v2 = (" + v2.getCoords().getX() + ", " + v2.getCoords().getY() + ") \n";
-    string1 += "v3 = (" + v3.getCoords().getX() + ", " + v3.getCoords().getY() + ") \n";
-    System.out.println(string1);
-    
-    
-    //The integration domain associated to V1
+    //Testing the outward normal to the domain SD-1
     IntegrationDomain domain = this.model.getIntegrationDomain("SD-1");
-    //loop over the integration cells
-    IntegrationCell cell1 = domain.getIntegrationCells().get(0);
-    IntegrationCell cell2 = domain.getIntegrationCells().get(1);
-    double[] n1 = (double[]) cell1.getValues().get(IntegrationCell.OUTWARD_NORMAL);
-    double[] n2 = (double[]) cell2.getValues().get(IntegrationCell.OUTWARD_NORMAL);
     
-    System.out.println("Printing the centroid coordinates \n");
-    System.out.println("Cx: " + centroid.getX() + ", Cy: " + centroid.getY());
+    IntegrationCell cell = domain.getIntegrationCells().get(0);
+    double[] n = (double[]) cell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
+    assertEquals(0.0, n[0], tollerance);
+    assertEquals(-1.0, n[1], tollerance);
     
-    System.out.println("Printing the normals \n");
-    System.out.println("nx: " + n1[0] + ", ny: " + n1[1]);
-    System.out.println("nx: " + n2[0] + ", ny: " + n2[1]);
-    System.out.println("----------------------------------------");
+    cell = domain.getIntegrationCells().get(1);
+    n = (double[]) cell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
+    assertEquals(0.7682212796, n[0], tollerance);
+    assertEquals(0.6401843997, n[1], tollerance);
     
-    if ( ((n1[0] - 0.768221279597376) > toll) && ((n1[1] - 0.64018439966448) > toll) && ((n2[0] - 0.287347885566345) > toll) && ((n2[1] - 0.957826285221151) > toll)) {
-      fail("Test failed");
-    } 
-    if ( ((n1[0] - 0.287347885566345) > toll) && ((n1[1] - 0.957826285221151) > toll) && ((n2[0] - 0.768221279597376) > toll) && ((n2[1] - 0.64018439966448) > toll)) {
-      fail("Test failed");
-    } 
-    assertTrue(true);
+    cell = domain.getIntegrationCells().get(2);
+    n = (double[]) cell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
+    assertEquals(0.2873478856, n[0], tollerance);
+    assertEquals(0.9578262852, n[1], tollerance);
     
-    
+    cell = domain.getIntegrationCells().get(3);
+    n = (double[]) cell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
+    assertEquals(-1.0, n[0], tollerance);
+    assertEquals(0.0, n[1], tollerance); 
   }
 
 }
