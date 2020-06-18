@@ -148,38 +148,18 @@ public class TestNsPim2DStrategy {
     
     this.intDomStrategy.generateIntegrationDomains();
     
-    Vertex v1 = this.intDomStrategy.getDomainDataStructure().getVertex("v1");
-    Vertex v2 = this.intDomStrategy.getDomainDataStructure().getVertex("v2");
-    Vertex v3 = this.intDomStrategy.getDomainDataStructure().getVertex("v3");
-    
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the class Pim2dStrategy");
-    String string1 = "Data structure composed by a single triangle with vertices: \n";
-    string1 += "v1 = (" + v1.getCoords().getX() + ", " + v1.getCoords().getY() + ") \n";
-    string1 += "v2 = (" + v2.getCoords().getX() + ", " + v2.getCoords().getY() + ") \n";
-    string1 += "v3 = (" + v3.getCoords().getX() + ", " + v3.getCoords().getY() + ") \n";
-    System.out.println(string1);
+    final double tollerance = 1.0e-10;
     
     //The domains
     IntegrationDomain dom1 = this.model.getIntegrationDomains().get(0);
     IntegrationDomain dom2 = this.model.getIntegrationDomains().get(1);
     IntegrationDomain dom3 = this.model.getIntegrationDomains().get(2);
     
-    double area1 = (double) dom1.getValues().get(SmoothingDomain.SMOOTHING_AREA);
-    double area2 = (double) dom2.getValues().get(SmoothingDomain.SMOOTHING_AREA);
-    double area3 = (double) dom3.getValues().get(SmoothingDomain.SMOOTHING_AREA);
-    System.out.println("Testing the domains area: ");
-    System.out.println("Domain 1: " + area1);
-    System.out.println("Domain 2: " + area2);
-    System.out.println("Domain 3: " + area3 + "\n");
-    
     //Testing the area of the domains
-    assertEquals(4.5, (double) dom1.getValues().get(SmoothingDomain.SMOOTHING_AREA), 0.001);
-    assertEquals(4.5, (double) dom2.getValues().get(SmoothingDomain.SMOOTHING_AREA), 0.001);
-    assertEquals(4.5, (double) dom3.getValues().get(SmoothingDomain.SMOOTHING_AREA), 0.001);
-    
-    System.out.println("Testing the integration cells vertices: ");
-    
+    assertEquals(4.5, (double) dom1.getValues().get(SmoothingDomain.SMOOTHING_AREA), tollerance);
+    assertEquals(4.5, (double) dom2.getValues().get(SmoothingDomain.SMOOTHING_AREA), tollerance);
+    assertEquals(4.5, (double) dom3.getValues().get(SmoothingDomain.SMOOTHING_AREA), tollerance);
+        
     IPoint3d dom1Cell1Vert1 = dom1.getIntegrationCells().get(0).getIncidence().get(0).getPoint();
     IPoint3d dom1Cell1Vert2 = dom1.getIntegrationCells().get(0).getIncidence().get(1).getPoint();
     IPoint3d dom1Cell2Vert1 = dom1.getIntegrationCells().get(1).getIncidence().get(0).getPoint();
@@ -195,133 +175,76 @@ public class TestNsPim2DStrategy {
     IPoint3d dom3Cell2Vert1 = dom3.getIntegrationCells().get(1).getIncidence().get(0).getPoint();
     IPoint3d dom3Cell2Vert2 = dom3.getIntegrationCells().get(1).getIncidence().get(1).getPoint();
     
-    //Testing the first domain
-    
-    if (dom1Cell1Vert1.getX() == 4.5 & dom1Cell1Vert1.getY() == 0.0) {
-      assertTrue(dom1Cell1Vert1.getX() == 4.5 & dom1Cell1Vert1.getY() == 0.0);
-    } else if (dom1Cell1Vert1.getX() == 4.0 & dom1Cell1Vert1.getY() == 1.0) {
-      assertTrue(dom1Cell1Vert1.getX() == 4.0 & dom1Cell1Vert1.getY() == 1.0);
-    } else if (dom1Cell1Vert1.getX() == 1.5 & dom1Cell1Vert1.getY() == 1.5) {
-      assertTrue(dom1Cell1Vert1.getX() == 1.5 & dom1Cell1Vert1.getY() == 1.5);
-    } else {
-      fail("Failing in testing the integration cells vertices");
+    //Testing the coordinates of the domains vertices
+    for (IntegrationDomain domain : this.model.getIntegrationDomains()) {
+    	if (domain.getLabel().equals("SD-v1")) {
+    		//Testing the first smoothing domain
+    	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getX(), tollerance);
+    	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getY(), tollerance);
+    	    assertEquals(4.5, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getX(), tollerance);
+    	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getY(), tollerance);
+    	    
+    	    assertEquals(4.5, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getX(), tollerance);
+    	    assertEquals(0.0, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getY(), tollerance);
+    	    assertEquals(4.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getX(), tollerance);
+    	    assertEquals(1.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getY(), tollerance);
+    	    
+    	    assertEquals(4.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getX(), tollerance);
+    	    assertEquals(1.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getY(), tollerance);
+    	    assertEquals(1.5, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getX(), tollerance);
+    	    assertEquals(1.5, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getY(), tollerance);
+    	    
+    	    assertEquals(1.5, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getX(), tollerance);
+    	    assertEquals(1.5, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getY(), tollerance);
+    	    assertEquals(0.0, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getX(), tollerance);
+    	    assertEquals(0.0, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getY(), tollerance);
+    	}
+    	if (domain.getLabel().equals("SD-v2")) {
+    		//Testing the second smoothing domain
+    		assertEquals(4.5, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getX(), tollerance);
+    	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getY(), tollerance);
+    	    assertEquals(9.0, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getX(), tollerance);
+    	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getY(), tollerance);
+    	    
+    	    assertEquals(9.0, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getX(), tollerance);
+    	    assertEquals(0.0, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getY(), tollerance);
+    	    assertEquals(6.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getX(), tollerance);
+    	    assertEquals(1.5, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getY(), tollerance);
+    	    
+    	    assertEquals(6.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getX(), tollerance);
+    	    assertEquals(1.5, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getY(), tollerance);
+    	    assertEquals(4.0, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getX(), tollerance);
+    	    assertEquals(1.0, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getY(), tollerance);
+    	    
+    	    assertEquals(4.0, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getX(), tollerance);
+    	    assertEquals(1.0, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getY(), tollerance);
+    	    assertEquals(4.5, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getX(), tollerance);
+    	    assertEquals(0.0, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getY(), tollerance);
+    	}
+    	
+    	if (domain.getLabel().equals("SD-v3")) {
+    		//Testing the third smoothing domain
+    		assertEquals(1.5, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getX(), tollerance);
+    	    assertEquals(1.5, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getY(), tollerance);
+    	    assertEquals(4.0, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getX(), tollerance);
+    	    assertEquals(1.0, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getY(), tollerance);
+    	    
+    	    assertEquals(4.0, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getX(), tollerance);
+    	    assertEquals(1.0, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getY(), tollerance);
+    	    assertEquals(6.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getX(), tollerance);
+    	    assertEquals(1.5, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getY(), tollerance);
+    	    
+    	    assertEquals(6.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getX(), tollerance);
+    	    assertEquals(1.5, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getY(), tollerance);
+    	    assertEquals(3.0, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getX(), tollerance);
+    	    assertEquals(3.0, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getY(), tollerance);
+    	    
+    	    assertEquals(3.0, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getX(), tollerance);
+    	    assertEquals(3.0, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getY(), tollerance);
+    	    assertEquals(1.5, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getX(), tollerance);
+    	    assertEquals(1.5, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getY(), tollerance);
+    	}
     }
-    
-    if (dom1Cell1Vert2.getX() == 4.5 & dom1Cell1Vert2.getY() == 0.0) {
-      assertTrue(dom1Cell1Vert2.getX() == 4.5 & dom1Cell1Vert2.getY() == 0.0);
-    } else if (dom1Cell1Vert2.getX() == 4.0 & dom1Cell1Vert2.getY() == 1.0) {
-      assertTrue(dom1Cell1Vert2.getX() == 4.0 & dom1Cell1Vert2.getY() == 1.0);
-    } else if (dom1Cell1Vert2.getX() == 1.5 & dom1Cell1Vert2.getY() == 1.5) {
-      assertTrue(dom1Cell1Vert2.getX() == 1.5 & dom1Cell1Vert2.getY() == 1.5);
-    } else {
-      fail("Failing in testing the integration cells vertices");
-    }
-    
-    if (dom1Cell2Vert1.getX() == 4.5 & dom1Cell2Vert1.getY() == 0.0) {
-      assertTrue(dom1Cell2Vert1.getX() == 4.5 & dom1Cell2Vert1.getY() == 0.0);
-    } else if (dom1Cell2Vert1.getX() == 4.0 & dom1Cell2Vert1.getY() == 1.0) {
-      assertTrue(dom1Cell2Vert1.getX() == 4.0 & dom1Cell2Vert1.getY() == 1.0);
-    } else if (dom1Cell2Vert1.getX() == 1.5 & dom1Cell2Vert1.getY() == 1.5) {
-      assertTrue(dom1Cell2Vert1.getX() == 1.5 & dom1Cell2Vert1.getY() == 1.5);
-    } else {
-      fail("Failing in testing the integration cells vertices");
-    }
-    
-    if (dom1Cell2Vert2.getX() == 4.5 & dom1Cell2Vert2.getY() == 0.0) {
-      assertTrue(dom1Cell2Vert2.getX() == 4.5 & dom1Cell2Vert2.getY() == 0.0);
-    } else if (dom1Cell2Vert2.getX() == 4.0 & dom1Cell2Vert2.getY() == 1.0) {
-      assertTrue(dom1Cell2Vert2.getX() == 4.0 & dom1Cell2Vert2.getY() == 1.0);
-    } else if (dom1Cell2Vert2.getX() == 1.5 & dom1Cell2Vert2.getY() == 1.5) {
-      assertTrue(dom1Cell2Vert2.getX() == 1.5 & dom1Cell2Vert2.getY() == 1.5);
-    } else {
-      fail("Failing in testing the integration cells vertices");
-    }
-    
-    //Testing the second domain
-    
-    if (dom2Cell1Vert1.getX() == 4.5 & dom2Cell1Vert1.getY() == 0.0) {
-      assertTrue(dom2Cell1Vert1.getX() == 4.5 & dom2Cell1Vert1.getY() == 0.0);
-    } else if (dom2Cell1Vert1.getX() == 4.0 & dom2Cell1Vert1.getY() == 1.0) {
-      assertTrue(dom2Cell1Vert1.getX() == 4.0 & dom2Cell1Vert1.getY() == 1.0);
-    } else if (dom2Cell1Vert1.getX() == 6.0 & dom2Cell1Vert1.getY() == 1.5) {
-      assertTrue(dom2Cell1Vert1.getX() == 6.0 & dom2Cell1Vert1.getY() == 1.5);
-    } else {
-      fail("Failing in testing the integration cells vertices");
-    }
-    
-    if (dom2Cell1Vert2.getX() == 4.5 & dom2Cell1Vert2.getY() == 0.0) {
-      assertTrue(dom2Cell1Vert2.getX() == 4.5 & dom2Cell1Vert2.getY() == 0.0);
-    } else if (dom2Cell1Vert2.getX() == 4.0 & dom2Cell1Vert2.getY() == 1.0) {
-      assertTrue(dom2Cell1Vert2.getX() == 4.0 & dom2Cell1Vert2.getY() == 1.0);
-    } else if (dom2Cell1Vert2.getX() == 6.0 & dom2Cell1Vert2.getY() == 1.5) {
-      assertTrue(dom2Cell1Vert2.getX() == 6.0 & dom2Cell1Vert2.getY() == 1.5);
-    } else {
-      fail("Failing in testing the integration cells vertices");
-    }
-    
-    if (dom2Cell2Vert1.getX() == 4.5 & dom2Cell2Vert1.getY() == 0.0) {
-      assertTrue(dom2Cell2Vert1.getX() == 4.5 & dom2Cell2Vert1.getY() == 0.0);
-    } else if (dom2Cell2Vert1.getX() == 4.0 & dom2Cell2Vert1.getY() == 1.0) {
-      assertTrue(dom2Cell2Vert1.getX() == 4.0 & dom2Cell2Vert1.getY() == 1.0);
-    } else if (dom2Cell2Vert1.getX() == 6.0 & dom2Cell2Vert1.getY() == 1.5) {
-      assertTrue(dom2Cell2Vert1.getX() == 6.0 & dom2Cell2Vert1.getY() == 1.5);
-    } else {
-      fail("Failing in testing the integration cells vertices");
-    }
-    
-    if (dom2Cell2Vert2.getX() == 4.5 & dom2Cell2Vert2.getY() == 0.0) {
-      assertTrue(dom2Cell2Vert2.getX() == 4.5 & dom2Cell2Vert2.getY() == 0.0);
-    } else if (dom2Cell2Vert2.getX() == 4.0 & dom2Cell2Vert2.getY() == 1.0) {
-      assertTrue(dom2Cell2Vert2.getX() == 4.0 & dom2Cell2Vert2.getY() == 1.0);
-    } else if (dom2Cell2Vert2.getX() == 6.0 & dom2Cell2Vert2.getY() == 1.5) {
-      assertTrue(dom2Cell2Vert2.getX() == 6.0 & dom2Cell2Vert2.getY() == 1.5);
-    } else {
-      fail("Failing in testing the integration cells vertices");
-    }
-    
-    //Testing the third domain
-    
-    if (dom3Cell1Vert1.getX() == 1.5 & dom3Cell1Vert1.getY() == 1.5) {
-      assertTrue(dom3Cell1Vert1.getX() == 1.5 & dom3Cell1Vert1.getY() == 1.5);
-    } else if (dom3Cell1Vert1.getX() == 4.0 & dom3Cell1Vert1.getY() == 1.0) {
-      assertTrue(dom3Cell1Vert1.getX() == 4.0 & dom3Cell1Vert1.getY() == 1.0);
-    } else if (dom3Cell1Vert1.getX() == 6.0 & dom3Cell1Vert1.getY() == 1.5) {
-      assertTrue(dom3Cell1Vert1.getX() == 6.0 & dom3Cell1Vert1.getY() == 1.5);
-    } else {
-      fail("Failing in testing the integration cells vertices");
-    }
-    
-    if (dom3Cell1Vert2.getX() == 1.5 & dom3Cell1Vert2.getY() == 1.5) {
-      assertTrue(dom3Cell1Vert2.getX() == 1.5 & dom3Cell1Vert2.getY() == 1.5);
-    } else if (dom3Cell1Vert2.getX() == 4.0 & dom3Cell1Vert2.getY() == 1.0) {
-      assertTrue(dom3Cell1Vert2.getX() == 4.0 & dom3Cell1Vert2.getY() == 1.0);
-    } else if (dom3Cell1Vert2.getX() == 6.0 & dom3Cell1Vert2.getY() == 1.5) {
-      assertTrue(dom3Cell1Vert2.getX() == 6.0 & dom3Cell1Vert2.getY() == 1.5);
-    } else {
-      fail("Failing in testing the integration cells vertices");
-    }
-    
-    if (dom3Cell2Vert1.getX() == 1.5 & dom3Cell2Vert1.getY() == 1.5) {
-      assertTrue(dom3Cell2Vert1.getX() == 1.5 & dom3Cell2Vert1.getY() == 1.5);
-    } else if (dom3Cell2Vert1.getX() == 4.0 & dom3Cell2Vert1.getY() == 1.0) {
-      assertTrue(dom3Cell2Vert1.getX() == 4.0 & dom3Cell2Vert1.getY() == 1.0);
-    } else if (dom3Cell2Vert1.getX() == 6.0 & dom3Cell2Vert1.getY() == 1.5) {
-      assertTrue(dom3Cell2Vert1.getX() == 6.0 & dom3Cell2Vert1.getY() == 1.5);
-    } else {
-      fail("Failing in testing the integration cells vertices");
-    }
-    
-    if (dom3Cell2Vert2.getX() == 1.5 & dom3Cell2Vert2.getY() == 1.5) {
-      assertTrue(dom3Cell2Vert2.getX() == 1.5 & dom3Cell2Vert2.getY() == 1.5);
-    } else if (dom3Cell2Vert2.getX() == 4.0 & dom3Cell2Vert2.getY() == 1.0) {
-      assertTrue(dom3Cell2Vert2.getX() == 4.0 & dom3Cell2Vert2.getY() == 1.0);
-    } else if (dom3Cell2Vert2.getX() == 6.0 & dom3Cell2Vert2.getY() == 1.5) {
-      assertTrue(dom3Cell2Vert2.getX() == 6.0 & dom3Cell2Vert2.getY() == 1.5);
-    } else {
-      fail("Failing in testing the integration cells vertices");
-    }
-    
-    System.out.println("----------------------------------------");
   }
 
 }
