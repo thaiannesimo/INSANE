@@ -56,7 +56,7 @@ import org.junit.Test;
  * @since march 2017
  *
  */
-public class TestPim2DStrategy {
+public class TestNsPim2DStrategy {
 
   private HalfEdgeDataStructure heds;
   
