@@ -195,7 +195,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
         System.out.println("Strain Energy, 1st step = " + df.format(strainEnergy) + "\n");
         
         // Calculation of SIF by JIntegral
-        long startTime = System.currentTimeMillis();
+//        long startTime = System.currentTimeMillis();
         
         NewLefmCrackGrowthByGfem sif = ((GFemModel) this.globalAssembler.getModel()).getDiscontinuitiesNewLefmCrack().get(0);
         int[] fracModes = {1, 2}; //fracture mode 4
@@ -207,8 +207,8 @@ public class Fatigue extends Solution implements Observer, Serializable {
         System.out.println("Maximum mode I SIF = " + df.format(maxkI));
         System.out.println("Maximum mode II SIF = " + df.format(maxkII));
         
-        long endTime = System.currentTimeMillis();
-        System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
+//        long endTime = System.currentTimeMillis();
+//        System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
         
 //        this.maximumKi.add(kI);
 //        this.maximumKii.add(kII);
@@ -264,7 +264,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
         
 
         // Calculation of SIF by JIntegral
-        startTime = System.currentTimeMillis();
+//        startTime = System.currentTimeMillis();
 
         interactionIntegral = new NewStressIntensityFactors(sif.getLastPoint(), sif.getLastTheta0(), 
             sif.getIntegralRadiusMultiplier(), fracModes, this.globalAssembler.getModel());
@@ -274,8 +274,8 @@ public class Fatigue extends Solution implements Observer, Serializable {
         System.out.println("Minimum mode I SIF = " + df.format(minkI));
         System.out.println("Minimum mode II SIF = " + df.format(minkII));
         
-        endTime = System.currentTimeMillis();
-        System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
+//        endTime = System.currentTimeMillis();
+//        System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
         
 //        this.minimumKi.add(kI);
 //        this.minimumKii.add(kII);
@@ -345,6 +345,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
 //          this.deltaN.add(deltaNtmp);
           
         } else if (this.fatigueLaw.getFatigueLawType().equals(FormanLaw.class.getSimpleName())) {
+          
           double paramC = this.fatigueLaw.getParameterC();
           double paramM = this.fatigueLaw.getParameterM();
           double kIC = this.globalAssembler.getModel().getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
@@ -352,6 +353,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
           deltaNtmp = (int) (deltaA * (1 - R) * kIC * deltaK / (paramC * Math.pow(deltaK, paramM)));    
         
         } else if (this.fatigueLaw.getFatigueLawType().equals(WalkerLaw.class.getSimpleName())) {
+          
           double paramC = this.fatigueLaw.getParameterC();
           double paramM = this.fatigueLaw.getParameterM();
           double paramGamma = ((WalkerLaw) this.fatigueLaw).getParameterGamma();
@@ -359,6 +361,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
           deltaNtmp = (int) (deltaA * Math.pow(1 - R, paramM * (1-paramGamma)) / (paramC * Math.pow(deltaK, paramM)));    
         
         } else if (this.fatigueLaw.getFatigueLawType().equals(ErdoganLaw.class.getSimpleName())) {
+          
           double paramC = this.fatigueLaw.getParameterC();
           double paramM = this.fatigueLaw.getParameterM();
           double paramQ = ((ErdoganLaw) this.fatigueLaw).getParameterQ();
@@ -369,6 +372,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
           deltaNtmp = (int) (deltaA * (1 + beta) * kIC * deltaK / (paramC * Math.pow(1+beta, paramQ) * Math.pow(deltaK - deltaKth, paramM)));    
         
         } else if (this.fatigueLaw.getFatigueLawType().equals(NasgroLaw.class.getSimpleName())) {
+          
           double paramC = this.fatigueLaw.getParameterC();
           double paramM = this.fatigueLaw.getParameterM();
           double paramAk = ((NasgroLaw) this.fatigueLaw).getParameterAk();
@@ -644,9 +648,12 @@ public class Fatigue extends Solution implements Observer, Serializable {
     return deltaK;
   }
 
-  // b is global coordinate and e1 is the element where global coordinate lies
-  // on that
-  @SuppressWarnings("static-access")
+  /**
+   * A method returning the displacement of a point.
+   * @param b global coordinate 
+   * @param e1 the element where global coordinate lies on that
+   * @return displacement of the point b
+   */
   public IVector giveMeDisplacement(double[] b, GFemElement e1) {
     double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
     double[] nodalDisplacementOnDouble = e1.getStateVariables();
