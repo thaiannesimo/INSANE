@@ -44,7 +44,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class PseudoRankineDamage extends Material implements Damageable, Serializable {
+public class PseudoRankineDamage extends DamageableMaterial implements Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
