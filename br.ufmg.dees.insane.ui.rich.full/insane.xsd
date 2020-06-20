@@ -636,12 +636,8 @@
 		<xs:element minOccurs="0" ref="FractureToughness"/>
         <xs:element minOccurs="0" ref="BETHA_REF" />
         <xs:element minOccurs="0" ref="K_REF" />
-<<<<<<< HEAD
-        <xs:element minOccurs="0" ref="ALPHA_DAMAGE" />
-=======
         <xs:element minOccurs="0" ref="KAPPA_INCREMENT" />
         <xs:element minOccurs="0" ref="ALPHA_DAMAGE" />
->>>>>>> refs/remotes/origin/PhaseFieldModelingForFracture
         <xs:element minOccurs="0" ref="R" />
         <xs:element minOccurs="0" ref="R_FACTOR_RELOAD" />
         <xs:element minOccurs="0" ref="R_FACTOR_UNLOAD" />

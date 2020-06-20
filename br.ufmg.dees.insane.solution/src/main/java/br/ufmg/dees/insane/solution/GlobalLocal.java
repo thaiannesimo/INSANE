@@ -380,7 +380,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           // Internal forces
           IVector forc = localAssembler.getFp();
           double strainEnergy = (disp.dot(forc)) / 2;
-          System.out.println("\nStrain Energy, 2nd step = " + df.format(strainEnergy));
+          System.out.println("\nStran Energy, 2nd step = " + df.format(strainEnergy));
           
 /*          System.out.println("Deslocamentos:");
           for (int i=0;i<desl.getSize();i++)
