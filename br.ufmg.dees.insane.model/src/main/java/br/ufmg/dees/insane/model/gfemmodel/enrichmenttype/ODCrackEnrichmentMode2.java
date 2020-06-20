@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @since Aug 2015
  * Last modified June 2018
  */
-public class CrackEnrichmentMode2 extends EnrichmentType {
+public class ODCrackEnrichmentMode2 extends EnrichmentType {
 
   private String label;
   private ArrayList<Double> initialPoint = new ArrayList<Double>();

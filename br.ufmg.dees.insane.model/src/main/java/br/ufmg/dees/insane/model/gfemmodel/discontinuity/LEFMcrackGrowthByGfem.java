@@ -38,14 +38,14 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.ODCrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.ODCrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BBCrackEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableODCrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableODCrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -81,7 +81,7 @@ public class LEFMcrackGrowthByGfem {
   private DiscontinuousEnrichment enrichmentDiscontinuous = new DiscontinuousEnrichment();
   
   /** The near tip enrichment for last point. */
-  private NearTipEnrichment enrichmentNearTip = new NearTipEnrichment();
+  private BBCrackEnrichment enrichmentNearTip = new BBCrackEnrichment();
   
   /** Polynomial enrichment */
   private PolynomialEnrichment enrichmentPoly = new PolynomialEnrichment();
@@ -89,15 +89,15 @@ public class LEFMcrackGrowthByGfem {
   /** The crack enrichment for mode I for last point */
 //  private CrackEnrichmentModeI enrichmentCrackI = new CrackEnrichmentModeI();
 //  private CrackEnrichmentModeII enrichmentCrackII = new CrackEnrichmentModeII();
-  private StableCrackEnrichmentMode1 enrichmentCrackI = new StableCrackEnrichmentMode1();
-  private StableCrackEnrichmentMode2 enrichmentCrackII = new StableCrackEnrichmentMode2();
+  private StableODCrackEnrichmentMode1 enrichmentCrackI = new StableODCrackEnrichmentMode1();
+  private StableODCrackEnrichmentMode2 enrichmentCrackII = new StableODCrackEnrichmentMode2();
   
   /** If first point is also a crack tip o be evaluated */
-  private NearTipEnrichment enrichmentNearTipFirstP = new NearTipEnrichment();
+  private BBCrackEnrichment enrichmentNearTipFirstP = new BBCrackEnrichment();
 //  private CrackEnrichmentModeI enrichmentCrackIFirstP = new CrackEnrichmentModeI();
 //  private CrackEnrichmentModeII enrichmentCrackIFirstP_II = new CrackEnrichmentModeII();
-  private StableCrackEnrichmentMode1 enrichmentCrackIFirstP = new StableCrackEnrichmentMode1();
-  private StableCrackEnrichmentMode2 enrichmentCrackIFirstP_II = new StableCrackEnrichmentMode2();
+  private StableODCrackEnrichmentMode1 enrichmentCrackIFirstP = new StableODCrackEnrichmentMode1();
+  private StableODCrackEnrichmentMode2 enrichmentCrackIFirstP_II = new StableODCrackEnrichmentMode2();
   
   /** The Model. */
   private Model model;
@@ -2436,10 +2436,10 @@ public class LEFMcrackGrowthByGfem {
         ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE");
         for (int k = 0; k < enrichmentArray.size(); k++) {
           if (enrichmentArray.get(k).getLabel().equals(enrichmentCrackI.getLabel())) {
-            ((CrackEnrichmentMode1) enrichmentArray.get(k)).setInitialPoint(crackTip);
+            ((ODCrackEnrichmentMode1) enrichmentArray.get(k)).setInitialPoint(crackTip);
           }
           if (enrichmentArray.get(k).getLabel().equals(enrichmentCrackII.getLabel())) {
-            ((CrackEnrichmentMode2) enrichmentArray.get(k)).setInitialPoint(crackTip);
+            ((ODCrackEnrichmentMode2) enrichmentArray.get(k)).setInitialPoint(crackTip);
           }
         }
       }
@@ -2584,10 +2584,10 @@ public class LEFMcrackGrowthByGfem {
         ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE");
         for (int k = 0; k < enrichmentArray.size(); k++) {
           if (enrichmentArray.get(k).getLabel().equals(enrichmentCrackI.getLabel())) {
-            ((CrackEnrichmentMode1) enrichmentArray.get(k)).setInitialPoint(crackTip);
+            ((ODCrackEnrichmentMode1) enrichmentArray.get(k)).setInitialPoint(crackTip);
           }
           if (enrichmentArray.get(k).getLabel().equals(enrichmentCrackII.getLabel())) {
-            ((CrackEnrichmentMode2) enrichmentArray.get(k)).setInitialPoint(crackTip);
+            ((ODCrackEnrichmentMode2) enrichmentArray.get(k)).setInitialPoint(crackTip);
           }
         }
       }

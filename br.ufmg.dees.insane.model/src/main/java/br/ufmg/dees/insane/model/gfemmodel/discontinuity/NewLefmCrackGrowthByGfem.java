@@ -11,8 +11,8 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.NewStressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.ODCrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.ODCrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
@@ -63,12 +63,12 @@ public class NewLefmCrackGrowthByGfem {
   private DiscontinuousEnrichment enrichmentDiscontinuous = new DiscontinuousEnrichment();
 
   /** The crack enrichments for last crack tip point */
-  private CrackEnrichmentMode1 enrichmentCrackILastPoint = new CrackEnrichmentMode1();
-  private CrackEnrichmentMode2 enrichmentCrackIILastPoint = new CrackEnrichmentMode2();
+  private ODCrackEnrichmentMode1 enrichmentCrackILastPoint = new ODCrackEnrichmentMode1();
+  private ODCrackEnrichmentMode2 enrichmentCrackIILastPoint = new ODCrackEnrichmentMode2();
 
   /** The crack enrichments for first crack tip point */
-  private CrackEnrichmentMode1 enrichmentCrackIFirstPoint = new CrackEnrichmentMode1();
-  private CrackEnrichmentMode2 enrichmentCrackIIFirstPoint = new CrackEnrichmentMode2();
+  private ODCrackEnrichmentMode1 enrichmentCrackIFirstPoint = new ODCrackEnrichmentMode1();
+  private ODCrackEnrichmentMode2 enrichmentCrackIIFirstPoint = new ODCrackEnrichmentMode2();
 
   /** The Model. */
   private Model model;
@@ -147,12 +147,12 @@ public class NewLefmCrackGrowthByGfem {
   private double crackIncrement;
 
   /** The crack enrichments for last crack tip point. */
-  private CrackEnrichmentMode1 enrichmentCrack1LastPoint = new CrackEnrichmentMode1();
-  private CrackEnrichmentMode2 enrichmentCrack2LastPoint = new CrackEnrichmentMode2();
+  private ODCrackEnrichmentMode1 enrichmentCrack1LastPoint = new ODCrackEnrichmentMode1();
+  private ODCrackEnrichmentMode2 enrichmentCrack2LastPoint = new ODCrackEnrichmentMode2();
 
   /** The crack enrichments for first crack tip point. */
-  private CrackEnrichmentMode1 enrichmentCrack1FirstPoint = new CrackEnrichmentMode1();
-  private CrackEnrichmentMode2 enrichmentCrack2FirstPoint = new CrackEnrichmentMode2();
+  private ODCrackEnrichmentMode1 enrichmentCrack1FirstPoint = new ODCrackEnrichmentMode1();
+  private ODCrackEnrichmentMode2 enrichmentCrack2FirstPoint = new ODCrackEnrichmentMode2();
 
   private Model globalModel;
 

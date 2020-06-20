@@ -54,7 +54,7 @@ import java.util.ArrayList;
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since Aug 2011
  */
-public class CrackEnrichmentMode1 extends EnrichmentType {
+public class ODCrackEnrichmentMode1 extends EnrichmentType {
 	
 	private String label;
 	private ArrayList<Double> initialPoint = new ArrayList<Double>();

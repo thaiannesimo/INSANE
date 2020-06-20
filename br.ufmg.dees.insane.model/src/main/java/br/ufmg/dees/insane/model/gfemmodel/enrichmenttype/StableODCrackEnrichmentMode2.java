@@ -47,7 +47,7 @@ import java.util.ArrayList;
  * @author Mohammad Malekan, Felicio Barros
  * @since Aug 2015
  */
-public class StableCrackEnrichmentMode2 extends EnrichmentType {
+public class StableODCrackEnrichmentMode2 extends EnrichmentType {
 
 	private Shape originalShape;
 	

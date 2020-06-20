@@ -141,7 +141,7 @@ public abstract class EnrichmentType {
 	 */
   public static EnrichmentType createInstance(String s) {
     if (s.equals("CrackEnrichment")) {
-      return new CrackEnrichmentMode1();
+      return new ODCrackEnrichmentMode1();
     } else if (s.equals("GlobalLocalEnrichment")) {
       return new GlobalLocalEnrichment();
     } else if (s.equals("PolynomialEnrichment")) {
@@ -260,8 +260,8 @@ public abstract class EnrichmentType {
 	 * @return The name of instance of the enrichment
 	 */
 	public static String getNameOfInstance(EnrichmentType enr) {
-		if (enr instanceof CrackEnrichmentMode1) {
-			return CrackEnrichmentMode1.class.getSimpleName();
+		if (enr instanceof ODCrackEnrichmentMode1) {
+			return ODCrackEnrichmentMode1.class.getSimpleName();
 		}
 		if (enr instanceof GlobalLocalEnrichment) {
 			return GlobalLocalEnrichment.class.getSimpleName();
