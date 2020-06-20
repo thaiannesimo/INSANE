@@ -192,7 +192,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
         IVector desl = globalAssembler.getXu();
         IVector forc = globalAssembler.getFp();
         double strainEnergy = (desl.dot(forc)) / 2;
-        System.out.println("Strain Energy, 1st step = " + df.format(strainEnergy) + "\n");
+        System.out.println("Strain Energy, 1st step (R = 1) = " + df.format(strainEnergy) + "\n");
         
         // Calculation of SIF by JIntegral
 //        long startTime = System.currentTimeMillis();
@@ -260,7 +260,7 @@ public class Fatigue extends Solution implements Observer, Serializable {
         desl = globalAssembler.getX();
         forc = globalAssembler.getE();
         strainEnergy = (desl.dot(forc)) / 2;
-        System.out.println("\nStrain Energy, 2nd step = " + df.format(strainEnergy) + "\n");
+        System.out.println("\nStrain Energy, 2nd step (R = " + this.loadRatio + ") = " + df.format(strainEnergy) + "\n");
         
 
         // Calculation of SIF by JIntegral

@@ -73,7 +73,7 @@
         <!-- Fatigue begin -->
         <xs:element minOccurs="0" ref="FatigueLaw"/>
         <xs:element minOccurs="0" ref="DeltaSifType"/>
-        <!-- Fatigue begin -->
+        <!-- Fatigue end -->
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
@@ -282,7 +282,7 @@
   <xs:element name="ParameterAlpha" type="xs:string" />
   <xs:element name="ParameterSmaxSigmaZero" type="xs:string" />
   <xs:element name="LoadRatio" type="xs:string" />
-  <!-- Fatigue begin -->
+  <!-- Fatigue end -->
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for Model -->

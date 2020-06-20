@@ -24,6 +24,8 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -308,6 +310,9 @@ public class NewLefmCrackGrowthByGfem {
    */
 
   public void buildNotch() {
+    //
+    DecimalFormat df = new DecimalFormat("#.###");
+    df.setRoundingMode(RoundingMode.CEILING);
 
     boolean onlyOneElement = false;
     IPoint3d pIni;
@@ -485,11 +490,17 @@ public class NewLefmCrackGrowthByGfem {
     // Print the first and second point of intersection of this discontinuity
     // with each element.
     System.out.println("\nElements that contain the discontinuity " + label + ": \n");
+    int problemDimension = elemDiscontinuity.get(0).getLocalCartesianNodalCoordsMatrix().getNumCol();
     for (int i = 0; i < elemDiscontinuity.size(); i++) {
       pIni = (IPoint3d) elemDiscontinuity.get(i).getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
       pFin = (IPoint3d) elemDiscontinuity.get(i).getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-      System.out.println(elemDiscontinuity.get(i).getLabel() + ": FirstPoint: " + pIni.getX() + " " + pIni.getY() + " "
-          + pIni.getZ() + " SecondPoint: " + pFin.getX() + " " + pFin.getY() + " " + pFin.getZ());
+      if (problemDimension == 2) {
+        System.out.println(elemDiscontinuity.get(i).getLabel() + ": FirstPoint: " + df.format(pIni.getX()) + " " + df.format(pIni.getY()) + " "
+            + " SecondPoint: " + df.format(pFin.getX()) + " " + df.format(pFin.getY()));
+      } else if (problemDimension == 3) {
+        System.out.println(elemDiscontinuity.get(i).getLabel() + ": FirstPoint: " + df.format(pIni.getX()) + " " + df.format(pIni.getY()) + " "
+            + df.format(pIni.getZ()) + " SecondPoint: " + df.format(pFin.getX()) + " " + df.format(pFin.getY()) + " " + df.format(pFin.getZ()));
+      }
     }
 
     // Sets the nodes that will not be enriched, among those belonging to the
@@ -890,6 +901,10 @@ public class NewLefmCrackGrowthByGfem {
    * @throws Exception
    */
   public void update() {
+    //
+    DecimalFormat df = new DecimalFormat("#.####");
+    df.setRoundingMode(RoundingMode.CEILING);
+    //
 
     ArrayList<ElementLine> currentElementEdges;
     IPoint3d pIni;
@@ -919,6 +934,8 @@ public class NewLefmCrackGrowthByGfem {
 
     propagation = true;
     while (propagation && !crackTipsOnOuterBoundEdge) {
+      // problem dimension
+      int problemDimension = elements.get(0).getLocalCartesianNodalCoordsMatrix().getNumCol();
       // Looking for currentFirstPointElem
       currentFirstPointElem = null;
       if (this.SingleOrDoubleCrackTip > 1) {
@@ -981,8 +998,13 @@ public class NewLefmCrackGrowthByGfem {
                 firstPoint.getY() + this.crackIncrement * Math.sin(firstPointCrackData.get(1)), 0);
             secondElementPoint = (IPoint3d) currentFirstPointElem.getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
 
-            System.out.println("New firstPoint: (" + firstElementPoint.getX() + ", " + firstElementPoint.getY() + ")");
-
+            if (problemDimension == 2) {
+              System.out.println("New firstPoint: (" + df.format(firstElementPoint.getX()) + ", " + df.format(firstElementPoint.getY()) + ")");
+            } else if (problemDimension == 3) {
+              System.out.println("New firstPoint: (" + df.format(firstElementPoint.getX()) + ", " + df.format(firstElementPoint.getY()) + ", " 
+                  + df.format(firstElementPoint.getZ()) + ")");
+            }
+            
             // If current element is FirstElemOnOuterBoundary, so we have to stop the crack
             // first
             // point near to outer boundary of the problem
@@ -1379,7 +1401,18 @@ public class NewLefmCrackGrowthByGfem {
               lastPoint.getX() + this.crackIncrement * Math.cos(lastPointCrackData.get(1)),
               lastPoint.getY() + this.crackIncrement * Math.sin(lastPointCrackData.get(1)), 0);
 
-          System.out.println("New secondPoint: (" + secondElementPoint.getX() + ", " + secondElementPoint.getY() + ")");
+          String pointType = "";
+          if (this.SingleOrDoubleCrackTip > 1) {
+            pointType = "secondPoint";
+          } else if (this.SingleOrDoubleCrackTip == 1) {
+            pointType = "CrackTip Point";
+          }
+          if (problemDimension == 2) {
+            System.out.println("New " + pointType + ": (" + df.format(secondElementPoint.getX()) + ", " + df.format(secondElementPoint.getY()) + ")");
+          } else if (problemDimension == 3) {
+            System.out.println("New " + pointType + ": (" + df.format(secondElementPoint.getX()) + ", " + df.format(secondElementPoint.getY()) + ", " 
+                + df.format(secondElementPoint.getZ()) + ")");
+          }
 
           // If current element is LastElemOnOuterBoundary, so we have to stop the crack
           // last point
@@ -1972,15 +2005,24 @@ public class NewLefmCrackGrowthByGfem {
 
     // The change in direction angle is limited 15 degrees
     double deltaThetaLimit = Math.toRadians(15);
-
+    
+    //
+    DecimalFormat df = new DecimalFormat("#.####");
+    df.setRoundingMode(RoundingMode.CEILING);
+    //
+    
     String pointName = "";
     if (firstOrLastPoint == 1) {
 
       pointName = "First CrackTip Point";
 
     } else if (firstOrLastPoint == 2) {
-
-      pointName = "Last CrackTip Point";
+      if (this.SingleOrDoubleCrackTip > 1) {
+        pointName = "Last CrackTip Point";
+        
+      } else if (this.SingleOrDoubleCrackTip == 1) {
+        pointName = "CrackTip Point";
+      }
     }
 
     if (this.fractureMode == 1 || this.fractureMode == 2 || this.fractureMode == 3) {
@@ -1991,7 +2033,7 @@ public class NewLefmCrackGrowthByGfem {
 
       kI = interactionIntegral.getInteractionIntegral().get(this.fractureMode - 1);
 
-      System.out.println("Mode " + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + ":  " + kI);
+      System.out.println("Mode " + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + ":  " + df.format(kI));
 
       if (Math.abs(kI) >= kC && kC > 0) {
         canPropagate = 1;
@@ -2023,8 +2065,8 @@ public class NewLefmCrackGrowthByGfem {
 
       kII = interactionIntegral.getInteractionIntegral().get(1);
 
-      System.out.println("Mode I SIF of the " + pointName + ":  " + kI);
-      System.out.println("Mode II SIF of the " + pointName + ":  " + kII);
+      System.out.println("Mode I SIF of the " + pointName + ":  " + df.format(kI));
+      System.out.println("Mode II SIF of the " + pointName + ":  " + df.format(kII));
 
       if ((Math.pow(kI, 2) + Math.pow(kII, 2)) >= Math.pow(kC, 2) && kC > 0) {
 
@@ -2085,7 +2127,7 @@ public class NewLefmCrackGrowthByGfem {
           }
         }
 
-        System.out.println("Theta (degrees) of the \"" + pointName + ":  " + Math.toDegrees(theta));
+        System.out.println("Theta (in degrees) of the " + pointName + ":  " + df.format(Math.toDegrees(theta)));
 
         crackPropagationData.add(canPropagate);
         crackPropagationData.add(theta);
@@ -2252,20 +2294,29 @@ public class NewLefmCrackGrowthByGfem {
     
 
     // Prints the enriched nodes:
-
-    System.out.println("\nNodes enriched with Heaviside function:");
+    if (nodesToBeEnrichedWithHeaviside.isEmpty()) {
+      System.out.println("\nThere is no new node to be enriched with the Heaviside function!");
+    } else {
+      System.out.println("\nNodes enriched with the Heaviside function:");
+    }
     for (Node node : nodesToBeEnrichedWithHeaviside) {
       System.out.println(node.getLabel());
     }
     if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.size() != 0) {
-      System.out.println("\nNodes enriched with Crack Enrichment functions - first crack tip point:");
+      System.out.println("\nNodes enriched with the Crack Enrichment functions - first crack tip point:");
       for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
         System.out.println(node.getLabel());
       }
     }
 
     if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.size() != 0) {
-      System.out.println("\nNodes enriched with Crack Enrichment functions - last crack tip point:");
+      if (this.SingleOrDoubleCrackTip > 1) {
+        System.out.println("\nNodes enriched with the Crack Enrichment functions - last crack tip point:");
+      
+      } else if (this.SingleOrDoubleCrackTip == 1) {
+        System.out.println("\nNodes enriched with the Crack Enrichment functions:");
+      }
+      
       for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
         System.out.println(node.getLabel());
       }
@@ -3170,6 +3221,9 @@ public class NewLefmCrackGrowthByGfem {
   }
 
   public int getSingleOrDoubleCrackTip() {
+    if (this.SingleOrDoubleCrackTip == 0) {
+      this.SingleOrDoubleCrackTip = 1;
+    }
     return this.SingleOrDoubleCrackTip;
   }
 
