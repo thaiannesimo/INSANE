@@ -1758,6 +1758,8 @@ public class DiscontinuityByGfem {
             nodesToBeEnriched.add(firstElement.getIncidence().get(i).getNode());
           }
         }
+        
+        ((GFemElement) firstElement).getListOfCracks().add(this);
 
         // Enriching the nodes.
         this.enrichingNodes(nodesToBeEnriched);
@@ -1960,9 +1962,8 @@ public class DiscontinuityByGfem {
           }
         }
         
-        for (Element element : this.elemDiscontinuity) {
-          ((GFemElement) element).getListOfCracks().add(this);
-        }
+          ((GFemElement) lastElement).getListOfCracks().add(this);
+
 
         // Enriching the nodes.
         this.enrichingNodes(nodesToBeEnriched);

@@ -352,8 +352,9 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     IPoint3d realFirstPoint = new IPoint3d();
     IPoint3d realSecondPoint = new IPoint3d();
     ArrayList<IPoint3d> realPoints = new ArrayList<IPoint3d>();
+    double tol = 1e-10;
 
-    // Crack segment from left to right
+    // Crack segment from left to right, and from above to up
     if (firstPoint.getX() < secondPoint.getX()) {
       realFirstPoint = firstPoint;
       this.listOfFirstPoints.add(realFirstPoint);
@@ -361,6 +362,14 @@ public class DiscontinuousEnrichment extends EnrichmentType {
       realSecondPoint = secondPoint;
       this.listOfLastPoints.add(realSecondPoint);
 
+    } else if (Math.abs(firstPoint.getX() - secondPoint.getX()) < tol) {
+      if (firstPoint.getY() < secondPoint.getY()) {
+        realFirstPoint = firstPoint;
+        this.listOfFirstPoints.add(realFirstPoint);
+
+        realSecondPoint = secondPoint;
+        this.listOfLastPoints.add(realSecondPoint);
+      }
     } else {
       realFirstPoint = secondPoint;
       this.listOfFirstPoints.add(realFirstPoint);
