@@ -27,11 +27,13 @@
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
+import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
@@ -131,7 +133,7 @@ public class CsPimTriangular2dStrategy extends Smoothed2dStrategy {
 
 				//Sorting the vertices in a counterclockwise manner
 				ArrayList<IntegrationCellVertex> sortedVertices = IntegrationCellVertex.sortVertices(vertices);
-				
+
 				/*
 				 * Creating the integration cells on the boundary of the triangular 
 				 * background cell.
@@ -145,8 +147,24 @@ public class CsPimTriangular2dStrategy extends Smoothed2dStrategy {
 					}
 					IntegrationCellVertex firstVertex = sortedVertices.get(i);
 					IntegrationCellVertex secondVertex = sortedVertices.get(j);
+					
+					/**
+					 * Getting the edge where this integration cell 
+					 * is lying on.
+					 */
+					Edge edges1[] = face.getEdges(firstVertex.getContainingVertex());
+					Edge edges2[] = face.getEdges(secondVertex.getContainingVertex());
+					Edge edge = null;
+					for (Edge edge1 : edges1) {
+						for (Edge edge2 : edges2) {
+							if (edge1.getId().equals(edge2.getId())) {
+								edge = edge1;
+							}
+						}
+					}
+					
 					this.addIntegrationCell(String.valueOf(integrationCellCounter), firstVertex, secondVertex, 
-							face, smoothingDomain, faceCentroid);
+							face, smoothingDomain, faceCentroid, edge);
 				}
 
 				//Setting the area into the integration domain values
@@ -157,13 +175,44 @@ public class CsPimTriangular2dStrategy extends Smoothed2dStrategy {
 
 				//Adding the domain to the list in the model
 				this.getModel().addIntegrationDomain(smoothingDomain);
-				
+
 			}//End loop over the faces
 			break;
 
 		default:
 			break;
 		}
+	}
+
+	/**
+	 * 
+	 * @param index
+	 * @param vertex1
+	 * @param vertex2
+	 * @param face
+	 * @param smoothingDomain
+	 * @param normalVectorControlPoint
+	 * @param edge
+	 */
+	protected void addIntegrationCell(String index, IntegrationCellVertex vertex1, IntegrationCellVertex vertex2, 
+			Face face, SmoothingDomain smoothingDomain, IPoint3d normalVectorControlPoint, Edge edge) {
+		UnidimensionalIntCell cell = new UnidimensionalIntCell();
+		cell.setLabel("IC-" + index);
+		cell.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+		cell.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
+		cell.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
+		cell.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE, face);
+		cell.getDegenerations().get(0).addMeshFreeValue(Degeneration.EDGE, edge);
+		cell.addVertex(vertex1);
+		cell.addVertex(vertex2);
+		cell.setShape(new L2());
+		cell.setIntegrationDomain(smoothingDomain);
+		//Setting the outward normal of the cells
+		cell.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(vertex1.getPoint(), 
+				vertex2.getPoint(), normalVectorControlPoint));
+
+		//Adding the cells to the domain
+		smoothingDomain.addIntegrationCell(cell);
 	}
 
 	/**
