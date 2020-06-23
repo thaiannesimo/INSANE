@@ -39,10 +39,18 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import java.util.ListIterator;
 
 /**
- * A class representing a T3-scheme for support node selection. This 
- * class should be used in combination with plane PIM models. 
+ * A class representing a T3-scheme for support nodes selection, that should 
+ * be used in combination with plane PIM models based on triangular 
+ * background cells. The support domain is build using the nodes lying on 
+ * the vertices of the background cell where the integration point is 
+ * contained in. 
+ * <p>
+ * This scheme should be used only for integration points that are inside 
+ * a background cell. In case of integration points lying on the boundary 
+ * between two background cells, the T4-scheme should be used. 
  * @author Lapo Gori
  * @since june 2017
+ * @version june 2020
  */
 public class T3Scheme extends SupportNodesStrategy {
 
