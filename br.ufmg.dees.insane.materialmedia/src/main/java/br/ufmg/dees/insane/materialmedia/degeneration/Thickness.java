@@ -84,6 +84,12 @@ public class Thickness extends Degeneration {
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
+      
+      mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
+      IVector strains = this.getMpInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS));
+      IVector strainsL = mpt.getContinuousPointModel().getMaterialDirectionMatrix(mpt.getAngle()).mul(strains);
+      mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strainsL);
+      
       IMatrix aux4 = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
       aux4.setScale(mpt.getVolume().getDz());
       IMatrix transform = mpt.getContinuousPointModel().getMaterialDirectionMatrix(mpt.getAngle());
@@ -101,6 +107,12 @@ public class Thickness extends Degeneration {
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
+      
+      mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
+      IVector strains = this.getMpInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS));
+      IVector strainsL = mpt.getContinuousPointModel().getMaterialDirectionMatrix(mpt.getAngle()).mul(strains);
+      mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strainsL);
+      
       IMatrix aux4 = mpt.getCm().mountCs(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
       aux4.setScale(mpt.getVolume().getDz());
       IMatrix transform = mpt.getContinuousPointModel().getMaterialDirectionMatrix(mpt.getAngle());
