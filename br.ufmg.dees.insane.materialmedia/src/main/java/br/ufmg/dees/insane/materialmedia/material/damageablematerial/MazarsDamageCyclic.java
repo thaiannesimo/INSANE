@@ -47,7 +47,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public abstract class MazarsDamageCyclic extends Material implements  Damageable, Serializable {
+public abstract class MazarsDamageCyclic extends DamageableMaterial implements  Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
