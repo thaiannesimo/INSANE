@@ -425,14 +425,14 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
       realSecondPoint = secondPoint;
       this.listOfLastPoints.add(realSecondPoint);
 
-    } else if (Math.abs(firstPoint.getX() - secondPoint.getX()) < tol) {
-      if (firstPoint.getY() < secondPoint.getY()) {
-        realFirstPoint = firstPoint;
-        this.listOfFirstPoints.add(realFirstPoint);
-
-        realSecondPoint = secondPoint;
-        this.listOfLastPoints.add(realSecondPoint);
-      }
+//    } else if (Math.abs(firstPoint.getX() - secondPoint.getX()) < tol) {
+//      if (firstPoint.getY() < secondPoint.getY()) {
+//        realFirstPoint = firstPoint;
+//        this.listOfFirstPoints.add(realFirstPoint);
+//
+//        realSecondPoint = secondPoint;
+//        this.listOfLastPoints.add(realSecondPoint);
+//      }
     } else {
       realFirstPoint = secondPoint;
       this.listOfFirstPoints.add(realFirstPoint);

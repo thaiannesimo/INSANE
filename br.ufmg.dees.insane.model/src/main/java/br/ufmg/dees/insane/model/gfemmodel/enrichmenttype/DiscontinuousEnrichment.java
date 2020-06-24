@@ -67,7 +67,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element) {
-    
+
     ArrayList<Double> multipliers = new ArrayList<Double>();
 
     double abxac = this.locateIntegPoint(element, naturalCoordsInGlobalCoords, currentNode);
@@ -237,7 +237,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     IPoint3d analysisPoint = null;
     ArrayList<Double> allAbxAc = new ArrayList<Double>();
     double finalAbxAc = 0.0;
-    ArrayList<IPoint3d> realPoints;
+    // ArrayList<IPoint3d> realPoints;
 
     ArrayList<DiscontinuityByGfem> listOfCracks = ((GFemElement) e).getListOfCracks();
 
@@ -253,17 +253,31 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
         firstPoint = (IPoint3d) e.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
         secondPoint = (IPoint3d) e.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+        
+        this.listOfFirstPoints.add(firstPoint);
+        this.listOfLastPoints.add(secondPoint);
 
-        realPoints = new ArrayList<IPoint3d>();
+        // realPoints = new ArrayList<IPoint3d>();
+        //
+        // realPoints = this.getCrackOrientationOnXAxis(firstPoint,
+        // secondPoint);
+        // realPoints.trimToSize();
+        //
+        // IPoint3d ab = new IPoint3d(realPoints.get(1).getX() -
+        // realPoints.get(0).getX(),
+        // realPoints.get(1).getY() - realPoints.get(0).getY(),
+        // realPoints.get(1).getZ() - realPoints.get(0).getZ());
+        //
+        // IPoint3d ac = new IPoint3d(analysisPoint.getX() -
+        // realPoints.get(0).getX(),
+        // analysisPoint.getY() - realPoints.get(0).getY(), analysisPoint.getZ()
+        // - realPoints.get(0).getZ());
 
-        realPoints = this.getCrackOrientationOnXAxis(firstPoint, secondPoint);
-        realPoints.trimToSize();
+        IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(),
+            secondPoint.getZ() - firstPoint.getZ());
 
-        IPoint3d ab = new IPoint3d(realPoints.get(1).getX() - realPoints.get(0).getX(),
-            realPoints.get(1).getY() - realPoints.get(0).getY(), realPoints.get(1).getZ() - realPoints.get(0).getZ());
-
-        IPoint3d ac = new IPoint3d(analysisPoint.getX() - realPoints.get(0).getX(),
-            analysisPoint.getY() - realPoints.get(0).getY(), analysisPoint.getZ() - realPoints.get(0).getZ());
+        IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(),
+            analysisPoint.getZ() - firstPoint.getZ());
 
         double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
 
@@ -317,15 +331,28 @@ public class DiscontinuousEnrichment extends EnrichmentType {
         }
       }
       analysisPoint = currentNode.getPoint();
+      
+      this.listOfFirstPoints.add(firstPoint);
+      this.listOfLastPoints.add(secondPoint);
 
-      realPoints = this.getCrackOrientationOnXAxis(firstPoint, secondPoint);
-      realPoints.trimToSize();
+      // realPoints = this.getCrackOrientationOnXAxis(firstPoint, secondPoint);
+      // realPoints.trimToSize();
+      //
+      // IPoint3d ab = new IPoint3d(realPoints.get(1).getX() -
+      // realPoints.get(0).getX(),
+      // realPoints.get(1).getY() - realPoints.get(0).getY(),
+      // realPoints.get(1).getZ() - realPoints.get(0).getZ());
+      //
+      // IPoint3d ac = new IPoint3d(analysisPoint.getX() -
+      // realPoints.get(0).getX(),
+      // analysisPoint.getY() - realPoints.get(0).getY(), analysisPoint.getZ() -
+      // realPoints.get(0).getZ());
 
-      IPoint3d ab = new IPoint3d(realPoints.get(1).getX() - realPoints.get(0).getX(),
-          realPoints.get(1).getY() - realPoints.get(0).getY(), realPoints.get(1).getZ() - realPoints.get(0).getZ());
+      IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(),
+          secondPoint.getZ() - firstPoint.getZ());
 
-      IPoint3d ac = new IPoint3d(analysisPoint.getX() - realPoints.get(0).getX(),
-          analysisPoint.getY() - realPoints.get(0).getY(), analysisPoint.getZ() - realPoints.get(0).getZ());
+      IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(),
+          analysisPoint.getZ() - firstPoint.getZ());
 
       finalAbxAc = ab.getX() * ac.getY() - ab.getY() * ac.getX();
 
@@ -362,14 +389,14 @@ public class DiscontinuousEnrichment extends EnrichmentType {
       realSecondPoint = secondPoint;
       this.listOfLastPoints.add(realSecondPoint);
 
-    } else if (Math.abs(firstPoint.getX() - secondPoint.getX()) < tol) {
-      if (firstPoint.getY() < secondPoint.getY()) {
-        realFirstPoint = firstPoint;
-        this.listOfFirstPoints.add(realFirstPoint);
-
-        realSecondPoint = secondPoint;
-        this.listOfLastPoints.add(realSecondPoint);
-      }
+      // } else if (Math.abs(firstPoint.getX() - secondPoint.getX()) < tol) {
+      // if (firstPoint.getY() < secondPoint.getY()) {
+      // realFirstPoint = firstPoint;
+      // this.listOfFirstPoints.add(realFirstPoint);
+      //
+      // realSecondPoint = secondPoint;
+      // this.listOfLastPoints.add(realSecondPoint);
+      // }
     } else {
       realFirstPoint = secondPoint;
       this.listOfFirstPoints.add(realFirstPoint);
