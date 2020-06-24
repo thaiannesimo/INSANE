@@ -86,6 +86,7 @@ import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Voronoi;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelLeukartSimo;
@@ -203,6 +204,9 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureGh
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureLaw;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTorcionalLaw;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
@@ -4000,6 +4004,40 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               }
             }
+            
+            //Init Phase Field
+            
+            // Read "<FractureEnergy ...>" used in Phase Field materials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY, Double.parseDouble(text));
+            }
+            
+            //Read "<LenghtScale ...>" used in Phase Field materials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LENGTH_SCALE"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldMaterial.LENGTH_SCALE, Double.parseDouble(text));
+            }
+            
+            //Read "<EnergeticDegradationFunction ...>" used in Phase Field materials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EnergeticDegradationFunction"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              EnergeticDegradationFunction g = EnergeticDegradationFunction.createInstance(text);
+              ((PhaseFieldMaterial) mat).setG(g);
+            }
+            
+            //Read "<GeometricCrackFunction ...>" used in Phase Field materials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "GeometricCrackFunction"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              GeometricCrackFunction alpha = GeometricCrackFunction.createInstance(text);
+              ((PhaseFieldMaterial) mat).setAlpha(alpha);
+            }
+            
+            //End Phase Field
 
             model.add(mat);
           } // end of read each Material
@@ -9682,7 +9720,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
 
         if (material instanceof ThermoForceMaterial) {
-          OMElement elmTagDamLaw = fac.createOMElement("ThermoForceDamageLaw", omNs);
+          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((ThermoForceMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
           elmMaterial.addChild(elmTagDamLaw);
 
@@ -9691,7 +9729,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
 
         if (material instanceof IfiMaterial) {
-          OMElement elmTagDamLaw = fac.createOMElement("IFIDamageLaw", omNs);
+          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((IfiMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
           elmMaterial.addChild(elmTagDamLaw);
 
@@ -9700,7 +9738,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
 
         if (material instanceof SimoJuMaterial) {
-          OMElement elmTagDamLaw = fac.createOMElement("SimoJuDamageLaw", omNs);
+          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((SimoJuMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
           elmMaterial.addChild(elmTagDamLaw);
 
@@ -9709,7 +9747,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
 
         if (material instanceof JuMaterial) {
-          OMElement elmTagDamLaw = fac.createOMElement("JuDamageLaw", omNs);
+          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((JuMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
           elmMaterial.addChild(elmTagDamLaw);
 
@@ -9718,7 +9756,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
 
         if (material instanceof MazarsMaterial) {
-          OMElement elmTagDamLaw = fac.createOMElement("MazarsDamageLaw", omNs);
+          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((MazarsMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
           elmMaterial.addChild(elmTagDamLaw);
 
@@ -9727,7 +9765,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
 
         if (material instanceof MazarsLemaitreMaterial) {
-          OMElement elmTagDamLaw = fac.createOMElement("MazarsLemaitreDamageLaw", omNs);
+          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((MazarsLemaitreMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
           elmMaterial.addChild(elmTagDamLaw);
 
@@ -9736,7 +9774,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
 
         if (material instanceof DeVreeMaterial) {
-          OMElement elmTagDamLaw = fac.createOMElement("DeVreeDamageLaw", omNs);
+          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((DeVreeMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
           elmMaterial.addChild(elmTagDamLaw);
 
@@ -9745,7 +9783,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
 
         if (material instanceof LemaitreChabocheMaterial) {
-          OMElement elmTagDamLaw = fac.createOMElement("LemaitreChabocheDamageLaw", omNs);
+          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((LemaitreChabocheMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
           elmMaterial.addChild(elmTagDamLaw);
 
@@ -9754,7 +9792,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
 
         if (material instanceof MazarsMisesDruckerPragerMaterial) {
-          OMElement elmTagDamLaw = fac.createOMElement("MazarsMisesDruckerPragerDamageLaw", omNs);
+          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((MazarsMisesDruckerPragerMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
           elmMaterial.addChild(elmTagDamLaw);
 
