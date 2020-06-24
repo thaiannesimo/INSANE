@@ -50,9 +50,9 @@ import java.util.ArrayList;
 /**  */
 public class Bem3DRectangularStrip8 extends BemModelInstance {
 
-  private static double w = 1000.0;
+  private static double w = 1.0;
 
-  private static double dE = 1000.0;
+  private static double dE = 10.0;
   private static double dNu = 0.2;
 
   // ----------------------------------------------
@@ -61,7 +61,7 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
   private static Double lengthy = 10.0 * w;
   private static Double lengthz = 1.0 * w;
 
-  private static Double q = 1000.0;
+  private static Double q = 1.0;
 
   // ----------------------------------------------
 
