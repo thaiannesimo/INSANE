@@ -54,7 +54,7 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
 
   private static double dE = 10.0;
 
-  private static double dNu = 0.2;
+  private static double dNu = 0.25;
 
 
   // ----------------------------------------------
