@@ -50,12 +50,16 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
+  
   public static final String MAIN_FOLDER = "C:\\Insane\\files\\";                // alterar diretório à gosto
+
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
+
   private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;  //checar se existe no ModelSelector (final da classe)
+
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -90,7 +94,9 @@ public class Solver {
   private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.C;
   private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
 
+
   private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;                // IV <=> internal value <=> deslocamento
+
   private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;
   private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
 
