@@ -788,7 +788,7 @@ public class MicromorphicMediaSolid extends MicromorphicMedia {
           for (int j = 1; j <= 9; j++) {
 
             // set row for the constitutive matrix C
-            if (b == 6 && v == 1 ) {
+            if (b == 7 && v == 1 ) {
               
               row = 0;
               

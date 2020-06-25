@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
-import br.ufmg.dees.insane.materialmedia.material.MicromorphicLinearElasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.femmodel.load.AreaInitialStrainEquivalentNodalValue;
@@ -1396,7 +1396,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
       newShape.setOriginalShape(oldShape); // store the old shape into the enrichedShape (will be important to construct the shapeFuction)
       this.mfShape = newShape; // now the shape is enriched too
     } else if ((this.problemDriver.getLabel().equals(MicromorphicMediaParametric.class.getSimpleName()) || this.problemDriver.getLabel().equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName()))
-        && !(this.degenerations.get(0).getMaterial() instanceof MicromorphicLinearElasticIsotropic)) {
+        && !(this.degenerations.get(0).getMaterial() instanceof MicromorphicMaterial)) {
       // changing simple degeneration to microcontinuum
       String description = this.degenerations.get(0).getMaterial().getMicrocontinuumGeometry();
       ArrayList<Degeneration> oldDegenerations = new ArrayList<Degeneration>();
