@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
+import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -100,13 +100,13 @@ public class GlobalLocalCrackPropagationPersistence {
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // CONVERGÊNCIA DE KII: true apenas para modo misto
-    simulationManager.setConvergencekII(false);
+    simulationManager.setConvergencekII(true);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    AnalysisModel am = new GFemPlaneStress();
+    AnalysisModel am = new GFemPlaneStrain();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver
@@ -161,14 +161,14 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 10.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
     double firstTheta = 0.0;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(0.835, 10.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
     double secondTheta = 0.0;
@@ -186,7 +186,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.556;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 10;
+    int crackPropagationSteps = 1;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp
