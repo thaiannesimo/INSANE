@@ -124,7 +124,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (node.getPoint().getX() < 5.0 || node.getPoint().getX() > 55.0) { 
+      if (node.getPoint().getY() < 5.0 || node.getPoint().getY() > 195.0) { 
         //node.getPoint().getX() < 5.0 || node.getPoint().getX() > 55.0
         //node.getPoint().getY() > 158.0
         //node.getPoint().getX() > 498.0 Painel L
@@ -206,25 +206,47 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     
     // -------------------------------------------------------------
     
-    if((refElem.getIncidence().get(0).getY() > 66.5 && refElem.getIncidence().get(0).getX() > 30.0) ||
-        (refElem.getIncidence().get(0).getY() > 53.5 && refElem.getIncidence().get(0).getX() < 30.0)) {
+//    if((refElem.getIncidence().get(0).getY() > 66.5 && refElem.getIncidence().get(0).getX() > 30.0) ||
+//        (refElem.getIncidence().get(0).getY() > 53.5 && refElem.getIncidence().get(0).getX() < 30.0)) {
+//      
+//      if (refDirection.norm() <= 0.8) { // refDirection.norm() >= 8.0 - original
+//        stopGrowingElementSize01 = true;
+//      }
+//      if (!stopGrowingElementSize01) {
+//        refDirection.scale(newElementScaleFactor01);
+//        newElementScaleFactor01 = newElementScaleFactor01 * 1.000;
+//      }
+//      
+//    } else {
+//      
+//      if (refDirection.norm() <= 0.8) { // refDirection.norm() >= 8.0 - original
+//        stopGrowingElementSize02 = true;
+//      }
+//      if (!stopGrowingElementSize02) {
+//        refDirection.scale(newElementScaleFactor02);
+//        newElementScaleFactor02 = newElementScaleFactor02 * 1.000;
+//      }
+//      
+//    }
+    
+    if(refElem.getIncidence().get(0).getX() > 400.0) {
       
-      if (refDirection.norm() <= 0.8) { // refDirection.norm() >= 8.0 - original
+      if (refDirection.norm() >= 5.0) { // refDirection.norm() >= 8.0 - original
         stopGrowingElementSize01 = true;
       }
       if (!stopGrowingElementSize01) {
         refDirection.scale(newElementScaleFactor01);
-        newElementScaleFactor01 = newElementScaleFactor01 * 1.000;
+        newElementScaleFactor01 = newElementScaleFactor01 * 1.003;
       }
       
     } else {
       
-      if (refDirection.norm() <= 0.8) { // refDirection.norm() >= 8.0 - original
+      if (refDirection.norm() >= 5.0) { // refDirection.norm() >= 8.0 - original
         stopGrowingElementSize02 = true;
       }
       if (!stopGrowingElementSize02) {
         refDirection.scale(newElementScaleFactor02);
-        newElementScaleFactor02 = newElementScaleFactor02 * 1.000;
+        newElementScaleFactor02 = newElementScaleFactor02 * 1.003;
       }
       
     }

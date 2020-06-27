@@ -81,12 +81,15 @@ public class BemCsdaBocca1990 extends BemModelInstance {
   private static double t = 100.0;
   
   // Initial notch tip dimensions (in mm):
-  private static double e1 = 3.0; //Original
-  private static double e2 = 3.0; //Original
+//  private static double e1 = 3.0; //Original
+//  private static double e2 = 3.0; //Original
+//    private static double e = 2.0; 
+  private static double e = 2.0; 
 //  private static double e1 = 3.0;
 //  private static double e2 = (-2*e1) + w;
   
   
+//  private static double ld = 5.0; //Linear size for loads distribution
   private static double ld = 5.0; //Linear size for loads distribution
   
 //  private static double ld2 = 1.08; //Linear size for loads distribution
@@ -95,7 +98,7 @@ public class BemCsdaBocca1990 extends BemModelInstance {
 //  private static double ld2 = 1.1; //Linear size for loads distribution
 //  private static double ld2 = 1.0; //Linear size for loads distribution
 //  private static double ld2 = 1.05; //Linear size for loads distribution
-//  private static double ld2 = 1.08; //Linear size for loads distribution
+//  private static double ld2 = 1.082; //Linear size for loads distribution
 //  private static double ld2 = 1.15; //Linear size for loads distribution
 //  private static double ld2 = 1.0; //Linear size for loads distribution
 //  private static double ld2 = 1.15; //Linear size for loads distribution
@@ -106,7 +109,7 @@ public class BemCsdaBocca1990 extends BemModelInstance {
 //  private static double ld2 = 1.15; //Linear size for loads distribution
 //  private static double ld2 = 1.12; //Linear size for loads distribution
 //  private static double ld2 = 1.118; //Linear size for loads distribution
-  private static double ld2 = 1.119; //Linear size for loads distribution
+
 
   private static int ne01 = 20; //Number of elements between c01 and c02
   private static int ne02 = 20; //Number of elements between c02 and c03
@@ -126,9 +129,9 @@ public class BemCsdaBocca1990 extends BemModelInstance {
 
   private static double p = 1000.0;
 
-  // private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.13 };
+//   private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.13 };
   // private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.26 };
-  // private static Double[] dispCtrlParameters = new Double[] { 3., 1., -0.13 };
+//   private static Double[] dispCtrlParameters = new Double[] { 3., 1., -0.13 };
 //    private static Double[] dispCtrlParameters = new Double[] { 2., 1., -0.13 };
 
 //  private static Double[] dispCtrlParameters = new Double[] { 1., 2., -0.2 };
@@ -138,7 +141,15 @@ public class BemCsdaBocca1990 extends BemModelInstance {
 //private static Double[] dispCtrlParameters = new Double[] { 17., 2., -0.13 };
 //  private static Double[] dispCtrlParameters = new Double[] { 7., 2., -0.13 };
 //  private static Double[] dispCtrlParameters = new Double[] { 8., 2., -0.13 };
-private static Double[] dispCtrlParameters = new Double[] { 24., 1., -0.13 };
+  
+private static double ld2 = 1.08; //Linear size for loads distribution
+//private static Double[] dispCtrlParameters = new Double[] { 2., 1., -0.1 };
+//private static Double[] dispCtrlParameters = new Double[] { 2., 1., -0.13 };
+//  private static Double[] dispCtrlParameters = new Double[] { 20., 1., -0.1 };
+//  private static Double[] dispCtrlParameters = new Double[] { 8., 2., -0.13 };
+  
+private static Double[] dispCtrlParameters = new Double[] { 11., 1., -0.13 };
+//private static Double[] dispCtrlParameters = new Double[] { 3., 1., -0.13 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -161,16 +172,25 @@ private static Double[] dispCtrlParameters = new Double[] { 24., 1., -0.13 };
     GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d(0.5 * (l - w), 0.0)); 
     cornersGeometryI.add(c03);
     
-    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, new IPoint3d(0.5 * (l - w), a - e1)); 
+//    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, new IPoint3d(0.5 * (l - w), a - e1)); 
+//    cornersGeometryI.add(c04);
+    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, new IPoint3d(0.5 * (l - w), a - e)); 
     cornersGeometryI.add(c04);
     
-    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d(0.5 * (l - e2), a)); 
+//    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d(0.5 * (l - e2), a)); 
+//    cornersGeometryI.add(c05);
+    
+    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d((0.5 * (l - w)) + e, a)); 
     cornersGeometryI.add(c05);
     
-    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(0.5 * (l + e2), a)); 
+//    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(0.5 * (l + e2), a)); 
+//    cornersGeometryI.add(c06);
+    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d((0.5 * (l + w)) - e, a)); 
     cornersGeometryI.add(c06);
     
-    GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(0.5 * (l + w), a - e1)); 
+//    GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(0.5 * (l + w), a - e1)); 
+//    cornersGeometryI.add(c07);
+    GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(0.5 * (l + w), a - e)); 
     cornersGeometryI.add(c07);
     
     GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, new IPoint3d(0.5 * (l + w), 0.0)); 
@@ -197,16 +217,24 @@ private static Double[] dispCtrlParameters = new Double[] { 24., 1., -0.13 };
     GeometryCorner c15 = new GeometryCorner("c15", Mesh.BPV_FF, new IPoint3d(0.5 * (l + w), b)); 
     cornersGeometryI.add(c15);
     
-    GeometryCorner c16 = new GeometryCorner("c16", Mesh.BPV_FF, new IPoint3d(0.5 * (l + w), b - a + e1)); 
+//    GeometryCorner c16 = new GeometryCorner("c16", Mesh.BPV_FF, new IPoint3d(0.5 * (l + w), b - a + e1)); 
+//    cornersGeometryI.add(c16);
+    GeometryCorner c16 = new GeometryCorner("c16", Mesh.BPV_FF, new IPoint3d(0.5 * (l + w), b - a + e)); 
     cornersGeometryI.add(c16);
     
-    GeometryCorner c17 = new GeometryCorner("c17", Mesh.BPV_FF, new IPoint3d(0.5 * (l + e2), b - a)); 
+//    GeometryCorner c17 = new GeometryCorner("c17", Mesh.BPV_FF, new IPoint3d(0.5 * (l + e2), b - a)); 
+//    cornersGeometryI.add(c17);
+    GeometryCorner c17 = new GeometryCorner("c17", Mesh.BPV_FF, new IPoint3d((0.5 * (l + w)) - e, b - a)); 
     cornersGeometryI.add(c17);
     
-    GeometryCorner c18 = new GeometryCorner("c18", Mesh.BPV_FF, new IPoint3d(0.5 * (l - e2), b - a)); 
+//    GeometryCorner c18 = new GeometryCorner("c18", Mesh.BPV_FF, new IPoint3d(0.5 * (l - e2), b - a)); 
+//    cornersGeometryI.add(c18);
+    GeometryCorner c18 = new GeometryCorner("c18", Mesh.BPV_FF, new IPoint3d((0.5 * (l - w)) + e, b - a)); 
     cornersGeometryI.add(c18);
     
-    GeometryCorner c19 = new GeometryCorner("c19", Mesh.BPV_FF, new IPoint3d(0.5 * (l - w), b - a + e1)); 
+//    GeometryCorner c19 = new GeometryCorner("c19", Mesh.BPV_FF, new IPoint3d(0.5 * (l - w), b - a + e1)); 
+//    cornersGeometryI.add(c19);
+    GeometryCorner c19 = new GeometryCorner("c19", Mesh.BPV_FF, new IPoint3d(0.5 * (l - w), b - a + e)); 
     cornersGeometryI.add(c19);
     
     GeometryCorner c20 = new GeometryCorner("c20", Mesh.BPV_FF, new IPoint3d(0.5 * (l - w), b)); 
@@ -224,16 +252,24 @@ private static Double[] dispCtrlParameters = new Double[] { 24., 1., -0.13 };
     GeometryCorner c24 = new GeometryCorner("c24", Mesh.BPV_FF, new IPoint3d(0.0, b)); 
     cornersGeometryI.add(c24);
 
-    GeometryCorner c25 = new GeometryCorner("c25", new IPoint3d((0.5 * (l + e2)) + e1, a + (0.5 * (w - e2)))); 
+//    GeometryCorner c25 = new GeometryCorner("c25", new IPoint3d((0.5 * (l + e2)) + e1, a + (0.5 * (w - e2)))); 
+//    cornersGeometryI.add(c25);
+    GeometryCorner c25 = new GeometryCorner("c25", new IPoint3d(0.5 * (l + w), a + e)); 
     cornersGeometryI.add(c25);
     
-    GeometryCorner c26 = new GeometryCorner("c26", new IPoint3d((0.5 * (l + w)) + e1, a - e1 + (0.5 * (w - e2)))); 
+//    GeometryCorner c26 = new GeometryCorner("c26", new IPoint3d((0.5 * (l + w)) + e1, a - e1 + (0.5 * (w - e2)))); 
+//    cornersGeometryI.add(c26);
+    GeometryCorner c26 = new GeometryCorner("c26", new IPoint3d((0.5 * (l + w)) + e, a)); 
     cornersGeometryI.add(c26);
     
-    GeometryCorner c27 = new GeometryCorner("c27", new IPoint3d((0.5 * (l - w)) - e1, b - a + e1 - (0.5 * (w - e2)))); 
+//    GeometryCorner c27 = new GeometryCorner("c27", new IPoint3d((0.5 * (l - w)) - e1, b - a + e1 - (0.5 * (w - e2)))); 
+//    cornersGeometryI.add(c27);
+    GeometryCorner c27 = new GeometryCorner("c27", new IPoint3d((0.5 * (l - w)) - e, b - a)); 
     cornersGeometryI.add(c27);
     
-    GeometryCorner c28 = new GeometryCorner("c28", new IPoint3d((0.5 * (l - e2)) - e1, b - a - (0.5 * (w - e2)))); 
+//    GeometryCorner c28 = new GeometryCorner("c28", new IPoint3d((0.5 * (l - e2)) - e1, b - a - (0.5 * (w - e2)))); 
+//    cornersGeometryI.add(c28);
+    GeometryCorner c28 = new GeometryCorner("c28", new IPoint3d((0.5 * (l - w)), b - a - e)); 
     cornersGeometryI.add(c28);
 
 
@@ -384,9 +420,13 @@ private static Double[] dispCtrlParameters = new Double[] { 24., 1., -0.13 };
 
     double tol = w * 0.00001;
 
-    double x1 = 0.5 * (l + e2) - tol;
+//    double x1 = 0.5 * (l + e2) - tol;
+//    double x2 = 0.5 * (l + w) + tol;
+//    double y1 = a - e1 - tol;
+//    double y2 = a + tol;
+    double x1 = 0.5 * (l + w) - e - tol;
     double x2 = 0.5 * (l + w) + tol;
-    double y1 = a - e1 - tol;
+    double y1 = a - e - tol;
     double y2 = a + tol;
 
     for (int i = 0; i < model.getElementsList().size(); i++) {
@@ -432,10 +472,14 @@ private static Double[] dispCtrlParameters = new Double[] { 24., 1., -0.13 };
     }
     
     
+//    x1 = 0.5 * (l - w) - tol;
+//    x2 = 0.5 * (l - e2) + tol;
+//    y1 = b - a - tol;
+//    y2 = b - a + e1 + tol;
     x1 = 0.5 * (l - w) - tol;
-    x2 = 0.5 * (l - e2) + tol;
+    x2 = 0.5 * (l - w) + e + tol;
     y1 = b - a - tol;
-    y2 = b - a + e1 + tol;
+    y2 = b - a + e + tol;
 
     for (int i = 0; i < model.getElementsList().size(); i++) {
 
