@@ -44,7 +44,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class BidissipativeMaterial extends Material implements Damageable, Serializable {
+public class BidissipativeMaterial extends DamageableMaterial implements Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 

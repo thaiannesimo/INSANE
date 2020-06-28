@@ -45,7 +45,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class LemaitreChabocheMaterial extends Material implements Damageable, Serializable {
+public class LemaitreChabocheMaterial extends DamageableMaterial implements Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
