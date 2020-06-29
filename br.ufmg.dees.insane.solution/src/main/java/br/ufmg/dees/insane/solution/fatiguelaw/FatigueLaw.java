@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.solution.fatiguelaw;
 
 /**
- * A class defining a Fatigue crack growth Life Cycle Estimation Law.
+ * An interface defining a Fatigue crack growth Life Cycle Estimation Law.
  * @author Mohammad Malekan
  * @since June 2020
  */
@@ -51,7 +51,7 @@ public interface FatigueLaw {
   public double getParameterC();
   
   /**
-   * Sets M parameter
+   * Sets C parameter
    * @param paramC C parameter
    */
   public void setParameterC(double paramC);
