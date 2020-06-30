@@ -126,6 +126,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.Radial;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
@@ -305,6 +306,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       //Fill the nodes list
       this.fillNodesListFromFile(elmDiscreteModel, ns);
 
+      this.fillIntegrationCellsVerticesListFromFile(elmDiscreteModel, ns);
+      
       //Fill the integration domains list
       this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
 
@@ -869,6 +872,73 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
   }
 
+  public void fillIntegrationCellsVerticesListFromFile(OMElement omElement, String ns) {
+	  try {
+
+		  OMElement xmlElement;
+		  String text;
+		  
+	      //Read the <IntegrationDomainsList>
+	      OMElement elmVerticesList = omElement.getFirstChildWithName(
+	    		  new QName(ns, "IntegrationCellsVerticesList"));
+	      if (!(elmVerticesList == null)) {
+
+	        //Iterator for the <Vertex>
+	        @SuppressWarnings("unchecked")
+			Iterator<OMElement> verticesIterator = elmVerticesList.getChildElements();
+	        while (verticesIterator.hasNext()) {
+	        	//This <IntegrationDomain>
+	            OMElement elmVertex = verticesIterator.next();
+	            if (!(elmVertex == null) && elmVertex.getLocalName().trim().equals("Vertex")) {
+
+	            	//The label
+	                String label = elmVertex.getAttributeValue(new QName(null, "label")).trim();
+	                //The <Coord>
+	                xmlElement = elmVertex.getFirstChildWithName(new QName(ns, "Coord"));
+	                IPoint3d coord = null;
+	                if (!(xmlElement == null)) {
+	                  text = xmlElement.getText().trim();
+	                  coord = new IPoint3d();
+	                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+	                  coord.setX(Double.parseDouble(stk.nextToken()));
+	                  coord.setY(Double.parseDouble(stk.nextToken()));
+	                  if (stk.hasMoreTokens()) {
+	                    coord.setZ(Double.parseDouble(stk.nextToken()));
+	                  }
+	                } //End of <Coord>	
+	                IntegrationCellVertex vertex = new IntegrationCellVertex(label, coord); 	
+	                
+	                xmlElement = elmVertex.getFirstChildWithName(new QName(ns, "ContainingVertex"));
+	                if (!(xmlElement == null)) {
+	                	String vertexId = xmlElement.getText().trim();
+	                	Vertex containingVertex = this.discreteModel.getDomainTopology().getVertex(vertexId);
+	                	vertex.setContainingVertex(containingVertex);
+	                }
+	                xmlElement = elmVertex.getFirstChildWithName(new QName(ns, "ContainingFace"));
+	                if (!(xmlElement == null)) {
+	                	String faceId = xmlElement.getText().trim();
+	                	Face containingFace = this.discreteModel.getDomainTopology().getFace(faceId);
+	                	vertex.setContainingFace(containingFace);
+	                }
+	                xmlElement = elmVertex.getFirstChildWithName(new QName(ns, "ContainingEdge"));
+	                if (!(xmlElement == null)) {
+	                	String edgeId = xmlElement.getText().trim();
+	                	Edge containingEdge = this.discreteModel.getDomainTopology().getEdge(edgeId);
+	                	vertex.setContainingEdge(containingEdge);
+	                }
+	                
+	                this.discreteModel.addIntegrationCellsVertex(vertex);
+	            }
+	            
+	        }//End while over vertices
+	      }
+	      
+	            
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+  }
+  
   /**
    * Fills the list of integration domains from the input file.
    * @param omElement the child of the XML containing the integration domains list
@@ -1057,23 +1127,43 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                   //The <Incidence>
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Incidence"));
                   if (!(xmlElement == null)) {
-                    //Iterator over the points of the incidence
-                    Iterator<OMElement> incidenceIterator = xmlElement.getChildElements();
-                    while (incidenceIterator.hasNext()) {
-                      OMElement elmPoint = incidenceIterator.next();
-                      if (!(elmPoint == null) && elmPoint.getLocalName().trim().equals("Point")) {
-                        point = new IPoint3d();
-                        text = elmPoint.getText().trim();
-                        StringTokenizer stk = new StringTokenizer(text, " ");
-                        point.setX(Double.parseDouble(stk.nextToken()));
-                        point.setY(Double.parseDouble(stk.nextToken()));
-                        if (stk.hasMoreTokens()) {
-                          point.setZ(Double.parseDouble(stk.nextToken()));
-                        }
-                        intCell.addVertex(point);
-                      }
-                    }
-
+                	  
+                	  if (!(xmlElement.getFirstChildWithName(new QName(ns, "Point")) == null)) {
+                		  /*
+                		   * Previous xml format, where the incidence of the integration cells 
+                		   * was entered directly as coordinates. Maintained for backwards 
+                		   * compatibility with existent input files.
+                		   */
+                		  int vertexLabelCounter = 0;
+                		  Iterator<OMElement> incidenceIterator = xmlElement.getChildElements();
+                          while (incidenceIterator.hasNext()) {
+                            OMElement elmPoint = incidenceIterator.next();
+                            if (!(elmPoint == null) && elmPoint.getLocalName().trim().equals("Point")) {
+                              point = new IPoint3d();
+                              text = elmPoint.getText().trim();
+                              StringTokenizer stk = new StringTokenizer(text, " ");
+                              point.setX(Double.parseDouble(stk.nextToken()));
+                              point.setY(Double.parseDouble(stk.nextToken()));
+                              if (stk.hasMoreTokens()) {
+                                point.setZ(Double.parseDouble(stk.nextToken()));
+                              }
+                              vertexLabelCounter++;
+                              IntegrationCellVertex vertex = new IntegrationCellVertex(
+                            		  String.valueOf(vertexLabelCounter), point);
+                              intCell.addVertex(vertex);
+                            }
+                          }  
+                	  } else {
+                		  text = xmlElement.getText().trim();
+                		  StringTokenizer stk = new StringTokenizer(text, " ");
+                		  while (stk.hasMoreTokens()) {
+                			  IntegrationCellVertex vertex = this.discreteModel.
+                					  getIntegrationCellsVertex(stk.nextToken());
+                			  intCell.addVertex(vertex);
+                		  }
+                	  }
+                	  
+                	  
                   } //End of the <Incidence>
 
                   //The <CellValues>
@@ -1409,6 +1499,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     //Fill the <NodesList>
     this.fillFileFromNodesInputData();
+    
+  //Fill the <IntegrationCellsVerticesList>
+    this.fillFileFromIntegrationCellsVerticesInputData();
 
     //Fill the <IntegrationDomainsList>
     this.fillFileFromIntegrationDomainsInputData();
@@ -3631,6 +3724,57 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
   }
 
+  public void fillFileFromIntegrationCellsVerticesInputData() {
+	  try {
+	      // Creating formator
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+	      fmt.applyPattern("0.000000000000000000E00");
+
+	      // All the objects which will be serializes are referenced here
+	      OMFactory fac = Persistence.getFac();
+
+	      //Creating the child <IntegrationCellsVerticesList>
+	      OMElement elmIntegrationCellsVerticesList = fac.createOMElement("IntegrationCellsVerticesList", Persistence.getOmNs());
+	      this.elmDiscreteModel.addChild(elmIntegrationCellsVerticesList);
+
+	      //Create each <Vertex>
+	      for (IntegrationCellVertex vertex : this.discreteModel.getIntegrationCellsVertices()) {
+	    	  OMElement elmVertex = fac.createOMElement("Vertex", Persistence.getOmNs());
+	    	  elmVertex.addAttribute("label", vertex.getLabel(), null);
+	    	  
+	    	  // Creating <Coord>
+	          OMElement elmCoord = fac.createOMElement("Coord", Persistence.getOmNs());
+	          elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(vertex.getPoint().getX()))));
+	          elmCoord.addChild(fac.createOMText(" "));
+	          elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(vertex.getPoint().getY()))));
+	          elmCoord.addChild(fac.createOMText(" "));
+	          elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(vertex.getPoint().getZ()))));
+	          elmVertex.addChild(elmCoord);
+	          
+	          //Adding the object where the vertex lies on
+	          if (vertex.getContainingVertex() != null) {
+	        	  OMElement elmContainingVertex = fac.createOMElement("ContainingVertex", Persistence.getOmNs());
+	        	  elmContainingVertex.addChild(fac.createOMText(vertex.getContainingVertex().getId()));
+	          }
+	          if (vertex.getContainingFace() != null) {
+	        	  OMElement elmContainingFace = fac.createOMElement("ContainingFace", Persistence.getOmNs());
+	        	  elmContainingFace.addChild(fac.createOMText(vertex.getContainingFace().getId()));
+	          }
+	          if (vertex.getContainingEdge() != null) {
+	        	  OMElement elmContainingEdge = fac.createOMElement("ContainingEdge", Persistence.getOmNs());
+	        	  elmContainingEdge.addChild(fac.createOMText(vertex.getContainingEdge().getId()));
+	          }
+	    	  
+	    	  elmIntegrationCellsVerticesList.addChild(elmVertex);
+	      }
+	    } catch (Exception e) {
+	      System.out.println("Error fill file from integration domains input data!");
+	    }
+  }
+  
   /**
    * Fill the list of integration domains.
    */
@@ -3761,19 +3905,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           OMElement elmIncidence = fac.createOMElement("Incidence", Persistence.getOmNs());
           elmIntCell.addChild(elmIncidence);
           //Loop over the points defining the incidence
-          ListIterator<IPoint3d> incidencePoints = intCell.getIncidence().listIterator();
-          IPoint3d point;
-          while (incidencePoints.hasNext()) {
-            point = incidencePoints.next();
-            //Create each <Point>
-            OMElement elmPoint = fac.createOMElement("Point", Persistence.getOmNs());
-            elmIncidence.addChild(elmPoint);
-            fmt.applyPattern("0.000000000000000000E00");
-            elmPoint.addChild(fac.createOMText(String.valueOf(fmt.format(point.getX()))));
-            elmPoint.addChild(fac.createOMText(" "));
-            elmPoint.addChild(fac.createOMText(String.valueOf(fmt.format(point.getY()))));
-            elmPoint.addChild(fac.createOMText(" "));
-            elmPoint.addChild(fac.createOMText(String.valueOf(fmt.format(point.getZ()))));    
+          ListIterator<IntegrationCellVertex> vertices = intCell.getIncidence().listIterator();
+          while (vertices.hasNext() ) {
+        	  IntegrationCellVertex vertex = vertices.next();
+        	  elmIncidence.addChild(fac.createOMText(vertex.getLabel()));
+        	  if (vertices.hasNext()) {
+        		  elmIncidence.addChild(fac.createOMText(" "));
+        	  }
           }
 
           //Set the <CellValues>
