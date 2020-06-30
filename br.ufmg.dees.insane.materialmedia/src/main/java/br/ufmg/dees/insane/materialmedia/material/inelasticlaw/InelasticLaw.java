@@ -93,6 +93,14 @@ public abstract class InelasticLaw implements Serializable {
   private double damageThreshold = 1.0;
   private double rateThreshold = 1.0;
   protected static final double ZERO = 0.000000001;
+  /* DamageLawExponentialElastic*/
+  /** Last elastic strain for reference in elastic unload and reload */
+  public static final String EPS_0 = "EPS_0";
+  /** Last elastic stress for reference in elastic unload and reload */
+  public static final String SIGMA_0 = "SIGMA_0";
+  /** Strain on the reload point */
+  public static final String EPS_RELOAD = "EPS_RELOAD";
+
 
   /**
    * Constructs a InelasticLaw.
@@ -374,4 +382,23 @@ public abstract class InelasticLaw implements Serializable {
     return inelasticLawValues;
   }
 
+  public double getAuxDamageUnload(double eps, double kappa) {
+    double auxD = 0.0;
+    return auxD;
+  }
+  
+  public double getAuxDamageReload(double eps, double kappa) {
+    double auxD = 0.0;
+    return auxD;
+  }
+
+  public double getAuxInelasticModulusUnload(double eps, double kappa) {
+    double auxI = 0.0;
+    return auxI;
+  }
+  
+  public double getAuxInelasticModulusReload(double eps, double kappa) {
+    double auxI = 0.0;
+    return auxI;
+  }
 }

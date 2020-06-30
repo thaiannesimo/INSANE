@@ -101,10 +101,9 @@ public class EdgesComposer implements Composable {
     edgesDraw = new ArrayList<LineDraw>();
     for (int i = 0; i < this.edges.size(); i++) {
       Edge edge = this.edges.get(i);
-
-      boolean cntrl = edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision().getValues().containsKey("info");
+      boolean cntrl = edge.getLeftHalfEdge().getLoop().getFace().getSolid().getValues().containsKey("info");
       if (cntrl) {
-        String info = (String) edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision().getValue("info");
+        String info = (String) edge.getLeftHalfEdge().getLoop().getFace().getSolid().getValue("info");
         if (info.equals("Reinforcement_Bar")) {
           LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
           line.setWidth(3.0f);

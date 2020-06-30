@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -322,7 +323,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
           Edge edge = edges.get(j);
 
-          ArrayList<Face> aux = model.getFacesWithTheEdge(edge);
+          ArrayList<Face> aux = model.getFaces(edge);
 
           for (int k = 0; k < aux.size(); k++) {
 
@@ -454,8 +455,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
               verticesAux.add(v1Start);
               verticesAux.add(v2Start);
               verticesAux.add(v1End);
-
-              model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
+              Solid solid = new Solid((model.getFacesList().size() + 1) + "");
+              model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "",solid);
               model.getFacesList().getLast().getValues().put("Interface", true);
 
               verticesAux = new LinkedList<Vertex>();
@@ -463,8 +464,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
               verticesAux.add(v2Start);
               verticesAux.add(v2End);
               verticesAux.add(v1End);
-
-              model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
+              solid = new Solid((model.getFacesList().size() + 1) + "");
+              model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "",solid);
               model.getFacesList().getLast().getValues().put("Interface", true);
 
               // }else {

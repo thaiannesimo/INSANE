@@ -746,6 +746,18 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     dv[1] = cW2;
     IVector dam = new IVector(dv);
     cv.put(Degeneration.DAMAGE_VALUES, dam);
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, dam);
+  }
+  
+  /**
+   * Returns the constitutive variables labels.
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getConstitutiveVariablesLabels() {
+    String[] labels = new String[2];
+    labels[0] = MlfoCmFixedScPlaneStressFilter.W_1;
+    labels[1] = MlfoCmFixedScPlaneStressFilter.W_2;
+    return labels;
   }
 
   @Override
@@ -798,7 +810,7 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     cv.put(Degeneration.EIGENVALUES_IVAR, new Tensor(2));
     cv.put(Degeneration.EIGENVALUES_DIVAR, new Tensor(2));
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(2));
-
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
   @Override
@@ -814,7 +826,8 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
     previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, cv.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1));
     previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, cv.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2));
-    
+    previous.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, cv.get(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1));
+    previous.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2, cv.get(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2));
   }
 
 }

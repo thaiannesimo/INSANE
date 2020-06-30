@@ -89,7 +89,7 @@ public class RemoveEdge {
         }
 
         // deleting the faces that contain this edge
-        facesList = dataStructure.getFacesWithTheEdge(edge);
+        facesList = dataStructure.getFaces(edge);
         for (int j = 0; j < facesList.size(); j++) {
           RemoveFace opKf = new RemoveFace(dataStructure);
           face = facesList.get(j);

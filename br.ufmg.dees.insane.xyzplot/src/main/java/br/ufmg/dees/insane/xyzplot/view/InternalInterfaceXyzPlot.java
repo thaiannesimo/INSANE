@@ -49,7 +49,9 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.plotmodel.PlotModel;
 import br.ufmg.dees.insane.xyzplot.controller.XyzPlotController;
 import br.ufmg.dees.insane.xyzplot.view.command.AddSequencesCommand;
+import br.ufmg.dees.insane.xyzplot.view.command.BackwardIndexCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.ControlSequencesDialogCommand;
+import br.ufmg.dees.insane.xyzplot.view.command.ForwardIndexCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.ListDataCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.OpenMaxValuesCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.OpenPlotModelCommand;
@@ -61,6 +63,7 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
 import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -70,8 +73,10 @@ import java.util.Observer;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
+import javax.swing.JComboBox;
 import javax.swing.JMenu;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
@@ -102,6 +107,9 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
   private final Command openMaxValuesCmd = new OpenMaxValuesCommand(this);
   private final Command listDataCmd = new ListDataCommand(this);
 
+  private final Command forwardIndexCmd = new ForwardIndexCommand(this);
+  private final Command backwardIndexCmd = new BackwardIndexCommand(this);
+  
   // Command Zoom
   private Command redrawCmd = new RedrawCommand(this);
   private Command zoomCmd = new ZoomCommand(this);
@@ -123,6 +131,14 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
   private static CmdButton controlSeqs = new CmdButton("ControlSeqs");
   private static CmdButton addSeqs = new CmdButton("AddSequences");
   private static CmdButton openMaxValues = new CmdButton("OpenMaxValues");
+  
+  //Navigation buttons
+  private static JToolBar indexModeToolBar = new JToolBar();
+  private static CmdButton forwardIndexButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowRight.gif")));
+  private static JTextField currentStepField = new JTextField();
+  private static CmdButton backwardIndexButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowLeft.gif")));
+  private static CmdButton goToIndexButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GoToStep.gif")));
+  private static JComboBox<String> setIndexField = new JComboBox<String>();
 
   // Tool bar zoom
   private static JToolBar zoomToolBar = new JToolBar();
@@ -457,10 +473,75 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
     listData.setCommand(listDataCmd);
     listData.removeListeners();
     listData.addActionListener(this);
+    
+
+ // Setting stepModeBar tool bar
+    indexModeToolBar.removeAll();
+    indexModeToolBar.setFloatable(true);
+    indexModeToolBar.setSize(new Dimension(300, 30));
+    indexModeToolBar.setMaximumSize(new Dimension(300, 30));
+    indexModeToolBar.setMinimumSize(new Dimension(300, 30));
+    indexModeToolBar.setPreferredSize(new Dimension(300, 30));
+
+    indexModeToolBar.add(backwardIndexButton);
+    setDimensionButtons(backwardIndexButton);
+    backwardIndexButton.setToolTipText("Backward");
+    backwardIndexButton.setCommand(backwardIndexCmd);
+    backwardIndexButton.setMnemonic(KeyEvent.VK_B);
+    backwardIndexButton.removeListeners();
+    backwardIndexButton.addActionListener(this);
+
+//    // currentStepField.setColumns(10);
+//    // currentStepField.setFormat(numberFormat);
+//    currentStepField.setText(((PostpViewState) ((IView) this.view).getViewState()).getCurrentStep());
+//    currentStepField.setSize(40, 30);
+//    currentStepField.setMinimumSize(new Dimension(40, 30));
+//    currentStepField.setMaximumSize(new Dimension(40, 30));
+//    currentStepField.setPreferredSize(new Dimension(40, 30));
+//    currentStepField.setEditable(false);
+//    currentStepField.setBackground(Color.WHITE);
+//    currentStepField.setHorizontalAlignment(JTextField.CENTER);
+//    currentStepField.setToolTipText("Current Step");
+//    // currentStepField.removeListeners();
+//    currentStepField.addActionListener(this);
+//    indexModeToolBar.add(currentStepField);
+//
+    indexModeToolBar.add(forwardIndexButton);
+    setDimensionButtons(forwardIndexButton);
+    forwardIndexButton.setToolTipText("Next Step");
+    forwardIndexButton.setCommand(forwardIndexCmd);
+    forwardIndexButton.setMnemonic(KeyEvent.VK_F);
+    forwardIndexButton.removeListeners();
+    forwardIndexButton.addActionListener(this);
+//
+//    indexModeToolBar.add(new JLabel("   "));
+//
+//    indexModeToolBar.add(goToIndexButton);
+//    setDimensionButtons(goToIndexButton);
+//    goToIndexButton.setToolTipText("Set Step");
+//    goToIndexButton.setCommand(setStepCmd);
+//    goToIndexButton.removeListeners();
+//    goToIndexButton.addActionListener(this);
+//
+//    setIndexField.setSize(60, 30);
+//    setIndexField.setMinimumSize(new Dimension(60, 30));
+//    setIndexField.setMaximumSize(new Dimension(60, 30));
+//    setIndexField.setPreferredSize(new Dimension(60, 30));
+//    setIndexField.setEditable(false);
+//    setIndexField.setBackground(Color.WHITE);
+//    setIndexField.setAutoscrolls(true);
+//    setIndexField.setModel(new DefaultComboBoxModel(stepLabels));
+//    stepModeToolBar.add(setIndexField);
+//    setIndexField.setToolTipText("Set Step");
+//    
+    
+    
+    
 
     // Setting tool bar
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(settingsBar);
+    tbs.add(indexModeToolBar);
 
     return tbs;
   }

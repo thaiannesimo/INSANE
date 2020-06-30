@@ -37,8 +37,8 @@ import java.util.ListIterator;
 
 /**
  * A class representing a FEM model.
- * @author Flavio Fonseca, Roque Pitangueira, Luciana Camara
- * @since September 2003, last modified August 2012
+ * @author Flavio Fonseca, Roque Pitangueira, Luciana Camara, Samir Saliba
+ * @since September 2003, last modified April 2020
  */
 public class FemModel extends Model implements java.io.Serializable {
 
@@ -135,6 +135,14 @@ public class FemModel extends Model implements java.io.Serializable {
       }
     }
     return keys;
+  }
+  
+  /**
+   * Remove the specified element of the list.
+   * @param label the label of the element
+   */
+  public void removeElement(String label) {
+    this.getElementsList().remove(getElement(label));
   }
 
 }

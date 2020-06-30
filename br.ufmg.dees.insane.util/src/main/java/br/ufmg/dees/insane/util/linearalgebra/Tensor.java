@@ -372,6 +372,22 @@ public class Tensor implements Serializable {
     t.setValue(c);
     return t;
   }
+  
+  /**
+   * Performs the tensor contraction C = Ai Bi. The Unit Testing was performed in this method.
+   * 
+   * @param a a first order tensor
+   * @param b a first order tensor
+   * @return a zero order tensor
+   */
+  public double getSecondOrderTrace() {
+    int dimI = this.getDimension()[0];
+    double trace = 0;
+    for (int i = 1; i < dimI + 1; i++) {
+      trace += this.getValue(i,i);
+    }
+    return trace;
+  }
 
   /**
    * Performs the tensor contraction Cj = Ai Bij, where A is this tensor. The Unit Testing was performed in this method.
