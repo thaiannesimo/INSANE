@@ -5,8 +5,10 @@ package br.ufmg.dees.insane.assembler;
 
 import static org.junit.Assert.*;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -19,13 +21,13 @@ import org.junit.Before;
 import org.junit.Test;
 
 /**
- * @author Hugo Mouro Leão.
+ * @author Hugo Mouro Leao.
  *
  */
 public class PhaseFieldTest {
   
   
-  private PhaseFieldFemAssembler assembler;
+  private StgPFFemAssembler assembler;
   private Model model;
 
   /**
@@ -33,7 +35,7 @@ public class PhaseFieldTest {
    */
   @Before
   public void setUp() throws Exception {
-    this.assembler = new PhaseFieldFemAssembler();
+    this.assembler = new StgPFFemAssembler();
     this.model = new FemModel();
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
@@ -85,10 +87,27 @@ public class PhaseFieldTest {
     model.add(node);
     assembler.setModel(model);
     assembler.numberEquations();
+    
+    Element elm = Element.createInstance("ParametricElement.Quadrilateral");
+    elm.setLabel("element");
+    elm.addNode(model.getNode("1"));
+    elm.addNode(model.getNode("2"));
+    elm.addNode(model.getNode("3"));
+    elm.addNode(model.getNode("4"));
+    
+    AnalysisModel am = AnalysisModel.createInstance("PlanePhaseField");
+    model.setGlobalAnalysisModel(am);
+    elm.setAnalysisModel(am);
+    elm.setGlobalAnalysisModel(am);
+    elm.setDofLabels();
+    elm.setElementGlobalIndexes();
+    model.add(elm);
+    model.getElement("element").setDofLabels();
+    
   }
 
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#numberEquations()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#numberEquations()}.
    */
   @Test
   public void testNumberEquations() {
@@ -98,7 +117,7 @@ public class PhaseFieldTest {
     ArrayList<Integer> eq = new ArrayList<Integer>();
     eq.add(-1);
     eq.add(-2);
-    eq.add(-5);
+    eq.add(-1);
     
     for (int i = 0; i < ipv.getSize(); i++) {
       int num = ipv.getPointValue().get(i);
@@ -113,7 +132,7 @@ public class PhaseFieldTest {
     eq = new ArrayList<Integer>();
     eq.add(1);
     eq.add(-3);
-    eq.add(5);
+    eq.add(1);
     
     for (int i = 0; i < ipv.getSize(); i++) {
       int num = ipv.getPointValue().get(i);
@@ -126,7 +145,7 @@ public class PhaseFieldTest {
     eq = new ArrayList<Integer>();
     eq.add(2);
     eq.add(3);
-    eq.add(6);
+    eq.add(2);
     
     for (int i = 0; i < ipv.getSize(); i++) {
       int num = ipv.getPointValue().get(i);
@@ -139,17 +158,50 @@ public class PhaseFieldTest {
     eq = new ArrayList<Integer>();
     eq.add(-4);
     eq.add(4);
-    eq.add(-6);
+    eq.add(-2);
     
     for (int i = 0; i < ipv.getSize(); i++) {
       int num = ipv.getPointValue().get(i);
       assertEquals(eq.get(i), num, 0.0);
     }
-        
-    //Verifying the last displacement equations
-    assertEquals(-4, assembler.getLastDispNegativeEquations(), 0.0);
-    assertEquals(4, assembler.getLastDispPositiveEquations(), 0.0);
+    
+    //Verifying the size of vectors
+    assertEquals(4, assembler.getSizeOfXu(), 0.0);
+    assertEquals(4, assembler.getSizeOfXp(), 0.0);
+    assertEquals(2, assembler.getSizeOfXufi(), 0.0);
+    assertEquals(2, assembler.getSizeOfXpfi(), 0.0);
     
   }
+  
+  /**
+   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getElementEquations()}.
+   */
+  @Test
+  public void testGetElementEquations() {
+    int[] equation = assembler.getElementEquations(model.getElement("element"));
+    
+    assertEquals(-1, equation[0], 0.0);
+    assertEquals(-2, equation[1], 0.0);
+    assertEquals(1, equation[2], 0.0);
+    assertEquals(-3, equation[3], 0.0);
+    assertEquals(2, equation[4], 0.0);
+    assertEquals(3, equation[5], 0.0);
+    assertEquals(-4, equation[6], 0.0);
+    assertEquals(4, equation[7], 0.0); 
+  }
+  
+  /**
+   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getPFElementEquations()}.
+   */
+  @Test
+  public void testGetPFElementEquations() {
+    int[] equation = assembler.getPFElementEquations(model.getElement("element"));
+    
+    assertEquals(-1, equation[0], 0.0);
+    assertEquals(1, equation[1], 0.0);
+    assertEquals(2, equation[2], 0.0);
+    assertEquals(-2, equation[3], 0.0);
+  }
+
 
 }
