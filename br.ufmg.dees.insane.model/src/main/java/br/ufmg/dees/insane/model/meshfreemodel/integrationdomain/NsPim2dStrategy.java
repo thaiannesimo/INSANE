@@ -238,7 +238,8 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
 						 * to a boundary edge
 						 */
 						this.addIntegrationCell(String.valueOf(cellCounter), firstVertex, secondVertex, 
-								secondVertex.getContainingFace(), smoothingDomain, centroid);
+								secondVertex.getContainingFace(), smoothingDomain, centroid,
+								secondVertex.getContainingEdge());
 						
 					} else if (secondVertex.getContainingVertex() != null) {
 						/*
@@ -246,7 +247,8 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
 						 * to a boundary edge
 						 */
 						this.addIntegrationCell(String.valueOf(cellCounter), firstVertex, secondVertex, 
-								firstVertex.getContainingFace(), smoothingDomain, centroid);
+								firstVertex.getContainingFace(), smoothingDomain, centroid, 
+								firstVertex.getContainingEdge());
 					} else {
 						/*
 						 * Internal cell. It must use the node as control 

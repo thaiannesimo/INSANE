@@ -185,37 +185,6 @@ public class CsPimTriangular2dStrategy extends Smoothed2dStrategy {
 	}
 
 	/**
-	 * 
-	 * @param index
-	 * @param vertex1
-	 * @param vertex2
-	 * @param face
-	 * @param smoothingDomain
-	 * @param normalVectorControlPoint
-	 * @param edge
-	 */
-	protected void addIntegrationCell(String index, IntegrationCellVertex vertex1, IntegrationCellVertex vertex2, 
-			Face face, SmoothingDomain smoothingDomain, IPoint3d normalVectorControlPoint, Edge edge) {
-		UnidimensionalIntCell cell = new UnidimensionalIntCell();
-		cell.setLabel("IC-" + index);
-		cell.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
-		cell.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
-		cell.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
-		cell.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE, face);
-		cell.getDegenerations().get(0).addMeshFreeValue(Degeneration.EDGE, edge);
-		cell.addVertex(vertex1);
-		cell.addVertex(vertex2);
-		cell.setShape(new L2());
-		cell.setIntegrationDomain(smoothingDomain);
-		//Setting the outward normal of the cells
-		cell.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(vertex1.getPoint(), 
-				vertex2.getPoint(), normalVectorControlPoint));
-
-		//Adding the cells to the domain
-		smoothingDomain.addIntegrationCell(cell);
-	}
-
-	/**
 	 * Returns the number of cells.
 	 * @return the number of cells
 	 */

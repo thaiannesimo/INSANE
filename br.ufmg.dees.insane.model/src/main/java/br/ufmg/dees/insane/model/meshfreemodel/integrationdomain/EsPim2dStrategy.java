@@ -181,11 +181,14 @@ public class EsPim2dStrategy extends Smoothed2dStrategy {
 					if (firstVertex.getContainingVertex() != null && secondVertex.getContainingVertex() != null) {
 						/*
 						 * Boundary cell. It must use the centroid of the face as control 
-						 * point for the generation of the normal vector.
+						 * point for the generation of the normal vector. Also, if the 
+						 * cell is a boundary cell, the edge where it lies on is stored in 
+						 * the degeneration of the cell.
 						 */
 						this.addIntegrationCell(String.valueOf(cellCounter), firstVertex, secondVertex, 
 								faces.get(0), smoothingDomain, 
-								((IntegrationCellVertex) faces.get(0).getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX)).getPoint());
+								((IntegrationCellVertex) faces.get(0).getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX)).getPoint(), 
+								edge);
 					} else {
 						/*
 						 * Internal cell. It must use the midpoint of the edge as control 
