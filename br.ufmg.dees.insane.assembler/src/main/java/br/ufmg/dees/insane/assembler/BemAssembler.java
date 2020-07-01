@@ -279,7 +279,9 @@ public abstract class BemAssembler implements Assembler {
 
           public void run() {
             int check = 0;
-            for (Iterator<Node> nl = BemAssembler.this.getModel().getNodesList().iterator(); nl.hasNext();) {
+            int iter = 1;
+            for (Iterator<Node> nl = BemAssembler.this.getModel().getNodesList().iterator();
+                                                                                  nl.hasNext();) {
               final BemNode ccp = (BemNode) nl.next();
 
               if (BemAssembler.this.getCollocationPointCondition(ccp)) {
@@ -287,11 +289,17 @@ public abstract class BemAssembler implements Assembler {
                 if (bLimit <= check && check <= uLimit) {
 
                   BemAssembler.this.assembleMatricesRowsForGivenNode(matrices, ccp);
-                  BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok] \n");
-
+                  
+                  BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok] ");
+                  
+                  if (iter <= nodesPerThread ) {
+                    int a = 100-(100*(uLimit+1-iter)/(nodesPerThread));
+                    BemAssembler.this.print(" <=> +-"+ a + "% do Thread 1\n");
+                    } else {BemAssembler.this.print("\n");
+                  }
                 }
-
                 check++;
+                iter++;
               }
             }
           }
