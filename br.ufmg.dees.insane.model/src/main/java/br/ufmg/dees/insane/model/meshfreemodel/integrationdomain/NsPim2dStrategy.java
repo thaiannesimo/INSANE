@@ -117,7 +117,9 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
 
 		/*
 		 * Generating the vertices associated to the midpoints of the 
-		 * edges of the background cells. 
+		 * edges of the background cells. If the edge lies on the boundary 
+		 * of the discrete model, it is necessary to set its containing 
+		 * face.
 		 */
 		for (Edge edge : this.getDomainDataStructure().getEdgesList()) {
 			Vertex midpoint = edge.getMidPoint();
@@ -173,7 +175,8 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
 			 */
 			ArrayList<IntegrationCellVertex> vertices = new ArrayList<IntegrationCellVertex>();
 			//Getting the vertices associated to the faces connected to the current node
-			for (Face face :  this.getDomainDataStructure().getFaces(nodalVertex)) {
+//			for (Face face :  this.getDomainDataStructure().getFaces(nodalVertex)) {
+			for (Face face :  this.getDomainDataStructure().getFaces(nodalVertex.getId())) {
 				vertices.add((IntegrationCellVertex) face.getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
 			}
 			//Getting the vertices associated to the edges connected to the current vertex.
@@ -198,6 +201,7 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
 				integrationCellVertex.setContainingVertex(nodalVertex);
 				nodalVertex.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
 				vertices.add(integrationCellVertex);
+				this.getModel().addIntegrationCellsVertex(integrationCellVertex);
 			}
 			
 			//Sorting the vertices in a counterclockwise manner
