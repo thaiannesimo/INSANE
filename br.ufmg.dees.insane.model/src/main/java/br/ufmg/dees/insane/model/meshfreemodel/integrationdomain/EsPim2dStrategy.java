@@ -225,6 +225,7 @@ public class EsPim2dStrategy extends Smoothed2dStrategy {
 				//Creating the integration cells
 				int cellCounter = 0;
 				for (int i = 0; i < 4; i++) {
+					cellCounter++;
 					int j = i + 1;
 					if (i == 3) {
 						j = 0;
