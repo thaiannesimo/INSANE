@@ -3758,14 +3758,17 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	          if (vertex.getContainingVertex() != null) {
 	        	  OMElement elmContainingVertex = fac.createOMElement("ContainingVertex", Persistence.getOmNs());
 	        	  elmContainingVertex.addChild(fac.createOMText(vertex.getContainingVertex().getId()));
+	        	  elmVertex.addChild(elmContainingVertex);
 	          }
 	          if (vertex.getContainingFace() != null) {
 	        	  OMElement elmContainingFace = fac.createOMElement("ContainingFace", Persistence.getOmNs());
 	        	  elmContainingFace.addChild(fac.createOMText(vertex.getContainingFace().getId()));
+	        	  elmVertex.addChild(elmContainingFace);
 	          }
 	          if (vertex.getContainingEdge() != null) {
 	        	  OMElement elmContainingEdge = fac.createOMElement("ContainingEdge", Persistence.getOmNs());
 	        	  elmContainingEdge.addChild(fac.createOMText(vertex.getContainingEdge().getId()));
+	        	  elmVertex.addChild(elmContainingEdge);
 	          }
 	    	  
 	    	  elmIntegrationCellsVerticesList.addChild(elmVertex);
