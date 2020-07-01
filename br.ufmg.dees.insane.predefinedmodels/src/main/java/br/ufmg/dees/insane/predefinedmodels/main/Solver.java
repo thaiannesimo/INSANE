@@ -113,8 +113,8 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 0;  //@ nível de discretização: maior => mais elementos
-  private static Integer discretizationFactorFinal = 0;   //@ nível de discretização: maior => mais elementos
+  private static Integer discretizationFactorInitial = 1;  //@ nível de discretização: maior => mais elementos
+  private static Integer discretizationFactorFinal = 1;   //@ nível de discretização: maior => mais elementos
   private static Integer discretizationFactorStep = 1;   //@ num. discretizações - progressiva a partir de um inicial
 
   private static Integer numberOfStepsInitial = 300;
