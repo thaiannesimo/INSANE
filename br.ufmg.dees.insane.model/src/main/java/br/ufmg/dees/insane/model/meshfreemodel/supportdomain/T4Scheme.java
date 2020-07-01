@@ -66,7 +66,7 @@ public class T4Scheme extends SupportNodesStrategy {
 
 		/*
 		 * The method constructs the support domain considering the face and the 
-		 * edge associated to this integration point. First, it add to the support 
+		 * edge associated to this integration point. First, it adds to the support 
 		 * domain the three nodes lying on the vertices of the face associated to the 
 		 * integration point. If the integration point lies on an edge, an additional 
 		 * node is added, the one lying on the vertex opposing the edge and belonging 
