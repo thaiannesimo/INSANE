@@ -119,7 +119,10 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_DAMAGED_BEAM)) {
       modI = new BemDamagedBeam();
     }
-
+    if (Solver.getProblem().equals(ModelSelector.BEM_PANEL_L_1)) {
+      modI = new BemPanelL1();
+    }
+    
     // ----------------------------------------------------------------
 
     if (Solver.getProblem().equals(ModelSelector.BEM_I_TUNNEL1)) {
@@ -146,7 +149,16 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4)) {
       modI = new Bem3DPressurizedCylinder4();
     }
-
+    if (Solver.getProblem().equals(ModelSelector.BEM_3D_BAR_1)) {
+      modI = new Bem3DBar();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_3D_RECTANGULAR_PLATE)) {
+      modI = new Bem3DRectangularPlate();
+    }        
+    
+    
+    
+    
     // ----------------------------------------------------------------
     
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_PETERSSON1981)) {

@@ -51,21 +51,24 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   
-  public static final String MAIN_FOLDER = "C:\\Insane\\files\\";                // alterar diretório à gosto
+  public static final String MAIN_FOLDER = "C:\\Insane\\files\\";                
+      //@ diretório onde se gravam resultados
 
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
 
-  private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;  //checar se existe no ModelSelector (final da classe)
-
+  //@ nome do problema; verificar se existe no ModelSelector (final dessa classe)
+  private static ModelSelector problem = ModelSelector.BEM_3D_BAR_1;  
+      
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
 
   private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
-  private static int threadsToAssembly = 8;
+  
+  private static int threadsToAssembly = 8;  //@ default: num. processamentos paralelos
 
   // -------------------------------------------------------------------------------
 
@@ -73,9 +76,10 @@ public class Solver {
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   private static String analysis = AnalysisSelector.AUTO;
 
-  private static String solverType = AnalysisSelector.CROUT;
+  private static String solverType = AnalysisSelector.CROUT;   //@ met. solucao sist. linear
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
+      //@ metodo de controle para analise nao linear
 
   private static int maxNumberOfIterations = 1000000000;
   private static double convergenceTolerance = 1E-4;
@@ -90,14 +94,17 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static FirstBieSelector firstBie = FirstBieSelector.SBIE;                     // ident somigliana
+  private static FirstBieSelector firstBie = FirstBieSelector.SBIE;     //@ ident somigliana desloc
   private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.C;
+      //@ termo Cij : pode ser calculado classicamente VPC ou form. auto-regularizada
   private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
 
 
-  private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;                // IV <=> internal value <=> deslocamento
+  private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;                
+      //@ IV <=> variavel interna <=> deformacao ; DIV <=> tensao
 
   private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;
+      //@ metodo de calculo de tensoes no contorno: auto-regulariz; boundary recover; 
   private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
 
   private static String nonLinearInitialField = Degeneration.IVAR;
@@ -106,9 +113,9 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 2;      // determina nível de discretização: maior => mais elementos
-  private static Integer discretizationFactorFinal = 2;      // determina nível de discretização: maior => mais elementos
-  private static Integer discretizationFactorStep = 1;      // num. discretizações - progressiva a partir de um inicial
+  private static Integer discretizationFactorInitial = 0;  //@ nível de discretização: maior => mais elementos
+  private static Integer discretizationFactorFinal = 0;   //@ nível de discretização: maior => mais elementos
+  private static Integer discretizationFactorStep = 1;   //@ num. discretizações - progressiva a partir de um inicial
 
   private static Integer numberOfStepsInitial = 300;
   private static Integer numberOfStepsFinal = 300;
@@ -125,11 +132,11 @@ public class Solver {
   // OBS: Internal 2D elements generation code in need of revision
   // since the disassociation of 1D and 2D approximation order.
   // For it to work properly, in some cases it is needed to set the
-  // same approximation.
+  // same approximation.                                                                                 //@ ??? 
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
   private static String shapeType2D = ShapeTypeSelector.LINEAR;
-  private static String shapeType3D = ShapeTypeSelector.NONE;
+  private static String shapeType3D = ShapeTypeSelector.LINEAR;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = 
       ElementsGeometry2DSelector.QUADRILATERAL;
@@ -139,11 +146,12 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static boolean domainDiscretization = true;           // criar células internas = true
-
+  private static boolean domainDiscretization = false;           
+      //@ criar células discretizando todo o dominio = true
   private static boolean progressiveCellActivation = false;
 
-  private static boolean allowStrayNodes = false;               // gera informações para acompanhamento de execução
+  private static boolean allowStrayNodes = false;          
+      //@ gera informações para acompanhamento de execução: pontos internos
 
   // -------------------------------------------------------------------------------
 
@@ -222,8 +230,6 @@ public class Solver {
     return femAnalysis;
   }
 
-  // -------------------------------------------------------------------------------
-  // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
@@ -1264,7 +1270,7 @@ public class Solver {
 
     // ---------------
     // ----- BEM -----
-    // ---------------                    *** checar também a classe: BemModelCreator
+    // ---------------                    @ - checar também a classe: BemModelCreator
 
     // - Plates
 
@@ -1303,6 +1309,7 @@ public class Solver {
     BEM_CRACK_OPENING_TYPE_I,
     BEM_RECTANGULAR_NOTCHED_STRIP,
     BEM_3_POINT_BENDING_NOTCHED_BEAM,
+    BEM_PANEL_L_1,
 
     // - 2D Elasticity Infinite Domain
 
@@ -1313,9 +1320,11 @@ public class Solver {
 
     // - 3D Elasticity
 
+    BEM_3D_BAR_1,
     BEM_3D_RECTANGULAR_STRIP_8,
     BEM_3D_PERFORATED_STRIP_8,
     BEM_3D_PRESSURIZED_CYLINDER_4, 
+    BEM_3D_RECTANGULAR_PLATE,
     
     // - Strong Discontinuity analysis 
     

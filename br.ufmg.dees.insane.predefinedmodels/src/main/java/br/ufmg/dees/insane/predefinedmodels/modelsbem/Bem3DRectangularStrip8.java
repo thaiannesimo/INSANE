@@ -213,7 +213,8 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
     // -----------------------------------------------------------------------------------
 
     double[] dLoad1 = new double[] { q, 0.0, 0.0 };
-    BemLoadings.applyConstantLoad(dLoad1, Geometry.getGeometrySurface("faceB", surfaceGeometry), model);
+    BemLoadings.applyConstantLoad(dLoad1, Geometry.getGeometrySurface("faceB", 
+                                                                  surfaceGeometry), model);
 
     // -----------------------------------------------------------------------------------
 
