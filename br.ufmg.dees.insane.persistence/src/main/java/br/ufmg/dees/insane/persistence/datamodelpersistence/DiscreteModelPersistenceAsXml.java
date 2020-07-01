@@ -1121,7 +1121,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Face"));
                   if (!(xmlElement == null)) {
                     text = xmlElement.getText().trim();
-                    intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE_ID, text);
+                    Face face = this.getDiscreteModel().getDomainTopology().getFace(text);
+                    intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE, face);
+                  } //End of the <Face>
+                  //The <Edge>
+                  xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Edge"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    Edge edge = this.getDiscreteModel().getDomainTopology().getEdge(text);
+                    intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.EDGE, edge);
                   } //End of the <Face>
 
                   //The <Incidence>
