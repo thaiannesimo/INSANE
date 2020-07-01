@@ -3,7 +3,7 @@
  */
 package br.ufmg.dees.insane.assembler;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.Model;
@@ -11,7 +11,9 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
@@ -51,6 +53,12 @@ public class PhaseFieldTest {
     bpv.addPointValue(true);
     bpv.addPointValue(true);
     node.setNodeValues(Node.RESTRAINTS, bpv);
+    DoublePointValues dpv = new DoublePointValues();
+    dpv.addPointValue(0.0);
+    dpv.addPointValue(0.05);
+    dpv.addPointValue(-0.03);
+    node.setNodeValues(Node.STATE_VARIABLE, dpv);
+    node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
     model.add(node);
     
     //Node 2
@@ -62,6 +70,12 @@ public class PhaseFieldTest {
     bpv.addPointValue(true);
     bpv.addPointValue(false);
     node.setNodeValues(Node.RESTRAINTS, bpv);
+    dpv = new DoublePointValues();
+    dpv.addPointValue(-0.2);
+    dpv.addPointValue(-0.25);
+    dpv.addPointValue(0.42);
+    node.setNodeValues(Node.STATE_VARIABLE, dpv);
+    node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
     model.add(node);
     
     //Node 3
@@ -73,6 +87,12 @@ public class PhaseFieldTest {
     bpv.addPointValue(false);
     bpv.addPointValue(false);
     node.setNodeValues(Node.RESTRAINTS, bpv);
+    dpv = new DoublePointValues();
+    dpv.addPointValue(0.56);
+    dpv.addPointValue(0.98);
+    dpv.addPointValue(-0.2);
+    node.setNodeValues(Node.STATE_VARIABLE, dpv);
+    node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
     model.add(node);
     
     //Node 4
@@ -84,6 +104,12 @@ public class PhaseFieldTest {
     bpv.addPointValue(false);
     bpv.addPointValue(true);
     node.setNodeValues(Node.RESTRAINTS, bpv);
+    dpv = new DoublePointValues();
+    dpv.addPointValue(0.7);
+    dpv.addPointValue(0.86);
+    dpv.addPointValue(0.45);
+    node.setNodeValues(Node.STATE_VARIABLE, dpv);
+    node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
     model.add(node);
     assembler.setModel(model);
     assembler.numberEquations();
@@ -201,6 +227,53 @@ public class PhaseFieldTest {
     assertEquals(1, equation[1], 0.0);
     assertEquals(2, equation[2], 0.0);
     assertEquals(-2, equation[3], 0.0);
+  }
+  
+  /**
+   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getXu()}.
+   */
+  @Test
+  public void testGetXu() {
+   IVector Xu = assembler.getXu();
+   
+   assertEquals(-0.2, Xu.getElement(0), 0.0);
+   assertEquals(0.56, Xu.getElement(1), 0.0);
+   assertEquals(0.98, Xu.getElement(2), 0.0);
+   assertEquals(0.86, Xu.getElement(3), 0.0);
+ 
+    
+  }
+  
+  /**
+   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getXufi()}.
+   */
+  @Test
+  public void testGetXufi() {
+    IVector Xufi = assembler.getXufi();
+    assertEquals(0.42, Xufi.getElement(0), 0.0);
+    assertEquals(-0.2, Xufi.getElement(1), 0.0);
+  }
+  
+  /**
+   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getXp()}.
+   */
+  @Test
+  public void testGetXp() {
+    IVector Xp = assembler.getXp();
+    assertEquals(0.0, Xp.getElement(0), 0.0);
+    assertEquals(0.05, Xp.getElement(1), 0.0);
+    assertEquals(-0.25, Xp.getElement(2), 0.0);
+    assertEquals(0.7, Xp.getElement(3), 0.0);
+  }
+  
+  /**
+   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getXpfi()}.
+   */
+  @Test
+  public void testGetXpfi() {
+    IVector Xpfi = assembler.getXpfi();
+    assertEquals(-0.03, Xpfi.getElement(0), 0.0);
+    assertEquals(0.45, Xpfi.getElement(1), 0.0);
   }
 
 

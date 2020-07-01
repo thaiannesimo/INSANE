@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.assembler;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -38,7 +39,7 @@ public class StgPFFemAssembler extends FemAssembler {
   }
 
   /**
-   * Method used to get the size of nodal phase-field known vector referring to phase-field values for the staggered solver.
+   * Method used to get the size of nodal phase-field prescribed vector referring to phase-field values for the staggered solver.
    * @return int that represents the size of the vector.
    */
   public int getSizeOfXpfi() {
@@ -168,6 +169,99 @@ public class StgPFFemAssembler extends FemAssembler {
     return equations;
   }
   
+  @Override
+  public IVector getXu() {
+    IVector aux = new IVector(this.getSizeOfXu());
+    aux.zero();
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    int k;
+    while (nodes.hasNext()) {
+      Node node = nodes.next();
+      if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          if (!(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equals("PF"))) {
+              k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+            if (k > 0) {
+              aux.setElement(k - 1, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+            }
+          }
+        }
+      }
+    }
+    return (aux);
+  }
+  
+  /**
+   * Method to get the unknown nodal phase-field vector.
+   * @return Vector Xufi
+   */
+  public IVector getXufi() {
+    IVector aux = new IVector(this.getSizeOfXufi());
+    aux.zero();
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    int k;
+    while (nodes.hasNext()) {
+      Node node = nodes.next();
+      if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          if ((node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equals("PF"))) {
+              k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+            if (k > 0) {
+              aux.setElement(k - 1, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+            }
+          }
+        }
+      }
+    }
+    return (aux);
+  }
+  
+  @Override
+  public IVector getXp() {
+    IVector aux = new IVector(this.getSizeOfXp());
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      Node node = nodes.next();
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        if (!(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equals("PF"))) {
+          int k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (k < 0) {
+            if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+              aux.setElement(-k - 1, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
+            } else {
+              aux.setElement(-k - 1, 0.0);
+            }
+          }
+        }
+      }
+    }
+    return (aux);
+  }
+  
+  /**
+   * Method to get the prescribed nodal phase-field vector.
+   * @return Vector Xufi
+   */
+  public IVector getXpfi() {
+    IVector aux = new IVector(this.getSizeOfXpfi());
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      Node node = nodes.next();
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        if ((node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equals("PF"))) {
+          int k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (k < 0) {
+            if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+              aux.setElement(-k - 1, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
+            } else {
+              aux.setElement(-k - 1, 0.0);
+            }
+          }
+        }
+      }
+    }
+    return (aux);
+  }
   
   @Override
   public void initEquations() {
