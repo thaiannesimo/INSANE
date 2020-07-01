@@ -36,7 +36,12 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 
-
+/**
+ * Classe criada para familiarização com entrada de dados do INSANE-BEM.
+ * Painel em forma de L, com dimensões quadradas.
+ * @author Alisson
+ * @version 30jun20
+ */
 public class BemPanelL1 extends BemModelInstance {
 
   private static double a = 1.0;
@@ -104,14 +109,15 @@ public class BemPanelL1 extends BemModelInstance {
     edgesGeometryI.add(edgeEF);
     GeometryEdge edgeFA = new GeometryLine("edgeFA", Mesh.BPV_FF, f, a, nunFactorlessElementsV, Shapes.LINEAR);
     edgesGeometryI.add(edgeFA);
-    GeometryEdge edgeCF = new GeometryLine("edgeCF", c, f, nunFactorlessElementsV, Shapes.LINEAR);
+    GeometryEdge edgeCF = new GeometryLine("edgeCF", c, f, 1, Shapes.LINEAR);
     edgesGeometryI.add(edgeCF);
 
   // Instantiating geometry surfaces:      
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
-//    GeometrySurface iSurfaceABCF = new GeometrySurface("iSurfaceABCF", edgeAB, edgeBC, edgeCF,
-//                                                                           edgeFA, +1, +1, +1, +1);
-//    surfacesGeometryI.add(iSurfaceABCF);
+    GeometrySurface iSurfaceABCF = new GeometrySurface("iSurfaceABCF", edgeAB, edgeBC, edgeCF,
+                                                                           edgeFA, +1, +1, +1, +1);
+    surfacesGeometryI.add(iSurfaceABCF);
+    
 //    GeometrySurface iSurfaceCDEF = new GeometrySurface("iSurfaceCDEF", edgeCD, edgeDE, edgeEF,
 //        edgeCF, +1, +1, +1, -1);
 //    surfacesGeometryI.add(iSurfaceCDEF);
@@ -166,7 +172,7 @@ public class BemPanelL1 extends BemModelInstance {
     }
     
     @Override
-  public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
+    public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
 
       BemModel model = bemMesh.get(0).getModel();
       ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
@@ -181,7 +187,7 @@ public class BemPanelL1 extends BemModelInstance {
       BemModel model = mesh.get(0).getModel();
 
       switch (load) {
-      case VERTICAL_I: // Forca de superf. vertical uniforme.
+      case UNIFORM_TRACTION_I:
         double[] dLoad = new double[] { 0.0 , q };
         BemLoadings.applyConstantLoad(dLoad, Geometry.getGeometryEdge("edgeBC", mesh.get(0).getEdgesGeometry()), model);
         break;
