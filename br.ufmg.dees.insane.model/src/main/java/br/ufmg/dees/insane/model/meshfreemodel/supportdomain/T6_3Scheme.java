@@ -68,8 +68,9 @@ public class T6_3Scheme extends SupportNodesStrategy {
     boolean isInsideFace = false;
 
     //Search for the face associated to this integration point
-    if (dg.getMeshFreeValues().containsKey(Degeneration.FACE_ID)) {
-      face = domainTopology.getFace((String) dg.getMeshFreeValues().get(Degeneration.FACE_ID));
+    if (dg.getMeshFreeValues().containsKey(Degeneration.FACE)) {
+//      face = domainTopology.getFace((String) dg.getMeshFreeValues().get(Degeneration.FACE_ID));
+    	face = (Face) dg.getMeshFreeValues().get(Degeneration.FACE);
       isInsideFace = true;
     } else {
       Vertex aux = new Vertex();

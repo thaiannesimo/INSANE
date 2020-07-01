@@ -74,8 +74,9 @@ public class T3Scheme extends SupportNodesStrategy {
     boolean isInsideFace = false;
 
     //Search for the face associated to this integration point
-    if (dg.getMeshFreeValues().containsKey(Degeneration.FACE_ID)) {
-      face = domainTopology.getFace((String) dg.getMeshFreeValues().get(Degeneration.FACE_ID));
+    if (dg.getMeshFreeValues().containsKey(Degeneration.FACE)) {
+//      face = domainTopology.getFace((String) dg.getMeshFreeValues().get(Degeneration.FACE_ID));
+    	face = (Face) dg.getMeshFreeValues().get(Degeneration.FACE);
       isInsideFace = true;
     } else {
       Vertex aux = new Vertex();
@@ -88,6 +89,9 @@ public class T3Scheme extends SupportNodesStrategy {
         isInsideFace = aux.isInsideWn(face);
       }
     }
+    
+    //TODO See if it is necessary to maintain the other searches for edge and vertex
+    
     /*
      * If a face is found use its vertices as support nodes of the degeneration, otherwise 
      * check if the degeneration lies on an edge.
