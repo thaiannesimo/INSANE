@@ -3934,11 +3934,19 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             }
           } //End of <CellValues>
 
-          //Set the <Face>
-          if (intCell.getDegenerations().get(0).getMeshFreeValues().containsKey(Degeneration.FACE_ID)) {
+          //Set the <Face> where the integration cell lies in
+          if (intCell.getDegenerations().get(0).getMeshFreeValues().containsKey(Degeneration.FACE)) {
             OMElement elmFace = fac.createOMElement("Face", Persistence.getOmNs());
             elmIntCell.addChild(elmFace);
-            elmFace.addChild(fac.createOMText((String) intCell.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.FACE_ID)));
+            elmFace.addChild(fac.createOMText(((Face) intCell.getDegenerations().get(0).getMeshFreeValues()
+            		.get(Degeneration.FACE)).getId()));
+          } //End of the <Face>
+          //Set the <Edge> where the integration cell lies on
+          if (intCell.getDegenerations().get(0).getMeshFreeValues().containsKey(Degeneration.EDGE)) {
+            OMElement elmFace = fac.createOMElement("Edge", Persistence.getOmNs());
+            elmIntCell.addChild(elmFace);
+            elmFace.addChild(fac.createOMText(((Edge) intCell.getDegenerations().get(0).getMeshFreeValues()
+            		.get(Degeneration.EDGE)).getId()));
           } //End of the <Face>
 
         } //End loop over integration cells
