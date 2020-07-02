@@ -156,11 +156,11 @@ public class FacesComposer implements Composable {
 
   @Override
   public void display(GLAutoDrawable dr) {
-    if (this.faceVisualizable.getRequiredTesselator()) {
-      facesDrawT(dr);
-    } else {
+//    if (this.faceVisualizable.getRequiredTesselator()) {
+//      facesDrawT(dr);
+//    } else {
       facesDraw(dr);
-    }
+//    }
   }
 
   /**
