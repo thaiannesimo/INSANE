@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
-import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
+import br.ufmg.dees.insane.assembler.StgPFFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
