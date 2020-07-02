@@ -1134,8 +1134,8 @@ public abstract class AnalysisModel implements Serializable {
    * @return a instance of an specified analysis model.
    */
   public static AnalysisModel createInstance(String s) {
-    if (s.equals(PlanePhaseField.class.getSimpleName())) {
-      return new PlanePhaseField();
+    if (s.equals(MonPFPlaneStress.class.getSimpleName())) {
+      return new MonPFPlaneStress();
     }
     if (s.equals(Axisymmetric.class.getSimpleName())) {
       return new Axisymmetric();

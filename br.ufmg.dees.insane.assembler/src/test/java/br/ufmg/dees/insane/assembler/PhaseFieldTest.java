@@ -121,7 +121,7 @@ public class PhaseFieldTest {
     elm.addNode(model.getNode("3"));
     elm.addNode(model.getNode("4"));
     
-    AnalysisModel am = AnalysisModel.createInstance("PlanePhaseField");
+    AnalysisModel am = AnalysisModel.createInstance("MonPFPlaneStress");
     model.setGlobalAnalysisModel(am);
     elm.setAnalysisModel(am);
     elm.setGlobalAnalysisModel(am);

@@ -5,7 +5,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
-public class PlanePhaseField extends Plane {
+public class MonPFPlaneStress extends Plane {
 
   
   private static final long serialVersionUID = 1L;
@@ -171,7 +171,7 @@ public class PlanePhaseField extends Plane {
 
   @Override
   public String getLabel() {
-    return "PlanePhaseField";
+    return this.getClass().getSimpleName();
   }
 
 }
