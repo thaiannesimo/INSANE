@@ -24,7 +24,6 @@ import java.util.ArrayList;
 /**
  * Class created to get familiarity with the INSANE-BEM.
  * plate restricted in the middle plane.
- * @author Alisson
  * @version 30jun20
  */
 public class Bem3DRectangularPlate extends BemModelInstance {

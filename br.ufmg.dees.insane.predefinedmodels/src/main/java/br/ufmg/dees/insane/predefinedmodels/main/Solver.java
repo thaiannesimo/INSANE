@@ -52,7 +52,6 @@ public class Solver {
 
   
   public static final String MAIN_FOLDER = "C:\\Insane\\files\\";                
-      //@ diretório onde se gravam resultados
 
 
   // -------------------------------------------------------------------------------

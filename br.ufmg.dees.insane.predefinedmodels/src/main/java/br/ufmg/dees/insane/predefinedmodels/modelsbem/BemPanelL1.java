@@ -39,7 +39,6 @@ import java.util.ArrayList;
 /**
  * Classe criada para familiarização com entrada de dados do INSANE-BEM.
  * Painel em forma de L, com dimensões quadradas.
- * @author Alisson
  * @version 30jun20
  */
 public class BemPanelL1 extends BemModelInstance {
