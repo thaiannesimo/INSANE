@@ -66,7 +66,7 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
 
   private static double q = 0.47 * 243.0;
 
-  private static double[] matVonParams0 = new double[] { 0.75, +0.10 * dE };
+  private static double[] matVonParams0 = new double[] { 243, +0.032 * dE };
   private static double[] matMazParams0 = new double[] { 0.00011, 0.99, 1500.0 };
 
   private static Double[] dispCtrlParameters = new Double[] { 5., 2., 0.051 };

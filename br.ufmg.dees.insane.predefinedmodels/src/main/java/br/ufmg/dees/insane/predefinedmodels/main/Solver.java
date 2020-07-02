@@ -59,25 +59,25 @@ public class Solver {
   private static boolean solve = true;
 
   //@ nome do problema; verificar se existe no ModelSelector (final dessa classe)
-  private static ModelSelector problem = ModelSelector.BEM_3D_BAR_1;  
+  private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_4;  
       
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
 
-  private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
+  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
   
   private static int threadsToAssembly = 8;  //@ default: num. processamentos paralelos
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
+  private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   private static String analysis = AnalysisSelector.AUTO;
 
   private static String solverType = AnalysisSelector.CROUT;   //@ met. solucao sist. linear
 
-  private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
+  private static String iterativeStrategy = IterativeStrategySelector.LOAD_CONTROL;
       //@ metodo de controle para analise nao linear
 
   private static int maxNumberOfIterations = 1000000000;
@@ -94,7 +94,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static FirstBieSelector firstBie = FirstBieSelector.SBIE;     //@ ident somigliana desloc
-  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.C;
+  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.ICPV;
       //@ termo Cij : pode ser calculado classicamente VPC ou form. auto-regularizada
   private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
 
@@ -112,12 +112,12 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 1;  //@ nível de discretização: maior => mais elementos
-  private static Integer discretizationFactorFinal = 1;   //@ nível de discretização: maior => mais elementos
+  private static Integer discretizationFactorInitial = 2;  //@ nível de discretização: maior => mais elementos
+  private static Integer discretizationFactorFinal = 2;   //@ nível de discretização: maior => mais elementos
   private static Integer discretizationFactorStep = 1;   //@ num. discretizações - progressiva a partir de um inicial
 
-  private static Integer numberOfStepsInitial = 300;
-  private static Integer numberOfStepsFinal = 300;
+  private static Integer numberOfStepsInitial = 70;
+  private static Integer numberOfStepsFinal = 70;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -145,7 +145,7 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static boolean domainDiscretization = false;           
+  private static boolean domainDiscretization = true;           
       //@ criar células discretizando todo o dominio = true
   private static boolean progressiveCellActivation = false;
 
