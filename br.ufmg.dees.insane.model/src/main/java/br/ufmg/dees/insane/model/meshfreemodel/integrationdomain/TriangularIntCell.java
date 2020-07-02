@@ -53,11 +53,11 @@ public class TriangularIntCell extends IntegrationCell {
     int vertices = this.getIncidence().size();
     
     switch (vertices) {
-    case 3:
-      this.setShape(new T3());
-      break;
-    default:
-      break;
+      case 3:
+        this.setShape(new T3());
+        break;
+      default:
+        break;
     }
   }
 

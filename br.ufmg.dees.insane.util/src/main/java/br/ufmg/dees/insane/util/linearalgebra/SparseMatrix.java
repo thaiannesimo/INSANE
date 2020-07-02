@@ -27,13 +27,18 @@
 package br.ufmg.dees.insane.util.linearalgebra;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 /**
  * A double precision, squared, sparse matrix. Numbering begins with zero. Uses the compressed column storage (CCS)
  * format.
- * @author Marcella Andrade, Ramon P Silva
- * @since May 2015, last modified July 2015.
+ * @author Marcella Andrade, Ramon P Silva, Samir Silva Saliba
+ * @since May 2015, last modified November 2019.
  */
 
 public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
@@ -52,6 +57,9 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   private double[] info = new double[90];
   private double[] control = new double[20];
 
+  private int[] ic;
+  private List<Integer> jc;
+  
   /**
    * Constructs a SparseMatrix from a data structure previously set.
    * @param ap The column pointer, size n+1.
@@ -429,4 +437,167 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       return 0;
     }
   }
+  
+  /**
+   * This is a auxiliary method to make a sparse matrix addition,
+   * it is responsible to assembly the vectors ic and jc (they are similar ap and ai), 
+   * that contain information about number of non zeros and positions, respectively.
+   * @param a first sparse matrix
+   * @param b second sparse matrix
+   */
+  private void getAddStructure(SparseMatrix a, SparseMatrix b) {
+    int[] ia = a.getAp();
+    int[] ja = a.getAi();
+    
+    int[] ib = b.getAp();
+    int[] jb = b.getAi();
+    
+    int na = a.getNumRow();
+    int ma = a.getNumCol();
+
+    int nb = b.getNumRow();
+    int mb = b.getNumCol();
+    
+    ic = new int[na + 1];
+    jc = new ArrayList<Integer>();    
+    
+    if (na != nb || ma != mb) {
+      throw (new MismatchedSizeException());
+    }
+    
+    int ip = 0;
+    int[] ix = new int[na];
+    
+    for (int i = 1; i <= ma; i++) {
+      List<Integer> auxJc = new ArrayList<Integer>();
+      int iaa = ia[i - 1];
+      int iab = ia[i] - 1;
+
+      int iba = ib[i - 1];
+      int ibb = ib[i] - 1;
+      
+      if (iab >= iaa) {
+        int jp = iaa;
+        while (jp <= iab) {
+          int j = ja[jp];
+          auxJc.add(j);
+          ip++;
+          ix[j] = i;
+          jp++;
+        }
+      }
+      
+      if (ibb >= iba) {
+        int jp = iba;
+        while (jp <= ibb) {
+          int j = jb[jp];
+          if (ix[j] != i) {
+            auxJc.add(j);
+            ip++;
+            ix[j] = i;
+          }
+          jp++;
+        }
+      }
+      Collections.sort(auxJc);
+
+      for (int k = 0; k < auxJc.size(); k++) {
+        jc.add(auxJc.get(k));
+      }
+      ic[i] = ip;
+    }
+  }
+
+  /**
+   * Sets the value of this sparse matrix to sum of itself and sparse matrix b.
+   * 
+   * @param b the other sparse matrix
+   */
+  public void add(SparseMatrix b) {
+    this.getAddStructure(this, b);
+  
+    int[] ia = this.getAp();
+    int[] ja = this.getAi();
+    double[] an = this.getAx();
+    
+    int[] ib = b.getAp();
+    int[] jb = b.getAi();
+    double[] bn = b.getAx();
+    
+    int na = this.getNumRow();
+    int ma = this.getNumCol();
+
+    int nb = b.getNumRow();
+    int mb = b.getNumCol();
+    
+    if (na != nb || ma != mb) {
+      throw (new MismatchedSizeException());
+    }
+    
+    double[] x = new double[ma];
+    double[] cn = new double[this.jc.size()];
+
+    for (int i = 0; i < ma; i++) {
+      int ih = i + 1;
+      int ica = ic[i];
+      int icb = ic[ih] - 1;
+      
+      if (icb >= ica) {
+        int ip = ica;
+        while (ip <= icb) {
+          x[jc.get(ip)] = 0;
+          ip++;
+        }
+        
+        int iaa = ia[i];
+        int iab = ia[ih] - 1;
+        
+        if (iab >= iaa) {
+          ip = iaa;
+          while (ip <= iab) {
+            x[ja[ip]] = an[ip];
+            ip++;
+          }
+        }
+        
+        int iba = ib[i];
+        int ibb = ib[ih] - 1;
+        
+        if (ibb >= iba) {
+          ip = iba;
+          int j = 0;
+          while (ip <= ibb) {
+            j = jb[ip];
+            x[j] = x[j] + bn[ip];
+            ip++;
+          }
+        }
+        
+        ip = ica;
+        while (ip <= icb) {
+          cn[ip] = x[jc.get(ip)];
+          ip++;
+        }
+      }
+    }
+    
+    this.setAi(this.convertListToVector(this.jc));
+    this.setAp(this.ic);
+    this.setAx(cn);
+    this.setNumOfNonZeros(this.jc.size());
+  }
+  
+  /**
+   * Convert a List to a Vector of integer.
+   * @param list List of integer
+   * @return a vector of integer
+   */
+  private int[] convertListToVector(List<Integer> list) {
+    int[] vector = new int[list.size()];
+    for (int i = 0; i < vector.length; i++) {
+      vector[i] = list.get(i);
+    }
+    return vector;
+  }
+  
 }

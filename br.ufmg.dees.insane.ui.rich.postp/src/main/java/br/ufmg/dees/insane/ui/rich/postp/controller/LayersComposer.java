@@ -127,14 +127,14 @@ public class LayersComposer implements Composable {
     verticesDraw = new ArrayList<Draw>();
     for (int k = 0; k < faces.size(); k++) {
       Face face = faces.get(k);
-      if (face.getPlanarSubdivision().getValues().containsKey("LayersList")) {
-        HalfEdgeDataStructure model = (HalfEdgeDataStructure) face.getPlanarSubdivision().getValue("LayersList");
+      if (face.getSolid().getValues().containsKey("LayersList")) {
+        HalfEdgeDataStructure model = (HalfEdgeDataStructure) face.getSolid().getValue("LayersList");
         LinkedList<Face> layersList = model.getFacesList();
         for (int i = 0; i < layersList.size(); i++) {
           Face layer = layersList.get(i);
 
           boolean isLine = false;
-          String aux = (String) layer.getPlanarSubdivision().getValue("AnalysisModel");
+          String aux = (String) layer.getSolid().getValue("AnalysisModel");
           if (aux.trim().equals("TimoshenkoSpaceFrame")) {
             isLine = true;
           } else if (aux.trim().equals("EulerSpaceFrame")) {

@@ -111,7 +111,7 @@ public class SetSelectLineCommand implements Command {
               }
             }
 
-            ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));
+            ArrayList<Face> fList = ds.getFaces(eList.get(j));
             for (int i = 0; i < fList.size(); i++) {
               if (!((IView) parent.getView()).getController().getSelectedFacesList().contains(fList.get(i))) {
                 if (((IView) parent.getView()).getViewState().getFaceVisualizable().isSelectable()) {

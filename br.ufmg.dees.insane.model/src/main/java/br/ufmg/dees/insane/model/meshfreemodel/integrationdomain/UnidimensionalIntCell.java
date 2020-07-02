@@ -56,14 +56,14 @@ public class UnidimensionalIntCell extends IntegrationCell {
     int vertices = this.getIncidence().size();
 
     switch (vertices) {
-    case 2:
-      this.setShape(new L2());
-      break;
-    case 3:
-      this.setShape(new L3());
-      break;
-    default:
-      break;
+      case 2:
+        this.setShape(new L2());
+        break;
+      case 3:
+        this.setShape(new L3());
+        break;
+      default:
+        break;
     }
   }
 

@@ -224,8 +224,10 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
   public double getAuxDamageUnload(double eps, double kappa) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double auxD = 0.0;
-    
     auxD = 1 - (this.getAuxPsUnloadReload(eps, kappa) / e0);
+    if(auxD<0.01) {
+      auxD = 0.01;
+    }
     return auxD;
   }  
   
@@ -237,8 +239,10 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
   public double getAuxDamageReload(double eps, double kappa) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double auxD = 0.0;
-    
     auxD = 1 - (this.getAuxPsUnloadReload(eps, kappa) / e0);
+    if(auxD<0.01) {
+      auxD = 0.01;
+    }
     return auxD;
   } 
 
@@ -440,36 +444,7 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
   @Override
   protected double getPs(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    /*double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
-    double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-    double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-    double k = (h * ft) / gf;*/
     double x = 0.0;
-    /*double et = ft / e0;
-
-    double kc;
-    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
-      kc = 1.0 / (1.0 - (fc / (e0 * ec)));
-    } else {
-      kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
-    }
-
-    // tension law Ingrafea
-    if (e11 > 0.0) {
-      if (e11 < ft / e0) {
-        x = e0;
-      }
-      if (e11 >= ft / e0) {
-        x = (ft * Math.exp(-k * (e11 - et))) / e11;
-      }
-    }
-
-    // Carreira
-    if (e11 < 0.0) {
-      x = ((fc * kc * (-e11 / ec)) / (kc - 1.0 + Math.pow((-e11 / ec), kc))) / -e11;
-    }*/
     
     x = this.getSigmaMonotonic(e11) / e11;
   
@@ -487,46 +462,15 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
   @Override
   public double getDamage(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    /*double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
-    double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-    double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-    double k = (h * ft) / gf;*/
-    double x = 0.0;
-    /*double et = ft / e0;
-    this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
-
-    double kc;
-    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
-      kc = 1.0 / (1.0 - (fc / (e0 * ec)));
-    } else {
-      kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
-    }
-
-    // tension law Ingrafea
-    if (e11 > 0.0) {
-      if (e11 < ft / e0) {
-        x = 0.0;
-      }
-      if (e11 >= ft / e0) {
-        x = 1.0 - ((1.0 / (e0 * e11)) * (ft * Math.exp(-k * (e11 - et))));
-      }
-    }
-
-    // Carreira
-    if (e11 < 0.0) {
-      x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / (ec))) / (kc - 1.0 + Math.pow((-e11) / ec, kc)));
-    }*/
-    
+    double x = 0.0;  
     x = 1.0 - (this.getPs(e11) / e0);
 
-    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) {
-      x = 0.0;
-    }
-
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
-      x = FractureMechanicsBasedMaterials.getZero();
+//    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+//      x = FractureMechanicsBasedMaterials.getZero();
+//    }
+    
+    if(x<0.01) {
+      x = 0.01;
     }
 
     return x;

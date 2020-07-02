@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
+import br.ufmg.dees.insane.persistence.datamodelpersistence.Persistence;
 import br.ufmg.dees.insane.ui.rich.solution.MeshfreeSolverClass;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowMeshfreeConsoleWriter;
 
@@ -57,6 +58,9 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
+import javax.xml.namespace.QName;
+
+import org.apache.axiom.om.OMElement;
 
 /**
  * Solver Interface.
@@ -86,7 +90,7 @@ public class MeshfreeSolverInterface extends JFrame {
   private String savePath;
   private String saveName;
   private DataModelPersistenceAsXml dataModelPersistence;
-  private DiscreteModelPersistenceAsXml discreteModelPersistence;
+  private Persistence discreteModelPersistence;
   private boolean isPathSet = false;
   private Thread t2 = new Thread();
   private final MeshfreeSolverInterface solverInterface;
@@ -183,20 +187,27 @@ public class MeshfreeSolverInterface extends JFrame {
           }
         }
         if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".xml")) {
-
+          
           path = fileChooser.getSelectedFile().getAbsolutePath();
           parentPath = fileChooser.getSelectedFile().getParent();
           name = fileChooser.getSelectedFile().getName();
           saveToPathTextField.setText(parentPath);
           loadPathTextField.setText(path);
-
+          
           try {
-            discreteModelPersistence = new DiscreteModelPersistenceAsXml();
-            discreteModelPersistence.fillInsaneFromFile(path);
-          } catch (Exception e) {
-            // TODO: handle exception
+            OMElement root = Persistence.readXmlFile(path);
+            String ns = root.getNamespace().getNamespaceURI();
+            OMElement elmDiscreteModel = root.getFirstChildWithName(new QName(ns, "DiscreteModel"));
+            if (!(elmDiscreteModel == null)) {
+              //Read the model type
+              String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
+              discreteModelPersistence = Persistence.createInstance(discreteModelType);
+              discreteModelPersistence.fillInsaneFromFile(path);
+            }
+          } catch (Exception e1) {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
           }
-
         } else if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".dtm")) {
           path = fileChooser.getSelectedFile().getAbsolutePath();
           parentPath = fileChooser.getSelectedFile().getParent();
@@ -206,7 +217,7 @@ public class MeshfreeSolverInterface extends JFrame {
 
           try {
             dataModelPersistence = new DataModelPersistenceAsXml();
-            dataModelPersistence.fillDataModelFromFile(path);
+            dataModelPersistence.fillInsaneFromFile(path);
           } catch (Exception e) {
             e.printStackTrace();
           }
@@ -336,7 +347,7 @@ public class MeshfreeSolverInterface extends JFrame {
         // Generation of the discrete model
         dataModelPersistence.getDataManager().generateDiscreteModel();
         discreteModelPersistence = new DiscreteModelPersistenceAsXml();
-        discreteModelPersistence.setDiscreteModel(dataModelPersistence.getDataManager().getDiscreteModel());
+        ((DiscreteModelPersistenceAsXml) discreteModelPersistence).setDiscreteModel(dataModelPersistence.getDataManager().getDiscreteModel());
         discreteModelPersistence.setSolution(dataModelPersistence.getSolution());
       } catch (Exception e1) {
         e1.printStackTrace();
@@ -366,7 +377,7 @@ public class MeshfreeSolverInterface extends JFrame {
 
       // ------------------------------------------------------------------------
       // Writing the XML discrete model
-      discreteModelPersistence.init();
+      ((DiscreteModelPersistenceAsXml) discreteModelPersistence).init();
       // File newdirPath = new File(fileChooser.getSelectedFile().getPath().replaceAll(".dtm", "") + "-DiscreteModel");
       // newdirPath.mkdir();
       String path = fileChooser.getSelectedFile().getPath().replaceAll(saveName, "");
@@ -379,7 +390,7 @@ public class MeshfreeSolverInterface extends JFrame {
       // String modelName = aux + "-DiscreteModel";
       discreteModelPersistence.setPath(path);
       path += File.separator + aux + ".xml";
-      discreteModelPersistence.fillFileFromInputData();
+      ((DiscreteModelPersistenceAsXml) discreteModelPersistence).fillFileFromInputData();
       discreteModelPersistence.serializeTreeIntoXmlDocument(path);
       // discreteModelPersistence.fillCsvFilesFromInputData();
       // ------------------------------------------------------------------------
@@ -418,7 +429,7 @@ public class MeshfreeSolverInterface extends JFrame {
       // };
       // n.start();
 
-    } else if (path != null && (path.endsWith("xml"))) {
+    } else if (path != null && (path.endsWith("xml")) && discreteModelPersistence != null) {
 
       // Solving the meshfree discrete model
       String aux = saveName.replace(".xml", "");
@@ -433,8 +444,8 @@ public class MeshfreeSolverInterface extends JFrame {
       discreteModelPersistence.setCsvBaseFileName(aux);
       discreteModelPersistence.fillCsvFilesFromInputData();
 
-      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, discreteModelPersistence);
-      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, discreteModelPersistence);
+      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, ((DiscreteModelPersistenceAsXml) discreteModelPersistence));
+      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, ((DiscreteModelPersistenceAsXml) discreteModelPersistence));
       Thread t1 = new Thread(console);
       t2 = new Thread(solver);
       console.setCurrentThread(t2);

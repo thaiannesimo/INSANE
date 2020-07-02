@@ -201,19 +201,21 @@ public class TriangularCellBased2D extends IntegrationDomainStrategy {
       //Reordering the vertices starting from the one opposite to the midpoint
       Vertex[] orderedVertices = new Vertex[3];
       switch (vertex3Index) {
-      case 0:
-        orderedVertices = vertices;
-        break;
-      case 1:
-        orderedVertices[0] = vertex3;
-        orderedVertices[1] = vertices[2];
-        orderedVertices[2] = vertices[0];
-      case 2:
-        orderedVertices[0] = vertex3;
-        orderedVertices[1] = vertices[0];
-        orderedVertices[2] = vertices[1];
-      default:
-        break;
+        case 0:
+          orderedVertices = vertices;
+          break;
+        case 1:
+          orderedVertices[0] = vertex3;
+          orderedVertices[1] = vertices[2];
+          orderedVertices[2] = vertices[0];
+          break;
+        case 2:
+          orderedVertices[0] = vertex3;
+          orderedVertices[1] = vertices[0];
+          orderedVertices[2] = vertices[1];
+          break;
+        default:
+          break;
       }
 
       //Set the cells vertices

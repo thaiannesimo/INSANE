@@ -242,7 +242,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
           dataStructure.getEdgesList().get(i).setId((i + 1) + "");
         }
         for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-          dataStructure.getFacesList().get(i).setIndex((i + 1) + "");
+          dataStructure.getFacesList().get(i).setId((i + 1) + "");
         }
       }
     });
@@ -371,7 +371,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
           dataStructure.getEdgesList().get(i).setId((i + 1) + "");
         }
         for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-          dataStructure.getFacesList().get(i).setIndex((i + 1) + "");
+          dataStructure.getFacesList().get(i).setId((i + 1) + "");
         }
       }
     });

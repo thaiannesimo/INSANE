@@ -55,7 +55,7 @@ public class SiDamage extends ScalarDamageConstitutiveModel implements Serializa
 
   @Override
   public String getLabel() {
-    return "SIDamage";
+    return "SiDamage";
   }
 
   @Override

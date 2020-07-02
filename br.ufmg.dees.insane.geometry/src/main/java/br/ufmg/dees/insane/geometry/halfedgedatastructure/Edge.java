@@ -295,7 +295,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
-   * Returns the isOuterEdge.
+   * Returns the get.
    * 
    * @return the isOuterEdge
    */
