@@ -1015,35 +1015,35 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
             // set row for the constitutive matrix C
             if (b == 7 && v == 1) {
 
-              row = 0;
-
-            } else if (b == 7 && v == 5) {
-              
-              row = 1;
-              
-            } else if (b == 8 && v == 4) {
-              
-              row = 2;
+              row = 0; //C111
               
             } else if (b == 8 && v == 2) {
               
-              row = 3;
+              row = 1; //C221
+              
+            } else if (b == 7 && v == 5) {
+              
+              row = 2; //C122
+              
+            } else if (b == 8 && v == 4) {
+              
+              row = 3; //C212
               
             } else if (b == 8 && v == 5) {
               
-              row = 4;
-              
-            } else if (b == 8 && v == 1) {
-              
-              row = 5;
-              
-            } else if (b == 7 && v == 2) {
-              
-              row = 6;
+              row = 4; //C222
               
             } else if (b == 7 && v == 4) {
               
-              row = 7;
+              row = 5; //C112
+              
+            } else if (b == 8 && v == 1) {
+              
+              row = 6; //C211
+              
+            } else if (b == 7 && v == 2) {
+              
+              row = 7; //C121
               
             }
             
@@ -1083,9 +1083,9 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
             }
             
             // set value
-            if (i <= 8 && j <= 2) {
+            if (i <= 8 && j <= 2 && v != 3) {
               s.setValue(b, v, i, j, matrixC.getElement(row, column));
-            } else if (i <= 8 && j >= 4 && j <= 5) {
+            } else if (i <= 8 && j >= 4 && j <= 5 && v != 3) {
               s.setValue(b, v, i, j, matrixC.getElement(row, column));
             }
          
@@ -1093,7 +1093,11 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
         }
       }
     }
+    // imprime o tensor constitutivo para conferência
+    //System.out.println(s.toString());
+    
     return s;
+    
   }
   
   @Override
@@ -1248,35 +1252,35 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
             // set row for the constitutive matrix C
             if (b == 7 && v == 1) {
 
-              row = 0;
-
-            } else if (b == 7 && v == 5) {
-              
-              row = 1;
-              
-            } else if (b == 8 && v == 4) {
-              
-              row = 2;
+              row = 0; //C111
               
             } else if (b == 8 && v == 2) {
               
-              row = 3;
+              row = 1; //C221
+              
+            } else if (b == 7 && v == 5) {
+              
+              row = 2; //C122
+              
+            } else if (b == 8 && v == 4) {
+              
+              row = 3; //C212
               
             } else if (b == 8 && v == 5) {
               
-              row = 4;
-              
-            } else if (b == 8 && v == 1) {
-              
-              row = 5;
-              
-            } else if (b == 7 && v == 2) {
-              
-              row = 6;
+              row = 4; //C222
               
             } else if (b == 7 && v == 4) {
               
-              row = 7;
+              row = 5; //C112
+              
+            } else if (b == 8 && v == 1) {
+              
+              row = 6; //C211
+              
+            } else if (b == 7 && v == 2) {
+              
+              row = 7; //C121
               
             }
             

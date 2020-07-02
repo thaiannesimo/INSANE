@@ -790,111 +790,111 @@ public class MicromorphicMediaSolid extends MicromorphicMedia {
             // set row for the constitutive matrix C
             if (b == 7 && v == 1 ) {
               
-              row = 0;
-              
-            } else if (b == 7 && v == 5) {
-              
-              row = 1;
-              
-            } else if (b == 8 && v == 4) {
-              
-              row = 2;
+              row = 0; //C111
               
             } else if (b == 8 && v == 2) {
               
-              row = 3;
+              row = 1; //C221
               
-            } else if (b == 7 && v == 9) {
+            } else if (b == 7 && v == 5) {
               
-              row = 4;
+              row = 2; //C122
               
-            } else if (b == 9 && v == 7) {
+            } else if (b == 8 && v == 4) {
               
-              row = 5;
+              row = 3; //C212
               
             } else if (b == 9 && v == 3) {
               
-              row = 6;
+              row = 4; //C331
+              
+            } else if (b == 7 && v == 9) {
+              
+              row = 5; //C133
+              
+            } else if (b == 9 && v == 7) {
+              
+              row = 6; //C313
               
             } else if (b == 8 && v == 5) {
               
-              row = 7;
-              
-            } else if (b == 8 && v == 1) {
-              
-              row = 8;
-              
-            } else if (b == 7 && v == 2) {
-              
-              row = 9;
+              row = 7; //C222
               
             } else if (b == 7 && v == 4) {
               
-              row = 10;
+              row = 8; //C112
               
-            } else if (b == 8 && v == 9) {
+            } else if (b == 8 && v == 1) {
               
-              row = 11;
+              row = 9; //C211
               
-            } else if (b == 9 && v == 8) {
+            } else if (b == 7 && v == 2) {
               
-              row = 12;
+              row = 10; //C121
               
             } else if (b == 9 && v == 6) {
               
-              row = 13;
+              row = 11; //C332
+              
+            } else if (b == 8 && v == 9) {
+              
+              row = 12; //C233
+              
+            } else if (b == 9 && v == 8) {
+              
+              row = 13; //C323
               
             } else if (b == 9 && v == 9) {
               
-              row = 14;
-              
-            } else if (b == 9 && v == 1) {
-              
-              row = 15;
-              
-            } else if (b == 7 && v == 3) {
-              
-              row = 16;
+              row = 14; //C333
               
             } else if (b == 7 && v == 7) {
               
-              row = 17;
+              row = 15; //C113
               
-            } else if (b == 9 && v == 5) {
+            } else if (b == 9 && v == 1) {
               
-              row = 18;
+              row = 16; //C311
               
-            } else if (b == 8 && v == 6) {
+            } else if (b == 7 && v == 3) {
               
-              row = 19;
+              row = 17; //C131
               
             } else if (b == 8 && v == 8) {
               
-              row = 20;
+              row = 18; //C223
               
-            } else if (b == 7 && v == 8) {
+            } else if (b == 9 && v == 5) {
               
-              row = 21;
+              row = 19; //C322
               
-            } else if (b == 7 && v == 6) {
+            } else if (b == 8 && v == 6) {
               
-              row = 22;
+              row = 20; //C232
               
             } else if (b == 8 && v == 3) {
               
-              row = 23;
-              
-            } else if (b == 8 && v == 7) {
-              
-              row = 24;
-              
-            } else if (b == 9 && v == 4) {
-              
-              row = 25;
+              row = 21; //C231
               
             } else if (b == 9 && v == 2) {
               
-              row = 26;
+              row = 22; //C321
+              
+            } else if (b == 9 && v == 4) {
+              
+              row = 23; //C312
+              
+            } else if (b == 7 && v == 6) {
+              
+              row = 24; //C132
+              
+            } else if (b == 7 && v == 8) {
+              
+              row = 25; //C123
+              
+            } else if (b == 8 && v == 7) {
+              
+              row = 26; //C213
               
             }
             
@@ -1252,113 +1252,113 @@ public class MicromorphicMediaSolid extends MicromorphicMedia {
           for (int j = 1; j <= 9; j++) {
 
             // set row for the constitutive matrix C
-            if (b == 6 && v == 1 ) {
+if (b == 7 && v == 1 ) {
               
-              row = 0;
-              
-            } else if (b == 7 && v == 5) {
-              
-              row = 1;
-              
-            } else if (b == 8 && v == 4) {
-              
-              row = 2;
+              row = 0; //C111
               
             } else if (b == 8 && v == 2) {
               
-              row = 3;
+              row = 1; //C221
               
-            } else if (b == 7 && v == 9) {
+            } else if (b == 7 && v == 5) {
               
-              row = 4;
+              row = 2; //C122
               
-            } else if (b == 9 && v == 7) {
+            } else if (b == 8 && v == 4) {
               
-              row = 5;
+              row = 3; //C212
               
             } else if (b == 9 && v == 3) {
               
-              row = 6;
+              row = 4; //C331
+              
+            } else if (b == 7 && v == 9) {
+              
+              row = 5; //C133
+              
+            } else if (b == 9 && v == 7) {
+              
+              row = 6; //C313
               
             } else if (b == 8 && v == 5) {
               
-              row = 7;
-              
-            } else if (b == 8 && v == 1) {
-              
-              row = 8;
-              
-            } else if (b == 7 && v == 2) {
-              
-              row = 9;
+              row = 7; //C222
               
             } else if (b == 7 && v == 4) {
               
-              row = 10;
+              row = 8; //C112
               
-            } else if (b == 8 && v == 9) {
+            } else if (b == 8 && v == 1) {
               
-              row = 11;
+              row = 9; //C211
               
-            } else if (b == 9 && v == 8) {
+            } else if (b == 7 && v == 2) {
               
-              row = 12;
+              row = 10; //C121
               
             } else if (b == 9 && v == 6) {
               
-              row = 13;
+              row = 11; //C332
+              
+            } else if (b == 8 && v == 9) {
+              
+              row = 12; //C233
+              
+            } else if (b == 9 && v == 8) {
+              
+              row = 13; //C323
               
             } else if (b == 9 && v == 9) {
               
-              row = 14;
-              
-            } else if (b == 9 && v == 1) {
-              
-              row = 15;
-              
-            } else if (b == 7 && v == 3) {
-              
-              row = 16;
+              row = 14; //C333
               
             } else if (b == 7 && v == 7) {
               
-              row = 17;
+              row = 15; //C113
               
-            } else if (b == 9 && v == 5) {
+            } else if (b == 9 && v == 1) {
               
-              row = 18;
+              row = 16; //C311
               
-            } else if (b == 8 && v == 6) {
+            } else if (b == 7 && v == 3) {
               
-              row = 19;
+              row = 17; //C131
               
             } else if (b == 8 && v == 8) {
               
-              row = 20;
+              row = 18; //C223
               
-            } else if (b == 7 && v == 8) {
+            } else if (b == 9 && v == 5) {
               
-              row = 21;
+              row = 19; //C322
               
-            } else if (b == 7 && v == 6) {
+            } else if (b == 8 && v == 6) {
               
-              row = 22;
+              row = 20; //C232
               
             } else if (b == 8 && v == 3) {
               
-              row = 23;
-              
-            } else if (b == 8 && v == 7) {
-              
-              row = 24;
-              
-            } else if (b == 9 && v == 4) {
-              
-              row = 25;
+              row = 21; //C231
               
             } else if (b == 9 && v == 2) {
               
-              row = 26;
+              row = 22; //C321
+              
+            } else if (b == 9 && v == 4) {
+              
+              row = 23; //C312
+              
+            } else if (b == 7 && v == 6) {
+              
+              row = 24; //C132
+              
+            } else if (b == 7 && v == 8) {
+              
+              row = 25; //C123
+              
+            } else if (b == 8 && v == 7) {
+              
+              row = 26; //C213
               
             }
             
