@@ -156,18 +156,18 @@ public class FacesComposer implements Composable {
 
   @Override
   public void display(GLAutoDrawable dr) {
-//    if (this.faceVisualizable.getRequiredTesselator()) {
-//      facesDrawT(dr);
-//    } else {
+    if (this.faceVisualizable.getRequiredTesselator()) {
+      facesDrawTesselator(dr);
+    } else {
       facesDraw(dr);
-//    }
+    }
   }
 
   /**
    * The method draws the faces.
    * @param drawable the jogl drawable.
    */
-  public void facesDrawT(GLAutoDrawable drawable) {
+  public void facesDrawTesselator(GLAutoDrawable drawable) {
     if (!(this.view.getViewState().isInAction())) {
       GL2 gl = drawable.getGL().getGL2();
 
