@@ -77,12 +77,24 @@ public class LoadFactorCycleControl extends CycleControl {
       //-----------------------------Unloading------------------------------//
       if (Math.abs(Math.abs(currentLoadFactor) - Math.abs(auxLoadFactorUnloading)) < tol && this.isLoadFactorMaxOccurred() && this.getAuxCount() == 1 && Math.abs(currentLoadFactor) < Math.abs(this.getPreviousLoadFactor())) {
         this.getStep().getIterativeStrategy().setLoadFactor(this.getStep().getIterativeStrategy().getLoadFactor() * -1.0);
+       
+//        double totalLF = this.getStep().getLoadFactorTotal();
+//        if(Math.abs(totalLF)<tol) {
+//          this.getStep().setProportionalLoad(this.getStep().getProportionalLoad().scale2(-1.0));
+//        }
+        
         this.setAuxCount(2);
         //System.out.println("Cycle " + (i + 1) + " started!");
       }
       //-----------------------------Reloading------------------------------//
       if (auxLoadFactorReloading > 0.0 && Math.abs(Math.abs(currentLoadFactor) - Math.abs(auxLoadFactorReloading)) < tol && this.isLoadFactorMaxOccurred() && this.getAuxCount() == 2 && Math.abs(currentLoadFactor) < Math.abs(this.getPreviousLoadFactor())) {
         this.getStep().getIterativeStrategy().setLoadFactor(this.getStep().getIterativeStrategy().getLoadFactor() * -1.0);
+       
+//        double totalLF = this.getStep().getLoadFactorTotal();
+//        if(Math.abs(totalLF)>tol) {
+//          this.getStep().setProportionalLoad(this.getStep().getProportionalLoad().scale2(-1.0));
+//        }
+        
         this.setAuxCount(1);
         //System.out.println("Cycle " + (i + 1) + " ended!");
         this.setI(this.getI() + 2);
@@ -90,12 +102,19 @@ public class LoadFactorCycleControl extends CycleControl {
       //-----------------------------Reloading and inverting------------------------------//
       if (auxLoadFactorReloading < 0.0 && currentLoadFactor / this.MaximumLoadFactor < 0.0 && Math.abs(Math.abs(currentLoadFactor) - Math.abs(auxLoadFactorReloading)) < tol && this.isLoadFactorMaxOccurred() && this.getAuxCount() == 2) {
         this.getStep().getIterativeStrategy().setLoadFactor(this.getStep().getIterativeStrategy().getLoadFactor() * -1.0);
+       
+//        double totalLF = this.getStep().getLoadFactorTotal();
+//        if(Math.abs(totalLF)>tol) {
+//          this.getStep().setProportionalLoad(this.getStep().getProportionalLoad().scale2(-1.0));
+//        }
+        
         this.setAuxCount(1);
         //System.out.println("Cycle inverting " + (i + 1) + " ended!");
         this.setI(this.getI() + 2);
       }
     
     }
+
     this.setPreviousLoadFactor(currentLoadFactor);
   }
  

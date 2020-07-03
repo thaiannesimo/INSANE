@@ -1469,14 +1469,15 @@ public class FemAssembler implements Assembler, Serializable {
       if (lcase.isIncremental()) {
         this.setLoading(lcase, 0.0);
         efv = this.getEp();
-        //IVector aux = new IVector(this.getSizeOfXu());
-        //aux.sub(this.getNp(), new IVector(this.getSizeOfXu()); //need to be fixed to perform non linear analysis with prescribed displacements
-        efv.add(this.getNp());
+        IVector aux = new IVector(this.getSizeOfXu());
+        //aux.sub(this.getNp(), new IVector(this. getCupXp()));//need to be fixed to perform non linear analysis with prescribed displacements
+        aux.sub(this.getNp(), new IVector(this.getSizeOfXu())); 
+        efv.add(aux);
       }
     }
     return efv;
   }
-
+  
   @Override
   public IVector setProportionalLoad(double time) throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());

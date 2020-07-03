@@ -44,7 +44,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class VolumetricMaterial extends Material implements Serializable {
+public class VolumetricMaterial extends DamageableMaterial implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

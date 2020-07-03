@@ -47,7 +47,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class SimoJuMaterial extends Material implements Damageable, Serializable {
+public class SimoJuMaterial extends DamageableMaterial implements Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
