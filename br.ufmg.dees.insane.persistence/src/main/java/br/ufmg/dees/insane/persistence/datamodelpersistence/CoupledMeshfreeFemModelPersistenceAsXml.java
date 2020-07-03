@@ -44,6 +44,8 @@ import br.ufmg.dees.insane.model.datamodel.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
@@ -750,7 +752,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     }
     
     if (this.regionForReplacement.size() == 2) {
-      isInsideRegion = this.isInsideRectangle(xcg, ycg, this.regionForReplacement.get(0), this.regionForReplacement.get(1));
+      isInsideRegion = this.isInsideRectangle(elm, this.regionForReplacement.get(0), this.regionForReplacement.get(1));
+//      isInsideRegion = this.isInsideRectangle(xcg, ycg, this.regionForReplacement.get(0), this.regionForReplacement.get(1));
     }
     
     if (isInsideRegion) {
@@ -760,6 +763,49 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     
   }
   
+  /**
+   * This method verify if the element is inside a rectangle
+   * @param elm element
+   * @param vertexA vertex of the diagonal of a rectangle 
+   * @param vertexB vertex of the diagonal of a rectangle
+   * @return boolean
+   */
+  public boolean isInsideRectangle(Element elm, IPoint3d vertexA, IPoint3d vertexB) {
+    double xmin = 0.0;
+    double xmax = 0.0;
+    double ymin = 0.0;
+    double ymax = 0.0;
+    boolean isInside = true;
+    
+    if(vertexA.getX() > vertexB.getX()) {
+      xmax = vertexA.getX();
+      xmin = vertexB.getX();
+    } else {
+      xmax = vertexB.getX();
+      xmin = vertexA.getX();
+    }
+    
+    if (vertexA.getY() > vertexB.getY()) {
+      ymax = vertexA.getY();
+      ymin = vertexB.getY();
+    } else {
+      ymax = vertexB.getY();
+      ymin = vertexA.getY();
+    }
+    
+    Iterator<ElementNode> nodeList = elm.getIncidence().iterator();
+    while (nodeList.hasNext() && isInside) {
+      Node node = nodeList.next();
+      isInside = (node.getCoords()[0] >= xmin && node.getCoords()[0] <= xmax && node.getCoords()[1] >= ymin && node.getCoords()[1] <= ymax); 
+    }
+    
+    if (isInside) {
+      System.out.println("Elemento: " + elm.getLabel());
+    }
+    
+    return isInside;
+  }
+
   /**
    * This method verify if the point is inside a rectangle
    * @param xcg coordinate x of the point
