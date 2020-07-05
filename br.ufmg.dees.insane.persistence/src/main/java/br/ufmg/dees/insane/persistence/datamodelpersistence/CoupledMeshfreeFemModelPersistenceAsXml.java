@@ -604,7 +604,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     
     if (isInsideRegion) {
       this.elementListForReplacement.add(elm.getLabel());
-      System.out.println(elm.getLabel());
+      //System.out.println(elm.getLabel());
     }
   }
   
