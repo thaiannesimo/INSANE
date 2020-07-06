@@ -1484,7 +1484,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     //Initialization of the child for the discrete model
     this.elmDiscreteModel = fac.createOMElement("DiscreteModel", Persistence.getOmNs());
-    elmDiscreteModel.addAttribute("model", this.discreteModel.getClass().getSimpleName(), null);
+    elmDiscreteModel.addAttribute("class", this.discreteModel.getClass().getSimpleName(), null);
     Persistence.getRoot().addChild(elmDiscreteModel);
 
     //Fill the <DiscreteModelParameters>
@@ -4553,6 +4553,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     //Fill the elements (background mesh) list
     this.fillCsvTriangulationFromInputData();
 
+    //Fill the integration cells vertices list
+    this.fillCsvIntegrationCellsVerticesListFromInputData();
+    
     //Fill the integration domains list
     this.fillCsvIntegrationDomainsListFromInputData();
 
@@ -4740,6 +4743,51 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
   }
 
+  public void fillCsvIntegrationCellsVerticesListFromInputData() {
+	  try {
+
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+	      fmt.applyPattern("0.00000000000000E00");
+
+	      //Creates the background cells list file
+	      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationcellsvertices.csv");
+
+	      //Setting the file writer 
+	      FileWriter fileWriter = new FileWriter(file, false);
+
+	      //Setting the header of the file
+	      String header = "";
+	      header += "Vertex" + this.COMMA_DELIMITER;
+	      header += "x" + this.COMMA_DELIMITER;
+	      header += "y" + this.COMMA_DELIMITER;
+	      header += "z" + this.NEW_LINE_SEPARATOR;
+
+	      //Append the header
+	      fileWriter.append(header);
+
+	      for (IntegrationCellVertex vertex : this.getDiscreteModel().getIntegrationCellsVertices()) {
+	    	  fileWriter.append(vertex.getLabel());
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          
+	          fileWriter.append(String.valueOf(fmt.format(vertex.getPoint().getX())));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          fileWriter.append(String.valueOf(fmt.format(vertex.getPoint().getY())));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          fileWriter.append(String.valueOf(fmt.format(vertex.getPoint().getZ())));
+	          fileWriter.append(this.NEW_LINE_SEPARATOR);
+	      }
+
+	      fileWriter.flush();
+	      fileWriter.close();
+
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+  }
+  
   /**
    * Fill a csv file containing the list of integration domains.
    */
@@ -4773,29 +4821,17 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
         if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2) {
           //Set two points for each cell
-          header += "x1" + this.COMMA_DELIMITER;
-          header += "y1" + this.COMMA_DELIMITER;
-          header += "z1" + this.COMMA_DELIMITER;
-          header += "x2" + this.COMMA_DELIMITER;
-          header += "y2" + this.COMMA_DELIMITER;
-          header += "z2" + this.COMMA_DELIMITER;
+          header += "v1" + this.COMMA_DELIMITER;
+          header += "v2" + this.COMMA_DELIMITER;
           header += "nx" + this.COMMA_DELIMITER;
-          header += "ny" + this.COMMA_DELIMITER;
-          header += "Supp Nodes" + this.NEW_LINE_SEPARATOR;
+          header += "ny" + this.NEW_LINE_SEPARATOR;
         }
       } else {
         if (this.getDiscreteModel().getIntegrationDomains().get(0).getIntegrationCells().get(0).getIncidence().size() == 3) {
           //Set three points for each cell
-          header += "x1" + this.COMMA_DELIMITER;
-          header += "y1" + this.COMMA_DELIMITER;
-          header += "z1" + this.COMMA_DELIMITER;
-          header += "x2" + this.COMMA_DELIMITER;
-          header += "y2" + this.COMMA_DELIMITER;
-          header += "z2" + this.COMMA_DELIMITER;
-          header += "x3" + this.COMMA_DELIMITER;
-          header += "y3" + this.COMMA_DELIMITER;
-          header += "z3" + this.COMMA_DELIMITER;
-          header += "Supp Nodes" + this.NEW_LINE_SEPARATOR;
+          header += "v1" + this.COMMA_DELIMITER;
+          header += "v2" + this.COMMA_DELIMITER;
+          header += "v3" + this.NEW_LINE_SEPARATOR;
         }
       }
 
@@ -4851,38 +4887,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           fileWriter.append(String.valueOf(pointsNumber));
           fileWriter.append(this.COMMA_DELIMITER);
 
-          //Loop over the points of this integration cell
-          ArrayList<IPoint3d> incidence = intCell.getIncidence();
-          for (int i = 0; i < pointsNumber - 1; i++) {
-
-            //The current point
-            point = incidence.get(i);
-
-            //Appending the coordinates of the current point
-            fileWriter.append(String.valueOf(fmt.format(point.getX())));
-            fileWriter.append(this.COMMA_DELIMITER);
-            fileWriter.append(String.valueOf(fmt.format(point.getY())));
-            fileWriter.append(this.COMMA_DELIMITER);
-            fileWriter.append(String.valueOf(fmt.format(point.getZ())));
-            fileWriter.append(this.COMMA_DELIMITER);
-
+          //Loop over the vertices of this integration cell
+          for (IntegrationCellVertex vertex : intCell.getIncidence()) {
+        	  fileWriter.append(vertex.getLabel());
+        	  fileWriter.append(this.COMMA_DELIMITER);
           }
-
-          //Appending the last point of the incidence
-          point = incidence.get(pointsNumber - 1);
-
-          //Appending the coordinates of the current point
-          fileWriter.append(String.valueOf(fmt.format(point.getX())));
-          fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(fmt.format(point.getY())));
-          fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(fmt.format(point.getZ())));
-
 
           //Appending the outward normal
           if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
             if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2) {
-              fileWriter.append(this.COMMA_DELIMITER);
               double[] outwardNormal = (double[]) intCell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
               fileWriter.append(String.valueOf(fmt.format(outwardNormal[0])));
               fileWriter.append(this.COMMA_DELIMITER);
