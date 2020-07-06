@@ -101,9 +101,10 @@ public class DataModelPersistenceAsXml extends Persistence {
   private MeshfreeModelGenerator dataManager;
 
   /**
-   * Default empty constructor.
+   * Constructor initializes the dataModel attribute 
    */
   public DataModelPersistenceAsXml() {
+    this.dataModel = new DataModel();
   }
 
   /**
@@ -121,8 +122,6 @@ public class DataModelPersistenceAsXml extends Persistence {
 
       OMElement root = readXmlFile(path);
       String ns = root.getNamespace().getNamespaceURI();
-
-      this.dataModel = new DataModel();
 
       //Fill the solution
       this.fillSolutionFromFile(root, ns);
@@ -172,7 +171,7 @@ public class DataModelPersistenceAsXml extends Persistence {
     if (!(discreteModelParametersElement == null)) {
 
       //Method and domain
-      String modelType = discreteModelParametersElement.getAttributeValue(new QName(null, "model")).trim();
+      String modelType = discreteModelParametersElement.getAttributeValue(new QName(null, "class")).trim();
       String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
       this.dataModel.addDiscreteModelParameters(DataModel.MODEL, modelType);
       this.dataModel.addDiscreteModelParameters(DataModel.DOMAIN, domain);
