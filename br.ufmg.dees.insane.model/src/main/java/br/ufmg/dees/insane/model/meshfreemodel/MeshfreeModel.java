@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.T3Scheme;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
@@ -789,8 +790,9 @@ public class MeshfreeModel extends Model {
           sd.setDegeneration(dg);
           //Set the support node inside the degeneration
           dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
-          //Find the support nodess
-          this.supportNodesStrategy.findSupportDomain(sd, this.domainTopology);
+          //Find the support nodes of the load integration points
+          T3Scheme t3Scheme = new T3Scheme();
+          t3Scheme.findSupportDomain(sd, domainTopology);
           //Initialization of the support domain
           sd.init();
         }
