@@ -887,7 +887,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     
     /* double fc = -this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double ec = -this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();*/
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+   // double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     /*double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double et = ft / e0;*/
     
@@ -922,9 +922,9 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     //es = (this.getSigmaMonotonic(kappa) - this.getSigmaUnload(eps, kappa)) / (kappa - eps);
     //es = (this.getSigmaUnload(eps, kappa) - sFocal) / (eps - epsFocal);
        
-    if (Math.abs(es) > e0) {
-      es = e0;
-    }
+    /*if (Math.abs(es) > e0) { //commenting this to permit the unload to go through the 4th quadrant
+    es = e0;
+  }*/
     
     if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // lets es close but different to zero
       es = FractureMechanicsBasedMaterials.getZero();
@@ -945,7 +945,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     
     /*double fc = -this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double ec = -this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();*/
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    //double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     /*double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double et = ft / e0;*/
     
@@ -989,9 +989,9 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     //es = (this.getSigmaReload(eps, kappa, direction) - sReloadStarts) / (eps - epsReloadStarts);
     //es = (this.getSigmaReload(eps, kappa, direction) - sFocal) / (eps - epsFocal);
     
-    if (Math.abs(es) > e0) {
-      es = e0;
-    }
+    /*if (Math.abs(es) > e0) { //commenting this to permit the unload to go through the 4th quadrant
+    es = e0;
+  }*/
     
     /*if (eps == 0.0) {
       es = e0;
