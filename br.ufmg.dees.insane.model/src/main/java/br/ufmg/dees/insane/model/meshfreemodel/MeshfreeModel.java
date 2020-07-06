@@ -869,6 +869,7 @@ public class MeshfreeModel extends Model {
           //Set the support node inside the degeneration
           dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
           //Find the support nodess
+          //TODO See how to treat the loads support nodes
           this.supportNodesStrategy.findSupportDomain(sd, this.domainTopology);
           //Initialization of the support domain
           sd.init();

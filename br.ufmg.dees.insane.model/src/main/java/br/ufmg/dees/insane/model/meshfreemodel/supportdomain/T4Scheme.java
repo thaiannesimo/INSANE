@@ -75,6 +75,10 @@ public class T4Scheme extends SupportNodesStrategy {
 		
 		//The face where the degeneration belongs to
 		Face face = (Face) sd.getDegeneration().getMeshFreeValues().get(Degeneration.FACE);
+		
+		if (face == null) {
+			throw new UnsupportedOperationException("The support domain doesn't have an associated face");
+		}
 
 		for (Vertex faceVertex : face.getVertices() ) {
 			sd.addNode((MeshfreeNode) faceVertex.getValue(MeshfreeModel.NODE));
