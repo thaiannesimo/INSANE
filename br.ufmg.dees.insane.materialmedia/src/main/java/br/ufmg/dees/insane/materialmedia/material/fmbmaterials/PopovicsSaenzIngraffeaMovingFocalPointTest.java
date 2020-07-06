@@ -32,8 +32,9 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Popovicsand Saenz - test with moving focal point
- * A class representing FMBMPopovicsSaenzBilinear.
+ * A class representing Popovics and Saenz (Compression)
+ * Ingraffea modified (damage limit) (Tension)
+ * And unload/reload regime based on a moving focal point
  * @author Livia Ramos
  * @since 27/03/2020
  */
