@@ -1144,9 +1144,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "SupportNodesStrategy"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              intDom.setSupportNodesStrategy(text);
+              intDom.setSupportNodesStrategy(this.discreteModel.getSupportNodesStrategy(text));
+//              intDom.setSupportNodesStrategy(text);
             } else {
-              intDom.setSupportNodesStrategy("default");
+              intDom.setSupportNodesStrategy(this.discreteModel.getSupportNodesStrategy("default"));
             } //End of <IntegrationOrder>
             
             //The <ShapeFunction>

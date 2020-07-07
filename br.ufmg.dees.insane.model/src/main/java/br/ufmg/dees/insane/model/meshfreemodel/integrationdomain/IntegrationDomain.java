@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -67,7 +68,7 @@ public class IntegrationDomain {
 	/**
 	 * The support nodes strategy associated to this integration domain. 
 	 */
-	private String supportNodesStrategy;
+	private SupportNodesStrategy supportNodesStrategy;
 
 	/**
 	 * The values of this integration domain.
@@ -136,21 +137,37 @@ public class IntegrationDomain {
 	}
 
 	/**
+	 * 
+	 * @return
+	 */
+	public SupportNodesStrategy getSupportNodesStrategy() {
+		return supportNodesStrategy;
+	}
+
+	/**
+	 * 
+	 * @param supportNodesStrategy
+	 */
+	public void setSupportNodesStrategy(SupportNodesStrategy supportNodesStrategy) {
+		this.supportNodesStrategy = supportNodesStrategy;
+	}
+	
+	/**
 	 * Returns a {@link String} indicating the label of the support nodes strategy 
 	 * associated to this integration domain.
 	 * @return a {@link String} indicating the label of the support nodes strategy associated to this integration domain.
 	 */
-	public String getSupportNodesStrategy() {
-		return supportNodesStrategy;
-	}
+//	public String getSupportNodesStrategy() {
+//		return supportNodesStrategy;
+//	}
 
 	/**
 	 * Set the label of the support nodes strategy associated to this integration domain.
 	 * @param supportNodesStrategy a {@link String} indicating the label of the support nodes strategy associated to this integration domain
 	 */
-	public void setSupportNodesStrategy(String supportNodesStrategy) {
-		this.supportNodesStrategy = supportNodesStrategy;
-	}
+//	public void setSupportNodesStrategy(String supportNodesStrategy) {
+//		this.supportNodesStrategy = supportNodesStrategy;
+//	}
 
 	/**Returns the values of the integration domain.
 	 * @return the values
