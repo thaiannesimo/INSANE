@@ -33,7 +33,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Concrete with damage tension law and Carreira compression law.
+ * A class representing Popovics and Saenz (Compression)
+ * Ingraffea modified (damage limit) (Tension)
+ * And unload/reload regime based on a moving focal point.
+ * If the unload/reload find an unreal value to Eps Plastic, the class fix the Eps Plastic as the previous one obtained.
  * @author Lívia Ramos
  * @since 19/04/2020
  */
@@ -249,6 +252,9 @@ public class FmbmPopovicsIngraffeaModifiedLinearMovingFocusEpsFixed extends Frac
     } else if (direction == 2) {
       epsFocalPrevious = this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_FOCAL_PREV2).doubleValue();
     }
+    
+    //asking if its necessary to fix eps plastic 
+    // it must be doing if the current eps plastic is lower than the previous one.
     
     if (Math.abs(epsFocalCurrent) < Math.abs(epsFocalPrevious) || Math.abs(degradedModulus) < this.getPs(kappa)) {
       epsFocalCurrent = epsFocalPrevious;
@@ -478,6 +484,9 @@ public class FmbmPopovicsIngraffeaModifiedLinearMovingFocusEpsFixed extends Frac
     } else if (direction == 2) {
       epsFocalPrevious = this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_FOCAL_PREV2).doubleValue();
     }
+    
+    //asking if its necessary to fix eps plastic 
+    // it must be doing if the current eps plastic is lower than the previous one.
     
     if (Math.abs(epsFocalCurrent) < Math.abs(epsFocalPrevious) || Math.abs(degradedModulus) < this.getPs(kappa)) {
       epsFocalCurrent = epsFocalPrevious;
