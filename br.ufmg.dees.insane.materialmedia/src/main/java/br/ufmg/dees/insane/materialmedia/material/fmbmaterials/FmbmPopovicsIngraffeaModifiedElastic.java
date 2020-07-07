@@ -393,7 +393,7 @@ public class FmbmPopovicsIngraffeaModifiedElastic extends FractureMechanicsBased
 	   */
 	  public double getAuxInelasticModulusUnload(double eps, double kappa) {
 	    double auxIm = 0.0;
-	    double tol = 0.000000001;
+	    double tol = FractureMechanicsBasedMaterials.getZero();
 	    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 	   
 	    double sigmaUnload = this.getSigmaMonotonic(kappa);	    
@@ -414,7 +414,7 @@ public class FmbmPopovicsIngraffeaModifiedElastic extends FractureMechanicsBased
 	   */
 	  public double getAuxInelasticModulusReload(double eps, double kappa) {
 	    double auxIm = 0.0;
-	    double tol = 0.000000001;
+	    double tol = FractureMechanicsBasedMaterials.getZero();
 	    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 	   
 	    double sigmaUnload = this.getSigmaMonotonic(kappa);
