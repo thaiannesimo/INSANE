@@ -357,6 +357,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         text = elmShapeFunction.getAttributeValue(new QName(null, "type")).trim();
         //Creating a shape function 
         MeshfreeShape mfreeShape = MeshfreeShape.createInstance(text);
+        mfreeShape.setLabel("default");
 
         //Reading the <BasisFunctions>
         OMElement elmBasisFunctions = elmShapeFunction.getFirstChildWithName(new QName(ns, "BasisFunctions"));
@@ -1147,6 +1148,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             } else {
               intDom.setSupportNodesStrategy("default");
             } //End of <IntegrationOrder>
+            
+            //The <ShapeFunction>
+            xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "ShapeFunctionsList"));
+            if (!(xmlElement == null)) {
+            	text = xmlElement.getText().trim();
+            	intDom.setShapeFunction(this.discreteModel.getShapeFunction(text));
+            } else {
+            	intDom.setShapeFunction(this.discreteModel.getShapeFunction("default"));
+            }//End of <ShapeFunction>
 
             //The <Values>
             xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Values"));
