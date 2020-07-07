@@ -33,7 +33,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Concrete with damage tension law and Carreira compression law.
+ * A class representing Carreira (Compression)
+ * Ingraffea Modified - damage limit (Tension)
+ * And unload/reload regime based on a moving focal point.
+ * If the unload/reload find an unreal value to Eps Plastic, the class fix the Eps plastic.
  * @author Lívia Ramos
  * @since 19/04/2020
  */
