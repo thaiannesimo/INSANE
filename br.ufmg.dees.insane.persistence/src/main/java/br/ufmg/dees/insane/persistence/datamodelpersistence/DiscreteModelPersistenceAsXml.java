@@ -427,7 +427,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         } //End <PolynomialReproduction>
 
         //Adding the shape function to the discrete model
-        this.discreteModel.setShape(mfreeShape);
+//        this.discreteModel.setShape(mfreeShape);
+        this.discreteModel.addShapeFunction(mfreeShape);
 
       } //End of <ShapeFunction>
       
@@ -437,10 +438,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     	  Iterator<OMElement> elmShapeFunctions = elmShapeFunctionsList.getChildElements();
     	  while (elmShapeFunctions.hasNext()) {
     		  elmShapeFunction = elmShapeFunctions.next();
+    		  //The shape label
+    		  String label = elmShapeFunction.getAttributeValue(new QName(null, "label")).trim();
     		  //The shape type
     		  text = elmShapeFunction.getAttributeValue(new QName(null, "type")).trim();
     		  //Creating a shape function 
     		  MeshfreeShape mfreeShape = MeshfreeShape.createInstance(text);
+    		  mfreeShape.setLabel(label);
 
     		  //Reading the <BasisFunctions>
     		  OMElement elmBasisFunctions = elmShapeFunction.getFirstChildWithName(new QName(ns, "BasisFunctions"));
@@ -511,7 +515,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     		  } //End <PolynomialReproduction>
 
     		  //Adding the shape function to the discrete model
-    		  this.discreteModel.setShape(mfreeShape);
+//    		  this.discreteModel.setShape(mfreeShape);
+    		  this.discreteModel.addShapeFunction(mfreeShape);
 
     	  } //End of <ShapeFunction>
       }//End of <ShapeFunctionsList>
