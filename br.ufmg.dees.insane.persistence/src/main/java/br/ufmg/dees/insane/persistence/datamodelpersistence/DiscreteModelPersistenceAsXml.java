@@ -347,6 +347,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     if (!(elmDiscreteModelParameters == null)) {
 
       //Read the <ShapeFunction>
+      /*
+       * Maintained for backward compatibility; the <ShapeFunctionsList> should be preferred
+       */
       OMElement elmShapeFunction = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ShapeFunction"));
       if (!(elmShapeFunction == null)) {
 
@@ -427,8 +430,96 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         this.discreteModel.setShape(mfreeShape);
 
       } //End of <ShapeFunction>
+      
+      //Read the <ShapeFunctionsList>
+      OMElement elmShapeFunctionsList = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ShapeFunctionsList"));
+      if (!(elmShapeFunctionsList == null)) {
+    	  Iterator<OMElement> elmShapeFunctions = elmShapeFunctionsList.getChildElements();
+    	  while (elmShapeFunctions.hasNext()) {
+    		  elmShapeFunction = elmShapeFunctions.next();
+    		  //The shape type
+    		  text = elmShapeFunction.getAttributeValue(new QName(null, "type")).trim();
+    		  //Creating a shape function 
+    		  MeshfreeShape mfreeShape = MeshfreeShape.createInstance(text);
+
+    		  //Reading the <BasisFunctions>
+    		  OMElement elmBasisFunctions = elmShapeFunction.getFirstChildWithName(new QName(ns, "BasisFunctions"));
+    		  if (!(elmBasisFunctions == null)) {
+    			  //Creating the basis function
+    			  bf = BasisFunctions.createInstance(elmBasisFunctions.getAttributeValue(new QName(null, "type")));
+
+    			  //Reading the <RadialFunction>
+    			  OMElement elmRadialFunction = elmBasisFunctions.getFirstChildWithName(new QName(ns, "RadialFunction"));
+    			  if (!(elmRadialFunction == null)) {
+    				  rf = RadialFunction.createInstance(elmRadialFunction.getAttributeValue(new QName(null, "type")));
+
+    				  if (rf instanceof MultiquadricRf) {
+    					  //Reading the <Sharpness>
+    					  if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Sharpness")) == null)) {
+    						  ((MultiquadricRf) rf).setSharpness(Double.parseDouble(elmRadialFunction
+    								  .getFirstChildWithName(new QName(ns, "Sharpness")).getText().trim()));
+    					  }
+    					  //Reading the <Exponent>
+    					  if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Exponent")) == null)) {
+    						  ((MultiquadricRf) rf).setExp(Double.parseDouble(elmRadialFunction
+    								  .getFirstChildWithName(new QName(ns, "Exponent")).getText().trim()));
+    					  }
+    				  } //End of MultiquadricRf
+
+    				  if (rf instanceof ExponentialRf) {
+    					  //Reading the <ShapeParameter>
+    					  if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "ShapeParameter")) == null)) {
+    						  ((ExponentialRf) rf).setcParameter(Double.parseDouble(elmRadialFunction
+    								  .getFirstChildWithName(new QName(ns, "ShapeParameter")).getText().trim()));
+    					  }
+    				  } //End of ExponentialRf
+
+    				  if (rf instanceof UnitaryRadius) {
+    					  //Reading the <SupportSize>
+    					  if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "SupportSize")) == null)) {
+    						  ((UnitaryRadius) rf).setSupportSize(Double.parseDouble(elmRadialFunction
+    								  .getFirstChildWithName(new QName(ns, "SupportSize")).getText().trim()));
+    					  }
+    				  }
+
+    				  //Adding the radial function to the basis functions
+    				  ((RadialBasisFunctions) bf).setRf(rf);
+
+    			  } //End of <RadialFunction>
+
+    			  //Adding the basis functions to the shape functions
+    			  mfreeShape.setBasisFunction(bf);
+
+    		  } //End of <BasisFunctions>
+
+    		  if (mfreeShape instanceof RPimPolyReproductionShape) {
+    			  //Read the <PolynomialReproduction>
+    			  OMElement elmPolyRep = elmShapeFunction.getFirstChildWithName(new QName(ns, "PolynomialReproduction"));
+    			  if (!(elmPolyRep == null)) {
+    				  //Read the <PolynomialBasisFunction>
+    				  OMElement elmPolynomialBasis = elmPolyRep.getFirstChildWithName(new QName(ns, "PolynomialBasisFunction"));
+    				  if (!(elmPolynomialBasis == null)) {
+    					  BasisFunctions polyBasis = BasisFunctions.createInstance(elmPolynomialBasis.getText().trim());
+    					  ((RPimPolyReproductionShape) mfreeShape).setPolynomialBasis(polyBasis);
+    				  }
+    				  //Read the <NumberPolynomialTerms>
+    				  OMElement elmNumberPolyTerms = elmPolyRep.getFirstChildWithName(new QName(ns, "NumberPolynomialTerms"));
+    				  if (!(elmNumberPolyTerms == null)) {
+    					  ((RPimPolyReproductionShape) mfreeShape).setNumPolynomialTerms(Integer.parseInt(elmNumberPolyTerms.getText().trim()));
+    				  }
+    			  }
+    		  } //End <PolynomialReproduction>
+
+    		  //Adding the shape function to the discrete model
+    		  this.discreteModel.setShape(mfreeShape);
+
+    	  } //End of <ShapeFunction>
+      }//End of <ShapeFunctionsList>
 
       //Read the <SupportNodesSelection>
+      /*
+       * Maintained for backward compatibility; the <SupportNodesStrategiesList> should be preferred
+       */
       OMElement elmSuppNodes = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
       if (!(elmSuppNodes == null)) {
         text = elmSuppNodes.getAttributeValue(new QName(null, "type")).trim();
