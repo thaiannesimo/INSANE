@@ -1389,6 +1389,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                   DiscretePointValue discretePointValue = new DiscretePointValue();
                   discretePointValue.setNature(DiscreteDomainValue.POINT_DUAL_VARIABLE);
                   pv = new PointValue();
+                  
+                  //The <ShapeFunction>
+                  if (!(xmlElement.getFirstChildWithName(new QName(ns, "ShapeFunction")) == null)) {
+                	  text = xmlElement.getFirstChildWithName(new QName(ns, "ShapeFunction")).getText().trim();
+                	  discretePointValue.setShapeFunction(this.discreteModel.getShapeFunction(text));
+                  } else {
+                	  discretePointValue.setShapeFunction(this.discreteModel.getShapeFunction("default"));
+                  }
 
                   //The <Point>
                   if (!(xmlElement.getFirstChildWithName(new QName(ns, "Point")) == null)) {
@@ -1440,6 +1448,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                   //Initialization of the DiscreteLineValue
                   DiscreteLineValue discreteLineValue = new DiscreteLineValue();
                   discreteLineValue.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
+                  
 
                   //The integration order
                   text = xmlElement.getAttributeValue(new QName(null, "intOrd")).trim();
@@ -1450,6 +1459,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                     intOrder[i] = Integer.parseInt(stk.nextToken());
                   }
                   discreteLineValue.setIntegrationOrder(intOrder);
+                  
+                  //The <ShapeFunction>
+                  if (!(xmlElement.getFirstChildWithName(new QName(ns, "ShapeFunction")) == null)) {
+                	  text = xmlElement.getFirstChildWithName(new QName(ns, "ShapeFunction")).getText().trim();
+                	  discreteLineValue.setShapeFunction(this.discreteModel.getShapeFunction(text));
+                  } else {
+                	  discreteLineValue.setShapeFunction(this.discreteModel.getShapeFunction("default"));
+                  }
 
                   //The iterator over the <PointLoad> elements
                   Iterator<OMElement> pointValueIterator = xmlElement.getChildElements();
