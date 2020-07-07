@@ -4,7 +4,7 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  * This class represents the Energetic Degradation function of Karma et al.
  * Article: A. Karma, D. A. Kessler, and H. Levine. Phase-field model of mode III dynamic fracture.
  * Physics Review Letter, 87:045501, 2001.
- * @author Hugo Mouro Le„o
+ * @author Hugo Mouro Le√£o
  * @since May, 2020
  *
  */
