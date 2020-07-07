@@ -31,9 +31,11 @@ import br.ufmg.dees.insane.util.documentation.Documentable;
 
 import java.io.Serializable;
 import java.util.HashMap;
-
 /**
- * A class representing Concrete with Ingrafea tension law and Carreira compression law with a linear unload/reload using moving focus.
+ * A class representing Carreira (Compression)
+ * Ingraffea (Tension)
+ * And unload/reload regime based on a moving focal point.
+ * If the unload/reload find an unreal value to Eps Plastic, the class fix the Unload Modulus.
  * @author Livia Ramos
  * @since 05/04/2020
  */
@@ -120,8 +122,7 @@ public class FmbmCarreiraIngraffeaLinearMovingFocus extends FractureMechanicsBas
     if (Math.abs(sigma) < FractureMechanicsBasedMaterials.getZero()) {
       sigma = FractureMechanicsBasedMaterials.getZero();
     }
-    
-    
+       
 
     if (e11 > 0.0) {
       if (Math.abs(sigma - e0 * e11) < Math.abs(ft / 100.0)) {
@@ -599,7 +600,7 @@ public class FmbmCarreiraIngraffeaLinearMovingFocus extends FractureMechanicsBas
     
     x = this.getSigmaMonotonic(e11) / e11;
   
-    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) { //?????????
+    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) {
       x = e0;
     }
 
