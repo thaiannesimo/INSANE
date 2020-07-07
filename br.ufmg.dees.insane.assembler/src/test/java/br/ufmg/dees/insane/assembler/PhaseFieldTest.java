@@ -29,7 +29,7 @@ import org.junit.Test;
 public class PhaseFieldTest {
   
   
-  private StgPFFemAssembler assembler;
+  private PhaseFieldFemAssembler assembler;
   private Model model;
 
   /**
@@ -37,7 +37,7 @@ public class PhaseFieldTest {
    */
   @Before
   public void setUp() throws Exception {
-    this.assembler = new StgPFFemAssembler();
+    this.assembler = new PhaseFieldFemAssembler();
     this.model = new FemModel();
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
@@ -133,7 +133,7 @@ public class PhaseFieldTest {
   }
 
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#numberEquations()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#numberEquations()}.
    */
   @Test
   public void testNumberEquations() {
@@ -200,7 +200,7 @@ public class PhaseFieldTest {
   }
   
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getElementEquations()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#getElementEquations()}.
    */
   @Test
   public void testGetElementEquations() {
@@ -217,7 +217,7 @@ public class PhaseFieldTest {
   }
   
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getPFElementEquations()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#getPFElementEquations()}.
    */
   @Test
   public void testGetPFElementEquations() {
@@ -230,7 +230,7 @@ public class PhaseFieldTest {
   }
   
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getXu()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#getXu()}.
    */
   @Test
   public void testGetXu() {
@@ -245,7 +245,7 @@ public class PhaseFieldTest {
   }
   
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getXufi()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#getXufi()}.
    */
   @Test
   public void testGetXufi() {
@@ -255,7 +255,7 @@ public class PhaseFieldTest {
   }
   
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getXp()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#getXp()}.
    */
   @Test
   public void testGetXp() {
@@ -267,7 +267,7 @@ public class PhaseFieldTest {
   }
   
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getXpfi()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#getXpfi()}.
    */
   @Test
   public void testGetXpfi() {

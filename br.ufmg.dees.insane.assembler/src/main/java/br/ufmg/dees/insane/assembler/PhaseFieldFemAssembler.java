@@ -14,7 +14,7 @@ import java.util.ListIterator;
  * @since July, 2020
  *
  */
-public class StgPFFemAssembler extends FemAssembler {
+public class PhaseFieldFemAssembler extends FemAssembler {
 
 
   private static final long serialVersionUID = 1L;
@@ -54,7 +54,7 @@ public class StgPFFemAssembler extends FemAssembler {
     this.sizeOfXpfi = sizeOfXpfi;
   }
 
-  public StgPFFemAssembler() {
+  public PhaseFieldFemAssembler() {
     super();
   }
 
