@@ -4095,41 +4095,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               }
             }
-            
-            //Init Phase Field HUGO
-            
-            // Read "<FractureEnergy ...>" used in Phase Field materials
-            /*xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              mat.setMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY, Double.parseDouble(text));
-            }
-            
-            //Read "<LenghtScale ...>" used in Phase Field materials
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LENGTH_SCALE"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              mat.setMaterialValues(PhaseFieldMaterial.LENGTH_SCALE, Double.parseDouble(text));
-            }
-            
-            //Read "<EnergeticDegradationFunction ...>" used in Phase Field materials
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EnergeticDegradationFunction"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              EnergeticDegradationFunction g = EnergeticDegradationFunction.createInstance(text);
-              ((PhaseFieldMaterial) mat).setG(g);
-            }
-            
-            //Read "<GeometricCrackFunction ...>" used in Phase Field materials
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "GeometricCrackFunction"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              GeometricCrackFunction alpha = GeometricCrackFunction.createInstance(text);
-              ((PhaseFieldMaterial) mat).setAlpha(alpha);
-            }*/
-            
-            //End Phase Field HUGO
-            
+                        
             //LIVIA PHASE-FIELD START
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LENGTH_SCALE"));
             if (!(xmlElement == null)) {
