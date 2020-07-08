@@ -12,6 +12,12 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.HashMap;
 
+/**
+ * This class represents a phase-field constitutive model used in monolithic solver.
+ * @author Hugo Mouro Leao
+ * @since July, 2020
+ *
+ */
 public class MonPFIsotropicConstModel extends ConstitutiveModel {
   
   public static final String STRAINS = "STRAINS";
