@@ -4,7 +4,12 @@ import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-
+/**
+ * This class represents a plane stress analysis model for a monolithic phase-field solver.
+ * @author Hugo Mouro Leao
+ * @since May, 2020
+ *
+ */
 public class MonPFPlaneStress extends Plane {
 
   
@@ -59,16 +64,6 @@ public class MonPFPlaneStress extends Plane {
   
 
   @Override
-  //In the first three columns n represents functions used to interpolate displacements.
-  //In the last three columns n represents functions used to interpolate phase-field.
-  
-  // [ ni,x   0     ...   0     0   ]
-  // [ 0      ni,y  ...   0     0   ]
-  // [ Ni,y   ni,x  ...   0     0   ]
-  // [ 0      0     0     n1    ... ]
-  // [ 0      0     0     n1,x  ... ]
-  // [ 0      0     0     n1,y  ... ]
-  
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
     IMatrix dG = new IMatrix(2, d.getNumCol());
@@ -90,12 +85,6 @@ public class MonPFPlaneStress extends Plane {
       b.setElement(4, ((3 * i) + 2), dG.getElement(0, i));
       b.setElement(5, ((3 * i) + 2), dG.getElement(1, i));
     }
-    //for (int i = 0; i < nNos; i++) {
-    //  int column = 2 * nNos + i;
-    //  b.setElement(3, column, n.getElement(i));
-    //  b.setElement(4, column, dG.getElement(0, i));
-    //  b.setElement(5, column, dG.getElement(1, i));
-    //}
     return b;
 
   }
