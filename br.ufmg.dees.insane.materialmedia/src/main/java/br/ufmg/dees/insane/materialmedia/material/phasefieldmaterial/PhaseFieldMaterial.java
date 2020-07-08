@@ -12,11 +12,7 @@ import java.util.HashMap;
 
 /**
  * This class represents a Phase-Field Material.
-<<<<<<< HEAD
  * @author Hugo Mouro Leao
-=======
- * @author Hugo Mouro Leão
->>>>>>> refs/remotes/origin/master
  * @since May, 2020
  *
  */

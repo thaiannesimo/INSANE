@@ -17,12 +17,11 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
-import java.util.ArrayList;
-
 import org.junit.Before;
 import org.junit.Test;
 
 /**
+ * This class is a test of the PhaseFieldFemAssembler.
  * @author Hugo Mouro Leao.
  *
  */
