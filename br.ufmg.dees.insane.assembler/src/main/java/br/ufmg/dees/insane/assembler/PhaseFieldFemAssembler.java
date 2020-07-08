@@ -4,6 +4,10 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -60,7 +64,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
 
   @Override
   public void numberEquations() {
-    this.initEquations();
+    super.numberEquations();
 
     Node node;
     ArrayList<Node> listNodes = this.getModel().getNodesList();
@@ -68,9 +72,9 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     for (int k = 0; k < listNodes.size(); k++) {
       node = listNodes.get(k);
       // Loop over the dofs of each node
-      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+      int i = 0;
         // Unconstrained dof
-        if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
+        if (!node.nodeValuesContainsKey(Node.ADDITIONAL_RESTRAINTS) || !node.getNodeValues(Node.ADDITIONAL_RESTRAINTS).getBooleanPointValue(i)) {
           /*
            * Check if the dof is slave. If so, it is not numbered. Its number is
            * assigned outside the first loop over the nodes, when all the other
@@ -78,29 +82,16 @@ public class PhaseFieldFemAssembler extends FemAssembler {
            */
           // TODO slave dofs are assumed to be externally unconstrained
           if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF) || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) { // No master-slave
-            if ((node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i)).equals("PF")) {
               this.setSizeOfXufi(this.getSizeOfXufi() + 1);
-              node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXufi());
+              node.getNodeValues(Node.ADDITIONAL_EQUATIONS).setPointValueAsInt(0, this.getSizeOfXufi());
               this.setSizeOfX(this.getSizeOfX() + 1);
-            } else {
-              this.setSizeOfXu(this.getSizeOfXu() + 1);
-              node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
-              this.setSizeOfX(this.getSizeOfX() + 1);
-            }
           }
           // Constrained dof
         } else {
-          if ((node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i)).equals("PF")) {
             this.setSizeOfXpfi(this.getSizeOfXpfi() + 1);
-            node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXpfi());
+            node.getNodeValues(Node.ADDITIONAL_EQUATIONS).setPointValueAsInt(0, -this.getSizeOfXpfi());
             this.setSizeOfX(this.getSizeOfX() + 1);
-          } else {
-            this.setSizeOfXp(this.getSizeOfXp() + 1);
-            node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
-            this.setSizeOfX(this.getSizeOfX() + 1);
-          }
         }
-      }
     }
 
     /*
@@ -110,42 +101,20 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     for (int k = 0; k < listNodes.size(); k++) {
       node = listNodes.get(k);
       // Loop over the dofs of the selected node
-      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) == 0 && node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
+      int i = 0;
+        if (node.getNodeValues(Node.ADDITIONAL_EQUATIONS).getIntPointValue(i) == 0 && node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
           String masterLabel = node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i);
-          int masterEq = this.getModel().getNode(masterLabel).getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, masterEq);
+          int masterEq = this.getModel().getNode(masterLabel).getNodeValues(Node.ADDITIONAL_EQUATIONS).getIntPointValue(i);
+          node.getNodeValues(Node.ADDITIONAL_EQUATIONS).setPointValueAsInt(i, masterEq);
         }
-      }
     }
   }
   
-  @Override
-  protected int[] getElementEquations(Element e) {
-    int numberOfNodes = e.getIncidence().size();
-    int[] equations = new int[e.getNumberOfDegreesOfFreedom() - numberOfNodes];
-    ElementNode node;
-    ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
-    int i = 0;
-    while (nodes.hasNext()) {
-      node = nodes.next();
-      int nDof = node.getDofLables().getSize();
-      int position = 0;
-      for (int j = 0; j < nDof; j++) {
-        if (!(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(j)).equals("PF")) {
-          if (nDof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
-            equations[position + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDofIndexes().getIntPointValue(j));;
-          } else {
-            equations[position + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
-          }
-          position += 1;
-        }
-      }
-      i += nDof - 1;
-    }
-    return equations;
-  }
-  
+  /**
+   * Used to get the element equations referring to phase-field dof labels.
+   * @param e Element
+   * @return int array with phase-field element equations.
+   */
   protected int[] getPFElementEquations(Element e) {
     int numberOfNodes = e.getIncidence().size();
     int[] equations = new int[numberOfNodes];
@@ -154,42 +123,12 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     int i = 0;
     while (nodes.hasNext()) {
       node = nodes.next();
-      int nDof = node.getDofLables().getSize();
-      for (int j = 0; j < nDof; j++) {
-        if ((node.getNodeValues(Node.DOF_LABELS).getStringPointValue(j)).equals("PF")) {
-          if (nDof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
-            equations[i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDofIndexes().getIntPointValue(j));;
-          } else {
-            equations[i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
-          }
-        }
-      }
+      equations[i] = node.getNodeValues(Node.ADDITIONAL_EQUATIONS).getIntPointValue(0);
       i += 1;
     }
     return equations;
   }
   
-  @Override
-  public IVector getXu() {
-    IVector aux = new IVector(this.getSizeOfXu());
-    aux.zero();
-    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
-    int k;
-    while (nodes.hasNext()) {
-      Node node = nodes.next();
-      if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          if (!(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equals("PF"))) {
-              k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-            if (k > 0) {
-              aux.setElement(k - 1, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
-            }
-          }
-        }
-      }
-    }
-    return (aux);
-  }
   
   /**
    * Method to get the unknown nodal phase-field vector.
@@ -202,61 +141,32 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     int k;
     while (nodes.hasNext()) {
       Node node = nodes.next();
-      if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          if ((node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equals("PF"))) {
-              k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-            if (k > 0) {
-              aux.setElement(k - 1, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
-            }
-          }
+      if (node.nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
+        k = node.getNodeValues(Node.ADDITIONAL_EQUATIONS).getIntPointValue(0);
+        if (k > 0) {
+           aux.setElement(k - 1, node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0));
         }
       }
     }
     return (aux);
   }
   
-  @Override
-  public IVector getXp() {
-    IVector aux = new IVector(this.getSizeOfXp());
-    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
-    while (nodes.hasNext()) {
-      Node node = nodes.next();
-      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-        if (!(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equals("PF"))) {
-          int k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-          if (k < 0) {
-            if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-              aux.setElement(-k - 1, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
-            } else {
-              aux.setElement(-k - 1, 0.0);
-            }
-          }
-        }
-      }
-    }
-    return (aux);
-  }
   
   /**
    * Method to get the prescribed nodal phase-field vector.
-   * @return Vector Xufi
+   * @return Vector Xpfi
    */
   public IVector getXpfi() {
     IVector aux = new IVector(this.getSizeOfXpfi());
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
     while (nodes.hasNext()) {
       Node node = nodes.next();
-      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-        if ((node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equals("PF"))) {
-          int k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-          if (k < 0) {
-            if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-              aux.setElement(-k - 1, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
-            } else {
-              aux.setElement(-k - 1, 0.0);
-            }
-          }
+      int k = node.getNodeValues(Node.ADDITIONAL_EQUATIONS).getIntPointValue(0);
+      if (k < 0) {
+        if (node.nodeValuesContainsKey(Node.ADDITIONAL_PRE_STATE_VARIABLE)) {
+          aux.setElement(-k - 1, node.getNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE).getDoublePointValue(0));
+        } else {
+          aux.setElement(-k - 1, 0.0);
         }
       }
     }
@@ -268,6 +178,55 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     this.setSizeOfXufi(0);
     this.setSizeOfXpfi(0);
     super.initEquations();
+  }
+  
+  /**
+   * This method creates and organizes additional keys that is used in staggered phase field assembler. 
+   */
+  public void initAditionalKeys() {
+    Node node;
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      BooleanPointValues restraints = new BooleanPointValues();
+      BooleanPointValues addRestraints = new BooleanPointValues();
+      DoublePointValues preState = new DoublePointValues();
+      DoublePointValues addPreState = new DoublePointValues();
+      StringPointValues dofLabels = new StringPointValues();
+      for (int i = 0; i < node.getNodeValues(Node.DOF_LABELS).getSize(); i++) {
+        if (!(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equals("PF"))) {
+          dofLabels.addPointValue(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i));
+          restraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i));
+          preState.addPointValue(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
+        } else {
+          addRestraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i));
+          addPreState.addPointValue(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
+        }  
+      }
+      node.setNodeValues(Node.DOF_LABELS, dofLabels);
+      node.setNodeValues(Node.RESTRAINTS, restraints);
+      node.setNodeValues(Node.ADDITIONAL_RESTRAINTS, addRestraints);
+      node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, addPreState);
+      
+      DoublePointValues dpv = new DoublePointValues();
+      dpv.addPointValue(0.0);
+      node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
+      StringPointValues aditionalDofLabels = new StringPointValues();
+      aditionalDofLabels.addPointValue("PF");
+      node.setNodeValues(Node.ADDITIONAL_DOF_LABELS, aditionalDofLabels);
+      IntPointValues additionalEquations = new IntPointValues();
+      additionalEquations.addPointValue(0);
+      node.setNodeValues(Node.ADDITIONAL_EQUATIONS, additionalEquations);
+      
+    }
+  }
+  
+  @Override
+  public void init() {
+    this.initAditionalKeys();
+    //this.getModel().init();
+    this.numberEquations();
+    //this.initLoading();
   }
 
   
