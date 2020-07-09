@@ -51,9 +51,9 @@ public class ReissnerMindlinPlaneShell extends PlaneShell implements Serializabl
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy", "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy", "GeneralizedStress_Qxz",
+    String[] dLabels = {"GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy", "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy", "GeneralizedStress_Qxz",
         "GeneralizedStress_Qyz" };
     return dLabels;
   }
-
-}
+  
+ }

@@ -28,9 +28,11 @@ package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStressMeshfree;
-import br.ufmg.dees.insane.analysismodel.meshfree.MonPFPlaneStressMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
+import br.ufmg.dees.insane.analysismodel.nonlinear.GFemMarguerrePlaneShell;
+import br.ufmg.dees.insane.analysismodel.nonlinear.MarguerrePlaneShell;
+import br.ufmg.dees.insane.analysismodel.nonlinear.MarguerrePlate;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -433,7 +435,7 @@ public abstract class AnalysisModel implements Serializable {
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     throw new UnsupportedOperationException("Operation not supported");
   }
-
+  
   /**
    * Returns the transformation matrix between local and global axis accordingly to this AnalysisModel type.
    * @param dl the matrix containing the natural derivates in a point.
@@ -982,6 +984,19 @@ public abstract class AnalysisModel implements Serializable {
   public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  /**
+   * Returns the Inverse Right Cauchy-Green Internal Variables.
+   * @param d The matrix containing derivates of the shape functions.
+   * @param d2 The matrix containing local second derivates of shape functions.
+   * @param n The vector containing shape functions.
+   * @param c The matrix containing nodal coordinates.
+   * @param u The vector containing the nodal state variables
+   * @return the Almansi Internal Variables
+   */
+  public Tensor getInverseRigthCauchyGrennInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Returns the local Cartesian nodal coordinates matrix.
@@ -1135,12 +1150,6 @@ public abstract class AnalysisModel implements Serializable {
    * @return a instance of an specified analysis model.
    */
   public static AnalysisModel createInstance(String s) {
-    if (s.equals(StgPFPlaneStress.class.getSimpleName())) {
-      return new StgPFPlaneStress();
-    }
-    if (s.equals(MonPFPlaneStress.class.getSimpleName())) {
-      return new MonPFPlaneStress();
-    }
     if (s.equals(Axisymmetric.class.getSimpleName())) {
       return new Axisymmetric();
     }
@@ -1225,6 +1234,12 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(GFemReissnerMindlinPlate.class.getSimpleName())) {
       return new GFemReissnerMindlinPlate();
     }
+    /*if (s.equals(GFemReissnerMindlinPlaneShell.class.getSimpleName())) {
+        return new GFemReissnerMindlinPlaneShell();
+    }*/
+    if (s.equals(GFemMarguerrePlaneShell.class.getSimpleName())) {
+      return new GFemMarguerrePlaneShell();
+    }
     if (s.equals(GFemSolid.class.getSimpleName())) {
       return new GFemSolid();
     }
@@ -1264,6 +1279,12 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(LineStretch.class.getSimpleName())) {
       return new LineStretch();
     }
+    if (s.equals(MarguerrePlaneShell.class.getSimpleName())) {
+      return new MarguerrePlaneShell();
+    }
+    if (s.equals(MarguerrePlate.class.getSimpleName())) {
+      return new MarguerrePlate();
+    }
     if (s.equals(MzcKirchhoffPlate.class.getSimpleName())) {
       return new MzcKirchhoffPlate();
     }
@@ -1284,9 +1305,6 @@ public abstract class AnalysisModel implements Serializable {
     }
     if (s.equals(MicroPolarPlaneStrainMeshfree.class.getSimpleName())) {
       return new MicroPolarPlaneStrainMeshfree();
-    }
-    if (s.equals(MonPFPlaneStressMeshfree.class.getSimpleName())) {
-      return new MonPFPlaneStressMeshfree();
     }
     if (s.equals(PlaneFrame.class.getSimpleName())) {
       return new PlaneFrame();
@@ -1452,5 +1470,6 @@ public abstract class AnalysisModel implements Serializable {
   public Tensor getSkewDeviatoricProjector() {
     throw new UnsupportedOperationException("Operation not supported");
   }
+
 }
 

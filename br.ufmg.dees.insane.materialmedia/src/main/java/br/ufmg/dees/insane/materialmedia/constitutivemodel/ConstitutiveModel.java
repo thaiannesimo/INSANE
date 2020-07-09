@@ -190,6 +190,10 @@ public abstract class ConstitutiveModel {
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
+  
+  public IMatrix mountCth(AnalysisModel am, Material mat, HashMap<Object, Object> cv, IVector v) throws Exception {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
 
   /**
    * Mounts the tangent constitutive matrix for the informed internal variable.
@@ -446,6 +450,7 @@ public abstract class ConstitutiveModel {
     icms.add(new MicroplaneConstModelLeukartVree());
     icms.add(new MicroplaneConstModelLeukartSimo());
     icms.add(new MicroplaneConstModelOzbolt());
+    icms.add(new NeoHookeanConstModel());
     icms.add(new OnePointConstModel());
     icms.add(new PolarVonMisesConstModel());
     icms.add(new VonMisesConstModel());
@@ -505,11 +510,11 @@ public abstract class ConstitutiveModel {
     if (SiDamage.class.getSimpleName().equals(constModel)) {
       cm = new SiDamage();
     }
-    if (MonPFIsotropicConstModel.class.getSimpleName().equals(constModel)) {
-      cm = new MonPFIsotropicConstModel();
-    }
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
+    }
+    if (NeoHookeanConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new NeoHookeanConstModel();
     }
 
     // SLFICM: Single Loading Function Isotropic Constitutive Model

@@ -178,6 +178,8 @@ public abstract class PlaneShell extends AnalysisModel {
     int sizeOfDm = this.getPlaneAnalysisModel().getNumberOfDualInternalVariables();
     int sizeOfDf = this.getPlateAnalysisModel().getNumberOfDualInternalVariables();
 
+    double t = gps.getThickness();
+    e.setScale(t);
     IMatrix df = new IMatrix(sizeOfDf, sizeOfDf);
     e.copySubMatrix(sizeOfDm, sizeOfDm, sizeOfDf, sizeOfDf, 0, 0, df);
     this.getPlateAnalysisModel().modifyDualInternalVariablesOperator(df, gps);
@@ -358,8 +360,8 @@ public abstract class PlaneShell extends AnalysisModel {
     s.setElement(0, s.getElement(0) * t);
     s.setElement(1, s.getElement(1) * t);
     s.setElement(2, s.getElement(2) * t);
-    // s.setElement(6, s.getElement(6) * t);
-    // s.setElement(7, s.getElement(7) * t);
+    s.setElement(6, s.getElement(6) * t);
+    s.setElement(7, s.getElement(7) * t);
 
     double cf = t * t * t / 12;
     s.setElement(3, s.getElement(3) * cf);

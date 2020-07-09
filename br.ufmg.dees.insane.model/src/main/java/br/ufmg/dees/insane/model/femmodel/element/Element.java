@@ -959,7 +959,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * Return the Green Internal Variables in a provided point.
    * 
    * @param dg The Degeneration located in the point.
-   * @return The IVector containing the Gree Internal Variables in a provided
+   * @return The IVector containing the Green Internal Variables in a provided
    *         point
    */
   public IVector getPointGreenInternalVariables(Degeneration dg) {
@@ -1437,7 +1437,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @return natCoord The natural coordinates of the point.
    */
   public IPoint3d getNaturalCoords(IPoint3d aPoint) {
-    IMatrix cn = this.getCartesianNodalCoordsMatrix(); // Nodes Coordinates
+    IMatrix cn = this.getLocalCartesianNodalCoordsMatrix(); // Nodes Coordinates
     IMatrix dl = shape.getDerivedShapeFunction(new double[3], cn); // Local derivatives
     int numberOfComponents = dl.getNumRow();
     IVector stepXyz = aPoint.toVector(); // Cartesian coordinates
@@ -1513,7 +1513,10 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * Method must be called after the method init() of the element.
    */
   public void setProblemDriver() {
-    if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) {
+    if (this.problemDriver.getLabel().equals("GFemParametric") 
+        || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear") 
+        || this.problemDriver.getLabel().equals("GFemFlatShellNonLinearTl")
+        || this.problemDriver.getLabel().equals("GFemGeometricallyNonLinearTl")) {
       // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
       Shape newShape = new EnrichedShape(); // make the new shape (now the shape is enriched)

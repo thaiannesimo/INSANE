@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemFlatShellNonLinearTl;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemGeometricallyNonLinearTl;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
@@ -548,6 +550,7 @@ public abstract class ProblemDriver implements Serializable {
    */
   public static ArrayList<ProblemDriver> getInstanciables() {
     ArrayList<ProblemDriver> ipds = new ArrayList<ProblemDriver>();
+    ipds.add(new FlatShellNonLinearTl());
     ipds.add(new FluidFlow());
     ipds.add(new Frame());
     ipds.add(new FrameGeometricallyNonLinear());
@@ -575,6 +578,18 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals("HpCloudParametricSCNI")) {
       return new HpCloudParametricScni();
+    }
+    if (s.equals("FlatShellNonLinearTl")) {
+      return new FlatShellNonLinearTl();
+    }
+    if (s.equals(GFemFlatShellNonLinearTl.class.getSimpleName())) {
+      return new GFemFlatShellNonLinearTl();
+    }
+    if (s.equals(GFemGeometricallyNonLinearTl.class.getSimpleName())) {
+      return new GFemGeometricallyNonLinearTl();
+    }
+    if (s.equals("FlatShellCiNonLinearTl")) {
+      return new FlatShellCiNonLinearTl();
     }
     if (s.equals("FluidFlow")) {
       return new FluidFlow();
@@ -652,6 +667,12 @@ public abstract class ProblemDriver implements Serializable {
       probDriver.setMembraneProblemDriver(new Parametric());
       return probDriver;
     }
+    //if (s.equals("FlatShellCiNonLinearTl")) {
+      //FlatShellNonLinearTl probDriver = new FlatShellNonLinearTl();
+      //probDriver.setBendingProblemDriver(new RmThinPlateSubstituteShearStrain());
+      //probDriver.setMembraneProblemDriver(new GeometricallyNonLinearTl());
+      //return probDriver;
+    //}
     if (s.equals("MfreeParametric")) {
       return new MfreeParametric();
     }

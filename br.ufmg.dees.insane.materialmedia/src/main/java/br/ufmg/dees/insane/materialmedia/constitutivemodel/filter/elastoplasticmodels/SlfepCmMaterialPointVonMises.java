@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -49,12 +50,19 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
   private static final long serialVersionUID = 1L;
 
   /** The tolerance used to verify plastification. */
-  private final double tol = 0.00000001;
+  private final double tol1 = 0.00001;
+  private final double tol2 = 0.00000001;
   /** The number maximum of iteractions. */
   private final int maxIte = 1000;
   private boolean conv = false;
 
   public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
+
+  /** The strain of this owner used in physically nonlinear analysis. */
+  public static final String STRAINS = "STRAINS";
+  
+  public static final Object COORDS = "COORDS";
+  
   private int numHardeningInternalVar = 1;
 
   /** Constructs this Constitutive Model. */
@@ -69,7 +77,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
    * @param cv The constitutives variables.
    * @return the secant tensor.
    */
-  public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+  /*public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     double e0 = mat.getMaterialValues(VonMises.ELASTICITY);
     double v = mat.getMaterialValues(VonMises.POISSON);
     double g0 = e0 / (2.0 * (1.0 + v));
@@ -90,7 +98,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
   @Override
   public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     return this.getElasticTensor(cpm, mat, cv);
-  }
+  }*/
 
   @Override
   public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
@@ -114,7 +122,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
    * @param cv cv
    * @return tensor
    */
-  private Tensor getInelasticGrad(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+  public Tensor getInelasticGrad(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     // df/ds -> see page 191 book:
     // "Computational Methods for Plasticity: Theory and Applications" -
     // authors: Souza Neto; Peric; Owen
@@ -147,6 +155,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     h.setElement(0, 0, hsModulus);
 
     h.add(dH);
+   
     if (h.getElement(0, 0) != 0) {
       h.setElement(0, 0, 1.0 / h.getElement(0, 0));
     } else {
@@ -174,6 +183,30 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
   }
 
   /**
+   * getP.
+   * @param cv cv.
+   * @return j2.
+   */
+  /*private double getJ2(ContinuousPointModel cpm, HashMap<Object, Object> cv) {
+    Tensor sig = new Tensor((Tensor) cv.get(SlfepCmMaterialPointVonMises.STRESS_TENSOR));
+    double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+    Tensor aux1 = new Tensor(2);
+    aux1.setElement(0, 0, -(1.0 / 3.0) * tr);
+    aux1.setElement(1, 1, -(1.0 / 3.0) * tr);
+    aux1.setElement(2, 2, -(1.0 / 3.0) * tr);
+    Tensor s = sig.add2(aux1);
+    IVector s1 = cpm.getActiveDualInternalVariablesVector(s.getTensor());
+    IMatrix aux2 = new IMatrix(5, 5);
+    aux2.setElement(0, 0, 1.0);
+    aux2.setElement(1, 1, 1.0);
+    aux2.setElement(2, 2, 2.0);
+    aux2.setElement(3, 3, 2.0);
+    aux2.setElement(4, 4, 2.0);
+    double fi = IVector.mul(s1, aux2.mul(s1)) * (1.0 / 2.0);
+    return fi;
+  }*/
+  
+  /**
    * getLoadingFunction.
    * @param cpm cpm
    * @param mat mat
@@ -199,14 +232,14 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
    * @param cpm cpm
    * @param mat mat
    * @param cv cv
-   * @param previous previous
    * @return IVector
    */
-  protected IVector getInternalVariables(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+
+  protected IVector getInternalVariables(ContinuousPointModel cpm, Material mat, IVector alpha, HashMap<Object, Object> cv) {
     IVector q = new IVector(1);
-    double alpha = ((IVector) cv.get(SlfepCmMaterialPointVonMises.ALPHA)).getElement(0);
-    double h = ((Hardenable) mat).getInelasticModulus(alpha);
-    double kappa = -alpha * h;
+    double a = alpha.getElement(0);
+    double h = ((Hardenable) mat).getInelasticModulus(a);
+    double kappa = -a * h;
     q.setElement(0, kappa);
     return q;
   }
@@ -237,22 +270,29 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     IVector cAlpha = (IVector) cv.get(SlfepCmMaterialPointVonMises.ALPHA);
     cAlpha = cAlpha.scale2(-1.0);
 
-    int size = cpm.getNumberOfInternalVariables() + this.getNumHardeningInternalVariables();
+//    int size = cpm.getNumberOfInternalVariables() + this.getNumHardeningInternalVariables();
+    int size = pPs.getSize() + pAlpha.getSize();
 
     IVector vPps = new IVector(size);
-    for (int i = 0; i < cpm.getNumberOfInternalVariables(); i++) {
+    //for (int i = 0; i < cpm.getNumberOfInternalVariables(); i++) {
+      for (int i = 0; i < pPs.getSize(); i++) {
       vPps.setElement(i, pPs.getElement(i));
     }
-    for (int i = cpm.getNumberOfInternalVariables(); i < size; i++) {
-      vPps.setElement(i, pAlpha.getElement(i - cpm.getNumberOfInternalVariables()));
+   // for (int i = cpm.getNumberOfInternalVariables(); i < size; i++) {
+      for (int i = pPs.getSize(); i < size; i++) {
+//      vPps.setElement(i, pAlpha.getElement(i - cpm.getNumberOfInternalVariables()));
+        vPps.setElement(i, pAlpha.getElement(i - pPs.getSize()));
     }
 
     IVector vCps = new IVector(size);
-    for (int i = 0; i < cpm.getNumberOfInternalVariables(); i++) {
+   // for (int i = 0; i < cpm.getNumberOfInternalVariables(); i++) {
+      for (int i = 0; i < cPs.getSize(); i++) {
       vCps.setElement(i, cPs.getElement(i));
     }
-    for (int i = cpm.getNumberOfInternalVariables(); i < size; i++) {
-      vCps.setElement(i, cAlpha.getElement(i - cpm.getNumberOfInternalVariables()));
+//    for (int i = cpm.getNumberOfInternalVariables(); i < size; i++) {
+      for (int i = cPs.getSize(); i < size; i++) {
+//      vCps.setElement(i, cAlpha.getElement(i - cpm.getNumberOfInternalVariables()));
+        vCps.setElement(i, cAlpha.getElement(i - cPs.getSize()));
     }
 
     IVector r = new IVector(fYg.getSize());
@@ -280,7 +320,8 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     IVector dfdq = this.getYieldGradInternalVar(cpm, mat, cv, previous);
     int size = dfds.getSize() + dfdq.getSize();
     IVector fYg = new IVector(size);
-    for (int i = 0; i < cpm.getNumberOfDualInternalVariables(); i++) {
+//    for (int i = 0; i < cpm.getNumberOfDualInternalVariables(); i++) {
+    for (int i = 0; i < dfds.getSize(); i++) {
       fYg.setElement(i, dfds.getElement(i));
     }
     for (int i = dfds.getSize(); i < fYg.getSize(); i++) {
@@ -515,6 +556,36 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     throw new UnsupportedOperationException("This is not a valid operation!");
   }
 
+  public IMatrix getP(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+
+    Tensor d = new Tensor(2);
+    d.getTensor().setIdentity();
+    Tensor i = new Tensor(4);
+
+    i.setTensor((d.ikvecjl(d)).getTensor());
+    Tensor aux = d.ijveckl(d);
+    Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
+
+    Tensor m = this.getInelasticGrad(cpm, mat, cv);
+    double qvm = Math.sqrt(3.0 * this.getJ2(cv));
+    double normM = Math.sqrt(m.ijdotij(m).getElement(0, 0));
+    Tensor a = m.scale2(1.0 / normM);
+
+    Tensor aux2 = aux1.sub3(a.ijveckl(a));
+    Tensor d2fds2 = new Tensor(4);
+    double dGamma = (Double) cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER);
+    d2fds2 = aux2.scale2((3.0 * dGamma) / (qvm * 2.0));
+    Tensor compliance = cpm.getComplianceTensor(mat.getPs());
+    Tensor p = compliance.add2(d2fds2);
+
+    return cpm.reduceToMatrix(p);
+  }
+
+  @Override
+  public IMatrix getP(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
+  
   /**
    * getOperator.
    * @param d d
@@ -546,7 +617,8 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 
     return heissian;
   }
-
+  
+  
   @Override
   public IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     throw new UnsupportedOperationException("This is not a valid operation!");
@@ -570,10 +642,15 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
   }
 
   @Override
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+
+  }
+
+  @Override
   public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.closestPointProjection(e, cpm, mat, cv, previous);
   }
-  
+
   /**
    * The method computes the unload law.
    * @param e strain eigenvalues.
@@ -582,7 +659,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  protected void unLoadLaw(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
   }
 
@@ -625,18 +702,24 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     previous.put(SlfepCmMaterialPointVonMises.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmMaterialPointVonMises.ALPHA, aux);
     previous.put(SlfepCmMaterialPointVonMises.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmMaterialPointVonMises.LOADING_FUNCTION, 0.0);
+    previous.put(SlfepCmMaterialPointVonMises.LOADING_FUNCTION, new Double(0.0));
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
     previous.put(SlfepCmMaterialPointVonMises.KAPPA, k0);
-
+    
+    previous.put(SlfepCmMaterialPointVonMises.STRAINS, new IVector(cpm.getNumberOfInternalVariables()));
+    
     cv.put(SlfepCmMaterialPointVonMises.TOTAL_STRAIN_VECTOR, new IVector(cpm.getNumberOfInternalVariables()));
     cv.put(SlfepCmMaterialPointVonMises.STRESS_TENSOR, new Tensor(2));
     cv.put(SlfepCmMaterialPointVonMises.PLASTIC_STRAIN, new Tensor(2));
     cv.put(SlfepCmMaterialPointVonMises.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmMaterialPointVonMises.ALPHA, aux);
     cv.put(SlfepCmMaterialPointVonMises.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmMaterialPointVonMises.LOADING_FUNCTION, 0.0);
+    cv.put(SlfepCmMaterialPointVonMises.LOADING_FUNCTION, new Double(0.0));
     cv.put(SlfepCmMaterialPointVonMises.KAPPA, k0);
+    
+    cv.put(SlfepCmMaterialPointVonMises.STRAINS, new IVector(cpm.getNumberOfInternalVariables()));
+    cv.put(SlfepCmMaterialPointVonMises.COORDS, new IPoint3d());
+   
 
     cv.put(Degeneration.IVAR, new IVector(cpm.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(cpm.getNumberOfDualInternalVariables()));
@@ -653,6 +736,8 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     previous.put(SlfepCmMaterialPointVonMises.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmMaterialPointVonMises.PLASTIC_STRAIN)));
     previous.put(SlfepCmMaterialPointVonMises.STRESS_TENSOR, new Tensor((Tensor) cv.get(SlfepCmMaterialPointVonMises.STRESS_TENSOR)));
     previous.put(SlfepCmMaterialPointVonMises.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SlfepCmMaterialPointVonMises.TOTAL_STRAIN_VECTOR)));
+    
+    previous.put(SlfepCmMaterialPointVonMises.STRAINS, cv.get(SlfepCmMaterialPointVonMises.STRAINS));
   }
 
   /**
@@ -672,12 +757,17 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     // 1. - Initializing the variables
     int k = 0;
     Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+    // cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN,
+    // plasticStrain);
     IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
+    // cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
     double dGamma = 0.0;
+    cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
     IVector q = null;
+
     do {
-      // 2. - Checking the yielding condition and evaluating the residuals
-      // flow rule and the
+      // 2. - Checking the yielding condition and evaluating the residuals flow
+      // rule and the
       // hardening law
       // computing the elastic stresses
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
@@ -685,7 +775,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
       Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
       // computing hardening law
-      q = this.getInternalVariables(cpm, mat, cv, previous);
+      q = this.getInternalVariables(cpm, mat, alpha, cv);
       cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
       // computing the yielding condition
       double f = this.getLoadingFunction(cpm, mat, cv, previous);
@@ -693,7 +783,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
       IVector r = this.getResidualPlasticFlow(cpm, mat, cv, previous);
 
       // checking the convergence of the process
-      if (k == 0 && f <= tol) {
+      if (k == 0 && f <= tol1) {
         conv = true;
         break;
       } else {
@@ -703,15 +793,15 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
         conv = false;
         throw new ReturnNotAchieved(" Closest Point ");
       }
-      if (Math.abs(f) <= tol && r.norm() <= tol) {
+      if (Math.abs(f) <= tol1 && r.norm() <= tol2) {
         conv = true;
         break;
       } else {
         conv = false;
       }
 
-      // 3. Computing the elastic moduli and the tangent consistent moduli
-      // and the inverse of
+      // 3. Computing the elastic moduli and the tangent consistent moduli and
+      // the inverse of
       // [A] matrix
       IMatrix d = this.getModuliTangentConsistent(cpm, mat, cv, previous);
       IMatrix invA = this.getHeissianMatrix(d, cpm, mat, cv, previous);

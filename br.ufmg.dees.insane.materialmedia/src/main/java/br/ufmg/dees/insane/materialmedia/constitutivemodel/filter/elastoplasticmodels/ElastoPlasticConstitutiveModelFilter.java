@@ -83,6 +83,17 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
   }
+  
+  /**
+   * getElasticTensor.
+   * @param cpm The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return the secant tensor.
+   */
+  public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    return new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
+  }
 
   /**
    * getComplianceTensor.
@@ -94,6 +105,17 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public Tensor getComplianceTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return new Tensor(am.getComplianceTensor(mat.getPs()));
   }
+  
+  /**
+   * getComplianceTensor.
+   * @param cpm The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return the secant tensor.
+   */
+  public Tensor getComplianceTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    return new Tensor(cpm.getComplianceTensor(mat.getPs()));
+  }
 
   /**
    * getSecantTensor.
@@ -104,6 +126,17 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
    */
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return this.getElasticTensor(am, mat, cv);
+  }
+  
+  /**
+   * getElasticTensor.
+   * @param cpm The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return the secant tensor.
+   */
+  public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    return this.getElasticTensor(cpm, mat, cv);
   }
 
   /**
