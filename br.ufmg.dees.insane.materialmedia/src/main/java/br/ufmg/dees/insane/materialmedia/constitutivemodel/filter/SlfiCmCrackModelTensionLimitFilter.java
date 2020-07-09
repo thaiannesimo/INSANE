@@ -116,7 +116,7 @@ public class SlfiCmCrackModelTensionLimitFilter extends IsotropicConstitutiveMod
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     // este vetor de deformaacoes calculado no elemento de interface e guardado
-    // no mapa das vari·veis constitutivas.
+    // no mapa das vari√°veis constitutivas.
     cv.put("CRACK_LOCAL_STRAINS", (IVector) cv.get("LOCAL_STRAINS"));
 
     IVector epsilonLocal = (IVector) cv.get("CRACK_LOCAL_STRAINS");

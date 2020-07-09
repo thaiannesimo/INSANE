@@ -17,19 +17,18 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
-import java.util.ArrayList;
-
 import org.junit.Before;
 import org.junit.Test;
 
 /**
+ * This class is a test of the PhaseFieldFemAssembler.
  * @author Hugo Mouro Leao.
  *
  */
 public class PhaseFieldTest {
   
   
-  private StgPFFemAssembler assembler;
+  private PhaseFieldFemAssembler assembler;
   private Model model;
 
   /**
@@ -37,7 +36,7 @@ public class PhaseFieldTest {
    */
   @Before
   public void setUp() throws Exception {
-    this.assembler = new StgPFFemAssembler();
+    this.assembler = new PhaseFieldFemAssembler();
     this.model = new FemModel();
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
@@ -56,9 +55,12 @@ public class PhaseFieldTest {
     DoublePointValues dpv = new DoublePointValues();
     dpv.addPointValue(0.0);
     dpv.addPointValue(0.05);
-    dpv.addPointValue(-0.03);
     node.setNodeValues(Node.STATE_VARIABLE, dpv);
+    dpv.addPointValue(-0.03);
     node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+    dpv = new DoublePointValues();
+    dpv.addPointValue(-0.03);
+    node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
     model.add(node);
     
     //Node 2
@@ -73,9 +75,12 @@ public class PhaseFieldTest {
     dpv = new DoublePointValues();
     dpv.addPointValue(-0.2);
     dpv.addPointValue(-0.25);
-    dpv.addPointValue(0.42);
     node.setNodeValues(Node.STATE_VARIABLE, dpv);
+    dpv.addPointValue(0.42);
     node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+    dpv = new DoublePointValues();
+    dpv.addPointValue(0.42);
+    node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
     model.add(node);
     
     //Node 3
@@ -90,9 +95,12 @@ public class PhaseFieldTest {
     dpv = new DoublePointValues();
     dpv.addPointValue(0.56);
     dpv.addPointValue(0.98);
-    dpv.addPointValue(-0.2);
     node.setNodeValues(Node.STATE_VARIABLE, dpv);
+    dpv.addPointValue(-0.2);
     node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+    dpv = new DoublePointValues();
+    dpv.addPointValue(-0.2);
+    node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
     model.add(node);
     
     //Node 4
@@ -107,12 +115,42 @@ public class PhaseFieldTest {
     dpv = new DoublePointValues();
     dpv.addPointValue(0.7);
     dpv.addPointValue(0.86);
-    dpv.addPointValue(0.45);
     node.setNodeValues(Node.STATE_VARIABLE, dpv);
+    dpv.addPointValue(0.45);
     node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+    dpv = new DoublePointValues();
+    dpv.addPointValue(0.45);
+    node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
     model.add(node);
     assembler.setModel(model);
-    assembler.numberEquations();
+    assembler.init();
+    
+    //Add state variables for tests
+    //Node 1
+    node = model.getNode("1");
+    dpv = new DoublePointValues();
+    dpv.addPointValue(-0.03);
+    node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
+    
+    //Node 2
+    node = model.getNode("2");
+    dpv = new DoublePointValues();
+    dpv.addPointValue(0.42);
+    node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
+    
+    //Node 3
+    node = model.getNode("3");
+    dpv = new DoublePointValues();
+    dpv.addPointValue(-0.2);
+    node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
+    
+    //Node 4
+    node = model.getNode("4");
+    dpv = new DoublePointValues();
+    dpv.addPointValue(0.45);
+    node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
+    
+    
     
     Element elm = Element.createInstance("ParametricElement.Quadrilateral");
     elm.setLabel("element");
@@ -121,7 +159,7 @@ public class PhaseFieldTest {
     elm.addNode(model.getNode("3"));
     elm.addNode(model.getNode("4"));
     
-    AnalysisModel am = AnalysisModel.createInstance("PlanePhaseField");
+    AnalysisModel am = AnalysisModel.createInstance("StgPFPlaneStress");
     model.setGlobalAnalysisModel(am);
     elm.setAnalysisModel(am);
     elm.setGlobalAnalysisModel(am);
@@ -133,63 +171,43 @@ public class PhaseFieldTest {
   }
 
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#numberEquations()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#numberEquations()}.
    */
   @Test
   public void testNumberEquations() {
     //Verifying equations of node 1
     Node node = model.getNode("1");
-    IntPointValues ipv = (IntPointValues) node.getNodeValues("EQUATIONS");
-    ArrayList<Integer> eq = new ArrayList<Integer>();
-    eq.add(-1);
-    eq.add(-2);
-    eq.add(-1);
-    
-    for (int i = 0; i < ipv.getSize(); i++) {
-      int num = ipv.getPointValue().get(i);
-      if (!(num == eq.get(i))) {
-        System.out.println("ERRO!");
-      }
-    }
+    IntPointValues equations = (IntPointValues) node.getNodeValues("EQUATIONS");
+    IntPointValues adEquations = (IntPointValues) node.getNodeValues("ADDITIONAL_EQUATIONS");
+    assertEquals(equations.getIntPointValue(0), -1, 0.0);
+    assertEquals(equations.getIntPointValue(1), -2, 0.0);
+    assertEquals(adEquations.getIntPointValue(0), -1, 0.0);
+
     
     //Verifying equations of node 2
     node = model.getNode("2");
-    ipv = (IntPointValues) node.getNodeValues("EQUATIONS");
-    eq = new ArrayList<Integer>();
-    eq.add(1);
-    eq.add(-3);
-    eq.add(1);
-    
-    for (int i = 0; i < ipv.getSize(); i++) {
-      int num = ipv.getPointValue().get(i);
-      assertEquals(eq.get(i), num, 0.0);
-    }
-    
+    equations = (IntPointValues) node.getNodeValues("EQUATIONS");
+    adEquations = (IntPointValues) node.getNodeValues("ADDITIONAL_EQUATIONS");
+    assertEquals(equations.getIntPointValue(0), 1, 0.0);
+    assertEquals(equations.getIntPointValue(1), -3, 0.0);
+    assertEquals(adEquations.getIntPointValue(0), 1, 0.0);
+
     //Verifying equations of node 3
     node = model.getNode("3");
-    ipv = (IntPointValues) node.getNodeValues("EQUATIONS");
-    eq = new ArrayList<Integer>();
-    eq.add(2);
-    eq.add(3);
-    eq.add(2);
-    
-    for (int i = 0; i < ipv.getSize(); i++) {
-      int num = ipv.getPointValue().get(i);
-      assertEquals(eq.get(i), num, 0.0);
-    }
+    equations = (IntPointValues) node.getNodeValues("EQUATIONS");
+    adEquations = (IntPointValues) node.getNodeValues("ADDITIONAL_EQUATIONS");
+    assertEquals(equations.getIntPointValue(0), 2, 0.0);
+    assertEquals(equations.getIntPointValue(1), 3, 0.0);
+    assertEquals(adEquations.getIntPointValue(0), 2, 0.0);
     
     //Verifying equations of node 4
     node = model.getNode("4");
-    ipv = (IntPointValues) node.getNodeValues("EQUATIONS");
-    eq = new ArrayList<Integer>();
-    eq.add(-4);
-    eq.add(4);
-    eq.add(-2);
-    
-    for (int i = 0; i < ipv.getSize(); i++) {
-      int num = ipv.getPointValue().get(i);
-      assertEquals(eq.get(i), num, 0.0);
-    }
+    equations = (IntPointValues) node.getNodeValues("EQUATIONS");
+    adEquations = (IntPointValues) node.getNodeValues("ADDITIONAL_EQUATIONS");
+    assertEquals(equations.getIntPointValue(0), -4, 0.0);
+    assertEquals(equations.getIntPointValue(1), 4, 0.0);
+    assertEquals(adEquations.getIntPointValue(0), -2, 0.0);
+
     
     //Verifying the size of vectors
     assertEquals(4, assembler.getSizeOfXu(), 0.0);
@@ -200,7 +218,7 @@ public class PhaseFieldTest {
   }
   
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getElementEquations()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#getElementEquations()}.
    */
   @Test
   public void testGetElementEquations() {
@@ -217,7 +235,7 @@ public class PhaseFieldTest {
   }
   
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getPFElementEquations()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#getPFElementEquations()}.
    */
   @Test
   public void testGetPFElementEquations() {
@@ -230,7 +248,7 @@ public class PhaseFieldTest {
   }
   
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getXu()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#getXu()}.
    */
   @Test
   public void testGetXu() {
@@ -245,7 +263,7 @@ public class PhaseFieldTest {
   }
   
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getXufi()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#getXufi()}.
    */
   @Test
   public void testGetXufi() {
@@ -255,7 +273,7 @@ public class PhaseFieldTest {
   }
   
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getXp()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#getXp()}.
    */
   @Test
   public void testGetXp() {
@@ -267,7 +285,7 @@ public class PhaseFieldTest {
   }
   
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.StgPFFemAssembler#getXpfi()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler#getXpfi()}.
    */
   @Test
   public void testGetXpfi() {

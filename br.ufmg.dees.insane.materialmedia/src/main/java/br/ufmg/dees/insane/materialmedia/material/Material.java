@@ -26,10 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.material;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
@@ -90,6 +86,10 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * A class representing Material.
@@ -426,6 +426,8 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0));
     imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0));
     imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0));
+    imats.add(new VonMisesPhaseField(20000.0, -2000.0, 0.2, 2.0, 0.01, 100));//escolher valores default
+    imats.add(new VonMisesPhaseField(20000.0, -2000.0, 200.0, 0.2, 2.0, 0.01, 100));//escolher valores default
     imats.add(new DruckerPrager(20000.0, -2000.0, 0.2, 2.0, 0.54, 0.54, 1));
     imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 2000.0, 0.1, 1.25, 0.1));
     imats.add(new ThermoForceMaterial(20000.0, 0.2));
@@ -507,6 +509,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (VonMises.class.getSimpleName().equals(mat)) {
       material = new VonMises();
+    }
+    if (VonMisesPhaseField.class.getSimpleName().equals(mat)) {
+      material = new VonMisesPhaseField();
     }
     if (DruckerPrager.class.getSimpleName().equals(mat)) {
       material = new DruckerPrager();
@@ -778,6 +783,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof VonMises) {
       return VonMises.class.getSimpleName();
     }
+    if (mat instanceof VonMisesPhaseField) {
+      return VonMises.class.getSimpleName();
+    }
     if (mat instanceof DruckerPrager) {
       return DruckerPrager.class.getSimpleName();
     }
@@ -1030,6 +1038,9 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     if (mat instanceof VonMises) {
+      return true;
+    }
+    if (mat instanceof VonMisesPhaseField) {
       return true;
     }
     if (mat instanceof DruckerPrager) {
