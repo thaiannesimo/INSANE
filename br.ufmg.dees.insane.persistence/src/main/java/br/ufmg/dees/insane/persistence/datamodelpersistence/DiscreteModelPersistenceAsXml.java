@@ -163,6 +163,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Observable;
 import java.util.StringTokenizer;
@@ -350,95 +351,97 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       /*
        * Maintained for backward compatibility; the <ShapeFunctionsList> should be preferred
        */
-      OMElement elmShapeFunction = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ShapeFunction"));
-      if (!(elmShapeFunction == null)) {
+    	if (elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ShapeFunctionsList")) == null) {
+    		OMElement elmShapeFunction = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ShapeFunction"));
+    		if (!(elmShapeFunction == null)) {
 
-        //The shape type
-        text = elmShapeFunction.getAttributeValue(new QName(null, "type")).trim();
-        //Creating a shape function 
-        MeshfreeShape mfreeShape = MeshfreeShape.createInstance(text);
-        mfreeShape.setLabel("default");
+    			//The shape type
+    			text = elmShapeFunction.getAttributeValue(new QName(null, "type")).trim();
+    			//Creating a shape function 
+    			MeshfreeShape mfreeShape = MeshfreeShape.createInstance(text);
+    			mfreeShape.setLabel("default");
 
-        //Reading the <BasisFunctions>
-        OMElement elmBasisFunctions = elmShapeFunction.getFirstChildWithName(new QName(ns, "BasisFunctions"));
-        if (!(elmBasisFunctions == null)) {
-          //Creating the basis function
-          bf = BasisFunctions.createInstance(elmBasisFunctions.getAttributeValue(new QName(null, "type")));
+    			//Reading the <BasisFunctions>
+    			OMElement elmBasisFunctions = elmShapeFunction.getFirstChildWithName(new QName(ns, "BasisFunctions"));
+    			if (!(elmBasisFunctions == null)) {
+    				//Creating the basis function
+    				bf = BasisFunctions.createInstance(elmBasisFunctions.getAttributeValue(new QName(null, "type")));
 
-          //Reading the <RadialFunction>
-          OMElement elmRadialFunction = elmBasisFunctions.getFirstChildWithName(new QName(ns, "RadialFunction"));
-          if (!(elmRadialFunction == null)) {
-            rf = RadialFunction.createInstance(elmRadialFunction.getAttributeValue(new QName(null, "type")));
+    				//Reading the <RadialFunction>
+    				OMElement elmRadialFunction = elmBasisFunctions.getFirstChildWithName(new QName(ns, "RadialFunction"));
+    				if (!(elmRadialFunction == null)) {
+    					rf = RadialFunction.createInstance(elmRadialFunction.getAttributeValue(new QName(null, "type")));
 
-            if (rf instanceof MultiquadricRf) {
-              //Reading the <Sharpness>
-              if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Sharpness")) == null)) {
-                ((MultiquadricRf) rf).setSharpness(Double.parseDouble(elmRadialFunction
-                    .getFirstChildWithName(new QName(ns, "Sharpness")).getText().trim()));
-              }
-              //Reading the <Exponent>
-              if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Exponent")) == null)) {
-                ((MultiquadricRf) rf).setExp(Double.parseDouble(elmRadialFunction
-                    .getFirstChildWithName(new QName(ns, "Exponent")).getText().trim()));
-              }
-            } //End of MultiquadricRf
+    					if (rf instanceof MultiquadricRf) {
+    						//Reading the <Sharpness>
+    						if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Sharpness")) == null)) {
+    							((MultiquadricRf) rf).setSharpness(Double.parseDouble(elmRadialFunction
+    									.getFirstChildWithName(new QName(ns, "Sharpness")).getText().trim()));
+    						}
+    						//Reading the <Exponent>
+    						if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Exponent")) == null)) {
+    							((MultiquadricRf) rf).setExp(Double.parseDouble(elmRadialFunction
+    									.getFirstChildWithName(new QName(ns, "Exponent")).getText().trim()));
+    						}
+    					} //End of MultiquadricRf
 
-            if (rf instanceof ExponentialRf) {
-              //Reading the <ShapeParameter>
-              if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "ShapeParameter")) == null)) {
-                ((ExponentialRf) rf).setcParameter(Double.parseDouble(elmRadialFunction
-                    .getFirstChildWithName(new QName(ns, "ShapeParameter")).getText().trim()));
-              }
-            } //End of ExponentialRf
+    					if (rf instanceof ExponentialRf) {
+    						//Reading the <ShapeParameter>
+    						if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "ShapeParameter")) == null)) {
+    							((ExponentialRf) rf).setcParameter(Double.parseDouble(elmRadialFunction
+    									.getFirstChildWithName(new QName(ns, "ShapeParameter")).getText().trim()));
+    						}
+    					} //End of ExponentialRf
 
-            if (rf instanceof UnitaryRadius) {
-              //Reading the <SupportSize>
-              if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "SupportSize")) == null)) {
-                ((UnitaryRadius) rf).setSupportSize(Double.parseDouble(elmRadialFunction
-                    .getFirstChildWithName(new QName(ns, "SupportSize")).getText().trim()));
-              }
-            }
+    					if (rf instanceof UnitaryRadius) {
+    						//Reading the <SupportSize>
+    						if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "SupportSize")) == null)) {
+    							((UnitaryRadius) rf).setSupportSize(Double.parseDouble(elmRadialFunction
+    									.getFirstChildWithName(new QName(ns, "SupportSize")).getText().trim()));
+    						}
+    					}
 
-            //Adding the radial function to the basis functions
-            ((RadialBasisFunctions) bf).setRf(rf);
+    					//Adding the radial function to the basis functions
+    					((RadialBasisFunctions) bf).setRf(rf);
 
-          } //End of <RadialFunction>
+    				} //End of <RadialFunction>
 
-          //Adding the basis functions to the shape functions
-          mfreeShape.setBasisFunction(bf);
+    				//Adding the basis functions to the shape functions
+    				mfreeShape.setBasisFunction(bf);
 
-        } //End of <BasisFunctions>
+    			} //End of <BasisFunctions>
 
-        if (mfreeShape instanceof RPimPolyReproductionShape) {
-          //Read the <PolynomialReproduction>
-          OMElement elmPolyRep = elmShapeFunction.getFirstChildWithName(new QName(ns, "PolynomialReproduction"));
-          if (!(elmPolyRep == null)) {
-            //Read the <PolynomialBasisFunction>
-            OMElement elmPolynomialBasis = elmPolyRep.getFirstChildWithName(new QName(ns, "PolynomialBasisFunction"));
-            if (!(elmPolynomialBasis == null)) {
-              BasisFunctions polyBasis = BasisFunctions.createInstance(elmPolynomialBasis.getText().trim());
-              ((RPimPolyReproductionShape) mfreeShape).setPolynomialBasis(polyBasis);
-            }
-            //Read the <NumberPolynomialTerms>
-            OMElement elmNumberPolyTerms = elmPolyRep.getFirstChildWithName(new QName(ns, "NumberPolynomialTerms"));
-            if (!(elmNumberPolyTerms == null)) {
-              ((RPimPolyReproductionShape) mfreeShape).setNumPolynomialTerms(Integer.parseInt(elmNumberPolyTerms.getText().trim()));
-            }
-          }
-        } //End <PolynomialReproduction>
+    			if (mfreeShape instanceof RPimPolyReproductionShape) {
+    				//Read the <PolynomialReproduction>
+    				OMElement elmPolyRep = elmShapeFunction.getFirstChildWithName(new QName(ns, "PolynomialReproduction"));
+    				if (!(elmPolyRep == null)) {
+    					//Read the <PolynomialBasisFunction>
+    					OMElement elmPolynomialBasis = elmPolyRep.getFirstChildWithName(new QName(ns, "PolynomialBasisFunction"));
+    					if (!(elmPolynomialBasis == null)) {
+    						BasisFunctions polyBasis = BasisFunctions.createInstance(elmPolynomialBasis.getText().trim());
+    						((RPimPolyReproductionShape) mfreeShape).setPolynomialBasis(polyBasis);
+    					}
+    					//Read the <NumberPolynomialTerms>
+    					OMElement elmNumberPolyTerms = elmPolyRep.getFirstChildWithName(new QName(ns, "NumberPolynomialTerms"));
+    					if (!(elmNumberPolyTerms == null)) {
+    						((RPimPolyReproductionShape) mfreeShape).setNumPolynomialTerms(Integer.parseInt(elmNumberPolyTerms.getText().trim()));
+    					}
+    				}
+    			} //End <PolynomialReproduction>
 
-        //Adding the shape function to the discrete model
-//        this.discreteModel.setShape(mfreeShape);
-        this.discreteModel.addShapeFunction(mfreeShape);
+    			//Adding the shape function to the discrete model
+    			//        this.discreteModel.setShape(mfreeShape);
+    			this.discreteModel.addShapeFunction(mfreeShape);
 
-      } //End of <ShapeFunction>
+    		} //End of <ShapeFunction>
+    	}
       
       //Read the <ShapeFunctionsList>
       OMElement elmShapeFunctionsList = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ShapeFunctionsList"));
       if (!(elmShapeFunctionsList == null)) {
     	  Iterator<OMElement> elmShapeFunctions = elmShapeFunctionsList.getChildElements();
     	  while (elmShapeFunctions.hasNext()) {
-    		  elmShapeFunction = elmShapeFunctions.next();
+    		  OMElement elmShapeFunction = elmShapeFunctions.next();
     		  //The shape label
     		  String label = elmShapeFunction.getAttributeValue(new QName(null, "label")).trim();
     		  //The shape type
@@ -526,63 +529,65 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       /*
        * Maintained for backward compatibility; the <SupportNodesStrategiesList> should be preferred
        */
-      OMElement elmSuppNodes = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
-      if (!(elmSuppNodes == null)) {
-        text = elmSuppNodes.getAttributeValue(new QName(null, "type")).trim();
-        //Instance of the selection strategy
-        SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
-        supportNodesStrategy.setLabel("default");
+      if (elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesStrategiesList")) == null) {
+    	  OMElement elmSuppNodes = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
+    	  if (!(elmSuppNodes == null)) {
+    		  text = elmSuppNodes.getAttributeValue(new QName(null, "type")).trim();
+    		  //Instance of the selection strategy
+    		  SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
+    		  supportNodesStrategy.setLabel("default");
 
-        //Adding the selection strategy to the discrete model
-        this.discreteModel.addSupportNodesStrategy(supportNodesStrategy);
-//        this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
+    		  //Adding the selection strategy to the discrete model
+    		  this.discreteModel.addSupportNodesStrategy(supportNodesStrategy);
+    		  //        this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
 
-        if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
+    		  if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
 
-          //Read <InfluenceDomainsList>
-          OMElement elmInfluenceDomainsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
-          Iterator<OMElement> influenceDomainsIterator = elmInfluenceDomainsList.getChildElements();
-          while (influenceDomainsIterator.hasNext()) {
-            OMElement elmInfluenceDomain = influenceDomainsIterator.next();
-            InfluenceDomain influenceDomain = InfluenceDomain.createInstance(elmInfluenceDomain.getAttributeValue(new QName(null, "type")));
-            influenceDomain.setLabel(elmInfluenceDomain.getAttributeValue(new QName(null, "label")));
-            if (influenceDomain instanceof Radial) {
-              double radius = Double.parseDouble(elmInfluenceDomain.getFirstChildWithName(new QName(ns, "Radius")).getText().trim());
-              ((Radial) influenceDomain).setRadius(radius);
-            }
-            this.discreteModel.getInfluenceDomainsList().put(influenceDomain.getLabel(), influenceDomain);
-          } //End <InfluenceDomainsList>
+    			  //Read <InfluenceDomainsList>
+    			  OMElement elmInfluenceDomainsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
+    			  Iterator<OMElement> influenceDomainsIterator = elmInfluenceDomainsList.getChildElements();
+    			  while (influenceDomainsIterator.hasNext()) {
+    				  OMElement elmInfluenceDomain = influenceDomainsIterator.next();
+    				  InfluenceDomain influenceDomain = InfluenceDomain.createInstance(elmInfluenceDomain.getAttributeValue(new QName(null, "type")));
+    				  influenceDomain.setLabel(elmInfluenceDomain.getAttributeValue(new QName(null, "label")));
+    				  if (influenceDomain instanceof Radial) {
+    					  double radius = Double.parseDouble(elmInfluenceDomain.getFirstChildWithName(new QName(ns, "Radius")).getText().trim());
+    					  ((Radial) influenceDomain).setRadius(radius);
+    				  }
+    				  this.discreteModel.getInfluenceDomainsList().put(influenceDomain.getLabel(), influenceDomain);
+    			  } //End <InfluenceDomainsList>
 
-          if (elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList")) != null) {
-            OMElement elmProtectedSegmentsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList"));
-            Iterator<OMElement> protectedSegmentsIterator = elmProtectedSegmentsList.getChildElements();
-            while (protectedSegmentsIterator.hasNext()) {
-              OMElement elmProtectedSegment = protectedSegmentsIterator.next();
-              text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "FirstPoint")).getText().trim();
-              StringTokenizer stk = new StringTokenizer(text);
-              IPoint3d point = new IPoint3d();
-              point.setX(Double.parseDouble(stk.nextToken().trim()));
-              point.setY(Double.parseDouble(stk.nextToken().trim()));
-              point.setZ(Double.parseDouble(stk.nextToken().trim()));
-              Segment segment = new Segment();
-              segment.setFirstPoint(point);
+    			  if (elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList")) != null) {
+    				  OMElement elmProtectedSegmentsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList"));
+    				  Iterator<OMElement> protectedSegmentsIterator = elmProtectedSegmentsList.getChildElements();
+    				  while (protectedSegmentsIterator.hasNext()) {
+    					  OMElement elmProtectedSegment = protectedSegmentsIterator.next();
+    					  text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "FirstPoint")).getText().trim();
+    					  StringTokenizer stk = new StringTokenizer(text);
+    					  IPoint3d point = new IPoint3d();
+    					  point.setX(Double.parseDouble(stk.nextToken().trim()));
+    					  point.setY(Double.parseDouble(stk.nextToken().trim()));
+    					  point.setZ(Double.parseDouble(stk.nextToken().trim()));
+    					  Segment segment = new Segment();
+    					  segment.setFirstPoint(point);
 
-              text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "SecondPoint")).getText().trim();
-              stk = new StringTokenizer(text);
-              point = new IPoint3d();
-              point.setX(Double.parseDouble(stk.nextToken().trim()));
-              point.setY(Double.parseDouble(stk.nextToken().trim()));
-              point.setZ(Double.parseDouble(stk.nextToken().trim()));
-              segment = new Segment();
-              segment.setSecondPoint(point);
+    					  text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "SecondPoint")).getText().trim();
+    					  stk = new StringTokenizer(text);
+    					  point = new IPoint3d();
+    					  point.setX(Double.parseDouble(stk.nextToken().trim()));
+    					  point.setY(Double.parseDouble(stk.nextToken().trim()));
+    					  point.setZ(Double.parseDouble(stk.nextToken().trim()));
+    					  segment = new Segment();
+    					  segment.setSecondPoint(point);
 
-              ((InfluenceDomainsStrategy) supportNodesStrategy).addProtectedSegment(segment);
-            }
+    					  ((InfluenceDomainsStrategy) supportNodesStrategy).addProtectedSegment(segment);
+    				  }
 
-          }
-        }
+    			  }
+    		  }
 
-      } //End <SupportNodesSelection>
+    	  } //End <SupportNodesSelection>
+      }
       
       //Read <SupportNodesStrategiesList>
       OMElement elmSuppNodesStrategiesList = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesStrategiesList"));
@@ -1669,19 +1674,23 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     this.elmDiscreteModelParameters = Persistence.getFac().createOMElement("DiscreteModelParameters", Persistence.getOmNs());
 
-    //Fill the <ShapeFunction>
+    //Fill the <ShapeFunctionsList>
+    OMElement elmShapeFunctionsList = Persistence.getFac().createOMElement("ShapeFunctionsList", Persistence.getOmNs());
+    
+    for (MeshfreeShape shape : this.getDiscreteModel().getShapeFunctions()) {
     OMElement elmShape = Persistence.getFac().createOMElement("ShapeFunction", Persistence.getOmNs());
-    elmShape.addAttribute("type", this.getDiscreteModel().getShape().getClass().getSimpleName(), null);
+    elmShape.addAttribute("type", shape.getClass().getSimpleName(), null);
+    elmShape.addAttribute("label", shape.getLabel(), null);
 
     //Fill the <BasisFunctions>
     OMElement elmBasisFunc = Persistence.getFac().createOMElement("BasisFunctions", Persistence.getOmNs());
-    elmBasisFunc.addAttribute("type", this.getDiscreteModel().getShape().getBasisFunction().getClass().getSimpleName(), null);
+    elmBasisFunc.addAttribute("type", shape.getBasisFunction().getClass().getSimpleName(), null);
     elmShape.addChild(elmBasisFunc);
 
     //Fill the <RadialFunction>
-    if (this.getDiscreteModel().getShape().getBasisFunction() instanceof RadialBasisFunctions) {
+    if (shape.getBasisFunction() instanceof RadialBasisFunctions) {
       OMElement elmRadialFunction = Persistence.getFac().createOMElement("RadialFunction", Persistence.getOmNs());
-      RadialFunction rf = ((RadialBasisFunctions) this.getDiscreteModel().getShape().getBasisFunction()).getRf();
+      RadialFunction rf = ((RadialBasisFunctions) shape.getBasisFunction()).getRf();
       elmRadialFunction.addAttribute("type", rf.getClass().getSimpleName(), null);
 
       //Fill the parameters of the MultiquadricRf
@@ -1717,43 +1726,51 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       OMElement elmPolynomialRep = Persistence.getFac().createOMElement("PolynomialReproduction", Persistence.getOmNs());
       //Fill the <PolynomialBasisFunction>
       OMElement elmPolynomialBasis = Persistence.getFac().createOMElement("PolynomialBasisFunction", Persistence.getOmNs());
-      elmPolynomialBasis.addChild(Persistence.getFac().createOMText(((RPimPolyReproductionShape) this.getDiscreteModel().getShape()).getPolynomialBasis().getClass().getSimpleName()));
+      elmPolynomialBasis.addChild(Persistence.getFac().createOMText(((RPimPolyReproductionShape) shape).getPolynomialBasis().getClass().getSimpleName()));
       elmPolynomialRep.addChild(elmPolynomialBasis);
       //Fill the <NumberPolynomialTerms> 
       OMElement elmNumberPolyTerms = Persistence.getFac().createOMElement("NumberPolynomialTerms", Persistence.getOmNs());
-      elmNumberPolyTerms.addChild(Persistence.getFac().createOMText(String.valueOf(((RPimPolyReproductionShape) this.getDiscreteModel().getShape()).getNumPolynomialTerms())));
+      elmNumberPolyTerms.addChild(Persistence.getFac().createOMText(String.valueOf(((RPimPolyReproductionShape) shape).getNumPolynomialTerms())));
       elmPolynomialRep.addChild(elmNumberPolyTerms);
 
       elmShape.addChild(elmPolynomialRep);
     }
 
-    this.elmDiscreteModelParameters.addChild(elmShape);
-
-    //Fill the <SupportNodesSelection>
-    OMElement elmSuppNodes = Persistence.getFac().createOMElement("SupportNodesSelection", Persistence.getOmNs());
-    elmSuppNodes.addAttribute("type", this.discreteModel.getSupportNodesStrategy().getClass().getSimpleName(), null);
-    this.elmDiscreteModelParameters.addChild(elmSuppNodes);
-
-    if (this.discreteModel.getSupportNodesStrategy() instanceof InfluenceDomainsStrategy) {
-      OMElement elmInfluenceDomainsList = Persistence.getFac().createOMElement("InfluenceDomainsList", Persistence.getOmNs());
-      Iterator<String> influenceDomainsKeys = this.discreteModel.getInfluenceDomainsList().keySet().iterator();
-      while (influenceDomainsKeys.hasNext()) {
-        String label = influenceDomainsKeys.next();
-        InfluenceDomain influenceDomain = this.getDiscreteModel().getInfluenceDomainsList().get(label);
-
-        OMElement elmInfluenceDomain = Persistence.getFac().createOMElement("InfluenceDomain", Persistence.getOmNs());
-        elmInfluenceDomain.addAttribute("type", influenceDomain.getClass().getSimpleName(), null);
-        elmInfluenceDomain.addAttribute("label", label, null);
-
-        if (influenceDomain instanceof Radial) {
-          OMElement elmRadius = Persistence.getFac().createOMElement("Radius", Persistence.getOmNs());
-          elmRadius.addChild(Persistence.getFac().createOMText(String.valueOf(fmt.format(((Radial) influenceDomain).getRadius()))));
-          elmInfluenceDomain.addChild(elmRadius);
-        }
-        elmInfluenceDomainsList.addChild(elmInfluenceDomain);
-      }
-      elmSuppNodes.addChild(elmInfluenceDomainsList);
+    elmShapeFunctionsList.addChild(elmShape);
     }
+    this.elmDiscreteModelParameters.addChild(elmShapeFunctionsList);
+
+    //Fill the <SupportNodesStrategiesList>
+    OMElement elmSuppNodesStrategies = Persistence.getFac().createOMElement("SupportNodesStrategiesList", Persistence.getOmNs());
+    for (Map.Entry<String, SupportNodesStrategy> entry : this.discreteModel.getSupportNodesStrategiesList().entrySet()) {
+    	OMElement elmSuppNodes = Persistence.getFac().createOMElement("SupportNodesSelection", Persistence.getOmNs());
+    	//TODO FINIRE
+    	elmSuppNodes.addAttribute("type", entry.getValue().getClass().getSimpleName(), null);
+    	elmSuppNodes.addAttribute("label", entry.getKey(), null);
+    	elmSuppNodesStrategies.addChild(elmSuppNodes);
+
+    	if (this.discreteModel.getSupportNodesStrategy() instanceof InfluenceDomainsStrategy) {
+    		OMElement elmInfluenceDomainsList = Persistence.getFac().createOMElement("InfluenceDomainsList", Persistence.getOmNs());
+    		Iterator<String> influenceDomainsKeys = this.discreteModel.getInfluenceDomainsList().keySet().iterator();
+    		while (influenceDomainsKeys.hasNext()) {
+    			String label = influenceDomainsKeys.next();
+    			InfluenceDomain influenceDomain = this.getDiscreteModel().getInfluenceDomainsList().get(label);
+
+    			OMElement elmInfluenceDomain = Persistence.getFac().createOMElement("InfluenceDomain", Persistence.getOmNs());
+    			elmInfluenceDomain.addAttribute("type", influenceDomain.getClass().getSimpleName(), null);
+    			elmInfluenceDomain.addAttribute("label", label, null);
+
+    			if (influenceDomain instanceof Radial) {
+    				OMElement elmRadius = Persistence.getFac().createOMElement("Radius", Persistence.getOmNs());
+    				elmRadius.addChild(Persistence.getFac().createOMText(String.valueOf(fmt.format(((Radial) influenceDomain).getRadius()))));
+    				elmInfluenceDomain.addChild(elmRadius);
+    			}
+    			elmInfluenceDomainsList.addChild(elmInfluenceDomain);
+    		}
+    		elmSuppNodes.addChild(elmInfluenceDomainsList);
+    	}
+    }
+    this.elmDiscreteModelParameters.addChild(elmSuppNodesStrategies);
 
     this.elmDiscreteModel.addChild(this.elmDiscreteModelParameters);
 
@@ -3988,6 +4005,16 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           elmIntOrd.addChild(fac.createOMText(" "));
         }
         elmIntDom.addChild(elmIntOrd);
+        
+        //Set the shape function
+        OMElement elmShapeFunction = fac.createOMElement("ShapeFunction", Persistence.getOmNs());
+        elmShapeFunction.addChild(fac.createOMText(intDom.getShapeFunction().getLabel()));
+        elmIntDom.addChild(elmShapeFunction);
+        
+        //Set the support nodes selection scheme
+        OMElement elmSupportNodesScheme = fac.createOMElement("SupportNodesSelection", Persistence.getOmNs());
+        elmSupportNodesScheme.addChild(fac.createOMText(intDom.getSupportNodesStrategy().getLabel()));
+        elmIntDom.addChild(elmSupportNodesScheme);
 
         //Set the values
         if (!intDom.getValues().isEmpty()) {
@@ -4021,20 +4048,23 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           elmCellType.addChild(fac.createOMText(intCell.getClass().getSimpleName()));
           elmIntCell.addChild(elmCellType);
 
-          //Set the <AnalysisModel>
-          OMElement elmAnMod = fac.createOMElement("AnalysisModel", Persistence.getOmNs());
-          elmAnMod.addChild(fac.createOMText(intCell.getAnalysisModel().getClass().getSimpleName()));
-          elmIntCell.addChild(elmAnMod);
+          if (!(intDom instanceof SmoothingDomain)) {
 
-          //Set the <ConstitutiveModel>
-          OMElement elmConstMod = fac.createOMElement("ConstitutiveModel", Persistence.getOmNs());
-          elmConstMod.addChild(fac.createOMText(intCell.getConstitutiveModel().getClass().getSimpleName()));
-          elmIntCell.addChild(elmConstMod);
+        	  //Set the <AnalysisModel>
+        	  OMElement elmAnMod = fac.createOMElement("AnalysisModel", Persistence.getOmNs());
+        	  elmAnMod.addChild(fac.createOMText(intCell.getAnalysisModel().getClass().getSimpleName()));
+        	  elmIntCell.addChild(elmAnMod);
 
-          //Set the <Degeneration>
-          OMElement elmDeg = fac.createOMElement("Degeneration", Persistence.getOmNs());
-          elmDeg.addChild(fac.createOMText(intCell.getDegenerations().get(0).getOriginalLabel()));
-          elmIntCell.addChild(elmDeg);
+        	  //Set the <ConstitutiveModel>
+        	  OMElement elmConstMod = fac.createOMElement("ConstitutiveModel", Persistence.getOmNs());
+        	  elmConstMod.addChild(fac.createOMText(intCell.getConstitutiveModel().getClass().getSimpleName()));
+        	  elmIntCell.addChild(elmConstMod);
+
+        	  //Set the <Degeneration>
+        	  OMElement elmDeg = fac.createOMElement("Degeneration", Persistence.getOmNs());
+        	  elmDeg.addChild(fac.createOMText(intCell.getDegenerations().get(0).getOriginalLabel()));
+        	  elmIntCell.addChild(elmDeg);
+          }
 
           //Set the <Incidence>
           OMElement elmIncidence = fac.createOMElement("Incidence", Persistence.getOmNs());

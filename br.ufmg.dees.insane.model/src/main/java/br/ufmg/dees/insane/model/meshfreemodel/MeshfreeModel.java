@@ -116,12 +116,12 @@ public class MeshfreeModel extends Model {
 	 * strategies associated to this meshfree model, each one identified 
 	 * by its label as a key.
 	 */
-	private HashMap<String, SupportNodesStrategy> supportNodesStrategiesList = new HashMap<>();
+	private HashMap<String, SupportNodesStrategy> supportNodesStrategiesList;
 
 	/**
 	 * The list of influence domains.
 	 */
-	private HashMap<String, InfluenceDomain> influenceDomainsList = new HashMap<>();
+	private HashMap<String, InfluenceDomain> influenceDomainsList;
 
 	/**
 	 * The meshfree shape function type associated to this model.
@@ -138,25 +138,25 @@ public class MeshfreeModel extends Model {
 	 * The list of loadings of this meshfree model, as provided 
 	 * by the input file.
 	 */
-	private final ArrayList<DiscreteValues> meshfreeLoadings = new ArrayList<DiscreteValues>();
+	private ArrayList<DiscreteValues> meshfreeLoadings;
 
 	/**
 	 * The list of restraints of this meshfree model, as provided 
 	 * by the input file and processed by the data manager.
 	 */
-	private final ArrayList<DiscreteValues> meshfreeRestraints = new ArrayList<DiscreteValues>();
+	private ArrayList<DiscreteValues> meshfreeRestraints;
 
 	/**
 	 * The list of current loads applied to this meshfree model, 
 	 * as indicated by the loads combination that is being analyzed.
 	 */
-	private final ArrayList<DiscreteValues> currentMeshfreeLoadings = new ArrayList<DiscreteValues>();
+	private ArrayList<DiscreteValues> currentMeshfreeLoadings;
 
 	/**
 	 * The list of current restraints applied to this meshfree model, 
 	 * as indicated by the restraints combination that is being analyzed.
 	 */
-	private final ArrayList<DiscreteValues> currentMeshfreeRestraints = new ArrayList<DiscreteValues>();
+	private ArrayList<DiscreteValues> currentMeshfreeRestraints;
 
 	/**
 	 * A key for the analysis model definition in the 
@@ -210,12 +210,24 @@ public class MeshfreeModel extends Model {
 	//    this.inputBoundaryTopology = inputBoundaryTopology;
 	//  }
 
+
+
 	/**
 	 * Returns the domain topology.
 	 * @return the domain topology
 	 */
 	public HalfEdgeDataStructure getDomainTopology() {
 		return domainTopology;
+	}
+
+	public MeshfreeModel() {
+		this.supportNodesStrategiesList = new HashMap<String, SupportNodesStrategy>();
+		this.influenceDomainsList = new HashMap<String, InfluenceDomain>();
+		this.shapeFunctions = new ArrayList<MeshfreeShape>();
+		this.meshfreeLoadings = new ArrayList<DiscreteValues>();
+		this.currentMeshfreeRestraints = new ArrayList<DiscreteValues>();
+		this.currentMeshfreeLoadings = new ArrayList<DiscreteValues>();
+		this.currentMeshfreeRestraints = new ArrayList<DiscreteValues>();
 	}
 
 	/**
@@ -531,7 +543,7 @@ public class MeshfreeModel extends Model {
 	public ArrayList<MeshfreeShape> getShapeFunctions() {
 		return shapeFunctions;
 	}
-	
+
 	/**
 	 * 
 	 * @param label
@@ -547,20 +559,28 @@ public class MeshfreeModel extends Model {
 		}
 		return null;
 	}
-	
+
 	/**
 	 * 
 	 * @param shape
 	 * @throws Exception 
 	 */
 	public void addShapeFunction(MeshfreeShape shape) throws Exception {
-		for (MeshfreeShape existentShape : this.getShapeFunctions()) {
-			if (!(existentShape.getLabel().equals(shape.getLabel()))) {
-				this.shapeFunctions.add(shape);
-			} else {
-				throw new Exception("A shape function with the same label already exist");
+		if (this.getShapeFunctions().isEmpty()) {
+			this.getShapeFunctions().add(shape);
+		} else {
+			for (MeshfreeShape existentShape : this.getShapeFunctions()) {
+				if (!(existentShape.getLabel().equals(shape.getLabel()))) {
+					this.shapeFunctions.add(shape);
+				} else {
+					throw new Exception("A shape function with the same label already exist");
+				}
 			}
 		}
+	}
+
+	public void setShapeFunctionsList(ArrayList<MeshfreeShape> shapeFunctionsList) {
+		this.shapeFunctions = shapeFunctionsList;
 	}
 
 
@@ -759,8 +779,8 @@ public class MeshfreeModel extends Model {
 				while (dgs.hasNext()) {
 					dg = dgs.next();
 					//Evaluates the shape functions at this integration point
-//					IMatrix shapes = this.getShape().getShapeFunctionAndDerivative(dg.getRepresentation().getCartesianCoords(), 
-//							((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
+					//					IMatrix shapes = this.getShape().getShapeFunctionAndDerivative(dg.getRepresentation().getCartesianCoords(), 
+					//							((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
 					IMatrix shapes = shapeFunction.getShapeFunctionAndDerivative(dg.getRepresentation().getCartesianCoords(), 
 							((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
 					//Storing the shape functions values into the integration point
@@ -781,8 +801,8 @@ public class MeshfreeModel extends Model {
 				while (dgs.hasNext()) {
 					dg = dgs.next();
 					//Evaluates the shape functions at this integration point
-//					IMatrix shapes = this.getShape().getShapeFunctionAndDerivative(dg.getRepresentation().getCartesianCoords(), 
-//							((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
+					//					IMatrix shapes = this.getShape().getShapeFunctionAndDerivative(dg.getRepresentation().getCartesianCoords(), 
+					//							((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
 					IMatrix shapes = domainValueShapeFunction.getShapeFunctionAndDerivative(dg.getRepresentation().getCartesianCoords(), 
 							((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
 					//Storing the shape functions values into the integration point
@@ -871,7 +891,7 @@ public class MeshfreeModel extends Model {
 							dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
 							//Find the support nodes
 							intDom.getSupportNodesStrategy().findSupportDomain(sd, this.model.getDomainTopology());
-//							this.model.getSupportNodesStrategy(intDom.getSupportNodesStrategy()).findSupportDomain(sd, this.model.domainTopology);
+							//							this.model.getSupportNodesStrategy(intDom.getSupportNodesStrategy()).findSupportDomain(sd, this.model.domainTopology);
 							//              this.model.supportNodesStrategy.findSupportDomain(sd, this.model.domainTopology);
 							//Initialization of the support domain
 							sd.init();

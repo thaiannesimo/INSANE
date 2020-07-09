@@ -163,9 +163,10 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
 			 * assumed that such informations are the same for the whole smoothing domain.
 			 */
 			Face aux = this.getDomainDataStructure().getFaces(nodalVertex.getId()).getFirst();
-			smoothingDomain.setDg((Degeneration) aux.getValue(DataModel.DEGENERATION));
-			smoothingDomain.setAnalysisModel((AnalysisModel) aux.getValue(DataModel.ANALYSIS_MODEL));
-			smoothingDomain.setConstitutiveModel((ConstitutiveModel) aux.getValue(DataModel.CONSTITUTIVE_MODEL));
+			this.transferFaceProperties(smoothingDomain, aux);
+//			smoothingDomain.setDg((Degeneration) aux.getValue(DataModel.DEGENERATION));
+//			smoothingDomain.setAnalysisModel((AnalysisModel) aux.getValue(DataModel.ANALYSIS_MODEL));
+//			smoothingDomain.setConstitutiveModel((ConstitutiveModel) aux.getValue(DataModel.CONSTITUTIVE_MODEL));
 
 			//Initialization of the area of the smoothing domain
 			double area = 0.0;

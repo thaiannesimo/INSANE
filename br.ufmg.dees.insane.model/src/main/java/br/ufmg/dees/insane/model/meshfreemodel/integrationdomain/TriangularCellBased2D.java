@@ -69,6 +69,7 @@ public class TriangularCellBased2D extends IntegrationDomainStrategy {
 			IntegrationDomain integrationDomain = new IntegrationDomain();
 			integrationDomain.setLabel("ID-" + face.getId());
 			integrationDomain.setIntegrationOrder(this.getIntegrationOrder());
+			this.transferFaceProperties(integrationDomain, face);
 			this.setIntegrationCells(integrationDomain, face);
 			this.getModel().addIntegrationDomain(integrationDomain);
 		}

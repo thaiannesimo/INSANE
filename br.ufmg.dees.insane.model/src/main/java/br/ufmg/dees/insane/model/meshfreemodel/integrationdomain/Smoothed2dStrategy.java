@@ -8,6 +8,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -130,6 +132,17 @@ public abstract class Smoothed2dStrategy extends IntegrationDomainStrategy {
 
 		//Adding the cells to the domain
 		smoothingDomain.addIntegrationCell(cell);
+	}
+	
+	/**
+	 * 
+	 */
+	@Override
+	protected void transferFaceProperties(IntegrationDomain integrationDomain, Face face) {
+		super.transferFaceProperties(integrationDomain, face);
+		((SmoothingDomain) integrationDomain).setDg((Degeneration) face.getValue(DataModel.DEGENERATION));
+		((SmoothingDomain) integrationDomain).setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+		((SmoothingDomain) integrationDomain).setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
 	}
 
 }

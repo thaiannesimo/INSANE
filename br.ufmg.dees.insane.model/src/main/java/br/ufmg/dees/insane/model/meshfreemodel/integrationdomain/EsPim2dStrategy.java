@@ -137,9 +137,10 @@ public class EsPim2dStrategy extends Smoothed2dStrategy {
 			 */
 			ArrayList<Face> faces = this.getDomainDataStructure().getFaces(edge);
 			Face aux = faces.get(0);
-			smoothingDomain.setDg((Degeneration) aux.getValue(DataModel.DEGENERATION));
-			smoothingDomain.setAnalysisModel((AnalysisModel) aux.getValue(DataModel.ANALYSIS_MODEL));
-			smoothingDomain.setConstitutiveModel((ConstitutiveModel) aux.getValue(DataModel.CONSTITUTIVE_MODEL));
+			this.transferFaceProperties(smoothingDomain, aux);
+//			smoothingDomain.setDg((Degeneration) aux.getValue(DataModel.DEGENERATION));
+//			smoothingDomain.setAnalysisModel((AnalysisModel) aux.getValue(DataModel.ANALYSIS_MODEL));
+//			smoothingDomain.setConstitutiveModel((ConstitutiveModel) aux.getValue(DataModel.CONSTITUTIVE_MODEL));
 
 			//Checking if the smoothing domain is a boundary smoothing domain
 			boolean isOuter = edge.isOuter();

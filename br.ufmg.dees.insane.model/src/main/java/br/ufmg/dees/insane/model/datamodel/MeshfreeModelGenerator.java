@@ -103,13 +103,17 @@ public abstract class MeshfreeModelGenerator {
     this.discreteModel.addDegenerations(this.dataModel.getPhysicalModel().getDegenerations());
 
     //Setting the support nodes strategy
-    this.discreteModel.setSupportNodesStrategy((SupportNodesStrategy) this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEME));
+//    this.discreteModel.setSupportNodesStrategy((SupportNodesStrategy) 
+//    		this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEME));
+    this.discreteModel.setSupportNodesStrategiesList((HashMap<String, SupportNodesStrategy>) 
+    		this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEMES_LIST));
     
     this.discreteModel.setInfluenceDomainsList((HashMap<String, InfluenceDomain>) this.dataModel.getDiscreteModelParameters().get(DataModel.INFLUENCE_DOMAINS_LIST));
 
     //Setting the shape function
     // TODO see how to treat different shape functions
-    this.discreteModel.setShape(((ArrayList<MeshfreeShape>) this.dataModel.getDiscreteModelParameters().get(DataModel.SHAPE_FUNCTIONS_LIST)).get(0));
+//    this.discreteModel.setShape(((ArrayList<MeshfreeShape>) this.dataModel.getDiscreteModelParameters().get(DataModel.SHAPE_FUNCTIONS_LIST)).get(0));
+    this.discreteModel.setShapeFunctionsList((ArrayList<MeshfreeShape>) this.dataModel.getDiscreteModelParameters().get(DataModel.SHAPE_FUNCTIONS_LIST));
 
     //Setting the scalar functions list
     ListIterator<ScalarFunction> scalarFunctions = this.dataModel.getPhysicalModel().getScalarFunctions().listIterator();
@@ -177,6 +181,8 @@ public abstract class MeshfreeModelGenerator {
     AnalysisModel am;
     ConstitutiveModel cm;
     Degeneration dg;
+    MeshfreeShape shapeFunction;
+    SupportNodesStrategy supportNodesStrategy;
 
     if (!(this.getDataModel().getNodalDistribution() instanceof InformedDistribution)) {
 
@@ -212,9 +218,13 @@ public abstract class MeshfreeModelGenerator {
                 am = (AnalysisModel) previousValues.get(DataModel.ANALYSIS_MODEL);
                 cm = (ConstitutiveModel) previousValues.get(DataModel.CONSTITUTIVE_MODEL);
                 dg = (Degeneration) previousValues.get(DataModel.DEGENERATION);
+                shapeFunction = (MeshfreeShape) previousValues.get(DataModel.SHAPE_FUNCTION);
+                supportNodesStrategy = (SupportNodesStrategy) previousValues.get(DataModel.SUPPORT_NODES_SCHEME);
                 newValues.put(DataModel.ANALYSIS_MODEL, am);
                 newValues.put(DataModel.CONSTITUTIVE_MODEL, cm);
                 newValues.put(DataModel.DEGENERATION, dg);
+                newValues.put(DataModel.SHAPE_FUNCTION, shapeFunction);
+                newValues.put(DataModel.SUPPORT_NODES_SCHEME, supportNodesStrategy);
                 face.setValues(newValues);
               }
 
@@ -239,9 +249,13 @@ public abstract class MeshfreeModelGenerator {
         am = (AnalysisModel) previousValues.get(DataModel.ANALYSIS_MODEL);
         cm = (ConstitutiveModel) previousValues.get(DataModel.CONSTITUTIVE_MODEL);
         dg = (Degeneration) previousValues.get(DataModel.DEGENERATION);
+        shapeFunction = (MeshfreeShape) previousValues.get(DataModel.SHAPE_FUNCTION);
+        supportNodesStrategy = (SupportNodesStrategy) previousValues.get(DataModel.SUPPORT_NODES_SCHEME);
         newValues.put(DataModel.ANALYSIS_MODEL, am);
         newValues.put(DataModel.CONSTITUTIVE_MODEL, cm);
         newValues.put(DataModel.DEGENERATION, dg);
+        newValues.put(DataModel.SHAPE_FUNCTION, shapeFunction);
+        newValues.put(DataModel.SUPPORT_NODES_SCHEME, supportNodesStrategy);
         face.setValues(newValues);
         
       }

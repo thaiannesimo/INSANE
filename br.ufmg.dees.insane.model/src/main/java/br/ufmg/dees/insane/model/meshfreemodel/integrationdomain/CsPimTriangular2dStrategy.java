@@ -104,9 +104,10 @@ public class CsPimTriangular2dStrategy extends Smoothed2dStrategy {
 				 * Setting the degeneration, analysis model, and constitutive model. These 
 				 * informations are taken from the current face.
 				 */
-				smoothingDomain.setDg((Degeneration) face.getValue(DataModel.DEGENERATION));
-				smoothingDomain.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
-				smoothingDomain.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
+				this.transferFaceProperties(smoothingDomain, face);
+//				smoothingDomain.setDg((Degeneration) face.getValue(DataModel.DEGENERATION));
+//				smoothingDomain.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+//				smoothingDomain.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
 
 				/*
 				 * Getting the vertices to build the integration cells. The corresponding vertices 
