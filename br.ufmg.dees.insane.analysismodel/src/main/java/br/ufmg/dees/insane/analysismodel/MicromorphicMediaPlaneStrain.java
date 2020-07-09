@@ -264,7 +264,70 @@ public class MicromorphicMediaPlaneStrain extends MicromorphicMediaPlane {
   
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-    return null; // It is in development!
+    
+    double lambda = e.getElement(0, 0);
+    double mu = e.getElement(0, 1);
+    double kappa = e.getElement(0, 2);
+    double nu = e.getElement(0, 3);
+    double sigma = e.getElement(0, 4);
+    double tau = e.getElement(0, 5);
+    double eta = e.getElement(0, 6);
+    double tau1 = e.getElement(0, 7);
+    double tau2 = e.getElement(0, 8);
+    double tau3 = e.getElement(0, 9);
+    double tau4 = e.getElement(0, 10);
+    double tau5 = e.getElement(0, 11);
+    double tau6 = e.getElement(0, 12);
+    double tau7 = e.getElement(0, 13);
+    double tau8 = e.getElement(0, 14);
+    double tau9 = e.getElement(0, 15);
+    double tau10 = e.getElement(0, 16);
+    double tau11 = e.getElement(0, 17);
+
+    IMatrix constitutiveModule = new IMatrix(45, 45);
+    constitutiveModule.set(super.getAklmnMatrixFormat(lambda, mu, kappa), 0, 0);
+    constitutiveModule.set(super.getEklmnMatrixFormat(lambda, mu, nu, sigma), 0, 9);
+    constitutiveModule.set(super.getEklmnMatrixFormat(lambda, mu, nu, sigma).transpose3(), 9, 0);
+    constitutiveModule.set(super.getBklmnMatrixFormat(lambda, mu, nu, sigma, tau, eta), 9, 9);
+    constitutiveModule
+        .set(super.getCklmnpqMatrixFormat(tau1, tau2, tau3, tau4, tau5, tau6, tau7, tau8, tau9, tau10, tau11), 18, 18);
+
+    // delete all the columns related to the z direction
+    for (int i = 0; i < 5; i++) {
+      constitutiveModule = constitutiveModule.delCol(2);
+    }
+    
+    for (int i = 0; i < 5; i++) {
+      constitutiveModule = constitutiveModule.delCol(6);
+    }
+    
+    for (int i = 0; i < 3; i++) {
+      constitutiveModule = constitutiveModule.delCol(12);
+    }
+    
+    for (int i = 0; i < 16; i++) {
+      constitutiveModule = constitutiveModule.delCol(16);
+    }
+    
+    // delete all the rows related to the z direction
+    for (int i = 0; i < 5; i++) {
+      constitutiveModule = constitutiveModule.delRow(2);
+    }
+    
+    for (int i = 0; i < 5; i++) {
+      constitutiveModule = constitutiveModule.delRow(6);
+    }
+    
+    for (int i = 0; i < 3; i++) {
+      constitutiveModule = constitutiveModule.delRow(12);
+    }
+    
+    for (int i = 0; i < 16; i++) {
+      constitutiveModule = constitutiveModule.delRow(16);
+    }
+    
+    return constitutiveModule;
+    
   }
   
 }
