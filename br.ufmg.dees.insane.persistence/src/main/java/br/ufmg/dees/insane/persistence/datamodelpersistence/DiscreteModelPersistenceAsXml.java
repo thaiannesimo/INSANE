@@ -1059,6 +1059,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     double[] outwardNormal;
     ConstitutiveModel cm;
     AnalysisModel am;
+    String integrationDomainConstitutiveModel = "";
 
     try {
 
@@ -1118,15 +1119,19 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "AnalysisModel"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
-                am = AnalysisModel.createInstance(text);
-                ((SmoothingDomain) intDom).setAnalysisModel(am);
+                if (this.discreteModel.getAnalysisModel(text) == null) {
+                	this.discreteModel.add(AnalysisModel.createInstance(text));
+                }
+                ((SmoothingDomain) intDom).setAnalysisModel(
+                		this.discreteModel.getAnalysisModel(text));
               }
 
               //The <ConstitutiveModel>
               xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
               if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                cm = ConstitutiveModel.createInstance(text, this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName());
+            	  integrationDomainConstitutiveModel = xmlElement.getText().trim();
+                cm = ConstitutiveModel.createInstance(integrationDomainConstitutiveModel, 
+                		((SmoothingDomain) intDom).getAnalysisModel().getClass().getSimpleName());
                 ((SmoothingDomain) intDom).setConstitutiveModel(cm);
               }
 
@@ -1156,7 +1161,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             } //End of <IntegrationOrder>
             
             //The <ShapeFunction>
-            xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "ShapeFunctionsList"));
+            xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "ShapeFunction"));
             if (!(xmlElement == null)) {
             	text = xmlElement.getText().trim();
             	intDom.setShapeFunction(this.discreteModel.getShapeFunction(text));
@@ -1205,17 +1210,23 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                     am = AnalysisModel.createInstance(text);
                     intCell.setAnalysisModel(am);
                     this.discreteModel.add(am);
-                  } //End of <AnalysisModel>
+                  } else if (intDom instanceof SmoothingDomain) {
+                	intCell.setAnalysisModel(((SmoothingDomain) intDom).getAnalysisModel());  
+                  }//End of <AnalysisModel>
 
                   //The <ConstitutiveModel>
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
                   if (!(xmlElement == null)) {
                     text = xmlElement.getText().trim();
                     cm = ConstitutiveModel.createInstance(text, 
-                        this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName());
+                        intCell.getAnalysisModel().getClass().getSimpleName());
                     intCell.setConstitutiveModel(cm);
                     this.discreteModel.add(cm);
-                  } //End of <ConstitutiveModel>
+                  } else if (intDom instanceof SmoothingDomain) {
+                	  cm = ConstitutiveModel.createInstance(integrationDomainConstitutiveModel, 
+                              intCell.getAnalysisModel().getClass().getSimpleName());
+                	  intCell.setConstitutiveModel(cm);
+                  }//End of <ConstitutiveModel>
 
                   //The <Degeneration>
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Degeneration"));
@@ -4012,7 +4023,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         elmIntDom.addChild(elmShapeFunction);
         
         //Set the support nodes selection scheme
-        OMElement elmSupportNodesScheme = fac.createOMElement("SupportNodesSelection", Persistence.getOmNs());
+        OMElement elmSupportNodesScheme = fac.createOMElement("SupportNodesStrategy", Persistence.getOmNs());
         elmSupportNodesScheme.addChild(fac.createOMText(intDom.getSupportNodesStrategy().getLabel()));
         elmIntDom.addChild(elmSupportNodesScheme);
 
