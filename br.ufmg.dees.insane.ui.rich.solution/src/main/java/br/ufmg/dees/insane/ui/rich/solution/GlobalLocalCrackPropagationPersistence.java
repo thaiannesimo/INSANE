@@ -80,11 +80,18 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Local Model properties
     simulationManager.setDivisionsNumber(3);
-    simulationManager.setBoundaryInformationNumber(3);
+    
+   
     simulationManager.setLocalSolverType(1);
     simulationManager.setGlobalSolverType(1);
+    
+    simulationManager.setBoundaryInformationNumber(3);
+    simulationManager.setKappaCalculation(false);
+   
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
+    
+    
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setEvaluationModel("Local");
 
@@ -99,7 +106,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setStableGlobalLocalEnrichment(false);
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
-    // CONVERGÃŠNCIA DE KII: true apenas para modo misto
+    // CONVERGÊNCIA DE KII: true apenas para modo misto
     simulationManager.setConvergencekII(true);
 
     // Label

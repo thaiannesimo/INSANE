@@ -79,6 +79,16 @@ public class GFemModel extends FemModel {
   private boolean onlyOneCrack = false;
 
   private boolean enrichingNodes;
+  
+  /**
+   * Kappa calculation for global-local analysis 
+   */
+  private boolean kappaCalculation = false;
+  
+  /**
+   * Necessary for Kappa calculation (global-local analysis)
+   */
+  private int sizeOfGlobalXu;
 
   /**
    * getEnrichList.
@@ -468,6 +478,22 @@ public class GFemModel extends FemModel {
 
   public void setDiscontinuitiesNewLefmCrack(ArrayList<NewLefmCrackGrowthByGfem> discontinuitiesNewLefmCrack) {
     this.discontinuitiesNewLefmCrack = discontinuitiesNewLefmCrack;
+  }
+
+  public boolean isKappaCalculation() {
+    return kappaCalculation;
+  }
+
+  public void setKappaCalculation(boolean kappaCalculation) {
+    this.kappaCalculation = kappaCalculation;
+  }
+
+  public int getSizeOFGlobalXu() {
+    return sizeOfGlobalXu;
+  }
+
+  public void setSizeOFGlobalXu(int sizeOFGlobalXu) {
+    this.sizeOfGlobalXu = sizeOFGlobalXu;
   }
 
 }

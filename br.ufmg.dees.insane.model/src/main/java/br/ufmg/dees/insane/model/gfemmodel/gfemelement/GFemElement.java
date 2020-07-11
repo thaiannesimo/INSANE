@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -1481,6 +1482,17 @@ public class GFemElement extends ParametricElement {
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     return (matrixB.mul(t.mul(displ)));
   }
+  
+  /**
+   * Getting penalty factor part from E (related with restraint, so Rpm) Matrix.
+   * @author Lais Benevides
+   * @return penalty factor part from E matrix
+   */
+  public IMatrix getRpmCauchyKappaCalculation() {
+    GFemParametric pd = (GFemParametric) this.getProblemDriver();
+    return pd.getRpmCauchyKappaCalculation(this);
+  }
+
 
   public String getDiscontTypeLabel() {
     return discontTypeLabel;

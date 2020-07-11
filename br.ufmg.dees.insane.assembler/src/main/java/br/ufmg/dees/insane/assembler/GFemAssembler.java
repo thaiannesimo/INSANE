@@ -60,6 +60,7 @@ import java.util.Set;
 
 /**
  * Assembler for Generalizes Finite Element Method.
+ * 
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Yuri Oselieri
  * @since May 2005, last modified 05 May 2014
  */
@@ -107,10 +108,12 @@ public class GFemAssembler extends FemAssembler {
   }
 
   /**
-   * Numbers the equations of an Element. Method numberNodeEquations() must have been previously called. Positive
-   * numbers are related to possible displacements.<br>
+   * Numbers the equations of an Element. Method numberNodeEquations() must have
+   * been previously called. Positive numbers are related to possible
+   * displacements.<br>
    * Negative numbers are related to restraints to that displacement.<br>
    * Zero is related to invalid displacement to that type of AnalysisModel.
+   * 
    * @see #numberNodeEquations
    * @param e The element
    * @return The element's equations
@@ -168,7 +171,11 @@ public class GFemAssembler extends FemAssembler {
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
+                                                                                // penalty
+                                                                                // factor
+                                                                                // from
+                                                                                // model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -188,8 +195,14 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
-    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking kappa - cauchy boundary condition
-    if (kappa != 0) {
+    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking
+                                                                      // kappa -
+                                                                      // cauchy
+                                                                      // boundary
+                                                                      // condition
+    if (kappa != 0) { // Aqui kappa é o valor calculado ou o definido pelo
+                      // usuário. Já está setado no elemento de qualquer forma .
+                      // /GMF
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
         Element element = elements.next();
@@ -244,7 +257,11 @@ public class GFemAssembler extends FemAssembler {
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
+                                                                                // penalty
+                                                                                // factor
+                                                                                // from
+                                                                                // model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -264,7 +281,11 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
-    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking kappa - cauchy boundary condition
+    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking
+                                                                      // kappa -
+                                                                      // cauchy
+                                                                      // boundary
+                                                                      // condition
     if (kappa != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -320,7 +341,11 @@ public class GFemAssembler extends FemAssembler {
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
+                                                                                // penalty
+                                                                                // factor
+                                                                                // from
+                                                                                // model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -340,7 +365,11 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
-    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking kappa - cauchy boundary condition
+    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking
+                                                                      // kappa -
+                                                                      // cauchy
+                                                                      // boundary
+                                                                      // condition
     if (kappa != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -399,7 +428,11 @@ public class GFemAssembler extends FemAssembler {
         }
       }
       // Adding concentrated "restraints" related with penalty method
-      double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
+      double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
+                                                                                  // penalty
+                                                                                  // factor
+                                                                                  // from
+                                                                                  // model
       if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE_RESTRAINT)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
@@ -438,8 +471,10 @@ public class GFemAssembler extends FemAssembler {
 
   @Override
   public IVector getEp() {
+
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
+
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -454,44 +489,113 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
-    // Adding forces related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
-    if (penaltyFactor != 0) {
+
+    // Adding forces related with cauchy
+
+    boolean kappaCalculation = ((GFemModel) this.getModel()).isKappaCalculation();
+
+    if (kappaCalculation == true) { // Kappa calculado, Lais Benevides /GMF
+      
+      IVector efv_aux = new IVector(this.getSizeOfXu());
+      efv_aux.zero();
+
+      int sizevector = 0;
+
+      int sizelocal = this.getSizeOfXu();
+      int sizeglobal = ((GFemModel) this.getModel()).getSizeOFGlobalXu();
+
+      if (sizeglobal > sizelocal) {
+        sizevector = sizeglobal;
+      } else {
+        sizevector = sizelocal;
+      }
+      IVector eMT = new IVector(sizevector);
+      IVector eMD = new IVector(sizevector);
+      eMT.zero();
+      eMT.zero();
+
       elements = this.getModel().getElementsList().listIterator();
+
       while (elements.hasNext()) {
         Element element = elements.next();
+
         int[] redEquations = this.getElementEquations(element);
-        IVector rpm = ((GFemElement) element).getRpm();
-        rpm.scale(penaltyFactor);
+
+        GFemElement masterElement = ((GFemElement) element.getElementValues("GLOBAL_ELEMENT"));
+        int[] redEquationsofmaster = this.getElementEquations(masterElement);
+        IMatrix rpm = ((GFemElement) element).getRpmCauchyKappaCalculation();
+        // rpm.scale(kappaFactor);
         // Adding elements' equivalent DualVariable vector to model's
         // equivalent DualVariable vector
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
           int a = redEquations[i];
           if (a > 0) {
-            efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(i));
+
+            efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(0, i));
+            efv_aux.setElement(a - 1, efv_aux.getElement(a - 1) + rpm.getElement(1, i));
+          }
+        }
+        for (int j = 0; j < masterElement.getNumberOfDegreesOfFreedom(); j++) {
+          int b = redEquationsofmaster[j];
+          if (b > 0) {
+
+            eMT.setElement(b - 1, eMT.getElement(b - 1) + rpm.getElement(2, j));
+            eMD.setElement(b - 1, eMD.getElement(b - 1) + rpm.getElement(3, j));
           }
         }
       }
-    }
-    // Adding forces related with cauchy
-    double kappaFactor = ((GFemModel) this.getModel()).getKappaParameter(); // taking
-    // penalty
-    // factor
-    // from
-    // model
-    if (kappaFactor != 0) {
-      elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        int[] redEquations = this.getElementEquations(element);
-        IVector rpm = ((GFemElement) element).getRpmCauchy();
-        //rpm.scale(kappaFactor);
-        // Adding elements' equivalent DualVariable vector to model's
-        // equivalent DualVariable vector
-        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          int a = redEquations[i];
-          if (a > 0) {
-            efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(i));
+
+      double kappa = eMT.norm() / eMD.norm();
+
+      ((GFemModel) this.getModel()).setKappaParameter(kappa);
+      System.out.print("\nkappa parameter:" + kappa);
+
+      efv_aux.scale(kappa);
+      efv.add(efv_aux);
+
+    } else {
+
+      double kappaParameter = ((GFemModel) this.getModel()).getKappaParameter();
+
+      if (kappaParameter != 0) { // Cauchy com kapa definido pelo usuário //GMF
+
+        elements = this.getModel().getElementsList().listIterator();
+        while (elements.hasNext()) {
+          Element element = elements.next();
+          int[] redEquations = this.getElementEquations(element);
+          IVector rpm = ((GFemElement) element).getRpmCauchy();
+          // rpm.scale(kappaFactor);
+          // Adding elements' equivalent DualVariable vector to model's
+          // equivalent DualVariable vector
+          for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+            int a = redEquations[i];
+            if (a > 0) {
+              efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(i));
+            }
+          }
+        }
+
+
+      } else {
+        
+        
+        // Adding forces related with penalty method
+        double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); 
+        if (penaltyFactor != 0) {
+          elements = this.getModel().getElementsList().listIterator();
+          while (elements.hasNext()) {
+            Element element = elements.next();
+            int[] redEquations = this.getElementEquations(element);
+            IVector rpm = ((GFemElement) element).getRpm();
+            rpm.scale(penaltyFactor);
+            // Adding elements' equivalent DualVariable vector to model's
+            // equivalent DualVariable vector
+            for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+              int a = redEquations[i];
+              if (a > 0) {
+                efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(i));
+              }
+            }
           }
         }
       }
@@ -505,6 +609,7 @@ public class GFemAssembler extends FemAssembler {
 
   /**
    * Adds restraints.
+   * 
    * @param vc value combination
    * @param time time
    */
@@ -708,8 +813,9 @@ public class GFemAssembler extends FemAssembler {
   }
 
   /**
-   * The difference to the normal FemAssembler: Global step 3 model xu vector receives more information than global step
-   * 1 (more dof information).
+   * The difference to the normal FemAssembler: Global step 3 model xu vector
+   * receives more information than global step 1 (more dof information).
+   * 
    * @param xu the answer from solution
    */
   public void setXu(IVector xu) {
@@ -730,8 +836,9 @@ public class GFemAssembler extends FemAssembler {
   }
 
   /**
-   * The difference to the normal FemAssembler: Global step 3 model ru vector receives more information than global step
-   * 1 (more dof information).
+   * The difference to the normal FemAssembler: Global step 3 model ru vector
+   * receives more information than global step 1 (more dof information).
+   * 
    * @param ru the answer from solution
    */
   public void setNu(IVector ru) {
@@ -776,14 +883,14 @@ public class GFemAssembler extends FemAssembler {
         // int dof = node.getNumberOfDegreesOfFreedom();
         DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
         dpv.scale(lcase.getValue(time));
-//         DoublePointValues dpvEnrich = new DoublePointValues();
-//         for (int j = 0; j < dpv.getSize(); j++) {
-//         dpvEnrich.setPointValueAsDouble(j,
-//         dpv.getDoublePointValue(j));
-//         }
-//         for (int i = dpv.getSize(); i < dof; i++) {
-//         dpvEnrich.setPointValueAsDouble(i, 0.0);
-//         }
+        // DoublePointValues dpvEnrich = new DoublePointValues();
+        // for (int j = 0; j < dpv.getSize(); j++) {
+        // dpvEnrich.setPointValueAsDouble(j,
+        // dpv.getDoublePointValue(j));
+        // }
+        // for (int i = dpv.getSize(); i < dof; i++) {
+        // dpvEnrich.setPointValueAsDouble(i, 0.0);
+        // }
         node.addNodeValues(Node.DUAL_VARIABLE, dpv);
       }
 

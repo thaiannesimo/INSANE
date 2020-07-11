@@ -78,7 +78,7 @@ public class LocalProblemParser {
   public static GFemModel translateMeshToModel(HalfEdgeDataStructure localHeds, String localLabel,
       AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
       Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination,
-      ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter) {
+      ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter, boolean isKappaCalculation) {
 
     GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver,
         localDegeneration, localConstitutiveModel, localEnrichmentsList, kappaParameter, penaltyParameter);
@@ -100,6 +100,8 @@ public class LocalProblemParser {
     localModel.setKappaParameter(kappaParameter);
 
     localModel.setPenaltyParameter(penaltyParameter);
+    
+    localModel.setKappaCalculation(isKappaCalculation);
 
     if (localEnrichmentsList != null) {
       for (EnrichmentType enrichment : localEnrichmentsList) {

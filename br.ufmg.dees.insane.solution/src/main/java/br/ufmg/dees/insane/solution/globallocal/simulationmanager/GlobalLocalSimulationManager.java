@@ -101,6 +101,11 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * model.
    */
   protected double penaltyParameter = 3E10;
+  
+  /**
+   * True for Lais Benevides's implementation
+   */
+  protected boolean kappaCalculation = false;
 
   /** SolverType for the local model. */
   protected int localSolverType;
@@ -773,6 +778,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setConvergencekII(boolean convergencekII) {
     this.convergencekII = convergencekII;
+  }
+
+  public boolean isKappaCalculation() {
+    return kappaCalculation;
+  }
+
+  public void setKappaCalculation(boolean kappaCalculation) {
+    this.kappaCalculation = kappaCalculation;
   }
 
 } // end class

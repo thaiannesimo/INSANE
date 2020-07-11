@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -53,17 +52,13 @@ import br.ufmg.dees.insane.model.femmodel.load.EquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.LineEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.PointEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.VolumeEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 import java.util.ArrayList;
@@ -72,6 +67,7 @@ import java.util.ListIterator;
 
 /**
  * A class defining a Gfem Parametric solid mech problem driver.
+ * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since October 2010
  */
@@ -101,7 +97,7 @@ public class GFemParametric extends SolidMech {
       // incidence = e.getIncidence();
       EnrichedShape shape = (EnrichedShape) e.getShape();
       EnrichedShape shapeSon = (EnrichedShape) aux.getShape();
-      
+
       IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
@@ -430,7 +426,8 @@ public class GFemParametric extends SolidMech {
 
       // add Line Equivalent Node Values for Global Elements
       if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-        //ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");
+        // ArrayList<Integer> boundaryInformation = (ArrayList<Integer>)
+        // e.getElementValues("BOUNDARY_INFORMATION");
         // Iterator<ElementLoad> it = dualVariables.iterator();
         // while (it.hasNext()) {
         // ElementLoad el = it.next();
@@ -665,80 +662,36 @@ public class GFemParametric extends SolidMech {
     return e1;
   }
 
-  @Override
   @SuppressWarnings("unchecked")
-  public IVector getRpmCauchy(Element e) {
+  // Cauchy com kappa calculado - Lais Benevides /GMF
+  public IMatrix getRpmCauchyKappaCalculation(Element e) {
 
     ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
+
+    int nrow_matrix = 4;
+    int ncolum_matrix = 0;
+
+    int sizelocal = e.getNumberOfDegreesOfFreedom();
+    GFemElement masterElement = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+    int sizeglobal = masterElement.getNumberOfDegreesOfFreedom();
+
+    if (sizeglobal > sizelocal) {
+      ncolum_matrix = sizeglobal;
+    } else {
+      ncolum_matrix = sizelocal;
+    }
+    IMatrix e1 = new IMatrix(nrow_matrix, ncolum_matrix);
 
     while (le.hasNext()) {
 
       e = le.next();
 
-      // add Point Equivalent Node Values
-      if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
-        ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
-        Iterator<PointValue> it = dualVariables.iterator();
-        while (it.hasNext()) {
-          PointValue el = it.next();
-          EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
-          // if (((GFemElement)
-          // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-          // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
-          // }
-          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-        }
-      }
-
-      // add Line Equivalent Node Values
-      if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
-        ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
-        Iterator<ElementValue> it = dualVariables.iterator();
-        while (it.hasNext()) {
-          ElementValue el = it.next();
-          EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
-          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-        }
-      }
-
       // add Line Equivalent Node Values for Global Local solution
       if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) e).isStep3())) {
-        // ArrayList<Integer> boundaryInformation = (ArrayList<Integer>)
-        // e.getElementValues("BOUNDARY_INFORMATION");
         EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
-        e1.add(equivalenteNodalValues.getCauchyIntegral());
+        e1.add(equivalenteNodalValues.getCauchyIntegralKappaCalculation());
       }
 
-      // add Area Equivalent Node Values
-      if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
-        ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
-        Iterator<ElementValue> it = dualVariables.iterator();
-        while (it.hasNext()) {
-          ElementValue el = it.next();
-          EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
-          // if (((GFemElement)
-          // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-          // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
-          // }
-          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-        }
-      }
-
-      // add Volume Equivalent Node Values
-      if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
-        ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
-        Iterator<ElementValue> it = dualVariables.iterator();
-        while (it.hasNext()) {
-          ElementValue el = it.next();
-          EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
-          // if (((GFemElement)
-          // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-          // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
-          // }
-          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-        }
-      }
     }
     return e1;
   }
@@ -777,89 +730,119 @@ public class GFemParametric extends SolidMech {
       internalForce.add(matrixT.mul(f));
     }
 
-//    ArrayList<String> keys = new ArrayList<String>();
-//    keys.addAll(((GFemElement) e).getCracksIntegrationPoints().keySet());
-//    for (int i = 0; i < keys.size(); i++) {
-//      IPoint3d pIni = null;
-//      IPoint3d pFin = null;
-//      if (((GFemElement) e).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
-//        pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-//        pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-//      } 
-//        else if (((GFemElement) e).getDiscontinuityType().equals("crackgrowthByGFEM")) {
-//        pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
-//        pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
-//      }
-//
-//      IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
-//      double scale = 1.0 / crackOrientation.norm();
-//      crackOrientation.scale(scale);
-//
-//      // The transformation matrix of the global system (XYZ) to the crack local
-//      // system (normal x tangential).
-//      int dominion = e.getAnalysisModel().getDominion();
-//      IMatrix l = new IMatrix(dominion, dominion);
-//      if (dominion == 2) {
-//        double cos = crackOrientation.getElement(1);
-//        double sin = -crackOrientation.getElement(0);
-//        l.setElement(0, 0, cos);
-//        l.setElement(0, 1, sin);
-//        l.setElement(1, 0, -sin);
-//        l.setElement(1, 1, cos);
-//      } else {
-//        throw new UnsupportedOperationException("Operation not supported");
-//      }
-//
-//      IMatrix lt = l.transpose3();
-//
-//      // ///////////////////////////////////////////////////////////////////////////////
-//      System.out.print(" " + e.getLabel());
-//      // ///////////////////////////////////////////////////////////////////////////////
-//      gns = ((GFemElement) e).getCracksIntegrationPoints().get(keys.get(i)).listIterator();
-//      while (gns.hasNext()) {
-//        Degeneration degeneration = gns.next();
-//        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-//        IVector crackOpening = ((GFemElement) e).getCrackOpening(naturalCoords, keys.get(i), ((GFemElement) e).getDiscontinuityType());
-//        Representation representation = degeneration.getRepresentation();
-//        // ////////////////////////////////////////////////////////////////////////////////////////
-//        System.out.print(" " + degeneration.getLabel() + "=");
-//        // ////////////////////////////////////////////////////////////////////////////////////////
-//        IVector tLocal = representation.getCm().mountDualInternalVariableVector(crackOpening, e.getAnalysisModel(), degeneration.getMaterial(), representation.getConstitutiveVariables(),
-//            representation.getPreviousVariables());
-//        IVector tGlobal = lt.mul(tLocal);
-//
-//        IMatrix localDerivates = ((EnrichedShape) e.getShape()).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-//        IVector shapeFunction = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-//        IMatrix n = e.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cartesianNodalCoordsMatrix);
-//
-//        IMatrix nCrack = new IMatrix(n.getNumRow(), numberOfDegreesOfFreedom);
-//
-//        PointValues dofLabels;
-//        int column = 0;
-//        for (int j = 0; j < e.getIncidence().size(); j++) {
-//          dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
-//          int m = 0;
-//          for (int k = 0; k < dofLabels.getSize(); k++) {
-//            if (dofLabels.getStringPointValue(k).contains("-" + keys.get(i) + "-")) {
-//              nCrack.setColumn(column, n.getColumn(dominion * j + m));
-//              m++;
-//            }
-//            column++;
-//          }
-//        }
-//
-//        IVector f = new IVector(numberOfDegreesOfFreedom);
-//        nCrack.transpose();
-//        f.mul(nCrack, tGlobal);
-//        double weight = degeneration.getRepresentation().getWeight(); // Computes the Jacobian transformation (detJ).
-//        double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-//        f.scale(weight * integrationFactor);
-//        internalForce.add(f);
-//      }
-//      // ////////////////////////////////////////////////////////////////////////////////////////
-//      System.out.print("\n");
-//      // ////////////////////////////////////////////////////////////////////////////////////////
-//    }
+    // ArrayList<String> keys = new ArrayList<String>();
+    // keys.addAll(((GFemElement) e).getCracksIntegrationPoints().keySet());
+    // for (int i = 0; i < keys.size(); i++) {
+    // IPoint3d pIni = null;
+    // IPoint3d pFin = null;
+    // if (((GFemElement)
+    // e).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
+    // pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" +
+    // DiscontinuityByGfem.ELM_FIRST_POINT);
+    // pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" +
+    // DiscontinuityByGfem.ELM_SECOND_POINT);
+    // }
+    // else if (((GFemElement)
+    // e).getDiscontinuityType().equals("crackgrowthByGFEM")) {
+    // pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" +
+    // CrackGrowthByGfem.ELM_FIRST_POINT);
+    // pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" +
+    // CrackGrowthByGfem.ELM_SECOND_POINT);
+    // }
+    //
+    // IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() -
+    // pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
+    // double scale = 1.0 / crackOrientation.norm();
+    // crackOrientation.scale(scale);
+    //
+    // // The transformation matrix of the global system (XYZ) to the crack
+    // local
+    // // system (normal x tangential).
+    // int dominion = e.getAnalysisModel().getDominion();
+    // IMatrix l = new IMatrix(dominion, dominion);
+    // if (dominion == 2) {
+    // double cos = crackOrientation.getElement(1);
+    // double sin = -crackOrientation.getElement(0);
+    // l.setElement(0, 0, cos);
+    // l.setElement(0, 1, sin);
+    // l.setElement(1, 0, -sin);
+    // l.setElement(1, 1, cos);
+    // } else {
+    // throw new UnsupportedOperationException("Operation not supported");
+    // }
+    //
+    // IMatrix lt = l.transpose3();
+    //
+    // //
+    // ///////////////////////////////////////////////////////////////////////////////
+    // System.out.print(" " + e.getLabel());
+    // //
+    // ///////////////////////////////////////////////////////////////////////////////
+    // gns = ((GFemElement)
+    // e).getCracksIntegrationPoints().get(keys.get(i)).listIterator();
+    // while (gns.hasNext()) {
+    // Degeneration degeneration = gns.next();
+    // double[] naturalCoords =
+    // degeneration.getRepresentation().getNaturalcoords().toDouble();
+    // IVector crackOpening = ((GFemElement) e).getCrackOpening(naturalCoords,
+    // keys.get(i), ((GFemElement) e).getDiscontinuityType());
+    // Representation representation = degeneration.getRepresentation();
+    // //
+    // ////////////////////////////////////////////////////////////////////////////////////////
+    // System.out.print(" " + degeneration.getLabel() + "=");
+    // //
+    // ////////////////////////////////////////////////////////////////////////////////////////
+    // IVector tLocal =
+    // representation.getCm().mountDualInternalVariableVector(crackOpening,
+    // e.getAnalysisModel(), degeneration.getMaterial(),
+    // representation.getConstitutiveVariables(),
+    // representation.getPreviousVariables());
+    // IVector tGlobal = lt.mul(tLocal);
+    //
+    // IMatrix localDerivates = ((EnrichedShape)
+    // e.getShape()).getOriginalShape().getDerivedShapeFunction(naturalCoords,
+    // cartesianNodalCoordsMatrix);
+    // IVector shapeFunction = ((EnrichedShape)
+    // e.getShape()).getOriginalShape().getShapeFunction(naturalCoords,
+    // cartesianNodalCoordsMatrix);
+    // IMatrix n =
+    // e.getAnalysisModel().getStateVariablesOperator(localDerivates,
+    // shapeFunction, cartesianNodalCoordsMatrix);
+    //
+    // IMatrix nCrack = new IMatrix(n.getNumRow(), numberOfDegreesOfFreedom);
+    //
+    // PointValues dofLabels;
+    // int column = 0;
+    // for (int j = 0; j < e.getIncidence().size(); j++) {
+    // dofLabels =
+    // e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
+    // int m = 0;
+    // for (int k = 0; k < dofLabels.getSize(); k++) {
+    // if (dofLabels.getStringPointValue(k).contains("-" + keys.get(i) + "-")) {
+    // nCrack.setColumn(column, n.getColumn(dominion * j + m));
+    // m++;
+    // }
+    // column++;
+    // }
+    // }
+    //
+    // IVector f = new IVector(numberOfDegreesOfFreedom);
+    // nCrack.transpose();
+    // f.mul(nCrack, tGlobal);
+    // double weight = degeneration.getRepresentation().getWeight(); // Computes
+    // the Jacobian transformation (detJ).
+    // double integrationFactor =
+    // analysisModel.getIntegrationFactor(shapeFunction,
+    // cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+    // f.scale(weight * integrationFactor);
+    // internalForce.add(f);
+    // }
+    // //
+    // ////////////////////////////////////////////////////////////////////////////////////////
+    // System.out.print("\n");
+    // //
+    // ////////////////////////////////////////////////////////////////////////////////////////
+    // }
 
     return internalForce;
   }
@@ -1141,6 +1124,85 @@ public class GFemParametric extends SolidMech {
   public IVector getTotalRNmComplementary(Element e) throws Exception {
     // TODO Auto-generated method stub
     return null;
+  }
+
+  @Override
+  @SuppressWarnings("unchecked")
+  // Cauchy com kappa definido pelo usuário /GMF
+  public IVector getRpmCauchy(Element e) {
+
+    ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
+
+    while (le.hasNext()) {
+
+      e = le.next();
+
+      // add Point Equivalent Node Values
+      if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
+        ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
+        Iterator<PointValue> it = dualVariables.iterator();
+        while (it.hasNext()) {
+          PointValue el = it.next();
+          EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
+          // if (((GFemElement)
+          // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+          // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+          // }
+          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+        }
+      }
+
+      // add Line Equivalent Node Values
+      if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+        ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
+        Iterator<ElementValue> it = dualVariables.iterator();
+        while (it.hasNext()) {
+          ElementValue el = it.next();
+          EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
+          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+        }
+      }
+
+      // add Line Equivalent Node Values for Global Local solution
+      if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) e).isStep3())) {
+        // ArrayList<Integer> boundaryInformation = (ArrayList<Integer>)
+        // e.getElementValues("BOUNDARY_INFORMATION");
+        EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
+        e1.add(equivalenteNodalValues.getCauchyIntegral());
+      }
+
+      // add Area Equivalent Node Values
+      if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
+        ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
+        Iterator<ElementValue> it = dualVariables.iterator();
+        while (it.hasNext()) {
+          ElementValue el = it.next();
+          EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
+          // if (((GFemElement)
+          // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+          // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+          // }
+          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+        }
+      }
+
+      // add Volume Equivalent Node Values
+      if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
+        ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
+        Iterator<ElementValue> it = dualVariables.iterator();
+        while (it.hasNext()) {
+          ElementValue el = it.next();
+          EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
+          // if (((GFemElement)
+          // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+          // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+          // }
+          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+        }
+      }
+    }
+    return e1;
   }
 
 }
