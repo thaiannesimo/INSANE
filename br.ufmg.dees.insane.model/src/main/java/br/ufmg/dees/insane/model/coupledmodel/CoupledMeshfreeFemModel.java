@@ -26,18 +26,39 @@
 
 package br.ufmg.dees.insane.model.coupledmodel;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 
 import java.util.ListIterator;
 
 /**
- * This class represent a couple model.
+ * This class represent a coupled model.
  * @author Samir Silva Saliba
  * @since September 2019
  */
 
 public class CoupledMeshfreeFemModel extends MeshfreeModel {
+  
+  /**
+   * This attribute represent the half-edge data structure of the FEM domain.
+   */
+  private HalfEdgeDataStructure heds;
+  
+  /**
+   * Return the heds of the FEM domain.
+   * @return FEM half-edge data structure
+   */
+  public HalfEdgeDataStructure getHeds() {
+    return heds;
+  }
+
+  /**
+   * Set the heds of the FEM domain.
+   */
+  public void setHeds(HalfEdgeDataStructure heds) {
+    this.heds = heds;
+  }
   
   @Override
   public void init() {
