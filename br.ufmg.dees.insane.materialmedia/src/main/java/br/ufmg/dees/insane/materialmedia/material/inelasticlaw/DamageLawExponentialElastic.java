@@ -282,10 +282,10 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
 //      this.setSigma0(eps * e0);
 //      System.out.println("EPS0 and Sigma0 armazenados");
 //    } 
-    if(!this.getInelasticLawValues().containsKey(InelasticLaw.EPS_0)) {
+ /*   if(!this.getInelasticLawValues().containsKey(InelasticLaw.EPS_0)) {
       this.getInelasticLawValues().put(InelasticLaw.EPS_0, eps);
       this.getInelasticLawValues().put(InelasticLaw.SIGMA_0, eps*e0);
-    }
+    }*/
     
     return w;
   }

@@ -505,8 +505,8 @@ public abstract class ConstitutiveModel {
     if (SiDamage.class.getSimpleName().equals(constModel)) {
       cm = new SiDamage();
     }
-    if (PhaseFieldIsotropicConstitutiveModel.class.getSimpleName().equals(constModel)) {
-      cm = new PhaseFieldIsotropicConstitutiveModel();
+    if (MonPFIsotropicConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new MonPFIsotropicConstModel();
     }
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();

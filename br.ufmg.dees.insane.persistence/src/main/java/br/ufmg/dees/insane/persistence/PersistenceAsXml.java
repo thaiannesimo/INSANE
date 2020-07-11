@@ -26,40 +26,6 @@
 
 package br.ufmg.dees.insane.persistence;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.OMXMLBuilderFactory;
-import org.apache.axiom.om.OMXMLParserWrapper;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -86,7 +52,6 @@ import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Voronoi;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelLeukartSimo;
@@ -206,7 +171,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTa
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTorcionalLaw;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
@@ -335,7 +300,9 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.solution.cyclecontrol.CountingStepsCycleControl;
+import br.ufmg.dees.insane.solution.cyclecontrol.DisplacementCycleControl;
 import br.ufmg.dees.insane.solution.cyclecontrol.LoadFactorCycleControl;
+import br.ufmg.dees.insane.solution.cyclecontrol.LoadFactorCycleControlHardening;
 import br.ufmg.dees.insane.solution.cyclecontrol.LoadLimitCycleControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
@@ -403,6 +370,41 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
@@ -1624,6 +1626,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         LoadFactorCycleControl loadFactor = new LoadFactorCycleControl((StaticCyclicEquilibriumPath) solution, (StandardNewtonRaphson) ((StaticCyclicEquilibriumPath) solution).getStep());
         ((StaticCyclicEquilibriumPath) solution).setCycleControl(loadFactor);
       }
+      if (cycleControlName.equals("LoadFactorCycleControlHardening")) {
+          LoadFactorCycleControlHardening loadFactor = new LoadFactorCycleControlHardening((StaticCyclicEquilibriumPath) solution, (StandardNewtonRaphson) ((StaticCyclicEquilibriumPath) solution).getStep());
+          ((StaticCyclicEquilibriumPath) solution).setCycleControl(loadFactor);
+        }
+      if (cycleControlName.equals("DisplacementCycleControl")) {
+    	  DisplacementCycleControl displacementFactor = new DisplacementCycleControl((StaticCyclicEquilibriumPath) solution, (StandardNewtonRaphson) ((StaticCyclicEquilibriumPath) solution).getStep());
+          ((StaticCyclicEquilibriumPath) solution).setCycleControl(displacementFactor);
+        }
+
 
       // Read "<NumCycles ...>"
       OMElement xmlElement = cycleControlElement.getFirstChildWithName(new QName(ns, "NumCycles"));
@@ -1640,6 +1651,40 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (!(tolElement == null)) {
           text = tolElement.getText().trim();
           ((LoadFactorCycleControl)((StaticCyclicEquilibriumPath) solution).getCycleControl()).setTol(Double.parseDouble(text));
+        }
+      }
+      
+      //Read "<TolCycles LoadFactorHardening>"
+      
+      if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControlHardening) {
+        OMElement tolElement = cycleControlElement.getFirstChildWithName(new QName(ns, "TolCycles"));
+        if (!(tolElement == null)) {
+          text = tolElement.getText().trim();
+          ((LoadFactorCycleControlHardening)((StaticCyclicEquilibriumPath) solution).getCycleControl()).setTol(Double.parseDouble(text));
+        }
+      }
+      
+      //Read "<TolCycles Displacement cycle control>"
+      
+      if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof DisplacementCycleControl) {
+        OMElement tolElement = cycleControlElement.getFirstChildWithName(new QName(ns, "TolCycles"));
+        if (!(tolElement == null)) {
+          text = tolElement.getText().trim();
+          ((DisplacementCycleControl)((StaticCyclicEquilibriumPath) solution).getCycleControl()).setTol(Double.parseDouble(text));
+        }
+        
+        // Read "<NodeCycleControl ...>"
+        OMElement nodeCycleControlElement = cycleControlElement.getFirstChildWithName(new QName(ns, "NodeCycleControl"));
+        if (!(nodeCycleControlElement == null)) {
+          text = nodeCycleControlElement.getText().trim();
+          ((DisplacementCycleControl) ((StaticCyclicEquilibriumPath) solution).getCycleControl()).setNodeCycleControl((text));
+        }
+
+        // Read "<DirectionControl ...>"
+        OMElement directionCycleControlElement = cycleControlElement.getFirstChildWithName(new QName(ns, "DirectionCycleControl"));
+        if (!(directionCycleControlElement == null)) {
+          text = directionCycleControlElement.getText().trim();
+          ((DisplacementCycleControl) ((StaticCyclicEquilibriumPath) solution).getCycleControl()).setDirectionCycleControl(Integer.parseInt(text));
         }
       }
         
@@ -1727,6 +1772,52 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         }
       }
+      
+      if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControlHardening) {
+
+          OMElement scriptElement = cycleControlElement.getFirstChildWithName(new QName(ns, "Script"));
+          if (!(scriptElement == null)) {
+            Iterator<OMElement> iterCycle = scriptElement.getChildElements();
+            double[] script = new double[2 * ((StaticCyclicEquilibriumPath) solution).getCycleControl().getnCycles()];
+            int count = 0;
+            while (iterCycle.hasNext()) {
+              OMElement cycle = iterCycle.next();
+              String cycleN = cycle.getText().trim();
+              StringTokenizer token = new StringTokenizer(cycleN, " \t\n\r");
+              double loadFactorUnloadStarts = Double.parseDouble(token.nextToken());
+              double loadFactorReloadStarts = Double.parseDouble(token.nextToken());
+              script[count] = loadFactorUnloadStarts;
+              script[count + 1] = loadFactorReloadStarts;
+              count += 2;
+            }
+
+            ((LoadFactorCycleControlHardening) ((StaticCyclicEquilibriumPath) solution).getCycleControl()).setScript(script);
+
+          }
+        }
+      
+      if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof DisplacementCycleControl) {
+
+          OMElement scriptElement = cycleControlElement.getFirstChildWithName(new QName(ns, "Script"));
+          if (!(scriptElement == null)) {
+            Iterator<OMElement> iterCycle = scriptElement.getChildElements();
+            double[] script = new double[2 * ((StaticCyclicEquilibriumPath) solution).getCycleControl().getnCycles()];
+            int count = 0;
+            while (iterCycle.hasNext()) {
+              OMElement cycle = iterCycle.next();
+              String cycleN = cycle.getText().trim();
+              StringTokenizer token = new StringTokenizer(cycleN, " \t\n\r");
+              double loadFactorUnloadStarts = Double.parseDouble(token.nextToken());
+              double loadFactorReloadStarts = Double.parseDouble(token.nextToken());
+              script[count] = loadFactorUnloadStarts;
+              script[count + 1] = loadFactorReloadStarts;
+              count += 2;
+            }
+
+            ((DisplacementCycleControl) ((StaticCyclicEquilibriumPath) solution).getCycleControl()).setScript(script);
+
+          }
+        }
 
     } catch (Exception e) {
       IConsole.println("Error fill cycle control");
@@ -4004,29 +4095,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               }
             }
-            
-            //Init Phase Field
-            
-            // Read "<FractureEnergy ...>" used in Phase Field materials
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              mat.setMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY, Double.parseDouble(text));
-            }
-            
-            //Read "<LenghtScale ...>" used in Phase Field materials
+                        
+            //LIVIA PHASE-FIELD START
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LENGTH_SCALE"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(PhaseFieldMaterial.LENGTH_SCALE, Double.parseDouble(text));
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE, Double.parseDouble(text));
             }
             
-            //Read "<EnergeticDegradationFunction ...>" used in Phase Field materials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY, Double.parseDouble(text));
+            }
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EnergeticDegradationFunction"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               EnergeticDegradationFunction g = EnergeticDegradationFunction.createInstance(text);
-              ((PhaseFieldMaterial) mat).setG(g);
+              ((PhaseFieldGeneralMaterial) mat).setG(g);
             }
             
             //Read "<GeometricCrackFunction ...>" used in Phase Field materials
@@ -4034,10 +4120,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               GeometricCrackFunction alpha = GeometricCrackFunction.createInstance(text);
-              ((PhaseFieldMaterial) mat).setAlpha(alpha);
+              ((PhaseFieldGeneralMaterial) mat).setAlpha(alpha);
             }
-            
-            //End Phase Field
+            //LIVIA PHASE-FIELD END
 
             model.add(mat);
           } // end of read each Material
@@ -8308,6 +8393,35 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmTolCycles.addChild(fac.createOMText(String.valueOf( ((LoadFactorCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getTol())));
           elmCycleControl.addChild(elmTolCycles);
         }
+        
+        // Creating a tolerance - load factor hardening cycle control
+        if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControlHardening) {
+          OMElement elmTolCycles = fac.createOMElement("TolCycles", omNs);
+
+          elmTolCycles.addChild(fac.createOMText(String.valueOf( ((LoadFactorCycleControlHardening) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getTol())));
+          elmCycleControl.addChild(elmTolCycles);
+          
+        }
+        
+        // Creating a tolerance - displacement cycle control
+        if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof DisplacementCycleControl) {
+          OMElement elmTolCycles = fac.createOMElement("TolCycles", omNs);
+
+          elmTolCycles.addChild(fac.createOMText(String.valueOf( ((DisplacementCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getTol())));
+          elmCycleControl.addChild(elmTolCycles);
+          
+          // Creating a node control
+          OMElement elmNodeCycleControl = fac.createOMElement("NodeCycleControl", omNs);
+
+          elmNodeCycleControl.addChild(fac.createOMText(String.valueOf(((DisplacementCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getNodeCycleControl())));
+          elmCycleControl.addChild(elmNodeCycleControl);
+
+          // Creating a node control
+          OMElement elmDirectionCycleControl = fac.createOMElement("DirectionCycleControl", omNs);
+
+          elmDirectionCycleControl.addChild(fac.createOMText(String.valueOf(((DisplacementCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getDirectionCycleControl())));
+          elmCycleControl.addChild(elmDirectionCycleControl);
+        }
 
         // If the solution has a counting steps cycle control
         if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof CountingStepsCycleControl) {
@@ -8376,6 +8490,46 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             elmCycle.addChild(fac.createOMText(String.valueOf(loadFactor.getScript()[i])));
             elmCycle.addChild(fac.createOMText(" "));
             elmCycle.addChild(fac.createOMText(String.valueOf(loadFactor.getScript()[i + 1])));
+            elmScript.addChild(elmCycle);
+          }
+
+        }
+        
+        // If the solution has a load factor hardening cycle control
+        if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControlHardening) {
+
+          LoadFactorCycleControlHardening loadFactor = (LoadFactorCycleControlHardening) (((StaticCyclicEquilibriumPath) solution).getCycleControl());
+
+          // Creating a Script
+          OMElement elmScript = fac.createOMElement("Script", omNs);
+          elmCycleControl.addChild(elmScript);
+
+          // Creating cycles
+          for (int i = 0; i < loadFactor.getScript().length; i = i + 2) {
+            OMElement elmCycle = fac.createOMElement("Cycle", omNs);
+            elmCycle.addChild(fac.createOMText(String.valueOf(loadFactor.getScript()[i])));
+            elmCycle.addChild(fac.createOMText(" "));
+            elmCycle.addChild(fac.createOMText(String.valueOf(loadFactor.getScript()[i + 1])));
+            elmScript.addChild(elmCycle);
+          }
+
+        }
+        
+        // If the solution has a load factor hardening cycle control
+        if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof DisplacementCycleControl) {
+
+        	DisplacementCycleControl displacementFactor = (DisplacementCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl());
+
+          // Creating a Script
+          OMElement elmScript = fac.createOMElement("Script", omNs);
+          elmCycleControl.addChild(elmScript);
+
+          // Creating cycles
+          for (int i = 0; i < displacementFactor.getScript().length; i = i + 2) {
+            OMElement elmCycle = fac.createOMElement("Cycle", omNs);
+            elmCycle.addChild(fac.createOMText(String.valueOf(displacementFactor.getScript()[i])));
+            elmCycle.addChild(fac.createOMText(" "));
+            elmCycle.addChild(fac.createOMText(String.valueOf(displacementFactor.getScript()[i + 1])));
             elmScript.addChild(elmCycle);
           }
 
