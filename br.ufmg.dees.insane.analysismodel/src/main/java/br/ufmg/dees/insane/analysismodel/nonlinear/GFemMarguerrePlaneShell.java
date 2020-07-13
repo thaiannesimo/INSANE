@@ -88,10 +88,10 @@ public class GFemMarguerrePlaneShell extends MarguerrePlaneShell implements GFem
       b.setElement(2, (5 * i),     dG.getElement(2, i));
       b.setElement(2, (5 * i) + 1, dG.getElement(0, i));
       b.setElement(2, (5 * i) + 2, dG.getElement(0, i) * dz.getElement(1, 0) + dG.getElement(2, i)  * dz.getElement(0, 0));
-      b.setElement(3, (5 * i) + 4, -dG.getElement(0, i));
-      b.setElement(4, (5 * i) + 3, dG.getElement(2, i));
+      b.setElement(3, (5 * i) + 4, dG.getElement(0, i));
+      b.setElement(4, (5 * i) + 3, -dG.getElement(2, i));
       b.setElement(5, (5 * i) + 3, -dG.getElement(0, i));
-      b.setElement(5, (5 * i) + 4, dG.getElement(1, i));
+      b.setElement(5, (5 * i) + 4, dG.getElement(2, i));
       b.setElement(6, (5 * i) + 2, dG.getElement(0, i));
       b.setElement(6, (5 * i) + 4, n.getElement(0, i));
       b.setElement(7, (5 * i) + 2, dG.getElement(2, i));
@@ -107,6 +107,11 @@ public class GFemMarguerrePlaneShell extends MarguerrePlaneShell implements GFem
     IMatrix b = new IMatrix(8, (5 * nNos));
     
     IMatrix aux = new IMatrix(nNos, 1);
+    
+    if (u.getElement(3, 2) != 0) {
+      aux = new IMatrix(nNos, 1); 
+    }
+    
     for (int i = 0; i < aux.getNumRow(); i++) {
       aux.setElement(i, 0, u.getElement(i, 2));
     }
@@ -167,11 +172,11 @@ public class GFemMarguerrePlaneShell extends MarguerrePlaneShell implements GFem
     IMatrix matrixB1 = this.getInternalVariablesOperator(d, d2, n, c, u);
     this.modifyInternalVariablesOperator(matrixB1, null);
     
-    IVector displ2 = t.mul(displ);
+    //IVector displ2 = t.mul(displ);
     IVector linearIntVar = new IVector(matrixB.getNumRow());
-    linearIntVar = matrixB.mul(displ2);
+    linearIntVar = matrixB.mul(displ);
     IVector nonLinearIntVar = new IVector(matrixB1.getNumRow());
-    nonLinearIntVar = matrixB1.mul(displ2);
+    nonLinearIntVar = matrixB1.mul(displ);
     nonLinearIntVar.scale(0.5);
     linearIntVar.add(nonLinearIntVar);
 

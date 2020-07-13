@@ -102,12 +102,7 @@ public class GFemParametric extends SolidMech {
       // ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
       // incidence = e.getIncidence();
       EnrichedShape shape = (EnrichedShape) aux.getShape();
-      IMatrix cartesianNodalCoordsMatrix;
-      if (analysisModel instanceof GFemMarguerrePlaneShell) {
-        cartesianNodalCoordsMatrix = aux.getCartesianNodalCoordsMatrix();
-      } else {
-        cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
-      }
+      IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();

@@ -10,7 +10,7 @@ public class MarguerrePlaneShell extends NonLinearPlaneShell implements Serializ
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs a new MarguerreReissnerMindlinPlaneShell.
+   * Constructs a new MarguerrePlaneShell.
    */
   public MarguerrePlaneShell() {
     super.setPlateAnalysisModel(new MarguerrePlate());

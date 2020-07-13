@@ -174,6 +174,9 @@ public class MembraneNonLinear extends PlaneStress {
     dG.mul(j1, d);
     
     IMatrix aux = new IMatrix(nNos, 1);
+    if (u.getElement(3, 2) != 0) {
+      aux = new IMatrix(nNos, 1); 
+    }
     for (int i = 0; i < aux.getNumRow(); i++) {
       aux.setElement(i, 0, u.getElement(i, 2));
     }
