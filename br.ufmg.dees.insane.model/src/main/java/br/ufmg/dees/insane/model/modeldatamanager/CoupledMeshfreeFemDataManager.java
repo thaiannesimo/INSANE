@@ -26,22 +26,45 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.ConstrainedDelaunay;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.RemoveEdge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.RemoveFace;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
+import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedList;
 
 public class CoupledMeshfreeFemDataManager extends ModelDataManager {
+  
+  private HashSet<Vertex> vertexList; // vertex list of meshfree region
+  private LinkedList<Edge> edgeBoundaryList; // vertex list of meshfree region
+  private HalfEdgeDataStructure heTest;
+  private HalfEdgeDataStructure boundaryHE;
+  private DataModel dataModel;
 
+  public CoupledMeshfreeFemDataManager() {
+    this.edgeBoundaryList = new LinkedList<Edge>();
+    this.vertexList = new HashSet<Vertex>();
+    this.heTest = new HalfEdgeDataStructure();
+    this.dataModel = new DataModel();
+  }
+  
   public CoupledMeshfreeFemDataManager(Model model) {
     this.setModel(model);
+    this.edgeBoundaryList = new LinkedList<Edge>();
+    this.vertexList = new HashSet<Vertex>();
+    this.dataModel = new DataModel();
   }
   
   @Override
@@ -51,42 +74,125 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
   
   public void modifyCoupledMeshfreeFemModel(ArrayList<Element> elem) {
+    
     Iterator<Element> elemIterator = elem.iterator();
     while (elemIterator.hasNext()) {
       Element element = (Element) elemIterator.next();
       
       // get the face of the element
       Face f = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getFace(element.getLabel());
-      
-      // remove the face from fem heds
-      RemoveFace rf = new RemoveFace(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds());
-      rf.removeFace(f.getId());
 
-      // add the face in the meshfree heds
-      ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology().addFace(f);
+      for (Vertex vertex : f.getVertices()) {
+        this.vertexList.add(vertex);
+      }
       
-      // remove the internal edge from meshfree heds
-      this.removeInternalEdge();
-
-      
-      
-      this.getModel().getElementsList().remove(element);
+      this.findEdgeBoundaryMeshfreeRegion(f);
+     
+//      this.getModel().getElementsList().remove(element);
     }
     
+    // create the meshfree heds
+    this.createMeshfreeHalfedgeDataStructure();
+    
+    // start the data model to create the smoothed domains
+    this.dataModel.getIntegrationDomainsStrategy().setDomainDataStructure(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology());
+    this.dataModel.getIntegrationDomainsStrategy().setModel(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()));
+    this.dataModel.getIntegrationDomainsStrategy().generateIntegrationDomains();
     
   }
   
+  /**
+   * This method creates the meshfree half-edge data structure 
+   */
+  public void createMeshfreeHalfedgeDataStructure() {
+    // Construct the half-edge data structure for the boundary
+    this.boundaryHE = new HalfEdgeDataStructure();
+    double averageBoundaryLength = averageBoundaryLength();
+    ConstructFace cf = new ConstructFace(this.boundaryHE);
+    cf.addFaceByEdges(this.edgeBoundaryList);
+    Boundary boundary = new Boundary(this.boundaryHE);
+    boundary.divideBoundary(averageBoundaryLength);
+    double tol = averageBoundaryLength * 0.000000001;
+    ConstrainedDelaunay delaunay = new ConstrainedDelaunay(new LinkedList<Vertex>(this.vertexList));
+    delaunay.setTolerance(tol);
+    delaunay.compute();
+    
+    // Construct the half-edge data structure with all vertex
+    delaunay.applyBoundaryRestrictions(boundary);
+    this.heTest = delaunay.fillHalfEdge(); // **************** remover esta linha e descomentar a debaixo *****************
+    //((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).setDomainTopology(delaunay.fillHalfEdge());
+  }
   
-  private void removeInternalEdge() {
-    HalfEdgeDataStructure heds = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology();
-    Iterator<Edge> edgeList = heds.getEdgesList().iterator();
-    while (edgeList.hasNext()) {
-      Edge edge = (Edge) edgeList.next();
-      if (!edge.isOuter()) {
-        RemoveEdge re = new RemoveEdge(heds);
-        re.removeEdge(edge.getId());
+  /**
+   * Find the edges located in the boundary of the meshfree region and fill the edge boundary list  
+   * @param face for checking
+   */
+  public void findEdgeBoundaryMeshfreeRegion(Face face) {
+    Iterator<Loop> loopList = face.getLoopList().iterator();
+    while (loopList.hasNext()) {
+      Loop loop = (Loop) loopList.next();
+      Iterator<HalfEdge> heList = loop.getHalfEdgeList().iterator();
+      while (heList.hasNext()) {
+        HalfEdge halfEdge = (HalfEdge) heList.next();
+        if (!this.isInternalEdge(halfEdge.getEdge())) {
+          this.edgeBoundaryList.add(halfEdge.getEdge());
+        } 
       }
     }
+    
+    // ************************** Remover daqui até *****************************
+    for (Vertex vertex : face.getVertices()) {
+      this.vertexList.add(vertex);
+    }
+    this.createMeshfreeHalfedgeDataStructure();
+    // ************************** aqui após os testes ***************************
+  }
+
+  /**
+   * Check if the edge is inside the domain and remove it from the edge boundary list
+   * @param e Edge for checking
+   * @return boolean
+   */
+  private boolean isInternalEdge(Edge e) {
+    boolean isInternalEdge = false;
+    Iterator<Edge> edgeList = this.edgeBoundaryList.iterator();
+    while (edgeList.hasNext() && !isInternalEdge) {
+      Edge edge = (Edge) edgeList.next();
+//      isInternalEdge = edge.getVEnd().getId().equals(e.getVEnd().getId()) && edge.getVStart().getId().equals(e.getVStart().getId())
+//          || edge.getVStart().getId().equals(e.getVEnd().getId()) && edge.getVEnd().getId().equals(e.getVStart().getId());
+      isInternalEdge = edge.isSimilarTo(e);
+      if (isInternalEdge) {
+        this.edgeBoundaryList.remove(edge);
+      }
+    }
+    return isInternalEdge;
+  }
+
+  /**
+   * Get the edge boundary list
+   * @return LinkedList edge boundary list
+   */
+  public LinkedList<Edge> getEdgeBoundaryList() {
+    return edgeBoundaryList;
+  }
+
+  /**
+   * Set the edge boundary list
+   * @param edgeBoundaryList list of edge in the boundary
+   */
+  public void setEdgeBoundaryList(LinkedList<Edge> edgeBoundaryList) {
+    this.edgeBoundaryList = edgeBoundaryList;
   }
   
+  /**
+   * Calculates the avarege boundary length
+   * @return double average boundary length
+   */
+  private double averageBoundaryLength() {
+    double abl = 0.0;
+    for (Edge edge : this.edgeBoundaryList) {
+      abl = abl + edge.getLength();
+    }
+    return abl/this.edgeBoundaryList.size();
+  }
 }

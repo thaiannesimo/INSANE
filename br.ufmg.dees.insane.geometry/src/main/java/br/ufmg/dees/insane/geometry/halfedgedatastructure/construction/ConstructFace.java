@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedList;
 
 /**
@@ -137,6 +138,45 @@ public class ConstructFace {
     }
   }
 
+  /**
+   * Creates a list of half-edges using edges.
+   * 
+   * @param eList the list of edges
+   */
+  public void addFaceByEdges(LinkedList<Edge> edgesList) {
+    @SuppressWarnings("unchecked")
+    LinkedList<Edge> eList = (LinkedList<Edge>) edgesList.clone();
+    LinkedList<Vertex> vList = new LinkedList<Vertex>();
+    boolean findVertex = false;
+    Vertex lastVertex = eList.get(0).getVEnd();
+    vList.add(0, eList.get(0).getVStart());
+    vList.add(1, lastVertex);
+    eList.remove(0);
+    while (eList.size() != 0) {
+      findVertex = false;
+      Iterator<Edge> edgeList = eList.iterator();
+      while (edgeList.hasNext() && !findVertex) {
+        Edge edge = (Edge) edgeList.next();
+        findVertex = lastVertex.getId().equals(edge.getVStart().getId());  
+        if (findVertex) {
+          lastVertex = edge.getVEnd();
+          vList.add(vList.size(), lastVertex);
+          eList.remove(edge);
+        } else {
+          findVertex = lastVertex.getId().equals(edge.getVEnd().getId());  
+          if (findVertex) {
+            lastVertex = edge.getVStart();
+            vList.add(vList.size(), lastVertex);
+            eList.remove(edge);
+          }
+        }
+      }
+    }
+    this.addFaceByVertices(vList);
+  }
+  
+  
+  
   /**
    * Creates a list of half-edges for a circular face.
    * 

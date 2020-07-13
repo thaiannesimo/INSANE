@@ -1,24 +1,34 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import static org.junit.Assert.assertEquals;
+
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.ConstrainedDelaunay;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import java.util.Iterator;
 import java.util.LinkedList;
 
+import org.junit.Before;
 import org.junit.Test;
 
 public class CoupledMeshfreeFemDataManagerTest {
 
   private Vertex v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21;
+  private Edge e1, e2, e3, e4, e5, e6, e7;
   private HalfEdgeDataStructure originalHeds;
-  private HalfEdgeDataStructure newHeds;
+  private HalfEdgeDataStructure femHeds;
   
   
-  @Test
+  /**
+   * Set up the data.
+   * @throws java.lang.Exception exception
+   */
+  @Before
   public void setup() {
     // List of vertex    
     v1 = new Vertex("1", new IPoint3d(0.0, 0.0));
@@ -59,7 +69,7 @@ public class CoupledMeshfreeFemDataManagerTest {
     vList.add(v5);
     
     this.originalHeds = new HalfEdgeDataStructure();
-    this.newHeds = new HalfEdgeDataStructure();
+    this.femHeds = new HalfEdgeDataStructure();
     
     // Construct the half-edge data structure for entire domain without internal vertex
     ConstructFace cf = new ConstructFace(originalHeds);
@@ -87,10 +97,55 @@ public class CoupledMeshfreeFemDataManagerTest {
 
     // Construct the half-edge data structure with all vertex
     delaunay.applyBoundaryRestrictions(boundary);
-    newHeds = delaunay.fillHalfEdge();
+    femHeds = delaunay.fillHalfEdge();
     
+    //CoupledSmoothedPimMeshfreeFemModel coupledModel = new CoupledSmoothedPimMeshfreeFemModel();
+  }
+  
+  @Test
+  public void testFindEdgeBoundaryMeshfreeRegion() {
+    // Edges boundary meshefree region
+    e1 = new Edge(v6, v7);
+    e2 = new Edge(v12, v11);
+    e3 = new Edge(v11, v6);
+    e4 = new Edge(v7, v8);
+    e5 = new Edge(v18, v12);
+    e6 = new Edge(v14, v18);
+    e7 = new Edge(v8, v14);
     
-    System.out.println(newHeds.getFacesList().size());
+    // Edges list
+    LinkedList<Edge> eList = new LinkedList<Edge>();
+    eList.add(e1);
+    eList.add(e2);
+    eList.add(e3);
+    eList.add(e4);
+    eList.add(e5);
+    eList.add(e6);
+    eList.add(e7);
+    
+    CoupledMeshfreeFemDataManager cmfdm = new CoupledMeshfreeFemDataManager();
+    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T16"));
+    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T7"));
+    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T11"));
+    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T19"));
+    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T28"));
+    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T22"));
+    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T21"));
+    
+    int numberOfTheCorrectEdgesOnBondary = 0;
+
+    for (Edge edge : cmfdm.getEdgeBoundaryList()) {
+      boolean isTheSame = false;
+      Iterator<Edge> edgeList = eList.iterator();
+      while (edgeList.hasNext() && !isTheSame) {
+        Edge edgeTest = (Edge) edgeList.next();
+        isTheSame = edgeTest.isSimilarTo(edge);
+        if (isTheSame) {
+          numberOfTheCorrectEdgesOnBondary ++;
+        }
+      }
+    }
+    assertEquals(numberOfTheCorrectEdgesOnBondary, cmfdm.getEdgeBoundaryList().size(), 0);
   }
 
 }
