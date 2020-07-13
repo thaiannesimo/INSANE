@@ -128,6 +128,10 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureGh
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureLaw;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTorcionalLaw;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
@@ -3239,6 +3243,34 @@ public abstract class Persistence extends Observable implements Observer {
               text = xmlElement.getText().trim();
               mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, Double.parseDouble(text));
             }
+            
+            //LIVIA PHASE-FIELD START
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LENGTH_SCALE"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE, Double.parseDouble(text));
+            }
+            
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY, Double.parseDouble(text));
+            }
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EnergeticDegradationFunction"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              EnergeticDegradationFunction g = EnergeticDegradationFunction.createInstance(text);
+              ((PhaseFieldGeneralMaterial) mat).setG(g);
+            }
+            
+            //Read "<GeometricCrackFunction ...>" used in Phase Field materials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "GeometricCrackFunction"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              GeometricCrackFunction alpha = GeometricCrackFunction.createInstance(text);
+              ((PhaseFieldGeneralMaterial) mat).setAlpha(alpha);
+            }
+            //LIVIA PHASE-FIELD END
 
             //livia start
             // Read "<K_REF ...>" used in materials PopovicsSaenz
