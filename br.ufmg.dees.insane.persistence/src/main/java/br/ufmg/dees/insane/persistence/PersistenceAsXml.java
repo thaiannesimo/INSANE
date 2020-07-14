@@ -172,6 +172,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTo
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
@@ -9809,6 +9810,27 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMisesDruckerPragerMaterial.K))));
           elmMaterial.addChild(elmMatPar);
         }
+        
+        //Phase-field start
+        if (material.getMaterialValues().containsKey(PhaseFieldMaterial.LENGTH_SCALE)) {
+          OMElement elmMatPar = fac.createOMElement("L0", omNs);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PhaseFieldMaterial.LENGTH_SCALE))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        
+        if (material instanceof PhaseFieldGeneralMaterial) {
+          OMElement elmTagPFLaw = fac.createOMElement("GeometricCrackFunction", omNs);
+          elmTagPFLaw.addAttribute("class", "" + ((PhaseFieldGeneralMaterial) material).getAlpha().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagPFLaw);
+        }
+        
+        if (material instanceof PhaseFieldGeneralMaterial) {
+          OMElement elmTagPFLaw = fac.createOMElement("EnergeticDegradationFunction", omNs);
+          elmTagPFLaw.addAttribute("class", "" + ((PhaseFieldGeneralMaterial) material).getG().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagPFLaw);
+        }
+        
+        //Phase-field end
 
         if (material instanceof LeukartRammMaterial) {
           OMElement elmTagDamLaw = fac.createOMElement("LeukartDamageLaw", omNs);
