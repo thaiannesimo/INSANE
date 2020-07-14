@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.MonPFPlaneStress;
+import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldMonolithicSolver;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
@@ -249,7 +249,7 @@ public class MonPFIsotropicConstModel extends ConstitutiveModel {
   
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof MonPFPlaneStress) {
+    if (am instanceof PlaneStressPhaseFieldMonolithicSolver) {
       return true;
     }
     return true;
