@@ -88,6 +88,8 @@ public class SubspaceIteration extends EigenvalueSolver implements java.io.Seria
       this.invIter.setModalProblem(sa, sb);
       this.invIter.setNumOfModes(extendedNumOfModes);
       this.invIter.setPrecision(this.getPrecision());
+      //TODO check if it's ok to set the same solver type
+      this.invIter.setSolverType(this.getSolverType());
 
       invIter.modalSolver();
       aux = new IMatrix(invIter.getEigenVectors());
