@@ -6,11 +6,11 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * This class represents an staggered analysis model used in phase-field model for a plane stress analysis.
- * @author Hugo Mouro Leao
+ * @author Hugo Mouro Leão
  * @since July, 2020
  *
  */
-public class StgPFPlaneStress extends PlaneStress {
+public class PlaneStressPhaseFieldStaggeredSolver extends PlaneStress {
 
   
   private static final long serialVersionUID = 1L;
