@@ -6,6 +6,7 @@ package br.ufmg.dees.insane.assembler;
 import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -25,7 +26,7 @@ import org.junit.Test;
  * @author Hugo Mouro Leao.
  *
  */
-public class PhaseFieldTest {
+public class PhaseFieldAssemblerTest {
   
   
   private PhaseFieldFemAssembler assembler;
@@ -159,7 +160,7 @@ public class PhaseFieldTest {
     elm.addNode(model.getNode("3"));
     elm.addNode(model.getNode("4"));
     
-    AnalysisModel am = AnalysisModel.createInstance("StgPFPlaneStress");
+    AnalysisModel am = AnalysisModel.createInstance("PlaneStressPhaseFieldStaggeredSolver");
     model.setGlobalAnalysisModel(am);
     elm.setAnalysisModel(am);
     elm.setGlobalAnalysisModel(am);
