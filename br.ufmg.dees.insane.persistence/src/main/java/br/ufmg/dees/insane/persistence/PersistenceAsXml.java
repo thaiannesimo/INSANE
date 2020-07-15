@@ -9831,13 +9831,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmMatPar);
         }
         
-        /*
-        if (material instanceof PhaseFieldGeneralMaterial) {
-          OMElement elmTagPFLaw = fac.createOMElement("EnergeticDegradationFunction", omNs);
-          elmTagPFLaw.addAttribute("class", "" + ((PhaseFieldGeneralMaterial) material).getG().getClass().getSimpleName(), null);
-          elmMaterial.addChild(elmTagPFLaw);
-        }
-        */
         //Phase-field end
 
         if (material instanceof LeukartRammMaterial) {
