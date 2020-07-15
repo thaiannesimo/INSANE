@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -49,15 +50,20 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   
   private HashSet<Vertex> vertexList; // vertex list of meshfree region
   private LinkedList<Edge> edgeBoundaryList; // vertex list of meshfree region
-  private HalfEdgeDataStructure heTest;
   private HalfEdgeDataStructure boundaryHE;
   private DataModel dataModel;
+
+  // Construtor para teste
+  public CoupledMeshfreeFemDataManager(DataModel dm, Model model) {
+    this.edgeBoundaryList = new LinkedList<Edge>();
+    this.vertexList = new HashSet<Vertex>();
+    this.dataModel = dm;
+    this.setModel(model);
+  }
 
   public CoupledMeshfreeFemDataManager() {
     this.edgeBoundaryList = new LinkedList<Edge>();
     this.vertexList = new HashSet<Vertex>();
-    this.heTest = new HalfEdgeDataStructure();
-    this.dataModel = new DataModel();
   }
   
   public CoupledMeshfreeFemDataManager(Model model) {
@@ -78,9 +84,15 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     Iterator<Element> elemIterator = elem.iterator();
     while (elemIterator.hasNext()) {
       Element element = (Element) elemIterator.next();
+      LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
       
-      // get the face of the element
-      Face f = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getFace(element.getLabel());
+      for (int i = 0; i < element.getIncidence().size(); i++) {
+        pList.add(element.getIncidence().get(i).getNode().getPoint());
+      }      
+      
+      // get the face of the element and set the attributes
+      Face f = this.findFaceByPoints(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds(), pList);
+//      Face f = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getFace(element.getLabel());
 
       for (Vertex vertex : f.getVertices()) {
         this.vertexList.add(vertex);
@@ -93,13 +105,45 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     
     // create the meshfree heds
     this.createMeshfreeHalfedgeDataStructure();
+
+    // face attibutes
+    this.faceAttributes();
     
-    // start the data model to create the smoothed domains
-    this.dataModel.getIntegrationDomainsStrategy().setDomainDataStructure(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology());
-    this.dataModel.getIntegrationDomainsStrategy().setModel(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()));
-    this.dataModel.getIntegrationDomainsStrategy().generateIntegrationDomains();
+    // create the meshfree integration domains
+    this.createIntegrationDomains();
     
   }
+
+  /**
+   * Finds the face through the coordinates of its vertices
+   * @param heds half-edge data structure where there is the face 
+   * @param pList List with the vertices coordinates
+   * @return Face
+   */
+  private Face findFaceByPoints(HalfEdgeDataStructure heds, LinkedList<IPoint3d> pList) {
+   Face f = new Face();
+    LinkedList<Vertex> vList = new LinkedList<Vertex>();
+    
+    // find the vertices that represents these points
+    for (IPoint3d iPoint3d : pList) {
+      for (int i = 0; i < heds.getVerticesList().size(); i++) {
+        if (heds.getVerticesList().get(i).getCoords().isTheSame(iPoint3d)) {
+          vList.add(heds.getVerticesList().get(i));
+          break;
+        }
+      }
+    }
+
+    // find the face
+    for (int i = 0; i < heds.getFacesList().size(); i++) {
+      if (heds.getFacesList().get(i).contains(vList.get(0)) && heds.getFacesList().get(i).contains(vList.get(1)) && heds.getFacesList().get(i).contains(vList.get(2))) {
+        f = heds.getFacesList().get(i);
+        break;
+      }
+    }
+    return f;
+  }
+  
   
   /**
    * This method creates the meshfree half-edge data structure 
@@ -119,8 +163,28 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     
     // Construct the half-edge data structure with all vertex
     delaunay.applyBoundaryRestrictions(boundary);
-    this.heTest = delaunay.fillHalfEdge(); // **************** remover esta linha e descomentar a debaixo *****************
-    //((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).setDomainTopology(delaunay.fillHalfEdge());
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).setDomainTopology(delaunay.fillHalfEdge());
+  }
+  
+  
+  private void faceAttributes() {
+    Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology().getFacesList().iterator();
+    while (faceIterator.hasNext()) {
+      Face face = (Face) faceIterator.next();
+      face.setValues(this.dataModel.getFacesAttributes());
+    }
+  }
+  
+  
+  /**
+   * This method is responsible to create the integration domains
+   */
+  public void createIntegrationDomains() {
+    // start the data model to create the smoothed domains
+    this.dataModel.getIntegrationDomainsStrategy().setDomainDataStructure(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology());
+    this.dataModel.getIntegrationDomainsStrategy().setModel(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()));
+    this.dataModel.getIntegrationDomainsStrategy().generateIntegrationDomains();
+    
   }
   
   /**
@@ -139,13 +203,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
         } 
       }
     }
-    
-    // ************************** Remover daqui até *****************************
-    for (Vertex vertex : face.getVertices()) {
-      this.vertexList.add(vertex);
-    }
-    this.createMeshfreeHalfedgeDataStructure();
-    // ************************** aqui após os testes ***************************
   }
 
   /**
