@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.assembler;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldNonLinear;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -216,9 +217,12 @@ public class PhaseFieldFemAssembler extends FemAssembler {
       node.setNodeValues(Node.ADDITIONAL_DOF_LABELS, aditionalDofLabels);
       IntPointValues additionalEquations = new IntPointValues();
       additionalEquations.addPointValue(0);
-      node.setNodeValues(Node.ADDITIONAL_EQUATIONS, additionalEquations);
-      
+      node.setNodeValues(Node.ADDITIONAL_EQUATIONS, additionalEquations); 
     }
+    
+    Node.setNodeLabels(Node.ADDITIONAL_STATE_VARIABLE, ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).getAdditionalStateVariableLabel());
+    
+    
   }
   
   @Override
