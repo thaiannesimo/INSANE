@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldNonLinear;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -61,6 +62,32 @@ public class PhaseFieldFemAssembler extends FemAssembler {
 
   public PhaseFieldFemAssembler() {
     super();
+  }
+  
+  /**
+   * Mounts the incremental phase field stiffness matrix for a staggered solver.
+   * @return Phase-field incremental Cuu.
+   * @throws Exception
+   */
+  public IMatrix getPFIncrementalCuu() throws Exception {
+    IMatrix kr = new IMatrix(this.getSizeOfXufi(), this.getSizeOfXufi());
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int[] redEquations = this.getPFElementEquations(element);
+      IMatrix c = element.getIncrementalC();
+      // Adding elements' stiffness matrix to model's stiffness matrix
+      for (int i = 0; i < redEquations.length; i++) {
+        int a = redEquations[i];
+        for (int j = 0; j < redEquations.length; j++) {
+          int b = redEquations[j];
+          if (a > 0 && b > 0) {
+            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+          }
+        }
+      }
+    }
+    return (kr);
   }
 
   @Override
@@ -231,6 +258,14 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     //this.getModel().init();
     this.numberEquations();
     //this.initLoading();
+  }
+  
+  public boolean isDisplacement() {
+    return ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).isDisplacement();
+  }
+  
+  public void setIsDisplacement(boolean disp) {
+    ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).setDisplacement(disp);
   }
 
   

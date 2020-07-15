@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -25,6 +24,9 @@ import java.util.ListIterator;
  */
 public class PhaseFieldNonLinear extends PhysicallyNonLinear {
   
+  /** A boolean used to verify in which part of phase-field solver the process is   */
+  private boolean isDisplacement;
+
   /**
    * A method to obtain a descritive text for the additional state variable.
    * @return a String with the Additional State Variable
@@ -81,6 +83,63 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
       res.add(aux);
     }
     return res;
+  }
+  
+  @Override
+  public IMatrix getIncrementalC(Element e) throws Exception {
+    if (this.isDisplacement) {
+      return super.getIncrementalC(e);
+    } else {
+      return this.getPFIncrementalC(e);
+    }
+  }
+  
+  /**
+   * This method mounts the element incremental phase-field stifness matrix for a staggered solver. 
+   * @param e Element.
+   * @return Stifness matrix c
+   * @throws Exception
+   */
+  public IMatrix getPFIncrementalC(Element e) throws Exception {
+    AnalysisModel analysisModel = e.getAnalysisModel();
+    int matrixSize = analysisModel.getDominion() + 1;
+    IMatrix finalStiffnessMatrix = new IMatrix(matrixSize, matrixSize);
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+    Shape shape = e.getShape();
+    while (gns.hasNext()) {
+      Degeneration degeneration = gns.next();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix); 
+      Material mat = degeneration.getMaterial();
+      EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+      GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
+      HashMap <Object, Object> map = degeneration.getRepresentation().getConstitutiveVariables();
+      double phi = (Double) map.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+      double y = (Double) map.get(PhaseFieldStaggeredConstitutiveModel.Y);
+      double l0 = (Double) map.get(PhaseFieldGeneralMaterial.LENGTH_SCALE);
+      double gc = (Double) map.get(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
+      IMatrix stiffnessMatrix = new IMatrix(matrixSize, matrixSize);
+      stiffnessMatrix.setElement(0, 0, g.getSecondDerivative(phi) * y + alpha.getSecondDerivative(phi) * gc / (alpha.getC0() * l0));
+      stiffnessMatrix.setElement(1, 1, 2 * l0 * gc / alpha.getC0());
+      stiffnessMatrix.setElement(2, 2, 2 * l0 * gc / alpha.getC0());
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double weight = degeneration.getRepresentation().getWeight();
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double coeff = e.getElmCoefficient();
+      stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
+      finalStiffnessMatrix.add(stiffnessMatrix);
+    }
+    return (finalStiffnessMatrix);
+  }
+  
+  public boolean isDisplacement() {
+    return isDisplacement;
+  }
+
+  public void setDisplacement(boolean isDisplacement) {
+    this.isDisplacement = isDisplacement;
   }
 
 }
