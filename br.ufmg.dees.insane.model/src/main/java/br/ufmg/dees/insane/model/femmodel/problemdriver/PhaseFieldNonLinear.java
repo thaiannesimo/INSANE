@@ -1,7 +1,9 @@
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -101,29 +103,30 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
    * @throws Exception
    */
   public IMatrix getPFIncrementalC(Element e) throws Exception {
-    AnalysisModel analysisModel = e.getAnalysisModel();
-    int matrixSize = analysisModel.getDominion() + 1;
+    int matrixSize = e.getIncidence().size();
+    IMatrix stiffnessMatrix = new IMatrix(matrixSize, matrixSize);
     IMatrix finalStiffnessMatrix = new IMatrix(matrixSize, matrixSize);
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
-    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+    AnalysisModel analysisModel = e.getAnalysisModel();
     Shape shape = e.getShape();
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix); 
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix matrixB = ((PhaseFieldStaggeredAnalysisModel) analysisModel).getAdditionalInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+      matrixB.mul(matrixT);
+      ConstitutiveModel cm = degeneration.getRepresentation().getCm();
+      HashMap<Object, Object> cv = degeneration.getRepresentation().getConstitutiveVariables();
       Material mat = degeneration.getMaterial();
-      EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-      GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
-      HashMap <Object, Object> map = degeneration.getRepresentation().getConstitutiveVariables();
-      double phi = (Double) map.get(PhaseFieldStaggeredConstitutiveModel.PHI);
-      double y = (Double) map.get(PhaseFieldStaggeredConstitutiveModel.Y);
-      double l0 = (Double) map.get(PhaseFieldGeneralMaterial.LENGTH_SCALE);
-      double gc = (Double) map.get(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
-      IMatrix stiffnessMatrix = new IMatrix(matrixSize, matrixSize);
-      stiffnessMatrix.setElement(0, 0, g.getSecondDerivative(phi) * y + alpha.getSecondDerivative(phi) * gc / (alpha.getC0() * l0));
-      stiffnessMatrix.setElement(1, 1, 2 * l0 * gc / alpha.getC0());
-      stiffnessMatrix.setElement(2, 2, 2 * l0 * gc / alpha.getC0());
+      IMatrix matrixC = ((PhaseFieldStaggeredConstitutiveModel) cm).mountPFCt(analysisModel, mat, cv);
+      IMatrix k1 = new IMatrix(matrixSize, matrixC.getNumCol());
+      k1.mulTransposeLeft(matrixB, matrixC);
+      stiffnessMatrix.mul(k1, matrixB);
       double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double weight = degeneration.getRepresentation().getWeight();
       double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
