@@ -128,13 +128,13 @@ public class DamageLawLinearElastic extends InelasticLaw implements Serializable
    */
   public double getAuxPsUnloadReload(double eps, double kappa) {
     
-    double e0 = this.getE0();
+    //double e0 = this.getE0();
     double es = 0.0;
     es = this.getSigmaUnloadReload(eps, kappa) / eps;
    
-    if (Math.abs(es) > e0) {
-      es = e0;
-    }
+    /*if (Math.abs(es) > e0) { //commenting this to permit the unload to go through the 4th quadrant
+    es = e0;
+  }*/
     
     if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // lets es close but different to zero
       es = FractureMechanicsBasedMaterials.getZero();

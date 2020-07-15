@@ -416,13 +416,13 @@ public class FmbmPopovicsIngraffeaModifiedLinearFocus extends FractureMechanicsB
    */
   public double getAuxPsUnloadReload(double eps, double kappa) {
     
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    // double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double es = 0.0;
     es = this.getSigmaUnloadReload(eps, kappa) / eps;
    
-    if (Math.abs(es) > e0) {
-      es = e0;
-    }
+    /*if (Math.abs(es) > e0) { //commenting this to permit the unload to go through the 4th quadrant
+    es = e0;
+  }*/
     
     if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // lets es close but different to zero
       es = FractureMechanicsBasedMaterials.getZero();

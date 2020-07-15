@@ -33,7 +33,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Concrete with Ingrafea tension law and Carreira compression law with a linear unload/reload using moving focus.
+ * A class representing Carreira (Compression)
+ * Ingraffea (Tension)
+ * And unload/reload regime based on a moving focal point.
+ * If the unload/reload find an unreal value to Eps Plastic, the class fix the Eps plastic.
  * @author Livia Ramos
  * @since 05/04/2020
  */
@@ -247,13 +250,13 @@ public class FmbmCarreiraIngraffeaLinearMovingFocusEpsFixed extends FractureMech
    */
   public double getAuxPsUnloadReload(double eps, double kappa) {
     
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    //double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double es = 0.0;
     es = this.getSigmaUnloadReload(eps, kappa) / eps;
    
-    if (Math.abs(es) > e0) {
-      es = e0;
-    }
+    /*if (Math.abs(es) > e0) { //commenting this to permit the unload to go through the 4th quadrant
+    es = e0;
+  }*/
     
     if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // lets es close but different to zero
       es = FractureMechanicsBasedMaterials.getZero();
@@ -576,40 +579,11 @@ public class FmbmCarreiraIngraffeaLinearMovingFocusEpsFixed extends FractureMech
   @Override
   protected double getPs(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    /*double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
-    double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-    double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-    double k = (h * ft) / gf;*/
     double x = 0.0;
-    /*double et = ft / e0;
-
-    double kc;
-    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
-      kc = 1.0 / (1.0 - (fc / (e0 * ec)));
-    } else {
-      kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
-    }
-
-    // tension law Ingrafea
-    if (e11 > 0.0) {
-      if (e11 < ft / e0) {
-        x = e0;
-      }
-      if (e11 >= ft / e0) {
-        x = (ft * Math.exp(-k * (e11 - et))) / e11;
-      }
-    }
-
-    // Carreira
-    if (e11 < 0.0) {
-      x = ((fc * kc * (-e11 / ec)) / (kc - 1.0 + Math.pow((-e11 / ec), kc))) / -e11;
-    }*/
     
     x = this.getSigmaMonotonic(e11) / e11;
   
-    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) { //?????????
+    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) { 
       x = e0;
     }
 
@@ -623,37 +597,7 @@ public class FmbmCarreiraIngraffeaLinearMovingFocusEpsFixed extends FractureMech
   @Override
   public double getDamage(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    /*double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
-    double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-    double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-    double k = (h * ft) / gf;*/
     double x = 0.0;
-    /*double et = ft / e0;
-    this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
-
-    double kc;
-    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
-      kc = 1.0 / (1.0 - (fc / (e0 * ec)));
-    } else {
-      kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
-    }
-
-    // tension law Ingrafea
-    if (e11 > 0.0) {
-      if (e11 < ft / e0) {
-        x = 0.0;
-      }
-      if (e11 >= ft / e0) {
-        x = 1.0 - ((1.0 / (e0 * e11)) * (ft * Math.exp(-k * (e11 - et))));
-      }
-    }
-
-    // Carreira
-    if (e11 < 0.0) {
-      x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / (ec))) / (kc - 1.0 + Math.pow((-e11) / ec, kc)));
-    }*/
     
     x = 1.0 - (this.getPs(e11) / e0);
 
