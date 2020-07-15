@@ -11,13 +11,13 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
  *
  */
 
-public class MonPFPlaneStressMeshfree extends PlaneStressPhaseFieldMonolithicSolver {
+public class PlaneStressPhaseFieldMonolithicSolverMeshfree extends PlaneStressPhaseFieldMonolithicSolver {
 
   private static final long serialVersionUID = 1L;
   
   @Override
   public String getLabel() {
-    return MonPFPlaneStressMeshfree.class.getSimpleName();
+    return PlaneStressPhaseFieldMonolithicSolverMeshfree.class.getSimpleName();
   }
 
   @Override
