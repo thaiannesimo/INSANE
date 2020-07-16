@@ -6,11 +6,11 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * This class represents an staggered analysis model used in phase-field model for a plane stress analysis.
- * @author Hugo Mouro Leao
+ * @author Hugo Mouro Leão
  * @since July, 2020
  *
  */
-public class StgPFPlaneStress extends PlaneStress {
+public class PlaneStressPhaseFieldStaggeredSolver extends PlaneStress implements PhaseFieldStaggeredAnalysisModel {
 
   
   private static final long serialVersionUID = 1L;
@@ -34,14 +34,6 @@ public class StgPFPlaneStress extends PlaneStress {
     return 1 * n;
   }
   
-  /**
-   * This method is used to get the B matrix related with phase-field degrees of freedom.
-   * @param d The matrix containing local derivates of shape functions.
-   * @param d2 The matrix containing local second derivates of shape functions.
-   * @param n The vector containing shape functions in natural coordinates.
-   * @param c The matrix containing nodal coordinates in cartesian system.
-   * @return The B matrix
-   */
   public IMatrix getAdditionalInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
     IMatrix dG = new IMatrix(2, d.getNumCol());

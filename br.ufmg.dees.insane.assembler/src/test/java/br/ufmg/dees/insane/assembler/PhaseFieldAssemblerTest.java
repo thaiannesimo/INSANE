@@ -6,10 +6,12 @@ package br.ufmg.dees.insane.assembler;
 import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldNonLinear;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -25,7 +27,7 @@ import org.junit.Test;
  * @author Hugo Mouro Leao.
  *
  */
-public class PhaseFieldTest {
+public class PhaseFieldAssemblerTest {
   
   
   private PhaseFieldFemAssembler assembler;
@@ -123,6 +125,8 @@ public class PhaseFieldTest {
     node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
     model.add(node);
     assembler.setModel(model);
+    PhaseFieldNonLinear pd = new PhaseFieldNonLinear();
+    model.setProblemDriver(pd);
     assembler.init();
     
     //Add state variables for tests
@@ -159,7 +163,7 @@ public class PhaseFieldTest {
     elm.addNode(model.getNode("3"));
     elm.addNode(model.getNode("4"));
     
-    AnalysisModel am = AnalysisModel.createInstance("StgPFPlaneStress");
+    AnalysisModel am = AnalysisModel.createInstance("PlaneStressPhaseFieldStaggeredSolver");
     model.setGlobalAnalysisModel(am);
     elm.setAnalysisModel(am);
     elm.setGlobalAnalysisModel(am);

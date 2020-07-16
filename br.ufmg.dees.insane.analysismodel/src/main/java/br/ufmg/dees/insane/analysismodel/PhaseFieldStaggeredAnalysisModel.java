@@ -1,0 +1,26 @@
+package br.ufmg.dees.insane.analysismodel;
+
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+/**
+ * This interface implements the methods necessary in a phase-field analysis model for staggered solver.
+ * @author Hugo Mouro Leão
+ * @since July, 2020
+ *
+ */
+public interface PhaseFieldStaggeredAnalysisModel {
+  
+  /**
+   * This method is used to get the B matrix related with phase-field degrees of freedom.
+   * @param d The matrix containing local derivates of shape functions.
+   * @param d2 The matrix containing local second derivates of shape functions.
+   * @param n The vector containing shape functions in natural coordinates.
+   * @param c The matrix containing nodal coordinates in cartesian system.
+   * @return The B matrix
+   */
+  public IMatrix getAdditionalInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
+  
+  
+
+}

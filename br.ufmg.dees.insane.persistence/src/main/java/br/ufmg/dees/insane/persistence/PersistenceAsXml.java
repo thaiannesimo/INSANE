@@ -9812,22 +9812,23 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
         
         //Phase-field start
-        if (material.getMaterialValues().containsKey(PhaseFieldMaterial.LENGTH_SCALE)) {
-          OMElement elmMatPar = fac.createOMElement("L0", omNs);
+        
+        if (material.getMaterialValues().containsKey(PhaseFieldGeneralMaterial.LENGTH_SCALE)) {
+          OMElement elmMatPar = fac.createOMElement("LENGTH_SCALE", omNs);
           elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PhaseFieldMaterial.LENGTH_SCALE))));
           elmMaterial.addChild(elmMatPar);
         }
         
         if (material instanceof PhaseFieldGeneralMaterial) {
-          OMElement elmTagPFLaw = fac.createOMElement("GeometricCrackFunction", omNs);
-          elmTagPFLaw.addAttribute("class", "" + ((PhaseFieldGeneralMaterial) material).getAlpha().getClass().getSimpleName(), null);
-          elmMaterial.addChild(elmTagPFLaw);
+          OMElement elmMatPar = fac.createOMElement("GeometricCrackFunction", omNs);
+          elmMatPar.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getAlpha().getClass().getSimpleName()));
+          elmMaterial.addChild(elmMatPar);
         }
         
         if (material instanceof PhaseFieldGeneralMaterial) {
-          OMElement elmTagPFLaw = fac.createOMElement("EnergeticDegradationFunction", omNs);
-          elmTagPFLaw.addAttribute("class", "" + ((PhaseFieldGeneralMaterial) material).getG().getClass().getSimpleName(), null);
-          elmMaterial.addChild(elmTagPFLaw);
+          OMElement elmMatPar = fac.createOMElement("EnergeticDegradationFunction", omNs);
+          elmMatPar.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getG().getClass().getSimpleName()));
+          elmMaterial.addChild(elmMatPar);
         }
         
         //Phase-field end
