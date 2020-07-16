@@ -321,6 +321,7 @@ public class FillHedsFromNodesData {
   @SuppressWarnings("unchecked")
   public static void fillBemNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement nodeListElement, String ns) throws Exception {
     StringPointValues dofLabels;
+    StringPointValues strainStressLabels = null;
     LinkedList<Vertex> vertices = heModel.getVerticesList();
     Vertex vertex;
     IPoint3d coord;
@@ -511,6 +512,68 @@ public class FillHedsFromNodesData {
                     vertex.setValue(prbDriver.getUnknownDualVariableLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Reactions ...>"
+                
+                // Read "<Displ ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Displ"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    String key = "Displacements-" + dofLabels.getStringPointValue(i);
+                    vertex.setValue(key, Double.parseDouble(stk.nextToken()));
+                  }
+                } // end of Read "<Displ ...>"
+                
+                // Read "<Tract ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Tract"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    String key = "Traction-" + dofLabels.getStringPointValue(i);
+                    vertex.setValue(key, Double.parseDouble(stk.nextToken()));
+                  }
+                } // end of Read "<Tract ...>"
+                
+                // Read "<StrainStressLabels ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "StrainStressLabels"));
+                StringPointValues str = new StringPointValues();
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    String s = stk.nextToken();
+                    str.addPointValue(s);
+                  }
+                  strainStressLabels = str;
+                } // end of Read "<StrainStressLabels ...>"
+                
+                // Read "<Strain ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Strain"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    String key = "Strain_" + strainStressLabels.getStringPointValue(i);
+                    vertex.setValue(key, Double.parseDouble(stk.nextToken()));
+                  }
+                } // end of Read "<Strain ...>"
+                
+                // Read "<Stress ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Stress"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    String key = "Stress_" + strainStressLabels.getStringPointValue(i);
+                    vertex.setValue(key, Double.parseDouble(stk.nextToken()));
+                  }
+                } // end of Read "<Stress ...>"
 
               } // end of Read "<NodeValues ...>
             } // end of while (nodeValuesIter.hasNext())
