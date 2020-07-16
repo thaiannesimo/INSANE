@@ -43,7 +43,7 @@ import java.util.HashMap;
  * @author Pamela Nogueira
  * @since june 2020
  */
-public class SimoJuMicromorphicMaterial extends Material implements MicromorphicMaterial, Damageable, Serializable {
+public class SimoJuMicromorphicMaterial extends SimoJuMaterial implements MicromorphicMaterial, Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 

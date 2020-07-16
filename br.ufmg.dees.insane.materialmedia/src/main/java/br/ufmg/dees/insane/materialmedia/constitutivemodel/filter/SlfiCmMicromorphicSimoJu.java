@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.SimoJuMicromorphicMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -160,7 +161,7 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
     double curTDamage = (Double) cv.get(SlfiCmMicromorphicSimoJu.TDAMAGE);
     double prevSDamage = (Double) previous.get(SlfiCmMicromorphicSimoJu.SDAMAGE);
 
-    double k0 = ((SimoJuMicromorphicMaterial) mat).getDamageLaw().getKappa0();
+    double k0 = mat.getDamageLaw().getKappa0();
     double kcur = (Double) cv.get(SlfiCmMicromorphicSimoJu.KAPPA);
     double kprev = (Double) previous.get(SlfiCmMicromorphicSimoJu.KAPPA);
 
@@ -170,12 +171,12 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
 
     if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
-      curSDamage = ((SimoJuMicromorphicMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((SimoJuMicromorphicMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((SimoJuMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((SimoJuMaterial) mat).getInelasticModulus(curEqvStrain);
     } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      curSDamage = ((SimoJuMicromorphicMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((SimoJuMicromorphicMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((SimoJuMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((SimoJuMaterial) mat).getInelasticModulus(curEqvStrain);
     } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
       // Unloading
       curSDamage = prevSDamage;
@@ -185,8 +186,8 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
       curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else {
-      curSDamage = ((SimoJuMicromorphicMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((SimoJuMicromorphicMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((SimoJuMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((SimoJuMaterial) mat).getInelasticModulus(curEqvStrain);
     }
 
     cv.put(SlfiCmMicromorphicSimoJu.LOADING_FUNCTION, f);
@@ -234,7 +235,7 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
     previous.put(SlfiCmMicromorphicSimoJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); 
 
     previous.put(SlfiCmMicromorphicSimoJu.LOADING_FUNCTION, new Double(0.0));
-    double k0 = ((SimoJuMicromorphicMaterial) mat).getDamageLaw().getKappa0();
+    double k0 = mat.getDamageLaw().getKappa0();
     previous.put(SlfiCmMicromorphicSimoJu.KAPPA, k0);
 
     cv.put(SlfiCmMicromorphicSimoJu.EQUIVALENT_STRAIN, new Double(0.0));
@@ -251,10 +252,12 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
-    
-    Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(am.getDualInternalVariablesOperator(mat.getPs())));
-    
-    cv.put(SlfiCmMicromorphicSimoJu.GENERALIZED_ELASTIC_TENSOR, elasticTensor);
+      
+    if (mat instanceof SimoJuMicromorphicMaterial) {
+      Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(am.getDualInternalVariablesOperator(mat.getPs())));     
+      cv.put(SlfiCmMicromorphicSimoJu.GENERALIZED_ELASTIC_TENSOR, elasticTensor);      
+    }
+
   }
 
   @Override
