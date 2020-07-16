@@ -234,6 +234,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
       node.setNodeValues(Node.DOF_LABELS, dofLabels);
       node.setNodeValues(Node.RESTRAINTS, restraints);
       node.setNodeValues(Node.ADDITIONAL_RESTRAINTS, addRestraints);
+      node.setNodeValues(Node.PRE_STATE_VARIABLE, preState);
       node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, addPreState);
       
       DoublePointValues dpv = new DoublePointValues();
@@ -255,9 +256,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
   @Override
   public void init() {
     this.initAditionalKeys();
-    //this.getModel().init();
-    this.numberEquations();
-    //this.initLoading();
+    super.init();
   }
   
   public boolean isDisplacement() {
