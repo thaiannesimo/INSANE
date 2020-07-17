@@ -47,6 +47,19 @@ public class PlaneStressPhaseFieldStaggeredSolver extends PlaneStress implements
     }
     return b;
   }
+  
+  public IMatrix getReduccedAdditionalInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    int nNos = d.getNumCol();
+    IMatrix dG = new IMatrix(2, d.getNumCol());
+    IMatrix b = new IMatrix(2, nNos);
+    IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
+    dG.mul(j1, d);
+    for (int i = 0; i < nNos; i++) {
+      b.setElement(0, i, dG.getElement(0, i));
+      b.setElement(1, i, dG.getElement(1, i));
+    }
+    return b;
+  }
 
 
   @Override

@@ -55,7 +55,7 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix matrixB = ((PlaneStressPhaseFieldStaggeredSolver) analysisModel).getAdditionalInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix matrixB = ((PlaneStressPhaseFieldStaggeredSolver) analysisModel).getReduccedAdditionalInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       Material mat = degeneration.getMaterial();
       EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
       GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
