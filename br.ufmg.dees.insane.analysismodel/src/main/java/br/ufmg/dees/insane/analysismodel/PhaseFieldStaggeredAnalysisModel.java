@@ -21,6 +21,16 @@ public interface PhaseFieldStaggeredAnalysisModel {
    */
   public IMatrix getAdditionalInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
   
+  /**
+   * This method is used to get the reducced B matrix related with phase-field degrees of freedom.
+   * @param d The matrix containing local derivates of shape functions.
+   * @param d2 The matrix containing local second derivates of shape functions.
+   * @param n The vector containing shape functions in natural coordinates.
+   * @param c The matrix containing nodal coordinates in cartesian system.
+   * @return The reducced B matrix
+   */
+  public IMatrix getReduccedAdditionalInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
+  
   
 
 }
