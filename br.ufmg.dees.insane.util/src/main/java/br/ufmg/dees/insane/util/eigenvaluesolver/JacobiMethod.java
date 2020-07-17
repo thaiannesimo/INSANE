@@ -78,13 +78,13 @@ public class JacobiMethod {
   private void getApq() {
     double max = 0.0;
     this.apq = 0.0;
-    for (int i = 0; i < matrix.getNumRow(); i++) {
-      for (int j = 0; j < matrix.getNumCol(); j++) {
+    for (int i = 0; i < this.matrix.getNumRow(); i++) {
+      for (int j = 0; j < this.matrix.getNumCol(); j++) {
         if (i != j) {
-          if (Math.abs(matrix.getElement(i, j)) > tol) {
-            if (Math.abs(matrix.getElement(i, j)) > max) {
-              max = Math.abs(matrix.getElement(i, j));
-              this.apq = matrix.getElement(i, j);
+          if (Math.abs(this.matrix.getElement(i, j)) > tol) {
+            if (Math.abs(this.matrix.getElement(i, j)) > max) {
+              max = Math.abs(this.matrix.getElement(i, j));
+              this.apq = this.matrix.getElement(i, j);
               this.p = i;
               this.q = j;
             }

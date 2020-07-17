@@ -48,9 +48,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.LinearDiscontinuousEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableLinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -89,9 +87,6 @@ public class DiscontinuityByGfem {
   /** The discontinuous enrichments. */
   private EnrichmentType enrich;
   protected DiscontinuousEnrichment enrichment = new DiscontinuousEnrichment();
-  protected StableDiscontinuousEnrichment enrichment2 = new StableDiscontinuousEnrichment();
-  protected StableLinearDiscontinuousEnrichment enrichment3 = new StableLinearDiscontinuousEnrichment();
-  protected LinearDiscontinuousEnrichment enrichment4 = new LinearDiscontinuousEnrichment();
   protected StableEnrichmentType stableEnrich;
 
   /** The Model. */
@@ -135,8 +130,8 @@ public class DiscontinuityByGfem {
   }
 
   /**
-   * The original constructor of a "linear" Discontinuity (Suitable to represent a
-   * notch).
+   * The original constructor of a "linear" Discontinuity (Suitable to represent
+   * a notch).
    * 
    * @param firstPoint
    *          The first point of this linear Discontinuity (notch).
@@ -174,9 +169,11 @@ public class DiscontinuityByGfem {
    * @param model
    *          The Model.
    * @param methodApproach
-   *          The String that distinguishes which method is used (GFEM or SGFEM).
+   *          The String that distinguishes which method is used (GFEM or
+   *          SGFEM).
    * @param heavisideApproach
-   *          The String that distinguishes which heaviside function is used (Standard or Linear).
+   *          The String that distinguishes which heaviside function is used
+   *          (Standard or Linear).
    * 
    **/
 
@@ -202,6 +199,7 @@ public class DiscontinuityByGfem {
       ((DiscontinuousEnrichment) enrich).setLabel(label);
       ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
       enrich = new StableEnrichmentType(enrich);
+      ((StableEnrichmentType) enrich).setK(1.0);
     } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Linear")) {
       enrich = new LinearDiscontinuousEnrichment();
       ((LinearDiscontinuousEnrichment) enrich).setLabel(label);
@@ -230,29 +228,10 @@ public class DiscontinuityByGfem {
   }
 
   /**
-   * Provisory constructor to allow the choose of nodes to be enriched under the
-   * approach of LinearDiscontinuousEnrichment
-   * 
-   */
-
-  public DiscontinuityByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model,
-      LinearDiscontinuousEnrichment enrich) {
-    this.firstPoint = firstPoint;
-    this.lastPoint = lastPoint;
-    this.label = label;
-    this.model = model;
-    this.elements = model.getElementsList();
-    this.enrichment4 = (LinearDiscontinuousEnrichment) enrich;
-    this.enrichment4.setDiscontinuity(this);
-
-    this.buildNotch();
-  }
-
-  /**
    * Build a notch through the representation of a "linear" Discontinuity by the
    * nodal enrichment with discontinuous function.
    */
-  protected void buildNotch() {
+  public void buildNotch() {
     boolean onlyOneElement = false;
     boolean isCrackOnEdgeOfFirstElement = false;
     boolean isCrackOnEdgeOfLastElement = false;
@@ -279,6 +258,11 @@ public class DiscontinuityByGfem {
               isCrackOnEdgeOfOnlyOneElement = true;
             }
           }
+          if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())
+              && ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())
+              && !isCrackOnEdgeOfOnlyOneElement) {
+            elements.get(i).setFullyDivided(true);
+          } 
           break;
         } else {
           if (ComputationalGeometry.isPointInPolygon(firstPoint, elements.get(i).getVertices())) {
@@ -296,6 +280,9 @@ public class DiscontinuityByGfem {
               if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
+                if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())) {
+                  elements.get(i).setFullyDivided(true);
+                }
                 break;
               } else if (ComputationalGeometry.isSegmentOnStraightLine(firstPoint, lastPoint, pIni, pFin)
                   || ComputationalGeometry.isSegmentOnStraightLine(pIni, pFin, firstPoint, lastPoint)) {
@@ -334,6 +321,9 @@ public class DiscontinuityByGfem {
               if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
+                if(ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())) {
+                  elements.get(i).setFullyDivided(true);
+                }
                 break;
               } else if (ComputationalGeometry.isSegmentOnStraightLine(firstPoint, lastPoint, pIni, pFin)
                   || ComputationalGeometry.isSegmentOnStraightLine(pIni, pFin, firstPoint, lastPoint)) {
@@ -346,7 +336,7 @@ public class DiscontinuityByGfem {
             if (stop) {
               break;
             }
-          }
+          }  
         }
       }
 
@@ -364,8 +354,10 @@ public class DiscontinuityByGfem {
             pFin = elements.get(i).getVertices().get(0);
           }
           if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
-            if (!elemDiscontinuity.contains(elements.get(i)) && !isCrackOnEdgeOfFirstElement && !isCrackOnEdgeOfLastElement) {
+            if (!elemDiscontinuity.contains(elements.get(i)) && !isCrackOnEdgeOfFirstElement
+                && !isCrackOnEdgeOfLastElement) {
               elemDiscontinuity.add(elements.get(i));
+              elements.get(i).setFullyDivided(true);
               break;
             }
           } else if (ComputationalGeometry.isSegmentOnStraightLine(firstPoint, lastPoint, pIni, pFin)
@@ -1215,6 +1207,55 @@ public class DiscontinuityByGfem {
   }
 
   /**
+   * The constructor of a "not necessarily linear" Discontinuity (Suitable to
+   * represent a crack identified by nucleation phenomenon).
+   * 
+   * @param label
+   *          Discontinuity's label.
+   * @param model
+   *          The Model.
+   * @param element
+   *          An any element that is crossed by this discontinuity (Identified
+   *          by nucleation phenomenon).
+   * @param methodApproach
+   *          The String that distinguishes which method is used (GFEM or
+   *          SGFEM).
+   * @param heavisideApproach
+   *          The String that distinguishes which heaviside function is used
+   *          (Standard or Linear).
+   */
+
+  public DiscontinuityByGfem(String label, Model model, Element element, String methodApproach,
+      String heavisideApproach) {
+    this.label = label;
+    this.model = model;
+    this.elements = model.getElementsList();
+    this.methodApproach = methodApproach;
+    this.heavisideApproach = heavisideApproach;
+    if (this.methodApproach.trim().equals("GFEM") && this.heavisideApproach.trim().equals("Standard")) {
+      enrich = new DiscontinuousEnrichment();
+      ((DiscontinuousEnrichment) enrich).setLabel(label);
+      ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
+    } else if (this.methodApproach.trim().equals("GFEM") && this.heavisideApproach.trim().equals("Linear")) {
+      enrich = new LinearDiscontinuousEnrichment();
+      ((LinearDiscontinuousEnrichment) enrich).setLabel(label);
+      ((LinearDiscontinuousEnrichment) enrich).setDiscontinuity(this);
+    } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Standard")) {
+      enrich = new DiscontinuousEnrichment();
+      ((DiscontinuousEnrichment) enrich).setLabel(label);
+      ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
+      enrich = new StableEnrichmentType(enrich);
+      ((StableEnrichmentType) enrich).setK(1.0);
+    } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Linear")) {
+      enrich = new LinearDiscontinuousEnrichment();
+      ((LinearDiscontinuousEnrichment) enrich).setLabel(label);
+      ((LinearDiscontinuousEnrichment) enrich).setDiscontinuity(this);
+      enrich = new StableEnrichmentType(enrich);
+    }
+    this.buildCrack(element);
+  }
+
+  /**
    * Build a crack through the representation of a "not necessarily linear"
    * Discontinuity by the nodal enrichment with discontinuous function.
    * 
@@ -1384,6 +1425,7 @@ public class DiscontinuityByGfem {
 
     // Stores in this element the information relating to its split.
     firstElement.setSplit(true);
+    firstElement.setFullyDivided(true);
 
     // Sets the first and the second point of interaction of this discontinuity
     // with this intercepted element.
@@ -1501,6 +1543,7 @@ public class DiscontinuityByGfem {
    * Updates the representation of this discontinuity due to the propagation.
    */
   public void update() {
+    
     ArrayList<ElementLine> firstElementEdges;
     ArrayList<ElementLine> lastElementEdges;
     ArrayList<ElementLine> currentElementEdges;
@@ -1648,6 +1691,7 @@ public class DiscontinuityByGfem {
                 if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
                   elemDiscontinuity.add(currentElement);
                   currentElement.setSplit(true);
+                  currentElement.setFullyDivided(true);
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
                       extendedIntersection);
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
@@ -1849,6 +1893,7 @@ public class DiscontinuityByGfem {
                 if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
                   elemDiscontinuity.add(currentElement);
                   currentElement.setSplit(true);
+                  currentElement.setFullyDivided(true);
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT, firstElementPoint);
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
                       extendedIntersection);
@@ -1932,7 +1977,12 @@ public class DiscontinuityByGfem {
    *          segment of the crack that it contains.
    */
   protected void setsCohesion(Element element) {
+    
     int nPoints = element.getShape().getLineShape().getNumberOfNodes();
+    
+    // Correcting approximation for other kinds of enrichment
+    
+//    int nPoints = 3;
 
     IPoint3d pIni = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
     IPoint3d pFin = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
@@ -2410,6 +2460,12 @@ public class DiscontinuityByGfem {
     } else {
       discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
     }
+    
+    //Test for Peterson Beam
+    
+//    IPoint3d discontinuityDirection = new IPoint3d();
+//    discontinuityDirection.setX(0.0);
+//    discontinuityDirection.setY(-1.0);
 
     // The change in direction of the previous segment to the current segment is
     // limited to 30 degrees.
@@ -2616,21 +2672,6 @@ public class DiscontinuityByGfem {
   }
 
   /**
-   * @return the stable enrichment
-   */
-  public StableDiscontinuousEnrichment getStableEnrichment() {
-    return this.enrichment2;
-  }
-
-  /**
-   * @param enrichment
-   *          the table enrichment to set
-   */
-  public void setStableEnrichment(StableDiscontinuousEnrichment enrichment) {
-    this.enrichment2 = enrichment;
-  }
-
-  /**
    * @return the elements
    */
   public ArrayList<Element> getElements() {
@@ -2675,28 +2716,109 @@ public class DiscontinuityByGfem {
     this.enrichedNodes = enrichedNodes;
   }
 
+  /**
+   * Determines if the notch/crack is modeled by G/XFEM or SGFEM
+   * 
+   * @return methodApproach string that identifies the method used to simulate
+   *         the notch/crack
+   */
+
   public String getMethodApproach() {
     return methodApproach;
   }
+
+  /**
+   * Modifies the string used to identify if the notch/crack is modeled by
+   * G/XFEM or SGFEM
+   * 
+   * @param methodApproach
+   *          string that identifies the method used to simulate the notch/crack
+   */
 
   public void setMethodApproach(String methodApproach) {
     this.methodApproach = methodApproach;
   }
 
+  /**
+   * Determines if the notch/crack is modeled using Standard Heaviside functions
+   * or linear Heaviside functions
+   * 
+   * @return heavisideApproach string that identifies the kind of Heaviside
+   *         functions used to simulate the notch/crack
+   */
+
   public String getHeavisideApproach() {
     return heavisideApproach;
   }
+
+  /**
+   * Modifies the string used to identify if the notch/crack is modeled using
+   * Standard Heaviside functions or linear Heaviside functions
+   * 
+   * @param heavisideApproach
+   *          string that identifies the kind of Heaviside functions used to
+   *          simulate the notch/crack
+   */
 
   public void setHeavisideApproach(String heavisideApproach) {
     this.heavisideApproach = heavisideApproach;
   }
 
+  /**
+   * @return boolean used to determine the correct value of Heaviside function
+   *         when a notch coincides with an elements edge
+   */
+
   public boolean isCrackOnEdgeAndElementsOnRight() {
     return isCrackOnEdgeAndElementsOnRight;
   }
 
+  /**
+   * Used to change the value of the boolean employed to determine the correct
+   * value of Heaviside function when a notch coincides with an elements edge
+   * 
+   * @param isCrackOnEdgeAndElementsOnRight
+   *          boolean to be setted
+   */
+
   public void setCrackOnEdgeAndElementsOnRight(boolean isCrackOnEdgeAndElementsOnRight) {
     this.isCrackOnEdgeAndElementsOnRight = isCrackOnEdgeAndElementsOnRight;
+  }
+
+  /**
+   * Returns the transformation matrix to the global coordinates system to the
+   * local crack system
+   * 
+   * @param pIni
+   *          initial point of the crack
+   * @param pFin
+   *          final point of the crack
+   * @param dominion
+   *          problem dimension
+   * @return l transformation matrix
+   */
+
+  public static IMatrix getLocalCrackMatrixTransformation(IPoint3d pIni, IPoint3d pFin, int dominion) {
+    IVector crackOrientation = new IVector(
+        new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
+    double scale = 1.0 / crackOrientation.norm();
+    crackOrientation.scale(scale);
+
+    // The transformation matrix of the global system (XYZ) to the crack local
+    // system (normal x tangential).
+
+    IMatrix l = new IMatrix(dominion, dominion);
+    if (dominion == 2) {
+      double cos = crackOrientation.getElement(1);
+      double sin = -crackOrientation.getElement(0);
+      l.setElement(0, 0, cos);
+      l.setElement(0, 1, sin);
+      l.setElement(1, 0, -sin);
+      l.setElement(1, 1, cos);
+    } else {
+      throw new UnsupportedOperationException("Operation not supported");
+    }
+    return l;
   }
 
 }

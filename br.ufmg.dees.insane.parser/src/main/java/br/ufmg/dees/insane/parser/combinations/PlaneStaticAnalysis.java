@@ -1776,6 +1776,18 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     if (withCrackPropagation) {
       ((GFemModel) model).setWithCrackPropagation(true);
       ((GFemModel) model).setOnlyOneCrack(onlyOneCrack);
+      if (isHeavisideLinear) {
+        heavisideApproach = "Linear";
+      } else {
+        heavisideApproach = "Standard";
+      }
+      if (isHeavisideStable) {
+        heavisideMethodApproach = "SGFEM";
+      } else {
+        heavisideMethodApproach = "GFEM";
+      }
+      ((GFemModel) model).setCohesiveCrackMethodApproach(heavisideMethodApproach);
+      ((GFemModel) model).setCohesiveCrackHeavisideApproach(heavisideApproach);
     }
     
     // Steel Reinforcing Bars //

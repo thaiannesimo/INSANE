@@ -30,10 +30,14 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VolumetricMaterial;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+import br.ufmg.dees.insane.util.statistics.SpatialAverage;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -500,6 +504,105 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
     previous.put(MLFICMVolumetricDamageModelFilter.W_N, cv.get(MLFICMVolumetricDamageModelFilter.W_N));
     previous.put(MLFICMVolumetricDamageModelFilter.DW_P, cv.get(MLFICMVolumetricDamageModelFilter.DW_P));
     previous.put(MLFICMVolumetricDamageModelFilter.DW_N, cv.get(MLFICMVolumetricDamageModelFilter.DW_N));
+  }
+  
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter#getDegenerationAverageValues(br.ufmg.dees.insane.materialmedia.degeneration.Degeneration, java.util.ArrayList)
+   */
+  public void getDegenerationAverageValues(Degeneration dgn, ArrayList<Degeneration> previousDegenerations) {
+    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+    ArrayList<Object> values = new ArrayList<Object>();
+    ArrayList<Object> weights = new ArrayList<Object>();
+    
+    for (int i = 0; i<previousDegenerations.size(); i++) {
+      Degeneration dg = previousDegenerations.get(i);
+      points.add(i, dg.getRepresentation().getCartesianCoords());
+      double wp = (Double) dg.getRepresentation().getPreviousVariables(MLFICMVolumetricDamageModelFilter.W_P);
+      double dwp = (Double) dg.getRepresentation().getPreviousVariables(MLFICMVolumetricDamageModelFilter.DW_P);
+      double wn = (Double) dg.getRepresentation().getPreviousVariables(MLFICMVolumetricDamageModelFilter.W_N);
+      double dwn = (Double) dg.getRepresentation().getPreviousVariables(MLFICMVolumetricDamageModelFilter.DW_N);
+      double kappap = (Double) dg.getRepresentation().getPreviousVariables(MLFICMVolumetricDamageModelFilter.KAPPA_P);
+      double kappan = (Double) dg.getRepresentation().getPreviousVariables(MLFICMVolumetricDamageModelFilter.KAPPA_N);
+      double loadingFunctionp = (Double) dg.getRepresentation().getPreviousVariables(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P);
+      double loadingFunctionn = (Double) dg.getRepresentation().getPreviousVariables(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_N);
+      double traceStrainTensor = (Double) dg.getRepresentation().getPreviousVariables(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR);
+      double positiveTraceStrainTensor = (Double) dg.getRepresentation().getPreviousVariables(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR);
+      double negativeTraceStrainTensor = (Double) dg.getRepresentation().getPreviousVariables(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR);
+
+      double[] vec = new double[11];
+      vec[0] = wp;
+      vec[1] = dwp;
+      vec[2] = wn;
+      vec[3] = dwn;
+      vec[4] = kappap;
+      vec[5] = kappan;
+      vec[6] = loadingFunctionp;
+      vec[7] = loadingFunctionn;
+      vec[8] = traceStrainTensor;
+      vec[9] = positiveTraceStrainTensor;
+      vec[10] = negativeTraceStrainTensor;
+
+      IVector localValues = new IVector(vec);
+      values.add(i, localValues);
+
+      double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+      double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+      weights.add(i, w * j);
+    }
+    SpatialAverage nlocal = new SpatialAverage();
+    nlocal.setPoints(points);
+    nlocal.setValues(values);
+    nlocal.setWeight(weights);
+    nlocal.setOrigin((IPoint3d) dgn.getRepresentation().getCartesianCoords());
+    nlocal.setDistributionFunction((DistributionFunction) dgn.getRepresentation().getConstitutiveVariables().get(Degeneration.ALPHA));
+    IVector nonLocalValues = nlocal.getSpatialAverageVector();
+    
+    dgn.getRepresentation().getPreviousVariables().put(MLFICMVolumetricDamageModelFilter.W_P, nonLocalValues.getElement(0));
+    dgn.getRepresentation().getPreviousVariables().put(MLFICMVolumetricDamageModelFilter.DW_P, nonLocalValues.getElement(1));
+    dgn.getRepresentation().getPreviousVariables().put(MLFICMVolumetricDamageModelFilter.W_N, nonLocalValues.getElement(2));
+    dgn.getRepresentation().getPreviousVariables().put(MLFICMVolumetricDamageModelFilter.DW_N, nonLocalValues.getElement(3));
+    dgn.getRepresentation().getPreviousVariables().put(MLFICMVolumetricDamageModelFilter.KAPPA_P, nonLocalValues.getElement(4));
+    dgn.getRepresentation().getPreviousVariables().put(MLFICMVolumetricDamageModelFilter.KAPPA_N, nonLocalValues.getElement(5));
+    dgn.getRepresentation().getPreviousVariables().put(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P, nonLocalValues.getElement(6));
+    dgn.getRepresentation().getPreviousVariables().put(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_N, nonLocalValues.getElement(7));
+    dgn.getRepresentation().getPreviousVariables().put(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR, nonLocalValues.getElement(8));
+    dgn.getRepresentation().getPreviousVariables().put(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, nonLocalValues.getElement(9));
+    dgn.getRepresentation().getPreviousVariables().put(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR, nonLocalValues.getElement(10));
+    
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFICMVolumetricDamageModelFilter.W_P, nonLocalValues.getElement(0));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFICMVolumetricDamageModelFilter.DW_P, nonLocalValues.getElement(1));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFICMVolumetricDamageModelFilter.W_N, nonLocalValues.getElement(2));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFICMVolumetricDamageModelFilter.DW_N, nonLocalValues.getElement(3));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFICMVolumetricDamageModelFilter.KAPPA_P, nonLocalValues.getElement(4));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFICMVolumetricDamageModelFilter.KAPPA_N, nonLocalValues.getElement(5));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P, nonLocalValues.getElement(6));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_N, nonLocalValues.getElement(7));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR, nonLocalValues.getElement(8));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, nonLocalValues.getElement(9));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR, nonLocalValues.getElement(10));
+    
+    Degeneration closestDgn = null;
+    
+    IPoint3d currentDgnCoords = dgn.getRepresentation().getCartesianCoords();
+    double smallestDistance = 0.0;
+    for(int i = 0; i<previousDegenerations.size(); i++) {
+      IPoint3d previousDgnCoords = previousDegenerations.get(i).getRepresentation().getCartesianCoords();
+      
+      double distance = currentDgnCoords.distance(previousDgnCoords);
+      if(smallestDistance == 0) {
+        smallestDistance = distance;
+      }
+      if(distance <= smallestDistance) {
+        smallestDistance = distance;
+        closestDgn = previousDegenerations.get(i);
+      }
+    }
+    
+    dgn.getRepresentation().getPreviousVariables().put(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR, closestDgn.getRepresentation().getConstitutiveVariables(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR));
+    
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR, closestDgn.getRepresentation().getConstitutiveVariables(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR));
+      
+    
   }
 
 }

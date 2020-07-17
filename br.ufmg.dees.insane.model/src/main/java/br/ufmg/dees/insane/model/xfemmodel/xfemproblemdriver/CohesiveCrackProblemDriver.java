@@ -231,7 +231,7 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
    * @throws Exception e
    */
   public IMatrix getEnrichedIncrementalC(XfemElement e) throws Exception {
-    int numberOfDegreesOfFreedom = e.getNumberOfStandardDOFs() + e.getNumberOfEnrichedDOFs();
+    int numberOfDegreesOfFreedom = e.getNumberOfStandardDofs() + e.getNumberOfEnrichedDofs();
     IMatrix enrStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     IMatrix enrFinalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     List<Degeneration> dgs = ((ParametricElement) e).getDegenerations();
@@ -344,7 +344,7 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
       tangent.setElement(0, normal.getElement(1));
       tangent.setElement(1, -normal.getElement(0));
 
-      int nbOfEnrDOFs = e.getNumberOfEnrichedDOFs();
+      int nbOfEnrDOFs = e.getNumberOfEnrichedDofs();
       IMatrix cohesiveCrackGlobalStiffnessMatrix = new IMatrix(nbOfEnrDOFs, nbOfEnrDOFs);
       ListIterator<Degeneration> gns1D = dgns1D.listIterator();
       while (gns1D.hasNext()) {
@@ -360,8 +360,8 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
         cohesiveCrackGlobalStiffnessMatrix.add(cohesiveCrackStiffnessMatrix);
       }
 
-      int initialPosition = e.getNumberOfStandardDOFs();
-      int finalPosition = e.getNumberOfStandardDOFs() + e.getNumberOfEnrichedDOFs();
+      int initialPosition = e.getNumberOfStandardDofs();
+      int finalPosition = e.getNumberOfStandardDofs() + e.getNumberOfEnrichedDofs();
       for (int k = initialPosition; k < finalPosition; k++) {
         for (int l = initialPosition; l < finalPosition; l++) {
           double temp1 = enrFinalStiffnessMatrix.getElement(k, l);
@@ -545,7 +545,7 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
    * @throws Exception e
    */
   public IVector getStandardF(XfemElement e) throws Exception {
-    int numberOfDegreesOfFreedom = e.getNumberOfStandardDOFs();
+    int numberOfDegreesOfFreedom = e.getNumberOfStandardDofs();
     IVector internalForce = new IVector(numberOfDegreesOfFreedom);
     internalForce.zero();
     List<Degeneration> dgs = ((ParametricElement) e).getDegenerations();
@@ -590,7 +590,7 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
    * @throws Exception e
    */
   public IVector getEnrichedF(XfemElement e) throws Exception {
-    int numberOfDegreesOfFreedom = e.getNumberOfEnrichedDOFs();
+    int numberOfDegreesOfFreedom = e.getNumberOfEnrichedDofs();
     IVector internalForce = new IVector(numberOfDegreesOfFreedom);
     internalForce.zero();
     List<Degeneration> dgs = ((ParametricElement) e).getDegenerations();
@@ -676,7 +676,7 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
       tangent.setElement(0, normal.getElement(1));
       tangent.setElement(1, -normal.getElement(0));
 
-      int nbOfEnrDOFs = e.getNumberOfEnrichedDOFs();
+      int nbOfEnrDOFs = e.getNumberOfEnrichedDofs();
       IVector cohesiveCrackInternalForce = new IVector(nbOfEnrDOFs);
       cohesiveCrackInternalForce.zero();
       ListIterator<Degeneration> gns1D = dgns1D.listIterator();
@@ -698,14 +698,14 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
         IVector tLocal = degeneration.getRepresentation().getCm().mountDualInternalVariableVector(unt, aModel, mater,
             cv, pv);
         IMatrix fInternal2 = this.getCohesiveCrackInternalForce(degeneration, e, normal, tLocal);
-        IVector f2 = new IVector(e.getNumberOfEnrichedDOFs());
+        IVector f2 = new IVector(e.getNumberOfEnrichedDofs());
         for (int i = 0; i < f2.getSize(); i++) {
           f2.setElement(i, fInternal2.getElement(i, 0));
         }
         cohesiveCrackInternalForce.add(f2);
       }
       int initialPosition = 0;
-      int finalPosition = e.getNumberOfEnrichedDOFs();
+      int finalPosition = e.getNumberOfEnrichedDofs();
       for (int k = initialPosition; k < finalPosition; k++) {
         double temp1 = internalForce.getElement(k);
         double temp2 = cohesiveCrackInternalForce.getElement(k);

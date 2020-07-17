@@ -26,6 +26,11 @@
 
 package br.ufmg.dees.insane.model;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -36,13 +41,11 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-
-import java.util.ArrayList;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
 
 /**
  * Class representing Model.
@@ -106,6 +109,13 @@ public abstract class Model extends Observable {
   private final ArrayList<ConstitutiveModel> constitutiveModels = new ArrayList<ConstitutiveModel>();
 
   /**
+   * This Model's parameters for computing SIFs
+   */
+  private IPoint3d crackTipPoint;
+  private double theta0;
+  private boolean sifsComputationOn;
+
+  /**
    * This Model's constraint imposition method, such Penalty Method and Lagrange
    * Multipliers Method. Empty for Standard FEM (Shape Functions with Kronecker
    * Delta property).
@@ -133,6 +143,9 @@ public abstract class Model extends Observable {
   /** This Model's Elements list for Triangulation. */
   private final ArrayList<Element> elementsToTriangulation = new ArrayList<Element>();
 
+  /** This Model's NumericalIntegrationDataManager. */
+  private NumericalIntegrationDataManager NumericalIntegrationDataManager;
+
   /**
    * Returns the integration scheme.
    * 
@@ -145,7 +158,8 @@ public abstract class Model extends Observable {
   /**
    * Sets the integration scheme.
    * 
-   * @param integrationScheme The integration scheme to set.
+   * @param integrationScheme
+   *          The integration scheme to set.
    */
   public void setIntegrationScheme(String integrationScheme) {
     this.integrationScheme = integrationScheme;
@@ -153,7 +167,8 @@ public abstract class Model extends Observable {
 
   /**
    * 
-   * @param e the triangular element to set
+   * @param e
+   *          the triangular element to set
    */
   public void setElementsToTriangulation(Element e) {
     this.elementsToTriangulation.add(e);
@@ -179,7 +194,8 @@ public abstract class Model extends Observable {
   /**
    * Sets the label;.
    * 
-   * @param label The label to set.
+   * @param label
+   *          The label to set.
    */
   public void setLabel(String label) {
     this.label = label;
@@ -197,7 +213,8 @@ public abstract class Model extends Observable {
   /**
    * Sets the constraintImpositionMethod;.
    * 
-   * @param c The constraintImpositionMethod to set.
+   * @param c
+   *          The constraintImpositionMethod to set.
    */
   public void setConstraintImpositionMethod(String c) {
     this.constraintImpositionMethod = c;
@@ -224,7 +241,8 @@ public abstract class Model extends Observable {
   /**
    * Returns the LoadCombination with the specified label.
    * 
-   * @param a The label of the desired LoadCombination.
+   * @param a
+   *          The label of the desired LoadCombination.
    * @return The LoadCombination with the specified label.
    */
   public LoadCombination getLoadCombination(String a) {
@@ -242,7 +260,8 @@ public abstract class Model extends Observable {
   /**
    * Adds the specified LoadCombination to the LoadCombinations list.
    * 
-   * @param a The LoadCombination to be added to the LoadCombinations list.
+   * @param a
+   *          The LoadCombination to be added to the LoadCombinations list.
    */
   public void add(LoadCombination a) {
     loadCombinations.add(a);
@@ -251,7 +270,8 @@ public abstract class Model extends Observable {
   /**
    * Removes the specified LoadCombination.
    * 
-   * @param a The LoadCombination to be removed.
+   * @param a
+   *          The LoadCombination to be removed.
    */
   public void remove(LoadCombination a) {
     LoadCombination lc;
@@ -285,7 +305,8 @@ public abstract class Model extends Observable {
   /**
    * Returns the ScalarFunction with the specified label.
    * 
-   * @param a The label of the desired ScalarFunction.
+   * @param a
+   *          The label of the desired ScalarFunction.
    * @return The ScalarFunction with the specified label.
    */
   public ScalarFunction getScalarFunction(String a) {
@@ -303,7 +324,8 @@ public abstract class Model extends Observable {
   /**
    * Adds the specified ScalarFunction to the ScalarFunctions list.
    * 
-   * @param a The ScalarFunction to be added to the ScalarFunctions list.
+   * @param a
+   *          The ScalarFunction to be added to the ScalarFunctions list.
    */
   public void add(ScalarFunction a) {
     scalarFunctions.add(a);
@@ -312,7 +334,8 @@ public abstract class Model extends Observable {
   /**
    * Removes the specified ScalarFunctions.
    * 
-   * @param a The ScalarFunctions to be removed.
+   * @param a
+   *          The ScalarFunctions to be removed.
    */
   public void remove(ScalarFunction a) {
     ScalarFunction sf;
@@ -346,7 +369,8 @@ public abstract class Model extends Observable {
   /**
    * Returns the Loading with the specified label.
    * 
-   * @param a The label of the desired Loading.
+   * @param a
+   *          The label of the desired Loading.
    * @return The Loading with the specified label.
    */
   public FemLoading getLoading(String a) {
@@ -364,7 +388,8 @@ public abstract class Model extends Observable {
   /**
    * Adds the specified LoadCase to the Loading list.
    * 
-   * @param a The Loading to be added to the Loading list.
+   * @param a
+   *          The Loading to be added to the Loading list.
    */
   public void add(FemLoading a) {
     FemLoading lc;
@@ -386,7 +411,8 @@ public abstract class Model extends Observable {
   /**
    * Removes the specified Loading.
    * 
-   * @param a The Loading to be removed.
+   * @param a
+   *          The Loading to be removed.
    */
   public void remove(FemLoading a) {
     FemLoading lc;
@@ -420,7 +446,8 @@ public abstract class Model extends Observable {
   /**
    * Returns the Element with the specified label.
    * 
-   * @param a The label of the desired Element.
+   * @param a
+   *          The label of the desired Element.
    * @return The Element with the specified label.
    */
   public Element getElement(String a) {
@@ -438,7 +465,8 @@ public abstract class Model extends Observable {
   /**
    * Adds the specified Element to the Element list.
    * 
-   * @param a The Element to be added to the Element list.
+   * @param a
+   *          The Element to be added to the Element list.
    */
   public void add(Element a) {
     elements.add(a);
@@ -447,7 +475,8 @@ public abstract class Model extends Observable {
   /**
    * Removes the specified Element.
    * 
-   * @param a The Element to be removed.
+   * @param a
+   *          The Element to be removed.
    */
   public void remove(Element a) {
     Element elm;
@@ -482,7 +511,8 @@ public abstract class Model extends Observable {
   /**
    * Returns the Node with the specified label.
    * 
-   * @param a The label of the desired Node.
+   * @param a
+   *          The label of the desired Node.
    * @return The Node with the specified label.
    */
   public Node getNode(String a) {
@@ -500,8 +530,10 @@ public abstract class Model extends Observable {
   /**
    * Returns the Node with the specified coords.
    * 
-   * @param x The coordinate X of the desired Node.
-   * @param y The coordinate Y of the desired Node.
+   * @param x
+   *          The coordinate X of the desired Node.
+   * @param y
+   *          The coordinate Y of the desired Node.
    * @return The Node with the specified coords.
    */
   public Node getNode(double x, double y) {
@@ -519,9 +551,12 @@ public abstract class Model extends Observable {
   /**
    * Returns the Node with the specified coords.
    * 
-   * @param x The coordinate X of the desired Node.
-   * @param y The coordinate Y of the desired Node.
-   * @param z The coordinate Z of the desired Node.
+   * @param x
+   *          The coordinate X of the desired Node.
+   * @param y
+   *          The coordinate Y of the desired Node.
+   * @param z
+   *          The coordinate Z of the desired Node.
    * @return The Node with the specified coords.
    */
   public Node getNode(double x, double y, double z) {
@@ -539,7 +574,8 @@ public abstract class Model extends Observable {
   /**
    * Adds the specified Node to the Nodes list.
    * 
-   * @param a The Node to be added to the Nodes list.
+   * @param a
+   *          The Node to be added to the Nodes list.
    */
   public void add(Node a) {
     nodes.add(a);
@@ -548,7 +584,8 @@ public abstract class Model extends Observable {
   /**
    * Removes the specified Node.
    * 
-   * @param a The Node to be removed.
+   * @param a
+   *          The Node to be removed.
    */
   public void remove(Node a) {
     Node node;
@@ -582,7 +619,8 @@ public abstract class Model extends Observable {
   /**
    * Returns the AnalysisModel with the specified label.
    * 
-   * @param a The label of the desired AnalysisModel.
+   * @param a
+   *          The label of the desired AnalysisModel.
    * @return The AnalysisModel with the specified label.
    */
   public AnalysisModel getAnalysisModel(String a) {
@@ -600,7 +638,8 @@ public abstract class Model extends Observable {
   /**
    * Adds the specified AnalysisModel to the AnalysisModels list.
    * 
-   * @param a The AnalysisModel to be added to the AnalysisModels list.
+   * @param a
+   *          The AnalysisModel to be added to the AnalysisModels list.
    */
   public void add(AnalysisModel a) {
     AnalysisModel anl;
@@ -622,7 +661,8 @@ public abstract class Model extends Observable {
   /**
    * Removes the specified AnalysisModel.
    * 
-   * @param a The AnalysisModel to be removed.
+   * @param a
+   *          The AnalysisModel to be removed.
    */
   public void remove(AnalysisModel a) {
     AnalysisModel anl;
@@ -656,7 +696,8 @@ public abstract class Model extends Observable {
   /**
    * Returns the ContinuousPointModel with the specified label.
    * 
-   * @param a The label of the desired ContinuousPointModel.
+   * @param a
+   *          The label of the desired ContinuousPointModel.
    * @return The ContinuousPointModel with the specified label.
    */
   public ContinuousPointModel getContinuousPointModel(String a) {
@@ -674,7 +715,8 @@ public abstract class Model extends Observable {
   /**
    * Adds the specified ContinuousPointModel to the ContinuousPointModels list.
    * 
-   * @param a The ContinuousPointModel to be added to the ContinuousPointModels
+   * @param a
+   *          The ContinuousPointModel to be added to the ContinuousPointModels
    *          list.
    */
   public void add(ContinuousPointModel a) {
@@ -698,7 +740,8 @@ public abstract class Model extends Observable {
   /**
    * Removes the specified ContinuousPointModel.
    * 
-   * @param a The ContinuousPointModel to be removed.
+   * @param a
+   *          The ContinuousPointModel to be removed.
    */
   public void remove(ContinuousPointModel a) {
     ContinuousPointModel anl;
@@ -723,7 +766,8 @@ public abstract class Model extends Observable {
   /**
    * Returns the Shape with the specified label.
    * 
-   * @param a The label of the desired Shape.
+   * @param a
+   *          The label of the desired Shape.
    * @return The Shape with the specified label.
    */
   public Shape getShape(String a) {
@@ -750,7 +794,8 @@ public abstract class Model extends Observable {
   /**
    * Adds the specified Shape to the Shapes list.
    * 
-   * @param a The Shape to be added to the Shapes list.
+   * @param a
+   *          The Shape to be added to the Shapes list.
    */
   public void add(Shape a) {
     Shape shp;
@@ -782,7 +827,8 @@ public abstract class Model extends Observable {
   /**
    * Sets the global AnalysisModel of this Model.
    * 
-   * @param a The global AnalysisModel of this Model.
+   * @param a
+   *          The global AnalysisModel of this Model.
    */
   public void setGlobalAnalysisModel(AnalysisModel a) {
     globalAnalysisModel = a;
@@ -800,7 +846,8 @@ public abstract class Model extends Observable {
   /**
    * Sets the ProblemDriver of this Model.
    * 
-   * @param a The ProblemDriver of this Model.
+   * @param a
+   *          The ProblemDriver of this Model.
    */
   public void setProblemDriver(ProblemDriver a) {
     probDriver = a;
@@ -818,7 +865,8 @@ public abstract class Model extends Observable {
   /**
    * Add a degeneration to this Model.
    * 
-   * @param dg The degeneration of this Model.
+   * @param dg
+   *          The degeneration of this Model.
    */
   public void add(Degeneration dg) {
     this.degenerations.add(dg);
@@ -827,7 +875,8 @@ public abstract class Model extends Observable {
   /**
    * Returns the degeneration with the specified label.
    * 
-   * @param label The specified label.
+   * @param label
+   *          The specified label.
    * @return The degeneration with the specified label.
    */
   public Degeneration getDegeneration(String label) {
@@ -853,7 +902,8 @@ public abstract class Model extends Observable {
   /**
    * Add a material to this Model.
    * 
-   * @param mat The material of this Model.
+   * @param mat
+   *          The material of this Model.
    */
   public void add(Material mat) {
     this.materials.add(mat);
@@ -862,7 +912,8 @@ public abstract class Model extends Observable {
   /**
    * Returns the material with the specified label.
    * 
-   * @param label The specified label.
+   * @param label
+   *          The specified label.
    * @return The material with the specified label.
    */
   public Material getMaterial(String label) {
@@ -888,7 +939,8 @@ public abstract class Model extends Observable {
   /**
    * Add a ConstitutiveModel to this Model.
    * 
-   * @param cm The ConstitutiveModel of this Model.
+   * @param cm
+   *          The ConstitutiveModel of this Model.
    */
   public void add(ConstitutiveModel cm) {
     this.constitutiveModels.add(cm);
@@ -897,7 +949,8 @@ public abstract class Model extends Observable {
   /**
    * Returns the ConstitutiveModel with the specified label.
    * 
-   * @param label The specified label.
+   * @param label
+   *          The specified label.
    * @return The ConstitutiveModel with the specified label.
    */
   public ConstitutiveModel getConstitutiveModel(String label) {
@@ -923,7 +976,8 @@ public abstract class Model extends Observable {
   /**
    * Sets the current Load Combination.
    * 
-   * @param currentLoadCombination The current Load Combination to be set.
+   * @param currentLoadCombination
+   *          The current Load Combination to be set.
    */
   public void setCurrentLoadCombination(String currentLoadCombination) {
     this.currentLoadCombination = currentLoadCombination;
@@ -987,16 +1041,18 @@ public abstract class Model extends Observable {
   /**
    * Updates this model.
    * 
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit) nedeed because of xfemmodel extends femmodel!
+   * @throws Exception
+   *           (Added by Luciana, 08/07/07, in order to not break the execution
+   *           when runned by web Service - substitution of system.exit) nedeed
+   *           because of xfemmodel extends femmodel!
    */
   public abstract void update() throws Exception;
 
   /**
    * Sets the penalty parameter.
    * 
-   * @param penaltyParameter The penalty parameter to set
+   * @param penaltyParameter
+   *          The penalty parameter to set
    */
   public void setPenaltyParameter(double penaltyParameter) {
     this.penaltyParameter = penaltyParameter;
@@ -1011,4 +1067,55 @@ public abstract class Model extends Observable {
     return penaltyParameter;
   }
 
+  /**
+   * Getters and setters of parameters needed to computate SIFs
+   */
+
+  public IPoint3d getCrackTipPoint() {
+    return crackTipPoint;
+  }
+
+  public void setCrackTipPoint(IPoint3d crackTipPoint) {
+    this.crackTipPoint = crackTipPoint;
+  }
+
+  public double getTheta0() {
+    return theta0;
+  }
+
+  public void setTheta0(double theta0) {
+    this.theta0 = theta0;
+  }
+
+  public boolean isSifsComputationOn() {
+    return sifsComputationOn;
+  }
+
+  public void setSifsComputationOn(boolean sifsComputationOn) {
+    this.sifsComputationOn = sifsComputationOn;
+  }
+
+  /**
+   * Gets the numerical integration data manager.
+   * 
+   * @return The numerical integration data manager
+   */
+  public NumericalIntegrationDataManager getNumericalIntegrationDataManager() {
+    return NumericalIntegrationDataManager;
+  }
+
+  /**
+   * @param numericalIntegrationDataManager
+   *          The numerical integration data manager to set
+   */
+  public void setNumericalIntegrationDataManager(NumericalIntegrationDataManager numericalIntegrationDataManager) {
+    NumericalIntegrationDataManager = numericalIntegrationDataManager;
+  }
+
+  /**
+   * @return the discontinuities for a GFem Model.
+   */
+  public ArrayList<DiscontinuityByGfem> getDiscontinuities() {
+    return null;
+  }
 }

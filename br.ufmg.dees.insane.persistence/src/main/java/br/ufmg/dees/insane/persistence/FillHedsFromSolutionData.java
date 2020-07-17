@@ -90,6 +90,13 @@ public class FillHedsFromSolutionData {
         text = xmlElement.getText().trim();
         heModel.setValue("FinalLoadFactor", Double.parseDouble(text));
       }
+      
+   // Read "<ConditionNumber ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "ConditionNumber"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        heModel.setValue("ConditionNumber", Double.parseDouble(text));
+      }
 
       // Read "<LoadingPath ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "LoadingPath"));

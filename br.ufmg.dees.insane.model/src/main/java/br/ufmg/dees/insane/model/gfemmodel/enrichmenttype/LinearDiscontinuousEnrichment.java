@@ -33,9 +33,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityBySGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -51,20 +49,16 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
  *      mechanics. Computer Methods in Applied Mechanics and Engineering 266, p.
  *      23-39, 2013.
  */
+
 public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
   /** The label of this Enrichment. */
   private String label;
 
   /** The discontinuity represented by this discontinuous enrichment. */
-  private LEFMcrackGrowthByGfem discontinuityCrack;
+
   private DiscontinuityByGfem discontinuity;
   private String discontinuityType;
-
-  /**
-   * Original FEM Shape used to built the interpolant in SGFEM
-   */
-  private Shape originalShape;
 
   /**
    * String that identifies the discontinuity that belongs to
@@ -434,7 +428,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
   @Override
   public void setOriginalShape(Shape originalShape) {
-    this.originalShape = originalShape;
+    // TODO Auto-generated method stube
   }
 
   @Override
@@ -458,16 +452,6 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
   @Override
   public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
     // TODO Auto-generated method stub
-
-  }
-
-  /**
-   * @param discontinuity
-   *          the discontinuity to set
-   */
-  public void setDiscontinuity(LEFMcrackGrowthByGfem discontinuity) {
-    this.discontinuityCrack = discontinuity;
-    this.discontinuityType = "crackgrowthByGFEM";
 
   }
 
@@ -508,6 +492,31 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
   @Override
   public int getAddedDofs() {
     return 6;
+  }
+
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    ArrayList<Double> enrichmentJump = new ArrayList<Double>();
+    double x = naturalCoordsInGlobalCoords.getVector()[0];
+    double y = naturalCoordsInGlobalCoords.getVector()[1];
+    double xI = currentNode.getX();
+    double yI = currentNode.getY();
+    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+    double h = scf.getDoublePointValue(0);
+    enrichmentJump.add(1.0);
+    enrichmentJump.add(1.0);
+    enrichmentJump.add((x - xI) / h);
+    enrichmentJump.add((x - xI) / h);
+    enrichmentJump.add((y - yI) / h);
+    enrichmentJump.add((y - yI) / h);
+    enrichmentJump.trimToSize();
+    return enrichmentJump;
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    return true;
   }
 
 }

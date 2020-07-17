@@ -385,7 +385,7 @@ public class CompactOutput {
                 if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
                   mIVars = e.getExtrapolatedValues(Degeneration.IVAR,
                       e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0,
-                      0.0);
+                      0.0, null);
                 }
                 for (int j = 0; j < mIVars.getNumRow(); j++) {
                   nodeValues.addElement(j, mIVars.getElement(j, i));
@@ -414,18 +414,18 @@ public class CompactOutput {
             for (Element e : model.getElementsList()) {
               for (int i = 0; i < e.getIncidence().size(); i++) {
                 if (e.getIncidence().get(i).getLabel().equals(n.getLabel())) {
-                  IMatrix mDIVars = null;
+                  IMatrix mdiVars = null;
                   k++;
                   if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
-                    mDIVars = e.getNodalPointDualInternalVariables();
+                    mdiVars = e.getNodalPointDualInternalVariables();
                   }
                   if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
-                    mDIVars = e.getExtrapolatedValues(Degeneration.DIVAR,
+                    mdiVars = e.getExtrapolatedValues(Degeneration.DIVAR,
                         e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0,
-                        0.0);
+                        0.0, null);
                   }
-                  for (int j = 0; j < mDIVars.getNumRow(); j++) {
-                    nodeValues.addElement(j, mDIVars.getElement(j, i));
+                  for (int j = 0; j < mdiVars.getNumRow(); j++) {
+                    nodeValues.addElement(j, mdiVars.getElement(j, i));
                   }
                 }
               }
@@ -902,8 +902,8 @@ public class CompactOutput {
               int nRowsE = e.getAnalysisModel().getNumberOfInternalVariables();
               int nRowsS = e.getAnalysisModel().getNumberOfDualInternalVariables();
               int nCols = e.getDegenerations().size();
-              IMatrix mIntVar = e.getExtrapolatedValues(Degeneration.IVAR, nRowsE, nCols, false, 0.0, 0.0);
-              IMatrix mIntDualVar = e.getExtrapolatedValues(Degeneration.DIVAR, nRowsS, nCols, false, 0.0, 0.0);
+              IMatrix mIntVar = e.getExtrapolatedValues(Degeneration.IVAR, nRowsE, nCols, false, 0.0, 0.0, null);
+              IMatrix mIntDualVar = e.getExtrapolatedValues(Degeneration.DIVAR, nRowsS, nCols, false, 0.0, 0.0, null);
               if (count1 == 1) {
                 vIntVar.setSize(nRowsE);
                 vIntDualVar.setSize(nRowsS);

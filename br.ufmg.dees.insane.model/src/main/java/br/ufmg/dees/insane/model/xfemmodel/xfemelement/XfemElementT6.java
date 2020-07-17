@@ -403,4 +403,22 @@ public class XfemElementT6 extends XfemTriangular {
     // TODO Auto-generated method stub
 
   }
+
+  @Override
+  public ArrayList<ElementNode> getCcwIncidence() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public String[] getCcwIncidenceString() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public void setCcwIncidence() {
+    // TODO Auto-generated method stub
+    
+  }
 }

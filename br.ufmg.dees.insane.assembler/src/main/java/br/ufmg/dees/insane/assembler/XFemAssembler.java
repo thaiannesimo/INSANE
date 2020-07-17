@@ -121,8 +121,8 @@ public class XFemAssembler extends FemAssembler {
       int[] redEnrEquations = this.getEnrichedElementEquations(element);
       IMatrix c = element.getIncrementalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
-      for (int i = 0; i < element.getNumberOfStandardDOFs(); i++) {
-        for (int j = 0; j < element.getNumberOfStandardDOFs(); j++) {
+      for (int i = 0; i < element.getNumberOfStandardDofs(); i++) {
+        for (int j = 0; j < element.getNumberOfStandardDofs(); j++) {
           int a = redStdEquations[i];
           int b = redStdEquations[j];
           if (a > 0 && b > 0) {
@@ -131,24 +131,24 @@ public class XFemAssembler extends FemAssembler {
         }
       }
 
-      for (int i = 0; i < element.getNumberOfStandardDOFs(); i++) {
-        for (int j = 0; j < element.getNumberOfEnrichedDOFs(); j++) {
+      for (int i = 0; i < element.getNumberOfStandardDofs(); i++) {
+        for (int j = 0; j < element.getNumberOfEnrichedDofs(); j++) {
           int a = redStdEquations[i];
           int b = redEnrEquations[j];
           if (a > 0 && b > 0) {
             kr.setElement(a - 1, b - 1,
-                kr.getElement(a - 1, b - 1) + c.getElement(i, j + element.getNumberOfStandardDOFs()));
+                kr.getElement(a - 1, b - 1) + c.getElement(i, j + element.getNumberOfStandardDofs()));
           }
         }
       }
 
-      for (int i = 0; i < element.getNumberOfEnrichedDOFs(); i++) {
-        for (int j = 0; j < element.getNumberOfStandardDOFs(); j++) {
+      for (int i = 0; i < element.getNumberOfEnrichedDofs(); i++) {
+        for (int j = 0; j < element.getNumberOfStandardDofs(); j++) {
           int a = redEnrEquations[i];
           int b = redStdEquations[j];
           if (a > 0 && b > 0) {
             kr.setElement(a - 1, b - 1,
-                kr.getElement(a - 1, b - 1) + c.getElement(i + element.getNumberOfStandardDOFs(), j));
+                kr.getElement(a - 1, b - 1) + c.getElement(i + element.getNumberOfStandardDofs(), j));
           }
         }
       }
@@ -156,13 +156,13 @@ public class XFemAssembler extends FemAssembler {
       // Adding element's stiffness matrix relative to enriched nodes to model's
       // stiffness
       // matrix
-      for (int i = 0; i < element.getNumberOfEnrichedDOFs(); i++) {
-        for (int j = 0; j < element.getNumberOfEnrichedDOFs(); j++) {
+      for (int i = 0; i < element.getNumberOfEnrichedDofs(); i++) {
+        for (int j = 0; j < element.getNumberOfEnrichedDofs(); j++) {
           int a = redEnrEquations[i];
           int b = redEnrEquations[j];
           if (a > 0 && b > 0) {
             kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1)
-                + c.getElement(i + element.getNumberOfStandardDOFs(), j + element.getNumberOfStandardDOFs()));
+                + c.getElement(i + element.getNumberOfStandardDofs(), j + element.getNumberOfStandardDofs()));
           }
         }
       }
@@ -186,7 +186,7 @@ public class XFemAssembler extends FemAssembler {
    * @return int[]
    */
   private int[] getStandardElementEquations(XfemElement e) {
-    int[] equations = new int[e.getNumberOfStandardDOFs()];
+    int[] equations = new int[e.getNumberOfStandardDofs()];
     XfemElementNode node;
     ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
     int i = 0;
@@ -215,7 +215,7 @@ public class XFemAssembler extends FemAssembler {
    * @return int[]
    */
   private int[] getEnrichedElementEquations(XfemElement e) {
-    int[] equations = new int[e.getNumberOfEnrichedDOFs()];
+    int[] equations = new int[e.getNumberOfEnrichedDofs()];
     XfemElementNode node;
     ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
     int i = 0;
@@ -247,7 +247,7 @@ public class XFemAssembler extends FemAssembler {
       // DualVariable
       // vector
       IVector efvLocal = element.getF();
-      for (int i = 0; i < element.getNumberOfStandardDOFs(); i++) {
+      for (int i = 0; i < element.getNumberOfStandardDofs(); i++) {
         int a = redStdEquations[i];
         if (a > 0) {
           efv.setElement(a - 1, efv.getElement(a - 1) + efvLocal.getElement(i));
@@ -257,10 +257,10 @@ public class XFemAssembler extends FemAssembler {
       // Adding elements' equivalent DualVariable vector relative to enriched
       // nodes to model's
       // equivalent DualVariable vector
-      for (int i = 0; i < element.getNumberOfEnrichedDOFs(); i++) {
+      for (int i = 0; i < element.getNumberOfEnrichedDofs(); i++) {
         int a = redEnrEquations[i];
         if (a > 0) {
-          efv.setElement(a - 1, efv.getElement(a - 1) + efvLocal.getElement(i + element.getNumberOfStandardDOFs()));
+          efv.setElement(a - 1, efv.getElement(a - 1) + efvLocal.getElement(i + element.getNumberOfStandardDofs()));
         }
       }
     }
@@ -380,8 +380,8 @@ public class XFemAssembler extends FemAssembler {
       int[] redEnrEquations = this.getEnrichedElementEquations(element);
       IMatrix c = element.getIncrementalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
-      for (int i = 0; i < element.getNumberOfStandardDOFs(); i++) {
-        for (int j = 0; j < element.getNumberOfStandardDOFs(); j++) {
+      for (int i = 0; i < element.getNumberOfStandardDofs(); i++) {
+        for (int j = 0; j < element.getNumberOfStandardDofs(); j++) {
           int a = redStdEquations[i];
           int b = redStdEquations[j];
           if (a > 0 && b < 0) {
@@ -390,24 +390,24 @@ public class XFemAssembler extends FemAssembler {
         }
       }
 
-      for (int i = 0; i < element.getNumberOfStandardDOFs(); i++) {
-        for (int j = 0; j < element.getNumberOfEnrichedDOFs(); j++) {
+      for (int i = 0; i < element.getNumberOfStandardDofs(); i++) {
+        for (int j = 0; j < element.getNumberOfEnrichedDofs(); j++) {
           int a = redStdEquations[i];
           int b = redEnrEquations[j];
           if (a > 0 && b < 0) {
             k.setElement(a - 1, (-b) - 1,
-                k.getElement(a - 1, (-b) - 1) + c.getElement(i, j + element.getNumberOfStandardDOFs()));
+                k.getElement(a - 1, (-b) - 1) + c.getElement(i, j + element.getNumberOfStandardDofs()));
           }
         }
       }
 
-      for (int i = 0; i < element.getNumberOfEnrichedDOFs(); i++) {
-        for (int j = 0; j < element.getNumberOfStandardDOFs(); j++) {
+      for (int i = 0; i < element.getNumberOfEnrichedDofs(); i++) {
+        for (int j = 0; j < element.getNumberOfStandardDofs(); j++) {
           int a = redEnrEquations[i];
           int b = redStdEquations[j];
           if (a > 0 && b < 0) {
             k.setElement(a - 1, (-b) - 1,
-                k.getElement(a - 1, (-b) - 1) + c.getElement(i + element.getNumberOfStandardDOFs(), j));
+                k.getElement(a - 1, (-b) - 1) + c.getElement(i + element.getNumberOfStandardDofs(), j));
           }
         }
       }
@@ -415,13 +415,13 @@ public class XFemAssembler extends FemAssembler {
       // Adding element's stiffness matrix relative to enriched nodes to model's
       // stiffness
       // matrix
-      for (int i = 0; i < element.getNumberOfEnrichedDOFs(); i++) {
-        for (int j = 0; j < element.getNumberOfEnrichedDOFs(); j++) {
+      for (int i = 0; i < element.getNumberOfEnrichedDofs(); i++) {
+        for (int j = 0; j < element.getNumberOfEnrichedDofs(); j++) {
           int a = redEnrEquations[i];
           int b = redEnrEquations[j];
           if (a > 0 && b < 0) {
             k.setElement(a - 1, (-b) - 1, k.getElement(a - 1, (-b) - 1)
-                + c.getElement(i + element.getNumberOfStandardDOFs(), j + element.getNumberOfStandardDOFs()));
+                + c.getElement(i + element.getNumberOfStandardDofs(), j + element.getNumberOfStandardDofs()));
           }
         }
       }
@@ -489,17 +489,17 @@ public class XFemAssembler extends FemAssembler {
       // Adding elements' equivalent DualVariable vector to model's equivalent
       // DualVariable
       // vector
-      for (int i = 0; i < element.getNumberOfStandardDOFs(); i++) {
+      for (int i = 0; i < element.getNumberOfStandardDofs(); i++) {
         int a = redStdEquations[i];
         if (a > 0) {
           efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
         }
       }
       int[] redEnrEquations = this.getEnrichedElementEquations(element);
-      for (int i = 0; i < element.getNumberOfEnrichedDOFs(); i++) {
+      for (int i = 0; i < element.getNumberOfEnrichedDofs(); i++) {
         int a = redEnrEquations[i];
         if (a > 0) {
-          efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i + element.getNumberOfStandardDOFs()));
+          efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i + element.getNumberOfStandardDofs()));
         }
       }
     }

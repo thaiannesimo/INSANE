@@ -61,6 +61,11 @@ public class SpatialAverage {
     IVector average = new IVector(((IVector) values.get(0)).getSize());
     // double volume = 0.0;
     double volume = this.getVolume();
+    // BRUNA BEGIN
+    if(volume == 0) {
+      System.out.println("\n No points to compute average \n");
+    }
+    // BRUNA END
     for (int i = 0; i < this.points.size(); i++) {
       IPoint3d s = points.get(i);
       IVector v = new IVector((IVector) values.get(i));

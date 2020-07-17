@@ -317,4 +317,19 @@ public interface Step {
    * @param loadFactorMultiplier the load factor multiplier to set.
    */
   public void setLoadFactorMultiplier(double loadFactorMultiplier);
+  
+  /**
+   * Gets the condition number at the end of the step
+   * 
+   * @return the Cuu condition number
+   * 
+   */
+  public double getConditionNumber();
+
+  /**
+   * Sets the value of condition number of Cuu, at the end of the step
+   * 
+   * @param cN value of condition number.
+   */
+  public void setConditionNumber(double cN);
 }

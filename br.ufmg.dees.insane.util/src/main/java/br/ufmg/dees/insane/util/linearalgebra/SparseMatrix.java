@@ -129,6 +129,54 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       System.loadLibrary("stest");
     }
   }
+  
+  /**
+   * A native solver based on the Spectra library by. It uses the Eigen package.
+   * 
+   * @param ap The column pointer, size n+1.
+   * @param ai A vector of integers, size nnz, containing the row pointer within
+   *           each column.
+   * @param ax A vector of doubles, size nnz, containing the value of the sparse
+   *           matrix at the position specified by ap(j), ai(k).
+   * @return The condition number of this matrix.
+   */
+  
+  
+  native double getSpectraConditionNumber(int[] ap, int[] ai, double[] ax);
+
+  static {
+    System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
+    if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows
+                                                                                  // x64
+                                                                                  // or
+                                                                                  // x32
+      if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32
+                                                                               // libraries
+        System.out.println("*** Loading Windows x64 sparse solver classes ***");
+        System.loadLibrary("libwinpthread-1");
+        System.loadLibrary("libgcc_s_seh-1");
+        System.loadLibrary("libgcc_s_sjlj-1");
+        System.loadLibrary("libquadmath-0");
+        System.loadLibrary("libgfortran-3");
+        System.loadLibrary("libopenblas");
+        System.loadLibrary("libstest_win64");
+        System.loadLibrary("libinsanespectrajni");
+        //System.loadLibrary("stest");
+      } else { // x32 libraries
+        System.out.println("*** Loading Windows x32 sparse solver classes ***");
+        System.loadLibrary("libwinpthread-1");
+        System.loadLibrary("libgcc_s_sjlj-1");
+        System.loadLibrary("libquadmath-0");
+        System.loadLibrary("libgfortran-3");
+        System.loadLibrary("libopenblas");
+        System.loadLibrary("libstest_win32");
+      }
+    } else { // Linux e MacOs x64
+      System.out.println("*** Loading default x64 sparse solver class ***");
+      System.loadLibrary("insanespectrajni");
+      System.loadLibrary("stest");
+    }
+  }
 
   /**
    * Sets the number of columns and rows, for a square matrix.
@@ -240,15 +288,22 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     return suiteSparseSolver2(this.ap, this.ai, this.ax, b, x, info, control);
   }
 
-  /**
-   * Returns an estimate of the condition number of this matrix, after solving
-   * the system of equation.
-   * 
-   * @return the condition number of this matrix.
-   */
-  public double getConditionNumber() {
-    return info[67];
-  }
+    /**
+     * Returns the condition number of this matrix, by calling a native library,
+     * namely, Spectra Lib. A copy of this matrix is used inside the native method.
+     * 
+     * @return the condition number of this matrix.
+     * @author ramon 29/07/2019
+     */
+    public double getConditionNumber() {
+      //return info[67];
+      long startTime = System.currentTimeMillis();
+      double condNum = getSpectraConditionNumber(this.ap, this.ai, this.ax);
+      long endTime = System.currentTimeMillis();
+      System.out.printf("\ngetSpectraConditionNumber() took %d ms\n", (endTime - startTime));
+      System.out.flush();
+      return condNum;
+    }
 
   /**
    * This method solves a linear system by the Babuska procedure TKT U = TF. The
@@ -304,6 +359,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
     // Normalized matrix
     SparseMatrix kn = new SparseMatrix(ke);
+    
+    System.out.println("Condition Number by Spectra Lib is: " + kn.getConditionNumber());
 
     // Perturbed matrix
     ke.addPerturbDiag(babuskaPerturb);

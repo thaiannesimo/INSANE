@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -46,9 +46,9 @@ import java.util.ArrayList;
  */
 public class PolynomialEnrichment extends EnrichmentType {
 
-  private LEFMcrackGrowthByGfem crackgrowthByGFEM;
+  private LefmCrackGrowthByGfem crackgrowthByGFEM;
 
-  public void setDiscontinuity(LEFMcrackGrowthByGfem crackgrowthByGFEM, ArrayList<Integer> parX, ArrayList<Integer> parY,
+  public void setDiscontinuity(LefmCrackGrowthByGfem crackgrowthByGFEM, ArrayList<Integer> parX, ArrayList<Integer> parY,
       ArrayList<Integer> parZ) {
     this.crackgrowthByGFEM = crackgrowthByGFEM;
     this.setEnrichmentParameters(parX, parY, parZ);
@@ -639,6 +639,20 @@ public class PolynomialEnrichment extends EnrichmentType {
   @Override
   public int getAddedDofs() {
     return this.enrichmentParametersX.size()*2;
+  }
+
+
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
   }
 
 
