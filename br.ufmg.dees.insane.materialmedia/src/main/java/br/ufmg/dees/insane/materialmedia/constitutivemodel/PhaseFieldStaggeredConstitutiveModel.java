@@ -13,7 +13,7 @@ import java.util.HashMap;
  * @since July, 2020
  *
  */
-public interface PhaseFieldStaggeredConstitutiveModel {
+public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveModel {
   
   public static final String STRAINS = "STRAINS";
   
@@ -29,6 +29,8 @@ public interface PhaseFieldStaggeredConstitutiveModel {
   
   public static final String PHI_Y = "PHI_Y";
   
+  public static boolean isDisplacement;
+  
   /**
    * The phase-field constitutive tangent matrix for staggered solver, used in phase-field.
    * @param am AnalysisModel.
@@ -37,7 +39,7 @@ public interface PhaseFieldStaggeredConstitutiveModel {
    * @return Tangent phase-field constitutive matrix.
    * @throws Exception
    */
-  public IMatrix mountPFCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
+  public abstract IMatrix mountPFCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
   
   /**
    * The phase-field constitutive secant matrix for staggered solver, used in phase-field.
@@ -47,7 +49,7 @@ public interface PhaseFieldStaggeredConstitutiveModel {
    * @return Secant phase-field constitutive matrix.
    * @throws Exception
    */
-  public IMatrix mountPFCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
+  public abstract IMatrix mountPFCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
   
   /**
    * Mounts the matrix of the dual internal variable for the phase-field internal variable.
@@ -62,7 +64,7 @@ public interface PhaseFieldStaggeredConstitutiveModel {
    *         variable.
    * @throws Exception
    */
-  public IVector mountPFDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
+  public abstract IVector mountPFDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
   
   
   

@@ -2,8 +2,6 @@ package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
-import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -26,9 +24,6 @@ import java.util.ListIterator;
  */
 public class PhaseFieldNonLinear extends PhysicallyNonLinear {
   
-  /** A boolean used to verify in which part of phase-field solver the process is   */
-  private boolean isDisplacement;
-
   /**
    * A method to obtain a descritive text for the additional state variable.
    * @return a String with the Additional State Variable
@@ -89,7 +84,7 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
   
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
-    if (this.isDisplacement) {
+    if (PhaseFieldStaggeredConstitutiveModel.isDisplacement) {
       return super.getIncrementalC(e);
     } else {
       return this.getPFIncrementalC(e);
@@ -120,10 +115,7 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
       IMatrix matrixB = ((PhaseFieldStaggeredAnalysisModel) analysisModel).getAdditionalInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.mul(matrixT);
-      ConstitutiveModel cm = degeneration.getRepresentation().getCm();
-      HashMap<Object, Object> cv = degeneration.getRepresentation().getConstitutiveVariables();
-      Material mat = degeneration.getMaterial();
-      IMatrix matrixC = ((PhaseFieldStaggeredConstitutiveModel) cm).mountPFCt(analysisModel, mat, cv);
+      IMatrix matrixC = degeneration.mountCt();
       IMatrix k1 = new IMatrix(matrixSize, matrixC.getNumCol());
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
@@ -137,12 +129,4 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
     return (finalStiffnessMatrix);
   }
   
-  public boolean isDisplacement() {
-    return isDisplacement;
-  }
-
-  public void setDisplacement(boolean isDisplacement) {
-    this.isDisplacement = isDisplacement;
-  }
-
 }
