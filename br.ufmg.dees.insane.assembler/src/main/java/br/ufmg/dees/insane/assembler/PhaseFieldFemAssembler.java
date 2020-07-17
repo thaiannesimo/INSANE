@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -16,7 +17,7 @@ import java.util.ListIterator;
 
 /**
  * This class represents an staggered assembler for a phase-field model.
- * @author Hugo Mouro Leao
+ * @author Hugo Mouro Leão
  * @since July, 2020
  *
  */
@@ -260,11 +261,11 @@ public class PhaseFieldFemAssembler extends FemAssembler {
   }
   
   public boolean isDisplacement() {
-    return ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).isDisplacement();
+    return PhaseFieldStaggeredConstitutiveModel.isDisplacement;
   }
   
-  public void setIsDisplacement(boolean disp) {
-    ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).setDisplacement(disp);
+  public void setIsDisplacement(boolean value) {
+    PhaseFieldStaggeredConstitutiveModel.isDisplacement = value;
   }
 
   
