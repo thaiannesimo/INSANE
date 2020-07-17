@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -766,6 +765,10 @@ public interface Assembler {
      * @throws Exception exception in case 
      */
     public static Assembler createInstance(Model m, SolverType solverType, String solutionName) {
+      
+      if ((m instanceof FemModel) && (solutionName.equals("PhaseFieldStaticEquilibriumPath"))) {
+        return new PhaseFieldFemAssembler();
+      }
 
       if (m instanceof XFemModel) {
         return new XFemAssembler();
