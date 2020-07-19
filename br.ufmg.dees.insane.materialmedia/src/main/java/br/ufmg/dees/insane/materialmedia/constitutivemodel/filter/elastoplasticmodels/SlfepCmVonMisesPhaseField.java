@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplastic
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldMonolithicSolver;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
@@ -71,6 +72,8 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
   public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
   
   private int numHardeningInternalVar = 1;
+  
+  private PlaneStressPhaseFieldMonolithicSolver am;
 
   /** Constructs this Constitutive Model. */
   public SlfepCmVonMisesPhaseField() {
@@ -205,7 +208,7 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     IVector cAlpha = (IVector) cv.get(SlfepCmVonMisesPhaseField.ALPHA);
     cAlpha = cAlpha.scale2(-1.0);
 
-    int size = am.getNumberOfInternalVariables() + this.getNumHardeningInternalVariables();
+    /*int size = am.getNumberOfInternalVariables() + this.getNumHardeningInternalVariables();
 
     IVector vPps = new IVector(size);
     for (int i = 0; i < am.getNumberOfInternalVariables(); i++) {
@@ -221,6 +224,24 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     }
     for (int i = am.getNumberOfInternalVariables(); i < size; i++) {
       vCps.setElement(i, cAlpha.getElement(i - am.getNumberOfInternalVariables()));
+    }*/
+    
+    int size = this.getAm().getNumberOfStandardInternalVariables() + this.getNumHardeningInternalVariables();
+
+    IVector vPps = new IVector(size);
+    for (int i = 0; i < this.getAm().getNumberOfStandardInternalVariables(); i++) {
+      vPps.setElement(i, pPs.getElement(i));
+    }
+    for (int i = this.getAm().getNumberOfStandardInternalVariables(); i < size; i++) {
+      vPps.setElement(i, pAlpha.getElement(i - this.getAm().getNumberOfStandardInternalVariables()));
+    }
+
+    IVector vCps = new IVector(size);
+    for (int i = 0; i < this.getAm().getNumberOfStandardInternalVariables(); i++) {
+      vCps.setElement(i, cPs.getElement(i));
+    }
+    for (int i = this.getAm().getNumberOfStandardInternalVariables(); i < size; i++) {
+      vCps.setElement(i, cAlpha.getElement(i - this.getAm().getNumberOfStandardInternalVariables()));
     }
 
     IVector r = new IVector(fYg.getSize());
@@ -236,7 +257,10 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     IVector dfdq = this.getYieldGradInternalVar(am, mat, cv, previous);
     int size = dfds.getSize() + dfdq.getSize();
     IVector fYg = new IVector(size);
-    for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
+    /*for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
+      fYg.setElement(i, dfds.getElement(i));
+    }*/
+    for (int i = 0; i < this.getAm().getNumberOfStandardDualInternalVariables(); i++) {
       fYg.setElement(i, dfds.getElement(i));
     }
     for (int i = dfds.getSize(); i < fYg.getSize(); i++) {
@@ -535,7 +559,8 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
 
   @Override
   public IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) {
-    int size = am.getNumberOfInternalVariables();
+    //int size = am.getNumberOfInternalVariables();
+    int size = this.getAm().getNumberOfStandardInternalVariables();
     IVector dalpha = new IVector(getNumHardeningInternalVariables());
     for (int i = size; i < vector.getSize(); i++) {
       dalpha.setElement(i - size, vector.getElement(i));
@@ -612,7 +637,9 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     IVector aux = new IVector(getNumHardeningInternalVariables());
-    previous.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables())); //PENSAR MELHOR NO TAMANHO DESSE VETOR
+    this.setAm((PlaneStressPhaseFieldMonolithicSolver) am);//testando
+   // previous.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables())); //PENSAR MELHOR NO TAMANHO DESSE VETOR
+    previous.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, new IVector(this.getAm().getNumberOfStandardInternalVariables()));
     previous.put(SlfepCmVonMisesPhaseField.STRESS_TENSOR, new Tensor(2));
     previous.put(SlfepCmVonMisesPhaseField.PLASTIC_STRAIN, new Tensor(2));
     previous.put(SlfepCmVonMisesPhaseField.INTERNAL_VARIABLES, aux);
@@ -631,7 +658,8 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     previous.put(SlfepCmVonMisesPhaseField.Y_MAX, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesPhaseField.PSI_0, 0.0);//NEW LIVIA
 
-    cv.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
+    //cv.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
+    cv.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, new IVector(this.getAm().getNumberOfStandardInternalVariables()));
     cv.put(SlfepCmVonMisesPhaseField.STRESS_TENSOR, new Tensor(2));
     cv.put(SlfepCmVonMisesPhaseField.PLASTIC_STRAIN, new Tensor(2));
     cv.put(SlfepCmVonMisesPhaseField.INTERNAL_VARIABLES, aux);
@@ -652,6 +680,8 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+    //cv.put(Degeneration.IVAR, new IVector(this.getAm().getNumberOfStandardInternalVariables()));
+    //cv.put(Degeneration.DIVAR, new IVector(this.getAm().getNumberOfStandardDualInternalVariables()));
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
@@ -674,5 +704,15 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     previous.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR)));
 
   }
+
+  public PlaneStressPhaseFieldMonolithicSolver getAm() {
+    return am;
+  }
+
+  public void setAm(PlaneStressPhaseFieldMonolithicSolver am) {
+    this.am = am;
+  }
+  
+  
 
 }
