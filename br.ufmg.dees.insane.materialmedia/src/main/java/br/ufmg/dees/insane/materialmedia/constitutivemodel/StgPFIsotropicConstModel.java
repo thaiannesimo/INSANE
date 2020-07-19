@@ -124,7 +124,7 @@ public class StgPFIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
     s.setElement(0, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
     s.setElement(1, 2 * gc * l0 * phix / alpha.getC0());
-    s.setElement(1, 2 * gc * l0 * phiy / alpha.getC0());
+    s.setElement(2, 2 * gc * l0 * phiy / alpha.getC0());
     return s;
   }
   
