@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 
 import java.util.ListIterator;
 
@@ -45,6 +46,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    * This attribute represent the half-edge data structure of the FEM domain.
    */
   private HalfEdgeDataStructure femHeds;
+  private IntegrationDomainStrategy intDomainStrategy;
   
   /**
    * Return the heds of the FEM domain.
@@ -59,6 +61,21 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    */
   public void setFemHeds(HalfEdgeDataStructure femHeds) {
     this.femHeds = femHeds;
+  }
+
+  /**
+   * Return the integration domain strategy of the FEM domain.
+   * @return integration domain strategy
+   */
+  public IntegrationDomainStrategy getIntegrationDomainStrategy() {
+    return intDomainStrategy;
+  }
+
+  /**
+   * Set the integration domain strategy of the FEM domain.
+   */
+  public void setIntegrationDomainStragtegy(IntegrationDomainStrategy intDomainStrategy) {
+    this.intDomainStrategy = intDomainStrategy;
   }
 
   @Override

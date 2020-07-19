@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.ConstrainedDelaunay;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -37,29 +38,21 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.Construct
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
-import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.List;
 
 public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   
   private HashSet<Vertex> vertexList; // vertex list of meshfree region
   private LinkedList<Edge> edgeBoundaryList; // vertex list of meshfree region
   private HalfEdgeDataStructure boundaryHE;
-  private DataModel dataModel;
-
-  // Construtor para teste
-  public CoupledMeshfreeFemDataManager(DataModel dm, Model model) {
-    this.edgeBoundaryList = new LinkedList<Edge>();
-    this.vertexList = new HashSet<Vertex>();
-    this.dataModel = dm;
-    this.setModel(model);
-  }
 
   public CoupledMeshfreeFemDataManager() {
     this.edgeBoundaryList = new LinkedList<Edge>();
@@ -70,17 +63,15 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     this.setModel(model);
     this.edgeBoundaryList = new LinkedList<Edge>();
     this.vertexList = new HashSet<Vertex>();
-    this.dataModel = new DataModel();
   }
   
   @Override
   public void init() {
     // TODO Auto-generated method stub
-    
   }
   
   public void modifyCoupledMeshfreeFemModel(ArrayList<Element> elem) {
-    
+    List<Face> replacedFaceList = new LinkedList<Face>();
     Iterator<Element> elemIterator = elem.iterator();
     while (elemIterator.hasNext()) {
       Element element = (Element) elemIterator.next();
@@ -91,9 +82,18 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       }      
       
       // get the face of the element and set the attributes
-      Face f = this.findFaceByPoints(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds(), pList);
-//      Face f = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getFace(element.getLabel());
-
+      Face f = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getFace(element.getLabel());
+      if (f == null) {
+        f = this.findFaceByPoints(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds(), pList);
+      } 
+      
+      HashMap<String, Object> fAttributes = new HashMap<String, Object>();
+      fAttributes.put("AnalysisModel", element.getAnalysisModel());
+      fAttributes.put("ConstituiveModel", element.getConstitutiveModel());
+      fAttributes.put("Degeneration", element.getDegenerations().get(0));
+      f.setValues(fAttributes);      
+      replacedFaceList.add(f);
+      
       for (Vertex vertex : f.getVertices()) {
         this.vertexList.add(vertex);
       }
@@ -107,7 +107,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     this.createMeshfreeHalfedgeDataStructure();
 
     // face attibutes
-    this.faceAttributes();
+    this.faceAttributes(replacedFaceList);
     
     // create the meshfree integration domains
     this.createIntegrationDomains();
@@ -144,19 +144,18 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     return f;
   }
   
-  
   /**
    * This method creates the meshfree half-edge data structure 
    */
   public void createMeshfreeHalfedgeDataStructure() {
     // Construct the half-edge data structure for the boundary
     this.boundaryHE = new HalfEdgeDataStructure();
-    double averageBoundaryLength = averageBoundaryLength();
+    double largerBoundaryLength = largerBoundaryLength();
     ConstructFace cf = new ConstructFace(this.boundaryHE);
     cf.addFaceByEdges(this.edgeBoundaryList);
     Boundary boundary = new Boundary(this.boundaryHE);
-    boundary.divideBoundary(averageBoundaryLength);
-    double tol = averageBoundaryLength * 0.000000001;
+    boundary.divideBoundary(largerBoundaryLength);
+    double tol = largerBoundaryLength * 0.000000001;
     ConstrainedDelaunay delaunay = new ConstrainedDelaunay(new LinkedList<Vertex>(this.vertexList));
     delaunay.setTolerance(tol);
     delaunay.compute();
@@ -166,25 +165,28 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).setDomainTopology(delaunay.fillHalfEdge());
   }
   
-  
-  private void faceAttributes() {
+  private void faceAttributes(List<Face> fList) {
     Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology().getFacesList().iterator();
     while (faceIterator.hasNext()) {
       Face face = (Face) faceIterator.next();
-      face.setValues(this.dataModel.getFacesAttributes());
+      Vertex centroid = ComputationalGeometry.barycentre(face.getVertices());
+      for (int i = 0; i < fList.size(); i++) {
+        Face replacedFace = fList.get(i);
+        if (ComputationalGeometry.isPointInPolygon(centroid.getCoords(), replacedFace.faceToPolygon().getPointsList())) {
+          face.setValues(replacedFace.getValues());
+          break;
+        }
+      }
     }
   }
-  
   
   /**
    * This method is responsible to create the integration domains
    */
   public void createIntegrationDomains() {
-    // start the data model to create the smoothed domains
-    this.dataModel.getIntegrationDomainsStrategy().setDomainDataStructure(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology());
-    this.dataModel.getIntegrationDomainsStrategy().setModel(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()));
-    this.dataModel.getIntegrationDomainsStrategy().generateIntegrationDomains();
-    
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().setDomainDataStructure(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology());
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().setModel(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()));
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().generateIntegrationDomains();
   }
   
   /**
@@ -242,14 +244,17 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
   
   /**
-   * Calculates the avarege boundary length
-   * @return double average boundary length
+   * Calculates the larger boundary length
+   * @return double larger boundary length
    */
-  private double averageBoundaryLength() {
-    double abl = 0.0;
+  private double largerBoundaryLength() {
+    double lbl = 0.0;
     for (Edge edge : this.edgeBoundaryList) {
-      abl = abl + edge.getLength();
+      double edgeLength = edge.getLength();
+      if (lbl < edgeLength) {
+       lbl = edgeLength;
+      }
     }
-    return abl/this.edgeBoundaryList.size();
+    return lbl;
   }
 }

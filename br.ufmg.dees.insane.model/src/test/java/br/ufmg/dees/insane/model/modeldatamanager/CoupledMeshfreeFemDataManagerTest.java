@@ -15,8 +15,6 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstMod
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
-import br.ufmg.dees.insane.model.datamodel.DataModel;
-import br.ufmg.dees.insane.model.datamodel.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
@@ -27,7 +25,6 @@ import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPim;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 
@@ -41,7 +38,6 @@ public class CoupledMeshfreeFemDataManagerTest {
   private HalfEdgeDataStructure originalHeds;
   private HalfEdgeDataStructure femHeds;
   private CoupledSmoothedPimMeshfreeFemModel coupledModel;
-  private DataModel dataModel;
   private ArrayList<Element> eList;
   
   /**
@@ -121,6 +117,12 @@ public class CoupledMeshfreeFemDataManagerTest {
     n18.setLabel("18");
     n18.setVertex(v18);
     n18.setPoint(v18.getCoords());
+
+    // Model informations
+    AnalysisModel am = new PlaneStressMeshfree();
+    ProblemDriver pd = new SmoothedPim();
+    ConstitutiveModel cm = new LinearElasticConstModel();
+    Degeneration dg = new PrescribedDegeneration();
     
     // Elements
     Element e7 = new Triangular();
@@ -128,36 +130,57 @@ public class CoupledMeshfreeFemDataManagerTest {
     e7.addNode(n6);
     e7.addNode(n12);
     e7.addNode(n11);
+    e7.setAnalysisModel(am);
+    e7.setConstitutiveModel(cm);
+    e7.addDegeneration(dg);
     Element e16 = new Triangular();
     e16.setLabel("16");
     e16.addNode(n6);
     e16.addNode(n7);
     e16.addNode(n12);
+    e16.setAnalysisModel(am);
+    e16.setConstitutiveModel(cm);
+    e16.addDegeneration(dg);
     Element e11 = new Triangular();
     e11.setLabel("11");
     e11.addNode(n7);
     e11.addNode(n13);
     e11.addNode(n12);
+    e11.setAnalysisModel(am);
+    e11.setConstitutiveModel(cm);
+    e11.addDegeneration(dg);
     Element e19 = new Triangular();
     e19.setLabel("19");
     e19.addNode(n7);
     e19.addNode(n8);
     e19.addNode(n13);
+    e19.setAnalysisModel(am);
+    e19.setConstitutiveModel(cm);
+    e19.addDegeneration(dg);
     Element e21 = new Triangular();
     e21.setLabel("21");
     e21.addNode(n8);
     e21.addNode(n14);
     e21.addNode(n13);
+    e21.setAnalysisModel(am);
+    e21.setConstitutiveModel(cm);
+    e21.addDegeneration(dg);
     Element e22 = new Triangular();
     e22.setLabel("22");
     e22.addNode(n13);
     e22.addNode(n14);
     e22.addNode(n18);
+    e22.setAnalysisModel(am);
+    e22.setConstitutiveModel(cm);
+    e22.addDegeneration(dg);
     Element e28 = new Triangular();
     e28.setLabel("28");
     e28.addNode(n13);
     e28.addNode(n18);
     e28.addNode(n12);
+    e28.setAnalysisModel(am);
+    e28.setConstitutiveModel(cm);
+    e28.addDegeneration(dg);
     
     eList = new ArrayList<Element>();
     eList.add(e7);
@@ -202,29 +225,13 @@ public class CoupledMeshfreeFemDataManagerTest {
     
     coupledModel = new CoupledSmoothedPimMeshfreeFemModel();
     IntegrationDomainStrategy intDomStrategy = new NsPimTriangular2dStrategy();
-    AnalysisModel am = new PlaneStressMeshfree();
-    ProblemDriver pd = new SmoothedPim();
-    ConstitutiveModel cm = new LinearElasticConstModel();
-    Degeneration dg = new PrescribedDegeneration();
-    
+
     coupledModel.setGlobalAnalysisModel(am);
     coupledModel.setProblemDriver(pd);
     coupledModel.add(cm);
     coupledModel.add(dg);
     coupledModel.setFemHeds(femHeds);
-    
-    dataModel = new DataModel();
-    dataModel.setIntegrationDomainsStrategy(intDomStrategy);
-    dataModel.addDiscreteModelParameters("Degeneration", dg);
-    dataModel.addDiscreteModelParameters("AnalysisModel", am);
-    dataModel.addDiscreteModelParameters("ConstituiveModel", cm);
-    dataModel.addDiscreteModelParameters("ProblemDriver", pd);
-    
-    HashMap<String, Object> fAttributes = new HashMap<String, Object>();
-    fAttributes.put(DataModel.ANALYSIS_MODEL, am);
-    fAttributes.put(DataModel.CONSTITUTIVE_MODEL, cm);
-    fAttributes.put(DataModel.DEGENERATION, dg);
-    dataModel.setFacesAttributes(fAttributes);
+    coupledModel.setIntegrationDomainStragtegy(intDomStrategy);
   }
   
   @Test
@@ -249,13 +256,13 @@ public class CoupledMeshfreeFemDataManagerTest {
     eList.add(e7);
     
     CoupledMeshfreeFemDataManager cmfdm = new CoupledMeshfreeFemDataManager();
+    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T21"));
     cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T16"));
     cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T7"));
     cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T11"));
     cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T19"));
     cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T28"));
     cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T22"));
-    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T21"));
     
     int numberOfTheCorrectEdgesOnBondary = 0;
 
@@ -275,7 +282,7 @@ public class CoupledMeshfreeFemDataManagerTest {
   
   @Test
   public void testModifyCoupledMeshfreeFemModel() {
-    CoupledMeshfreeFemDataManager cmfdm = new CoupledMeshfreeFemDataManager(this.dataModel, this.coupledModel);
+    CoupledMeshfreeFemDataManager cmfdm = new CoupledMeshfreeFemDataManager(this.coupledModel);
     cmfdm.modifyCoupledMeshfreeFemModel(this.eList);
     System.out.println(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomains().size());
     assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-6").getIntegrationCells().size(), 6, 0);
