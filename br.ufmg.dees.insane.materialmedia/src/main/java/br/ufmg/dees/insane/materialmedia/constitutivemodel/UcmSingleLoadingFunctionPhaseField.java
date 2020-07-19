@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegrad
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -131,96 +132,62 @@ public class UcmSingleLoadingFunctionPhaseField extends UcmSingleLoadingFunction
   @Override //pensar sobre //se eu implento assim nao preciso do mountCs --->pensar
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
+    this.historicalVariable(e, am, mat, cv, previous);
     double phi = e.getElement(0);
     double phix = e.getElement(1);
     double phiy = e.getElement(2);
-    cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, phi);
-    cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, phix);
-    cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, phiy);
-    double ymax = (Double) cv.get(MonPFIsotropicConstModel.Y_MAX);
+    /*cv.put(SlfepCmVonMisesPhaseField.PHI, phi);//isso já é feito no filtro
+    cv.put(SlfepCmVonMisesPhaseField.PHI_X, phix);
+    cv.put(SlfepCmVonMisesPhaseField.PHI_Y, phiy);*/
+    double ymax = (Double) cv.get(SlfepCmVonMisesPhaseField.Y_MAX);
     double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
     double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
     GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
     IVector stressStandard = null;
     IVector stress = new IVector(6);
-    stress.setElement(0, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
-    stress.setElement(1, 2 * gc * l0 * phix / alpha.getC0());
-    stress.setElement(2, 2 * gc * l0 * phiy / alpha.getC0());
+    stress.setElement(3, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
+    stress.setElement(4, 2 * gc * l0 * phix / alpha.getC0());
+    stress.setElement(5, 2 * gc * l0 * phiy / alpha.getC0());
     if (cv.containsKey(UnifiedConstitutiveModelFilter.STRESS_TENSOR)) {
       Tensor s = (Tensor) cv.get(UnifiedConstitutiveModelFilter.STRESS_TENSOR);
       stressStandard = am.getActiveDualInternalVariablesVector(s.getTensor());
-      stress.setElement(3, stressStandard.getElement(0));
-      stress.setElement(4, stressStandard.getElement(1));
-      stress.setElement(5, stressStandard.getElement(2));
-    } else {
-      IMatrix secantTensor = this.mountCs(am, mat, cv);//essa parte acho que nao funcionaria assim
-      stress = secantTensor.mul(e);
-    }
-    return stress;
-  }
-  
-  //metodo original  
-  public IVector mountDualInternalVariableVector1(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
-    IVector stress = null;
-    if (cv.containsKey(UnifiedConstitutiveModelFilter.STRESS_TENSOR)) {
-      Tensor s = (Tensor) cv.get(UnifiedConstitutiveModelFilter.STRESS_TENSOR);
-      stress = am.getActiveDualInternalVariablesVector(s.getTensor());
     } else {
       IMatrix secantTensor = this.mountCs(am, mat, cv);
-      stress = secantTensor.mul(e);
+      IVector aux = new IVector(3);
+      aux.setElement(0, e.getElement(0)); //this could be doing using the size of standar internal variables
+      aux.setElement(1, e.getElement(1));
+      aux.setElement(2, e.getElement(2));
+      stressStandard = secantTensor.mul(aux); 
     }
+    stress.setElement(0, stressStandard.getElement(0));
+    stress.setElement(1, stressStandard.getElement(1));
+    stress.setElement(2, stressStandard.getElement(2));
     return stress;
   }
   
-  @Override
-  public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    IMatrix aux = super.mountCs(am, mat, cv); //here is the global standard secant matrix
-    double phi = (Double) cv.get(SlfepCmVonMisesPhaseField.PHI); 
-    //IMatrix aux = am.getDualInternalVariablesOperator(mat.getPs());
-    IMatrix dSG = new IMatrix(6,6);
-    for (int i = 0; i < 3; i++) {
-      for (int j = 0; j < 3; j++) {
-        dSG.setElement(i, j, aux.getElement(i, j));
-      }
+  public void historicalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    //Calculating psi0
+    double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
+    double v = (Double) mat.getMaterialValues(Material.POISSON);
+    double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
+    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
+    IMatrix values = r3.getD();
+    double tr = values.getElement(0, 0) + values.getElement(1, 1) + values.getElement(2, 2);
+    double psi0 = 0.5 * lambda * tr * tr;
+    double ei2 = values.getElement(0, 0) * values.getElement(0, 0) + values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2);
+    double mi = (Double) mat.getShearModulus();
+    psi0 = psi0 + mi * ei2;
+    cv.put(SlfepCmVonMisesPhaseField.PSI_0, psi0);
+    
+    //Computing historical variable
+    double ycur = psi0;
+    double ymax = (Double)previous.get(SlfepCmVonMisesPhaseField.Y_MAX);
+    if (ycur > ymax) {
+      cv.put(SlfepCmVonMisesPhaseField.Y_MAX, ycur);
+    } else {
+      cv.put(SlfepCmVonMisesPhaseField.Y_MAX, ymax);
     }
-    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-    dSG.scale(g.getFunctionValue(phi));
-    double ymax = (Double) cv.get(SlfepCmVonMisesPhaseField.Y_MAX);
-    double c0 = ((PhaseFieldGeneralMaterial) mat).getAlpha().getC0();
-    double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
-    double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
-    GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
-    dSG.setElement(3, 3, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
-    dSG.setElement(4, 4, 2 * l0 * gc / c0);
-    dSG.setElement(5, 5, 2 * l0 * gc / c0);
-    return dSG;
-
   }
-  
-  public IMatrix mountCsPhaseField(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    //IMatrix aux = super.mountCs(am, mat, cv); //here is the global standard secant matrix
-    double phi = (Double) cv.get(SlfepCmVonMisesPhaseField.PHI); 
-    //IMatrix aux = am.getDualInternalVariablesOperator(mat.getPs());
-    /*IMatrix dSG = new IMatrix(6,6);
-    for (int i = 0; i < 3; i++) {
-      for (int j = 0; j < 3; j++) {
-        dSG.setElement(i, j, aux.getElement(i, j));
-      }
-    }*/
-    IMatrix dSG = new IMatrix(3,3);
-    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-    //dSG.scale(g.getFunctionValue(phi));
-    double ymax = (Double) cv.get(SlfepCmVonMisesPhaseField.Y_MAX);
-    double c0 = ((PhaseFieldGeneralMaterial) mat).getAlpha().getC0();
-    double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
-    double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
-    GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
-    dSG.setElement(0, 0, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
-    dSG.setElement(1, 1, 2 * l0 * gc / c0);
-    dSG.setElement(2, 2, 2 * l0 * gc / c0);
-    return dSG;
 
-  }
 }
