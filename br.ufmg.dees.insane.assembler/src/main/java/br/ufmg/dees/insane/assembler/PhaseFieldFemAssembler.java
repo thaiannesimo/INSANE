@@ -202,6 +202,30 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     return (aux);
   }
   
+  /**
+   * This method mounts the phase-field residual referring to non restricted degrees of freedom (Positive equations).
+   * @return Vector with phase-field residual.
+   * @throws Exception
+   */
+  public IVector getPFResidualUnknowPhi() throws Exception {
+    IVector efv = new IVector(this.getSizeOfXufi());
+    efv.zero();
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int[] redEquations = this.getPFElementEquations(element);
+      IVector elemResidual = ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).residualPhaseField(element);
+      for (int i = 0; i < elemResidual.getSize(); i++) {
+        int a = redEquations[i];
+        if (a > 0) {
+          efv.setElement(a - 1, efv.getElement(a - 1) + elemResidual.getElement(i));
+        }
+      }
+    }
+    return (efv);
+  }
+
+  
   @Override
   public void initEquations() {
     this.setSizeOfXufi(0);
