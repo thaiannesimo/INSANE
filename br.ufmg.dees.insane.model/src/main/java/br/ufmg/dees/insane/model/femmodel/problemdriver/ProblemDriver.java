@@ -615,8 +615,8 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals(GFemPhysicallyNonLinear.class.getSimpleName())) {
       return new GFemPhysicallyNonLinear();
     }
-    if (s.equals(PhaseFieldNonLinear.class.getSimpleName())) {
-    return new PhaseFieldNonLinear();
+    if (s.equals(PhaseFieldPhysicallyNonLinear.class.getSimpleName())) {
+    return new PhaseFieldPhysicallyNonLinear();
     }
     if (s.equals("ReissnerMindlinThinPlate")) {
       return new ReissnerMindlinThinPlate();

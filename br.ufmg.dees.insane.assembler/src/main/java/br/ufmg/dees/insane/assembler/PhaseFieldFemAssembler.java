@@ -4,7 +4,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredCo
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldNonLinear;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -214,7 +214,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     while (elements.hasNext()) {
       Element element = elements.next();
       int[] redEquations = this.getPFElementEquations(element);
-      IVector elemResidual = ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).getResidualPhaseField(element);
+      IVector elemResidual = ((PhaseFieldPhysicallyNonLinear) this.getModel().getProblemDriver()).getResidualPhaseField(element);
       for (int i = 0; i < elemResidual.getSize(); i++) {
         int a = redEquations[i];
         if (a > 0) {
@@ -273,7 +273,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
       node.setNodeValues(Node.ADDITIONAL_EQUATIONS, additionalEquations); 
     }
     
-    Node.setNodeLabels(Node.ADDITIONAL_STATE_VARIABLE, ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).getAdditionalStateVariableLabel());
+    Node.setNodeLabels(Node.ADDITIONAL_STATE_VARIABLE, ((PhaseFieldPhysicallyNonLinear) this.getModel().getProblemDriver()).getAdditionalStateVariableLabel());
     
     
   }

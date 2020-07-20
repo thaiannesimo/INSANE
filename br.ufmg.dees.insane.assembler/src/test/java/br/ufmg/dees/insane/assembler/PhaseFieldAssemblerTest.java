@@ -11,7 +11,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldNonLinear;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -125,7 +125,7 @@ public class PhaseFieldAssemblerTest {
     node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
     model.add(node);
     assembler.setModel(model);
-    PhaseFieldNonLinear pd = new PhaseFieldNonLinear();
+    PhaseFieldPhysicallyNonLinear pd = new PhaseFieldPhysicallyNonLinear();
     model.setProblemDriver(pd);
     assembler.initAditionalKeys();
     assembler.numberEquations();;

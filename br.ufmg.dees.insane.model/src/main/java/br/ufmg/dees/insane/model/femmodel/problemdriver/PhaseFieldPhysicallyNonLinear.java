@@ -22,7 +22,7 @@ import java.util.ListIterator;
  * @since July, 2020
  *
  */
-public class PhaseFieldNonLinear extends PhysicallyNonLinear {
+public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
   
   /**
    * A method to obtain a descritive text for the additional state variable.
