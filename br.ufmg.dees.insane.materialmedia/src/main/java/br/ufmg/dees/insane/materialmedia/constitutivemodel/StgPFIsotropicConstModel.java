@@ -78,7 +78,7 @@ public class StgPFIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     return s;
   }
   
-
+  @Override
   public IMatrix mountPFCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix c = new IMatrix(3,3);
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
@@ -93,6 +93,7 @@ public class StgPFIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     return c;
   }
   
+  @Override
   public IMatrix mountPFCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix c = new IMatrix(3,3);
     double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
@@ -108,7 +109,8 @@ public class StgPFIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     
     return c;
   }
-
+  
+  @Override
   public IVector mountPFDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     double phi = e.getElement(0);
     double phix = e.getElement(1);
