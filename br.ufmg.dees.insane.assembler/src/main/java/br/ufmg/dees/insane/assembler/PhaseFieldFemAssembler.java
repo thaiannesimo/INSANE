@@ -214,7 +214,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     while (elements.hasNext()) {
       Element element = elements.next();
       int[] redEquations = this.getPFElementEquations(element);
-      IVector elemResidual = ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).residualPhaseField(element);
+      IVector elemResidual = ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).getResidualPhaseField(element);
       for (int i = 0; i < elemResidual.getSize(); i++) {
         int a = redEquations[i];
         if (a > 0) {

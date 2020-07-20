@@ -37,7 +37,7 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
    * @param e Element.
    * @return A Vector with the residual phase-field.
    */
-  public IVector residualPhaseField(Element e) {
+  public IVector getResidualPhaseField(Element e) {
     int sizeOfResidualVector = e.getIncidence().size();
     IVector res = new IVector (sizeOfResidualVector);
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
