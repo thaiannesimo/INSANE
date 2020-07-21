@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
@@ -766,7 +767,7 @@ public interface Assembler {
      */
     public static Assembler createInstance(Model m, SolverType solverType, String solutionName) {
       
-      if ((m instanceof FemModel) && (solutionName.equals("PhaseFieldStaticEquilibriumPath"))) {
+      if ((m instanceof FemModel) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
         return new PhaseFieldFemAssembler();
       }
 
