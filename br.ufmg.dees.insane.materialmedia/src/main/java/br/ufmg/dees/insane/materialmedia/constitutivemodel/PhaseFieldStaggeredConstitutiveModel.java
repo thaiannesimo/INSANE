@@ -13,7 +13,7 @@ import java.util.HashMap;
  * @since July, 2020
  *
  */
-public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveModel {
+public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveModel implements PhaseFieldConstitutiveModel{
   
   public static final String STRAINS = "STRAINS";
   
@@ -29,41 +29,13 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
   
   public static final String PHI_Y = "PHI_Y";
   
-  public static boolean isDisplacement;
-  
-  /**
-   * The phase-field constitutive tangent matrix for staggered solver, used in phase-field.
-   * @param am AnalysisModel.
-   * @param mat PhaseFieldGeneralMaterial.
-   * @param cv A hashmap with constitutive model values.
-   * @return Tangent phase-field constitutive matrix.
-   * @throws Exception
-   */
+  @Override
   public abstract IMatrix mountPfCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
   
-  /**
-   * The phase-field constitutive secant matrix for staggered solver, used in phase-field.
-   * @param am AnalysisModel.
-   * @param mat PhaseFieldGeneralMaterial.
-   * @param cv A hashmap with constitutive model values.
-   * @return Secant phase-field constitutive matrix.
-   * @throws Exception
-   */
+  @Override
   public abstract IMatrix mountPfCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
   
-  /**
-   * Mounts the matrix of the dual internal variable for the phase-field internal variable.
-   * 
-   * @param e A vector representing the material point internal variable.
-   * @param am The analysis model of the constitutiveModel owner.
-   * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel
-   *          owner.
-   * @param previous A HashMap with constitutive variables that must be stored.
-   * @return The matrix of the dual internal variable for the informed internal
-   *         variable.
-   * @throws Exception
-   */
+  @Override
   public abstract IVector mountPfDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
   
   
