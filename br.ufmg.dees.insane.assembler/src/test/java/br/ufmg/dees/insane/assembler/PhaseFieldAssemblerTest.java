@@ -246,7 +246,7 @@ public class PhaseFieldAssemblerTest {
    */
   @Test
   public void testGetPFElementEquations() {
-    int[] equation = assembler.getPFElementEquations(model.getElement("element"));
+    int[] equation = assembler.getPfElementEquations(model.getElement("element"));
     
     assertEquals(-1, equation[0], 0.0);
     assertEquals(1, equation[1], 0.0);

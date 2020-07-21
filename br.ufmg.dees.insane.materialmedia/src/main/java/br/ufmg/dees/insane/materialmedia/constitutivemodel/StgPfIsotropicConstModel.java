@@ -18,14 +18,14 @@ import java.util.HashMap;
  * @since July, 2020
  *
  */
-public class StgPFIsotropicConstModel extends PhaseFieldStaggeredConstitutiveModel {
+public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveModel {
   
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     if (isDisplacement) {
       return this.mountDispCt(am, mat, cv);
     } else {
-      return this.mountPFCt(am, mat, cv);
+      return this.mountPfCt(am, mat, cv);
     }
   }
 
@@ -79,7 +79,7 @@ public class StgPFIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
   }
   
   @Override
-  public IMatrix mountPFCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+  public IMatrix mountPfCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix c = new IMatrix(3,3);
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
     GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
@@ -94,7 +94,7 @@ public class StgPFIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
   }
   
   @Override
-  public IMatrix mountPFCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+  public IMatrix mountPfCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix c = new IMatrix(3,3);
     double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
     double ymax = (Double) cv.get(MonPFIsotropicConstModel.Y_MAX);
@@ -111,7 +111,7 @@ public class StgPFIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
   }
   
   @Override
-  public IVector mountPFDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  public IVector mountPfDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     double phi = e.getElement(0);
     double phix = e.getElement(1);
     double phiy = e.getElement(2);

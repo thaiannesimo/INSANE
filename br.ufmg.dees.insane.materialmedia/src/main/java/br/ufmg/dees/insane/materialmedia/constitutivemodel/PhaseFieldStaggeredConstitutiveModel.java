@@ -39,7 +39,7 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
    * @return Tangent phase-field constitutive matrix.
    * @throws Exception
    */
-  public abstract IMatrix mountPFCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
+  public abstract IMatrix mountPfCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
   
   /**
    * The phase-field constitutive secant matrix for staggered solver, used in phase-field.
@@ -49,7 +49,7 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
    * @return Secant phase-field constitutive matrix.
    * @throws Exception
    */
-  public abstract IMatrix mountPFCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
+  public abstract IMatrix mountPfCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
   
   /**
    * Mounts the matrix of the dual internal variable for the phase-field internal variable.
@@ -64,7 +64,7 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
    *         variable.
    * @throws Exception
    */
-  public abstract IVector mountPFDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
+  public abstract IVector mountPfDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
   
   
   

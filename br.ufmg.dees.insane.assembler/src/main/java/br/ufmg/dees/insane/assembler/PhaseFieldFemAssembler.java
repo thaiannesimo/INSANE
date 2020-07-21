@@ -70,12 +70,12 @@ public class PhaseFieldFemAssembler extends FemAssembler {
    * @return Phase-field incremental Cuu.
    * @throws Exception
    */
-  public IMatrix getPFIncrementalCuu() throws Exception {
+  public IMatrix getPfIncrementalCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXufi(), this.getSizeOfXufi());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
-      int[] redEquations = this.getPFElementEquations(element);
+      int[] redEquations = this.getPfElementEquations(element);
       IMatrix c = element.getIncrementalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < redEquations.length; i++) {
@@ -144,7 +144,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
    * @param e Element
    * @return int array with phase-field element equations.
    */
-  protected int[] getPFElementEquations(Element e) {
+  protected int[] getPfElementEquations(Element e) {
     int numberOfNodes = e.getIncidence().size();
     int[] equations = new int[numberOfNodes];
     ElementNode node;
@@ -207,14 +207,14 @@ public class PhaseFieldFemAssembler extends FemAssembler {
    * @return Vector with phase-field residual.
    * @throws Exception
    */
-  public IVector getPFResidualUnknowPhi() throws Exception {
+  public IVector getPfFp() throws Exception {
     IVector efv = new IVector(this.getSizeOfXufi());
     efv.zero();
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
-      int[] redEquations = this.getPFElementEquations(element);
-      IVector elemResidual = ((PhaseFieldPhysicallyNonLinear) this.getModel().getProblemDriver()).getResidualPhaseField(element);
+      int[] redEquations = this.getPfElementEquations(element);
+      IVector elemResidual = ((PhaseFieldPhysicallyNonLinear) this.getModel().getProblemDriver()).getPfF(element);
       for (int i = 0; i < elemResidual.getSize(); i++) {
         int a = redEquations[i];
         if (a > 0) {

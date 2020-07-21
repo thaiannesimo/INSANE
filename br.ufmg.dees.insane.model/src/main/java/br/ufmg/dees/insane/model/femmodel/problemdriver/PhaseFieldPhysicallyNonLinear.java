@@ -37,7 +37,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
    * @param e Element.
    * @return A Vector with the residual phase-field.
    */
-  public IVector getResidualPhaseField(Element e) {
+  public IVector getPfF(Element e) {
     int sizeOfResidualVector = e.getIncidence().size();
     IVector res = new IVector (sizeOfResidualVector);
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
@@ -87,7 +87,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
     if (PhaseFieldStaggeredConstitutiveModel.isDisplacement) {
       return super.getIncrementalC(e);
     } else {
-      return this.getPFIncrementalC(e);
+      return this.getPfIncrementalC(e);
     }
   }
   
@@ -97,7 +97,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
    * @return Stifness matrix c
    * @throws Exception
    */
-  public IMatrix getPFIncrementalC(Element e) throws Exception {
+  public IMatrix getPfIncrementalC(Element e) throws Exception {
     int matrixSize = e.getIncidence().size();
     IMatrix stiffnessMatrix = new IMatrix(matrixSize, matrixSize);
     IMatrix finalStiffnessMatrix = new IMatrix(matrixSize, matrixSize);
