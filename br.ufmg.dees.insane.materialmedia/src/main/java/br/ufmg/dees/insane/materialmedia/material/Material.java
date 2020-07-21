@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMises
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsModifiedDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForceMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
@@ -106,6 +107,9 @@ public abstract class Material implements Serializable, Documentable {
 
   /** The values of this Material. */
   private HashMap<String, Double> materialValues;
+  
+  /** The geometry of the microcontinuum (RVE) of this Material. */
+  private String microcontinuumGeometry;
 
   /* The keys for the map */
 
@@ -361,15 +365,9 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new ConcreteSun1993());
     imats.add(new Leukart());
     imats.add(new LeukartRammMaterial());
-    imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0));
-    // Default parameters for steel:
-    // E = 2.0e8 kN/m2;
-    // G = 7.7e7 kN/m2;
-    // ni = 0.3;
-    // shearFactor = 1.0;
-    // thermal dilatation coeff. = 1.2e-5 1/C;
-    // density = 7850.0 kg/m3
-    imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7));
+    imats.add(new LinearElasticIsotropic(2.4e7, 1.0e7, 0.2, 1.0, 1.0e-5, 2500.0));
+    imats.add(new MicromorphicLinearElasticIsotropic(4956667.0, 5830000.0, 8330000.0, 6670000.0, 4167000.0, 1706667.0, 10200000.0, 1850.0, 3083.0, 3083.0, 3400.0, 1667.0, 4267.0, 16750.0, 12375.0, 12375.0, 10200.0, 12375.0));
+    imats.add(new LinearElasticOrthotropic(2.4e7, 2.4e7, 2.4e7, 0.2, 0.2, 0.2, 1.0e7, 1.0e7, 1.0e7));
     imats.add(new LinearPlasticIsotropic());
     imats.add(new Ozbolt());
     imats.add(new PolarLinearElasticIsotropic());
@@ -400,7 +398,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new FmbmPopovicsIngraffeaModified(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 1.0, 0.05, 0.5, 0.0, 0.0, 0.0, 0.0));
     imats.add(new FmbmPopovicsIngraffeaModifiedMovingFocalPoint(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 1.0, 0.05, 0.5, 0.0, 0.0, 0.0, 0.0));
     //livia end
-    imats.add(new FmbmCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
+    imats.add(new FmbmCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.0001, 0.05));
     imats.add(new FmbmShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0));
     imats.add(new FmbmStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05));
     imats.add(new FmbmTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05));
@@ -419,6 +417,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial());
     imats.add(new SimoJuMaterial(20000.0, 0.2));
     imats.add(new SimoJuMicropolarMaterial());
+    imats.add(new SimoJuMicromorphicMaterial(4956667.0, 5830000.0, 8330000.0, 6670000.0, 4167000.0, 1706667.0, 10200000.0, 1850.0, 3083.0, 3083.0, 3400.0, 1667.0, 4267.0, 16750.0, 12375.0, 12375.0, 10200.0, 12375.0));
     imats.add(new IfiMaterial(20000.0, 0.2));
     imats.add(new JuMaterial(20000.0, 0.2));
     imats.add(new JuMicropolarMaterial());
@@ -432,8 +431,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 2000.0, 0.1, 1.25, 0.1));
     imats.add(new ThermoForceMaterial(20000.0, 0.2));
     imats.add(new PseudoRankineDamage(20000.0, 0.2, 2.0, 0.05, 5.0, 0.00002));
-    imats.add(
-        new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3, 5.0, 0.75, 0.00007, 1.85, 0.0005, 0.75, 5.043, 2.0, 0.002, 2.25, 0.3333, 3.5, 0.0025, 3.0, 9.1, 370.0, 0.3));
+    imats.add(new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3, 5.0, 0.75, 0.00007, 1.85, 0.0005, 0.75, 5.043, 2.0, 0.002, 2.25, 0.3333, 3.5, 0.0025, 3.0, 9.1, 370.0, 0.3));
     imats.add(new VolumetricMaterial(20000.0, 0.2));
     imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2));
     imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67));
@@ -476,6 +474,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (LinearElasticIsotropic.class.getSimpleName().equals(mat)) {
       material = new LinearElasticIsotropic();
+    }
+    if (MicromorphicLinearElasticIsotropic.class.getSimpleName().equals(mat)) {
+      material = new MicromorphicLinearElasticIsotropic();
     }
     if (PolarLinearElasticIsotropic.class.getSimpleName().equals(mat)) {
       material = new PolarLinearElasticIsotropic();
@@ -668,6 +669,9 @@ public abstract class Material implements Serializable, Documentable {
     if (SimoJuMicropolarMaterial.class.getSimpleName().equals(mat)) {
       material = new SimoJuMicropolarMaterial();
     }
+    if (SimoJuMicromorphicMaterial.class.getSimpleName().equals(mat)) {
+      material = new SimoJuMicromorphicMaterial();
+    }
     if (LemaitreMaterial.class.getSimpleName().equals(mat)) {
       material = new LemaitreMaterial();
     }
@@ -749,6 +753,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (mat instanceof LinearElasticIsotropic) {
       return LinearElasticIsotropic.class.getSimpleName();
+    }
+    if (mat instanceof MicromorphicLinearElasticIsotropic) {
+      return MicromorphicLinearElasticIsotropic.class.getSimpleName();
     }
     if (mat instanceof PolarLinearElasticIsotropic) {
       return PolarLinearElasticIsotropic.class.getSimpleName();
@@ -909,6 +916,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof SimoJuMicropolarMaterial) {
       return SimoJuMicropolarMaterial.class.getSimpleName();
     }
+    if (mat instanceof SimoJuMicromorphicMaterial) {
+      return SimoJuMicromorphicMaterial.class.getSimpleName();
+    }
     if (mat instanceof LemaitreMaterial) {
       return LemaitreMaterial.class.getSimpleName();
     }
@@ -1005,6 +1015,9 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     if (mat instanceof LinearElasticIsotropic) {
+      return false;
+    }
+    if (mat instanceof MicromorphicLinearElasticIsotropic) {
       return false;
     }
     if (mat instanceof PolarLinearElasticIsotropic) {
@@ -1195,6 +1208,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof SimoJuMicropolarMaterial) {
       return true;
     }
+    if (mat instanceof SimoJuMicromorphicMaterial) {
+      return true;
+    }
     if (mat instanceof LemaitreMaterial) {
       return true;
     }
@@ -1283,6 +1299,24 @@ public abstract class Material implements Serializable, Documentable {
     double elasticity = this.getMaterialValues(Material.ELASTICITY);
     double poisson = this.getMaterialValues(Material.POISSON);
     return am.getBulkModulus(elasticity, poisson);
+  }
+
+  /**
+   * Return the MicrocontinuumGeometry.
+   * 
+   * @return the microcontinuumGeometry the MicrocontinuumGeometry.
+   */
+  public String getMicrocontinuumGeometry() {
+    return microcontinuumGeometry;
+  }
+
+  /**
+   * Set the MicrocontinuumGeometry to microcontinuumGeometry.
+   * 
+   * @param microcontinuumGeometry the microcontinuumGeometry to set
+   */
+  public void setMicrocontinuumGeometry(String microcontinuumGeometry) {
+    this.microcontinuumGeometry = microcontinuumGeometry;
   }
 
 }
