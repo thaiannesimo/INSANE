@@ -58,12 +58,13 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     double ymax = (Double)previous.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
     if (ycur > ymax) {
       cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, ycur);
+      ymax = ycur;
     } else {
       cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, ymax);
     }
     
     //For a historical based solver
-    cv.put(PhaseFieldStaggeredConstitutiveModel.Y, PhaseFieldStaggeredConstitutiveModel.Y_MAX);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.Y, ymax);
     
     IMatrix cs = this.mountCs(am, mat, cv);
     IVector s = cs.mul(e);
@@ -103,23 +104,13 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
   }
   
   @Override
-  public IVector mountPfDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  public void updatePfDualInternalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     double phi = e.getElement(0);
     double phix = e.getElement(1);
     double phiy = e.getElement(2);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, phi);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, phix);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, phiy);
-    IVector s = new IVector(3);
-    double ymax = (Double) cv.get(MonPFIsotropicConstModel.Y_MAX);
-    double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
-    double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
-    GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
-    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-    s.setElement(0, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
-    s.setElement(1, 2 * gc * l0 * phix / alpha.getC0());
-    s.setElement(2, 2 * gc * l0 * phiy / alpha.getC0());
-    return s;
   }
   
   @Override

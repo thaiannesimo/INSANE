@@ -35,8 +35,6 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
   @Override
   public abstract IMatrix mountPfCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
   
-  @Override
-  public abstract IVector mountPfDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
   
   
   

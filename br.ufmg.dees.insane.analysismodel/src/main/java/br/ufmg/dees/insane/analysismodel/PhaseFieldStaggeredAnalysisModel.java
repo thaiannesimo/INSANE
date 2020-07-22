@@ -30,6 +30,14 @@ public interface PhaseFieldStaggeredAnalysisModel {
    * @return The reducced B matrix
    */
   public IMatrix getReduccedAdditionalInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
+
+  /**
+   * This method is used to get the transformation matrix related to the ReduccedAdditionalInternalVariablesOperator.
+   * @param d The matrix containing local derivates of shape functions.
+   * @param c The matrix containing nodal coordinates in cartesian system.
+   * @return The transformation matrix
+   */
+  public IMatrix getAdditionalTransformationMatrix(IMatrix d, IMatrix c);
   
   
 

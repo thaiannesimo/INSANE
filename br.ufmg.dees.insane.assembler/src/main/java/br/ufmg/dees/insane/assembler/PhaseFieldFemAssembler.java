@@ -224,6 +224,25 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     }
     return (efv);
   }
+  
+  /**
+   * Sets the specified Phase-Field State Variables to their Nodes.
+   * 
+   * <p>The data in input vector must be stored in the same order of equations.<br>
+   * Ex.: Xu[0] is related to equation 1.
+   * @param xu A IVector containing the state variables.
+   */
+  public void setXufi(IVector xufi) {
+    Node node;
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      int i = 0;
+        if (node.getNodeValues(Node.ADDITIONAL_EQUATIONS).getIntPointValue(i) > 0) {
+          node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).setPointValueAsDouble(i, xufi.getElement(node.getNodeValues(Node.ADDITIONAL_EQUATIONS).getIntPointValue(i) - 1));
+        }
+    }
+  }
 
   
   @Override

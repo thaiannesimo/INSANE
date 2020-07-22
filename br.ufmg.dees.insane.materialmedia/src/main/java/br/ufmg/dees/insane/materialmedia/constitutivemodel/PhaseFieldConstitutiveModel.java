@@ -36,7 +36,7 @@ public interface PhaseFieldConstitutiveModel {
   public abstract IMatrix mountPfCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
   
   /**
-   * Mounts the matrix of the dual internal variable for the phase-field internal variable.
+   * Updates the dual internal variables for phase-field.
    * 
    * @param e A vector representing the material point internal variable.
    * @param am The analysis model of the constitutiveModel owner.
@@ -44,11 +44,9 @@ public interface PhaseFieldConstitutiveModel {
    * @param cv A HashMap with constitutive variables of the constitutiveModel
    *          owner.
    * @param previous A HashMap with constitutive variables that must be stored.
-   * @return The matrix of the dual internal variable for the informed internal
-   *         variable.
    * @throws Exception
    */
-  public abstract IVector mountPfDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
+  public void updatePfDualInternalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
   
   
   

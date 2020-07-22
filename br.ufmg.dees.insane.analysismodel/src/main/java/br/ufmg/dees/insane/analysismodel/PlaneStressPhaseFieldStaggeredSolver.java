@@ -69,6 +69,12 @@ public class PlaneStressPhaseFieldStaggeredSolver extends PlaneStress implements
     return this.getClass().getSimpleName();
   }
   
+  public IMatrix getAdditionalTransformationMatrix(IMatrix dl, IMatrix cN) {
+    IMatrix transf = new IMatrix(cN.getNumRow(), cN.getNumRow());
+    transf.setIdentity();
+    return transf;
+  }
+  
 
 
  

@@ -1,19 +1,109 @@
 package br.ufmg.dees.insane.solution.step;
 
-public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewtonRaphson{
+import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
-  
+public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewtonRaphson {
+
+  private IVector xFi;
+  private IVector initialXFi;
+  private IVector dxFi;
+  private IVector fFi;
+  private int currentIterationFi;
+  private int currentGlobalIteration;
+  private IMatrix cuuFi;
+  private boolean convResultFi;
+  private boolean bothConvergence;
+
   public void execute() throws Exception {
-    
-//    for() {
+    currentGlobalIteration = 1;
+    for (int j = 0; j < numMaxIterations; j++) {
       super.execute();
-//      for() {
-        //iteracoes pF
+      currentIterationFi = 1; 
+      for (int i = 0; i < numMaxIterations; i++) {
+
+        // iteracoes pF
         this.currentIteration = 2;
-//      }
+        xFi = ((PhaseFieldFemAssembler) assembler).getXufi();
+        initialXFi = xFi;
+        dxFi = new IVector(xFi.getSize());
+        fFi = new IVector(xFi.getSize());
+        fFi = ((PhaseFieldFemAssembler) assembler).getPfFp();
+        cuuFi = ((PhaseFieldFemAssembler) assembler).getPfIncrementalCuu();
+
+        // calculating dxFi
+        this.getDxFi();
+
+        xFi.add(dxFi);
+        ((PhaseFieldFemAssembler) assembler).setXufi(xFi);
+        fFi = ((PhaseFieldFemAssembler) assembler).getPfFp();
+        this.setFiConvergence();
+        this.hasChanged();
+        this.setChanged();
+        this.notifyObservers();
+        if (!convResultFi) {
+          currentIterationFi++;
+        } else {
+          this.initialXFi = this.xFi;
+          currentIterationFi = 1;
+          //Atualizar deslocamentos
+        }
+      }
       this.residue();
-//    }
+      this.setBothConvergence();
+      
+      if (bothConvergence) {
+        return;
+      }
+      
+    }
+    
+  }
+
+  private void getDxFi() {
+    LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
+    sel.setSystem(cuuFi, fFi);
+    sel.solveEquations();
+    dxFi = sel.getXVector();
+  }
+
+  public void setFiConvergence() {
+    Convergence conv = new Convergence(tolerance);
+    convResultFi = conv.checkConvergence(dxFi, xFi);
+  }
+  
+  public void setBothConvergence() {
+    Convergence conv = new Convergence(tolerance);
+    bothConvergence = conv.checkConvergence(q, r);
   }
   
   
+
+  
+  
+  public void setInitialXFi(IVector initialXFi) {
+    this.initialXFi = initialXFi;
+  }
+
+  public int getCurrentIterationFi() {
+    return currentIterationFi;
+  }
+
+  public void setCurrentIterationFi(int currentIterationFi) {
+    this.currentIterationFi = currentIterationFi;
+  }
+
+  public int getCurrentGlobalIteration() {
+    return currentGlobalIteration;
+  }
+
+  public void setCurrentGlobalIteration(int currentGlobalIteration) {
+    this.currentGlobalIteration = currentGlobalIteration;
+  }
+  
+  public IVector getInitialXFi() {
+    return initialXFi;
+  }
 }
