@@ -609,7 +609,7 @@ public class FillHedsFromNodesData {
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    String key = "Princ_Stress_" + strainStressLabels.getStringPointValue(i);
+                    String key = "Princ_Stress_" + prStrainStressLabels.getStringPointValue(i);
                     vertex.setValue(key, Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<PrStress ...>"
