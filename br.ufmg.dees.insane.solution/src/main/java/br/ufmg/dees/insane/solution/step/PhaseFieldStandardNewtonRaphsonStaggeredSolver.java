@@ -48,7 +48,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
         } else {
           this.initialXFi = this.xFi;
           currentIterationFi = 1;
-          //Atualizar deslocamentos
+          break;
         }
       }
       this.residue();
