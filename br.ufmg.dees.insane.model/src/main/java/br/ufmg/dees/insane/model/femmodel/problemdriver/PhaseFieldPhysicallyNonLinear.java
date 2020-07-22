@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
@@ -82,15 +83,6 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
     return res;
   }
   
-  @Override
-  public IMatrix getIncrementalC(Element e) throws Exception {
-    if (PhaseFieldStaggeredConstitutiveModel.isDisplacement) {
-      return super.getIncrementalC(e);
-    } else {
-      return this.getPfIncrementalC(e);
-    }
-  }
-  
   /**
    * This method mounts the element incremental phase-field stifness matrix for a staggered solver. 
    * @param e Element.
@@ -115,7 +107,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
       IMatrix matrixB = ((PhaseFieldStaggeredAnalysisModel) analysisModel).getAdditionalInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.mul(matrixT);
-      IMatrix matrixC = degeneration.mountCt();
+      IMatrix matrixC = ((PhaseFieldPrescribedDegeneration) degeneration).mountPfCt();
       IMatrix k1 = new IMatrix(matrixSize, matrixC.getNumCol());
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);

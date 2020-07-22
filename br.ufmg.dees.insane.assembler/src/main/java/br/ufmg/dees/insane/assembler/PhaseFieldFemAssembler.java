@@ -76,7 +76,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     while (elements.hasNext()) {
       Element element = elements.next();
       int[] redEquations = this.getPfElementEquations(element);
-      IMatrix c = element.getIncrementalC();
+      IMatrix c = ((PhaseFieldPhysicallyNonLinear) element.getProblemDriver()).getPfIncrementalC(element);
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < redEquations.length; i++) {
         int a = redEquations[i];
@@ -284,15 +284,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     super.init();
   }
   
-  public boolean isDisplacement() {
-    return PhaseFieldStaggeredConstitutiveModel.isDisplacement;
-  }
-  
-  public void setIsDisplacement(boolean value) {
-    PhaseFieldStaggeredConstitutiveModel.isDisplacement = value;
-  }
 
-  
 
   
 

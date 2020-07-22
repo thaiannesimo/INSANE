@@ -22,14 +22,6 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
   
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    if (isDisplacement) {
-      return this.mountDispCt(am, mat, cv);
-    } else {
-      return this.mountPfCt(am, mat, cv);
-    }
-  }
-
-  public IMatrix mountDispCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
     IMatrix c = am.getDualInternalVariablesOperator(mat.getPs());
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
