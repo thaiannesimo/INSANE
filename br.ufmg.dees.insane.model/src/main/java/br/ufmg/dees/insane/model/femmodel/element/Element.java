@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.model.femmodel.element;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
@@ -1533,7 +1532,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
       this.mfShape = newShape; // now the shape is enriched too
     } else if ((this.problemDriver.getLabel().equals(MicromorphicMediaParametric.class.getSimpleName()) || this.problemDriver.getLabel().equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName())) 
         && !(this.degenerations.get(0).getMaterial() instanceof MicromorphicMaterial)) {
-      if (!(((UnifiedConstitutiveModel) this.getConstitutiveModel()).getLabel().contains("_Micromorphic_"))) {
+      if (!(this.getConstitutiveModel().getLabel().contains("_Micromorphic_"))) {
         // changing simple degeneration to microcontinuum
         String description = this.degenerations.get(0).getMaterial().getMicrocontinuumGeometry();
         ArrayList<Degeneration> oldDegenerations = new ArrayList<Degeneration>();
@@ -1545,7 +1544,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
       } else {
         // setting elastic tensor by homogenization in the degeneration
         String description = this.degenerations.get(0).getMaterial().getMicrocontinuumGeometry();
-        String microConstModelLabel = ((UnifiedConstitutiveModel) this.getConstitutiveModel()).getLabel().replace("_Micromorphic_", "_");
+        String microConstModelLabel = this.getConstitutiveModel().getLabel().replace("_Micromorphic_", "_");
         ConstitutiveModel microConstModel = ConstitutiveModel.createInstance(microConstModelLabel, this.getAnalysisModel().getLabel());
         Degeneration dgn;
         Microcontinuum microcontinuum;
