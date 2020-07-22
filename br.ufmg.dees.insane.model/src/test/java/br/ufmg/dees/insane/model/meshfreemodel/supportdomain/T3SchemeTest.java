@@ -152,12 +152,13 @@ public class T3SchemeTest {
     rep1.setCartesianCoords(new IPoint3d(1.0, 1.0));
     dg1 = new PrescribedDegeneration();
     dg1.setRepresentation(rep1);
-    dg1.addMeshFreeValue(Degeneration.FACE_ID, face1.getId());
+    dg1.addMeshFreeValue(Degeneration.FACE, face1);
 
     Representation rep2 = new Representation();
     rep2.setCartesianCoords(new IPoint3d(2.0, 1.0));
     dg2 = new PrescribedDegeneration();
     dg2.setRepresentation(rep2);
+    dg2.addMeshFreeValue(Degeneration.FACE, face2);
 
     /*
      * Setting the support domains
