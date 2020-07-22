@@ -55,6 +55,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       this.setBothConvergence();
       
       if (bothConvergence) {
+        currentIteration = 1;
         return;
       }
       
