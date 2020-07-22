@@ -34,10 +34,11 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * The class {@link CsPimTriangular2dStrategy} represents a strategy for the 
@@ -51,207 +52,152 @@ import java.util.ListIterator;
  */
 public class CsPimTriangular2dStrategy extends Smoothed2dStrategy {
 
-  /**
-   * The number of smoothing cells in each integration domain.
-   */
-  private int numberOfSmoothingCells;
-  private int numberOfCells;
-  
-  @Override
-  public void generateIntegrationDomains() {
-    //Generation of the smoothing domains
-    this.generateSmoothingDomains();
-  }
-  
-  private void generateSmoothingDomains() {
-    ListIterator<Face> faces = this.getDomainDataStructure().getFacesList().listIterator();
-    while (faces.hasNext()) {
-      Face face = faces.next();
+	/**
+	 * The number of smoothing cells in each integration domain.
+	 */
+	private int numberOfCells;
 
-      //Counter for the integration cells label
-      int index = 0; 
+	@Override
+	public void generateIntegrationDomains() {
 
-      ArrayList<Vertex> vertices = face.getVertices();
-      double area = 0.0;
-      
-      area = area + 0.5 * Math.abs(vertices.get(0).getCoords().getX() * (vertices.get(1).getCoords().getY() - vertices.get(2).getCoords().getY()) 
-          + vertices.get(1).getCoords().getX() * (vertices.get(2).getCoords().getY() - vertices.get(0).getCoords().getY())
-          + vertices.get(2).getCoords().getX() * (vertices.get(0).getCoords().getY() - vertices.get(1).getCoords().getY()));
-      
-      if (this.numberOfCells == 1) {
-        /*
-         * Create the domain
-         */
-        CellBasedSmoothingDomain domain = new CellBasedSmoothingDomain("SD-" + face.getId());
-        domain.setFace(face);
-        
-        /*
-         * Set the degeneration
-         */
-        domain.setDg((Degeneration) face.getValue(DataModel.DEGENERATION));
-        
-        /*
-         * Set the analysis model and constitutive model, getting them from one of the faces 
-         * connected to the vertex. Is is assumed that they are the same for all the faces 
-         * belonging to the smoothing domain.
-         */
-        domain.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
-        domain.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
+		/*
+		 * Generates the vertices defining the boundaries of the cell-based 
+		 * smoothing domains.
+		 */
+		this.generateVertices();
 
-        UnidimensionalIntCell cell01 = new UnidimensionalIntCell();
-        UnidimensionalIntCell cell02 = new UnidimensionalIntCell();
-        UnidimensionalIntCell cell03 = new UnidimensionalIntCell();
-        
-        ArrayList<UnidimensionalIntCell> cells = new ArrayList<UnidimensionalIntCell>();
-        cells.add(cell01);
-        cells.add(cell02);
-        cells.add(cell03);
-        
-        int[] i = {0,1,2};
-        int[] j = {1,2,0};
-        int[] k = {2,0,1};
-        
-        for (UnidimensionalIntCell unidimensionalIntCell : cells) {
-          unidimensionalIntCell.setLabel("IC-" + String.valueOf(index + 1));
-          unidimensionalIntCell.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
-          unidimensionalIntCell.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
-          unidimensionalIntCell.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
-          unidimensionalIntCell.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
-          unidimensionalIntCell.addVertex(vertices.get(i[index]).getCoords());
-          unidimensionalIntCell.addVertex(vertices.get(j[index]).getCoords());
-          unidimensionalIntCell.setShape(new L2());
-          unidimensionalIntCell.setIntegrationDomain(domain);
-          //Setting the outward normal of the cells
-          unidimensionalIntCell.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(vertices.get(i[index]).getCoords(),
-              vertices.get(j[index]).getCoords(), vertices.get(k[index]), area, face));
-          //Adding the cells to the domain
-          domain.addIntegrationCell(unidimensionalIntCell);
-          index++;
-        }
-        
-        //Setting the area into the integration domain values
-        domain.setValue(SmoothingDomain.SMOOTHING_AREA, area);
-              
-        //Setting the integration order
-        domain.setIntegrationOrder(this.getIntegrationOrder());
-        
-        //Adding the domain to the list in the model
-        this.getModel().addIntegrationDomain(domain);
+		//Generation of the smoothing domains
+		this.generateSmoothingDomains();
+	}
 
-      } else if (this.numberOfCells == 3) {
-        
-        IPoint3d centroid = new IPoint3d((vertices.get(0).getCoords().getX() + vertices.get(1).getCoords().getX() + vertices.get(2).getCoords().getX()) / 3.0,
-            (vertices.get(0).getCoords().getY() + vertices.get(1).getCoords().getY() + vertices.get(2).getCoords().getY()) / 3.0);
-        
-        Vertex vertex;
+	private void generateVertices() {
 
-        for (int i = 0; i < 3; i++) {
-          /*
-           * Create the domain
-           */
-          CellBasedSmoothingDomain domain = new CellBasedSmoothingDomain("SD-" + face.getId() + "-" + (i + 1));
-          domain.setFace(face);
-          
-          /*
-           * Set the degeneration
-           */
-          domain.setDg((Degeneration) face.getValue(DataModel.DEGENERATION));
-          
-          /*
-           * Set the analysis model and constitutive model, getting them from one of the faces 
-           * connected to the vertex. Is is assumed that they are the same for all the faces 
-           * belonging to the smoothing domain.
-           */
-          domain.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
-          domain.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
-          
-          vertex = vertices.get(i);
-          
-          Edge[] edges = face.getEdges(vertex); 
-          IPoint3d midPointEdge1 = edges[0].getMidPoint().getCoords();            
-          IPoint3d midPointEdge2 = edges[1].getMidPoint().getCoords();            
+		/*
+		 * Generation of the vertices associated to the vertices 
+		 * of the background cells.
+		 */
+		for (Vertex vertex : this.getDomainDataStructure().getVerticesList()) {
+			IntegrationCellVertex integrationCellVertex = new IntegrationCellVertex();
+			integrationCellVertex.setPoint(vertex.getCoords());
+			integrationCellVertex.setLabel(vertex.getId());
+			integrationCellVertex.setContainingVertex(vertex);
+			vertex.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+			this.getModel().addIntegrationCellsVertex(integrationCellVertex);
+		}
 
-          ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-          points.add(vertex.getCoords());
-          points.add(midPointEdge1);
-          points.add(centroid);
-          points.add(midPointEdge2);
-          
-          UnidimensionalIntCell cell01 = new UnidimensionalIntCell();
-          UnidimensionalIntCell cell02 = new UnidimensionalIntCell();
-          UnidimensionalIntCell cell03 = new UnidimensionalIntCell();
-          UnidimensionalIntCell cell04 = new UnidimensionalIntCell();
-          
-          ArrayList<UnidimensionalIntCell> cells = new ArrayList<UnidimensionalIntCell>();
-          cells.add(cell01);
-          cells.add(cell02);
-          cells.add(cell03);
-          cells.add(cell04);
-          
-          int[] r = {0,1,2,3};
-          int[] s = {1,2,3,0};
-          int[] t = {3,0,1,2};
-          
-          for (int j = 0; j < cells.size(); j++) {
-            UnidimensionalIntCell unidimensionalIntCell = cells.get(j);
-            unidimensionalIntCell.setLabel("IC-" + String.valueOf(j + 1));
-            unidimensionalIntCell.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
-            unidimensionalIntCell.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
-            unidimensionalIntCell.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
-            unidimensionalIntCell.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
-            unidimensionalIntCell.addVertex(points.get(r[j]));
-            unidimensionalIntCell.addVertex(points.get(s[j]));
-            unidimensionalIntCell.setShape(new L2());
-            unidimensionalIntCell.setIntegrationDomain(domain);
-            //Setting the outward normal of the cells
-            unidimensionalIntCell.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(points.get(r[j]), 
-                points.get(s[j]), new Vertex("", points.get(t[j])), (area / 3.0), face));
-            //Adding the cells to the domain
-            domain.addIntegrationCell(unidimensionalIntCell);
-          }
-  
-          //Setting the area into the integration domain values
-          domain.setValue(SmoothingDomain.SMOOTHING_AREA, (area / 3.0));
-                
-          //Setting the integration order
-          domain.setIntegrationOrder(this.getIntegrationOrder());
-          
-          //Adding the domain to the list in the model
-          this.getModel().addIntegrationDomain(domain);
-        }
-      }
-    }
-  }
-  
-  /**
-   * Returns the number of smoothing cells.
-   * @return the number of smoothing cells
-   */
-  public int getNumberOfSmoothingCells() {
-    return numberOfSmoothingCells;
-  }
+		if (this.numberOfCells == 3) {
+			//TODO add the vertices associated to the centroid or orthocentre of the triangular cell
+			//TODO the subdivision by orthocentre is limited to triangular cells
+		}
 
-  /**
-   * Set the number of smoothing cells.
-   * @param numberOfSmoothingCells the number of smoothing cells to set
-   */
-  public void setNumberOfSmoothingCells(int numberOfSmoothingCells) {
-    this.numberOfSmoothingCells = numberOfSmoothingCells;
-  }
-  
-  /**
-   * Returns the number of cells.
-   * @return the number of cells
-   */
-  public int getNumberOfCells() {
-    return numberOfCells;
-  }
+	}
 
-  /**
-   * Set the number of cells.
-   * @param numberOfCells the number of cells to set
-   */
-  public void setNumberOfCells(int numberOfCells) {
-    this.numberOfCells = numberOfCells;
-  }
+	private void generateSmoothingDomains() {
+
+		switch (this.numberOfCells) {
+		case 1:
+			for (Face face : this.getDomainDataStructure().getFacesList()) {
+				CellBasedSmoothingDomain smoothingDomain = new CellBasedSmoothingDomain("SD-" + face.getId());
+				smoothingDomain.setFace(face);
+
+				/*
+				 * Setting the degeneration, analysis model, and constitutive model. These 
+				 * informations are taken from the current face.
+				 */
+				this.transferFaceProperties(smoothingDomain, face);
+//				smoothingDomain.setDg((Degeneration) face.getValue(DataModel.DEGENERATION));
+//				smoothingDomain.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+//				smoothingDomain.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
+
+				/*
+				 * Getting the vertices to build the integration cells. The corresponding vertices 
+				 * are also used to build a polygon, that is used to compute the centroid of 
+				 * the face. The centroid is needed as a control point for the computation 
+				 * of the normal vectors to the integration cells.
+				 */
+				ArrayList<IntegrationCellVertex> vertices = new ArrayList<IntegrationCellVertex>();
+				ArrayList<IPoint3d> facePoints = new ArrayList<IPoint3d>();
+				for (Vertex faceVertex : face.getVertices()) {
+					vertices.add((IntegrationCellVertex) faceVertex.getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+					facePoints.add(faceVertex.getCoords());
+				}
+				IPolygon polygon = new IPolygon(facePoints);
+				IPoint3d faceCentroid = polygon.getCentroid();
+
+				//Evaluating the area of the smoothing domain
+				double area = 0.5 * Math.abs(vertices.get(0).getPoint().getX() 
+						* (vertices.get(1).getPoint().getY() - vertices.get(2).getPoint().getY()) 
+						+ vertices.get(1).getPoint().getX() 
+						* (vertices.get(2).getPoint().getY() - vertices.get(0).getPoint().getY())
+						+ vertices.get(2).getPoint().getX() 
+						* (vertices.get(0).getPoint().getY() - vertices.get(1).getPoint().getY()));
+
+				//Sorting the vertices in a counterclockwise manner
+				ArrayList<IntegrationCellVertex> sortedVertices = IntegrationCellVertex.sortVertices(vertices);
+
+				/*
+				 * Creating the integration cells on the boundary of the triangular 
+				 * background cell.
+				 */
+				int integrationCellCounter = 0;
+				for (int i = 0; i < sortedVertices.size(); i++) {
+					integrationCellCounter++;
+					int j = i + 1;
+					if (i == sortedVertices.size() - 1) {
+						j = 0;
+					}
+					IntegrationCellVertex firstVertex = sortedVertices.get(i);
+					IntegrationCellVertex secondVertex = sortedVertices.get(j);
+					
+					/**
+					 * Getting the edge where this integration cell 
+					 * is lying on.
+					 */
+					Edge edges1[] = face.getEdges(firstVertex.getContainingVertex());
+					Edge edges2[] = face.getEdges(secondVertex.getContainingVertex());
+					Edge edge = null;
+					for (Edge edge1 : edges1) {
+						for (Edge edge2 : edges2) {
+							if (edge1.getId().equals(edge2.getId())) {
+								edge = edge1;
+							}
+						}
+					}
+					
+					this.addIntegrationCell(String.valueOf(integrationCellCounter), firstVertex, secondVertex, 
+							face, smoothingDomain, faceCentroid, edge);
+				}
+
+				//Setting the area into the integration domain values
+				smoothingDomain.setValue(SmoothingDomain.SMOOTHING_AREA, area);
+
+				//Setting the integration order
+				smoothingDomain.setIntegrationOrder(this.getIntegrationOrder());
+
+				//Adding the domain to the list in the model
+				this.getModel().addIntegrationDomain(smoothingDomain);
+
+			}//End loop over the faces
+			break;
+
+		default:
+			break;
+		}
+	}
+
+	/**
+	 * Returns the number of cells.
+	 * @return the number of cells
+	 */
+	public int getNumberOfCells() {
+		return numberOfCells;
+	}
+
+	/**
+	 * Set the number of cells.
+	 * @param numberOfCells the number of cells to set
+	 */
+	public void setNumberOfCells(int numberOfCells) {
+		this.numberOfCells = numberOfCells;
+	}
 }
