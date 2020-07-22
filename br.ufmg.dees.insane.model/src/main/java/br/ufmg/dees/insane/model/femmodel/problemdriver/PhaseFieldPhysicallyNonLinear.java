@@ -156,8 +156,8 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
   private double[] getAdditionalStateVariables(Element e) {
     double[] elmNodeStateVariables = new double[e.getIncidence().size()];
     ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
+    int k = 0;
     while (nodes.hasNext()) {
-      int k = 0;
       ElementNode node = nodes.next();
       elmNodeStateVariables[k] = node.getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
       k++;

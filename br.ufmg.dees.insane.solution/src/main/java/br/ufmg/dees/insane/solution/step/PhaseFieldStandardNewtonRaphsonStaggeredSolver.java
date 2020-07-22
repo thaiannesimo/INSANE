@@ -38,7 +38,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
 
         xFi.add(dxFi);
         ((PhaseFieldFemAssembler) assembler).setXufi(xFi);
-        fFi = ((PhaseFieldFemAssembler) assembler).getPfFp();
+        //fFi = ((PhaseFieldFemAssembler) assembler).getPfFp();
         this.setFiConvergence();
         this.hasChanged();
         this.setChanged();
