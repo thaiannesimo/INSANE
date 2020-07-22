@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.T3Scheme;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
@@ -942,9 +943,10 @@ public class MeshfreeModel extends Model {
 					sd.setDegeneration(dg);
 					//Set the support node inside the degeneration
 					dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
-					//Find the support nodess
-					//TODO See how to treat the loads support nodes
-					this.supportNodesStrategy.findSupportDomain(sd, this.domainTopology);
+					//Find the support nodes
+					//TODO See if it's possible to add a selection scheme directly to the load
+					T3Scheme t3scheme = new T3Scheme();
+					t3scheme.findSupportDomain(sd, this.domainTopology);
 					//Initialization of the support domain
 					sd.init();
 				}
