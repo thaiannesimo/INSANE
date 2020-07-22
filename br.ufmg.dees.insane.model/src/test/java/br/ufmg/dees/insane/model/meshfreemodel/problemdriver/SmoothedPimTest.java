@@ -169,6 +169,7 @@ public class SmoothedPimTest {
     smoothingDomain.setConstitutiveModel(cm);
     smoothingDomain.setDg(dg);
     smoothingDomain.setNode(node1);
+    smoothingDomain.setShapeFunction(shape);
     model.addIntegrationDomain(smoothingDomain);
     
     ic1 = new UnidimensionalIntCell();
