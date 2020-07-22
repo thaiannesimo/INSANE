@@ -918,7 +918,6 @@ public class MeshfreeModel extends Model {
 			e.printStackTrace();
 		}
 
-
 		//Loop over the loadings
 		ListIterator<DiscreteValues> loadings = this.meshfreeLoadings.listIterator();
 		DiscreteDomainValue value;

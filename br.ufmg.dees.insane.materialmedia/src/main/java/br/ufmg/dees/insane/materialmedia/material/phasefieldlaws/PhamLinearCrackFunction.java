@@ -4,8 +4,8 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  * This class represents the Geometric Crack Function of Pham et al.
  * Article: K. Pham, H. Amor, J.-J. Marigo, and C. Maurini.
  * Gradient damage models and their use to approximate brittle fracture.
- * International Journal of Damage Mechanics, 20(4):618–652, 2011.
- * @author Hugo Mouro Leão
+ * International Journal of Damage Mechanics, 20(4):618 to 652, 2011.
+ * @author Hugo Mouro Leao
  * @since May, 2020
  *
  */

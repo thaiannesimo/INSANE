@@ -49,6 +49,10 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
   
   public static final String STRAIN_RELOAD = "STRAIN_RELOAD";
   
+  public static final String STRAIN_VECTOR = "STRAIN_VECTOR";
+  
+  public static final String SINAL_STRAIN_CHANGE = "SINAL_STRAIN_CHANGE";
+  
   private double tol = 0.000000001;
   
   /** Constructs this Constitutive Model. */
@@ -65,31 +69,49 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
    * @param previous constitutive variables.
    */
   protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	  
+	// getting the current and the previous strain vectors
+	IVector curStrain = e;
+	cv.put(SlfiCmLemaitreChabocheCyclic.STRAIN_VECTOR, curStrain);
+	IVector prevStrain = (IVector) previous.get(SlfiCmLemaitreChabocheCyclic.STRAIN_VECTOR);
+	
+	//Asking if the sign strain changes between current and previous iterations
+	if (curStrain.getElement(0) * prevStrain.getElement(0) < 0.0) {
+		cv.put(SlfiCmLemaitreChabocheCyclic.SINAL_STRAIN_CHANGE, true);
+	} 
+	
+	//getting current and previous equivalent strain
     double curEqvStrain = (Double) cv.get(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN);
-    // NEW
     double prevEqvStrain = (Double) previous.get(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN);
-    //
+    
+    //getting maximum secant and tangent damage
     double curSDamage = (Double) cv.get(SlfiCmLemaitreChaboche.SDAMAGE);
     double curTDamage = (Double) cv.get(SlfiCmLemaitreChaboche.TDAMAGE);
-    //double prevSDamage = (Double) previous.get(SlfiCmLemaitreChaboche.SDAMAGE);
 
+    //getting previous constitutive variables and previous secant damage
     IVector prevConsVar = (IVector) cv.get(Degeneration.CONSTITUTIVE_VARIABLES);
     double prevSDamage = prevConsVar.getElement(1);
     
+    //getting historical parameter (initial, current and previous)
     double k0 = ((LemaitreChabocheMaterial) mat).getDamageLaw().getKappa0();
     double kcur = (Double) cv.get(SlfiCmLemaitreChaboche.KAPPA);
     double kprev = (Double) previous.get(SlfiCmLemaitreChaboche.KAPPA);
-
+    
+    //getting current load function
     double f = curEqvStrain - kcur;
+    
+    //getting the variation of the historical variable and load function
     double kp = kcur - kprev;
     double fp = f - ((Double) previous.get(SlfiCmLemaitreChaboche.LOADING_FUNCTION));
-    // NEW
     cv.put(SlfiCmLemaitreChabocheCyclic.LOADING_FUNCTION_POINT, fp);
+    
+    //Creating inelastic values
     if(mat.getDamageLaw().getInelasticLawValues() == null) {
       HashMap<String, Double> inelasticLawValues = new HashMap<String, Double>();
       mat.getDamageLaw().setInelasticLawValues(inelasticLawValues);
     }
-    //
+    
+    //this double array will help us to define if the previous damage must be replace for the current damage or not
     double[] consVar = new double[3];
     consVar[1] = prevSDamage;
 
@@ -109,15 +131,28 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
         consVar[1] = curSDamage;
       }
       System.out.println("Loading with damage");
-    } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
-      // NEW
+    } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) { // unload conditions
       if (kcur > k0) {
-        // Unloading with damage
+    	  if ((Boolean) cv.get(SlfiCmLemaitreChabocheCyclic.SINAL_STRAIN_CHANGE) == true) {
+    			if (curStrain.getElement(0) * prevStrain.getElement(0) < 0.0) {
+    		        System.out.println("Reload - damage");
+    				cv.put(SlfiCmLemaitreChabocheCyclic.SINAL_STRAIN_CHANGE, false);
+    				//Reload damage (here we put the curEqvStrain with positive sign because we have SINA_STRAIN_CHANGE == false) --> 3th quadrant
+    	    	      curSDamage = mat.getDamageLaw().getAuxDamageReload(curEqvStrain, kcur);
+    	    	      curTDamage = mat.getDamageLaw().getAuxInelasticModulusReload(curEqvStrain, kcur);
+    			} else {
+    				//Reload damage (here we put the curEqvStrain with negative sinal because we have SINA_STRAIN_CHANGE == true) --> 4th quadrant
+    				System.out.println("Reload - damage");
+    	    	    curSDamage = mat.getDamageLaw().getAuxDamageReload(-curEqvStrain, kcur);
+    	    	    curTDamage = mat.getDamageLaw().getAuxInelasticModulusReload(-curEqvStrain, kcur);
+    			}
+    	  } else {
+        // Unloading with damage --> 1st and 3rd quadrant
         System.out.println("Unload - damage");
         curSDamage = mat.getDamageLaw().getAuxDamageUnload(curEqvStrain, kcur);
-        curTDamage = mat.getDamageLaw().getAuxInelasticModulusUnload(curEqvStrain, kcur);
-        
+        curTDamage = mat.getDamageLaw().getAuxInelasticModulusUnload(curEqvStrain, kcur);        
         cv.put(SlfiCmLemaitreChabocheCyclic.STRAIN_RELOAD, curEqvStrain);
+        }
       } else {
         // Unloading elastic
         System.out.println("Unload - elastic");
@@ -125,28 +160,34 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
         curTDamage = prevSDamage;
       }
       //
-    } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp > 0.0 && Math.abs(kcur - k0) > tol && Math.abs(prevEqvStrain) < Math.abs(curEqvStrain)) {
-      // Reloading
-      System.out.println("Reload");
-      // NEW
+    } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp > 0.0 && Math.abs(kcur - k0) > tol && Math.abs(prevEqvStrain) < Math.abs(curEqvStrain)) { //reload conditions
       double reloadPrevEqvStrain = (Double) previous.get(SlfiCmLemaitreChabocheCyclic.STRAIN_RELOAD);
       if (reloadPrevEqvStrain == 0.0) {
+    	  //If STRAIN_RELOAD = 0.0 --> Go back to unload and get a new STRAIN_RELOAD --> removing numerical instabilities 
         curSDamage = mat.getDamageLaw().getAuxDamageUnload(curEqvStrain, kcur);
-        curTDamage = mat.getDamageLaw().getAuxInelasticModulusUnload(curEqvStrain, kcur);
-        
+        curTDamage = mat.getDamageLaw().getAuxInelasticModulusUnload(curEqvStrain, kcur);        
         cv.put(SlfiCmLemaitreChabocheCyclic.STRAIN_RELOAD, curEqvStrain);
+      } else if ((Boolean) cv.get(SlfiCmLemaitreChabocheCyclic.SINAL_STRAIN_CHANGE) == true) {
+    	  System.out.println("Unload - damage");
+    	  // Unload damage (here we put the curEqvStrain with negative sinal because we have SINA_STRAIN_CHANGE == true) --> 4th quadrant
+         curSDamage = mat.getDamageLaw().getAuxDamageUnload(-curEqvStrain, kcur);
+         curTDamage = mat.getDamageLaw().getAuxInelasticModulusUnload(-curEqvStrain, kcur);
       } else {
+          // Reload --> 1st and 3rd quadrant
+          System.out.println("Reload - damage");
         mat.getDamageLaw().getInelasticLawValues().put(SlfiCmLemaitreChabocheCyclic.STRAIN_RELOAD, reloadPrevEqvStrain);
         curSDamage = mat.getDamageLaw().getAuxDamageReload(curEqvStrain, kcur);
         curTDamage = mat.getDamageLaw().getAuxInelasticModulusReload(curEqvStrain, kcur);
       }
       //    
     } else {
+    	//if any other load regime was identified
       System.out.println("Other");
       curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
       curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
     }
 
+    // setting load function and damage variables into the current map
     cv.put(SlfiCmLemaitreChaboche.LOADING_FUNCTION, f);
     cv.put(SlfiCmLemaitreChaboche.SDAMAGE, curSDamage);
     cv.put(SlfiCmLemaitreChaboche.TDAMAGE, curTDamage);
@@ -168,6 +209,8 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
     previous.put(SlfiCmLemaitreChaboche.LOADING_FUNCTION, 0.0);
     previous.put(SlfiCmLemaitreChabocheCyclic.LOADING_FUNCTION_POINT, 0.0); // NEW
     previous.put(SlfiCmLemaitreChabocheCyclic.STRAIN_RELOAD, 0.0); // NEW
+    previous.put(SlfiCmLemaitreChabocheCyclic.STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables())); // NEW NEW 03/07/2020
+    previous.put(SlfiCmLemaitreChabocheCyclic.SINAL_STRAIN_CHANGE, false); // NEW NEW 03/07/2020
     
     double k0 = ((LemaitreChabocheMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmLemaitreChaboche.KAPPA, k0);
@@ -177,10 +220,13 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
     cv.put(SlfiCmLemaitreChaboche.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmLemaitreChaboche.STRAIN_TENSOR, strcv);
+    
 
     cv.put(SlfiCmLemaitreChaboche.LOADING_FUNCTION, 0.0); 
     cv.put(SlfiCmLemaitreChabocheCyclic.LOADING_FUNCTION_POINT, 0.0); // NEW
     cv.put(SlfiCmLemaitreChabocheCyclic.STRAIN_RELOAD, 0.0); // NEW
+    cv.put(SlfiCmLemaitreChabocheCyclic.STRAIN_VECTOR, new IVector (am.getNumberOfInternalVariables())); // NEW NEW 03/07/2020
+    cv.put(SlfiCmLemaitreChabocheCyclic.SINAL_STRAIN_CHANGE, false); // NEW NEW 03/07/2020
     
     cv.put(SlfiCmLemaitreChaboche.KAPPA, k0); 
 
@@ -200,6 +246,8 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
     previous.put(SlfiCmLemaitreChaboche.KAPPA, cv.get(SlfiCmLemaitreChaboche.KAPPA)); //TESTE LIVIA ORIGINAL
     previous.put(SlfiCmLemaitreChabocheCyclic.LOADING_FUNCTION_POINT, cv.get(SlfiCmLemaitreChabocheCyclic.LOADING_FUNCTION_POINT)); // NEW
     previous.put(SlfiCmLemaitreChabocheCyclic.STRAIN_RELOAD, cv.get(SlfiCmLemaitreChabocheCyclic.STRAIN_RELOAD)); // NEW
+    previous.put(SlfiCmLemaitreChabocheCyclic.STRAIN_VECTOR, cv.get(SlfiCmLemaitreChabocheCyclic.STRAIN_VECTOR)); // NEW NEW 03/07/2020
+    previous.put(SlfiCmLemaitreChabocheCyclic.SINAL_STRAIN_CHANGE, cv.get(SlfiCmLemaitreChabocheCyclic.SINAL_STRAIN_CHANGE)); // NEW NEW 03/07/2020
   }
 
 }

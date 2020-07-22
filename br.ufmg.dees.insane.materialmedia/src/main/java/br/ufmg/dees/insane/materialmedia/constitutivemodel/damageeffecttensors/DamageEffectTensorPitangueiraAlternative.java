@@ -8,7 +8,7 @@ import java.util.HashMap;
 
 /** A class representing a Damage Effect Tensor using Pitangueira, 1998 formulation.
  * SecantTensor = damageEffectTensor.getElasticTensor
- * @author Lívia Ramos Santos Pereira.
+ * @author LÃ­via Ramos Santos Pereira.
  * @since 21/04/2019
  */
 public class DamageEffectTensorPitangueiraAlternative extends DamageEffectTensor {

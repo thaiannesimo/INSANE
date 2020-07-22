@@ -170,11 +170,11 @@ public class DataModelPersistenceAsXml extends Persistence {
 
 		if (!(discreteModelParametersElement == null)) {
 
-			//Method and domain
-			String modelType = discreteModelParametersElement.getAttributeValue(new QName(null, "model")).trim();
-			String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
-			this.dataModel.addDiscreteModelParameters(DataModel.MODEL, modelType);
-			this.dataModel.addDiscreteModelParameters(DataModel.DOMAIN, domain);
+      //Method and domain
+      String modelType = discreteModelParametersElement.getAttributeValue(new QName(null, "class")).trim();
+      String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
+      this.dataModel.addDiscreteModelParameters(DataModel.MODEL, modelType);
+      this.dataModel.addDiscreteModelParameters(DataModel.DOMAIN, domain);
 
 			//Reading the <PimModelGenerator>
 			if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "DiscreteModelGenerator")) == null)) {

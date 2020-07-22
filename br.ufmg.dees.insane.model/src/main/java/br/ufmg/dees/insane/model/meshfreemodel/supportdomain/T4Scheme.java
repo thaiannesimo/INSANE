@@ -99,5 +99,4 @@ public class T4Scheme extends SupportNodesStrategy {
 		}
 
 	} //End of method findSupportDomain
-
 }

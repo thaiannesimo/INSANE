@@ -33,6 +33,8 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
@@ -82,8 +84,12 @@ public abstract class MeshfreeModelGenerator {
 
     //The discrete model
     String method = (String) this.dataModel.getDiscreteModelParameters().get(DataModel.MODEL);
-    if (method.equals(SmoothedPimMeshfreeModel.class.getSimpleName())) {
+    if (method.equals(CoupledSmoothedPimMeshfreeFemModel.class.getSimpleName())) {
+      this.discreteModel = new CoupledSmoothedPimMeshfreeFemModel();
+    } else if (method.equals(SmoothedPimMeshfreeModel.class.getSimpleName())) { 
       this.discreteModel = new SmoothedPimMeshfreeModel();
+    } else if (method.equals(CoupledMeshfreeFemModel.class.getSimpleName())) { 
+      this.discreteModel = new CoupledMeshfreeFemModel();
     } else if (method.equals(MeshfreeModel.class.getSimpleName())) { 
       this.discreteModel = new MeshfreeModel();
     } else {
