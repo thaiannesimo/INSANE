@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.NonLinearAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -952,7 +953,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IMatrix d2 = shape.getSecondDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix());
     IVector n = shape.getShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix());
     IMatrix c = this.getCartesianNodalCoordsMatrix();
-    return analysisModel.getAlmansiInternalVariables(d, d2, n, c, u);
+    return ((NonLinearAnalysisModel) analysisModel).getAlmansiInternalVariables(d, d2, n, c, u);
   }
 
   /**
@@ -969,7 +970,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IMatrix d2 = shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix());
     IVector n = shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix());
     IMatrix c = this.getCartesianNodalCoordsMatrix();
-    return analysisModel.getGreenInternalVariables(d, d2, n, c, u);
+    return ((NonLinearAnalysisModel) analysisModel).getGreenInternalVariables(d, d2, n, c, u);
   }
 
   /**

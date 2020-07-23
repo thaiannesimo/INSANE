@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GFemNonLinearAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Line;
 import br.ufmg.dees.insane.analysismodel.Plane;
@@ -38,6 +37,7 @@ import br.ufmg.dees.insane.analysismodel.PolarPlane;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
+import br.ufmg.dees.insane.analysismodel.nonlinear.GFemNonLinearAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
@@ -132,14 +132,14 @@ public class GFemGeometricallyNonLinearTl extends GFemParametric {
     return finalStiffnessMatrix;
   }
 
-  /**
+ /**
    * Mounts the non-linear contribution to matrix incremental C.
    * 
    * @param e The element for which the matrix will be mounted
    * @return The non-linear contribution to matrix incremental C
    * @throws Exception An Exception can be thrown
    */
- private IMatrix getNonLinearIncrementalC(Element e) throws Exception {
+  private IMatrix getNonLinearIncrementalC(Element e) throws Exception {
     int ndf = e.getNumberOfDegreesOfFreedom();
     IMatrix stiffnessMatrix = new IMatrix(ndf, ndf);//talvez colocar essa maatriz dentro do loop IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
     IMatrix finalStiffnessMatrix = new IMatrix(ndf, ndf);

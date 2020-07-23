@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.analysismodel.nonlinear;
 
-import br.ufmg.dees.insane.analysismodel.GFemNonLinearAnalysisModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -55,30 +54,18 @@ public class GFemMarguerrePlaneShell extends MarguerrePlaneShell implements GFem
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d, IMatrix n, IMatrix c) {
     int nNos = dG.getNumCol();
     IMatrix b = new IMatrix(8, (5 * nNos));
-    
-   /* IMatrix z = new IMatrix(dG.getNumCol(), 1);
-    int k = 0;
-    for (int i = 0; i < dG.getNumCol() / 4; i++) {
-      for (int j = 0; j < c.getNumRow(); j++) {
-        z.setElement(j + k, 0, c.getElement(j, 2));  
-      } 
-      k = k + 4;  
-    }
-    
-    IMatrix dz = new IMatrix(4, 1);
-    dz.mul(dG, z);*/
-    
+      
     IMatrix z = new IMatrix(d.getNumCol(), 1);
     for (int i = 0; i < d.getNumCol(); i++) {
       z.setElement(i, 0, c.getElement(i, 2));  
     }
     IMatrix dz = new IMatrix(2, 1);
 
-    IMatrix OriginaldG = new IMatrix(2, d.getNumCol());
+    IMatrix originaldG = new IMatrix(2, d.getNumCol());
     
     IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
-    OriginaldG.mul(j1, d);
-    dz.mul(OriginaldG, z);
+    originaldG.mul(j1, d);
+    dz.mul(originaldG, z);
 
     for (int i = 0; i < nNos; i++) {
       b.setElement(0, (5 * i),     dG.getElement(0, i));
@@ -100,7 +87,6 @@ public class GFemMarguerrePlaneShell extends MarguerrePlaneShell implements GFem
     return b;
   }
   
-//pra não linearidade geométrica BL1
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c, IMatrix u) {
     int nNos = dG.getNumCol();
@@ -116,13 +102,19 @@ public class GFemMarguerrePlaneShell extends MarguerrePlaneShell implements GFem
       aux.setElement(i, 0, u.getElement(i, 2));
     }
     
-    IMatrix w = new IMatrix(4, 1);
-    w.mul(dG, aux);
+    IMatrix l = new IMatrix(4, 5);
+    l.mul(dG, u);
             
     for (int i = 0; i < nNos; i++) {
-      b.setElement(0, (5 * i) + 2, dG.getElement(0, i) * w.getElement(0, 0));
-      b.setElement(1, (5 * i) + 2, dG.getElement(2, i) * w.getElement(2, 0));
-      b.setElement(2, (5 * i) + 2, dG.getElement(1, i) * w.getElement(3, 0) + dG.getElement(3, i) * w.getElement(1, 0));
+      b.setElement(0, (5 * i), dG.getElement(0, i) * l.getElement(0, 0));
+      b.setElement(0, (5 * i) + 1, dG.getElement(1, i) * l.getElement(1, 1));
+      b.setElement(1, (5 * i), dG.getElement(2, i) * l.getElement(2, 0));
+      b.setElement(1, (5 * i) + 1, dG.getElement(3, i) * l.getElement(3, 1));
+      b.setElement(2, (5 * i), dG.getElement(0, i) * l.getElement(2, 0) + dG.getElement(2, i) * l.getElement(0, 0));
+      b.setElement(2, (5 * i) + 1, dG.getElement(1, i) * l.getElement(3, 1) + dG.getElement(3, i) * l.getElement(1, 1));
+      b.setElement(0, (5 * i) + 2, dG.getElement(0, i) * l.getElement(0, 2));
+      b.setElement(1, (5 * i) + 2, dG.getElement(2, i) * l.getElement(2, 2));
+      b.setElement(2, (5 * i) + 2, dG.getElement(1, i) * l.getElement(3, 2) + dG.getElement(3, i) * l.getElement(1, 2));
     }
        
     return b;
@@ -134,6 +126,10 @@ public class GFemMarguerrePlaneShell extends MarguerrePlaneShell implements GFem
     IMatrix b = new IMatrix(2, 5 * nNos);
     
     for (int i = 0; i < nNos; i++) {
+      b.setElement(0, 5 * i, dG.getElement(0, i));
+      b.setElement(1, 5 * i, dG.getElement(2, i));
+      b.setElement(0, 5 * i + 1, dG.getElement(0, i));
+      b.setElement(1, 5 * i + 1, dG.getElement(2, i));
       b.setElement(0, 5 * i + 2, dG.getElement(0, i));
       b.setElement(1, 5 * i + 2, dG.getElement(2, i));
     }
@@ -166,13 +162,12 @@ public class GFemMarguerrePlaneShell extends MarguerrePlaneShell implements GFem
       }
     }
     
-    IMatrix t = this.getTransformationMatrix(d, c);
     IMatrix matrixB = this.getInternalVariablesOperator(d, d2, n, c);
     this.modifyInternalVariablesOperator(matrixB, null);
     IMatrix matrixB1 = this.getInternalVariablesOperator(d, d2, n, c, u);
     this.modifyInternalVariablesOperator(matrixB1, null);
     
-    //IVector displ2 = t.mul(displ);
+    
     IVector linearIntVar = new IVector(matrixB.getNumRow());
     linearIntVar = matrixB.mul(displ);
     IVector nonLinearIntVar = new IVector(matrixB1.getNumRow());
@@ -192,7 +187,7 @@ public class GFemMarguerrePlaneShell extends MarguerrePlaneShell implements GFem
     mat.setElement(1, 1, a.getElement(1));
     mat.setElement(1, 0, a.getElement(2));
     return mat;
-   }
+  }
 
   
   @Override
@@ -201,4 +196,4 @@ public class GFemMarguerrePlaneShell extends MarguerrePlaneShell implements GFem
     return null;
   }
       
- }
+}

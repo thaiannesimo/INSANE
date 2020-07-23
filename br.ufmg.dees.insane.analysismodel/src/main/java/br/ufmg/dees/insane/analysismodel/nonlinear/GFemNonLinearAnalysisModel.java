@@ -1,5 +1,6 @@
-package br.ufmg.dees.insane.analysismodel;
+package br.ufmg.dees.insane.analysismodel.nonlinear;
 
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -11,6 +12,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 public interface GFemNonLinearAnalysisModel extends GFemAnalysisModel {
  
   /**
+   * Returns the Non-Linear Internal Variable Operator matrix related to
+   * analysis model type (Ex: matrix Bl).
    * @param dG IMatrix
    * @param d2 IMatrix
    * @param n IMatrix
@@ -20,21 +23,21 @@ public interface GFemNonLinearAnalysisModel extends GFemAnalysisModel {
    */  
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c, IMatrix u);
   
- /**
+  /**
   * Returns the Non-Linear Internal Variable Operator matrix related to
-  * analysis model type (Ex: matrix B).
+  * analysis model type (Ex: matrix BNl).
   * 
-  * @param d The matrix containing local derivates of shape functions.
+  * @param dG The matrix containing local derivates of shape functions.
   * @param d2 The matrix containing local second derivates of shape functions.
   * @param n The vector containing shape functions in natural coordinates.
   * @param c The matrix containing nodal coordinates in cartesian system.
   * @return The matrix representing the transformation between internal
   *         variable and state variable (B)
   */
- public IMatrix getNonLinearInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c);
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c);
  
  
- /**
+  /**
   * Returns the dual internal variables matrix for a point used in non-linear
   * analysis.
   * 

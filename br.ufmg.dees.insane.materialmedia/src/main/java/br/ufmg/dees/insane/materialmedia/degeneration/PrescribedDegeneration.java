@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.Grid;
+import br.ufmg.dees.insane.analysismodel.NonLinearAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -310,7 +311,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   @Override
   public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
-    return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariablesOperator(b, this.getMaterial().getPt());
+    return ((NonLinearAnalysisModel) this.getRepresentation().getAnalysisModel()).modifyNonLinearInternalVariablesOperator(b, this.getMaterial().getPt());
   }
 
   @Override

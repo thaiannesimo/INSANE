@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemFlatShellNonLinearTl;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemGeometricallyNonLinearTl;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemGeometricallyNonLinearUl;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
@@ -587,6 +588,9 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals(GFemGeometricallyNonLinearTl.class.getSimpleName())) {
       return new GFemGeometricallyNonLinearTl();
+    }
+    if (s.equals(GFemGeometricallyNonLinearUl.class.getSimpleName())) {
+      return new GFemGeometricallyNonLinearUl();
     }
     if (s.equals("FlatShellCiNonLinearTl")) {
       return new FlatShellCiNonLinearTl();

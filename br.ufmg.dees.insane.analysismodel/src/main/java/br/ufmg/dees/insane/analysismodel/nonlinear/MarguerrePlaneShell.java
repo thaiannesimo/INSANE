@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.analysismodel.nonlinear;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import java.io.Serializable;
 
 public class MarguerrePlaneShell extends NonLinearPlaneShell implements Serializable {
@@ -64,6 +63,11 @@ public class MarguerrePlaneShell extends NonLinearPlaneShell implements Serializ
     mat.setElement(1, 1, a.getElement(1));
     mat.setElement(1, 0, a.getElement(2));
     return mat;
-   }
+  }
+
+  @Override
+  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+    return null;
+  }
       
- }
+}

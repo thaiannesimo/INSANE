@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.analysismodel.nonlinear;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.NonLinearAnalysisModel;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -8,7 +9,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 
-public abstract class NonLinearPlaneShell extends AnalysisModel {
+public abstract class NonLinearPlaneShell extends AnalysisModel implements NonLinearAnalysisModel {
   private static final long serialVersionUID = 1L;
 
   private AnalysisModel planeAnalysisModel = new MembraneNonLinear();
@@ -241,7 +242,7 @@ public abstract class NonLinearPlaneShell extends AnalysisModel {
   
   @Override
   public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-    IMatrix bm = this.getPlaneAnalysisModel().getNonLinearInternalVariablesOperator(d, d2, n, c);
+    IMatrix bm = ((NonLinearAnalysisModel) this.getPlaneAnalysisModel()).getNonLinearInternalVariablesOperator(d, d2, n, c);
     return bm;
   }  
   

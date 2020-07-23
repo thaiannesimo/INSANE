@@ -163,7 +163,6 @@ public class MembraneNonLinear extends PlaneStress {
     return b;
   }
 
-//pra não linearidade geométrica BL1
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix cl = this.getLocalCoords(this.getRotationMatrix(d, c), c);
@@ -180,13 +179,19 @@ public class MembraneNonLinear extends PlaneStress {
     for (int i = 0; i < aux.getNumRow(); i++) {
       aux.setElement(i, 0, u.getElement(i, 2));
     }
-    IMatrix w = new IMatrix(2, 1);
-    w.mul(dG, aux);
+    IMatrix l = new IMatrix(2, 5);
+    l.mul(dG, u);
             
     for (int i = 0; i < nNos; i++) {
-      b.setElement(0, (3 * i) + 2, dG.getElement(0, i) * w.getElement(0, 0));
-      b.setElement(1, (3 * i) + 2, dG.getElement(1, i) * w.getElement(1, 0));
-      b.setElement(2, (3 * i) + 2, dG.getElement(0, i) * w.getElement(1, 0) + dG.getElement(1, i) * w.getElement(0, 0));
+      b.setElement(0, (3 * i), dG.getElement(0, i) * l.getElement(0, 0));
+      b.setElement(0, (3 * i) + 1, dG.getElement(0, i) * l.getElement(0, 1));
+      b.setElement(1, (3 * i), dG.getElement(1, i) * l.getElement(1, 0));
+      b.setElement(1, (3 * i) + 1, dG.getElement(1, i) * l.getElement(1, 1));
+      b.setElement(2, (3 * i), dG.getElement(0, i) * l.getElement(1, 0) + dG.getElement(1, i) * l.getElement(0, 0));
+      b.setElement(2, (3 * i) + 1, dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(0, 1));
+      b.setElement(0, (3 * i) + 2, dG.getElement(0, i) * l.getElement(0, 2));
+      b.setElement(1, (3 * i) + 2, dG.getElement(1, i) * l.getElement(1, 2));
+      b.setElement(2, (3 * i) + 2, dG.getElement(0, i) * l.getElement(1, 2) + dG.getElement(1, i) * l.getElement(0, 2));
     }
        
     return b;
@@ -201,6 +206,10 @@ public class MembraneNonLinear extends PlaneStress {
     IMatrix j1 = this.invertJacobian(this.getJacobian(d, cl));
     dG.mul(j1, d);
     for (int i = 0; i < nNos; i++) {
+      b.setElement(0, 5 * i, dG.getElement(0, i));
+      b.setElement(1, 5 * i, dG.getElement(1, i));
+      b.setElement(0, 5 * i + 1, dG.getElement(0, i));
+      b.setElement(1, 5 * i + 1, dG.getElement(1, i));
       b.setElement(0, 5 * i + 2, dG.getElement(0, i));
       b.setElement(1, 5 * i + 2, dG.getElement(1, i));
     }
@@ -222,5 +231,4 @@ public class MembraneNonLinear extends PlaneStress {
     // String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz" };
     return dLabels;
   }
-
- }
+}

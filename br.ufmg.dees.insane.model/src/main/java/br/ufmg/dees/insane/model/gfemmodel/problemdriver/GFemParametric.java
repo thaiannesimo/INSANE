@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.model.gfemmodel.problemdriver;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
-import br.ufmg.dees.insane.analysismodel.nonlinear.GFemMarguerrePlaneShell;
 import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Line;
 import br.ufmg.dees.insane.analysismodel.Plane;
@@ -110,12 +109,7 @@ public class GFemParametric extends SolidMech {
         final IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, aux);
         IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-        IMatrix matrixB;
-        if (analysisModel instanceof GFemMarguerrePlaneShell) {
-          matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, originalDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-        } else {
-          matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-        }
+        IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
         matrixB = degeneration.internalVariableOperatorModifier(matrixB);
         IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
         IMatrix matrixC = degeneration.mountC();
