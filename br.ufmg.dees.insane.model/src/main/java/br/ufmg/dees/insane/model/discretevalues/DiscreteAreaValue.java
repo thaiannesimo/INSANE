@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Q9;
 import br.ufmg.dees.insane.model.femmodel.shape.T10;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.femmodel.shape.T6;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.QuadrilateralIntCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularIntCell;
 import br.ufmg.dees.insane.util.values.PointValue;
@@ -106,8 +107,11 @@ public class DiscreteAreaValue extends DiscreteFieldValue {
 
     //Setting the incidence of the cell
     ListIterator<PointValue> pointValues = this.getValue().listIterator();
+    int vertexCounter = 0;
     while (pointValues.hasNext()) {
-      this.getIntCell().addVertex(pointValues.next().getCoord());
+    	vertexCounter++;
+      this.getIntCell().addVertex(new IntegrationCellVertex(String.valueOf(vertexCounter), 
+    		  pointValues.next().getCoord()));
     }
 
     //Setting the shape function

@@ -79,6 +79,7 @@ public class DataModel {
   public static final String SHAPE_FUNCTION = "ShapeFunction";
   public static final String BASIS_FUNCTIONS = "BasisFunctions";
   public static final String SUPPORT_NODES_SCHEME = "SupportNodesScheme";
+  public static final String SUPPORT_NODES_SCHEMES_LIST = "SupportNodesSchemesList";
   public static final String INFLUENCE_DOMAINS_LIST = "InfluenceDomainsList";
   public static final String RESTRAINTS_IMPOSITION_METHOD = "RestraintsImpositionMethod";
   public static final String RESTRAINTS_INTEGRATION_ORDER = "RestraintsIntegrationOrder";

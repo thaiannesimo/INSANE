@@ -579,7 +579,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().setModel(this.getDiscreteModel());
     this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().generateIntegrationDomains();
     for (IntegrationDomain id : this.dataModelPersistence.getDataManager().getDiscreteModel().getIntegrationDomains()) {
-      id.setSupportNodesStrategy("default");
+    	id.setSupportNodesStrategy(this.getDiscreteModel().getSupportNodesStrategy("default"));
+//      id.setSupportNodesStrategy("default");
     }
   }
 
