@@ -33,7 +33,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Concrete with damage tension law and Popovics-Saenz compression law.
+ * A class representing Popovics and Saenz (Compression)
+ * Ingraffea modified (damage limit) (Tension)
+ * And unload/reload regime based on a moving focal point.
+ * If the unload/reload find an unreal value to Eps Plastic, the class fix the Unload Modulus.
  * @author Lívia Ramos
  * @since 28/03/2020
  */
@@ -284,7 +287,7 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
     if (direction == 1) {
       this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_B1, epsFocal);
     }
-    if (direction == 1) {
+    if (direction == 2) {
       this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_B2, epsFocal);
     }
     
@@ -304,7 +307,7 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
     double r = 0.0;
     if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_UNLOAD) == null) {
       r = k / (k - 1.0); 
-      //ATENÇAO, VER SE ESSE PODE SER UM NUMERO VARIAVEL AO LONGO DOS CICLOS 
+      //this number can be an input R
     } else {
       double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_UNLOAD).doubleValue();
       r = (k / (k - 1.0)) * auxR;
@@ -363,7 +366,7 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
     double r = 0.0;
     if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_RELOAD) == null) {
       r = k / (k - 1.0); 
-      //ATENÇAO, VER SE ESSE PODE SER UM NUMERO VARIAVEL AO LONGO DOS CICLOS 
+      //this number can be an input R
     } else {
       double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_RELOAD).doubleValue();
       r = (k / (k - 1.0)) * auxR;
@@ -573,7 +576,7 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
     double r = 0.0;
     if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_UNLOAD) == null) {
       r = k / (k - 1.0);
-      //ATENÇAO, VER SE ESSE PODE SER UM NUMERO VARIAVEL AO LONGO DOS CICLOS 
+      //this number can be an input R 
     } else {
       double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_UNLOAD).doubleValue();
       r = (k / (k - 1.0)) * auxR;
@@ -633,7 +636,7 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
     double r = 0.0;
     if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_RELOAD) == null) {
       r = k / (k - 1.0); 
-      //ATENÇAO, VER SE ESSE PODE SER UM NUMERO VARIAVEL AO LONGO DOS CICLOS 
+      //this number can be an input R 
     } else {
       double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_RELOAD).doubleValue();
       r = (k / (k - 1.0)) * auxR;
@@ -700,7 +703,7 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
     // Popovics
     if (eps < 0.0) {
       
-      if (auxEps <= 1.0) { //TESTE
+      if (auxEps <= 1.0) { 
         d = k - 1.0;
       } else {
         c = k * ((kSigma - 1.0) / (Math.pow(kEps - 1.0, 2.0))) - (1.0 / kEps);
@@ -729,7 +732,7 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
    * @param kappa historic variable.
    * @return iM inelastic modulus.
    */
-  public double getAuxInelasticModulusUnload(double eps, double kappa) { //new derivada do dano
+  public double getAuxInelasticModulusUnload(double eps, double kappa) { 
 
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double iM = 0.0;
@@ -746,7 +749,7 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
   * @param kappa historic variable.
   * @return iM inelastic modulus.
   */
-  public double getAuxInelasticModulusReload(double eps, double kappa) { //new derivada do dano
+  public double getAuxInelasticModulusReload(double eps, double kappa) { 
 
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double iM = 0.0;
@@ -782,14 +785,14 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
    */
   public double getAuxPsUnload(double eps, double kappa) {
     
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    //double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
       
     double es = 0.0;
     es = this.getSigmaUnload(eps, kappa) / eps;
            
-    if (Math.abs(es) > e0) {
-      es = e0;
-    }
+    /*if (Math.abs(es) > e0) { //commenting this to permit the unload to go through the 4th quadrant
+    es = e0;
+  }*/
     
     if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // lets es close but different to zero
       es = FractureMechanicsBasedMaterials.getZero();
@@ -805,20 +808,20 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
    */
   public double getAuxPsReload(double eps, double kappa) {
     
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    //double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
   
     double es = 0.0;
     es = this.getSigmaReload(eps, kappa) / eps;
     
-    if (Math.abs(es) > e0) {
-      es = e0;
-    }
+    /*if (Math.abs(es) > e0) { //commenting this to permit the unload to go through the 4th quadrant
+    es = e0;
+  }*/
 
     
     return es;
   }
  
-  @Override // new
+  @Override 
   public double getDamage(double eps) {
     
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
