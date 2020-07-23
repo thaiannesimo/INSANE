@@ -17,6 +17,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   private boolean convResultFi;
   private boolean bothConvergence;
 
+  @Override
   public void execute() throws Exception {
     currentGlobalIteration = 1;
     for (int j = 0; j < numMaxIterations; j++) {
@@ -38,7 +39,6 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
 
         xFi.add(dxFi);
         ((PhaseFieldFemAssembler) assembler).setXufi(xFi);
-        //fFi = ((PhaseFieldFemAssembler) assembler).getPfFp();
         this.setFiConvergence();
         this.hasChanged();
         this.setChanged();
@@ -63,6 +63,9 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     
   }
 
+  /**
+   * Calculates the increment of phase-field.
+   */
   private void getDxFi() {
     LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
     sel.setSystem(cuuFi, fFi);
@@ -70,19 +73,21 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     dxFi = sel.getXVector();
   }
 
+  /**
+   * Sets the convergente of phase-field
+   */
   public void setFiConvergence() {
     Convergence conv = new Convergence(tolerance);
     convResultFi = conv.checkConvergence(dxFi, xFi);
   }
   
+  /**
+   * Sets the global convergence.
+   */
   public void setBothConvergence() {
     Convergence conv = new Convergence(tolerance);
     bothConvergence = conv.checkConvergence(q, r);
   }
-  
-  
-
-  
   
   public void setInitialXFi(IVector initialXFi) {
     this.initialXFi = initialXFi;

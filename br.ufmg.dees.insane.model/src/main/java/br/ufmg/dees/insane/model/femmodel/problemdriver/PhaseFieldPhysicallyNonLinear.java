@@ -134,6 +134,14 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
     return (finalStiffnessMatrix);
   }
   
+  /**
+   * Calculates the Phase Field deformation vector.
+   * @param e Element.
+   * @param dgn Phase field degeneration.
+   * @param am Analysis Model
+   * @return
+   * @throws Exception
+   */
   private IVector calculatesPfDeformations(Element e, Degeneration dgn, AnalysisModel am) throws Exception {
     Representation repr = dgn.getRepresentation();
     Shape shp = e.getShape();
