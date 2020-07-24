@@ -74,7 +74,7 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
 
   /**
    * The row pointers of the sparse data structure.
-   * @return ai An int[nnz] vector.
+   * @return ai AnPf int[nnz] vector.
    */
   public int[] getAiPf() {
     return aiPf;
@@ -82,7 +82,7 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
 
   /**
    * The row pointers of the sparse data structure.
-   * @param ai An int[nnz] vector to set.
+   * @param ai AnPf int[nnz] vector to set.
    */
   public void setAiPf(int[] aiPf) {
     this.aiPf = aiPf;
@@ -90,7 +90,7 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
 
   /**
    * The column pointers of the sparse data structure.
-   * @return ap An int[n+1] vector.
+   * @return ap AnPf int[n+1] vector.
    */
   public int[] getApPf() {
     return apPf;
@@ -98,7 +98,7 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
 
   /**
    * Sets the column pointers of the sparse data structure.
-   * @param ap An int[n+1] vector to set.
+   * @param ap AnPf int[n+1] vector to set.
    */
   public void setApPf(int[] apPf) {
     this.apPf = apPf;
