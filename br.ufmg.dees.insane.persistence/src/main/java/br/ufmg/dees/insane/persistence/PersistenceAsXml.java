@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
+import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
@@ -61,6 +62,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicrostretchSimo;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicrostretchVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelOzbolt;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
@@ -11873,9 +11875,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmLabels.addChild(fac.createOMText(" "));
             }
           }
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_DOF_LABELS)) { //test
+            elmLabels.addChild(fac.createOMText(" "));
+            elmLabels.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_DOF_LABELS).getStringPointValue(0))));
+          } //test
           elmNodeValues.addChild(elmLabels);
         }
-
+        
         // Creating elements "Restraints"
         if (node.nodeValuesContainsKey(Node.RESTRAINTS) && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
           OMElement elmRestraints = fac.createOMElement("Restraints", omNs);
@@ -11884,6 +11890,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (i != node.getNumberOfDegreesOfFreedom() - 1) {
               elmRestraints.addChild(fac.createOMText(" "));
             }
+          }
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_RESTRAINTS)) {
+            elmRestraints.addChild(fac.createOMText(" "));
+            elmRestraints.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_RESTRAINTS).getBooleanPointValue(0))));
           }
           elmNodeValues.addChild(elmRestraints);
         }
@@ -11937,6 +11947,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmPreDisplacements.addChild(fac.createOMText(" "));
             }
           }
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_PRE_STATE_VARIABLE)) {
+            elmPreDisplacements.addChild(fac.createOMText(" "));
+            elmPreDisplacements.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE).getDoublePointValue(0))));
+          }
           elmNodeValues.addChild(elmPreDisplacements);
         }
 
@@ -11964,6 +11978,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               if (i != node.getNumberOfDegreesOfFreedom() - 1) {
                 elmDisplacements.addChild(fac.createOMText(" "));
               }
+            }
+            if (node.nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
+              elmDisplacements.addChild(fac.createOMText(" "));
+              elmDisplacements.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0))));
             }
 
           } else if (node.getArrayNodeValues(Node.ENRICHMENT_TYPE).size() == 0) {
@@ -12942,6 +12960,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 elmIntVarLabels.addChild(fac.createOMText(" "));
               }
             }
+            if (elm.getAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolver) { //deveria ser mais geral
+              elmIntVarLabels.addChild(fac.createOMText(" "));
+              PlaneStressPhaseFieldStaggeredSolver am = (PlaneStressPhaseFieldStaggeredSolver) elm.getAnalysisModel();
+              labels = am.getAdditionalInternalVariablesLabels();
+              elmIntVarLabels.addChild(fac.createOMText(labels[0]));
+            }
           }
 
           elmInternalValues.addChild(elmIntVarLabels);
@@ -13203,6 +13227,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                             if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
                               elmSectionStrain.addChild(fac.createOMText(" "));
                             }
+                          }
+                          if (dg instanceof PhaseFieldPrescribedDegeneration) {
+                            elmSectionStrain.addChild(fac.createOMText(" "));
+                            HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
+                            double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+                            elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((phi)))));
                           }
                         }
 

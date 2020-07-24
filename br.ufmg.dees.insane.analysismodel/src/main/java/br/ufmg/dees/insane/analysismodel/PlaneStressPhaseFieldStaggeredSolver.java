@@ -34,6 +34,12 @@ public class PlaneStressPhaseFieldStaggeredSolver extends PlaneStress implements
     return 1 * n;
   }
   
+  public String[] getAdditionalInternalVariablesLabels() {
+    // Phi
+    String[] dLabels = { "Phi"};
+    return dLabels;
+  }
+  
   @Override
   public IMatrix getAdditionalInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
