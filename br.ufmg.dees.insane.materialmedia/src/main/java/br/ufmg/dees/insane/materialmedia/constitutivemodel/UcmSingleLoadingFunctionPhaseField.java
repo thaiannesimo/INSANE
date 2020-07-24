@@ -189,5 +189,30 @@ public class UcmSingleLoadingFunctionPhaseField extends UcmSingleLoadingFunction
       cv.put(SlfepCmVonMisesPhaseField.Y_MAX, ymax);
     }
   }
+  
+  //implementar mount Cs! para o equilibrio secante //CORRIGIR
+  @Override
+  public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    // Local secant matrixc//PAREI AQUI
+    double phi = (Double) cv.get(SlfepCmVonMisesPhaseField.PHI); 
+    IMatrix aux = super.mountCs(am, mat, cv);
+    IMatrix dSG = new IMatrix(6,6);
+    for (int i = 0; i < 3; i++) {
+      for (int j = 0; j < 3; j++) {
+        dSG.setElement(i, j, aux.getElement(i, j));
+      }
+    }
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    dSG.scale(g.getFunctionValue(phi));
+    double ymax = (Double) cv.get(SlfepCmVonMisesPhaseField.Y_MAX); //PRECISO ANTES VERIFICAR QUEM É ymax?
+    double c0 = ((PhaseFieldGeneralMaterial) mat).getAlpha().getC0();
+    double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
+    double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
+    GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
+    dSG.setElement(3, 3, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
+    dSG.setElement(4, 4, 2 * l0 * gc / c0);
+    dSG.setElement(5, 5, 2 * l0 * gc / c0);
+    return dSG;
+  }
 
 }
