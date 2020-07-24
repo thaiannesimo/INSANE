@@ -768,7 +768,13 @@ public interface Assembler {
     public static Assembler createInstance(Model m, SolverType solverType, String solutionName) {
       
       if ((m instanceof FemModel) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
-        return new PhaseFieldFemAssembler();
+        switch (solverType) {
+          case SuiteSparse:
+            return new PhaseFieldFemAssemblerSparse();
+          default:
+            return new PhaseFieldFemAssembler();
+        }
+                
       }
 
       if (m instanceof XFemModel) {
