@@ -115,7 +115,7 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     strains.setElement(0, phi);
     strains.setElement(0, phix);
     strains.setElement(0, phiy);
-
+    cv.put(PhaseFieldStaggeredConstitutiveModel.PFSTRAINS, strains);
     
     
     IVector stress = new IVector(3);
