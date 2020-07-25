@@ -28,11 +28,7 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
   public static final String PHI_X = "PHI_X";
   
   public static final String PHI_Y = "PHI_Y";
-  
-  public static final String PFSTRESS = "PFSTRESS";
-  
-  public static final String PFSTRAINS = "PFSTRAINS";
-  
+    
   @Override
   public abstract IMatrix mountPfCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
   
