@@ -34,9 +34,16 @@ public class PlaneStressPhaseFieldStaggeredSolver extends PlaneStress implements
     return 1 * n;
   }
   
+  @Override
   public String[] getAdditionalInternalVariablesLabels() {
     // Phi
-    String[] dLabels = { "Phi"};
+    String[] dLabels = { "Phi", "Phi,x", "Phi,y"};
+    return dLabels;
+  }
+  
+  @Override
+  public String[] getAdditionalDualInternalVariablesLabels() {
+    String[] dLabels = { "Stress_Phi", "Stress_Phi,x", "Stress_Phi,y"};
     return dLabels;
   }
   
@@ -80,6 +87,13 @@ public class PlaneStressPhaseFieldStaggeredSolver extends PlaneStress implements
     transf.setIdentity();
     return transf;
   }
+
+  @Override
+  public int getNumberOfAdditionalInternalVariables() {
+    return 3;
+  }
+
+
   
 
 

@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysismodel.Grid;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
@@ -297,6 +298,7 @@ import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
 import br.ufmg.dees.insane.solution.NewmarkBeta;
+import br.ufmg.dees.insane.solution.PhaseFieldStaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
 import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
@@ -12960,11 +12962,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 elmIntVarLabels.addChild(fac.createOMText(" "));
               }
             }
-            if (elm.getAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolver) { //deveria ser mais geral
-              elmIntVarLabels.addChild(fac.createOMText(" "));
-              PlaneStressPhaseFieldStaggeredSolver am = (PlaneStressPhaseFieldStaggeredSolver) elm.getAnalysisModel();
+            if (elm.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+              PhaseFieldStaggeredAnalysisModel am = (PhaseFieldStaggeredAnalysisModel) elm.getAnalysisModel();
               labels = am.getAdditionalInternalVariablesLabels();
-              elmIntVarLabels.addChild(fac.createOMText(labels[0]));
+              for (int i = 0; i< labels.length; i++) {
+                elmIntVarLabels.addChild(fac.createOMText(" "));
+                elmIntVarLabels.addChild(fac.createOMText(labels[i]));
+              }
             }
           }
 
@@ -12990,7 +12994,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 dualIntVarLabels.addChild(fac.createOMText(" "));
               }
             }
+            
+            if (elm.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+              PhaseFieldStaggeredAnalysisModel am = (PhaseFieldStaggeredAnalysisModel) elm.getAnalysisModel();
+              labels = am.getAdditionalDualInternalVariablesLabels();
+              for (int i = 0; i < labels.length; i++) {
+                dualIntVarLabels.addChild(fac.createOMText(" "));
+                dualIntVarLabels.addChild(fac.createOMText(labels[i]));
+              }
+            }
+
           }
+          
           elmInternalValues.addChild(dualIntVarLabels);
 
           // - Pegar, em cada T3, a degenera��o de cada um de seus 3 n�s
@@ -13233,6 +13248,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                             HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
                             double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
                             elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((phi)))));
+                            elmSectionStrain.addChild(fac.createOMText(" "));
+                            double phix = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_X);
+                            elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((phix)))));
+                            elmSectionStrain.addChild(fac.createOMText(" "));
+                            double phiy = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_Y);
+                            elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((phiy)))));
                           }
                         }
 
@@ -13260,6 +13281,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                             }
                           }
                         }
+                        
+                        if (dg instanceof PhaseFieldPrescribedDegeneration) {
+                          HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
+                          IVector stress = (IVector) cv.get(PhaseFieldStaggeredConstitutiveModel.PFSTRESS);
+                          for (int i = 0; i < stress.getSize(); i++) {
+                            elmSectionStress.addChild(fac.createOMText(" "));
+                            elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format((stress.getElement(i))))));
+                          }
+                        }
+                        
                         elmElmDegeneration.addChild(elmSectionStress);
 
                         // BEGIN_CHANGE
@@ -13363,6 +13394,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             IMatrix intDualVar = null;
             IMatrix intDamageVar = null;
             IMatrix constVar = null;
+            IMatrix intAddVar = null;
+            IMatrix intAddDualVar = null;
 
             // if (model instanceof BemModel && (elm instanceof
             // BemConstantElement)) {
@@ -13528,6 +13561,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
                 intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
               }
+
+              int nAddRows;
+              if (elm.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+                int nCols = elm.getDegenerations().size();
+                nAddRows = ((PhaseFieldStaggeredAnalysisModel) elm.getAnalysisModel()).getNumberOfAdditionalInternalVariables();
+                intAddVar = elm.getExtrapolatedValues(PhaseFieldStaggeredConstitutiveModel.PFSTRAINS, nAddRows, nCols, false, 0.0, 0.0);
+                intAddDualVar = elm.getExtrapolatedValues(PhaseFieldStaggeredConstitutiveModel.PFSTRESS, nAddRows, nCols, false, 0.0, 0.0);
+              }
+
               if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
                 int nRows = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
                 if (model instanceof BemModel && (elm instanceof BemConstantElement)) {
@@ -13609,6 +13651,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         elmNodalStrain.addChild(fac.createOMText(" "));
                       }
                     }
+                    if (elm.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+                      IVector addVar = intAddVar.getColumn(cont);
+                      int nAddVar = ((PhaseFieldStaggeredAnalysisModel) elm.getAnalysisModel()).getNumberOfAdditionalInternalVariables();
+                      for (int i = 0; i < nAddVar; i++) {
+                        elmNodalStrain.addChild(fac.createOMText(" "));
+                        elmNodalStrain.addChild(fac.createOMText(String.valueOf(fmt.format(addVar.getElement(i)))));
+                      }
+                    }
                   }
                   elmNode.addChild(elmNodalStrain);
 
@@ -13633,6 +13683,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         elmNodalStress.addChild(fac.createOMText(" "));
                       }
                     }
+                    if (elm.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+                      IVector addDvar = intAddDualVar.getColumn(cont);
+                      int nAddVar = ((PhaseFieldStaggeredAnalysisModel) elm.getAnalysisModel()).getNumberOfAdditionalInternalVariables();
+                      for (int i = 0; i < nAddVar; i++) {
+                        elmNodalStress.addChild(fac.createOMText(" "));
+                        elmNodalStress.addChild(fac.createOMText(String.valueOf(fmt.format(addDvar.getElement(i)))));
+                      }
+                    } 
                   }
                   elmNode.addChild(elmNodalStress);
 

@@ -39,6 +39,11 @@ public interface PhaseFieldStaggeredAnalysisModel {
    */
   public IMatrix getAdditionalTransformationMatrix(IMatrix d, IMatrix c);
   
+  public String[] getAdditionalInternalVariablesLabels();
+  
+  public String[] getAdditionalDualInternalVariablesLabels();
+  
+  public int getNumberOfAdditionalInternalVariables();
   
 
 }

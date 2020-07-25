@@ -111,6 +111,23 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, phi);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, phix);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, phiy);
+    IVector strains = new IVector(3);
+    strains.setElement(0, phi);
+    strains.setElement(0, phix);
+    strains.setElement(0, phiy);
+
+    
+    
+    IVector stress = new IVector(3);
+    double ymax = (Double) cv.get(MonPFIsotropicConstModel.Y_MAX);
+    double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
+    double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
+    GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    stress.setElement(0, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
+    stress.setElement(1, 2 * gc * l0 * phix / alpha.getC0());
+    stress.setElement(1, 2 * gc * l0 * phiy / alpha.getC0());
+    cv.put(PhaseFieldStaggeredConstitutiveModel.PFSTRESS, stress);
   }
   
   @Override
@@ -122,6 +139,10 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.PSI_0, 0.0);
+    IVector auxVector = new IVector(3);
+    auxVector.zero();
+    previous.put(PhaseFieldStaggeredConstitutiveModel.PFSTRESS, auxVector);
+    previous.put(PhaseFieldStaggeredConstitutiveModel.PFSTRAINS, auxVector);
     
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, new IVector(3));
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, 0.0);
@@ -130,6 +151,8 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PSI_0, 0.0);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.PFSTRESS, auxVector);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.PFSTRAINS, auxVector);
 
   }
   
@@ -155,16 +178,18 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_Y));
     previous.put(PhaseFieldStaggeredConstitutiveModel.PSI_0, cv.get(PhaseFieldStaggeredConstitutiveModel.PSI_0));
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, cv.get(PhaseFieldStaggeredConstitutiveModel.Y));
+    previous.put(PhaseFieldStaggeredConstitutiveModel.PFSTRESS, cv.get(PhaseFieldStaggeredConstitutiveModel.PFSTRESS));
+    previous.put(PhaseFieldStaggeredConstitutiveModel.PFSTRAINS, cv.get(PhaseFieldStaggeredConstitutiveModel.PFSTRAINS));
   }
 
   @Override
   public int getNumberOfVariables() {
-    return 7;
+    return 9;
   }
 
   @Override
   public int getNumberOfPreviousVariables() {
-    return 7;
+    return 9;
   }
 
   @Override
