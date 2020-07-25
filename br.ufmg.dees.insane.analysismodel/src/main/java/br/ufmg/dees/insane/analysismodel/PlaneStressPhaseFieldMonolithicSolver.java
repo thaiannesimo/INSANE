@@ -3,7 +3,6 @@ package br.ufmg.dees.insane.analysismodel;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 /**
  * This class represents a plane stress analysis model for a monolithic phase-field solver.
@@ -11,7 +10,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
  * @since May, 2020
  *
  */
-public class PlaneStressPhaseFieldMonolithicSolver extends Plane {
+public class PlaneStressPhaseFieldMonolithicSolver extends PlaneStress {
 
   
   private static final long serialVersionUID = 1L;
@@ -164,99 +163,31 @@ public class PlaneStressPhaseFieldMonolithicSolver extends Plane {
     return this.getClass().getSimpleName();
   }
 
-  //EXTRA METHODS - LIVIA TEST - START
-  @Override
-  public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
-    Tensor s = new Tensor(4);
-
-    double ex = e.getElement(0, 0);
-    double vxy = e.getElement(0, 1);
-    double vyx = e.getElement(1, 0);
-    double ey = e.getElement(1, 1);
-    double gxy = e.getElement(3, 3);
-
-    double k = 1.0 / (1.0 - vxy * vyx);
-    s.setElement(0, 0, k * ex);
-    s.setElement(1, 1, k * vxy * ex);
-    s.setElement(3, 3, k * vyx * ey);
-    s.setElement(4, 4, k * ey);
-    s.setElement(0, 4, gxy);
-    s.setElement(1, 3, gxy);
-    s.setElement(4, 0, gxy);
-    s.setElement(3, 1, gxy);
-    return s;
-  }
-  
-  @Override
-  public IMatrix reduceToMatrix(Tensor tensor) {
-    IMatrix s = new IMatrix(3, 3);
-
-    s.setElement(0, 0, tensor.getElement(0, 0));
-    s.setElement(0, 1, tensor.getElement(1, 1));
-    s.setElement(0, 2, tensor.getElement(0, 1));
-
-    s.setElement(1, 0, tensor.getElement(3, 3));
-    s.setElement(1, 1, tensor.getElement(4, 4));
-    s.setElement(1, 2, tensor.getElement(3, 4));
-
-    s.setElement(2, 0, tensor.getElement(0, 3));
-    s.setElement(2, 1, tensor.getElement(1, 4));
-    s.setElement(2, 2, tensor.getElement(0, 4));
-
-    return s;
-  }
-  
-  @Override
-  public IVector getActiveInternalVariablesVector(IMatrix a) {
-    IVector vec = new IVector(3);
-    vec.setElement(0, a.getElement(0, 0));
-    vec.setElement(1, a.getElement(1, 1));
-    vec.setElement(2, a.getElement(0, 1) * 2.0);
-    return vec;
-  }
-  
-  public IVector getActiveDualInternalVariablesVector(IMatrix a) {
-    IVector vec = new IVector(3);
-    vec.setElement(0, a.getElement(0, 0));
-    vec.setElement(1, a.getElement(1, 1));
-    vec.setElement(2, a.getElement(0, 1));
-    return vec;
-  }  
-  
-  public IMatrix getCompliance(IMatrix e) {
-    IMatrix c = new IMatrix(3, 3);
-
-    double ex = e.getElement(0, 0);
-    double vxy = e.getElement(0, 1);
-
-    double vyx = e.getElement(1, 0);
-    double ey = e.getElement(1, 1);
-
-    double gxy = e.getElement(3, 3);
-
-    c.setElement(0, 0, 1.0 / ex);
-    c.setElement(0, 1, -vyx / ey);
-    c.setElement(1, 0, -vxy / ex);
-    c.setElement(1, 1, 1.0 / ey);
-    c.setElement(2, 2, 1.0 / gxy);
-
-    return c;
-  }
-  
+  /** This method returns the number of standard internal variables (strains).
+   * @return number of standard internal variables.
+   */
   public int getNumberOfStandardInternalVariables() {
     return 3;
   }
 
+  /** This method returns the number of standard dual internal variables (stresses).
+   * @return number of standard dual internal variables.
+   */
   public int getNumberOfStandardDualInternalVariables() {
     return 3;
   }
   
+  /** This method returns the number of phase field internal variables (phi and its derivatives).
+   * @return number of phase field internal variables.
+   */
   public int getNumberOfPhaseFieldInternalVariables() {
     return 3;
   }
 
+  /** This method returns the number of phase field dual internal variables (?).
+   * @return number of phase field dual internal variables.
+   */
   public int getNumberOfPhaseFieldDualInternalVariables() {
     return 3;
   }
-  //EXTRA METHODS - LIVIA TEST - END
 }
