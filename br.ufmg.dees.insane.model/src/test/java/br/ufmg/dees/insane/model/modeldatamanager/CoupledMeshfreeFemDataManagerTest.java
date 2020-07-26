@@ -235,6 +235,26 @@ public class CoupledMeshfreeFemDataManagerTest {
   }
   
   @Test
+  public void testDetermineRegions() {
+    CoupledMeshfreeFemDataManager cmfdm = new CoupledMeshfreeFemDataManager(this.coupledModel);
+    ArrayList<Element> elemList = new ArrayList<Element>();
+    elemList.add(this.eList.get(0));
+    cmfdm.determineRegions(elemList);
+    elemList.add(this.eList.get(5));
+    cmfdm.determineRegions(elemList);
+    elemList.add(this.eList.get(4));
+    cmfdm.determineRegions(elemList);
+    elemList.add(this.eList.get(2));
+    elemList.add(this.eList.get(3));
+    cmfdm.determineRegions(elemList);
+    elemList.add(this.eList.get(1));
+    cmfdm.determineRegions(elemList);
+    elemList.add(this.eList.get(6));
+    cmfdm.determineRegions(elemList);
+  }
+  
+  
+  @Test
   public void testFindEdgeBoundaryMeshfreeRegion() {
     // Edges boundary meshefree region
     e1 = new Edge(v6, v7);
@@ -296,4 +316,6 @@ public class CoupledMeshfreeFemDataManagerTest {
   }
   
 
+  
+  
 }

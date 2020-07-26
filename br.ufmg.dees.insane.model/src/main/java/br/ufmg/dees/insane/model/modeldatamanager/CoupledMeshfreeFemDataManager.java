@@ -53,22 +53,124 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   private HashSet<Vertex> vertexList; // vertex list of meshfree region
   private LinkedList<Edge> edgeBoundaryList; // vertex list of meshfree region
   private HalfEdgeDataStructure boundaryHE;
+  private HashMap<Integer, HalfEdgeDataStructure> meshfreeHE;
 
   public CoupledMeshfreeFemDataManager() {
     this.edgeBoundaryList = new LinkedList<Edge>();
     this.vertexList = new HashSet<Vertex>();
+    this.meshfreeHE = new HashMap<Integer, HalfEdgeDataStructure>();
   }
   
   public CoupledMeshfreeFemDataManager(Model model) {
     this.setModel(model);
     this.edgeBoundaryList = new LinkedList<Edge>();
     this.vertexList = new HashSet<Vertex>();
+    this.meshfreeHE = new HashMap<Integer, HalfEdgeDataStructure>();
   }
   
   @Override
   public void init() {
     // TODO Auto-generated method stub
   }
+  
+  public void determineRegions(ArrayList<Element> elem) {
+    Iterator<Element> elemIterator = elem.iterator();
+    HashMap<Integer, List<Face>> regions = new HashMap<Integer, List<Face>>();
+    
+    while (elemIterator.hasNext()) {
+      Element element = (Element) elemIterator.next();
+      LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
+      
+      for (int i = 0; i < element.getIncidence().size(); i++) {
+        pList.add(element.getIncidence().get(i).getNode().getPoint());
+      }      
+      
+      // get the face of the element and set the attributes
+      Face f = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getFace(element.getLabel());
+      if (f == null) {
+        f = this.findFaceByPoints(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds(), pList);
+      }
+      
+      if (regions.isEmpty()) {
+        regions.put(1, new ArrayList<Face>());
+        regions.get(1).add(f);
+      } else {
+        ArrayList<Integer> fMapId = findAdjacentFaces(f, regions); 
+        if (fMapId.size() == 0) {
+          regions.put(regions.size() + 1, new ArrayList<Face>());
+          regions.get(regions.size()).add(f);
+        } else if (fMapId.size() == 1) {
+          regions.get(fMapId.get(0)).add(f);
+        } else {
+          this.mergeRegions(f, fMapId, regions);
+        }
+      }
+    }
+  }
+  
+  private ArrayList<Integer> findAdjacentFaces(Face f, HashMap<Integer, List<Face>> fMap) {
+    boolean isAjacent = false;
+    HashSet<Integer> fMapId = new HashSet<Integer>();
+    for (int i = 1; i <= fMap.size(); i++) {
+      List<Face> fList = (ArrayList<Face>) fMap.get(i); 
+      Iterator<Face> fListIterator = fList.iterator();
+      while (fListIterator.hasNext()) {
+        isAjacent = false;
+        Face face = (Face) fListIterator.next();
+        Iterator<Loop> loopListIterator = face.getLoopList().iterator();
+        while (loopListIterator.hasNext() && !isAjacent) {
+          Loop loop = (Loop) loopListIterator.next();
+          Iterator<HalfEdge> halfEdgesIterator = loop.getHalfEdgeList().iterator();
+          while (halfEdgesIterator.hasNext() && !isAjacent) {
+            HalfEdge halfEdge = (HalfEdge) halfEdgesIterator.next();
+            Iterator<Loop> fLoopIterator = f.getLoopList().iterator();
+            while (fLoopIterator.hasNext() && !isAjacent) {
+              Loop fLoop = (Loop) fLoopIterator.next();
+              Iterator<HalfEdge> fHalfEdgesIterator = fLoop.getHalfEdgeList().iterator();
+              while (fHalfEdgesIterator.hasNext() && !isAjacent) {
+                HalfEdge fHalfEdge = (HalfEdge) fHalfEdgesIterator.next();
+                isAjacent = fHalfEdge.getEdge().isSimilarTo(halfEdge.getEdge()); 
+                if (isAjacent) {
+                  fMapId.add(i);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    return new ArrayList<Integer>(fMapId);
+  }
+  
+  
+  private void mergeRegions(Face f, ArrayList<Integer> fMapId, HashMap<Integer, List<Face>> regions) {
+    HashMap<Integer, List<Face>> newRegions = new HashMap<Integer, List<Face>>();
+    int auxRenumber = regions.size();
+    List<Face> mergeList = new ArrayList<Face>();
+    mergeList.add(f);
+    Iterator<Integer> fMapIdIterator = fMapId.iterator();
+    while (fMapIdIterator.hasNext()) {
+      Integer mapId = (Integer) fMapIdIterator.next();
+      for (Face face : regions.get(mapId)) {
+        mergeList.add(face);
+      }
+      regions.remove(mapId);
+    }
+    
+    if (regions.size() == 0) {
+      newRegions.put(1, mergeList);
+    } else {
+      int auxNewId = 1;
+      for (int i = 1; i <= auxRenumber; i++) {
+        if (!regions.get(i).isEmpty()) {
+          newRegions.put(auxNewId, regions.get(i));
+          auxNewId ++;
+        }
+      }
+      newRegions.put(auxNewId, mergeList);
+    }
+  }
+  
   
   public void modifyCoupledMeshfreeFemModel(ArrayList<Element> elem) {
     List<Face> replacedFaceList = new LinkedList<Face>();
