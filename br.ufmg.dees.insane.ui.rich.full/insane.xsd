@@ -2624,9 +2624,24 @@
         <xs:element minOccurs="0" ref="ThermalFlux" />
         <xs:element minOccurs="0" ref="EnrichmentType" />
         <xs:element minOccurs="0" ref="ScalingFactor" />
+        <xs:element minOccurs="0" ref="Displ" />
+        <xs:element minOccurs="0" ref="Tract" />
+        <xs:element minOccurs="0" ref="StrainStressLabels" />
+        <xs:element minOccurs="0" ref="Strain" />
+        <xs:element minOccurs="0" ref="Stress" />
+        <xs:element minOccurs="0" ref="PrStrainStressLabels" />
+        <xs:element minOccurs="0" ref="PrStrain" />
+        <xs:element minOccurs="0" ref="PrStress" />
       </xs:all>
     </xs:complexType>
   </xs:element>
+  
+  <xs:element name="Displ" type="xs:string" />
+  <xs:element name="Tract" type="xs:string" />
+  <xs:element name="StrainStressLabels" type="xs:string" />
+  <xs:element name="PrStrainStressLabels" type="xs:string" />
+  <xs:element name="PrStrain" type="xs:string" />
+  <xs:element name="PrStress" type="xs:string" />
 
   <xs:element name="Internal" type="xs:boolean" />
   <!-- Bem Model end -->
