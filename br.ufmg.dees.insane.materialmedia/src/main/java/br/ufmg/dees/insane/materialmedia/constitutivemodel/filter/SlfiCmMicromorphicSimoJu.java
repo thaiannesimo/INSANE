@@ -46,12 +46,21 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
 
   private static final long serialVersionUID = 1L;
 
+  /**
+   * The equivalent measure of deformation.
+   */
   public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
+  /**
+   * The generalized strain tensor of the micromorphic continuum.
+   */
   public static final String GENERALIZED_STRAIN_TENSOR = "GENERALIZED_STRAIN_TENSOR";
 
   public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
   
+  /**
+   * The generalized elastic tensor of the micromorphic continuum.
+   */
   public static final String GENERALIZED_ELASTIC_TENSOR = "GENERALIZED_ELASTIC_TENSOR";
 
   /** Constructs this Constitutive Model. */
@@ -93,12 +102,13 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
     return h;
   }
 
-
   /**
-   * getEquivalentStrain
-   * @param generalizedStrainTensor strain
-   * @param cv constitutive variables
-   * @return eqv strain
+   * Evaluates and returns the equivalent strain.
+   * @param generalizedStrainTensor the generalized strain tensor
+   * @param am the analysis model
+   * @param mat the material
+   * @param cv the constitutive variables
+   * @return
    */
   protected double getEquivalentStrain(Tensor generalizedStrainTensor, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor generalizedElasticTensor = this.getElasticTensor(am, mat, cv);    
@@ -217,10 +227,11 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
-    String[] labels = new String[3];
+    String[] labels = new String[4];
     labels[0] = "EquivalentStrain";
     labels[1] = "Damage";
     labels[2] = "HardeningSofteningPotential";
+    labels[3] = "GeneralizedElasticTensor";
     return labels;
   }
 

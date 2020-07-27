@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamag
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamageElastic;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamageLinearFocus;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
@@ -414,6 +415,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new LemaitreChabocheMicropolarMaterial());
     imats.add(new MazarsLemaitreMaterial(20000.0, 0.2));
     imats.add(new MazarsLemaitreMicropolarMaterial());
+    imats.add(new MazarsLemaitreMicromorphicMaterial(4956667.0, 5830000.0, 8330000.0, 6670000.0, 4167000.0, 1706667.0, 10200000.0, 1850.0, 3083.0, 3083.0, 3400.0, 1667.0, 4267.0, 16750.0, 12375.0, 12375.0, 10200.0, 12375.0));
     imats.add(new GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial());
     imats.add(new SimoJuMaterial(20000.0, 0.2));
     imats.add(new SimoJuMicropolarMaterial());
@@ -699,6 +701,9 @@ public abstract class Material implements Serializable, Documentable {
     if (MazarsLemaitreMicropolarMaterial.class.getSimpleName().equals(mat)) {
       material = new MazarsLemaitreMicropolarMaterial();
     }
+    if (MazarsLemaitreMicromorphicMaterial.class.getSimpleName().equals(mat)) {
+      material = new MazarsLemaitreMicromorphicMaterial();
+    }
     if (GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial.class.getSimpleName().equals(mat)) {
       material = new GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial();
     }
@@ -942,6 +947,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (mat instanceof MazarsLemaitreMicropolarMaterial) {
       return MazarsLemaitreMicropolarMaterial.class.getSimpleName();
+    }
+    if (mat instanceof MazarsLemaitreMicromorphicMaterial) {
+      return MazarsLemaitreMicromorphicMaterial.class.getSimpleName();
     }
     if (mat instanceof GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial) {
       return GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial.class.getSimpleName();
