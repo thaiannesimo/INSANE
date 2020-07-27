@@ -90,7 +90,7 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
   public IMatrix mountPfCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix c = new IMatrix(3,3);
     double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
-    double ymax = (Double) cv.get(MonPFIsotropicConstModel.Y_MAX);
+    double ymax = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX); 
     double c0 = ((PhaseFieldGeneralMaterial) mat).getAlpha().getC0();
     double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
     double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
