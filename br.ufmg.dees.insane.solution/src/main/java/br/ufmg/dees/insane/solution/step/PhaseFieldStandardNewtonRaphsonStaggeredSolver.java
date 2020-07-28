@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.solution.step;
 
+import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
 import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -25,20 +26,20 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       currentIterationFi = 1; 
       for (int i = 0; i < numMaxIterations; i++) {
 
-        // iteracoes pF
+        // iterations phase field
         this.currentIteration = 2;
-        xFi = ((PhaseFieldFemAssembler) assembler).getXufi();
+        xFi = ((PhaseFieldAssembler) assembler).getXufi();
         initialXFi = xFi;
         dxFi = new IVector(xFi.getSize());
         fFi = new IVector(xFi.getSize());
-        fFi = ((PhaseFieldFemAssembler) assembler).getPfFp();
-        cuuFi = ((PhaseFieldFemAssembler) assembler).getPfIncrementalCuu();
+        fFi = ((PhaseFieldAssembler) assembler).getPfFp();
+        cuuFi = ((PhaseFieldAssembler) assembler).getPfIncrementalCuu();
 
         // calculating dxFi
         this.getDxFi();
 
         xFi.add(dxFi);
-        ((PhaseFieldFemAssembler) assembler).setXufi(xFi);
+        ((PhaseFieldAssembler) assembler).setXufi(xFi);
         this.setFiConvergence();
         this.hasChanged();
         this.setChanged();

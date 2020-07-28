@@ -16,12 +16,12 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * This class represents an staggered assembler for a phase-field model.
+ * This class represents an staggered assembler for a phase-field fem model.
  * @author Hugo Mouro Leão
  * @since July, 2020
  *
  */
-public class PhaseFieldFemAssembler extends FemAssembler {
+public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAssembler {
 
 
   private static final long serialVersionUID = 1L;
@@ -65,11 +65,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     super();
   }
   
-  /**
-   * Mounts the incremental phase field stiffness matrix for a staggered solver.
-   * @return Phase-field incremental Cuu.
-   * @throws Exception
-   */
+  @Override
   public IMatrix getPfIncrementalCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXufi(), this.getSizeOfXufi());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -159,10 +155,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
   }
   
   
-  /**
-   * Method to get the unknown nodal phase-field vector.
-   * @return Vector Xufi
-   */
+  @Override
   public IVector getXufi() {
     IVector aux = new IVector(this.getSizeOfXufi());
     aux.zero();
@@ -202,11 +195,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     return (aux);
   }
   
-  /**
-   * This method mounts the phase-field residual referring to non restricted degrees of freedom (Positive equations).
-   * @return Vector with phase-field residual.
-   * @throws Exception
-   */
+  @Override
   public IVector getPfFp() throws Exception {
     IVector efv = new IVector(this.getSizeOfXufi());
     efv.zero();
@@ -225,13 +214,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     return (efv);
   }
   
-  /**
-   * Sets the specified Phase-Field State Variables to their Nodes.
-   * 
-   * <p>The data in input vector must be stored in the same order of equations.<br>
-   * Ex.: Xu[0] is related to equation 1.
-   * @param xu A IVector containing the state variables.
-   */
+  @Override
   public void setXufi(IVector xufi) {
     Node node;
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
