@@ -11,12 +11,13 @@ import java.util.Vector;
  * @author Penna,S.S. & Pitangueira, Roque
  * @since 19/10/2006
  */
-class TriangleD {
+public class TriangleD {
 
   private EdgeD anEdge;
   private double circumCirX;
   private double circumCirY;
   private double circumCirR;
+  private boolean isFlagged = false;
 
   /**
    * The constructor of this class.
@@ -163,6 +164,14 @@ class TriangleD {
    */
   public void setCircumCirR(double circumCirR) {
     this.circumCirR = circumCirR;
+  }
+
+  public boolean isFlagged() {
+    return isFlagged;
+  }
+
+  public void setFlagged(boolean isFlagged) {
+    this.isFlagged = isFlagged;
   }
 
 }
