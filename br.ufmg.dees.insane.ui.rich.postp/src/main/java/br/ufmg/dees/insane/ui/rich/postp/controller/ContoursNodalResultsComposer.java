@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.ui.rich.postp.controller;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.ConstrainedDelaunay;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -129,6 +130,13 @@ public class ContoursNodalResultsComposer implements Composable {
       // faces = ((PostpJOGLController)
       // view.getControllerJOGL()).getVisibleFacesList();
     }
+    
+    if(this.postpViewState.getNodalsPlotContoursViewState().isInterpolatedOnOff()) {
+      ConstrainedDelaunay triangulation = new ConstrainedDelaunay(modelFemMesh.getVerticesList());
+      triangulation.compute();
+      triangulation.fillHalfEdge();
+      faces = triangulation.getHalfEdge().getFacesList();
+    }
 
     double min;
     double max;
@@ -162,6 +170,8 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = faces.get(k);
 
       boolean isLine = false;
+      
+      if(  t.getSolid()!=null && t.getSolid().getValues()!=null &&t.getSolid().getValues().containsKey("AnalysisModel") && t.getSolid().getValues().containsKey("Shape")) {
       String aux = (String) t.getSolid().getValue("AnalysisModel");
       String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
@@ -206,6 +216,7 @@ public class ContoursNodalResultsComposer implements Composable {
         isLine = true;
       } else if (aux1.trim().equals("BL3") && aux.trim().equals("BemHeatTransfer2D")) {
         isLine = true;
+      }
       }
 
       if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {

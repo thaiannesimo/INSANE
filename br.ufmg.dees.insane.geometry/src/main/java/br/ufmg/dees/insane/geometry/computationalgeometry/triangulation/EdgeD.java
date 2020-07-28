@@ -9,7 +9,7 @@ package br.ufmg.dees.insane.geometry.computationalgeometry.triangulation;
  * @author Penna,S.S. & Pitangueira, Roque
  * @since 19/10/2006
  */
-class EdgeD extends Object {
+public class EdgeD extends Object {
 
   // start and end point of the edge
   private NodeD p1;

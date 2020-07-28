@@ -11,7 +11,7 @@ import java.util.HashMap;
  * @author Penna,S.S. & Pitangueira, Roque
  * @since 19/10/2006
  */
-class NodeD {
+public class NodeD {
 
   private double x;
   private double y;
