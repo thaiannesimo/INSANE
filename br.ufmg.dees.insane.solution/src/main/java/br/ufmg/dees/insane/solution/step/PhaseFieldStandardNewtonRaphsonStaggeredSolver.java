@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
-import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
