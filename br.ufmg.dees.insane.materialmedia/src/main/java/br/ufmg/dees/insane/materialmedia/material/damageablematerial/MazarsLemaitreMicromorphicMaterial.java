@@ -106,7 +106,7 @@ public class MazarsLemaitreMicromorphicMaterial extends MazarsLemaitreMaterial i
     this.setMaterialValues(MaterialKeys.TAU_9, tau9);
     this.setMaterialValues(MaterialKeys.TAU_10, tau10);
     this.setMaterialValues(MaterialKeys.TAU_11, tau11);
-    }
+  }
 
   @Override
   public IMatrix getPs() {
@@ -219,10 +219,10 @@ public class MazarsLemaitreMicromorphicMaterial extends MazarsLemaitreMaterial i
     return this.getPs();
   }
 
-//  protected double getPs(double e11) {
-//    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-//    return e0;
-//  }
+  //  protected double getPs(double e11) {
+  //    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+  //    return e0;
+  //  }
 
   @Override
   public IMatrix getPt() {
@@ -234,9 +234,9 @@ public class MazarsLemaitreMicromorphicMaterial extends MazarsLemaitreMaterial i
     return this.getPt();
   }
 
-//  protected double getPt(double e11) {
-//    return 0.0;
-//  }
+  //  protected double getPt(double e11) {
+  //    return 0.0;
+  //  }
 
   /**
    * Return the Secant Damage.

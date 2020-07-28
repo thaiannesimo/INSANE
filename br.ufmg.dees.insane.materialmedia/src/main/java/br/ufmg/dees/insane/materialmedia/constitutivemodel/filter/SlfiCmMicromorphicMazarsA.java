@@ -496,9 +496,9 @@ public class SlfiCmMicromorphicMazarsA extends IsotropicConstitutiveModelFilter 
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmMicromorphicMazarsA.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmMicromorphicMazarsA.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmMicromorphicMazarsA.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmMicromorphicMazarsA.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmMicromorphicMazarsA.SDAMAGE, 0.0);
+    previous.put(SlfiCmMicromorphicMazarsA.TDAMAGE, 0.0);
     // Tensor strp = new Tensor(2);
     previous.put(SlfiCmMicromorphicMazarsA.GENERALIZED_STRAIN_TENSOR, new Tensor(2, 6));
     previous.put(SlfiCmMicromorphicMazarsA.GENERALIZED_STRESS_TENSOR, new Tensor(2, 6));
@@ -511,13 +511,13 @@ public class SlfiCmMicromorphicMazarsA extends IsotropicConstitutiveModelFilter 
     previous.put(SlfiCmMicromorphicMazarsA.D_ALPHA_T, 0.0);
     previous.put(SlfiCmMicromorphicMazarsA.D_ALPHA_C, 0.0);
 
-    previous.put(SlfiCmMicromorphicMazarsA.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmMicromorphicMazarsA.LOADING_FUNCTION, 0.0);
     double k0 = ((MazarsMicropolarDamage) mat).getMaterialValues(MazarsMicropolarDamage.KAPPA_0);
     previous.put(SlfiCmMicromorphicMazarsA.KAPPA, k0);
 
-    cv.put(SlfiCmMicromorphicMazarsA.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmMicromorphicMazarsA.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmMicromorphicMazarsA.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmMicromorphicMazarsA.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmMicromorphicMazarsA.SDAMAGE, 0.0);
+    cv.put(SlfiCmMicromorphicMazarsA.TDAMAGE, 0.0);
     // Tensor strcv = new Tensor(2);
     cv.put(SlfiCmMicromorphicMazarsA.GENERALIZED_STRAIN_TENSOR, new Tensor(2, 6));
     cv.put(SlfiCmMicromorphicMazarsA.GENERALIZED_STRESS_TENSOR, new Tensor(2, 6));
@@ -530,7 +530,7 @@ public class SlfiCmMicromorphicMazarsA extends IsotropicConstitutiveModelFilter 
     cv.put(SlfiCmMicromorphicMazarsA.D_ALPHA_T, 0.0);
     cv.put(SlfiCmMicromorphicMazarsA.D_ALPHA_C, 0.0);
 
-    cv.put(SlfiCmMicromorphicMazarsA.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmMicromorphicMazarsA.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmMicromorphicMazarsA.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));

@@ -220,10 +220,10 @@ public class SimoJuMicromorphicMaterial extends SimoJuMaterial implements Microm
     return this.getPs();
   }
 
-//  protected double getPs(double e11) {
-//    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-//    return e0;
-//  }
+  //  protected double getPs(double e11) {
+  //    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+  //    return e0;
+  //  }
   
   @Override
   public IMatrix getPt() {
@@ -235,9 +235,9 @@ public class SimoJuMicromorphicMaterial extends SimoJuMaterial implements Microm
     return this.getPt();
   }
   
-//  protected double getPt(double e11) {
-//    return 0.0;
-//  }
+  //  protected double getPt(double e11) {
+  //    return 0.0;
+  //  }
 
   /**
    * Return the Secant Damage.
