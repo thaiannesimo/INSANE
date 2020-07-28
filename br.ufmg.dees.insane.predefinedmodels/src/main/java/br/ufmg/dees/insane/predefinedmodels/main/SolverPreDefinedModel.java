@@ -61,7 +61,7 @@ public class SolverPreDefinedModel {
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
-  private static int threadsToAssembly = 8;
+  private static int threadsToAssembly = 1;
 
   private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
@@ -115,8 +115,8 @@ public class SolverPreDefinedModel {
   // For it to work properly, in some cases it is needed to set the
   // same approximation.
 
-  private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.LINEAR;
+  private static String shapeType1D = ShapeTypeSelector.QUADRATIC;
+  private static String shapeType2D = ShapeTypeSelector.NONE;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;

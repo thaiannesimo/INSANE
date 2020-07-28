@@ -315,27 +315,27 @@ public class BemRectangularStrip4 extends BemModelInstance {
   @Override
   public void activateParticularCells(BemModel model) {
 
-    for (int i = 0; i < particElem.length; i++) {
-
-      BemElement be = model.getElementByLabel(particElem[i]);
-
-      if (be.isInternal() && !be.isActive()) {
-
-        be.setActive(true);
-
-        if (be instanceof BemElementWithEmbeddedDiscont) {
-
-          ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
-          initDiscontEdge.add(be.getIncidence().get(initDiscontElemEdges[i][0]));
-          initDiscontEdge.add(be.getIncidence().get(initDiscontElemEdges[i][1]));
-          ((BemElementWithEmbeddedDiscont) be).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-          ((BemElementWithEmbeddedDiscont) be).setInitDiscontPos(initDiscontPositions[i]);
-
-        }
-
-      }
-
-    }
+//    for (int i = 0; i < particElem.length; i++) {
+//
+//      BemElement be = model.getElementByLabel(particElem[i]);
+//
+//      if (be.isInternal() && !be.isActive()) {
+//
+//        be.setActive(true);
+//
+//        if (be instanceof BemElementWithEmbeddedDiscont) {
+//
+//          ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
+//          initDiscontEdge.add(be.getIncidence().get(initDiscontElemEdges[i][0]));
+//          initDiscontEdge.add(be.getIncidence().get(initDiscontElemEdges[i][1]));
+//          ((BemElementWithEmbeddedDiscont) be).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+//          ((BemElementWithEmbeddedDiscont) be).setInitDiscontPos(initDiscontPositions[i]);
+//
+//        }
+//
+//      }
+//
+//    }
 
   }
 
