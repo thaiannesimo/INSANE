@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.discretevalues;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
@@ -39,219 +40,240 @@ import java.util.ArrayList;
  * @since april 2017
  */
 public abstract class DiscreteDomainValue {
-  
-  /**
-   * The label of this domain value.
-   */
-  private String id;
-  
-  /**
-   * The nature of this domain value, to be selected from the 
-   * string below.
-   */
-  private String nature;
-  
-  /**
-   * The integration cell associated to this field domain value.
-   */
-  private IntegrationCell intCell;
-  
-  /**
-   * The base analysis model of this domain value.
-   */
-  private AnalysisModel baseAnalysisModel;
-  
-  /**
-   * A key representing a dual variable.
-   */
-  public static final String FIELD_DUAL_VARIABLE = "FIELD_DUAL_VARIABLE";
-  
-  /**
-   * A key representing a point dual variable.
-   */
-  public static final String POINT_DUAL_VARIABLE = "POINT_DUAL_VARIABLE";
-  
-//  /**
-//   * A key representing a line dual variable.
-//   */
-//  public static final String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
-//  
-//  /**
-//   * A key representing an area dual variable.
-//   */
-//  public static final String AREA_DUAL_VARIABLE = "AREA_DUAL_VARIABLE";
-//  
-//  /**
-//   * A key representing a volume dual variable.
-//   */
-//  public static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
-  
-  /**
-   * A key representing an initial internal variable.
-   */
-  public static final String INITIAL_INTERNAL_VARIABLE = "INITIAL_INTERNAL_VARIABLE";
-  
-  /**
-   * A key representing a line initial internal variable.
-   */
-  public static final String LINE_INITIAL_INTERNAL_VARIABLE = "LINE_INITIAL_INTERNAL_VARIABLE";
-  
-  /**
-   * A key representing an area initial internal variable. 
-   */
-  public static final String AREA_INITIAL_INTERNAL_VARIABLE = "AREA_INITIAL_INTERNAL_VARIABLE";
-  
-  /**
-   * A key representing a volume initial internal variable.
-   */
-  public static final String VOLUME_INITIAL_INTERNAL_VARIABLE = "VOLUME_INITIAL_INTERNAL_VARIABLE";
-  
-  /**
-   * A key representing a temperature variation.
-   */
-  public static final String TEMPERATURE_VARIATION = "TEMPERATURE_VARIATION";
-  
-  /**
-   * A key representing a temperature variation on a line.
-   */
-  public static final String LINE_TEMPERATURE_VARIATION = "LINE_TEMPERATURE_VARIATION";
-  
-  /**
-   * A key representing a temperature variation on an area.
-   */
-  public static final String AREA_TEMPERATURE_VARIATION = "AREA_TEMPERATURE_VARIATION";
-  
-  /**
-   * A key representing a temperature variation in a volume.
-   */
-  public static final String VOLUME_TEMPERATURE_VARIATION = "VOLUME_TEMPERATURE_VARIATION";
-  
-  /**
-   * A key representing a restraint on a point.
-   */
-  public static final String POINT_RESTRAINT = "POINT_RESTRAINT";
-  
-  /**
-   * A key representing a restraint on a line.
-   */
-  public static final String LINE_RESTRAINT = "LINE_RESTRAINT";
-  
-  /**
-   * A key representing a restraint on an area.
-   */
-  public static final String AREA_RESTRAINT = "AREA_RESTRAINT";
-  
-  /**
-   * A key representing a restraint on a volume.
-   */
-  public static final String VOLUME_RESTRAINT = "VOLUME_RESTRAINT";
-  
-  /**
-   * Construct an empty domain value. 
-   */
-  public DiscreteDomainValue() {
-  }
-  
-  /**
-   * Construct a domain value and set its nature.
-   * @param nature the nature of this domain value
-   */
-  public DiscreteDomainValue(String nature) {
-    this.nature = nature;
-  }
-  
-  /**
-   * Construct a domain value and set its id 
-   * and nature. 
-   * @param id the id of this domain value
-   * @param nature the nature of this domain value
-   */
-  public DiscreteDomainValue(String id, String nature) {
-    this.id = id;
-    this.nature = nature;
-  }
 
-  /**
-   * Returns the id of this domain value.
-   * @return the id of this domain value
-   */
-  public String getId() {
-    return id;
-  }
+	/**
+	 * The label of this domain value.
+	 */
+	private String id;
 
-  /**
-   * Set the id of this domain value.
-   * @param id the id to set
-   */
-  public void setId(String id) {
-    this.id = id;
-  }
+	/**
+	 * The nature of this domain value, to be selected from the 
+	 * string below.
+	 */
+	private String nature;
 
-  /**
-   * Returns the nature of this domain value.
-   * @return the nature of this domain value
-   */
-  public String getNature() {
-    return nature;
-  }
+	/**
+	 * 
+	 */
+	private MeshfreeShape shapeFunction;
 
-  /**
-   * Set the nature of this domain value.
-   * @param nature the nature to set
-   */
-  public void setNature(String nature) {
-    this.nature = nature;
-  }
-  
-  /**
-   * Returns the integration cell of this domain field variable.
-   * @return the integration cell of this domain field variable
-   */
-  public IntegrationCell getIntCell() {
-    return intCell;
-  }
+	/**
+	 * The integration cell associated to this field domain value.
+	 */
+	private IntegrationCell intCell;
 
-  /**
-   * Set the integration cell of this domain field variable.
-   * @param intCell the integration cell to set
-   */
-  public void setIntCell(IntegrationCell intCell) {
-    this.intCell = intCell;
-  }
+	/**
+	 * The base analysis model of this domain value.
+	 */
+	private AnalysisModel baseAnalysisModel;
 
-  /**
-   * Returns the base analysis model of this domain value.
-   * @return the base analysis model of this domain value
-   */
-  public AnalysisModel getBaseAnalysisModel() {
-    return baseAnalysisModel;
-  }
+	/**
+	 * A key representing a dual variable.
+	 */
+	public static final String FIELD_DUAL_VARIABLE = "FIELD_DUAL_VARIABLE";
 
-  /**
-   * Set the base analysis model of this domain value.
-   * @param baseAnalysisModel the base analysis model to set
-   */
-  public void setBaseAnalysisModel(AnalysisModel baseAnalysisModel) {
-    this.baseAnalysisModel = baseAnalysisModel;
-  }
+	/**
+	 * A key representing a point dual variable.
+	 */
+	public static final String POINT_DUAL_VARIABLE = "POINT_DUAL_VARIABLE";
 
-  /**
-   * Returns the integration points associated to this domain value.
-   * @return the integration points associated to this domain value
-   */
-  public ArrayList<Degeneration> getIntegrationPoints() {
-    return this.getIntCell().getDegenerations();
-  }
-  
-  /**
-   * Init this domain value.
-   */
-  public abstract void init();
-  
-  /**
-   * Returns a vector containing all the values of this domain value.
-   * @return a vector containing the values of this domain value
-   */
-  public abstract IVector getValuesVector();
+	//  /**
+	//   * A key representing a line dual variable.
+	//   */
+	//  public static final String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
+	//  
+	//  /**
+	//   * A key representing an area dual variable.
+	//   */
+	//  public static final String AREA_DUAL_VARIABLE = "AREA_DUAL_VARIABLE";
+	//  
+	//  /**
+	//   * A key representing a volume dual variable.
+	//   */
+	//  public static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
+
+	/**
+	 * A key representing an initial internal variable.
+	 */
+	public static final String INITIAL_INTERNAL_VARIABLE = "INITIAL_INTERNAL_VARIABLE";
+
+	/**
+	 * A key representing a line initial internal variable.
+	 */
+	public static final String LINE_INITIAL_INTERNAL_VARIABLE = "LINE_INITIAL_INTERNAL_VARIABLE";
+
+	/**
+	 * A key representing an area initial internal variable. 
+	 */
+	public static final String AREA_INITIAL_INTERNAL_VARIABLE = "AREA_INITIAL_INTERNAL_VARIABLE";
+
+	/**
+	 * A key representing a volume initial internal variable.
+	 */
+	public static final String VOLUME_INITIAL_INTERNAL_VARIABLE = "VOLUME_INITIAL_INTERNAL_VARIABLE";
+
+	/**
+	 * A key representing a temperature variation.
+	 */
+	public static final String TEMPERATURE_VARIATION = "TEMPERATURE_VARIATION";
+
+	/**
+	 * A key representing a temperature variation on a line.
+	 */
+	public static final String LINE_TEMPERATURE_VARIATION = "LINE_TEMPERATURE_VARIATION";
+
+	/**
+	 * A key representing a temperature variation on an area.
+	 */
+	public static final String AREA_TEMPERATURE_VARIATION = "AREA_TEMPERATURE_VARIATION";
+
+	/**
+	 * A key representing a temperature variation in a volume.
+	 */
+	public static final String VOLUME_TEMPERATURE_VARIATION = "VOLUME_TEMPERATURE_VARIATION";
+
+	/**
+	 * A key representing a restraint on a point.
+	 */
+	public static final String POINT_RESTRAINT = "POINT_RESTRAINT";
+
+	/**
+	 * A key representing a restraint on a line.
+	 */
+	public static final String LINE_RESTRAINT = "LINE_RESTRAINT";
+
+	/**
+	 * A key representing a restraint on an area.
+	 */
+	public static final String AREA_RESTRAINT = "AREA_RESTRAINT";
+
+	/**
+	 * A key representing a restraint on a volume.
+	 */
+	public static final String VOLUME_RESTRAINT = "VOLUME_RESTRAINT";
+
+	/**
+	 * Construct an empty domain value. 
+	 */
+	public DiscreteDomainValue() {
+	}
+
+	/**
+	 * Construct a domain value and set its nature.
+	 * @param nature the nature of this domain value
+	 */
+	public DiscreteDomainValue(String nature) {
+		this.nature = nature;
+	}
+
+	/**
+	 * Construct a domain value and set its id 
+	 * and nature. 
+	 * @param id the id of this domain value
+	 * @param nature the nature of this domain value
+	 */
+	public DiscreteDomainValue(String id, String nature) {
+		this.id = id;
+		this.nature = nature;
+	}
+
+	/**
+	 * Returns the id of this domain value.
+	 * @return the id of this domain value
+	 */
+	public String getId() {
+		return id;
+	}
+
+	/**
+	 * Set the id of this domain value.
+	 * @param id the id to set
+	 */
+	public void setId(String id) {
+		this.id = id;
+	}
+
+	/**
+	 * Returns the nature of this domain value.
+	 * @return the nature of this domain value
+	 */
+	public String getNature() {
+		return nature;
+	}
+
+	/**
+	 * Set the nature of this domain value.
+	 * @param nature the nature to set
+	 */
+	public void setNature(String nature) {
+		this.nature = nature;
+	}
+
+	/**
+	 * Returns the integration cell of this domain field variable.
+	 * @return the integration cell of this domain field variable
+	 */
+	public IntegrationCell getIntCell() {
+		return intCell;
+	}
+
+	/**
+	 * Set the integration cell of this domain field variable.
+	 * @param intCell the integration cell to set
+	 */
+	public void setIntCell(IntegrationCell intCell) {
+		this.intCell = intCell;
+	}
+
+	/**
+	 * Returns the base analysis model of this domain value.
+	 * @return the base analysis model of this domain value
+	 */
+	public AnalysisModel getBaseAnalysisModel() {
+		return baseAnalysisModel;
+	}
+
+	/**
+	 * Set the base analysis model of this domain value.
+	 * @param baseAnalysisModel the base analysis model to set
+	 */
+	public void setBaseAnalysisModel(AnalysisModel baseAnalysisModel) {
+		this.baseAnalysisModel = baseAnalysisModel;
+	}
+
+	/**
+	 * Returns the integration points associated to this domain value.
+	 * @return the integration points associated to this domain value
+	 */
+	public ArrayList<Degeneration> getIntegrationPoints() {
+		return this.getIntCell().getDegenerations();
+	}
+
+	/**
+	 * Init this domain value.
+	 */
+	public abstract void init();
+
+	/**
+	 * Returns a vector containing all the values of this domain value.
+	 * @return a vector containing the values of this domain value
+	 */
+	public abstract IVector getValuesVector();
+
+	/**
+	 * 
+	 * @return
+	 */
+	public MeshfreeShape getShapeFunction() {
+		return this.shapeFunction;
+	}
+	
+	/**
+	 * 
+	 * @param shapeFunction
+	 */
+	public void setShapeFunction(MeshfreeShape shapeFunction) {
+		this.shapeFunction = shapeFunction;
+	}
 
 }
