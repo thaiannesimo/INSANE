@@ -134,6 +134,7 @@ public class ContoursNodalResultsComposer implements Composable {
     if(this.postpViewState.getNodalsPlotContoursViewState().isInterpolatedOnOff()) {
       ConstrainedDelaunay triangulation = new ConstrainedDelaunay(modelFemMesh.getVerticesList());
       triangulation.compute();
+      triangulation.applyBoundaryRestrictions(modelFemMesh.getOuterVertices());
       triangulation.fillHalfEdge();
       faces = triangulation.getHalfEdge().getFacesList();
     }
