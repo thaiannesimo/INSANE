@@ -61,8 +61,7 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
     c.scale(g.getFunctionValue(phi));   
     return c;
   }
-  
-  //implementar mount Cs! para o equilibrio secante //CORRIGIR
+
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix c = this.mountCt(am, mat, cv);
@@ -100,10 +99,8 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
     
     return c;
   }
-  
 
-  //livia test 18/07/2020
-  @Override //pensar sobre //se eu implento assim nao preciso do mountCs --->pensar
+  @Override 
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     IVector stress = super.mountDualInternalVariableVector(e, am, mat, cv, previous);
     this.historicalVariable(e, am, mat, cv, previous);
@@ -140,11 +137,14 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
   @Override
   public void updatePfDualInternalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     double phi = e.getElement(0);
+    if (phi != 0.0) {
+      System.out.println("start degradation"); 
+    }
     double phix = e.getElement(1);
     double phiy = e.getElement(2);
-    cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, phi);
-    cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, phix);
-    cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, phiy);    
+    cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI, phi);// must be more general
+    cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI_X, phix);
+    cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI_Y, phiy);    
   }
 
 }

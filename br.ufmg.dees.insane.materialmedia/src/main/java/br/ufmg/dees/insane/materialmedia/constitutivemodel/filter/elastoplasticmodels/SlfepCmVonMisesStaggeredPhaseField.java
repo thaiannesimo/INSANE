@@ -28,10 +28,13 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplastic
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -174,7 +177,10 @@ public class SlfepCmVonMisesStaggeredPhaseField extends ElastoPlasticConstitutiv
     double j2 = this.getJ2(cv);
     double q = ((IVector) cv.get(SlfepCmVonMisesStaggeredPhaseField.INTERNAL_VARIABLES)).getElement(0);
     double sy = mat.getMaterialValues(VonMises.YIELDING);
-    double gFi = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.G_PHI);//New LIVIA
+    double fi = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.PHI);
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    double gFi = g.getFunctionValue(fi);
+    //double gFi = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.G_PHI);//New LIVIA
     //double phi = Math.sqrt(3.0 * j2) + q - sy; //original
     double phi = Math.sqrt(3.0 * j2) + gFi * q - gFi * sy;//New LIVIA
     return phi;
@@ -649,7 +655,7 @@ public class SlfepCmVonMisesStaggeredPhaseField extends ElastoPlasticConstitutiv
     previous.put(SlfepCmVonMisesStaggeredPhaseField.PHI_X, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesStaggeredPhaseField.PHI_Y, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesStaggeredPhaseField.DELTA_PHI, 0.0);//NEW LIVIA
-    previous.put(SlfepCmVonMisesStaggeredPhaseField.G_PHI, 0.0);
+    previous.put(SlfepCmVonMisesStaggeredPhaseField.G_PHI, 1.0);
     previous.put(SlfepCmVonMisesStaggeredPhaseField.Y, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesStaggeredPhaseField.Y_MAX, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesStaggeredPhaseField.PSI_0, 0.0);//NEW LIVIA
@@ -668,7 +674,7 @@ public class SlfepCmVonMisesStaggeredPhaseField extends ElastoPlasticConstitutiv
     cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI_Y, 0.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI, 0.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesStaggeredPhaseField.DELTA_PHI, 0.0);//NEW LIVIA
-    cv.put(SlfepCmVonMisesStaggeredPhaseField.G_PHI, 0.0);//NEW LIVIA
+    cv.put(SlfepCmVonMisesStaggeredPhaseField.G_PHI, 1.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesStaggeredPhaseField.Y, 0.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesStaggeredPhaseField.Y_MAX, 0.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesStaggeredPhaseField.PSI_0, 0.0);//NEW LIVIA
