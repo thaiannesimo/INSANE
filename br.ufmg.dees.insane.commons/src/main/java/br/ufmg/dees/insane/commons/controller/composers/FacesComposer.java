@@ -293,7 +293,7 @@ public class FacesComposer implements Composable {
           IPoint3d aux2 = new IPoint3d(this.view.getDrawingArea().getWorldUnity(auxView2));
           double delta = aux2.distance(aux) * 2;
 
-          this.getVisualizable().setLabelColor(faceVisualizable.getColor());
+          this.getVisualizable().setLabelColor(faceVisualizable.getLabelColor());
 
           HalfEdge edge = f.getLoopList().get(0).getHalfEdgeList().get(0);
           Curve curve = edge.getEdge().getShapeCurve();

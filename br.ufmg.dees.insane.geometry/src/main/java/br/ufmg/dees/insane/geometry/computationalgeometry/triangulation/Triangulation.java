@@ -292,14 +292,15 @@ public class Triangulation {
       LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
       heList = hEds.getHalfEdgesToFace(aux);
 
-      Loop loopAux = new Loop("T" + contFace);
+      String id = ""+contFace;
+      Loop loopAux = new Loop(id);
       loopAux.setHalfEdgeList(heList);
 
       heList.get(0).setLoop(loopAux);
       heList.get(1).setLoop(loopAux);
       heList.get(2).setLoop(loopAux);
 
-      Face faceAux = new Face(("T" + contFace) + "", loopAux);
+      Face faceAux = new Face(id, loopAux);
       loopAux.setFace(faceAux);
 
       hEds.addFace(faceAux);
