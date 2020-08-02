@@ -620,7 +620,7 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
    */
   public void strainVector(IVector e, HashMap<Object, Object> cv, Material mat) {
     
-    int size = e.getSize() - 3; // e contains strains and phase-field (and phase-field derivates --> e = epsx, epxy, epsxy, phi, phi,x, phi,y )
+    int size = e.getSize() - 3; // e contains strains and phase-field (and phase-field derivatives --> e = epsx, epxy, epsxy, phi, phi,x, phi,y )
     IVector aux = new IVector(size);
     for (int i = 0; i < size; i++) {
       aux.setElement(i, e.getElement(i));;
@@ -629,7 +629,11 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     cv.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, aux); //only strain (aux = epsx, epxy, epsxy)
     // cv.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, e);
     cv.put(PHI, e.getElement(3));
-    cv.put(G_PHI, ((PhaseFieldGeneralMaterial)mat).getG().getFunctionValue(e.getElement(3))); //talvez seja melhor que phase field seja uma interface a ser implementada como hardenable
+    double gPhi = ((PhaseFieldGeneralMaterial)mat).getG().getFunctionValue(e.getElement(3));
+    if (gPhi > 1.0) {
+      gPhi = 1.0;
+    }    
+    cv.put(G_PHI, gPhi); 
     cv.put(PHI_X, e.getElement(4));
     cv.put(PHI_Y, e.getElement(5));
   }
@@ -653,7 +657,7 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     previous.put(SlfepCmVonMisesPhaseField.PHI_X, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesPhaseField.PHI_Y, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesPhaseField.DELTA_PHI, 0.0);//NEW LIVIA
-    previous.put(SlfepCmVonMisesPhaseField.G_PHI, 0.0);
+    previous.put(SlfepCmVonMisesPhaseField.G_PHI, 1.0);
     previous.put(SlfepCmVonMisesPhaseField.Y, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesPhaseField.Y_MAX, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesPhaseField.PSI_0, 0.0);//NEW LIVIA
@@ -672,7 +676,7 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     cv.put(SlfepCmVonMisesPhaseField.PHI_Y, 0.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesPhaseField.PHI, 0.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesPhaseField.DELTA_PHI, 0.0);//NEW LIVIA
-    cv.put(SlfepCmVonMisesPhaseField.G_PHI, 0.0);//NEW LIVIA
+    cv.put(SlfepCmVonMisesPhaseField.G_PHI, 1.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesPhaseField.Y, 0.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesPhaseField.Y_MAX, 0.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesPhaseField.PSI_0, 0.0);//NEW LIVIA
