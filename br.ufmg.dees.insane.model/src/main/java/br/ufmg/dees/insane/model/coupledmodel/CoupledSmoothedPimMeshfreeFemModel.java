@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 
+import java.util.HashMap;
 import java.util.ListIterator;
 
 /**
@@ -47,6 +48,14 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    */
   private HalfEdgeDataStructure femHeds;
   private IntegrationDomainStrategy intDomainStrategy;
+  private HashMap<Integer, HalfEdgeDataStructure> meshfreeHE;
+  
+  
+  public CoupledSmoothedPimMeshfreeFemModel() {
+    super();
+    this.meshfreeHE = new HashMap<Integer, HalfEdgeDataStructure>();
+  }
+  
   
   /**
    * Return the heds of the FEM domain.
@@ -70,7 +79,23 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   public IntegrationDomainStrategy getIntegrationDomainStrategy() {
     return intDomainStrategy;
   }
+  
+  /**
+   * Return the map with halfedge data structures
+   * @return HashMap of halfedge
+   */
+  public HashMap<Integer, HalfEdgeDataStructure> getMeshfreeHE() {
+    return meshfreeHE;
+  }
 
+  /**
+   * Set the map with halfedge data structure
+   * @param meshfreeHE
+   */
+  public void setMeshfreeHE(HashMap<Integer, HalfEdgeDataStructure> meshfreeHE) {
+    this.meshfreeHE = meshfreeHE;
+  }
+  
   /**
    * Set the integration domain strategy of the FEM domain.
    */
