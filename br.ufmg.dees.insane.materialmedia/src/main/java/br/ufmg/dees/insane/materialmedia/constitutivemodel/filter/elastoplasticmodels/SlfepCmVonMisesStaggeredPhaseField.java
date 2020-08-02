@@ -64,6 +64,8 @@ public class SlfepCmVonMisesStaggeredPhaseField extends ElastoPlasticConstitutiv
   
   public static final String Y_MAX = "Y_MAX";
   
+  public static final String Y_PLASTIC_MAX = "Y_PLASTIC_MAX";
+  
   public static final String Y = "Y";
   
   public static final String PSI_0 = "PSI_0";
@@ -86,6 +88,19 @@ public class SlfepCmVonMisesStaggeredPhaseField extends ElastoPlasticConstitutiv
     this.getReturnMappingAlgorithm().returnMappingAlgorithm(totalStrain, this, am, mat, cv, previous); //qual a diferenca de manter (e) ou totalStrain
     // talvez deveria mandar so a parte relacionada aos deslocamentos para o TOTAL_STRAIN_VECTOR
   }*/
+  
+  public double getEffectivePlasticWork(HashMap<Object, Object> cv, Material mat) {
+    double j2 = this.getJ2(cv);
+    double dGamma = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.PLASTIC_MULTIPLIER);
+    double s = Math.sqrt(3.0 * j2);
+    double dWp = dGamma * s;
+    double w0 =  mat.getMaterialValues(PhaseFieldGeneralMaterial.W_0);
+    dWp = dWp - w0;
+    if (dWp < 0.0) {
+      dWp = 0.0;
+    }
+    return dWp;  
+    }
 
   @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -177,10 +192,10 @@ public class SlfepCmVonMisesStaggeredPhaseField extends ElastoPlasticConstitutiv
     double j2 = this.getJ2(cv);
     double q = ((IVector) cv.get(SlfepCmVonMisesStaggeredPhaseField.INTERNAL_VARIABLES)).getElement(0);
     double sy = mat.getMaterialValues(VonMises.YIELDING);
-    double fi = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.PHI);
+    /*double fi = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.PHI);
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-    double gFi = g.getFunctionValue(fi);
-    //double gFi = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.G_PHI);//New LIVIA
+    double gFi = g.getFunctionValue(fi);*/
+    double gFi = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.G_PHI);//New LIVIA
     //double phi = Math.sqrt(3.0 * j2) + q - sy; //original
     double phi = Math.sqrt(3.0 * j2) + gFi * q - gFi * sy;//New LIVIA
     return phi;
@@ -658,6 +673,7 @@ public class SlfepCmVonMisesStaggeredPhaseField extends ElastoPlasticConstitutiv
     previous.put(SlfepCmVonMisesStaggeredPhaseField.G_PHI, 1.0);
     previous.put(SlfepCmVonMisesStaggeredPhaseField.Y, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesStaggeredPhaseField.Y_MAX, 0.0);//NEW LIVIA
+    previous.put(SlfepCmVonMisesStaggeredPhaseField.Y_PLASTIC_MAX, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesStaggeredPhaseField.PSI_0, 0.0);//NEW LIVIA
 
     cv.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
@@ -677,6 +693,7 @@ public class SlfepCmVonMisesStaggeredPhaseField extends ElastoPlasticConstitutiv
     cv.put(SlfepCmVonMisesStaggeredPhaseField.G_PHI, 1.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesStaggeredPhaseField.Y, 0.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesStaggeredPhaseField.Y_MAX, 0.0);//NEW LIVIA
+    cv.put(SlfepCmVonMisesStaggeredPhaseField.Y_PLASTIC_MAX, 0.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesStaggeredPhaseField.PSI_0, 0.0);//NEW LIVIA
 
 
@@ -694,6 +711,7 @@ public class SlfepCmVonMisesStaggeredPhaseField extends ElastoPlasticConstitutiv
     previous.put(SlfepCmVonMisesStaggeredPhaseField.PHI_Y, cv.get(SlfepCmVonMisesStaggeredPhaseField.PHI)); //NEW LIVIA
     previous.put(SlfepCmVonMisesStaggeredPhaseField.G_PHI, cv.get(SlfepCmVonMisesStaggeredPhaseField.G_PHI)); //NEW LIVIA
     previous.put(SlfepCmVonMisesStaggeredPhaseField.Y_MAX, cv.get(SlfepCmVonMisesStaggeredPhaseField.Y_MAX));//NEW LIVIA
+    previous.put(SlfepCmVonMisesStaggeredPhaseField.Y_PLASTIC_MAX, cv.get(SlfepCmVonMisesStaggeredPhaseField.Y_PLASTIC_MAX));//NEW LIVIA
     previous.put(SlfepCmVonMisesStaggeredPhaseField.PSI_0, cv.get(SlfepCmVonMisesStaggeredPhaseField.PSI_0));//NEW LIVIA
     previous.put(SlfepCmVonMisesStaggeredPhaseField.Y, cv.get(SlfepCmVonMisesStaggeredPhaseField.Y));//NEW LIVIA
     previous.put(SlfepCmVonMisesStaggeredPhaseField.LOADING_FUNCTION, cv.get(SlfepCmVonMisesStaggeredPhaseField.LOADING_FUNCTION));
