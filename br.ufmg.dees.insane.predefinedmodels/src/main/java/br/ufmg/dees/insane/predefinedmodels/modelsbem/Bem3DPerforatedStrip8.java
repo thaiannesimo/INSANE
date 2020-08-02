@@ -51,7 +51,7 @@ import java.util.ArrayList;
 /**  */
 public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
-  private static double w = 1000.0;
+  private static double w = 1.0;
 
   // ----------------------------------------------
 
@@ -61,17 +61,17 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
   // ----------------------------------------------
 
   private static Double thickness = 0.5 * w;
-  private static Double radius = 2.5 * w;
-  private static Double halfbase = 2.5 * w;
-  private static Double halfheight = 9.0 * w;
+  private static Double radius = 5.0 * w;
+  private static Double halfbase = 5.0 * w;
+  private static Double halfheight = 18.0 * w;
 
-  private static Double q = 10.0;
+  private static Double q = 0.47 * 243.0;
 
   // ----------------------------------------------
 
-  private static int numberElementsHalfSemiCircle = 3;
-  private static int numberElementsBases = 3;
-  private static int numberElementsHalfHeights = 3;
+  private static int numberElementsHalfSemiCircle = 6;
+  private static int numberElementsBases = 6;
+  private static int numberElementsHalfHeights = 6;
   private static int numberElementsThickness = 1;
 
   // ----------------------------------------------

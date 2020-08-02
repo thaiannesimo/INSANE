@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
-
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
@@ -90,9 +89,11 @@ public abstract class BemModelInstance {
     // ---------------------------------------------------------------
 
     setUpGeometryAndDiscretizationParameters(model, bemMesh, discretizationFactor);
+    //@ busca informações da geometria geral, e parametros para discretização do modelo.
     
     for (int i = 0; i < bemMesh.size(); i++) { 
       bemMesh.get(i).createBoundaryNodesAndElements();
+      //@ chama procedimento para criar os nos e elementos da geometria do contorno
     }
 
     setParticularBoundaryConditions(bemMesh);
@@ -102,7 +103,7 @@ public abstract class BemModelInstance {
     if (Solver.getDomainDiscretization()) {
       setUpDomainGeometryAndDiscretizationParameters(bemMesh);
       for (int i = 0; i < bemMesh.size(); i++) { 
-        bemMesh.get(i).createDomainNodesAndElements();
+        bemMesh.get(i).createDomainNodesAndElements();  //@ se há elem. no domínio, chama p/ criar
       }
     }
 

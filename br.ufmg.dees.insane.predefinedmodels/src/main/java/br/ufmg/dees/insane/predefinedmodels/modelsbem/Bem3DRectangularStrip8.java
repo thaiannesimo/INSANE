@@ -64,7 +64,7 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
   private static Double lengthz = 1.0 * w;
 
   private static Double q = 1.0;
-
+  
   // ----------------------------------------------
 
   private static boolean xyzFixed = false;

@@ -49,14 +49,12 @@ import br.ufmg.dees.insane.predefinedmodels.selectors.ShapeTypeSelector;
 public class Solver {
 
   // -------------------------------------------------------------------------------
-
   
   public static final String MAIN_FOLDER = "C:\\Insane\\files\\";                
 
-
   // -------------------------------------------------------------------------------
 
-  private static boolean solve = true;
+  private static boolean solve = false;      //@ false: permite gerar malha sem calcular
 
   //@ nome do problema; verificar se existe no ModelSelector (final dessa classe)
   private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_4;  
@@ -65,20 +63,20 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
+  private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
   
   private static int threadsToAssembly = 8;  //@ default: num. processamentos paralelos
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
+  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   private static String analysis = AnalysisSelector.AUTO;
 
   private static String solverType = AnalysisSelector.CROUT;   //@ met. solucao sist. linear
 
-  private static String iterativeStrategy = IterativeStrategySelector.LOAD_CONTROL;
-      //@ metodo de controle para analise nao linear
+  private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
+  //@ metodo de controle para analise nao linear
 
   private static int maxNumberOfIterations = 1000000000;
   private static double convergenceTolerance = 1E-4;
@@ -94,16 +92,16 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static FirstBieSelector firstBie = FirstBieSelector.SBIE;     //@ ident somigliana desloc
-  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.ICPV;
-      //@ termo Cij : pode ser calculado classicamente VPC ou form. auto-regularizada
+  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.C;
+  //@ termo Cij : pode ser calculado classicamente VPC ou form. auto-regularizada
   private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
 
 
   private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;                
-      //@ IV <=> variavel interna <=> deformacao ; DIV <=> tensao
+  //@ IV <=> variavel interna <=> deformacao ; DIV <=> tensao
 
   private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;
-      //@ metodo de calculo de tensoes no contorno: auto-regulariz; boundary recover; 
+  //@ metodo de calculo de tensoes no contorno: auto-regulariz; boundary recover; 
   private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
 
   private static String nonLinearInitialField = Degeneration.IVAR;
@@ -112,13 +110,14 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 2;  //@ nível de discretização: maior => mais elementos
-  private static Integer discretizationFactorFinal = 2;   //@ nível de discretização: maior => mais elementos
-  private static Integer discretizationFactorStep = 1;   //@ num. discretizações - progressiva a partir de um inicial
+  private static Integer discretizationFactorInitial = 1;  //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorFinal = 1;   //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorStep = 1;   
+  //@ num. discretizações - progressiva a partir de um inicial
 
-  private static Integer numberOfStepsInitial = 70;
-  private static Integer numberOfStepsFinal = 70;
-  private static Integer numberOfStepsStep = 40;
+  private static Integer numberOfStepsInitial = 50;
+  private static Integer numberOfStepsFinal = 50;
+  private static Integer numberOfStepsStep = 40;   //@ incremento de passo para análises sucessivas
 
   private static Integer sizeFactorInitial = 1;
   private static Integer sizeFactorFinal = 1;
@@ -131,7 +130,7 @@ public class Solver {
   // OBS: Internal 2D elements generation code in need of revision
   // since the disassociation of 1D and 2D approximation order.
   // For it to work properly, in some cases it is needed to set the
-  // same approximation.                                                                                 //@ ??? 
+  // same approximation.                                                     //@ ???
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
   private static String shapeType2D = ShapeTypeSelector.LINEAR;
@@ -145,12 +144,13 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static boolean domainDiscretization = true;           
-      //@ criar células discretizando todo o dominio = true
+  private static boolean domainDiscretization = true;         
+  //@ criar células discretizando todo o dominio = true
+  
   private static boolean progressiveCellActivation = false;
 
   private static boolean allowStrayNodes = false;          
-      //@ gera informações para acompanhamento de execução: pontos internos
+  //@ gera informações para acompanhamento de execução: pontos internos
 
   // -------------------------------------------------------------------------------
 
@@ -172,9 +172,6 @@ public class Solver {
   private static boolean folderWithModelParameters = false;
   private static boolean folderWithLoadParameters = false;
 
-  // -------------------------------------------------------------------------------
-  // -------------------------------------------------------------------------------
-  // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------

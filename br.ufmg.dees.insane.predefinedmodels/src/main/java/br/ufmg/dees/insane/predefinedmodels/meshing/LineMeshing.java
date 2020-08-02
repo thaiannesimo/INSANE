@@ -55,32 +55,33 @@ public abstract class LineMeshing {
 
   /**
    * @param model A BemModel.
-   * @param corners An ArrayList<IPoint3d>.
+   * @param corners An ArrayList<GeometryCorner>.
    * @param edges An ArrayList<GeometryElement>.
    * @param location A String.
    */
   public static void createCornersNodes(BemModel model, ArrayList<GeometryCorner> corners,
       ArrayList<GeometryEdge> edges, String location) {
 
-    int nodesCount = model.getNumberOfActiveNodes() + 1;
+    int nodesCount = model.getNumberOfActiveNodes() + 1;   //@ pega o número do próximo nó da malha
 
-    for (int i = 0; i < corners.size(); i++) {
+    for (int i = 0; i < corners.size(); i++) {          //@ para cada ponto de vértice da geometria
 
-      GeometryCorner c = corners.get(i);
+      GeometryCorner c = corners.get(i);                //@  "c" recebe ponto de vértice da vez
 
-      if ((!c.isInternal() && location == Geometry.BOUNDARY) || (c.isInternal() && location == Geometry.DOMAIN)) {
+      if ((!c.isInternal() && location == Geometry.BOUNDARY) 
+           || (c.isInternal() && location == Geometry.DOMAIN)) {
 
-        BemNode n = new BemNode(c.getPoint());
-        n.setLabel("" + nodesCount);
+        BemNode n = new BemNode(c.getPoint());    //@ coloca informações do ponto no nó "n"
+        n.setLabel("" + nodesCount);              
         nodesCount++;
 
-        model.add(n);
+        model.add(n);                         //@ carrega o nó da vez no modelo, e em "c"
         c.add(n);
 
-        referenceCornerNodeToEdges(c, edges);
+        referenceCornerNodeToEdges(c, edges);    //@ atribui o nó da vez às extremidades dos lados (edges) correpondentes
 
         if (!c.isInternal()) {
-          n.setNodeValues(Node.RESTRAINTS, c.displacementPrescribed());
+          n.setNodeValues(Node.RESTRAINTS, c.displacementPrescribed());   //@ atribui restrições ao nó
         }
         if (c.isInternal()) {
           n.setInternal(true);
@@ -116,35 +117,37 @@ public abstract class LineMeshing {
    * @param overallFactor An Integer.
    * @param location A String.
    */
-  public static void createEdgesNodes(BemModel model, ArrayList<GeometryEdge> edges, Integer overallFactor,
-      String location) {
+  public static void createEdgesNodes(BemModel model, ArrayList<GeometryEdge> edges, 
+      Integer overallFactor, String location) {
 
     int nodesCount = model.getNumberOfActiveNodes() + 1;
 
-    for (int i = 0; i < edges.size(); i++) {
+    for (int i = 0; i < edges.size(); i++) {            //@ repetir para cada linha da geometria
 
       GeometryEdge g = edges.get(i);
 
-      if ((!g.isInternal() && location == Geometry.BOUNDARY) || (g.isInternal() && location == Geometry.DOMAIN)) {
+      if ((!g.isInternal() && location == Geometry.BOUNDARY) 
+          || (g.isInternal() && location == Geometry.DOMAIN)) {   //@ verifica se é linha interna
 
-        Integer numberOfNodes = (int) Math.pow(2, overallFactor) * g.getFactorlessNumberOfLinearElements();
+        Integer numberOfNodes = (int) Math.pow(2, overallFactor) 
+            * g.getFactorlessNumberOfLinearElements();
 
         for (Integer j = 1; j < numberOfNodes; j++) {
 
-          double xi = j.doubleValue() / numberOfNodes.doubleValue();
+          double xi = j.doubleValue() / numberOfNodes.doubleValue();   //@ fração da linha onde nó ficará
 
-          double x = g.getXCoordAt(xi);
-          double y = g.getYCoordAt(xi);
+          double x = g.getXCoordAt(xi);     //@ Põe coords x,y,z de novo nó, somando a fração
+          double y = g.getYCoordAt(xi);     //@   anterior à coordenada do ponto inicial.
           double z = g.getZCoordAt(xi);
 
           BemNode n = new BemNode(new IPoint3d(x, y, z));
           n.setLabel("" + nodesCount);
           nodesCount++;
-          model.add(n);
-          g.getNodesList().add(j, n);
+          model.add(n);                   //@ insere o novo nó no modelo
+          g.getNodesList().add(j, n);     //@ adiciona o novo nó à lista de nós da linha da vez
 
           if (!g.isInternal()) {
-            n.setNodeValues(Node.RESTRAINTS, g.displacementPrescribed());
+            n.setNodeValues(Node.RESTRAINTS, g.displacementPrescribed());   //@ atribui restrições
           }
           if (g.isInternal()) {
             n.setInternal(true);
@@ -162,29 +165,31 @@ public abstract class LineMeshing {
    * @param overallFactor An Integer.
    * @param location A String.
    */
-  public static void createEdgesElements(BemModel model, ArrayList<GeometryEdge> edges, Integer overallFactor,
-      String location) {
+  public static void createEdgesElements(BemModel model, ArrayList<GeometryEdge> edges,
+      Integer overallFactor, String location) {
 
     boolean internalStatus = false;
 
     int elementsCount = model.getElementsList().size();
 
-    for (int i = 0; i < edges.size(); i++) {
+    for (int i = 0; i < edges.size(); i++) {            //@ repetir para cada linha da geometria
 
       GeometryEdge g = edges.get(i);
 
-      if ((!g.isInternal() && location == Geometry.BOUNDARY) || (g.isInternal() && location == Geometry.DOMAIN)) {
+      if ((!g.isInternal() && location == Geometry.BOUNDARY)
+          || (g.isInternal() && location == Geometry.DOMAIN)) {
 
-        Shape shape = Shapes.getShapeForMeshGeneration(Shapes.EDGE, Shapes.get1DElementType(g.getElementType()), null,
-            model);
+        Shape shape = Shapes.getShapeForMeshGeneration(Shapes.EDGE, 
+            Shapes.get1DElementType(g.getElementType()), null, model);  //@ tipo elemento, fç forma
 
-        Integer numberOfElements = (int) Math.pow(2, overallFactor) * g.getFactorlessNumberOfLinearElements();
+        Integer numberOfElements = (int) Math.pow(2, overallFactor) 
+            * g.getFactorlessNumberOfLinearElements();
 
         if (shape instanceof BL3) {
           numberOfElements = numberOfElements / 2;
-        }
-
-        for (Integer j = 1; j <= numberOfElements; j++) {
+        }     //@ BL3 elem. 3 nós=quadrático; BL1=constante; BL2 = linear.Se quadrático, nós geram 1/2 da quant de elem.
+        
+        for (Integer j = 1; j <= numberOfElements; j++) {   //@ para cada elemento a acrescentar
 
           BemElement be = new BemElement();
 
@@ -196,7 +201,7 @@ public abstract class LineMeshing {
           be.setLabel("E" + elementsCount);
           be.setInternal(internalStatus);
 
-          if ((shape instanceof BL1) || (shape instanceof BL2)) {
+          if ((shape instanceof BL1) || (shape instanceof BL2)) { //@ põe nó da linha no novo elem.
             be.addNode(g.getNodesList().get(j - 1));
             be.addNode(g.getNodesList().get(j));
           }
@@ -218,7 +223,7 @@ public abstract class LineMeshing {
 
           if (!g.isInternal()) {
 
-            model.add(be);
+            model.add(be);    //@ atribui o elemento criado à lista de elementos de contorno
 
             for (int k = 0; k < be.getIncidence().size(); k++) {
               HashMap<String, Object> hash = new HashMap<String, Object>();

@@ -66,11 +66,11 @@ public class BemMesh3D extends BemMesh {
     ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
     Integer overallDiscretizationFactor = getOverallFactor();
 
-    LineMeshing.createCornersNodes(model, cornersGeometry, edgesGeometry, Geometry.BOUNDARY);
-    LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor, Geometry.BOUNDARY);
-    LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor, Geometry.BOUNDARY);
+    LineMeshing.createCornersNodes(model, cornersGeometry, edgesGeometry, Geometry.BOUNDARY);               //@ transforma pontos de vértice em nós
+    LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor, Geometry.BOUNDARY);     //@ cria nós dividindo os lados da geometria
+    LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor, Geometry.BOUNDARY);  //@ cria elementos entre ligando os nós
 
-    model.getElementsList().clear();
+    model.getElementsList().clear();                  //@ descarta lista de elementos, já que não há elementos de linha no modelo 3d
 
     boolean nodesinternal = false;
     boolean nodesactive = true;
@@ -78,13 +78,16 @@ public class BemMesh3D extends BemMesh {
     boolean elementsactive = true;
 
     AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, elementsinternal,
-        elementsactive);
+        elementsactive);          //@ cria elementos e nós para malha de superfícies
 
   }
 
   @Override
   public void createDomainNodesAndElements() {
 
+    
+    //@ a implementar
+    
   }
 
   @Override

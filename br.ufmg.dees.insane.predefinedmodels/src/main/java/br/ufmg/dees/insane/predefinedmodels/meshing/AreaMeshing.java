@@ -77,13 +77,14 @@ public abstract class AreaMeshing {
    * @param elementsinternal A boolean.
    * @param elementsactive A boolean.
    */
-  public static void createSurfaceMesh(Model model, ArrayList<GeometrySurface> surfaceGeometry, boolean nodesinternal,
-      boolean nodesactive, boolean elementsinternal, boolean elementsactive) {
+  public static void createSurfaceMesh(Model model, ArrayList<GeometrySurface> surfaceGeometry,
+      boolean nodesinternal, boolean nodesactive, boolean elementsinternal, 
+      boolean elementsactive) {
 
-    for (int i = 0; i < surfaceGeometry.size(); i++) {
+    for (int i = 0; i < surfaceGeometry.size(); i++) {        //@ para cada superfície da geometria
       GeometrySurface s = surfaceGeometry.get(i);
-      s.getSurfaceAreaMeshing().createSurfaceMesh(model, s, nodesinternal, nodesactive, elementsinternal,
-          elementsactive);
+      s.getSurfaceAreaMeshing().createSurfaceMesh(model, s, nodesinternal, nodesactive, 
+          elementsinternal,elementsactive);
     }
 
   }
@@ -107,14 +108,15 @@ public abstract class AreaMeshing {
    * @param previousRow A CellMeshingLayer.
    * @param row A CellMeshingLayer.
    */
-  protected static void createElementsForGivenRow(Model model, GeometrySurface surfaceGeometry, boolean internal,
-      boolean active, AreaMeshingLayer previousRow, AreaMeshingLayer row) {
+  protected static void createElementsForGivenRow(Model model, GeometrySurface surfaceGeometry, 
+      boolean internal,boolean active, AreaMeshingLayer previousRow, AreaMeshingLayer row) {
 
     String elementType = Shapes.get2DElementType(surfaceGeometry.getElementType());
 
     String elementGeometry = Shapes.get2DElementGeometry(surfaceGeometry.getElementGeometry());
 
-    Shape shape = Shapes.getShapeForMeshGeneration(Shapes.SURFACE, elementType, elementGeometry, model);
+    Shape shape = Shapes.getShapeForMeshGeneration(Shapes.SURFACE, elementType, elementGeometry, 
+        model);
 
     int elementsCount = model.getElementsList().size();
 
@@ -122,7 +124,7 @@ public abstract class AreaMeshing {
     if (!row.hasOpenSides()) {
       aux = 1;
     }
-    int b = (2 * row.getNodesList().size() + aux - 1) / 3;
+    int b = (2 * row.getNodesList().size() + aux - 1) / 3;  //@ usado à frente, se elem quadratico
 
     int numberOfElements = 0;
     if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
@@ -133,7 +135,7 @@ public abstract class AreaMeshing {
       numberOfElements = (b - 1) / 2;
     }
 
-    for (Integer j = 0; j < numberOfElements + aux; j++) {
+    for (Integer j = 0; j < numberOfElements + aux; j++) {  //@ para a quant de elem a criar
 
       Element e = null;
       Element e1 = null;
@@ -172,7 +174,7 @@ public abstract class AreaMeshing {
       elementsCount++;
       e.setLabel("E" + elementsCount);
 
-      if (j != numberOfElements) {
+      if (j != numberOfElements) {    //@ se não for o último elemento, quando row.hasOpenSide=true
 
         if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
             || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
@@ -286,7 +288,7 @@ public abstract class AreaMeshing {
       e.setAnalysisModel(model.getGlobalAnalysisModel());
       e.setProblemDriver(model.getProblemDriver());
       e.setShape(shape);
-      model.add(e);
+      model.add(e);             //@ atribui o novo elemento de superfície ao modelo
       row.add(e);
       surfaceGeometry.add(e);
 
@@ -318,11 +320,11 @@ public abstract class AreaMeshing {
 
       if (model instanceof BemModel) {
 
-        ((BemElement) e).setInternal(internal);
+        ((BemElement) e).setInternal(internal);   //@ atribui valores recebidos pela classe
         ((BemElement) e).setActive(active);
         ((BemElement) e).initDefaultLambdaValues();
 
-        if (!internal) {
+        if (!internal) {                   //@ se nao for interno, impor cond contorno (tractions)
           for (int k = 0; k < e.getIncidence().size(); k++) {
             HashMap<String, Object> hash = new HashMap<String, Object>();
             hash.put(ElementNode.TRACTION_PRESCRIBED,
@@ -555,9 +557,9 @@ public abstract class AreaMeshing {
 
     GeometryEdge g = new GeometryLine("L", initialNode.getPoint(), finalNode.getPoint());
 
-    coords[0] = g.getXCoordAt(rowIndex / numberOfRows.doubleValue() + factor);
-    coords[1] = g.getYCoordAt(rowIndex / numberOfRows.doubleValue() + factor);
-    coords[2] = g.getZCoordAt(rowIndex / numberOfRows.doubleValue() + factor);
+    coords[0] = g.getXCoordAt(rowIndex / numberOfRows.doubleValue() + factor);  //@coord de um pto
+    coords[1] = g.getYCoordAt(rowIndex / numberOfRows.doubleValue() + factor);  //@ em uma fração
+    coords[2] = g.getZCoordAt(rowIndex / numberOfRows.doubleValue() + factor);  //@ da linha.
 
     return coords;
 

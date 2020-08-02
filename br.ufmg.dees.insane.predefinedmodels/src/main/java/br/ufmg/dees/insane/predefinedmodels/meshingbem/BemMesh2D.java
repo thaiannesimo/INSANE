@@ -83,8 +83,8 @@ public class BemMesh2D extends BemMesh {
   @Override
   public void createBoundaryNodesAndElements() {
 
-    LineMeshing.createCornersNodes(getModel(), getCornersGeometry(), getEdgesGeometry(), Geometry.BOUNDARY);
-    LineMeshing.createEdgesNodes(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.BOUNDARY);
+    LineMeshing.createCornersNodes(getModel(), getCornersGeometry(), getEdgesGeometry(), Geometry.BOUNDARY);  //@ transforma pontos de vértice em nós
+    LineMeshing.createEdgesNodes(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.BOUNDARY);      //@ cria nós dividindo os lados da geometria
     LineMeshing.createEdgesElements(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.BOUNDARY);
 
   }
@@ -101,8 +101,8 @@ public class BemMesh2D extends BemMesh {
     boolean elementsinternal = true;
     boolean elementsactive = true;
 
-    AreaMeshing.createSurfaceMesh(getModel(), getSurfaceGeometry(), nodesinternal, nodesactive, elementsinternal,
-        elementsactive);
+    AreaMeshing.createSurfaceMesh(getModel(), getSurfaceGeometry(), nodesinternal, nodesactive, 
+        elementsinternal, elementsactive);
 
   }
 
