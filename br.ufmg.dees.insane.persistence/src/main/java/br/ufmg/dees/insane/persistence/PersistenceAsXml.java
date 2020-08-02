@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
-import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
@@ -119,6 +118,7 @@ import br.ufmg.dees.insane.materialmedia.material.Steel;
 import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
+import br.ufmg.dees.insane.materialmedia.material.VonMisesPhaseField;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
@@ -298,7 +298,6 @@ import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
 import br.ufmg.dees.insane.solution.NewmarkBeta;
-import br.ufmg.dees.insane.solution.PhaseFieldStaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
 import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
@@ -3822,6 +3821,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_MAX2, Double.parseDouble(text));
             }
+            // Read "<BETHA_E ...>" used in elastoplastic materials with phase-field
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_E"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.BETHA_E, Double.parseDouble(text));
+            }
+            // Read "<BETHA_P ...>" used in elastoplastic materials with phase-field
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_P"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.BETHA_P, Double.parseDouble(text));
+            }
+            // Read "<W_0 ...>" used in elastoplastic materials with phase-field
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "W_0"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.W_0, Double.parseDouble(text));
+            }
             
             //livia end
             
@@ -4122,6 +4139,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               EnergeticDegradationFunction g = EnergeticDegradationFunction.createInstance(text);
               ((PhaseFieldGeneralMaterial) mat).setG(g);
+            }
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "PlasticEnergeticDegradationFunction"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              EnergeticDegradationFunction gp = EnergeticDegradationFunction.createInstance(text);
+              ((VonMisesPhaseField) mat).setGp(gp);
             }
             
             //Read "<GeometricCrackFunction ...>" used in Phase Field materials
@@ -9839,6 +9862,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (material instanceof PhaseFieldGeneralMaterial) {
           OMElement elmMatPar = fac.createOMElement("EnergeticDegradationFunction", omNs);
           elmMatPar.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getG().getClass().getSimpleName()));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material instanceof VonMisesPhaseField) {
+          OMElement elmMatPar = fac.createOMElement("PlasticEnergeticDegradationFunction", omNs);
+          elmMatPar.addChild(fac.createOMText(((VonMisesPhaseField) material).getGp().getClass().getSimpleName()));
           elmMaterial.addChild(elmMatPar);
         }
         
