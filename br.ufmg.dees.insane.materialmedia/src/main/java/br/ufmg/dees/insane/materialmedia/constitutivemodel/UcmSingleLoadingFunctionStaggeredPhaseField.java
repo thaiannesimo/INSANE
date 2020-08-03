@@ -81,8 +81,10 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
     //double ymax = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.Y); //total portion
     double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
     double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
+    double bethaE = mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_E); 
+    double bethaP =  mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_P);
     //c.setElement(0, 0, g.getSecondDerivative(phi) * ymax + alpha.getSecondDerivative(phi) * gc / (alpha.getC0() * l0)); //elastic portion
-    c.setElement(0, 0, g.getSecondDerivative(phi) * ymax + gp.getSecondDerivative(phi) * yPlasticMax + alpha.getSecondDerivative(phi) * gc / (alpha.getC0() * l0));
+    c.setElement(0, 0, bethaE * g.getSecondDerivative(phi) * ymax + bethaP * gp.getSecondDerivative(phi) * yPlasticMax + alpha.getSecondDerivative(phi) * gc / (alpha.getC0() * l0));
     c.setElement(1, 1, 2 * l0 * gc /alpha.getC0());
     c.setElement(2, 2, 2 * l0 * gc /alpha.getC0());
     return c;
@@ -101,8 +103,10 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
     GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
     EnergeticDegradationFunction gp = ((VonMisesPhaseField) mat).getGp();
+    double bethaE = mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_E); 
+    double bethaP =  mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_P);
     //c.setElement(0, 0, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
-    c.setElement(0, 0, g.getFirstDerivative(phi) * ymax + gp.getFirstDerivative(phi) * yPlasticMax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
+    c.setElement(0, 0, bethaE * g.getFirstDerivative(phi) * ymax + bethaP * gp.getFirstDerivative(phi) * yPlasticMax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
     c.setElement(1, 1, 2 * l0 * gc / c0);
     c.setElement(2, 2, 2 * l0 * gc / c0);
     
@@ -193,14 +197,19 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
     double phi = e.getElement(0);
     double phix = e.getElement(1);
     double phiy = e.getElement(2);
+    cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI_X, phix);
+    cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI_Y, phiy);
     cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI, phi); // must be more general
     double gPhi = ((PhaseFieldGeneralMaterial)mat).getG().getFunctionValue(phi);
     if (gPhi > 1.0) {
       gPhi = 1.0;
     } 
     cv.put(SlfepCmVonMisesStaggeredPhaseField.G_PHI, gPhi); 
-    cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI_X, phix);
-    cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI_Y, phiy);    
+    double gPphi = ((VonMisesPhaseField)mat).getGp().getFunctionValue(phi);
+    if (gPhi > 1.0) {
+      gPphi = 1.0;
+    } 
+    cv.put(SlfepCmVonMisesStaggeredPhaseField.G_PHI, gPphi);    
   }
 
 }

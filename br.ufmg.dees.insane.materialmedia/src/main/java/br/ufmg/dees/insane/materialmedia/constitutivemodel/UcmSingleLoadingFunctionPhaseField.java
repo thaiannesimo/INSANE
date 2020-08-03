@@ -31,10 +31,10 @@ import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesPhaseField;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.VonMisesPhaseField;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -52,7 +52,6 @@ import java.util.HashMap;
 public class UcmSingleLoadingFunctionPhaseField extends UcmSingleLoadingFunction implements Serializable {
 
   private static final long serialVersionUID = 1L;
-  //como essa classe recebe um filtro
 
   /** Constructs this Constitutive Model. */
   public UcmSingleLoadingFunctionPhaseField() {
@@ -67,12 +66,59 @@ public class UcmSingleLoadingFunctionPhaseField extends UcmSingleLoadingFunction
         c.setElement(i, j, aux.getElement(i, j));
       }
     }
-    //SlfepCmVonMisesPhaseField filter = (SlfepCmVonMisesPhaseField) this.getFilter();
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-    double phi = (Double) cv.get(SlfepCmVonMisesPhaseField.PHI);//PRECISA ALTERAR PARA UMA CHAMADA GENERICA
+    EnergeticDegradationFunction gp = ((VonMisesPhaseField) mat).getGp();
+    double phi = (Double) cv.get(SlfepCmVonMisesPhaseField.PHI); // must be more general
     c.scale(g.getFunctionValue(phi));
         
-    double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);//pensar em como chamar (incluir n
+    double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
+    double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
+    GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
+    double c0 = alpha.getC0();
+    c.setElement(4, 4, 2 * l0 * gc / c0);
+    c.setElement(5, 5, 2 * l0 * gc / c0);
+    
+    IVector auxStrains = new IVector(3);
+    auxStrains.setElement(0, ((IVector) cv.get(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR)).getElement(0)); //existe diferenca entre TOTAL_STRAIN_VECTOR E STRAINS (RELAÇAO COM O SOLVER ALTERNADO?)
+    auxStrains.setElement(1, ((IVector) cv.get(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR)).getElement(1));
+    auxStrains.setElement(2, ((IVector) cv.get(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR)).getElement(2));
+    IVector dYde = aux.mul(auxStrains);
+
+    double ymax = (Double) cv.get(SlfepCmVonMisesPhaseField.Y_MAX);
+    double yPlasticMax = (Double) cv.get(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX); // plastic portion
+    
+    double bethaE = mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_E); 
+    double bethaP =  mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_P);
+    
+    c.setElement(3, 3, bethaE * g.getSecondDerivative(phi) * ymax + bethaP * gp.getSecondDerivative(phi) * yPlasticMax + alpha.getSecondDerivative(phi) * gc / (alpha.getC0() * l0));
+    
+    dYde.scale(g.getFirstDerivative(phi));
+
+    c.setElement(3, 0, dYde.getElement(0));
+    c.setElement(3, 1, dYde.getElement(1));
+    c.setElement(3, 2, dYde.getElement(2));
+    
+    //dsdphi in therms below (symetric)
+    c.setElement(0, 3, dYde.getElement(0));
+    c.setElement(1, 3, dYde.getElement(1));
+    c.setElement(2, 3, dYde.getElement(2));
+    
+    return c;
+  }
+  
+  /*public IMatrix mountCtOriginal(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    IMatrix aux = super.mountCt(am, mat, cv);
+    IMatrix c = new IMatrix(6, 6);
+    for (int i = 0; i < aux.getNumRow(); i++) {
+      for (int j = 0; j < aux.getNumCol(); j++) {
+        c.setElement(i, j, aux.getElement(i, j));
+      }
+    }
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    double phi = (Double) cv.get(SlfepCmVonMisesPhaseField.PHI); // must be more general
+    c.scale(g.getFunctionValue(phi));
+        
+    double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
     double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
     GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
     double c0 = alpha.getC0();
@@ -101,7 +147,7 @@ public class UcmSingleLoadingFunctionPhaseField extends UcmSingleLoadingFunction
     c.setElement(2, 3, dYde.getElement(2));
     
     return c;
-  }
+  }*/
 
   @Override
   public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
@@ -128,17 +174,50 @@ public class UcmSingleLoadingFunctionPhaseField extends UcmSingleLoadingFunction
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
   
-  //livia test 18/07/2020
-  @Override //pensar sobre //se eu implento assim nao preciso do mountCs --->pensar
+  @Override 
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
     this.historicalVariable(e, am, mat, cv, previous);
     double phi = e.getElement(0);
     double phix = e.getElement(1);
     double phiy = e.getElement(2);
-    /*cv.put(SlfepCmVonMisesPhaseField.PHI, phi);//isso já é feito no filtro
-    cv.put(SlfepCmVonMisesPhaseField.PHI_X, phix);
-    cv.put(SlfepCmVonMisesPhaseField.PHI_Y, phiy);*/
+    double bethaE = mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_E); 
+    double bethaP =  mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_P);
+    double ymax = (Double) cv.get(SlfepCmVonMisesPhaseField.Y_MAX);
+    double yPlasticMax = (Double) cv.get(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX);
+    double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
+    double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
+    EnergeticDegradationFunction gp = ((VonMisesPhaseField) mat).getGp();
+    GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    IVector stressStandard = null;
+    IVector stress = new IVector(6);
+    stress.setElement(3, bethaE * g.getFirstDerivative(phi) * ymax + bethaP * gp.getFirstDerivative(phi) * yPlasticMax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
+    stress.setElement(4, 2 * gc * l0 * phix / alpha.getC0());
+    stress.setElement(5, 2 * gc * l0 * phiy / alpha.getC0());
+    if (cv.containsKey(UnifiedConstitutiveModelFilter.STRESS_TENSOR)) {
+      Tensor s = (Tensor) cv.get(UnifiedConstitutiveModelFilter.STRESS_TENSOR);
+      stressStandard = am.getActiveDualInternalVariablesVector(s.getTensor());
+    } else {
+      IMatrix secantTensor = this.mountCs(am, mat, cv);
+      IVector aux = new IVector(3);
+      aux.setElement(0, e.getElement(0)); //this could be doing using the size of standard internal variables
+      aux.setElement(1, e.getElement(1));
+      aux.setElement(2, e.getElement(2));
+      stressStandard = secantTensor.mul(aux); 
+    }
+    stress.setElement(0, stressStandard.getElement(0));
+    stress.setElement(1, stressStandard.getElement(1));
+    stress.setElement(2, stressStandard.getElement(2));
+    return stress;
+  }
+  
+  /*public IVector mountDualInternalVariableVectorOriginal(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
+    this.historicalVariable(e, am, mat, cv, previous);
+    double phi = e.getElement(0);
+    double phix = e.getElement(1);
+    double phiy = e.getElement(2);
     double ymax = (Double) cv.get(SlfepCmVonMisesPhaseField.Y_MAX);
     double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
     double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
@@ -155,7 +234,7 @@ public class UcmSingleLoadingFunctionPhaseField extends UcmSingleLoadingFunction
     } else {
       IMatrix secantTensor = this.mountCs(am, mat, cv);
       IVector aux = new IVector(3);
-      aux.setElement(0, e.getElement(0)); //this could be doing using the size of standar internal variables
+      aux.setElement(0, e.getElement(0)); //this could be doing using the size of standard internal variables
       aux.setElement(1, e.getElement(1));
       aux.setElement(2, e.getElement(2));
       stressStandard = secantTensor.mul(aux); 
@@ -164,9 +243,9 @@ public class UcmSingleLoadingFunctionPhaseField extends UcmSingleLoadingFunction
     stress.setElement(1, stressStandard.getElement(1));
     stress.setElement(2, stressStandard.getElement(2));
     return stress;
-  }
+  }*/
   
-  public void historicalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  /*public void historicalVariableOriginal(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     //Calculating psi0
     double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
     double v = (Double) mat.getMaterialValues(Material.POISSON);
@@ -188,12 +267,57 @@ public class UcmSingleLoadingFunctionPhaseField extends UcmSingleLoadingFunction
     } else {
       cv.put(SlfepCmVonMisesPhaseField.Y_MAX, ymax);
     }
+  }*/
+  
+  //new 08/02/2020
+  public void historicalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    //Calculating psi0
+    double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
+    double v = (Double) mat.getMaterialValues(Material.POISSON);
+    double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
+    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
+    IMatrix values = r3.getD();
+    double tr = values.getElement(0, 0) + values.getElement(1, 1) + values.getElement(2, 2);
+    double psi0 = 0.5 * lambda * tr * tr;
+    double ei2 = values.getElement(0, 0) * values.getElement(0, 0) + values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2);
+    double mi = (Double) mat.getShearModulus();
+    psi0 = psi0 + mi * ei2;
+    cv.put(SlfepCmVonMisesPhaseField.PSI_0, psi0);
+    
+    //Computing historical variable (elastic portion)
+    double ycur = psi0;
+    double yElasticMax = (Double)previous.get(SlfepCmVonMisesPhaseField.Y_MAX);
+    if (ycur > yElasticMax) {
+      cv.put(SlfepCmVonMisesPhaseField.Y_MAX, ycur);
+    } else {
+      cv.put(SlfepCmVonMisesPhaseField.Y_MAX, yElasticMax);
+    }
+    yElasticMax = (Double)cv.get(SlfepCmVonMisesPhaseField.Y_MAX);
+    
+    //Computing historical variable (plastic portion)
+    double yPlasticCur = ((SlfepCmVonMisesPhaseField) this.getFilter()).getEffectivePlasticWork(cv, mat); //must be more general
+    double yPlasticMax = (Double)previous.get(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX);
+    if (yPlasticCur > yPlasticMax) {
+      cv.put(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX, yPlasticCur);
+    } else {
+      cv.put(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX, yPlasticMax);
+    }
+    
+    yElasticMax = (Double)cv.get(SlfepCmVonMisesPhaseField.Y_MAX);
+    yPlasticMax = (Double)cv.get(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX);
+    
+    double bethaE = mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_E); 
+    double bethaP =  mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_P);
+       
+    double historicalVariable = bethaE *  yElasticMax + bethaP * yPlasticMax;
+    
+    //For a historical based solver - Computing historical variable (total portion)
+    cv.put(SlfepCmVonMisesPhaseField.Y, historicalVariable);
   }
   
-  //implementar mount Cs! para o equilibrio secante //CORRIGIR
+  //The secant equilibrium doesn't word - Is this method necessary?
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    // Local secant matrixc//PAREI AQUI
     double phi = (Double) cv.get(SlfepCmVonMisesPhaseField.PHI); 
     IMatrix aux = super.mountCs(am, mat, cv);
     IMatrix dSG = new IMatrix(6,6);
@@ -204,7 +328,7 @@ public class UcmSingleLoadingFunctionPhaseField extends UcmSingleLoadingFunction
     }
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
     dSG.scale(g.getFunctionValue(phi));
-    double ymax = (Double) cv.get(SlfepCmVonMisesPhaseField.Y_MAX); //PRECISO ANTES VERIFICAR QUEM É ymax?
+    double ymax = (Double) cv.get(SlfepCmVonMisesPhaseField.Y_MAX); // how i can verify y_max?
     double c0 = ((PhaseFieldGeneralMaterial) mat).getAlpha().getC0();
     double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
     double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
