@@ -112,6 +112,7 @@ public abstract class BemModelInstance {
                                 //@ desativa células se a análise estiver em modo SteadyState
     activateParticularCells(model);
                                 //@ ativando células para visualização de malha somente (no solve).
+    
     // ---------------------------------------------------------------
 
     BemLoadings.setUpLoadingObjects(model);     //@  set Load no modelo
