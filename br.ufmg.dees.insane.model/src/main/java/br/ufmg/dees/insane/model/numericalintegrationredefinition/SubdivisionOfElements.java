@@ -73,7 +73,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     
     fillIntersectionVertices();
     fillIncidenceVertices();
-    fillBarycentreVertices();
+    //fillBarycentreVertices();
     fillTriangulationData();
     createFictitiousElements();
     if(!this.getElementToRedefine().getConstitutiveModel().getClass().getSimpleName().equals(LinearElasticConstModel.class.getSimpleName())) {
