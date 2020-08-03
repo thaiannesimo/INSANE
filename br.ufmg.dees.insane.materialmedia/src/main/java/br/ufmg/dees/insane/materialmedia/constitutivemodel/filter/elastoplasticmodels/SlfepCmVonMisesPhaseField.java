@@ -63,6 +63,8 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
   
   public static final String Y_MAX = "Y_MAX";
   
+  public static final String Y_PLASTIC_MAX = "Y_PLASTIC_MAX";
+  
   public static final String Y = "Y";
   
   public static final String PSI_0 = "PSI_0";
@@ -87,6 +89,19 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     this.getReturnMappingAlgorithm().returnMappingAlgorithm(totalStrain, this, am, mat, cv, previous); //qual a diferenca de manter (e) ou totalStrain
     // talvez deveria mandar so a parte relacionada aos deslocamentos para o TOTAL_STRAIN_VECTOR
   }
+  
+  public double getEffectivePlasticWork(HashMap<Object, Object> cv, Material mat) {
+    double j2 = this.getJ2(cv);
+    double dGamma = (Double) cv.get(SlfepCmVonMisesPhaseField.PLASTIC_MULTIPLIER);
+    double s = Math.sqrt(3.0 * j2);
+    double dWp = dGamma * s;
+    double w0 =  mat.getMaterialValues(PhaseFieldGeneralMaterial.W_0);
+    dWp = dWp - w0;
+    if (dWp < 0.0) {
+      dWp = 0.0;
+    }
+    return dWp;  
+    }
 
   @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -660,6 +675,7 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     previous.put(SlfepCmVonMisesPhaseField.G_PHI, 1.0);
     previous.put(SlfepCmVonMisesPhaseField.Y, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesPhaseField.Y_MAX, 0.0);//NEW LIVIA
+    previous.put(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX, 0.0);//NEW LIVIA
     previous.put(SlfepCmVonMisesPhaseField.PSI_0, 0.0);//NEW LIVIA
 
     //cv.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
@@ -679,6 +695,7 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     cv.put(SlfepCmVonMisesPhaseField.G_PHI, 1.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesPhaseField.Y, 0.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesPhaseField.Y_MAX, 0.0);//NEW LIVIA
+    cv.put(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX, 0.0);//NEW LIVIA
     cv.put(SlfepCmVonMisesPhaseField.PSI_0, 0.0);//NEW LIVIA
 
 
@@ -696,6 +713,7 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     previous.put(SlfepCmVonMisesPhaseField.PHI_Y, cv.get(SlfepCmVonMisesPhaseField.PHI)); //NEW LIVIA
     previous.put(SlfepCmVonMisesPhaseField.G_PHI, cv.get(SlfepCmVonMisesPhaseField.G_PHI)); //NEW LIVIA
     previous.put(SlfepCmVonMisesPhaseField.Y_MAX, cv.get(SlfepCmVonMisesPhaseField.Y_MAX));//NEW LIVIA
+    previous.put(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX, cv.get(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX));//NEW LIVIA
     previous.put(SlfepCmVonMisesPhaseField.PSI_0, cv.get(SlfepCmVonMisesPhaseField.PSI_0));//NEW LIVIA
     previous.put(SlfepCmVonMisesPhaseField.Y, cv.get(SlfepCmVonMisesPhaseField.Y));//NEW LIVIA
     previous.put(SlfepCmVonMisesPhaseField.LOADING_FUNCTION, cv.get(SlfepCmVonMisesPhaseField.LOADING_FUNCTION));
