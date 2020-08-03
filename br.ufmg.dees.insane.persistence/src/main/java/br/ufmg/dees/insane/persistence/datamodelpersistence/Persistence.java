@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretchVree;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialmedia.degeneration.NonLinearPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
@@ -168,6 +169,7 @@ import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
@@ -608,6 +610,8 @@ public abstract class Persistence extends Observable implements Observer {
           step = new MfreeStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
           step = new StandardNewtonRaphsonMls();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldStandardNewtonRaphsonStaggeredSolver")) {
+          step = new PhaseFieldStandardNewtonRaphsonStaggeredSolver();
         } else {
           throw new Exception("Invalid Step Class");
         }
@@ -4551,6 +4555,9 @@ public abstract class Persistence extends Observable implements Observer {
           } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
             PrescribedDegeneration xFemPdg = new XfemPrescribedDegeneration();
             dg = xFemPdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PhaseFieldPrescribedDegeneration")) {
+            PrescribedDegeneration pfPdg = new PhaseFieldPrescribedDegeneration();
+            dg = pfPdg;
           } else {
             throw new Exception("Invalid Degeneration Class");
           }
