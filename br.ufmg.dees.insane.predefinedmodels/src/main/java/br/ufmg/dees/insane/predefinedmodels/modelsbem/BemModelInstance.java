@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -108,13 +109,13 @@ public abstract class BemModelInstance {
     }
 
     AnalysisSelector.changeModelDueToChosenSolution(model, Solver.getProgressiveCellActivation());
-
+                                //@ desativa células se a análise estiver em modo SteadyState
     activateParticularCells(model);
-
+                                //@ ativando células para visualização de malha somente (no solve).
     // ---------------------------------------------------------------
 
-    BemLoadings.setUpLoadingObjects(model);
-    setUpLoadings(bemMesh);
+    BemLoadings.setUpLoadingObjects(model);     //@  set Load no modelo
+    setUpLoadings(bemMesh);           //@ coloca as cargas no modelo
 
     // ---------------------------------------------------------------
 
@@ -122,7 +123,7 @@ public abstract class BemModelInstance {
       setUpInternalControlNodesForTests(model); 
     }
 
-    setDifferentMaterialOnNodesDgn(model);
+    setDifferentMaterialOnNodesDgn(model);    //@ procedimento sem nenhuma ação definida
 
     // ---------------------------------------------------------------
 
@@ -138,7 +139,7 @@ public abstract class BemModelInstance {
       setModelParticularDomainDiscontinuity(bemMesh);
     } else { 
       for (int i = 0; i < bemMesh.size(); i++) { 
-        bemMesh.get(i).setImposedElementDiscontinuities(); 
+        bemMesh.get(i).setImposedElementDiscontinuities();  //@ procedim. sem nenhuma ação definida
       } 
     }
 
@@ -153,7 +154,7 @@ public abstract class BemModelInstance {
     // ---------------------------------------------------------------
 
     model.setLabel(model.getLabel() + "_" + Solver.getAnalysis());
-
+      //@ acrescenta no nome do modelo o tipo de análise: SS=steady state, SEP
   }
 
   // --------------------------------------------------------------------------------------------
@@ -250,6 +251,13 @@ public abstract class BemModelInstance {
    * @param model A BemModel.
    */
   public void activateParticularCells(BemModel model) {
+
+    if (!Solver.getSolve()) {
+      // Activating all automatic generated internal cells, if the model will not be solved.
+      String fieldLabel = "field";
+      fieldLabel = BemElement.INITIAL_FIELD;
+      model.activateAllInternalElements(fieldLabel);
+    }
   }
 
   // --------------------------------------------------------------------------------------------

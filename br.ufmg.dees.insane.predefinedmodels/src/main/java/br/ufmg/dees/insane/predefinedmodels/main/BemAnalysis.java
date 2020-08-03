@@ -79,7 +79,8 @@ public class BemAnalysis implements Observer {
 
           assembler = AssemblerSelector.create();
           solution = AnalysisSelector.create(currentNumberOfSteps);
-          model = BemModelCreator.create(solution, currentDiscretizationFactor, currentParameterFactor);
+          model = BemModelCreator.create(solution, currentDiscretizationFactor, 
+              currentParameterFactor);
 
           if (Solver.solveConsistencyChecks(model)) {
 

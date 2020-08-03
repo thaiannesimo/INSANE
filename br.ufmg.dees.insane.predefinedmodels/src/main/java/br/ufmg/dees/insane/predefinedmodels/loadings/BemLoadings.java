@@ -665,7 +665,7 @@ public class BemLoadings {
 
     FemLoading load = new FemLoading();
     load.setLabel("L1");
-    model.add(load);
+    model.add(load);        //@  adiciona FemLoading ao modelo
 
   }
 
