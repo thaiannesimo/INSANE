@@ -106,6 +106,38 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     d.setElement(4, 4, (5 * gyz / 6));
     return (d);
   }
+  
+  @Override
+  public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+    Tensor s = new Tensor(4);
+
+    double ex = e.getElement(0, 0);
+    double ey = e.getElement(1, 1);
+    double vxy = e.getElement(0, 1);
+    double vyx = e.getElement(1, 0);
+    double gxy = e.getElement(3, 3);
+    double gxz = e.getElement(4, 4);
+    double gyz = e.getElement(5, 5);
+    double k = (1 / (1 - (vxy * vyx)));
+
+    s.setElement(0, 0, k * ex);
+    s.setElement(1, 1, k * vxy * ex);
+    s.setElement(3, 3, k * vyx * ey);
+    s.setElement(4, 4, k * ey);
+    s.setElement(0, 4, (k * (1.0 - (vxy * vyx)) * gxy));
+    s.setElement(1, 3, (k * (1.0 - (vxy * vyx)) * gxy));
+    s.setElement(4, 0, (k * (1.0 - (vxy * vyx)) * gxy));
+    s.setElement(3, 1, (k * (1.0 - (vxy * vyx)) * gxy));
+    s.setElement(0, 8, (5 * gxz / 6));
+    s.setElement(2, 6, (5 * gxz / 6));
+    s.setElement(6, 2, (5 * gxz / 6));
+    s.setElement(8, 0, (5 * gxz / 6));
+    s.setElement(4, 8, (5 * gyz / 6));
+    s.setElement(5, 7, (5 * gyz / 6));
+    s.setElement(7, 5, (5 * gyz / 6));
+    s.setElement(8, 4, (5 * gyz / 6));
+    return s; 
+  }
 
   @Override
   public int getNumberOfInternalVariables() {

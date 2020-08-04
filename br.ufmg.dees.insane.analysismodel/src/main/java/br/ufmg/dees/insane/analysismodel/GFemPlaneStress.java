@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
+import br.ufmg.dees.insane.analysismodel.nonlinear.GFemNlPlaneStress;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -34,7 +35,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 12/2010
  */
-public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
+public class GFemPlaneStress extends GFemNlPlaneStress implements GFemAnalysisModel {
 
   private static final long serialVersionUID = 1L;
 
@@ -102,5 +103,4 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
     matrixT.setIdentity();
     return matrixT;
   }
-
 }

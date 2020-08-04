@@ -54,7 +54,58 @@ public class ReissnerMindlinPlaneShellPoint extends ReissnerMindlinPlatePoint im
     l.setElement(4, 7, 1.0);
     return l;
   }
+  
+  @Override
+  public IMatrix getDualInternalVariableOperator(IMatrix e) {
+    IMatrix d = new IMatrix(5, 5);
+    double ex = e.getElement(0, 0);
+    double ey = e.getElement(1, 1);
+    double vxy = e.getElement(0, 1);
+    double vyx = vxy * ey/ex;
+    double gxy = e.getElement(3, 3);
+    double gxz = e.getElement(4, 4);
+    double gyz = e.getElement(5, 5);
+    double k = (1 / (1 - (vxy * vyx)));
 
+    d.setElement(0, 0, (k * ex));
+    d.setElement(0, 1, (k * vxy * ey));
+    d.setElement(1, 0, (k * vxy * ey));
+    d.setElement(1, 1, (k * ey));
+    d.setElement(2, 2, (gxy));
+
+    d.setElement(3, 3, (5 * gxz / 6));
+    d.setElement(4, 4, (5 * gyz / 6));
+    return (d);
+  }
+
+  /*public IMatrix getDualInternalVariableOperator(IMatrix e) {
+    IMatrix d = new IMatrix(8, 8);
+    double ex = e.getElement(0, 0);
+    double ey = e.getElement(1, 1);
+    double vxy = e.getElement(0, 1);
+    double vyx = e.getElement(1, 0);
+    double gxy = e.getElement(3, 3);
+    double gxz = e.getElement(4, 4);
+    double gyz = e.getElement(5, 5);
+    double k = (1 / (1 - (vxy * vyx)));
+
+    d.setElement(0, 0, (k * ex));
+    d.setElement(0, 1, (k * vxy * ex));
+    d.setElement(1, 0, (k * vyx * ex));
+    d.setElement(1, 1, (k * ey));
+    d.setElement(2, 2, (k * (1 - (vyx * vxy)) * gxy));
+
+    d.setElement(3, 3, (k * ex) / 12);
+    d.setElement(3, 4, (k * vxy * ex) / 12);
+    d.setElement(4, 3, (k * vyx * ex) / 12);
+    d.setElement(4, 4, (k * ey) / 12);
+    d.setElement(5, 5, (k * (1 - (vyx * vxy)) * gxy) / 12);
+    
+    d.setElement(6, 6, (5 * gxz / 6));
+    d.setElement(7, 7, (5 * gyz / 6));
+    return (d);
+  }*/
+  
   @Override
   public IMatrix getMaterialDirectionMatrix(double angle) {
 
@@ -102,6 +153,28 @@ public class ReissnerMindlinPlaneShellPoint extends ReissnerMindlinPlatePoint im
     aux.setElement(3, v.getElement(6));
     aux.setElement(4, v.getElement(7));
     return aux;
+  }
+  
+  @Override
+  public IVector getActiveInternalVariablesVector(IMatrix a) {
+    IVector vec = new IVector(5);
+    vec.setElement(0, a.getElement(0, 0));
+    vec.setElement(1, a.getElement(1, 1));
+    vec.setElement(2, a.getElement(0, 1) + a.getElement(1, 0));
+    vec.setElement(3, a.getElement(0, 2) + a.getElement(2, 0));
+    vec.setElement(4, a.getElement(2, 1) + a.getElement(1, 2));
+    return vec;
+  }
+  
+  @Override
+  public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+    IVector vec = new IVector(5);
+    vec.setElement(0, a.getElement(0, 0));
+    vec.setElement(1, a.getElement(1, 1));
+    vec.setElement(2, a.getElement(0, 1));
+    vec.setElement(3, a.getElement(0, 2));
+    vec.setElement(4, a.getElement(1, 2));
+    return vec;
   }
 
   @Override

@@ -26,12 +26,14 @@
 
 package br.ufmg.dees.insane.model.femmodel.shape;
 
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 /**
  * A class representing shape for flat shell element.
  * @author Samuel Silva Penna
  * @since 24/08/2012
  */
-public class FlatShellRmCiQ4 extends Q4 implements FlatShellShape {
+public class FlatShellRmCiQ4 extends Q4 implements Colocation, FlatShellShape {
 
   private static final long serialVersionUID = 1L;
 
@@ -48,6 +50,37 @@ public class FlatShellRmCiQ4 extends Q4 implements FlatShellShape {
   @Override
   public Shape getMembraneShapeFunction() {
     return new Q4();
+  }
+  
+  @Override
+
+  public IMatrix getApt(double[] g, IMatrix cN) {
+    IMatrix apt = new IMatrix(2, 8);
+
+    double e = g[0];
+    double n = g[1];
+
+    apt.setElement(0, 0, (1 - n));
+    apt.setElement(0, 4, (1 + n));
+    apt.setElement(1, 3, (1 + e));
+    apt.setElement(1, 7, (1 - e));
+
+    apt.scale(0.5);
+
+    return apt;
+  }
+
+  @Override
+
+  public IMatrix samplingPoints() {
+    IMatrix sp = new IMatrix(4, 2);
+
+    sp.setElement(0, 1, -1);
+    sp.setElement(1, 0, 1);
+    sp.setElement(2, 1, 1);
+    sp.setElement(3, 0, -1);
+
+    return sp;
   }
 
 }

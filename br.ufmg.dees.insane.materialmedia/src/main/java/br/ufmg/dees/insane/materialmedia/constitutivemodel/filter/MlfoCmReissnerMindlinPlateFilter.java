@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.SmearedCrackingConsti
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -73,6 +74,12 @@ public class MlfoCmReissnerMindlinPlateFilter extends MlfConstitutiveModelFilter
   public static final String LOADING_FUNCTION_2 = "LOADING_FUNCTION_2";
 
   public static final String IS_DAMAGE = "IS_DAMAGE";
+  
+  /** The strain of this owner used in physically nonlinear analysis. */
+  public static final String STRAINS = "STRAINS";
+
+  /** The coords of this owner used in geometrically nonlinear analysis. */
+  public static final String COORDS = "COORDS";
 
   private boolean isFirst1 = true;
   private boolean isFirst2 = true;
@@ -896,7 +903,10 @@ public class MlfoCmReissnerMindlinPlateFilter extends MlfConstitutiveModelFilter
     cv.put(MlfoCmReissnerMindlinPlateFilter.KAPPA_2, 0.0);
     cv.put(MlfoCmReissnerMindlinPlateFilter.LOADING_FUNCTION_1, 0.0);
     cv.put(MlfoCmReissnerMindlinPlateFilter.LOADING_FUNCTION_2, 0.0);
-
+    
+    cv.put(MlfoCmReissnerMindlinPlateFilter.STRAINS, new IVector(cpm.getNumberOfInternalVariables()));
+    cv.put(MlfoCmReissnerMindlinPlateFilter.COORDS, new IPoint3d());
+         
     previous.put(MlfoCmReissnerMindlinPlateFilter.W_1, 0.0);
     previous.put(MlfoCmReissnerMindlinPlateFilter.DW_1, 0.0);
     previous.put(MlfoCmReissnerMindlinPlateFilter.W_2, 0.0);
@@ -912,6 +922,8 @@ public class MlfoCmReissnerMindlinPlateFilter extends MlfConstitutiveModelFilter
     previous.put(MlfoCmReissnerMindlinPlateFilter.KAPPA_2, 0.0);
     previous.put(MlfoCmReissnerMindlinPlateFilter.LOADING_FUNCTION_1, 0.0);
     previous.put(MlfoCmReissnerMindlinPlateFilter.LOADING_FUNCTION_2, 0.0);
+    
+    previous.put(MlfoCmReissnerMindlinPlateFilter.STRAINS, new IVector(cpm.getNumberOfInternalVariables()));
   }
 
   @Override
@@ -927,6 +939,7 @@ public class MlfoCmReissnerMindlinPlateFilter extends MlfConstitutiveModelFilter
     previous.put(MlfoCmReissnerMindlinPlateFilter.KAPPA_2, cv.get(MlfoCmReissnerMindlinPlateFilter.KAPPA_2));
     previous.put(MlfoCmReissnerMindlinPlateFilter.LOADING_FUNCTION_1, cv.get(MlfoCmReissnerMindlinPlateFilter.LOADING_FUNCTION_1));
     previous.put(MlfoCmReissnerMindlinPlateFilter.LOADING_FUNCTION_2, cv.get(MlfoCmReissnerMindlinPlateFilter.LOADING_FUNCTION_2));
+    previous.put(MlfoCmReissnerMindlinPlateFilter.STRAINS, cv.get(MlfoCmReissnerMindlinPlateFilter.STRAINS));
   }
 
 }

@@ -653,6 +653,9 @@ public abstract class EquivalentNodalValue {
     // Taking problem dimension from
     // number of dof lables in the
     // first node from element!!
+    if (problemDimension == 5) {
+      problemDimension = 3;
+    } 
     IMatrix cN = new IMatrix(numberOfNodes, problemDimension);
     for (int i = 0; i < numberOfNodes; i++) {
       if (problemDimension == 1) {
@@ -664,7 +667,7 @@ public abstract class EquivalentNodalValue {
         cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
         cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
         cN.setElement(i, 2, incidence.get(i).getNode().getPoint().getZ());
-      }
+      } 
     }
 
     IVector naturalCoordsInGlobalCoords = this.element.getCartesianPointCoords(naturalCoords);

@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
+import br.ufmg.dees.insane.analysismodel.nonlinear.GNlPlaneStress;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-
 import java.io.Serializable;
 
 /**
@@ -38,7 +38,7 @@ import java.io.Serializable;
  * @author Jamile Fuina, Samuel Penna
  * @since 05/05/2005
  */
-public class PlaneStress extends Plane implements Serializable {
+public class PlaneStress extends GNlPlaneStress implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

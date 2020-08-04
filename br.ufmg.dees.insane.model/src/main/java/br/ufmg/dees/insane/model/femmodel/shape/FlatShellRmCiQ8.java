@@ -26,12 +26,14 @@
 
 package br.ufmg.dees.insane.model.femmodel.shape;
 
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 /**
  * A class representing shape for flat shell element.
  * @author Samuel Silva Penna
  * @since 24/08/2012
  */
-public class FlatShellRmCiQ8 extends Q8 implements FlatShellShape {
+public class FlatShellRmCiQ8 extends Q8 implements Colocation, FlatShellShape {
 
   private static final long serialVersionUID = 1L;
 
@@ -50,4 +52,65 @@ public class FlatShellRmCiQ8 extends Q8 implements FlatShellShape {
     return new Q8();
   }
 
+  public IMatrix getApt(double[] g, IMatrix cN) {
+    IMatrix apt = new IMatrix(2, 20);
+
+    double a = Math.sqrt(3);
+    double e = g[0];
+    double n = g[1];
+
+    double n00 = 0.25 * (n + a * e) * (1 + n);
+    double n10 = 0.25 * (n - a * e) * (1 + n);
+    double n20 = (1 - n * n);
+    double n30 = 0.25 * (-n + a * e) * (1 - n);
+    double n40 = 0.25 * (-n - a * e) * (1 - n);
+
+    double n01 = 0.25 * (e + a * n) * (1 + e);
+    double n11 = 0.25 * (e - a * n) * (1 + e);
+    double n21 = (1 - e * e);
+    double n31 = 0.25 * (-e + a * n) * (1 - e);
+    double n41 = 0.25 * (-e - a * n) * (1 - e);
+
+    apt.setElement(0, 0, n00);
+    apt.setElement(0, 2, n10);
+    apt.setElement(0, 4, n20);
+    apt.setElement(0, 6, n30);
+    apt.setElement(0, 8, n40);
+    apt.setElement(1, 11, n01);
+    apt.setElement(1, 13, n11);
+    apt.setElement(1, 15, n21);
+    apt.setElement(1, 17, n31);
+    apt.setElement(1, 19, n41);
+
+    return apt;
+  }
+
+  @Override
+
+  public IMatrix samplingPoints() {
+    IMatrix sp = new IMatrix(10, 2);
+
+    double a = 1.0 / Math.sqrt(3);
+
+    sp.setElement(0, 0, a);
+    sp.setElement(0, 1, 1);
+    sp.setElement(1, 0, -a);
+    sp.setElement(1, 1, 1);
+    sp.setElement(3, 0, a);
+    sp.setElement(3, 1, -1);
+    sp.setElement(4, 0, -a);
+    sp.setElement(4, 1, -1);
+
+    sp.setElement(5, 0, 1);
+    sp.setElement(5, 1, a);
+    sp.setElement(6, 0, 1);
+    sp.setElement(6, 1, -a);
+    sp.setElement(8, 0, -1);
+    sp.setElement(8, 1, a);
+    sp.setElement(9, 0, -1);
+    sp.setElement(9, 1, -a);
+
+    return sp;
+  }
+  
 }

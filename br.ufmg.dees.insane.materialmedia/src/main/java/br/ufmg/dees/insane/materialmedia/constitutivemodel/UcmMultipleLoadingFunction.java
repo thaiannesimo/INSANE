@@ -116,7 +116,7 @@ public class UcmMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
     r.scale(0.5);
 
     IMatrix pointCoords = new IMatrix(3, 1);
-    IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
+    IPoint3d mpCoords = (IPoint3d) cv.get(OnePointConstModel.COORDS);
     pointCoords.setElement(0, 0, mpCoords.getX());
     pointCoords.setElement(1, 0, mpCoords.getY());
     pointCoords.setElement(2, 0, mpCoords.getZ());

@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.NonLinearAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -956,14 +957,14 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IMatrix d2 = shape.getSecondDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix());
     IVector n = shape.getShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix());
     IMatrix c = this.getCartesianNodalCoordsMatrix();
-    return analysisModel.getAlmansiInternalVariables(d, d2, n, c, u);
+    return ((NonLinearAnalysisModel) analysisModel).getAlmansiInternalVariables(d, d2, n, c, u);
   }
 
   /**
    * Return the Green Internal Variables in a provided point.
    * 
    * @param dg The Degeneration located in the point.
-   * @return The IVector containing the Gree Internal Variables in a provided
+   * @return The IVector containing the Green Internal Variables in a provided
    *         point
    */
   public IVector getPointGreenInternalVariables(Degeneration dg) {
@@ -973,7 +974,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IMatrix d2 = shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix());
     IVector n = shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix());
     IMatrix c = this.getCartesianNodalCoordsMatrix();
-    return analysisModel.getGreenInternalVariables(d, d2, n, c, u);
+    return ((NonLinearAnalysisModel) analysisModel).getGreenInternalVariables(d, d2, n, c, u);
   }
 
   /**
@@ -1441,7 +1442,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @return natCoord The natural coordinates of the point.
    */
   public IPoint3d getNaturalCoords(IPoint3d aPoint) {
-    IMatrix cn = this.getCartesianNodalCoordsMatrix(); // Nodes Coordinates
+    IMatrix cn = this.getLocalCartesianNodalCoordsMatrix(); // Nodes Coordinates
     IMatrix dl = shape.getDerivedShapeFunction(new double[3], cn); // Local derivatives
     int numberOfComponents = dl.getNumRow();
     IVector stepXyz = aPoint.toVector(); // Cartesian coordinates
@@ -1517,7 +1518,10 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * Method must be called after the method init() of the element.
    */
   public void setProblemDriver() {
-    if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear")) {
+    if (this.problemDriver.getLabel().equals("GFemParametric") 
+        || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear") 
+        || this.problemDriver.getLabel().equals("GFemFlatShellNonLinearTl")
+        || this.problemDriver.getLabel().equals("GFemGeometricallyNonLinearTl")) {
       // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
       Shape newShape = new EnrichedShape(); // make the new shape (now the shape is enriched)
