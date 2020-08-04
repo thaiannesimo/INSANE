@@ -27,11 +27,11 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesStaggeredPhaseField;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.VonMisesPhaseField;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.PlasticEnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -58,7 +58,7 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix c = super.mountCt(am, mat, cv);
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-    double phi = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.PHI); //must be more general
+    double phi = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.PHI); //must be more general
     c.scale(g.getFunctionValue(phi));   
     return c;
   }
@@ -73,12 +73,12 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
   public IMatrix mountPfCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix c = new IMatrix(3,3);
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-    EnergeticDegradationFunction gp = ((VonMisesPhaseField) mat).getGp();
+    EnergeticDegradationFunction gp = ((PlasticEnergeticDegradationFunction) mat).getGp();
     GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
-    double phi = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.PHI); 
-    double ymax = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.Y_MAX); //elastic portion
-    double yPlasticMax = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.Y_PLASTIC_MAX); // plastic portion
-    //double ymax = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.Y); //total portion
+    double phi = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.PHI); 
+    double ymax = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.Y_MAX); //elastic portion
+    double yPlasticMax = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.Y_PLASTIC_MAX); // plastic portion
+    //double ymax = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.Y); //total portion
     double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
     double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
     double bethaE = mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_E); 
@@ -93,16 +93,16 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
   @Override
   public IMatrix mountPfCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix c = new IMatrix(3,3);
-    double phi = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.PHI);
-    //double ymax = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.Y_MAX); 
-    double ymax = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.Y);
-    double yPlasticMax = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.Y_PLASTIC_MAX); // plastic portion
+    double phi = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.PHI);
+    //double ymax = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.Y_MAX); 
+    double ymax = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.Y);
+    double yPlasticMax = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.Y_PLASTIC_MAX); // plastic portion
     double c0 = ((PhaseFieldGeneralMaterial) mat).getAlpha().getC0();
     double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
     double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
     GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-    EnergeticDegradationFunction gp = ((VonMisesPhaseField) mat).getGp();
+    EnergeticDegradationFunction gp = ((PlasticEnergeticDegradationFunction) mat).getGp();
     double bethaE = mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_E); 
     double bethaP =  mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_P);
     //c.setElement(0, 0, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
@@ -132,19 +132,19 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
     double ei2 = values.getElement(0, 0) * values.getElement(0, 0) + values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2);
     double mi = (Double) mat.getShearModulus();
     psi0 = psi0 + mi * ei2;
-    cv.put(SlfepCmVonMisesStaggeredPhaseField.PSI_0, psi0);
+    cv.put(ElastoPlasticConstitutiveModelFilter.PSI_0, psi0);
     
     //Computing historical variable
     double ycur = psi0;
-    double ymax = (Double)previous.get(SlfepCmVonMisesStaggeredPhaseField.Y_MAX);
+    double ymax = (Double)previous.get(ElastoPlasticConstitutiveModelFilter.Y_MAX);
     if (ycur > ymax) {
-      cv.put(SlfepCmVonMisesStaggeredPhaseField.Y_MAX, ycur);
+      cv.put(ElastoPlasticConstitutiveModelFilter.Y_MAX, ycur);
     } else {
-      cv.put(SlfepCmVonMisesStaggeredPhaseField.Y_MAX, ymax);
+      cv.put(ElastoPlasticConstitutiveModelFilter.Y_MAX, ymax);
     }
     
     //For a historical based solver
-    cv.put(SlfepCmVonMisesStaggeredPhaseField.Y, ymax);
+    cv.put(ElastoPlasticConstitutiveModelFilter.Y, ymax);
   }*/
   
   public void historicalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
@@ -159,29 +159,29 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
     double ei2 = values.getElement(0, 0) * values.getElement(0, 0) + values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2);
     double mi = (Double) mat.getShearModulus();
     psi0 = psi0 + mi * ei2;
-    cv.put(SlfepCmVonMisesStaggeredPhaseField.PSI_0, psi0);
+    cv.put(ElastoPlasticConstitutiveModelFilter.PSI_0, psi0);
     
     //Computing historical variable (elastic portion)
     double ycur = psi0;
-    double yElasticMax = (Double)previous.get(SlfepCmVonMisesStaggeredPhaseField.Y_MAX);
+    double yElasticMax = (Double)previous.get(ElastoPlasticConstitutiveModelFilter.Y_MAX);
     if (ycur > yElasticMax) {
-      cv.put(SlfepCmVonMisesStaggeredPhaseField.Y_MAX, ycur);
+      cv.put(ElastoPlasticConstitutiveModelFilter.Y_MAX, ycur);
     } else {
-      cv.put(SlfepCmVonMisesStaggeredPhaseField.Y_MAX, yElasticMax);
+      cv.put(ElastoPlasticConstitutiveModelFilter.Y_MAX, yElasticMax);
     }
-    yElasticMax = (Double)cv.get(SlfepCmVonMisesStaggeredPhaseField.Y_MAX);
+    yElasticMax = (Double)cv.get(ElastoPlasticConstitutiveModelFilter.Y_MAX);
     
     //Computing historical variable (plastic portion)
-    double yPlasticCur = ((SlfepCmVonMisesStaggeredPhaseField) this.getFilter()).getEffectivePlasticWork(cv, mat); //must be more general
-    double yPlasticMax = (Double)previous.get(SlfepCmVonMisesStaggeredPhaseField.Y_PLASTIC_MAX);
+    double yPlasticCur = ((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getEffectivePlasticWork(cv, mat); //must be more general
+    double yPlasticMax = (Double)previous.get(ElastoPlasticConstitutiveModelFilter.Y_PLASTIC_MAX);
     if (yPlasticCur > yPlasticMax) {
-      cv.put(SlfepCmVonMisesStaggeredPhaseField.Y_PLASTIC_MAX, yPlasticCur);
+      cv.put(ElastoPlasticConstitutiveModelFilter.Y_PLASTIC_MAX, yPlasticCur);
     } else {
-      cv.put(SlfepCmVonMisesStaggeredPhaseField.Y_PLASTIC_MAX, yPlasticMax);
+      cv.put(ElastoPlasticConstitutiveModelFilter.Y_PLASTIC_MAX, yPlasticMax);
     }
     
-    yElasticMax = (Double)cv.get(SlfepCmVonMisesStaggeredPhaseField.Y_MAX);
-    yPlasticMax = (Double)cv.get(SlfepCmVonMisesStaggeredPhaseField.Y_PLASTIC_MAX);
+    yElasticMax = (Double)cv.get(ElastoPlasticConstitutiveModelFilter.Y_MAX);
+    yPlasticMax = (Double)cv.get(ElastoPlasticConstitutiveModelFilter.Y_PLASTIC_MAX);
     
     double bethaE = mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_E); 
     double bethaP =  mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_P);
@@ -189,7 +189,7 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
     double historicalVariable = bethaE *  yElasticMax + bethaP * yPlasticMax;
     
     //For a historical based solver - Computing historical variable (total portion)
-    cv.put(SlfepCmVonMisesStaggeredPhaseField.Y, historicalVariable);
+    cv.put(ElastoPlasticConstitutiveModelFilter.Y, historicalVariable);
   }
 
   @Override
@@ -197,19 +197,19 @@ public class UcmSingleLoadingFunctionStaggeredPhaseField extends UcmSingleLoadin
     double phi = e.getElement(0);
     double phix = e.getElement(1);
     double phiy = e.getElement(2);
-    cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI_X, phix);
-    cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI_Y, phiy);
-    cv.put(SlfepCmVonMisesStaggeredPhaseField.PHI, phi); // must be more general
+    cv.put(ElastoPlasticConstitutiveModelFilter.PHI_X, phix);
+    cv.put(ElastoPlasticConstitutiveModelFilter.PHI_Y, phiy);
+    cv.put(ElastoPlasticConstitutiveModelFilter.PHI, phi); // must be more general
     double gPhi = ((PhaseFieldGeneralMaterial)mat).getG().getFunctionValue(phi);
     if (gPhi > 1.0) {
       gPhi = 1.0;
     } 
-    cv.put(SlfepCmVonMisesStaggeredPhaseField.G_PHI, gPhi); 
-    double gPphi = ((VonMisesPhaseField)mat).getGp().getFunctionValue(phi);
-    if (gPhi > 1.0) {
+    cv.put(ElastoPlasticConstitutiveModelFilter.G_PHI, gPhi); 
+    double gPphi = ((PlasticEnergeticDegradationFunction)mat).getGp().getFunctionValue(phi);
+    if (gPphi > 1.0) {
       gPphi = 1.0;
     } 
-    cv.put(SlfepCmVonMisesStaggeredPhaseField.G_PHI, gPphi);    
+    cv.put(ElastoPlasticConstitutiveModelFilter.G_P_PHI, gPphi);    
   }
 
 }

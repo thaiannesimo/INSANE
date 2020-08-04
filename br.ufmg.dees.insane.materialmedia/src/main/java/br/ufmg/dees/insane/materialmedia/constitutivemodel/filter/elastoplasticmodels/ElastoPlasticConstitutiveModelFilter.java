@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnM
 //import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -62,6 +63,17 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public static final String ALPHA = "ALPHA"; // strain associated with the hardening/softening
   public static final String J_ACT = "J_ACT";
   public static final String DUAL_INTERNAL_VARIABLES = "DUAL_INTERNAL_VARIABLES";
+  public static final String PHI = "PHI";  
+  public static final String PHI_X = "PHI_X";  
+  public static final String PHI_Y = "PHI_Y";  
+  public static final String DELTA_PHI = "DELTA_PHI";  
+  public static final String G_PHI = "G_PHI";  
+  public static final String G_P_PHI = "G_P_PHI";  
+  public static final String Y_MAX = "Y_MAX";  
+  public static final String Y_PLASTIC_MAX = "Y_PLASTIC_MAX";  
+  public static final String Y = "Y";  
+  public static final String PSI_0 = "PSI_0";  
+  public static final double ZERO = 0.00000000001;
 
   /** Constructs this Constitutive Model. */
   public ElastoPlasticConstitutiveModelFilter() {
@@ -71,6 +83,10 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.getReturnMappingAlgorithm().returnMappingAlgorithm(e, this, am, mat, cv, previous);
+  }
+  
+  public double getEffectivePlasticWork(HashMap<Object, Object> cv, Material mat) {
+    return mat.getMaterialValues(PhaseFieldGeneralMaterial.W_0);
   }
   
   /**

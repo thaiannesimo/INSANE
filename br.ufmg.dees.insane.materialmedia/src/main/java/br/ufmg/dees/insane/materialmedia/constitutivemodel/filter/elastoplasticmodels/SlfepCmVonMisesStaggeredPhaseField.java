@@ -51,7 +51,7 @@ public class SlfepCmVonMisesStaggeredPhaseField extends ElastoPlasticConstitutiv
 
   private static final long serialVersionUID = 1L;
   
-  public static final String PHI = "PHI";
+  /*public static final String PHI = "PHI";
   
   public static final String PHI_X = "PHI_X";
   
@@ -73,7 +73,7 @@ public class SlfepCmVonMisesStaggeredPhaseField extends ElastoPlasticConstitutiv
   
   public static final double ZERO = 0.00000000001;
   
-  public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
+  public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";*/
   
   private int numHardeningInternalVar = 1;
 
