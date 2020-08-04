@@ -82,12 +82,8 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
       Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
-      if (filter instanceof SlfepCmVonMisesStaggeredPhaseField) { //test
-        double gPhi = (Double) cv.get(SlfepCmVonMisesStaggeredPhaseField.G_PHI);
-        sigma = sigma.scale(gPhi);
-      }
-      if (filter instanceof SlfepCmVonMisesPhaseField) { //test
-        double gPhi = (Double) cv.get(SlfepCmVonMisesPhaseField.G_PHI);
+      if (cv.get(ElastoPlasticConstitutiveModelFilter.G_PHI) != null) { //test
+        double gPhi = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.G_PHI);
         System.out.println("Gphi = " + gPhi);
         sigma = sigma.scale(gPhi);
       }
