@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticm
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMises;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.PlasticEnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 
@@ -47,7 +48,7 @@ import java.util.HashMap;
  * @since 02/07/2020
  * @version 02/07/2020
  */
-public class VonMisesPhaseField extends VonMises implements PhaseFieldGeneralMaterial {
+public class VonMisesPhaseField extends VonMises implements PhaseFieldGeneralMaterial, PlasticEnergeticDegradationFunction {
 
   private static final long serialVersionUID = 1L;
   
@@ -170,7 +171,7 @@ public class VonMisesPhaseField extends VonMises implements PhaseFieldGeneralMat
    * @return The Plastic Energetic Degradation Function.
    */
   public EnergeticDegradationFunction getGp() {
-    return g;
+    return gp;
   }
 
   /**
