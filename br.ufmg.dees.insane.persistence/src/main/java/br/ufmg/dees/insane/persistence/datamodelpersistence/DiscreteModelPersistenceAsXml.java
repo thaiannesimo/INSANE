@@ -1473,6 +1473,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     elmDiscreteModel.addAttribute("class", this.discreteModel.getClass().getSimpleName(), null);
     Persistence.getRoot().addChild(elmDiscreteModel);
 
+    //Fill the <LocalizationAnalysis>
+    if (this.discreteModel instanceof CoupledSmoothedPimMeshfreeFemModel) {
+      this.fillFileFromLocalizationAnalysis();
+    }
+    
     //Fill the <DiscreteModelParameters>
     this.fillFileFromDiscreteModelParameters();
 
@@ -4365,6 +4370,25 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
   }
   
+  /**
+   * This Method fill a xml file with model attributes data.
+   */
+  public void fillFileFromLocalizationAnalysis() {
+    
+    OMFactory fac = Persistence.getFac();
+
+    
+    try {
+      // Creating element "Localization Analysis"
+      if (this.getDiscreteModel().getLocalizationDataManager() != null) {
+        OMElement elmLocalizationAnalysis = fac.createOMElement("LocalizationAnalysis", Persistence.getOmNs());
+        elmLocalizationAnalysis.addChild(fac.createOMText(String.valueOf(this.getDiscreteModel().getLocalizationDataManager().isActive())));
+        elmDiscreteModel.addChild(elmLocalizationAnalysis);
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill file from model atributes");
+    }
+  }
   
   /**
    * Fill the XML file using the analysis output data.

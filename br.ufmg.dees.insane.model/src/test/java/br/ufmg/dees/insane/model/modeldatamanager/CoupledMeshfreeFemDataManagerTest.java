@@ -3,7 +3,6 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.ConstrainedDelaunay;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
@@ -23,6 +22,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPim;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedList;
 
 import org.junit.Before;
@@ -31,7 +31,7 @@ import org.junit.Test;
 public class CoupledMeshfreeFemDataManagerTest {
 
   private Vertex v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21;
-  private Edge e1, e2, e3, e4, e5, e6, e7;
+  //private Edge e1, e2, e3, e4, e5, e6, e7;
   private HalfEdgeDataStructure originalHeds;
   private HalfEdgeDataStructure femHeds;
   private CoupledSmoothedPimMeshfreeFemModel coupledModel;
@@ -318,12 +318,12 @@ public class CoupledMeshfreeFemDataManagerTest {
   @Test
   public void testModifyCoupledMeshfreeFemModel() {
     CoupledMeshfreeFemDataManager cmfdm = new CoupledMeshfreeFemDataManager(this.coupledModel);
-    ArrayList<Element> elemList0 = new ArrayList<Element>();
-    ArrayList<Element> elemList1 = new ArrayList<Element>();
-    ArrayList<Element> elemList2 = new ArrayList<Element>();
-    ArrayList<Element> elemList3 = new ArrayList<Element>();
-    ArrayList<Element> elemList4 = new ArrayList<Element>();
-    ArrayList<Element> elemList5 = new ArrayList<Element>();
+    HashSet<Element> elemList0 = new HashSet<Element>();
+    HashSet<Element> elemList1 = new HashSet<Element>();
+    HashSet<Element> elemList2 = new HashSet<Element>();
+    HashSet<Element> elemList3 = new HashSet<Element>();
+    HashSet<Element> elemList4 = new HashSet<Element>();
+    HashSet<Element> elemList5 = new HashSet<Element>();
     elemList0.add(this.eList.get(0));
     elemList3.add(this.eList.get(6));
     cmfdm.modifyCoupledMeshfreeFemModel(elemList0);

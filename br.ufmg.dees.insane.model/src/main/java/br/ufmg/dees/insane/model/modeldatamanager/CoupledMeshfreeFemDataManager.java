@@ -81,7 +81,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    * 
    * @param elem
    */
-  public void modifyCoupledMeshfreeFemModel(ArrayList<Element> elem) {
+  public void modifyCoupledMeshfreeFemModel(HashSet<Element> elem) {
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomains().clear();
     // put elements received from list in the appropriate region
     this.determineRegions(elem);
@@ -97,7 +97,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    * Put elements received from list in the appropriate region  
    * @param elem ArrayList of elements that will be translate to meshfree region
    */
-  public void determineRegions(ArrayList<Element> elem) {
+  public void determineRegions(HashSet<Element> elem) {
     Iterator<Element> elemIterator = elem.iterator();
     
     while (elemIterator.hasNext()) {

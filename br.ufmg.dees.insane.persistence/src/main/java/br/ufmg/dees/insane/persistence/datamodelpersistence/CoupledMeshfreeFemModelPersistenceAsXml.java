@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromElementsData;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -195,6 +196,9 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       //Fill the nodes list
       this.fillNodesListFromFile(elmDiscreteModel, ns);
     }
+
+    //Fill the localization analysis
+    this.fillLocalizationAnalysisFromFile(elmDiscreteModel, ns);
 
     //Fill the elements list
     this.fillElementsListFromFile(elmDiscreteModel, ns);
@@ -619,4 +623,33 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.fillFileFromInputData();
     this.serializeTreeIntoXmlDocument(path);    
   }
+  
+  /**
+   * This method fill the problem driver.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillLocalizationAnalysisFromFile(OMElement omElement, String ns) throws Exception {
+    LocalizationAnalysisDataManager localizationDm = null;
+    String text;
+
+    try {
+      // Read "<LocalizationAnalysis>"
+      OMElement xmlElement = omElement.getFirstChildWithName(new QName(ns, "LocalizationAnalysis"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        boolean isLocalization = Boolean.parseBoolean(text);
+        localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
+        localizationDm.setActive(isLocalization);
+        this.getDiscreteModel().setLocalizationDataManager(localizationDm);
+
+      } // end of if (!(xmlElement==null))
+    } catch (Exception e) {
+      System.out.println("Error fill Localization Analysis Data Manager!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+  
 }

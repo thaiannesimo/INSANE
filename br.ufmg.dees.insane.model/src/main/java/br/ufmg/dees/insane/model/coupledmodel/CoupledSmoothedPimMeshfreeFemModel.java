@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
+import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemDataManager;
 
 import java.util.HashMap;
 import java.util.ListIterator;
@@ -49,11 +50,13 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private HalfEdgeDataStructure femHeds;
   private IntegrationDomainStrategy intDomainStrategy;
   private HashMap<Integer, HalfEdgeDataStructure> meshfreeHE;
+  private CoupledMeshfreeFemDataManager coupledMeshfreeFemDataManager;
   
   
   public CoupledSmoothedPimMeshfreeFemModel() {
     super();
     this.meshfreeHE = new HashMap<Integer, HalfEdgeDataStructure>();
+    this.coupledMeshfreeFemDataManager = new CoupledMeshfreeFemDataManager(this);
   }
   
   
@@ -102,6 +105,23 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   public void setIntegrationDomainStragtegy(IntegrationDomainStrategy intDomainStrategy) {
     this.intDomainStrategy = intDomainStrategy;
   }
+  
+  /**
+   * Get the coupled meshfree-fem data manager
+   * @return CoupledMeshfreeFemDataManager
+   */
+  public CoupledMeshfreeFemDataManager getCoupledMeshfreeFemDataManager() {
+    return coupledMeshfreeFemDataManager;
+  }
+
+  /**
+   * Set the CoupledMeshfreeFemDataManager
+   * @param coupledMeshfreeFemDataManager
+   */
+  public void setCoupledMeshfreeFemDataManager(CoupledMeshfreeFemDataManager coupledMeshfreeFemDataManager) {
+    this.coupledMeshfreeFemDataManager = coupledMeshfreeFemDataManager;
+  }
+
 
   @Override
   public void init() {
@@ -137,6 +157,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     
     if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
       this.getLocalizationDataManager().compute();
+      this.coupledMeshfreeFemDataManager.modifyCoupledMeshfreeFemModel(this.getLocalizationDataManager().getElementList());
     }
   }
 }

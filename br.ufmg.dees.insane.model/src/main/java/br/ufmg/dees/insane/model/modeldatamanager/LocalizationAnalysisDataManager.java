@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.ListIterator;
 
 
@@ -43,6 +44,7 @@ import java.util.ListIterator;
 public class LocalizationAnalysisDataManager extends ModelDataManager {
 
   private boolean isActive = false;
+  private HashSet<Element> elementList;
   
   /**
    * The constructor of this class.
@@ -53,6 +55,7 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
 
   public LocalizationAnalysisDataManager(Model model) {
     this.setModel(model);
+    this.elementList = new HashSet<Element>();
   }
 
   /**
@@ -83,13 +86,13 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
         boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
         if (incipientWeakDiscontinuity) {
           //System.out.println("Localização detectada!!");
-          // System.out.println("Passo: "+stepCount);
-          // System.out.println("Elemento: " + elm.getLabel());
-          // System.out.println("Ponto de integração: " + degen.getLabel());
-          // System.out.println("Direção normal à superfície de descontinuidade: " + cp.getSurfaceDirection());
+          //System.out.println("Passo: " + stepCount);
+          //System.out.println("Elemento: " + elm.getLabel());
+          //System.out.println("Ponto de integração: " + degen.getLabel());
+          //System.out.println("Direção normal à superfície de descontinuidade: " + cp.getSurfaceDirection());
           degen.setDiscontinuitySurface("DISCONTINUITY_SURFACE", cp.getSurfaceDirection());
-          // System.out.println("Direção normal à superfície de descontinuidade:
-          // "+cp.getAuxDirection());
+          //System.out.println("Direção normal à superfície de descontinuidade: " + cp.getAuxDirection());
+          this.elementList.add(elm);
         }
       }
     }
@@ -103,4 +106,19 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
     this.isActive = isActive;
   }
 
+  /**
+   * Get the list of elements that presented strain localization
+   * @return HashSet of the elements
+   */
+  public HashSet<Element> getElementList() {
+    return elementList;
+  }
+
+  /**
+   * Set the list of elements that presented strain localization
+   * @param elementList HashSet of the elements
+   */
+  public void setElementList(HashSet<Element> elementList) {
+    this.elementList = elementList;
+  }
 }
