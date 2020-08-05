@@ -87,6 +87,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
   private JButton cancelButton;
   private JTextField textField1;
   private final JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
+  private JCheckBox interpolatedContoursCheckBox;
   private final String[] keysList;
   private JScrollPane scroll;
   private ContoursNodalResultsSelectionDialog thisDlg;
@@ -129,7 +130,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
     this.setIconImage(ico);
     // setting the createdSequencesPane
     JPanel listPane = new JPanel();
-    listPane.setSize(new Dimension(500, 700));
+    listPane.setSize(new Dimension(520, 720));
     listPane.setBorder(BorderFactory.createCompoundBorder(
         BorderFactory.createTitledBorder(bundle.getString("dlgNodalResultsValueSelection")),
         BorderFactory.createEmptyBorder(2, 2, 2, 2)));
@@ -171,7 +172,9 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 
       public void actionPerformed(ActionEvent event) {
         textField1.setText(addText(panelList));
+        view();
       }
+    
     });
 
     setColorsButton.addActionListener(new ActionListener() {
@@ -209,6 +212,8 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
       }
     });
 
+    interpolatedContoursCheckBox = new JCheckBox("Interpolated");
+    
     openNewWindowCheckBox.setText(bundle.getString("dlgNodalResultsOpenInNewWindow"));
 
     cancelButton.addActionListener(new ActionListener() {
@@ -228,11 +233,12 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
     addComponent(contentPane, viewButton, 380, 100, 115, 25);
     addComponent(contentPane, new JLabel(bundle.getString("dlgNodalResultsPrecision")), 255, 140, 75, 25);
     addComponent(contentPane, precision, 350, 140, 120, 25);
-    addComponent(contentPane, openNewWindowCheckBox, 255, 190, 200, 20);
-    addComponent(contentPane, okButton, 280, 220, 100, 25);
-    addComponent(contentPane, cancelButton, 390, 220, 100, 25);
+    addComponent(contentPane, interpolatedContoursCheckBox, 255, 180, 200, 20);
+    addComponent(contentPane, openNewWindowCheckBox, 255, 200, 200, 20);
+    addComponent(contentPane, okButton, 280, 230, 100, 25);
+    addComponent(contentPane, cancelButton, 390, 230, 100, 25);
 
-    this.setSize(510, 285);
+    this.setSize(530, 300);
     this.setLocationRelativeTo(this.intFrame.getOwner());
     this.setResizable(false);
     this.setAlwaysOnTop(true);
@@ -298,6 +304,12 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
       this.state.getNodalsPlotContoursViewState().setIsOn(true);
       this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 
+      if(interpolatedContoursCheckBox.isSelected()) {
+        this.state.getNodalsPlotContoursViewState().setInterpolatedOnOff(true);
+      } else {
+        this.state.getNodalsPlotContoursViewState().setInterpolatedOnOff(false);
+      }
+      
       if (this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()) {
         this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
         this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(true);
@@ -324,6 +336,12 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
       this.state.getNodalsPlotContoursViewState().setIsOn(true);
       this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 
+      if(interpolatedContoursCheckBox.isSelected()) {
+        this.state.getNodalsPlotContoursViewState().setInterpolatedOnOff(true);
+      } else {
+        this.state.getNodalsPlotContoursViewState().setInterpolatedOnOff(false);
+      }
+      
       if (this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()) {
         this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
         this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(true);

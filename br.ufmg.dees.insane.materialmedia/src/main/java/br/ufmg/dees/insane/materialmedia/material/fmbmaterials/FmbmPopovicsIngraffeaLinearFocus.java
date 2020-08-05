@@ -32,8 +32,9 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Popovics e Saenz
- * A class representing FMBMPopovicsSaenzBilinear.
+ * A class representing Popovics e Saenz (Compression)
+ * Ingraffea (Tension)
+ * Linear based on focus (Unload/Reload)
  * @author Livia Ramos
  * @since 11/06/2019
  */
@@ -49,7 +50,7 @@ public class FmbmPopovicsIngraffeaLinearFocus extends FractureMechanicsBasedMate
   public FmbmPopovicsIngraffeaLinearFocus() {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
-    this.setMaterialValues(new HashMap<String, Double>(6, 1));//atualizar (Não entendi)
+    this.setMaterialValues(new HashMap<String, Double>(6, 1));//update
   }
 
   /**
@@ -414,13 +415,13 @@ public class FmbmPopovicsIngraffeaLinearFocus extends FractureMechanicsBasedMate
    */
   public double getAuxPsUnloadReload(double eps, double kappa) {
     
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    //double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double es = 0.0;
     es = this.getSigmaUnloadReload(eps, kappa) / eps;
    
-    if (Math.abs(es) > e0) {
-      es = e0;
-    }
+    /*if (Math.abs(es) > e0) { //commenting this to permit the unload to go through the 4th quadrant
+    es = e0;
+  }*/
     
     if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // lets es close but different to zero
       es = FractureMechanicsBasedMaterials.getZero();

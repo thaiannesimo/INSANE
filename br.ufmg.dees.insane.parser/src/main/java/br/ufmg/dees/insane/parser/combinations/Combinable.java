@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -63,6 +64,7 @@ import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunc
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -542,6 +544,8 @@ public abstract class Combinable implements Serializable {
   public ArrayList<String> getMaterialsKeys() {
     ArrayList<String> list = new ArrayList<String>();
     list.addAll(materialsMap.keySet());
+    
+    Collections.sort(list);
 
     return list;
   }
@@ -569,6 +573,8 @@ public abstract class Combinable implements Serializable {
   public ArrayList<String> getDegenerationsKeys() {
     ArrayList<String> list = new ArrayList<String>();
     list.addAll(degenerationsMap.keySet());
+    
+    Collections.sort(list);
 
     return list;
   }
@@ -596,6 +602,8 @@ public abstract class Combinable implements Serializable {
   public ArrayList<String> getEnrichmentsKeys() {
     ArrayList<String> list = new ArrayList<String>();
     list.addAll(enrichmentMap.keySet());
+    
+    Collections.sort(list);
 
     return list;
   }
@@ -627,6 +635,9 @@ public abstract class Combinable implements Serializable {
     } catch (NullPointerException e) {
       //does nothing
     }
+    
+    Collections.sort(list);
+    
     return list;
   }
 
@@ -1183,6 +1194,14 @@ public abstract class Combinable implements Serializable {
    */
   public InelasticLaw createInelasticLaw(String description, HashMap<String, Double> parameters) {
     return InelasticLaw.createInstance(description, parameters);
+  }
+  
+  /**
+   * Returns a String array list with the instanciable Microcontinuum classes.
+   * @return Microcontinuum.getInstanciables() the string array list
+   */
+  public ArrayList<String> getValidMicrocontinuumTypes() {
+    return Microcontinuum.getAvailableGeometries();
   }
 
 }
