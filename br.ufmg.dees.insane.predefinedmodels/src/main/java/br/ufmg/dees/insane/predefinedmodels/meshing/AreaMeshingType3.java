@@ -113,7 +113,7 @@ public class AreaMeshingType3 extends AreaMeshing {
     Integer numberOfRows = rightLayer.getElementsList().size(); //@ n. divisões= n. elem. à direita
     int r = 1;
 
-    while (r <= numberOfRows) {     //@ sai se não tiver divis. internas: n. elem. linha direita= 1
+    while (r <= numberOfRows) {     //@ divis. internas: n. elem. linha direita
 
       AreaMeshingLayer previousRow = getLayersForElements().get(r - 1);
       AreaMeshingLayer row = new AreaMeshingLayer();      //@ cria a nova layer de divisão

@@ -69,9 +69,9 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static int numberElementsHalfSemiCircle = 6;
-  private static int numberElementsBases = 6;
-  private static int numberElementsHalfHeights = 6;
+  private static int numberElementsHalfSemiCircle = 2;
+  private static int numberElementsBases = 2;
+  private static int numberElementsHalfHeights = 2;
   private static int numberElementsThickness = 1;
 
   // ----------------------------------------------
@@ -291,7 +291,13 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     surfaceGeometry.add(ffaceC);
     surfaceGeometry.add(bfaceC);
 
-    BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry);
+    
+ //   GeometryVolume volumA = new GeometryVolume("volumA", faceA, faceB, faceC, faceD);
+    
+    
+    
+    BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry,
+        surfaceGeometry);
 
     // ------------------------------------
 

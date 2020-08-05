@@ -71,8 +71,8 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static int nunFactorlessElementsX = 5;
-  private static int nunFactorlessElementsY = 5;
+  private static int nunFactorlessElementsX = 1;  //@ divisao mínima em um elemento (alterar)
+  private static int nunFactorlessElementsY = 1;  //@ divisao mínima em um elemento (alterar)
   private static int nunFactorlessElementsZ = 1;
 
   // ----------------------------------------------
@@ -198,6 +198,11 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
 
     BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry);
 
+    
+
+//    GeometryVolume volumA = new GeometryVolume("volumA", faceA, faceB, faceC, faceD, faceE, faceF);
+    
+    
     // ------------------------------------
 
     bemMesh.add(boundaryI);

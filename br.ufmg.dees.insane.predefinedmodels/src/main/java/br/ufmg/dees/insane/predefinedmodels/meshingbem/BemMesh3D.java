@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.predefinedmodels.meshingbem;
 
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
@@ -34,6 +35,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType3;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
+import br.ufmg.dees.insane.predefinedmodels.meshing.VolumeMeshing;
 
 import java.util.ArrayList;
 
@@ -70,23 +72,57 @@ public class BemMesh3D extends BemMesh {
     LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor, Geometry.BOUNDARY);     //@ cria nós dividindo os lados da geometria
     LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor, Geometry.BOUNDARY);  //@ cria elementos entre ligando os nós
 
-    model.getElementsList().clear();                  //@ descarta lista de elementos, já que não há elementos de linha no modelo 3d
+    model.getElementsList().clear();     //@ descarta elementos de linha do modelo 3d, e mantem elementos apenas nas linhas
 
     boolean nodesinternal = false;
     boolean nodesactive = true;
     boolean elementsinternal = false;
     boolean elementsactive = true;
 
-    AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, elementsinternal,
-        elementsactive);          //@ cria elementos e nós para malha de superfícies
-
+    AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, 
+        elementsinternal, elementsactive);       //@ cria elementos e nós para malha de superfícies
   }
 
   @Override
   public void createDomainNodesAndElements() {
 
+    BemModel model = getModel();
+    ArrayList<GeometryCorner> cornersGeometry = getCornersGeometry();
+    ArrayList<GeometryEdge> edgesGeometry = getEdgesGeometry();
+    Integer overallDiscretizationFactor = getOverallFactor();
+
+    LineMeshing.createCornersNodes(model, cornersGeometry, edgesGeometry, Geometry.DOMAIN);  //@ eliminar? já q vértices são sempre contorno.
+    LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor, 
+        Geometry.DOMAIN);
+    LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor,
+        Geometry.DOMAIN);
+   
+    ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();   
+    boolean nodesinternal = true;
+    boolean nodesactive = true;
+    boolean elementsinternal = true;
+    boolean elementsactive = true; 
+
+//@ incluir criação de elementos de area em superfícies internas, e lembrar de descartar do modelo depois, como feito para elem. de linha !
+    //@ criar procedimento para criar superfícies que delimitam o volume a discretizar e atribuir elementos;
+    //@ criar procedimento para criar superfícies subdividem o volume a discretizar (interface entre elementos);
+//    AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive,
+//        elementsinternal, elementsactive);
     
-    //@ a implementar
+    
+    VolumeMeshing.createVolumeMesh(model, surfaceGeometry, nodesinternal, nodesactive,
+        elementsinternal, elementsactive);    //@ procedimento para criação dos elementos de volume
+
+
+    
+    
+    //@ em implementacao  *************************************************************
+    //*********************************************************************************
+    //*********************************************************************************
+    //*********************************************************************************
+    //****************************************************************************aqui!
+        
+    
     
   }
 

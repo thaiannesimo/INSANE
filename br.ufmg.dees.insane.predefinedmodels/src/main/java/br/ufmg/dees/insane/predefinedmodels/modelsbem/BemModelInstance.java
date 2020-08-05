@@ -97,7 +97,7 @@ public abstract class BemModelInstance {
       //@ chama procedimento para criar os nos e elementos da geometria do contorno
     }
 
-    setParticularBoundaryConditions(bemMesh);
+    setParticularBoundaryConditions(bemMesh);   //@ nenhuma ação associada ao procedimento
 
     // ---------------------------------------------------------------
 

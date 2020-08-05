@@ -57,7 +57,7 @@ public class Solver {
   private static boolean solve = false;      //@ false: permite gerar malha sem calcular
 
   //@ nome do problema; verificar se existe no ModelSelector (final dessa classe)
-  private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_4;  
+  private static ModelSelector problem = ModelSelector.BEM_3D_RECTANGULAR_STRIP_8;  
       
   private static MethodSelector method = MethodSelector.AUTO;
 
@@ -110,8 +110,8 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 1;  //@ nível de discretiz.: maior => + elem
-  private static Integer discretizationFactorFinal = 1;   //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorInitial = 0;  //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorFinal = 0;   //@ nível de discretiz.: maior => + elem
   private static Integer discretizationFactorStep = 1;   
   //@ num. discretizações - progressiva a partir de um inicial
 
@@ -140,7 +140,7 @@ public class Solver {
       ElementsGeometry2DSelector.QUADRILATERAL;
   
   private static ElementsGeometry3DSelector elementsGeometry3D = 
-      ElementsGeometry3DSelector.NONE;
+      ElementsGeometry3DSelector.HEXAEDRIC;     //@ none ou hexaedrico
 
   // -------------------------------------------------------------------------------
 
@@ -1206,7 +1206,7 @@ public class Solver {
    * Options for 3D elements geometry.
    */
   public enum ElementsGeometry3DSelector {
-    NONE;
+    NONE, HEXAEDRIC;
   }
 
   /**
