@@ -63,6 +63,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public static final String ALPHA = "ALPHA"; // strain associated with the hardening/softening
   public static final String J_ACT = "J_ACT";
   public static final String DUAL_INTERNAL_VARIABLES = "DUAL_INTERNAL_VARIABLES";
+  //Phase Field hash maps
   public static final String PHI = "PHI";  
   public static final String PHI_X = "PHI_X";  
   public static final String PHI_Y = "PHI_Y";  
@@ -98,6 +99,24 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
    */
   public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+  }
+  
+  /** This methods calculates sigma trial for the return algorithm.
+   * @param filter the constitutive model filter.
+   * @param am analysis model.
+   * @param e strain vector.
+   * @param mat material
+   * @param cv constitutive variables (current).
+   * @param previous contitutive variables (previous).
+   * @return
+   */
+  public Tensor getSigma(Tensor plasticStrain, AnalysisModel am, IVector e, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    Tensor totalStrain = new Tensor(2);
+    totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
+    Tensor elasticStrain = totalStrain.sub3(plasticStrain);
+    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
+    Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
+    return sigma;
   }
 
   /**

@@ -78,15 +78,8 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
       // 2. - Checking the yielding condition and evaluating the residuals flow
       // rule and the
       // hardening law
-      // computing the elastic stresses
-      Tensor elasticStrain = totalStrain.sub3(plasticStrain);
-      Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
-      Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
-      if (cv.get(ElastoPlasticConstitutiveModelFilter.G_PHI) != null) { //test
-        double gPhi = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.G_PHI);
-        System.out.println("Gphi = " + gPhi);
-        sigma = sigma.scale(gPhi);
-      }
+      // computing the elastic stresses    
+      Tensor sigma = filter.getSigma(plasticStrain, am, e, mat, cv, previous);      
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
       //
       filter.getApex(am, mat, cv);

@@ -52,30 +52,6 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
 
   private static final long serialVersionUID = 1L;
   
-  /*public static final String PHI = "PHI";
-  
-  public static final String PHI_X = "PHI_X";
-  
-  public static final String PHI_Y = "PHI_Y";
-  
-  public static final String DELTA_PHI = "DELTA_PHI";
-  
-  public static final String G_PHI = "G_PHI";
-  
-  public static final String G_P_PHI = "G_P_PHI"; 
-  
-  public static final String Y_MAX = "Y_MAX";
-  
-  public static final String Y_PLASTIC_MAX = "Y_PLASTIC_MAX";
-  
-  public static final String Y = "Y";
-  
-  public static final String PSI_0 = "PSI_0";
-  
-  public static final double ZERO = 0.00000000001;
-  
-  public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";*/
-  
   private int numHardeningInternalVar = 1;
   
   private PlaneStressPhaseFieldMonolithicSolver am;
@@ -90,6 +66,14 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     this.strainVector(e, cv, mat);
     IVector totalStrain = (IVector) cv.get(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR); 
     this.getReturnMappingAlgorithm().returnMappingAlgorithm(totalStrain, this, am, mat, cv, previous);
+  }
+  
+  @Override
+  public Tensor getSigma(Tensor plasticStrain, AnalysisModel am, IVector e, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    Tensor sigma = super.getSigma(plasticStrain, am, e, mat, cv, previous);
+    double gPhi = (Double) cv.get(SlfepCmVonMisesPhaseField.G_PHI);
+    sigma = sigma.scale(gPhi);
+    return sigma;
   }
   
   public double getEffectivePlasticWork(HashMap<Object, Object> cv, Material mat) {
@@ -158,9 +142,9 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     Tensor h = new Tensor(0);
     double alpha = ((IVector) cv.get(SlfepCmVonMisesPhaseField.ALPHA)).getElement(0);
     double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
-    double gFi = (Double) cv.get(SlfepCmVonMisesPhaseField.G_P_PHI);//New 
-    double hsModulusModified = hsModulus * gFi; //New 
-    h.setElement(0, 0, hsModulusModified); //New
+    double gFi = (Double) cv.get(SlfepCmVonMisesPhaseField.G_P_PHI);
+    double hsModulusModified = hsModulus * gFi; 
+    h.setElement(0, 0, hsModulusModified); 
 
     h.add(dH);
     if (h.getElement(0, 0) != 0) {
@@ -195,9 +179,9 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     double j2 = this.getJ2(cv);
     double q = ((IVector) cv.get(SlfepCmVonMisesPhaseField.INTERNAL_VARIABLES)).getElement(0);
     double sy = mat.getMaterialValues(VonMises.YIELDING);
-    double gFi = (Double) cv.get(SlfepCmVonMisesPhaseField.G_P_PHI); //New 
+    double gFi = (Double) cv.get(SlfepCmVonMisesPhaseField.G_P_PHI);  
     //double phi = Math.sqrt(3.0 * j2) + q - sy; //original
-    double phi = Math.sqrt(3.0 * j2) + gFi * q - gFi * sy; //New 
+    double phi = Math.sqrt(3.0 * j2) + gFi * q - gFi * sy; 
     return phi;
   }
 
@@ -286,9 +270,8 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     // Applications" -
     // authors: Souza Neto; Peric; Owen page 204 /
     IVector fYgIv = new IVector(1);
-    //fYgIv.setElement(0, 1.0); ORIGINAL
-    double gFi = (Double) cv.get(SlfepCmVonMisesPhaseField.G_P_PHI);//New 
-    fYgIv.setElement(0, gFi); //NEW 
+    double gFi = (Double) cv.get(SlfepCmVonMisesPhaseField.G_P_PHI);
+    fYgIv.setElement(0, gFi); 
     return fYgIv;
   }
 
@@ -651,16 +634,16 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
     previous.put(SlfepCmVonMisesPhaseField.KAPPA, k0);
     
-    previous.put(SlfepCmVonMisesPhaseField.PHI, 0.0);//NEW
-    previous.put(SlfepCmVonMisesPhaseField.PHI_X, 0.0);//NEW
-    previous.put(SlfepCmVonMisesPhaseField.PHI_Y, 0.0);//NEW 
-    previous.put(SlfepCmVonMisesPhaseField.DELTA_PHI, 0.0);//NEW 
-    previous.put(SlfepCmVonMisesPhaseField.G_PHI, 1.0);//NEW 
-    previous.put(SlfepCmVonMisesPhaseField.G_P_PHI, 1.0);//NEW 
-    previous.put(SlfepCmVonMisesPhaseField.Y, 0.0);//NEW 
-    previous.put(SlfepCmVonMisesPhaseField.Y_MAX, 0.0);//NEW 
-    previous.put(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX, 0.0);//NEW 
-    previous.put(SlfepCmVonMisesPhaseField.PSI_0, 0.0);//NEW 
+    previous.put(SlfepCmVonMisesPhaseField.PHI, 0.0);
+    previous.put(SlfepCmVonMisesPhaseField.PHI_X, 0.0);
+    previous.put(SlfepCmVonMisesPhaseField.PHI_Y, 0.0);
+    previous.put(SlfepCmVonMisesPhaseField.DELTA_PHI, 0.0); 
+    previous.put(SlfepCmVonMisesPhaseField.G_PHI, 1.0);
+    previous.put(SlfepCmVonMisesPhaseField.G_P_PHI, 1.0);
+    previous.put(SlfepCmVonMisesPhaseField.Y, 0.0);
+    previous.put(SlfepCmVonMisesPhaseField.Y_MAX, 0.0);
+    previous.put(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX, 0.0);
+    previous.put(SlfepCmVonMisesPhaseField.PSI_0, 0.0);
 
     cv.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, new IVector(this.getAm().getNumberOfStandardInternalVariables()));
     cv.put(SlfepCmVonMisesPhaseField.STRESS_TENSOR, new Tensor(2));
@@ -671,16 +654,16 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
     cv.put(SlfepCmVonMisesPhaseField.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmVonMisesPhaseField.KAPPA, k0);
     
-    cv.put(SlfepCmVonMisesPhaseField.PHI_X, 0.0);//NEW 
-    cv.put(SlfepCmVonMisesPhaseField.PHI_Y, 0.0);//NEW
-    cv.put(SlfepCmVonMisesPhaseField.PHI, 0.0);//NEW 
-    cv.put(SlfepCmVonMisesPhaseField.DELTA_PHI, 0.0);//NEW
-    cv.put(SlfepCmVonMisesPhaseField.G_PHI, 1.0);//NEW 
-    cv.put(SlfepCmVonMisesPhaseField.G_P_PHI, 1.0);//NEW 
-    cv.put(SlfepCmVonMisesPhaseField.Y, 0.0);//NEW 
-    cv.put(SlfepCmVonMisesPhaseField.Y_MAX, 0.0);//NEW 
-    cv.put(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX, 0.0);//NEW 
-    cv.put(SlfepCmVonMisesPhaseField.PSI_0, 0.0);//NEW 
+    cv.put(SlfepCmVonMisesPhaseField.PHI_X, 0.0); 
+    cv.put(SlfepCmVonMisesPhaseField.PHI_Y, 0.0);
+    cv.put(SlfepCmVonMisesPhaseField.PHI, 0.0); 
+    cv.put(SlfepCmVonMisesPhaseField.DELTA_PHI, 0.0);
+    cv.put(SlfepCmVonMisesPhaseField.G_PHI, 1.0); 
+    cv.put(SlfepCmVonMisesPhaseField.G_P_PHI, 1.0); 
+    cv.put(SlfepCmVonMisesPhaseField.Y, 0.0); 
+    cv.put(SlfepCmVonMisesPhaseField.Y_MAX, 0.0);
+    cv.put(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX, 0.0); 
+    cv.put(SlfepCmVonMisesPhaseField.PSI_0, 0.0); 
 
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
@@ -690,15 +673,15 @@ public class SlfepCmVonMisesPhaseField extends ElastoPlasticConstitutiveModelFil
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    previous.put(SlfepCmVonMisesPhaseField.PHI, cv.get(SlfepCmVonMisesPhaseField.PHI_X)); //NEW 
-    previous.put(SlfepCmVonMisesPhaseField.PHI_X, cv.get(SlfepCmVonMisesPhaseField.PHI_Y)); //NEW 
-    previous.put(SlfepCmVonMisesPhaseField.PHI_Y, cv.get(SlfepCmVonMisesPhaseField.PHI)); //NEW 
-    previous.put(SlfepCmVonMisesPhaseField.G_PHI, cv.get(SlfepCmVonMisesPhaseField.G_PHI)); //NEW 
-    previous.put(SlfepCmVonMisesPhaseField.G_P_PHI, cv.get(SlfepCmVonMisesPhaseField.G_P_PHI)); //NEW 
-    previous.put(SlfepCmVonMisesPhaseField.Y_MAX, cv.get(SlfepCmVonMisesPhaseField.Y_MAX));//NEW 
-    previous.put(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX, cv.get(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX));//NEW 
-    previous.put(SlfepCmVonMisesPhaseField.PSI_0, cv.get(SlfepCmVonMisesPhaseField.PSI_0));//NEW 
-    previous.put(SlfepCmVonMisesPhaseField.Y, cv.get(SlfepCmVonMisesPhaseField.Y));//NEW 
+    previous.put(SlfepCmVonMisesPhaseField.PHI, cv.get(SlfepCmVonMisesPhaseField.PHI_X)); 
+    previous.put(SlfepCmVonMisesPhaseField.PHI_X, cv.get(SlfepCmVonMisesPhaseField.PHI_Y));  
+    previous.put(SlfepCmVonMisesPhaseField.PHI_Y, cv.get(SlfepCmVonMisesPhaseField.PHI)); 
+    previous.put(SlfepCmVonMisesPhaseField.G_PHI, cv.get(SlfepCmVonMisesPhaseField.G_PHI));  
+    previous.put(SlfepCmVonMisesPhaseField.G_P_PHI, cv.get(SlfepCmVonMisesPhaseField.G_P_PHI));  
+    previous.put(SlfepCmVonMisesPhaseField.Y_MAX, cv.get(SlfepCmVonMisesPhaseField.Y_MAX));
+    previous.put(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX, cv.get(SlfepCmVonMisesPhaseField.Y_PLASTIC_MAX)); 
+    previous.put(SlfepCmVonMisesPhaseField.PSI_0, cv.get(SlfepCmVonMisesPhaseField.PSI_0)); 
+    previous.put(SlfepCmVonMisesPhaseField.Y, cv.get(SlfepCmVonMisesPhaseField.Y)); 
     previous.put(SlfepCmVonMisesPhaseField.LOADING_FUNCTION, cv.get(SlfepCmVonMisesPhaseField.LOADING_FUNCTION));
     previous.put(SlfepCmVonMisesPhaseField.KAPPA, cv.get(SlfepCmVonMisesPhaseField.KAPPA));
     previous.put(SlfepCmVonMisesPhaseField.PLASTIC_MULTIPLIER, cv.get(SlfepCmVonMisesPhaseField.PLASTIC_MULTIPLIER));
