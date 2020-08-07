@@ -83,6 +83,7 @@ public class PostpController extends Controller {
   // private NodalLoadsComposer nodalLoadsComposer;
   private EdgesComposer edgesComposer;
   private EdgesStateComposer edgesStateComposer;
+  private BoundaryEdgesComposer boundaryComposer;
   private VerticesComposer verticesComposer;
   private VerticesStateComposer verticesStateComposer;
   private DegenerationComposer degenerationComposer;
@@ -162,6 +163,9 @@ public class PostpController extends Controller {
 
     edgesComposer = new EdgesComposer(this.view, this.model);
     this.addComposer(edgesComposer);
+    
+//    boundaryComposer = new BoundaryEdgesComposer(this.view, this.model);
+//    this.addComposer(boundaryComposer);
 
     verticesComposer = new VerticesComposer(this.view, this.model);
     this.addComposer(verticesComposer);
