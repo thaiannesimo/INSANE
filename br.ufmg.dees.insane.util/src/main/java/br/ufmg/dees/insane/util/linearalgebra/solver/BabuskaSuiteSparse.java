@@ -1,8 +1,9 @@
 package br.ufmg.dees.insane.util.linearalgebra.solver;
 
-import br.ufmg.dees.insane.jni.umfpack.UmfpackJni;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+
+import insaneumfpack.UmfpackJni;
 
 public class BabuskaSuiteSparse extends Solver {
 
