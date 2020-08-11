@@ -143,13 +143,13 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
    */
   public double getAuxPsUnloadReload(double eps, double kappa) {
     
-    double e0 = this.getE0();
+    //double e0 = this.getE0();
     double es = 0.0;
     es = this.getSigmaUnloadReload(eps, kappa) / eps;
    
-    if (Math.abs(es) > e0) {
-      es = e0;
-    }
+    /*if (Math.abs(es) > e0) { //commenting this to permit the unload to go through the 4th quadrant
+    es = e0;
+  }*/
     
     if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // lets es close but different to zero
       es = FractureMechanicsBasedMaterials.getZero();
@@ -282,10 +282,10 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
 //      this.setSigma0(eps * e0);
 //      System.out.println("EPS0 and Sigma0 armazenados");
 //    } 
-    if(!this.getInelasticLawValues().containsKey(InelasticLaw.EPS_0)) {
+ /*   if(!this.getInelasticLawValues().containsKey(InelasticLaw.EPS_0)) {
       this.getInelasticLawValues().put(InelasticLaw.EPS_0, eps);
       this.getInelasticLawValues().put(InelasticLaw.SIGMA_0, eps*e0);
-    }
+    }*/
     
     return w;
   }
