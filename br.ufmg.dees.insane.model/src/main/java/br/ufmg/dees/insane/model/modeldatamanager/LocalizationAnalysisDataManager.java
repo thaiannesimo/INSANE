@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.ListIterator;
@@ -107,7 +106,7 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
   }
 
   /**
-   * Get the list of elements that presented strain localization
+   * Get the list of elements that presented strain localization.
    * @return HashSet of the elements
    */
   public HashSet<Element> getElementList() {
@@ -115,7 +114,7 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
   }
 
   /**
-   * Set the list of elements that presented strain localization
+   * Set the list of elements that presented strain localization.
    * @param elementList HashSet of the elements
    */
   public void setElementList(HashSet<Element> elementList) {

@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -54,13 +53,13 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   //private HashSet<Vertex> vertexList; // vertex list of meshfree region
   //private LinkedList<Edge> edgeBoundaryList; // vertex list of meshfree region
   private HalfEdgeDataStructure boundaryHE;
-//  private HashMap<Integer, HalfEdgeDataStructure> meshfreeHE;
+  //private HashMap<Integer, HalfEdgeDataStructure> meshfreeHE;
   private HashMap<Integer, List<Face>> regions;
 
   public CoupledMeshfreeFemDataManager() {
     //this.edgeBoundaryList = new LinkedList<Edge>();
     //this.vertexList = new HashSet<Vertex>();
-//    this.meshfreeHE = new HashMap<Integer, HalfEdgeDataStructure>();
+    //this.meshfreeHE = new HashMap<Integer, HalfEdgeDataStructure>();
     this.regions  = new HashMap<Integer, List<Face>>();
   }
   
@@ -68,7 +67,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     this.setModel(model);
     //this.edgeBoundaryList = new LinkedList<Edge>();
     //this.vertexList = new HashSet<Vertex>();
-//    this.meshfreeHE = new HashMap<Integer, HalfEdgeDataStructure>();
+    //this.meshfreeHE = new HashMap<Integer, HalfEdgeDataStructure>();
     this.regions  = new HashMap<Integer, List<Face>>();
   }
   
@@ -78,8 +77,8 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
   
   /**
-   * 
-   * @param elem
+   * Recognize and update the meshfree regions.
+   * @param elem HashSet of elements
    */
   public void modifyCoupledMeshfreeFemModel(HashSet<Element> elem) {
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomains().clear();
@@ -94,7 +93,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
   
   /**
-   * Put elements received from list in the appropriate region  
+   * Put elements received from list in the appropriate region.
    * @param elem ArrayList of elements that will be translate to meshfree region
    */
   public void determineRegions(HashSet<Element> elem) {
@@ -141,7 +140,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
   
   /**
-   * Find the faces in a list that is adjacent to a specific face and inform what list these faces belong
+   * Find the faces in a list that is adjacent to a specific face and inform what list these faces belong.
    * @param f specific face
    * @param fMap map with list of faces
    * @return ArrayList of integer that represent the key of HashMap fMap
@@ -181,7 +180,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
   
   /**
-   * Merge regions that were separated
+   * Merge regions that were separated.
    * @param f specific face
    * @param fMapId ArrayList with face id
    * @param regions HashMap with the regions
@@ -189,8 +188,8 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   @SuppressWarnings("unchecked")
   private void mergeRegions(Face f, ArrayList<Integer> fMapId, HashMap<Integer, List<Face>> regions) {
     HashMap<Integer, List<Face>> newRegions = new HashMap<Integer, List<Face>>();
-    HashMap<Integer, HalfEdgeDataStructure> newHEDS = new HashMap<Integer, HalfEdgeDataStructure>();
-//    int auxRenumber = regions.size();
+    HashMap<Integer, HalfEdgeDataStructure> newHeds = new HashMap<Integer, HalfEdgeDataStructure>();
+    //int auxRenumber = regions.size();
     List<Face> mergeList = new ArrayList<Face>();
     mergeList.add(f);
     Iterator<Integer> fMapIdIterator = fMapId.iterator();
@@ -208,7 +207,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     } else {
       int auxNewId = 1;
       newRegions = (HashMap<Integer, List<Face>>) regions.clone();
-      newHEDS = (HashMap<Integer, HalfEdgeDataStructure>) ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().clone();
+      newHeds = (HashMap<Integer, HalfEdgeDataStructure>) ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().clone();
       regions.clear();
       ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().clear();
       Set<Integer> keyList = newRegions.keySet();
@@ -216,7 +215,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       while (keyListIterator.hasNext()) {
         Integer key = (Integer) keyListIterator.next();
         regions.put(auxNewId, newRegions.get(key));
-        ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().put(auxNewId, newHEDS.get(key));
+        ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().put(auxNewId, newHeds.get(key));
         auxNewId ++;
       }
       regions.put(auxNewId, mergeList);
@@ -224,7 +223,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
   
   /**
-   * Find the boundary of region, create halfedge data structure, set the face attributes and create integration domains
+   * Find the boundary of region, create halfedge data structure, set the face attributes and create integration domains.
    * @param faceList ArrayList of faces that represent a new meshfree region
    */
   public void updateRegions(ArrayList<Face> faceList, Integer key) {
@@ -253,60 +252,15 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     this.createIntegrationDomains(key);
   }
   
-  
-  
-//  public void modifyCoupledMeshfreeFemModel(ArrayList<Element> elem) {
-//    List<Face> replacedFaceList = new LinkedList<Face>();
-//    Iterator<Element> elemIterator = elem.iterator();
-//    while (elemIterator.hasNext()) {
-//      Element element = (Element) elemIterator.next();
-//      LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
-//      
-//      for (int i = 0; i < element.getIncidence().size(); i++) {
-//        pList.add(element.getIncidence().get(i).getNode().getPoint());
-//      }      
-//      
-//      // get the face of the element and set the attributes
-//      Face f = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getFace(element.getLabel());
-//      if (f == null) {
-//        f = this.findFaceByPoints(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds(), pList);
-//      } 
-//      
-//      HashMap<String, Object> fAttributes = new HashMap<String, Object>();
-//      fAttributes.put("AnalysisModel", element.getAnalysisModel());
-//      fAttributes.put("ConstituiveModel", element.getConstitutiveModel());
-//      fAttributes.put("Degeneration", element.getDegenerations().get(0));
-//      f.setValues(fAttributes);      
-//      replacedFaceList.add(f);
-//      
-//      for (Vertex vertex : f.getVertices()) {
-//        this.vertexList.add(vertex);
-//      }
-//      
-//      this.findEdgeBoundaryMeshfreeRegion(f);
-//     
-////      this.getModel().getElementsList().remove(element);
-//    }
-//    
-//    // create the meshfree heds
-//    this.createMeshfreeHalfedgeDataStructure();
-//
-//    // face attibutes
-//    this.faceAttributes(replacedFaceList);
-//    
-//    // create the meshfree integration domains
-//    this.createIntegrationDomains();
-//    
-//  }
 
   /**
-   * Finds the face through the coordinates of its vertices
+   * Finds the face through the coordinates of its vertices.
    * @param heds half-edge data structure where there is the face 
    * @param pList List with the vertices coordinates
    * @return Face
    */
   private Face findFaceByPoints(HalfEdgeDataStructure heds, LinkedList<IPoint3d> pList) {
-   Face f = new Face();
+    Face f = new Face();
     LinkedList<Vertex> vList = new LinkedList<Vertex>();
     
     // find the vertices that represents these points
@@ -330,7 +284,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
   
   /**
-   * This method creates the meshfree half-edge data structure 
+   * This method creates the meshfree half-edge data structure.
    */
   public void createMeshfreeHalfedgeDataStructure(Integer key, HashSet<Vertex> vertexList, LinkedList<Edge> edgeBoundaryList) {
     // Construct the half-edge data structure for the boundary
@@ -348,12 +302,12 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     // Construct the half-edge data structure with all vertex
     delaunay.applyBoundaryRestrictions(boundary);
     //((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).setDomainTopology(delaunay.fillHalfEdge());
-//    this.meshfreeHE.put(key, delaunay.fillHalfEdge());
+    //this.meshfreeHE.put(key, delaunay.fillHalfEdge());
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().put(key, delaunay.fillHalfEdge());
   }
   
   private void faceAttributes(Integer key, List<Face> fList) {
-//    Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology().getFacesList().iterator();
+    //Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology().getFacesList().iterator();
     Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().get(key).getFacesList().iterator(); 
     while (faceIterator.hasNext()) {
       Face face = (Face) faceIterator.next();
@@ -369,7 +323,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
   
   /**
-   * This method is responsible to create the integration domains
+   * This method is responsible to create the integration domains.
    */
   public void createIntegrationDomains(Integer key) {
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().setDomainDataStructure(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().get(key));
@@ -378,7 +332,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
   
   /**
-   * Find the edges located in the boundary of the meshfree region and fill the edge boundary list  
+   * Find the edges located in the boundary of the meshfree region and fill the edge boundary list.  
    * @param face for checking
    */
   public void findEdgeBoundaryMeshfreeRegion(Face face, LinkedList<Edge> edgeBoundaryList) {
@@ -396,17 +350,17 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
 
   /**
-   * Check if the edge is inside the domain and remove it from the edge boundary list
+   * Check if the edge is inside the domain and remove it from the edge boundary list.
    * @param e Edge for checking
    * @return boolean
    */
   private boolean isInternalEdge(Edge e, LinkedList<Edge> edgeBoundaryList) {
     boolean isInternalEdge = false;
-    Iterator<Edge> edgeList =edgeBoundaryList.iterator();
+    Iterator<Edge> edgeList = edgeBoundaryList.iterator();
     while (edgeList.hasNext() && !isInternalEdge) {
       Edge edge = (Edge) edgeList.next();
-//      isInternalEdge = edge.getVEnd().getId().equals(e.getVEnd().getId()) && edge.getVStart().getId().equals(e.getVStart().getId())
-//          || edge.getVStart().getId().equals(e.getVEnd().getId()) && edge.getVEnd().getId().equals(e.getVStart().getId());
+      //isInternalEdge = edge.getVEnd().getId().equals(e.getVEnd().getId()) && edge.getVStart().getId().equals(e.getVStart().getId())
+      //|| edge.getVStart().getId().equals(e.getVEnd().getId()) && edge.getVEnd().getId().equals(e.getVStart().getId());
       isInternalEdge = edge.isSimilarTo(e);
       if (isInternalEdge) {
         edgeBoundaryList.remove(edge);
@@ -416,7 +370,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
 
   /**
-   * Calculates the larger boundary length
+   * Calculates the larger boundary length.
    * @return double larger boundary length
    */
   private double largerBoundaryLength(LinkedList<Edge> edgeBoundaryList) {
@@ -424,7 +378,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     for (Edge edge : edgeBoundaryList) {
       double edgeLength = edge.getLength();
       if (lbl < edgeLength) {
-       lbl = edgeLength;
+        lbl = edgeLength;
       }
     }
     return lbl;

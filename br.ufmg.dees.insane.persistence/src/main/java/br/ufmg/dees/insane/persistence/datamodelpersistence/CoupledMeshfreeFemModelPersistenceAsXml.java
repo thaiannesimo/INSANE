@@ -54,7 +54,6 @@ import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManage
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromElementsData;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -64,9 +63,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import java.util.StringTokenizer;
-
 import javax.xml.namespace.QName;
-
 import org.apache.axiom.om.OMElement;
 
 /**
@@ -509,35 +506,35 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
    * @throws Exception exception
    */
   public void createMeshfreeModel(OMElement omElement, String ns) throws Exception {
+    //Instance of DataModelPersistence for store the informations about the meshfree region
+    this.dataModelPersistence = new DataModelPersistenceAsXml();
+
+    this.dataModelPersistence.fillSolutionFromFile(omElement, ns);
+    this.dataModelPersistence.getDataModel().addDiscreteModelParameters(DataModel.SOLUTION, this.getSolution());
+
+    //Set the PhysicalModel with halfedge data structure
+    this.dataModelPersistence.getDataModel().setPhysicalModel(new PhysicalModel());
+    this.dataModelPersistence.getDataModel().getPhysicalModel().setDomainTopology(this.heds);
+
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
-      //Instance of DataModelPersistence for store the informations about the meshfree region
-      this.dataModelPersistence = new DataModelPersistenceAsXml();
-      
-      this.dataModelPersistence.fillSolutionFromFile(omElement, ns);
-      this.dataModelPersistence.getDataModel().addDiscreteModelParameters(DataModel.SOLUTION, this.getSolution());
-      
-      //Set the PhysicalModel with halfedge data structure
-      this.dataModelPersistence.getDataModel().setPhysicalModel(new PhysicalModel());
-      this.dataModelPersistence.getDataModel().getPhysicalModel().setDomainTopology(this.heds);
-      
-      OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
-      //Fill the materials list
-      this.dataModelPersistence.fillMaterialsFromFile(elmDiscreteModelParameters, ns);
-      this.dataModelPersistence.getDataModel().getPhysicalModel().addMaterials(this.dataModelPersistence.getMaterials());
+    OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
+    //Fill the materials list
+    this.dataModelPersistence.fillMaterialsFromFile(elmDiscreteModelParameters, ns);
+    this.dataModelPersistence.getDataModel().getPhysicalModel().addMaterials(this.dataModelPersistence.getMaterials());
 
-      //Fill the degenerations list
-      this.dataModelPersistence.fillDegenerationsFromFile(elmDiscreteModelParameters, ns);
-      this.dataModelPersistence.getDataModel().getPhysicalModel().addDegenerations(this.dataModelPersistence.getDegenerations());
+    //Fill the degenerations list
+    this.dataModelPersistence.fillDegenerationsFromFile(elmDiscreteModelParameters, ns);
+    this.dataModelPersistence.getDataModel().getPhysicalModel().addDegenerations(this.dataModelPersistence.getDegenerations());
 
-      //Fill data manager
-      this.dataModelPersistence.fillDataManager(elmDiscreteModel, ns);
-      
-      //Create the meshfree region
-      this.dataModelPersistence.getDataManager().generateDiscreteModel();
+    //Fill data manager
+    this.dataModelPersistence.fillDataManager(elmDiscreteModel, ns);
+
+    //Create the meshfree region
+    this.dataModelPersistence.getDataManager().generateDiscreteModel();
   }
   
   /**
-   * Remove the elements and integration domains from list
+   * Remove the elements and integration domains from list.
    */
   public void removeElementsAndIntegrationDomais() {
     String elemLabel;
@@ -547,12 +544,12 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     for (int i = 0; i < this.getDiscreteModel().getElementsList().size(); i++) {
       elemLabel = this.getDiscreteModel().getElementsList().get(i).getLabel();
       Iterator<String> elemList = this.elementListForReplacement.iterator();
-      while(elemList.hasNext() && !mf) {
+      while (elemList.hasNext() && !mf) {
         mf = elemList.next().equals(elemLabel);
       }
       if (mf) {
         Face f = this.heds.getFace(elemLabel);
-        for (int j = 0; j <f.getVertices().size(); j++) {
+        for (int j = 0; j < f.getVertices().size(); j++) {
           vertexRemain.add(f.getVertices().get(j));
         }
         this.getDiscreteModel().getElementsList().remove(this.getDiscreteModel().getElement(elemLabel));
@@ -583,15 +580,15 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().setModel(this.getDiscreteModel());
     this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().generateIntegrationDomains();
     for (IntegrationDomain id : this.dataModelPersistence.getDataManager().getDiscreteModel().getIntegrationDomains()) {
-    	id.setSupportNodesStrategy(this.getDiscreteModel().getSupportNodesStrategy("default"));
-//      id.setSupportNodesStrategy("default");
+      id.setSupportNodesStrategy(this.getDiscreteModel().getSupportNodesStrategy("default"));
+      //id.setSupportNodesStrategy("default");
     }
   }
 
- /**
-  * Fill the element list for replacement to meshfree 
-  * @param elm a element of whole list
-  */
+  /**
+   * Fill the element list for replacement to meshfree. 
+   * @param elm a element of whole list
+   */
   public void fillElementListForReplacement(Element elm) {
     boolean isInsideRegion = true;
     
@@ -624,12 +621,12 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.fillFileFromInputData();
     this.serializeTreeIntoXmlDocument(path);    
   }
-  
+
   /**
-   * This method fill the problem driver.
-   * 
-   * @param fileName the with data.
-   * @throws Exception The exception.
+   * This method fills the localization analysis status.
+   * @param omElement OMElement
+   * @param ns String
+   * @throws Exception exception treatment
    */
   public void fillLocalizationAnalysisFromFile(OMElement omElement, String ns) throws Exception {
     LocalizationAnalysisDataManager localizationDm = null;

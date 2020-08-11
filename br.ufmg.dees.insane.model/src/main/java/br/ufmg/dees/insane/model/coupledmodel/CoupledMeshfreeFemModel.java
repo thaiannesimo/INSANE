@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.model.coupledmodel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-
 import java.util.ListIterator;
 
 /**

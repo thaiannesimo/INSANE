@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemDataManager;
-
 import java.util.HashMap;
 import java.util.ListIterator;
 
@@ -84,7 +83,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
   
   /**
-   * Return the map with halfedge data structures
+   * Return the map with halfedge data structures.
    * @return HashMap of halfedge
    */
   public HashMap<Integer, HalfEdgeDataStructure> getMeshfreeHE() {
@@ -92,8 +91,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
 
   /**
-   * Set the map with halfedge data structure
-   * @param meshfreeHE
+   * Set the map with halfedge data structure.
+   * @param meshfreeHE half-edge data structure
    */
   public void setMeshfreeHE(HashMap<Integer, HalfEdgeDataStructure> meshfreeHE) {
     this.meshfreeHE = meshfreeHE;
@@ -107,7 +106,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
   
   /**
-   * Get the coupled meshfree-fem data manager
+   * Get the coupled meshfree-fem data manager.
    * @return CoupledMeshfreeFemDataManager
    */
   public CoupledMeshfreeFemDataManager getCoupledMeshfreeFemDataManager() {
@@ -115,8 +114,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
 
   /**
-   * Set the CoupledMeshfreeFemDataManager
-   * @param coupledMeshfreeFemDataManager
+   * Set the CoupledMeshfreeFemDataManager.
+   * @param coupledMeshfreeFemDataManager coupled meshfree-fem model
    */
   public void setCoupledMeshfreeFemDataManager(CoupledMeshfreeFemDataManager coupledMeshfreeFemDataManager) {
     this.coupledMeshfreeFemDataManager = coupledMeshfreeFemDataManager;
