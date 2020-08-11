@@ -62,7 +62,7 @@ public abstract class IntegrationCell {
    * The incidence of this integration cell, i.e., an list of 
    * ordered nodes.
    */
-  private ArrayList<IPoint3d> incidence = new ArrayList<IPoint3d>();
+  private ArrayList<IntegrationCellVertex> incidence = new ArrayList<IntegrationCellVertex>();
   
   /**
    * The Lagrangean shape function associated to this integration cell.
@@ -158,7 +158,7 @@ public abstract class IntegrationCell {
    * Returns the incidence of this integration cell.
    * @return the incidence of this integration cell
    */
-  public ArrayList<IPoint3d> getIncidence() {
+  public ArrayList<IntegrationCellVertex> getIncidence() {
     return incidence;
   }
 
@@ -166,7 +166,7 @@ public abstract class IntegrationCell {
    * Set the incidence of this integration cell.
    * @param incidence the incidence to set
    */
-  public void setIncidence(ArrayList<IPoint3d> incidence) {
+  public void setIncidence(ArrayList<IntegrationCellVertex> incidence) {
     this.incidence = incidence;
   }
   
@@ -174,7 +174,7 @@ public abstract class IntegrationCell {
    * Add a vertex to the incidence of this integration cell.
    * @param vertex the vertex to be added to the incidence
    */
-  public void addVertex(IPoint3d vertex) {
+  public void addVertex(IntegrationCellVertex vertex) {
     this.incidence.add(vertex);
   }
 
@@ -327,13 +327,13 @@ public abstract class IntegrationCell {
    */
   public IMatrix getGlobalCartesianVerticesCoordsMatrix() {
     IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getGeometricDominion());
-    ListIterator<IPoint3d> vertices = this.getIncidence().listIterator();
-    IPoint3d vertex;
+    ListIterator<IntegrationCellVertex> vertices = this.getIncidence().listIterator();
+    IPoint3d vertexPoint;
     int position = 0;
     while (vertices.hasNext()) {
-      vertex = vertices.next();
+      vertexPoint = vertices.next().getPoint();
       for (int i = 0; i < this.getAnalysisModel().getGeometricDominion(); i++) {
-        cN.setElement(position, i, vertex.getCoords()[i]);
+        cN.setElement(position, i, vertexPoint.getCoords()[i]);
       }
       position++;
     }
@@ -359,12 +359,12 @@ public abstract class IntegrationCell {
    */
   public IVector getCartesianNodalCoordsVector() {
     IVector vCoords = new IVector(3 * this.getIncidence().size());
-    ListIterator<IPoint3d> vertices = incidence.listIterator();
+    ListIterator<IntegrationCellVertex> vertices = incidence.listIterator();
     int j = 0;
     while (vertices.hasNext()) {
-      IPoint3d vertex = vertices.next();
+      IPoint3d vertexPoint = vertices.next().getPoint();
       for (int i = 0; i < 3; i++) {
-        vCoords.setElement(i + j, vertex.getCoords()[i]);
+        vCoords.setElement(i + j, vertexPoint.getCoords()[i]);
       }
       j = j + 3;
     }

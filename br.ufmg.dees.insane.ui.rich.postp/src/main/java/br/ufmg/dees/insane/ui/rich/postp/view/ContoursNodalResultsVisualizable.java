@@ -52,6 +52,7 @@ public class ContoursNodalResultsVisualizable implements Visualizable, Serializa
   private boolean isOn = true;
   private String keyValue = "";
   private boolean isContourOnOff = false;
+  private boolean isInterpolatedOnOff = false;
   private boolean isContourMeshStateOnOff = false;
 
   /**
@@ -258,6 +259,14 @@ public class ContoursNodalResultsVisualizable implements Visualizable, Serializa
    */
   public void setContourMeshStateOnOff(boolean isContourMeshStateOnOff) {
     this.isContourMeshStateOnOff = isContourMeshStateOnOff;
+  }
+
+  public boolean isInterpolatedOnOff() {
+    return isInterpolatedOnOff;
+  }
+
+  public void setInterpolatedOnOff(boolean isInterpolatedOnOff) {
+    this.isInterpolatedOnOff = isInterpolatedOnOff;
   }
 
 }
