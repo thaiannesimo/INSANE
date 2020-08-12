@@ -2432,26 +2432,4 @@ public class IMatrix implements Serializable, Cloneable {
     return cofactor;
   }
   
-
-  
-  /**
-   * Returns the cofactor matrix of a square matrix.
-   * 
-   * @return The cofactor matrix of a square matrix
-   */
-  public IMatrix getCofactorMatrix() {
-    if (this.numRow != this.numCol) {
-      throw (new MismatchedSizeException("IMatrix.getCofactorMatrix() demands a square matrix."));
-    }
-    IMatrix cofactor = new IMatrix(this.numRow, this.numCol);
-    IMatrix auxiliar;
-    for (int i = 0; i < this.numRow; i++) {
-      for (int j = 0; j < this.numCol; j++) {
-        auxiliar = this.delRow(i).delCol(j);
-        cofactor.setElement(i, j, Math.pow(-1, i + j) * auxiliar.determinantLu());       
-      }
-    }    
-    return cofactor;
-  }
-  
 }
