@@ -23,8 +23,6 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
   
   public static final String Y = "Y";
   
-  public static final String PSI_0 = "PSI_0";
-  
   public static final String PHI_X = "PHI_X";
   
   public static final String PHI_Y = "PHI_Y";

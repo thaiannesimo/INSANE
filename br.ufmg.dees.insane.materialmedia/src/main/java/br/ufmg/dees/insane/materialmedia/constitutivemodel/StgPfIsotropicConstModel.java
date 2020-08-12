@@ -20,6 +20,8 @@ import java.util.HashMap;
  */
 public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveModel {
   
+  public static final String PSI_0 = "PSI_0";
+  
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
@@ -51,7 +53,7 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     double ei2 = values.getElement(0, 0) * values.getElement(0, 0) + values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2);
     double mi = (Double) mat.getShearModulus();
     psi0 = psi0 + mi * ei2;
-    cv.put(PhaseFieldStaggeredConstitutiveModel.PSI_0, psi0);
+    cv.put(StgPfIsotropicConstModel.PSI_0, psi0);
     
     //Computing historical variable
     double ycur = psi0;
@@ -121,7 +123,7 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
-    previous.put(PhaseFieldStaggeredConstitutiveModel.PSI_0, 0.0);
+    previous.put(StgPfIsotropicConstModel.PSI_0, 0.0);
     
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, new IVector(3));
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, 0.0);
@@ -129,7 +131,7 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
-    cv.put(PhaseFieldStaggeredConstitutiveModel.PSI_0, 0.0);
+    cv.put(StgPfIsotropicConstModel.PSI_0, 0.0);
 
   }
   
@@ -153,7 +155,7 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI, cv.get(PhaseFieldStaggeredConstitutiveModel.PHI));
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_X));
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_Y));
-    previous.put(PhaseFieldStaggeredConstitutiveModel.PSI_0, cv.get(PhaseFieldStaggeredConstitutiveModel.PSI_0));
+    previous.put(StgPfIsotropicConstModel.PSI_0, cv.get(StgPfIsotropicConstModel.PSI_0));
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, cv.get(PhaseFieldStaggeredConstitutiveModel.Y));
   }
 
