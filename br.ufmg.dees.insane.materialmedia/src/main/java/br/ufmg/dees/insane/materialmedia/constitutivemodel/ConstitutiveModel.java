@@ -513,6 +513,9 @@ public abstract class ConstitutiveModel {
     if (StgPfIsotropicConstModel.class.getSimpleName().equals(constModel)) {
       cm = new StgPfIsotropicConstModel();
     }
+    if (StgPfMieheConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfMieheConstModel();
+    }
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
     }
