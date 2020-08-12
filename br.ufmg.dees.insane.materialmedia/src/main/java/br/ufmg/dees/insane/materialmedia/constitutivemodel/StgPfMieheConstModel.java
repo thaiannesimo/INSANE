@@ -207,18 +207,12 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
   }
   
   private Tensor identityProductKronecker() {
+    IMatrix k = new IMatrix(3,3);
+    k.setIdentity();
+    Tensor i = new Tensor(2);
+    i.setTensor(k);
     Tensor tensor = new Tensor(4);
-    tensor.setValue(1, 1, 1, 1, 1);
-    tensor.setValue(2, 2, 1, 1, 1);
-    tensor.setValue(3, 3, 1, 1, 1);
-    
-    tensor.setValue(1, 1, 2, 2, 1);
-    tensor.setValue(2, 2, 2, 2, 1);
-    tensor.setValue(3, 3, 2, 2, 1);
-    
-    tensor.setValue(1, 1, 3, 3, 1);
-    tensor.setValue(2, 2, 3, 3, 1);
-    tensor.setValue(3, 3, 3, 3, 1);
+    tensor = i.ijveckl(i);
     return tensor;
   }
 
