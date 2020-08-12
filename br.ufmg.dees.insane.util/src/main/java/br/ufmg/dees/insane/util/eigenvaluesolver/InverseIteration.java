@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
  * A class for inverse iteration modal analysis.
  * 
  * @author Leibnitz Germanio, Roque Pitangueira, Flavio Fonseca
- * @since February 2005, last modified April 2014
+ * @since February 2005, last modified April 2014 
  */
 public class InverseIteration extends EigenvalueSolver implements java.io.Serializable {
 
