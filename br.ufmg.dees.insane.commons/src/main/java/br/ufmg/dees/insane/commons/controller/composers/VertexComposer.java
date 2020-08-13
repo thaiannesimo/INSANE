@@ -115,7 +115,6 @@ public class VertexComposer implements Composable {
       for (int i = 0; i < vertexList.size(); i++) {
         PointDraw pD = vertexList.get(i);
         Vertex v = (Vertex) pD.getRepresents();
-
         if (controller.getSelectedVerticesList().contains(v)) {
           pD.setSelected(true);
           pD.setColor(view.getViewState().getSelectionVisualizable().getVertexSelectedColor());
@@ -133,28 +132,35 @@ public class VertexComposer implements Composable {
             pD.setColor(vertexVisualizable.getColor());
           }
         }
-
         pD.draw(gl);
-
-        if (this.getVisualizable().isLabelOn()) {
-          gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() - delta),
-              (float) (vertexList.get(i).getPoint().getY() - delta), (float) (vertexList.get(i).getPoint().getZ()));
-          glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
-              ((Vertex) vertexList.get(i).getRepresents()).getId());
+       
+        float x = (float) (v.getCoords().getX());
+        float y = (float) (v.getCoords().getY());
+        float z = (float) (v.getCoords().getZ());
+        
+        if (this.getVisualizable().isLabelOn() && !((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
+          gl.glRasterPos3f((float) (x - delta),(float) (y - delta), (float) (z));
+          glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),((Vertex) vertexList.get(i).getRepresents()).getId());
         }
 
-        if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
-          float x = (float) (v.getCoords().getX());
-          float y = (float) (v.getCoords().getY());
-          float z = (float) (v.getCoords().getZ());
-
+        if (!this.getVisualizable().isLabelOn() && ((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
           NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
           numberFormat.setMaximumFractionDigits(3);
-
-          gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
+          gl.glRasterPos3f((float) (x - delta),(float) (y - delta), (float) (z));
           glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
               "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
         }
+        
+        if (this.getVisualizable().isLabelOn() && ((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
+          NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+          numberFormat.setMaximumFractionDigits(3);
+          gl.glRasterPos3f((float) (x - delta),(float) (y - delta), (float) (z));
+          glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),((Vertex) vertexList.get(i).getRepresents()).getId() +
+              "-" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+        }
+        
+        
+        
       }
     }
   }

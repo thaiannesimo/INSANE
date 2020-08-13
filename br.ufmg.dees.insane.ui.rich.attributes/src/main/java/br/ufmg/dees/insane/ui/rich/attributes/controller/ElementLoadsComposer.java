@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.controller;
 
+import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlane;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.Plate;
 import br.ufmg.dees.insane.commons.controller.Composable;
@@ -908,7 +909,7 @@ public class ElementLoadsComposer implements Composable {
    * @return The point in global coordinate system.
    */
   public IPoint3d toGlobal(IPoint3d p, IMatrix rot, Edge edge) {
-    if (combinable.getAnalysisModel() instanceof Plane || combinable.getAnalysisModel() instanceof Plate) {
+    if (combinable.getAnalysisModel() instanceof Plane || combinable.getAnalysisModel() instanceof MicromorphicMediaPlane || combinable.getAnalysisModel() instanceof Plate) {
       double[][] m = {
           { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(),
               edge.getVStart().getCoords().getZ() },
@@ -916,6 +917,8 @@ public class ElementLoadsComposer implements Composable {
       IMatrix matrix = new IMatrix(m);
       if (combinable.getAnalysisModel() instanceof Plane) {
         rot = ((Plane) combinable.getAnalysisModel()).getEdgeRotationMatrix(matrix);
+      } else if (combinable.getAnalysisModel() instanceof MicromorphicMediaPlane) {
+        rot = ((MicromorphicMediaPlane) combinable.getAnalysisModel()).getEdgeRotationMatrix(matrix);
       } else if (combinable.getAnalysisModel() instanceof Plate) {
         rot = ((Plate) combinable.getAnalysisModel()).getEdgeRotationMatrix(matrix);
       }

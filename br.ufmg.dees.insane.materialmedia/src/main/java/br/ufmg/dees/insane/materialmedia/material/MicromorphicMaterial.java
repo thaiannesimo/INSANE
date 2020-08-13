@@ -67,5 +67,8 @@ public interface MicromorphicMaterial {
 
   /** The isotropic hardening modulus of this Material. */
   public static final String HARDENING_MODULUS = "HARDENING_MODULUS";
+  
+  /** The generalized elastic tensor of this Material. */
+  public static final String GENERALIZED_ELASTIC_TENSOR = "GENERALIZED_ELASTIC_TENSOR";
 
 }
