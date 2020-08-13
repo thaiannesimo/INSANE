@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.NonLinearAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlane;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -443,6 +444,12 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
       // this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
       degenerationValues.put(Degeneration.THICKNESS, this.degenerationValues.get(Degeneration.THICKNESS));
     } else if (am instanceof ReissnerMindlinPlate) {
+      // degenerationValues.put(Degeneration.FORM_FACTOR_Y,
+      // this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+      // degenerationValues.put(Degeneration.FORM_FACTOR_Z,
+      // this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+      degenerationValues.put(Degeneration.THICKNESS, this.degenerationValues.get(Degeneration.THICKNESS));
+    } else if (am instanceof MicromorphicMediaPlane) {
       // degenerationValues.put(Degeneration.FORM_FACTOR_Y,
       // this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
       // degenerationValues.put(Degeneration.FORM_FACTOR_Z,
