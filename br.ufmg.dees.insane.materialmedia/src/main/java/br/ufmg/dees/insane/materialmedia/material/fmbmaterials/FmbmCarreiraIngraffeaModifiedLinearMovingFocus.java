@@ -33,7 +33,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Concrete with damage tension law and Carreira compression law.
+ * A class representing Carreira (Compression)
+ * Ingraffea Modified - damage limit (Tension)
+ * And unload/reload regime based on a moving focal point.
+ * If the unload/reload find an unreal value to Eps Plastic, the class fix the Unload Modulus.
  * @author Lívia Ramos
  * @since 19/04/2020
  */
@@ -255,13 +258,13 @@ public class FmbmCarreiraIngraffeaModifiedLinearMovingFocus extends FractureMech
    */
   public double getAuxPsUnloadReload(double eps, double kappa) {
     
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    //double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double es = 0.0;
     es = this.getSigmaUnloadReload(eps, kappa) / eps;
    
-    if (Math.abs(es) > e0) {
-      es = e0;
-    }
+    /*if (Math.abs(es) > e0) { //commenting this to permit the unload to go through the 4th quadrant
+    es = e0;
+  }*/
     
     if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // lets es close but different to zero
       es = FractureMechanicsBasedMaterials.getZero();

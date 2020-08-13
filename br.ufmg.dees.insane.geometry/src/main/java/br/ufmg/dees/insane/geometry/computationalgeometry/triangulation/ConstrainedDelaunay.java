@@ -26,12 +26,15 @@
 
 package br.ufmg.dees.insane.geometry.computationalgeometry.triangulation;
 
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.geometry.meshboundary.VariableDistanceBoundary;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Vector;
 
 public class ConstrainedDelaunay extends Delaunay {
@@ -73,19 +76,56 @@ public class ConstrainedDelaunay extends Delaunay {
 
   /**
    * This method applies boundary restrictions to the triangulation.
-   * 
    * @param boundary The boundary
    */
   public void applyBoundaryRestrictions(Boundary boundary) {
-
     for (int j = 0; j < this.getTris().size(); j++) {
       if (!boundary.checkBoundary(this.getTriBaricenter(j))) {
         this.getTris().remove(j);
         j--;
       }
     }
-
   }
+  
+  /**
+   * This method applies boundary restrictions to the triangulation.
+   * @param boundary The boundary
+   */
+  public void applyBoundaryRestrictions(LinkedList<Vertex> boundaryNodes) {
+    for (int j = 0; j < this.getTris().size(); j++) {
+      if (!checkBoundary(boundaryNodes,this.getTriBaricenter(j))) {
+        this.getTris().remove(j);
+        j--;
+      }
+    }
+  }
+  
+  /**
+   * A method to check if a point is inside the boundary and outside the holes.
+   * 
+   * @param p The point to be checked.
+   * @return true if the point is acceptable, false otherwise.
+   */
+  public boolean checkBoundary(LinkedList<Vertex> boundaryNodes, IPoint3d p) {
+    boolean ok = ComputationalGeometry.isPointInPolygon(boundaryNodes, new Vertex("aux",p));
+
+//    if (ok) {
+//
+//      for (int i = 0; i < holes.size(); i++) {
+//
+//        ok = holes.get(i).checkHole(p);
+//
+//        if (!ok) {
+//          break;
+//        }
+//
+//      }
+//
+//    }
+
+    return ok;
+  }
+  
 
   /**
    * This method applies boundary restrictions to the triangulation.
@@ -93,7 +133,6 @@ public class ConstrainedDelaunay extends Delaunay {
    * @param boundary The boundary
    */
   public void applyBoundaryRestrictions(VariableDistanceBoundary boundary) {
-
     for (int j = 0; j < this.getTris().size(); j++) {
       if (!boundary.checkBoundary(this.getTriBaricenter(j))) {
         this.getTris().remove(j);

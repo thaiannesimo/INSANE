@@ -1151,6 +1151,27 @@ public class IMatrix implements Serializable, Cloneable {
       }
     }
   }
+  
+  /**
+   * Sets the value of the matrix m to current this matrix starting in the row
+   * and column specified.
+   * 
+   * @param m the matrix to set
+   * @param row the row where the m will be set
+   * @param col the column where the m will be set
+   */
+  public void set(IMatrix m, int row, int col) {
+    int a = 0;
+    int b = 0;
+    for (int i = row; i < row + m.getNumRow(); i++) {
+      b = 0;
+      for (int j = col; j < col + m.getNumCol(); j++) {
+        this.setElement(i, j, m.getElement(a, b));
+        b++;
+      }
+      a++;
+    }
+  }
 
   /**
    * Copy the values from the array into the specified column of this matrix.
@@ -2286,4 +2307,41 @@ public class IMatrix implements Serializable, Cloneable {
     }
     return nullCols;
   }
+  
+  /**
+   * Returns the trace of a square matrix.
+   * 
+   * @return The trace of a square matrix
+   */
+  public double getTrace() {
+    if (this.numRow != this.numCol) {
+      throw (new MismatchedSizeException("IMatrix.getTrace() demands a square matrix."));
+    }
+    double trace = 0.0;
+    for (int i = 0; i < this.getNumRow(); i++) {
+      trace += this.getElement(i, i);
+    }
+    return trace;    
+  }
+  
+  /**
+   * Returns the cofactor matrix of a square matrix.
+   * 
+   * @return The cofactor matrix of a square matrix
+   */
+  public IMatrix getCofactorMatrix() {
+    if (this.numRow != this.numCol) {
+      throw (new MismatchedSizeException("IMatrix.getCofactorMatrix() demands a square matrix."));
+    }
+    IMatrix cofactor = new IMatrix(this.numRow, this.numCol);
+    IMatrix auxiliar;
+    for (int i = 0; i < this.numRow; i++) {
+      for (int j = 0; j < this.numCol; j++) {
+        auxiliar = this.delRow(i).delCol(j);
+        cofactor.setElement(i, j, Math.pow(-1, i + j) * auxiliar.determinantLu());       
+      }
+    }    
+    return cofactor;
+  }
+  
 }

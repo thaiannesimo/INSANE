@@ -77,6 +77,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsCy
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsDruckerPrager;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsMisesDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicromorphicMazarsLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicromorphicSimoJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarDeVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarDeVreeB;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarJu;
@@ -509,8 +511,8 @@ public abstract class ConstitutiveModel {
     if (SiDamage.class.getSimpleName().equals(constModel)) {
       cm = new SiDamage();
     }
-    if (PhaseFieldIsotropicConstitutiveModel.class.getSimpleName().equals(constModel)) {
-      cm = new PhaseFieldIsotropicConstitutiveModel();
+    if (MonPFIsotropicConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new MonPFIsotropicConstModel();
     }
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
@@ -649,6 +651,12 @@ public abstract class ConstitutiveModel {
       SlfiCmMicropolarMazarsLemaitre filter = new SlfiCmMicropolarMazarsLemaitre();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_Micromorphic_MazarsLemaitre")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micromorphic_MazarsLemaitre");
+      SlfiCmMicromorphicMazarsLemaitre filter = new SlfiCmMicromorphicMazarsLemaitre();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     if (constModel.equals("SLFICM_SimoJu")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SimoJu");
@@ -665,6 +673,12 @@ public abstract class ConstitutiveModel {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micropolar_SimoJu");
       SlfiCmMicropolarSimoJu filter = new SlfiCmMicropolarSimoJu();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_Micromorphic_SimoJu")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micromorphic_SimoJu");
+      SlfiCmMicromorphicSimoJu filter = new SlfiCmMicromorphicSimoJu();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Oliver")) {
@@ -871,9 +885,10 @@ public abstract class ConstitutiveModel {
       MlfiCmVolumetricDeviatoricDamageModelFilter filter = new MlfiCmVolumetricDeviatoricDamageModelFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
-    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMfree") 
+    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMfree")
         || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMeshfree") 
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CompositeReinforcedConcrete") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStress")) {
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CompositeReinforcedConcrete") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStress")
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_MicromorphicMediaPlaneStress")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
       MlfoCmFixedScPlaneStressFilter filter = new MlfoCmFixedScPlaneStressFilter();
@@ -886,7 +901,8 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrainMfree")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStrain")) {
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStrain")
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_MicromorphicMediaPlaneStrain")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
       MlfoCmFixedScPlaneStrainFilter filter = new MlfoCmFixedScPlaneStrainFilter();
@@ -905,7 +921,8 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStressMfree")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_GFemPlaneStress")) {
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_GFemPlaneStress")
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_MicromorphicMediaPlaneStress")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
       MlfoCmRotationalScPlaneStressFilter filter = new MlfoCmRotationalScPlaneStressFilter();
@@ -918,7 +935,8 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrainMfree")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_GFemPlaneStrain")) {
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_GFemPlaneStrain")
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_MicromorphicMediaPlaneStrain")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
       MlfoCmRotationalScPlaneStrainFilter filter = new MlfoCmRotationalScPlaneStrainFilter();

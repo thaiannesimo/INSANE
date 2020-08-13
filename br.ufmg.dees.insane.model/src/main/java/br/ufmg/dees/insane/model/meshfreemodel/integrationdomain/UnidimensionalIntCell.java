@@ -105,13 +105,13 @@ public class UnidimensionalIntCell extends IntegrationCell {
 
     if (this.getShape() instanceof L2) {
       //Length of the integration cell
-      double length = this.getIncidence().get(0).distance(this.getIncidence().get(1));
+      double length = this.getIncidence().get(0).getPoint().distance(this.getIncidence().get(1).getPoint());
       return 0.5 * length;
     } else if (this.getShape() instanceof L3) {
       System.out.println("A method for treating a non straight integration cell is missing. "
           + "If this cells has more than two points but it is straight this should be work.");
       //Length of the integration cell
-      double length = this.getIncidence().get(0).distance(this.getIncidence().get(2));
+      double length = this.getIncidence().get(0).getPoint().distance(this.getIncidence().get(2).getPoint());
       return 0.5 * length;
     } else {
       throw new UnsupportedOperationException("Operation non supported for unidimensional cells defined by more than two vertices");

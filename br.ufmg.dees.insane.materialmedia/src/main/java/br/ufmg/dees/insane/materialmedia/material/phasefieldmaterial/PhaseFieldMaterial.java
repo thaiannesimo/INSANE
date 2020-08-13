@@ -12,11 +12,11 @@ import java.util.HashMap;
 
 /**
  * This class represents a Phase-Field Material.
- * @author Hugo Mouro Leão
+ * @author Hugo Mouro Leao
  * @since May, 2020
  *
  */
-public class PhaseFieldMaterial extends Material {
+public class PhaseFieldMaterial extends Material implements PhaseFieldGeneralMaterial{
 
   private static final long serialVersionUID = 1L;
   
