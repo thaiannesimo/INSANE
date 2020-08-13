@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticm
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMises;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.PlasticEnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 
@@ -47,7 +48,7 @@ import java.util.HashMap;
  * @since 02/07/2020
  * @version 02/07/2020
  */
-public class VonMisesPhaseField extends VonMises implements PhaseFieldGeneralMaterial {
+public class VonMisesPhaseField extends VonMises implements PhaseFieldGeneralMaterial, PlasticEnergeticDegradationFunction {
 
   private static final long serialVersionUID = 1L;
   
@@ -62,13 +63,13 @@ public class VonMisesPhaseField extends VonMises implements PhaseFieldGeneralMat
   public static final String FRACTURE_ENERGY = "FRACTURE_ENERGY";
 
   private EnergeticDegradationFunction g;
-  private GeometricCrackFunction alpha;
   
-  //FALTA INSATANCIAR ESSE MATERIAL NA CLASSE MAE
-  //pensar em como essa classe será lida na persistencia, tendo em vista o g
-  //por hora só materiais do tipo PhaseFieldMaterial recebem essa variável
-  //criar uma interface que implemente a degradation law g?
-  //alterar persistência de forma parecida com Inelastic law 
+  /**
+   * Plastic degradation function.
+   */
+  private EnergeticDegradationFunction gp;
+  
+  private GeometricCrackFunction alpha;
 
   /**
    * Constructs a Von Mises Material and sets its type to "VonMises".
@@ -164,6 +165,22 @@ public class VonMisesPhaseField extends VonMises implements PhaseFieldGeneralMat
   public void setG(EnergeticDegradationFunction g) {
     this.g = g;
   }
+  
+  /**
+   * Get Plastic Energetic Degradation Function of this phase-field material.
+   * @return The Plastic Energetic Degradation Function.
+   */
+  public EnergeticDegradationFunction getGp() {
+    return gp;
+  }
+
+  /**
+   * Modify Plastic Energetic Degradation Function of this phase-field material.
+   * @param g The new plastic energetic degradation function.
+   */
+  public void setGp(EnergeticDegradationFunction gp) {
+    this.gp = gp;
+  }
 
   /**
    * Get Geometric Crack Function of this phase-field material.
@@ -180,5 +197,7 @@ public class VonMisesPhaseField extends VonMises implements PhaseFieldGeneralMat
   public void setAlpha(GeometricCrackFunction alpha) {
     this.alpha = alpha;
   }
+  
+  
 
 }
