@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.LineValueAm;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.L3;
 import br.ufmg.dees.insane.model.femmodel.shape.L4;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.UnidimensionalIntCell;
 import br.ufmg.dees.insane.util.values.PointValue;
 
@@ -75,8 +76,11 @@ public class DiscreteLineValue extends DiscreteFieldValue {
 
     //Setting the incidence of the cell
     ListIterator<PointValue> pointValues = this.getValue().listIterator();
+    int vertexCounter = 0;
     while (pointValues.hasNext()) {
-      this.getIntCell().addVertex(pointValues.next().getCoord());
+    	vertexCounter++;
+    	this.getIntCell().addVertex(new IntegrationCellVertex(String.valueOf(vertexCounter), 
+      		  pointValues.next().getCoord()));
     }
 
     //Setting the shape function

@@ -65,13 +65,13 @@ public abstract class AnalysisSelector {
 
       if (SolverPreDefinedModel.getMethod().equals(MethodSelector.FEM)) {
         SteadyState solution = new SteadyState();
-        //solution.setSolverType(selectSolver());
+        solution.setSolverType(selectSolver());
         return solution;
       }
 
       if (SolverPreDefinedModel.getMethod().equals(MethodSelector.BEM)) {
         BemSteadyState solution = new BemSteadyState();
-        //solution.setSolverType(selectSolver());
+        solution.setSolverType(selectSolver());
         return solution;
       }
 
