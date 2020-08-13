@@ -1139,6 +1139,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(PlaneStressPhaseFieldStaggeredSolver.class.getSimpleName())) {
       return new PlaneStressPhaseFieldStaggeredSolver();
     }
+    if (s.equals(PlaneStrainPhaseFieldStaggeredSolver.class.getSimpleName())) {
+      return new PlaneStrainPhaseFieldStaggeredSolver();
+    }
     if (s.equals(PlaneStressPhaseFieldMonolithicSolver.class.getSimpleName())) {
       return new PlaneStressPhaseFieldMonolithicSolver();
     }
