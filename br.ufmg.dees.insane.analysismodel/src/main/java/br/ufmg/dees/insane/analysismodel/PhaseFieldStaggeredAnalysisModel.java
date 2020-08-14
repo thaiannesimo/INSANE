@@ -39,10 +39,22 @@ public interface PhaseFieldStaggeredAnalysisModel {
    */
   public IMatrix getAdditionalTransformationMatrix(IMatrix d, IMatrix c);
   
+  /**
+   * This method returns the additional internal variables labels of the phase-field model.
+   * @return array of strings
+   */
   public String[] getAdditionalInternalVariablesLabels();
   
+  /**
+   * This method returns the additional dual internal variables labels of the phase-field model.
+   * @return array of strings
+   */
   public String[] getAdditionalDualInternalVariablesLabels();
   
+  /**
+   * This method returns the additional number of internal variables of the phase-field model.
+   * @return integer
+   */
   public int getNumberOfAdditionalInternalVariables();
   
 
