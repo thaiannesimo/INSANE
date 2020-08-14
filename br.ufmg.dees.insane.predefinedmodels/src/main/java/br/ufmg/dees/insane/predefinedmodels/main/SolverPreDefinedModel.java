@@ -57,7 +57,7 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;
+  private static ModelSelector problem = ModelSelector.BEM_POTENTIAL_RECTANGULAR_STRIP;
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
@@ -98,8 +98,8 @@ public class SolverPreDefinedModel {
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
-  private static Integer discretizationFactorInitial = 2;
-  private static Integer discretizationFactorFinal = 2;
+  private static Integer discretizationFactorInitial = 3;
+  private static Integer discretizationFactorFinal = 3;
   private static Integer discretizationFactorStep = 1;
 
   private static Integer numberOfStepsInitial = 160;
@@ -115,7 +115,7 @@ public class SolverPreDefinedModel {
   // For it to work properly, in some cases it is needed to set the
   // same approximation.
 
-  private static String shapeType1D = ShapeTypeSelector.QUADRATIC;
+  private static String shapeType1D = ShapeTypeSelector.LINEAR;
   private static String shapeType2D = ShapeTypeSelector.NONE;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 

@@ -58,11 +58,11 @@ import java.util.ArrayList;
  */
 public class BemPressurizedCylinder4 extends BemModelInstance {
 
-  private static double dE = 210000.0;
-  private static double dNu = 0.3;
+  private static double dE = 730000.0;
+  private static double dNu = 0.32;
 
-  private static Double innerRadius = 100.0;
-  private static Double outerRadius = 200.0;
+  private static Double innerRadius = 50.0;
+  private static Double outerRadius = 100.0;
 
   private static int nunFactorlessElementsR = 1;
   private static int nunFactorlessElementsT = 2;
@@ -157,7 +157,7 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
 
     // ------------------------------------
 
-    double[] load = new double[] { 0.0, -180.0 };
+    double[] load = new double[] { 0.0, -1.0 };
     BemLoadings.applyConstantLoadOnEdgeLocalSystem(load,
         GeometryEdge.getGeometryEdge("D", bemMesh.get(0).getEdgesGeometry()), model);
 

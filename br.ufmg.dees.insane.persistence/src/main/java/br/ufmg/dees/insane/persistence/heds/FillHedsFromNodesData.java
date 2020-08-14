@@ -613,6 +613,54 @@ public class FillHedsFromNodesData {
                     vertex.setValue(key, Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<PrStress ...>"
+                
+                // Read "<Pot ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pot"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    String key = "Potential";
+                    vertex.setValue(key, Double.parseDouble(stk.nextToken()));
+                  }
+                } // end of Read "<Pot ...>"
+                
+                // Read "<Flux ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Flux"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    String key = "Flux";
+                    vertex.setValue(key, Double.parseDouble(stk.nextToken()));
+                  }
+                } // end of Read "<Flux ...>"
+                
+                // Read "<Pot_Grad_X ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pot_Grad_X"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    String key = "Potential_Gradient_x";
+                    vertex.setValue(key, Double.parseDouble(stk.nextToken()));
+                  }
+                } // end of Read "<Pot_Grad_X ...>"
+                
+                // Read "<Pot_Grad_Y ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pot_Grad_Y"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    String key = "Potential_Gradient_y";
+                    vertex.setValue(key, Double.parseDouble(stk.nextToken()));
+                  }
+                } // end of Read "<Pot_Grad_Y ...>"
 
               } // end of Read "<NodeValues ...>
             } // end of while (nodeValuesIter.hasNext())
