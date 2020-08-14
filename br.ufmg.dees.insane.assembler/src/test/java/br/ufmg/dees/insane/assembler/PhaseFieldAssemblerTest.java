@@ -24,7 +24,8 @@ import org.junit.Test;
 
 /**
  * This class is a test of the PhaseFieldFemAssembler.
- * @author Hugo Mouro Leao.
+ * @author Hugo Mouro Leão
+ * @since June, 2020
  *
  */
 public class PhaseFieldAssemblerTest {
