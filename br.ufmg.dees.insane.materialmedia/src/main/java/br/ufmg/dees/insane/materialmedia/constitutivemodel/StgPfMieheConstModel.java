@@ -46,13 +46,13 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     Tensor pNeg = (Tensor) cv.get(StgPfMieheConstModel.P_NEGATIVE);
     double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
     double tr = (Double) cv.get(StgPfMieheConstModel.TR_STRAINS);
-    Tensor c = this.identityProductKronecker();
+    Tensor c = new Tensor(4);
+    c = this.identityProductKronecker();
     c.scale(lambda * this.heaviside(tr));
-    pPos.scale(2 * mi);
-    c.add(pPos);
+    c.add(pPos.scale2(2 * mi));
     c.scale(g.getFunctionValue(phi));
-    c.add(pNeg.scale(2 * mi));
-    c.add(this.identityProductKronecker().scale(lambda * this.heaviside(-1 * tr)));
+    c.add(pNeg.scale2(2 * mi));
+    c.add(this.identityProductKronecker().scale2(lambda * this.heaviside(-1 * tr)));
     
     IMatrix resp = am.reduceToMatrix(c);
     return resp;
@@ -66,37 +66,46 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
   
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    //Setting the deformation in map
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, e);
     
-    //Calculating maps variables
+    //Calculating the strain tensor
     IMatrix defMatrix = am.getActiveInternalVariablesTensor(e);
-    Tensor pPos = this.getPPos(defMatrix);
-    Tensor pNeg = this.getPNeg(defMatrix);
-    cv.put(StgPfMieheConstModel.P_POSITIVE, pPos);
-    cv.put(StgPfMieheConstModel.P_NEGATIVE, pNeg);
-    
     Tensor def = new Tensor(2);
     def.setTensor(defMatrix);
     double tr = def.trace();
     cv.put(StgPfMieheConstModel.TR_STRAINS, tr);
     
-    Tensor defPos = pPos.ijkldotkl(def);
-    Tensor defNeg = pPos.ijkldotkl(def);
+    //Getting P positive and negative tensors
+    Tensor pPos = (Tensor) cv.get(StgPfMieheConstModel.P_POSITIVE);
+    Tensor pNeg = (Tensor) cv.get(StgPfMieheConstModel.P_NEGATIVE);
     
+    //Calculating positive and negative deformations
+    Tensor defPos = pPos.ijkldotkl(def);
+    Tensor defNeg = pNeg.ijkldotkl(def);
+    
+    //Calculating the strain energies
     double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
     double v = (Double) mat.getMaterialValues(Material.POISSON);
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
     double mi = (Double) mat.getShearModulus();
     double psi0Pos = defPos.ijdotij(defPos).getValue() * mi;
-    tr = defPos.trace();
     psi0Pos += 0.5 * lambda * this.positiveRampFunction(tr) * this.positiveRampFunction(tr);
     cv.put(StgPfMieheConstModel.PSI0_POSITIVE, psi0Pos);
     
     double psi0Neg = defNeg.ijdotij(defNeg).getValue() * mi;
-    tr = defNeg.trace();
     psi0Neg += 0.5 * lambda * this.negativeRampFunction(tr) * this.negativeRampFunction(tr);
     cv.put(StgPfMieheConstModel.PSI0_NEGATIVE, psi0Neg);
     
+    //Updating P positive and negative
+    if ((psi0Pos + psi0Neg) > 0) {
+    pPos = this.getPPos(defMatrix);
+    pNeg = this.getPNeg(defMatrix);
+    cv.put(StgPfMieheConstModel.P_POSITIVE, pPos);
+    cv.put(StgPfMieheConstModel.P_NEGATIVE, pNeg);
+    }
+    
+    //Updating effective crack driving force
     double ycur = psi0Pos;
     double ymax = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
     if (ycur > ymax) {
@@ -107,8 +116,7 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     //For a historical based solver
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y, ymax);
     
-    
-    //Calculate stress
+    //Calculating stress
     IMatrix cs = this.mountCs(am, mat, cv);
     IVector s = cs.mul(e);
     return s;
@@ -168,8 +176,8 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
         for (int j = 0; j < 3; j++) {
           for (int k = 0; k < 3; k++) {
             for (int l = 0; l < 3; l++) {
-              double value = p.getValue(i, j, k, l) + this.heaviside(autovalue) * autovector.getElement(i) * autovector.getElement(j) * autovector.getElement(k) * autovector.getElement(l);
-              p.setValue(i, j, k, l, value);
+              double value = p.getValue(i + 1, j + 1, k + 1, l + 1) + this.heaviside(autovalue) * autovector.getElement(i) * autovector.getElement(j) * autovector.getElement(k) * autovector.getElement(l);
+              p.setValue(i + 1, j + 1, k + 1, l + 1, value);
             }
           }
         }
@@ -232,7 +240,9 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     previous.put(StgPfMieheConstModel.PSI0_POSITIVE, 0.0);
     previous.put(StgPfMieheConstModel.PSI0_NEGATIVE, 0.0);
     previous.put(StgPfMieheConstModel.P_NEGATIVE, new Tensor(4));
-    previous.put(StgPfMieheConstModel.P_POSITIVE, new Tensor(4));
+    Tensor symmetric = new Tensor(4);
+    symmetric = symmetric.symmetricIdentity();
+    previous.put(StgPfMieheConstModel.P_POSITIVE, symmetric);
     previous.put(StgPfMieheConstModel.TR_STRAINS, 0.0);
     
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, new IVector(3));
@@ -244,7 +254,7 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     cv.put(StgPfMieheConstModel.PSI0_POSITIVE, 0.0);
     cv.put(StgPfMieheConstModel.PSI0_NEGATIVE, 0.0);
     cv.put(StgPfMieheConstModel.P_NEGATIVE, new Tensor(4));
-    cv.put(StgPfMieheConstModel.P_POSITIVE, new Tensor(4));
+    cv.put(StgPfMieheConstModel.P_POSITIVE, symmetric);
     cv.put(StgPfMieheConstModel.TR_STRAINS, 0.0);
 
   }
