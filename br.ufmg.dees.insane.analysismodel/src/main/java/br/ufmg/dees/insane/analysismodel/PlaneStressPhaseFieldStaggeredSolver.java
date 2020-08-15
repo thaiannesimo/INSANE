@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
@@ -91,6 +92,27 @@ public class PlaneStressPhaseFieldStaggeredSolver extends PlaneStress implements
   @Override
   public int getNumberOfAdditionalInternalVariables() {
     return 3;
+  }
+  
+  @Override
+  public IMatrix reduceToMatrix(Tensor tensor) {
+    IMatrix c = new IMatrix(3,3);
+    //Defining k = lambda / (2 * mi + lambda)
+    double k = tensor.getValue(1, 1, 2, 2) / (tensor.getValue(1, 1, 1, 1));
+    //Elements of the matrix
+    double c11 = tensor.getValue(1, 1, 1, 1) - k * tensor.getValue(1, 1, 3, 3);
+    double c12 = tensor.getValue(1, 1, 2, 2) - k * tensor.getValue(1, 1, 3, 3);
+    double c21 = tensor.getValue(2, 2, 1, 1) - k * tensor.getValue(2, 2, 3, 3);
+    double c22 = tensor.getValue(2, 2, 2, 2) - k * tensor.getValue(2, 2, 3, 3);
+    double c33 = tensor.getValue(1, 2, 1, 2);
+    
+    c.setElement(0, 0, c11);
+    c.setElement(0, 1, c12);
+    c.setElement(1, 0, c21);
+    c.setElement(1, 1, c22);
+    c.setElement(2, 2, c33);
+    
+    return c;
   }
 
 
