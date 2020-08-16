@@ -97,13 +97,10 @@ public class PlaneStressPhaseFieldStaggeredSolver extends PlaneStress implements
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     IMatrix c = new IMatrix(3,3);
-    //Defining k = lambda / (2 * mi + lambda)
-    double k = tensor.getValue(1, 1, 2, 2) / (tensor.getValue(1, 1, 1, 1));
-    //Elements of the matrix
-    double c11 = tensor.getValue(1, 1, 1, 1) - k * tensor.getValue(1, 1, 3, 3);
-    double c12 = tensor.getValue(1, 1, 2, 2) - k * tensor.getValue(1, 1, 3, 3);
-    double c21 = tensor.getValue(2, 2, 1, 1) - k * tensor.getValue(2, 2, 3, 3);
-    double c22 = tensor.getValue(2, 2, 2, 2) - k * tensor.getValue(2, 2, 3, 3);
+    double c11 = tensor.getValue(1, 1, 1, 1) - tensor.getValue(1, 1, 3, 3) * tensor.getValue(1, 1, 3, 3) / tensor.getValue(1, 1, 1, 1);
+    double c12 = tensor.getValue(1, 1, 2, 2) - tensor.getValue(1, 1, 3, 3) * tensor.getValue(1, 1, 3, 3) / tensor.getValue(1, 1, 1, 1);
+    double c21 = tensor.getValue(2, 2, 1, 1) - tensor.getValue(2, 2, 3, 3) * tensor.getValue(2, 2, 3, 3) / tensor.getValue(2, 2, 2, 2);
+    double c22 = tensor.getValue(2, 2, 2, 2) - tensor.getValue(2, 2, 3, 3) * tensor.getValue(2, 2, 3, 3) / tensor.getValue(2, 2, 2, 2);
     double c33 = tensor.getValue(1, 2, 1, 2);
     
     c.setElement(0, 0, c11);
