@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
@@ -127,7 +128,8 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
     ArrayList<GeometryCorner> cornersGeometry = new ArrayList<GeometryCorner>();
     ArrayList<GeometryEdge> edgesGeometry = new ArrayList<GeometryEdge>();
     ArrayList<GeometrySurface> surfaceGeometry = new ArrayList<GeometrySurface>();
-
+    ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
+    
     GeometryCorner fp1 = new GeometryCorner("fp1", Mesh.BPV_TTF, new IPoint3d(0.0, 0.0, 0.5 * +lengthz));
     GeometryCorner bp1 = new GeometryCorner("bp1", Mesh.BPV_TTT, new IPoint3d(0.0, 0.0, 0.5 * -lengthz));
     GeometryCorner fp2 = new GeometryCorner("fp2", Mesh.BPV_FTF, new IPoint3d(lengthx, 0.0, 0.5 * +lengthz));
@@ -196,12 +198,16 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
     surfaceGeometry.add(ffaceA);
     surfaceGeometry.add(bfaceA);
 
-    BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry);
-
     
-
-//    GeometryVolume volumA = new GeometryVolume("volumA", faceA, faceB, faceC, faceD, faceE, faceF);
+    // ========================= define volume for discretization in internal cells
+    GeometryVolume volumA = new GeometryVolume("volumA", faceA, faceB, faceC, faceD, ffaceA,
+        bfaceA);
+    volumeGeometry.add(volumA);
+    //==========================
     
+       
+    BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry,
+        surfaceGeometry, volumeGeometry);
     
     // ------------------------------------
 

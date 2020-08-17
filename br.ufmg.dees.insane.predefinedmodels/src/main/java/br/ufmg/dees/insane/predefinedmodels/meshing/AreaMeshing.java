@@ -69,9 +69,9 @@ public abstract class AreaMeshing {
     this.layersForElements = layersForElements;
   }
 
-  /**
+  /**.
    * @param model A BemModel.
-   * @param surfaceGeometry An ArrayList<GeometrySurface>.
+   * @param surfaceGeometry An ArrayList de GeometrySurface.
    * @param nodesinternal A boolean.
    * @param nodesactive A boolean.
    * @param elementsinternal A boolean.

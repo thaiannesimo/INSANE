@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -52,6 +53,7 @@ public abstract class BemMesh {
   private ArrayList<GeometryCorner> cornersGeometry;
   private ArrayList<GeometryEdge> edgesGeometry;
   private ArrayList<GeometrySurface> surfaceGeometry;
+  private ArrayList<GeometryVolume> volumeGeometry;
 
   private int overallDiscretizationFactor;
 
@@ -78,6 +80,11 @@ public abstract class BemMesh {
   public void setSurfaceGeometry(ArrayList<GeometrySurface> surfaceGeometry) {
     this.surfaceGeometry = surfaceGeometry;
   }
+  
+  /** @param volumeGeometry The volumeGeometry to be set. */
+  public void setVolumeGeometry(ArrayList<GeometryVolume> volumeGeometry) {
+    this.volumeGeometry = volumeGeometry;
+  }
 
   /** @param model A BemModel. */
   public void setModel(BemModel model) {
@@ -102,6 +109,11 @@ public abstract class BemMesh {
   /** @return The surfaceGeometry. */
   public ArrayList<GeometrySurface> getSurfaceGeometry() {
     return surfaceGeometry;
+  }
+  
+  /** @return The volumeGeometry. */
+  public ArrayList<GeometryVolume> getVolumeGeometry() {
+    return volumeGeometry;
   }
 
   /** @return The model. */

@@ -1,70 +1,98 @@
 package br.ufmg.dees.insane.predefinedmodels.meshing;
 
-import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
-import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
 import java.util.ArrayList;
-
 
 public class VolumeMeshing {
 
+  
   private ArrayList<VolumeMeshingLayer> layersForElements;
   
-  private VolumeMeshingLayer initialLayer;
-  private VolumeMeshingLayer frontLayer;
-  private VolumeMeshingLayer rightLayer;
-  private VolumeMeshingLayer leftLayer;
-  private VolumeMeshingLayer topLayer;
-  private VolumeMeshingLayer bottonLayer;
+  private VolumeMeshingLayer initialSLayer;
+  private VolumeMeshingLayer frontSLayer;
+  private VolumeMeshingLayer rightSLayer;
+  private VolumeMeshingLayer leftSLayer;
+  private VolumeMeshingLayer topSLayer;
+  private VolumeMeshingLayer bottonSLayer;
   
-  // ...
   
-  /** A ...
-   * 
-   * @param initialLayer A ...
-   * @param frontLayer A ...
-   * @param rightLayer A ...
-   * @param leftLayer A ...
-   * @param topLayer A ...
-   * @param bottonLayer A ...
-   */
+  public VolumeMeshing() {
+  }
+
+  //============================  
+  /** . */
   public VolumeMeshing(VolumeMeshingLayer initialLayer, VolumeMeshingLayer frontLayer, 
       VolumeMeshingLayer rightLayer, VolumeMeshingLayer leftLayer, VolumeMeshingLayer topLayer,
       VolumeMeshingLayer bottonLayer) {
 
+    this.initialSLayer = initialLayer;
+    this.frontSLayer = frontLayer;
+    this.rightSLayer = rightLayer;
+    this.leftSLayer = leftLayer;
+    this.bottonSLayer = topLayer;
+    this.bottonSLayer = bottonLayer;
+    
     setLayersForElements(new ArrayList<VolumeMeshingLayer>());
     getLayersForElements().add(initialLayer);
-
-    this.frontLayer = frontLayer;
-    this.rightLayer = rightLayer;
-    this.leftLayer = leftLayer;
-    this.bottonLayer = topLayer;
-    this.bottonLayer = bottonLayer;
-  } //=============================================================================================
+    
+  } 
+  //============================
   
+  /** .
+   * @param model A BemModel
+   * @param volumeGeometry An ArrayList de GeometyVolume
+   * @param nodesinternal A boolean
+   * @param nodesactive A boolean
+   * @param elementsinternal A boolean
+   * @param elementsactive A boolean
+   */
   
-  public static void createVolumeMesh(BemModel model, ArrayList<GeometrySurface> surfaceGeometry,
-      boolean nodesinternal, boolean nodesactive, boolean elementsinternal, 
+  public void createVolumeMesh(BemModel model, GeometryVolume vol,
+      boolean nodesinternal, boolean nodesactive, boolean elementsinternal,
       boolean elementsactive) {
+      
+    //    for (int i = 0; i < volumeGeometry.size(); i++) {     //@ para cada volume da geometria
+    //      GeometryVolume vol = volumeGeometry.get(i);           //@  vol recebe o volume da vez
+    //--------- tipo o INIT da classe AreaMeshingType3, mas adaptado
+      
+    ArrayList<GeometrySurface> volBoundaries = vol.getVolumeBoundaries();  
+    //@  pega as superfícies que delimitam o volume
+
+    // poe em layers diversos, os elementos das superfícies geometricas que delimitam o volume
+    initialSLayer = new VolumeMeshingLayer(volBoundaries.get(0).getElementsList());   
+    rightSLayer = new VolumeMeshingLayer(volBoundaries.get(1).getElementsList());
+    leftSLayer = new VolumeMeshingLayer(volBoundaries.get(2).getElementsList());
+    topSLayer = new VolumeMeshingLayer(volBoundaries.get(3).getElementsList());
+    bottonSLayer = new VolumeMeshingLayer(volBoundaries.get(4).getElementsList());
+    frontSLayer = new VolumeMeshingLayer(volBoundaries.get(5).getElementsList());
+      
+    // cria lista para layers a usar
+    ArrayList<VolumeMeshingLayer> layersForElements = new ArrayList<VolumeMeshingLayer>();   
+    // coloca primeiro layer na lista
+    layersForElements.add(initialSLayer);                                                    
+    setLayersForElements(layersForElements);
+
+    //---------
+       
+          // tipo AreaMeshingType3 , createSurfaceMesh
+      
     
-
-    // ...
+//    }  // ======================= fim loop: para cada i = volume da geometria 
     
-    
-  }
+  }  // fim: createVolumeMesh
 
 
 
-
+  // =========================== general Get and Set
+  
   public VolumeMeshingLayer getInitialLayer() {
-    return initialLayer;
+    return initialSLayer;
   }
   
-  public void setInitialLayern(VolumeMeshingLayer initialLayer) {
-    this.initialLayer = initialLayer;
+  public void setInitialLayer(VolumeMeshingLayer initialLayer) {
+    this.initialSLayer = initialLayer;
   }
   
   public ArrayList<VolumeMeshingLayer> getLayersForElements() {
@@ -74,7 +102,7 @@ public class VolumeMeshing {
   public void setLayersForElements(ArrayList<VolumeMeshingLayer> layersForElements) {
     this.layersForElements = layersForElements;
   }
-  
+  // ===========================
    
   
-}  //====================================================================== end class VolumeMeshing
+}  //=========================== end of class VolumeMeshing

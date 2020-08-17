@@ -211,4 +211,24 @@ public abstract class Geometry {
     return null;
   }
 
+  /** .
+   * @param label A string.
+   * @param array An ArrayList.
+   * @return A GeometryVolume.
+   */
+  public static Geometry getGeometryVolume(String label, ArrayList<GeometryVolume> array) {
+    for (int i = 0; i < array.size(); i++) {
+      if (array.get(i).getLabel().equals(label)) {
+        return array.get(i);
+      }
+    }
+    return null;
+  }
+  
+  
+  
+  
+  
+  
+  
 }
