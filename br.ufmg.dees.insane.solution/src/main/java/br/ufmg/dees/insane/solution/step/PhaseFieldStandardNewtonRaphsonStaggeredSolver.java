@@ -22,6 +22,9 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     currentGlobalIteration = 1;
     for (int j = 0; j < numMaxIterations; j++) {
       super.execute();
+      if (currentIteration >= numMaxIterations) {
+        break;
+      }
       currentIterationFi = 1; 
       for (int i = 0; i < numMaxIterations; i++) {
 
