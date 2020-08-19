@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
  * This interface implements the methods necessary in a phase-field analysis model for staggered solver.
@@ -56,6 +57,14 @@ public interface PhaseFieldStaggeredAnalysisModel {
    * @return integer
    */
   public int getNumberOfAdditionalInternalVariables();
+  
+  /**
+   * This method mounts the (D) Matrix used in Voigt notation from the constitutive fourth-order tensor (cijkl).
+   * sigma = D epsilon
+   * @param tensor The constitutive tensor.
+   * @return Matrix D
+   */
+  public IMatrix reduceSolidToMatrix(Tensor tensor);
   
 
 }

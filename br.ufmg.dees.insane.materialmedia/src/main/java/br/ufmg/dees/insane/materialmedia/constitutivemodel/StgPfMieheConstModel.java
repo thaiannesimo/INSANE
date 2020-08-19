@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
@@ -54,7 +55,7 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     c.add(pNeg.scale2(2 * mi));
     c.add(this.identityProductKronecker().scale2(lambda * this.heaviside(-1 * tr)));
     
-    IMatrix resp = am.reduceToMatrix(c);
+    IMatrix resp = ((PhaseFieldStaggeredAnalysisModel) am).reduceSolidToMatrix(c);
     return resp;
   }
   
