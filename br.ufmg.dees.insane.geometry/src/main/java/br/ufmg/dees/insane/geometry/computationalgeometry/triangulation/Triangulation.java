@@ -57,13 +57,35 @@ public class Triangulation {
    */
   public Triangulation(LinkedList<Vertex> vertices) {
     this.halfEdge = new HalfEdgeDataStructure();
-    pointArray = new NodeD[vertices.size()];
-    for (int i = 0; i < vertices.size(); i++) {
-      NodeD node = new NodeD(vertices.get(i).getCoords().getX(), (vertices.get(i)).getCoords().getY(),
-          vertices.get(i).getCoords().getZ(), (vertices.get(i)).getId());
-      node.setValues(vertices.get(i).getValues());
-      pointArray[i] = node;
+    int size = vertices.size();
+    pointArray = new NodeD[size];
+       
+    //Adding vertices in list in three "for" to avoid colinear points
+    int j = 0;
+    for (int i = 0; i < vertices.size(); i+=3) {
+      Vertex v = vertices.get(i);
+      NodeD node = new NodeD(v.getCoords().getX(), v.getCoords().getY(), v.getCoords().getZ(),v.getId());
+      node.setValues(v.getValues());
+      pointArray[j] = node;
+      j++;
     }
+    
+    for (int i = 1; i < vertices.size(); i+=3) {
+      Vertex v = vertices.get(i);
+      NodeD node = new NodeD(v.getCoords().getX(), v.getCoords().getY(), v.getCoords().getZ(),v.getId());
+      node.setValues(v.getValues());
+      pointArray[j] = node;
+      j++;
+    }
+    
+    for (int i = 2; i < vertices.size(); i+=3) {
+      Vertex v = vertices.get(i);
+      NodeD node = new NodeD(v.getCoords().getX(), v.getCoords().getY(), v.getCoords().getZ(),v.getId());
+      node.setValues(v.getValues());
+      pointArray[j] = node;
+      j++;
+    }
+    
   }
   
   /**
@@ -270,14 +292,15 @@ public class Triangulation {
       LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
       heList = hEds.getHalfEdgesToFace(aux);
 
-      Loop loopAux = new Loop("T" + contFace);
+      String id = ""+contFace;
+      Loop loopAux = new Loop(id);
       loopAux.setHalfEdgeList(heList);
 
       heList.get(0).setLoop(loopAux);
       heList.get(1).setLoop(loopAux);
       heList.get(2).setLoop(loopAux);
 
-      Face faceAux = new Face(("T" + contFace) + "", loopAux);
+      Face faceAux = new Face(id, loopAux);
       loopAux.setFace(faceAux);
 
       hEds.addFace(faceAux);
