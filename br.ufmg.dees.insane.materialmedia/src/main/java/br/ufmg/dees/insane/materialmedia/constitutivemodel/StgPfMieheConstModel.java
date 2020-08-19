@@ -60,12 +60,6 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
   }
   
   @Override
-  public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    IMatrix c = this.mountCt(am, mat, cv);
-    return c;
-  }
-  
-  @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     //Setting the deformation in map
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, e);
