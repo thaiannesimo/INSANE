@@ -131,7 +131,7 @@ public class BemMesh3D extends BemMesh {
     LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor,
         Geometry.DOMAIN);
    
-    ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();   
+    ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
     ArrayList<GeometryVolume> volumeGeometry = getVolumeGeometry();
     boolean nodesinternal = true;
     boolean nodesactive = true;
@@ -140,14 +140,16 @@ public class BemMesh3D extends BemMesh {
 
     //@ incluir criação de elementos de area em superfícies internas, e lembrar de descartar do modelo depois, como feito para elem. de linha !
     //@ criar procedimento para criar superfícies que delimitam o volume a discretizar e atribuir elementos;
-    //@ criar procedimento para criar superfícies subdividem o volume a discretizar (interface entre elementos);
     // chamar   AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive,
     //          elementsinternal, elementsactive);
+
+    // ... para não parar, supondo a divisão de todo o volume do sólido, segue e implementação:
+    
     
     for (int i = 0; i < volumeGeometry.size(); i++) {        //@ para cada volume da geometria
       GeometryVolume vol = volumeGeometry.get(i);
-      vol.getVolumeMeshing().createVolumeMesh(model, vol, nodesinternal, nodesactive,
-          elementsinternal, elementsactive);     //@ procedimento para criação dos eleme. de volume
+      vol.getVolumeMeshing().createVolumeMesh(model, vol);     //@ procedimento para criação dos eleme. de volume
+      
     } // ======================= fim loop: para cada i = volume da geometria
     
     

@@ -200,7 +200,14 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
 
     
     // ========================= define volume for discretization in internal cells
-    GeometryVolume volumA = new GeometryVolume("volumA", faceA, faceB, faceC, faceD, ffaceA,
+    // as superfíces que delimitam o volume devem ser informadas seguindo o critério: informar uma
+    // face, depois a face oposta; em seguida outra face e sua oposta; finalizando de modo similar.
+
+    
+    // se houver superfícies que delimitem volume interno, devem ser criadas, sem as condições de
+    // contorno. A implementar: a criação desse tipo de superfícies em GeometrySurfaces !
+    
+    GeometryVolume volumA = new GeometryVolume("volumA", faceA, faceC, faceB, faceD, ffaceA,
         bfaceA);
     volumeGeometry.add(volumA);
     //==========================

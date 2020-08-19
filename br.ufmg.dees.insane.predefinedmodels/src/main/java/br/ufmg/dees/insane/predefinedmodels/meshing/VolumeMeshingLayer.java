@@ -11,14 +11,29 @@ public class VolumeMeshingLayer {
   private ArrayList<Node> nodesList;
   private ArrayList<Element> elementsList;
   public static final String NONE = "NONE";
-
   // private boolean openSides = true;
 
+  
+  /** */
+  public VolumeMeshingLayer() {
+    nodesList = new ArrayList<Node>();
+    elementsList = new ArrayList<Element>();
+  }
+
+  /** @param eList A ArrayList with BemElements. */
+  public VolumeMeshingLayer(ArrayList<Element> eList) {
+    nodesList = new ArrayList<Node>();
+    elementsList = new ArrayList<Element>();
+  //  addNodesFromElements(NONE, eList, NONE);
+  }
+  
+  
   /** @return The nodesList. */
   public ArrayList<Node> getNodesList() {
     return nodesList;
   }
 
+  
   /** @return The elementsList. */
   public ArrayList<Element> getElementsList() {
     return elementsList;
@@ -45,19 +60,6 @@ public class VolumeMeshingLayer {
 //    this.openSides = openSides;
 //  }
 
-
-  /** */
-  public VolumeMeshingLayer() {
-    nodesList = new ArrayList<Node>();
-    elementsList = new ArrayList<Element>();
-  }
-
-  /** @param eList A ArrayList with BemElements. */
-  public VolumeMeshingLayer(ArrayList<Element> eList) {
-    nodesList = new ArrayList<Node>();
-    elementsList = new ArrayList<Element>();
-  //  addNodesFromElements(NONE, eList, NONE);
-  }
 
   /**
    * @param f1 A String.
