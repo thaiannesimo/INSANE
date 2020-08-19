@@ -6,7 +6,7 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
- * This class represents an staggered analysis model used in phase-field model for a plane stress analysis.
+ * This class represents an staggered analysis model used in phase-field model for a plane strain analysis.
  * @author Hugo Mouro Leão
  * @since July, 2020
  *
