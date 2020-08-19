@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
@@ -93,6 +94,24 @@ public class PlaneStrainPhaseFieldStaggeredSolver extends PlaneStrain implements
     return 3;
   }
 
+  @Override
+  public IMatrix reduceSolidToMatrix(Tensor tensor) {
+    IMatrix c = new IMatrix(3,3);
+    double c11 = tensor.getValue(1, 1, 1, 1);
+    double c12 = tensor.getValue(1, 1, 2, 2);
+    double c21 = tensor.getValue(2, 2, 1, 1);
+    double c22 = tensor.getValue(2, 2, 2, 2);
+    double c33 = 0.5 * (tensor.getValue(1, 2, 1, 2) + tensor.getValue(1, 2, 2, 1));
+    
+    c.setElement(0, 0, c11);
+    c.setElement(0, 1, c12);
+    c.setElement(1, 0, c21);
+    c.setElement(1, 1, c22);
+    c.setElement(2, 2, c33);
+    
+    return c;
+    
+  }
 
   
 
