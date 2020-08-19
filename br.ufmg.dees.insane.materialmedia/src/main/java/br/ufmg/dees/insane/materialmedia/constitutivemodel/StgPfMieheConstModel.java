@@ -118,8 +118,28 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y, ymax);
     
     //Calculating stress
-    IMatrix cs = this.mountCs(am, mat, cv);
-    IVector s = cs.mul(e);
+    IMatrix identity = new IMatrix(3,3);
+    identity.setIdentity();
+    Tensor sigma = new Tensor(2);
+    Tensor idTensor = new Tensor(2);
+    idTensor.setTensor(identity);
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+    
+    sigma.add(pPos.ijkldotkl(def));
+    sigma.scale(2 * mi);
+    sigma.add(idTensor.scale2(lambda * this.heaviside(tr) * tr));
+    sigma.scale(g.getFunctionValue(phi));
+    sigma.add(idTensor.scale2(lambda * this.heaviside(-1 * tr) * tr));
+    Tensor aux = new Tensor(2);
+    aux = pNeg.ijkldotkl(def);
+    aux.scale(2 * mi);
+    sigma.add(aux);
+    
+    IVector s = new IVector(3);
+    s.setElement(0, sigma.getValue(1, 1));
+    s.setElement(1, sigma.getValue(2, 2));
+    s.setElement(2, sigma.getValue(1, 2));
     return s;
   }
 
