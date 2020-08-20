@@ -454,7 +454,7 @@ public abstract class Combinable implements Serializable {
     if (s.equals("Framed Static Linear Analysis")) {
       return new FramedStaticLinearAnalysis();
     } else if (s.equals("Framed Static Phisically Non-Linear Analysis")) {
-      return new FramedStaticPhisicallyNonLinearAnalysis();
+      return new FramedStaticPhysicallyNonLinearAnalysis();
     } else if (s.equals("Framed Static Geometrically Non-Linear Analysis")) {
       return new FramedStaticGeometricallyNonLinearAnalysis();
     } else if (s.equals("Framed Dynamic Linear Modal Analysis")) {
@@ -479,7 +479,7 @@ public abstract class Combinable implements Serializable {
     if (combinableLabel.equals("Framed Static Linear Analysis")) {
       return new FramedStaticLinearAnalysis(analysisModelLabel);
     } else if (combinableLabel.equals("Framed Static Phisically Non-Linear Analysis")) {
-      return new FramedStaticPhisicallyNonLinearAnalysis(analysisModelLabel);
+      return new FramedStaticPhysicallyNonLinearAnalysis(analysisModelLabel);
     } else if (combinableLabel.equals("Framed Static Geometrically Non-Linear Analysis")) {
       return new FramedStaticGeometricallyNonLinearAnalysis(analysisModelLabel);
     } else if (combinableLabel.equals("Framed Dynamic Linear Modal Analysis")) {

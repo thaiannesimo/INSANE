@@ -77,7 +77,7 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
     if (mat instanceof Steel) {
       e0 = mat.getMaterialValues(Steel.ELASTICITY);
     } else {
-      e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+      e0 = mat.getMaterialValues(Material.E0);
     }
     double v = mat.getMaterialValues(Material.POISSON);
     double g0 = e0 / (2.0 * (1.0 + v));
@@ -95,7 +95,7 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
     if (mat instanceof Steel) {
       e0 = mat.getMaterialValues(Steel.ELASTICITY);
     } else {
-      e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+      e0 = mat.getMaterialValues(Material.E0);
     }
     double v = mat.getMaterialValues(Material.POISSON);
     double g0 = e0 / (2.0 * (1.0 + v));

@@ -39,6 +39,8 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSpaceFrameFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -100,7 +102,7 @@ import java.util.LinkedList;
  * @author Samuel Penna & Roque Pitangueira & Carlos Belem & Debora Cordeiro.
  * @since 18/05/2010
  */
-public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implements Serializable {
+public class FramedStaticPhysicallyNonLinearAnalysis extends Combinable implements Serializable {
 
   private static final long serialVersionUID = 1L;
   private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
@@ -109,7 +111,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
   /**
    * Default constructor.
    */
-  public FramedStaticPhisicallyNonLinearAnalysis() {
+  public FramedStaticPhysicallyNonLinearAnalysis() {
 
   }
 
@@ -119,13 +121,16 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
    * 
    * @param analysisModelLabel the label of the chosen analysis model
    */
-  public FramedStaticPhisicallyNonLinearAnalysis(String analysisModelLabel) {
+  public FramedStaticPhysicallyNonLinearAnalysis(String analysisModelLabel) {
     this.setAnalysisModel(analysisModelLabel);
 
     this.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
     super.setMaterialsMap(new HashMap<String, Material>());
     super.setDegenerationsMap(new HashMap<String, Degeneration>());
-    this.setConstitutiveModel(new OnePointConstModel());
+//    this.setConstitutiveModel(new OnePointConstModel());
+    UcmSingleLoadingFunction ucm = new UcmSingleLoadingFunction();
+    ucm.setFilter(new SlfoCmSpaceFrameFilter());
+    this.setConstitutiveModel(ucm);
 
     this.addMaterial("Material", "ConcreteEC2", this.getValidMaterialMap("ConcreteEC2"));
     Vertex v1 = new Vertex("v1", new IPoint3d(-1.0, -1.0, 0.0));

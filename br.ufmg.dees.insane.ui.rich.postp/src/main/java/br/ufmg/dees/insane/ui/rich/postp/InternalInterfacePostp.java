@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.FramedDynamicLinearModalAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticGeometricallyNonLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
-import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
+import br.ufmg.dees.insane.parser.combinations.FramedStaticPhysicallyNonLinearAnalysis;
 
 import javax.swing.event.InternalFrameListener;
 
@@ -59,7 +59,7 @@ public abstract class InternalInterfacePostp extends InsaneInternalInterface imp
 
     if (combinable instanceof FramedStaticLinearAnalysis) {
       //does nothing?
-    } else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
+    } else if (combinable instanceof FramedStaticPhysicallyNonLinearAnalysis) {
       //does nothing?
     } else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
       //does nothing?

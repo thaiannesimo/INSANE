@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.FramedDynamicLinearModalAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticGeometricallyNonLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
-import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
+import br.ufmg.dees.insane.parser.combinations.FramedStaticPhysicallyNonLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlateStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
@@ -66,7 +66,7 @@ public abstract class InternalInterfaceMesh extends InsaneInternalInterface impl
 
     if (combinable instanceof FramedStaticLinearAnalysis) {
       in = new InternalInterfaceFramedStaticLinearMesh();
-    } else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
+    } else if (combinable instanceof FramedStaticPhysicallyNonLinearAnalysis) {
       in = new InternalInterfaceUnidimensionalMesh();
     } else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
       in = new InternalInterfaceUnidimensionalMesh();
