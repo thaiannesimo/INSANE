@@ -125,6 +125,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMicro
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.IfiMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
@@ -3911,6 +3912,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
               fillInelasticLaw(ns, xmlElement, mat, dl);
               ((JuMicropolarMaterial) mat).setDamageLaw(dl);
+            }
+            // Read "<JuMicromorphicDamageLaw ...>" used in materials DamageLaw
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "JuMicromorphicDamageLaw"));
+            if (!(xmlElement == null)) {
+              InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+              fillInelasticLaw(ns, xmlElement, mat, dl);
+              ((JuMicromorphicMaterial) mat).setDamageLaw(dl);
             }
             // Read "<MazarsDamageLaw ...>" used in materials DamageLaw
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsDamageLaw"));
@@ -10086,6 +10094,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmTagDamLaw);
 
           InelasticLaw damLaw = ((JuMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+        
+        if (material instanceof JuMicropolarMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
+          elmTagDamLaw.addAttribute("class", "" + ((JuMicropolarMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((JuMicropolarMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+        
+        if (material instanceof JuMicromorphicMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
+          elmTagDamLaw.addAttribute("class", "" + ((JuMicromorphicMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((JuMicromorphicMaterial) material).getDamageLaw();
           fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
         }
 

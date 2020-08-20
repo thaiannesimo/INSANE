@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMater
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.IfiMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMicropolarMaterial;
@@ -423,6 +424,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new IfiMaterial(20000.0, 0.2));
     imats.add(new JuMaterial(20000.0, 0.2));
     imats.add(new JuMicropolarMaterial());
+    imats.add(new JuMicromorphicMaterial(4956667.0, 5830000.0, 8330000.0, 6670000.0, 4167000.0, 1706667.0, 10200000.0, 1850.0, 3083.0, 3083.0, 3400.0, 1667.0, 4267.0, 16750.0, 12375.0, 12375.0, 10200.0, 12375.0));
     imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007));
     imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0));
     imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0));
@@ -688,6 +690,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (JuMicropolarMaterial.class.getSimpleName().equals(mat)) {
       material = new JuMicropolarMaterial();
+    }
+    if (JuMicromorphicMaterial.class.getSimpleName().equals(mat)) {
+      material = new JuMicromorphicMaterial();
     }
     if (MazarsMaterial.class.getSimpleName().equals(mat)) {
       material = new MazarsMaterial();
@@ -1229,6 +1234,9 @@ public abstract class Material implements Serializable, Documentable {
       return true;
     }
     if (mat instanceof JuMicropolarMaterial) {
+      return true;
+    }
+    if (mat instanceof JuMicromorphicMaterial) {
       return true;
     }
     if (mat instanceof MazarsMaterial) {

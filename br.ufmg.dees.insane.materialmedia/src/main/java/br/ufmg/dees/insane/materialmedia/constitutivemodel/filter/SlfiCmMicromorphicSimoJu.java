@@ -46,9 +46,6 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
 
   private static final long serialVersionUID = 1L;
 
-  /**
-   * The equivalent measure of deformation.
-   */
   public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
   /**
@@ -171,7 +168,7 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
     double curTDamage = (Double) cv.get(SlfiCmMicromorphicSimoJu.TDAMAGE);
     double prevSDamage = (Double) previous.get(SlfiCmMicromorphicSimoJu.SDAMAGE);
 
-    double k0 = mat.getDamageLaw().getKappa0();
+    double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();
     double kcur = (Double) cv.get(SlfiCmMicromorphicSimoJu.KAPPA);
     double kprev = (Double) previous.get(SlfiCmMicromorphicSimoJu.KAPPA);
 
@@ -279,7 +276,6 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
     previous.put(SlfiCmMicromorphicSimoJu.GENERALIZED_STRAIN_TENSOR, cv.get(SlfiCmMicromorphicSimoJu.GENERALIZED_STRAIN_TENSOR));
     previous.put(SlfiCmMicromorphicSimoJu.LOADING_FUNCTION, cv.get(SlfiCmMicromorphicSimoJu.LOADING_FUNCTION));
     previous.put(SlfiCmMicromorphicSimoJu.KAPPA, cv.get(SlfiCmMicromorphicSimoJu.KAPPA));
-
     previous.put(SlfiCmMicromorphicSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmMicromorphicSimoJu.HARDENING_SOFTENING_POTENTIAL));
   }
 
