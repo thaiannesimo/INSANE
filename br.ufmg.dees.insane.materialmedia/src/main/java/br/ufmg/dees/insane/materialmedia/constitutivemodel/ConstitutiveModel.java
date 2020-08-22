@@ -111,6 +111,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticm
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVMisesMixHardening;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMises;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesPhaseField;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesStaggeredMiehePhaseField;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesStaggeredPhaseField;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfiCmNonLocalVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfoCmNonLocalRotationalScPlaneStressFilter;
@@ -816,6 +817,12 @@ public abstract class ConstitutiveModel {
       cm = new UcmSingleLoadingFunctionStaggeredPhaseField();
       ((UnifiedConstitutiveModel) cm).setLabel("SlfepCmVonMisesStaggeredPhaseField");
       SlfepCmVonMisesStaggeredPhaseField filter = new SlfepCmVonMisesStaggeredPhaseField();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }    
+    if (SlfepCmVonMisesStaggeredMiehePhaseField.class.getSimpleName().equals(constModel)) {
+      cm = new UcmSingleLoadingFunctionStaggeredMiehePhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfepCmVonMisesStaggeredMiehePhaseField");
+      SlfepCmVonMisesStaggeredMiehePhaseField filter = new SlfepCmVonMisesStaggeredMiehePhaseField();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     //test Livia end
