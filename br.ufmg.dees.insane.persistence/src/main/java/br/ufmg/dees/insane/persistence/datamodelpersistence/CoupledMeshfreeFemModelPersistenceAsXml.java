@@ -69,7 +69,7 @@ import org.apache.axiom.om.OMElement;
 /**
  * A class for the persistence of a coupled meshfree-finite element method.
  * @author Samir Silva Saliba
- * @since August 2019
+ * @since August 2019, last modification august 2020
  */
 
 public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersistenceAsXml {
@@ -84,7 +84,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   private Set<String> elementListForReplacement;  
   private List<IPoint3d> regionForReplacement;
   
-  private HalfEdgeDataStructure heds;
+  //private HalfEdgeDataStructure heds;
+  private HashMap<Integer, HalfEdgeDataStructure> domainTopologies;
   
   private DataModelPersistenceAsXml dataModelPersistence;
 
@@ -154,7 +155,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
   
         //Setting the geometric model into the discrete model
-        this.getDiscreteModel().setDomainTopology(this.getGeometricModel());
+        this.getDiscreteModel().setDomainTopologies(this.getGeometricModels());
   
         //Fill the discrete model parameters
         this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
@@ -162,6 +163,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         //Fill the nodes list
         this.fillNodesListFromFile(elmDiscreteModel, ns);
 
+        this.fillIntegrationCellsVerticesListFromFile(elmDiscreteModel, ns);
+        
         //Fill the integration domains list
         this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
       }
@@ -177,7 +180,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       this.setDiscreteModel(this.dataModelPersistence.getDataManager().getDiscreteModel());
       
       //Setting the geometric model into the discrete model
-      this.getDiscreteModel().setDomainTopology(this.heds);
+      this.getDiscreteModel().setDomainTopologies(domainTopologies);
       
       System.out.println("Loading the discrete model");
       //Fill the supporte node selection
@@ -199,7 +202,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
 
     //Fill the elements list
     this.fillElementsListFromFile(elmDiscreteModel, ns);
-
+    
     //Fill the restraints list 
     this.fillRestraintsListFromFile(elmDiscreteModel, ns);
 
@@ -434,7 +437,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
    * @throws Exception exception
    */
   public void createHalfEdgeDataStructure(OMElement omElement, String ns) throws Exception {
-    this.heds = new HalfEdgeDataStructure();
+    this.domainTopologies = new HashMap<Integer, HalfEdgeDataStructure>();
+    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
     LinkedList<Vertex> vertices = new LinkedList<Vertex>();
     LinkedList<Edge> edges = new LinkedList<Edge>();
     LinkedList<Face> faces = new LinkedList<Face>();
@@ -459,6 +463,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       OMElement elementListElement = elmDiscreteModel.getFirstChildWithName(new QName(ns, "ElementList"));
       FillHedsFromElementsData.fillElementsListFromFile(heds, verticesMap, elementListElement, ns);
     }
+    
+    domainTopologies.put(1, heds);    
   }
   
   /**
@@ -514,7 +520,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
 
     //Set the PhysicalModel with halfedge data structure
     this.dataModelPersistence.getDataModel().setPhysicalModel(new PhysicalModel());
-    this.dataModelPersistence.getDataModel().getPhysicalModel().setDomainTopology(this.heds);
+    this.dataModelPersistence.getDataModel().getPhysicalModel().setDomainTopology(this.domainTopologies.get(1));
 
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
     OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
@@ -540,6 +546,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     String elemLabel;
     boolean mf = false;
     HashSet<Vertex> vertexRemain = new HashSet<Vertex>();
+    HalfEdgeDataStructure heds = this.domainTopologies.get(1);
     
     for (int i = 0; i < this.getDiscreteModel().getElementsList().size(); i++) {
       elemLabel = this.getDiscreteModel().getElementsList().get(i).getLabel();
@@ -548,7 +555,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         mf = elemList.next().equals(elemLabel);
       }
       if (mf) {
-        Face f = this.heds.getFace(elemLabel);
+        Face f = heds.getFace(elemLabel);
         for (int j = 0; j < f.getVertices().size(); j++) {
           vertexRemain.add(f.getVertices().get(j));
         }
@@ -558,31 +565,27 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       }
     }
 
-    for (int j = 0; j < this.heds.getVerticesList().size(); j++) {
+    for (int j = 0; j < heds.getVerticesList().size(); j++) {
       boolean remove = true;
       Iterator<Vertex> vIterator = vertexRemain.iterator();
       while (vIterator.hasNext() && remove) {
         Vertex vertex = (Vertex) vIterator.next();
-        if (this.heds.getVerticesList().get(j).getId().equals(vertex.getId())) {
+        if (heds.getVerticesList().get(j).getId().equals(vertex.getId())) {
           remove = false;
         }
       }
       if (remove) {
-        RemoveVertex rv = new RemoveVertex(this.heds);
-        rv.removeVertex(this.heds.getVerticesList().get(j).getId());
+        RemoveVertex rv = new RemoveVertex(heds);
+        rv.removeVertex(heds.getVerticesList().get(j).getId());
         j--;
       }
     }
     
     this.getDiscreteModel().getIntegrationDomains().clear();
-    this.getDiscreteModel().setDomainTopology(this.heds);
-    this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().setDomainDataStructure(this.getDiscreteModel().getDomainTopology());
+    this.getDiscreteModel().setDomainTopologies(domainTopologies);
+    this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().setDomainDataStructure(this.getDiscreteModel().getDomainTopologies().get(1));
     this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().setModel(this.getDiscreteModel());
     this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().generateIntegrationDomains();
-    for (IntegrationDomain id : this.dataModelPersistence.getDataManager().getDiscreteModel().getIntegrationDomains()) {
-      id.setSupportNodesStrategy(this.getDiscreteModel().getSupportNodesStrategy("default"));
-      //id.setSupportNodesStrategy("default");
-    }
   }
 
   /**

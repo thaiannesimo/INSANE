@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -243,7 +244,11 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     }
     
     // create the meshfree heds
-    this.createMeshfreeHalfedgeDataStructure(key, vertexList, edgeBoundaryList);
+    int numFaces = 0;
+    if (key != 1) {
+      numFaces += this.regions.get(key - 1).size();
+    }
+    this.createMeshfreeHalfedgeDataStructure(key, vertexList, edgeBoundaryList, numFaces);
 
     // face attibutes
     this.faceAttributes(key, replacedFaceList);
@@ -286,7 +291,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   /**
    * This method creates the meshfree half-edge data structure.
    */
-  public void createMeshfreeHalfedgeDataStructure(Integer key, HashSet<Vertex> vertexList, LinkedList<Edge> edgeBoundaryList) {
+  public void createMeshfreeHalfedgeDataStructure(Integer key, HashSet<Vertex> vertexList, LinkedList<Edge> edgeBoundaryList, int numFaces) {
     // Construct the half-edge data structure for the boundary
     this.boundaryHE = new HalfEdgeDataStructure();
     double largerBoundaryLength = largerBoundaryLength(edgeBoundaryList);
@@ -297,6 +302,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     double tol = largerBoundaryLength * 0.000000001;
     ConstrainedDelaunay delaunay = new ConstrainedDelaunay(new LinkedList<Vertex>(vertexList));
     delaunay.setTolerance(tol);
+    delaunay.setInitialLabel(numFaces);
     delaunay.compute();
     
     // Construct the half-edge data structure with all vertex

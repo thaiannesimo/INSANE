@@ -84,7 +84,7 @@ import org.apache.axiom.om.OMElement;
  * the physical model.
  * 
  * @author Lapo Gori
- * @since july 2017
+ * @since july 2017, last modification august 2020 (Samir Silva Saliba)
  *
  */
 public class DataModelPersistenceAsXml extends Persistence {
@@ -103,6 +103,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 	 * Default empty constructor.
 	 */
 	public DataModelPersistenceAsXml() {
+    this.dataModel = new DataModel();	  
 	}
 
 	/**
@@ -120,8 +121,6 @@ public class DataModelPersistenceAsXml extends Persistence {
 
 			OMElement root = readXmlFile(path);
 			String ns = root.getNamespace().getNamespaceURI();
-
-			this.dataModel = new DataModel();
 
 			//Fill the solution
 			this.fillSolutionFromFile(root, ns);
@@ -596,40 +595,40 @@ public class DataModelPersistenceAsXml extends Persistence {
 	 */
 	public void fillPhysicalModelFromFile(OMElement omElement, String ns) throws Exception {
 
-		//Read the <PhysicalModel>
-		OMElement physicalModelElement = omElement.getFirstChildWithName(new QName(ns, Persistence.PHYSICAL_MODEL));
+	  //Read the <PhysicalModel>
+	  OMElement physicalModelElement = omElement.getFirstChildWithName(new QName(ns, Persistence.PHYSICAL_MODEL));
 
-		//The physical model
-		this.dataModel.setPhysicalModel(new PhysicalModel());
+	  //The physical model
+	  this.dataModel.setPhysicalModel(new PhysicalModel());
 
-		//Fill the geometric model
-		this.fillGeometricModelFromFile(physicalModelElement, ns);
-		this.dataModel.getPhysicalModel().setDomainTopology(this.getGeometricModel());
+	  //Fill the geometric model
+	  this.fillGeometricModelFromFile(physicalModelElement, ns);
+	  this.dataModel.getPhysicalModel().setDomainTopology(this.getGeometricModels().get(1));
 
-		//Fill the attributes
-		OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, Persistence.ATTRIBUTES));
+	  //Fill the attributes
+	  OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, Persistence.ATTRIBUTES));
 
-		//Fill the loadings
-		this.fillLoadingsFromFile(attributesElement, ns);
+	  //Fill the loadings
+	  this.fillLoadingsFromFile(attributesElement, ns);
 
-		//Fill the restraints
-		this.fillRestraintsFromFile(attributesElement, ns);
+	  //Fill the restraints
+	  this.fillRestraintsFromFile(attributesElement, ns);
 
-		//Fill the scalar functions
-		this.fillScalarFunctionsFromFile(attributesElement, ns);
-		this.dataModel.getPhysicalModel().addScalarFunctions(this.getScalarFunctionsList());
+	  //Fill the scalar functions
+	  this.fillScalarFunctionsFromFile(attributesElement, ns);
+	  this.dataModel.getPhysicalModel().addScalarFunctions(this.getScalarFunctionsList());
 
-		//Fill the load combinations
-		this.fillLoadCombinationsFromFile(attributesElement, ns);
-		this.dataModel.getPhysicalModel().addLoadCombinations(this.getLoadCombinationsList());
+	  //Fill the load combinations
+	  this.fillLoadCombinationsFromFile(attributesElement, ns);
+	  this.dataModel.getPhysicalModel().addLoadCombinations(this.getLoadCombinationsList());
 
-		//Fill the materials list
-		this.fillMaterialsFromFile(attributesElement, ns);
-		this.dataModel.getPhysicalModel().addMaterials(this.getMaterials());
+	  //Fill the materials list
+	  this.fillMaterialsFromFile(attributesElement, ns);
+	  this.dataModel.getPhysicalModel().addMaterials(this.getMaterials());
 
-		//Fill the degenerations list
-		this.fillDegenerationsFromFile(attributesElement, ns);
-		this.dataModel.getPhysicalModel().addDegenerations(this.getDegenerations());
+	  //Fill the degenerations list
+	  this.fillDegenerationsFromFile(attributesElement, ns);
+	  this.dataModel.getPhysicalModel().addDegenerations(this.getDegenerations());
 
 	}
 

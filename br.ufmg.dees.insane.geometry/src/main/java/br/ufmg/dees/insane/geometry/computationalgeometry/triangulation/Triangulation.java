@@ -41,7 +41,7 @@ import java.util.LinkedList;
 /**
  * Triangulation.
  * @author Penna,S.S. & Pitangueira, Roque
- * @since 19/10/2006
+ * @since 19/10/2006, last modification: august 2020 (Samir Silva Saliba)
  */
 public class Triangulation {
 
@@ -49,6 +49,7 @@ public class Triangulation {
   private LinkedList<Edge> edgesList = new LinkedList<Edge>();
   private Delaunay delaunay;
   private HalfEdgeDataStructure halfEdge;
+  private int initialLabel = 0;
 
   /**
    * The constructor constructs a Delaunay triangulation from a vertices list.
@@ -62,7 +63,7 @@ public class Triangulation {
        
     //Adding vertices in list in three "for" to avoid colinear points
     int j = 0;
-    for (int i = 0; i < vertices.size(); i+=3) {
+    for (int i = 0; i < vertices.size(); i += 3) {
       Vertex v = vertices.get(i);
       NodeD node = new NodeD(v.getCoords().getX(), v.getCoords().getY(), v.getCoords().getZ(),v.getId());
       node.setValues(v.getValues());
@@ -70,7 +71,7 @@ public class Triangulation {
       j++;
     }
     
-    for (int i = 1; i < vertices.size(); i+=3) {
+    for (int i = 1; i < vertices.size(); i += 3) {
       Vertex v = vertices.get(i);
       NodeD node = new NodeD(v.getCoords().getX(), v.getCoords().getY(), v.getCoords().getZ(),v.getId());
       node.setValues(v.getValues());
@@ -78,7 +79,7 @@ public class Triangulation {
       j++;
     }
     
-    for (int i = 2; i < vertices.size(); i+=3) {
+    for (int i = 2; i < vertices.size(); i += 3) {
       Vertex v = vertices.get(i);
       NodeD node = new NodeD(v.getCoords().getX(), v.getCoords().getY(), v.getCoords().getZ(),v.getId());
       node.setValues(v.getValues());
@@ -167,7 +168,7 @@ public class Triangulation {
     HalfEdgeDataStructure hEds = new HalfEdgeDataStructure();
     LinkedList<Edge> outerEdges = new LinkedList<Edge>();
     int contEdge = 1;
-    int contFace = 1;
+    int contFace = 1 + this.initialLabel;
     // int cont = 0;
     for (int i = 0; i < this.delaunay.getTris().size(); i++) {
       TriangleD t = this.delaunay.getTris().elementAt(i);
@@ -292,7 +293,7 @@ public class Triangulation {
       LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
       heList = hEds.getHalfEdgesToFace(aux);
 
-      String id = ""+contFace;
+      String id = "" + contFace;
       Loop loopAux = new Loop(id);
       loopAux.setHalfEdgeList(heList);
 
@@ -311,7 +312,7 @@ public class Triangulation {
     
     
     long et = System.currentTimeMillis();
-    System.out.println(""+(et-st));
+    System.out.println("" + (et - st));
     return hEds;
   }
   
@@ -409,4 +410,19 @@ public class Triangulation {
     this.halfEdge = halfEdge;
   }
 
+  /**
+   * The method return the initial label for the face.
+   * @return the initial label
+   */
+  public int getInitialLabel() {
+    return initialLabel;
+  }
+
+  /**
+   * The method sets the initial label for the face.
+   * @param initialLabel the initial label for the face
+   */
+  public void setInitialLabel(int initialLabel) {
+    this.initialLabel = initialLabel;
+  }
 }

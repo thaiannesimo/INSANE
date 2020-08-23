@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -181,7 +182,7 @@ import org.apache.axiom.om.OMFactory;
 /**
  * A class for the persistence of a discrete model.
  * @author Lapo Gori
- * @since july 2017
+ * @since july 2017, last modification august 2020 (Samir Silva Saliba)
  */
 public class DiscreteModelPersistenceAsXml extends Persistence {
 
@@ -240,7 +241,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   final String NEW_LINE_SEPARATOR = "\n";
 
   final String COMMA_DELIMITER = ",";
-
+  
   /**
    * Default empty constructor.
    */
@@ -305,7 +306,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       this.discreteModel = (MeshfreeModel) Model.createInstance(discreteModelType);
 
       //Setting the geometric model into the discrete model
-      this.discreteModel.setDomainTopology(this.getGeometricModel());
+      this.discreteModel.setDomainTopologies(this.getGeometricModels());
 
       //Fill the discrete model parameters
       this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
@@ -802,7 +803,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               label = elmFace.getAttributeValue(new QName(null, "label")).trim();
 
               if (!(label == null)) {
-                face = this.discreteModel.getDomainTopology().getFace(label);
+                face = this.discreteModel.getDomainTopologies().get(1).getFace(label);
 
                 //The analysis model
                 am = elmFace.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
@@ -817,7 +818,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 am = elmFace.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
                 //The constitutive model
                 cm = elmFace.getFirstChildWithName(new QName(ns, "ConstitutiveModel")).getText().trim();
-                ListIterator<Face> faces = this.getDiscreteModel().getDomainTopology().getFacesList().listIterator();
+                ListIterator<Face> faces = this.discreteModel.getDomainTopologies().get(1).getFacesList().listIterator();
                 while (faces.hasNext()) {
                   face = faces.next();
                   face.setValue(DataModel.ANALYSIS_MODEL, AnalysisModel.createInstance(am));
@@ -888,15 +889,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             xmlElement = elmNode.getFirstChildWithName(new QName(ns, "Vertex"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              Vertex vertex = this.discreteModel.getDomainTopology().getVertex(text);
+              Vertex vertex = this.discreteModel.getDomainTopologies().get(1).getVertex(text);
               //Set the vertex into the node
               ((MeshfreeNode) node).setVertex(vertex);
               //Set the node into the vertex
               vertex.setValue(MeshfreeModel.NODE, node);
             } else {
               if (this.discreteModel instanceof CoupledSmoothedPimMeshfreeFemModel || this.discreteModel instanceof CoupledMeshfreeFemModel) {
-                if (this.discreteModel.getDomainTopology() != null) {
-                  Vertex vertex = this.discreteModel.getDomainTopology().getVertex(label);
+                if (this.discreteModel.getDomainTopologies() != null) {
+                  Vertex vertex = this.discreteModel.getDomainTopologies().get(1).getVertex(label);
                   //Set the vertex into the node
                   ((MeshfreeNode) node).setVertex(vertex);
                   //Set the node into the vertex
@@ -1095,19 +1096,19 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	                xmlElement = elmVertex.getFirstChildWithName(new QName(ns, "ContainingVertex"));
 	                if (!(xmlElement == null)) {
 	                	String vertexId = xmlElement.getText().trim();
-	                	Vertex containingVertex = this.discreteModel.getDomainTopology().getVertex(vertexId);
+	                	Vertex containingVertex = this.discreteModel.getDomainTopologies().get(1).getVertex(vertexId);
 	                	vertex.setContainingVertex(containingVertex);
 	                }
 	                xmlElement = elmVertex.getFirstChildWithName(new QName(ns, "ContainingFace"));
 	                if (!(xmlElement == null)) {
 	                	String faceId = xmlElement.getText().trim();
-	                	Face containingFace = this.discreteModel.getDomainTopology().getFace(faceId);
+	                	Face containingFace = this.discreteModel.getDomainTopologies().get(1).getFace(faceId);
 	                	vertex.setContainingFace(containingFace);
 	                }
 	                xmlElement = elmVertex.getFirstChildWithName(new QName(ns, "ContainingEdge"));
 	                if (!(xmlElement == null)) {
 	                	String edgeId = xmlElement.getText().trim();
-	                	Edge containingEdge = this.discreteModel.getDomainTopology().getEdge(edgeId);
+	                	Edge containingEdge = this.discreteModel.getDomainTopologies().get(1).getEdge(edgeId);
 	                	vertex.setContainingEdge(containingEdge);
 	                }
 	                
@@ -1179,14 +1180,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Edge"));
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
-                  ((EdgeBasedSmoothingDomain) intDom).setEdge(this.discreteModel.getDomainTopology().getEdge(text));
+                  ((EdgeBasedSmoothingDomain) intDom).setEdge(this.discreteModel.getDomainTopologies().get(1).getEdge(text));
                 }
               } else if (intDom instanceof CellBasedSmoothingDomain) {
                 //The <Face>
                 xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Face"));
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
-                  ((CellBasedSmoothingDomain) intDom).setFace(this.discreteModel.getDomainTopology().getFace(text));
+                  ((CellBasedSmoothingDomain) intDom).setFace(this.discreteModel.getDomainTopologies().get(1).getFace(text));
                 }
               }
 
@@ -1326,14 +1327,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Face"));
                   if (!(xmlElement == null)) {
                     text = xmlElement.getText().trim();
-                    Face face = this.getDiscreteModel().getDomainTopology().getFace(text);
+                    Face face = this.discreteModel.getDomainTopologies().get(1).getFace(text);
                     intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE, face);
                   } //End of the <Face>
                   //The <Edge>
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Edge"));
                   if (!(xmlElement == null)) {
                     text = xmlElement.getText().trim();
-                    Edge edge = this.getDiscreteModel().getDomainTopology().getEdge(text);
+                    Edge edge = this.discreteModel.getDomainTopologies().get(1).getEdge(text);
                     intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.EDGE, edge);
                   } //End of the <Face>
 
@@ -1676,7 +1677,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.fillFileFromSolution();
 
     //Fill the <GeometricModel>
-    this.setGeometricModel(this.discreteModel.getDomainTopology());
+    this.setGeometricModels(this.discreteModel.getDomainTopologies());
     this.fillFileFromGeometricModel();
 
     //Fill the <DiscreteModel>
@@ -1824,7 +1825,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     elmShape.addChild(elmBasisFunc);
 
     //Fill the <PolynomialReproduction>
-    if (this.getDiscreteModel().getShape() instanceof RPimPolyReproductionShape) {
+    if (shape instanceof RPimPolyReproductionShape) {
       OMElement elmPolynomialRep = Persistence.getFac().createOMElement("PolynomialReproduction", Persistence.getOmNs());
       //Fill the <PolynomialBasisFunction>
       OMElement elmPolynomialBasis = Persistence.getFac().createOMElement("PolynomialBasisFunction", Persistence.getOmNs());
@@ -3744,7 +3745,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       OMElement elmFaceAttributes = Persistence.getFac().createOMElement("FaceAttributes", Persistence.getOmNs());
       elmAttributesMap.addChild(elmFaceAttributes);
       //Creating elements <Face>
-      ListIterator<Face> faces = this.discreteModel.getDomainTopology().getFacesList().listIterator();
+      ListIterator<Face> faces = this.discreteModel.getDomainTopologies().get(1).getFacesList().listIterator();
       while (faces.hasNext()) {
         face = faces.next();
 
@@ -4719,7 +4720,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.fillFileFromSolution();
 
     //Fill the <GeometricModel>
-    this.setGeometricModel(this.discreteModel.getDomainTopology());
+    this.setGeometricModels(this.discreteModel.getDomainTopologies());
     this.fillFileFromGeometricModel();
 
     //Setting the data format
@@ -5153,7 +5154,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       IPoint3d vertex;
 
       //Loop over the faces of the triangulation
-      ListIterator<Face> faces = this.discreteModel.getDomainTopology().getFacesList().listIterator();
+      ListIterator<Face> faces = this.discreteModel.getDomainTopologies().get(1).getFacesList().listIterator();
       while (faces.hasNext()) {
         //This face
         face = faces.next();
@@ -5468,7 +5469,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       IPoint3d p2;
 
       //Loop over the edges
-      ListIterator<Edge> edges = this.getDiscreteModel().getDomainTopology().getEdgesList().listIterator();
+      ListIterator<Edge> edges = this.discreteModel.getDomainTopologies().get(1).getEdgesList().listIterator();
       while (edges.hasNext()) {
         //The current edge
         edge = edges.next();

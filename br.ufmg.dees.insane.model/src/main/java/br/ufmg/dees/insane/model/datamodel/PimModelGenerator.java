@@ -59,7 +59,7 @@ import java.util.Map.Entry;
  * A class performing the generation of a PIM discrete model from 
  * a data model.
  * @author Lapo Gori
- * @since july 2017
+ * @since july 2017, last modification august 2020 (Samir Silva Saliba)
  *
  */
 public class PimModelGenerator extends MeshfreeModelGenerator {
@@ -246,9 +246,11 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     }
     //The new half-edge data structure of the domain
     HalfEdgeDataStructure newHeds = this.getDataModel().getNodalDistribution().generateVertices(originalHeds);
-
+    HashMap<Integer, HalfEdgeDataStructure> domainTopologies = new HashMap<Integer, HalfEdgeDataStructure>();
+    domainTopologies.put(1, newHeds);
+    
     //Adding the new domain topology to the model
-    this.getDiscreteModel().setDomainTopology(newHeds);
+    this.getDiscreteModel().setDomainTopologies(domainTopologies);
 
     long endTime = System.currentTimeMillis();
     System.out.println("OPERATION SUCCEEDED");
@@ -259,7 +261,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
   @Override
   protected void generateNodes() {
 
-    HalfEdgeDataStructure heds = this.getDiscreteModel().getDomainTopology();
+    HalfEdgeDataStructure heds = this.getDiscreteModel().getDomainTopologies().get(1);
 
     System.out.println("2 - Generation of the nodes list");
     long startTime = System.currentTimeMillis();

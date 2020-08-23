@@ -222,7 +222,7 @@ import javanet.staxutils.StaxUtilsXMLOutputFactory;
 /**
  * A class for the persistence to or from XML files.
  * @author Lapo Gori
- * @since july 2017
+ * @since july 2017, last modification august 2020 (Samir Silva Saliba)
  *
  */
 public abstract class Persistence extends Observable implements Observer {
@@ -280,9 +280,9 @@ public abstract class Persistence extends Observable implements Observer {
   private ReturnMappingAlgorithm returnMappingAlgorithm;
 
   /**
-   * The geometric model.
+   * The map with geometric models.
    */
-  private HalfEdgeDataStructure geometricModel;
+  private HashMap<Integer, HalfEdgeDataStructure> geometricModels;
 
   /**
    * A list of materials.
@@ -995,7 +995,9 @@ public abstract class Persistence extends Observable implements Observer {
     if (geomModelElement != null) {
 
       //Initialization of the half-edge data structure
-      this.geometricModel = new HalfEdgeDataStructure();
+      this.geometricModels = new HashMap<Integer, HalfEdgeDataStructure>();
+      HalfEdgeDataStructure geometricModel = new HalfEdgeDataStructure();
+      this.geometricModels.put(1, geometricModel);
 
       //Fills the vertices list
       OMElement verticesListElement = geomModelElement.getFirstChildWithName(new QName(ns, Persistence.VERTEX_LIST));
@@ -1025,7 +1027,7 @@ public abstract class Persistence extends Observable implements Observer {
                 coord.setZ(Double.parseDouble(stk.nextToken()));
               }
               vertex.setCoords(coord);
-              this.geometricModel.addVertex(vertex);
+              this.geometricModels.get(1).addVertex(vertex);
               vertices.add(vertex);
               verticesMap.put(vertex.getId(), vertex);
             } // end of Read "<Coord>"
@@ -1037,7 +1039,7 @@ public abstract class Persistence extends Observable implements Observer {
       //Fills the edges list
       OMElement edgeListElement = geomModelElement.getFirstChildWithName(new QName(ns, Persistence.EDGE_LIST));
 
-      ConstructEdge opMe = new ConstructEdge(this.geometricModel);
+      ConstructEdge opMe = new ConstructEdge(this.geometricModels.get(1));
       OMElement aux2;
 
       // Read <EdgesList>
@@ -1149,7 +1151,7 @@ public abstract class Persistence extends Observable implements Observer {
       //Fills the faces list
       OMElement faceListElement = geomModelElement.getFirstChildWithName(new QName(ns, Persistence.FACE_LIST));
 
-      ConstructFace opMf = new ConstructFace(this.geometricModel);
+      ConstructFace opMf = new ConstructFace(this.geometricModels.get(1));
       OMElement xmlElement;
       OMElement xmlElementHole;
 
@@ -1192,10 +1194,10 @@ public abstract class Persistence extends Observable implements Observer {
                 }
 
                 // Adds the original face to the HEDS.
-                LinkedList<HalfEdge> hEdgesOriginalFaceList = this.geometricModel.getHalfEdgesToFace(edgesList);
+                LinkedList<HalfEdge> hEdgesOriginalFaceList = this.geometricModels.get(1).getHalfEdgesToFace(edgesList);
                 opMf.addFace(hEdgesOriginalFaceList);
                 //Adding this line to maintain the original labelling of the faces
-                this.geometricModel.getFacesList().getLast().setId(label);
+                this.geometricModels.get(1).getFacesList().getLast().setId(label);
 
               }
               // end of Read "<Incidence>"
@@ -1212,7 +1214,7 @@ public abstract class Persistence extends Observable implements Observer {
                   StringTokenizer ltk = new StringTokenizer(text, " \t\n\r");
                   int hIncidenceLenght = ltk.countTokens();
                   ArrayList<Edge> holeEdgeList = new ArrayList<Edge>();
-                  Face originalFace = this.geometricModel.getFacesList().getLast();
+                  Face originalFace = this.geometricModels.get(1).getFacesList().getLast();
 
                   // If it's not a circular hole
                   if (hIncidenceLenght != 1) {
@@ -1224,15 +1226,15 @@ public abstract class Persistence extends Observable implements Observer {
                       m++;
                     }
 
-                    LinkedList<HalfEdge> holeHEdgesList = this.geometricModel.getHalfEdgesToFace(holeEdgeList);
+                    LinkedList<HalfEdge> holeHEdgesList = this.geometricModels.get(1).getHalfEdgesToFace(holeEdgeList);
 
                     // Adds the face of the hole to the HEDS
                     opMf.addFace(holeHEdgesList);
-                    Face faceHole = this.geometricModel.getFacesList().getLast();
+                    Face faceHole = this.geometricModels.get(1).getFacesList().getLast();
 
                     // Kills the internal face and creates the hole on the
                     // original face
-                    CreateHole opKfme = new CreateHole(this.geometricModel);
+                    CreateHole opKfme = new CreateHole(this.geometricModels.get(1));
                     opKfme.makeHole(originalFace, faceHole);
 
                   } else {
@@ -1242,7 +1244,7 @@ public abstract class Persistence extends Observable implements Observer {
 
                     // Kills the internal face and creates the hole on the
                     // original face
-                    CreateHole opKfme = new CreateHole(this.geometricModel);
+                    CreateHole opKfme = new CreateHole(this.geometricModels.get(1));
                     opKfme.makeCircularHole(originalFace, edge);
 
                   }
@@ -5167,9 +5169,9 @@ public abstract class Persistence extends Observable implements Observer {
     OMElement elmEdgesList = fac.createOMElement("EdgeList", omNs);
     OMElement elmFacesList = fac.createOMElement("FaceList", omNs);
 
-    for (int i = 0; i < this.geometricModel.getVerticesList().size(); i++) {
-      Vertex vertex = (Vertex) this.geometricModel.getVerticesList().get(i);
-      String label = this.geometricModel.getVerticesList().get(i).getId();
+    for (int i = 0; i < this.geometricModels.get(1).getVerticesList().size(); i++) {
+      Vertex vertex = (Vertex) this.geometricModels.get(1).getVerticesList().get(i);
+      String label = this.geometricModels.get(1).getVerticesList().get(i).getId();
 
       // Creating elements "Vertex"
       OMElement elmVertex = fac.createOMElement("Vertex", omNs);
@@ -5183,8 +5185,8 @@ public abstract class Persistence extends Observable implements Observer {
     }
 
     // Checks the edge`s shape
-    for (int i = 0; i < this.geometricModel.getEdgesList().size(); i++) {
-      Edge edge = (Edge) this.geometricModel.getEdgesList().get(i);
+    for (int i = 0; i < this.geometricModels.get(1).getEdgesList().size(); i++) {
+      Edge edge = (Edge) this.geometricModels.get(1).getEdgesList().get(i);
       String label = edge.getId();
       String shape = edge.toString();
       Vertex vS = edge.getVStart();
@@ -5237,8 +5239,8 @@ public abstract class Persistence extends Observable implements Observer {
       elmEdgesList.addChild(elmEdge);
     }
 
-    for (int i = 0; i < this.geometricModel.getFacesList().size(); i++) {
-      Face face = (Face) this.geometricModel.getFacesList().get(i);
+    for (int i = 0; i < this.geometricModels.get(1).getFacesList().size(); i++) {
+      Face face = (Face) this.geometricModels.get(1).getFacesList().get(i);
 
       String facesIncidence = "";
       String auxFacesIncidence;
@@ -5261,7 +5263,7 @@ public abstract class Persistence extends Observable implements Observer {
       OMElement elmFace = fac.createOMElement("Face", omNs);
       OMElement elmIncidence = fac.createOMElement("EdgeIncidence", omNs);
       elmIncidence.setText(facesIncidence);
-      String label = this.geometricModel.getFacesList().get(i).getId();
+      String label = this.geometricModels.get(1).getFacesList().get(i).getId();
       elmFace.addAttribute("label", "" + label, null);
       elmFace.addChild(elmIncidence);
       elmFacesList.addChild(elmFace);
@@ -5314,21 +5316,37 @@ public abstract class Persistence extends Observable implements Observer {
   public void setSolution(Solution solution) {
     this.solution = solution;
   }
+  
+//  /**
+//   * Return the geometric model.
+//   * @return the half-edge data structure representing the geometric model
+//   */
+//  public HalfEdgeDataStructure getGeometricModel() {
+//    return geometricModel;
+//  }
+//
+//  /**
+//   * Set the geometric model.
+//   * @param heds the half-edge data structure to set
+//   */
+//  public void setGeometricModel(HalfEdgeDataStructure heds) {
+//    this.geometricModel = heds;
+//  }
 
   /**
-   * Return the geometric model.
-   * @return the half-edge data structure representing the geometric model
+   * Return the geometric models.
+   * @return the map with the half-edges data structure representing the geometric models
    */
-  public HalfEdgeDataStructure getGeometricModel() {
-    return geometricModel;
+  public HashMap<Integer, HalfEdgeDataStructure> getGeometricModels() {
+    return geometricModels;
   }
 
   /**
-   * Set the geometric model.
-   * @param heds the half-edge data structure to set
+   * Set the geometric models.
+   * @param geometricModels the half-edges data structures to set
    */
-  public void setGeometricModel(HalfEdgeDataStructure heds) {
-    this.geometricModel = heds;
+  public void setGeometricModels(HashMap<Integer, HalfEdgeDataStructure> geometricModels) {
+    this.geometricModels = geometricModels;
   }
 
   /**

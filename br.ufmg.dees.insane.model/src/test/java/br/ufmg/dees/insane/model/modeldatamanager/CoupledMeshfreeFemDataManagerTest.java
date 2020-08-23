@@ -1,5 +1,7 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import static org.junit.Assert.assertEquals;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.ConstrainedDelaunay;
@@ -16,7 +18,9 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CsPimTriangular2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPim;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -125,13 +129,12 @@ public class CoupledMeshfreeFemDataManagerTest {
 
     // Model informations
     AnalysisModel am = new PlaneStressMeshfree();
-    ProblemDriver pd = new SmoothedPim();
     ConstitutiveModel cm = new LinearElasticConstModel();
     Degeneration dg = new PrescribedDegeneration();
     
     // Elements
     Element e7 = new Triangular();
-    e7.setLabel("7");
+    e7.setLabel("11");
     e7.addNode(n6);
     e7.addNode(n12);
     e7.addNode(n11);
@@ -139,7 +142,7 @@ public class CoupledMeshfreeFemDataManagerTest {
     e7.setConstitutiveModel(cm);
     e7.addDegeneration(dg);
     Element e16 = new Triangular();
-    e16.setLabel("16");
+    e16.setLabel("12");
     e16.addNode(n6);
     e16.addNode(n7);
     e16.addNode(n12);
@@ -147,7 +150,7 @@ public class CoupledMeshfreeFemDataManagerTest {
     e16.setConstitutiveModel(cm);
     e16.addDegeneration(dg);
     Element e11 = new Triangular();
-    e11.setLabel("11");
+    e11.setLabel("24");
     e11.addNode(n7);
     e11.addNode(n13);
     e11.addNode(n12);
@@ -155,7 +158,7 @@ public class CoupledMeshfreeFemDataManagerTest {
     e11.setConstitutiveModel(cm);
     e11.addDegeneration(dg);
     Element e19 = new Triangular();
-    e19.setLabel("19");
+    e19.setLabel("22");
     e19.addNode(n7);
     e19.addNode(n8);
     e19.addNode(n13);
@@ -163,7 +166,7 @@ public class CoupledMeshfreeFemDataManagerTest {
     e19.setConstitutiveModel(cm);
     e19.addDegeneration(dg);
     Element e21 = new Triangular();
-    e21.setLabel("21");
+    e21.setLabel("23");
     e21.addNode(n8);
     e21.addNode(n14);
     e21.addNode(n13);
@@ -171,7 +174,7 @@ public class CoupledMeshfreeFemDataManagerTest {
     e21.setConstitutiveModel(cm);
     e21.addDegeneration(dg);
     Element e22 = new Triangular();
-    e22.setLabel("22");
+    e22.setLabel("7");
     e22.addNode(n13);
     e22.addNode(n14);
     e22.addNode(n18);
@@ -179,7 +182,7 @@ public class CoupledMeshfreeFemDataManagerTest {
     e22.setConstitutiveModel(cm);
     e22.addDegeneration(dg);
     Element e24 = new Triangular();
-    e24.setLabel("24");
+    e24.setLabel("3");
     e24.addNode(n12);
     e24.addNode(n20);
     e24.addNode(n17);
@@ -238,9 +241,12 @@ public class CoupledMeshfreeFemDataManagerTest {
     femHeds = delaunay.fillHalfEdge();
     
     coupledModel = new CoupledSmoothedPimMeshfreeFemModel();
+    //IntegrationDomainStrategy intDomStrategy = new NsPim2dStrategy();
+    //IntegrationDomainStrategy intDomStrategy = new EsPim2dStrategy();
     IntegrationDomainStrategy intDomStrategy = new CsPimTriangular2dStrategy();
     ((CsPimTriangular2dStrategy) intDomStrategy).setNumberOfCells(1);
     
+    ProblemDriver pd = new SmoothedPim();
     coupledModel.setGlobalAnalysisModel(am);
     coupledModel.setProblemDriver(pd);
     coupledModel.add(cm);
@@ -249,71 +255,71 @@ public class CoupledMeshfreeFemDataManagerTest {
     coupledModel.setIntegrationDomainStragtegy(intDomStrategy);
   }
   
-//  @Test
-//  public void testDetermineRegions() {
-//    CoupledMeshfreeFemDataManager cmfdm = new CoupledMeshfreeFemDataManager(this.coupledModel);
-//    ArrayList<Element> elemList = new ArrayList<Element>();
-//    elemList.add(this.eList.get(0));
-//    cmfdm.determineRegions(elemList);
-//    elemList.add(this.eList.get(5));
-//    cmfdm.determineRegions(elemList);
-//    elemList.add(this.eList.get(4));
-//    cmfdm.determineRegions(elemList);
-//    elemList.add(this.eList.get(2));
-//    elemList.add(this.eList.get(3));
-//    cmfdm.determineRegions(elemList);
-//    elemList.add(this.eList.get(1));
-//    cmfdm.determineRegions(elemList);
-//    elemList.add(this.eList.get(6));
-//    cmfdm.determineRegions(elemList);
-//  }
-  
-  
-//  @Test
-//  public void testFindEdgeBoundaryMeshfreeRegion() {
-//    // Edges boundary meshefree region
-//    e1 = new Edge(v6, v7);
-//    e2 = new Edge(v12, v11);
-//    e3 = new Edge(v11, v6);
-//    e4 = new Edge(v7, v8);
-//    e5 = new Edge(v18, v12);
-//    e6 = new Edge(v14, v18);
-//    e7 = new Edge(v8, v14);
-//    
-//    // Edges list
-//    LinkedList<Edge> eList = new LinkedList<Edge>();
-//    eList.add(e1);
-//    eList.add(e2);
-//    eList.add(e3);
-//    eList.add(e4);
-//    eList.add(e5);
-//    eList.add(e6);
-//    eList.add(e7);
-//    
-//    CoupledMeshfreeFemDataManager cmfdm = new CoupledMeshfreeFemDataManager();
-//    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T21"));
-//    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T16"));
-//    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T7"));
-//    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T11"));
-//    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T19"));
-//    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T28"));
-//    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T22"));
-//    
-//    int numberOfTheCorrectEdgesOnBondary = 0;
-//
-//    for (Edge edge : cmfdm.getEdgeBoundaryList()) {
-//      boolean isTheSame = false;
-//      Iterator<Edge> edgeList = eList.iterator();
-//      while (edgeList.hasNext() && !isTheSame) {
-//        Edge edgeTest = (Edge) edgeList.next();
-//        isTheSame = edgeTest.isSimilarTo(edge);
-//        if (isTheSame) {
-//          numberOfTheCorrectEdgesOnBondary ++;
-//        }
-//      }
-//    }
-//    assertEquals(numberOfTheCorrectEdgesOnBondary, cmfdm.getEdgeBoundaryList().size(), 0);
-//  }
+  //  @Test
+  //  public void testDetermineRegions() {
+  //    CoupledMeshfreeFemDataManager cmfdm = new CoupledMeshfreeFemDataManager(this.coupledModel);
+  //    ArrayList<Element> elemList = new ArrayList<Element>();
+  //    elemList.add(this.eList.get(0));
+  //    cmfdm.determineRegions(elemList);
+  //    elemList.add(this.eList.get(5));
+  //    cmfdm.determineRegions(elemList);
+  //    elemList.add(this.eList.get(4));
+  //    cmfdm.determineRegions(elemList);
+  //    elemList.add(this.eList.get(2));
+  //    elemList.add(this.eList.get(3));
+  //    cmfdm.determineRegions(elemList);
+  //    elemList.add(this.eList.get(1));
+  //    cmfdm.determineRegions(elemList);
+  //    elemList.add(this.eList.get(6));
+  //    cmfdm.determineRegions(elemList);
+  //  }
+    
+    
+  //  @Test
+  //  public void testFindEdgeBoundaryMeshfreeRegion() {
+  //    // Edges boundary meshefree region
+  //    e1 = new Edge(v6, v7);
+  //    e2 = new Edge(v12, v11);
+  //    e3 = new Edge(v11, v6);
+  //    e4 = new Edge(v7, v8);
+  //    e5 = new Edge(v18, v12);
+  //    e6 = new Edge(v14, v18);
+  //    e7 = new Edge(v8, v14);
+  //    
+  //    // Edges list
+  //    LinkedList<Edge> eList = new LinkedList<Edge>();
+  //    eList.add(e1);
+  //    eList.add(e2);
+  //    eList.add(e3);
+  //    eList.add(e4);
+  //    eList.add(e5);
+  //    eList.add(e6);
+  //    eList.add(e7);
+  //    
+  //    CoupledMeshfreeFemDataManager cmfdm = new CoupledMeshfreeFemDataManager();
+  //    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T21"));
+  //    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T16"));
+  //    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T7"));
+  //    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T11"));
+  //    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T19"));
+  //    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T28"));
+  //    cmfdm.findEdgeBoundaryMeshfreeRegion(this.femHeds.getFace("T22"));
+  //    
+  //    int numberOfTheCorrectEdgesOnBondary = 0;
+  //
+  //    for (Edge edge : cmfdm.getEdgeBoundaryList()) {
+  //      boolean isTheSame = false;
+  //      Iterator<Edge> edgeList = eList.iterator();
+  //      while (edgeList.hasNext() && !isTheSame) {
+  //        Edge edgeTest = (Edge) edgeList.next();
+  //        isTheSame = edgeTest.isSimilarTo(edge);
+  //        if (isTheSame) {
+  //          numberOfTheCorrectEdgesOnBondary ++;
+  //        }
+  //      }
+  //    }
+  //    assertEquals(numberOfTheCorrectEdgesOnBondary, cmfdm.getEdgeBoundaryList().size(), 0);
+  //  }
   
   @Test
   public void testModifyCoupledMeshfreeFemModel() {
@@ -324,30 +330,32 @@ public class CoupledMeshfreeFemDataManagerTest {
     HashSet<Element> elemList3 = new HashSet<Element>();
     HashSet<Element> elemList4 = new HashSet<Element>();
     HashSet<Element> elemList5 = new HashSet<Element>();
-    elemList0.add(this.eList.get(0));
-    elemList3.add(this.eList.get(6));
+    elemList0.add(this.eList.get(0)); // face 7: 6 - 12 - 11
+    elemList0.add(this.eList.get(6)); // face 24: 12 - 20 - 17
     cmfdm.modifyCoupledMeshfreeFemModel(elemList0);
-    elemList1.add(this.eList.get(5));
+    elemList1.add(this.eList.get(5)); // face 22: 13 - 14 - 18
     cmfdm.modifyCoupledMeshfreeFemModel(elemList1);
-    elemList2.add(this.eList.get(4));
+    elemList2.add(this.eList.get(4)); // face 21: 8 - 14 - 13
     cmfdm.modifyCoupledMeshfreeFemModel(elemList2);
-    elemList3.add(this.eList.get(2));
-    elemList3.add(this.eList.get(3));
+    elemList3.add(this.eList.get(2)); // face 16: 6 - 7 - 12
+    elemList3.add(this.eList.get(3)); // face 19: 7 - 8 - 13
     cmfdm.modifyCoupledMeshfreeFemModel(elemList3);
-    elemList4.add(this.eList.get(1));
+    elemList4.add(this.eList.get(1)); // face 11: 7 - 13 - 12
     cmfdm.modifyCoupledMeshfreeFemModel(elemList4);
-    elemList5.add(this.eList.get(7));
+    elemList5.add(this.eList.get(7)); // face 28: 13 - 18 - 12
     cmfdm.modifyCoupledMeshfreeFemModel(elemList5);
+    
+    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getMeshfreeHE().size(), 2, 0);
 
-//    System.out.println(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomains().size());
-//    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-6").getIntegrationCells().size(), 6, 0);
-//    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-7").getIntegrationCells().size(), 8, 0);
-//    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-8").getIntegrationCells().size(), 6, 0);
-//    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-11").getIntegrationCells().size(), 4, 0);
-//    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-12").getIntegrationCells().size(), 10, 0);
-//    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-13").getIntegrationCells().size(), 10, 0);
-//    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-14").getIntegrationCells().size(), 6, 0);
-//    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-18").getIntegrationCells().size(), 6, 0);
+  //    System.out.println(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomains().size());
+  //    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-6").getIntegrationCells().size(), 6, 0);
+  //    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-7").getIntegrationCells().size(), 8, 0);
+  //    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-8").getIntegrationCells().size(), 6, 0);
+  //    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-11").getIntegrationCells().size(), 4, 0);
+  //    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-12").getIntegrationCells().size(), 10, 0);
+  //    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-13").getIntegrationCells().size(), 10, 0);
+  //    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-14").getIntegrationCells().size(), 6, 0);
+  //    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-18").getIntegrationCells().size(), 6, 0);
   }
   
 
