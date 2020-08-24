@@ -186,6 +186,11 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
 
   }
   
+  /**
+   * Mounts the positive fourth order tensor P+ from the deformation matrix.
+   * @param def Deformation matrix.
+   * @return Fourth-order P+ tensor.
+   */
   public Tensor getPPos(IMatrix def) {
     IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(def);
     IMatrix values = r3.getD();
@@ -208,6 +213,12 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     return p;
   }
 
+  
+  /**
+   * Mounts the negative fourth order tensor P- from the deformation matrix.
+   * @param def Deformation matrix.
+   * @return Fourth-order P- tensor.
+   */
   public Tensor getPNeg(IMatrix def) {
     Tensor pPos = this.getPPos(def);
     Tensor pNeg = new Tensor(4);
@@ -216,16 +227,31 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     return pNeg;
   }
   
+  /**
+   * Negative ramp function.
+   * @param x Double.
+   * @return  f(x) = (|x| - x)/2
+   */
   private double negativeRampFunction (double x) {
     double value = Math.abs(x) - x;
     return value / 2;
   }
   
+  /**
+   * Positive ramp function.
+   * @param x Double.
+   * @return  f(x) = (|x| + x)/2
+   */
   private double positiveRampFunction (double x) {
     double value = Math.abs(x) + x;
     return value / 2;
   }
 
+  /**
+   * The Heaviside function.
+   * @param x Double.
+   * @return 0, if x < 0; 0.5, if x = 0; 1.0, if x >0.
+   */
   private double heaviside(double x) {
     if (x < 0) {
       return 0;
@@ -236,6 +262,10 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     }
   }
   
+  /**
+   * Mounts the fourth-order tensor resulting from the Kronecker product between two identity matrices.
+   * @return The fourth-order tensor.
+   */
   private Tensor identityProductKronecker() {
     IMatrix k = new IMatrix(3,3);
     k.setIdentity();
@@ -300,6 +330,14 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     previous.put(StgPfMieheConstModel.ACTIVE_TR_STRAINS, cv.get(StgPfMieheConstModel.ACTIVE_TR_STRAINS));
   }
   
+  /**
+   * This method mounts fourth-order constitutive tangent tensor.
+   * @param am Analysis Model.
+   * @param mat Material.
+   * @param cv A hashmap with constitutive model values.
+   * @return The fourth-order constitutive tensor.
+   * @throws Exception
+   */
   private Tensor mountTensorCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
     double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
