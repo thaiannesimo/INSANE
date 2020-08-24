@@ -118,9 +118,9 @@ public abstract class AreaMeshing {
     Shape shape = Shapes.getShapeForMeshGeneration(Shapes.SURFACE, elementType, elementGeometry, 
         model);
     
-    if (surfaceGeometry.isInternal()) {   //@ acrescentado para garantir tratamento correto a 
-       internal = true;                   //@   superfícies internas de delimitação de volume.
-    }
+//    if (surfaceGeometry.isInternal()) {   //@ acrescentado para garantir tratamento correto a 
+//       internal = true;                   //@   superfícies internas de delimitação de volume.
+//    }
 
     int elementsCount = model.getElementsList().size();
 
@@ -294,18 +294,14 @@ public abstract class AreaMeshing {
       e.setShape(shape);
       row.add(e);
       surfaceGeometry.add(e);
-      
-      //@ acrescentado condicional para atribuir elementos ao modelo apenas se forem do contorno
-      if (!surfaceGeometry.isInternal()) {
-        model.add(e);                  //@ novo elemento de superfície acrescentado ao modelo
-      }
+      model.add(e);                  //@ novo elemento de superfície acrescentado ao modelo
       
       if (elementGeometry.equals(Shapes.TRIANGULAR)) {
         e1.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
         e1.setAnalysisModel(model.getGlobalAnalysisModel());
         e1.setProblemDriver(model.getProblemDriver());
         e1.setShape(shape);
-        model.add(e1);        //@ acrescentar condicional (interno) aqui se for utilizar para 3D
+        model.add(e1);        
         row.add(e1);
         surfaceGeometry.add(e1);
 
@@ -313,7 +309,7 @@ public abstract class AreaMeshing {
         e2.setAnalysisModel(model.getGlobalAnalysisModel());
         e2.setProblemDriver(model.getProblemDriver());
         e2.setShape(shape);
-        model.add(e2);        //@ acrescentar condicional (interno) aqui se for utilizar para 3D
+        model.add(e2);        
         row.add(e2);
         surfaceGeometry.add(e2);
 
@@ -321,7 +317,7 @@ public abstract class AreaMeshing {
         e3.setAnalysisModel(model.getGlobalAnalysisModel());
         e3.setProblemDriver(model.getProblemDriver());
         e3.setShape(shape);
-        model.add(e3);        //@ acrescentar condicional (interno) aqui se for utilizar para 3D
+        model.add(e3);        
         row.add(e3);
         surfaceGeometry.add(e3);
       }

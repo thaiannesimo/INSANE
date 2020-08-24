@@ -124,8 +124,11 @@ public class AreaMeshingType3 extends AreaMeshing {
 
       createNodesForGivenRow(model, surfaceGeometry, getLayersForElements(), rightLayer,
           finalLayer, leftLayer, nodesinternal, nodesactive, previousRow, row);
-      createElementsForGivenRow(model, surfaceGeometry, elementsinternal, elementsactive,
-          previousRow, row);
+      
+      if (!surfaceGeometry.isInternal()) {
+        createElementsForGivenRow(model, surfaceGeometry, elementsinternal, elementsactive,
+            previousRow, row);
+      }
 
       r++;
 

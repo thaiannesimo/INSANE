@@ -52,8 +52,8 @@ import java.util.ArrayList;
  */
 public class Bem3DBar extends BemModelInstance {
 
-  private static double dE = 2900.0;
-  private static double dNu = 0.15;
+  private static double dE = 2500.0;
+  private static double dNu = 0.3;
 
   // ----------------------------------------------
 
@@ -65,7 +65,7 @@ public class Bem3DBar extends BemModelInstance {
   // ----------------------------------------------
 
   private static boolean tensionLoad = true;
-  private static Double f1 = 2500.0 / (lengthx * lengthz);
+  private static Double f1 = 25000.0 / (lengthx * lengthz);
 
   private static boolean shearLoad = false;
   private static Double f2 = -300.0 / (lengthx * lengthz);
