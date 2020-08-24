@@ -35,6 +35,8 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
   
   public static final String TR_STRAINS = "TR_STRAINS";
   
+  public static final String ACTIVE_TR_STRAINS = "ACTIVE_TR_STRAINS";
+  
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
@@ -65,19 +67,24 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, e);
     
     //Calculating the strain tensor
-    IMatrix defMatrix = am.getActiveInternalVariablesTensor(e);
-    Tensor def = new Tensor(2);
-    def.setTensor(defMatrix);
-    double tr = def.trace();
+    Tensor c = this.mountTensorCt(am, mat, cv);
+    IMatrix compDefMatrix = ((PhaseFieldStaggeredAnalysisModel) am).getInternalVariablesTensor(e, c);
+    Tensor compDef = new Tensor(2);
+    compDef.setTensor(compDefMatrix);
+    double tr = compDef.trace();
     cv.put(StgPfMieheConstModel.TR_STRAINS, tr);
+    double actTr = e.getElement(0) + e.getElement(1);
+    cv.put(StgPfMieheConstModel.ACTIVE_TR_STRAINS, actTr);
     
     //Getting P positive and negative tensors
     Tensor pPos = (Tensor) cv.get(StgPfMieheConstModel.P_POSITIVE);
     Tensor pNeg = (Tensor) cv.get(StgPfMieheConstModel.P_NEGATIVE);
     
     //Calculating positive and negative deformations
-    Tensor defPos = pPos.ijkldotkl(def);
-    Tensor defNeg = pNeg.ijkldotkl(def);
+    Tensor defPos = pPos.ijkldotkl(compDef);
+    defPos.setValue(3, 3, 0);
+    Tensor defNeg = pNeg.ijkldotkl(compDef);
+    defNeg.setValue(3, 3, 0);
     
     //Calculating the strain energies
     double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
@@ -85,17 +92,17 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
     double mi = (Double) mat.getShearModulus();
     double psi0Pos = defPos.ijdotij(defPos).getValue() * mi;
-    psi0Pos += 0.5 * lambda * this.positiveRampFunction(tr) * this.positiveRampFunction(tr);
+    psi0Pos += 0.5 * lambda * this.positiveRampFunction(tr) * actTr;
     cv.put(StgPfMieheConstModel.PSI0_POSITIVE, psi0Pos);
     
     double psi0Neg = defNeg.ijdotij(defNeg).getValue() * mi;
-    psi0Neg += 0.5 * lambda * this.negativeRampFunction(tr) * this.negativeRampFunction(tr);
+    psi0Neg += 0.5 * lambda * -1 * this.negativeRampFunction(tr) * actTr;
     cv.put(StgPfMieheConstModel.PSI0_NEGATIVE, psi0Neg);
     
     //Updating P positive and negative
     if ((psi0Pos + psi0Neg) > 0) {
-    pPos = this.getPPos(defMatrix);
-    pNeg = this.getPNeg(defMatrix);
+    pPos = this.getPPos(compDefMatrix);
+    pNeg = this.getPNeg(compDefMatrix);
     cv.put(StgPfMieheConstModel.P_POSITIVE, pPos);
     cv.put(StgPfMieheConstModel.P_NEGATIVE, pNeg);
     }
@@ -120,13 +127,13 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
     double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
     
-    sigma.add(pPos.ijkldotkl(def));
+    sigma.add(pPos.ijkldotkl(compDef));
     sigma.scale(2 * mi);
     sigma.add(idTensor.scale2(lambda * this.heaviside(tr) * tr));
     sigma.scale(g.getFunctionValue(phi));
     sigma.add(idTensor.scale2(lambda * this.heaviside(-1 * tr) * tr));
     Tensor aux = new Tensor(2);
-    aux = pNeg.ijkldotkl(def);
+    aux = pNeg.ijkldotkl(compDef);
     aux.scale(2 * mi);
     sigma.add(aux);
     
@@ -259,6 +266,7 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     symmetric = symmetric.symmetricIdentity();
     previous.put(StgPfMieheConstModel.P_POSITIVE, symmetric);
     previous.put(StgPfMieheConstModel.TR_STRAINS, 0.0);
+    previous.put(StgPfMieheConstModel.ACTIVE_TR_STRAINS, 0.0);
     
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, new IVector(3));
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, 0.0);
@@ -271,6 +279,7 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     cv.put(StgPfMieheConstModel.P_NEGATIVE, new Tensor(4));
     cv.put(StgPfMieheConstModel.P_POSITIVE, symmetric);
     cv.put(StgPfMieheConstModel.TR_STRAINS, 0.0);
+    cv.put(StgPfMieheConstModel.ACTIVE_TR_STRAINS, 0.0);
 
   }
 
@@ -288,16 +297,39 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     previous.put(StgPfMieheConstModel.PSI0_NEGATIVE, cv.get(StgPfMieheConstModel.PSI0_NEGATIVE));
     previous.put(StgPfMieheConstModel.PSI0_POSITIVE, cv.get(StgPfMieheConstModel.PSI0_POSITIVE));
     previous.put(StgPfMieheConstModel.TR_STRAINS, cv.get(StgPfMieheConstModel.TR_STRAINS));
+    previous.put(StgPfMieheConstModel.ACTIVE_TR_STRAINS, cv.get(StgPfMieheConstModel.ACTIVE_TR_STRAINS));
+  }
+  
+  private Tensor mountTensorCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    this.check(am, mat);
+    double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
+    double v = (Double) mat.getMaterialValues(Material.POISSON);
+    double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
+    double mi = (Double) mat.getShearModulus();
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    Tensor pPos = (Tensor) cv.get(StgPfMieheConstModel.P_POSITIVE);
+    Tensor pNeg = (Tensor) cv.get(StgPfMieheConstModel.P_NEGATIVE);
+    double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+    double tr = (Double) cv.get(StgPfMieheConstModel.TR_STRAINS);
+    Tensor c = new Tensor(4);
+    c = this.identityProductKronecker();
+    c.scale(lambda * this.heaviside(tr));
+    c.add(pPos.scale2(2 * mi));
+    c.scale(g.getFunctionValue(phi));
+    c.add(pNeg.scale2(2 * mi));
+    c.add(this.identityProductKronecker().scale2(lambda * this.heaviside(-1 * tr)));
+    
+    return c;
   }
 
   @Override
   public int getNumberOfVariables() {
-    return 11;
+    return 12;
   }
 
   @Override
   public int getNumberOfPreviousVariables() {
-    return 11;
+    return 12;
   }
 
   @Override
