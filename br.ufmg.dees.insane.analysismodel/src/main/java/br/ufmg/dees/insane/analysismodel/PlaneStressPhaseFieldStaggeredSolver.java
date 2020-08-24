@@ -111,6 +111,16 @@ public class PlaneStressPhaseFieldStaggeredSolver extends PlaneStress implements
     
     return c;
   }
+  
+  public IMatrix getInternalVariablesTensor(IVector a, Tensor b) {
+    IMatrix tensor = new IMatrix(3, 3);
+    tensor.setElement(0, 0, a.getElement(0));
+    tensor.setElement(0, 1, a.getElement(2) / 2.0);
+    tensor.setElement(1, 1, a.getElement(1));
+    tensor.setElement(1, 0, a.getElement(2) / 2.0);
+    tensor.setElement(2, 2, -1 * (b.getValue(3, 3, 1, 1) * a.getElement(0) + b.getValue(3, 3, 2, 2) * a.getElement(1)) / b.getValue(3, 3, 3, 3));
+    return tensor;
+  }
 
 
   

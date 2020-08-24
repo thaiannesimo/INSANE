@@ -66,5 +66,13 @@ public interface PhaseFieldStaggeredAnalysisModel {
    */
   public IMatrix reduceSolidToMatrix(Tensor tensor);
   
+  /**
+   * This method mounts the complete strain tensor.
+   * @param a Strains vector, in Voigt notation.
+   * @param b Constitutive tensor.
+   * @return The complete strain tensor.
+   */
+  public IMatrix getInternalVariablesTensor(IVector a, Tensor b);
+  
 
 }
