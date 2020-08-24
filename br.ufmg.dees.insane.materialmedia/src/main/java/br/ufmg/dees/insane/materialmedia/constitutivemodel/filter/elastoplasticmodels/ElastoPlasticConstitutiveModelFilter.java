@@ -75,6 +75,11 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public static final String Y = "Y";  
   public static final String PSI_0 = "PSI_0";  
   public static final double ZERO = 0.00000000001;
+  public static final String P_POSITIVE = "P_POSITIVE";  
+  public static final String P_NEGATIVE = "P_NEGATIVE";  
+  public static final String PSI0_POSITIVE = "PSI0_POSITIVE";  
+  public static final String PSI0_NEGATIVE = "PSI0_NEGATIVE";  
+  public static final String TR_STRAINS = "TR_STRAINS";
 
   /** Constructs this Constitutive Model. */
   public ElastoPlasticConstitutiveModelFilter() {
