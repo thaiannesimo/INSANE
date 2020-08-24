@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.solution.Solution;
  */
 public class BemModelCreator {
 
-  /**
+  /**.
    * @param solution A Solution.
    * @param discretizationFactor An integer defining the overall 
    *        discretization factor.
@@ -65,7 +65,6 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEIV)) {
       modI = new BemReissnerPseudoMushroomPlate4();
     }
-
     // ----------------------------------------------------------------
 
     if (Solver.getProblem().equals(ModelSelector.BEM_POTENTIAL_RECTANGULAR_STRIP)) {
@@ -74,7 +73,6 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_POTENTIAL_3D_BAR)) {
       modI = new BemPotential3DBar();
     }
-
     // ----------------------------------------------------------------
 
     if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_1)) {
@@ -122,7 +120,6 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_PANEL_L_1)) {
       modI = new BemPanelL1();
     }
-    
     // ----------------------------------------------------------------
 
     if (Solver.getProblem().equals(ModelSelector.BEM_I_TUNNEL1)) {
@@ -137,7 +134,6 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL_REGIONSWELLING)) {
       modI = new BemICircularTunnelRegionSwelling();
     }
-
     // ----------------------------------------------------------------
 
     if (Solver.getProblem().equals(ModelSelector.BEM_3D_RECTANGULAR_STRIP_8)) {
@@ -149,16 +145,12 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4)) {
       modI = new Bem3DPressurizedCylinder4();
     }
-    if (Solver.getProblem().equals(ModelSelector.BEM_3D_BAR_1)) {
-      modI = new Bem3DBar();
-    }
     if (Solver.getProblem().equals(ModelSelector.BEM_3D_RECTANGULAR_PLATE)) {
       modI = new Bem3DRectangularPlate();
     }        
-    
-    
-    
-    
+    if (Solver.getProblem().equals(ModelSelector.BEM_3D_BAR_1)) {
+      modI = new Bem3DBar();
+    }    
     // ----------------------------------------------------------------
     
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_PETERSSON1981)) {
@@ -182,18 +174,23 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_BENDING_TEST)) {
       modI = new BemCsdaBendingTest();
     }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_GARCIAALVAREZETAL2012_WITH_INCLINED_CELL)) {
+    if (Solver.getProblem().equals(
+        ModelSelector.BEM_CSDA_GARCIAALVAREZETAL2012_WITH_INCLINED_CELL)) {
       modI = new BemCsdaGarciaAlvarezetal2012WithInclinedCell();
     }
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_GALVEZ1998)) {
       modI = new BemCsdaGalvez1998();
     }
-
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLE_TEST)) {
+      modI = new BemCsdaSimpleTest();
+    }
     // ----------------------------------------------------------------
-
+    
     if (modI == null) {
       throw new UnsupportedOperationException("\n\nUndefined model for BEM analysis. \n\n");
     }
+    
+    // ================================================================
     
     long startTime = System.currentTimeMillis();
     
@@ -204,8 +201,9 @@ public class BemModelCreator {
     long endTime = System.currentTimeMillis();
     float seconds = (endTime - startTime) / 1000F;
 
-    // ----------------------------------------------------------------
+    // ================================================================
 
+    
     BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
 
     pd.setFirstBIE(Solver.getFirstBie().toString(), 

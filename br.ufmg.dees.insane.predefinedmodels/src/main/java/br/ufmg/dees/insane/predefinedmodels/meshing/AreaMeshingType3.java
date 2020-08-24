@@ -117,7 +117,7 @@ public class AreaMeshingType3 extends AreaMeshing {
 
       AreaMeshingLayer previousRow = getLayersForElements().get(r - 1);
       AreaMeshingLayer row = new AreaMeshingLayer();      //@ cria a nova layer de divisão
-      if (!initialRow.hasOpenSides()) {   //@  ????????
+      if (!initialRow.hasOpenSides()) {   
         row.setOpenSides(false);
       }
       getLayersForElements().add(row);      //@  acrescenta espaço nessa ArrayList
@@ -158,6 +158,10 @@ public class AreaMeshingType3 extends AreaMeshing {
 
     Integer numberOfRows = rightLayer.getElementsList().size();     //@ num. de divisões depende do num de elem. da linha da direita
     int rowIndex = layersForCells.indexOf(row);
+    
+    if (surfaceGeometry.isInternal()) {     //@ -- acrescentado para tratamendo diferente para nós
+      internal = true;                      //@    em superf. que delimitam volume (não p/ modelo)
+    }                                       //@    checar se causa problema em análise 2D e FEM (?)
 
     for (Integer nodeIndex = 0; nodeIndex < numberOfNodes; nodeIndex++) {   //@ para cada nó da nova linha virtual
 
@@ -197,7 +201,7 @@ public class AreaMeshingType3 extends AreaMeshing {
             n.setLabel("" + nodesCount);
             ((BemNode) n).setInternal(internal);
             ((BemNode) n).setActive(active);
-            if (!internal) {                    //@ desnecessário ???
+            if (!internal) {                 
               n.setNodeValues(Node.RESTRAINTS, surfaceGeometry.displacementPrescribed());
             }
           }
@@ -208,10 +212,13 @@ public class AreaMeshingType3 extends AreaMeshing {
             n.setNodeValues(Node.RESTRAINTS, surfaceGeometry.displacementPrescribed());
           }
 
-          model.add(n);           //@ adiciona nó ao modelo, à linha de divisão e à superfície
           row.add(n);
           surfaceGeometry.add(n);
 
+          if (!internal) {          //@ --- acrescentado: se nó interno, não adicionar ao modelo
+            model.add(n);
+          }                         //@    checar se causará problemas em análises 2D e FEM (?)
+          
         } else {
           row.add(finalLayer.getNodesList().get(numberOfNodes - 1 - nodeIndex));
         }
@@ -219,7 +226,7 @@ public class AreaMeshingType3 extends AreaMeshing {
     }
 
     int aux = 0;
-    if (!row.hasOpenSides()) {        //@  ?????
+    if (!row.hasOpenSides()) {        
       aux = -1;
     }
 

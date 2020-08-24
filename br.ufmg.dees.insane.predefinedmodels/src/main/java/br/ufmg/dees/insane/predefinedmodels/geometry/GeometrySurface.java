@@ -199,7 +199,7 @@ public class GeometrySurface extends Geometry {
 
     setNodesList(new ArrayList<Node>());
     setElementsList(new ArrayList<Element>());
-
+    
   }
 
   /**
@@ -239,4 +239,39 @@ public class GeometrySurface extends Geometry {
 
   }
 
+  
+/**.
+ * Para superficies que delimitam volume interno a discretizar
+ * @param label A String
+ * @param e1 A GeometryEdge
+ * @param e2 A GeometryEdge
+ * @param e3 A GeometryEdge
+ * @param e4 A GeometryEdge
+ */
+  public GeometrySurface(String label, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3,
+      GeometryEdge e4) {
+
+    areaMeshing = new AreaMeshingType3();
+
+    setLabel(label);
+
+    surfaceBoundaries = new ArrayList<GeometryEdge>();
+    surfaceBoundaries.add(e1);
+    surfaceBoundaries.add(e2);
+    surfaceBoundaries.add(e3);
+    surfaceBoundaries.add(e4);
+
+    setNodesList(new ArrayList<Node>());
+    setElementsList(new ArrayList<Element>());
+
+    surfaceBoundariesDirectionSign = new ArrayList<Integer>();
+    surfaceBoundariesDirectionSign.add(+1);
+    surfaceBoundariesDirectionSign.add(+1);
+    surfaceBoundariesDirectionSign.add(+1);
+    surfaceBoundariesDirectionSign.add(+1);
+    
+    setInternal(true);
+
+  }
+  
 }

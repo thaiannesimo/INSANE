@@ -61,7 +61,8 @@ public abstract class BemModelInstance {
   private static String loadCode = "";
   private static ArrayList<BemMesh> bemMesh;
 
-  /**@param model A BemModel.
+  /**.
+   * @param model A BemModel.
    * @param solution A Solution.
    * @param discretizationFactor An integer defining the overall discretization factor.
    * @param sfactor An integer defining an overall size factor. */
@@ -87,31 +88,34 @@ public abstract class BemModelInstance {
           "\n\nUnable to set material parameters. \nUndefined material for chosen model. \n\n");
     }
 
-    // ---------------------------------------------------------------
+    // ------------------------- Boundary
 
     setUpGeometryAndDiscretizationParameters(model, bemMesh, discretizationFactor);
     //@ busca informações da geometria geral, e parametros para discretização do modelo.
     
     for (int i = 0; i < bemMesh.size(); i++) { 
       bemMesh.get(i).createBoundaryNodesAndElements();
-      //@ chama procedimento para criar os nos e elementos da geometria do contorno
     }
 
     setParticularBoundaryConditions(bemMesh);   //@ nenhuma ação associada ao procedimento
 
-    // ---------------------------------------------------------------
+    
+    // ------------------------- Domain
 
     if (Solver.getDomainDiscretization()) {
       setUpDomainGeometryAndDiscretizationParameters(bemMesh);
       for (int i = 0; i < bemMesh.size(); i++) { 
-        bemMesh.get(i).createDomainNodesAndElements();  //@ se há elem. no domínio, chama p/ criar
+        bemMesh.get(i).createDomainNodesAndElements();
       }
     }
 
+    // ---------------------------------------------------------------
+    
+    
     AnalysisSelector.changeModelDueToChosenSolution(model, Solver.getProgressiveCellActivation());
-                                //@ desativa células se a análise estiver em modo SteadyState
+    //@ desativa células se a análise estiver em modo SteadyState
     activateParticularCells(model);
-                                //@ ativando células para visualização de malha somente (no solve).
+    //@ ativando células para visualização de malha somente (no solve).
     
     // ---------------------------------------------------------------
 
@@ -155,30 +159,30 @@ public abstract class BemModelInstance {
     // ---------------------------------------------------------------
 
     model.setLabel(model.getLabel() + "_" + Solver.getAnalysis());
-      //@ acrescenta no nome do modelo o tipo de análise: SS=steady state, SEP
+    //@ acrescenta no nome do modelo o tipo de análise: SS=steady state, SEP
   }
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
 
-  /**
+  /**.
    * @param model A BemModel. 
    */
   public abstract void setModelIdentification(BemModel model);
 
-  /**
+  /**.
    * @param model A BemModel.
    */
   public abstract void setUpModelParameters(BemModel model);
 
-  /**
+  /**.
    * @param model A BemModel.
    * @return A boolean.
    */
   public abstract boolean setUpMaterialParameters(BemModel model);
 
-  /**
+  /**.
    * @param model A BemModel.
    * @param bemMesh An ArrayList.
    * @param discretizationFactor An integer defining an overall discretization factor.
@@ -186,7 +190,7 @@ public abstract class BemModelInstance {
   public abstract void setUpGeometryAndDiscretizationParameters(BemModel model, 
       ArrayList<BemMesh> bemMesh, Integer discretizationFactor);
 
-  /**
+  /**.
    * @param bemMesh An ArrayList.
    */
   public abstract void setUpLoadings(ArrayList<BemMesh> bemMesh);
@@ -195,43 +199,43 @@ public abstract class BemModelInstance {
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
 
-  /**
+  /**.
    * @param bemMesh An ArrayList.
    */
   public void setParticularBoundaryConditions(ArrayList<BemMesh> bemMesh) {
   }
 
-  /**
+  /**.
    * @param bemMesh An ArrayList.
    */
   public void setUpDomainGeometryAndDiscretizationParameters(ArrayList<BemMesh> bemMesh) {
   }
 
-  /**
+  /**.
    * @param model A BemModel.
    */
   public void setUpInternalControlNodesForTests(BemModel model) {
   }
 
-  /**
+  /**.
    * @param model A BemModel.
    */
   public void setDifferentMaterialOnNodesDgn(BemModel model) {
   }
 
-  /**
+  /**.
    * @param bemMesh An ArrayList<.
    */
   public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
   }
 
-  /**
+  /**.
    * @param bemMesh An ArrayList.
    */
   public void setModelParticularDomainDiscontinuity(ArrayList<BemMesh> bemMesh) {
   }
 
-  /**
+  /**.
    * @param solution A Solution.
    * @return A boolean.
    */
@@ -239,7 +243,7 @@ public abstract class BemModelInstance {
     return false;
   }
 
-  /**
+  /**.
    * @param solution A Solution.
    * @return A boolean.
    */
@@ -265,7 +269,7 @@ public abstract class BemModelInstance {
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
 
-  /**
+  /**.
    * @return The sizeFactor model code.
    */
   public Integer getSizeFactor() {
@@ -292,7 +296,7 @@ public abstract class BemModelInstance {
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
 
-  /**
+  /**.
    * @param solution A Solution.
    */
   public void setIterativeStrategy(Solution solution) {
@@ -317,7 +321,7 @@ public abstract class BemModelInstance {
 
   }
 
-  /**
+  /**.
    * @param solution A Solution.
    */
   public void setIterativeStrategyElasticJumpStart(Solution solution) {
@@ -348,7 +352,7 @@ public abstract class BemModelInstance {
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
 
-  /**
+  /**.
    * @param model A BemModel.
    * @return A String.
    */
@@ -462,7 +466,7 @@ public abstract class BemModelInstance {
 
   }
 
-  /**
+  /**.
    * @param model A BemModel.
    */
   private static void boundaryNodesReorganization(BemModel model) {
@@ -503,7 +507,7 @@ public abstract class BemModelInstance {
   }
 
 
-  /**
+  /**.
    * @param model A BemModel.
    * @return A BemNode.
    */

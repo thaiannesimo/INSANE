@@ -54,16 +54,16 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static boolean solve = false;      //@ false: permite gerar malha sem calcular
+  private static boolean solve = true;      //@ false: permite gerar malha sem calcular
 
   //@ nome do problema; verificar se existe no ModelSelector (final dessa classe)
-  private static ModelSelector problem = ModelSelector.BEM_3D_RECTANGULAR_STRIP_8;  
+  private static ModelSelector problem = ModelSelector.BEM_3D_BAR_1;  
       
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
 
-  private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
+  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
   
   private static int threadsToAssembly = 8;  //@ default: num. processamentos paralelos
 
@@ -102,7 +102,7 @@ public class Solver {
 
   private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;
   //@ metodo de calculo de tensoes no contorno: auto-regulariz; boundary recover; 
-  private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
+  private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.BR;
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
@@ -110,8 +110,8 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 0;  //@ nível de discretiz.: maior => + elem
-  private static Integer discretizationFactorFinal = 0;   //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorInitial = 1;  //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorFinal = 1;   //@ nível de discretiz.: maior => + elem
   private static Integer discretizationFactorStep = 1;   
   //@ num. discretizações - progressiva a partir de um inicial
 
@@ -144,7 +144,7 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static boolean domainDiscretization = true;         
+  private static boolean domainDiscretization = false;         
   //@ criar células discretizando todo o dominio = true
   
   private static boolean progressiveCellActivation = false;
@@ -1332,7 +1332,8 @@ public class Solver {
     BEM_CSDA_SIMPLE_OPEN_TEST,
     BEM_CSDA_BENDING_TEST,
     BEM_CSDA_GARCIAALVAREZETAL2012_WITH_INCLINED_CELL,
-    BEM_CSDA_GALVEZ1998
+    BEM_CSDA_GALVEZ1998,
+    BEM_CSDA_SIMPLE_TEST
 
   }
 

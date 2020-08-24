@@ -292,7 +292,7 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     surfaceGeometry.add(bfaceC);
 
     
- //   GeometryVolume volumA = new GeometryVolume("volumA", faceA, faceB, faceC, faceD);
+
     
     
     

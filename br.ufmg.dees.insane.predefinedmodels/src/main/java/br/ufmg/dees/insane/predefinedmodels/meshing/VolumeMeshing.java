@@ -142,7 +142,7 @@ public class VolumeMeshing {
       
       GeometryEdge lineRef = volBoundaries.get(0).getSurfaceBoundaries().get(0);   //@ linha de referencia para saber num novos nós
       GeometryEdge lineTemp = new GeometryLine("lineTemp", ptInitial, ptFinal);    //@ nova linha temporaria
-      Integer numberOfNodes = lineRef.getElementsList().size() - 1;                    //@ num nós para a nova linha e para o modelo
+      Integer numberOfNodes = lineRef.getNodesList().size() -2;                    //@ num nós para a nova linha e para o modelo.
       int nodesCount = model.getNumberOfActiveNodes() + 1;
       
       for (Integer j = 1; j < numberOfNodes; j++) {

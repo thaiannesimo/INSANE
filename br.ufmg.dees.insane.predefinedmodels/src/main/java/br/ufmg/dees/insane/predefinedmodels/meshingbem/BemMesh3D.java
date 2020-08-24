@@ -26,22 +26,19 @@
 
 package br.ufmg.dees.insane.predefinedmodels.meshingbem;
 
-import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
-import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType3;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
-import br.ufmg.dees.insane.predefinedmodels.meshing.VolumeMeshing;
-
 import java.util.ArrayList;
 
-/**  */
+/**.
+ *   */
 public class BemMesh3D extends BemMesh {
 
   
@@ -96,13 +93,17 @@ public class BemMesh3D extends BemMesh {
     ArrayList<GeometryEdge> edgesGeometry = getEdgesGeometry();
     Integer overallDiscretizationFactor = getOverallFactor();
 
-    LineMeshing.createCornersNodes(model, cornersGeometry, edgesGeometry, Geometry.BOUNDARY);     //@ transforma pontos de vértice em nós
+    //@ transforma pontos de vértice em nós
+    LineMeshing.createCornersNodes(model, cornersGeometry, edgesGeometry, Geometry.BOUNDARY);
+    //@ cria nós dividindo os lados da geometria
     LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor,
-        Geometry.BOUNDARY);                                                                       //@ cria nós dividindo os lados da geometria
+        Geometry.BOUNDARY);
+    //@ cria elementos entre ligando os nós
     LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor,
-        Geometry.BOUNDARY);                                                                        //@ cria elementos entre ligando os nós
+        Geometry.BOUNDARY);
 
-    model.getElementsList().clear();     //@ descarta elementos de linha do modelo 3d, e mantem elementos apenas nas linhas
+    //@ descarta elementos de linha do modelo 3d, e mantem elementos apenas nas linhas
+    model.getElementsList().clear();
 
     boolean nodesinternal = false;
     boolean nodesactive = true;
@@ -111,11 +112,14 @@ public class BemMesh3D extends BemMesh {
 
     ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
     
+    //@ cria elementos e nós para malha de superfícies
     AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, 
-        elementsinternal, elementsactive);       //@ cria elementos e nós para malha de superfícies
+        elementsinternal, elementsactive); 
   }
 
+  
   //============================ Domain
+  
   @Override
   public void createDomainNodesAndElements() {
 
