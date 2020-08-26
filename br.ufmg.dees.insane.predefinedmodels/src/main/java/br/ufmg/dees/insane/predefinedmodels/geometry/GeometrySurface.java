@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.predefinedmodels.geometry;
 
+import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshing;
@@ -37,7 +38,8 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
 
-/**  */
+/**.
+ *   */
 public class GeometrySurface extends Geometry {
 
   private ArrayList<GeometryEdge> surfaceBoundaries;
@@ -45,44 +47,51 @@ public class GeometrySurface extends Geometry {
 
   private AreaMeshing areaMeshing;
 
-  /** @return The surfaceBoundaries. */
+  
+  // ==============================================================================================
+  
+  /**.
+   *  @return An ArrayList<GeometryEdge>: The surfaceBoundaries. */
   public ArrayList<GeometryEdge> getSurfaceBoundaries() {
     return surfaceBoundaries;
   }
 
-  /** @param surfaceBoundaries The surfaceBoundaries to be set. */
+  /**.
+   *  @param surfaceBoundaries The surfaceBoundaries to be set. */
   public void setSurfaceBoundaries(ArrayList<GeometryEdge> surfaceBoundaries) {
     this.surfaceBoundaries = surfaceBoundaries;
   }
+  
+  public void setSurfaceBoundary(GeometryEdge edge, int pos) {
+    this.surfaceBoundaries.set(pos, edge);
+  }
 
-  /** @return The surfaceBoundariesDirectionSign. */
+
+  /**.
+   *  @return The surfaceBoundariesDirectionSign. */
   public ArrayList<Integer> getSurfaceBoundariesDirectionSign() {
     return surfaceBoundariesDirectionSign;
   }
 
-  /**
-   * @param surfaceBoundariesDirectionSign The surfaceBoundariesDirectionSign to
-   *          be set.
-   */
+  /**.
+   * @param surfaceBoundariesDirectionSign The surfaceBoundariesDirectionSign to be set.   */
   public void setSurfaceBoundariesDirectionSign(ArrayList<Integer> surfaceBoundariesDirectionSign) {
     this.surfaceBoundariesDirectionSign = surfaceBoundariesDirectionSign;
   }
 
-  /** @return The areaMeshing. */
+  /**.
+   *  @return The areaMeshing. */
   public AreaMeshing getSurfaceAreaMeshing() {
     return areaMeshing;
   }
 
-  /** @param areaMeshing The areaMeshing to be set. */
+  /**.
+   *  @param areaMeshing The areaMeshing to be set. */
   public void setSurfaceAreaMeshing(AreaMeshing areaMeshing) {
     this.areaMeshing = areaMeshing;
   }
-
-  // ----------------------------------------------------------------------------------------------
-  // ----------------------------------------------------------------------------------------------
-  // ----------------------------------------------------------------------------------------------
-
-  /**
+  
+  /**.
    * @param label A String.
    * @param elementType A String.
    */
@@ -90,15 +99,19 @@ public class GeometrySurface extends Geometry {
 
     setNodesList(new ArrayList<Node>());
     setElementsList(new ArrayList<Element>());
-
     setLabel(label);
     setElementType(elementType);
-
     setInternal(true);
-
   }
-
-  /**
+  
+  // ==============================================================================================
+  
+  
+  public GeometrySurface() {
+  }
+  
+  
+  /**.
    * @param label A String.
    * @param initialI An AreaMeshLayer.
    * @param domainDiscretizationLength A Double.
@@ -110,10 +123,9 @@ public class GeometrySurface extends Geometry {
 
     areaMeshing = new AreaMeshingType1(initialI, domainDiscretizationLength, lambdaFactor);
     initInternalArea(label, elementType);
-
   }
 
-  /**
+  /**.
    * @param label A String.
    * @param initialI An AreaMeshLayer.
    * @param domainDiscretizationLength A Double.
@@ -127,10 +139,9 @@ public class GeometrySurface extends Geometry {
     areaMeshing = new AreaMeshingType1(initialI, domainDiscretizationLength, lambdaFactor,
         fixedDirection);
     initInternalArea(label, elementType);
-
   }
 
-  /**
+  /**.
    * @param label A String.
    * @param initialI An AreaMeshLayer.
    * @param finalI An AreaMeshLayer.
@@ -142,10 +153,9 @@ public class GeometrySurface extends Geometry {
 
     areaMeshing = new AreaMeshingType2(initialI, finalI, lambdaFactor);
     initInternalArea(label, elementType);
-
   }
 
-  /**
+  /**.
    * @param label A String.
    * @param initialLayer A AreaMeshingLayer.
    * @param rightLayer A AreaMeshingLayer.
@@ -158,14 +168,9 @@ public class GeometrySurface extends Geometry {
 
     areaMeshing = new AreaMeshingType3(initialLayer, rightLayer, finalLayer, leftLayer);
     initInternalArea(label, elementType);
-
   }
 
-  // ----------------------------------------------------------------------------------------------
-  // ----------------------------------------------------------------------------------------------
-  // ----------------------------------------------------------------------------------------------
-
-  /**
+  /**.
    * @param label A String.
    * @param bpv A BooleanPointValues
    * @param e1 A GeometryElement.
@@ -202,7 +207,7 @@ public class GeometrySurface extends Geometry {
     
   }
 
-  /**
+  /**.
    * @param label A String.
    * @param e1 A GeometryElement.
    * @param e2 A GeometryElement.
@@ -234,25 +239,24 @@ public class GeometrySurface extends Geometry {
 
     setNodesList(new ArrayList<Node>());
     setElementsList(new ArrayList<Element>());
-
     setInternal(true);
-
   }
 
   
-/**.
- * Para superficies que delimitam volume interno a discretizar
- * @param label A String
- * @param e1 A GeometryEdge
- * @param e2 A GeometryEdge
- * @param e3 A GeometryEdge
- * @param e4 A GeometryEdge
- */
+  
+  
+  /**.
+  * Para superficies que delimitam volume interno a discretizar------------------------------------
+  * @param label A String
+  * @param e1 A GeometryEdge
+  * @param e2 A GeometryEdge
+  * @param e3 A GeometryEdge
+  * @param e4 A GeometryEdge
+  */
   public GeometrySurface(String label, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3,
       GeometryEdge e4) {
 
     areaMeshing = new AreaMeshingType3();
-
     setLabel(label);
 
     surfaceBoundaries = new ArrayList<GeometryEdge>();
@@ -272,6 +276,72 @@ public class GeometrySurface extends Geometry {
     
     setInternal(true);
 
-  }
+  } // end of constrictor:    GeometrySurface -----------------------------------------------------
+
   
-}
+  // ==============================================================================================
+
+  
+  
+  
+  /**.
+   * a---------------------------------------------------------------------------------------------
+   * @param face2 A GeometrySurface
+   * @param face3 A GeometrySurface
+   * @return A String (label of common corner)
+   */
+  public String getCornerIntersec3Sufaces(GeometrySurface face2, GeometrySurface face3) {
+    
+    String verticeComum = new String();
+    
+    for (int i = 0; i < this.getSurfaceBoundaries().size(); i++) {
+      for (int j = 0; j < face2.getSurfaceBoundaries().size(); j++) {
+        for (int k = 0; k < face3.getSurfaceBoundaries().size(); k++) {
+          if (this.getSurfaceBoundaries().get(i).equals(face2.getSurfaceBoundaries().get(j))
+              && this.getSurfaceBoundaries().get(i).equals(face2.getSurfaceBoundaries().get(j))) {
+            verticeComum = this.getSurfaceBoundaries().get(i).getLabel();
+          }
+        }
+      }
+    }
+    return verticeComum;
+  }  // --- end of :   getCornerIntersec3Sufaces --------------------------------------------------
+  
+  /**.
+   * a---------------------------------------------------------------------------------------------
+   * @param face3 A GeometrySurface
+   * @return A String (label of common edge)
+   */
+  public String getEdgeIntsersec2Surfaces(GeometrySurface face3) {
+
+    String edgeComum = new String();
+    
+    for (int i = 0; i < this.getSurfaceBoundaries().size(); i++) {
+      for (int j = 0; j < face3.getSurfaceBoundaries().size(); j++) {
+        
+        if (this.getSurfaceBoundaries().get(i).equals(face3.getSurfaceBoundaries().get(j))) {
+          edgeComum = this.getSurfaceBoundaries().get(i).getLabel();
+        }
+      }
+    }
+    return edgeComum;
+  }  //-- end of :    getEdgeIntsersec2Surfaces ---------------------------------------------------
+
+  
+
+//  public void setNodesList(ArrayList<BemNode> nodesList) {
+//    this.nodesList = nodesList;
+//  }
+  
+  
+  
+  
+}   // ========================= end of class : GeometrySurface
+
+
+
+
+
+
+
+

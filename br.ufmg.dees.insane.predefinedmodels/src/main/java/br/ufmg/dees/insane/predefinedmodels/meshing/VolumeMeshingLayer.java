@@ -2,6 +2,11 @@ package br.ufmg.dees.insane.predefinedmodels.meshing;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
+
 import java.util.ArrayList;
 import java.util.Collections;
 
@@ -10,9 +15,17 @@ public class VolumeMeshingLayer {
 
   private ArrayList<Node> nodesList;
   private ArrayList<Element> elementsList;
+  private ArrayList<GeometryCorner> cornersList;
+  private ArrayList<GeometryEdge> edgesList;
+  private GeometrySurface surfaceGeometry;
+  private GeometryEdge edgeGeometry;
+  
   public static final String NONE = "NONE";
-  // private boolean openSides = true;
+  
+  private boolean isInternal;
+  
 
+  //============================ @construtores
   
   /** */
   public VolumeMeshingLayer() {
@@ -21,149 +34,161 @@ public class VolumeMeshingLayer {
   }
 
   /** @param eList A ArrayList with BemElements. */
-  public VolumeMeshingLayer(ArrayList<Element> eList) {
+//  public VolumeMeshingLayer(ArrayList<Element> eList) {
+//    nodesList = new ArrayList<Node>();
+//    elementsList = new ArrayList<Element>();
+//  //  addNodesFromElements(NONE, eList, NONE);
+//  }
+  
+  
+  public VolumeMeshingLayer(ArrayList<GeometrySurface> faceList) {
     nodesList = new ArrayList<Node>();
     elementsList = new ArrayList<Element>();
-  //  addNodesFromElements(NONE, eList, NONE);
+    cornersList = new ArrayList<GeometryCorner>();
+    edgesList = new ArrayList<GeometryEdge>();
+    nodesList = this.getNodesList();
+    elementsList = this.getElementsList();
+    cornersList = this.getCornersList();
+    isInternal = this.isInternal;
   }
   
+  //============================ @ Gets, Sets e similares
   
-  /** @return The nodesList. */
+  /**.
+   *  @return The nodesList. */
   public ArrayList<Node> getNodesList() {
     return nodesList;
   }
-
   
-  /** @return The elementsList. */
+  /**.
+   *  @return The elementsList. */
   public ArrayList<Element> getElementsList() {
     return elementsList;
   }
+  
+  /**.
+   *  @return The cornersList. */
+  public ArrayList<GeometryCorner> getCornersList() {
+    return cornersList;
+  }
+  
+  /**.
+   *  @return The edgesList. */
+  public ArrayList<GeometryEdge> getEdgesList() {
+    return edgesList;
+  }
+  
+  public boolean isInternal() {
+    return isInternal;
+  }
 
-  /** @param a A BemNode to be added. */
+  /**.
+   *  @param a A BemNode to be added. */
   public void add(Node a) {
     nodesList.add(a);
   }
 
-  /** @param a A BemElement to be added. */
+  /**.
+   *  @param a A BemElement to be added. */
   public void add(Element a) {
     elementsList.add(a);
   }
 
+  // =========================== utilitary methods...
   
-//  /** @return the openSides. */
-//  public boolean hasOpenSides() {
-//    return openSides;
-//  }
-//
-//  /** @param openSides the openSides to set. */
-//  public void setOpenSides(boolean openSides) {
-//    this.openSides = openSides;
-//  }
 
-
-  /**
-   * @param f1 A String.
-   * @param eList A ArrayList with BemElements.
-   * @param f2 A String.
-   */
-//  public VolumeMeshingLayer(String f1, ArrayList<Element> eList, String f2) {
-//    nodesList = new ArrayList<Node>();
-//    elementsList = new ArrayList<Element>();
-//    addNodesFromElements(f1, eList, f2);
-//  }
-
-  /**
-   * @param fraction A String.
-   * @param eList A ArrayList with BemElements.
-   * @return A int.
-   */
-//  private int getCutOut(String fraction, ArrayList<Element> eList) {
-//    int cutOut = 0;
-//    if (fraction.equals(NONE)) {
-//      cutOut = 0;
-//    }
-//    if (fraction.equals(CUT_ONE)) {
-//      cutOut = 1;
-//    }
-//    if (fraction.equals(CUT_ONE_EIGHTH)) {
-//      cutOut = 1;
-//      if (eList.size() / 2 > 1) {
-//        cutOut = eList.size() / 2;
-//      }
-//    }
-//    if (fraction.equals(CUT_ONE_QUARTER)) {
-//      cutOut = 1;
-//      if (eList.size() / 2 > 3) {
-//        cutOut = eList.size() / 4;
-//      }
-//    }
-//    if (fraction.equals(CUT_ONE_SIXTH)) {
-//      cutOut = 1;
-//      if (eList.size() / 2 > 3) {
-//        cutOut = eList.size() / 6;
-//      }
-//    }
-//    if (fraction.equals(CUT_ONE_EIGHTH)) {
-//      cutOut = 1;
-//      if (eList.size() / 2 > 3) {
-//        cutOut = eList.size() / 8;
-//      }
-//    }
-//    return cutOut;
-//  }
-
-  /** @param e A BemElement. */
-//  public void addNodesFromAnElement(Element e) {
-//
-//    if (!nodesList.contains(e.getIncidence().get(0).getNode())) {
-//      nodesList.add(e.getIncidence().get(0).getNode());
-//    }
-//
-//    if (e.getShape() instanceof BL3) {
-//      if (!nodesList.contains(e.getIncidence().get(2).getNode())) {
-//        nodesList.add(e.getIncidence().get(2).getNode());
-//      }
-//    }
-//
-//    if (!nodesList.contains(e.getIncidence().get(1).getNode())) {
-//      nodesList.add(e.getIncidence().get(1).getNode());
-//    }
-//
-//    elementsList.add(e);
-//  }
-
-  /**
-   * @param f1 A String.
-   * @param eList A ArrayList with BemElements.
-   * @param f2 A String.
-   */
-//  public void addNodesFromElements(String f1, ArrayList<Element> eList, String f2) {
-//    int cutOut1 = getCutOut(f1, eList);
-//    int cutOut2 = getCutOut(f2, eList);
-//    for (int i = cutOut1; i < eList.size() - cutOut2; i++) {
-//      addNodesFromAnElement(eList.get(i));
-//    }
-//  }
-
-  /** @param boundaryGeometry A ArrayList with GeometryElement. */
-//  public void addNodesFromElements(ArrayList<GeometryEdge> boundaryGeometry) {
-//    for (int i = 0; i < boundaryGeometry.size(); i++) {
-//      ArrayList<Element> eList = boundaryGeometry.get(i).getElementsList();
-//      for (int j = 0; j < eList.size(); j++) {
-//        addNodesFromAnElement(eList.get(j));
-//      }
-//
-//    }
-//  }
-
-  /**  */
+  /** Reverses the order of a list  */
   public void reverse() {
-
     Collections.reverse(nodesList);
     Collections.reverse(elementsList);
-
   }
 
+/**.
+ * @param face2 A VolumeMeshingLayer
+ * @param face3 A VolumeMeshingLayer
+ */
+  public void orderFaceNodes(VolumeMeshingLayer face2, VolumeMeshingLayer face3) {
+    
+    //@ coloca os nós da face em ordem, começando pelo da interseção de faces, nas direções
+    //@   positivas (esquerda p/ direita ; baixo para cima). Atualiza NodeList no objeto
+    //@   initFace
+    
+    //@ nó de interseção das tres superfícies: a que chama e as duas passadas
+    String vert1 = new String();
+    String edge1 = new String();
+    String edge2 = new String();
+    vert1 = getCornerIntersec3Sufaces(this, face2, face3);
+    edge1 = getEdgeIntsersec2Surfaces(this, face3);
+    edge2 = getEdgeIntsersec2Surfaces(this, face2);
+
+    this.getEdgesList().g
+     
+    if ()
+    
+    
+  }
+
+   
+  
+  
+  
+  
+
+  /**.
+   * @param initFace A VolumeMeshingLayer
+   * @param bottonFace A VolumeMeshingLayer
+   * @param leftFace A VolumeMeshingLayer
+   * @return A Sring (common corner label)
+   */
+  public static String getCornerIntersec3Sufaces(VolumeMeshingLayer face1, 
+      VolumeMeshingLayer face2, VolumeMeshingLayer face3) {
+    
+    String verticeComum = new String();
+    
+    for (int i = 0; i < face1.getCornersList().size(); i++) {
+      for (int j = 0; j < face2.getCornersList().size(); j++) {
+        for (int k = 0; k < face3.getCornersList().size(); k++) {
+          
+          if (face1.getCornersList().get(i).equals(face2.getCornersList().get(j)) &&
+              face1.getCornersList().get(i).equals(face2.getCornersList().get(j))) {
+            verticeComum = face1.getCornersList().get(i).getLabel();
+          }
+        }
+      }
+    }
+    return verticeComum;
+  }  // --- end of :   getCornerIntersec3Sufaces
+    
+    
+  /**.
+   * @param face1 A VolumeMeshingLayer
+   * @param face3 A VolumeMeshingLayer
+   * @return A String (label of common edge)
+   */
+  public static String getEdgeIntsersec2Surfaces (VolumeMeshingLayer face1, 
+        VolumeMeshingLayer face3) {
+
+      String edgeComum = new String();
+      
+      for (int i = 0; i < face1.getEdgesList().size(); i++) {
+        for (int j = 0; j < face3.getEdgesList().size(); j++) {
+          
+          if (face1.getEdgesList().get(i).equals(face3.getEdgesList().get(j))) {
+            edgeComum = face1.getCornersList().get(i).getLabel();
+          }
+        }
+      }
+      return edgeComum;
+    }  //-- end of :    getEdgeIntsersec2Surfaces
+    
+    
+    
+    
+    
+    
+    
+ 
+  
   
   
   

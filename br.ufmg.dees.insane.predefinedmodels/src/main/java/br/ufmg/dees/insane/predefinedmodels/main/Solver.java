@@ -54,7 +54,7 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static boolean solve = true;      //@ false: permite gerar malha sem calcular
+  private static boolean solve = false;      //@ false: permite gerar malha sem calcular
 
   //@ nome do problema; verificar se existe no ModelSelector (final dessa classe)
   private static ModelSelector problem = ModelSelector.BEM_3D_BAR_1;  
@@ -144,7 +144,7 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static boolean domainDiscretization = false;         
+  private static boolean domainDiscretization = true;         
   //@ criar células discretizando todo o dominio = true
   
   private static boolean progressiveCellActivation = false;

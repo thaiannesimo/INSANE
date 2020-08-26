@@ -328,15 +328,15 @@ public class Bem3DBar extends BemModelInstance {
     // as superfíces que delimitam o volume devem ser informadas seguindo sempre o critério: 
     // informar uma face, depois a face oposta.
     
-//    ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
-//    
-//    GeometryVolume volumA = new GeometryVolume("volumA", faceInteral1, faceInteral2,
-//        faceB2, faceT2, faceL2, faceB2);
-//    
-//    volumeGeometry.add(volumA);
+    ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
     
+    GeometryVolume volumA = new GeometryVolume("volumA", faceInternal1, faceInternal2,
+        faceB2, faceT2, faceL2, faceB2);
     
-    // -------------------------
+    volumeGeometry.add(volumA);
+    
+    // ------------------------- 
+    //@ aqui fica definido que o modelo e 3D !
     
     BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, 
         edgesGeometry, surfaceGeometry);

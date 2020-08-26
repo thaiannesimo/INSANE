@@ -128,33 +128,25 @@ public class BemMesh3D extends BemMesh {
     ArrayList<GeometryEdge> edgesGeometry = getEdgesGeometry();
     Integer overallDiscretizationFactor = getOverallFactor();
 
-    // create nodes and elements on internal lines and surfaces that divide the domain
-    LineMeshing.createCornersNodes(model, cornersGeometry, edgesGeometry, Geometry.DOMAIN);  //@ eliminar? já q vértices são sempre do contorno.
+    //@------ Similar ao feito para o domínio: cria nós e elem. em linhas internas
+    LineMeshing.createCornersNodes(model, cornersGeometry, edgesGeometry, Geometry.DOMAIN);
     LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor, 
         Geometry.DOMAIN);
     LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor,
         Geometry.DOMAIN);
-   
-    ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
+    //------------------------------------
+    
+    //@-- Todas as superfícies geométricas já estão com nós internos (se houver), superfícies do 
+    //     contorno com nós e elementos, e todas seus vértices com nós e elementos.
+
     ArrayList<GeometryVolume> volumeGeometry = getVolumeGeometry();
-    boolean nodesinternal = true;
-    boolean nodesactive = true;
-    boolean elementsinternal = true;
-    boolean elementsactive = true; 
 
-    //@ incluir criação de elementos de area em superfícies internas, e lembrar de descartar do modelo depois, como feito para elem. de linha !
-    //@ criar procedimento para criar superfícies que delimitam o volume a discretizar e atribuir elementos;
-    // chamar   AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive,
-    //          elementsinternal, elementsactive);
+    for (int i = 0; i < volumeGeometry.size(); i++) { //@ ============para cada volume da geometria
 
-    // ... para não parar, supondo a divisão de todo o volume do sólido, segue e implementação:
-    
-    
-    for (int i = 0; i < volumeGeometry.size(); i++) {        //@ para cada volume da geometria
       GeometryVolume vol = volumeGeometry.get(i);
-      vol.getVolumeMeshing().createVolumeMesh(model, vol);     //@ procedimento para criação dos eleme. de volume
+      vol.getVolumeMeshing().createVolumeMesh(model, vol);
       
-    } // ======================= fim loop: para cada i = volume da geometria
+    } //@ ============================================= fim loop: para cada i = volume da geometria
     
     
     

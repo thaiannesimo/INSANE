@@ -29,21 +29,25 @@ public class GeometryVolume extends Geometry {
    * @param sf5 A surface for face 5
    * @param sf6 A surface for face 6
    */
-  public GeometryVolume(String label, GeometrySurface sf1, GeometrySurface sf2,
-      GeometrySurface sf3, GeometrySurface sf4, GeometrySurface sf5, GeometrySurface sf6) {
+  public GeometryVolume(String label, GeometrySurface face1, GeometrySurface face2,
+      GeometrySurface face3, GeometrySurface face4, GeometrySurface face5, GeometrySurface face6) {
 
     volumeMeshing = new VolumeMeshing();
 
     setLabel(label);
 
     volumeBoundaries = new ArrayList<GeometrySurface>();
-    volumeBoundaries.add(sf1);
-    volumeBoundaries.add(sf2);
-    volumeBoundaries.add(sf3);
-    volumeBoundaries.add(sf4);
-
+    volumeBoundaries.add(face1);
+    volumeBoundaries.add(face2);
+    volumeBoundaries.add(face3);
+    volumeBoundaries.add(face4);
+    volumeBoundaries.add(face5);
+    volumeBoundaries.add(face6);
+    
     setNodesList(new ArrayList<Node>());
     setElementsList(new ArrayList<Element>());
+    setInternal(true);
+    setVolumeBoundaries(volumeBoundaries);
 
   }
   
