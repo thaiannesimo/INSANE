@@ -298,7 +298,7 @@ public class GeometrySurface extends Geometry {
       for (int j = 0; j < face2.getSurfaceBoundaries().size(); j++) {
         for (int k = 0; k < face3.getSurfaceBoundaries().size(); k++) {
           if (this.getSurfaceBoundaries().get(i).equals(face2.getSurfaceBoundaries().get(j))
-              && this.getSurfaceBoundaries().get(i).equals(face2.getSurfaceBoundaries().get(j))) {
+              && this.getSurfaceBoundaries().get(i).equals(face3.getSurfaceBoundaries().get(j))) {
             verticeComum = this.getSurfaceBoundaries().get(i).getLabel();
           }
         }

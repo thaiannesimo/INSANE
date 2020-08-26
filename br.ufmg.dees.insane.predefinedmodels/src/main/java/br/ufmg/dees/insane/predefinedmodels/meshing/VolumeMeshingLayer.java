@@ -121,14 +121,7 @@ public class VolumeMeshingLayer {
     edge1 = getEdgeIntsersec2Surfaces(this, face3);
     edge2 = getEdgeIntsersec2Surfaces(this, face2);
 
-    this.getEdgesList().g
-     
-    if ()
-    
-    
   }
-
-   
   
   
   
@@ -184,7 +177,25 @@ public class VolumeMeshingLayer {
     
     
     
-    
+//public static String getElementFromSurfaceWithVertexNode(VolumeMeshingLayer surfaceSLayer, 
+//String vert1) {
+//
+//String nomeElem = new String();
+//nomeElem = null;
+//int j = 0;
+//while (nomeElem == null) {
+//BemElement elem = new BemElement();
+//elem = (BemElement) surfaceSLayer.getElementsList().get(j);     // um elmento da superficie
+//
+//for (int i = 0; i < elem.getIncidence().size(); i++) {       // um nó do elemento da vez
+//  if (elem.getIncidence().get(i).getLabel() == vert1) {
+//    return elem.getLabel();
+//  }   //-- end IF
+//}     //-- end FOR
+//j++;
+//}  //--end while
+//return null;
+//}  // --- end of :  getElementFromSurfaceWithVertexNode  ----------------------------------------
     
     
  

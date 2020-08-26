@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
@@ -17,10 +18,7 @@ import java.util.Iterator;
 
 public class VolumeMeshing {
   
-  private ArrayList<VolumeMeshingLayer> layersForElements;
-  
   //@ superficies locais que delimitam o volume geometrico em estudo
-  
   private GeometrySurface initFace;
   private GeometrySurface finalFace;
   private GeometrySurface rightFace;
@@ -40,19 +38,58 @@ public class VolumeMeshing {
    * @param vol A GeometryVolume
    */
   public void createVolumeMesh(BemModel model, GeometryVolume vol) {
+    
+    String elementType = Shapes.get3DElementType(vol.getElementType());
+    String elementGeometry = Shapes.get3DElementGeometry(vol.getElementGeometry());
+//    Shape shape = Shapes.getShapeForMeshGeneration(Shapes.SURFACE, elementType, elementGeometry, 
+//        model);
       
     //@  As superfícies que delimitam o volume
-    ArrayList<GeometrySurface> volBoundaries = vol.getVolumeBoundaries();  
+    //    ArrayList<GeometrySurface> volBoundaries = vol.getVolumeBoundaries();  
 
     //@ aloca os elementos das superfícies geometricas que delimitam o volume nos objetos
-    initFace = new GeometrySurface();
-    finalFace = new GeometrySurface();
-    leftFace = new GeometrySurface();    
-    rightFace = new GeometrySurface();
-    bottonFace = new GeometrySurface();
-    topFace = new GeometrySurface();
+    
+    GeometrySurface initFace = vol.getVolumeBoundaries().get(0);
+    GeometrySurface finalFace = vol.getVolumeBoundaries().get(1);
+    GeometrySurface leftFace = vol.getVolumeBoundaries().get(2);
+    GeometrySurface rightFace = vol.getVolumeBoundaries().get(3);
+    GeometrySurface topFace = vol.getVolumeBoundaries().get(4);
+    GeometrySurface bottonFace = vol.getVolumeBoundaries().get(5);
+    
+    //@ temporário, para linhas divididas em um elemento apenas: ----------------------------------
+    
+    ArrayList<Node> incid = new ArrayList<Node>();
+    incid.set(1, model.getNode(getNodeIntersec3Sufaces(initFace, leftFace, bottonFace)));
+    incid.set(2, model.getNode(getNodeIntersec3Sufaces(initFace, rightFace, bottonFace))); 
+    incid.set(3, model.getNode(getNodeIntersec3Sufaces(initFace, leftFace, topFace)));         
+    incid.set(4, model.getNode(getNodeIntersec3Sufaces(initFace, rightFace, topFace)));
+    incid.set(5, model.getNode(getNodeIntersec3Sufaces(finalFace, leftFace, bottonFace)));        
+    incid.set(6, model.getNode(getNodeIntersec3Sufaces(finalFace, rightFace, bottonFace)));
+    incid.set(7, model.getNode(getNodeIntersec3Sufaces(finalFace, leftFace, topFace)));
+    incid.set(8, model.getNode(getNodeIntersec3Sufaces(finalFace, rightFace, topFace)));
+
+    BemElement newCell = new BemElement();
+    int elementsCount = model.getElementsList().size();
+    newCell.setLabel("C" + elementsCount);
+    elementsCount++;
+    
+    newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
+    newCell.setAnalysisModel(model.getGlobalAnalysisModel());
+    newCell.setProblemDriver(model.getProblemDriver());
+//    newCell.setShape(shape);
+    newCell.setInternal(true);
+    
+    model.add(newCell);                           //@ insere o novo nó no modelo
+    
+    if (newCell != null) {
+      return;
+    }
+
+    //@ fim do temporário ------------------------------------------------------------------------
     
     
+    
+         
     //@ coloca os nós da face em ordem, começando pelo da interseção de faces, nas direções
     //@   positivas (esquerda p/ direita ; baixo para cima). Atualiza NodeList no objeto
     //@   initFace.
@@ -60,25 +97,23 @@ public class VolumeMeshing {
     if (initFace.isInternal()) {
       //@ se supeficie interna de delimitação de volume, criar os nós internos se for preciso
     }
-  
     if (finalFace.isInternal()) {
       //@ se supeficie interna de delimitação de volume, criar os nós internos se for preciso
     }
 
     this.orderFacesNodesList();   //@ poe os nós das faces inicial e final em ordem
     
-    
+    Integer numberOfNodesToAdd = null;
     for (byte i = 0; i < initFace.getNodesList().size(); i++) {
       
       GeometryEdge lineAux = new GeometryLine("lineAux", 
           initFace.getNodesList().get(0).getPoint(), finalFace.getNodesList().get(0).getPoint());
       
       // numero de nós entre as faces, a colocar na lista, relativo a cada nó da face inicial
-      Integer numberOfNodes = new Integer(numberOfNodes);
       String aux = leftFace.getEdgeIntsersec2Surfaces(bottonFace);
       for (byte j = 0; j < 4; j++) {
         if (leftFace.getSurfaceBoundaries().get(j).getLabel() == aux) {
-          numberOfNodes = leftFace.getSurfaceBoundaries().get(j).getNodesList().size();
+          numberOfNodesToAdd = leftFace.getSurfaceBoundaries().get(j).getNodesList().size();
         }
       } //-- end for
       
@@ -91,25 +126,30 @@ public class VolumeMeshing {
       
       
       //@ para a quantidade de nós a colocar na lista:
-      for (Integer j = 1; j < numberOfNodes; j++) {
+      for (Integer j = 1; j < numberOfNodesToAdd; j++) {
 
-        double incr = j.doubleValue() / numberOfNodes.doubleValue();   //@ fração da linha onde nó ficará
+        double incr = j.doubleValue() / numberOfNodesToAdd.doubleValue();   //@ incremento
         double x = lineAux.getXCoordAt(incr);     //@ Põe coords x,y,z de novo nó, somando a fração
         double y = lineAux.getYCoordAt(incr);     //@   anterior à coordenada do ponto inicial.
         double z = lineAux.getZCoordAt(incr);
 
         //@ checa se coincide com algum nó existente, em uma lista de nós possíveis, c/ tolerancia:
         
-        BemNode nodeBem = new BemNode();
-        nodeBem = checkCoincidencePointAndNode (point, listNodes, toler);  //************************************************* implementar método !!!!
+        IPoint3d point = new IPoint3d(x, y, z);
         
-        //@ cria o nó se não houver nenhum nesse ponto
-        if (nodeBem == null) {
-          nodeBem.setPoint(new IPoint3d(x, y, z));
+        BemNode nodeBem = new BemNode();
+        nodeBem = checkCoincidencePointAndNode(point, leftFace.getNodesList(), model, 0.001);
+        nodeBem = checkCoincidencePointAndNode(point, rightFace.getNodesList(), model, 0.001);
+        nodeBem = checkCoincidencePointAndNode(point, bottonFace.getNodesList(), model, 0.001);
+        nodeBem = checkCoincidencePointAndNode(point, topFace.getNodesList(), model, 0.001);
+        
+        //@ cria o nó se não houver nenhum nó existente nesse ponto
+        if (nodeBem != null) {
+          nodeBem.setPoint(point);
           nodeBem.setLabel("" + nodesCount);
           nodesCount++;
           model.add(nodeBem);                           //@ insere o novo nó no modelo
-          nodeBem.setInternal(true);
+          ((BemNode) nodeBem).setInternal(true);
         } // -- end if
 
         layerBemNodes.add(nodeBem);
@@ -121,6 +161,35 @@ public class VolumeMeshing {
       
     } //-- end:  for (cada nó de initFace) 
       
+    
+//    int elementsCount = model.getElementsList().size();
+    int numOfCells = initFace.getSurfaceBoundaries().get(0).getNodesList().size() - 1;
+    numOfCells *= initFace.getSurfaceBoundaries().get(1).getNodesList().size() - 1;
+    numOfCells *= numberOfNodesToAdd - 1;
+    
+    for (int i = 0; i < numOfCells; i++) {
+      
+//      BemElement newCell = new BemElement();
+
+      // ----- complementar
+      
+      
+      newCell.setLabel("C" + elementsCount);
+      elementsCount++;
+      
+      newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
+      newCell.setAnalysisModel(model.getGlobalAnalysisModel());
+      newCell.setProblemDriver(model.getProblemDriver());
+//      newCell.setShape(shape);
+      newCell.setInternal(true);
+      
+      model.add(newCell);                           //@ insere o novo nó no modelo
+      
+    } //--- end of:  for (num. of cells)
+
+    
+    
+    
     
     
 //    Para cada nó da face 1
@@ -134,157 +203,42 @@ public class VolumeMeshing {
 //                   se não coincide, criar o nó, e colocar na lista layerBemNodes
 //        vai pro proximo ponto 
 //    vai pro próximo nó da face 1, até o último
-//    terminado, todos os nós necessários já estarão listados em: initFace, finalFace e layerBemModes
+//    terminado, todos nós necessários já estarão listados em: initFace, finalFace e layerBemModes
+//    iniciar criacao das celulas 3d
     
     
       
-      
-      
-      
-      
-
-//************************************************************************************
-      
-      //@ nó de interseção das tres superfícies Initial, Left e Botton
-      String vert1 = new String();
-      vert1 = getNodeIntersec3Sufaces(initFace, bottonFace, leftFace);
-      
-      String elemL = new String();      //@ elementos das superficies I, L e B
-      String elemI = new String();
-      String elemB = new String();
-      elemL = getElementFromSurfaceWithVertexNode(leftFace, vert1);
-      elemI = getElementFromSurfaceWithVertexNode(initFace, vert1);
-      elemB = getElementFromSurfaceWithVertexNode(bottonFace, vert1);
-      
-      BemElement elemTemp = new BemElement();
-      elemTemp = model.getElementByLabel(elemL);
- 
-
-    //@ identifica o nó do vértice oposto ao vert1, que será o ponto inicial de linha temporária
-      String vertOpposite = new String();
-
-      for (int j = 0; j < elemTemp.getIncidence().size(); j++) {
-        if (model.getElementByLabel(elemL).getIncidence().get(j).getLabel().equals(vert1)) {  
-          //@ compara se o nó 0 do elem é igual ao vert1 
-
-          if (j <= elemTemp.getIncidence().size() - 2 ) {
-            vertOpposite = model.getElementByLabel(elemL).getIncidence().get(j+2).getLabel();   //@ alterar se for quadrático
-          } else if (j == elemTemp.getIncidence().size() - 1) {
-            vertOpposite = model.getElementByLabel(elemL).getIncidence().get(1).getLabel();
-            } else if (j == elemTemp.getIncidence().size()) {
-              vertOpposite = model.getElementByLabel(elemL).getIncidence().get(2).getLabel();
-            }
-          } //-- end IF
-      } //-- end FOR
-      
-      IPoint3d ptInitial = new IPoint3d();
-      ptInitial = model.getNode(vertOpposite).getPoint();
     
-      
-      //@ identifica o ponto na superfície oposta (right) que será o pto final da linha temporaria
-      String vertTemp = new String();
-
-      //@ nó de interseção das tres superfícies Initial, Right e Botton
-      vertTemp = getNodeIntersec3Sufaces(initFace, bottonFace, rightFace);
-      
-      String elemR = new String();      //@ elemento da superficie R
-      elemR = getElementFromSurfaceWithVertexNode(rightFace, vertTemp);
-      elemTemp = model.getElementByLabel(elemR);
- 
-      //@ identifica o nó do vértice oposto ao vertTemp, que será o ponto inicial de linha temporária
-      for (int j = 0; j < elemTemp.getIncidence().size(); j++) {
-        if (model.getElementByLabel(elemL).getIncidence().get(j).getLabel().equals(vertTemp)) {  //@ compara se o nó 0 do elem é igual ao vertTemp 
-
-          if (j <= elemTemp.getIncidence().size() - 2 ) {
-            vertOpposite = model.getElementByLabel(elemL).getIncidence().get(j+2).getLabel();   //@ alterar se for quadrático
-          } else if (j == elemTemp.getIncidence().size() - 1) {
-            vertOpposite = model.getElementByLabel(elemL).getIncidence().get(1).getLabel();
-            } else if (j == elemTemp.getIncidence().size()) {
-              vertOpposite = model.getElementByLabel(elemL).getIncidence().get(2).getLabel();
-            }
-          } //-- end IF
-      } //-- end FOR
-      
-      IPoint3d ptFinal = new IPoint3d();
-      ptFinal = model.getNode(vertOpposite).getPoint();
-      
-      GeometryEdge lineRef = volBoundaries.get(0).getSurfaceBoundaries().get(0);   //@ linha de referencia para saber num novos nós
-      GeometryEdge lineTemp = new GeometryLine("lineTemp", ptInitial, ptFinal);    //@ nova linha temporaria
-      Integer numberOfNodes = lineRef.getNodesList().size() -2;                    //@ num nós para a nova linha e para o modelo.
-      int nodesCount = model.getNumberOfActiveNodes() + 1;
-      
-      for (Integer j = 1; j < numberOfNodes; j++) {
-
-        double xi = j.doubleValue() / numberOfNodes.doubleValue();   //@ fração da linha onde nó ficará
-        double x = lineTemp.getXCoordAt(xi);     //@ Põe coords x,y,z de novo nó, somando a fração
-        double y = lineTemp.getYCoordAt(xi);     //@   anterior à coordenada do ponto inicial.
-        double z = lineTemp.getZCoordAt(xi);
-
-        BemNode n = new BemNode(new IPoint3d(x, y, z));
-        n.setLabel("" + nodesCount);
-        nodesCount++;
-        model.add(n);                           //@ insere o novo nó no modelo
-        lineTemp.getNodesList().add(j, n);      //@ adiciona o novo nó à lista de nós da linha da vez
-        n.setInternal(true);
-        }  //@-- end FOR ... nós internos da linha criados
-
-      
-      // 1- criar elementos de superfície internos, ligando os nós criados aos existentes
-      // 2- controlar repetições na mesma linha
-      // 3- fazer repetições na coluna
-      // 4- avançar em direção à frontSLayer
-    
-      
-      
-      
-
-    
-    
-    
-    }  // =================================================  fim metodo: createVolumeMesh
+  }  // =================================================  fim metodo: createVolumeMesh
     
 
- 
- 
-
-  public static String getElementFromSurfaceWithVertexNode(VolumeMeshingLayer surfaceSLayer, 
-      String vert1) {
-    
-    String nomeElem = new String();
-    nomeElem = null;
-    int j = 0;
-    while (nomeElem == null) {
-      BemElement elem = new BemElement();
-      elem = (BemElement) surfaceSLayer.getElementsList().get(j);     // um elmento da superficie
-      
-      for (int i = 0; i < elem.getIncidence().size(); i++) {       // um nó do elemento da vez
-        if (elem.getIncidence().get(i).getLabel() == vert1) {
-          return elem.getLabel();
-        }   //-- end IF
-      }     //-- end FOR
-      j++;
-    }  //--end while
-    return null;
-  }  // --- end of :  getElementFromSurfaceWithVertexNode  ----------------------------------------
-  
+   
 
   /**.
    * a --------------------------------------------------------------------------------------------
-   * @param point An IPoint3d 
-   * @param listNodes An ArrayList<BemNode>.
-   * @param toler A double
-   * @return A BemNode or Null
+   * @param point An IPoint3d
+   * @param listNodes An ArrayList of Node.
+   * @param toler A double (arbitrary small)
+   * @return A BemNode or Null if there is no coincidence
    */
-  public static BemNode checkCoincidencePointAndNode (IPoint3d point, ArrayList<BemNode> listNodes, 
-      double toler) {
+  public static BemNode checkCoincidencePointAndNode(IPoint3d point, ArrayList<Node> listNodes, 
+      BemModel model, double toler) {
 
+    double x1 = point.getX();
+    double y1 = point.getY();
+    double z1 = point.getZ();
+    BemNode nodeB = new BemNode();
     
-    
-    
-    return null;
-    
-    
-  }
+    for (byte i = 0; i < listNodes.size(); i++) {
+      BemNode node = (BemNode) model.getNode(listNodes.get(i).getLabel());
+      if (((node.getX() > x1 - toler) & (node.getX() < x1 + toler))
+          && ((node.getY() > y1 - toler) & (node.getY() < y1 + toler))
+          && ((node.getZ() > z1 - toler) & (node.getZ() < z1 + toler))) {
+        nodeB = node;
+      }
+    } //-- end:  for
+    return nodeB;
+  }  //--- enf of :    checkCoincidencePointAndNode  --------------------------------------------
   
   
   
@@ -347,7 +301,6 @@ public class VolumeMeshing {
       finalNodeListNode.set(i, finalBemNodeList.get(i));
     }
     
-    
     // identifica nó inicial para ordenar face Final: o nó inicial deve corresponder (perpendic)
     //   ao primeiro nó da face INIT, isto é, perpendicular a ele.
     String nodeIedge = getNodeIntersec3Sufaces(finalFace, leftFace, bottonFace);
@@ -366,7 +319,7 @@ public class VolumeMeshing {
         if (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(1).getLabel() == nodeFedge) {
           auxListNods = finalFace.getSurfaceBoundaries().get(i).getNodesList();
         } else {
-          auxListNods = finalFace.getSurfaceBoundaries().get(i-1).getNodesList();
+          auxListNods = finalFace.getSurfaceBoundaries().get(i - 1).getNodesList();
           Collections.reverse(auxListNods);
           Collections.reverse(finalFace.getSurfaceBoundaries().get(0).getNodesList());
           Collections.reverse(finalFace.getSurfaceBoundaries().get(1).getNodesList());
@@ -379,9 +332,8 @@ public class VolumeMeshing {
     // poe nós da edge 1 na lista de nós para a face
     finalBemNodeList.clear();
     for (byte j = 0; j < auxListNods.size(); j++) {
-      finalBemNodeList.add( (BemNode) auxListNods.get(j));  
+      finalBemNodeList.add((BemNode) auxListNods.get(j));  
     }
-    
     // adiciona nós de LEFT à lista ordenada, nas posições corretas
     numNodes1 = finalFace.getSurfaceBoundaries().get(0).getNodesList().size();
     numNodes2 = finalFace.getSurfaceBoundaries().get(4).getNodesList().size();
@@ -391,7 +343,6 @@ public class VolumeMeshing {
           .get(numNodes2 - i));
       pos += numNodes1;
     }
-
     // adiciona nós de RIGHT à lista ordenada, nas posições corretas
     numNodes2 = finalFace.getSurfaceBoundaries().get(2).getNodesList().size();
     pos = numNodes1 * 2;
@@ -399,8 +350,7 @@ public class VolumeMeshing {
       finalBemNodeList.add(pos, (BemNode) finalFace.getSurfaceBoundaries().get(2).getNodesList()
           .get(i));
       pos += numNodes1;
-    }
-      
+    }      
     // adiciona nós de TOP à lista ordenada, nas posições corretas
     numNodes2 = finalFace.getSurfaceBoundaries().get(3).getNodesList().size();
     pos = finalFace.getNodesList().size() - 1;
@@ -409,43 +359,36 @@ public class VolumeMeshing {
           .get(i));
       pos -= 1;
     }
-   
-    // aqui, initFace e finalFace já deverão estar com os nós ordenados, para o passo seguinte:
-    //  criação ou identificação dos nós entre essas faces
-    
     
   }  // --- end of orderFacesNodesList -----------------------------------------------------------
   
   
   
   /**.
-   * @param initFace A VolumeMeshingLayer
-   * @param bottonFace A VolumeMeshingLayer
-   * @param leftFace A VolumeMeshingLayer
-   * @return A Sring (common corner label)
+   * a -------------------------------------------------------------------------------------------
+   * @param face1 A GeometrySurface
+   * @param face2 A GeometrySurface
+   * @param face3 A GeometrySurface
+   * @return A Sring (common node label)
    */
-  public static String getCornerIntersec3Sufaces(GeometrySurface face1, 
-      VolumeMeshingLayer face2, VolumeMeshingLayer face3) {
+  public static String getNodeIntersec3Sufaces(GeometrySurface face1, 
+      GeometrySurface face2, GeometrySurface face3) {
     
-    String verticeComum = new String();
+    String commonNode = new String();
     
     for (int i = 0; i < face1.getNodesList().size(); i++) {
-      for (int j = 0; j < face2.getCornersList().size(); j++) {
-        for (int k = 0; k < face3.getCornersList().size(); k++) {
+      for (int j = 0; j < face2.getNodesList().size(); j++) {
+        for (int k = 0; k < face3.getNodesList().size(); k++) {
           
-          if (face1.getNodesList().get(i).equals(face2.getCornersList().get(j)) &&
-              face1.getNodesList().get(i).equals(face2.getCornersList().get(j))) {
-            verticeComum = face1.getNodesList().get(i).getLabel();
+          if (face1.getNodesList().get(i).equals(face2.getNodesList().get(j))
+              && face1.getNodesList().get(i).equals(face3.getNodesList().get(j))) {
+            commonNode = face1.getNodesList().get(i).getLabel();
           }
         }
       }
     }
-    return verticeComum;
+    return commonNode;
   }  // --- end of :   getCornerIntersec3Sufaces
   
-  
-  
-
-   
   
 }  //================================================================= end of:   class VolumeMeshing

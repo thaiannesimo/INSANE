@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.BT3;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry2DSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry3DSelector;
 
 /**  */
 public class Shapes {
@@ -52,6 +53,7 @@ public class Shapes {
 
   public static final String EDGE = "EDGE";
   public static final String SURFACE = "SURFACE";
+  private static final String HEXAEDRIC = "HEXAEDRIC";
 
   /**
    * @param loc A String.
@@ -260,4 +262,19 @@ public class Shapes {
     throw new UnsupportedOperationException();
   }
 
+  public static String get3DElementGeometry(String elemGeometry) {
+
+    if (Solver.getElementsGeometry3D().equals(ElementsGeometry3DSelector.HEXAEDRIC)) {
+      return HEXAEDRIC;
+    }
+
+    System.out.print("\nError defining 3D Elements geometry while generating mesh.\n" + "<< "
+        + Solver.getElementsGeometry3D() + " >> is not a valid option.\n\n");
+
+    throw new UnsupportedOperationException();
+  }
+  
 }
+
+
+
