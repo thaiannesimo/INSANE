@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.Construct
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
+import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -120,6 +121,8 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       fAttributes.put("AnalysisModel", element.getAnalysisModel());
       fAttributes.put("ConstituiveModel", element.getConstitutiveModel());
       fAttributes.put("Degeneration", element.getDegenerations().get(0));
+      //fAttributes.put(DataModel.SHAPE_FUNCTION, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getShapeFunctions().get(0));
+      //fAttributes.put(DataModel.SUPPORT_NODES_SCHEME, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getSupportNodesStrategiesList().get("t3scheme"));
       f.setValues(fAttributes);      
       // ********
       
@@ -320,7 +323,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       Vertex centroid = ComputationalGeometry.barycentre(face.getVertices());
       for (int i = 0; i < fList.size(); i++) {
         Face replacedFace = fList.get(i);
-        if (ComputationalGeometry.isPointInPolygon(centroid.getCoords(), replacedFace.faceToPolygon().getPointsList())) {
+        if (ComputationalGeometry.isPointInOrOnPolygon(centroid.getCoords(), replacedFace.faceToPolygon().getPointsList())) {
           face.setValues(replacedFace.getValues());
           break;
         }

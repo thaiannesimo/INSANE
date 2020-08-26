@@ -156,7 +156,9 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     
     if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
       this.getLocalizationDataManager().compute();
-      this.coupledMeshfreeFemDataManager.modifyCoupledMeshfreeFemModel(this.getLocalizationDataManager().getElementList());
+      if (this.getLocalizationDataManager().getElementList().size() != 0) {
+        this.coupledMeshfreeFemDataManager.modifyCoupledMeshfreeFemModel(this.getLocalizationDataManager().getElementList());
+      }
     }
   }
 }
