@@ -131,6 +131,12 @@ public class PlaneStressPhaseFieldStaggeredSolverMeshfree extends PlaneStressMes
   public int getNumberOfAdditionalInternalVariables() {
     return 3;
   }
+
+  @Override
+  public IMatrix getMeshfreeAdditionalInternalVariablesOperator(IMatrix shape, IMatrix dg, IMatrix coords) {
+    // TODO Auto-generated method stub
+    return null;
+  }
    
 
 }
