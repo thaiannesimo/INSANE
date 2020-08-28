@@ -16,18 +16,14 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   private IMatrix cuuFi;
   private boolean convResultFi;
   private boolean bothConvergence;
-  private IVector lastX;
-  private IVector lastDx;
+  private IVector lastDxq;
   
   @Override
   public void execute() throws Exception {
     currentGlobalIteration = 1;
-    this.lastX = new IVector(assembler.getXu().getSize());
-    this.lastDx = new IVector(assembler.getXu().getSize());
+    this.lastDxq = new IVector(assembler.getXu().getSize());
     for (int j = 0; j < numMaxIterations; j++) {
       super.execute();
-      this.lastDx.sub(this.x, this.lastX);
-      this.lastX = x;
       if (currentIteration >= numMaxIterations) {
         break;
       }
@@ -60,7 +56,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
           break;
         }
       }
-      this.residue();
+      this.residue2();
       this.setBothConvergence();
       currentGlobalIteration++;
       if (bothConvergence) {
@@ -98,10 +94,25 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     if (convType == FORCE) {
       bothConvergence = conv.checkConvergence(q, r);
     } else if (convType == DISPLACEMENT) {
-      bothConvergence = conv.checkConvergence(lastDx, lastX);
+      bothConvergence = conv.checkConvergence(lastDxq, x);
     } else if (convType == BOTH) {
-      bothConvergence = conv.checkConvergence(q, r) && conv.checkConvergence(lastDx, lastX);
+      bothConvergence = conv.checkConvergence(q, r) && conv.checkConvergence(lastDxq, x);
     }
+  }
+  
+  public void residue() throws Exception {
+    this.f = assembler.getFp();
+    q.sub(r, this.f);
+    
+    if (currentIteration == 2) {
+      lastDxq.set(dxq);
+    }
+    
+  }
+  
+  public void residue2() throws Exception {
+    this.f = assembler.getFp();
+    q.sub(r, this.f);    
   }
   
   public void setInitialXFi(IVector initialXFi) {
