@@ -336,7 +336,7 @@ public class Bem3DBar extends BemModelInstance {
     volumeGeometry.add(volumA);
     
     // ------------------------- 
-    //@ aqui fica definido que o modelo e 3D !
+    //@ aqui fica definido que o modelo é 3D !
     
     BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, 
         edgesGeometry, surfaceGeometry);

@@ -27,6 +27,8 @@
 package br.ufmg.dees.insane.predefinedmodels.meshing;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.shape.BH20;
+import br.ufmg.dees.insane.model.femmodel.shape.BH8;
 import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
@@ -50,10 +52,11 @@ public class Shapes {
 
   public static final String TRIANGULAR = "TRIANGULAR";
   public static final String QUADRILATERAL = "QUADRILATERAL";
-
+  private static final String HEXAEDRAL = "HEXAEDRAL";
+  
   public static final String EDGE = "EDGE";
   public static final String SURFACE = "SURFACE";
-  private static final String HEXAEDRIC = "HEXAEDRIC";
+  public static final String VOLUME = "VOLUME";
 
   /**
    * @param loc A String.
@@ -150,6 +153,29 @@ public class Shapes {
         shape = model.getShape(BQ8.class.getSimpleName());
         if (shape == null) {
           shape = new BQ8();
+          model.add(shape);
+        }
+        return shape;
+      }
+
+    }
+    
+    
+    if (loc.equals(Shapes.VOLUME)) {
+
+      if (elemType.equals(Shapes.LINEAR)) {
+        shape = model.getShape(BH8.class.getSimpleName());
+        if (shape == null) {
+          shape = new BH8();
+          model.add(shape);
+        }
+        return shape;
+      }
+
+      if (elemType.equals(Shapes.QUADRATIC)) {
+        shape = model.getShape(BH20.class.getSimpleName());
+        if (shape == null) {
+          shape = new BH20();
           model.add(shape);
         }
         return shape;
@@ -264,8 +290,8 @@ public class Shapes {
 
   public static String get3DElementGeometry(String elemGeometry) {
 
-    if (Solver.getElementsGeometry3D().equals(ElementsGeometry3DSelector.HEXAEDRIC)) {
-      return HEXAEDRIC;
+    if (Solver.getElementsGeometry3D().equals(ElementsGeometry3DSelector.HEXAEDRAL)) {
+      return HEXAEDRAL;
     }
 
     System.out.print("\nError defining 3D Elements geometry while generating mesh.\n" + "<< "

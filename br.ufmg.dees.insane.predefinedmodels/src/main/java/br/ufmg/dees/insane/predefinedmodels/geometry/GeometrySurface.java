@@ -91,6 +91,7 @@ public class GeometrySurface extends Geometry {
     this.areaMeshing = areaMeshing;
   }
   
+
   /**.
    * @param label A String.
    * @param elementType A String.
@@ -326,6 +327,8 @@ public class GeometrySurface extends Geometry {
     }
     return edgeComum;
   }  //-- end of :    getEdgeIntsersec2Surfaces ---------------------------------------------------
+
+
 
   
 

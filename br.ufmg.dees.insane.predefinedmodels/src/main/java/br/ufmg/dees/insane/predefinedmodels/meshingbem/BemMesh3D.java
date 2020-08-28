@@ -27,6 +27,8 @@
 package br.ufmg.dees.insane.predefinedmodels.meshingbem;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
@@ -98,7 +100,7 @@ public class BemMesh3D extends BemMesh {
     //@ cria nós dividindo os lados da geometria
     LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor,
         Geometry.BOUNDARY);
-    //@ cria elementos entre ligando os nós
+    //@ cria elementos ligando os nós
     LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor,
         Geometry.BOUNDARY);
 
@@ -114,8 +116,12 @@ public class BemMesh3D extends BemMesh {
     
     //@ cria elementos e nós para malha de superfícies
     AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, 
-        elementsinternal, elementsactive); 
-  }
+        elementsinternal, elementsactive);
+
+//    setNodesListFromEdgesToSurfaces();
+    
+  } // end of:  createBoundaryNodesAndElements ---------------------------------------------------
+
 
   
   //============================ Domain
@@ -135,6 +141,8 @@ public class BemMesh3D extends BemMesh {
     LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor,
         Geometry.DOMAIN);
     //------------------------------------
+
+    setAllNodesAtSurfacesNodeLists();
     
     //@-- Todas as superfícies geométricas já estão com nós internos (se houver), superfícies do 
     //     contorno com nós e elementos, e todas seus vértices com nós e elementos.
@@ -159,8 +167,10 @@ public class BemMesh3D extends BemMesh {
         
     
     
-  }
-
+  } // end of :    createDomainNodesAndElements   ------------------------------------------------
+  
+  
+  
   @Override
   public void setImposedElementDiscontinuities() {
     // TODO Auto-generated method stub
@@ -172,5 +182,84 @@ public class BemMesh3D extends BemMesh {
     // TODO Auto-generated method stub
     return accumlatedPerimeter;
   }
+  
+  
+  
+  /**.
+   * a -------------------------------------------------------------------------------------------
+   *  (funciona apenas se a ordem dos nós seguir sentido horário ou anti-horário
+   */
+  public void setNodesListFromEdgesToSurfaces() {
+    
+    ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
+    int nunNodesOnEdge = 0;
+    
+    // para cada superfície i
+    for (int i = 0; i < surfaceGeometry.size(); i++) {
+      GeometrySurface surfGeometI = surfaceGeometry.get(i);
+      // nó inicial inserido na lista da superfície i
+      surfGeometI.getNodesList().add(
+          0, surfGeometI.getSurfaceBoundaries().get(0).getNodesList().get(0));
+      int boundariesCount = surfGeometI.getSurfaceBoundaries().size();
+      // para cada uma das bordas da superfície
+      for (int j = 0; j < boundariesCount; j++) {
+        nunNodesOnEdge = surfGeometI.getSurfaceBoundaries().get(j).getNodesList().size();
+        // para cada nó da borda j
+        for (int k = 1; k < nunNodesOnEdge; k++) {
+          surfGeometI.getNodesList().add(
+              surfGeometI.getSurfaceBoundaries().get(j).getNodesList().get(k));
+        }
+      } //--- end if  (j)
+      surfaceGeometry.get(i).getNodesList().remove(
+          surfGeometI.getSurfaceBoundaries().get(nunNodesOnEdge).getNodesList().size());
+    } //--- end if  (i)
+  } //--- end of:   setNodesListFromEdgesToSurfaces ----------------------------------------------
+  
+  
+  
+  
+  /**.
+   * a -------------------------------------------------------------------------------------------
+   */
+  public void setAllNodesAtSurfacesNodeLists() {
+    
+    ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
+    boolean insert = true;
+    
+    // para cada superfície i
+    for (int i = 0; i < surfaceGeometry.size(); i++) {
+      surfaceGeometry.get(i).getNodesList().add(
+          surfaceGeometry.get(i).getElementsList().get(0).getIncidence().get(0).getNode());
 
-}
+      // para cada elemento j
+      for (int j = 0; j < surfaceGeometry.get(i).getElementsList().size(); j++) {   
+
+        // para cada nó do elemento k
+        for (int k = 0; 
+            k < surfaceGeometry.get(i).getElementsList().get(j).getIncidence().size(); k++) {
+
+          BemNode nodeBem = (BemNode)
+              surfaceGeometry.get(i).getElementsList().get(j).getIncidence().get(k).getNode();
+          insert = true;
+          
+          // para cada nó da lista de nós da superfície i
+          for (int l = 0; l < surfaceGeometry.get(i).getNodesList().size(); l++) {
+            
+            // testa se já tem um dentro da lista igual ao nó da vez: node;
+            if (surfaceGeometry.get(i).getNodesList().get(l) == nodeBem) {
+              insert = false;
+              l = surfaceGeometry.get(i).getNodesList().size();
+            }
+          } //-- end if (l) cada nó da lista de nós da superfície
+
+          if (insert) {
+            surfaceGeometry.get(i).getNodesList().add(nodeBem);
+          }
+        } //-- end for k (cada nó de um elemento)
+      }  //-- end for j  (cada elemento da superfície)
+    }  //-- end for i  (cada superfície)
+  } //-- end of :     setListNodesToCorrepondentSurface ------------------------------------------
+  
+  
+
+} // ====================================================================== end of class: BemMesh3D

@@ -41,8 +41,8 @@ public class VolumeMeshing {
     
     String elementType = Shapes.get3DElementType(vol.getElementType());
     String elementGeometry = Shapes.get3DElementGeometry(vol.getElementGeometry());
-//    Shape shape = Shapes.getShapeForMeshGeneration(Shapes.SURFACE, elementType, elementGeometry, 
-//        model);
+    Shape shape = Shapes.getShapeForMeshGeneration(Shapes.VOLUME, elementType, elementGeometry, 
+        model);
       
     //@  As superfícies que delimitam o volume
     //    ArrayList<GeometrySurface> volBoundaries = vol.getVolumeBoundaries();  
@@ -56,27 +56,29 @@ public class VolumeMeshing {
     GeometrySurface topFace = vol.getVolumeBoundaries().get(4);
     GeometrySurface bottonFace = vol.getVolumeBoundaries().get(5);
     
+    
+    
     //@ temporário, para linhas divididas em um elemento apenas: ----------------------------------
     
-    ArrayList<Node> incid = new ArrayList<Node>();
-    incid.set(1, model.getNode(getNodeIntersec3Sufaces(initFace, leftFace, bottonFace)));
-    incid.set(2, model.getNode(getNodeIntersec3Sufaces(initFace, rightFace, bottonFace))); 
-    incid.set(3, model.getNode(getNodeIntersec3Sufaces(initFace, leftFace, topFace)));         
-    incid.set(4, model.getNode(getNodeIntersec3Sufaces(initFace, rightFace, topFace)));
-    incid.set(5, model.getNode(getNodeIntersec3Sufaces(finalFace, leftFace, bottonFace)));        
-    incid.set(6, model.getNode(getNodeIntersec3Sufaces(finalFace, rightFace, bottonFace)));
-    incid.set(7, model.getNode(getNodeIntersec3Sufaces(finalFace, leftFace, topFace)));
-    incid.set(8, model.getNode(getNodeIntersec3Sufaces(finalFace, rightFace, topFace)));
+    ArrayList<BemNode> incid = new ArrayList<BemNode>();
+    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(initFace, leftFace, bottonFace)));
+    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(initFace, rightFace, bottonFace))); 
+    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(initFace, leftFace, topFace)));         
+    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(initFace, rightFace, topFace)));
+    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(finalFace, leftFace, bottonFace)));        
+    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(finalFace, rightFace, bottonFace)));
+    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(finalFace, leftFace, topFace)));
+    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(finalFace, rightFace, topFace)));
 
     BemElement newCell = new BemElement();
-    int elementsCount = model.getElementsList().size();
+    int elementsCount = model.getElementsList().size() + 1;
     newCell.setLabel("C" + elementsCount);
     elementsCount++;
     
     newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
     newCell.setAnalysisModel(model.getGlobalAnalysisModel());
     newCell.setProblemDriver(model.getProblemDriver());
-//    newCell.setShape(shape);
+    newCell.setShape(shape);
     newCell.setInternal(true);
     
     model.add(newCell);                           //@ insere o novo nó no modelo
@@ -229,7 +231,7 @@ public class VolumeMeshing {
     double z1 = point.getZ();
     BemNode nodeB = new BemNode();
     
-    for (byte i = 0; i < listNodes.size(); i++) {
+    for (int i = 0; i < listNodes.size(); i++) {
       BemNode node = (BemNode) model.getNode(listNodes.get(i).getLabel());
       if (((node.getX() > x1 - toler) & (node.getX() < x1 + toler))
           && ((node.getY() > y1 - toler) & (node.getY() < y1 + toler))
@@ -250,7 +252,7 @@ public class VolumeMeshing {
     GeometrySurface ordenedSurface = new GeometrySurface();
     ArrayList<BemNode> finalBemNodeList = new ArrayList<BemNode>();
     
-    for (byte j = 0; j < 4; j++) {
+    for (int j = 0; j < 4; j++) {
       if (initFace.getSurfaceBoundaries().get(j).getLabel().equals(
           initFace.getEdgeIntsersec2Surfaces(bottonFace))) {
         ordenedSurface.setSurfaceBoundary(initFace.getSurfaceBoundaries().get(j),0);
@@ -258,7 +260,7 @@ public class VolumeMeshing {
     }
     
     // poe nós da edge 1 na lista de nós para a face
-    for (byte j = 0; j < ordenedSurface.getNodesList().size(); j++) {
+    for (int j = 0; j < ordenedSurface.getNodesList().size(); j++) {
       finalBemNodeList.add((BemNode) ordenedSurface.getNodesList().get(j));  
     }
     
@@ -266,7 +268,7 @@ public class VolumeMeshing {
     int numNodes1 = initFace.getSurfaceBoundaries().get(0).getNodesList().size();
     int numNodes2 = initFace.getSurfaceBoundaries().get(4).getNodesList().size();
     int pos = numNodes1;
-    for (byte i = 1; i < numNodes2; i++) {
+    for (int i = 1; i < numNodes2; i++) {
       finalBemNodeList.add(pos, (BemNode) initFace.getSurfaceBoundaries().get(4).getNodesList()
           .get(numNodes2 - i));
       pos += numNodes1;
@@ -275,7 +277,7 @@ public class VolumeMeshing {
     // adiciona nós de RIGHT à lista ordenada, nas posições corretas
     numNodes2 = initFace.getSurfaceBoundaries().get(2).getNodesList().size();
     pos = numNodes1 * 2;
-    for (byte i = 1; i < numNodes2; i++) {
+    for (int i = 1; i < numNodes2; i++) {
       finalBemNodeList.add(pos, (BemNode) initFace.getSurfaceBoundaries().get(2).getNodesList()
           .get(i));
       pos += numNodes1;
@@ -284,7 +286,7 @@ public class VolumeMeshing {
     // adiciona nós de TOP à lista ordenada, nas posições corretas
     numNodes2 = initFace.getSurfaceBoundaries().get(3).getNodesList().size();
     pos = initFace.getNodesList().size() - 1;
-    for (byte i = 1; i < numNodes2; i++) {
+    for (int i = 1; i < numNodes2; i++) {
       finalBemNodeList.add(pos, (BemNode) initFace.getSurfaceBoundaries().get(2).getNodesList()
           .get(i));
       pos -= 1;
@@ -297,7 +299,7 @@ public class VolumeMeshing {
     //@ ----  Terminado isso, a face Inicial estará ordenada ... atribuir a ordem à initFace
     
     ArrayList<Node> finalNodeListNode = new ArrayList<Node>();
-    for (byte i = 0; i < finalBemNodeList.size(); i++) {
+    for (int i = 0; i < finalBemNodeList.size(); i++) {
       finalNodeListNode.set(i, finalBemNodeList.get(i));
     }
     
@@ -314,7 +316,7 @@ public class VolumeMeshing {
 
     // identifica aresta que tem os nós inicial e final encontrados antes
     ArrayList<Node> auxListNods = new ArrayList<Node>();
-    for (byte i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
       if (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(0).getLabel() == nodeIedge) {
         if (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(1).getLabel() == nodeFedge) {
           auxListNods = finalFace.getSurfaceBoundaries().get(i).getNodesList();
@@ -331,14 +333,14 @@ public class VolumeMeshing {
     
     // poe nós da edge 1 na lista de nós para a face
     finalBemNodeList.clear();
-    for (byte j = 0; j < auxListNods.size(); j++) {
+    for (int j = 0; j < auxListNods.size(); j++) {
       finalBemNodeList.add((BemNode) auxListNods.get(j));  
     }
     // adiciona nós de LEFT à lista ordenada, nas posições corretas
     numNodes1 = finalFace.getSurfaceBoundaries().get(0).getNodesList().size();
     numNodes2 = finalFace.getSurfaceBoundaries().get(4).getNodesList().size();
     pos = numNodes1;
-    for (byte i = 1; i < numNodes2; i++) {
+    for (int i = 1; i < numNodes2; i++) {
       finalBemNodeList.add(pos, (BemNode) finalFace.getSurfaceBoundaries().get(4).getNodesList()
           .get(numNodes2 - i));
       pos += numNodes1;
@@ -346,7 +348,7 @@ public class VolumeMeshing {
     // adiciona nós de RIGHT à lista ordenada, nas posições corretas
     numNodes2 = finalFace.getSurfaceBoundaries().get(2).getNodesList().size();
     pos = numNodes1 * 2;
-    for (byte i = 1; i < numNodes2; i++) {
+    for (int i = 1; i < numNodes2; i++) {
       finalBemNodeList.add(pos, (BemNode) finalFace.getSurfaceBoundaries().get(2).getNodesList()
           .get(i));
       pos += numNodes1;
@@ -354,7 +356,7 @@ public class VolumeMeshing {
     // adiciona nós de TOP à lista ordenada, nas posições corretas
     numNodes2 = finalFace.getSurfaceBoundaries().get(3).getNodesList().size();
     pos = finalFace.getNodesList().size() - 1;
-    for (byte i = 1; i < numNodes2; i++) {
+    for (int i = 1; i < numNodes2; i++) {
       finalBemNodeList.add(pos, (BemNode) finalFace.getSurfaceBoundaries().get(2).getNodesList()
           .get(i));
       pos -= 1;
@@ -381,8 +383,11 @@ public class VolumeMeshing {
         for (int k = 0; k < face3.getNodesList().size(); k++) {
           
           if (face1.getNodesList().get(i).equals(face2.getNodesList().get(j))
-              && face1.getNodesList().get(i).equals(face3.getNodesList().get(j))) {
+              && face1.getNodesList().get(i).equals(face3.getNodesList().get(k))) {
             commonNode = face1.getNodesList().get(i).getLabel();
+            k = face3.getNodesList().size();
+            j = face2.getNodesList().size();
+            i = face1.getNodesList().size();
           }
         }
       }

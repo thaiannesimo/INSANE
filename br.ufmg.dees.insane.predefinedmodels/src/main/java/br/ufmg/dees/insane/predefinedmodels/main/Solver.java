@@ -63,7 +63,7 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
+  private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
   
   private static int threadsToAssembly = 8;  //@ default: num. processamentos paralelos
 
@@ -140,7 +140,7 @@ public class Solver {
       ElementsGeometry2DSelector.QUADRILATERAL;
   
   private static ElementsGeometry3DSelector elementsGeometry3D = 
-      ElementsGeometry3DSelector.HEXAEDRIC;     //@ none ou hexaedrico
+      ElementsGeometry3DSelector.HEXAEDRAL;     //@ none ou hexaedrico
 
   // -------------------------------------------------------------------------------
 
@@ -1206,7 +1206,7 @@ public class Solver {
    * Options for 3D elements geometry.
    */
   public enum ElementsGeometry3DSelector {
-    NONE, HEXAEDRIC;
+    NONE, HEXAEDRAL;
   }
 
   /**
