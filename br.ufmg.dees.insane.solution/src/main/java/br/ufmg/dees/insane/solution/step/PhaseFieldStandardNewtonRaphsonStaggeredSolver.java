@@ -23,6 +23,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     currentGlobalIteration = 1;
     this.lastDxq = new IVector(assembler.getXu().getSize());
     for (int j = 0; j < numMaxIterations; j++) {
+      System.out.println("Current Iteration = " + currentGlobalIteration);
       super.execute();
       if (currentIteration >= numMaxIterations) {
         break;
@@ -63,7 +64,9 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
         currentIteration = 1;
         return;
       }
-      
+      if (currentGlobalIteration >= numMaxIterations) {
+        break;
+      }
     }
     
   }
@@ -93,10 +96,12 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     Convergence conv = new Convergence(tolerance);
     if (convType == FORCE) {
       bothConvergence = conv.checkConvergence(q, r);
-    } else if (convType == DISPLACEMENT) {
-      bothConvergence = conv.checkConvergence(lastDxq, x);
-    } else if (convType == BOTH) {
+    } else if (convType == DISPLACEMENT && currentGlobalIteration > 1) {
+        bothConvergence = conv.checkConvergence(lastDxq, x);
+    } else if (convType == BOTH && currentGlobalIteration > 1) {
       bothConvergence = conv.checkConvergence(q, r) && conv.checkConvergence(lastDxq, x);
+    } else {
+      bothConvergence = false;
     }
   }
   
@@ -105,7 +110,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     q.sub(r, this.f);
     
     if (currentIteration == 2) {
-      lastDxq.set(dxq);
+      lastDxq.set(dx);
     }
     
   }
