@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -65,19 +66,26 @@ public class SlfepCmVonMisesStaggeredMiehePhaseField extends ElastoPlasticConsti
     //Setting the deformation in map
     cv.put(ElastoPlasticConstitutiveModelFilter.TOTAL_STRAIN_VECTOR, e);
     
-    //Calculating the elastic strain tensor
-    Tensor totalStrain = new Tensor(2);
-    totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
-    Tensor elasticStrainTensor = totalStrain.sub3(plasticStrain);
+    //Getting the constitutive tangent tensor
+    Tensor ct = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.TANGENT_CONSTITUTIVE_TENSOR);
+    
+    //Getting the strain components
+    Tensor totalStrainTensor = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRAIN_TENSOR);
+    //IMatrix totalStrainMatrix = (IMatrix) cv.get(ElastoPlasticConstitutiveModelFilter.STRAIN_MATRIX);
+    //double trace = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.TR_STRAINS);
+    //double activeTrace = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.TR_STRAINS);
+    
+  //Calculating the elastic strain tensor
+    Tensor elasticStrainTensor = totalStrainTensor.sub3(plasticStrain);
     IVector elasticStrainVector = new IVector(3);
-    elasticStrainVector.setElement(0, elasticStrainTensor.getElement(0, 0));
+    elasticStrainVector.setElement(0, elasticStrainTensor.getElement(0, 0)); //doubt
     elasticStrainVector.setElement(1, elasticStrainTensor.getElement(1,1));
-    elasticStrainVector.setElement(2, 2.0 * elasticStrainTensor.getElement(1,0));;
-    IMatrix defElasticMatrix = am.getActiveInternalVariablesTensor(elasticStrainVector);
-    //Tensor def = new Tensor(2);
-    //def.setTensor(defElasticMatrix);
-    double tr = elasticStrainTensor.trace();
-    cv.put(ElastoPlasticConstitutiveModelFilter.TR_STRAINS, tr);
+    elasticStrainVector.setElement(2, 2.0 * elasticStrainTensor.getElement(1,0));
+    IMatrix elasticStrainMatrix = ((PhaseFieldStaggeredAnalysisModel) am).getInternalVariablesTensor(elasticStrainVector, ct); //doubt
+    double elasticTrace = elasticStrainTensor.trace();
+    cv.put(ElastoPlasticConstitutiveModelFilter.TR_ELASTIC_STRAINS, elasticTrace);
+    double activeElasticTrace = elasticStrainVector.getElement(0) + elasticStrainVector.getElement(1); //the third element is an inactive variable
+    cv.put(ElastoPlasticConstitutiveModelFilter.ACTIVE_TR_ELASTIC_STRAINS, activeElasticTrace);
     
   //Getting P positive and negative tensors
     Tensor pPos = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.P_POSITIVE);
@@ -85,7 +93,9 @@ public class SlfepCmVonMisesStaggeredMiehePhaseField extends ElastoPlasticConsti
     
     //Calculating positive and negative deformations
     Tensor defPos = pPos.ijkldotkl(elasticStrainTensor);
+    defPos.setValue(3, 3, 0);
     Tensor defNeg = pNeg.ijkldotkl(elasticStrainTensor);
+    defNeg.setValue(3, 3, 0);
     
     //Calculating the strain energies
     double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
@@ -93,17 +103,17 @@ public class SlfepCmVonMisesStaggeredMiehePhaseField extends ElastoPlasticConsti
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
     double mi = (Double) mat.getShearModulus();
     double psi0Pos = defPos.ijdotij(defPos).getValue() * mi;
-    psi0Pos += 0.5 * lambda * this.positiveRampFunction(tr) * this.positiveRampFunction(tr);
+    psi0Pos += 0.5 * lambda * this.positiveRampFunction(elasticTrace) * activeElasticTrace;
     cv.put(ElastoPlasticConstitutiveModelFilter.PSI0_POSITIVE, psi0Pos);
     
     double psi0Neg = defNeg.ijdotij(defNeg).getValue() * mi;
-    psi0Neg += 0.5 * lambda * this.negativeRampFunction(tr) * this.negativeRampFunction(tr);
+    psi0Neg += 0.5 * lambda * -1.0 * this.negativeRampFunction(elasticTrace) * activeElasticTrace;
     cv.put(ElastoPlasticConstitutiveModelFilter.PSI0_NEGATIVE, psi0Neg);
     
     //Updating P positive and negative
     if ((psi0Pos + psi0Neg) > 0) {
-    pPos = this.getPPos(defElasticMatrix);
-    pNeg = this.getPNeg(defElasticMatrix);
+    pPos = this.getPPos(elasticStrainMatrix);
+    pNeg = this.getPNeg(elasticStrainMatrix);
     cv.put(ElastoPlasticConstitutiveModelFilter.P_POSITIVE, pPos);
     cv.put(ElastoPlasticConstitutiveModelFilter.P_NEGATIVE, pNeg);
     }
@@ -113,51 +123,28 @@ public class SlfepCmVonMisesStaggeredMiehePhaseField extends ElastoPlasticConsti
     Tensor sigma = new Tensor(2);
     Tensor idTensor = new Tensor(2);
     idTensor.setTensor(identity);
+    //Including the degradation function in the sigma trial tensor
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
     double phi = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.PHI);
     
     sigma.add(pPos.ijkldotkl(elasticStrainTensor));
     sigma.scale(2 * mi);
-    sigma.add(idTensor.scale2(lambda * this.heaviside(tr) * tr));
+    sigma.add(idTensor.scale2(lambda * this.heaviside(elasticTrace) * elasticTrace));
     sigma.scale(g.getFunctionValue(phi));
-    sigma.add(idTensor.scale2(lambda * this.heaviside(-1 * tr) * tr));
+    sigma.add(idTensor.scale2(lambda * this.heaviside(-1 * elasticTrace) * elasticTrace));
     Tensor aux = new Tensor(2);
     aux = pNeg.ijkldotkl(elasticStrainTensor);
     aux.scale(2 * mi);
     sigma.add(aux);
-    
-    /*IVector s = new IVector(3);
-    s.setElement(0, sigma.getValue(1, 1));
-    s.setElement(1, sigma.getValue(2, 2));
-    s.setElement(2, sigma.getValue(1, 2));*/
-    
-    //Tensor sigma = super.getSigma(plasticStrain, am, e, mat, cv, previous);
-    double gPhi = (Double) cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.G_PHI);
-    System.out.println("g = " + gPhi);
-    sigma = sigma.scale(gPhi);
+
     return sigma;
   }
   
-  public double negativeRampFunction (double x) {
-    double value = Math.abs(x) - x;
-    return value / 2;
-  }
-  
-  public double positiveRampFunction (double x) {
-    double value = Math.abs(x) + x;
-    return value / 2;
-  }
-  
-  public double heaviside(double x) {
-    if (x < 0) {
-      return 0;
-    } else if (x == 0) {
-      return 0.5;
-    } else {
-      return 1.0;
-    }
-  }
-  
+  /**
+   * Mounts the positive fourth order tensor P+ from the deformation matrix.
+   * @param def Deformation matrix.
+   * @return Fourth-order P+ tensor.
+   */
   public Tensor getPPos(IMatrix def) {
     IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(def);
     IMatrix values = r3.getD();
@@ -180,12 +167,53 @@ public class SlfepCmVonMisesStaggeredMiehePhaseField extends ElastoPlasticConsti
     return p;
   }
 
+  
+  /**
+   * Mounts the negative fourth order tensor P- from the deformation matrix.
+   * @param def Deformation matrix.
+   * @return Fourth-order P- tensor.
+   */
   public Tensor getPNeg(IMatrix def) {
     Tensor pPos = this.getPPos(def);
     Tensor pNeg = new Tensor(4);
     pNeg = pNeg.symmetricIdentity();
     pNeg.sub2(pPos);
     return pNeg;
+  }
+  
+  /**
+   * Negative ramp function.
+   * @param x Double.
+   * @return  f(x) = (|x| - x)/2
+   */
+  public double negativeRampFunction (double x) {
+    double value = Math.abs(x) - x;
+    return value / 2;
+  }
+  
+  /**
+   * Positive ramp function.
+   * @param x Double.
+   * @return  f(x) = (|x| + x)/2
+   */
+  public double positiveRampFunction (double x) {
+    double value = Math.abs(x) + x;
+    return value / 2;
+  }
+
+  /**
+   * The Heaviside function.
+   * @param x Double.
+   * @return 0, if x < 0; 0.5, if x = 0; 1.0, if x >0.
+   */
+  public double heaviside(double x) {
+    if (x < 0) {
+      return 0;
+    } else if (x == 0) {
+      return 0.5;
+    } else {
+      return 1.0;
+    }
   }
   
   public double getEffectivePlasticWork(HashMap<Object, Object> cv, Material mat) {
@@ -708,6 +736,8 @@ public class SlfepCmVonMisesStaggeredMiehePhaseField extends ElastoPlasticConsti
     IVector aux = new IVector(getNumHardeningInternalVariables());
     previous.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables())); 
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.STRESS_TENSOR, new Tensor(2));
+    previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.STRAIN_TENSOR, new Tensor(2));
+    previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.STRAIN_MATRIX, new IMatrix(3,3));
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.PLASTIC_STRAIN, new Tensor(2));
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.ALPHA, aux);
@@ -716,6 +746,7 @@ public class SlfepCmVonMisesStaggeredMiehePhaseField extends ElastoPlasticConsti
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.KAPPA, k0);
     
+    previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.TANGENT_CONSTITUTIVE_TENSOR, new Tensor(4));
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.PHI, 0.0);
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.PHI_X, 0.0);
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.PHI_Y, 0.0);
@@ -733,10 +764,15 @@ public class SlfepCmVonMisesStaggeredMiehePhaseField extends ElastoPlasticConsti
     symmetric = symmetric.symmetricIdentity();
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.P_POSITIVE, symmetric);
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.TR_STRAINS, 0.0);
+    previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.ACTIVE_TR_STRAINS, 0.0);
+    previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.TR_ELASTIC_STRAINS, 0.0);
+    previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.ACTIVE_TR_ELASTIC_STRAINS, 0.0);
     
-
+    cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.TANGENT_CONSTITUTIVE_TENSOR, new Tensor(4));
     cv.put(SlfepCmVonMisesPhaseField.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.STRESS_TENSOR, new Tensor(2));
+    cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.STRAIN_TENSOR, new Tensor(2));
+    cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.STRAIN_MATRIX, new IMatrix(3,3));
     cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.PLASTIC_STRAIN, new Tensor(2));
     cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.ALPHA, aux);
@@ -759,6 +795,9 @@ public class SlfepCmVonMisesStaggeredMiehePhaseField extends ElastoPlasticConsti
     cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.P_NEGATIVE, new Tensor(4));
     cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.P_POSITIVE, symmetric);
     cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.TR_STRAINS, 0.0);
+    cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.ACTIVE_TR_STRAINS, 0.0);
+    cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.TR_ELASTIC_STRAINS, 0.0);
+    cv.put(SlfepCmVonMisesStaggeredMiehePhaseField.ACTIVE_TR_ELASTIC_STRAINS, 0.0);
 
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
@@ -784,6 +823,8 @@ public class SlfepCmVonMisesStaggeredMiehePhaseField extends ElastoPlasticConsti
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.INTERNAL_VARIABLES, cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.INTERNAL_VARIABLES));
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.PLASTIC_STRAIN)));
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.STRESS_TENSOR, new Tensor((Tensor) cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.STRESS_TENSOR)));
+    previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.STRAIN_TENSOR, new Tensor((Tensor) cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.STRAIN_TENSOR)));
+    previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.STRAIN_MATRIX, new IMatrix((IMatrix) cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.STRAIN_MATRIX)));
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.TOTAL_STRAIN_VECTOR)));
     
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.P_NEGATIVE, cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.P_NEGATIVE));
@@ -791,6 +832,10 @@ public class SlfepCmVonMisesStaggeredMiehePhaseField extends ElastoPlasticConsti
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.PSI0_NEGATIVE, cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.PSI0_NEGATIVE));
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.PSI0_POSITIVE, cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.PSI0_POSITIVE));
     previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.TR_STRAINS, cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.TR_STRAINS));
+    previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.TR_ELASTIC_STRAINS, cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.TR_ELASTIC_STRAINS));
+    previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.ACTIVE_TR_STRAINS, cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.ACTIVE_TR_STRAINS));
+    previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.ACTIVE_TR_ELASTIC_STRAINS, cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.ACTIVE_TR_ELASTIC_STRAINS));
+    previous.put(SlfepCmVonMisesStaggeredMiehePhaseField.TANGENT_CONSTITUTIVE_TENSOR, cv.get(SlfepCmVonMisesStaggeredMiehePhaseField.TANGENT_CONSTITUTIVE_TENSOR));
 
   }
 

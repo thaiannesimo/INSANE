@@ -58,6 +58,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
   public static final String STRESS_TENSOR = "STRESS_TENSOR";
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+  public static final String STRAIN_MATRIX = "STRAIN_MATRIX";
   public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES";
   public static final String KAPPA = "KAPPA";
   public static final String ALPHA = "ALPHA"; // strain associated with the hardening/softening
@@ -80,6 +81,10 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public static final String PSI0_POSITIVE = "PSI0_POSITIVE";  
   public static final String PSI0_NEGATIVE = "PSI0_NEGATIVE";  
   public static final String TR_STRAINS = "TR_STRAINS";
+  public static final String ACTIVE_TR_STRAINS = "ACTIVE_TR_STRAINS";
+  public static final String TR_ELASTIC_STRAINS = "TR_ELASTIC_STRAINS";
+  public static final String ACTIVE_TR_ELASTIC_STRAINS = "ACTIVE_TR_ELASTIC_STRAINS";
+  public static final String TANGENT_CONSTITUTIVE_TENSOR = "TANGENT_CONSTITUTIVE_TENSOR";
 
   /** Constructs this Constitutive Model. */
   public ElastoPlasticConstitutiveModelFilter() {
