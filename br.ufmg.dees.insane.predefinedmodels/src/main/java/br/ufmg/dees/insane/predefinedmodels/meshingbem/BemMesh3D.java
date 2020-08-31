@@ -142,7 +142,7 @@ public class BemMesh3D extends BemMesh {
         Geometry.DOMAIN);
     //------------------------------------
 
-    setAllNodesAtSurfacesNodeLists();
+    setAllNodesOnSurfacesNodeLists();
     
     //@-- Todas as superfícies geométricas já estão com nós internos (se houver), superfícies do 
     //     contorno com nós e elementos, e todas seus vértices com nós e elementos.
@@ -221,7 +221,7 @@ public class BemMesh3D extends BemMesh {
   /**.
    * a -------------------------------------------------------------------------------------------
    */
-  public void setAllNodesAtSurfacesNodeLists() {
+  public void setAllNodesOnSurfacesNodeLists() {
     
     ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
     boolean insert = true;

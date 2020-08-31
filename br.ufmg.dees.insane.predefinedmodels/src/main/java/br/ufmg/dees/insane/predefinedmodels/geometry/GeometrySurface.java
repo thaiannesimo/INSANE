@@ -313,15 +313,15 @@ public class GeometrySurface extends Geometry {
    * @param face3 A GeometrySurface
    * @return A String (label of common edge)
    */
-  public String getEdgeIntsersec2Surfaces(GeometrySurface face3) {
+  public GeometryEdge getEdgeIntsersec2Surfaces(GeometrySurface face3) {
 
-    String edgeComum = new String();
+    GeometryEdge edgeComum = null;
     
     for (int i = 0; i < this.getSurfaceBoundaries().size(); i++) {
       for (int j = 0; j < face3.getSurfaceBoundaries().size(); j++) {
         
         if (this.getSurfaceBoundaries().get(i).equals(face3.getSurfaceBoundaries().get(j))) {
-          edgeComum = this.getSurfaceBoundaries().get(i).getLabel();
+          edgeComum = this.getSurfaceBoundaries().get(i);
         }
       }
     }
@@ -329,9 +329,34 @@ public class GeometrySurface extends Geometry {
   }  //-- end of :    getEdgeIntsersec2Surfaces ---------------------------------------------------
 
 
-
+  /**.
+   *  a ------------------------------------------------------------------------------------------
+   * @param face A GeometrySurface
+   * @return A GeometryEdge (the opposite edge of a quadrilateral)
+   */
+  public ArrayList<Node> getOppositeEdge(GeometryEdge edge) {
+    
+    ArrayList<Node> opposite = null;
+    int index;
+    
+    for (int i = 0; i < this.getSurfaceBoundaries().size(); i++) {
+      if (this.getSurfaceBoundaries().get(i).getLabel() == edge.getLabel()) {
+        index = i - 2;
+        if( index > 0 ) {
+          opposite = this.getSurfaceBoundaries().get(index).getNodesList();
+        } else {
+          index = i + 2;
+          opposite = this.getSurfaceBoundaries().get(index).getNodesList();
+        }
+      }
+    }
+    return opposite;
+    
+  }  //-- end of:   getOppositeEdge --------------------------------------------------------------
   
 
+  
+  
 //  public void setNodesList(ArrayList<BemNode> nodesList) {
 //    this.nodesList = nodesList;
 //  }

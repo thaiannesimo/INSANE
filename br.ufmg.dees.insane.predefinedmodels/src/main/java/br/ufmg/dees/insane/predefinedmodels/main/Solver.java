@@ -57,13 +57,13 @@ public class Solver {
   private static boolean solve = false;      //@ false: permite gerar malha sem calcular
 
   //@ nome do problema; verificar se existe no ModelSelector (final dessa classe)
-  private static ModelSelector problem = ModelSelector.BEM_3D_RECTANGULAR_STRIP_8;  
+  private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_4;  
       
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
 
-  private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
+  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
   
   private static int threadsToAssembly = 8;  //@ default: num. processamentos paralelos
 
@@ -110,8 +110,8 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 0;  //@ nível de discretiz.: maior => + elem
-  private static Integer discretizationFactorFinal = 0;   //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorInitial = 2;  //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorFinal = 2;   //@ nível de discretiz.: maior => + elem
   private static Integer discretizationFactorStep = 1;   
   //@ num. discretizações - progressiva a partir de um inicial
 

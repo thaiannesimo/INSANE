@@ -125,10 +125,10 @@ public class AreaMeshingType3 extends AreaMeshing {
       createNodesForGivenRow(model, surfaceGeometry, getLayersForElements(), rightLayer,
           finalLayer, leftLayer, nodesinternal, nodesactive, previousRow, row);
       
-      if (!surfaceGeometry.isInternal()) {
+//      if (!surfaceGeometry.isInternal()) {
         createElementsForGivenRow(model, surfaceGeometry, elementsinternal, elementsactive,
             previousRow, row);
-      }
+//      }
 
       r++;
 
@@ -218,9 +218,9 @@ public class AreaMeshingType3 extends AreaMeshing {
           row.add(n);
           surfaceGeometry.add(n);
 
-          if (!internal) {          //@ --- acrescentado: se nó interno, não adicionar ao modelo
+//          if (!internal) {          //@ --- acrescentado: se nó interno, não adicionar ao modelo
             model.add(n);
-          }                         //@    checar se causará problemas em análises 2D e FEM (?)
+//          }                         //@    checar se causará problemas em análises 2D e FEM (?)
           
         } else {
           row.add(finalLayer.getNodesList().get(numberOfNodes - 1 - nodeIndex));
