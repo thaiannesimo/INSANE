@@ -109,7 +109,7 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     
     //Updating effective crack driving force
     double ycur = psi0Pos;
-    double ymax = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
+    double ymax = (Double) previous.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
     if (ycur > ymax) {
       ymax = ycur;
       cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, ymax);
