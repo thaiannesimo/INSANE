@@ -56,9 +56,7 @@ public class UcmSingleLoadingFunctionStaggeredMiehePhaseField extends UcmSingleL
   public UcmSingleLoadingFunctionStaggeredMiehePhaseField() {
   }
 
-  @Override
-  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    //this.check(am, mat);
+  public Tensor mountTensorCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
     double v = (Double) mat.getMaterialValues(Material.POISSON);
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
@@ -75,17 +73,29 @@ public class UcmSingleLoadingFunctionStaggeredMiehePhaseField extends UcmSingleL
     c.add(pPos.scale2(2 * mi));
     c.scale(g.getFunctionValue(phi));
     c.add(pNeg.scale2(2 * mi));
-    c.add(this.identityProductKronecker().scale2(lambda * filterMiehe.heaviside(-1 * tr)));
-    
+    c.add(this.identityProductKronecker().scale2(lambda * filterMiehe.heaviside(-1 * tr)));    
+    return c;
+  }
+  
+  @Override
+  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    Tensor c = this.mountTensorCt(am, mat, cv);
     IMatrix resp = ((PhaseFieldStaggeredAnalysisModel) am).reduceSolidToMatrix(c);
     return resp;
   }
 
-  //Think about mountCs - is it possible to delete this method?
-  @Override
-  public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    IMatrix c = this.mountCt(am, mat, cv);
-    return c;
+  public void calculatingStrains(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception{
+    Tensor c = this.mountTensorCt(am, mat, cv);
+    cv.put(ElastoPlasticConstitutiveModelFilter.TANGENT_CONSTITUTIVE_TENSOR, c);
+    IMatrix completeStrainMatrix = ((PhaseFieldStaggeredAnalysisModel) am).getInternalVariablesTensor(e, c);
+    cv.put(ElastoPlasticConstitutiveModelFilter.STRAIN_MATRIX, completeStrainMatrix);
+    Tensor completeStrainTensor = new Tensor(2);
+    completeStrainTensor.setTensor(completeStrainMatrix);
+    cv.put(ElastoPlasticConstitutiveModelFilter.STRAIN_TENSOR, completeStrainTensor);
+    double trace = completeStrainTensor.trace();
+    cv.put(ElastoPlasticConstitutiveModelFilter.TR_STRAINS, trace);
+    double activeTrace = e.getElement(0) + e.getElement(1); //the third element is an inactive variable
+    cv.put(ElastoPlasticConstitutiveModelFilter.ACTIVE_TR_STRAINS, activeTrace);
   }
   
   @Override
@@ -132,41 +142,14 @@ public class UcmSingleLoadingFunctionStaggeredMiehePhaseField extends UcmSingleL
     return c;
   }
 
-  //Need to think about it
-  //I have the return algorithm but now the elastic stress is calculated in another way
+  //I have the return algorithm but now the elastic stress is calculated in another way --> see filter
   @Override 
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception { 
+    this.calculatingStrains(e, am, mat, cv); //testing (is here a good place to call this method?)
     IVector stress = super.mountDualInternalVariableVector(e, am, mat, cv, previous);
     this.historicalVariable(e, am, mat, cv, previous);
     return stress;
   }
-  
-  /*public void historicalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    //Calculating psi0
-    double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
-    double v = (Double) mat.getMaterialValues(Material.POISSON);
-    double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
-    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
-    IMatrix values = r3.getD();
-    double tr = values.getElement(0, 0) + values.getElement(1, 1) + values.getElement(2, 2);
-    double psi0 = 0.5 * lambda * tr * tr;
-    double ei2 = values.getElement(0, 0) * values.getElement(0, 0) + values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2);
-    double mi = (Double) mat.getShearModulus();
-    psi0 = psi0 + mi * ei2;
-    cv.put(ElastoPlasticConstitutiveModelFilter.PSI_0, psi0);
-    
-    //Computing historical variable
-    double ycur = psi0;
-    double ymax = (Double)previous.get(ElastoPlasticConstitutiveModelFilter.Y_MAX);
-    if (ycur > ymax) {
-      cv.put(ElastoPlasticConstitutiveModelFilter.Y_MAX, ycur);
-    } else {
-      cv.put(ElastoPlasticConstitutiveModelFilter.Y_MAX, ymax);
-    }
-    
-    //For a historical based solver
-    cv.put(ElastoPlasticConstitutiveModelFilter.Y, ymax);
-  }*/
   
   public void historicalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     
@@ -175,22 +158,24 @@ public class UcmSingleLoadingFunctionStaggeredMiehePhaseField extends UcmSingleL
     //Computing historical variable (elastic portion)
     double psi0Pos = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.PSI0_POSITIVE); 
     double ycur = psi0Pos;
-    double yElasticMax = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.Y_MAX);
+    double yElasticMax = (Double) previous.get(ElastoPlasticConstitutiveModelFilter.Y_MAX);
     if (ycur > yElasticMax) {
       yElasticMax = ycur;
       cv.put(ElastoPlasticConstitutiveModelFilter.Y_MAX, yElasticMax);
+    } else {
+      cv.put(ElastoPlasticConstitutiveModelFilter.Y_MAX, yElasticMax);
     }
+    yElasticMax = (Double)cv.get(ElastoPlasticConstitutiveModelFilter.Y_MAX);
     
     //Computing historical variable (plastic portion)
     double yPlasticCur = ((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getEffectivePlasticWork(cv, mat); //must be more general
-    double yPlasticMax = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.Y_PLASTIC_MAX);
+    double yPlasticMax = (Double) previous.get(ElastoPlasticConstitutiveModelFilter.Y_PLASTIC_MAX);
     if (yPlasticCur > yPlasticMax) {
       cv.put(ElastoPlasticConstitutiveModelFilter.Y_PLASTIC_MAX, yPlasticCur);
     } else {
       cv.put(ElastoPlasticConstitutiveModelFilter.Y_PLASTIC_MAX, yPlasticMax);
     }
     
-    yElasticMax = (Double)cv.get(ElastoPlasticConstitutiveModelFilter.Y_MAX);
     yPlasticMax = (Double)cv.get(ElastoPlasticConstitutiveModelFilter.Y_PLASTIC_MAX);
     
     double bethaE = mat.getMaterialValues(PhaseFieldGeneralMaterial.BETHA_E); 
@@ -209,7 +194,7 @@ public class UcmSingleLoadingFunctionStaggeredMiehePhaseField extends UcmSingleL
     double phiy = e.getElement(2);
     cv.put(ElastoPlasticConstitutiveModelFilter.PHI_X, phix);
     cv.put(ElastoPlasticConstitutiveModelFilter.PHI_Y, phiy);
-    cv.put(ElastoPlasticConstitutiveModelFilter.PHI, phi); // must be more general
+    cv.put(ElastoPlasticConstitutiveModelFilter.PHI, phi); 
     double gPhi = ((PhaseFieldGeneralMaterial)mat).getG().getFunctionValue(phi);
     if (gPhi > 1.0) {
       gPhi = 1.0;
@@ -232,27 +217,4 @@ public class UcmSingleLoadingFunctionStaggeredMiehePhaseField extends UcmSingleL
     return tensor;
   }
   
-  /**
-   * Checks the AnalysisModel and Material of the constitutiveModel owner, and
-   * throws the exception, if necessary.
-   * 
-   * @param am The AnalysisModel to check.
-   * @param mat The Material to check.
-   * @throws Exception An Exception can be thrown
-   */
-  /*public void check(AnalysisModel am, Material mat) throws Exception {
-    try {
-      this.check(am);
-      this.check(mat);
-    } catch (AnalysisModelNotValid e) {
-      e.printStackTrace();
-      // System.exit(0);
-      throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
-    } catch (MaterialNotValid e) {
-      e.printStackTrace();
-      // System.exit(0);
-      throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
-    }
-  }*/
-
 }
