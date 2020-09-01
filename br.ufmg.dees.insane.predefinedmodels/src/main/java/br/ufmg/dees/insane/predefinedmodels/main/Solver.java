@@ -57,7 +57,7 @@ public class Solver {
   private static boolean solve = false;      //@ false: permite gerar malha sem calcular
 
   //@ nome do problema; verificar se existe no ModelSelector (final dessa classe)
-  private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_4;  
+  private static ModelSelector problem = ModelSelector.BEM_3D_RECTANGULAR_STRIP_8;  
       
   private static MethodSelector method = MethodSelector.AUTO;
 
@@ -110,8 +110,8 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 2;  //@ nível de discretiz.: maior => + elem
-  private static Integer discretizationFactorFinal = 2;   //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorInitial = 0;  //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorFinal = 0;   //@ nível de discretiz.: maior => + elem
   private static Integer discretizationFactorStep = 1;   
   //@ num. discretizações - progressiva a partir de um inicial
 
@@ -130,7 +130,7 @@ public class Solver {
   // OBS: Internal 2D elements generation code in need of revision
   // since the disassociation of 1D and 2D approximation order.
   // For it to work properly, in some cases it is needed to set the
-  // same approximation.                                                     //@ ???
+  // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
   private static String shapeType2D = ShapeTypeSelector.LINEAR;

@@ -106,20 +106,23 @@ public class VolumeMeshing {
       createInternalBemNodesAtSuface(model, finalFace);
     }
 
+    
     // instacia a matriz para receber os nós do volume:
+    
     int size1 = 0;
     int size2 = initFace.getSurfaceBoundaries().get(0).getNodesList().size();
     int size3 = initFace.getSurfaceBoundaries().get(1).getNodesList().size();
+    GeometryEdge intersec = leftFace.getEdgeIntsersec2Surfaces(bottonFace);
     for (int i = 0; i < leftFace.getSurfaceBoundaries().size(); i++) {
-      if (leftFace.getSurfaceBoundaries().get(i) 
-          == leftFace.getEdgeIntsersec2Surfaces(bottonFace)) {
+      if (leftFace.getSurfaceBoundaries().get(i) == intersec) {
         size1 = leftFace.getSurfaceBoundaries().get(i).getNodesList().size();
       }
     }
     bemNodesOfVolume = new BemNode[size1][size2][size3];
     
     //@ poe os nós das faces inicial e final em ordem
-    this.orderInitAndFinalFacesBemNodesList(model);
+    this.orderInitAndFinalFacesBemNodesList(model, initFace, finalFace, leftFace, rightFace,  
+        bottonFace, topFace, bemNodesOfVolume);
     
     
     // para cada camanda no plano de leftFace (direção de size3)
@@ -172,23 +175,24 @@ public class VolumeMeshing {
     BemElement newCell = new BemElement();
 
     // para cada camanda no plano de leftFace (direção de size3)
-    for (int k = 0; k < size3; k++) {
+    for (int k = 0; k < size3 - 1; k++) {
       // para cada camanda no plano de bottonFace (direção de size2)
-      for (int j = 0; j < size2; j++) {
+      for (int j = 0; j < size2 - 1; j++) {
         // para cada camanda entre init e finalFace (direção de size1)
-        for (int i = 0; i < size1; i++) {
+        for (int i = 0; i < size1 - 1; i++) {
     
-          newCell.addNode(bemNodesOfVolume[i][j][k]);
-          newCell.addNode(bemNodesOfVolume[i + 1][j][k]);
-          newCell.addNode(bemNodesOfVolume[i][j][k + 1]);
-          newCell.addNode(bemNodesOfVolume[i + 1][j][k + 1]);
-          newCell.addNode(bemNodesOfVolume[i][j + 1][k]);
-          newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k]);
-          newCell.addNode(bemNodesOfVolume[i][j + 1][k + 1]);
-          newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k + 1]);
+          newCell.addNode(bemNodesOfVolume[i][j][k]);                 // 1st node
+          newCell.addNode(bemNodesOfVolume[i + 1][j][k]);             // 2nd node
+          newCell.addNode(bemNodesOfVolume[i + 1][j][k + 1]);         // 3rd node
+          newCell.addNode(bemNodesOfVolume[i][j][k + 1]);             // 4th node
+          newCell.addNode(bemNodesOfVolume[i][j + 1][k]);             // 5th node
+          newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k]);         // 6th node
+          newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k + 1]);     // 7th node
+          newCell.addNode(bemNodesOfVolume[i][j + 1][k + 1]);         // 8th node
+
     
-          newCell.setLabel("C" + cellCount);            // nome para a célula
-          cellCount++;                  
+          cellCount++;
+          newCell.setLabel("Cell" + cellCount);            // nome para a célula
           newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
           newCell.setAnalysisModel(model.getGlobalAnalysisModel());
           newCell.setProblemDriver(model.getProblemDriver());
@@ -209,11 +213,11 @@ public class VolumeMeshing {
 //        Para essa quantidade de nós:
 //              divide a linha temporária em tantos pontos
 //              Para cada ponto, no sentido de initFace para finalFace:
-//                   verifica se coincide com nó existente, e armazena o nome em lista layerBemNodes
-//                   se não coincide, criar o nó, e colocar na lista layerBemNodes
+//                   verifica se coincide com nó existente, e armazena
+//                   se não coincide, criar o nó, e armazenar
 //        vai pro proximo ponto 
 //    vai pro próximo nó da face 1, até o último
-//    terminado, todos nós necessários já estarão listados em: initFace, finalFace e layerBemModes
+//    terminado, todos nós necessários já estarão armazenados
 //    iniciar criacao das celulas 3d
     
     
@@ -303,39 +307,75 @@ public class VolumeMeshing {
   /**.
    * a -------------------------------------------------------------------------------------------
    */
-  public void orderInitAndFinalFacesBemNodesList(BemModel model) {
+  public void orderInitAndFinalFacesBemNodesList(BemModel model, GeometrySurface initFace, 
+      GeometrySurface finalFace, GeometrySurface leftFace, GeometrySurface rightFace, 
+      GeometrySurface bottonFace, GeometrySurface topFace, BemNode[][][] bemNodesOfVolume) {
     
-    GeometrySurface ordSurface = new GeometrySurface();
-
-    ArrayList<Node> backBoard = initFace.getSurfaceBoundaries().get(0).getNodesList();
-    ArrayList<Node> rightBoard = initFace.getSurfaceBoundaries().get(1).getNodesList();
-    ArrayList<Node> leftBoard = initFace.getSurfaceBoundaries().get(3).getNodesList();
-
-    Integer numNodesLtoR = backBoard.size(); 
-    Integer numNodesBtoF = leftBoard.size();
+    ArrayList<Node> backBoard = new ArrayList<Node>();
+    ArrayList<Node> rightBoard = new ArrayList<Node>();
+    ArrayList<Node> leftBoard = new ArrayList<Node>();
+    
     
     // para a Face Inicial do volume :  finalFace: *****
     
+    BemNode node1 = getNodeIntersec3Sufaces(initFace, leftFace, bottonFace);
+    BemNode node2 = getNodeIntersec3Sufaces(initFace, rightFace, bottonFace);
+    BemNode node3 = getNodeIntersec3Sufaces(initFace, rightFace, topFace);
+    BemNode node4 = getNodeIntersec3Sufaces(initFace, leftFace, topFace);
+     
+    for (int i = 0; i < initFace.getSurfaceBoundaries().size(); i++) {
+
+      int vert = initFace.getSurfaceBoundaries().get(i).getNodesList().size();
+      
+      if (((initFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node1)
+          && (initFace.getSurfaceBoundaries().get(i).getNodesList().get(vert - 1) == node2)) 
+          || ((initFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node2) 
+          && (initFace.getSurfaceBoundaries().get(i).getNodesList().get(vert - 1) == node1))) {
+        backBoard = initFace.getSurfaceBoundaries().get(i).getNodesList();
+      }
+      if (((initFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node2)
+          && (initFace.getSurfaceBoundaries().get(i).getNodesList().get(vert - 1) == node3))
+          || ((initFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node3)
+          && (initFace.getSurfaceBoundaries().get(i).getNodesList().get(vert - 1) == node2))) {
+        rightBoard = initFace.getSurfaceBoundaries().get(i).getNodesList();
+      }
+      if (((initFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node1)
+          && (initFace.getSurfaceBoundaries().get(i).getNodesList().get(vert - 1) == node4))
+          || ((initFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node4)
+          && (initFace.getSurfaceBoundaries().get(i).getNodesList().get(vert - 1) == node1))) {
+        leftBoard = initFace.getSurfaceBoundaries().get(i).getNodesList();
+      }
+    } //-- end for (i) cada borda da face init
+    
+    Integer numNodesLtoR = backBoard.size(); 
+    Integer numNodesBtoF = leftBoard.size();
+    
+    
     // garante ordem dos nós nas direções de back -> front e de left -> right nas listas
-    if (backBoard.get(0) != leftBoard.get(0)) {
+    if ((backBoard.get(0) != leftBoard.get(0)) 
+        && (backBoard.get(numNodesLtoR - 1) != leftBoard.get(0))) {
       Collections.reverse(leftBoard);
     }
-    if (backBoard.get(0) == rightBoard.get(0)) {
+    if ((backBoard.get(numNodesLtoR - 1) != rightBoard.get(0))
+        && (backBoard.get(0) != rightBoard.get(0))) {
       Collections.reverse(rightBoard);
+    }
+    if (leftBoard.get(0) != backBoard.get(0)) {
+      Collections.reverse(backBoard);
     }
 
     // aloca nós das bordas de initFace na matriz de nós do volume
-    for (int i = 0; i < numNodesLtoR; i++) {
-      bemNodesOfVolume[0][0][i] = (BemNode) backBoard.get(i);
+    for (int k = 0; k < numNodesLtoR; k++) {
+      bemNodesOfVolume[0][0][k] = (BemNode) backBoard.get(k);
     }
-    for (int i = 0; i < numNodesBtoF; i++) {
-      bemNodesOfVolume[0][i][0] = (BemNode) leftBoard.get(i);
-      bemNodesOfVolume[0][i][numNodesLtoR] = (BemNode) rightBoard.get(i);
+    for (int j = 1; j < numNodesBtoF; j++) {
+      bemNodesOfVolume[0][j][0] = (BemNode) leftBoard.get(j);
+      bemNodesOfVolume[0][j][numNodesLtoR - 1] = (BemNode) rightBoard.get(j);
     }
 
     // coloca os nós da superfície inicial na matriz de nós do volume
     // para cada linha paralela a L-R 
-    for (int i = 1; i < numNodesBtoF; i++) {
+    for (int i = 1; i < numNodesBtoF - 1; i++) {
       GeometryLine lineAux = new GeometryLine("aLine", 
           leftBoard.get(i).getPoint(), rightBoard.get(i).getPoint());
       // para cada nó  intermediário da esquerda pra direita :
@@ -357,70 +397,120 @@ public class VolumeMeshing {
     // para a Face Final do volume :  finalFace:  *****
     
     // alinha as faces inicial e final:
-    GeometryEdge initToFinal = leftFace.getEdgeIntsersec2Surfaces(bottonFace);
-    BemNode node1 = null;
-    BemNode node2 = null;
-    if (initToFinal.getNodesList().get(0)
-        == getNodeIntersec3Sufaces(initFace, leftFace, bottonFace)) {
-      node1 = (BemNode) initToFinal.getNodesList().get(initToFinal.getNodesList().size());
-    } else {
-      node1 = (BemNode) initToFinal.getNodesList().get(0);
-    }
-    if (initToFinal.getNodesList().get(0)
-        == getNodeIntersec3Sufaces(initFace, rightFace, bottonFace)) {
-      node2 = (BemNode) initToFinal.getNodesList().get(initToFinal.getNodesList().size());
-    } else {
-      node2 = (BemNode) initToFinal.getNodesList().get(0);
-    }
-    for (int i = 0; i < finalFace.getSurfaceBoundaries().size(); i++) {  // para cada borda
-      if (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node1) {
+    
+    
+//    node1 = new BemNode();
+//    node2 = new BemNode();
         
-        if (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(
-            finalFace.getSurfaceBoundaries().get(i).getNodesList().size()) == node2) {
-          backBoard = finalFace.getSurfaceBoundaries().get(i).getNodesList(); 
-        } else { 
-          leftBoard = finalFace.getSurfaceBoundaries().get(i).getNodesList();
-          rightBoard = finalFace.getOppositeEdge(finalFace.getSurfaceBoundaries().get(i));
-        }
-        
-      } else if (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(
-          finalFace.getSurfaceBoundaries().get(i).getNodesList().size()) == node1) {
-        if (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node1) {
-          leftBoard = finalFace.getSurfaceBoundaries().get(i).getNodesList(); 
-          rightBoard = finalFace.getOppositeEdge(finalFace.getSurfaceBoundaries().get(i));
-          Collections.reverse(leftBoard);
-          Collections.reverse(rightBoard);
-        } else { 
-          backBoard = finalFace.getSurfaceBoundaries().get(i).getNodesList();
-          Collections.reverse(backBoard);
-        }
+    //*******
+    
+    node1 = getNodeIntersec3Sufaces(finalFace, leftFace, bottonFace);
+    node2 = getNodeIntersec3Sufaces(finalFace, rightFace, bottonFace);
+    node3 = getNodeIntersec3Sufaces(finalFace, rightFace, topFace);
+    node4 = getNodeIntersec3Sufaces(finalFace, leftFace, topFace);
+     
+    for (int i = 0; i < finalFace.getSurfaceBoundaries().size(); i++) {
+
+      int vert = finalFace.getSurfaceBoundaries().get(i).getNodesList().size();
+      
+      if (((finalFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node1)
+          && (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(vert - 1) == node2)) 
+          || ((finalFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node2) 
+          && (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(vert - 1) == node1))) {
+        backBoard = finalFace.getSurfaceBoundaries().get(i).getNodesList();
       }
-    } //--- end  for  (i)  para cada borda
-       
+      if (((finalFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node2)
+          && (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(vert - 1) == node3))
+          || ((finalFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node3)
+          && (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(vert - 1) == node2))) {
+        rightBoard = finalFace.getSurfaceBoundaries().get(i).getNodesList();
+      }
+      if (((finalFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node1)
+          && (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(vert - 1) == node4))
+          || ((finalFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node4)
+          && (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(vert - 1) == node1))) {
+        leftBoard = finalFace.getSurfaceBoundaries().get(i).getNodesList();
+      }
+    } //-- end for (i) cada borda da face final
+    
     // garante ordem dos nós nas direções de back -> front e de left -> right nas listas
-    if (backBoard.get(0) != leftBoard.get(0)) {
+    if ((backBoard.get(0) != leftBoard.get(0)) 
+        && (backBoard.get(numNodesLtoR - 1) != leftBoard.get(0))) {
       Collections.reverse(leftBoard);
     }
-    if (backBoard.get(0) == rightBoard.get(0)) {
+    if ((backBoard.get(numNodesLtoR - 1) != rightBoard.get(0))
+        && (backBoard.get(0) != rightBoard.get(0))) {
       Collections.reverse(rightBoard);
     }
+    if (leftBoard.get(0) != backBoard.get(0)) {
+      Collections.reverse(backBoard);
+    }
+    
+    
+    
+    //********
+    
+    
+//    if (initToFinal.getNodesList().get(0)
+//        == getNodeIntersec3Sufaces(initFace, leftFace, bottonFace)) {
+//      node1 = (BemNode) initToFinal.getNodesList().get(initToFinal.getNodesList().size() - 1);
+//    } else {
+//      node1 = (BemNode) initToFinal.getNodesList().get(0);
+//    }
+//
+//    node2 = getNodeIntersec3Sufaces(finalFace, rightFace, bottonFace);
+//    
+//    for (int i = 0; i < finalFace.getSurfaceBoundaries().size(); i++) {  // each finalFace board
+//      if (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node1) {
+//        
+//        if (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(
+//            finalFace.getSurfaceBoundaries().get(i).getNodesList().size() - 1) == node2) {
+//          backBoard = finalFace.getSurfaceBoundaries().get(i).getNodesList(); 
+//        } else { 
+//          leftBoard = finalFace.getSurfaceBoundaries().get(i).getNodesList();
+//          rightBoard = finalFace.getOppositeEdge(finalFace.getSurfaceBoundaries().get(i));
+//        }
+//        
+//      } else if (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(
+//          finalFace.getSurfaceBoundaries().get(i).getNodesList().size() - 1) == node1) {
+//        if (finalFace.getSurfaceBoundaries().get(i).getNodesList().get(0) == node1) {
+//          leftBoard = finalFace.getSurfaceBoundaries().get(i).getNodesList(); 
+//          rightBoard = finalFace.getOppositeEdge(finalFace.getSurfaceBoundaries().get(i));
+//          Collections.reverse(leftBoard);
+//          Collections.reverse(rightBoard);
+//        } else { 
+//          backBoard = finalFace.getSurfaceBoundaries().get(i).getNodesList();
+//          Collections.reverse(backBoard);
+//        }
+//      }
+//    } //--- end  for  (i)  para cada borda
+//       
+//    // garante ordem dos nós nas direções de back -> front e de left -> right nas listas
+//    if (backBoard.get(0) != leftBoard.get(0)) {
+//      Collections.reverse(leftBoard);
+//    }
+//    if (backBoard.get(0) == rightBoard.get(0)) {
+//      Collections.reverse(rightBoard);
+//    }
 
+    
+    
     // numero de nós entre a face inicial e final do volume, inclusive.
+    GeometryEdge initToFinal = leftFace.getEdgeIntsersec2Surfaces(bottonFace);
     int numNodesItoFfaces = initToFinal.getNodesList().size();
     
-    
     // aloca nós das bordas de initFace na matriz de nós do volume
-    for (int i = 0; i < numNodesLtoR; i++) {
-      bemNodesOfVolume[numNodesItoFfaces][0][i] = (BemNode) backBoard.get(i);
+    for (int k = 0; k < numNodesLtoR; k++) {
+      bemNodesOfVolume[numNodesItoFfaces - 1][0][k] = (BemNode) backBoard.get(k);
     }
-    for (int i = 0; i < numNodesBtoF; i++) {
-      bemNodesOfVolume[numNodesItoFfaces][i][0] = (BemNode) leftBoard.get(i);
-      bemNodesOfVolume[numNodesItoFfaces][i][numNodesLtoR] = (BemNode) rightBoard.get(i);
+    for (int j = 0; j < numNodesBtoF; j++) {
+      bemNodesOfVolume[numNodesItoFfaces - 1][j][0] = (BemNode) leftBoard.get(j);
+      bemNodesOfVolume[numNodesItoFfaces - 1][j][numNodesLtoR - 1] = (BemNode) rightBoard.get(j);
     }
 
-    // coloca os nós da superfície inicial na matriz de nós do volume
+    // coloca os nós da superfície final na matriz de nós do volume
     // para cada linha paralela a L-R 
-    for (int i = 1; i < numNodesBtoF; i++) {
+    for (int i = 1; i < numNodesBtoF - 1; i++) {
       GeometryLine lineAux = new GeometryLine("aLine", 
           leftBoard.get(i).getPoint(), rightBoard.get(i).getPoint());
       // para cada nó  intermediário da esquerda pra direita :

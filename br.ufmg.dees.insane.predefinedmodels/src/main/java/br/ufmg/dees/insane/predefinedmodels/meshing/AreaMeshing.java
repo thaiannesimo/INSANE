@@ -118,9 +118,9 @@ public abstract class AreaMeshing {
     Shape shape = Shapes.getShapeForMeshGeneration(Shapes.SURFACE, elementType, elementGeometry, 
         model);
     
-//    if (surfaceGeometry.isInternal()) {   //@ acrescentado para garantir tratamento correto a 
-//       internal = true;                   //@   superfícies internas de delimitação de volume.
-//    }
+    if (surfaceGeometry.isInternal()) { //@ acrescentado para garantir tratamento correto a 
+       internal = true;                //@   superfícies internas de delimitação de volume.********** pode atrapalhar 2d ??
+    }
 
     int elementsCount = model.getElementsList().size();
 
@@ -294,7 +294,14 @@ public abstract class AreaMeshing {
       e.setShape(shape);
       row.add(e);
       surfaceGeometry.add(e);
-      model.add(e);                  //@ novo elemento de superfície acrescentado ao modelo
+      
+      if (!surfaceGeometry.isInternal()) { //@ condicional criado para não acrescentar elemento no modelo
+                              // se for superfície interna delimitadora de volume.  ****************************** pode atrapalhar o 2d !!!!
+      
+        model.add(e);                  //@ novo elemento de superfície acrescentado ao modelo
+      
+      }
+      
       
       if (elementGeometry.equals(Shapes.TRIANGULAR)) {
         e1.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
@@ -376,6 +383,7 @@ public abstract class AreaMeshing {
 
       }
 
+      
       // Element e = null;
       // Element e1 = null;
       //
