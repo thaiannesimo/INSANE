@@ -67,6 +67,11 @@ public class Surface3d {
    * The list of straight facet edges that belongs to the tip of this 3D surface.
    */
   private List<FacetEdge> myTip;
+  
+  /**
+   * The reference vertex picked from the previous crack tip of this 3D surface.
+   */
+  private Vertex referenceVertexFromPreviousTip;
 
   /**
    * The default constructor of the Surface3d class.
@@ -75,6 +80,7 @@ public class Surface3d {
     this.myFacets = new ArrayList<Facet>();
     this.myVertices = new ArrayList<Vertex>();
     this.myTip = new ArrayList<FacetEdge>();
+    this.referenceVertexFromPreviousTip = new Vertex();
   }
 
   /**
@@ -539,6 +545,22 @@ public class Surface3d {
         }
       }
     }
+  }
+
+  /**
+   * Return the reference vertex from previous tip.
+   * @return the referenceVertexFromPreviousTip
+   */
+  public Vertex getReferenceVertexFromPreviousTip() {
+    return referenceVertexFromPreviousTip;
+  }
+
+  /**
+   * Set the reference vertex from previous tip.
+   * @param referenceVertexFromPreviousTip the referenceVertexFromPreviousTip to set
+   */
+  public void setReferenceVertexFromPreviousTip(Vertex referenceVertexFromPreviousTip) {
+    this.referenceVertexFromPreviousTip = referenceVertexFromPreviousTip;
   }
   
 }

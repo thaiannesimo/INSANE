@@ -72,11 +72,24 @@ public class XmlWritterVtkToFemModel {
     text.println("<?xml version='1.0' encoding='utf-8'?>");
     text.println("<Insane xmlns='http://www.dees.ufmg.br' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='http://www.dees.ufmg.br insane.xsd'>\n");
     text.println();
-    text.println("  <Solution class='SteadyState'>");
+    text.println("  <Solution class='StaticEquilibriumPath'>");
     text.println("    <SolverType>20</SolverType>");
+    text.println("    <NumMaxSteps>100</NumMaxSteps>");
+    text.println("    <Step class=\"StandardNewtonRaphson\">");
+    text.println("      <NumMaxIterations>5</NumMaxIterations>");
+    text.println("      <Tolerance>1.0E-5</Tolerance>");
+    text.println("      <ConvergenceType>1</ConvergenceType>");
+    text.println("      <EquilibriumType>1</EquilibriumType>");
+    text.println("    </Step>");
+    text.println();
+    text.println("    <IterativeStrategyList>");
+    text.println("      <IterativeStrategy class=\"DisplacementControl\" LoadFactor=\"-5.0E-1\">");
+    text.println("        <NodeControl>00</NodeControl>");
+    text.println("        <DirectionControl>z</DirectionControl>");
+    text.println("      </IterativeStrategy>");
+    text.println("    </IterativeStrategyList>");
     text.println("  </Solution>");
     text.println();
-
     text.println("  <Model class='" + model.getClassC() + "'>");
     text.println("    <ProblemDriver>" + model.getProblemP() + "</ProblemDriver>");
     text.println("    <GlobalAnalysisModel>" + model.getAnalysis() + "</GlobalAnalysisModel>");
@@ -89,6 +102,9 @@ public class XmlWritterVtkToFemModel {
       text.println("        <Elasticity>" + materiais[i].getE() + "</Elasticity>");
       text.println("        <Poisson>" + materiais[i].getN() + "</Poisson>");
       text.println("        <ShearModulus>" + materiais[i].getG() + "</ShearModulus>");
+      text.println("        <Ft>" + materiais[i].getFt() + "</Ft>");
+      text.println("        <FractureEnergy>" + materiais[i].getFractureEnery() + "</FractureEnergy>");
+      text.println("        <InitialCrackShearStiffness>" + materiais[i].getInitCrackShearStiff() + "</InitialCrackShearStiffness>");
       text.println("      </Material>");
     }
     text.println("    </MaterialList>");
@@ -161,11 +177,9 @@ public class XmlWritterVtkToFemModel {
     
     SurfaceDiscontinuityTranscription surfaceDiscontinuity = model.getSurfaceDiscontinuity();
     if (surfaceDiscontinuity != null) {
-      text.println("    <DiscontinuityList>");
-      text.println("      <Discontinuity class='" + surfaceDiscontinuity.getDiscontinuityClass() + "' label='surface discontinuity'>");
-      text.println("        <SolidFileName>" + surfaceDiscontinuity.getSolidFile() + "</SolidFileName>");
+      text.println("    <SurfaceDiscontinuityList>");
+      text.println("      <SurfaceDiscontinuity class='" + surfaceDiscontinuity.getDiscontinuityClass() + "' label='surface discontinuity'>");
       text.println("        <NumberOfIntegrationPoints>" + surfaceDiscontinuity.getNumberOfIntegrationPoints() + "</NumberOfIntegrationPoints>");
-      text.println("        <SurfaceDiscontinuityFileName>" + surfaceDiscontinuity.getSurfaceDiscontinuityFile() + "</SurfaceDiscontinuityFileName>");
       text.println("        <CrackTipVertices>" + "</CrackTipVertices>");
       text.println("        <NumberOfAdditionalBranchEnrichedLayers>" + Integer.valueOf(0) + "</NumberOfAdditionalBranchEnrichedLayers>");
       text.println("        <DiscardBranchEnrichedElementsOnDCMComputations>" + "true" + "</DiscardBranchEnrichedElementsOnDCMComputations>");
@@ -174,8 +188,9 @@ public class XmlWritterVtkToFemModel {
       text.println("        <DisplacedMeshScaleFactor>" + Double.valueOf(1.0) + "</DisplacedMeshScaleFactor>");
       text.println("        <PolynomialEnrichmentDegree>" + Integer.valueOf(0) + "</PolynomialEnrichmentDegree>");
       text.println("        <GlobalCrackFrontTangentVector>" + "</GlobalCrackFrontTangentVector>");
-      text.println("      </Discontinuity>");
-      text.println("    </DiscontinuityList>");
+      text.println("        <NumberOfStepsUsingAveragedStressesForCrackDirectionComputation>" + Integer.valueOf(0) + "</NumberOfStepsUsingAveragedStressesForCrackDirectionComputation>");
+      text.println("      </SurfaceDiscontinuity>");
+      text.println("    </SurfaceDiscontinuityList>");
     }
     
     text.println("  </Model>");
@@ -213,7 +228,7 @@ public class XmlWritterVtkToFemModel {
 
     text.println("  <LoadCombinations>");
     text.println("    <LoadCombination label='1_PP'>");
-    text.println("      <LoadCase loading='C1' inc='false' scalarFunction='Constant' />");
+    text.println("      <LoadCase loading='C1' inc='true' scalarFunction='Constant' />");
     text.println("    </LoadCombination>");
     text.println("  </LoadCombinations>");
     text.println();

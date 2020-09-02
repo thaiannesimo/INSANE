@@ -266,6 +266,7 @@
 		<xs:element minOccurs="0" ref="Indexed" />								   
         <xs:element minOccurs="0" ref="EnrichmentList" />
         <xs:element minOccurs="0" ref="DiscontinuityList" />
+        <xs:element minOccurs="0" ref="SurfaceDiscontinuityList" />
         <xs:element minOccurs="0" ref="IsWithCrackPropagation" />
         <xs:element minOccurs="0" ref="PenaltyParameter" />
         <xs:element minOccurs="0" ref="IntegrationScheme" />
@@ -538,9 +539,9 @@
         <xs:element minOccurs="0" ref="JuDamageLaw" />
         <xs:element minOccurs="0" ref="JuMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsLemaitreDamageLaw" />
-         <xs:element minOccurs="0" ref="MazarsMisesDruckerPragerDamageLaw" />
-        <xs:element minOccurs="0"
-          ref="MazarsLemaitreMicropolarDamageLaw" />
+        <xs:element minOccurs="0" ref="MazarsMisesDruckerPragerDamageLaw" />
+        <xs:element minOccurs="0" ref="MazarsLemaitreMicropolarDamageLaw" />
+        <xs:element minOccurs="0" ref="MazarsLemaitreMicromorphicDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="DeVreeDamageLaw" />
@@ -1505,17 +1506,6 @@
         <xs:element maxOccurs="1" minOccurs="1" ref="SecondPoint" />
         <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="PathPoint" />
-	<xs:element maxOccurs="1" minOccurs="0" ref="SolidFileName" />
-	<xs:element maxOccurs="1" minOccurs="0" ref="NumberOfIntegrationPoints" />
-	<xs:element maxOccurs="1" minOccurs="0" ref="SurfaceDiscontinuityFileName" />
-	<xs:element maxOccurs="1" minOccurs="0" ref="CrackTipVertices" />
-	<xs:element maxOccurs="1" minOccurs="0" ref="NumberOfAdditionalBranchEnrichedLayers" />
-	<xs:element maxOccurs="1" minOccurs="0" ref="DiscardBranchEnrichedElementsOnDCMComputations" />
-	<xs:element maxOccurs="1" minOccurs="0" ref="TreatBlendingElements" />
-	<xs:element maxOccurs="1" minOccurs="0" ref="OffsetSurfaceDiscontinuity" />
-	<xs:element maxOccurs="1" minOccurs="0" ref="DisplacedMeshScaleFactor" />
-	<xs:element maxOccurs="1" minOccurs="0" ref="PolynomialEnrichmentDegree" />
-	<xs:element maxOccurs="1" minOccurs="0" ref="GlobalCrackFrontTangentVector" />
       </xs:sequence>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="required" />
@@ -1525,9 +1515,38 @@
   <xs:element name="FirstPoint" type="xs:string" />
   <xs:element name="SecondPoint" type="xs:string" />
   <xs:element name="PathPoint" type="xs:string" />
-  <xs:element name="SolidFileName" type="xs:string" />
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for SURFACE_DISCONTINUITY_LIST -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="SurfaceDiscontinuityList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="SurfaceDiscontinuity" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="SurfaceDiscontinuity">
+    <xs:complexType>
+      <xs:sequence>
+	    <xs:element maxOccurs="1" minOccurs="0" ref="NumberOfIntegrationPoints" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="CrackTipVertices" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="NumberOfAdditionalBranchEnrichedLayers" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="DiscardBranchEnrichedElementsOnDCMComputations" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="TreatBlendingElements" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="OffsetSurfaceDiscontinuity" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="DisplacedMeshScaleFactor" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="PolynomialEnrichmentDegree" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="GlobalCrackFrontTangentVector" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="NumberOfStepsUsingAveragedStressesForCrackDirectionComputation" />
+      </xs:sequence>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+      <xs:attribute name="label" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
+
   <xs:element name="NumberOfIntegrationPoints" type="xs:string" />
-  <xs:element name="SurfaceDiscontinuityFileName" type="xs:string" />
   <xs:element name="CrackTipVertices" type="xs:string" />
   <xs:element name="NumberOfAdditionalBranchEnrichedLayers" type="xs:string" />
   <xs:element name="DiscardBranchEnrichedElementsOnDCMComputations" type="xs:string" />
@@ -1536,6 +1555,7 @@
   <xs:element name="DisplacedMeshScaleFactor" type="xs:string" />
   <xs:element name="PolynomialEnrichmentDegree" type="xs:string" />
   <xs:element name="GlobalCrackFrontTangentVector" type="xs:string" />
+  <xs:element name="NumberOfStepsUsingAveragedStressesForCrackDirectionComputation" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->

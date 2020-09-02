@@ -57,6 +57,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Paths;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -68,6 +69,9 @@ import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.filechooser.FileSystemView;
 import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
@@ -86,6 +90,8 @@ import vtk.vtkUnstructuredGridWriter;
 public class PersistenceAsVtk extends PersistenceAsXml {
   
   private static final long serialVersionUID = 1L;
+  private String SolidFileName;
+  private String SurfaceDiscontinuityFileName;
   
   /**
    * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is used to handle the reading of the xml
@@ -95,6 +101,8 @@ public class PersistenceAsVtk extends PersistenceAsXml {
   public void fillInsaneFromFile(String fileName) throws Exception {
     super.fillInsaneFromFile(fileName);
     if (super.getModel() instanceof GFemModel) {
+      getSolid3DFileName();
+      getCrack2DFileName();
       fillSurfaceDiscontinuityByGfemListFromFile(fileName);
     }
   }
@@ -140,6 +148,30 @@ public class PersistenceAsVtk extends PersistenceAsXml {
     }
   }
   
+  public void getSolid3DFileName() {
+    JFileChooser jfc = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
+    jfc.setDialogTitle("Select a vtk file containing the SOLID3D data");
+    jfc.setAcceptAllFileFilterUsed(false);
+    FileNameExtensionFilter filter = new FileNameExtensionFilter("vtk files", "vtk");
+    jfc.addChoosableFileFilter(filter);
+    int returnValue = jfc.showOpenDialog(null);
+    if (returnValue == JFileChooser.APPROVE_OPTION) {
+      SolidFileName = jfc.getSelectedFile().getPath();
+    }
+  }
+  
+  public void getCrack2DFileName() {
+    JFileChooser jfc = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
+    jfc.setDialogTitle("Select a vtk file containing the CRACK2D data");
+    jfc.setAcceptAllFileFilterUsed(false);
+    FileNameExtensionFilter filter = new FileNameExtensionFilter("vtk files", "vtk");
+    jfc.addChoosableFileFilter(filter);
+    int returnValue = jfc.showOpenDialog(null);
+    if (returnValue == JFileChooser.APPROVE_OPTION) {
+      SurfaceDiscontinuityFileName = jfc.getSelectedFile().getPath();
+    }
+  }
+  
   /**
    * This method fills the surface discontinuity by GFEM list.
    * 
@@ -157,18 +189,18 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
 
-      // Read "<DiscontinuityList ...>"
-      OMElement discontinuityListElement = modelElement.getFirstChildWithName(new QName(ns, "DiscontinuityList"));
+      // Read "<SurfaceDiscontinuityList ...>"
+      OMElement discontinuityListElement = modelElement.getFirstChildWithName(new QName(ns, "SurfaceDiscontinuityList"));
       if (!(discontinuityListElement == null)) {
         Iterator<OMElement> discontinuityListIter = discontinuityListElement.getChildElements();
         while (discontinuityListIter.hasNext()) {
           OMElement discontinuityNode = discontinuityListIter.next();
-          if (!(discontinuityNode == null) && (discontinuityNode.getLocalName().trim().equals("Discontinuity"))) {
+          if (!(discontinuityNode == null) && (discontinuityNode.getLocalName().trim().equals("SurfaceDiscontinuity"))) {
             if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("SurfaceDiscontinuityByGfem")) {
               DiscontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
               String label = "";
-              String solid = "";
-              String surface = "";
+              String solid = this.SolidFileName;
+              String surface = this.SurfaceDiscontinuityFileName;
               int[] crackTipVertices = null;
               int numIntPoints = 100;
               int numAddBranchEnrLayers = 0;
@@ -178,15 +210,10 @@ public class PersistenceAsVtk extends PersistenceAsXml {
               boolean offsetSurfaceDiscontinuity = false;
               int polynomialEnrichmentDegree = 0;
               double[] globalCrackFrontTangentVector = null;
+              int nOfStepsUsingAvgdStressesForCrackDirComputation = 0;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
-
-              // Read "<SolidFileName ...>"
-              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "SolidFileName"));
-              if (!(xmlElement == null)) {
-                solid = xmlElement.getText().trim();
-              } // end of Read "<SolidFileName ...>"
               
               // Read "<NumberOfIntegrationPoints ...>"
               xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "NumberOfIntegrationPoints"));
@@ -195,12 +222,6 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                 StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                 numIntPoints = Integer.parseInt(stk.nextToken());
               } // end of Read "<NumberOfIntegrationPoints ...>"
-
-              // Read "<SurfaceDiscontinuityFileName ...>"
-              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "SurfaceDiscontinuityFileName"));
-              if (!(xmlElement == null)) {
-                surface = xmlElement.getText().trim();
-              } // end of Read "<SurfaceDiscontinuityFileName ...>"
               
               // Read "<CrackTipVertices ...>"
               xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "CrackTipVertices"));
@@ -275,17 +296,25 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                   i++;
                 }
               } // end of Read "<GlobalCrackFrontTangentVector ...>"
+              
+             // Read "<NumberOfStepsUsingAveragedStressesForCrackDirectionComputation ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "NumberOfStepsUsingAveragedStressesForCrackDirectionComputation"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                nOfStepsUsingAvgdStressesForCrackDirComputation = Integer.parseInt(stk.nextToken());
+              } // end of Read "<NumberOfStepsUsingAveragedStressesForCrackDirectionComputation ...>"
 
               if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
                 SurfaceDiscontinuityByGfem sd = null;
                 if (crackTipVertices == null) {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, numAddBranchEnrLayers, 
                       discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor,
-                      polynomialEnrichmentDegree, globalCrackFrontTangentVector);
+                      polynomialEnrichmentDegree, globalCrackFrontTangentVector, nOfStepsUsingAvgdStressesForCrackDirComputation);
                 } else {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, crackTipVertices, 
                       numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, 
-                      displacedMeshScaleFactor, polynomialEnrichmentDegree, globalCrackFrontTangentVector);
+                      displacedMeshScaleFactor, polynomialEnrichmentDegree, globalCrackFrontTangentVector, nOfStepsUsingAvgdStressesForCrackDirComputation);
                 }
                 ((GFemModel) super.getModel()).getDiscontinuities2().add(sd);
                 Surface3d surf = sd.getSurfaceGeometry();
@@ -1177,7 +1206,9 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       }
 
       SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
-      surfaceDiscontinuity.writeSifsFile(completeFilename.toString(), load);
+      if (surfaceDiscontinuity.isComputeCrackDirectionUsingSiFs()) {
+        surfaceDiscontinuity.writeSifsFile(completeFilename.toString(), load);
+      }
     }
   }
   
@@ -1481,8 +1512,12 @@ public class PersistenceAsVtk extends PersistenceAsXml {
     if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
         && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
       SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
-      surfaceDiscontinuity.clearsIFsAtVertices();
-      surfaceDiscontinuity.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
+      int nStep = surfaceDiscontinuity.getnStep();
+      int nStepAvgdStresses = surfaceDiscontinuity.getNumberOfStepsUsingAveragedStressesForCrackDirectionComputation();
+      if (nStep >= nStepAvgdStresses || surfaceDiscontinuity.isComputeCrackDirectionUsingSiFs()) {
+        surfaceDiscontinuity.clearsIFsAtVertices();
+        surfaceDiscontinuity.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
+      }
     }
   }
   
