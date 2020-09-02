@@ -130,6 +130,7 @@ public class BemMesh3D extends BemMesh {
   public void createDomainNodesAndElements() {
 
     BemModel model = getModel();
+    int numBoundElems = model.getElementsList().size();
     ArrayList<GeometryCorner> cornersGeometry = getCornersGeometry();
     ArrayList<GeometryEdge> edgesGeometry = getEdgesGeometry();
     Integer overallDiscretizationFactor = getOverallFactor();
@@ -152,7 +153,7 @@ public class BemMesh3D extends BemMesh {
     for (int i = 0; i < volumeGeometry.size(); i++) { //@ ============para cada volume da geometria
 
       GeometryVolume vol = volumeGeometry.get(i);
-      vol.getVolumeMeshing().createVolumeMesh(model, vol);
+      vol.getVolumeMeshing().createVolumeMesh(model, vol, numBoundElems);
       
     } //@ ============================================= fim loop: para cada i = volume da geometria
     

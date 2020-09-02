@@ -72,9 +72,9 @@ public class Bem3DBar extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static int nunFactorlessElementsX = 1;
-  private static int nunFactorlessElementsY = 1;
-  private static int nunFactorlessElementsZ = 1;
+  private static int nunFactorlessElementsX = 4;
+  private static int nunFactorlessElementsY = 3;
+  private static int nunFactorlessElementsZ = 3;
 
   // ----------------------------------------------
 
@@ -331,15 +331,23 @@ public class Bem3DBar extends BemModelInstance {
     ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
     
     GeometryVolume volumA = new GeometryVolume("volumA", faceInternal1, faceInternal2,
-        faceB2, faceT2, faceL2, faceB2);
+        faceL2, faceR2, faceT2, faceB2);
+    
+//    GeometryVolume volumB = new GeometryVolume("volumB", faceBack, faceInternal1,
+//        faceL1, faceR1, faceT1, faceB1);
+//    GeometryVolume volumC = new GeometryVolume("volumC", faceInternal2, faceFront,
+//        faceL3, faceR3, faceT3, faceB3);
     
     volumeGeometry.add(volumA);
+    
+//    volumeGeometry.add(volumB);
+//    volumeGeometry.add(volumC);
     
     // ------------------------- 
     //@ aqui fica definido que o modelo é 3D !
     
     BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, 
-        edgesGeometry, surfaceGeometry);
+        edgesGeometry, surfaceGeometry, volumeGeometry);
     bemMesh.add(boundaryI);
 
   } // ------------------------- end of:  setUpGeometryAndDiscretizationParameters
