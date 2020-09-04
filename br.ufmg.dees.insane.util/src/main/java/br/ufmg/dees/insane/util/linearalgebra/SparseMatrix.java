@@ -52,6 +52,12 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   private double[] info = new double[90];
   private double[] control = new double[20];
+  
+  /**
+   * For storing it at Newton Raphson for using at the graphic environment
+   */
+  
+  private double scaledConditionNumber = 0.0; 
 
   /**
    * A native solver based on the SuiteSparse library by Tim Davis. It uses its
@@ -300,8 +306,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       long startTime = System.currentTimeMillis();
       double condNum = getSpectraConditionNumber(this.ap, this.ai, this.ax);
       long endTime = System.currentTimeMillis();
-      System.out.printf("\ngetSpectraConditionNumber() took %d ms\n", (endTime - startTime));
-      System.out.flush();
+      //System.out.printf("\ngetSpectraConditionNumber() took %d ms\n", (endTime - startTime));
+//      System.out.flush();
       return condNum;
     }
 
@@ -360,8 +366,10 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     // Normalized matrix
     SparseMatrix kn = new SparseMatrix(ke);
     
-    System.out.println("Condition Number by Spectra Lib is: " + kn.getConditionNumber());
-
+//    System.out.println("Condition Number by Spectra Lib is: " + kn.getConditionNumber());
+    
+    this.scaledConditionNumber = kn.getConditionNumber();
+    
     // Perturbed matrix
     ke.addPerturbDiag(babuskaPerturb);
 
@@ -697,4 +705,16 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       return 0;
     }
   }
+
+public double getScaledConditionNumber() {
+	return scaledConditionNumber;
 }
+
+public void setScaledConditionNumber(double scaledConditionNumber) {
+	this.scaledConditionNumber = scaledConditionNumber;
+}
+  
+  
+}
+
+
