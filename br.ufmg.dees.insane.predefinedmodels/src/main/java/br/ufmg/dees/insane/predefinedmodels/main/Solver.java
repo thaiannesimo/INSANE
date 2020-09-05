@@ -54,10 +54,10 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static boolean solve = false;      //@ false: permite gerar malha sem calcular
+  private static boolean solve = true;      //@ false: permite gerar malha sem calcular
 
   //@ nome do problema; verificar se existe no ModelSelector (final dessa classe)
-  private static ModelSelector problem = ModelSelector.BEM_3D_BAR_1;  
+  private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;  
       
   private static MethodSelector method = MethodSelector.AUTO;
 
@@ -69,7 +69,7 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
+  private static String material = MaterialSelector.M_MAZARS;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   private static String analysis = AnalysisSelector.AUTO;
 
@@ -102,7 +102,7 @@ public class Solver {
 
   private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;
   //@ metodo de calculo de tensoes no contorno: auto-regulariz; boundary recover; 
-  private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.BR;
+  private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.NONE;
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
@@ -110,8 +110,8 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 0;  //@ nível de discretiz.: maior => + elem
-  private static Integer discretizationFactorFinal = 0;   //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorInitial = 1;  //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorFinal = 1;   //@ nível de discretiz.: maior => + elem
   private static Integer discretizationFactorStep = 1;   
   //@ num. discretizações - progressiva a partir de um inicial
 
@@ -119,8 +119,8 @@ public class Solver {
   private static Integer numberOfStepsFinal = 50;
   private static Integer numberOfStepsStep = 40;   //@ incremento de passo para análises sucessivas
 
-  private static Integer sizeFactorInitial = 1;
-  private static Integer sizeFactorFinal = 1;
+  private static Integer sizeFactorInitial = 0;
+  private static Integer sizeFactorFinal = 0;
   private static Integer sizeFactorStep = 1;
 
   // -------------------------------------------------------------------------------
@@ -140,7 +140,7 @@ public class Solver {
       ElementsGeometry2DSelector.QUADRILATERAL;
   
   private static ElementsGeometry3DSelector elementsGeometry3D = 
-      ElementsGeometry3DSelector.HEXAEDRAL;     //@ none ou hexaedrico
+      ElementsGeometry3DSelector.HEXAHEDRAL;     //@ none ou hexaedrico
 
   // -------------------------------------------------------------------------------
 
@@ -1206,7 +1206,7 @@ public class Solver {
    * Options for 3D elements geometry.
    */
   public enum ElementsGeometry3DSelector {
-    NONE, HEXAEDRAL;
+    NONE, HEXAHEDRAL;
   }
 
   /**

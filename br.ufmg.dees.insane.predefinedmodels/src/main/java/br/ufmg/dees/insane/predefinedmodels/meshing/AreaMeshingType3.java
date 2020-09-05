@@ -161,9 +161,9 @@ public class AreaMeshingType3 extends AreaMeshing {
     Integer numberOfRows = rightLayer.getElementsList().size();     //@ num. de divisões depende do num de elem. da linha da direita
     int rowIndex = layersForCells.indexOf(row);
     
-    if (surfaceGeometry.isInternal()) {     //@ -- acrescentado para tratamendo diferente para nós
+//    if (surfaceGeometry.isInternal()) {     //@ -- acrescentado para tratamendo diferente para nós *************************************** 3d!
       internal = true;                      //@    em superf. que delimitam volume (não p/ modelo)
-    }                                       //@    checar se causa problema em análise 2D e FEM (?)
+//    }                                       //@    checar se causa problema em análise 2D e FEM (?)
 
     for (Integer nodeIndex = 0; nodeIndex < numberOfNodes; nodeIndex++) {   //@ para cada nó da nova linha virtual
 
@@ -193,7 +193,7 @@ public class AreaMeshingType3 extends AreaMeshing {
       } else { // (* Middle nodes node of a row. *)
         if (rowIndex < numberOfRows) {
           double[] coords = AreaMeshing.getCoordsByline(layersForCells.get(0), finalLayer, 
-              nodeIndex, layersForCells.indexOf(row), numberOfRows, 0.0);  //@ acha coords de pto sobre linha que liga nós de layer inicial e final
+              nodeIndex, layersForCells.indexOf(row), numberOfRows, 0.0);  
           nodesCount++;
 
           Node n = null;

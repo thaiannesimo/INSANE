@@ -52,7 +52,7 @@ public class Shapes {
 
   public static final String TRIANGULAR = "TRIANGULAR";
   public static final String QUADRILATERAL = "QUADRILATERAL";
-  private static final String HEXAEDRAL = "HEXAEDRAL";
+  private static final String HEXAHEDRAL = "HEXAHEDRAL";
   
   public static final String EDGE = "EDGE";
   public static final String SURFACE = "SURFACE";
@@ -163,6 +163,14 @@ public class Shapes {
     
     if (loc.equals(Shapes.VOLUME)) {
 
+//      if (elemType.equals(Shapes.CONSTANT) || elemType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+//        shape = model.getShape(BH1.class.getSimpleName());
+//        if (shape == null) {
+//          shape = new BH1();
+//          model.add(shape);
+//        }
+//        return shape;
+//      }
       if (elemType.equals(Shapes.LINEAR)) {
         shape = model.getShape(BH8.class.getSimpleName());
         if (shape == null) {
@@ -290,8 +298,8 @@ public class Shapes {
 
   public static String get3DElementGeometry(String elemGeometry) {
 
-    if (Solver.getElementsGeometry3D().equals(ElementsGeometry3DSelector.HEXAEDRAL)) {
-      return HEXAEDRAL;
+    if (Solver.getElementsGeometry3D().equals(ElementsGeometry3DSelector.HEXAHEDRAL)) {
+      return HEXAHEDRAL;
     }
 
     System.out.print("\nError defining 3D Elements geometry while generating mesh.\n" + "<< "

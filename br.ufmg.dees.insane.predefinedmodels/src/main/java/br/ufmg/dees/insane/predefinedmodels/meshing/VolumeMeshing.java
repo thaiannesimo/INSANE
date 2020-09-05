@@ -175,7 +175,6 @@ public class VolumeMeshing {
             nodeBem.setLabel("" + nodesCount);
             nodesCount++;
             nodeBem.setInternal(true);
-//            nodeBem.setActive(false);
             model.add(nodeBem);                           //@ insere o novo nó no modelo
           } // -- end if
 
@@ -426,7 +425,6 @@ public class VolumeMeshing {
           numNodeBem++;
           nodeBem.setLabel("" + numNodeBem);
           nodeBem.setInternal(true);
-//          nodeBem.setActive(false);
           model.add(nodeBem);
         }
         bemNodesOfVolume[0][i][j] = (BemNode) nodeBem;        
@@ -527,7 +525,6 @@ public class VolumeMeshing {
           numNodeBem++;
           nodeBem.setLabel("" + numNodeBem);
           nodeBem.setInternal(true);
-//          nodeBem.setActive(false);
           model.add(nodeBem);
         }
         bemNodesOfVolume[numNodesItoFfaces - 1][i][j] = (BemNode) nodeBem;

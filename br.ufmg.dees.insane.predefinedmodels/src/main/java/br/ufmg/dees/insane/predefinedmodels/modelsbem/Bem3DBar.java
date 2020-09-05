@@ -43,9 +43,10 @@ import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh3D;
+import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import java.util.ArrayList;
 
 /** .
@@ -60,8 +61,10 @@ public class Bem3DBar extends BemModelInstance {
   private static Double lengthx = 100.0;
   private static Double lengthy = 20.0;
   private static Double lengthz = 10.0;
-  private static double strip = 0.3;  // -- central strip, relative to total lenght (0<strip<1)
+  private static double strip = 0.2;  // -- central strip, relative to total lenght (0<strip<1)
 
+  private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.001 };
+  
   // ----------------------------------------------
 
   private static boolean tensionLoad = true;
@@ -75,6 +78,7 @@ public class Bem3DBar extends BemModelInstance {
   private static int nunFactorlessElementsX = 4;
   private static int nunFactorlessElementsY = 3;
   private static int nunFactorlessElementsZ = 3;
+  private static int nunFactorlessElemAlongStrip = 4;
 
   // ----------------------------------------------
 
@@ -103,6 +107,11 @@ public class Bem3DBar extends BemModelInstance {
     if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
+      return true;
+    }
+    if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) {
+      MaterialSelector.setMazars(model, 0, dE, dNu, new double[] { 0.0001, 0.95, 10000.0, 1.0,
+          3000.0 });
       return true;
     }
     return false;
@@ -214,25 +223,25 @@ public class Bem3DBar extends BemModelInstance {
     GeometryEdge rbedge12 = new GeometryLine("rbedge12", 
         Mesh.BPV_FFF, vrb1, vrb2, nunFactorlessElementsX, Shapes.LINEAR);
     GeometryEdge rbedge23 = new GeometryLine("rbedge23", 
-        Mesh.BPV_FFF, vrb2, vrb3, nunFactorlessElementsX, Shapes.LINEAR);
+        Mesh.BPV_FFF, vrb2, vrb3, nunFactorlessElemAlongStrip, Shapes.LINEAR);
     GeometryEdge rbedge34 = new GeometryLine("rbedge34", 
         Mesh.BPV_FFF, vrb3, vrb4, nunFactorlessElementsX, Shapes.LINEAR);
     GeometryEdge lbedge12 = new GeometryLine("lbedge12", 
         Mesh.BPV_FFF, vlb1, vlb2, nunFactorlessElementsX, Shapes.LINEAR);
     GeometryEdge lbedge23 = new GeometryLine("lbedge23", 
-        Mesh.BPV_FFF, vlb2, vlb3, nunFactorlessElementsX, Shapes.LINEAR);
+        Mesh.BPV_FFF, vlb2, vlb3, nunFactorlessElemAlongStrip, Shapes.LINEAR);
     GeometryEdge lbedge34 = new GeometryLine("lbedge34", 
         Mesh.BPV_FFF, vlb3, vlb4, nunFactorlessElementsX, Shapes.LINEAR);
     GeometryEdge ltedge12 = new GeometryLine("ltedge12", 
         Mesh.BPV_FFF, vlt1, vlt2, nunFactorlessElementsX, Shapes.LINEAR);
     GeometryEdge ltedge23 = new GeometryLine("ltedge23", 
-        Mesh.BPV_FFF, vlt2, vlt3, nunFactorlessElementsX, Shapes.LINEAR);
+        Mesh.BPV_FFF, vlt2, vlt3, nunFactorlessElemAlongStrip, Shapes.LINEAR);
     GeometryEdge ltedge34 = new GeometryLine("ltedge34", 
         Mesh.BPV_FFF, vlt3, vlt4, nunFactorlessElementsX, Shapes.LINEAR);    
     GeometryEdge rtedge12 = new GeometryLine("rtedge12", 
         Mesh.BPV_FFF, vrt1, vrt2, nunFactorlessElementsX, Shapes.LINEAR);
     GeometryEdge rtedge23 = new GeometryLine("rtedge23", 
-        Mesh.BPV_FFF, vrt2, vrt3, nunFactorlessElementsX, Shapes.LINEAR);
+        Mesh.BPV_FFF, vrt2, vrt3, nunFactorlessElemAlongStrip, Shapes.LINEAR);
     GeometryEdge rtedge34 = new GeometryLine("rtedge34", 
         Mesh.BPV_FFF, vrt3, vrt4, nunFactorlessElementsX, Shapes.LINEAR);
     
@@ -300,10 +309,11 @@ public class Bem3DBar extends BemModelInstance {
     GeometrySurface faceT3 = new GeometrySurface("faceT3", Mesh.BPV_FFF, 
         rtedge34, tedge4, ltedge34, tedge3, +1, -1, -1, +1);
 
+    String internal = new String();
     GeometrySurface faceInternal1 = new GeometrySurface("faceInternal1", 
-        bedge2, ledge2, tedge2, redge2);
+        bedge2, ledge2, tedge2, redge2, 1, 1, 1, 1, internal);
     GeometrySurface faceInternal2 = new GeometrySurface("faceInternal2", 
-        bedge3, ledge3, tedge3, redge3);
+        bedge3, ledge3, tedge3, redge3, 1, 1, 1, 1, internal);
     
 
     surfaceGeometry.add(faceBack);
@@ -333,15 +343,15 @@ public class Bem3DBar extends BemModelInstance {
     GeometryVolume volumA = new GeometryVolume("volumA", faceInternal1, faceInternal2,
         faceL2, faceR2, faceT2, faceB2);
     
-//    GeometryVolume volumB = new GeometryVolume("volumB", faceBack, faceInternal1,
-//        faceL1, faceR1, faceT1, faceB1);
-//    GeometryVolume volumC = new GeometryVolume("volumC", faceInternal2, faceFront,
-//        faceL3, faceR3, faceT3, faceB3);
+    //GeometryVolume volumB = new GeometryVolume("volumB", faceBack, faceInternal1,
+    //    faceL1, faceR1, faceT1, faceB1);
+    //GeometryVolume volumC = new GeometryVolume("volumC", faceInternal2, faceFront,
+    //   faceL3, faceR3, faceT3, faceB3);
     
     volumeGeometry.add(volumA);
     
-//    volumeGeometry.add(volumB);
-//    volumeGeometry.add(volumC);
+    //volumeGeometry.add(volumB);
+    //volumeGeometry.add(volumC);
     
     // ------------------------- 
     //@ aqui fica definido que o modelo é 3D !
@@ -372,5 +382,18 @@ public class Bem3DBar extends BemModelInstance {
     }
   }  // ------------------------ end setUpLoadings
 
+  
+  @Override
+  public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
+
+    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, 
+          dispCtrlParameters);
+      return true;
+    }
+
+    return false;
+
+  }
   
 }  // ==========================  end of class Bem3DBar

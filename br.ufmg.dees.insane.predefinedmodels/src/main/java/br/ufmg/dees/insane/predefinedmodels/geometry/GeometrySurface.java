@@ -247,7 +247,7 @@ public class GeometrySurface extends Geometry {
   
   
   /**.
-  * Para superficies que delimitam volume interno a discretizar------------------------------------
+  * Para superficies que delimitam volume INTERNO a discretizar------------------------------------
   * @param label A String
   * @param e1 A GeometryEdge
   * @param e2 A GeometryEdge
@@ -255,7 +255,7 @@ public class GeometrySurface extends Geometry {
   * @param e4 A GeometryEdge
   */
   public GeometrySurface(String label, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3,
-      GeometryEdge e4) {
+      GeometryEdge e4, Integer s1, Integer s2, Integer s3, Integer s4, String internal) {
 
     areaMeshing = new AreaMeshingType3();
     setLabel(label);
@@ -270,14 +270,14 @@ public class GeometrySurface extends Geometry {
     setElementsList(new ArrayList<Element>());
 
     surfaceBoundariesDirectionSign = new ArrayList<Integer>();
-    surfaceBoundariesDirectionSign.add(+1);
-    surfaceBoundariesDirectionSign.add(+1);
-    surfaceBoundariesDirectionSign.add(+1);
-    surfaceBoundariesDirectionSign.add(+1);
+    surfaceBoundariesDirectionSign.add(s1);
+    surfaceBoundariesDirectionSign.add(s2);
+    surfaceBoundariesDirectionSign.add(s3);
+    surfaceBoundariesDirectionSign.add(s4);
     
     setInternal(true);
 
-  } // end of constrictor:    GeometrySurface -----------------------------------------------------
+  } // end of constructor:    GeometrySurface -----------------------------------------------------
 
   
   // ==============================================================================================
