@@ -23,9 +23,14 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPim;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.PimShape;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.T3Scheme;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 
@@ -43,7 +48,6 @@ public class CoupledMeshfreeFemDataManagerTest {
   
   /**
    * Set up the data.
-   * @throws java.lang.Exception exception
    */
   @Before
   public void setup() {
@@ -253,6 +257,16 @@ public class CoupledMeshfreeFemDataManagerTest {
     coupledModel.add(dg);
     coupledModel.setFemHeds(femHeds);
     coupledModel.setIntegrationDomainStragtegy(intDomStrategy);
+    
+    MeshfreeShape shape = new PimShape();
+    ArrayList<MeshfreeShape> shapeList = new ArrayList<MeshfreeShape>();
+    shapeList.add(shape);
+    SupportNodesStrategy sns = new T3Scheme();
+    HashMap<String, SupportNodesStrategy> snsList = new HashMap<String, SupportNodesStrategy>();
+    snsList.put("t3scheme", sns);
+    
+    coupledModel.setShapeFunctionsList(shapeList);
+    coupledModel.setSupportNodesStrategiesList(snsList);
   }
   
   //  @Test
