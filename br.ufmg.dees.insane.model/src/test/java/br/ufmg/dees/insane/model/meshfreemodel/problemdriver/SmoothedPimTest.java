@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.Polynomial2D;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.UnidimensionalIntCell;
@@ -168,6 +169,7 @@ public class SmoothedPimTest {
     smoothingDomain.setConstitutiveModel(cm);
     smoothingDomain.setDg(dg);
     smoothingDomain.setNode(node1);
+    smoothingDomain.setShapeFunction(shape);
     model.addIntegrationDomain(smoothingDomain);
     
     ic1 = new UnidimensionalIntCell();
@@ -178,8 +180,8 @@ public class SmoothedPimTest {
     ic1.setLabel("IC-1");
     ic1.setIntegrationDomain(smoothingDomain);
     ic1.setShape(new L2());
-    ic1.addVertex(new IPoint3d(1.07765640571559, 3.00658054247359));
-    ic1.addVertex(new IPoint3d(2.17076615452569, 3.38933910014429));
+    ic1.addVertex(new IntegrationCellVertex("1", new IPoint3d(1.07765640571559, 3.00658054247359)));
+    ic1.addVertex(new IntegrationCellVertex("2", new IPoint3d(2.17076615452569, 3.38933910014429)));
     normal1 = new double[2];
     normal1[0] = -0.33048129643840;
     normal1[1] = 0.94381254108239;
@@ -194,8 +196,8 @@ public class SmoothedPimTest {
     ic2.setLabel("IC-2");
     ic2.setIntegrationDomain(smoothingDomain);
     ic2.setShape(new L2());
-    ic2.addVertex(new IPoint3d(2.17076615452569, 3.38933910014429));
-    ic2.addVertex(new IPoint3d(3.22981940555556, 3.15675236959065));
+    ic2.addVertex(new IntegrationCellVertex("1", new IPoint3d(2.17076615452569, 3.38933910014429)));
+    ic2.addVertex(new IntegrationCellVertex("2", new IPoint3d(3.22981940555556, 3.15675236959065)));
     normal2 = new double[2];
     normal2[0] = 0.21450550999621;
     normal2[1] = 0.97672277857193;
@@ -210,8 +212,8 @@ public class SmoothedPimTest {
     ic3.setLabel("IC-3");
     ic3.setIntegrationDomain(smoothingDomain);
     ic3.setShape(new L2());
-    ic3.addVertex(new IPoint3d(3.22981940555556, 3.15675236959065));
-    ic3.addVertex(new IPoint3d(3.48207474122479, 2.14254343424907));
+    ic3.addVertex(new IntegrationCellVertex("1", new IPoint3d(3.22981940555556, 3.15675236959065)));
+    ic3.addVertex(new IntegrationCellVertex("2", new IPoint3d(3.48207474122479, 2.14254343424907)));
     normal3 = new double[2];
     normal3[0] = 0.97043377868494;
     normal3[1] = 0.24136752305824;
@@ -226,8 +228,8 @@ public class SmoothedPimTest {
     ic4.setLabel("IC-4");
     ic4.setIntegrationDomain(smoothingDomain);
     ic4.setShape(new L2());
-    ic4.addVertex(new IPoint3d(3.48207474122479, 2.14254343424907));
-    ic4.addVertex(new IPoint3d(3.04461928576424, 1.13638704363076));
+    ic4.addVertex(new IntegrationCellVertex("1", new IPoint3d(3.48207474122479, 2.14254343424907)));
+    ic4.addVertex(new IntegrationCellVertex("2", new IPoint3d(3.04461928576424, 1.13638704363076)));
     normal4 = new double[2];
     normal4[0] = 0.91707133766263;
     normal4[1] = -0.39872316415989;
@@ -242,8 +244,8 @@ public class SmoothedPimTest {
     ic5.setLabel("IC-5");
     ic5.setIntegrationDomain(smoothingDomain);
     ic5.setShape(new L2());
-    ic5.addVertex(new IPoint3d(3.04461928576424, 1.13638704363076));
-    ic5.addVertex(new IPoint3d(2.07926727617137, 0.79947035857907));
+    ic5.addVertex(new IntegrationCellVertex("1", new IPoint3d(3.04461928576424, 1.13638704363076)));
+    ic5.addVertex(new IntegrationCellVertex("2", new IPoint3d(2.07926727617137, 0.79947035857907)));
     normal5 = new double[2];
     normal5[0] = 0.32951687946693;
     normal5[1] = -0.94414968418487;
@@ -258,8 +260,8 @@ public class SmoothedPimTest {
     ic6.setLabel("IC-6");
     ic6.setIntegrationDomain(smoothingDomain);
     ic6.setShape(new L2());
-    ic6.addVertex(new IPoint3d(2.07926727617137, 0.79947035857907));
-    ic6.addVertex(new IPoint3d(1.12560820797543, 1.14214275608566));
+    ic6.addVertex(new IntegrationCellVertex("1", new IPoint3d(2.07926727617137, 0.79947035857907)));
+    ic6.addVertex(new IntegrationCellVertex("2", new IPoint3d(1.12560820797543, 1.14214275608566)));
     normal6 = new double[2];
     normal6[0] = -0.33815605075954;
     normal6[1] = -0.94109005166068;
@@ -274,8 +276,8 @@ public class SmoothedPimTest {
     ic7.setLabel("IC-7");
     ic7.setIntegrationDomain(smoothingDomain);
     ic7.setShape(new L2());
-    ic7.addVertex(new IPoint3d(1.12560820797543, 1.14214275608566));
-    ic7.addVertex(new IPoint3d(0.76795868947227, 2.04626602447429));
+    ic7.addVertex(new IntegrationCellVertex("1", new IPoint3d(1.12560820797543, 1.14214275608566)));
+    ic7.addVertex(new IntegrationCellVertex("2", new IPoint3d(0.76795868947227, 2.04626602447429)));
     normal7 = new double[2];
     normal7[0] = -0.92988846039761;
     normal7[1] = -0.36784161159305;
@@ -290,8 +292,8 @@ public class SmoothedPimTest {
     ic8.setLabel("IC-8");
     ic8.setIntegrationDomain(smoothingDomain);
     ic8.setShape(new L2());
-    ic8.addVertex(new IPoint3d(0.76795868947227, 2.04626602447429));
-    ic8.addVertex(new IPoint3d(1.07765640571559, 3.00658054247359));
+    ic8.addVertex(new IntegrationCellVertex("1", new IPoint3d(0.76795868947227, 2.04626602447429)));
+    ic8.addVertex(new IntegrationCellVertex("2", new IPoint3d(1.07765640571559, 3.00658054247359)));
     normal8 = new double[2];
     normal8[0] = -0.95173211630080;
     normal8[1] = 0.30692992490404;
@@ -414,8 +416,6 @@ public class SmoothedPimTest {
     
     try {
       IMatrix k = this.pd.getC(smoothingDomain);
-      
-      System.out.println(k.toString());
       
       assertEquals(9.0103E-27, k.getElement(0, 0), toll);
       assertEquals(0.0000E+00, k.getElement(0, 1), toll);

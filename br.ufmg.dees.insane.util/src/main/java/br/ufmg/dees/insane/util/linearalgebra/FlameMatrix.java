@@ -40,18 +40,8 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
 
   private static final long serialVersionUID = 1L;
 
-  /**
-   * Solves the system Ax=b by using the <b>libFlame</b> LU native solver.
-   * 
-   * @param a the system matrix, which will be <b>destroyed</b> at the end.
-   *          Matrix A is stored column after column. The FlameMatrix class
-   *          takes care of this issue.
-   * @param x the solution vector (double[]).
-   * @param b the right hand side vector (double[]).
-   * @return x the solution vector (double[]).
-   */
-  protected native double[] flameLu(double[] a, double[] x, double[] b);
-
+  private double[] flameVector;
+  
   /**
    * Solves the system Ax=b by using the <b>libFlame</b> LU native solver.
    * 
@@ -66,56 +56,6 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
    * @return x the solution vector (double[]).
    */
   protected native double[] flameLu(double[] a, double[] x, double[] b, int m, int nb);
-
-  /**
-   * Matrix condition number (2 norm). Uses the SVD native method from libFlame.
-   * 
-   * @param a The square matrix
-   * @param m The number of rows of matrix A.
-   * @param n The number of coluns of matrix A.
-   * @return the condition number of matrix A.
-   */
-  protected native double flameSvdCond2Norm(double[] a, int m, int n);
-  
-  /**
-   * Matrix condition number (2 norm). Uses the SVD native method from libFlame.
-   * 
-   * @param a The square matrix
-   * @param m The number of rows of matrix A.
-   * @param n The number of coluns of matrix A.
-   * @return the largest singular value.
-   */
-  protected native double flameSvdNorm2(double[] a, int m, int n);
-
-  // Load libraries
-  static {
-    System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
-    if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows x64 or x32
-      if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32 libraries
-        System.out.println("*** Loading Windows x64 Flame solver classes ***");
-        System.loadLibrary("libwinpthread-1");
-        System.loadLibrary("libgcc_s_seh-1");
-        System.loadLibrary("libgcc_s_sjlj-1");
-        System.loadLibrary("libquadmath-0");
-        System.loadLibrary("libgfortran-3");
-        System.loadLibrary("libopenblas");
-        System.loadLibrary("libctest_win64");
-      } else { // x32 libraries
-        System.out.println("***  *NOT* loading Windows x32 Flame solver classes ***");
-        // System.loadLibrary("libwinpthread-1");
-        // System.loadLibrary("libgcc_s_sjlj-1");
-        // System.loadLibrary("libquadmath-0");
-        // System.loadLibrary("libgfortran-3");
-        // System.loadLibrary("libopenblas");
-        // System.loadLibrary("libstest_win32");
-      }
-    } else { // Linux e MacOs x64
-      System.out.println("*** Loading default x64 Flame solver class ***");
-      System.loadLibrary("ctest");
-    }
-  }
-
-  private double[] flameVector;
 
   /**
    * Constructor.
@@ -249,4 +189,5 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
   public double[] flameSolve(double[] b, double[] x, int m, int nb) {
     return flameLu(this.flameVector, b, x, m, nb);
   }
+
 }

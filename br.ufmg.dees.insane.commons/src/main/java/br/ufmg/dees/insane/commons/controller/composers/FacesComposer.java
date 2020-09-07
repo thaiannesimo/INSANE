@@ -157,7 +157,7 @@ public class FacesComposer implements Composable {
   @Override
   public void display(GLAutoDrawable dr) {
     if (this.faceVisualizable.getRequiredTesselator()) {
-      facesDrawT(dr);
+      facesDrawTesselator(dr);
     } else {
       facesDraw(dr);
     }
@@ -167,7 +167,7 @@ public class FacesComposer implements Composable {
    * The method draws the faces.
    * @param drawable the jogl drawable.
    */
-  public void facesDrawT(GLAutoDrawable drawable) {
+  public void facesDrawTesselator(GLAutoDrawable drawable) {
     if (!(this.view.getViewState().isInAction())) {
       GL2 gl = drawable.getGL().getGL2();
 
@@ -293,7 +293,7 @@ public class FacesComposer implements Composable {
           IPoint3d aux2 = new IPoint3d(this.view.getDrawingArea().getWorldUnity(auxView2));
           double delta = aux2.distance(aux) * 2;
 
-          this.getVisualizable().setLabelColor(faceVisualizable.getColor());
+          this.getVisualizable().setLabelColor(faceVisualizable.getLabelColor());
 
           HalfEdge edge = f.getLoopList().get(0).getHalfEdgeList().get(0);
           Curve curve = edge.getEdge().getShapeCurve();

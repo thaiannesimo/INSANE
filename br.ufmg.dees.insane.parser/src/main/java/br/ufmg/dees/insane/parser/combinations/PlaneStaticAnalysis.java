@@ -37,6 +37,9 @@ import br.ufmg.dees.insane.analysismodel.GFemLine2D;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
 import br.ufmg.dees.insane.analysismodel.Line2D;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlane;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlaneStrain;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlaneStress;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -52,10 +55,13 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstMod
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
+import br.ufmg.dees.insane.materialmedia.degeneration.SquareMicrocontinuum;
 import br.ufmg.dees.insane.materialmedia.material.DruckerPrager;
 import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropicBondSlip;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.MaterialKeys;
+import br.ufmg.dees.insane.materialmedia.material.MicromorphicLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
@@ -97,6 +103,8 @@ import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.EmbeddedReinforcement;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.MicromorphicMediaParametric;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.MicromorphicMediaPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
@@ -288,6 +296,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     anlModelList.add(new PlaneStress());
     anlModelList.add(new PlaneStrain());
     anlModelList.add(new Axisymmetric());
+    anlModelList.add(new MicromorphicMediaPlaneStress());
+    anlModelList.add(new MicromorphicMediaPlaneStrain());
     return anlModelList;
   }
 
@@ -500,7 +510,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     Degeneration deg = Degeneration.createInstance(instance);
     deg.setOriginalLabel(label);
     if (deg instanceof PrescribedDegeneration) {
-      ((PrescribedDegeneration) deg).setDegenerationValues2((HashMap<String, Double>) values);     
+      ((PrescribedDegeneration) deg).setDegenerationValues2((HashMap<String, Double>) values);
     }
     this.getDegenerationsMap().put(label, deg);
   }
@@ -526,6 +536,17 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   public void setDegenerationValues(String label, String key, double value) {
     if (this.getDegenerationsMap().get(label) instanceof PrescribedDegeneration) {
       ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
+    }
+  }
+  
+  @Override
+  public void addMaterial(String label, String instance, HashMap<String, Double> map) {
+    if (this.getAnalysisModel() instanceof MicromorphicMediaPlane && !instance.equals(MicromorphicLinearElasticIsotropic.class.getSimpleName())) {
+      map.put(MaterialKeys.L_CH, 0.05); // Default: l_ch = 50 mm
+      super.addMaterial(label, instance, map);
+      super.getMaterialsMap().get(label).setMicrocontinuumGeometry(SquareMicrocontinuum.DESCRIPTION);
+    } else {
+      super.addMaterial(label, instance, map);
     }
   }
 
@@ -953,8 +974,19 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       // setting problemDriver
       if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withBondSlip) {
         super.setProblemDriver(new Parametric());
+      }
+      if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
+        if (!(this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
+          super.setProblemDriver(new Parametric());
+        } else {
+          super.setProblemDriver(new MicromorphicMediaParametric());
+        }
       } else {
-        super.setProblemDriver(new PhysicallyNonLinear());
+        if (!(this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
+          super.setProblemDriver(new PhysicallyNonLinear());
+        } else {
+          super.setProblemDriver(new MicromorphicMediaPhysicallyNonLinear());
+        }      
       }
       model.setProblemDriver(this.getProblemDriver());
 
@@ -1058,8 +1090,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial());
         }
 
-        if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
-          model.add(super.getConstitutiveModel());
+        if (!model.getConstitutiveModelsList().contains(element.getConstitutiveModel())) {
+          model.add(element.getConstitutiveModel());
         }
         incidence.clear();
         HalfEdge halfEdge;
@@ -1282,8 +1314,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial());
         }
 
-        if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
-          model.add(super.getConstitutiveModel());
+        if (!model.getConstitutiveModelsList().contains(element.getConstitutiveModel())) {
+          model.add(element.getConstitutiveModel());
         }
         incidence.clear();
         HalfEdge halfEdge;
@@ -2399,9 +2431,16 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       } else {
         if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() == null) {
           b++;
-        } else if ((Material.requiresDamageLaw(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial()))
-            && (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial().getDamageLaw() == null)) {
-          h++;
+        } else {
+          if ((Material.requiresDamageLaw(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial()))
+              && (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial().getDamageLaw() == null)) {
+            h++;
+          }
+          if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() instanceof MicromorphicLinearElasticIsotropic) {
+            if (((MicromorphicLinearElasticIsotropic) ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial()).verifyNegativityOfStrainEnergy()) {
+              n++;
+            }
+          }
         }
         if ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
           if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.THICKNESS) == 0.0) {
@@ -2466,7 +2505,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         }
       }
     }
-    if (aux && (this.getAnalysisModel() instanceof Axisymmetric)) {
+    if (aux && (this.getAnalysisModel() instanceof Axisymmetric || this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
       m++;
     }
     
@@ -2576,7 +2615,11 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
 
     if (m != 0) {
-      msg += "The solid axisymmetric analysis by GFEM is in development!\n";
+      msg += "This analysis model by GFEM is in development!\n";
+    }
+    
+    if (n != 0) {
+      msg += "The adopted material parameters imply in negative strain energy!\n";
     }
     
     if (o == 1) {
@@ -2617,7 +2660,11 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    * @return the matrix
    */
   public IMatrix getEdgeRotationMatrix(IMatrix cN) {
-    return ((Plane) this.getAnalysisModel()).getEdgeRotationMatrix(cN);
+    if (!(this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
+      return ((Plane) this.getAnalysisModel()).getEdgeRotationMatrix(cN);
+    } else {
+      return ((MicromorphicMediaPlane) this.getAnalysisModel()).getEdgeRotationMatrix(cN);
+    }
   }
 
   @Override
@@ -2645,10 +2692,13 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-      if (!withCrackPropagation) {
+      if (!withCrackPropagation && !(this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
         this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
-      } else {
+      } else if (!(this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
         this.addMaterial("Material", "ConcreteCohesiveCrack", this.getValidMaterialMap("ConcreteCohesiveCrack"));
+      } else {
+        this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
+        this.addMaterial("Material2", "MicromorphicLinearElasticIsotropic", this.getValidMaterialMap("MicromorphicLinearElasticIsotropic"));        
       }
 
       // setting the default Material at default Degeneration
@@ -3102,5 +3152,5 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   public void setWithBondSlip(boolean withBondSlip) {
     this.withBondSlip = withBondSlip;
   }
-
+  
 }

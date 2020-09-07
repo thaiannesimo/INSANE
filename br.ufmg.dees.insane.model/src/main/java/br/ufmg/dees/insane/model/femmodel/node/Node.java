@@ -177,6 +177,31 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * for the considered dof. Otherwise, a string indicates which node is the master for the dof of the present node.
    */
   public static final String MASTER_SLAVE_DOF = "MASTER_SLAVE_DOF";
+  
+  /**
+   * The key used to set additional equations in the nodes, in models that need it.
+   */
+  public static final String ADDITIONAL_EQUATIONS = "ADDITIONAL_EQUATIONS";
+  
+  /**
+   * The key used to set additional dof labels in the nodes, in models that need it.
+   */
+  public static final String ADDITIONAL_DOF_LABELS = "ADDITIONAL_DOF_LABELS";
+  
+  /**
+   * The key used to set additional restraints in the nodes, in models that need it.
+   */
+  public static final String ADDITIONAL_RESTRAINTS = "ADDITIONAL_RESTRAINTS";
+  
+  /**
+   * The key used to set additional pre state variable in the nodes, in models that need it.
+   */
+  public static final String ADDITIONAL_PRE_STATE_VARIABLE = "ADDITIONAL_PRE_STATE_VARIABLE";
+  
+  /**
+   * The key used to set additional state variable in the nodes, in models that need it.
+   */
+  public static final String ADDITIONAL_STATE_VARIABLE = "ADDITIONAL_STATE_VARIABLE";
 
   /**
    * The angle between the local X axis and the global X axis.

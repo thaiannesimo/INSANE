@@ -31,6 +31,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
@@ -181,8 +182,15 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
   }
   
   @Override
-  public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
-    if (cm instanceof LinearElasticConstModel && am instanceof Plane) {
+  public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+    ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+    al.add(new LinearElasticConstModel());
+    return al;
+  }
+
+  @Override
+  public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+    if (constModel instanceof LinearElasticConstModel && !(am instanceof MicromorphicMedia)) {
       return true;
     }
     return false;

@@ -175,6 +175,10 @@ public class HalfEdge implements Serializable {
       return true;
     }
     
+    if(this.edge.getLeftHalfEdge().getLoop().getFace().equals(this.edge.getRightHalfEdge().getLoop().getFace())) {
+      return true;
+    }
+    
     return isOuter;
     
   }

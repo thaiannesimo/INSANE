@@ -108,6 +108,7 @@ public class HalfEdgeDataStructure implements Serializable {
     Edge edge;
     // a loop is created
     Loop loop = new Loop(faceId);
+    Face face = new Face(faceId, loop);
     // this for creates the edges and halfeEdges and add them to the model.
     for (i = 0; i < vertices.size(); i++) {
       // Check if the vertice was added. If it does, search the respective
@@ -187,7 +188,7 @@ public class HalfEdgeDataStructure implements Serializable {
       }
 
     }
-    Face face = new Face(faceId, loop);
+//    Face face = new Face(faceId, loop);
     face.setSolid(solid);
     loop.setFace(face);
     solid.getFacesList().add(face);
@@ -892,7 +893,7 @@ public class HalfEdgeDataStructure implements Serializable {
   }
   
   /**
-   * Returns a LinkedList of edges that contains an specified vertex.
+   * Returns a LinkedList of edges that contains edges from the boundary of the heds.
    * 
    * @param v The vertex
    * @return The LinkedList of edges
@@ -908,6 +909,42 @@ public class HalfEdgeDataStructure implements Serializable {
     }
     return edges;
   }
+  
+  /**
+   * Returns a LinkedList of vertices that contains vertices from the boundary of the heds.
+   * 
+   * @param v The vertex
+   * @return The LinkedList of edges
+   */
+  public LinkedList<Vertex> getOuterVertices() {
+    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+    Iterator<Edge> it1 = this.getEdgesList().iterator();
+    while (it1.hasNext()) {
+      Edge edge = it1.next();
+      if (edge.isOuter()) {
+        vertices.add(edge.getLeftHalfEdge().getVertex());
+      }
+    }
+    return vertices;
+  }
+  
+  /**
+   * Returns a LinkedList of faces that contains faces from the boundary of the heds.
+   * In this case, only for a 3D-solid model.
+   * @param v The vertex
+   * @return The LinkedList of edges
+   */
+//  public LinkedList<Edge> getOuterFaces() {
+//    LinkedList<Edge> edges = new LinkedList<Edge>();
+//    Iterator<Edge> it1 = this.getEdgesList().iterator();
+//    while (it1.hasNext()) {
+//      Edge edge = it1.next();
+//      if (edge.isOuter()) {
+//        edges.add(edge);
+//      }
+//    }
+//    return edges;
+//  }
 
   /**
    * Return the vertices of a face.

@@ -26,10 +26,12 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.MicromorphicLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
@@ -123,6 +125,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   private JComboBox<String> cmbDeviatoricLaw;
   private JComboBox<String> cmbBondLawX;
   private JComboBox<String> cmbBondLawY;
+  private JComboBox<String> cmbMicrocontinuum;
 
   /**
    * Default constructor.
@@ -722,7 +725,39 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         for (int i = 0; i < keys2.size(); i++) {
           tableBondLawY.setComponentValue(i, keys2.get(i));
         }
-      }  
+      }
+    }
+    if (combinable.getAnalysisModel() instanceof MicromorphicMedia) {
+      
+      Dimension dimPanelCombo = new Dimension(290, 50);
+
+      JPanel panel3 = new JPanel();
+      panel3.setBorder(BorderFactory.createTitledBorder("Microcontinuum (RVE) geometry"));
+      panel3.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+      this.setDimensionComponent(panel3, dimPanelCombo);
+
+      // ComboBox
+      ArrayList<String> idMicrocontinuumList = combinable.getValidMicrocontinuumTypes();
+
+      cmbMicrocontinuum = new JComboBox<String>();
+      for (int i = 0; i < idMicrocontinuumList.size(); i++) {
+        cmbMicrocontinuum.addItem(idMicrocontinuumList.get(i));
+      }
+
+      try {
+        cmbMicrocontinuum.setSelectedItem(combinable.getMaterialsMap().get(materialsList.get(0)).getMicrocontinuumGeometry());
+      } catch (NullPointerException e) {
+        //TODO
+      }
+
+      Dimension dimComboBox = new Dimension(270, 20);
+      cmbMicrocontinuum.setPreferredSize(dimComboBox);
+      cmbMicrocontinuum.setEnabled(false);
+      cmbMicrocontinuum.addActionListener(this);
+      panel3.add(cmbMicrocontinuum);
+
+      propertiesPanel.add(panel3);
+      
     }
 
     return propertiesPanel;
@@ -1350,8 +1385,17 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         tableBondLawY.setForeground(new Color(0, 255, 0));
         tableBondLawY.setBackground(new Color(0, 0, 0));
 
-        tableBondLawY.repaint();        
+        tableBondLawY.repaint();
+      }
            
+      if (combinable.getAnalysisModel() instanceof MicromorphicMedia) {
+        
+        try {
+          cmbMicrocontinuum.setSelectedItem(combinable.getMaterialsMap().get(mat).getMicrocontinuumGeometry());
+        } catch (NullPointerException e) {
+          //TODO
+        }
+        
       }
     }
   }
@@ -1646,7 +1690,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         cmbBondLawY.setEnabled(true);
         tableBondLawY.setEnabled(true);
         tableBondLawY.setForeground(new Color(0, 0, 0));
-        tableBondLawY.setBackground(Color.WHITE);     
+        tableBondLawY.setBackground(Color.WHITE);
+      }
+      
+      if (combinable.getAnalysisModel() instanceof MicromorphicMedia && !(combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof MicromorphicLinearElasticIsotropic)) {
+        cmbMicrocontinuum.setEnabled(true);
       }
 
       btnApply.setEnabled(true);
@@ -1751,7 +1799,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         cmbBondLawY.setEnabled(true);
         tableBondLawY.setEnabled(true);
         tableBondLawY.setForeground(new Color(0, 0, 0));
-        tableBondLawY.setBackground(Color.WHITE);      
+        tableBondLawY.setBackground(Color.WHITE);
+      }
+
+      if (combinable.getAnalysisModel() instanceof MicromorphicMedia && !(combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof MicromorphicLinearElasticIsotropic)) {
+        cmbMicrocontinuum.setEnabled(true);
       }
 
       btnApply.setEnabled(true);
@@ -1896,7 +1948,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         // BondLawX
         if (cmbBondLawX.getSelectedItem() != null) {
           String bondLawX = (String) cmbBondLawX.getSelectedItem();
-
           HashMap<String, Double> parametersBondLawX = new HashMap<String, Double>();
 
           ArrayList<String> keys1 = new ArrayList<String>();
@@ -1939,6 +1990,13 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
           
       }
       
+      if (combinable.getAnalysisModel() instanceof MicromorphicMedia && !(combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof MicromorphicLinearElasticIsotropic)) {
+        if (cmbMicrocontinuum.getSelectedItem() != null) {
+          String microcontinuum = (String) cmbMicrocontinuum.getSelectedItem();
+          this.combinable.getMaterialsMap().get(mat).setMicrocontinuumGeometry(microcontinuum);
+        }
+      }
+      
       tableMaterial.setEnabled(false);
 
       if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
@@ -1964,7 +2022,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         tableBondLawX.setEnabled(false);
 
         cmbBondLawY.setEnabled(false);
-        tableBondLawY.setEnabled(false);       
+        tableBondLawY.setEnabled(false);
+      }
+      
+      if (combinable.getAnalysisModel() instanceof MicromorphicMedia && !(combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof MicromorphicLinearElasticIsotropic)) {
+        cmbMicrocontinuum.setEnabled(false);
       }
 
       btnApply.setEnabled(false);
@@ -2003,7 +2065,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     } else if (e.getSource() == cmbBondLawY) {
       this.updateBondLawYParameters((String) cmbBondLawY.getSelectedItem());
           
-    } else {
+    } else if (e.getSource() != cmbMicrocontinuum) {
       this.setVisible(false);
       this.dispose();
     }

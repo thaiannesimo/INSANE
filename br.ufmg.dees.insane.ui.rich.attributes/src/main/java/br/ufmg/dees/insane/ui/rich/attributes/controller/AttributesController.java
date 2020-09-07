@@ -93,6 +93,8 @@ public class AttributesController extends Controller {
     facesComposer = new FacesComposer(this.view, this.getModel());
     facesComposer.getVisualizable().setIsOn(true);
     this.addComposer(facesComposer);
+    
+    this.getView().getViewState().getFaceStateVisualizable().setRequiredTesselator(false);
 
     edgesComposer = new EdegesComposer(this.view, this.getModel());
     edgesComposer.getVisualizable().setIsOn(true);

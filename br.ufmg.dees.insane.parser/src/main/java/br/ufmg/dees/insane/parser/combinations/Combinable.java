@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
 import br.ufmg.dees.insane.materialmedia.material.BondLaw;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
@@ -638,6 +639,9 @@ public abstract class Combinable implements Serializable {
     } catch (NullPointerException e) {
       //does nothing
     }
+    
+    Collections.sort(list);
+    
     return list;
   }
 
@@ -1218,6 +1222,14 @@ public abstract class Combinable implements Serializable {
    */
   public InelasticLaw createInelasticLaw(String description, HashMap<String, Double> parameters) {
     return InelasticLaw.createInstance(description, parameters);
+  }
+  
+  /**
+   * Returns a String array list with the instanciable Microcontinuum classes.
+   * @return Microcontinuum.getInstanciables() the string array list
+   */
+  public ArrayList<String> getValidMicrocontinuumTypes() {
+    return Microcontinuum.getAvailableGeometries();
   }
 
 }

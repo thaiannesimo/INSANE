@@ -642,12 +642,7 @@ public final class ComputationalGeometry {
   }
 
   /**
-<<<<<<< HEAD
-   * This method returns the cross product on the plane formed by the vectors
-   * v1v2 and v2v3.
-=======
    * Returns the cross product on the plane formed by the vectors v1v2 and v2v3.
->>>>>>> refs/remotes/origin/Humberto_GLPropagation
    * 
    * @param v1
    *          The vertex v1.
@@ -750,8 +745,7 @@ public final class ComputationalGeometry {
   /**
    * The method...
    * 
-   * @param x
-   *          x
+   * @param x x
    * @param y
    *          y
    * @param xa
@@ -784,21 +778,10 @@ public final class ComputationalGeometry {
   /**
    * Return true if the given point is on the straight line.
    * 
-<<<<<<< HEAD
-   * @param point
-   *          The point to check.
-   * @param pInitial
-   *          The initial point of the straight line
-   * @param pFinal
-   *          The final point of the straight line
-   * @return true if the point is on the straight line, false otherwise.
-   *         Developed by Leandro Lopes
-=======
    * @param point The point to check.
    * @param pInitial The initial point of the straight line
    * @param pFinal The final point of the straight line
    * @return true if the point is on the straight line, false otherwise. Developed by Leandro Lopes
->>>>>>> refs/remotes/origin/Humberto_GLPropagation
    */
   public static boolean isPointOnStraightLine(IPoint3d point, IPoint3d pInitial, IPoint3d pFinal) {
     // Checks whether the "pInitial" and "pFinal" form a line.
@@ -848,20 +831,11 @@ public final class ComputationalGeometry {
 
   /**
    * Return true if the given point is contained inside the boundary of the given polygon.
-   * 
-<<<<<<< HEAD
-   * @param point
-   *          The point to check.
-   * @param vertices
-   *          The polygon to check.
-   * @return true if the point is inside the boundary, false otherwise. Adapted
-   *         from the class IPoint3d.
-=======
+   *
    * @param point The point to check.
    * @param vertices The polygon to check.
    * @return true if the point is inside the boundary, false otherwise. Adapted from the class
    *         IPoint3d.
->>>>>>> refs/remotes/origin/Humberto_GLPropagation
    */
   public static boolean isPointInPolygon(IPoint3d point, List<? extends IPoint3d> vertices) {
 
@@ -906,19 +880,10 @@ public final class ComputationalGeometry {
   /**
    * Return true if the given point is contained inside or on the boundary of the given polygon.
    * 
-<<<<<<< HEAD
-   * @param point
-   *          The point to check.
-   * @param vertices
-   *          The polygon to check.
-   * @return true if the point is inside or on the boundary, false otherwise.
-   *         Developed by Leandro Lopes
-=======
    * @param point The point to check.
    * @param vertices The polygon to check.
    * @return true if the point is inside or on the boundary, false otherwise. Developed by Leandro
    *         Lopes
->>>>>>> refs/remotes/origin/Humberto_GLPropagation
    */
   public static boolean isPointInOrOnPolygon(IPoint3d point, List<? extends IPoint3d> vertices) {
     if (isPointInPolygon(point, vertices)) {
@@ -940,6 +905,70 @@ public final class ComputationalGeometry {
     }
 
     return false;
+  }
+  
+  /**
+   * Return true if the given point is contained inside the boundary. See:
+   * http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html
+   * 
+   * @param vertices
+   *          The polygon to check.
+   * @return true if the point is inside the boundary, false otherwise.
+   */
+  public static boolean isPointInPolygon(List<IPoint3d> vertices, IPoint3d point) {
+    int verticesNum = vertices.size();
+    if (verticesNum < 3) {
+      return false;
+    }
+    double px = point.getX();
+    double py = point.getY();
+    boolean oddNodes = false;
+    double x2 = vertices.get(verticesNum - 1).getX();
+    double y2 = vertices.get(verticesNum - 1).getY();
+    double x1;
+    double y1;
+    for (int i = 0; i < verticesNum; x2 = x1, y2 = y1, ++i) {
+      x1 = vertices.get(i).getX();
+      y1 = vertices.get(i).getY();
+      if (((y1 < py) && (y2 >= py)) || (y1 >= py) && (y2 < py)) {
+        if ((py - y1) / (y2 - y1) * (x2 - x1) < (px - x1)) {
+          oddNodes = !oddNodes;
+        }
+      }
+    }
+    return oddNodes;
+  }
+  
+  /**
+   * Return true if the given point is contained inside the boundary. See:
+   * http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html
+   * 
+   * @param vertices
+   *          The polygon to check.
+   * @return true if the point is inside the boundary, false otherwise.
+   */
+  public static boolean isPointInPolygon(List<Vertex> vertices, Vertex vertex) {
+    int verticesNum = vertices.size();
+    if (verticesNum < 3) {
+      return false;
+    }
+    double px = vertex.getCoords().getX();
+    double py = vertex.getCoords().getY();
+    boolean oddNodes = false;
+    double x2 = vertices.get(verticesNum - 1).getCoords().getX();
+    double y2 = vertices.get(verticesNum - 1).getCoords().getY();
+    double x1;
+    double y1;
+    for (int i = 0; i < verticesNum; x2 = x1, y2 = y1, ++i) {
+      x1 = vertices.get(i).getCoords().getX();
+      y1 = vertices.get(i).getCoords().getY();
+      if (((y1 < py) && (y2 >= py)) || (y1 >= py) && (y2 < py)) {
+        if ((py - y1) / (y2 - y1) * (x2 - x1) < (px - x1)) {
+          oddNodes = !oddNodes;
+        }
+      }
+    }
+    return oddNodes;
   }
   
   // BRUNA BEGIN
@@ -980,22 +1009,6 @@ public final class ComputationalGeometry {
    * intersection. Note1: Applicable to straight lines in the xy plane. Note2: If a line only
    * touches the other there is no intersection and the return is false.
    * 
-<<<<<<< HEAD
-   * @param pInitialL1
-   *          The initial point of the straight line L1
-   * @param pFinalL1
-   *          The final point of the straight line L1
-   * @param pInitialL2
-   *          The initial point of the straight line L2
-   * @param pFinalL2
-   *          The final point of the straight line L2
-   * @return True if there is intersection between the straight line defined by
-   *         pInitialL1 and pFinalL1 and the straight line defined by pInitialL2
-   *         and pFinalL2 or False if there isn't intersection. Included by
-   *         Leandro Lopes - Extracted from "Introducao a Geometria
-   *         Computacional" (Luiz Henrique de Figueiredo and Paulo Cezar Pinto
-   *         Carvalho)
-=======
    * @param pInitialL1 The initial point of the straight line L1
    * @param pFinalL1 The final point of the straight line L1
    * @param pInitialL2 The initial point of the straight line L2
@@ -1004,7 +1017,6 @@ public final class ComputationalGeometry {
    *         pFinalL1 and the straight line defined by pInitialL2 and pFinalL2 or False if there
    *         isn't intersection. Included by Leandro Lopes - Extracted from "Introducao a Geometria
    *         Computacional" (Luiz Henrique de Figueiredo and Paulo Cezar Pinto Carvalho)
->>>>>>> refs/remotes/origin/Humberto_GLPropagation
    */
   public static boolean intersects(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
     if (isPointOnStraightLine(pInitialL1, pInitialL2, pFinalL2)
@@ -1087,20 +1099,6 @@ public final class ComputationalGeometry {
    * the straight line defined by pInitialL2 and pFinalL2, including intersection in the extension,
    * if exists intersection between them. Note: Applicable to straight lines in the xy plane.
    * 
-<<<<<<< HEAD
-   * @param pInitialL1
-   *          The initial point of the straight line L1
-   * @param pFinalL1
-   *          The final point of the straight line L1
-   * @param pInitialL2
-   *          The initial point of the straight line L2
-   * @param pFinalL2
-   *          The final point of the straight line L2
-   * @return The intersection point between the straight line defined by
-   *         pInitialL1 and pFinalL1 and the straight line defined by pInitialL2
-   *         and pFinalL2, including intersection in the extension, if exists
-   *         intersection between them. Adapted from the class Segment.
-=======
    * @param pInitialL1 The initial point of the straight line L1
    * @param pFinalL1 The final point of the straight line L1
    * @param pInitialL2 The initial point of the straight line L2
@@ -1108,7 +1106,6 @@ public final class ComputationalGeometry {
    * @return The intersection point between the straight line defined by pInitialL1 and pFinalL1 and
    *         the straight line defined by pInitialL2 and pFinalL2, including intersection in the
    *         extension, if exists intersection between them. Adapted from the class Segment.
->>>>>>> refs/remotes/origin/Humberto_GLPropagation
    */
   public static IPoint3d intersectionIncludingExtension(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2,
       IPoint3d pFinalL2) {
@@ -2465,4 +2462,56 @@ public final class ComputationalGeometry {
     }
   }
 
+  /**
+   * intersec2d.
+   * @param pInitialL1 pInitialL1
+   * @param pFinalL1 pFinalL1
+   * @param pInitialL2 pInitialL2
+   * @param pFinalL2 pFinalL2
+   * @return IPoint3d
+   */
+  public static IPoint3d intersec2d(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
+    if (intersects(pInitialL1, pFinalL1, pInitialL2, pFinalL2)) {
+
+      double x1i = pInitialL1.getX();
+      double y1i = pInitialL1.getY();
+      double x1f = pFinalL1.getX();
+      double y1f = pFinalL1.getY();
+      double x2i = pInitialL2.getX();
+      double y2i = pInitialL2.getY();
+      double x2f = pFinalL2.getX();
+      double y2f = pFinalL2.getY();
+
+      double a1 = (y1f - y1i) / (x1f - x1i);
+      double b1 = (x1f * y1i - x1i * y1f) / (x1f - x1i);
+      double a2 = (y2f - y2i) / (x2f - x2i);
+      double b2 = (x2f * y2i - x2i * y2f) / (x2f - x2i);
+
+      double x = (b2 - b1) / (a1 - a2);
+      double y = (a1 * x) + b1;
+
+      IPoint3d iPoint = new IPoint3d(x, y);
+
+      return iPoint;
+    } else {
+      return null;
+    }
+
+  }  
+  
+  /**
+   * Returns the area of a polygon.
+   * @param points list of vertices of a polygon
+   * @return area 
+   */
+  public static double polygonArea(ArrayList<IPoint3d> points) {
+    points.add(points.get(0));
+    double sum = 0.0;
+    for (int i = 0; i < points.size() - 1; ++i) {
+      sum += (points.get(i).getX() * points.get(i + 1).getY()) - (points.get(i + 1).getX() * points.get(i).getY());
+    }
+    double area = Math.abs(sum / 2);
+    return area;
+  }
+  
 } // end of this class

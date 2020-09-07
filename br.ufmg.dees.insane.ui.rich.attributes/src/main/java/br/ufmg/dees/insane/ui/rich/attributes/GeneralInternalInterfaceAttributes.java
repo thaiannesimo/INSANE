@@ -50,6 +50,7 @@ import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
+import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlane;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.Plate;
 import br.ufmg.dees.insane.commons.CmdButton;
@@ -594,7 +595,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     for (int i = 0; i < model.getVerticesList().size(); i++) {
       model.getVerticesList().get(i).setId((i + 1) + "");
     }
-    if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+    if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof MicromorphicMediaPlane || this.getCombinable().getAnalysisModel() instanceof Plate) {
       for (int i = 0; i < model.getEdgesList().size(); i++) {
         model.getEdgesList().get(i).setId((i + 1) + "");
       }
@@ -890,7 +891,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     itemLoadCases.setText("Set load cases");
 
     itemNodalLoads.setText(bundle.getString("uiFem_NForces"));
-    if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+    if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof MicromorphicMediaPlane || this.getCombinable().getAnalysisModel() instanceof Plate) {
       itemElemPtLoads.setText(bundle.getString("uiFem_PECForces"));
       itemElemLineLoads.setText(bundle.getString("uiFem_PEDForces"));
     } else {
@@ -905,7 +906,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     btnLoadCases.setToolTipText("Set load cases");
 
     btnNodalLoads.setToolTipText(bundle.getString("uiFem_NForces"));
-    if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+    if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof MicromorphicMediaPlane || this.getCombinable().getAnalysisModel() instanceof Plate) {
       btnElemPtLoads.setToolTipText(bundle.getString("uiFem_PECForces"));
       btnElemLineLoads.setToolTipText(bundle.getString("uiFem_PEDForces"));
     } else {
@@ -1556,7 +1557,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     itemElemLineLoads.addActionListener(this);
     itemElemLineLoads.setEnabled(true);
 
-    if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+    if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof MicromorphicMediaPlane || this.getCombinable().getAnalysisModel() instanceof Plate) {
       menuElement.add(itemElemDistAreaLoads);
       itemElemDistAreaLoads.removeListeners();
       itemElemDistAreaLoads.setCommand(cmdElementDistAreaLoads);
@@ -1564,7 +1565,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
       itemElemDistAreaLoads.setEnabled(true);
     }
 
-    if (!(this.getCombinable().getAnalysisModel() instanceof Plane) && !(this.getCombinable().getAnalysisModel() instanceof Plate)) {
+    if (!(this.getCombinable().getAnalysisModel() instanceof Plane) && !(this.getCombinable().getAnalysisModel() instanceof MicromorphicMediaPlane) && !(this.getCombinable().getAnalysisModel() instanceof Plate)) {
       menuElement.addSeparator();
 
       menuElement.add(itemElemTempChanges);
@@ -1734,7 +1735,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     btnElmAttributes.setCommand(cmdElAttributes);
     btnElmAttributes.addActionListener(this);
 
-    if (!(this.getCombinable().getAnalysisModel() instanceof Plane) && !(this.getCombinable().getAnalysisModel() instanceof Plate)) {
+    if (!(this.getCombinable().getAnalysisModel() instanceof Plane) && !(this.getCombinable().getAnalysisModel() instanceof MicromorphicMediaPlane) && !(this.getCombinable().getAnalysisModel() instanceof Plate)) {
       elmToolBar.add(btnTempChanges);
       setDimensionButtons(btnTempChanges);
       btnTempChanges.removeListeners();
@@ -1870,7 +1871,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     btnElemLineLoads.addActionListener(this);
     btnElemLineLoads.setEnabled(true);
 
-    if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+    if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof MicromorphicMediaPlane || this.getCombinable().getAnalysisModel() instanceof Plate) {
       loadsToolBar.add(btnElemDistAreaLoads);
       setDimensionButtons(btnElemDistAreaLoads);
       btnElemDistAreaLoads.removeListeners();
@@ -2204,7 +2205,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     onOffToolBar.add(showElementsLabelsButton);
     setDimensionButtons(showElementsLabelsButton);
     showElementsLabelsButton.removeListeners();
-    if (!(this.getCombinable().getAnalysisModel() instanceof Plane) && !(this.getCombinable().getAnalysisModel() instanceof Plate)) {
+    if (!(this.getCombinable().getAnalysisModel() instanceof Plane) && !(this.getCombinable().getAnalysisModel() instanceof MicromorphicMediaPlane) && !(this.getCombinable().getAnalysisModel() instanceof Plate)) {
       showElementsLabelsButton.setCommand(cmdShowEdgesLabels);
     } else {
       showElementsLabelsButton.setCommand(cmdShowFacesLabels);

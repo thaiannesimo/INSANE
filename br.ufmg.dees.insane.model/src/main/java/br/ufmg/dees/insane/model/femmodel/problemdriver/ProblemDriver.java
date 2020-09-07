@@ -609,11 +609,20 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("Parametric")) {
       return new Parametric();
     }
+    if (s.equals("GFemParametric")) {
+      return new GFemParametric();
+    }
+    if (s.equals(MicromorphicMediaParametric.class.getSimpleName())) {
+      return new MicromorphicMediaParametric();
+    }
     if (s.equals("PhysicallyNonLinear")) {
       return new PhysicallyNonLinear();
     }
     if (s.equals(GFemPhysicallyNonLinear.class.getSimpleName())) {
       return new GFemPhysicallyNonLinear();
+    }
+    if (s.equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName())) {
+      return new MicromorphicMediaPhysicallyNonLinear();
     }
     if (s.equals("ReissnerMindlinThinPlate")) {
       return new ReissnerMindlinThinPlate();
@@ -633,7 +642,6 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals(PhysicallyNonlinearMeshfreeSolidMech.class.getSimpleName())) {
       return new PhysicallyNonlinearMeshfreeSolidMech();
     }
-
     if (s.equals("FlatShell")) {
       FlatShell probDriver = new FlatShell();
       probDriver.setBendingProblemDriver(new Parametric());
@@ -658,33 +666,23 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("HpCloudParametric")) {
       return new HpCloudParametric();
     }
-
     if (s.equals("HpCloudPhysicallyNonLinear")) {
       return new HpCloudPhysicallyNonLinear();
     }
-
     if (s.equals("MfreePhysicallyNonLinear")) {
       return new MfreePhysicallyNonLinear();
     }
-
     if (s.equals("CohesiveCrackProblemDriver")) {
       return new CohesiveCrackProblemDriver();
     }
-
-    if (s.equals("HeatTransferPd")) {
+    if (s.equals("HeatTransferPD")) {
       return new HeatTransferPd();
     }
-
-    if (s.equals("GFemParametric")) {
-      return new GFemParametric();
-    }
-
     if (s.equals(BemProblemDriver.class.getSimpleName())) {
       BemProblemDriver pd = new BemProblemDriver();
       pd.setLabel(s);
       return pd;
     }
-
     String[] sTokens = s.split("\\p{Punct}");
     if (sTokens.length == 5 && sTokens[0].equals(BemProblemDriver.class.getSimpleName())) {
       BemProblemDriver pd = new BemProblemDriver();

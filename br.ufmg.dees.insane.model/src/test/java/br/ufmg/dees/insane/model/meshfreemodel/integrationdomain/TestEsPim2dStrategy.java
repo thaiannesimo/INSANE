@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.LinkedList;
@@ -51,7 +52,7 @@ import org.junit.Test;
 
 /**
  * The class {@link TestEsPim2dStrategy} represents a unit test for the 
- * class {@link EsPimTriangular2dStrategy}, responsible for the generation of smoothing 
+ * class {@link EsPim2dStrategy}, responsible for the generation of smoothing 
  * domains of the edge-based smoothing point interpolation method. 
  * 
  * @author Lapo Gori
@@ -64,7 +65,7 @@ public class TestEsPim2dStrategy {
 
   private SmoothedPimMeshfreeModel model;
 
-  private EsPimTriangular2dStrategy intDomStrategy;
+  private Smoothed2dStrategy intDomStrategy;
   
   private final double toll = 1.0E-14;
   
@@ -154,8 +155,22 @@ public class TestEsPim2dStrategy {
     //Creating a model
     this.model = new SmoothedPimMeshfreeModel();
     
+    //Creating the nodes
+    MeshfreeNode node1 = new MeshfreeNode(v1);
+    node1.setLabel("n1");
+    model.add(node1);
+    MeshfreeNode node2 = new MeshfreeNode(v2);
+    node2.setLabel("n2");
+    model.add(node2);
+    MeshfreeNode node3 = new MeshfreeNode(v3);
+    node3.setLabel("n3");
+    model.add(node3);
+    MeshfreeNode node4 = new MeshfreeNode(v4);
+    node4.setLabel("n4");
+    model.add(node4);
+    
     //Creating the integration domain strategy
-    this.intDomStrategy = new EsPimTriangular2dStrategy();
+    this.intDomStrategy = new EsPim2dStrategy();
     intDomStrategy.setModel(this.model);
     
     //Setting the integration order
@@ -186,11 +201,11 @@ public class TestEsPim2dStrategy {
     double[] n4 = (double[]) ic4.getValues().get(IntegrationCell.OUTWARD_NORMAL);
     
     assertEquals(5.68009449971500E-01, n1[0], toll);
-    assertEquals(8.23022031748284E-01, n1[1], toll);
-    assertEquals(-5.82334084880478E-01, n2[0], toll);
-    assertEquals(8.12949576287740E-01, n2[1], toll);
-    assertEquals(5.68009449971500E-01, n3[0], toll);
-    assertEquals(-8.23022031748284E-01, n3[1], toll);
+    assertEquals(-8.23022031748284E-01, n1[1], toll);
+    assertEquals(5.68009449971500E-01, n2[0], toll);
+    assertEquals(8.23022031748284E-01, n2[1], toll);
+    assertEquals(-5.82334084880478E-01, n3[0], toll);
+    assertEquals(8.12949576287740E-01, n3[1], toll);
     assertEquals(-5.82334084880478E-01, n4[0], toll);
     assertEquals(-8.12949576287740E-01, n4[1], toll);
     
@@ -207,12 +222,15 @@ public class TestEsPim2dStrategy {
     n2 = (double[]) ic2.getValues().get(IntegrationCell.OUTWARD_NORMAL);
     n3 = (double[]) ic3.getValues().get(IntegrationCell.OUTWARD_NORMAL);
     
-    assertEquals(-5.68009449971500E-01, n1[0], toll);
-    assertEquals(8.23022031748284E-01, n1[1], toll);
-    assertEquals(-9.99649865157598E-01, n2[0], toll);
-    assertEquals(2.64602927118292E-02, n2[1], toll);
-    assertEquals(8.94200847941696E-01, n3[0], toll);
-    assertEquals(-4.47665995514905E-01, n3[1], toll);
+    assertEquals(8.94200847941696E-01, n1[0], toll);
+    assertEquals(-4.47665995514905E-01, n1[1], toll);
+    assertEquals(-5.68009449971500E-01, n2[0], toll);
+    assertEquals(8.23022031748284E-01, n2[1], toll);
+    assertEquals(-9.99649865157598E-01, n3[0], toll);
+    assertEquals(2.64602927118292E-02, n3[1], toll);
+    
+    
+    
     
     area = (double) sdE5.getValues().get(SmoothingDomain.SMOOTHING_AREA);
     assertEquals(6.32217236852070E-01, area, toll);

@@ -73,6 +73,7 @@ public class Face implements Serializable {
   public Face(String id, Loop loop) {
     this.id = id;
     this.loopList.add(loop);
+    loop.setFace(this);
     this.values = new HashMap<String, Object>();
     this.keys = new ArrayList<String>();
   }
