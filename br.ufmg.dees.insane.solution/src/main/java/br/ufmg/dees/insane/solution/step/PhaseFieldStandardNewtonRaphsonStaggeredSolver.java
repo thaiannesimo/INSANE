@@ -6,6 +6,12 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
+/**
+ * This class calculates a step using the standard newton raphson method, for a phase field staggered solver.
+ * @author Hugo Mouro Leão
+ * @since July, 2020
+ *
+ */
 public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewtonRaphson {
 
   private IVector xFi;
@@ -218,26 +224,50 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     }
   }
 
+  /**
+   * Sets the initial vector with values of PF.
+   * @param initialXFi PF initial vector.
+   */
   public void setInitialXFi(IVector initialXFi) {
     this.initialXFi = initialXFi;
   }
 
+  /**
+   * Get the current iteration in PF iterations.
+   * @return Current PF iteration.
+   */
   public int getCurrentIterationFi() {
     return currentIterationFi;
   }
 
+  /**
+   * Set the current iteration in PF iterations.
+   * @param currentIterationFi Current PF iteration.
+   */
   public void setCurrentIterationFi(int currentIterationFi) {
     this.currentIterationFi = currentIterationFi;
   }
 
+  /**
+   * Get the current global iteration.
+   * @return current global iteration.
+   */
   public int getCurrentGlobalIteration() {
     return currentGlobalIteration;
   }
 
+  /**
+   * Sets the current global iteration.
+   * @param currentGlobalIteration Current global iteration.
+   */
   public void setCurrentGlobalIteration(int currentGlobalIteration) {
     this.currentGlobalIteration = currentGlobalIteration;
   }
   
+  /**
+   * The initial vector with values of PF.
+   * @return PF initial vector.
+   */
   public IVector getInitialXFi() {
     return initialXFi;
   }
