@@ -52,7 +52,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * This method set the variables to the state before applying the predictor, i.e. desbalances the system. 
    * @throws Exception
    */
-  private void setPosPredictorState() throws Exception {
+  private void setPredictorState() throws Exception {
 
     if (equilibriumType == (byte) 1) {
       this.cuu = assembler.getIncrementalCuu();
@@ -166,7 +166,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   @Override
   public void execute() throws Exception {
     this.init();
-    this.setPosPredictorState();
+    this.setPredictorState();
     currentGlobalIteration = 1;
     for (int i = 0; i < numMaxIterations; i++) {
       System.out.println("Current Global Iteration = " + currentGlobalIteration);
@@ -183,7 +183,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
         return;
       }
       if (currentGlobalIteration >= numMaxIterations) {
-        return;
+        break;
       }
     }
   }
