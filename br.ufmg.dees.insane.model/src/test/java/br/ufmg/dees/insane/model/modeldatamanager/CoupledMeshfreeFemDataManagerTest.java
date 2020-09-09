@@ -337,29 +337,29 @@ public class CoupledMeshfreeFemDataManagerTest {
   
   @Test
   public void testModifyCoupledMeshfreeFemModel() {
-    CoupledMeshfreeFemDataManager cmfdm = new CoupledMeshfreeFemDataManager(this.coupledModel);
-    HashSet<Element> elemList0 = new HashSet<Element>();
-    HashSet<Element> elemList1 = new HashSet<Element>();
-    HashSet<Element> elemList2 = new HashSet<Element>();
-    HashSet<Element> elemList3 = new HashSet<Element>();
-    HashSet<Element> elemList4 = new HashSet<Element>();
-    HashSet<Element> elemList5 = new HashSet<Element>();
-    elemList0.add(this.eList.get(0)); // face 7: 6 - 12 - 11
-    elemList0.add(this.eList.get(6)); // face 24: 12 - 20 - 17
-    cmfdm.modifyCoupledMeshfreeFemModel(elemList0);
-    elemList1.add(this.eList.get(5)); // face 22: 13 - 14 - 18
-    cmfdm.modifyCoupledMeshfreeFemModel(elemList1);
-    elemList2.add(this.eList.get(4)); // face 21: 8 - 14 - 13
-    cmfdm.modifyCoupledMeshfreeFemModel(elemList2);
-    elemList3.add(this.eList.get(2)); // face 16: 6 - 7 - 12
-    elemList3.add(this.eList.get(3)); // face 19: 7 - 8 - 13
-    cmfdm.modifyCoupledMeshfreeFemModel(elemList3);
-    elemList4.add(this.eList.get(1)); // face 11: 7 - 13 - 12
-    cmfdm.modifyCoupledMeshfreeFemModel(elemList4);
-    elemList5.add(this.eList.get(7)); // face 28: 13 - 18 - 12
-    cmfdm.modifyCoupledMeshfreeFemModel(elemList5);
-    
-    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getMeshfreeHE().size(), 2, 0);
+//    CoupledMeshfreeFemDataManager cmfdm = new CoupledMeshfreeFemDataManager(this.coupledModel);
+//    HashSet<Element> elemList0 = new HashSet<Element>();
+//    HashSet<Element> elemList1 = new HashSet<Element>();
+//    HashSet<Element> elemList2 = new HashSet<Element>();
+//    HashSet<Element> elemList3 = new HashSet<Element>();
+//    HashSet<Element> elemList4 = new HashSet<Element>();
+//    HashSet<Element> elemList5 = new HashSet<Element>();
+//    elemList0.add(this.eList.get(0)); // face 7: 6 - 12 - 11
+//    elemList0.add(this.eList.get(6)); // face 24: 12 - 20 - 17
+//    cmfdm.modifyCoupledMeshfreeFemModel(elemList0);
+//    elemList1.add(this.eList.get(5)); // face 22: 13 - 14 - 18
+//    cmfdm.modifyCoupledMeshfreeFemModel(elemList1);
+//    elemList2.add(this.eList.get(4)); // face 21: 8 - 14 - 13
+//    cmfdm.modifyCoupledMeshfreeFemModel(elemList2);
+//    elemList3.add(this.eList.get(2)); // face 16: 6 - 7 - 12
+//    elemList3.add(this.eList.get(3)); // face 19: 7 - 8 - 13
+//    cmfdm.modifyCoupledMeshfreeFemModel(elemList3);
+//    elemList4.add(this.eList.get(1)); // face 11: 7 - 13 - 12
+//    cmfdm.modifyCoupledMeshfreeFemModel(elemList4);
+//    elemList5.add(this.eList.get(7)); // face 28: 13 - 18 - 12
+//    cmfdm.modifyCoupledMeshfreeFemModel(elemList5);
+//    
+//    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getMeshfreeHE().size(), 2, 0);
 
   //    System.out.println(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomains().size());
   //    assertEquals(((CoupledSmoothedPimMeshfreeFemModel) cmfdm.getModel()).getIntegrationDomain("SD-6").getIntegrationCells().size(), 6, 0);
