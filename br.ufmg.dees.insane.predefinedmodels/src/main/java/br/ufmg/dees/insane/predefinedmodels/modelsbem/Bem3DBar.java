@@ -75,10 +75,10 @@ public class Bem3DBar extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static int nunFactorlessElementsX = 4;
-  private static int nunFactorlessElementsY = 3;
-  private static int nunFactorlessElementsZ = 3;
-  private static int nunFactorlessElemAlongStrip = 4;
+  private static int nunFactorlessElementsX = 2;
+  private static int nunFactorlessElementsY = 2;
+  private static int nunFactorlessElementsZ = 2;
+  private static int nunFactorlessElemAlongStrip = 2;
 
   // ----------------------------------------------
 

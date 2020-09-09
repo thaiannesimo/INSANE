@@ -70,9 +70,9 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static int numberElementsHalfSemiCircle = 10;
-  private static int numberElementsBases = 10;
-  private static int numberElementsHalfHeights = 10;
+  private static int numberElementsHalfSemiCircle = 2;
+  private static int numberElementsBases = 2;
+  private static int numberElementsHalfHeights = 2;
   private static int numberElementsThickness = 1;
 
   // ----------------------------------------------

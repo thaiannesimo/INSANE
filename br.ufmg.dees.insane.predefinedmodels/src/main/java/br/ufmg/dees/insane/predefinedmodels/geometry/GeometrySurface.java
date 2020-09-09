@@ -47,6 +47,8 @@ public class GeometrySurface extends Geometry {
 
   private AreaMeshing areaMeshing;
 
+  private boolean surface3d;  // ------------------------------------ para uso na criação de celula
+
   
   // ==============================================================================================
   
@@ -205,6 +207,7 @@ public class GeometrySurface extends Geometry {
 
     setNodesList(new ArrayList<Node>());
     setElementsList(new ArrayList<Element>());
+    setSurface3d(true);   //---------------------------------------- para uso na criação de celula
     
   }
 
@@ -247,7 +250,7 @@ public class GeometrySurface extends Geometry {
   
   
   /**.
-  * Para superficies que delimitam volume INTERNO a discretizar------------------------------------
+  * Para superficies que delimitam volume INTERNO a discretizar em análise 3D---------------------
   * @param label A String
   * @param e1 A GeometryEdge
   * @param e2 A GeometryEdge
@@ -275,6 +278,7 @@ public class GeometrySurface extends Geometry {
     surfaceBoundariesDirectionSign.add(s3);
     surfaceBoundariesDirectionSign.add(s4);
     
+    setSurface3d(true);    // -------------------------------------- para uso na criação de celula
     setInternal(true);
 
   } // end of constructor:    GeometrySurface -----------------------------------------------------
@@ -353,6 +357,15 @@ public class GeometrySurface extends Geometry {
     return opposite;
     
   }  //-- end of:   getOppositeEdge --------------------------------------------------------------
+  
+  
+  public boolean isSurface3d() {
+    return surface3d;
+  }
+
+  public void setSurface3d(boolean surface3d) {
+    this.surface3d = surface3d;
+  }
   
 
   

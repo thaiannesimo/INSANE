@@ -114,12 +114,10 @@ public class BemMesh3D extends BemMesh {
 
     ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
     
-    //@ cria elementos e nós para malha de superfícies
+    //@ cria elementos e nós para superfícies
     AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, 
         elementsinternal, elementsactive);
 
-//    setNodesListFromEdgesToSurfaces();
-    
   } // end of:  createBoundaryNodesAndElements ---------------------------------------------------
 
 

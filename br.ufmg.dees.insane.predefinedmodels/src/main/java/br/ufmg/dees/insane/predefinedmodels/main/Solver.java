@@ -110,14 +110,14 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 1;  //@ nível de discretiz.: maior => + elem
-  private static Integer discretizationFactorFinal = 1;   //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorInitial = 0;  //@ nível de discretiz.: maior => + elem
+  private static Integer discretizationFactorFinal = 0;   //@ nível de discretiz.: maior => + elem
   private static Integer discretizationFactorStep = 1;   
   //@ num. discretizações - progressiva a partir de um inicial
 
-  private static Integer numberOfStepsInitial = 50;
-  private static Integer numberOfStepsFinal = 50;
-  private static Integer numberOfStepsStep = 40;   //@ incremento de passo para análises sucessivas
+  private static Integer numberOfStepsInitial = 40;
+  private static Integer numberOfStepsFinal = 40;
+  private static Integer numberOfStepsStep = 30;   //@ incremento de passo para análises sucessivas
 
   private static Integer sizeFactorInitial = 0;
   private static Integer sizeFactorFinal = 0;

@@ -156,15 +156,16 @@ public class AreaMeshingType3 extends AreaMeshing {
     int nodesCount = model.getNodesList().size();
     int numberOfNodes = initialRow.getNodesList().size();     //@ num. de nós da linha inicial
 
-    String elementType = Shapes.get2DElementType(surfaceGeometry.getElementType());    //@ tipo de elemento: const., linear, quadrático
+    String elementType = Shapes.get2DElementType(surfaceGeometry.getElementType());
+    
+    if (surfaceGeometry.isInternal() && surfaceGeometry.isSurface3d()) {  
+      internal = true;       //@ para nós nas superf. internas (delimitando volume interno) 
+    }  //@ -------------------------------------------------------------------------------------------------------- só pra 3d
 
-    Integer numberOfRows = rightLayer.getElementsList().size();     //@ num. de divisões depende do num de elem. da linha da direita
+
+    Integer numberOfRows = rightLayer.getElementsList().size(); 
     int rowIndex = layersForCells.indexOf(row);
     
-//    if (surfaceGeometry.isInternal()) {     //@ -- acrescentado para tratamendo diferente para nós *************************************** 3d!
-      internal = true;                      //@    em superf. que delimitam volume (não p/ modelo)
-//    }                                       //@    checar se causa problema em análise 2D e FEM (?)
-
     for (Integer nodeIndex = 0; nodeIndex < numberOfNodes; nodeIndex++) {   //@ para cada nó da nova linha virtual
 
       int index = 0;

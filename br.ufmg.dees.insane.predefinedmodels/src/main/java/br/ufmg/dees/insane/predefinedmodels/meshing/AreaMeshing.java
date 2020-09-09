@@ -118,10 +118,9 @@ public abstract class AreaMeshing {
     Shape shape = Shapes.getShapeForMeshGeneration(Shapes.SURFACE, elementType, elementGeometry, 
         model);
     
-    //********************************************************************************************************************** 3d !
-//    if (surfaceGeometry.isInternal()) {  
-//      internal = true;       //@ para superf. internas (delimitando vol.) em um sólido sob análise
-//    }
+    if (surfaceGeometry.isInternal() && surfaceGeometry.isSurface3d()) {  
+      internal = true;       //@ para superf. internas (delimitando vol.) em um sólido sob análise
+    }  //@ -------------------------------------------------------------------------------------------------------- só pra 3d
 
     int elementsCount = model.getElementsList().size();
 
