@@ -40,15 +40,16 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
-import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -100,7 +101,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    * Put elements received from list in the appropriate region.
    * @param elem ArrayList of elements that will be translate to meshfree region
    */
-  public void determineRegions(HashSet<Element> elem) {
+  private void determineRegions(HashSet<Element> elem) {
     Iterator<Element> elemIterator = elem.iterator();
     
     while (elemIterator.hasNext()) {
@@ -122,15 +123,15 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
         f = this.findFaceByPoints(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds(), pList);
       }
       
-      // incluído 01/08/2020
-      HashMap<String, Object> fAttributes = new HashMap<String, Object>();
-      fAttributes.put("AnalysisModel", element.getAnalysisModel());
-      fAttributes.put("ConstituiveModel", element.getConstitutiveModel());
-      fAttributes.put("Degeneration", element.getDegenerations().get(0));
-      fAttributes.put(DataModel.SHAPE_FUNCTION, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getShapeFunctions().get(0));
-      String keySupportNodesScheme = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getSupportNodesStrategiesList().keySet().toArray()[0].toString();
-      fAttributes.put(DataModel.SUPPORT_NODES_SCHEME, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getSupportNodesStrategiesList().get(keySupportNodesScheme));
-      f.setValues(fAttributes);      
+//      // incluído 01/08/2020
+//      HashMap<String, Object> fAttributes = new HashMap<String, Object>();
+//      fAttributes.put("AnalysisModel", element.getAnalysisModel());
+//      fAttributes.put("ConstituiveModel", element.getConstitutiveModel());
+//      fAttributes.put("Degeneration", element.getDegenerations().get(0));
+//      fAttributes.put(DataModel.SHAPE_FUNCTION, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getShapeFunctions().get(0));
+//      String keySupportNodesScheme = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getSupportNodesStrategiesList().keySet().toArray()[0].toString();
+//      fAttributes.put(DataModel.SUPPORT_NODES_SCHEME, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getSupportNodesStrategiesList().get(keySupportNodesScheme));
+//      f.setValues(fAttributes);      
       // ********
       
       if (regions.isEmpty()) {
@@ -240,7 +241,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    * Find the boundary of region, create halfedge data structure, set the face attributes and create integration domains.
    * @param faceList ArrayList of faces that represent a new meshfree region
    */
-  public void updateRegions(ArrayList<Face> faceList, Integer key) {
+  private void updateRegions(ArrayList<Face> faceList, Integer key) {
     List<Face> replacedFaceList = new LinkedList<Face>();
     Iterator<Face> faceListIterator = faceList.iterator();
     HashSet<Vertex> vertexList = new HashSet<Vertex>();
@@ -249,6 +250,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       Face f = (Face) faceListIterator.next();
       
       for (Vertex vertex : f.getVertices()) {
+        vertex.setValue(MeshfreeModel.NODE, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode(((Node) vertex.getValue(MeshfreeModel.NODE)).getLabel()));
         vertexList.add(vertex);
       }
       
@@ -268,6 +270,20 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     
     // create the meshfree integration domains
     this.createIntegrationDomains(key);
+    
+    // initializes the integration domains
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).initIntegrationDomains();
+    
+    // set the internal variables to meshfree domain
+    //this.setInternalVariablesToMeshfreeDomains();
+    
+    // initializes the support domains of the model at each integration point, and find their support nodes
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).initSupportDomains();
+    
+    // evaluates the shape functions at each integration points.
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).computeShapeFunctions();
+    //((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).init();
+    this.setInternalVariablesToMeshfreeDomains();
   }
   
   /**
@@ -372,7 +388,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   /**
    * This method creates the meshfree half-edge data structure.
    */
-  public void createMeshfreeHalfedgeDataStructure(Integer key, HashSet<Vertex> vertexList, LinkedList<Edge> edgeBoundaryList, int numFaces) {
+  private void createMeshfreeHalfedgeDataStructure(Integer key, HashSet<Vertex> vertexList, LinkedList<Edge> edgeBoundaryList, int numFaces) {
     // Construct the half-edge data structure for the boundary
     this.boundaryHE = new HalfEdgeDataStructure();
     double largerBoundaryLength = largerBoundaryLength(edgeBoundaryList);
@@ -412,17 +428,32 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   /**
    * This method is responsible to create the integration domains.
    */
-  public void createIntegrationDomains(Integer key) {
+  private void createIntegrationDomains(Integer key) {
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().setDomainDataStructure(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().get(key));
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().setModel(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()));
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().generateIntegrationDomains();
   }
   
   /**
+   * This method set the internal variables to meshfree domains.
+   */
+  private void setInternalVariablesToMeshfreeDomains() {
+    for (IntegrationDomain intDomain : ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomains()) {
+      if (intDomain instanceof NodeBasedSmoothingDomain) {
+        Node nodeModel = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode((((NodeBasedSmoothingDomain) intDomain).getNode()).getLabel());
+        ((NodeBasedSmoothingDomain) intDomain).setNode((MeshfreeNode) nodeModel);
+        ((NodeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables((HashMap<Object, Object>) (((NodeBasedSmoothingDomain) intDomain).getNode()).getNodeValues().get(Node.PREVIOUS_VARIABLE));
+      }
+    }
+  }
+  
+  
+  
+  /**
    * Find the edges located in the boundary of the meshfree region and fill the edge boundary list.  
    * @param face for checking
    */
-  public void findEdgeBoundaryMeshfreeRegion(Face face, LinkedList<Edge> edgeBoundaryList) {
+  private void findEdgeBoundaryMeshfreeRegion(Face face, LinkedList<Edge> edgeBoundaryList) {
     Iterator<Loop> loopList = face.getLoopList().iterator();
     while (loopList.hasNext()) {
       Loop loop = (Loop) loopList.next();
