@@ -171,7 +171,14 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     for (int i = 0; i < numMaxIterations; i++) {
       System.out.println("Current Global Iteration = " + currentGlobalIteration);
       this.convergeDisplacements();
+      if (currentIteration >= numMaxIterations) {
+        break;
+      }
+      
       this.convergePhaseField();
+      if (currentIterationFi >= numMaxIterations) {
+        break;
+      }
       
       this.residue();
       this.getXpAndXq();
