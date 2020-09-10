@@ -858,6 +858,36 @@ public final class ComputationalGeometry {
 
     return false;
   }
+  
+  /**
+   * Return true if the given point is contained on the boundary of
+   * the given polygon.
+   * 
+   * @param point
+   *          The point to check.
+   * @param vertices
+   *          The polygon to check.
+   * @return true if the point on the boundary, false otherwise.
+   *         Adapted from *isPointInOrOnPolygon* Developed by Leandro Lopes
+   *         
+   * @author Bruna Caroline
+   */
+  public static boolean isPointOnPolygon(IPoint3d point, List<? extends IPoint3d> vertices) {
+	  IPoint3d pInitial;
+	  IPoint3d pFinal;
+	  for (int i = 0; i < vertices.size(); i++) {
+		  pInitial = vertices.get(i);
+		  if ((i + 1) != vertices.size()) {
+			  pFinal = vertices.get(i + 1);
+		  } else {
+			  pFinal = vertices.get(0);
+		  }
+		  if (isPointOnStraightLine(point, pInitial, pFinal)) {
+			  return true;
+		  }
+	  }
+  return false;
+  }
 
   /**
    * Returns True if there is intersection between the straight line defined by pInitialL1 and
@@ -2096,6 +2126,84 @@ public final class ComputationalGeometry {
     } else {
       return 2; // counterclock wise
     }
+  }
+  
+  /** Returns TRUE if a point is on the left of a reference line or FALSE otherwise,
+   * considering a two dimensional space. Adapted from class IPoint3d.
+   * @param p Point to be checked
+   * @param ref Reference line
+   * @return true or false
+   * 
+   * @author Bruna Caroline
+   */
+  public static boolean isPointRight(IPoint3d p, IPoint3d firstPLine, IPoint3d secondPLine) {
+    double calc = ((secondPLine.getX() - firstPLine.getX()) * (p.getY() - firstPLine.getY())
+        - (p.getX() - firstPLine.getX()) * (secondPLine.getY() - firstPLine.getY()));
+    if (calc < 0) {
+      return true;
+    }   
+    return false;
+  }
+  
+  /** Returns the area of a convex polygon. 
+   * @param vertexList List of vertices ordered in a clock-wise or anti clock-wise
+   * manner
+   * @param n Number of edges
+   * @return Polygon area
+   * 
+   * @author Bruna Caroline
+   */
+  public static double getPolygonArea(List<? extends IPoint3d> vertexList, int n) {
+    double areaAux = 0.0;
+    double [] coordsX = new double[vertexList.size()];
+    double [] coordsY = new double[vertexList.size()];
+    
+    for (int i=0; i<vertexList.size(); i++) {
+      coordsX[i] = vertexList.get(i).getX();
+      coordsY[i] = vertexList.get(i).getY();
+    }
+    
+    int j = n-1;
+    for(int k=0; k<n; k++) {
+      areaAux += (coordsX[j] + coordsX[k]) * (coordsY[j] - coordsY[k]);
+      j = k;
+    }
+    double area = Math.abs(areaAux/2);
+    
+    return area;
+  }
+  
+  /**
+   * Return TRUE if the points are colinears and FALSE otherwise.
+   * @param point1
+   * @param point2
+   * @param point3
+   * @return TRUE or FALSE
+   * 
+   * @author Bruna Caroline
+   */
+  public static boolean isPointsCollinear(IPoint3d point1, IPoint3d point2, IPoint3d point3) {
+    IMatrix matrix = new IMatrix(3,3);
+    matrix.setElement(0, 0, point1.getX());
+    matrix.setElement(0, 1, point1.getY());
+    matrix.setElement(0, 2, 1);
+    
+    matrix.setElement(1, 0, point2.getX());
+    matrix.setElement(1, 1, point2.getY());
+    matrix.setElement(1, 2, 1);
+    
+    matrix.setElement(2, 0, point3.getX());
+    matrix.setElement(2, 1, point3.getY());
+    matrix.setElement(2, 2, 1);
+    
+    double det = matrix.determinantLu();
+    double tolerance = 1.0e-3;
+    
+    if(Math.abs(det) < tolerance) {
+      return true;
+    }
+    
+    return false;
   }
 
 } // end of this class

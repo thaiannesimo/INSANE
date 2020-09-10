@@ -166,6 +166,10 @@ public class GFemModel extends FemModel {
       elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
       elem.init();
     }
+    // initializing data manager for numerical integration
+    if(this.getNumericalIntegrationDataManager() != null){
+    	this.getNumericalIntegrationDataManager().init();
+    }    
   }
 
   @Override
@@ -174,16 +178,28 @@ public class GFemModel extends FemModel {
     if (withCrackPropagation) {
       if (this.getDiscontinuityType().equals(DiscontinuityByGfem.class.getSimpleName())) {
         this.evaluateCracksPropagation();
+        if(this.getNumericalIntegrationDataManager() != null) {
+          this.getNumericalIntegrationDataManager().compute();          
+        }       
         if (!onlyOneCrack) {
           this.evaluateCracksNucleation();
+          if(this.getNumericalIntegrationDataManager() != null) {
+            this.getNumericalIntegrationDataManager().compute();          
+          }       
         } else if (this.discontinuities.size() == 0) {
           this.evaluateCracksNucleation();
+          if(this.getNumericalIntegrationDataManager() != null) {
+            this.getNumericalIntegrationDataManager().compute();          
+          }       
         }
 
       }
 
       else if (this.getDiscontinuityType().equals(NewLefmCrackGrowthByGfem.class.getSimpleName())) {
         this.evaluateCracksPropagationNewLefm();
+        if(this.getNumericalIntegrationDataManager() != null) {
+          this.getNumericalIntegrationDataManager().compute();          
+        }       
       }
     }
   }

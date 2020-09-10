@@ -128,8 +128,13 @@ public class NewStressIntensityFactors {
 
           // Calculating the jacobian for the numerical integration
           IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-          double jac = element.getAnalysisModel().getJacobianTransformation(element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoords, cN), cN);
 
+          double jac = element.getAnalysisModel().getJacobianTransformation(
+              element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoords, cN), cN);
+          if(element.isRedefined()) {
+            jac = 1.0;
+          }
+          
           // Final expression of the Interaction Integral
           interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) * degeneration.getRepresentation().getWeight() * jac;
         }

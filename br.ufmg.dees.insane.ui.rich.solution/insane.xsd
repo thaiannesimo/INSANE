@@ -249,6 +249,7 @@
         <xs:element minOccurs="0" ref="CrackGrowthDirectionLaw" />
         <xs:element minOccurs="0" ref="CrackGrowthIncrementLaw" />
         <xs:element minOccurs="0" ref="CrackPropagation" />
+        <xs:element minOccurs="0" ref="NumIntegrationRedefinition" />
         <xs:element minOccurs="0" ref="NonLinearConstitutiveModel" />
         <xs:element minOccurs="0" ref="MfreeNodeList" />
         <xs:element minOccurs="0" ref="InfluenceDomainList" />
@@ -341,6 +342,40 @@
   <!-- ************************************************************************************************************************** -->
   <xs:element name="GlobalAnalysisModel" type="xs:string" />
 
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for NUMERICAL INTEGRATION REDEFINITION -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="NumIntegrationRedefinition">
+  <xs:complexType>
+  	<xs:all>
+  		<xs:element minOccurs="1" ref="SplitStrategy" />
+		<xs:element minOccurs="0" ref="CrackTipStrategy"/>
+	</xs:all>
+
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="SplitStrategy">
+  <xs:complexType>
+   	<xs:all>
+  		<xs:element minOccurs="1" ref="Type" />
+		<xs:element minOccurs="0" ref="IPNumber"/>
+	</xs:all>
+  </xs:complexType>
+  </xs:element>
+
+  <xs:element name="CrackTipStrategy">
+  <xs:complexType>
+   	<xs:all>
+  		<xs:element minOccurs="1" ref="Type" />
+		<xs:element minOccurs="0" ref="IPNumber"/>
+	</xs:all>
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="Type" type="xs:string"/>
+  <xs:element name="IPNumber" type="xs:string"/>
+  
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for MATERIAL_LIST -->
   <!-- ************************************************************************************************************************** -->
@@ -460,6 +495,7 @@
         <xs:element minOccurs="0" ref="KAPPA_0_C" />
         <xs:element minOccurs="0" ref="KAPPA_0_D" />
         <xs:element minOccurs="0" ref="FractureEnergy" />
+        <xs:element minOccurs="0" ref="FractureToughness" />
         <xs:element minOccurs="0" ref="TensileStrength" />
         <xs:element minOccurs="0" ref="InitialCrackShearStiffness" />
         <xs:element minOccurs="0" ref="at" />
@@ -525,7 +561,8 @@
       <xs:attribute name="label" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
-
+		
+		
   <xs:element name="Elasticity" type="xs:double" />
   <xs:element name="Elasticity2" type="xs:double" />
   <xs:element name="Elasticity11" type="xs:double" />
@@ -1128,6 +1165,7 @@
 
   <xs:element name="MCPoint" type="xs:string" />
 
+	<xs:element name="FractureToughness" type="xs:string" />
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for DEGENERATION_LIST -->
   <!-- ************************************************************************************************************************** -->

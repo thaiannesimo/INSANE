@@ -2091,9 +2091,9 @@ public abstract class XfemElement extends ParametricElement {
   }
 
   @Override
-  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue, ArrayList<Degeneration> dgs) {
     if (!this.wasUpdated()) {
-      IMatrix values = super.getExtrapolatedValues(key, nRow, nCols, isNormalized, supValue, infValue);
+      IMatrix values = super.getExtrapolatedValues(key, nRow, nCols, isNormalized, supValue, infValue, this.getDegenerations());
       return values;
     } else {
       nCols = super.getIncidence().size();

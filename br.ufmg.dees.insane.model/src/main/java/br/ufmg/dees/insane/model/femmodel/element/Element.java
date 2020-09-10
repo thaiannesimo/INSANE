@@ -220,6 +220,18 @@ public abstract class Element implements Serializable, Comparable<Element> {
   /** Tag that indicates whether any dgn of this element had changed or not. */
   private boolean hasChangedDegeneration = false; // RandomParticleDistributionModel
 
+  /** Checker if this element is fully divided by a crack. */
+  private boolean isFullyDivided = false;
+  
+  /** Checker if this element contains a crack tip. */
+  private boolean isCrackTipInside = false;
+  
+  /** Checker if this element contains a kink. */
+  private boolean isKinkInside = false;
+  
+  /** Checker if this element has its numerical integration redefined. */
+  private boolean isRedefined = false;
+  
   /**
    * Returns the label of this Element.
    * 
@@ -1156,11 +1168,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
    *         nodes.
    */
   public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue,
-      double infValue) {
+      double infValue, ArrayList<Degeneration> dgs) {
     ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
     IMatrix allValues = new IMatrix(nRow, nCols);
     for (int i = 0; i < nCols; i++) {
-      Degeneration dg = (this.getDegenerations().get(i));
+      Degeneration dg = (dgs.get(i));
       coords.add(dg.getRepresentation().getNaturalcoords());
       IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
       for (int j = 0; j < iv.getSize(); j++) {
@@ -2232,6 +2244,66 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
+   * @return the isCrackTipInside
+   */
+  public boolean isCrackTipInside(){
+	  return isCrackTipInside;
+  }
+
+  /**
+   * @param isCrackTipInside the isCrackTipInside to set
+   */
+  public void setCrackTipInside(boolean isCrackTipInside){
+	  this.isCrackTipInside = isCrackTipInside;
+  }
+
+  /**
+   * @return the isFullyDivided
+   */
+  public boolean isFullyDivided(){
+	  return isFullyDivided;
+  }
+  
+  /**
+   * @param isFullyDivided the isFullyDivided to set
+   */
+  public void setFullyDivided(boolean isFullyDivided){
+	  this.isFullyDivided = isFullyDivided;
+  }
+  
+  /**
+   * @return the isKinkInside
+   */
+  public boolean isKinkInside(){
+    return isKinkInside;
+  }
+  
+  /**
+   * @param isKinkInside the isKinkInside to set
+   */
+  public void setKinkInside(boolean isKinkInside){
+    this.isKinkInside= isKinkInside;
+  }
+  
+  /** Return true if the element ad its numerical integration redefined or false otherwise. Utilized for numerical
+   * integration strategies associated wit elements that are cut by a crack.
+   * 
+   * @return the isRedefined
+   */
+  public boolean isRedefined(){
+	  return isRedefined;
+  }
+  
+  /** Sets true if the element ad its numerical integration redefined or false otherwise. Utilized for numerical
+   * integration strategies associated wit elements that are cut by a crack.
+   * 
+   * @param isRedefined the isRedefined to set
+   */
+  public void setRedefined(boolean isRedefined){
+	  this.isRedefined = isRedefined;
+  }
+  
+  /**
    * Returns the volume of the element.
    * 
    * @author Humberto Monteiro
@@ -2315,4 +2387,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
     return naturalCoords;
   }
 
+  /** Return the list of element's corner vertices.
+ * @return the corner vertices list
+ */
+  public ArrayList<ElementNode> getCornerVertices(){
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
 }

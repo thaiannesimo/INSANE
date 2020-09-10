@@ -393,7 +393,7 @@ public class CompactOutput {
                 if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
                   mIVars = e.getExtrapolatedValues(Degeneration.IVAR,
                       e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0,
-                      0.0);
+                      0.0, null);
                 }
                 for (int j = 0; j < mIVars.getNumRow(); j++) {
                   nodeValues.addElement(j, mIVars.getElement(j, i));
@@ -430,7 +430,7 @@ public class CompactOutput {
                   if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
                     mdiVars = e.getExtrapolatedValues(Degeneration.DIVAR,
                         e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0,
-                        0.0);
+                        0.0, null);
                   }
                   for (int j = 0; j < mdiVars.getNumRow(); j++) {
                     nodeValues.addElement(j, mdiVars.getElement(j, i));

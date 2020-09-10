@@ -63,6 +63,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   ArrayList<Double> allkI = new ArrayList<Double>();
   ArrayList<Double> allkII = new ArrayList<Double>();
 
+  /** The strain energy obtained after each global enriched solution. */
+  ArrayList<Double> allStrainEnergy = new ArrayList<Double>();
+
   // END ATTRIBUTES
 
   // # BEGIN METHODS #
@@ -115,7 +118,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (stepNumber == 0) {
 
           this.solveGlobalProblem();
-           sendMessage();
+          sendMessage();
 
         }
 
@@ -171,7 +174,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-     sendMessage();
+    sendMessage();
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
@@ -181,7 +184,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE ENRICHED GLOBAL PROBLEM
     this.solveEnrichedGlobalProblem();
-     sendMessage();
+    sendMessage();
 
     // Updates the cycle number:
     this.cycleNumber = this.cycleNumber + 1;
@@ -208,7 +211,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE LOCAL PROBLEM
       this.solveLocalProblem();
-       sendMessage();
+      sendMessage();
 
       // Calculates the Stress Intensity Factors for the current Global-Local
       // Cycle
@@ -218,7 +221,15 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE ENRICHED GLOBAL PROBLEM
       this.solveEnrichedGlobalProblem();
-       sendMessage();
+      sendMessage();
+
+      // Convergence by strain energy
+      double strainEnergyCurrentCycle;
+      double strainEnergyPreviousCycle;
+
+      strainEnergyCurrentCycle = this.allStrainEnergy.get(allStrainEnergy.size() - 1);
+      strainEnergyPreviousCycle = this.allStrainEnergy.get(allStrainEnergy.size() - 2);
+      tolerance = (strainEnergyCurrentCycle - strainEnergyPreviousCycle) / strainEnergyCurrentCycle;
 
       // Updates the last values of kI (for convergence analysis):
       double kICurrentCycle = 0.0;
@@ -359,6 +370,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     try {
       globalSolution.execute();
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+
     } catch (Exception e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
@@ -781,7 +794,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       if (stepNumber == 0) {
 
         this.solveGlobalProblem();
-         sendMessage();
+        sendMessage();
       }
 
       // Solves the Global-Local Cycles (until kI convergence):
@@ -840,7 +853,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE ENRICHED GLOBAL PROBLEM
     this.solveEnrichedGlobalProblem();
-     sendMessage();
+    sendMessage();
 
     // Updates the cycle number:
     this.cycleNumber = this.cycleNumber + 1;
@@ -867,7 +880,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE LOCAL PROBLEM
       this.solveLocalProblem();
-       sendMessage();
+      sendMessage();
 
       // Calculates the Stress Intensity Factors for the current Global-Local
       // Cycle
@@ -877,7 +890,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE ENRICHED GLOBAL PROBLEM
       this.solveEnrichedGlobalProblem();
-       sendMessage();
+      sendMessage();
 
       // Updates the last values of kI (for convergence analysis):
       double kICurrentCycle = this.allkI.get(this.allkI.size() - 1);

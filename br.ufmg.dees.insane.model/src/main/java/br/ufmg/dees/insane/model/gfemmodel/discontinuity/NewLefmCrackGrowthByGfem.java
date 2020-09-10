@@ -100,6 +100,8 @@ public class NewLefmCrackGrowthByGfem {
   public static final String ELM_FIRST_POINT = "ELM_FIRST_POINT";
   /** The second point of discontinuity in the element. */
   public static final String ELM_SECOND_POINT = "ELM_SECOND_POINT";
+  /** The kink point inside the element. */
+  public static final String ELM_KINK_POINT = "ELM_KINK_POINT";
   /** The first internal point of discontinuity in the element. */
   public static final String ELM_FIRST_POINT_INTERNAL = "ELM_FIRST_POINT_INTERNAL_";
   /** The second internal point of discontinuity in the element. */
@@ -307,11 +309,30 @@ public class NewLefmCrackGrowthByGfem {
         if (ComputationalGeometry.isPointInOrOnPolygon(lastPoint, elements.get(i).getVertices())) {
           elemDiscontinuity.add(elements.get(i));
           onlyOneElement = true;
+          // BRUNA BEGIN
+          if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices()) 
+        		  && ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())){
+        	  elements.get(i).setFullyDivided(true);
+        	  System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+          } else if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())
+        		  && ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())){
+        	  elements.get(i).setCrackTipInside(true);
+        	  System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+          } else if(!ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())
+		  && !ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())){
+        	  elements.get(i).setCrackTipInside(true);
+        	  System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+          }
+          // BRUNA END
           break;
         } else {
           if (ComputationalGeometry.isPointInPolygon(firstPoint, elements.get(i).getVertices())) {
             isFirstPointInsideElem = true;
             elemDiscontinuity.add(elements.get(i));
+            // BRUNA BEGIN
+            elements.get(i).setCrackTipInside(true);
+            System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+            // BRUNA END
             break;
           } else {
             boolean stop = false;
@@ -325,6 +346,12 @@ public class NewLefmCrackGrowthByGfem {
               if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
+                // BRUNA BEGIN
+                if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())){
+                	elements.get(i).setFullyDivided(true);
+                	System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+                }
+                // BRUNA END
                 break;
               }
             }
@@ -345,6 +372,10 @@ public class NewLefmCrackGrowthByGfem {
           if (ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())) {
             isLastPointInsideElem = true;
             elemDiscontinuity.add(elements.get(i));
+            // BRUNA BEGIN
+            elements.get(i).setCrackTipInside(true);
+            System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+            // BRUNA END
             break;
           } else {
             boolean stop = false;
@@ -358,6 +389,12 @@ public class NewLefmCrackGrowthByGfem {
               if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
+                // BRUNA BEGIN
+                if(ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())){
+                	elements.get(i).setFullyDivided(true);
+                	System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+                }
+                // BRUNA END                
                 break;
               }
             }
@@ -380,6 +417,10 @@ public class NewLefmCrackGrowthByGfem {
           if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
             if (!elemDiscontinuity.contains(elements.get(i))) {
               elemDiscontinuity.add(elements.get(i));
+              // BRUNA BEGIN
+              elements.get(i).setFullyDivided(true);
+              System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+              // BRUNA END
               break;
             }
           }
@@ -865,7 +906,15 @@ public class NewLefmCrackGrowthByGfem {
 
     for (Element element : this.elemDiscontinuity) {
       if (element.getIncidence().size() == 4) {
-        int[] integrationOrder = { 8, 8, 0 };
+        int[] integrationOrder = { 4, 4, 0 };
+        if(element.isFullyDivided()) {
+          integrationOrder[0] = 12;
+          integrationOrder[1] = 12;
+        }
+        if(element.isCrackTipInside()) {
+          integrationOrder[0] = 24;
+          integrationOrder[1] = 24;
+        }
         ((ParametricElement) element).setIntegrationOrder(integrationOrder);
       } else if (element.getIncidence().size() == 3) {
         int[] integrationOrder = { 7, 0, 0 };
@@ -3284,6 +3333,24 @@ public class NewLefmCrackGrowthByGfem {
   public void setSifsSecondCrackTip(ArrayList<Double> sifsSecondCrackTip) {
     this.sifsSecondCrackTip = sifsSecondCrackTip;
   }
+
+  public ArrayList<Node> getEnrichedNodesByCrackEnrFirstPoint() {
+    return enrichedNodesByCrackEnrFirstPoint;
+  }
+
+  public void setEnrichedNodesByCrackEnrFirstPoint(ArrayList<Node> enrichedNodesByCrackEnrFirstPoint) {
+    this.enrichedNodesByCrackEnrFirstPoint = enrichedNodesByCrackEnrFirstPoint;
+  }
+
+  public ArrayList<Node> getEnrichedNodesByCrackEnrLastPoint() {
+    return enrichedNodesByCrackEnrLastPoint;
+  }
+
+  public void setEnrichedNodesByCrackEnrLastPoint(ArrayList<Node> enrichedNodesByCrackEnrLastPoint) {
+    this.enrichedNodesByCrackEnrLastPoint = enrichedNodesByCrackEnrLastPoint;
+  }
+  
+  
 
   // ## END GETTERS AND SETTERS #
 }
