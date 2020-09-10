@@ -338,8 +338,9 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       x[i] = ui.getElement(i) * tij[i];
     }
 
-    double a = this.getConditionNumber();
-    System.out.println("CN = " + a);
+    // Condition Number Calculation /GMF
+//    double a = this.getConditionNumber();
+//    System.out.println("CN = " + a);
 
     return x;
   }

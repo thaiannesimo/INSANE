@@ -650,9 +650,9 @@ public class GFemElement extends ParametricElement {
     this.setProblemDriver();
 
     // setting local elements - //GMF
-     ArrayList<Element> localElements = new ArrayList<Element>();
-     localElements.add(this);
-     this.setElementValues("LOCAL_ELEMENTS", localElements);
+//     ArrayList<Element> localElements = new ArrayList<Element>();
+//     localElements.add(this);
+//     this.setElementValues("LOCAL_ELEMENTS", localElements);
 
   }
 

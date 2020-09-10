@@ -684,11 +684,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     }
 
-    // globalCrackedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(62));
-    // globalCrackedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(91));
-    //
-    // globalElementsForLocalModel.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(59));
-    // globalElementsForLocalModel.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(87));
 
     simulationManager.setGlobalEnrichedNodes(globalCrackedNodes);
 

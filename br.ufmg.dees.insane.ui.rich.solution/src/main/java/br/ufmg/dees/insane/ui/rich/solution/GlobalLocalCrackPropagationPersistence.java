@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
+import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -78,25 +78,25 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
-    // Local Model properties
-    simulationManager.setDivisionsNumber(3);
+     
     
-   
-    simulationManager.setLocalSolverType(1);
-    simulationManager.setGlobalSolverType(1);
+   // SOLVER
+    simulationManager.setLocalSolverType(201);
+    simulationManager.setGlobalSolverType(201);
+    
+    // BOUNDARY CONDITIONS
     
     simulationManager.setBoundaryInformationNumber(3);
-    simulationManager.setKappaCalculation(false);
-   
-    simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     
+    simulationManager.setKappaCalculation(false);
+    simulationManager.setKappaParameter(0);
     
+    
+    
+    // LOCAL MESH
+    simulationManager.setDivisionsNumber(3);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
-    simulationManager.setEvaluationModel("Local");
-
-    
-    // MALHA LOCAL
     simulationManager.setAdaptiveLocalModel(true);
 //    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.45, 3.25, 0.0));
 //    simulationManager.setLocalProblemHeight(1.42);
@@ -106,14 +106,15 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setStableGlobalLocalEnrichment(false);
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
-    // CONVERGÊNCIA DE KII: true apenas para modo misto
+    // TRUE FOR MIXED MODE
     simulationManager.setConvergencekII(true);
 
+        
     // Label
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    AnalysisModel am = new GFemPlaneStrain();
+    AnalysisModel am = new GFemPlaneStress();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver
@@ -155,31 +156,33 @@ public class GlobalLocalCrackPropagationPersistence {
     enrich.setEnrichmentParameterX(enrichmentParametersX);
     enrich.setEnrichmentParameterY(enrichmentParametersY);
     enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-
     enrichList.add(enrich);
 
     simulationManager.setLocalEnrichmentsList(enrichList);
 
-    // Crack Propagation
+    // CRACK PROPAGATION
 
+    simulationManager.setEvaluationModel("Local");
+    
     String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
     this.simulationManager.setDiscontinuityType(discontinuityType);
 
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 3.5, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 0.0;
+    double firstTheta = 2.356194;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(0.3535001, 3.1465001, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 0.0;
+    double secondTheta = 5.497787;
     this.simulationManager.setInitialSecondTheta(secondTheta);
+
 
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);
