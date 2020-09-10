@@ -101,7 +101,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * model.
    */
   protected double penaltyParameter = 3E10;
-  
+
   /**
    * True for Lais Benevides's implementation
    */
@@ -156,7 +156,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected String evaluationModel;
   protected boolean isAdaptiveLocalModel = true;
   protected boolean convergencekII;
-
+  protected boolean subdivisionIntegration;
   /**
    * The type of mesh refinement of the local model - Transfinite Mapping or
    * Point Based Mesh.
@@ -177,7 +177,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * Triggers the solution of a Global-Local analysis.
    * 
    * @author Gabriela Fonseca
-   * @throws Exception 
+   * @throws Exception
    */
   public abstract void execute();
 
@@ -255,9 +255,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem.class.getSimpleName())) {
       globalSetuper = new GlobalSetuperGfem();
-//      globalAssembler = new GFemAssembler();
-      globalAssembler =  new GFemAssemblerSparse();
-      
+      // globalAssembler = new GFemAssembler();
+      globalAssembler = new GFemAssemblerSparse();
+
     }
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem2.class.getSimpleName())) {
@@ -296,7 +296,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     }
 
     // GlobalLocalLinearSimulationManager
-    // "ESTE SIMULATION MANAGER É REDUNDANTE. POR ENQUANTO VAMOS MANTÊ-LO" - HM
+    // "ESTE SIMULATION MANAGER É REDUNDANTE. POR ENQUANTO VAMOS MANTÊ-LO" -
+    // HM
     if (glsmType.equals(GlobalLocalLinearSimulationManager.class.getSimpleName())) {
       glSimulationManager = new GlobalLocalLinearSimulationManager();
       globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
@@ -377,7 +378,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setLocalAssembler(localAssembler);
       return glSimulationManager;
     }
-    
+
     if (glsmType.equals(GfemCrackPropagation.class.getSimpleName())) {
       glSimulationManager = new GfemCrackPropagation();
       globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
@@ -786,6 +787,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setKappaCalculation(boolean kappaCalculation) {
     this.kappaCalculation = kappaCalculation;
+  }
+
+  public boolean isSubdivisionIntegration() {
+    return subdivisionIntegration;
+  }
+
+  public void setSubdivisionIntegration(boolean subdivisionIntegration) {
+    this.subdivisionIntegration = subdivisionIntegration;
   }
 
 } // end class

@@ -193,6 +193,8 @@ public class NewLefmCrackGrowthByGfem {
   ArrayList<Double> sifsFirstCrackTip = new ArrayList<Double>();
   ArrayList<Double> sifsSecondCrackTip = new ArrayList<Double>();
 
+  private boolean subdivisionIntegration;
+
   // ## END ATTRIBUTES #
 
   /**
@@ -221,7 +223,7 @@ public class NewLefmCrackGrowthByGfem {
    * @param crackInc The crack increment for propagation
    */
   public NewLefmCrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, double firstTheta0, double lastTheta0, int fracModes, double integRadiusMult,
-      int singleOrDoubleCrackTip, double crackInc) {
+      int singleOrDoubleCrackTip, double crackInc, boolean subdivisionIntegration) {
 
     this.firstPoint = firstPoint;
     this.lastPoint = lastPoint;
@@ -277,6 +279,10 @@ public class NewLefmCrackGrowthByGfem {
       this.stableEnrichmentCrack2LastPoint = new StableEnrichmentType(this.enrichmentCrack2LastPoint);
 
     }
+    
+    //Integration by Bruna Caroline
+    
+    this.subdivisionIntegration = subdivisionIntegration;
 
   }
 
@@ -309,30 +315,33 @@ public class NewLefmCrackGrowthByGfem {
         if (ComputationalGeometry.isPointInOrOnPolygon(lastPoint, elements.get(i).getVertices())) {
           elemDiscontinuity.add(elements.get(i));
           onlyOneElement = true;
+
           // BRUNA BEGIN
-          if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices()) 
-        		  && ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())){
-        	  elements.get(i).setFullyDivided(true);
-        	  System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
-          } else if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())
-        		  && ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())){
-        	  elements.get(i).setCrackTipInside(true);
-        	  System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
-          } else if(!ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())
-		  && !ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())){
-        	  elements.get(i).setCrackTipInside(true);
-        	  System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+          if (this.isSubdivisionIntegration()) {
+            if (ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices()) && ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())) {
+              elements.get(i).setFullyDivided(true);
+              System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+            } else if (ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices()) && ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())) {
+              elements.get(i).setCrackTipInside(true);
+              System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+            } else if (!ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices()) && !ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())) {
+              elements.get(i).setCrackTipInside(true);
+              System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+            }
+            // BRUNA END
           }
-          // BRUNA END
+
           break;
         } else {
           if (ComputationalGeometry.isPointInPolygon(firstPoint, elements.get(i).getVertices())) {
             isFirstPointInsideElem = true;
             elemDiscontinuity.add(elements.get(i));
             // BRUNA BEGIN
-            elements.get(i).setCrackTipInside(true);
-            System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
-            // BRUNA END
+            if (this.isSubdivisionIntegration()) {
+              elements.get(i).setCrackTipInside(true);
+              System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+              // BRUNA END
+            }
             break;
           } else {
             boolean stop = false;
@@ -347,11 +356,15 @@ public class NewLefmCrackGrowthByGfem {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
                 // BRUNA BEGIN
-                if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())){
-                	elements.get(i).setFullyDivided(true);
-                	System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
-                }
+                if(this.isSubdivisionIntegration()) {
+                 if(ComputationalGeometry.isPointOnPolygon(firstPoint,
+                 elements.get(i).getVertices())){
+                 elements.get(i).setFullyDivided(true);
+                 System.out.println("Set FULLY DIVIDED on element " +
+                 elements.get(i).getLabel());
+                 }
                 // BRUNA END
+                }
                 break;
               }
             }
@@ -373,9 +386,12 @@ public class NewLefmCrackGrowthByGfem {
             isLastPointInsideElem = true;
             elemDiscontinuity.add(elements.get(i));
             // BRUNA BEGIN
-            elements.get(i).setCrackTipInside(true);
-            System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+            if(this.isSubdivisionIntegration()) {
+             elements.get(i).setCrackTipInside(true);
+             System.out.println("Set CRACK TIP INSIDE on element " +
+             elements.get(i).getLabel());
             // BRUNA END
+            }
             break;
           } else {
             boolean stop = false;
@@ -390,11 +406,15 @@ public class NewLefmCrackGrowthByGfem {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
                 // BRUNA BEGIN
-                if(ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())){
-                	elements.get(i).setFullyDivided(true);
-                	System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+                if(this.isSubdivisionIntegration()) {
+                 if(ComputationalGeometry.isPointOnPolygon(lastPoint,
+                 elements.get(i).getVertices())){
+                 elements.get(i).setFullyDivided(true);
+                 System.out.println("Set FULLY DIVIDED on element " +
+                 elements.get(i).getLabel());
+                 }
+                // BRUNA END
                 }
-                // BRUNA END                
                 break;
               }
             }
@@ -418,9 +438,12 @@ public class NewLefmCrackGrowthByGfem {
             if (!elemDiscontinuity.contains(elements.get(i))) {
               elemDiscontinuity.add(elements.get(i));
               // BRUNA BEGIN
-              elements.get(i).setFullyDivided(true);
-              System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+              if(this.isSubdivisionIntegration()) {
+               elements.get(i).setFullyDivided(true);
+               System.out.println("Set FULLY DIVIDED on element " +
+               elements.get(i).getLabel());
               // BRUNA END
+              }
               break;
             }
           }
@@ -906,17 +929,27 @@ public class NewLefmCrackGrowthByGfem {
 
     for (Element element : this.elemDiscontinuity) {
       if (element.getIncidence().size() == 4) {
-        int[] integrationOrder = { 4, 4, 0 };
-        if(element.isFullyDivided()) {
+        
+        if(!this.isSubdivisionIntegration()) {
+          int[] integrationOrder = { 8, 8, 0 };
+          ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+        
+        } else {
+          int[] integrationOrder = { 4, 4, 0 };
+        
+        if (element.isFullyDivided()) {
           integrationOrder[0] = 12;
           integrationOrder[1] = 12;
         }
-        if(element.isCrackTipInside()) {
+        if (element.isCrackTipInside()) {
           integrationOrder[0] = 24;
           integrationOrder[1] = 24;
         }
         ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+        
+        }
       } else if (element.getIncidence().size() == 3) {
+        
         int[] integrationOrder = { 7, 0, 0 };
         ((ParametricElement) element).setIntegrationOrder(integrationOrder);
       }
@@ -3349,8 +3382,14 @@ public class NewLefmCrackGrowthByGfem {
   public void setEnrichedNodesByCrackEnrLastPoint(ArrayList<Node> enrichedNodesByCrackEnrLastPoint) {
     this.enrichedNodesByCrackEnrLastPoint = enrichedNodesByCrackEnrLastPoint;
   }
-  
-  
+
+  public boolean isSubdivisionIntegration() {
+    return subdivisionIntegration;
+  }
+
+  public void setSubdivisionIntegration(boolean subdivisionIntegration) {
+    this.subdivisionIntegration = subdivisionIntegration;
+  }
 
   // ## END GETTERS AND SETTERS #
 }

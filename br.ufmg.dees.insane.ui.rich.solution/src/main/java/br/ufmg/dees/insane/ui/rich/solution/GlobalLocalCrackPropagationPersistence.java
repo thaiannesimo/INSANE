@@ -198,6 +198,10 @@ public class GlobalLocalCrackPropagationPersistence {
 
     int crackPropagationSteps = 1;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
+    
+    // Integration by Bruna Caroline
+    boolean subdivisionIntegration = false;
+    this.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
 
   } // end setUp
 

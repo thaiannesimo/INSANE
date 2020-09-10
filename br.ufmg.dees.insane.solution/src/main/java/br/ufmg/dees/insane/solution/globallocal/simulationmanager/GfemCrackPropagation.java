@@ -127,7 +127,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     Model model = this.getGlobalLocalDataManager().getGlobalModel();
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(this.getInitialFirstPoint(), this.getInitialSecondPoint(), "D0", model, this.getInitialFirstTheta(),
-        this.getInitialSecondTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement());
+        this.getInitialSecondTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement(), this.isSubdivisionIntegration());
 
     ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) model).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());

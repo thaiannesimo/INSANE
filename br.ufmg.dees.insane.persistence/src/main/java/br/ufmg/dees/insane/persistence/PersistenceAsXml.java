@@ -7578,6 +7578,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
               double firstTheta0 = 0, lastTheta0 = 0, integRadiusMult = 0, crackIncrement = 0;
               int fracModes = 0, singleOrDoubleCrackTip = 0;
+              
+              boolean subdivisionIntegration = false;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -7649,10 +7651,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 text = xmlElement.getText().trim();
                 crackIncrement = Double.parseDouble(text);
               }
+              
+           // Read "<subdivisionIntegration ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "subdivisionIntegration"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                subdivisionIntegration = Boolean.parseBoolean(text);
+              }
 
               ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
                   .add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0,
-                      fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement));
+                      fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement, subdivisionIntegration));
               ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
             }
           }
