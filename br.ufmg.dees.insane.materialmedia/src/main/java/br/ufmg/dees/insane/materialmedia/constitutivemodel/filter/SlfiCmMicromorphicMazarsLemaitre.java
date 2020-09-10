@@ -72,7 +72,7 @@ public class SlfiCmMicromorphicMazarsLemaitre extends IsotropicConstitutiveModel
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor generalizedElasticTensor = this.getElasticTensor(am, mat, cv);
     Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SlfiCmMicromorphicMazarsLemaitre.GENERALIZED_STRAIN_TENSOR)));
-    Tensor m = new Tensor(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor)); // ijklDOTkl
+    Tensor m = new Tensor(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor));
     m.scale(-1.0);
     return m;
   }

@@ -190,7 +190,7 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
     /*
      * Returns the fourth-order generalized constitutive tensor with dimension 9
      * for the micromorphic continuum with the constitutive grouped matrix with
-     * size 16x16 (EPT) containing the constitutive matrixes A, E, B e C as
+     * size 16x16 (EPT and EPD) containing the constitutive matrixes A, E, B e C as
      * input.
      */
 
@@ -713,6 +713,31 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
 
     return tensor;
 
+  }
+  
+  //////////////////////////////////////////////////////////////////////////////////////
+  /*
+   * Transformation Matrices
+   */
+  //////////////////////////////////////////////////////////////////////////////////////
+  
+  @Override
+  public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
+
+    IMatrix te = new IMatrix(3, 3);
+    te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+    te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+    te.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+
+    te.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+    te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+    te.setElement(1, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+
+    te.setElement(2, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+    te.setElement(2, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+    te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+
+    return te;
   }
 
 }

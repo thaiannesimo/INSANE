@@ -76,6 +76,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsDr
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsMisesDruckerPrager;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicromorphicJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicromorphicLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicromorphicMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicromorphicSimoJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarDeVree;
@@ -603,6 +604,12 @@ public abstract class ConstitutiveModel {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micropolar_LemaitreChaboche");
       SlfiCmMicropolarLemaitreChaboche filter = new SlfiCmMicropolarLemaitreChaboche();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_SIDamage_Micromorphic_LemaitreChaboche")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micromorphic_LemaitreChaboche");
+      SlfiCmMicromorphicLemaitreChaboche filter = new SlfiCmMicromorphicLemaitreChaboche();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_NonLocal_SIDamage_LemaitreChaboche")) {

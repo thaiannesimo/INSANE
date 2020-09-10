@@ -1090,5 +1090,18 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
     // TODO Auto-generated method stub
     return null;
   }
+  
+//  @Override
+//  public Tensor getSubTensor(Tensor tn, int n) {
+//    
+//    int order = tn.getOrder();
+//    Tensor subTensor = null;
+//    
+//    //Second-order tensors
+//    if (order == 2) {
+//      
+//    }
+//    return subTensor;
+//  }
 
 }

@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamage;
@@ -414,6 +415,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new DeVreeMaterial(20000.0, 0.2, 10.0));
     imats.add(new LemaitreChabocheMaterial(20000.0, 0.2));
     imats.add(new LemaitreChabocheMicropolarMaterial());
+    imats.add(new LemaitreChabocheMicromorphicMaterial(4956667.0, 5830000.0, 8330000.0, 6670000.0, 4167000.0, 1706667.0, 10200000.0, 1850.0, 3083.0, 3083.0, 3400.0, 1667.0, 4267.0, 16750.0, 12375.0, 12375.0, 10200.0, 12375.0));
     imats.add(new MazarsLemaitreMaterial(20000.0, 0.2));
     imats.add(new MazarsLemaitreMicropolarMaterial());
     imats.add(new MazarsLemaitreMicromorphicMaterial(4956667.0, 5830000.0, 8330000.0, 6670000.0, 4167000.0, 1706667.0, 10200000.0, 1850.0, 3083.0, 3083.0, 3400.0, 1667.0, 4267.0, 16750.0, 12375.0, 12375.0, 10200.0, 12375.0));
@@ -724,6 +726,9 @@ public abstract class Material implements Serializable, Documentable {
     if (LemaitreChabocheMicropolarMaterial.class.getSimpleName().equals(mat)) {
       material = new LemaitreChabocheMicropolarMaterial();
     }
+    if (LemaitreChabocheMicromorphicMaterial.class.getSimpleName().equals(mat)) {
+      material = new LemaitreChabocheMicromorphicMaterial();
+    }
     if (BidissipativeMaterial.class.getSimpleName().equals(mat)) {
       material = new BidissipativeMaterial();
     }
@@ -970,6 +975,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (mat instanceof LemaitreChabocheMicropolarMaterial) {
       return LemaitreChabocheMicropolarMaterial.class.getSimpleName();
+    }
+    if (mat instanceof LemaitreChabocheMicromorphicMaterial) {
+      return LemaitreChabocheMicromorphicMaterial.class.getSimpleName();
     }
     if (mat instanceof BidissipativeMaterial) {
       return BidissipativeMaterial.class.getSimpleName();
@@ -1261,6 +1269,9 @@ public abstract class Material implements Serializable, Documentable {
       return true;
     }
     if (mat instanceof LemaitreChabocheMicropolarMaterial) {
+      return true;
+    }
+    if (mat instanceof LemaitreChabocheMicromorphicMaterial) {
       return true;
     }
     if (mat instanceof BidissipativeMaterial) {

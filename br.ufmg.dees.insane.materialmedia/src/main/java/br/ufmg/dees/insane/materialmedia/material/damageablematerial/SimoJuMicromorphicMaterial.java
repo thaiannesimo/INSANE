@@ -43,7 +43,7 @@ import java.util.HashMap;
 /**
  * A class representing a Simo-Ju model for a micromorphic material.
  * @author Pamela Nogueira
- * @since june 2020
+ * @since June 2020
  */
 public class SimoJuMicromorphicMaterial extends SimoJuMaterial implements MicromorphicMaterial, Damageable, Serializable {
 

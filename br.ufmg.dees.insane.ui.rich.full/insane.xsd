@@ -548,6 +548,7 @@
         <xs:element minOccurs="0" ref="DeVreeMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="LemaitreChabocheDamageLaw" />
         <xs:element minOccurs="0" ref="LemaitreChabocheMicropolarDamageLaw" />
+        <xs:element minOccurs="0" ref="LemaitreChabocheMicromorphicDamageLaw" />
         <xs:element minOccurs="0" ref="GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw" />
         <xs:element minOccurs="0" ref="TensionDamageLaw" />
         <xs:element minOccurs="0" ref="CompressionDamageLaw" />
@@ -996,6 +997,16 @@
   </xs:element>
 
   <xs:element name="LemaitreChabocheMicropolarDamageLaw">
+    <xs:complexType>
+      <xs:choice>
+        <xs:element minOccurs="0" ref="DamageLawVariables" />
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="LemaitreChabocheMicromorphicDamageLaw">
     <xs:complexType>
       <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />

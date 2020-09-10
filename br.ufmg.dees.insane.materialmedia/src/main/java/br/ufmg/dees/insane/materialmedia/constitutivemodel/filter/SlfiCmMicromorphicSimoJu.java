@@ -40,7 +40,7 @@ import java.util.HashMap;
 /**
  * A class representing the extension of the scalar Simo-Ju's constitutive model to the micromorphic continuum theory.
  * @author Pamela Nogueira
- * @since may 2020
+ * @since May 2020
  */
 public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter implements Serializable {
 
