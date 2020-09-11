@@ -54,7 +54,7 @@ public class StgPfLancioniConstModel extends PhaseFieldStaggeredConstitutiveMode
     double v = (Double) mat.getMaterialValues(Material.POISSON);
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
     double mi = (Double) mat.getShearModulus();
-    double psi0Pos = activeDefTensor.ijdotij(activeDefTensor).getValue() - tr * actTr / 3;
+    double psi0Pos = activeDefTensor.ijdotij(activeDefTensor).getValue() - actTr * actTr / 3;
     psi0Pos = psi0Pos * mi;
     cv.put(StgPfLancioniConstModel.PSI0_POSITIVE, psi0Pos);
     
