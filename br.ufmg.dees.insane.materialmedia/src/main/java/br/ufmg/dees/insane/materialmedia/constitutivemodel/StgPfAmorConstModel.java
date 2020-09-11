@@ -58,9 +58,10 @@ public class StgPfAmorConstModel extends PhaseFieldStaggeredConstitutiveModel {
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
     double mi = (Double) mat.getShearModulus();
     double k = lambda + 2 * mi / 3;
-    double psi0Pos = activeDefTensor.ijdotij(activeDefTensor).getValue() - tr * actTr / 3;
+    double psi0Pos = activeDefTensor.ijdotij(activeDefTensor).getValue() - actTr * actTr / 3;
     psi0Pos = psi0Pos * mi;
-    psi0Pos = psi0Pos + 0.5 * k * this.heaviside(tr) * tr * actTr;
+    double aux = 0.5 * lambda * tr * actTr + mi * (2 * tr * actTr / 3 - 2 * tr * tr / 9);
+    psi0Pos = psi0Pos + this.heaviside(tr) * aux;
     cv.put(StgPfAmorConstModel.PSI0_POSITIVE, psi0Pos);
     
     //Updating effective crack driving force
