@@ -72,8 +72,8 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static int nunFactorlessElementsX = 10;  //@ divisao mínima em um elemento (alterar)
-  private static int nunFactorlessElementsY = 10;  //@ divisao mínima em um elemento (alterar)
+  private static int nunFactorlessElementsX = 5;  //@ divisao mínima em um elemento (alterar)
+  private static int nunFactorlessElementsY = 5;  //@ divisao mínima em um elemento (alterar)
   private static int nunFactorlessElementsZ = 3;
 
   // ----------------------------------------------

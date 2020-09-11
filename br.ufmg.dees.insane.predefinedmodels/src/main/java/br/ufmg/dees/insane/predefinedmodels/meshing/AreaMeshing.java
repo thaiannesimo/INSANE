@@ -83,6 +83,13 @@ public abstract class AreaMeshing {
 
     for (int i = 0; i < surfaceGeometry.size(); i++) {        //@ para cada superfície da geometria
       GeometrySurface s = surfaceGeometry.get(i);
+      
+      // --------- define como internos os nós e elems de superfícies delimitadoras internas *10set
+      if (model instanceof BemModel && s.isInternal() && s.isSurface3d()) {
+        nodesinternal = true;
+        elementsinternal = true;
+      }
+      
       s.getSurfaceAreaMeshing().createSurfaceMesh(model, s, nodesinternal, nodesactive, 
           elementsinternal,elementsactive);
     }
@@ -233,7 +240,7 @@ public abstract class AreaMeshing {
 
       } else {
 
-        // (* Creating Last Internal Cell For Given Row if its closed. *)
+        // (* Creating Last Internal 2D Cell For Given Row if its closed. *)
 
         if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
             || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
@@ -332,6 +339,11 @@ public abstract class AreaMeshing {
         ((BemElement) e).setInternal(surfaceGeometry.isInternal());   //@ atribui valores recebidos pela classe
         ((BemElement) e).setActive(active);
         ((BemElement) e).initDefaultLambdaValues();
+        
+//@ desativa elemento de superfície se for interno
+        if (surfaceGeometry.isSurface3d() && surfaceGeometry.isInternal()) {
+          ((BemElement) e).setActive(false);
+        }
 
         if (!internal) {                   //@ se nao for interno, impor cond contorno (tractions)
           for (int k = 0; k < e.getIncidence().size(); k++) {

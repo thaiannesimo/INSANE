@@ -57,7 +57,7 @@ public class Solver {
   private static boolean solve = true;      //@ false: permite gerar malha sem calcular
 
   //@ nome do problema; verificar se existe no ModelSelector (final dessa classe)
-  private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;  
+  private static ModelSelector problem = ModelSelector.BEM_3D_PERFORATED_STRIP_8;  
       
   private static MethodSelector method = MethodSelector.AUTO;
 
@@ -69,7 +69,7 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_MAZARS;
+  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   private static String analysis = AnalysisSelector.AUTO;
 
@@ -102,7 +102,7 @@ public class Solver {
 
   private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;
   //@ metodo de calculo de tensoes no contorno: auto-regulariz; boundary recover; 
-  private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.NONE;
+  private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
@@ -115,8 +115,8 @@ public class Solver {
   private static Integer discretizationFactorStep = 1;   
   //@ num. discretizações - progressiva a partir de um inicial
 
-  private static Integer numberOfStepsInitial = 40;
-  private static Integer numberOfStepsFinal = 40;
+  private static Integer numberOfStepsInitial = 59;
+  private static Integer numberOfStepsFinal = 59;
   private static Integer numberOfStepsStep = 30;   //@ incremento de passo para análises sucessivas
 
   private static Integer sizeFactorInitial = 0;
@@ -144,7 +144,7 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static boolean domainDiscretization = true;         
+  private static boolean domainDiscretization = false;         
   //@ criar células discretizando todo o dominio = true
   
   private static boolean progressiveCellActivation = false;

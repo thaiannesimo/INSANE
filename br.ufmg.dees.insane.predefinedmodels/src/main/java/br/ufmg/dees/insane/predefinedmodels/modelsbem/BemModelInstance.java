@@ -37,8 +37,10 @@ import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.BoundaryContinuity;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.DomainContinuity;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry2DSelector;
+import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh2D;
+import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh3D;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
@@ -93,6 +95,21 @@ public abstract class BemModelInstance {
     setUpGeometryAndDiscretizationParameters(model, bemMesh, discretizationFactor);
     //@ busca informações da geometria geral, e parametros para discretização do modelo.
     
+    // Remove internal surfaces for the creation of a static linear 3D BemModel
+    if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
+      if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {  
+        for (int i = 0; i < bemMesh.get(0).getSurfaceGeometry().size(); i++) {
+          if (bemMesh.get(0).getSurfaceGeometry().get(i).isInternal() 
+              && bemMesh.get(0).getSurfaceGeometry().get(i).isSurface3d()) {
+            if (Solver.getSolve()) {
+              bemMesh.get(0).getSurfaceGeometry().remove(i);
+              i--;
+            }
+          } //-- end if (surface internal and 3D)
+        } //-- end for (each surface)
+      } //-- end if (linear elastic isotropic)
+    } //-- end if (steady state)
+    
     for (int i = 0; i < bemMesh.size(); i++) { 
       bemMesh.get(i).createBoundaryNodesAndElements();
     }
@@ -110,6 +127,19 @@ public abstract class BemModelInstance {
     }
 
     // ---------------------------------------------------------------
+    
+//    // Remove internal surface elements from 3D BemModel
+//    if (bemMesh.get(0) instanceof BemMesh3D) {
+//      for (int i = 0; i < model.getElementsList().size(); i++) {
+//        BemElement anElement = (BemElement) model.getElementsList().get(i);
+//        if (anElement.isInternal() && !anElement.isActive()) {
+//          model.getElementsList().remove(i);
+//          i--;
+//        }
+//      } //-- end for (each elemen)
+//    } //-- end if (3D)
+
+    
     
     
     AnalysisSelector.changeModelDueToChosenSolution(model, Solver.getProgressiveCellActivation());

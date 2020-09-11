@@ -70,9 +70,9 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static int numberElementsHalfSemiCircle = 2;
-  private static int numberElementsBases = 2;
-  private static int numberElementsHalfHeights = 2;
+  private static int numberElementsHalfSemiCircle = 1;
+  private static int numberElementsBases = 1;
+  private static int numberElementsHalfHeights = 1;
   private static int numberElementsThickness = 1;
 
   // ----------------------------------------------
@@ -302,8 +302,8 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     String internal = new String();
     GeometrySurface faceInternal1 = new GeometrySurface("faceInternal1", sedge8, fedge83, sedge3, 
         bedge83, 1, 1, -1, -1, internal);
-    GeometrySurface faceInternal2 = new GeometrySurface("faceInternal1", sedge6, fedge63, sedge3, 
-        bedge63, 1, 1, -1, -1, internal);
+//    GeometrySurface faceInternal2 = new GeometrySurface("faceInternal1", sedge6, fedge63, sedge3, 
+//        bedge63, 1, 1, -1, -1, internal);
     
     surfaceGeometry.add(faceA);
     surfaceGeometry.add(faceB);

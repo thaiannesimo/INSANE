@@ -630,7 +630,7 @@ public class CompactOutput {
 
     writeDiscontElemFile(model, path, currentStep, loadFactorTotal);
 
-    writeTempFile(model, path, currentStep, loadFactorTotal);
+//    writeTempFile(model, path, currentStep, loadFactorTotal);
 
     DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();

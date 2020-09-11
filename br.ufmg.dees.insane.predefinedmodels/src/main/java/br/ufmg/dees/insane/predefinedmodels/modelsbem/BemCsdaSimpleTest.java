@@ -45,7 +45,7 @@ public class BemCsdaSimpleTest extends BemModelInstance {
   private static double w2 = 5.0;
   private static double t = 1.0;
 
-  private static double q = 1000.0;
+  private static double q = 10000.0;
 
   private static Double[] dispCtrlParameters = new Double[] { 7., 2., -1.0 };
 
