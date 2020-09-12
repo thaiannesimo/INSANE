@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
@@ -49,7 +50,9 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -283,76 +286,159 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     // evaluates the shape functions at each integration points.
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).computeShapeFunctions();
     //((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).init();
+    
     this.setInternalVariablesToMeshfreeDomains();
   }
   
   /**
-   * This method extrapolates the previous variables to nodes of elements.
+   * This method extrapolates the previous variables to nodes of elements. Currently, it is implemented only triangular element with one degeneration.
    * @param element element of the model that will be translate to meshfree region
    */
   private void extrapolateInternalVariablesToNodes(Element element) {
-    HashMap<String, Object> nodeValues = new HashMap<String, Object>();
-    ArrayList<INaturalCoords> ncList = new ArrayList<INaturalCoords>(); 
-    ArrayList<Representation> representationList = new ArrayList<Representation>();
-    
-    // fill the auxiliary lists with representations and its natural coordinates
-    int i = 0;
-    for (Degeneration dg : element.getDegenerations()) {
-      ncList.add(i, dg.getRepresentation().getNaturalcoords());
-      representationList.add(i, dg.getRepresentation());
-      i++;
-    }
-
-    // fill the map of nodal values
-    ArrayList<Double> values;
-    if (representationList.get(0) != null) {
-      HashMap<Object, Object> pvs = representationList.get(0).getPreviousVariables();
-      Set<Object> pvsList = pvs.keySet();
-      for (Object pvKey : pvsList) {
-        Object pv = pvs.get(pvKey);
-        values  = new ArrayList<Double>();
-        int j = 0;
-        if (pv instanceof Double) {
-          values.add(j, ((Double) pv).doubleValue());
-          for (int k = 1; k < representationList.size(); k++) {
-            j++;
-            values.add(j, ((Double) representationList.get(k).getPreviousVariables(pvKey.toString())).doubleValue());
-          }
-          nodeValues.put(pvKey.toString(), element.extrapolatesToNodes(ncList, values));
-        } else {
-          nodeValues.put(pvKey.toString(), pv);
-        }
-      }
-    }
-    
-    // set previous variables to node
-    HashMap<Object, Object> previousVariables;
-    for (int k = 0; k < element.getIncidence().size(); k++) {
-      Node node = element.getIncidence().get(k).getNode();
-      previousVariables = new HashMap<Object, Object>();
-      Set<String> nvList = nodeValues.keySet();
-      for (String nvKey : nvList) {
-        Object nv = nodeValues.get(nvKey);
+    if (element.getIncidence().size() == 3 && element.getDegenerations().size() == 1) {
+      HashMap<Object, Object> pvs = element.getDegenerations().get(0).getRepresentation().getPreviousVariables();
+      HashMap<Object, Object> previousVariables;
+      for (int k = 0; k < element.getIncidence().size(); k++) {
+        Node node = element.getIncidence().get(k).getNode();
+        int recNumber = node.getRecurrenceNumber();
+        previousVariables = new HashMap<Object, Object>();
         HashMap<String, Object> nvs = node.getNodeValues();
         HashMap<Object, Object> aux = (HashMap<Object, Object>) nvs.get(Node.PREVIOUS_VARIABLE);
-        if (nv instanceof IVector) {
-          Double value = ((IVector) nv).getElement(k);
-          if (aux != null) {
-            int recNumber = node.getRecurrenceNumber();
-            double aux1 = ((Double) aux.get(nvKey)).doubleValue();
-            double aux2 = value.doubleValue();
-            Double newValue = (aux1 * (recNumber - 1) + aux2) / recNumber;
-            previousVariables.put(nvKey, newValue);
-          } else {
-            previousVariables.put(nvKey, value);
+        if (aux != null) {
+          Set<Object> pvKeyList = aux.keySet();
+          for (Object pvKey : pvKeyList) {
+            Object pv = aux.get(pvKey);
+            if (pv instanceof Double) {
+              Double currentValue = (Double) pv;
+              Double newValue = (Double) pvs.get(pvKey);
+              previousVariables.put(pvKey, (currentValue * (recNumber - 1) + newValue) / recNumber);
+            } else if (pv instanceof IVector) {
+              IVector currentValue = (IVector) pv;
+              IVector newValue = (IVector) pvs.get(pvKey);
+              currentValue.scale((recNumber - 1));
+              newValue.add(currentValue);
+              newValue.scale((1.0 / recNumber));
+              previousVariables.put(pvKey, newValue);
+            } else if (pv instanceof IMatrix) {
+              IMatrix currentValue = (IMatrix) pv;
+              IMatrix newValue = (IMatrix) pvs.get(pvKey);
+              currentValue.scale((recNumber - 1));
+              newValue.add(currentValue);
+              newValue.scale((1.0 / recNumber));
+              previousVariables.put(pvKey, newValue);
+            } else if (pv instanceof Tensor) {
+              Tensor currentValue = (Tensor) pv;
+              Tensor newValue = (Tensor) pvs.get(pvKey);
+              currentValue.scale((recNumber - 1));
+              newValue.add(currentValue);
+              newValue.scale((1.0 / recNumber));
+              previousVariables.put(pvKey, newValue);
+            } else {
+              previousVariables.put(pvKey, pv);
+            }
           }
         } else {
-          previousVariables.put(nvKey, nv);
+          previousVariables = pvs;
         }
+        node.setNodeValues(Node.PREVIOUS_VARIABLE, previousVariables);  
       }
-      node.setNodeValues(Node.PREVIOUS_VARIABLE, previousVariables);
+    } else {
+      System.out.println("Needed to implement for other configurations!");
     }
   }
+//  private void extrapolateInternalVariablesToNodes(Element element) {
+//    HashMap<String, Object> nodeValues = new HashMap<String, Object>();
+//    ArrayList<INaturalCoords> ncList = new ArrayList<INaturalCoords>(); 
+//    ArrayList<Representation> representationList = new ArrayList<Representation>();
+//    
+//    // fill the auxiliary lists with representations and its natural coordinates
+//    int i = 0;
+//    for (Degeneration dg : element.getDegenerations()) {
+//      ncList.add(i, dg.getRepresentation().getNaturalcoords());
+//      representationList.add(i, dg.getRepresentation());
+//      i++;
+//    }
+//
+//    // fill the map of nodal values
+//    ArrayList<Double> values;
+//    if (representationList.get(0) != null) {
+//      HashMap<Object, Object> pvs = representationList.get(0).getPreviousVariables();
+//      Set<Object> pvsList = pvs.keySet();
+//      for (Object pvKey : pvsList) {
+//        Object pv = pvs.get(pvKey);
+//        int j = 0;
+//        if (pv instanceof Double) {
+//          values = new ArrayList<Double>();
+//          values.add(j, ((Double) pv).doubleValue());
+//          for (int k = 1; k < representationList.size(); k++) {
+//            j++;
+//            values.add(j, ((Double) representationList.get(k).getPreviousVariables(pvKey.toString())).doubleValue());
+//          }
+//          nodeValues.put(pvKey.toString(), element.extrapolatesToNodes(ncList, values));
+//        } else if (pv instanceof IVector) {
+//          ArrayList<IVector> matrixValues = new ArrayList<IVector>();
+//          for (int k = 0; k < ((IVector) pv).getSize(); k++) {
+//            values = new ArrayList<Double>();
+//            values.add(j, ((IVector) pv).getElement(k));
+//            for (int r = 1; r < representationList.size(); r++) {
+//              j++;
+//              values.add(j, ((IVector) representationList.get(r).getPreviousVariables(pvKey.toString())).getElement(k));
+//            }
+//            matrixValues.add(k, element.extrapolatesToNodes(ncList, values));
+//          }
+//          nodeValues.put(pvKey.toString(), matrixValues);
+//        } else if (pv instanceof IMatrix) {
+//          int count = 0;
+//          ArrayList<IVector> matrixValues = new ArrayList<IVector>();
+//          for (int k = 0; k < ((IMatrix) pv).getNumCol(); k++) {
+//            for (int l = 0; l < ((IMatrix) pv).getNumRow(); l++) {
+//              values = new ArrayList<Double>();
+//              values.add(j, ((IMatrix) pv).getElement(k, l));
+//              for (int r = 1; r < representationList.size(); r++) {
+//                j++;
+//                values.add(j, ((IMatrix) representationList.get(r).getPreviousVariables(pvKey.toString())).getElement(k, l));
+//              }
+//              matrixValues.add(count, element.extrapolatesToNodes(ncList, values));
+//              count ++;
+//            }
+//          }
+//          nodeValues.put(pvKey.toString(), matrixValues);
+//        } else if (pv instanceof Tensor) {
+//          
+//        } else {
+//          nodeValues.put(pvKey.toString(), pv);
+//        }
+//      }
+//    }
+//    
+//    // set previous variables to node
+//    HashMap<Object, Object> previousVariables;
+//    for (int k = 0; k < element.getIncidence().size(); k++) {
+//      Node node = element.getIncidence().get(k).getNode();
+//      previousVariables = new HashMap<Object, Object>();
+//      Set<String> nvList = nodeValues.keySet();
+//      for (String nvKey : nvList) {
+//        Object nv = nodeValues.get(nvKey);
+//        HashMap<String, Object> nvs = node.getNodeValues();
+//        HashMap<Object, Object> aux = (HashMap<Object, Object>) nvs.get(Node.PREVIOUS_VARIABLE);
+//        if (nv instanceof IVector) {
+//          Double value = ((IVector) nv).getElement(k);
+//          if (aux != null) {
+//            int recNumber = node.getRecurrenceNumber();
+//            double aux1 = ((Double) aux.get(nvKey)).doubleValue();
+//            double aux2 = value.doubleValue();
+//            Double newValue = (aux1 * (recNumber - 1) + aux2) / recNumber;
+//            previousVariables.put(nvKey, newValue);
+//          } else {
+//            previousVariables.put(nvKey, value);
+//          }
+//        } else {
+//          previousVariables.put(nvKey, nv);
+//        }
+//      }
+//      node.setNodeValues(Node.PREVIOUS_VARIABLE, previousVariables);
+//    }
+//  }
   
 
   /**
