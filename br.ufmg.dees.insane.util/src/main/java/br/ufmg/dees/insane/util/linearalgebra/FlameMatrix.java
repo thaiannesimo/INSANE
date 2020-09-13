@@ -39,7 +39,6 @@ import java.util.Map;
 public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
 
   private static final long serialVersionUID = 1L;
-<<<<<<< HEAD
 
   /**
    * Solves the system Ax=b by using the <b>libFlame</b> LU native solver.
@@ -116,9 +115,6 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     }
   }
 
-=======
-
->>>>>>> refs/heads/master
   private double[] flameVector;
 
   /**
