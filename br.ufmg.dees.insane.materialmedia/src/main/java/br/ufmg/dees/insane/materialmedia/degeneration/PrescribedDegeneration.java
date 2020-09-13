@@ -455,7 +455,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   @Override
   public void setDegenerationValues(String key, double d) {
-    Double od = new Double(d);
+    Double od = Double.valueOf(d);
     degenerationValues.put(key, od);
   }
 

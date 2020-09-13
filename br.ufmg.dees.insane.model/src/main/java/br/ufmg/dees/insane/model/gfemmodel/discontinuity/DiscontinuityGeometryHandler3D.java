@@ -3148,6 +3148,26 @@ public class DiscontinuityGeometryHandler3D {
   }
   
   /**
+   * Generates a surface polyhedron 3D from a provided list of vertices.
+   * @param vertices the provided list of vertices
+   * @return a surface polyhedron 3D
+   */
+  public Polyhedron_3 advancingFrontSurfaceReconstruction2(List<Vertex> vertices) {
+    List<Point_3> points = new ArrayList<Point_3>();
+    ListIterator<Vertex> verticesIt = vertices.listIterator();
+    while(verticesIt.hasNext()) {
+      Vertex vtx = verticesIt.next();
+      Point_3 point = new Point_3(vtx.getCoords().getX(), vtx.getCoords().getY(), vtx.getCoords().getZ());
+      points.add(point);
+    }
+    Polyhedron_3 poly = new Polyhedron_3();
+    Iterator<Point_3> it = points.iterator();
+    //CGAL_Advancing_front_surface_reconstruction.advancing_front_surface_reconstruction(it, poly, 5.0, 0.52);
+    CGAL_Advancing_front_surface_reconstruction.advancing_front_surface_reconstruction(it, poly);
+    return poly;
+  }
+  
+  /**
    * Returns true if the provided point is inside the provided points defining a polygon and false if it isn't.
    * @param points the provided points defining a polygon
    * @param point the provided point to be tested if it lies inside of polygon

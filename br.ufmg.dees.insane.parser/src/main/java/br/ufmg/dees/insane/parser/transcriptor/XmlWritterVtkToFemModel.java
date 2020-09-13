@@ -102,8 +102,8 @@ public class XmlWritterVtkToFemModel {
       text.println("        <Elasticity>" + materiais[i].getE() + "</Elasticity>");
       text.println("        <Poisson>" + materiais[i].getN() + "</Poisson>");
       text.println("        <ShearModulus>" + materiais[i].getG() + "</ShearModulus>");
-      text.println("        <Ft>" + materiais[i].getFt() + "</Ft>");
       text.println("        <FractureEnergy>" + materiais[i].getFractureEnery() + "</FractureEnergy>");
+      text.println("        <TensileStrength>" + materiais[i].getFt() + "</TensileStrength>");
       text.println("        <InitialCrackShearStiffness>" + materiais[i].getInitCrackShearStiff() + "</InitialCrackShearStiffness>");
       text.println("      </Material>");
     }
@@ -189,6 +189,7 @@ public class XmlWritterVtkToFemModel {
       text.println("        <PolynomialEnrichmentDegree>" + Integer.valueOf(0) + "</PolynomialEnrichmentDegree>");
       text.println("        <GlobalCrackFrontTangentVector>" + "</GlobalCrackFrontTangentVector>");
       text.println("        <NumberOfStepsUsingAveragedStressesForCrackDirectionComputation>" + Integer.valueOf(0) + "</NumberOfStepsUsingAveragedStressesForCrackDirectionComputation>");
+      text.println("        <IsCohesiveCrack>" + "false" + "</IsCohesiveCrack>");
       text.println("      </SurfaceDiscontinuity>");
       text.println("    </SurfaceDiscontinuityList>");
     }

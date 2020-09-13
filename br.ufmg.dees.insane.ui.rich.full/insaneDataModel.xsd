@@ -1364,6 +1364,7 @@
 	    <xs:element maxOccurs="1" minOccurs="0" ref="PolynomialEnrichmentDegree" />
 	    <xs:element maxOccurs="1" minOccurs="0" ref="GlobalCrackFrontTangentVector" />
 	    <xs:element maxOccurs="1" minOccurs="0" ref="NumberOfStepsUsingAveragedStressesForCrackDirectionComputation" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="IsCohesiveCrack" />
       </xs:sequence>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="required" />
@@ -1379,7 +1380,8 @@
   <xs:element name="DisplacedMeshScaleFactor" type="xs:string" />
   <xs:element name="PolynomialEnrichmentDegree" type="xs:string" />
   <xs:element name="GlobalCrackFrontTangentVector" type="xs:string" />
-  <xs:element name="NumberOfStepsUsingAveragedStressesForCrackDirectionComputation" type="xs:string" />  
+  <xs:element name="NumberOfStepsUsingAveragedStressesForCrackDirectionComputation" type="xs:string" />
+  <xs:element name="IsCohesiveCrack" type="xs:string" />  
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->

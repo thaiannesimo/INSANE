@@ -44,10 +44,13 @@ import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle;
 import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_iterator;
 import CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
 import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
 import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
 import br.ufmg.dees.insane.geometry.surface3d.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstitutiveModel3D;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -60,9 +63,12 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.DisplacementCorrelationMethod;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.DisplacementCorrelationMethodLinearLeastSquare;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3D;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3DforCohesiveCracks;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichmentForTetrahedron3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
@@ -87,6 +93,9 @@ import br.ufmg.dees.insane.util.movingleastsquaresmethod.CubicSplineWeightingFun
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.MovingLeastSquaresApproximation;
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.PolynomialsBasisFunction1D;
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.WeightingFunction;
+import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
+import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
+import br.ufmg.dees.insane.util.numericalintegration.TriangularAreaGaussPoint;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
@@ -337,6 +346,46 @@ public class SurfaceDiscontinuityByGfem {
    * computed using SIFs.  
    */
   private int numberOfStepsUsingAveragedStressesForCrackDirectionComputation;
+  
+  /**
+   * A marker defining if this Surface Discontinuity is a cohesive crack or not.
+   */
+  private boolean isCohesiveCrack;
+  
+  /**
+   * The analysis model for the cohesive crack computations.
+   */
+  AnalysisModel cohesiveCrackAnalysisModel;
+  
+  /**
+   * The constitutive model for the cohesive crack computations.
+   */
+  ConstitutiveModel cohesiveCrackConstitutiveModel;
+  
+  /**
+   * The shape for the cohesive crack computations.
+   */
+  Shape cohesiveCrackShape;
+  
+  /**
+   * The integration point class for the cohesive crack computations.
+   */
+  IntegrationPoint cohesiveCrackGaussPoint;
+  
+  /**
+   * The integration order for the cohesive crack computations.
+   */
+  int cohesiveCrackIntegrationOrder;
+  
+  /**
+   * The material for the cohesive crack computations.
+   */
+  Material cohesiveCrackMaterial;
+  
+  /**
+   * The shape for the solid's tetrahedrons.
+   */
+  Shape solidShape;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -359,12 +408,13 @@ public class SurfaceDiscontinuityByGfem {
    * @param polynomialEnrichmentDegree the polynomial enrichment degree
    * @param globalCrackFrontTangentVector the global tangent vector applied to each vertex at the crack front for DCM computation
    * @param numberOfStepsUsingAveragedStressesForCrackDirectionComputation the number of steps using averaged stresses for crack direction computation
+   * @param isCohesiveCrack a marker defining if this Surface Discontinuity is a cohesive crack or not
    */
   public SurfaceDiscontinuityByGfem(String label, String solid, String surface, Model model, int numIntPoint, 
       int[] crackTipVertices, int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDcmComputations,
       boolean treatBlendingElements, boolean offsetSurfaceDiscontinuity, double displacedMeshScaleFactor, 
       int polynomialEnrichmentDegree, double[] globalCrackFrontTangentVector, 
-      int numberOfStepsUsingAveragedStressesForCrackDirectionComputation) {
+      int numberOfStepsUsingAveragedStressesForCrackDirectionComputation, boolean isCohesiveCrack) {
     this.label = label;
     this.solid = solid;
     this.initialSurface = surface;
@@ -384,7 +434,13 @@ public class SurfaceDiscontinuityByGfem {
     }
     this.polyEnrichment = new PolynomialEnrichmentForTetrahedron3D();
     this.signEnrichment = new SignEnrichment3D();
-    this.branchEnrichment = new BranchEnrichment3D();
+    if (isCohesiveCrack) {
+      this.branchEnrichment = new BranchEnrichment3DforCohesiveCracks();
+      ((BranchEnrichment3DforCohesiveCracks) this.branchEnrichment).setDiscontinuity(this);
+    } else {
+      this.branchEnrichment = new BranchEnrichment3D();
+      ((BranchEnrichment3D) this.branchEnrichment).setDiscontinuity(this);
+    }
     this.elemDiscontinuity = new ArrayList<Element>();
     this.signFunctionEnrichedNodes = new ArrayList<Node>();
     this.branchFunctionEnrichedNodes = new ArrayList<Node>();
@@ -392,7 +448,6 @@ public class SurfaceDiscontinuityByGfem {
     this.surfaceGeometry = this.geometryHandler.getSurface3d();
     this.surfaceAuxiliary = new Surface3d();
     this.signEnrichment.setDiscontinuity(this);
-    this.branchEnrichment.setDiscontinuity(this);
     this.verticesDisplacementCorrelationMethodPoints = new ArrayList<double[]>();
     this.integrationPointsForCrackInitiation = new ArrayList<double[]>();
     this.discardBranchEnrichedElementsOnDcmComputations = discardBranchEnrichedElementsOnDcmComputations;
@@ -410,6 +465,8 @@ public class SurfaceDiscontinuityByGfem {
     this.polynomialEnrichmentDegree = polynomialEnrichmentDegree;
     this.globalCrackFrontTangentVector = globalCrackFrontTangentVector;
     this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation = numberOfStepsUsingAveragedStressesForCrackDirectionComputation;
+    this.isCohesiveCrack = isCohesiveCrack;
+    this.solidShape = new EnrichedShape3D();
     if (this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation > 0) {
       this.computeCrackDirectionUsingSiFs = false;
     } else {
@@ -418,6 +475,16 @@ public class SurfaceDiscontinuityByGfem {
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(crackTipVertices);
+    if (isCohesiveCrack) {
+      cohesiveCrackAnalysisModel = new PlaneStress();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
+      cohesiveCrackShape = new T3();
+      cohesiveCrackGaussPoint = new AreaGaussPoint();
+      cohesiveCrackIntegrationOrder = 3;
+      cohesiveCrackMaterial = this.elements.get(0).getParametricElm().getDegenerations().get(0).getMaterial();
+      //Polyhedron_3 crackSurface = this.geometryHandler.advancingFrontSurfaceReconstruction2(this.surfaceGeometry.getMyVertices());
+      //buildCohesiveCrack(crackSurface);
+    }
   }
   
   /**
@@ -433,11 +500,13 @@ public class SurfaceDiscontinuityByGfem {
    * @param polynomialEnrichmentDegree the polynomial enrichment degree
    * @param globalCrackFrontTangentVector the global tangent vector applied to each vertex at the crack front for DCM computation
    * @param numberOfStepsUsingAveragedStressesForCrackDirectionComputation the number of steps using averaged stresses for crack direction computation
+   * @param isCohesiveCrack a marker defining if this Surface Discontinuity is a cohesive crack or not
    */
   public SurfaceDiscontinuityByGfem(String label, String solid, String surface, Model model, int numIntPoint, 
       int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDcmComputations, boolean treatBlendingElements,
       boolean offsetSurfaceDiscontinuity, double displacedMeshScaleFactor, int polynomialEnrichmentDegree, 
-      double[] globalCrackFrontTangentVector, int numberOfStepsUsingAveragedStressesForCrackDirectionComputation) {
+      double[] globalCrackFrontTangentVector, int numberOfStepsUsingAveragedStressesForCrackDirectionComputation,
+      boolean isCohesiveCrack) {
     this.label = label;
     this.solid = solid;
     this.initialSurface = surface;
@@ -457,7 +526,13 @@ public class SurfaceDiscontinuityByGfem {
     }
     this.polyEnrichment = new PolynomialEnrichmentForTetrahedron3D();
     this.signEnrichment = new SignEnrichment3D();
-    this.branchEnrichment = new BranchEnrichment3D();
+    if (isCohesiveCrack) {
+      this.branchEnrichment = new BranchEnrichment3DforCohesiveCracks();
+      ((BranchEnrichment3DforCohesiveCracks) this.branchEnrichment).setDiscontinuity(this);
+    } else {
+      this.branchEnrichment = new BranchEnrichment3D();
+      ((BranchEnrichment3D) this.branchEnrichment).setDiscontinuity(this);
+    }
     this.elemDiscontinuity = new ArrayList<Element>();
     this.signFunctionEnrichedNodes = new ArrayList<Node>();
     this.branchFunctionEnrichedNodes = new ArrayList<Node>();
@@ -465,7 +540,6 @@ public class SurfaceDiscontinuityByGfem {
     this.surfaceGeometry = this.geometryHandler.getSurface3d();
     this.surfaceAuxiliary = new Surface3d();
     this.signEnrichment.setDiscontinuity(this);
-    this.branchEnrichment.setDiscontinuity(this);
     this.verticesDisplacementCorrelationMethodPoints = new ArrayList<double[]>();
     this.integrationPointsForCrackInitiation = new ArrayList<double[]>();
     this.discardBranchEnrichedElementsOnDcmComputations = discardBranchEnrichedElementsOnDcmComputations;
@@ -483,6 +557,8 @@ public class SurfaceDiscontinuityByGfem {
     this.polynomialEnrichmentDegree = polynomialEnrichmentDegree;
     this.globalCrackFrontTangentVector = globalCrackFrontTangentVector;
     this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation = numberOfStepsUsingAveragedStressesForCrackDirectionComputation;
+    this.isCohesiveCrack = isCohesiveCrack;
+    this.solidShape = new EnrichedShape3D();
     if (this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation > 0) {
       this.computeCrackDirectionUsingSiFs = false;
     } else {
@@ -491,6 +567,16 @@ public class SurfaceDiscontinuityByGfem {
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(null);
+    if (isCohesiveCrack) {
+      cohesiveCrackAnalysisModel = new PlaneStress();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
+      cohesiveCrackShape = new T3();
+      cohesiveCrackGaussPoint = new AreaGaussPoint();
+      cohesiveCrackIntegrationOrder = 3;
+      cohesiveCrackMaterial = this.elements.get(0).getParametricElm().getDegenerations().get(0).getMaterial();
+      //Polyhedron_3 crackSurface = this.geometryHandler.advancingFrontSurfaceReconstruction2(this.surfaceGeometry.getMyVertices());
+      //buildCohesiveCrack(crackSurface);
+    }
   }
   
   /**
@@ -3109,8 +3195,11 @@ public class SurfaceDiscontinuityByGfem {
           this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
           writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontOutsideBoundaries);
           
-          buildTrianglesInElementsForCrackSurfaceIntegration(newCrackFrontOutside);
-
+          if (this.isCohesiveCrack) {
+            //buildTrianglesInElementsForCrackSurfaceIntegration(newCrackFrontOutside);
+            buildCohesiveCrack(newCrackFrontOutside);
+          }
+          
           System.out.print("Updated surface tip vertices labels: ");
           currentTipVerticesIt = this.getSurfaceTip().listIterator();
           while (currentTipVerticesIt.hasNext()) {
@@ -4111,14 +4200,10 @@ public class SurfaceDiscontinuityByGfem {
       element = this.getElementWhereDisplacementJumpOccurs(point);
     }
     GFemElement elm = (GFemElement) element;
-    
     double[] naturalCoords = elm.getNaturalCoords(new IPoint3d(point)).getCoords();
-    
     int pointIsAbove = 1;
-    
     IMatrix shape = ((EnrichedShape3D) element.getShape()).getShapeFunction(naturalCoords, element, pointIsAbove);
     IMatrix n = elm.getAnalysisModel().getStateVariablesOperator(null, shape, null);
-
     IVector variables = new IVector(n.getNumCol());
     IVector continuousVariables = new IVector(variables.getSize());
     IVector discontinuousVariables = new IVector(variables.getSize());
@@ -6161,6 +6246,30 @@ public class SurfaceDiscontinuityByGfem {
     return result;
   }
   
+  /**
+   * Returns the vertex of the provided list of vertices nearest from provided reference vertex.
+   * @param providedPoint the provided point
+   * @param listOfVertices the provided list of vertices
+   * @return the vertex of the provided list of vertices nearest from provided point
+   */
+  private Vertex getVertexNearestFromProvidedPoint(IPoint3d providedPoint, List<Vertex> listOfVertices) {
+    double minDist = Double.MAX_VALUE;
+    Point_3 pointRef = new Point_3(providedPoint.getX(), providedPoint.getY(), providedPoint.getZ());
+    Vertex result = null;
+    if (listOfVertices.size() > 1) {
+      ListIterator<Vertex> points = listOfVertices.listIterator();
+      while (points.hasNext()) {
+        Vertex point = points.next();
+        double currentDist = CGAL.Kernel.CGAL_Kernel.squared_distance(pointRef, new Point_3(point.getCoords().getX(), point.getCoords().getY(), point.getCoords().getZ()));
+        if (currentDist < minDist) {
+          result = point;
+          minDist = currentDist;
+        }
+      }
+    }
+    return result;
+  }
+  
   private static List<Double> getOutliers(List<Double> input) {
     List<Double> output = new ArrayList<Double>();
     List<Double> data1 = new ArrayList<Double>();
@@ -6513,7 +6622,10 @@ public class SurfaceDiscontinuityByGfem {
   }
   
   /**
-   * Testing function.
+   * Builds the triangles used for cohesive crack surface integration. The triangles are
+   * defined by the intersection of the provided mesh surface and the facets of the
+   * solid's elements. Each solid's element knows which are its own triangles. 
+   * @param meshSurface the provided mesh surface
    */
   public void buildTrianglesInElementsForCrackSurfaceIntegration(Polyhedron_3 meshSurface) {
     StringBuilder path = new StringBuilder(this.filePathFromPersistence);
@@ -6552,6 +6664,25 @@ public class SurfaceDiscontinuityByGfem {
         this.writeVertexPointToVtkFile(fileName.toString(), listOfPoints);
       }
     }
+  }
+  
+  /**
+   * Builds the triangles used for cohesive crack surface integration. The triangles are
+   * defined by the intersection of the provided mesh surface and the facets of the provided
+   * solid's element. The provided solid's element knows which are its own triangles. These
+   * triangles are stored in the provided geometric structure. 
+   * @param meshSurface the provided mesh surface
+   * @param element the provided solid's element 
+   * @param triangles the provided geometric structure used to store the element's triangles 
+   */
+  public void buildTrianglesInElementForCrackSurfaceIntegration(Polyhedron_3 meshSurface, Element element, Surface3d triangles) {
+    List<Point_3> surfacePointsInsideElement = this.geometryHandler.getSurfacePointsInsideElement(element, meshSurface);
+    if (surfacePointsInsideElement.size() > 2) {
+      Polyhedron_3 crackSurface = this.geometryHandler.advancingFrontSurfaceReconstruction(surfacePointsInsideElement);
+      if (crackSurface.size_of_facets() > 0) {
+        this.geometryHandler.loadSurface3dFromPolyhedron(triangles, crackSurface);
+      }
+    } 
   }
 
   /**
@@ -6901,7 +7032,92 @@ public class SurfaceDiscontinuityByGfem {
     return numberOfStepsUsingAveragedStressesForCrackDirectionComputation;
   }
   
+  /**
+   * This method builds new integration points for the provided crack surface mesh in order to allow the 
+   * computation of the cohesive forces over the surface.  
+   * @param crackSurface the provided crack surface mesh
+   */
+  private void buildCohesiveCrack(Polyhedron_3 crackSurface) {
+    String mapLabel = "Cohesive_Crack_IPs_Step-" + this.getnStep();
+    ListIterator<Element> elements = this.elemDiscontinuity.listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int k = 1;
+      HashMap<String, ArrayList<Degeneration>> crackIntegrationPointsMap = ((GFemElement) element).getCracksIntegrationPoints();
+      if (!crackIntegrationPointsMap.isEmpty()) {
+        for (Map.Entry<String, ArrayList<Degeneration>> me: crackIntegrationPointsMap.entrySet()) {
+          ArrayList<Degeneration> dgs = me.getValue();
+          k = k + dgs.size();
+        }
+      }
+      buildTrianglesInElementForCrackSurfaceIntegration(crackSurface, element, this.surfaceAuxiliary); 
+      ListIterator<Facet> triangles = this.surfaceAuxiliary.getMyFacets().listIterator();
+      while(triangles.hasNext()) {
+        ArrayList<Degeneration> crackIntegrationPoints = new ArrayList<Degeneration>();
+        Facet triangle = triangles.next();
+        List<Vertex> triangleVertices = triangle.getMyVertices();
+        for (int i = 0; i < cohesiveCrackIntegrationOrder; i++) {
+          Representation representation = new Representation();
+          INaturalCoords nc = new INaturalCoords();
+          nc.setCsi1(cohesiveCrackGaussPoint.getCoord(cohesiveCrackIntegrationOrder - 1, (3 * i)));
+          nc.setCsi2(cohesiveCrackGaussPoint.getCoord(cohesiveCrackIntegrationOrder - 1, (3 * i + 1)));
+          representation.setNaturalcoords(nc);
+          //Setting the cartesian coordinates of the integration point
+          representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble(), cohesiveCrackAnalysisModel, cohesiveCrackShape, triangleVertices).getVector()));
+          representation.setWeight(cohesiveCrackGaussPoint.getWeight(cohesiveCrackIntegrationOrder - 1, i));
+          representation.setAnalysisModel(cohesiveCrackAnalysisModel);
+          representation.setCm(cohesiveCrackConstitutiveModel);
+          PrescribedDegeneration cohesiveCrackIntegrationPoint = new PrescribedDegeneration();
+          cohesiveCrackIntegrationPoint.setRepresentation(representation);
+          cohesiveCrackIntegrationPoint.setLabel("COHESIVE_CRACK_SURFACE_IP-" + k);
+          cohesiveCrackIntegrationPoint.setMaterial(cohesiveCrackMaterial);
+          cohesiveCrackIntegrationPoint.init();
+          // Setting of the triangular facet into the mesh free map of this integration point
+          cohesiveCrackIntegrationPoint.getMeshFreeValues().put("DG_TRIANGULAR_FACET", triangle);
+          
+          crackIntegrationPoints.add(cohesiveCrackIntegrationPoint);
+          k++;
+        }
+        ((GFemElement) element).getCracksIntegrationPoints().put(mapLabel, crackIntegrationPoints);
+      } 
+    }
+  }
   
+  private IVector getCartesianPointCoords(double[] point, AnalysisModel am, Shape shape, List<Vertex> vertices) {
+    IMatrix matrixN = am.getGeometricOperator(shape.getShapeFunction(point, this.getCartesianNodalCoordsMatrix(vertices, am)));
+    IVector pointCoords = new IVector(matrixN.getNumRow());
+
+    pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector(vertices));
+    return pointCoords;
+  }
+  
+  private IVector getCartesianNodalCoordsVector(List<Vertex> vertices) {
+    IVector elmNodeCoords = new IVector(3 * vertices.size());
+    ListIterator<Vertex> nodes = vertices.listIterator();
+    int j = 0;
+    while (nodes.hasNext()) {
+      Vertex node = nodes.next();
+      for (int i = 0; i < 3; i++) {
+        elmNodeCoords.setElement(i + j, (node.getCoords().getCoords())[i]);
+      }
+      j = j + 3;
+    }
+    return (elmNodeCoords);
+  }
+  
+  private IMatrix getCartesianNodalCoordsMatrix(List<Vertex> vertices, AnalysisModel am) {
+    IMatrix cN = new IMatrix(vertices.size(), am.getDominion());
+    ListIterator<Vertex> nds = vertices.listIterator();
+    int position = 0;
+    while (nds.hasNext()) {
+      Vertex node = nds.next();
+      for (int i = 0; i < am.getDominion(); i++) {
+        cN.setElement((position), i, (node.getCoords().getCoords())[i]);
+      }
+      position++;
+    }
+    return (cN);
+  }
   
 }
   

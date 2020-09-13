@@ -211,6 +211,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
               int polynomialEnrichmentDegree = 0;
               double[] globalCrackFrontTangentVector = null;
               int nOfStepsUsingAvgdStressesForCrackDirComputation = 0;
+              boolean isCohesiveCrack = false;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -304,17 +305,26 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                 StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                 nOfStepsUsingAvgdStressesForCrackDirComputation = Integer.parseInt(stk.nextToken());
               } // end of Read "<NumberOfStepsUsingAveragedStressesForCrackDirectionComputation ...>"
+              
+             // Read "<IsCohesiveCrack ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "IsCohesiveCrack"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                isCohesiveCrack = Boolean.parseBoolean(stk.nextToken());
+              } // end of Read "<IsCohesiveCrack ...>"
 
               if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
                 SurfaceDiscontinuityByGfem sd = null;
                 if (crackTipVertices == null) {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, numAddBranchEnrLayers, 
                       discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor,
-                      polynomialEnrichmentDegree, globalCrackFrontTangentVector, nOfStepsUsingAvgdStressesForCrackDirComputation);
+                      polynomialEnrichmentDegree, globalCrackFrontTangentVector, nOfStepsUsingAvgdStressesForCrackDirComputation, isCohesiveCrack);
                 } else {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, crackTipVertices, 
                       numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, 
-                      displacedMeshScaleFactor, polynomialEnrichmentDegree, globalCrackFrontTangentVector, nOfStepsUsingAvgdStressesForCrackDirComputation);
+                      displacedMeshScaleFactor, polynomialEnrichmentDegree, globalCrackFrontTangentVector, nOfStepsUsingAvgdStressesForCrackDirComputation,
+                      isCohesiveCrack);
                 }
                 ((GFemModel) super.getModel()).getDiscontinuities2().add(sd);
                 Surface3d surf = sd.getSurfaceGeometry();

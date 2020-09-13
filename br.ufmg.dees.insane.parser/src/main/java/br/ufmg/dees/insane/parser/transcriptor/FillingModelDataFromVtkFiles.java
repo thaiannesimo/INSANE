@@ -391,21 +391,21 @@ public class FillingModelDataFromVtkFiles {
           }
           poisson = Double.parseDouble(auxBuilder3.toString().substring(8, auxBuilder3.length()));
         }
-        if (line.startsWith("FT:")) {
+        if (line.startsWith("FRACTURE ENERGY:")) {
           StringTokenizer st = new StringTokenizer(line);
           while (st.hasMoreTokens()) {
             String aux = st.nextToken();
             auxBuilder4.append(aux);
           }
-          ft = Double.parseDouble(auxBuilder4.toString().substring(3, auxBuilder4.length()));
+          fractureEnery = Double.parseDouble(auxBuilder4.toString().substring(15, auxBuilder4.length()));
         }
-        if (line.startsWith("FRACTURE ENERGY:")) {
+        if (line.startsWith("TENSILE STRENGTH:")) {
           StringTokenizer st = new StringTokenizer(line);
           while (st.hasMoreTokens()) {
             String aux = st.nextToken();
             auxBuilder5.append(aux);
           }
-          fractureEnery = Double.parseDouble(auxBuilder5.toString().substring(15, auxBuilder5.length()));
+          ft = Double.parseDouble(auxBuilder5.toString().substring(16, auxBuilder5.length()));
         }
         if (line.startsWith("INITIAL CRACK SHEAR STIFFNESS:")) {
           StringTokenizer st = new StringTokenizer(line);

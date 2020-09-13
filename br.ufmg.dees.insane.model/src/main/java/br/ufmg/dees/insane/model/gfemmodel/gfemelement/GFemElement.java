@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -1334,6 +1335,43 @@ public class GFemElement extends ParametricElement {
 
   public void setDiscontinuityType(String discontinuityType) {
     this.discontinuityType = discontinuityType;
+  }
+  
+  /**
+   * Computes the global displacement jump vector at provided point on surface discontinuity using the GXFEM approximation.
+   * The displacement jump is computed as the enriched part of displacement approximation. This method works only for discontinuities
+   * pertaining to the class SurfaceDiscontinuityByGfem.
+   * @param point The provided point on surface discontinuity.
+   * @return The displacement jump vector at provided point.
+   */
+  public IVector getGlobalDisplacementJumpOnSurfaceDiscontinuity(double[] point) {
+    IVector globalDisplacementJump = null;
+    if (this.getDiscontinuityType().equals("SurfaceDiscontinuityByGfem")) {
+      double[] naturalCoords = this.getNaturalCoords(new IPoint3d(point)).getCoords();
+      int pointIsAbove = 1;
+      IMatrix shape = ((EnrichedShape3D) this.getShape()).getShapeFunction(naturalCoords, this, pointIsAbove);
+      IMatrix n = this.getAnalysisModel().getStateVariablesOperator(null, shape, null);
+      IVector variables = new IVector(n.getNumCol());
+      IVector continuousVariables = new IVector(variables.getSize());
+      IVector discontinuousVariables = new IVector(variables.getSize());
+      continuousVariables.zero();
+      discontinuousVariables.zero();
+      int cont = 0;
+      for (int i = 0; i < this.getIncidence().size(); i++) {
+        for (int j = 0; j < this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
+          variables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+          String dofLabel = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue(j);
+          if (dofLabel.startsWith("D") || dofLabel.startsWith("Poly")) {
+            continuousVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+          } else if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
+            discontinuousVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+          }
+          cont++;
+        }
+      }
+      globalDisplacementJump = n.mul(discontinuousVariables);
+    }
+    return globalDisplacementJump;
   }
 
 }
