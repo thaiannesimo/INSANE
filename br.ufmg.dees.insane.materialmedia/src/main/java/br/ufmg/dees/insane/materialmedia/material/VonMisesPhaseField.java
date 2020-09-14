@@ -96,8 +96,8 @@ public class VonMisesPhaseField extends VonMises implements PhaseFieldGeneralMat
     this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening);
     this.setMaterialValues(Material.POISSON, ni);
     this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy);
-    this.setMaterialValues(PhaseFieldMaterial.LENGTH_SCALE, l0);
-    this.setMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY, gf);
+    this.setMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE, l0);
+    this.setMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY, gf);
   }
 
   /**
