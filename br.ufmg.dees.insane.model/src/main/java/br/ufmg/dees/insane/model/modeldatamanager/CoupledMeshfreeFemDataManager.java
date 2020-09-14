@@ -233,7 +233,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       while (keyListIterator.hasNext()) {
         Integer key = (Integer) keyListIterator.next();
         regions.put(auxNewId, newRegions.get(key));
-        ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().put(auxNewId, newHeds.get(key));
+        ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().put(String.valueOf(auxNewId), newHeds.get(key));
         auxNewId ++;
       }
       regions.put(auxNewId, mergeList);
@@ -492,12 +492,12 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     delaunay.applyBoundaryRestrictions(boundary);
     //((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).setDomainTopology(delaunay.fillHalfEdge());
     //this.meshfreeHE.put(key, delaunay.fillHalfEdge());
-    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().put(key, delaunay.fillHalfEdge());
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().put(String.valueOf(key), delaunay.fillHalfEdge());
   }
   
   private void faceAttributes(Integer key, List<Face> fList) {
     //Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology().getFacesList().iterator();
-    Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().get(key).getFacesList().iterator(); 
+    Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().get(String.valueOf(key)).getFacesList().iterator(); 
     while (faceIterator.hasNext()) {
       Face face = (Face) faceIterator.next();
       Vertex centroid = ComputationalGeometry.barycentre(face.getVertices());
@@ -515,7 +515,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    * This method is responsible to create the integration domains.
    */
   private void createIntegrationDomains(Integer key) {
-    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().setDomainDataStructure(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().get(key));
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().setDomainDataStructure(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().get(String.valueOf(key)));
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().setModel(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()));
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().generateIntegrationDomains();
   }

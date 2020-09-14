@@ -31,7 +31,9 @@ import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -55,15 +57,25 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrateg
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromElementsData;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
+import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
+import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.solution.ModalVibration;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.File;
+import java.io.FileWriter;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
 import java.util.Set;
 import java.util.StringTokenizer;
 
@@ -90,11 +102,13 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   private List<IPoint3d> regionForReplacement;
   
   //private HalfEdgeDataStructure heds;
-  private HashMap<Integer, HalfEdgeDataStructure> domainTopologies;
+  private HashMap<String, HalfEdgeDataStructure> domainTopologies;
   
   private DataModelPersistenceAsXml dataModelPersistence;
 
   private String saveName;  
+  
+  private String path = "";
   
   /**
    * Fills the insane coupled meshfree-fem model from the informed file.
@@ -165,7 +179,10 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         if (this.getGeometricModels() == null && this.getDiscreteModel() instanceof CoupledSmoothedPimMeshfreeFemModel) {
           //Create the half edge data structure
           this.createHalfEdgeDataStructure(omElement, ns);
-          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFemHeds(this.domainTopologies.get(1));
+          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFemHeds(this.domainTopologies.get("1"));
+//          HashMap<String, HalfEdgeDataStructure> heds = new HashMap<String, HalfEdgeDataStructure>();
+//          heds.put("1", this.domainTopologies.get("1"));
+//          this.getDiscreteModel().setDomainTopologies(heds);
           this.createMeshfreeModel(omElement, ns);
           ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy());
         }
@@ -450,7 +467,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
    * @throws Exception exception
    */
   public void createHalfEdgeDataStructure(OMElement omElement, String ns) throws Exception {
-    this.domainTopologies = new HashMap<Integer, HalfEdgeDataStructure>();
+    this.domainTopologies = new HashMap<String, HalfEdgeDataStructure>();
     HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
     LinkedList<Vertex> vertices = new LinkedList<Vertex>();
     LinkedList<Edge> edges = new LinkedList<Edge>();
@@ -477,7 +494,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       FillHedsFromElementsData.fillElementsListFromFile(heds, verticesMap, elementListElement, ns);
     }
     
-    domainTopologies.put(1, heds);    
+    domainTopologies.put("1", heds);    
   }
   
   /**
@@ -533,7 +550,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
 
     //Set the PhysicalModel with halfedge data structure
     this.dataModelPersistence.getDataModel().setPhysicalModel(new PhysicalModel());
-    this.dataModelPersistence.getDataModel().getPhysicalModel().setDomainTopology(this.domainTopologies.get(1));
+    this.dataModelPersistence.getDataModel().getPhysicalModel().setDomainTopology(this.domainTopologies.get("1"));
 
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
     OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
@@ -559,7 +576,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     String elemLabel;
     boolean mf = false;
     HashSet<Vertex> vertexRemain = new HashSet<Vertex>();
-    HalfEdgeDataStructure heds = this.domainTopologies.get(1);
+    HalfEdgeDataStructure heds = this.domainTopologies.get("1");
     
     for (int i = 0; i < this.getDiscreteModel().getElementsList().size(); i++) {
       elemLabel = this.getDiscreteModel().getElementsList().get(i).getLabel();
@@ -596,7 +613,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     
     this.getDiscreteModel().getIntegrationDomains().clear();
     this.getDiscreteModel().setDomainTopologies(domainTopologies);
-    this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().setDomainDataStructure(this.getDiscreteModel().getDomainTopologies().get(1));
+    this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().setDomainDataStructure(this.getDiscreteModel().getDomainTopologies().get("1"));
     this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().setModel(this.getDiscreteModel());
     this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().generateIntegrationDomains();
   }
@@ -664,6 +681,154 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       System.out.println(e.getLocalizedMessage());
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
+  }
+  
+  @Override
+  public void update(Observable o, Object arg) {
+    this.init();
+    
+    File coupledFolder = new File(this.getPath() + File.separator + "COUPLED_RESULTS");
+    if (!coupledFolder.exists()) {
+      coupledFolder.mkdir();
+    }
+  
+    File xmlPath = new File(saveName);
+    String modelName = xmlPath.getName().replace(".xml", "");
+    
+    File resultsFolder = new File(coupledFolder.getAbsolutePath() + File.separator + modelName);
+    if (!resultsFolder.exists()) {
+      resultsFolder.mkdir();
+    }
+    
+    this.setCsvPath(resultsFolder.getAbsolutePath().toString());
+    
+    //Fill csv files from output data
+    this.fillCsvNodesListFromOutputData();
+    this.fillCsvIntegrationPointsListFromOutputData();
+    this.fillCsvElementsListFromOutputData();
+    this.fillCsvForLocalizationAnalysis();
+    this.fillCsvStepsInfo();
+    
+    DecimalFormat fmt = new DecimalFormat();
+    fmt.applyPattern("000");
+
+    if (this.getSolution() instanceof StaticEquilibriumPath) {
+      File models = new File(resultsFolder.getAbsolutePath() + File.separator + "MODELS");
+      if (!models.exists()) {
+        models.mkdir();
+      }
+      
+      String localization = "";
+      if (((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).isDetectedLocalization()) {
+        localization = "-CM";
+      }
+      
+      File currentModel = new File(models.getAbsolutePath() + File.separator + "STEP-" + fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()) + localization);
+      if (!currentModel.exists()) {
+        currentModel.mkdir();
+      }
+      
+      this.setCsvPath(currentModel.getAbsolutePath().toString());
+      this.fillCsvFilesFromInputData();
+    } // end of else
+  }
+  
+  
+  @Override
+  public void fillCsvTriangulationFromInputData() {
+
+    try {
+
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      fmt.applyPattern("0.00000000000000E00");
+
+      //Creates the background cells list file
+      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-triangulation.csv");
+
+      //Setting the file writer 
+      FileWriter fileWriter = new FileWriter(file, false);
+
+      //Setting the header of the file
+      String header = "";
+      header += "label" + this.COMMA_DELIMITER;
+      header += "x1" + this.COMMA_DELIMITER;
+      header += "y1" + this.COMMA_DELIMITER;
+      header += "z1" + this.COMMA_DELIMITER;
+      header += "x2" + this.COMMA_DELIMITER;
+      header += "y2" + this.COMMA_DELIMITER;
+      header += "z2" + this.COMMA_DELIMITER;
+      header += "x3" + this.COMMA_DELIMITER;
+      header += "y3" + this.COMMA_DELIMITER;
+      header += "z3" + this.NEW_LINE_SEPARATOR;
+
+      //Appending the header
+      fileWriter.append(header);
+
+      //Auxiliary variables
+      Loop loop;
+      Face face;
+      HalfEdge hed;
+      IPoint3d vertex;
+
+      //Loop over the faces of the triangulation
+      Set<String> domainTopologiesKey = this.getDiscreteModel().getDomainTopologies().keySet();
+      for (String key : domainTopologiesKey) {
+        ListIterator<Face> faces = this.getDiscreteModel().getDomainTopologies().get(key).getFacesList().listIterator();
+        while (faces.hasNext()) {
+          //This face
+          face = faces.next();
+  
+          //The label of the face
+          fileWriter.append(face.getId());
+          fileWriter.append(this.COMMA_DELIMITER);
+  
+          //The first loop of this face
+          loop = face.getLoopList().getFirst();
+  
+          //Cycle over the half-edges of this loop
+          List<HalfEdge> heds = loop.getHalfEdgeList();
+          for (int i = 0; i < heds.size() - 1; i++) {
+            hed = heds.get(i);
+  
+            //Reading the vertex of this half-edge
+            vertex = (IPoint3d) hed.getVertex().getValues().get(MeshfreeModel.NODE);
+  
+            //Persisting the vertex coordinates
+            fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
+            fileWriter.append(this.COMMA_DELIMITER);
+            fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
+            fileWriter.append(this.COMMA_DELIMITER);
+            fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
+            fileWriter.append(this.COMMA_DELIMITER);
+  
+          } //End loop over the half-edges/vertices
+  
+          //Reading the last vertex
+          hed = heds.get(heds.size() - 1);
+  
+          //Reading the vertex of this half-edge
+          vertex = hed.getVertex().getCoords();
+  
+          //Persisting the vertex coordinates
+          fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
+          fileWriter.append(this.NEW_LINE_SEPARATOR);
+  
+        } //End loop over the faces
+  
+        fileWriter.flush();
+        fileWriter.close();
+      }
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+
   }
   
 }

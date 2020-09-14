@@ -282,7 +282,7 @@ public abstract class Persistence extends Observable implements Observer {
   /**
    * The map with geometric models.
    */
-  private HashMap<Integer, HalfEdgeDataStructure> geometricModels;
+  private HashMap<String, HalfEdgeDataStructure> geometricModels;
 
   /**
    * A list of materials.
@@ -995,9 +995,9 @@ public abstract class Persistence extends Observable implements Observer {
     if (geomModelElement != null) {
 
       //Initialization of the half-edge data structure
-      this.geometricModels = new HashMap<Integer, HalfEdgeDataStructure>();
+      this.geometricModels = new HashMap<String, HalfEdgeDataStructure>();
       HalfEdgeDataStructure geometricModel = new HalfEdgeDataStructure();
-      this.geometricModels.put(1, geometricModel);
+      this.geometricModels.put("1", geometricModel);
 
       //Fills the vertices list
       OMElement verticesListElement = geomModelElement.getFirstChildWithName(new QName(ns, Persistence.VERTEX_LIST));
@@ -5337,7 +5337,7 @@ public abstract class Persistence extends Observable implements Observer {
    * Return the geometric models.
    * @return the map with the half-edges data structure representing the geometric models
    */
-  public HashMap<Integer, HalfEdgeDataStructure> getGeometricModels() {
+  public HashMap<String, HalfEdgeDataStructure> getGeometricModels() {
     return geometricModels;
   }
 
@@ -5345,7 +5345,7 @@ public abstract class Persistence extends Observable implements Observer {
    * Set the geometric models.
    * @param geometricModels the half-edges data structures to set
    */
-  public void setGeometricModels(HashMap<Integer, HalfEdgeDataStructure> geometricModels) {
+  public void setGeometricModels(HashMap<String, HalfEdgeDataStructure> geometricModels) {
     this.geometricModels = geometricModels;
   }
 

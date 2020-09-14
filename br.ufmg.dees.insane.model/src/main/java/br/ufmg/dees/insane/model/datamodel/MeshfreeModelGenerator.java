@@ -174,7 +174,7 @@ public abstract class MeshfreeModelGenerator {
      * the values of that face are transferred to the considered face.
      */
 
-    ListIterator<Face> faces = this.getDiscreteModel().getDomainTopologies().get(1).getFacesList().listIterator();
+    ListIterator<Face> faces = this.getDiscreteModel().getDomainTopologies().get("1").getFacesList().listIterator();
     ListIterator<Loop> loops;
     ListIterator<HalfEdge> halfEdges;
     Loop loop;
@@ -291,7 +291,7 @@ public abstract class MeshfreeModelGenerator {
     System.out.println("3 - Generation of the integration domains");
     long startTime = System.currentTimeMillis();
 
-    this.dataModel.getIntegrationDomainsStrategy().setDomainDataStructure(this.discreteModel.getDomainTopologies().get(1));
+    this.dataModel.getIntegrationDomainsStrategy().setDomainDataStructure(this.discreteModel.getDomainTopologies().get("1"));
     this.dataModel.getIntegrationDomainsStrategy().setModel(this.discreteModel);
     this.dataModel.getIntegrationDomainsStrategy().generateIntegrationDomains();
 

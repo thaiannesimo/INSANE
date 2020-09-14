@@ -63,7 +63,7 @@ public class MeshfreeModel extends Model {
    * provided by the data manager after the node generation and 
    * redefinition of the half-edge data structure.
    */
-  private HashMap <Integer, HalfEdgeDataStructure> domainTopologies;
+  private HashMap <String, HalfEdgeDataStructure> domainTopologies;
 
   /**
    * The list of integration domains of this model. It doesn't contains the 
@@ -217,7 +217,7 @@ public class MeshfreeModel extends Model {
    * Returns the domain topologies.
    * @return the domain topologies
    */
-  public HashMap<Integer, HalfEdgeDataStructure> getDomainTopologies() {
+  public HashMap<String, HalfEdgeDataStructure> getDomainTopologies() {
     return domainTopologies;
   }
 
@@ -235,7 +235,7 @@ public class MeshfreeModel extends Model {
    * Set the domain topologies.
    * @param domainTopologies the domain topology to set
    */
-  public void setDomainTopologies(HashMap<Integer, HalfEdgeDataStructure> domainTopologies) {
+  public void setDomainTopologies(HashMap<String, HalfEdgeDataStructure> domainTopologies) {
     this.domainTopologies = domainTopologies;
   }
 
@@ -945,7 +945,7 @@ public class MeshfreeModel extends Model {
           //Find the support nodes
           //TODO See if it's possible to add a selection scheme directly to the load
           T3Scheme t3scheme = new T3Scheme();
-          t3scheme.findSupportDomain(sd, this.getDomainTopologies().get(1));
+          t3scheme.findSupportDomain(sd, this.getDomainTopologies().get("1"));
           //Initialization of the support domain
           sd.init();
         }

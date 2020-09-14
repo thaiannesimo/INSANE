@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemDataManager;
 import java.util.HashMap;
 import java.util.ListIterator;
+import java.util.Set;
 
 /**
  * This class represent a coupled model that use a SPIM family.
@@ -48,13 +49,14 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    */
   private HalfEdgeDataStructure femHeds;
   private IntegrationDomainStrategy intDomainStrategy;
-  private HashMap<Integer, HalfEdgeDataStructure> meshfreeHE;
+  private HashMap<String, HalfEdgeDataStructure> meshfreeHE;
   private CoupledMeshfreeFemDataManager coupledMeshfreeFemDataManager;
+  private boolean detectedLocalization = false;
   
   
   public CoupledSmoothedPimMeshfreeFemModel() {
     super();
-    this.meshfreeHE = new HashMap<Integer, HalfEdgeDataStructure>();
+    this.meshfreeHE = new HashMap<String, HalfEdgeDataStructure>();
     this.coupledMeshfreeFemDataManager = new CoupledMeshfreeFemDataManager(this);
   }
   
@@ -86,7 +88,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    * Return the map with halfedge data structures.
    * @return HashMap of halfedge
    */
-  public HashMap<Integer, HalfEdgeDataStructure> getMeshfreeHE() {
+  public HashMap<String, HalfEdgeDataStructure> getMeshfreeHE() {
     return meshfreeHE;
   }
 
@@ -94,7 +96,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    * Set the map with halfedge data structure.
    * @param meshfreeHE half-edge data structure
    */
-  public void setMeshfreeHE(HashMap<Integer, HalfEdgeDataStructure> meshfreeHE) {
+  public void setMeshfreeHE(HashMap<String, HalfEdgeDataStructure> meshfreeHE) {
     this.meshfreeHE = meshfreeHE;
   }
   
@@ -140,6 +142,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     this.setChanged();
     this.hasChanged();
     this.notifyObservers(this);
+    this.detectedLocalization = false;
 
     //Update the integration domains
     ListIterator<IntegrationDomain> intDomains = this.getIntegrationDomains().listIterator();
@@ -157,9 +160,27 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
       this.getLocalizationDataManager().compute();
       if (this.getLocalizationDataManager().getElementList().size() != 0) {
+        this.detectedLocalization = true;
         this.coupledMeshfreeFemDataManager.modifyCoupledMeshfreeFemModel(this.getLocalizationDataManager().getElementList());
         this.getLocalizationDataManager().getElementList().clear();
+//        Set<String> meshfreeHEKey = this.meshfreeHE.keySet();
+//        for (String key : meshfreeHEKey) {
+//          if (!key.isEmpty()) {
+//            this.getDomainTopologies().remove(key);
+//          }
+//          this.getDomainTopologies().put(key, this.meshfreeHE.get(key));
+//        }
       }
     }
+  }
+
+
+  public boolean isDetectedLocalization() {
+    return detectedLocalization;
+  }
+
+
+  public void setDetectedLocalization(boolean detectedLocalization) {
+    this.detectedLocalization = detectedLocalization;
   }
 }

@@ -246,8 +246,8 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     }
     //The new half-edge data structure of the domain
     HalfEdgeDataStructure newHeds = this.getDataModel().getNodalDistribution().generateVertices(originalHeds);
-    HashMap<Integer, HalfEdgeDataStructure> domainTopologies = new HashMap<Integer, HalfEdgeDataStructure>();
-    domainTopologies.put(1, newHeds);
+    HashMap<String, HalfEdgeDataStructure> domainTopologies = new HashMap<String, HalfEdgeDataStructure>();
+    domainTopologies.put("1", newHeds);
     
     //Adding the new domain topology to the model
     this.getDiscreteModel().setDomainTopologies(domainTopologies);
@@ -261,7 +261,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
   @Override
   protected void generateNodes() {
 
-    HalfEdgeDataStructure heds = this.getDiscreteModel().getDomainTopologies().get(1);
+    HalfEdgeDataStructure heds = this.getDiscreteModel().getDomainTopologies().get("1");
 
     System.out.println("2 - Generation of the nodes list");
     long startTime = System.currentTimeMillis();
