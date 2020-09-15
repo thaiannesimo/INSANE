@@ -90,7 +90,7 @@ public class StgPfAmorConstModel extends PhaseFieldStaggeredConstitutiveModel {
     sigma.scale(2 * mi);
     sigma.add(idTensor.scale2(k * this.heaviside(tr) * tr));
     sigma.scale(g.getFunctionValue(phi));
-    sigma.add(idTensor.scale2(k * this.heaviside(-1* tr) * tr));    
+    sigma.add(idTensor.scale2(k * this.heaviside(-1 * tr) * tr));    
     
     
     IVector s = new IVector(3);
@@ -236,7 +236,7 @@ public class StgPfAmorConstModel extends PhaseFieldStaggeredConstitutiveModel {
     c.scale(2 * mi);
     c.add(this.identityProductKronecker().scale2(k * this.heaviside(tr)));
     c.scale(g.getFunctionValue(phi));
-    c.add(this.identityProductKronecker().scale2(-1 * k * this.heaviside(-1 * tr)));
+    c.add(this.identityProductKronecker().scale2(k * this.heaviside(-1 * tr)));
         
     return c;
   }
