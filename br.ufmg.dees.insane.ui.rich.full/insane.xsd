@@ -581,7 +581,11 @@
         <xs:element minOccurs="0" ref="EPS_FOCAL_T" />
         <xs:element minOccurs="0" ref="ED" />
         <xs:element minOccurs="0" ref="LENGTH_SCALE" />
+        <xs:element minOccurs="0" ref="BETHA_E" />
+        <xs:element minOccurs="0" ref="BETHA_P" />
+        <xs:element minOccurs="0" ref="W_0" />
         <xs:element minOccurs="0" ref="EnergeticDegradationFunction" />
+        <xs:element minOccurs="0" ref="PlasticEnergeticDegradationFunction" />
         <xs:element minOccurs="0" ref="GeometricCrackFunction" />
         <xs:element minOccurs="0" ref="Lambda" />
         <xs:element minOccurs="0" ref="Mu" />
@@ -744,7 +748,11 @@
   <xs:element name="BETHA_REF" type="xs:double" />
   <xs:element name="LENGTH_SCALE" type="xs:double" />
   <xs:element name="EnergeticDegradationFunction" type="xs:string" />
+  <xs:element name="PlasticEnergeticDegradationFunction" type="xs:string" />
   <xs:element name="GeometricCrackFunction" type="xs:string" />
+  <xs:element name="BETHA_E" type="xs:double" />
+  <xs:element name="BETHA_P" type="xs:double" />
+  <xs:element name="W_0" type="xs:double" />
   <xs:element name="K_REF" type="xs:double" />
   <xs:element name="KAPPA_INCREMENT" type="xs:double" />
   <xs:element name="ALPHA_DAMAGE" type="xs:double" />

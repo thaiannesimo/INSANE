@@ -27,6 +27,9 @@
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverSmoothedMeshfree;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
@@ -1819,7 +1822,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     elmShape.addChild(elmBasisFunc);
 
     //Fill the <PolynomialReproduction>
-    if (this.getDiscreteModel().getShape() instanceof RPimPolyReproductionShape) {
+    if (shape instanceof RPimPolyReproductionShape) {
       OMElement elmPolynomialRep = Persistence.getFac().createOMElement("PolynomialReproduction", Persistence.getOmNs());
       //Fill the <PolynomialBasisFunction>
       OMElement elmPolynomialBasis = Persistence.getFac().createOMElement("PolynomialBasisFunction", Persistence.getOmNs());
@@ -5109,71 +5112,86 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       //Setting the header of the file
       String header = "";
       header += "label" + this.COMMA_DELIMITER;
-      header += "x1" + this.COMMA_DELIMITER;
-      header += "y1" + this.COMMA_DELIMITER;
-      header += "z1" + this.COMMA_DELIMITER;
-      header += "x2" + this.COMMA_DELIMITER;
-      header += "y2" + this.COMMA_DELIMITER;
-      header += "z2" + this.COMMA_DELIMITER;
-      header += "x3" + this.COMMA_DELIMITER;
-      header += "y3" + this.COMMA_DELIMITER;
-      header += "z3" + this.NEW_LINE_SEPARATOR;
+      header += "n1" + this.COMMA_DELIMITER;
+      header += "n1" + this.COMMA_DELIMITER;
+      header += "n3" + this.NEW_LINE_SEPARATOR;
 
       //Appending the header
       fileWriter.append(header);
-
-      //Auxiliary variables
-      Loop loop;
-      Face face;
-      HalfEdge hed;
-      IPoint3d vertex;
-
+      
       //Loop over the faces of the triangulation
-      ListIterator<Face> faces = this.discreteModel.getDomainTopology().getFacesList().listIterator();
-      while (faces.hasNext()) {
-        //This face
-        face = faces.next();
-
-        //The label of the face
-        fileWriter.append(face.getId());
-        fileWriter.append(this.COMMA_DELIMITER);
-
-        //The first loop of this face
-        loop = face.getLoopList().getFirst();
-
-        //Cycle over the half-edges of this loop
-        List<HalfEdge> heds = loop.getHalfEdgeList();
-        for (int i = 0; i < heds.size() - 1; i++) {
-          hed = heds.get(i);
-
-          //Reading the vertex of this half-edge
-          vertex = (IPoint3d) hed.getVertex().getValues().get(MeshfreeModel.NODE);
-
-          //Persisting the vertex coordinates
-          fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
+      for (Face face : this.discreteModel.getDomainTopology().getFacesList()) {
+    	  //The label of the face
+          fileWriter.append(face.getId());
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
-          fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
-          fileWriter.append(this.COMMA_DELIMITER);
-
-        } //End loop over the half-edges/vertices
-
-        //Reading the last vertex
-        hed = heds.get(heds.size() - 1);
-
-        //Reading the vertex of this half-edge
-        vertex = hed.getVertex().getCoords();
-
-        //Persisting the vertex coordinates
-        fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
-        fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
-        fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
-        fileWriter.append(this.NEW_LINE_SEPARATOR);
-
-      } //End loop over the faces
+          
+          ListIterator<Vertex> vertices = face.getVertices().listIterator();
+          while (vertices.hasNext()) {
+        	  Vertex vertex = vertices.next();
+        	  Node node = (Node) vertex.getValues().get(MeshfreeModel.NODE);
+        	  fileWriter.append(node.getLabel());
+        	  if (vertices.hasNext()) {
+        		  fileWriter.append(this.COMMA_DELIMITER);
+        	  } else {
+        		  fileWriter.append(this.NEW_LINE_SEPARATOR);
+        	  }
+          }
+          
+      }
+//      
+//
+//      //Auxiliary variables
+//      Loop loop;
+//      Face face;
+//      HalfEdge hed;
+//      IPoint3d vertex;
+//
+//      //Loop over the faces of the triangulation
+//      ListIterator<Face> faces = this.discreteModel.getDomainTopology().getFacesList().listIterator();
+//      while (faces.hasNext()) {
+//        //This face
+//        face = faces.next();
+//
+//        //The label of the face
+//        fileWriter.append(face.getId());
+//        fileWriter.append(this.COMMA_DELIMITER);
+//
+//        //The first loop of this face
+//        loop = face.getLoopList().getFirst();
+//
+//        //Cycle over the half-edges of this loop
+//        List<HalfEdge> heds = loop.getHalfEdgeList();
+//        for (int i = 0; i < heds.size() - 1; i++) {
+//          hed = heds.get(i);
+//
+//          //Reading the vertex of this half-edge
+//          vertex = (IPoint3d) hed.getVertex().getValues().get(MeshfreeModel.NODE);
+//
+//          //Persisting the vertex coordinates
+//          fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
+//          fileWriter.append(this.COMMA_DELIMITER);
+//          fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
+//          fileWriter.append(this.COMMA_DELIMITER);
+//          fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
+//          fileWriter.append(this.COMMA_DELIMITER);
+//
+//        } //End loop over the half-edges/vertices
+//
+//        //Reading the last vertex
+//        hed = heds.get(heds.size() - 1);
+//
+//        //Reading the vertex of this half-edge
+//        vertex = hed.getVertex().getCoords();
+//
+//        //Persisting the vertex coordinates
+//        fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
+//        fileWriter.append(this.COMMA_DELIMITER);
+//        fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
+//        fileWriter.append(this.COMMA_DELIMITER);
+//        fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
+//        fileWriter.append(this.NEW_LINE_SEPARATOR);
+//
+//      } //End loop over the faces
 
       fileWriter.flush();
       fileWriter.close();
@@ -5512,6 +5530,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         while (dofsLabelsList.hasNext()) {
           header += dofsLabelsList.next() + this.COMMA_DELIMITER;
         }
+        //Phase Field
+        if (this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverSmoothedMeshfree) {
+          StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModelMeshfree) this.getDiscreteModel().getGlobalAnalysisModel()).getAdditionalDofLabels();
+          String additionalDofLabel = spv1.getStringPointValue(0);
+          header += additionalDofLabel + this.COMMA_DELIMITER;
+        }
         header = header.substring(0, header.length() - 1);
         header += this.NEW_LINE_SEPARATOR;
 
@@ -5580,12 +5604,18 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
         //Reading the state variables
         ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
-        for (int i = 0; i < stateVariables.size() - 1; i++) {
+        for (int i = 0; i < stateVariables.size(); i++) {
           fileWriter.append(String.valueOf(fmt.format(stateVariables.get(i))));
           fileWriter.append(this.COMMA_DELIMITER);
         }
+        
+        //Phase Field
+        if ((this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree) || (this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverSmoothedMeshfree)) {
+          double addStateVariables = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+          fileWriter.append(String.valueOf(fmt.format(addStateVariables)));
+        }
         //Appending the last value
-        fileWriter.append(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
+        //fileWriter.append(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
         fileWriter.append(this.NEW_LINE_SEPARATOR);
 
       } //End loop over the nodes
