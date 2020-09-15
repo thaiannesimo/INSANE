@@ -169,6 +169,9 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4)) {
       modI = new Bem3DPressurizedCylinder4();
     }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_BAR)) {
+      modI = new Bem3DBar();
+    }
 
     // ----------------------------------------------------------------
 

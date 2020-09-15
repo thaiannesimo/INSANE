@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.BT3;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ElementsGeometry2DSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ElementsGeometry3DSelector;
 
 /**
  * Shapes class.
@@ -51,10 +52,12 @@ public class Shapes {
 
   public static final String TRIANGULAR = "TRIANGULAR";
   public static final String QUADRILATERAL = "QUADRILATERAL";
-
+  private static final String HEXAHEDRAL = "HEXAHEDRAL";
+  
   public static final String EDGE = "EDGE";
   public static final String SURFACE = "SURFACE";
-
+  public static final String VOLUME = "VOLUME";
+  
   /**
    * getShapeForMeshGeneration.
    * @param loc A String.
@@ -250,4 +253,22 @@ public class Shapes {
     throw new UnsupportedOperationException();
   }
 
+  /**
+   * get3DElementGeometry
+   * @param elemGeometry A String
+   * @return A Sring
+   */
+  public static String get3DElementGeometry(String elemGeometry) {
+
+    if (SolverPreDefinedModel.getElementsGeometry3D().equals(ElementsGeometry3DSelector.HEXAHEDRAL)) {
+      return HEXAHEDRAL;
+    }
+
+    System.out.print("\nError defining 3D Elements geometry while generating mesh.\n" + "<< "
+        + SolverPreDefinedModel.getElementsGeometry3D() + " >> is not a valid option.\n\n");
+
+    throw new UnsupportedOperationException();
+  }
+  
+  
 }

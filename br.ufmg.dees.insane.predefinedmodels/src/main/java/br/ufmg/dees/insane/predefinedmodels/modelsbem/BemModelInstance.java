@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -88,7 +89,7 @@ public abstract class BemModelInstance {
       throw new UnsupportedOperationException("\n\nUnable to set material parameters. \nUndefined material for chosen model. \n\n");
     }
 
-    // ---------------------------------------------------------------
+    // --------------------------------------------------------------- BOUNDARY
 
     setUpGeometryAndDiscretizationParameters(model, bemMesh, discretizationFactor);
 
@@ -98,7 +99,7 @@ public abstract class BemModelInstance {
 
     setParticularBoundaryConditions(bemMesh);
 
-    // ---------------------------------------------------------------
+    // --------------------------------------------------------------- DOMAIN
 
     if (SolverPreDefinedModel.getDomainDiscretization()) {
       setUpDomainGeometryAndDiscretizationParameters(bemMesh);
@@ -274,6 +275,12 @@ public abstract class BemModelInstance {
    * @param model A BemModel.
    */
   public void activateParticularCells(BemModel model) {
+    if (!SolverPreDefinedModel.getSolve()) {
+      // Activating all automatic generated internal cells, if the model has not being solved, for beter visualization.
+      String fieldLabel = "field";
+      fieldLabel = BemElement.INITIAL_FIELD;
+      model.activateAllInternalElements(fieldLabel);
+    }
   }
 
   // --------------------------------------------------------------------------------------------

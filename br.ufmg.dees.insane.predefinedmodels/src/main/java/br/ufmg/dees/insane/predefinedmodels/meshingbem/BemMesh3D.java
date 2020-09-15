@@ -27,14 +27,15 @@
 package br.ufmg.dees.insane.predefinedmodels.meshingbem;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType3;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
-
 import java.util.ArrayList;
 
 /**
@@ -59,6 +60,28 @@ public class BemMesh3D extends BemMesh {
     Mesh.init();
   }
 
+  /**
+   * constructor BemMesh3D, with volume.
+   * @param model A BemModel.
+   * @param overallDiscretizationFactor A Integer.
+   * @param cornersGeometry A ArrayList with IPoint3d.
+   * @param edgesGeometry A ArrayList with GeometryElements.
+   * @param surfaceGeometry A ArrayList with GeometryElements.
+   * @param volumeGeometry A ArrayList with GeometryElements (Volume).
+   */
+  public BemMesh3D(BemModel model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry, ArrayList<GeometryEdge> edgesGeometry, 
+      ArrayList<GeometrySurface> surfaceGeometry, ArrayList<GeometryVolume> volumeGeometry) {
+    setModel(model);
+    setOverallFactor(overallDiscretizationFactor);
+    setCornersGeometry(cornersGeometry);
+    setEdgesGeometry(edgesGeometry);
+    setSurfaceGeometry(surfaceGeometry);
+    setVolumeGeometry(volumeGeometry);
+    Mesh.init();        // set restrictions on corners, edges and/or surfaces
+  }
+  
+  
+  // --------------------------------------------------------------------- BOUNDARY
   @Override
   public void createBoundaryNodesAndElements() {
 
@@ -71,23 +94,40 @@ public class BemMesh3D extends BemMesh {
     LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor, Geometry.BOUNDARY);
     LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor, Geometry.BOUNDARY);
 
-    model.getElementsList().clear();
-
-    boolean nodesinternal = false;
-    boolean nodesactive = true;
-    boolean elementsinternal = false;
-    boolean elementsactive = true;
+    model.getElementsList().clear();   // -- delete created line elements from 3d model 
 
     ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
     
-    AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, elementsinternal, elementsactive);
+    AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry);
 
   }
 
+  // --------------------------------------------------------------------- DOMAIN
   @Override
   public void createDomainNodesAndElements() {
 
-  }
+    BemModel model = getModel();
+    int numBoundElems = model.getElementsList().size();
+    ArrayList<GeometryCorner> cornersGeometry = getCornersGeometry();
+    ArrayList<GeometryEdge> edgesGeometry = getEdgesGeometry();
+    Integer overallDiscretizationFactor = getOverallFactor();
+
+    //@--- create nodes and elements for internal lines from geometry
+    LineMeshing.createCornersNodes(model, cornersGeometry, edgesGeometry, Geometry.DOMAIN);
+    LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor, Geometry.DOMAIN);
+    LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor, Geometry.DOMAIN);
+
+    setAllNodesOnSurfacesNodeLists();   // -- associates created nodes to correspondent surfaces
+    
+    ArrayList<GeometryVolume> volumeGeometry = getVolumeGeometry();
+
+    for (int i = 0; i < volumeGeometry.size(); i++) {    //@ --- for each volume of geometry
+      GeometryVolume vol = volumeGeometry.get(i);
+      vol.getVolumeMeshing().createVolumeMesh(model, vol, numBoundElems);
+    } 
+    
+  } // end of :    createDomainNodesAndElements   ------------------------------------------------
+
 
   @Override
   public void setImposedElementDiscontinuities() {
@@ -101,4 +141,45 @@ public class BemMesh3D extends BemMesh {
     return accumlatedPerimeter;
   }
 
-}
+  
+  
+  /**
+   * Associates nodes from created elements, to correspondent surfaces.
+   */
+  public void setAllNodesOnSurfacesNodeLists() {
+    
+    ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
+    boolean insert = true;
+    
+    for (int i = 0; i < surfaceGeometry.size(); i++) {  // -------------------------------------- each surface i
+      surfaceGeometry.get(i).getNodesList().add(
+          surfaceGeometry.get(i).getElementsList().get(0).getIncidence().get(0).getNode());
+
+      for (int j = 0; j < surfaceGeometry.get(i).getElementsList().size(); j++) {   // ---------- each element j
+
+        for (int k = 0; k < surfaceGeometry.get(i).getElementsList().get(j).getIncidence().size(); k++) {  // -- each node node k of elem
+
+          BemNode nodeBem = (BemNode) surfaceGeometry.get(i).getElementsList().get(j).getIncidence().get(k).getNode();
+          insert = true;
+          
+          for (int l = 0; l < surfaceGeometry.get(i).getNodesList().size(); l++) {  // --------- each node from node list of surface i
+            
+            if (surfaceGeometry.get(i).getNodesList().get(l) == nodeBem) {   // --------------- check if there is a node equals to this
+              insert = false;
+              l = surfaceGeometry.get(i).getNodesList().size();
+            }
+          } //-- end if (l) each node from node list of surface i
+
+          if (insert) {
+            surfaceGeometry.get(i).getNodesList().add(nodeBem);
+          }
+        } //-- end for k (each node node k of elem)
+      }  //-- end for j  (each element of surface)
+    }  //-- end for i  (each surface)
+    
+  } //-- end of :     setListNodesToCorrepondentSurface ------------------------------------------
+  
+  
+  
+  
+}  // ====================================================================== end of class: BemMesh3D
