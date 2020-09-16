@@ -44,18 +44,22 @@ public class StgPfLancioniConstModel extends PhaseFieldStaggeredConstitutiveMode
     Tensor compDefTensor = new Tensor(2);
     compDefTensor.setTensor(compDefMatrix);
     double tr = compDefTensor.trace();
-    IMatrix activeDefMatrix = am.getActiveInternalVariablesTensor(e);
-    Tensor activeDefTensor = new Tensor(2);
-    activeDefTensor.setTensor(activeDefMatrix);
-    double actTr = activeDefTensor.trace();
     
     //Calculating the strain energies
     double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
     double v = (Double) mat.getMaterialValues(Material.POISSON);
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
     double mi = (Double) mat.getShearModulus();
-    double psi0Pos = activeDefTensor.ijdotij(activeDefTensor).getValue() - actTr * actTr / 3;
-    psi0Pos = psi0Pos * mi;
+    IMatrix identity = new IMatrix(3,3);
+    identity.setIdentity();
+    Tensor idTensor = new Tensor(2);
+    idTensor.setTensor(identity);
+    
+    Tensor deviatoricTensor = new Tensor(2);
+    deviatoricTensor.setTensor(compDefMatrix);
+    deviatoricTensor.add(idTensor.scale2(-1 * tr / 3));
+    deviatoricTensor.setValue(3, 3, 0.0);
+    double psi0Pos = mi * deviatoricTensor.ijdotij(deviatoricTensor).getValue();
     cv.put(StgPfLancioniConstModel.PSI0_POSITIVE, psi0Pos);
     
     //Updating effective crack driving force
@@ -70,11 +74,7 @@ public class StgPfLancioniConstModel extends PhaseFieldStaggeredConstitutiveMode
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y, ymax);
     
     //Calculating stress
-    IMatrix identity = new IMatrix(3,3);
-    identity.setIdentity();
     Tensor sigma = new Tensor(2);
-    Tensor idTensor = new Tensor(2);
-    idTensor.setTensor(identity);
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
     double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
     double k = lambda + 2 * mi / 3;
