@@ -108,11 +108,4 @@ public class XMarkDraw extends Draw {
     return null;
   }
 
-  /**
-   * @param args
-   */
-  public static void main(String[] args) {
-
-  }
-
 }
