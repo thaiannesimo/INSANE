@@ -58,8 +58,16 @@ public class StgPfAmorConstModel extends PhaseFieldStaggeredConstitutiveModel {
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
     double mi = (Double) mat.getShearModulus();
     double k = lambda + 2 * mi / 3;
-    double psi0Pos = activeDefTensor.ijdotij(activeDefTensor).getValue() - actTr * actTr / 3;
-    psi0Pos = psi0Pos * mi;
+    IMatrix identity = new IMatrix(3,3);
+    identity.setIdentity();
+    Tensor idTensor = new Tensor(2);
+    idTensor.setTensor(identity);
+    
+    Tensor deviatoricTensor = new Tensor(2);
+    deviatoricTensor.setTensor(compDefMatrix);
+    deviatoricTensor.add(idTensor.scale2(-1 * tr / 3));
+    deviatoricTensor.setValue(3, 3, 0.0);
+    double psi0Pos = mi * deviatoricTensor.ijdotij(deviatoricTensor).getValue();
     double aux = 0.5 * lambda * tr * actTr + mi * (2 * tr * actTr / 3 - 2 * tr * tr / 9);
     psi0Pos = psi0Pos + this.heaviside(tr) * aux;
     cv.put(StgPfAmorConstModel.PSI0_POSITIVE, psi0Pos);
@@ -76,11 +84,7 @@ public class StgPfAmorConstModel extends PhaseFieldStaggeredConstitutiveModel {
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y, ymax);
     
     //Calculating stress
-    IMatrix identity = new IMatrix(3,3);
-    identity.setIdentity();
     Tensor sigma = new Tensor(2);
-    Tensor idTensor = new Tensor(2);
-    idTensor.setTensor(identity);
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
     double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
     
