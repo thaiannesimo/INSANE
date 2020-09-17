@@ -33,14 +33,11 @@ import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 
 /**
  * A class representing an Influence Domain's tensorial-type geometry.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since September 2009, last modified October 2009
  */
 
 public abstract class Tensorial extends Geometry implements InfluenceDomain {
-
-  // private static final double ZERO = 1.0e-15;
 
   /**
    * The tensorial-type influence domain's half length sides.
@@ -56,7 +53,6 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
    * Default tensorial-type constructor.
    */
   public Tensorial() {
-    // System.out.println("Tensorial constructor");
     side = new IVector(3);
     setDomain(3);
   }
@@ -71,66 +67,10 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
     return this.label;
   }
 
-  // /**
-  // * Gets the influence domain sides.
-  // * @param i the index.
-  // * @return the half length of the i-th side of the geometry of this
-  // influence domain.
-  // */
-  // public abstract double getSide(int i);
-  //
-  // /**
-  // * Sets the i-th side's half length of this influence domain.
-  // * @param i The index.
-  // * @param length The half length of the i-th side of this influence domain.
-  // */
-  // public abstract void setSide(int i, double length);
-  //
-  // /**
-  // * Gets the influence domain side along x-axis.
-  // * @return the half length of the side X of the geometry of this influence
-  // domain.
-  // */
-  // public abstract double getSideX();
-  //
-  // /**
-  // * Sets the half length of the x-axis of this influence domain.
-  // * @param sideX The half length of side X of this influence domain.
-  // */
-  // public abstract void setSideX(double sideX);
-  //
-  // /**
-  // * Gets the influence domain side along y-axis.
-  // * @return the half length of the side Y of the geometry of this influence
-  // domain.
-  // */
-  // public abstract double getSideY();
-  //
-  // /**
-  // * Sets the length of the y-axis of this influence domain.
-  // * @param sideY The half length of side y of this influence domain.
-  // */
-  // public abstract void setSideY(double sideY);
-  //
-  // /**
-  // * Gets the influence domain side along Z-axis.
-  // * @return the half length of the side Z of the geometry of this influence
-  // domain.
-  // */
-  // public abstract double getSideZ();
-  //
-  // /**
-  // * Sets the length of the z-axis of this influence domain.
-  // * @param sideZ The half length of side z of this influence domain.
-  // */
-  // public abstract void setSideZ(double sideZ);
-
   /**
    * Gets the influence domain sides.
-   * 
    * @param i the index.
-   * @return the half length of the i-th side of the geometry of this influence
-   *         domain.
+   * @return the half length of the i-th side of the geometry of this influence domain.
    */
   public double getSide(int i) {
     return this.side.getElement(i);
@@ -138,7 +78,6 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 
   /**
    * Sets the i-th side's half length of this influence domain.
-   * 
    * @param i The index.
    * @param length The half length of the i-th side of this influence domain.
    */
@@ -148,9 +87,7 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 
   /**
    * Gets the influence domain side along x-axis.
-   * 
-   * @return the half length of the side X of the geometry of this influence
-   *         domain.
+   * @return the half length of the side X of the geometry of this influence domain.
    */
   public double getSideX() {
     return this.side.getElement(0);
@@ -158,7 +95,6 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 
   /**
    * Sets the half length of the x-axis of this influence domain.
-   * 
    * @param sideX The half length of side X of this influence domain.
    */
   public void setSideX(double sideX) {
@@ -167,9 +103,7 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 
   /**
    * Gets the influence domain side along y-axis.
-   * 
-   * @return the half length of the side Y of the geometry of this influence
-   *         domain.
+   * @return the half length of the side Y of the geometry of this influence domain.
    */
   public double getSideY() {
     return this.side.getElement(1);
@@ -177,7 +111,6 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 
   /**
    * Sets the length of the y-axis of this influence domain.
-   * 
    * @param sideY The half length of side y of this influence domain.
    */
   public void setSideY(double sideY) {
@@ -186,9 +119,7 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 
   /**
    * Gets the influence domain side along Z-axis.
-   * 
-   * @return the half length of the side Z of the geometry of this influence
-   *         domain.
+   * @return the half length of the side Z of the geometry of this influence domain.
    */
   public double getSideZ() {
     return this.side.getElement(2);
@@ -196,7 +127,6 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 
   /**
    * Sets the length of the z-axis of this influence domain.
-   * 
    * @param sideZ The half length of side z of this influence domain.
    */
   public void setSideZ(double sideZ) {
@@ -206,6 +136,15 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
   @Override
   public double getRho(int i) {
     return this.getSide(i) * getAlpha();
+  }
+
+  @Override
+  public double getRho() {
+    double sum = 0.0;
+    for (int i = 0; i < getDomain(); i++) {
+      sum += getSide(i);
+    }
+    return (sum / getDomain());
   }
 
   @Override
@@ -229,10 +168,8 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
     double[] b = x.getCoords();
     boolean inside = true;
 
-    // TODO Which criteria should be used? Border cases
-    // loops over each side
+    // TODO Which criteria should be used? Border cases loops over each side
     for (int i = 0; i < getDomain(); i++) {
-      // inside = inside && ((getSide(i) - Math.abs(b[i] - c[i])) >= 1.0e-16);
       inside = (inside && (Math.abs(b[i] - c[i]) <= getSide(i)));
     }
     return inside;
@@ -248,7 +185,6 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 
     for (int i = 0; i < getDomain(); i++) {
       if (getSide(i) > 0) {
-        // r = Math.abs(b[i] - c[i]) / getSide(i);
         r = Math.abs(b[i] - c[i]) / getRho(i);
         w *= wf.getValue(r);
       } else {
@@ -273,7 +209,6 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
     double[] c = center.getCoords();
 
     for (int i = 0; i < n; i++) {
-      // r = Math.abs(b[i] - c[i]) / getSide(i);
       r = Math.abs(b[i] - c[i]) / getRho(i);
       w.setElement(i, wf.getValue(r));
       tw.setElement(i, 1.0);
@@ -290,14 +225,11 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
     for (int i = 0; i < n; i++) {
       d = b[i] - c[i];
       ad = Math.abs(d);
-      // if (ad <= ZERO) {
       if (ad == 0.0) {
         jac = 0.0;
       } else {
-        // jac = (d / ad) / getSide(i);
         jac = (d / ad) / getRho(i);
       }
-      // r = ad / getSide(i);
       r = ad / getRho(i);
       dw.setElement(i, tw.getElement(i) * wf.getFirstDerivativeValue(r) * jac);
     }
@@ -310,19 +242,9 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
     double[] c = center.getCoords();
     double[] s = { 0, 0, 0 };
     for (int i = 0; i < getDomain(); i++) {
-      // s.setElement(i, (b[i] - c[i]) / getSide(i));
-      // s[i] = (b[i] - c[i]) / getSide(i);
       s[i] = (b[i] - c[i]) / getRho(i);
     }
     return new IPoint3d(s);
   }
 
-  @Override
-  public double getRho() {
-    double sum = 0.0;
-    for (int i = 0; i < getDomain(); i++) {
-      sum += getSide(i);
-    }
-    return (sum / getDomain());
-  }
 }

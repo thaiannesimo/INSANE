@@ -116,7 +116,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
   private ViewState state;
   private ResourceBundle bundle;
 
-  private String vertexID;
+  private String vertexId;
   private IPoint3d center;
   private double ray;
   private double coordX;
@@ -138,12 +138,10 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
     this.state = ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // ************************************************************************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -174,8 +172,6 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelCenterDecision.setBounds(5, 5, 251, 59);
     getContentPane().add(panelCenterDecision);
-
-    // ************************************************************************************************************************************
 
     // center by vertex radio button
     centerByVertexRadioButton = new JRadioButton();
@@ -251,8 +247,6 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
     panelCenterDecision.add(centerByCoordsRadioButton);
     centerByCoordsRadioButton.setBounds(5, 34, 230, 20);
 
-    // ************************************************************************************************************************************
-
     // panel center by vertex
     panelCenterByVertex = new JPanel();
     panelCenterByVertex.setLayout(null);
@@ -263,7 +257,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 
     // vertex for center label
     labelCenterV = new JLabel();
-    labelCenterV.setText(bundle.getString("dlgVertexID"));
+    labelCenterV.setText(bundle.getString("dlgVertexId"));
     labelCenterV.setFont(new Font("Arial", Font.PLAIN, 11));
     panelCenterByVertex.add(labelCenterV);
     labelCenterV.setBounds(10, 15, 65, 25);
@@ -296,18 +290,18 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent event) {
 
-        vertexID = fieldForCenterV.getText().trim();
+        vertexId = fieldForCenterV.getText().trim();
         ray = Double.parseDouble(fieldForRay1.getText());
 
         for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-          if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexID.trim())) {
+          if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexId.trim())) {
             center = dataStructure.getVerticesList().get(i).getCoords();
             dataStructure.getVerticesList().get(i).setCtrlVertex(true);
             dataStructure.getVerticesList().get(i).setNotMovable(true);
           }
         }
 
-        if ((center != null) & (vertexID != null) & (ray != 0)) {
+        if ((center != null) & (vertexId != null) & (ray != 0)) {
 
           create();
 
@@ -325,8 +319,6 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
         da.display();
       }
     });
-
-    // ************************************************************************************************************************************
 
     // panel center by coords
     panelCenterByCoords = new JPanel();
@@ -406,8 +398,8 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
         center = new IPoint3d(coordX, coordY, coordZ);
 
         if ((center != null) & (ray != 0)) {
-          ConstructVertex opMVc = new ConstructVertex(dataStructure);
-          opMVc.addVertex(center);
+          ConstructVertex opMvc = new ConstructVertex(dataStructure);
+          opMvc.addVertex(center);
 
           dataStructure.getVertex(center).setCtrlVertex(true);
           dataStructure.getVertex(center).setNotMovable(true);
@@ -436,8 +428,6 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
       }
     });
 
-    // ************************************************************************************************************************************
-
     // panel point position
     panelPointPosition = new JPanel();
     panelPointPosition.setLayout(null);
@@ -446,16 +436,12 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
     panelPointPosition.setBounds(5, 185, 124, 59);
     getContentPane().add(panelPointPosition);
 
-    // ************************************************************************************************************************************
-
     // fill polygon check box
     fillPolyCheckBox = new JCheckBox();
     fillPolyCheckBox.setText(bundle.getString("dlgFill"));
     fillPolyCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
     getContentPane().add(fillPolyCheckBox);
     fillPolyCheckBox.setBounds(10, 243, 250, 25);
-
-    // ************************************************************************************************************************************
 
     // right position radio button
     rightRadioButton = new JRadioButton();
@@ -545,8 +531,6 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
     panelPointPosition.add(downRadioButton);
     downRadioButton.setBounds(65, 32, 53, 20);
 
-    // ************************************************************************************************************************************
-
     // initial position set on "down"
     downRadioButton.setSelected(true);
     pos = 75;
@@ -575,8 +559,6 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
     // initial selection on "fill polygon"
     fillPolyCheckBox.setSelected(true);
 
-    // ************************************************************************************************************************************
-
     // close button
     closeButton = new JButton();
     closeButton.setText(bundle.getString("dlgClose"));
@@ -590,10 +572,8 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
       }
     });
 
-  } // end of initComponents
-
-  // ************************************************************************************************************************************
-
+  }
+  
   /**
    * The method disposes this dialog.
    */
@@ -605,15 +585,12 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
   public void actionPerformed(ActionEvent e) {
   }
 
-  // ************************************************************************************************************************************
-
   /**
    * This method calculates and creates the new vertex for the edge and also the
    * edge itself.
    */
   private void create() {
 
-    ConstructVertex opMV = new ConstructVertex(dataStructure);
     IPoint3d p = new IPoint3d();
     if (pos == 0) {
       p.setX(center.getX() + ray);
@@ -635,20 +612,20 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
       p.setY(center.getX() - ray);
       p.setZ(center.getZ());
     }
-    opMV.addVertex(p);
+
+    ConstructVertex opMv = new ConstructVertex(dataStructure);
+    opMv.addVertex(p);
 
     Circle curve = new Circle(center, p);
     Vertex vertex = dataStructure.getVerticesList().getLast();
 
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    opME.addEdge(vertex, vertex, curve);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(vertex, vertex, curve);
 
     this.edge = dataStructure.getEdgesList().getLast();
 
     controller.setModel(dataStructure);
   }
-
-  // ************************************************************************************************************************************
 
   /**
    * This method makes a circular face using the circular shape.
@@ -677,8 +654,8 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
       LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
       heList = dataStructure.getHalfEdgesToFace(circleEdgesList);
 
-      ConstructFace opMF = new ConstructFace(dataStructure);
-      opMF.addFace(heList);
+      ConstructFace opMf = new ConstructFace(dataStructure);
+      opMf.addFace(heList);
 
       dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
       dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
@@ -688,4 +665,4 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
     }
   }
 
-} // end
+}

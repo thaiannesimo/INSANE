@@ -33,23 +33,21 @@ import java.util.Observer;
 
 /**
  * A class representing a Linear Solver.
- * 
- * @author
- * @since
  */
 
 public class InfluenceLine extends SteadyState implements Observer, Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** Barras que serao percorridas pela carga movel. */
+  /**
+   * Elements which will be load by moving load.
+   **/
   private String[] loadingPath;
 
   private double increment;
 
   /**
-   * Secoes adicionais para o calculo da carga incrementalem que se deseja obter
-   * a linha de influencia.
+   * Additional sections for incremental load analysis.
    */
   private HashMap<String, double[]> sectionsMap = new HashMap<String, double[]>();
 
@@ -64,27 +62,31 @@ public class InfluenceLine extends SteadyState implements Observer, Serializable
   }
 
   /**
-   * @param a increment.
+   * Sets increment.
+   * @param a increment
    */
   public void setIncrement(double a) {
     this.increment = a;
   }
 
   /**
-   * @return Increment.
+   * Returns Increment.
+   * @return Increment
    */
   public double getIncrement() {
     return this.increment;
   }
 
   /**
-   * @return loading path.
+   * Returns loading path.
+   * @return loading path
    */
   public String[] getLoadingPath() {
     return loadingPath;
   }
 
   /**
+   * Sets loading path.
    * @param loadingPath loading path.
    */
   public void setLoadingPath(String[] loadingPath) {
@@ -92,27 +94,31 @@ public class InfluenceLine extends SteadyState implements Observer, Serializable
   }
 
   /**
-   * @return sections map.
+   * Returns sections map.
+   * @return sections map
    */
   public HashMap<String, double[]> getSectionsMap() {
     return sectionsMap;
   }
 
   /**
-   * @param sectionsMap sections map.
+   * Sets sections map.
+   * @param sectionsMap sections map
    */
   public void setSectionsMap(HashMap<String, double[]> sectionsMap) {
     this.sectionsMap = sectionsMap;
   }
 
   /**
-   * @return elements keys.
+   * Returns elements keys.
+   * @return elements keys
    */
   public ArrayList<String> getElmKeys() {
     return elmKeys;
   }
 
   /**
+   * Sets keys.
    * @param keys keys.
    */
   public void setKeys(ArrayList<String> keys) {
@@ -120,14 +126,16 @@ public class InfluenceLine extends SteadyState implements Observer, Serializable
   }
 
   /**
-   * @return section.
+   * Returns section.
+   * @return section
    */
   public ArrayList<Double> getSection() {
     return section;
   }
 
   /**
-   * @param section section.
+   * Sets section.
+   * @param section section
    */
   public void setSection(ArrayList<Double> section) {
     this.section = section;

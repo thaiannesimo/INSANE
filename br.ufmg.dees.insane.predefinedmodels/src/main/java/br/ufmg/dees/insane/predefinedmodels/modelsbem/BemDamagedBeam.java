@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingLayer;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
@@ -54,25 +54,21 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemDamagedBeam class.
+ **/
 public class BemDamagedBeam extends BemModelInstance {
 
   private static double dE = 20000.0;
   private static double dNu = 0.2;
-
-  // ----------------------------------------------
 
   private static Double length = 2000.0;
   private static Double height = 300.0;
 
   private static Double q = 1.0;
 
-  // ----------------------------------------------
-
   private static int nunFactorlessElementsL = 4;
   private static int nunFactorlessElementsH = 1;
-
-  // ----------------------------------------------
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -97,13 +93,13 @@ public class BemDamagedBeam extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       return true;
     }
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
 
@@ -130,8 +126,7 @@ public class BemDamagedBeam extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 
@@ -195,28 +190,13 @@ public class BemDamagedBeam extends BemModelInstance {
     AreaMeshingLayer finalLayer = new AreaMeshingLayer(rB.getElementsList());
     AreaMeshingLayer leftLayer = new AreaMeshingLayer(rC.getElementsList());
 
-    GeometrySurface faceA = new GeometrySurface("sA", initialLayer, rightLayer, finalLayer, leftLayer,
-        rA.getElementType());
+    GeometrySurface faceA = new GeometrySurface("sA", initialLayer, rightLayer, finalLayer, leftLayer, rA.getElementType());
 
     surfacesGeometryI.add(faceA);
 
     // ------------------------------------
 
   }
-
-  // @Override
-  // public void setParticularBoundaryConditions(ArrayList<BemMesh>
-  // boundaryMesh) {
-  //
-  // BemMesh boundaryI = boundaryMesh.get(0);
-  // BemModel model = boundaryI.getModel();
-  //
-  // BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new
-  // IPoint3d(length, 0.5 * height), Mesh.BPV_TT);
-  // BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new
-  // IPoint3d(0.0, 0.5 * height), Mesh.BPV_FT);
-  //
-  // }
 
   @Override
   public void setUpInternalControlNodesForTests(BemModel model) {
@@ -247,69 +227,21 @@ public class BemDamagedBeam extends BemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
 
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("A", edgesGeometryI), Solver.getBoundaryLambda(),
-        Solver.getBoundaryLambda(), 1.0);
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.getBoundaryLambda(),
-        Solver.getBoundaryLambda());
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("C", edgesGeometryI), Solver.getBoundaryLambda());
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), Solver.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("A", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda(), SolverPreDefinedModel.getBoundaryLambda(), 1.0);
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, SolverPreDefinedModel.getBoundaryLambda(), SolverPreDefinedModel.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("C", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
 
   }
-
-  // @Override
-  // public void setDifferentMaterialOnNodesDgn(BemModel model) {
-  //
-  // double dx = 0.08334;
-  //
-  // double xi = (length / 2.0) - (length * dx);
-  // double xf = (length / 2.0) + (length * dx);
-  //
-  // double yi = -1.00000 * height;
-  // double yf = +0.50001 * height;
-  //
-  // ListIterator<Node> nodesList = model.getNodesList().listIterator();
-  // while (nodesList.hasNext()) {
-  //
-  // BemNode node = (BemNode) nodesList.next();
-  //
-  // if (node.getPoint().getX() > xi && node.getPoint().getX() < xf &&
-  // node.getPoint().getY() > yi && node.getPoint().getY() < yf) {
-  //
-  // if (model.getMaterialsList().get(1) != null) {
-  //
-  // AnalysisModel am = model.getGlobalAnalysisModel();
-  // Material mat = model.getMaterialsList().get(1);
-  //
-  // PrescribedDegeneration dgn = new PrescribedDegeneration();
-  // dgn.setOriginalLabel("PrescribedDegeneration");
-  // dgn.setMaterial(mat);
-  // Representation rep = new
-  // Representation(model.getConstitutiveModelsList().get(0), am);
-  // rep.init();
-  // rep.setCartesianCoords(node.getPoint());
-  // rep.getCm().init(rep.getPreviousVariables(),
-  // rep.getConstitutiveVariables(), am, mat);
-  // dgn.setRepresentation(rep);
-  //
-  // node.setDgn(dgn);
-  //
-  // }
-  //
-  // }
-  //
-  // }
-  //
-  // }
 
   @Override
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
-    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
       double dispTotalFactor = -1.5;
       String nodeControl = "15";
       int directionControl = 2;
-      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl,
-          directionControl, solution);
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
       return true;
     }
 

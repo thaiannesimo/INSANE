@@ -34,7 +34,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a shape function for the SET3 element.
- * 
  * @author Filipe Emanuel, Rodrigo Peixoto
  * @since April 2013
  */
@@ -51,52 +50,6 @@ public class BT3 extends NcsTriangular implements SubElementable, Serializable {
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 
     return getDerivedShapeFunction(g, cN, new double[] { 0.0, 0.0, 0.0 });
-
-  }
-
-  @Override
-  public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb) {
-
-    return getShapeFunction(g, lb);
-
-  }
-
-  @Override
-  public IVector getShapeFunction(double[] g, IMatrix cN) {
-    double a = g[0];
-    double b = g[1];
-
-    IVector n = new IVector(3);
-
-    double n0 = (a);
-    double n1 = (b);
-    double n2 = (1 - a - b);
-
-    n.setElement(0, n0);
-    n.setElement(1, n1);
-    n.setElement(2, n2);
-
-    return (n);
-  }
-
-  public IVector getShapeFunction(double[] g, double[] lb) {
-
-    double xi1 = g[0];
-    double xi2 = g[1];
-
-    double d1 = lb[0];
-    double d2 = lb[1];
-    double d3 = lb[2];
-
-    double c = 1.0 - d1 - d2 - d3;
-
-    IVector n = new IVector(3);
-
-    n.setElement(0, (xi1 - d1) / c);
-    n.setElement(1, (xi2 - d2) / c);
-    n.setElement(2, (1.0 - xi1 - xi2 - d3) / c);
-
-    return (n);
 
   }
 
@@ -126,6 +79,58 @@ public class BT3 extends NcsTriangular implements SubElementable, Serializable {
   }
 
   @Override
+  public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb) {
+
+    return getShapeFunction(g, lb);
+
+  }
+
+  @Override
+  public IVector getShapeFunction(double[] g, IMatrix cN) {
+    double a = g[0];
+    double b = g[1];
+
+    IVector n = new IVector(3);
+
+    double n0 = (a);
+    double n1 = (b);
+    double n2 = (1 - a - b);
+
+    n.setElement(0, n0);
+    n.setElement(1, n1);
+    n.setElement(2, n2);
+
+    return (n);
+  }
+
+  /**
+   * getShapeFunction.
+   * @param g g
+   * @param lb lb
+   * @return IVector
+   */
+  public IVector getShapeFunction(double[] g, double[] lb) {
+
+    double xi1 = g[0];
+    double xi2 = g[1];
+
+    double d1 = lb[0];
+    double d2 = lb[1];
+    double d3 = lb[2];
+
+    double c = 1.0 - d1 - d2 - d3;
+
+    IVector n = new IVector(3);
+
+    n.setElement(0, (xi1 - d1) / c);
+    n.setElement(1, (xi2 - d2) / c);
+    n.setElement(2, (1.0 - xi1 - xi2 - d3) / c);
+
+    return (n);
+
+  }
+
+  @Override
   public Shape getSubElementShape() {
     return new BT3();
   }
@@ -140,6 +145,12 @@ public class BT3 extends NcsTriangular implements SubElementable, Serializable {
     return 2;
   }
 
+  /**
+   * getListOfSubElementsTransformationMatrices.
+   * @param n n
+   * @param lb lb
+   * @return ArrayList
+   */
   public ArrayList<IMatrix> getListOfSubElementsTransformationMatrices(int n, double[] lb) {
 
     // This method creates transformation matrices for subelements in regular

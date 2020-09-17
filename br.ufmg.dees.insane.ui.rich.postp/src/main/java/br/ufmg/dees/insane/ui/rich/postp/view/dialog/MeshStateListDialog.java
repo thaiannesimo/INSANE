@@ -59,6 +59,7 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 
 /**
+ * MeshStateListDialog class.
  * @author Samuel Penna, Roque Pitangueira
  * @since March 2007
  */
@@ -112,8 +113,7 @@ public class MeshStateListDialog extends JDialog {
     this.keysList = keys;
     this.keysList[keysList.length - 1] = "";
     this.state = (PostpViewState) ((PostpView) ((IView) this.intFrame.getView())).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
-        parent.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPostp", parent.getLocale());
     new Thread(new Runnable() {
       public void run() {
         init();
@@ -140,8 +140,6 @@ public class MeshStateListDialog extends JDialog {
 
     constraints = new GridBagConstraints();
 
-    JPanel listPane = new JPanel();
-
     panelList = new JList<String>(keysList);
     panelList.setSize(100, 100);
     panelList.setBackground(Color.BLACK);
@@ -152,6 +150,8 @@ public class MeshStateListDialog extends JDialog {
     panelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     panelList.setAutoscrolls(true);
     scroll = new JScrollPane(panelList);
+    
+    JPanel listPane = new JPanel();
     listPane.add(scroll);
 
     copyButton1 = new JButton(bundle.getString("dlgMeshStateCopy"));
@@ -363,7 +363,7 @@ public class MeshStateListDialog extends JDialog {
   }
 
   /**
-   * 
+   * view method.
    */
   public void view() {
     this.state.setDeformedOn(true);

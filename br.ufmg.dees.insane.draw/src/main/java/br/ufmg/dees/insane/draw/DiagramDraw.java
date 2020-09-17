@@ -59,9 +59,9 @@ public class DiagramDraw extends Draw {
   private float width = 1.0f;
   private boolean fillOnOff = false;
   private boolean lineOnOff = true;
-  // private GLUT glut = new GLUT();
 
   /**
+   * Constructor.
    * @param points points
    * @param vi initial point
    * @param vf final point
@@ -97,66 +97,7 @@ public class DiagramDraw extends Draw {
 
       gl.glEnd();
       gl.glFlush();
-
     }
-
-    // for (int i = 0; i < values.size(); i++) {
-    // IPoint3d v = toGlobal(values.get(i));
-    //
-    // float x = (float) (v.getX());
-    // float y = (float) (v.getY());
-    // float z = (float) (v.getZ());
-    //
-    // NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-    // numberFormat.setMaximumFractionDigits(3);
-    //
-    //
-    // gl.glRasterPos3f((float) x, (float) y, (float) z);
-    // glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + "(" +
-    // numberFormat.format(values.get(i).getX()) + ", " +
-    // numberFormat.format(values.get(i).getY()) + ")");
-    //
-    // }
-
-    // for (int i = 0; i < points.size(); i++) {
-    // IPoint3d v = toGlobal(points.get(i));
-    //
-    // float x = (float) (v.getX());
-    // float y = (float) (v.getY());
-    // float z = (float) (v.getZ());
-    //
-    // NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-    // numberFormat.setMaximumFractionDigits(3);
-    //
-    //
-    // gl.glRasterPos3f((float) x, (float) y, (float) z);
-    // glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + "(" +
-    // numberFormat.format(points.get(i).getX()) + ", " +
-    // numberFormat.format(points.get(i).getY()) + ")");
-    //
-    // }
-
-    // if (fillOnOff) {
-    // gl.glEnable(GL2.GL_BLEND);
-    // gl.glBlendFunc(GL2.GL_SRC_ALPHA, GL2.GL_ONE);
-    //
-    // gl.glBegin(GL2.GL_POLYGON);
-    // float[] colors = new float[3];
-    // this.getColor().getRGBColorComponents(colors);
-    // gl.glColor4f(colors[0], colors[1], colors[2], 0.4f);
-    //
-    // gl.glVertex3d(vi.getX(), vi.getY(), vi.getZ());
-    // for (int i = 0; i < points.size(); i++) {
-    // IPoint3d p = toGlobal(points.get(i));
-    // gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-    // }
-    // gl.glVertex3d(vf.getX(), vf.getY(), vf.getZ());
-    // gl.glEnd();
-    //
-    // gl.glEnable(GL2.GL_DEPTH_TEST);
-    // gl.glDisable(GL2.GL_BLEND);
-    // gl.glFlush();
-    // }
   }
 
   /**
@@ -402,6 +343,7 @@ public class DiagramDraw extends Draw {
   }
 
   /**
+   * Returns values along the diagram.
    * @return values along the diagram
    */
   public ArrayList<IPoint3d> getValues() {
@@ -409,6 +351,7 @@ public class DiagramDraw extends Draw {
   }
 
   /**
+   * Sets values along the diagram.
    * @param values values
    */
   public void setValues(ArrayList<IPoint3d> values) {

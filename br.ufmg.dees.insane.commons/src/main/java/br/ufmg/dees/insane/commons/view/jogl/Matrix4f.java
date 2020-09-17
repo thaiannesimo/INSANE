@@ -89,6 +89,7 @@ public class Matrix4f {
   }
 
   /**
+   * get method.
    * @param dest get the matrix elements
    */
   public void get(float[] dest) {
@@ -170,17 +171,14 @@ public class Matrix4f {
   }
 
   /**
+   * setRotation.
    * @param q1 sets the rotation.
    */
   void setRotation(Quat4f q1) {
-    float n, s;
-    float xs, ys, zs;
-    float wx, wy, wz;
-    float xx, xy, xz;
-    float yy, yz, zz;
+    float n;
+    float s;
 
     n = (q1.getX() * q1.getX()) + (q1.getY() * q1.getY()) + (q1.getZ() * q1.getZ()) + (q1.getW() * q1.getW());
-    // s = (n > 0.0f) ? (2.0f / n) : 0.0f;
 
     if (n > 0.0f) {
       s = (2.0f / n);
@@ -188,18 +186,18 @@ public class Matrix4f {
       s = 0.0f;
     }
 
-    xs = q1.getX() * s;
-    ys = q1.getY() * s;
-    zs = q1.getZ() * s;
-    wx = q1.getW() * xs;
-    wy = q1.getW() * ys;
-    wz = q1.getW() * zs;
-    xx = q1.getX() * xs;
-    xy = q1.getX() * ys;
-    xz = q1.getX() * zs;
-    yy = q1.getY() * ys;
-    yz = q1.getY() * zs;
-    zz = q1.getZ() * zs;
+    final float xs = q1.getX() * s;
+    final float ys = q1.getY() * s;
+    final float zs = q1.getZ() * s;
+    final float wx = q1.getW() * xs;
+    final float wy = q1.getW() * ys;
+    final float wz = q1.getW() * zs;
+    final float xx = q1.getX() * xs;
+    final float xy = q1.getX() * ys;
+    final float xz = q1.getX() * zs;
+    final float yy = q1.getY() * ys;
+    final float yz = q1.getY() * zs;
+    final float zz = q1.getZ() * zs;
 
     m00 = 1.0f - (yy + zz);
     m01 = xy - wz;
@@ -220,6 +218,7 @@ public class Matrix4f {
   }
 
   /**
+   * set.
    * @param m1 sets the matrix.
    */
   public final void set(Matrix4f m1) {
@@ -239,36 +238,6 @@ public class Matrix4f {
     m31 = m1.m31;
     m32 = m1.m32;
     m33 = m1.m33;
-  }
-
-  /**
-   * Sets the value of this matrix to the result of multiplying the two argument
-   * matrices together.
-   * 
-   * @param m1 the first matrix
-   * @param m2 the second matrix
-   */
-  public final void mul(Matrix4f m1, Matrix4f m2) {
-    // alias-safe way.
-    set(m1.m00 * m2.m00 + m1.m01 * m2.m10 + m1.m02 * m2.m20 + m1.m03 * m2.m30,
-        m1.m00 * m2.m01 + m1.m01 * m2.m11 + m1.m02 * m2.m21 + m1.m03 * m2.m31,
-        m1.m00 * m2.m02 + m1.m01 * m2.m12 + m1.m02 * m2.m22 + m1.m03 * m2.m32,
-        m1.m00 * m2.m03 + m1.m01 * m2.m13 + m1.m02 * m2.m23 + m1.m03 * m2.m33,
-
-        m1.m10 * m2.m00 + m1.m11 * m2.m10 + m1.m12 * m2.m20 + m1.m13 * m2.m30,
-        m1.m10 * m2.m01 + m1.m11 * m2.m11 + m1.m12 * m2.m21 + m1.m13 * m2.m31,
-        m1.m10 * m2.m02 + m1.m11 * m2.m12 + m1.m12 * m2.m22 + m1.m13 * m2.m32,
-        m1.m10 * m2.m03 + m1.m11 * m2.m13 + m1.m12 * m2.m23 + m1.m13 * m2.m33,
-
-        m1.m20 * m2.m00 + m1.m21 * m2.m10 + m1.m22 * m2.m20 + m1.m23 * m2.m30,
-        m1.m20 * m2.m01 + m1.m21 * m2.m11 + m1.m22 * m2.m21 + m1.m23 * m2.m31,
-        m1.m20 * m2.m02 + m1.m21 * m2.m12 + m1.m22 * m2.m22 + m1.m23 * m2.m32,
-        m1.m20 * m2.m03 + m1.m21 * m2.m13 + m1.m22 * m2.m23 + m1.m23 * m2.m33,
-
-        m1.m30 * m2.m00 + m1.m31 * m2.m10 + m1.m32 * m2.m20 + m1.m33 * m2.m30,
-        m1.m30 * m2.m01 + m1.m31 * m2.m11 + m1.m32 * m2.m21 + m1.m33 * m2.m31,
-        m1.m30 * m2.m02 + m1.m31 * m2.m12 + m1.m32 * m2.m22 + m1.m33 * m2.m32,
-        m1.m30 * m2.m03 + m1.m31 * m2.m13 + m1.m32 * m2.m23 + m1.m33 * m2.m33);
   }
 
   /**
@@ -310,4 +279,35 @@ public class Matrix4f {
     this.m32 = m32;
     this.m33 = m33;
   }
+  
+  /**
+   * Sets the value of this matrix to the result of multiplying the two argument
+   * matrices together.
+   * 
+   * @param m1 the first matrix
+   * @param m2 the second matrix
+   */
+  public final void mul(Matrix4f m1, Matrix4f m2) {
+    // alias-safe way.
+    set(m1.m00 * m2.m00 + m1.m01 * m2.m10 + m1.m02 * m2.m20 + m1.m03 * m2.m30,
+        m1.m00 * m2.m01 + m1.m01 * m2.m11 + m1.m02 * m2.m21 + m1.m03 * m2.m31,
+        m1.m00 * m2.m02 + m1.m01 * m2.m12 + m1.m02 * m2.m22 + m1.m03 * m2.m32,
+        m1.m00 * m2.m03 + m1.m01 * m2.m13 + m1.m02 * m2.m23 + m1.m03 * m2.m33,
+
+        m1.m10 * m2.m00 + m1.m11 * m2.m10 + m1.m12 * m2.m20 + m1.m13 * m2.m30,
+        m1.m10 * m2.m01 + m1.m11 * m2.m11 + m1.m12 * m2.m21 + m1.m13 * m2.m31,
+        m1.m10 * m2.m02 + m1.m11 * m2.m12 + m1.m12 * m2.m22 + m1.m13 * m2.m32,
+        m1.m10 * m2.m03 + m1.m11 * m2.m13 + m1.m12 * m2.m23 + m1.m13 * m2.m33,
+
+        m1.m20 * m2.m00 + m1.m21 * m2.m10 + m1.m22 * m2.m20 + m1.m23 * m2.m30,
+        m1.m20 * m2.m01 + m1.m21 * m2.m11 + m1.m22 * m2.m21 + m1.m23 * m2.m31,
+        m1.m20 * m2.m02 + m1.m21 * m2.m12 + m1.m22 * m2.m22 + m1.m23 * m2.m32,
+        m1.m20 * m2.m03 + m1.m21 * m2.m13 + m1.m22 * m2.m23 + m1.m23 * m2.m33,
+
+        m1.m30 * m2.m00 + m1.m31 * m2.m10 + m1.m32 * m2.m20 + m1.m33 * m2.m30,
+        m1.m30 * m2.m01 + m1.m31 * m2.m11 + m1.m32 * m2.m21 + m1.m33 * m2.m31,
+        m1.m30 * m2.m02 + m1.m31 * m2.m12 + m1.m32 * m2.m22 + m1.m33 * m2.m32,
+        m1.m30 * m2.m03 + m1.m31 * m2.m13 + m1.m32 * m2.m23 + m1.m33 * m2.m33);
+  }
+
 }

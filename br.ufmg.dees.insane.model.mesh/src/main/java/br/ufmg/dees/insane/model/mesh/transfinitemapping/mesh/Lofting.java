@@ -39,8 +39,8 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
+ * Lofting class.
  * @author gabriel
- * 
  */
 public class Lofting {
 
@@ -48,7 +48,8 @@ public class Lofting {
   private LinkedList<Edge> outerEdges = null;
 
   /**
-   * @param transfiniteMeshConstructor
+   * Constructor.
+   * @param transfiniteMeshConstructor transfiniteMeshConstructor
    */
   public Lofting(TransfiniteMapping transfiniteMeshConstructor) {
     super();
@@ -57,6 +58,7 @@ public class Lofting {
   }
 
   /**
+   * Returns dataStructure.
    * @return dataStructure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -64,13 +66,15 @@ public class Lofting {
   }
 
   /**
-   * @param dataStructure
+   * Sets DataStructure.
+   * @param dataStructure dataStructure
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     this.dataStructure = dataStructure;
   }
 
   /**
+   * Returns outerEdges.
    * @return outerEdges
    */
   public LinkedList<Edge> getOuterEdges() {
@@ -78,17 +82,19 @@ public class Lofting {
   }
 
   /**
-   * @param outerEdges
+   * Sets OuterEdges.
+   * @param outerEdges outerEdges
    */
   public void setOuterEdges(LinkedList<Edge> outerEdges) {
     this.outerEdges = outerEdges;
   }
 
   /**
-   * @param c1
-   * @param c2
-   * @param h
-   * @param t
+   * Generates Mesh.
+   * @param c1 curve 1
+   * @param c2 curve 2
+   * @param h h
+   * @param t t
    */
   public void generateMesh(Curve c1, Curve c2, int h, int t) {
 
@@ -137,16 +143,14 @@ public class Lofting {
     for (int i = 1; i < t + 1; i++) {
       for (int j = 1; j < h + 1; j++) {
         int nElement = (i - 1) * h + j;
-        Loop loopAux = new Loop("%inElement");
 
         Vertex knot1 = new Vertex();
-        Vertex knot2 = new Vertex();
-        Vertex knot3 = new Vertex();
-        Vertex knot4 = new Vertex();
-
         knot1 = this.getDataStructure().getVerticesList().get(indexList[nElement + i - 2]);
+        Vertex knot2 = new Vertex();
         knot2 = this.getDataStructure().getVerticesList().get(indexList[nElement + i - 1]);
+        Vertex knot3 = new Vertex();
         knot3 = this.getDataStructure().getVerticesList().get(indexList[nElement + i + h]);
+        Vertex knot4 = new Vertex();
         knot4 = this.getDataStructure().getVerticesList().get(indexList[nElement + i + h - 1]);
 
         Edge newEdge1 = new Edge(knot1, knot2);
@@ -229,6 +233,7 @@ public class Lofting {
         LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
         heList = dataStructure.getHalfEdgesToFace(aux);
 
+        Loop loopAux = new Loop("%inElement");
         loopAux.setHalfEdgeList(heList);
 
         heList.get(0).setLoop(loopAux);

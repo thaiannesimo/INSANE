@@ -138,8 +138,8 @@ public class ContoursElementLayersResultsComposer implements Composable {
             Face t = polygons.get(k);
 
             boolean isLine = false;
-            String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-            String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+            String aux = (String) t.getSolid().getValue("AnalysisModel");
+            String aux1 = (String) t.getSolid().getValue("Shape");
             if (aux.trim().equals("TimoshenkoSpaceFrame")) {
               isLine = true;
             } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
@@ -221,6 +221,7 @@ public class ContoursElementLayersResultsComposer implements Composable {
   }
 
   /**
+   * drawDiscontinuousContours.
    * @param gl jogl Graphic library.
    */
   private void drawDiscontinuousContours(GL2 gl) {
@@ -230,8 +231,6 @@ public class ContoursElementLayersResultsComposer implements Composable {
       float inc = 1.0f;
       // This "for" is in regressive way
       for (int j = (contoursList.size() - 2); j > 0; j--) {
-        Contour contour = contoursList.get(j - 1);
-        Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
 
         gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
         gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -239,8 +238,12 @@ public class ContoursElementLayersResultsComposer implements Composable {
 
         gl.glBegin(GL2.GL_POLYGON);
         float[] colorsB = new float[3];
+
+        Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
         color.getRGBColorComponents(colorsB);
         gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+        
+        Contour contour = contoursList.get(j - 1);
         for (int i = 0; i < contour.getContoursVertices().size(); i++) {
           IPoint3d p = contour.getContoursVertices().get(i);
           gl.glVertex3d(p.getX(), p.getY(), p.getZ());
@@ -256,7 +259,6 @@ public class ContoursElementLayersResultsComposer implements Composable {
       for (int j = (contoursList.size() - 2); j > 0; j--) {
         Contour contour = contoursList.get(j - 1);
         if (contour.isLine()) {
-          Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
 
           gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
           gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -264,6 +266,7 @@ public class ContoursElementLayersResultsComposer implements Composable {
           gl.glLineWidth(((PostpViewState) this.view.getViewState()).getRangeWidth());
           gl.glBegin(GL2.GL_LINES);
           float[] colorsB = new float[3];
+          Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
           color.getRGBColorComponents(colorsB);
           gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 
@@ -380,6 +383,11 @@ public class ContoursElementLayersResultsComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
@@ -436,11 +444,6 @@ public class ContoursElementLayersResultsComposer implements Composable {
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

@@ -67,7 +67,7 @@ public class JoinEdgesCommand implements Command {
     this.intFrame = parent;
     this.controller = (Controller) ((IView) parent.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getLocale());
   }
 
@@ -176,69 +176,59 @@ public class JoinEdgesCommand implements Command {
     Vertex vDelete = null;
 
     switch (type) {
-    case 1:
-      v1 = e1.getVEnd();
-      v2 = e2.getVStart();
-      vDelete = e1.getVStart();
-      break;
-    case 2:
-      v1 = e1.getVEnd();
-      v2 = e2.getVEnd();
-      vDelete = e1.getVStart();
-      break;
-    case 3:
-      v1 = e1.getVStart();
-      v2 = e2.getVEnd();
-      vDelete = e2.getVStart();
-      break;
-    case 4:
-      v1 = e1.getVStart();
-      v2 = e2.getVStart();
-      vDelete = e2.getVStart();
-      break;
-    default:
-      break;
+      case 1:
+        v1 = e1.getVEnd();
+        v2 = e2.getVStart();
+        vDelete = e1.getVStart();
+        break;
+      case 2:
+        v1 = e1.getVEnd();
+        v2 = e2.getVEnd();
+        vDelete = e1.getVStart();
+        break;
+      case 3:
+        v1 = e1.getVStart();
+        v2 = e2.getVEnd();
+        vDelete = e2.getVStart();
+        break;
+      case 4:
+        v1 = e1.getVStart();
+        v2 = e2.getVStart();
+        vDelete = e2.getVStart();
+        break;
+      default:
+        break;
     }
 
     if (v1 != null && v2 != null && vDelete != null) {
       // getting the common faces
-      ArrayList<Face> f1 = controller.getModel().getFacesWithTheEdge(e1);
-      ArrayList<Face> f2 = controller.getModel().getFacesWithTheEdge(e2);
+      ArrayList<Face> f1 = controller.getModel().getFaces(e1);
+      ArrayList<Face> f2 = controller.getModel().getFaces(e2);
       ArrayList<Face> commonFacesList = new ArrayList<Face>();
 
       for (int i = 0; i < f1.size(); i++) { // for each face of the edge 1
-        for (int j = 0; j < f2.size(); j++) { // for each face of the
-          // edge 2
+        for (int j = 0; j < f2.size(); j++) { // for each face of the edge 2
           if (f1.get(i) == f2.get(j)) { // if the faces are common
-            if (!commonFacesList.contains((Face) f1.get(i))) { // if
-              // the
-              // list
-              // doesn't
-              // have
-              // the
-              // face
-              // yet
-              commonFacesList.add(f1.get(i)); // add the face to
-              // the common faces
-              // list
+            if (!commonFacesList.contains((Face) f1.get(i))) {
+              commonFacesList.add(f1.get(i));
             }
           }
         }
       }
 
       // deleting the common vertex
-      RemoveVertex opKV = new RemoveVertex(controller.getModel());
+      RemoveVertex opKv = new RemoveVertex(controller.getModel());
       if (controller.getModel().getEdgesByVertexId(vDelete.getId()).size() <= 2) {
-        opKV.removeVertex(vDelete.getId());
+        opKv.removeVertex(vDelete.getId());
       } else {
-        RemoveEdge opKE = new RemoveEdge(controller.getModel());
-        opKE.removeEdge(e1.getId());
-        opKE.removeEdge(e2.getId());
+        RemoveEdge opKe = new RemoveEdge(controller.getModel());
+        opKe.removeEdge(e1.getId());
+        opKe.removeEdge(e2.getId());
       }
 
       // creating the new joined edge
-      ConstructEdge opME = new ConstructEdge(controller.getModel());
-      opME.addEdge(v1, v2);
+      ConstructEdge opMe = new ConstructEdge(controller.getModel());
+      opMe.addEdge(v1, v2);
       Edge edge = controller.getModel().getEdgesList().getLast();
 
       // recreating the faces (if they exist)
@@ -247,13 +237,12 @@ public class JoinEdgesCommand implements Command {
 
           // getting the original edges, without the divided edge
           ArrayList<Edge> eList = new ArrayList<Edge>();
-          String id = commonFacesList.get(j).getId();
           for (int k = 0; k < commonFacesList.get(j).getLoopList().size(); k++) {
             for (int l = 0; l < commonFacesList.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
               Edge edgeOld = commonFacesList.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
-              double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
-              double edgeID = Double.parseDouble(edge.getId().trim());
-              if (edgeOldID != edgeID) {
+              double edgeOldId = Double.parseDouble(edgeOld.getId().trim());
+              double edgeId = Double.parseDouble(edge.getId().trim());
+              if (edgeOldId != edgeId) {
                 eList.add(edgeOld);
               }
             }
@@ -265,9 +254,10 @@ public class JoinEdgesCommand implements Command {
           // recreating the old face
           LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
           heList = controller.getModel().getHalfEdgesToFace(eList);
-          ConstructFace opMF = new ConstructFace(controller.getModel());
-          opMF.addFace(heList);
-          controller.getModel().getFacesList().getLast().setIndex(id);
+          String id = commonFacesList.get(j).getId();
+          ConstructFace opMf = new ConstructFace(controller.getModel());
+          opMf.addFace(heList);
+          controller.getModel().getFacesList().getLast().setId(id);
 
         } // end of "for j"
       }
@@ -278,4 +268,4 @@ public class JoinEdgesCommand implements Command {
 
   }
 
-} // end of this class
+}

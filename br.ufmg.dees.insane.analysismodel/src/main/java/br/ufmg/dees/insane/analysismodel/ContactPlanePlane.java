@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a Line Contact analysis model with 3 DFO.
- * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since September 2012,last modified August 2012
  */
@@ -50,7 +49,7 @@ public class ContactPlanePlane extends ContactAnalysisModel {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return n * this.getNdf();
   }
 
@@ -60,7 +59,7 @@ public class ContactPlanePlane extends ContactAnalysisModel {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -68,9 +67,9 @@ public class ContactPlanePlane extends ContactAnalysisModel {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -78,7 +77,7 @@ public class ContactPlanePlane extends ContactAnalysisModel {
   }
 
   @Override
-  public boolean containsDOFlabel(String d) {
+  public boolean containsDofLabel(String d) {
     boolean b = false;
     if (d.trim().equals("Dx") || d.trim().equals("Dy")) {
       b = true;
@@ -87,7 +86,7 @@ public class ContactPlanePlane extends ContactAnalysisModel {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -104,17 +103,17 @@ public class ContactPlanePlane extends ContactAnalysisModel {
 
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-
-    IMatrix prov = new IMatrix(this.getNumberOfDOF(cN.getNumRow()), this.getNumberOfDOF(cN.getNumRow()));
+    IMatrix prov = new IMatrix(this.getNumberOfDof(cN.getNumRow()), this.getNumberOfDof(cN.getNumRow()));
     prov.setIdentity();
     return prov;
+  }
 
+  public IMatrix getTransformationMatrix(IMatrix angle) {
+    return null;
   }
 
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-
-    IMatrix matrixN = getStateVariablesOperator(d, n, c);
 
     IMatrix a = new IMatrix(2, 4);
     a.setZero();
@@ -124,8 +123,10 @@ public class ContactPlanePlane extends ContactAnalysisModel {
     a.setElement(1, 1, -1);
     a.setElement(1, 3, 1);
 
-    IMatrix b = new IMatrix(2, this.getNumberOfDOF(c.getNumRow()));
+    IMatrix b = new IMatrix(2, this.getNumberOfDof(c.getNumRow()));
     b.setZero();
+
+    IMatrix matrixN = getStateVariablesOperator(d, n, c);
     b.mul(a, matrixN);
 
     return b;
@@ -137,7 +138,7 @@ public class ContactPlanePlane extends ContactAnalysisModel {
 
     IMatrix jacobian = new IMatrix(2, 2);
     jacobian.mul(dl, cN);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 
@@ -176,14 +177,10 @@ public class ContactPlanePlane extends ContactAnalysisModel {
     return d;
   }
 
-  public IMatrix getTransformationMatrix(IMatrix angle) {
-    return null;
-  }
-
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 
-    IMatrix matrixN = new IMatrix(4, this.getNumberOfDOF(n.getSize()));
+    IMatrix matrixN = new IMatrix(4, this.getNumberOfDof(n.getSize()));
     matrixN.setZero();
 
     IMatrix l = new IMatrix(2, n.getSize());
@@ -198,7 +195,7 @@ public class ContactPlanePlane extends ContactAnalysisModel {
     }
 
     matrixN.add(l, 0, 0);
-    matrixN.add(l, 2, (int) (this.getNumberOfDOF(n.getSize()) * 0.5));
+    matrixN.add(l, 2, (int) (this.getNumberOfDof(n.getSize()) * 0.5));
 
     return matrixN;
 
@@ -214,6 +211,6 @@ public class ContactPlanePlane extends ContactAnalysisModel {
     }
     geoOp.scale(0.5);
     return geoOp;
-  };
+  }
 
 }

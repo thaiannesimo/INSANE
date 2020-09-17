@@ -28,19 +28,18 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import junit.framework.TestCase;
 
 import java.util.HashMap;
 
+import junit.framework.TestCase;
+
 /**
  * A class representing OnePointConstModelTest.
- * 
  * @author Marcos Fonseca
  * @since 02/07/2005
  */
@@ -57,7 +56,6 @@ public class OnePointConstModelTest extends TestCase {
   @Override
   protected void setUp() throws Exception {
     am = new TimoPoint();
-    // mat = new LinearElasticIsotropic(100, 10, .2);
     mat = new LinearElasticIsotropic();
     mat.setMaterialValues(Material.ELASTICITY, 100.0);
     mat.setMaterialValues(Material.SHEAR_MODULUS, 10.0);
@@ -95,7 +93,6 @@ public class OnePointConstModelTest extends TestCase {
 
   /**
    * Class under test for IMatrix mountCt().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testMountCt() throws Exception {
@@ -128,7 +125,6 @@ public class OnePointConstModelTest extends TestCase {
 
   /**
    * Class under test for IMatrix mountCs().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testMountCs() throws Exception {
@@ -159,7 +155,6 @@ public class OnePointConstModelTest extends TestCase {
 
   /**
    * Class under test for IVector mountDualInternalVariableVector().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testMountDualInternalVariableVector() throws Exception {
@@ -167,17 +162,13 @@ public class OnePointConstModelTest extends TestCase {
     resp.setElement(0, 10.0);
     resp.setElement(1, 1.0);
     resp.setElement(2, 1.0);
-    assertEquals("error", resp.getElement(0), cm.mountDualInternalVariableVector(e, am, mat, ep, pr).getElement(0),
-        0.0001);
-    assertEquals("error", resp.getElement(1), cm.mountDualInternalVariableVector(e, am, mat, ep, pr).getElement(1),
-        0.0001);
-    assertEquals("error", resp.getElement(2), cm.mountDualInternalVariableVector(e, am, mat, ep, pr).getElement(2),
-        0.0001);
+    assertEquals("error", resp.getElement(0), cm.mountDualInternalVariableVector(e, am, mat, ep, pr).getElement(0), 0.0001);
+    assertEquals("error", resp.getElement(1), cm.mountDualInternalVariableVector(e, am, mat, ep, pr).getElement(1), 0.0001);
+    assertEquals("error", resp.getElement(2), cm.mountDualInternalVariableVector(e, am, mat, ep, pr).getElement(2), 0.0001);
   }
 
   /**
    * Class under test for IMatrix mountC().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testMountC() throws Exception {

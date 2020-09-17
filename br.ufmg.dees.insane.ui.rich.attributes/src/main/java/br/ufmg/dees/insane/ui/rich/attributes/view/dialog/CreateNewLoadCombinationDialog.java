@@ -61,7 +61,8 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private JButton btnOk, btnCancel;
+  private JButton btnOk;
+  private JButton btnCancel;
   private boolean existName;
   private int optionButton = CANCEL_OPTION;
   private JTextField txtfName;
@@ -78,12 +79,9 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
    * Default constructor.
    * 
    * @param intFrame The InsaneInterfaceAttributes
-   * @param combinationsList The list of LoadCombinations of the "Set
-   *          Combinations" dialog
-   * @param usedLoadCasesList The list of used LoadCases of the "Set
-   *          Combinations" dialog
-   * @param notUsedLoadCasesList The list of not used LoadCases of the "Set
-   *          Combinations" dialog
+   * @param combinationsList The list of LoadCombinations of the "Set Combinations" dialog
+   * @param usedLoadCasesList The list of used LoadCases of the "Set Combinations" dialog
+   * @param notUsedLoadCasesList The list of not used LoadCases of the "Set Combinations" dialog
    */
   public CreateNewLoadCombinationDialog(/* General */InternalInterfaceAttributes intFrame,
       JList<String> combinationsList, JList<String> usedLoadCasesList, JList<String> notUsedLoadCasesList) {
@@ -98,8 +96,8 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
       this.combinationsNames = new ArrayList<String>();
     }
 
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getLocale());
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", intFrame.getLocale());
+    this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
     this.setTitle(bundle2.getString("dlgCNLCTitle"));
     initialize();
@@ -113,32 +111,28 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 
   /** Initializes the components of the dialog. */
   public void initialize() {
-    Dimension dimPanel = new Dimension(290, 35);
-    Dimension dimButtons = new Dimension(85, 25);
-    Dimension dimTxtFields = new Dimension(200, 20);
     Dimension dimLabels = new Dimension(50, 20);
-
     Image ico = Toolkit.getDefaultToolkit()
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
-    // ----------------------------------------------------------------------
     // Labels
     JLabel lblName = new JLabel(bundle.getString("dlgMaterial_msg9"));
     this.setDimensionComponent(lblName, dimLabels);
 
-    // ----------------------------------------------------------------------
     // TextFields
     int next = (combinationsNames.size() + 1);
     txtfName = new JTextField(bundle2.getString("dlgCNLCTitle") + " " + next);
+    Dimension dimTxtFields = new Dimension(200, 20);
     this.setDimensionComponent(txtfName, dimTxtFields);
-
-    // ----------------------------------------------------------------------
+    
     // Buttons
     btnOk = new JButton(bundle.getString("btnOk"));
+    Dimension dimButtons = new Dimension(85, 25);
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.addActionListener(new ActionListener() {
 
+      @SuppressWarnings("unlikely-arg-type")
       public void actionPerformed(ActionEvent event) {
         if (!nameExist()) {
           try {
@@ -213,10 +207,10 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
     });
     getRootPane().setDefaultButton(btnCancel);
 
-    // ----------------------------------------------------------------------
     // Panels
     JPanel panel1 = new JPanel();
     panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
+    Dimension dimPanel = new Dimension(290, 35);
     this.setDimensionComponent(panel1, dimPanel);
     panel1.add(lblName);
     panel1.add(txtfName);
@@ -227,15 +221,12 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
     panelButtons.add(btnOk);
     panelButtons.add(btnCancel);
 
-    // ----------------------------------------------------------------------
     // The Container
     container = getContentPane();
     container.setLayout(new BorderLayout());
     container.add(BorderLayout.CENTER, panel1);
     container.add(BorderLayout.SOUTH, panelButtons);
   }
-
-  // ****************************************************************************
 
   /**
    * Sets the dimensions for the components.
@@ -294,10 +285,8 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 
   }
 
-  /**
-   * @param e the event
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
   }
 
-} // end
+}

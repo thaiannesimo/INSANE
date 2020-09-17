@@ -40,9 +40,7 @@ import java.io.Serializable;
  * @version 17/04/2015
  */
 public class CrackPathVisualizable implements Visualizable, Serializable {
-  /**
-   * 
-   */
+
   private static final long serialVersionUID = 1L;
 
   private Color color;
@@ -58,7 +56,7 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
   private boolean isBlend;
   private byte labelPlace;
   private boolean isSelectable;
-  private int fontOpenGL;
+  private int fontOpenGl;
   private double offSetFactor;
 
   /**
@@ -69,7 +67,6 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
   }
 
   @Override
-
   public void setDefault() {
     color = Color.BLACK;
     label = "";
@@ -82,110 +79,93 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
     width = 1.0f;
     isSelectable = false;
     labelPlace = (byte) 1;
-    fontOpenGL = GLUT.BITMAP_HELVETICA_10;
+    fontOpenGl = GLUT.BITMAP_HELVETICA_10;
     intensity = 1.0f;
     isBlend = false;
   }
 
   @Override
-
   public Color getColor() {
     return color;
   }
 
   @Override
-
   public void setColor(Color color) {
     this.color = color;
   }
 
   @Override
-
   public String getLabel() {
     return label;
   }
 
   @Override
-
   public void setLabel(String label) {
     this.label = label;
   }
 
   @Override
-
   public Color getLabelColor() {
     return labelColor;
   }
 
   @Override
-
   public void setLabelColor(Color labelColor) {
     this.labelColor = labelColor;
   }
 
   @Override
-
   public String getLabelFontType() {
     return labelFontType;
   }
 
   @Override
-
   public void setLabelFontType(String labelFontType) {
     this.labelFontType = labelFontType;
   }
 
   @Override
-
   public int getLabelSize() {
     return labelSize;
   }
 
   @Override
-
   public void setLabelSize(int labelSize) {
     this.labelSize = labelSize;
   }
 
   @Override
-
   public byte getLabelStyle() {
     return labelStyle;
   }
 
   @Override
-
   public void setLabelStyle(byte labelStyle) {
     this.labelStyle = labelStyle;
   }
 
   @Override
-
   public boolean isLabelOn() {
     return isLabelOn;
   }
 
   @Override
-
   public void setLabelOn(boolean isLabelOn) {
     this.isLabelOn = isLabelOn;
   }
 
   @Override
-
   public boolean isOn() {
     return isOn;
   }
 
   @Override
-
   public void setIsOn(boolean isOn) {
     this.isOn = isOn;
   }
 
   /**
    * Gets the width of the edge.
-   * 
    * @return The width of the edge
    */
   public float getWidth() {
@@ -194,7 +174,6 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 
   /**
    * Sets the width of the edge.
-   * 
    * @param width The width of the edge
    */
   public void setWidth(float width) {
@@ -203,7 +182,6 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return if an edges is select or not.
-   * 
    * @return true or false
    */
   public boolean isSelectable() {
@@ -212,7 +190,6 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets if this entity is selected or not.
-   * 
    * @param isSelectable The select variable.
    */
   public void setSelectable(boolean isSelectable) {
@@ -221,7 +198,6 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the label place.
-   * 
    * @return the label place.
    */
   public byte getLabelPlace() {
@@ -230,7 +206,6 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the label place.
-   * 
    * @param labelPlace The label place.
    */
   public void setLabelPlace(byte labelPlace) {
@@ -239,23 +214,22 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 
   /**
    * Return the fontOpenGL.
-   * 
    * @return the fontOpenGL
    */
-  public int getFontOpenGL() {
-    return fontOpenGL;
+  public int getFontOpenGl() {
+    return fontOpenGl;
   }
 
   /**
-   * @param fontOpenGL the fontOpenGL to set
+   * Sets the fontOpenGL.
+   * @param fontOpenGl the fontOpenGL to set
    */
-  public void setFontOpenGL(int fontOpenGL) {
-    this.fontOpenGL = fontOpenGL;
+  public void setFontOpenGl(int fontOpenGl) {
+    this.fontOpenGl = fontOpenGl;
   }
 
   /**
    * Return the double.
-   * 
    * @return the offSetFactor the double.
    */
   public double getOffSetFactor() {
@@ -264,7 +238,6 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 
   /**
    * Set the double to offSetFactor.
-   * 
    * @param offSetFactor the offSetFactor to set
    */
   public void setOffSetFactor(double offSetFactor) {
@@ -273,7 +246,6 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 
   /**
    * Return the float.
-   * 
    * @return the intensity the float.
    */
   public float getIntensity() {
@@ -282,7 +254,6 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 
   /**
    * Set the float to intensity.
-   * 
    * @param intensity the intensity to set
    */
   public void setIntensity(float intensity) {
@@ -291,7 +262,6 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 
   /**
    * Return the boolean.
-   * 
    * @return the isBlend the boolean.
    */
   public boolean isBlend() {
@@ -300,7 +270,6 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 
   /**
    * Set the boolean to isBlend.
-   * 
    * @param isBlend the isBlend to set
    */
   public void setBlend(boolean isBlend) {

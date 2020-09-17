@@ -103,7 +103,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (ViewState) ((IView) intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
+    this.bundle = ResourceBundle.getBundle("UiRichCrossSection",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -228,27 +228,27 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
           // Vertices
           LinkedList<Vertex> vList = new LinkedList<Vertex>();
-          int auxIDVertex = 1;
+          int auxIdVertex = 1;
           for (int i = 0; i <= divX; i++) {
             for (int j = 0; j <= divY; j++) {
-              vList.add(new Vertex("" + (auxIDVertex), new IPoint3d(minX + dx * i, minY + dy * j, z)));
-              auxIDVertex++;
+              vList.add(new Vertex("" + (auxIdVertex), new IPoint3d(minX + dx * i, minY + dy * j, z)));
+              auxIdVertex++;
             }
           }
 
           LinkedList<Edge> eList = new LinkedList<Edge>();
-          int auxIDEdge = 1;
+          int auxIdEdge = 1;
 
           // Vertical Edges
           for (int i = 0; i <= divX; i++) {
             for (int j = 0; j < divY; j++) {
 
-              eList.add(new Edge("" + (auxIDEdge), vList.get(j + (divY + 1) * i), vList.get((j + 1) + (divY + 1) * i)));
+              eList.add(new Edge("" + (auxIdEdge), vList.get(j + (divY + 1) * i), vList.get((j + 1) + (divY + 1) * i)));
 
               // System.out.println("Edge: V " + auxIDEdge + " vi: " +
               // vList.get(j + (divY + 1) * i).getId() + " vf: " + vList.get(((j
               // + 1) + (divY + 1) * i)).getId());
-              auxIDEdge++;
+              auxIdEdge++;
 
             }
           }
@@ -256,12 +256,12 @@ public class DiscretizeCrossSectionDialog extends JDialog {
           // Horizontal Edges
           for (int j = 0; j <= divY; j++) {
             for (int i = 0; i < divX; i++) {
-              eList.add(new Edge("" + (auxIDEdge), vList.get(j + (divY + 1) * i), vList.get(j + (divY + 1) * (i + 1))));
+              eList.add(new Edge("" + (auxIdEdge), vList.get(j + (divY + 1) * i), vList.get(j + (divY + 1) * (i + 1))));
 
               // System.out.println("Edge: H " + auxIDEdge + " vi: " +
               // vList.get(j + (divY + 1) * i).getId() + " vf: " + vList.get(j +
               // (divY + 1) * (i + 1)).getId());
-              auxIDEdge++;
+              auxIdEdge++;
 
             }
           }
@@ -298,7 +298,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
                 LinkedList<HalfEdge> halfEdgeList = new LinkedList<HalfEdge>();
 
                 eList.add(
-                    new Edge("" + (auxIDEdge), vList.get(j + (divY + 1) * i), vList.get((j + 1) + (divY + 1) * i)));
+                    new Edge("" + (auxIdEdge), vList.get(j + (divY + 1) * i), vList.get((j + 1) + (divY + 1) * i)));
 
                 Edge e1 = eList.get(((divX + 1) * divY + i + divX * j));
                 Edge e2 = eList.get(j + divY * (i + 1));
@@ -379,12 +379,14 @@ public class DiscretizeCrossSectionDialog extends JDialog {
           dataStructure.setVerticesList(verticesList);
         }
 
-        DiscreteCrossSectionModel dCS = new DiscreteCrossSectionModel();
+        DiscreteCrossSectionModel dcs = new DiscreteCrossSectionModel();
         // dCS.getDg().setMaterialPoints(materialPointList);
 
-        dCS.setDiscreteDataStructure(dataStructure);
-        dCS.getMap().put("Points", pointList);
+        dcs.setDiscreteDataStructure(dataStructure);
+        dcs.getMap().put("Points", pointList);
 
+        
+           
         // Setting the material list...
 
         InternalInterfaceDiscreteCrossSection discreteIntFrame = new InternalInterfaceDiscreteCrossSection();
@@ -394,7 +396,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
         ((IView) discreteIntFrame.getView()).getViewState()
             .setLimits(((IView) intFrame.getView()).getViewState().getLimits());
 
-        discreteIntFrame.setModel(dCS);
+        discreteIntFrame.setModel(dcs);
 
         // Setting the HashMap...
         ((DiscretizationVisualizable) ((DiscreteCrossSectionController) ((IView) discreteIntFrame.getView())
@@ -440,6 +442,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
   }
 
   /**
+   * Returns the state.
    * @return the state
    */
   public ViewState getState() {
@@ -447,6 +450,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
   }
 
   /**
+   * Sets the state.
    * @param state the state to set
    */
   public void setState(ViewState state) {

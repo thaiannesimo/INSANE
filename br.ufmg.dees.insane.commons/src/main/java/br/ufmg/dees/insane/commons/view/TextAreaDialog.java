@@ -63,7 +63,7 @@ public class TextAreaDialog extends JDialog {
 
     parent = owner;
 
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+    ResourceBundle bundle = ResourceBundle.getBundle("Commons",
         parent.getLocale());
     this.setTitle(bundle.getString("gCmdHistory"));
     output = new JTextArea(25, 100);

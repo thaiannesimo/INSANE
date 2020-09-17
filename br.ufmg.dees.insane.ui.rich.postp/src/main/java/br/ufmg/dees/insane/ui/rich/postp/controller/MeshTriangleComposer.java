@@ -129,6 +129,11 @@ public class MeshTriangleComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+
+  }
+  
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
@@ -202,11 +207,6 @@ public class MeshTriangleComposer implements Composable {
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
-
   }
 
 }

@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.predefinedmodels.modelsfem;
 
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.FemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingfem.FemMesh;
@@ -47,20 +47,18 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * FemDamagedBeam class.
+ **/
 public class FemDamagedBeam extends FemModelInstance {
 
   private static double dE = 20000.0;
   private static double dNu = 0.2;
 
-  // ----------------------------------------------
-
   private static Double length = 2000.0;
   private static Double height = 300.0;
 
   private static Double q = 1.0;
-
-  // ----------------------------------------------
 
   private static int nunFactorlessElementsL = 4;
   private static int nunFactorlessElementsH = 1;
@@ -87,13 +85,13 @@ public class FemDamagedBeam extends FemModelInstance {
   @Override
   public boolean setUpMaterialParameters(Model model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       return true;
     }
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
 
@@ -120,8 +118,7 @@ public class FemDamagedBeam extends FemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor) {
 
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
@@ -149,10 +146,9 @@ public class FemDamagedBeam extends FemModelInstance {
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    GeometrySurface faceABCD = new GeometrySurface("ifaceABCD", Mesh.BPV_FF, edgeA, edgeB, edgeC, edgeD, +1, +1, +1,
-        +1);
+    GeometrySurface faceAbcd = new GeometrySurface("ifaceABCD", Mesh.BPV_FF, edgeA, edgeB, edgeC, edgeD, +1, +1, +1, +1);
 
-    surfacesGeometryI.add(faceABCD);
+    surfacesGeometryI.add(faceAbcd);
 
     FemMesh boundaryI = new FemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
 

@@ -33,17 +33,23 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * GeometryCorner class.
+ **/
 public class GeometryCorner extends Geometry {
 
   private IPoint3d p = new IPoint3d();
 
-  /** @param p A IPoint3d. */
+  /**
+   * Constructor.
+   * @param p A IPoint3d
+   **/
   public GeometryCorner(IPoint3d p) {
     setPoint(p);
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param bpv A BooleanPointValues.
    * @param p A IPoint3d.
@@ -57,6 +63,7 @@ public class GeometryCorner extends Geometry {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param p A IPoint3d.
    */
@@ -70,12 +77,18 @@ public class GeometryCorner extends Geometry {
 
   }
 
-  /** @return The p. */
+  /**
+   * getPoint.
+   * @return The p.
+   **/
   public IPoint3d getPoint() {
     return p;
   }
 
-  /** @param p The p to be set. */
+  /**
+   * setPoint.
+   * @param p The p to be set.
+   **/
   public void setPoint(IPoint3d p) {
     this.p = p;
   }

@@ -76,17 +76,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A class to combine the numerical core classes resulting in a framed static
- * linear analysis.
- * 
+ * A class to combine the numerical core classes resulting in a framed static linear analysis.
  * @author Samuel Penna & Roque Pitangueira & Carlos Belem & Debora Cordeiro.
  * @since 22/07/2009
  */
 public class FramedDynamicLinearModalAnalysis extends Combinable implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /**
@@ -97,9 +92,7 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
   }
 
   /**
-   * Constructs a Framed Dynamic Linear Modal Analysis and assigns the chosen
-   * analysis model.
-   * 
+   * Constructs a Framed Dynamic Linear Modal Analysis and assigns the chosen analysis model.
    * @param analysisModelLabel the label of the chosen analysis model
    */
   public FramedDynamicLinearModalAnalysis(String analysisModelLabel) {
@@ -110,15 +103,14 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     super.setMaterialsMap(new HashMap<String, Material>());
     super.setDegenerationsMap(new HashMap<String, Degeneration>());
 
-    // Setting the defaut Degeneration
-    this.addDegeneration("PrescribedDegeneration", "PrescribedDegeneration",
-        this.getValidDegenerationMap("PrescribedDegeneration"));
+    // Setting the default Degeneration
+    this.addDegeneration("PrescribedDegeneration", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
     this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");
     this.setDegenerationValues("PrescribedDegeneration", "AREA", 8e-2);
     this.setDegenerationValues("PrescribedDegeneration", "INERTIA_X", 15e-5);
     this.setDegenerationValues("PrescribedDegeneration", "INERTIA_y", 15e-5);
     this.setDegenerationValues("PrescribedDegeneration", "INERTIA_Z", 1.067e-3);
-    // setting the defaut Material
+    // setting the default Material
     this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
     this.setMaterialValues("Material", Material.ELASTICITY, 2.0e8);
 
@@ -132,15 +124,13 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
 
   }
 
-  /**
-   * @return the label of this class.
-   */
+  @Override
   public String getLabel() {
     return "Framed Static Linear Analysis";
   }
 
   @Override
-  protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
+  protected ArrayList<AnalysisModel> getValidAnalysisModelsFromInsane() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new PlaneFrame());
     anlModelList.add(new PlaneTruss());
@@ -152,17 +142,15 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
   }
 
   @Override
-  protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
+  protected ArrayList<Degeneration> getValidDegenerationsFromInsane() {
     ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
     return degenerationsList;
 
   }
 
-  /**
-   * @return the arraylist of degenerations.
-   */
+  @Override
   public ArrayList<String> getValidDegenerationTypes() {
-    ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromINSANE();
+    ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromInsane();
     ArrayList<String> m = new ArrayList<String>();
     for (int i = 0; i < degenerationList.size(); i++) {
       if (degenerationList.get(i) instanceof PrescribedDegeneration) {
@@ -173,19 +161,13 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
 
   }
 
-  /**
-   * This method returns a hash map with the necessary values for a given
-   * instance.
-   * 
-   * @param s the instance name
-   * @return the material values
-   */
+  @Override
   public Object getValidDegenerationMap(String s) {
     ArrayList<String> degenerationsList = this.getValidDegenerationTypes();
     Degeneration deg = null;
     for (int i = 0; i < degenerationsList.size(); i++) {
       if (degenerationsList.get(i).equals(s)) {
-        deg = this.getValidDegenerationsFromINSANE().get(i);
+        deg = this.getValidDegenerationsFromInsane().get(i);
         i = degenerationsList.size();
       }
     }
@@ -201,13 +183,6 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     return values;
   }
 
-  /**
-   * Allows the degeneration creation.
-   * 
-   * @param label the degeneration's label.
-   * @param instance the type.
-   * @param values the degeneration's value.
-   */
   @SuppressWarnings("unchecked")
   @Override
   public void addDegeneration(String label, String instance, Object values) {
@@ -228,14 +203,12 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
       deg.setOriginalLabel(label);
       deg.setMaterial(this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
 
-      HalfEdgeDataStructure data = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values)
-          .get("DiscreteDataStructure"));
+      HalfEdgeDataStructure data = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure"));
 
       ArrayList<MaterialPoint> matPoints = new ArrayList<MaterialPoint>();
 
       for (int i = 0; i < data.getFacesList().size(); i++) {
-        Face f = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure"))
-            .getFacesList().get(i);
+        Face f = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getFacesList().get(i);
         MaterialPoint matPoint = new MaterialPoint();
         matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
         matPoint.setPoint((IPoint3d) f.getValue("point"));
@@ -246,8 +219,7 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
       deg.setMaterialPoints(matPoints);
 
       data.getVerticesList().get(0).setValue("AREA", ((HashMap<String, Object>) values).get("AREA"));
-      data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ",
-          ((HashMap<String, Object>) values).get("PRODUCT_OF_INERTIA_YZ"));
+      data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ", ((HashMap<String, Object>) values).get("PRODUCT_OF_INERTIA_YZ"));
       data.getVerticesList().get(0).setValue("INERTIA_X", ((HashMap<String, Object>) values).get("INERTIA_X"));
       data.getVerticesList().get(0).setValue("INERTIA_y", ((HashMap<String, Object>) values).get("INERTIA_y"));
       data.getVerticesList().get(0).setValue("INERTIA_Z", ((HashMap<String, Object>) values).get("INERTIA_Z"));
@@ -267,12 +239,7 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
 
   }
 
-  /**
-   * This method returns an object with the existing degeneration values.
-   * 
-   * @param key the material's name
-   * @return the map with the materials values
-   */
+  @Override
   public HashMap<String, Double> getDegenerationValues(String key) {
     HashMap<String, Double> map = new HashMap<String, Double>();
     if (this.getDegenerationsMap().keySet().contains(key)) {
@@ -281,37 +248,16 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     return map;
   }
 
-  /**
-   * This method sets a degeneration value by receiving the degeneration's
-   * label, the value's key and the value itself.
-   * 
-   * @param key the values's name
-   * @param label the degeneration's label
-   * @param value the value
-   */
+  @Override
   public void setDegenerationValues(String label, String key, double value) {
     ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
   }
 
-  /**
-   * This method sets a material value by receiving the material's label, the
-   * value's key and the value itself.
-   * 
-   * @param key the values's name
-   * @param label the degeneration's label
-   * @param value the value
-   */
+  @Override
   public void setMaterialValues(String label, String key, double value) {
     this.getMaterialsMap().get(label).setMaterialValues(key, value);
   }
 
-  /**
-   * Sets a material at a prescribed degeneration.
-   * 
-   * @param label the degeneration's label.
-   * @param instance the type.
-   * @param mat the degeneration's material.
-   */
   @Override
   public void setMaterialAtDegeneration(String label, String instance, String mat) {
     if (instance.equals("PrescribedDegeneration")) {
@@ -319,6 +265,7 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     }
   }
 
+  @SuppressWarnings("unlikely-arg-type")
   @Override
   public ArrayList<String> getUsedMaterialsList() {
     ArrayList<String> usedMat = new ArrayList<String>();
@@ -331,12 +278,6 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     return usedMat;
   }
 
-  /**
-   * Gets the material of a prescribed degeneration.
-   * 
-   * @param deg the degeneration's label
-   * @return mat the material's label
-   */
   @Override
   public String getMaterialOfDegeneration(String deg) {
     Degeneration degeneration = this.getDegenerationsMap().get(deg);
@@ -347,14 +288,9 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     return mat;
   }
 
-  /**
-   * Gets the material of a prescribed degeneration.
-   * 
-   * @param dataStructure the data structure
-   * @return femModel
-   */
+  @Override
   public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
-    ArrayList<String> dOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
+    ArrayList<String> dofLabels = super.getAnalysisModelDofLabels().getPointValue();
 
     FemModel model = new FemModel();
 
@@ -396,27 +332,27 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
       DoublePointValues springs = new DoublePointValues();
       springs.setPoint(vertex.getCoords());
 
-      for (int j = 0; j < dOFLabels.size(); j++) {
+      for (int j = 0; j < dofLabels.size(); j++) {
         try {
-          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINT-" + dOFLabels.get(j)));
+          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           restraints.addPointValue(false);
         }
 
         try {
-          preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacements.addPointValue(0.0);
         }
 
         try {
-          mass.addPointValue((Double) vertex.getValue("MASS-" + dOFLabels.get(j)));
+          mass.addPointValue((Double) vertex.getValue("MASS-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           mass.addPointValue(0.0);
         }
 
         try {
-          springs.addPointValue((Double) vertex.getValue("SPRING-" + dOFLabels.get(j)));
+          springs.addPointValue((Double) vertex.getValue("SPRING-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           springs.addPointValue(0.0);
         }
@@ -427,9 +363,7 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
       node.setNodeValues(Node.COEFFICIENTS_C, springs);
       node.setNodeValues(Node.COEFFICIENTS_A, mass);
 
-      /*****************************************/
       node.setAngle(0.0);
-      /*****************************************/
 
       model.add(node);
     }
@@ -442,29 +376,21 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
       element.setLabel(edge.getId());
       element.setAnalysisModel(super.getAnalysisModel());
       element.setProblemDriver(super.getProblemDriver());
-      /*****************************************/
       element.setShape(new LinearCubic1DCart());
-      /*****************************************/
       element.setConstitutiveModel(super.getConstitutiveModel());
       element.addDegeneration((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
 
-      /*****************************************/
-      if (!model.getDegenerationsList()
-          .contains((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))) {
+      if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))) {
         model.add((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
       }
 
-      if (!model.getMaterialsList()
-          .contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial())) {
+      if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial())) {
         model.add(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial());
       }
 
       if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
         model.add(super.getConstitutiveModel());
       }
-      /*****************************************/
-
-      ArrayList<ElementNode> list = new ArrayList<ElementNode>();
 
       // initial incidence node
       ElementNode enStart = new ElementNode();
@@ -486,27 +412,27 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
       DoublePointValues preDisplacementsF = new DoublePointValues();
       preDisplacementsF.setPoint(edge.getVStart().getCoords());
 
-      for (int j = 0; j < dOFLabels.size(); j++) {
+      for (int j = 0; j < dofLabels.size(); j++) {
         try {
-          releasesI.addPointValue((Boolean) edge.getValue("RELEASE-" + dOFLabels.get(j) + "-I"));
+          releasesI.addPointValue((Boolean) edge.getValue("RELEASE-" + dofLabels.get(j) + "-I"));
         } catch (NullPointerException e) {
           releasesI.addPointValue(false);
         }
 
         try {
-          releasesF.addPointValue((Boolean) edge.getValue("RELEASE-" + dOFLabels.get(j) + "-F"));
+          releasesF.addPointValue((Boolean) edge.getValue("RELEASE-" + dofLabels.get(j) + "-F"));
         } catch (NullPointerException e) {
           releasesF.addPointValue(false);
         }
 
         try {
-          preDisplacementsI.addPointValue((Double) edge.getVStart().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacementsI.addPointValue((Double) edge.getVStart().getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacementsI.addPointValue(0.0);
         }
 
         try {
-          preDisplacementsF.addPointValue((Double) edge.getVEnd().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacementsF.addPointValue((Double) edge.getVEnd().getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacementsF.addPointValue(0.0);
         }
@@ -518,11 +444,10 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
       enStart.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacementsI);
       enEnd.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacementsF);
 
-      /*****************************************/
       enStart.setAngle(0.0);
       enEnd.setAngle(0.0);
-      /*****************************************/
 
+      ArrayList<ElementNode> list = new ArrayList<ElementNode>();
       list.add(enStart);
       list.add(enEnd);
 
@@ -567,7 +492,6 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
 
             pointLoads.add(pl);
           } else if (domainLoads.get(k) instanceof DomainLineLoad) {
-            ElementLoad el = new ElementLineLoad();
 
             PointLoad pl1 = new PointLoad();
             pl1.setCoord(domainLoads.get(k).getList().get(0).getCoord());
@@ -577,6 +501,7 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
             pl2.setCoord(domainLoads.get(k).getList().get(1).getCoord());
             pl2.setLoad(domainLoads.get(k).getList().get(1).getLoads());
 
+            ElementLoad el = new ElementLineLoad();
             ((ElementLineLoad) el).add(pl1);
             ((ElementLineLoad) el).add(pl2);
             ((ElementLineLoad) el).initShape();
@@ -603,8 +528,7 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
           InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
 
           iniEqLoad.setElement(model.getElement(keysIniEq.get(j).split("-")[1].trim()));
-          iniEqLoad
-              .setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[1].trim())).getIncidence().get(0).getLabel());
+          iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[1].trim())).getIncidence().get(0).getLabel());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
 
           arrayIniEq.add(iniEqLoad);
@@ -614,8 +538,7 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
           InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
 
           iniEqLoad.setElement(model.getElement(keysIniEq.get(j).split("-")[1].trim()));
-          iniEqLoad
-              .setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[1].trim())).getIncidence().get(1).getLabel());
+          iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[1].trim())).getIncidence().get(1).getLabel());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
 
           arrayIniEq.add(iniEqLoad);
@@ -665,16 +588,7 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     return model;
   }
 
-  /**
-   * Verifies if everything is ok with the model information. a) Element without
-   * section b) Section without material c) Section with null inertia d) Section
-   * without alpha (if there is a temperature change) e) Section without height
-   * (if there is a temperature change) f) Load combination without load cases
-   * g) No load combinations
-   * 
-   * @param dataStructure the Half Edge Data Structure to verify
-   * @return message The error message.
-   */
+  @Override
   public String verifyDataConsistency(HalfEdgeDataStructure dataStructure) {
     int a = 0;
     int b = 0;
@@ -691,8 +605,7 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
       ArrayList<String> list = new ArrayList<String>();
       list.addAll(l.getTemperature().keySet());
       for (int k = 0; k < list.size(); k++) {
-        if ((l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0)
-            || (l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0)
+        if ((l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0) || (l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0)
             || (l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0)) {
 
           edgesWithTemp.add(list.get(k));
@@ -711,49 +624,36 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
           b++;
         }
 
-        if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof PlaneTruss
-            || this.getAnalysisModel() instanceof Beam) {
-          if ((Degeneration) super.getDegenerationsMap()
-              .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
-                .get(Degeneration.INERTIA_Z) == 0.0) {
+        if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof PlaneTruss || this.getAnalysisModel() instanceof Beam) {
+          if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
               c++;
             }
           }
         } else if (this.getAnalysisModel() instanceof SpaceFrame || this.getAnalysisModel() instanceof SpaceTruss) {
-          if ((Degeneration) super.getDegenerationsMap()
-              .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
-                .get(Degeneration.INERTIA_X) == 0.0
-                || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-                    .getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0
-                || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-                    .getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
+          if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
+                || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0
+                || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
               c++;
             }
           }
 
         } else if (this.getAnalysisModel() instanceof Grid) {
-          if ((Degeneration) super.getDegenerationsMap()
-              .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
-                .get(Degeneration.INERTIA_X) == 0.0
-                || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-                    .getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0) {
+          if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
+                || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0) {
               c++;
             }
           }
         }
 
-        if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial()
-            .getMaterialValues(Material.THERMAL_COEFF) == 0.0 && (edgesWithTemp.contains(edge.getId()))) {
+        if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0 && (edgesWithTemp.contains(edge.getId()))) {
           d++;
         }
 
-        if ((Degeneration) super.getDegenerationsMap()
-            .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-          if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
-              .get(Degeneration.HEIGHT) == 0.0 && (edgesWithTemp.contains(edge.getId()))) {
+        if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+          if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0 && (edgesWithTemp.contains(edge.getId()))) {
             e++;
           }
         }
@@ -816,19 +716,14 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
   }
 
   @Override
-  protected ArrayList<Shape> getValidShapesFromINSANE() {
+  protected ArrayList<Shape> getValidShapesFromInsane() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * This method returns a String array list with the instanciable material
-   * classes.
-   * 
-   * @return m the string array list
-   */
+  @Override
   public ArrayList<String> getValidIterativeStrategyTypes() {
-    ArrayList<EigenvalueSolver> isList = this.getValidIterativeStrategyFromINSANE();
+    ArrayList<EigenvalueSolver> isList = this.getValidIterativeStrategyFromInsane();
     ArrayList<String> m = new ArrayList<String>();
     for (int i = 0; i < isList.size(); i++) {
       String name = isList.get(i).getClass().getSimpleName();
@@ -837,55 +732,41 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     return m;
   }
 
-  /**
-   * @return the analysis type list.
-   */
-  protected ArrayList<EigenvalueSolver> getValidIterativeStrategyFromINSANE() {
+
+  @Override
+  protected ArrayList<EigenvalueSolver> getValidIterativeStrategyFromInsane() {
     ArrayList<EigenvalueSolver> solStratList = new ArrayList<EigenvalueSolver>();
     solStratList.add(new InverseIteration());
     solStratList.add(new SubspaceIteration());
     return solStratList;
   }
 
-  /**
-   * This method returns a Hash Map with the existing materials values.
-   * 
-   * @param key the material's name
-   * @return the map with the materials values
-   */
+  @Override
   public String[] getIterativeStrategyKeys(String key) {
     String[] isKeys = new String[1];
     isKeys[0] = "Not Supported";
     return isKeys;
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public String getSolutionName() {
     return "ModalVibration";
   }
 
-  /**
-   * @return the analysis type list.
-   */
-  public String[] getValidStepsFromINSANE() {
+  @Override
+  public String[] getValidStepsFromInsane() {
     String[] keys = new String[1];
     keys[0] = "Not Supported";
     return keys;
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public String[] getSolutionValues() {
     ModalVibration sol = new ModalVibration();
     return sol.getKeys();
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public Solution getSolution() {
     EigenvalueSolver evSolver = null;
     String ev = (String) this.getSolutionMap().get("ITERATIVE_STRATEGY");
@@ -896,17 +777,12 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     }
     this.getSolutionMap().put(ModalVibration.MODAL_SOLVER, evSolver);
 
-    this.getSolutionMap().put(ModalVibration.NUMBER_OF_MODES,
-        Integer.parseInt((String) (this.getSolutionMap().get(ModalVibration.NUMBER_OF_MODES))));
-    this.getSolutionMap().put(ModalVibration.PRECISION,
-        Double.parseDouble((String) (this.getSolutionMap().get(ModalVibration.PRECISION))));
+    this.getSolutionMap().put(ModalVibration.NUMBER_OF_MODES, Integer.parseInt((String) (this.getSolutionMap().get(ModalVibration.NUMBER_OF_MODES))));
+    this.getSolutionMap().put(ModalVibration.PRECISION, Double.parseDouble((String) (this.getSolutionMap().get(ModalVibration.PRECISION))));
 
     //
     ModalVibration sep = new ModalVibration();
     sep.setModalVibration(this.getSolutionMap());
-    // ((ModalSolution) solution).setModalSolver(new SubspaceIteration());
-    // ((ModalSolution) solution).setNumberOfModes(Integer.parseInt(text));
-    // ((ModalSolution) solution).setPrecision(Double.parseDouble(text));
     return sep;
   }
 

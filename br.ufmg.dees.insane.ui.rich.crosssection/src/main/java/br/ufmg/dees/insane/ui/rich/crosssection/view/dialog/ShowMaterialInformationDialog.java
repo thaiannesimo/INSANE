@@ -107,7 +107,7 @@ public class ShowMaterialInformationDialog extends JDialog {
     this.intFrame = parent;
     this.state = (DiscreteCrossSectionViewState) ((IView) intFrame.getView()).getViewState();
     this.instanciables = this.getExistingMaterialsList();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
+    this.bundle = ResourceBundle.getBundle("UiRichCrossSection",
         intFrame.getOwner().getLocale());
     this.dataStructure = intFrame.getModelCrossSection().getDiscreteDataStructure();
     initComponents();
@@ -305,8 +305,7 @@ public class ShowMaterialInformationDialog extends JDialog {
   }
 
   /**
-   * This method returns a String array list with the existing materials names.
-   * 
+   * Returns a String array list with the existing materials names.
    * @return matList the list of existing materials labels.
    */
   public ArrayList<String> getExistingMaterialsList() {
@@ -315,4 +314,4 @@ public class ShowMaterialInformationDialog extends JDialog {
 
     return matList;
   }
-} // end of initComponents
+}

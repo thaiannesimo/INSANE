@@ -96,8 +96,11 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
   private DrawingArea da;
   private ResourceBundle bundle;
 
-  private double x, y, z;
-  private double length, height;
+  private double x;
+  private double y;
+  private double z;
+  private double length;
+  private double height;
   private int sub;
 
   private IPoint3d vCoords;
@@ -115,12 +118,10 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
     ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -303,7 +304,7 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
     getContentPane().add(warning);
     warning.setBounds(5, 141, 300, 25);
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -326,12 +327,12 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
     controller.getSelectedFacesList().clear();
 
     // creates the planar subdivision before the loop
-    ConstructVertex opMV = new ConstructVertex(dataStructure);
+    ConstructVertex opMv = new ConstructVertex(dataStructure);
     if (dataStructure.getVerticesList().size() == 0) {
-      InitHeds opMVFS = new InitHeds(dataStructure);
-      opMVFS.addVertex(vCoords);
+      InitHeds opMvFs = new InitHeds(dataStructure);
+      opMvFs.addVertex(vCoords);
     } else {
-      opMV.addVertex(vCoords);
+      opMv.addVertex(vCoords);
     }
 
     if (dataStructure.getFacesList().size() != 0) {
@@ -341,14 +342,20 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
     }
 
     // Create the Pratt truss
-    ConstructEdge opME = new ConstructEdge(dataStructure);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
     double dy = height / (sub / 2);
     double dx = length / sub;
 
     for (int j = 1; j <= sub; j++) {
       LinkedList<Vertex> vList = new LinkedList<Vertex>();
-      IPoint3d p1, p2, p3, p4;
-      Vertex a1, a2, a3, a4;
+      IPoint3d p1;
+      IPoint3d p2;
+      IPoint3d p3;
+      IPoint3d p4;
+      Vertex a1;
+      Vertex a2;
+      Vertex a3;
+      Vertex a4;
 
       if (j <= (sub / 2)) {
         p1 = new IPoint3d(x + dx * (j - 1), y, z);
@@ -365,11 +372,11 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
         a1 = dataStructure.getVertex(p1);
         vList.add(a1);
 
-        opMV.addVertex(p2);
+        opMv.addVertex(p2);
         a2 = dataStructure.getVerticesList().getLast();
         vList.add(a2);
 
-        opMV.addVertex(p3);
+        opMv.addVertex(p3);
         a3 = dataStructure.getVerticesList().getLast();
         vList.add(a3);
       }
@@ -377,11 +384,11 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
         a1 = dataStructure.getVertex(p1);
         vList.add(a1);
 
-        opMV.addVertex(p2);
+        opMv.addVertex(p2);
         a2 = dataStructure.getVerticesList().getLast();
         vList.add(a2);
 
-        opMV.addVertex(p3);
+        opMv.addVertex(p3);
         a3 = dataStructure.getVerticesList().getLast();
         vList.add(a3);
 
@@ -392,7 +399,7 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
         a1 = dataStructure.getVertex(p1);
         vList.add(a1);
 
-        opMV.addVertex(p2);
+        opMv.addVertex(p2);
         a2 = dataStructure.getVerticesList().getLast();
         vList.add(a2);
 
@@ -402,34 +409,34 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
 
       // create the edges
       if (j == 1) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(0));
+        opMe.addEdge(vList.get(2), vList.get(0));
       }
       if ((j <= (sub / 2)) & (j != 1)) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
+        opMe.addEdge(vList.get(2), vList.get(3));
 
-        opME.addEdge(vList.get(2), vList.get(0));
+        opMe.addEdge(vList.get(2), vList.get(0));
       }
       if ((j > (sub / 2)) & (j != sub)) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
+        opMe.addEdge(vList.get(2), vList.get(3));
 
-        opME.addEdge(vList.get(3), vList.get(1));
+        opMe.addEdge(vList.get(3), vList.get(1));
       }
       if (j == sub) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
       }
     }
 
@@ -441,7 +448,6 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
   /**
@@ -474,4 +480,5 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
 
     fieldSub.repaint();
   }
+  
 }

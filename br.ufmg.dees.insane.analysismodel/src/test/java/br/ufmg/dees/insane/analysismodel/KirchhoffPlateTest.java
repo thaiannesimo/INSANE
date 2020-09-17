@@ -30,14 +30,13 @@ import br.ufmg.dees.insane.util.geometricproperties.PrescribedGeometricPropertie
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import junit.framework.TestCase;
-
 import java.util.ArrayList;
+
+import junit.framework.TestCase;
 
 /**
  * A test of class KirchhoffPlate.
- * 
- * @author Samir
+ * @author Samir Saliba
  * @since 16/10/2006
  */
 public class KirchhoffPlateTest extends TestCase {
@@ -147,7 +146,7 @@ public class KirchhoffPlateTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetInternalVariableOperator.
    */
   public void testGetInternalVariableOperator() {
     IMatrix b = new IMatrix(3, 12);
@@ -178,7 +177,7 @@ public class KirchhoffPlateTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetStateVariableOperator.
    */
   public void testGetStateVariableOperator() {
     IMatrix n1 = new IMatrix(1, 12);
@@ -193,7 +192,7 @@ public class KirchhoffPlateTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetDualInternalVariableOperator.
    */
   public void testGetDualInternalVariableOperator() {
     IMatrix d1 = new IMatrix(3, 3);
@@ -218,18 +217,13 @@ public class KirchhoffPlateTest extends TestCase {
   }
 
   /**
-   * 
+   * testModifyDualInternalVariableOperator.
    */
   public void testModifyDualInternalVariableOperator() {
     IMatrix dM = new IMatrix(3, 3);
     dM.setZero();
 
-    double elast = 1092000;
-    double v = 0.3;
-    double g = 420000;
-    double cte = 1 / (1 - v * v);
     double t = 0.1;
-    double cf = t * t / 12;
 
     ArrayList<Double> a2 = new ArrayList<Double>(5);
     a2.add(0, 0.0);
@@ -239,6 +233,12 @@ public class KirchhoffPlateTest extends TestCase {
     a2.add(4, t);
     PrescribedGeometricProperties gps = new PrescribedGeometricProperties(a2);
 
+    double elast = 1092000;
+    double v = 0.3;
+    double g = 420000;
+    double cte = 1 / (1 - v * v);
+    double cf = t * t / 12;
+    
     dM.setElement(0, 0, (cf * elast * cte));
     dM.setElement(0, 1, (cf * elast * v * cte));
     dM.setElement(1, 0, (cf * elast * v * cte));
@@ -247,29 +247,27 @@ public class KirchhoffPlateTest extends TestCase {
 
     for (int i = 0; i < dM.getNumRow(); i++) {
       for (int j = 0; j < dM.getNumCol(); j++) {
-        assertEquals("error", dM.getElement(i, j),
-            kP.modifyDualInternalVariablesOperator(kP.getDualInternalVariablesOperator(e), gps).getElement(i, j),
-            0.001);
+        assertEquals("error", dM.getElement(i, j), kP.modifyDualInternalVariablesOperator(kP.getDualInternalVariablesOperator(e), gps).getElement(i, j), 0.001);
       }
     }
   }
 
   /**
-   * 
+   * testGetNumberOfInternalVariables.
    */
   public void testGetNumberOfInternalVariables() {
     assertEquals("error", 3, kP.getNumberOfInternalVariables(), 0);
   }
 
   /**
-   * 
+   * testGetNumberOfDualInternalVariables.
    */
   public void testGetNumberOfDualInternalVariables() {
     assertEquals("error", 3, kP.getNumberOfDualInternalVariables(), 0);
   }
 
   /**
-   * 
+   * testGetJacobianTransformation.
    */
   public void testGetJacobianTransformation() {
     double detJ = 6.25;
@@ -278,7 +276,7 @@ public class KirchhoffPlateTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetTransformationMatrix.
    */
   public void testGetTransformationMatrix() {
     IMatrix t = new IMatrix(12, 12);
@@ -296,7 +294,7 @@ public class KirchhoffPlateTest extends TestCase {
   }
 
   /**
-   * 
+   * testExpandVector.
    */
   public void testExpandVector() {
     IVector v = new IVector(6);
@@ -309,7 +307,7 @@ public class KirchhoffPlateTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetActiveInternalVariablesTensor.
    */
   public void testGetActiveInternalVariablesTensor() {
     IMatrix m = new IMatrix(3, 3);
@@ -324,7 +322,7 @@ public class KirchhoffPlateTest extends TestCase {
   }
 
   /**
-   * 
+   * testReduceVector.
    */
   public void testReduceVector() {
     IVector v = new IVector(3);
@@ -337,7 +335,7 @@ public class KirchhoffPlateTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetInternalVariablesVector.
    */
   public void testGetInternalVariablesVector() {
     IVector v = new IVector(6);

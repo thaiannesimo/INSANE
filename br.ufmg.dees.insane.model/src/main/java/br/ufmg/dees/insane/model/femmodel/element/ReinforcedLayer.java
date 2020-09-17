@@ -54,7 +54,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing an emdedded layer.
- * 
  * @author Saulo Silvestre de castro
  * @since Mar�o 2013
  */
@@ -82,7 +81,6 @@ public class ReinforcedLayer extends Layer {
 
   /**
    * Add a degeneration to this Layer(cloned from model).
-   * 
    * @param dg The Degeneration to clone.
    */
   public void addDegeneration(Degeneration dg) {
@@ -181,9 +179,10 @@ public class ReinforcedLayer extends Layer {
       }
       this.getDegenerations().add(dgn);
     }
-  };
+  }
 
   /**
+   * Returns the integrationOrder.
    * @return the integrationOrder
    */
   public int[] getIntegrationOrder() {
@@ -191,6 +190,7 @@ public class ReinforcedLayer extends Layer {
   }
 
   /**
+   * Sets the integrationOrder.
    * @param integrationOrder the integrationOrder to set
    */
   public void setIntegrationOrder(int[] integrationOrder) {
@@ -199,7 +199,6 @@ public class ReinforcedLayer extends Layer {
 
   /**
    * Sets the bond constitutiveModel.
-   * 
    * @param bondConstitutiveModel The constitutiveModel to set.
    */
   public void setBondConstitutiveModel(ConstitutiveModel bondConstitutiveModel) {
@@ -208,7 +207,6 @@ public class ReinforcedLayer extends Layer {
 
   /**
    * Sets the bond analysis.
-   * 
    * @param bondAnalModel bondAnalModel
    */
   public void setBondAnalysisModel(AnalysisModel bondAnalModel) {
@@ -217,7 +215,6 @@ public class ReinforcedLayer extends Layer {
 
   /**
    * Sets the bond analysis.
-   * 
    * @return Analysis Model.
    */
   public AnalysisModel getBondAnalysisModel() {
@@ -225,14 +222,15 @@ public class ReinforcedLayer extends Layer {
   }
 
   /**
+   * Returns the bondConstitutiveModel.
    * @return the bondConstitutiveModel
-   * 
    */
   public ConstitutiveModel getBondConstitutiveModel() {
     return bondConstitutiveModel;
   }
 
   /**
+   * Returns the bondDegenerations.
    * @return the bondDegenerations
    */
   public ArrayList<Degeneration> getBondDegenerations() {
@@ -241,7 +239,6 @@ public class ReinforcedLayer extends Layer {
 
   /**
    * Add a degeneration to the bond Interface (cloned from model).
-   * 
    * @param dg The Degeneration to clone.
    */
   public void addBondDegeneration(Degeneration dg) {
@@ -344,16 +341,12 @@ public class ReinforcedLayer extends Layer {
   }
 
   /**
-   * Method responsible for returning a vector with the directors cosines of any
-   * point of the embedded layer.
-   * 
-   * @param g coordenadas naturais do ponto onde se quer calcular os cossenos
-   *          diretores
+   * Method responsible for returning a vector with the directors cosines of any point of the embedded layer.
+   * @param g coordenadas naturais do ponto onde se quer calcular os cossenos diretores
    * @return cosines
    */
   public IVector getDirectorsCosines(double[] g) {
 
-    IVector cosines = new IVector(this.getDominion());
     IVector layerCoor = this.getCartesianNodalCoordsVector();
     IMatrix aux = this.getShape().getDerivedShapeFunction(g, null);
     IMatrix derivedShape = new IMatrix(this.getDominion(), layerCoor.getSize());
@@ -362,6 +355,7 @@ public class ReinforcedLayer extends Layer {
     if (this.getDominion() > 2) {
       derivedShape.add(aux, 2, this.getShape().getNumberOfNodes() * 2);
     }
+    IVector cosines = new IVector(this.getDominion());
     cosines = derivedShape.mul(layerCoor);
     cosines.scale(this.getCoordTransformation(g));
     return cosines;
@@ -369,13 +363,11 @@ public class ReinforcedLayer extends Layer {
 
   /**
    * Returns the embedded layer transformation.
-   * 
    * @param g g
    * @return j jacobian transformation.
    */
   public double getCoordTransformation(double[] g) {
 
-    IVector cosines = new IVector(this.getDominion());
     IVector layerCoor = this.getCartesianNodalCoordsVector();
     IMatrix aux = this.getShape().getDerivedShapeFunction(g, null);
     IMatrix derivedShape = new IMatrix(this.getDominion(), layerCoor.getSize());
@@ -384,6 +376,7 @@ public class ReinforcedLayer extends Layer {
     if (this.getDominion() > 2) {
       derivedShape.add(aux, 2, this.getShape().getNumberOfNodes() * 2);
     }
+    IVector cosines = new IVector(this.getDominion());
     cosines = derivedShape.mul(layerCoor);
     double soma = 0;
     for (int i = 0; i < cosines.getSize(); i++) {
@@ -395,9 +388,7 @@ public class ReinforcedLayer extends Layer {
   }
 
   /**
-   * Return the IVector containing the cartesian coordinates of a point in the
-   * embedded layer.
-   * 
+   * Return the IVector containing the cartesian coordinates of a point in the embedded layer.
    * @param point The natural coordinates of the point.
    * @return The IVector containing the cartesian coordinates of a point.
    */
@@ -427,7 +418,7 @@ public class ReinforcedLayer extends Layer {
       (this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
       k++;
     }
-  };
+  }
 
   /** initialize bond degeneration of this Layer. */
   public void initBondDegenerations() {
@@ -446,12 +437,11 @@ public class ReinforcedLayer extends Layer {
       (this.getBondDegenerations().get(k - 1)).setLabel("IP-" + k);
       k++;
     }
-  };
+  }
 
   /**
-   * initialize the integration order of Embedded layer with the default
-   * integration order informed by the shape. If another integration order was
-   * previously informed, as to reduce it, this method does nothing.
+   * initialize the integration order of Embedded layer with the default integration order informed by the shape. If
+   * another integration order was previously informed, as to reduce it, this method does nothing.
    */
   public void initIntegrationOrder() {
 
@@ -459,9 +449,9 @@ public class ReinforcedLayer extends Layer {
       integrationOrder = this.getShape().getDerivedIntegrationOrder();
     }
     if (integrationOrder[0] == 0) {
-      int[] defaultIO = this.getShape().getDerivedIntegrationOrder();
-      for (int i = 0; i < defaultIO.length; i++) {
-        integrationOrder[i] = defaultIO[i];
+      int[] defaultIo = this.getShape().getDerivedIntegrationOrder();
+      for (int i = 0; i < defaultIo.length; i++) {
+        integrationOrder[i] = defaultIo[i];
       }
     }
   }
@@ -476,7 +466,7 @@ public class ReinforcedLayer extends Layer {
       Degeneration degeneration = mps.next();
       degeneration.update();
     }
-  };
+  }
 
   /** Method init the layer. */
   public void init() {
@@ -513,11 +503,10 @@ public class ReinforcedLayer extends Layer {
 
   /**
    * Return the nodal state variable of this layer.
-   * 
-   * @param gNOfDOF gNOfDOF � o numero de graus de liberdade globlal do elemento
+   * @param gNOfDof gNOfDOF � o numero de graus de liberdade globlal do elemento
    * @return state variables array
    */
-  public double[] getStateVariables(int gNOfDOF) {
+  public double[] getStateVariables(int gNOfDof) {
 
     double[] elmNodeStateVariables = new double[this.getIncidence().size()];
     ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
@@ -526,17 +515,16 @@ public class ReinforcedLayer extends Layer {
       int k = 0;
       ElementNode node = nodes.next();
       StringPointValues dofLabels = node.getDofLables();
-      int nDOF = dofLabels.getSize();
-      for (int i = 0; i < nDOF; i++) {
-        if (nDOF == gNOfDOF) {
-          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE)
-              .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+      int nDof = dofLabels.getSize();
+      for (int i = 0; i < nDof; i++) {
+        if (nDof == gNOfDof) {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
         } else {
           elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
         }
         k++;
       }
-      j = (j + nDOF);
+      j = (j + nDof);
     }
     return (elmNodeStateVariables);
   }

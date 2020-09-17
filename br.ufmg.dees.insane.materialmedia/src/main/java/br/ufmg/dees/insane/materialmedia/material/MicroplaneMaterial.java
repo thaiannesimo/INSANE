@@ -30,9 +30,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing MicroplaneMaterial.
- * 
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Anderson Renato
- *         Vobornik Wolenski
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since September 2007
  * @version 26/11/2012, last modified November 2012
  */
@@ -41,68 +39,58 @@ public abstract class MicroplaneMaterial extends Material {
   private static final long serialVersionUID = 1L;
 
   /**
-   * Parameter of the volumetric and deviatoric laws in tension, that depends of
-   * the used material.
+   * Parameter of the volumetric and deviatoric laws in tension, that depends of the used material.
    */
   public static final String A1 = "a1";
 
   /**
-   * Parameter of the volumetric and deviatoric laws in tension, that depends of
-   * the used material.
+   * Parameter of the volumetric and deviatoric laws in tension, that depends of the used material.
    */
   public static final String P1 = "p1";
 
   /**
-   * Parameter of the volumetric law in compression, that depends of the used
-   * material.
+   * Parameter of the volumetric law in compression, that depends of the used material.
    */
   public static final String A = "a";
 
   /**
-   * Parameter of the volumetric law in compression, that depends of the used
-   * material.
+   * Parameter of the volumetric law in compression, that depends of the used material.
    */
   public static final String B = "b";
 
   /**
-   * Parameter of the volumetric law in compression, that depends of the used
-   * material.
+   * Parameter of the volumetric law in compression, that depends of the used material.
    */
   public static final String P = "p";
 
   /**
-   * Parameter of the volumetric law in compression, that depends of the used
-   * material.
+   * Parameter of the volumetric law in compression, that depends of the used material.
    */
   public static final String Q = "q";
 
   /**
-   * Parameter of the deviatoric law in compression, that depends of the used
-   * material.
+   * Parameter of the deviatoric law in compression, that depends of the used material.
    */
   public static final String A2 = "a2";
 
   /**
-   * Parameter of the deviatoric law in compression, that depends of the used
-   * material.
+   * Parameter of the deviatoric law in compression, that depends of the used material.
    */
   public static final String P2 = "p2";
 
   /**
-   * Parameter of the tangential law in tension and compression, that depends of
-   * the used material.
+   * Parameter of the tangential law in tension and compression, that depends of the used material.
    */
   public static final String A3 = "a3";
 
   /**
-   * Parameter of the tangential law in tension and compression, that depends of
-   * the used material.
+   * Parameter of the tangential law in tension and compression, that depends of the used material.
    */
   public static final String P3 = "p3";
 
   /**
-   * Parameter used to define the deviatoric and tangential initial elasticity
-   * modulus, that depends of the used material.
+   * Parameter used to define the deviatoric and tangential initial elasticity modulus, that depends of the used
+   * material.
    */
   public static final String ETAO = "etaO";
 
@@ -122,8 +110,7 @@ public abstract class MicroplaneMaterial extends Material {
   public static final String KO = "ko";
 
   /**
-   * Parameter that represents the ratio between the uniaxial compressive and
-   * tensile strength.
+   * Parameter that represents the ratio between the uniaxial compressive and tensile strength.
    */
   public static final String RATIO = "ratio";
 
@@ -139,24 +126,22 @@ public abstract class MicroplaneMaterial extends Material {
 
   /**
    * Returns the initial volumetric elasticity module.
-   * 
    * @return the initial volumetric elasticity module.
    */
   public abstract double getEvo();
 
   /**
    * Returns the initial deviatoric elasticity module.
-   * 
    * @return the initial deviatoric elasticity module.
    */
   public abstract double getEdo();
 
   /**
    * Returns the initial tangential elasticity module.
-   * 
    * @return the initial tangential elasticity module.
    */
   public double getEto() {
     throw new UnsupportedOperationException("Operation not supported");
   }
+
 }

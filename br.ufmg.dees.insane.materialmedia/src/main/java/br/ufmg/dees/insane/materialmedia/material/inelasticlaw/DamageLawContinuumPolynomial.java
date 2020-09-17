@@ -30,9 +30,8 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Damage Material of the type Continuum Polynomial based
- * on Carreira and Chu(1985/1986) stress-strain law.
- * 
+ * A class representing Damage Material of the type Continuum Polynomial based on Carreira and Chu(1985/1986)
+ * stress-strain law.
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -56,7 +55,6 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
 
   /**
    * Constructs a DamageLaw Continuum Polynomial.
-   * 
    * @param parameters The parameters of the Inelastic Law
    */
   public DamageLawContinuumPolynomial(HashMap<String, Double> parameters) {
@@ -71,7 +69,6 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -108,8 +105,7 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
     double dw = 0.0;
 
     if (e11 > 0.0) {
-      dw = (tLim * (k * k) * Math.pow(e11 / dLim, k - 1.0))
-          / (eEq * (dLim * dLim) * Math.pow(k - 1.0 + Math.pow((e11) / dLim, k), 2));
+      dw = (tLim * (k * k) * Math.pow(e11 / dLim, k - 1.0)) / (eEq * (dLim * dLim) * Math.pow(k - 1.0 + Math.pow((e11) / dLim, k), 2));
     }
     if (Math.abs(e11) < InelasticLaw.ZERO) {
       dw = 0.0;
@@ -125,7 +121,6 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
 
   /**
    * Return the double.
-   * 
    * @return the fLim the double.
    */
   public double getTLim() {
@@ -134,7 +129,6 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
 
   /**
    * Set the double to fLim.
-   * 
    * @param fLim the fLim to set
    */
   public void setTLim(double fLim) {
@@ -143,7 +137,6 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
 
   /**
    * Return the double.
-   * 
    * @return the dLim the double.
    */
   public double getDLim() {
@@ -152,7 +145,6 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
 
   /**
    * Set the double to dLim.
-   * 
    * @param dLim the dLim to set
    */
   public void setDLim(double dLim) {
@@ -161,7 +153,6 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
 
   /**
    * Return the double.
-   * 
    * @return the eEq the double.
    */
   public double getEeq() {
@@ -170,10 +161,10 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
 
   /**
    * Set the double to eEq.
-   * 
    * @param eEq the eEq to set
    */
   public void setEeq(double eEq) {
     this.eEq = eEq;
   }
+
 }

@@ -7,210 +7,51 @@
     <version>1.0-SNAPSHOT</version>
   </parent>
 
-  <!-- The Basics -->
-  <groupId>br.ufmg.dees.insane</groupId>
+  <!-- Project Information -->
   <artifactId>predefinedmodels</artifactId>
-  <version>1.0-SNAPSHOT</version>
   <packaging>jar</packaging>
-  <dependencies>
+  <name>PredefinedModels</name>
+  <description>Insane Predefined Models</description>
+  
+    <dependencies>
+
+    <!-- Insane dependencies -->
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>analysismodel</artifactId>
+      <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>commons</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>images</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>parser</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <!-- <dependency> <groupId>br.ufmg.dees.insane</groupId> <artifactId>help</artifactId> 
-      <version>1.0-SNAPSHOT</version> <type>jar</type> </dependency> -->
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>geometry</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>model.postp</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>ui.rich.postp</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>ui.rich.geo</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>ui.rich.crosssection</artifactId>
-      <version>1.0-SNAPSHOT</version>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>ui.rich.mesh</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>ui.rich.attributes</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>util</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>solution</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
+      <groupId>${project.groupId}</groupId>
       <artifactId>assembler</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
+      <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>materialmedia</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
       <artifactId>model</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
+      <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>analysisModel</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>continuousPointModel</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>materialMedia</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
+      <groupId>${project.groupId}</groupId>
       <artifactId>persistence</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
+      <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>ui.rich.solution</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <!-- Axis 2 dependencies -->
-    <dependency>
-      <groupId>org.apache.axis2</groupId>
-      <artifactId>axis2</artifactId>
-      <version>1.6.1</version>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>solution</artifactId>
+      <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.apache.axis2</groupId>
-      <artifactId>axis2-adb</artifactId>
-      <version>1.6.1</version>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>util</artifactId>
+      <version>${project.version}</version>
     </dependency>
-    <dependency>
-      <groupId>org.apache.ws.commons.axiom</groupId>
-      <artifactId>axiom-api</artifactId>
-      <version>1.2.4</version>
-    </dependency>
-    <dependency>
-      <groupId>org.apache.ws.commons.axiom</groupId>
-      <artifactId>axiom-impl</artifactId>
-      <version>1.2.4</version>
-    </dependency>
-
-    <!-- Others dependencies -->
-    <dependency>
-      <groupId>javax.activation</groupId>
-      <artifactId>activation</artifactId>
-      <version>1.1</version>
-    </dependency>
-    <dependency>
-      <groupId>javax.xml.bind</groupId>
-      <artifactId>jsr173_api</artifactId>
-      <version>1.0</version>
-    </dependency>
-    <dependency>
-      <groupId>com.bea.xml</groupId>
-      <artifactId>jsr173-ri</artifactId>
-      <version>1.0</version>
-    </dependency>
-    <dependency>
-      <groupId>commons-logging</groupId>
-      <artifactId>commons-logging</artifactId>
-      <version>1.1</version>
-    </dependency>
-    <dependency>
-      <groupId>net.java.dev.stax-utils</groupId>
-      <artifactId>stax-utils</artifactId>
-      <version>20060502</version>
-    </dependency>
-
-
-    <!-- JOGL dependencies -->
-    <dependency>
-      <groupId>org.jogamp.gluegen</groupId>
-      <artifactId>gluegen-rt-main</artifactId>
-      <version>2.3.0</version>
-    </dependency>
-    <dependency>
-      <groupId>org.jogamp.jogl</groupId>
-      <artifactId>jogl-all-main</artifactId>
-      <version>2.3.0</version>
-    </dependency>
-    <!-- JOGL dependencies -->
 
   </dependencies>
 
-  <!-- More Project Information -->
-  <name>PreDefinedModels</name>
-  <description>Insane Pre-Defined Models</description>
-  <url>http://www.insane.dees.ufmg.br</url>
-  <inceptionYear>2004</inceptionYear>
-  <licenses>
-    <license>
-      <name>GPL</name>
-      <url>http://www.gnu.org/licenses/gpl.txt</url>
-      <distribution>repo</distribution>
-    </license>
-  </licenses>
-
-  <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-  </properties>
-</project>
+  </project>

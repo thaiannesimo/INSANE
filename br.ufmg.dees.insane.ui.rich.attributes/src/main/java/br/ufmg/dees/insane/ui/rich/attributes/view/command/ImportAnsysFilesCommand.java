@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionAnsysToModelData;
 import br.ufmg.dees.insane.parser.transcriptor.XmlWritterAnsysToFemModel;
-import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
+import br.ufmg.dees.insane.persistence.heds.PersistenceHalfEdgeAsXml;
 import br.ufmg.dees.insane.ui.rich.attributes.GfemInternalInterfaceAttributes;
 
 import java.io.File;
@@ -56,7 +56,6 @@ public class ImportAnsysFilesCommand implements Command {
   private InsaneInterface owner;
   private JFileChooser fileChooser = new JFileChooser();
   private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
-  // private PostpModel postpModelMesh;
   private boolean validFile;
 
   /**
@@ -84,7 +83,7 @@ public class ImportAnsysFilesCommand implements Command {
   /**
    * Calls the file chooser an encode the fem model as a XML file.
    * 
-   * @throws Exception
+   * @throws Exception exception
    */
 
   public void execute() {
@@ -103,7 +102,6 @@ public class ImportAnsysFilesCommand implements Command {
         files[2] = new File(path + File.separator + "NLIST.lis");
         files[3] = new File(path + File.separator + "DLIST.lis");
         files[4] = new File(path + File.separator + "ELIST.lis");
-        // files[5] = new File(path + File.separator + "FLIST.lis");
 
         for (int i = 0; i < files.length; i++) {
           File file = files[i];
@@ -119,14 +117,11 @@ public class ImportAnsysFilesCommand implements Command {
       }
     }
 
-    String name = "Ansys-Insane";
-    String fileName = path + File.separator + name + ".xml";
     String elementTypeFile = files[0].getPath();
     String materialListFile = files[1].getPath();
     String nodeListFile = files[2].getPath();
     String restraintsListFile = files[3].getPath();
     String elementListFile = files[4].getPath();
-    // String loadingListFile = files[5].getPath();
 
     TranscriptionAnsysToModelData transcriptor = new TranscriptionAnsysToModelData();
     transcriptor.setElementTypeFile(elementTypeFile);
@@ -134,7 +129,6 @@ public class ImportAnsysFilesCommand implements Command {
     transcriptor.setMaterialListFile(materialListFile);
     transcriptor.setNodeListFile(nodeListFile);
     transcriptor.setRestraintsListFile(restraintsListFile);
-    // transcriptor.setLoadingListFile(loadingListFile);
 
     try {
       transcriptor.fillModelFromAnsys();
@@ -142,10 +136,12 @@ public class ImportAnsysFilesCommand implements Command {
       e1.printStackTrace();
     }
 
+    String name = "Ansys-Insane";
+    String fileName = path + File.separator + name + ".xml";
     XmlWritterAnsysToFemModel writter = new XmlWritterAnsysToFemModel(fileName);
     writter.setModel(transcriptor.getModel());
     try {
-      writter.fillXMLFromModelData();
+      writter.fillXmlFromModelData();
     } catch (IOException e1) {
       e1.printStackTrace();
     }

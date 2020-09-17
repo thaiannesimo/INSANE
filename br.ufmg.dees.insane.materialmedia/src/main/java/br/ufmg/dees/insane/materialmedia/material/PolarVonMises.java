@@ -29,8 +29,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PolarVonMisesConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMicropolarVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMicropolarVonMises;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
@@ -38,7 +38,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Material's Polar Von Mises.
- * 
  * @author Jamile Fuina, Flavio Fonseca
  * @since 15/11/2005, last modified april 2015
  */
@@ -51,29 +50,26 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
    */
   public PolarVonMises() {
     super();
-    this.setLabel("PolarVonMises");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(11));
   }
 
   /**
-   * Constructs a Polar Von Mises Material and sets its label to
-   * "PolarVonMises".
-   * 
+   * Constructs a Polar Von Mises Material and sets its label to "PolarVonMises".
    * @param elast The modulus of elasticity.
    * @param hardening The hardening modulus.
    * @param ni The Poisson's ratio.
    * @param fy The yielding stress .
-   * @param alpha The proportionality coefficient among strain and stress
-   *          antisymmetric tensors.
-   * @param eta The proportionality coefficient among strain and couple-stress
-   *          antisymmetric tensors.
+   * @param alpha The proportionality coefficient among strain and stress antisymmetric tensors.
+   * @param eta The proportionality coefficient among strain and couple-stress antisymmetric tensors.
    * @param lf The characteristic length of the Material to the bending.
    * @param lt The characteristic length of the Material to the torsion.
    */
-  public PolarVonMises(double elast, double hardening, double ni, double fy, double alpha, double eta, double lf,
-      double lt) {
+  public PolarVonMises(double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt) {
     super();
-    this.setLabel("PolarVonMises");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(11));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening);
@@ -88,10 +84,8 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
   @Override
   public IMatrix getPt() {
     /*
-     * Returns the 6 x 6 matrix of material values
-     * 
-     * | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf alpha
-     * alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
+     * Returns the 6 x 6 matrix of material values | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf
+     * alpha alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
      */
 
     double elasticity = 0.0;
@@ -177,7 +171,7 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
     al.add(new PolarVonMisesConstModel());
-    al.add(new UCMSingleLoadingFunction());
+    al.add(new UcmSingleLoadingFunction());
     return al;
   }
 
@@ -185,8 +179,8 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof PolarVonMisesConstModel) {
       return true;
-    } else if (a instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMMicropolarVonMises) {
+    } else if (a instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) a).getFilter() instanceof SlfepCmMicropolarVonMises) {
         return true;
       }
     }
@@ -197,4 +191,5 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
   public double getBulkModulus() {
     return 0;
   }
+
 }

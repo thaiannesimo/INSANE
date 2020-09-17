@@ -57,11 +57,9 @@ public class SetZoomCommand implements Command {
     this.intFrame = parent;
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+    ResourceBundle bundle = ResourceBundle.getBundle("Commons",
         intFrame.getOwner().getLocale());
     IPoint3d point = new IPoint3d(((IView) intFrame.getView()).getDrawingArea().getZoomCoord());
     click++;
@@ -73,8 +71,6 @@ public class SetZoomCommand implements Command {
       ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(pz);
       ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
     } else {
-      double width = Math.abs(point.getX() - po.getX());
-      double heigth = Math.abs(point.getY() - po.getY());
 
       IPoint3d fin = ((IView) intFrame.getView()).getDrawingArea().getZoomCoord();
       ArrayList<Vertex> vList = new ArrayList<Vertex>();
@@ -91,6 +87,9 @@ public class SetZoomCommand implements Command {
 
       ((IView) intFrame.getView()).getViewState().setBasePoint(ComputationalGeometry.barycentre(vList));
 
+      double width = Math.abs(point.getX() - po.getX());
+      double heigth = Math.abs(point.getY() - po.getY());
+      
       ((IView) intFrame.getView()).getViewState().setLimits(width, heigth,
           ((IView) intFrame.getView()).getViewState().getLimits()[5]);
       ((IView) intFrame.getView()).getDrawingArea().setLimits(width, heigth,

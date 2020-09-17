@@ -135,6 +135,17 @@ public class PointValue implements java.io.Serializable {
     value.setPointValueAsDouble(a, b);
   }
 
+  
+  /**
+   * Set the force of this PointValue.
+   * 
+   * @param a
+   *          The DoublePointValues with all possible forces of this PointValue.
+   */
+  public void setValue(DoublePointValues a) {
+    value = a;
+  }
+  
   /**
    * Sets the restraint nature of this PointValue at the specified position.
    * 
@@ -145,16 +156,6 @@ public class PointValue implements java.io.Serializable {
    */
   public void setNature(int a, boolean b) {
     nature.setPointValueAsBoolean(a, b);
-  }
-
-  /**
-   * Set the force of this PointValue.
-   * 
-   * @param a
-   *          The DoublePointValues with all possible forces of this PointValue.
-   */
-  public void setValue(DoublePointValues a) {
-    value = a;
   }
 
   /**
@@ -171,8 +172,7 @@ public class PointValue implements java.io.Serializable {
   /**
    * Set the value of force to the sum of itself and a.
    * 
-   * @param a
-   *          The IVector that will be added.
+   * @param a The IVector that will be added.
    */
   public void addValue(DoublePointValues a) {
     value.add(a);

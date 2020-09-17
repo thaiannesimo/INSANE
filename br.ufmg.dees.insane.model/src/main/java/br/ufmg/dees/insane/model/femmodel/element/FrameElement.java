@@ -59,7 +59,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing a frame element.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Samir Silva, Samuel Penna
  * @since September 2003, last modified October 2007
  */
@@ -150,7 +149,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's length.
-   * 
    * @return This FrameElement's length
    */
   public double getLength() {
@@ -162,7 +160,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's PrescribedDegeneration's Ix.
-   * 
    * @return This FrameElement's PrescribedDegeneration's Ix
    */
   public double getIx() {
@@ -171,7 +168,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's PrescribedDegeneration's Iy.
-   * 
    * @return This FrameElement's PrescribedDegeneration's Iy
    */
   public double getIy() {
@@ -180,7 +176,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's PrescribedDegeneration's Iz.
-   * 
    * @return This FrameElement's PrescribedDegeneration's Iz
    */
   public double getIz() {
@@ -189,7 +184,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's PrescribedDegeneration's Area.
-   * 
    * @return This FrameElement's PrescribedDegeneration's Area
    */
   public double getArea() {
@@ -198,7 +192,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's PrescribedDegeneration's Height.
-   * 
    * @return This FrameElement's PrescribedDegeneration's Height
    */
   public double getHeight() {
@@ -206,22 +199,16 @@ public class FrameElement extends Element {
   }
 
   /**
-   * Returns this FrameElement's PrescribedDegeneration's Form Factor for Y
-   * direction.
-   * 
-   * @return This FrameElement's PrescribedDegeneration's Form Factor for Y
-   *         direction
+   * Returns this FrameElement's PrescribedDegeneration's Form Factor for Y direction.
+   * @return This FrameElement's PrescribedDegeneration's Form Factor for Y direction
    */
   public double getFormFactorY() {
     return (((PrescribedDegeneration) this.getDegenerations().get(0)).getFormFactorY());
   }
 
   /**
-   * Returns this FrameElement's PrescribedDegeneration's Form Factor for Z
-   * direction.
-   * 
-   * @return This FrameElement's PrescribedDegeneration's Form Factor for Z
-   *         direction
+   * Returns this FrameElement's PrescribedDegeneration's Form Factor for Z direction.
+   * @return This FrameElement's PrescribedDegeneration's Form Factor for Z direction
    */
   public double getFormFactorZ() {
     return (((PrescribedDegeneration) this.getDegenerations().get(0)).getFormFactorZ());
@@ -229,48 +216,35 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's PrescribedDegeneration's Material's Elasticity.
-   * 
    * @return This FrameElement's PrescribedDegeneration's Material's Elasticity
    */
   public double getElasticity() {
-    if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial()
-        .getMaterialValues(Material.ELASTICITY) != null) {
-      return (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial()
-          .getMaterialValues(Material.ELASTICITY));
+    if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.ELASTICITY) != null) {
+      return (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.ELASTICITY));
     } else {
       return 0;
     }
   }
 
   /**
-   * Returns this FrameElement's PrescribedDegeneration's Material's Shear
-   * Modulus.
-   * 
-   * @return This FrameElement's PrescribedDegeneration's Material's Shear
-   *         Modulus
+   * Returns this FrameElement's PrescribedDegeneration's Material's Shear Modulus.
+   * @return This FrameElement's PrescribedDegeneration's Material's Shear Modulus
    */
   public double getShearModulus() {
-    if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial()
-        .getMaterialValues(Material.SHEAR_MODULUS) != null) {
-      return (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial()
-          .getMaterialValues(Material.SHEAR_MODULUS));
+    if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.SHEAR_MODULUS) != null) {
+      return (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.SHEAR_MODULUS));
     } else {
       return 0;
     }
   }
 
   /**
-   * Returns this FrameElement's PrescribedDegeneration's Material's Thermal
-   * Coefficient.
-   * 
-   * @return This FrameElement's PrescribedDegeneration's Material's Thermal
-   *         Coefficient
+   * Returns this FrameElement's PrescribedDegeneration's Material's Thermal Coefficient.
+   * @return This FrameElement's PrescribedDegeneration's Material's Thermal Coefficient
    */
   public double getThermalCoefficient() {
-    if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial()
-        .getMaterialValues(Material.THERMAL_COEFF) != null) {
-      return (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial()
-          .getMaterialValues(Material.THERMAL_COEFF));
+    if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.THERMAL_COEFF) != null) {
+      return (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.THERMAL_COEFF));
     } else {
       return 0;
     }
@@ -278,31 +252,23 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's PrescribedDegeneration's Material's density.
-   * 
    * @return This FrameElement's PrescribedDegeneration's Material's density
    */
   public double getDensity() {
-    if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial()
-        .getMaterialValues(Material.DENSITY) != null) {
-      return (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial()
-          .getMaterialValues(Material.DENSITY));
+    if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.DENSITY) != null) {
+      return (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.DENSITY));
     } else {
       return 0;
     }
   }
 
   /**
-   * Returns this FrameElement's PrescribedDegeneration's Material's damping
-   * factor.
-   * 
-   * @return This FrameElement's PrescribedDegeneration's Material's damping
-   *         factor
+   * Returns this FrameElement's PrescribedDegeneration's Material's damping factor.
+   * @return This FrameElement's PrescribedDegeneration's Material's damping factor
    */
   public double getDampingFactor() {
-    if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial()
-        .getMaterialValues(Material.DAMPING_FACTOR) != null) {
-      return (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial()
-          .getMaterialValues(Material.DAMPING_FACTOR));
+    if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.DAMPING_FACTOR) != null) {
+      return (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.DAMPING_FACTOR));
     } else {
       return 0;
     }
@@ -310,7 +276,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's liberations.
-   * 
    * @return This FrameElement's liberations
    */
   public boolean[] getLiberations() {
@@ -335,9 +300,7 @@ public class FrameElement extends Element {
   /**
    * Returns true if this FrameElement has liberations at its extremities<br>
    * or false if it doesn't have.
-   * 
-   * @return true if this FrameElement has liberations at its extremities or
-   *         false if it doesn't have
+   * @return true if this FrameElement has liberations at its extremities or false if it doesn't have
    */
   public boolean hasLiberations() {
     boolean answer = false;
@@ -355,7 +318,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's initial equivalent nodal forces.
-   * 
    * @return This FrameElement's initial equivalent nodal forces
    */
   public double[] getInitialEquivalentNodalForces() {
@@ -365,27 +327,23 @@ public class FrameElement extends Element {
     ElementNode en = this.getIncidence().get(0);
     if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)) {
       for (int i = 0; i < ndf / 2; i++) {
-        eqForce[i] = en.getElementNodeValues(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)
-            .getDoublePointValue(i);
+        eqForce[i] = en.getElementNodeValues(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE).getDoublePointValue(i);
       }
     }
     en = this.getIncidence().get(1);
     if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)) {
       for (int i = 0; i < ndf / 2; i++) {
-        eqForce[i + ndf / 2] = en.getElementNodeValues(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)
-            .getDoublePointValue(i);
+        eqForce[i + ndf / 2] = en.getElementNodeValues(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE).getDoublePointValue(i);
       }
     }
     return eqForce;
   }
 
   /**
-   * Returns true if this FrameElement has initial equivalent nodal forces at
-   * its extremities<br>
+   * Returns true if this FrameElement has initial equivalent nodal forces at its extremities<br>
    * or false if it doesn't have.
-   * 
-   * @return true if this FrameElement has initial equivalent nodal forces at
-   *         its extremities or false if it doesn't have
+   * @return true if this FrameElement has initial equivalent nodal forces at its extremities or false if it doesn't
+   *         have
    */
   public boolean hasInitialEquivalentNodalForces() {
     boolean answer = false;
@@ -403,7 +361,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's pre-displacements.
-   * 
    * @return This FrameElement's pre-displacements
    */
   public IVector getElmPreDisplacements() {
@@ -419,20 +376,17 @@ public class FrameElement extends Element {
     en = this.getIncidence().get(1);
     if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
       for (int i = 0; i < ndf / 2; i++) {
-        preDisp.setElement(i + ndf / 2,
-            en.getElementNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE).getDoublePointValue(i));
+        preDisp.setElement(i + ndf / 2, en.getElementNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE).getDoublePointValue(i));
       }
     }
     return preDisp;
   }
 
   /**
-   * Returns true if this FrameElement has initial equivalent nodal forces at
-   * its extremities<br>
+   * Returns true if this FrameElement has initial equivalent nodal forces at its extremities<br>
    * or false if it doesn't have.
-   * 
-   * @return true if this FrameElement has initial equivalent nodal forces at
-   *         its extremities or false if it doesn't have
+   * @return true if this FrameElement has initial equivalent nodal forces at its extremities or false if it doesn't
+   *         have
    */
   public boolean hasElmPreDisplacements() {
     boolean answer = false;
@@ -450,7 +404,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns an array with this FrameElement's properties.
-   * 
    * @return An array with this FrameElement's properties
    */
   public double[] getPropertiesArray() {
@@ -500,7 +453,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns the given point in natural coordinates.
-   * 
    * @param cartCoord The cartesian coordinates of the point.
    * @return natCoord The natural coordinates of the point.
    */
@@ -538,7 +490,7 @@ public class FrameElement extends Element {
     ListIterator<ElementNode> nds = this.getIncidence().listIterator();
     int position = 0;
 
-    StringPointValues dof = this.getAnalysisModel().getDOFLabels(1).get(0);
+    StringPointValues dof = this.getAnalysisModel().getDofLabels(1).get(0);
     int indexDx = -1;
     int indexDy = -1;
     int indexDz = -1;
@@ -581,8 +533,7 @@ public class FrameElement extends Element {
     while (nodes.hasNext()) {
       ElementNode node = nodes.next();
       for (int i = 0; i < 3; i++) {
-        elmNodeCoords.setElement(i + j,
-            node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+        elmNodeCoords.setElement(i + j, node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
       }
       j = j + 3;
     }
@@ -591,7 +542,6 @@ public class FrameElement extends Element {
 
   /**
    * Sets this Frame Element's actions at extremities.
-   * 
    * @param f An IVector containing the actions at extremities
    */
   public void setActionsAtExtremities(IVector f) {
@@ -600,7 +550,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns this Frame Element's actions at extremities.
-   * 
    * @return An IVector containing the actions at extremities
    */
   public IVector getActionsAtExtremities() {
@@ -612,8 +561,7 @@ public class FrameElement extends Element {
   }
 
   /**
-   * Sets this Frame Element's actions at extremities at previous iteration as
-   * the current actions at extremities.<br>
+   * Sets this Frame Element's actions at extremities at previous iteration as the current actions at extremities.<br>
    * Used in non-linear analysis.
    */
   public void setActionsAtExtremitiesPreviousIteration() {
@@ -621,10 +569,8 @@ public class FrameElement extends Element {
   }
 
   /**
-   * Returns this Frame Element's actions at extremities at previous
-   * iteration.<br>
+   * Returns this Frame Element's actions at extremities at previous iteration.<br>
    * Used in non-linear analysis.
-   * 
    * @return An IVector containing the actions at extremities
    */
   public IVector getActionsAtExtremitiesPreviousIteration() {
@@ -643,7 +589,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns the previous cartesian nodal displacements vector of this Element.
-   * 
    * @return The previous cartesian nodal displacements vector.
    */
   public IVector getCartesianNodalDisplacementsVectorPreviousIteration() {
@@ -672,7 +617,6 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's deformed shape.
-   * 
    * @param displacementDiagrams the displacement diagrams.
    * @return This FrameElement's deformed shape.
    */
@@ -682,15 +626,13 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's displacement Diagrams.
-   * 
    * @param forceDiagrams The force diagrams
    * @return This FrameElement's displacement Diagrams.
    */
-  public HashMap<String, ArrayList<IPoint3d>> getDisplacementDiagrams(
-      HashMap<String, ArrayList<IPoint3d>> forceDiagrams) {
+  public HashMap<String, ArrayList<IPoint3d>> getDisplacementDiagrams(HashMap<String, ArrayList<IPoint3d>> forceDiagrams) {
     String[] forceLabels = this.getAnalysisModel().getDualInternalVariablesLabels();
     int numberOfForces = forceLabels.length;
-    StringPointValues displacementLabels = this.getAnalysisModel().getDOFLabels();
+    StringPointValues displacementLabels = this.getAnalysisModel().getDofLabels();
     int numberOfDisplacements = displacementLabels.getSize();
 
     // calculates the local displacements
@@ -726,8 +668,7 @@ public class FrameElement extends Element {
 
     } else {
 
-      // initializes displacements at section B as the initial node
-      // displacements
+      // initializes displacements at section B as the initial node displacements
       PointValues displacementsB = new DoublePointValues();
       for (int i = 0; i < numberOfDisplacements; i++) {
         displacementsB.addPointValue(localDisp.getElement(i));
@@ -755,8 +696,7 @@ public class FrameElement extends Element {
           forcesB.setPoint(force.get(i + 1));
         }
         double dX = forcesB.getPoint().getX() - forcesA.getPoint().getX();
-        displacementsB = ((FrameElmAnalysis) this.getAnalysisModel()).getLocalSectionDisplacements(dX, forcesA, forcesB,
-            localDisp, displacementsA, this.getPropertiesArray());
+        displacementsB = ((FrameElmAnalysis) this.getAnalysisModel()).getLocalSectionDisplacements(dX, forcesA, forcesB, localDisp, displacementsA, this.getPropertiesArray());
 
         // put the displacements into the map
         for (int k = 0; k < displacementsB.getSize(); k++) {
@@ -771,9 +711,7 @@ public class FrameElement extends Element {
 
   /**
    * Returns this FrameElement's Force Diagrams.
-   * 
-   * @param inc The precision of the diagram related to the bar length (in
-   *          percent)
+   * @param inc The precision of the diagram related to the bar length (in percent)
    * @return This FrameElement's Force Diagrams.
    */
   @SuppressWarnings("unchecked")
@@ -791,14 +729,13 @@ public class FrameElement extends Element {
     // get all point forces of this element
     ArrayList<PointValues> pointForces = new ArrayList<PointValues>();
     if (this.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
-      PointLoad elmPF;
-      ListIterator<PointLoad> pfs = ((ArrayList<PointLoad>) this.getElementValues().get(Element.POINT_DUAL_VARIABLE))
-          .listIterator();
+      PointLoad elmPf;
+      ListIterator<PointLoad> pfs = ((ArrayList<PointLoad>) this.getElementValues().get(Element.POINT_DUAL_VARIABLE)).listIterator();
       while (pfs.hasNext()) {
-        elmPF = pfs.next();
-        PointValues force = elmPF.getLoads();
+        elmPf = pfs.next();
+        PointValues force = elmPf.getLoads();
         IPoint3d pt = new IPoint3d();
-        pt.setX(elmPF.getCoord().getX());
+        pt.setX(elmPf.getCoord().getX());
         force.setPoint(pt);
         pointForces.add(force);
       }
@@ -808,8 +745,7 @@ public class FrameElement extends Element {
     ArrayList<PointValueArray> lineForces = new ArrayList<PointValueArray>();
     if (this.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
       @SuppressWarnings("rawtypes")
-      ListIterator<ElementLoad> bfs = ((ArrayList) this.getElementValues().get(Element.LINE_DUAL_VARIABLE))
-          .listIterator();
+      ListIterator<ElementLoad> bfs = ((ArrayList) this.getElementValues().get(Element.LINE_DUAL_VARIABLE)).listIterator();
       while (bfs.hasNext()) {
         ElementLoad bf = bfs.next();
         PointValueArray load = new PointValueArray();
@@ -842,10 +778,8 @@ public class FrameElement extends Element {
     double x = 0.0;
     for (int i = 0; i < nPoints; i++) {
       // calculates the forces at section x
-      IVector forces = ((FrameElmAnalysis) this.getAnalysisModel()).getLocalSectionForces(x, initialForces, pointForces,
-          lineForces);
-      // puts the forces at section x into the map according with the
-      // label
+      IVector forces = ((FrameElmAnalysis) this.getAnalysisModel()).getLocalSectionForces(x, initialForces, pointForces, lineForces);
+      // puts the forces at section x into the map according with the label
       for (int j = 0; j < forces.getSize(); j++) {
         IPoint3d pt = new IPoint3d(x, forces.getElement(j), 0.0);
         diagrams.get(labels[j]).add(pt);
@@ -858,7 +792,6 @@ public class FrameElement extends Element {
 
   /**
    * Transforms a point from local to global coordinate system.
-   * 
    * @param p A point in local coordinate system
    * @return The point in global coordinate system.
    */
@@ -875,7 +808,6 @@ public class FrameElement extends Element {
 
   /**
    * Transforms a point from global to local coordinate system.
-   * 
    * @param p A point in global coordinate system
    * @return The point in local coordinate system.
    */
@@ -900,11 +832,11 @@ public class FrameElement extends Element {
       e.printStackTrace();
       return null;
     }
-    int nDOF = this.getAnalysisModel().getDOFLabels().getSize();
-    IMatrix forces = new IMatrix(nDOF, 2);
-    for (int i = 0; i < nDOF; i++) {
+    int nDof = this.getAnalysisModel().getDofLabels().getSize();
+    IMatrix forces = new IMatrix(nDof, 2);
+    for (int i = 0; i < nDof; i++) {
       forces.setElement(i, 0, initialForces.getElement(i));
-      forces.setElement(i, 1, initialForces.getElement(i + nDOF));
+      forces.setElement(i, 1, initialForces.getElement(i + nDof));
     }
     return forces;
   }
@@ -912,6 +844,6 @@ public class FrameElement extends Element {
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
     // TODO Auto-generated method stub
-
   }
+
 }

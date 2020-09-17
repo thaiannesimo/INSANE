@@ -143,6 +143,7 @@ public abstract class ScalarFunction implements java.io.Serializable {
   public abstract double getValue(double time);
 
   /**
+   * Returns the start.
    * @return the start
    */
   public double getStart() {
@@ -150,14 +151,15 @@ public abstract class ScalarFunction implements java.io.Serializable {
   }
 
   /**
-   * @param start
-   *          the start to set
+   * Sets the start.
+   * @param start the start to set
    */
   public void setStart(double start) {
     this.start = start;
   }
 
   /**
+   * Returns the end.
    * @return the end
    */
   public double getEnd() {
@@ -165,8 +167,8 @@ public abstract class ScalarFunction implements java.io.Serializable {
   }
 
   /**
-   * @param end
-   *          the end to set
+   * Sets the end.
+   * @param end the end to set
    */
   public void setEnd(double end) {
     this.end = end;

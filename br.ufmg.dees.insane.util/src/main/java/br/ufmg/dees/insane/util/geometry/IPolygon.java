@@ -30,7 +30,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- *
+ * The IPolygon class.
  * @author Debora
  * @since 24/10/2008
  */
@@ -51,8 +51,7 @@ public class IPolygon implements Serializable {
   /**
    * Constructs and initializes a IPolygon from the array of ipont3d.
    * 
-   * @param pointsList
-   *          the array of ipoint3d.
+   * @param pointsList the array of ipoint3d.
    */
   public IPolygon(ArrayList<IPoint3d> pointsList) {
     this.pointsList = pointsList;
@@ -61,10 +60,8 @@ public class IPolygon implements Serializable {
   /**
    * Constructs and initializes a IPolygon from the array of IPoint3d.
    * 
-   * @param pointsList
-   *          the array of ipoint3d.
-   * @param label
-   *          the polygons label.
+   * @param pointsList the array of ipoint3d.
+   * @param label the polygons label.
    */
   public IPolygon(ArrayList<IPoint3d> pointsList, String label) {
     this.pointsList = pointsList;
@@ -72,6 +69,7 @@ public class IPolygon implements Serializable {
   }
 
   /**
+   * Returns the pointsList.
    * @return the pointsList
    */
   public ArrayList<IPoint3d> getPointsList() {
@@ -79,14 +77,15 @@ public class IPolygon implements Serializable {
   }
 
   /**
-   * @param pointsList
-   *          the pointsList to set
+   * Sets the pointsList.
+   * @param pointsList the pointsList to set
    */
   public void setPointsList(ArrayList<IPoint3d> pointsList) {
     this.pointsList = pointsList;
   }
 
   /**
+   * Returns the label.
    * @return the label
    */
   public String getLabel() {
@@ -94,11 +93,73 @@ public class IPolygon implements Serializable {
   }
 
   /**
-   * @param label
-   *          the label to set
+   * Sets the label.
+   * @param label the label to set
    */
   public void setLabel(String label) {
     this.label = label;
+  }
+
+  /**
+   * Returns the centroid of a polygon in the plane x-y.
+   * @return an instance of the class IPoint3d
+   */
+  public IPoint3d getCentroid() {
+    ArrayList<IPoint3d> points = this.pointsList;
+    double cx = 0.0;
+    double cy = 0.0;
+    for (int i = 0; i < points.size() - 1; i++) {
+      IPoint3d p1 = points.get(i);
+      IPoint3d p2 = points.get(i + 1);
+      double aux = p1.getX() * p2.getY() - p2.getX() * p1.getY();
+      cx = cx + (p1.getX() + p2.getX()) * aux;
+      cy = cy + (p1.getY() + p2.getY()) * aux;
+    }
+    IPoint3d p1 = points.get(points.size() - 1);
+    IPoint3d p2 = points.get(0);
+    double aux = p1.getX() * p2.getY() - p2.getX() * p1.getY();
+    cx = cx + (p1.getX() + p2.getX()) * aux;
+    cy = cy + (p1.getY() + p2.getY()) * aux;
+
+    double area = this.getSignedArea();
+    cx = cx / (6.0 * area);
+    cy = cy / (6.0 * area);
+    return new IPoint3d(cx, cy);
+  }
+
+  /**
+   * Returns the signed area of a polygon in the plane x-y.
+   * @return a {@link Double} value
+   */
+  public double getSignedArea() {
+    ArrayList<IPoint3d> points = this.pointsList;
+    double area = 0.0;
+    for (int i = 0; i < points.size() - 1; i++) {
+      IPoint3d p1 = points.get(i);
+      IPoint3d p2 = points.get(i + 1);
+      area = area + p1.getX() * p2.getY() - p2.getX() * p1.getY();
+    }
+    IPoint3d p1 = points.get(points.size() - 1);
+    IPoint3d p2 = points.get(0);
+    area = area + p1.getX() * p2.getY() - p2.getX() * p1.getY();
+    return 0.5 * area;
+  }
+
+  /**
+   * Returns the area of a polygon in the plane x-y, calculated with the Shoelace Formula.
+   * @return a {@link Double} value
+   */
+  public double getArea() {
+    ArrayList<IPoint3d> points = this.pointsList;
+    double area = 0.0;
+    int j = points.size() - 1;
+    for (int i = 0; i < points.size(); i++) {
+      IPoint3d pointJ = points.get(j);
+      IPoint3d pointI = points.get(i);
+      area += (pointJ.getX() + pointI.getX()) * (pointJ.getY() - pointI.getY());
+      j = i;
+    }
+    return Math.abs(0.5 * area);
   }
 
 }

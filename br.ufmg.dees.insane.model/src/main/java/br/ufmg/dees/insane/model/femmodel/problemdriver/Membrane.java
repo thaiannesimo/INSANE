@@ -44,7 +44,6 @@ import java.util.ListIterator;
 
 /**
  * Class representing a Membrane problem driver.
- * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 23/03/2009
  */
@@ -106,17 +105,14 @@ public class Membrane extends Parametric {
         double[] naturalCoordsShear = representation.getNaturalcoords().toDouble();
         IVector shapeFunction = shape.getShapeFunction(naturalCoordsShear, cartesianNodalCoordsMatrix);
         derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoordsShear, cartesianNodalCoordsMatrix);
-        IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoordsShear,
-            cartesianNodalCoordsMatrix);
-        IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
-            shapeFunction, cartesianNodalCoordsMatrix);
+        IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoordsShear, cartesianNodalCoordsMatrix);
+        IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
         IMatrix matrixC = degeneration.mountC();
         IMatrix kS = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
         kS.mulTransposeLeft(matrixB, matrixC);
         stiffnessMatrixShear.mul(kS, matrixB);
         double weightShear = representation.getWeight();
-        double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
-            degeneration.getGeometricProperties());
+        double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
         double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
         double coeff = e.getElmCoefficient();
         stiffnessMatrixShear.setScale(weightShear * jac * intFactor * coeff);

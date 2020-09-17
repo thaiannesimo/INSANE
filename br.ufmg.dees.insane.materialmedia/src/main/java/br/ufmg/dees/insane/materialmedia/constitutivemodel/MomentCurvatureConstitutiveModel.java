@@ -39,7 +39,6 @@ import java.util.HashMap;
 
 /**
  * A class representing constitutiveModel for moment cuvature models.
- * 
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
@@ -65,8 +64,7 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
   }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     cv.put(MomentCurvatureConstitutiveModel.CURVATURES, e);
 
     IVector expanded = am.expandVector(e);
@@ -94,29 +92,29 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
   }
 
   /**
+   * computeHistoricalVariable.
    * @param e internal variable
    * @param mat material
    * @param cv current map
    * @param previous previous map
    */
-  protected void computeHistoricalVariable(IVector e, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
+  protected void computeHistoricalVariable(IVector e, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IMatrix mkc = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.KAPPA);
     IMatrix mkp = (IMatrix) previous.get(MomentCurvatureConstitutiveModel.KAPPA);
 
-    double prevMaxCurvatureEA = mkp.getElement(0, 0);
-    double curCurvatureEA = e.getElement(0);
-    if (curCurvatureEA >= 0) {
-      if (prevMaxCurvatureEA <= curCurvatureEA) {
-        mkc.setElement(0, 0, curCurvatureEA);
+    double prevMaxCurvatureEa = mkp.getElement(0, 0);
+    double curCurvatureEa = e.getElement(0);
+    if (curCurvatureEa >= 0) {
+      if (prevMaxCurvatureEa <= curCurvatureEa) {
+        mkc.setElement(0, 0, curCurvatureEa);
       } else {
-        mkp.setElement(0, 0, prevMaxCurvatureEA);
+        mkp.setElement(0, 0, prevMaxCurvatureEa);
       }
     } else {
-      if (prevMaxCurvatureEA >= curCurvatureEA) {
-        mkc.setElement(0, 0, curCurvatureEA);
+      if (prevMaxCurvatureEa >= curCurvatureEa) {
+        mkc.setElement(0, 0, curCurvatureEa);
       } else {
-        mkp.setElement(0, 0, prevMaxCurvatureEA);
+        mkp.setElement(0, 0, prevMaxCurvatureEa);
       }
     }
 
@@ -136,12 +134,12 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
       mkp.setElement(2, 2, prevMaxCurvatureGAz);
     }
 
-    double prevMaxCurvatureGJ = Math.abs(mkp.getElement(3, 3));
-    double curCurvatureGJ = Math.abs(e.getElement(3));
-    if (prevMaxCurvatureGJ <= curCurvatureGJ) {
-      mkc.setElement(3, 3, curCurvatureGJ);
+    double prevMaxCurvatureGj = Math.abs(mkp.getElement(3, 3));
+    double curCurvatureGj = Math.abs(e.getElement(3));
+    if (prevMaxCurvatureGj <= curCurvatureGj) {
+      mkc.setElement(3, 3, curCurvatureGj);
     } else {
-      mkp.setElement(3, 3, prevMaxCurvatureGJ);
+      mkp.setElement(3, 3, prevMaxCurvatureGj);
     }
 
     double prevMaxCurvatureEIy = Math.abs(mkp.getElement(4, 4));
@@ -179,34 +177,30 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
   /**
    * The method computes the unload law.
-   * 
    * @param e strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
-    this.unLoadLawEA(e.getElement(0), am, mat, cv, previous);
+  protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    this.unLoadLawEa(e.getElement(0), am, mat, cv, previous);
     this.unLoadLawGAy(e.getElement(1), am, mat, cv, previous);
     this.unLoadLawGAz(e.getElement(2), am, mat, cv, previous);
-    this.unLoadLawGJ(e.getElement(3), am, mat, cv, previous);
+    this.unLoadLawGj(e.getElement(3), am, mat, cv, previous);
     this.unLoadLawEIy(e.getElement(4), am, mat, cv, previous);
     this.unLoadLawEIz(e.getElement(5), am, mat, cv, previous);
   }
 
   /**
    * The method computes the unload law.
-   * 
    * @param e strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLawEA(double e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
+  protected void unLoadLawEa(double e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IMatrix cs = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.SECANT_MODULUS);
     IMatrix ct = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.TANGENT_MODULUS);
     IMatrix f = ((IMatrix) previous.get(MomentCurvatureConstitutiveModel.LOADING_FUNCTION));
@@ -220,7 +214,7 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
     double k0 = 0.0;
     if (e > 0.0) {
-      k0 = Math.abs(((MomentCurvatureAxialLaw) ((MomentCurvatureMaterial) mat).getLawEA()).getKappa0t());
+      k0 = Math.abs(((MomentCurvatureAxialLaw) ((MomentCurvatureMaterial) mat).getLawEa()).getKappa0t());
     }
 
     double kcur = Math.abs(mkc.getElement(0, 0));
@@ -232,12 +226,12 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
     if (fcurvature <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
-      curSecantModulus = ((MomentCurvatureMaterial) mat).getLawEA().getSecantModulus(e);
-      curTangentModulus = ((MomentCurvatureMaterial) mat).getLawEA().getTangentModulus(e);
+      curSecantModulus = ((MomentCurvatureMaterial) mat).getLawEa().getSecantModulus(e);
+      curTangentModulus = ((MomentCurvatureMaterial) mat).getLawEa().getTangentModulus(e);
     } else if (fcurvature == 0.0 && kp >= 0.0 && fp == 0.0 || fcurvature == 0.0 && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      curSecantModulus = ((MomentCurvatureMaterial) mat).getLawEA().getSecantModulus(e);
-      curTangentModulus = ((MomentCurvatureMaterial) mat).getLawEA().getTangentModulus(e);
+      curSecantModulus = ((MomentCurvatureMaterial) mat).getLawEa().getSecantModulus(e);
+      curTangentModulus = ((MomentCurvatureMaterial) mat).getLawEa().getTangentModulus(e);
     } else if (fcurvature <= 0.0 && kp == 0.0 && fp < 0.0) {
       // Unloading
       curSecantModulus = prevSecantModulus;
@@ -247,8 +241,8 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
       curSecantModulus = prevSecantModulus;
       curTangentModulus = prevSecantModulus;
     } else {
-      curSecantModulus = ((MomentCurvatureMaterial) mat).getLawEA().getSecantModulus(e);
-      curTangentModulus = ((MomentCurvatureMaterial) mat).getLawEA().getTangentModulus(e);
+      curSecantModulus = ((MomentCurvatureMaterial) mat).getLawEa().getSecantModulus(e);
+      curTangentModulus = ((MomentCurvatureMaterial) mat).getLawEa().getTangentModulus(e);
     }
 
     f.setElement(0, 0, fcurvature);
@@ -264,15 +258,13 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
   /**
    * The method computes the unload law.
-   * 
    * @param e strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLawGAy(double e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
+  protected void unLoadLawGAy(double e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IMatrix cs = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.SECANT_MODULUS);
     IMatrix ct = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.TANGENT_MODULUS);
     IMatrix f = ((IMatrix) previous.get(MomentCurvatureConstitutiveModel.LOADING_FUNCTION));
@@ -326,15 +318,13 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
   /**
    * The method computes the unload law.
-   * 
    * @param e strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLawGAz(double e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
+  protected void unLoadLawGAz(double e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IMatrix cs = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.SECANT_MODULUS);
     IMatrix ct = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.TANGENT_MODULUS);
     IMatrix f = ((IMatrix) previous.get(MomentCurvatureConstitutiveModel.LOADING_FUNCTION));
@@ -388,15 +378,13 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
   /**
    * The method computes the unload law.
-   * 
    * @param e strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLawGJ(double e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
+  protected void unLoadLawGj(double e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IMatrix cs = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.SECANT_MODULUS);
     IMatrix ct = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.TANGENT_MODULUS);
     IMatrix f = ((IMatrix) previous.get(MomentCurvatureConstitutiveModel.LOADING_FUNCTION));
@@ -408,7 +396,7 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
     double curTangentModulus = ct.getElement(3, 3);
     double prevSecantModulus = cs.getElement(3, 3);
 
-    double k0 = Math.abs(((MomentCurvatureMaterial) mat).getLawGJ().getKappa0());
+    double k0 = Math.abs(((MomentCurvatureMaterial) mat).getLawGj().getKappa0());
     double kcur = Math.abs(mkc.getElement(3, 3));
     double kprev = Math.abs(mkp.getElement(3, 3));
 
@@ -418,12 +406,12 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
     if (fcurvature <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
-      curSecantModulus = ((MomentCurvatureMaterial) mat).getLawGJ().getSecantModulus(e);
-      curTangentModulus = ((MomentCurvatureMaterial) mat).getLawGJ().getTangentModulus(e);
+      curSecantModulus = ((MomentCurvatureMaterial) mat).getLawGj().getSecantModulus(e);
+      curTangentModulus = ((MomentCurvatureMaterial) mat).getLawGj().getTangentModulus(e);
     } else if (fcurvature == 0.0 && kp >= 0.0 && fp == 0.0 || fcurvature == 0.0 && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      curSecantModulus = ((MomentCurvatureMaterial) mat).getLawGJ().getSecantModulus(e);
-      curTangentModulus = ((MomentCurvatureMaterial) mat).getLawGJ().getTangentModulus(e);
+      curSecantModulus = ((MomentCurvatureMaterial) mat).getLawGj().getSecantModulus(e);
+      curTangentModulus = ((MomentCurvatureMaterial) mat).getLawGj().getTangentModulus(e);
     } else if (fcurvature <= 0.0 && kp == 0.0 && fp < 0.0) {
       // Unloading
       curSecantModulus = prevSecantModulus;
@@ -433,8 +421,8 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
       curSecantModulus = prevSecantModulus;
       curTangentModulus = prevSecantModulus;
     } else {
-      curSecantModulus = ((MomentCurvatureMaterial) mat).getLawGJ().getSecantModulus(e);
-      curTangentModulus = ((MomentCurvatureMaterial) mat).getLawGJ().getTangentModulus(e);
+      curSecantModulus = ((MomentCurvatureMaterial) mat).getLawGj().getSecantModulus(e);
+      curTangentModulus = ((MomentCurvatureMaterial) mat).getLawGj().getTangentModulus(e);
     }
 
     f.setElement(3, 3, fcurvature);
@@ -450,15 +438,13 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
   /**
    * The method computes the unload law.
-   * 
    * @param e strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLawEIy(double e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
+  protected void unLoadLawEIy(double e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IMatrix cs = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.SECANT_MODULUS);
     IMatrix ct = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.TANGENT_MODULUS);
     IMatrix f = ((IMatrix) previous.get(MomentCurvatureConstitutiveModel.LOADING_FUNCTION));
@@ -512,15 +498,13 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
   /**
    * The method computes the unload law.
-   * 
    * @param e strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLawEIz(double e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
+  protected void unLoadLawEIz(double e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IMatrix cs = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.SECANT_MODULUS);
     IMatrix ct = (IMatrix) cv.get(MomentCurvatureConstitutiveModel.TANGENT_MODULUS);
     IMatrix f = ((IMatrix) previous.get(MomentCurvatureConstitutiveModel.LOADING_FUNCTION));
@@ -584,31 +568,28 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    int nIV = 6;
+    int nIv = 6;
 
-    cv.put(MomentCurvatureConstitutiveModel.CURVATURES, new IVector(nIV));
-    cv.put(MomentCurvatureConstitutiveModel.TANGENT_MODULUS, new IMatrix(nIV, nIV));
-    cv.put(MomentCurvatureConstitutiveModel.SECANT_MODULUS, new IMatrix(nIV, nIV));
-    cv.put(MomentCurvatureConstitutiveModel.LOADING_FUNCTION, new IMatrix(nIV, nIV));
-    cv.put(MomentCurvatureConstitutiveModel.KAPPA, new IMatrix(nIV, nIV));
+    cv.put(MomentCurvatureConstitutiveModel.CURVATURES, new IVector(nIv));
+    cv.put(MomentCurvatureConstitutiveModel.TANGENT_MODULUS, new IMatrix(nIv, nIv));
+    cv.put(MomentCurvatureConstitutiveModel.SECANT_MODULUS, new IMatrix(nIv, nIv));
+    cv.put(MomentCurvatureConstitutiveModel.LOADING_FUNCTION, new IMatrix(nIv, nIv));
+    cv.put(MomentCurvatureConstitutiveModel.KAPPA, new IMatrix(nIv, nIv));
 
-    previous.put(MomentCurvatureConstitutiveModel.CURVATURES, new IVector(nIV));
-    previous.put(MomentCurvatureConstitutiveModel.TANGENT_MODULUS, new IMatrix(nIV, nIV));
-    previous.put(MomentCurvatureConstitutiveModel.SECANT_MODULUS, new IMatrix(nIV, nIV));
-    previous.put(MomentCurvatureConstitutiveModel.LOADING_FUNCTION, new IMatrix(nIV, nIV));
-    previous.put(MomentCurvatureConstitutiveModel.KAPPA, new IMatrix(nIV, nIV));
+    previous.put(MomentCurvatureConstitutiveModel.CURVATURES, new IVector(nIv));
+    previous.put(MomentCurvatureConstitutiveModel.TANGENT_MODULUS, new IMatrix(nIv, nIv));
+    previous.put(MomentCurvatureConstitutiveModel.SECANT_MODULUS, new IMatrix(nIv, nIv));
+    previous.put(MomentCurvatureConstitutiveModel.LOADING_FUNCTION, new IMatrix(nIv, nIv));
+    previous.put(MomentCurvatureConstitutiveModel.KAPPA, new IMatrix(nIv, nIv));
 
   }
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MomentCurvatureConstitutiveModel.CURVATURES, cv.get(MomentCurvatureConstitutiveModel.CURVATURES));
-    previous.put(MomentCurvatureConstitutiveModel.TANGENT_MODULUS,
-        cv.get(MomentCurvatureConstitutiveModel.TANGENT_MODULUS));
-    previous.put(MomentCurvatureConstitutiveModel.SECANT_MODULUS,
-        cv.get(MomentCurvatureConstitutiveModel.SECANT_MODULUS));
-    previous.put(MomentCurvatureConstitutiveModel.LOADING_FUNCTION,
-        cv.get(MomentCurvatureConstitutiveModel.LOADING_FUNCTION));
+    previous.put(MomentCurvatureConstitutiveModel.TANGENT_MODULUS, cv.get(MomentCurvatureConstitutiveModel.TANGENT_MODULUS));
+    previous.put(MomentCurvatureConstitutiveModel.SECANT_MODULUS, cv.get(MomentCurvatureConstitutiveModel.SECANT_MODULUS));
+    previous.put(MomentCurvatureConstitutiveModel.LOADING_FUNCTION, cv.get(MomentCurvatureConstitutiveModel.LOADING_FUNCTION));
     previous.put(MomentCurvatureConstitutiveModel.KAPPA, cv.get(MomentCurvatureConstitutiveModel.KAPPA));
   }
 
@@ -634,6 +615,12 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
     }
   }
 
+  /**
+   * check.
+   * @param am am
+   * @param mat mat
+   * @throws Exception exception
+   */
   public void check(AnalysisModel am, Material mat) throws Exception {
     try {
       this.check(am);

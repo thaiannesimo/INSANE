@@ -40,7 +40,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a PlaneTruss analysis model of a FrameElement.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
  * @since September 2003, last modified June 2008
  */
@@ -181,7 +180,6 @@ public class PlaneTruss extends FrameElmAnalysis {
 
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
-    double[] angles = { 0, 0, 0 };
     // Calculating element length, cos and sin
     IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
     IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
@@ -201,6 +199,7 @@ public class PlaneTruss extends FrameElmAnalysis {
       vz = 0.0;
     }
 
+    double[] angles = { 0, 0, 0 };
     angles[0] = 0.0;
     angles[1] = 0.0;
     if (vy > 0.0 && vx < 0.0) {
@@ -225,7 +224,7 @@ public class PlaneTruss extends FrameElmAnalysis {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -233,9 +232,9 @@ public class PlaneTruss extends FrameElmAnalysis {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -243,7 +242,7 @@ public class PlaneTruss extends FrameElmAnalysis {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -254,7 +253,7 @@ public class PlaneTruss extends FrameElmAnalysis {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy")) {
       b = true;
@@ -263,7 +262,7 @@ public class PlaneTruss extends FrameElmAnalysis {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 2 * n;
   }
 
@@ -356,38 +355,34 @@ public class PlaneTruss extends FrameElmAnalysis {
   @Override
   public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u, IVector f) {
 
-    IMatrix ke = new IMatrix(4, 4);
-    IMatrix kg = new IMatrix(4, 4);
-    IMatrix s1 = new IMatrix(4, 4);
-    IMatrix s2 = new IMatrix(4, 4);
-    IMatrix s3 = new IMatrix(4, 4);
-
     double l = properties[0];
     double e = properties[1];
     double a = properties[7];
 
-    double deltaU = u.getElement(2) - u.getElement(0);
-    double deltaV = u.getElement(3) - u.getElement(1);
-    double deltaU2 = deltaU * deltaU;
-    double deltaV2 = deltaV * deltaV;
+    final double deltaU = u.getElement(2) - u.getElement(0);
+    final double deltaV = u.getElement(3) - u.getElement(1);
+    final double deltaU2 = deltaU * deltaU;
+    final double deltaV2 = deltaV * deltaV;
 
     // Setting the value of factor = (A*E/L)
-    double factor = a * e / l;
+    final double factor = a * e / l;
     // Setting the value of factor1 = (Fxb/L)
-    double fxb = f.getElement(2);
-    double factor1 = fxb / l;
+    final double fxb = f.getElement(2);
+    final double factor1 = fxb / l;
     // Setting the value of factor2 = (A*E/2L^2)
-    double factor2 = a * e / (2 * l * l);
+    final double factor2 = a * e / (2 * l * l);
     // Setting the value of factor3 = (A*E/6L^3)
-    double factor3 = a * e / (6 * l * l * l);
+    final double factor3 = a * e / (6 * l * l * l);
 
     // Setting the value of ke
+    IMatrix ke = new IMatrix(4, 4);
     ke.setElement(0, 0, factor);
     ke.setElement(0, 2, -factor);
     ke.setElement(2, 0, -factor);
     ke.setElement(2, 2, factor);
 
     // Setting the value of kg
+    IMatrix kg = new IMatrix(4, 4);
     kg.setElement(0, 0, factor1);
     kg.setElement(0, 2, -factor1);
     kg.setElement(1, 1, factor1);
@@ -398,6 +393,7 @@ public class PlaneTruss extends FrameElmAnalysis {
     kg.setElement(3, 3, factor1);
 
     // Setting the value of s1
+    IMatrix s1 = new IMatrix(4, 4);
     s1.setElement(0, 0, deltaU);
     s1.setElement(0, 1, deltaV);
     s1.setElement(0, 2, -deltaU);
@@ -409,6 +405,7 @@ public class PlaneTruss extends FrameElmAnalysis {
     s1.scale(factor2);
 
     // Setting the value of s2
+    IMatrix s2 = new IMatrix(4, 4);
     s2.setElement(0, 0, 2 * deltaU);
     s2.setElement(0, 2, -2 * deltaU);
     s2.setElement(1, 0, deltaV);
@@ -424,6 +421,7 @@ public class PlaneTruss extends FrameElmAnalysis {
     s2.scale(factor2);
 
     // Setting the value of s3
+    IMatrix s3 = new IMatrix(4, 4);
     s3.setElement(0, 0, 3 * deltaU2 + deltaV2);
     s3.setElement(0, 1, 2 * deltaU * deltaV);
     s3.setElement(0, 2, -3 * deltaU2 - deltaV2);
@@ -472,18 +470,13 @@ public class PlaneTruss extends FrameElmAnalysis {
     return f1;
 
     /*
-     * IVector f1 = new IVector(6); IVector deltaU = new IVector(6);
-     * deltaU.sub(u, prevU); IMatrix k =
-     * this.getLocalGeoNonLinearStiffnessMatrix(properties, u, prevF); f1.mul(k,
-     * deltaU); f1.add(prevF);
-     * 
-     * return f1;
+     * IVector f1 = new IVector(6); IVector deltaU = new IVector(6); deltaU.sub(u, prevU); IMatrix k =
+     * this.getLocalGeoNonLinearStiffnessMatrix(properties, u, prevF); f1.mul(k, deltaU); f1.add(prevF); return f1;
      */
   }
 
   @Override
-  public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
-      ArrayList<PointValueArray> lfs) {
+  public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs) {
     // Adding the initial node forces
     double fx = ifs.getElement(0);
     double fy = ifs.getElement(1);

@@ -40,18 +40,15 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.ListIterator;
 
 /**
+ * DiscontinuousFunction.
  * @author Kelson Wolff
- * 
  */
 public class DiscontinuousFunction extends EnrichmentFunction {
 
-  /**
-   * Comment for <code>serialVersionUID</code>.
-   */
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public DiscontinuousFunction() {
     super();
@@ -103,8 +100,7 @@ public class DiscontinuousFunction extends EnrichmentFunction {
     double[] naturalCoords = gp.getRepresentation().getNaturalcoords().toDouble();
     IPoint3d gpPointNatural = new IPoint3d(naturalCoords[0], naturalCoords[1]);
     IPoint3d gpPointCartesian = e.naturalCoordsToCartesianCoords(gpPointNatural);
-    int gpPosition = ((PiecewiseLinear) this.getActiveEnrItem().getMyGeometry()).getPositionComparedTo(gpPointCartesian,
-        point, normal);
+    int gpPosition = ((PiecewiseLinear) this.getActiveEnrItem().getMyGeometry()).getPositionComparedTo(gpPointCartesian, point, normal);
     if (gpPosition == 1) {
       return 1.0;
     } else if (gpPosition == -1) {
@@ -139,8 +135,7 @@ public class DiscontinuousFunction extends EnrichmentFunction {
         normal[2] = 0.0;
       }
     }
-    int nodePosition = ((PiecewiseLinear) this.getActiveEnrItem().getMyGeometry())
-        .getPositionComparedTo(node.getPoint(), point, normal);
+    int nodePosition = ((PiecewiseLinear) this.getActiveEnrItem().getMyGeometry()).getPositionComparedTo(node.getPoint(), point, normal);
     n.setPosition(nodePosition);
     if (nodePosition == 1) {
       return 1.0;
@@ -151,18 +146,6 @@ public class DiscontinuousFunction extends EnrichmentFunction {
     } else {
       return 0.0;
     }
-  }
-
-  @Override
-  public IMatrix evaluateYourGradAt(Degeneration gp) {
-    IMatrix answer = new IMatrix(2, 1);
-    return answer;
-  }
-
-  @Override
-  public IMatrix evaluateYourGradAt(IPoint3d p) {
-    IMatrix answer = new IMatrix(2, 1);
-    return answer;
   }
 
   @Override
@@ -178,6 +161,18 @@ public class DiscontinuousFunction extends EnrichmentFunction {
       dgPosition = this.evaluateYourSelfAt(e, gp);
     }
     return dgPosition;
+  }
+
+  @Override
+  public IMatrix evaluateYourGradAt(Degeneration gp) {
+    IMatrix answer = new IMatrix(2, 1);
+    return answer;
+  }
+
+  @Override
+  public IMatrix evaluateYourGradAt(IPoint3d p) {
+    IMatrix answer = new IMatrix(2, 1);
+    return answer;
   }
 
 }

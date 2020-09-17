@@ -120,14 +120,8 @@ public abstract class EnhancedDialog extends JDialog {
       componentAdded(evt.getChild());
     }
 
-    @Override
-    public void componentRemoved(ContainerEvent evt) {
-      componentRemoved(evt.getChild());
-    }
-
     /**
      * Private method to add a Component.
-     * 
      * @param comp The Component to be added
      */
     private void componentAdded(Component comp) {
@@ -140,6 +134,11 @@ public abstract class EnhancedDialog extends JDialog {
           componentAdded(comps[i]);
         }
       }
+    }
+    
+    @Override
+    public void componentRemoved(ContainerEvent evt) {
+      componentRemoved(evt.getChild());
     }
 
     /**

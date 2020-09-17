@@ -45,11 +45,8 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
- * A class defining a mesh free SCNI (Stabilized Conforming Nodal Integration)
- * based solid mechanic problem driver.
- * 
- * @author Breno Faria, Roque Pitangueira, modification Hudson C. R. Pereira,
- *         Felicio B. Barros
+ * A class defining a mesh free SCNI (Stabilized Conforming Nodal Integration) based solid mechanic problem driver.
+ * @author Breno Faria, Roque Pitangueira, modification Hudson C. R. Pereira, Felicio B. Barros
  * @since September 2013, last modofication 29/01/2015
  */
 public class HpCloudParametricScni extends HpCloudParametric {
@@ -65,8 +62,6 @@ public class HpCloudParametricScni extends HpCloudParametric {
    * Constructor of HpCloudParametricSCNI.
    */
   public HpCloudParametricScni() {
-    // super();
-    // TODO Auto-generated constructor stub
   }
 
   @Override
@@ -92,12 +87,9 @@ public class HpCloudParametricScni extends HpCloudParametric {
   }
 
   /**
-   * This method searches in the problem domain for the nodes which have the
-   * same coordinates of the boundary element nodes. Then this method returns a
-   * list of the nodes found and a list of the respective natural coords. This
-   * is necessary because the boundary elements nodes don't belong to the domain
-   * nodes group.
-   * 
+   * This method searches in the problem domain for the nodes which have the same coordinates of the boundary element
+   * nodes. Then this method returns a list of the nodes found and a list of the respective natural coords. This is
+   * necessary because the boundary elements nodes don't belong to the domain nodes group.
    * @param e the boundary element bar
    * @return the boundary element nodes and these natural coordinates
    */
@@ -145,31 +137,23 @@ public class HpCloudParametricScni extends HpCloudParametric {
   }
 
   /**
-   * This method computes the matrixes B (Internal Variable Operators) related
-   * only to plane (stress or strain) analysis model type. The matrixes B
-   * correspond to the Cell's support domain. This Cell has a single node. The
-   * list of matrixes B are availed at the node. The order of matrixes B is the
-   * same order of the node support domain.
-   * 
-   * @param nodalIntegrationCell A cell which is the representative domain of a
-   *          node.
-   * @return The list of matrixes B of the node's support domain availed at this
-   *         node.
+   * This method computes the matrixes B (Internal Variable Operators) related only to plane (stress or strain) analysis
+   * model type. The matrixes B correspond to the Cell's support domain. This Cell has a single node. The list of
+   * matrixes B are availed at the node. The order of matrixes B is the same order of the node support domain.
+   * @param nodalIntegrationCell A cell which is the representative domain of a node.
+   * @return The list of matrixes B of the node's support domain availed at this node.
    */
   public IMatrix getInternalVariablesOperator(NodalIntegrationCell nodalIntegrationCell) {
-    // AnalysisModel analysisModel =
-    // nodalIntegrationCell.getGlobalAnalysisModel();
+    // AnalysisModel analysisModel = nodalIntegrationCell.getGlobalAnalysisModel();
     IMatrix c = nodalIntegrationCell.getGlobalCartesianNodalCoordsMatrix();
     ArrayList<MfreeNode> sd = nodalIntegrationCell.getSupportDomain();
     int nNos = sd.size();
     int ip = nodalIntegrationCell.getIntegrationOrder()[0];
-    // int suportDomainOriginalDOFS =
-    // nodalIntegrationCell.getNumberOfDegreesOfFreedom();
-    int enrichedNodalDOFs = nodalIntegrationCell.getNumberOfEnrichedDOF();
-    int originalNodalDOFs = nodalIntegrationCell.getAnalysisModel().getNumberOfDOF(1);
-    double area = nodalIntegrationCell.getArea();
+    // int suportDomainOriginalDOFS = nodalIntegrationCell.getNumberOfDegreesOfFreedom();
+    int enrichedNodalDofs = nodalIntegrationCell.getNumberOfEnrichedDof();
+    int originalNodalDofs = nodalIntegrationCell.getAnalysisModel().getNumberOfDof(1);
 
-    IMatrix b = new IMatrix(3, 2 * (nNos * ((enrichedNodalDOFs - originalNodalDOFs) / 2 + 1)));
+    IMatrix b = new IMatrix(3, 2 * (nNos * ((enrichedNodalDofs - originalNodalDofs) / 2 + 1)));
 
     MfreeShape mfShape = nodalIntegrationCell.getMfreeShape();
     List<Degeneration> degs = new ArrayList<Degeneration>();
@@ -180,21 +164,16 @@ public class HpCloudParametricScni extends HpCloudParametric {
     int i = 0;
     ListIterator<Degeneration> gns = degs.listIterator();
 
-    IMatrix bx1 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDOF(1),
-        nNos * ((enrichedNodalDOFs - originalNodalDOFs) / 2 + 1));
-    IMatrix by1 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDOF(1),
-        nNos * ((enrichedNodalDOFs - originalNodalDOFs) / 2 + 1));
-    IMatrix bx2 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDOF(1),
-        nNos * ((enrichedNodalDOFs - originalNodalDOFs) / 2 + 1));
-    IMatrix by2 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDOF(1),
-        nNos * ((enrichedNodalDOFs - originalNodalDOFs) / 2 + 1));
+    IMatrix bx1 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDof(1), nNos * ((enrichedNodalDofs - originalNodalDofs) / 2 + 1));
+    IMatrix by1 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDof(1), nNos * ((enrichedNodalDofs - originalNodalDofs) / 2 + 1));
+    IMatrix bx2 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDof(1), nNos * ((enrichedNodalDofs - originalNodalDofs) / 2 + 1));
+    IMatrix by2 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDof(1), nNos * ((enrichedNodalDofs - originalNodalDofs) / 2 + 1));
 
     // int nGL = b.getNumCol();
 
     while (gns.hasNext()) {
       Degeneration boundaryIntegrationPoint = gns.next();
-      IMatrix phi = mfShape.getShapeFunctionOnly(boundaryIntegrationPoint.getRepresentation().getCartesianCoords(), sd,
-          null, null, nodalIntegrationCell.getAnalysisModel());
+      IMatrix phi = mfShape.getShapeFunctionOnly(boundaryIntegrationPoint.getRepresentation().getCartesianCoords(), sd, null, null, nodalIntegrationCell.getAnalysisModel());
       if (cont > ip) {
         cont = 1;
         ++i;
@@ -204,8 +183,7 @@ public class HpCloudParametricScni extends HpCloudParametric {
 
       double weight = boundaryIntegrationPoint.getRepresentation().getWeight();
       double jac = boundary.getLength() / 2;
-      double integrationFactor = nodalIntegrationCell.getAnalysisModel().getIntegrationFactor(null, null,
-          boundaryIntegrationPoint.getGeometricProperties());
+      double integrationFactor = nodalIntegrationCell.getAnalysisModel().getIntegrationFactor(null, null, boundaryIntegrationPoint.getGeometricProperties());
       double coeff = integrationFactor;
 
       IMatrix bx = phi.scale2(weight * coeff);
@@ -223,8 +201,7 @@ public class HpCloudParametricScni extends HpCloudParametric {
       }
       ++cont;
     }
-    // IMatrix matrixB = analysisModel.getStateVariablesOperator(, null, null,
-    // c);
+    // IMatrix matrixB = analysisModel.getStateVariablesOperator(, null, null, c);
 
     if (c.getNumCol() == 2) {
       for (int i1 = 0; i1 < bx2.getNumCol(); i1++) {
@@ -259,6 +236,7 @@ public class HpCloudParametricScni extends HpCloudParametric {
     }
     // Teste
     System.out.println("Integration Constraints: " + mTeste);
+    double area = nodalIntegrationCell.getArea();
     return (b.scale2(1.0 / area));
   }
 

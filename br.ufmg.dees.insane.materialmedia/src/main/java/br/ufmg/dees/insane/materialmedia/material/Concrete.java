@@ -29,18 +29,17 @@ package br.ufmg.dees.insane.materialmedia.material;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMPseudoRankine;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmPseudoRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 
 import java.util.ArrayList;
 
 /**
  * A class representing MicroplaneMaterial.
- *
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
  * @since September 2007, last modified June 2008
  */
@@ -107,8 +106,7 @@ public abstract class Concrete extends Material implements Damageable {
   public static final String GF = "gf";
 
   /**
-   * The modulus of elasticity of compression descending branch of this
-   * Material.
+   * The modulus of elasticity of compression descending branch of this Material.
    */
   public static final String E_S = "Es";
 
@@ -133,11 +131,9 @@ public abstract class Concrete extends Material implements Damageable {
     if (a instanceof OnePointConstModel) {
       return true;
     }
-    if (a instanceof UCMSingleLoadingFunction) {
-      if (!(((UCMSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter)
-          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof ElastoPlasticConstitutiveModelFilter)
-          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMPseudoRankine)
-          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMSODamageDeBorstFilter)) {
+    if (a instanceof UcmSingleLoadingFunction) {
+      if (!(((UcmSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter) && !(((UcmSingleLoadingFunction) a).getFilter() instanceof ElastoPlasticConstitutiveModelFilter)
+          && !(((UcmSingleLoadingFunction) a).getFilter() instanceof SlfoCmPseudoRankine) && !(((UcmSingleLoadingFunction) a).getFilter() instanceof SlfoCmSoDamageDeBorstFilter)) {
         return true;
       }
     }
@@ -150,4 +146,5 @@ public abstract class Concrete extends Material implements Damageable {
     al.add(new OnePointConstModel());
     return al;
   }
+
 }

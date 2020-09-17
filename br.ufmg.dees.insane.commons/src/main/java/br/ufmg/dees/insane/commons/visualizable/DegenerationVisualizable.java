@@ -58,7 +58,7 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
   private byte markType;
   private int markSize;
   private ArrayList<Object> invisibleList;
-  private int fontOpenGL;
+  private int fontOpenGl;
 
   /**
    * The class constructor.
@@ -85,108 +85,91 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
     isSelectable = true;
     markType = (byte) 1;
     markSize = 10;
-    fontOpenGL = GLUT.BITMAP_HELVETICA_12;
+    fontOpenGl = GLUT.BITMAP_HELVETICA_12;
   }
 
   @Override
-
   public Color getColor() {
     return color;
   }
 
   @Override
-
   public void setColor(Color color) {
     this.color = color;
   }
 
   @Override
-
   public String getLabel() {
     return label;
   }
 
   @Override
-
   public void setLabel(String label) {
     this.label = label;
   }
 
   @Override
-
   public Color getLabelColor() {
     return labelColor;
   }
 
   @Override
-
   public void setLabelColor(Color labelColor) {
     this.labelColor = labelColor;
   }
 
   @Override
-
   public String getLabelFontType() {
     return labelFontType;
   }
 
   @Override
-
   public void setLabelFontType(String labelFontType) {
     this.labelFontType = labelFontType;
   }
 
   @Override
-
   public int getLabelSize() {
     return labelSize;
   }
 
   @Override
-
   public void setLabelSize(int labelSize) {
     this.labelSize = labelSize;
   }
 
   @Override
-
   public byte getLabelStyle() {
     return labelStyle;
   }
 
   @Override
-
   public void setLabelStyle(byte labelStyle) {
     this.labelStyle = labelStyle;
   }
 
   @Override
-
   public boolean isLabelOn() {
     return isLabelOn;
   }
 
   @Override
-
   public void setLabelOn(boolean isLabelOn) {
     this.isLabelOn = isLabelOn;
   }
 
   @Override
-
   public boolean isOn() {
     return isOn;
   }
 
   @Override
-
   public void setIsOn(boolean isOn) {
     this.isOn = isOn;
   }
 
   /**
    * Gets the view state of the coordinates.
-   * 
    * @return true if visible or false if not
    */
   public boolean isCoordsOn() {
@@ -195,7 +178,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * Sets the view state of the coordinates.
-   * 
    * @param isCoordsOn True if visible or false if not
    */
   public void setCoordsOn(boolean isCoordsOn) {
@@ -204,7 +186,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * Gets the view state of the mesh.
-   * 
    * @return true if visible or false if not
    */
   public boolean isMeshOn() {
@@ -213,7 +194,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * Sets the view state of the mesh.
-   * 
    * @param isMeshOn True if visible or false if not
    */
   public void setMeshOn(boolean isMeshOn) {
@@ -222,7 +202,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * Gets the type of the mark that represents the degeneration.
-   * 
    * @return The type of the mark that represents the degeneration
    */
   public byte getMarkType() {
@@ -231,7 +210,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * Sets the type of the mark that represents the degeneration.
-   * 
    * @param markType The type of the mark that represents the degeneration.
    */
   public void setMarkType(byte markType) {
@@ -240,7 +218,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * Gets the size of the mark that represents the degeneration.
-   * 
    * @return The size of the mark that represents the degeneration
    */
   public int getMarkSize() {
@@ -249,7 +226,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * Sets the size of the mark that represents the degeneration.
-   * 
    * @param markSize The mark size
    */
   public void setMarkSize(int markSize) {
@@ -258,7 +234,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * Gets the location of the label.
-   * 
    * @return The location of the label
    */
   public byte getLabelPlace() {
@@ -267,7 +242,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * Sets the location of the label.
-   * 
    * @param labelPlace The location of the label
    */
   public void setLabelPlace(byte labelPlace) {
@@ -276,7 +250,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * Gets the select state.
-   * 
    * @return true if selected
    */
   public boolean isSelectable() {
@@ -285,7 +258,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * Sets the select state.
-   * 
    * @param isSelectable True if selected or false if not
    */
   public void setSelectable(boolean isSelectable) {
@@ -294,7 +266,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getInvisibleList.
-   * 
    * @return the invisibleList
    */
   public ArrayList<Object> getInvisibleList() {
@@ -303,7 +274,6 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the ArrayList.
-   * 
    * @param invisibleList the invisibleList to set
    */
   public void setInvisibleList(ArrayList<Object> invisibleList) {
@@ -311,21 +281,19 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
   }
 
   /**
-   * Return the int.
-   * 
-   * @return the fontOpenGL the int.
+   * Returns the fontOpenGL.
+   * @return the fontOpenGL.
    */
-  public int getFontOpenGL() {
-    return fontOpenGL;
+  public int getFontOpenGl() {
+    return fontOpenGl;
   }
 
   /**
-   * Set the int to fontOpenGL.
-   * 
-   * @param fontOpenGL the fontOpenGL to set
+   * Sets the fontOpenGL.
+   * @param fontOpenGl the fontOpenGL to set
    */
-  public void setFontOpenGL(int fontOpenGL) {
-    this.fontOpenGL = fontOpenGL;
+  public void setFontOpenGl(int fontOpenGl) {
+    this.fontOpenGl = fontOpenGl;
   }
 
 }

@@ -36,7 +36,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing a distributed restraint.<br>
- * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since May 2011
  */
@@ -45,8 +44,7 @@ public abstract class ElementValue implements java.io.Serializable {
   private static final long serialVersionUID = 1L;
 
   /**
-   * An ArrayList containing the multiple PointLoads which form this
-   * ElementValue.
+   * An ArrayList containing the multiple PointLoads which form this ElementValue.
    */
   private final ArrayList<PointValue> pointValues;
 
@@ -62,7 +60,6 @@ public abstract class ElementValue implements java.io.Serializable {
 
   /**
    * Constructs a new ElementValue as a copy of the given one.
-   * 
    * @param el the ElementValue to be copied
    */
   public ElementValue(ElementValue el) {
@@ -77,7 +74,6 @@ public abstract class ElementValue implements java.io.Serializable {
 
   /**
    * Constructs a new ElementValue from an ElementLoad.
-   * 
    * @param el the ElementLoad to be copied.
    */
   public ElementValue(ElementLoad el) {
@@ -97,7 +93,6 @@ public abstract class ElementValue implements java.io.Serializable {
 
   /**
    * Returns the number of values of this ElementValue.
-   * 
    * @return The number of values of this ElementValue.
    */
   public int getNumberOfValues() {
@@ -106,7 +101,6 @@ public abstract class ElementValue implements java.io.Serializable {
 
   /**
    * Returns the list of PointValues of this ElementValue.
-   * 
    * @return The list of PointValues of this ElementValue.
    */
   public ArrayList<PointValue> getPointValuesList() {
@@ -115,7 +109,6 @@ public abstract class ElementValue implements java.io.Serializable {
 
   /**
    * Adds a PointValue to this ElementValue.
-   * 
    * @param ptRestraint The PointValue to be added.
    */
   public void add(PointValue ptRestraint) {
@@ -124,7 +117,6 @@ public abstract class ElementValue implements java.io.Serializable {
 
   /**
    * Scales the value value of this PointValue.
-   * 
    * @param factor The scaling factor.
    */
   public void scale(double factor) {
@@ -137,7 +129,6 @@ public abstract class ElementValue implements java.io.Serializable {
 
   /**
    * Returns the function that describes the variation of this ElementValue.
-   * 
    * @return the function that describes the variation of this ElementValue
    */
   public Shape getShape() {
@@ -146,7 +137,6 @@ public abstract class ElementValue implements java.io.Serializable {
 
   /**
    * Sets the function that describes the variation of this ElementValue.
-   * 
    * @param shape the function to set
    */
   protected void setShape(Shape shape) {
@@ -159,22 +149,18 @@ public abstract class ElementValue implements java.io.Serializable {
   public abstract void initShape();
 
   /**
-   * Verify the instance of this object and return the corresponding type of
-   * Element to be created to serve as Boundary Element. Attention may have be
-   * paid to the fact that the incidence of the new Element will be at the
-   * points of restraints.
-   * 
+   * Verify the instance of this object and return the corresponding type of Element to be created to serve as Boundary
+   * Element. Attention may have be paid to the fact that the incidence of the new Element will be at the points of
+   * restraints.
    * @param modelLabel The model's name.
    * @return The String with the instance type of this object.
    */
   public abstract String getBoundaryElementType(String modelLabel);
 
   /**
-   * This method returns the label of the appropriated Analysis Model of the
-   * Boundary Element. The creation of this Analysis Model is required because
-   * of Jacobian Transformations carried out at line and surface integrals on
-   * bigger dimensions dominions.
-   * 
+   * Returns the label of the appropriated Analysis Model of the Boundary Element. The creation of this
+   * Analysis Model is required because of Jacobian Transformations carried out at line and surface integrals on bigger
+   * dimensions dominions.
    * @param modelLabel The model's name.
    * @param dominion The Global Analysis Model dominion.
    * @return The label of the Boundary Element particular Analysis Model.

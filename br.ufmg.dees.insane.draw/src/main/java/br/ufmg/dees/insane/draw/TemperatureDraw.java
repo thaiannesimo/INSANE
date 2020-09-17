@@ -39,6 +39,7 @@ import java.awt.Rectangle;
 import java.awt.Shape;
 
 /**
+ * TemperatureDraw class.
  * @author Debora Cordeiro, Tulio Antunes
  * @since March 2013
  */
@@ -52,7 +53,7 @@ public abstract class TemperatureDraw extends Draw {
   /**
    * Inner class DY.
    */
-  public static class DXP extends TemperatureDraw {
+  public static class Dxp extends TemperatureDraw {
 
     /**
      * Constructor.
@@ -62,7 +63,7 @@ public abstract class TemperatureDraw extends Draw {
      * @param m the Matrix m
      * @param represents represents
      */
-    public DXP(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public Dxp(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -73,7 +74,6 @@ public abstract class TemperatureDraw extends Draw {
 
     @Override
     public void draw(GL2 gl) {
-      double delta = this.getDelta();
 
       if (isBlend()) {
         gl.glEnable(GL2.GL_BLEND);
@@ -97,12 +97,12 @@ public abstract class TemperatureDraw extends Draw {
       }
 
       // Center Arrows
-
       IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
       p1 = translate(p1);
       p1 = rotate(p1);
       p1 = translateBack(p1);
 
+      double delta = this.getDelta();
       IPoint3d p20 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3, this.getVo().getZ());
       p20 = translate(p20);
       p20 = rotate(p20);
@@ -262,22 +262,23 @@ public abstract class TemperatureDraw extends Draw {
   }
 
   /**
+   * Returns Intensity = 0.
    * @return 0
    */
   protected float getIntensity() {
-
     return 0;
   }
 
   /**
+   * Returns Blend = false.
    * @return false
    */
   private static boolean isBlend() {
-
     return false;
   }
 
   /**
+   * Returns the vo.
    * @return the vo
    */
   public IPoint3d getVo() {
@@ -285,6 +286,7 @@ public abstract class TemperatureDraw extends Draw {
   }
 
   /**
+   * Sets the vo.
    * @param vo the vo to set
    */
   public void setVo(IPoint3d vo) {
@@ -314,6 +316,7 @@ public abstract class TemperatureDraw extends Draw {
   }
 
   /**
+   * Returns width.
    * @return width
    */
   public float getWidth() {
@@ -321,6 +324,7 @@ public abstract class TemperatureDraw extends Draw {
   }
 
   /**
+   * Sets width.
    * @param width the width
    */
   public void setWidth(float width) {
@@ -367,6 +371,7 @@ public abstract class TemperatureDraw extends Draw {
   }
 
   /**
+   * Returns the m.
    * @return the m
    */
   public IMatrix getM() {
@@ -374,6 +379,7 @@ public abstract class TemperatureDraw extends Draw {
   }
 
   /**
+   * Sets the m.
    * @param m the m to set
    */
   public void setM(IMatrix m) {
@@ -381,6 +387,7 @@ public abstract class TemperatureDraw extends Draw {
   }
 
   /**
+   * Returns the delta.
    * @return the delta
    */
   public double getDelta() {
@@ -388,6 +395,7 @@ public abstract class TemperatureDraw extends Draw {
   }
 
   /**
+   * Sets the delta.
    * @param delta the delta to set
    */
   public void setDelta(double delta) {

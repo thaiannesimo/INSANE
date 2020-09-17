@@ -45,9 +45,7 @@ public class BreakEdgeRelativeCommand implements Command {
   private DrawingArea da;
 
   /**
-   * 
    * Default constructor.
-   * 
    * @param parent The InternalInterfaceGeo
    */
   public BreakEdgeRelativeCommand(InternalInterface parent) {

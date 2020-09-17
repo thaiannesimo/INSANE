@@ -35,8 +35,6 @@ import com.itextpdf.text.Element;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfPTable;
 
-import org.apache.axiom.om.OMElement;
-
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -45,19 +43,17 @@ import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
- * A class to create a pdf report file from a INSANE xml file for a space frame
- * model.
- * 
+ * A class to create a pdf report file from a INSANE xml file for a space frame model.
  * @author Pitangueira, Roque Luiz.
  * @since 21.05.2011
  */
 public class SpaceFramePdfReport extends FramedModelPdfReport {
 
   /**
-   * Constructs an instance of PDFReport for space truss model and initializes
-   * the xml root and name space.
-   * 
+   * Constructs an instance of PDFReport for space truss model and initializes the xml root and name space.
    * @param xmlFile The xml file name
    * @param pdfFile The report pdf file
    */
@@ -66,9 +62,7 @@ public class SpaceFramePdfReport extends FramedModelPdfReport {
   }
 
   /**
-   * Constructs an instance of PDFReport for space truss model and initializes
-   * the xml root and name space.
-   * 
+   * Constructs an instance of PDFReport for space truss model and initializes the xml root and name space.
    * @param xmlFile The xml file name
    */
   public SpaceFramePdfReport(String xmlFile) {
@@ -113,7 +107,6 @@ public class SpaceFramePdfReport extends FramedModelPdfReport {
   @SuppressWarnings("rawtypes")
   protected void printForces() {
     boolean exists = false;
-    ArrayList<OMElement> elementList = this.getElements();
     String[] forcesLabels = this.getForceLabels();
     PdfPTable table1 = new PdfPTable(forcesLabels.length + 1);
     table1.addCell(PdfReportTools.getEmptyCell());
@@ -142,6 +135,7 @@ public class SpaceFramePdfReport extends FramedModelPdfReport {
     nfS.setMaximumFractionDigits(3);
     nfS.setMinimumFractionDigits(3);
 
+    ArrayList<OMElement> elementList = this.getElements();
     if (!(elementList == null)) {
       Iterator elemListIter = elementList.iterator();
       while (elemListIter.hasNext()) {

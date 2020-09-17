@@ -63,7 +63,7 @@ public class ZoomCommand implements Command {
 
   @Override
   public void execute() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+    ResourceBundle bundle = ResourceBundle.getBundle("Commons",
         intFrame.getOwner().getLocale());
     ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
 

@@ -65,22 +65,22 @@ public class MoveMouseCommand implements Command {
     if (first) {
 
       IPoint3d pIni = new IPoint3d(((IView) intFrame.getView()).getDrawingArea()
-          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getPCX(),
-              ((IView) intFrame.getView()).getDrawingArea().getPCY())));
+          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getPcx(),
+              ((IView) intFrame.getView()).getDrawingArea().getPcy())));
 
       iniX = pIni.getX();
       iniY = pIni.getY();
 
       p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea()
-          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDCX(),
-              ((IView) intFrame.getView()).getDrawingArea().getDCY())));
+          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDcx(),
+              ((IView) intFrame.getView()).getDrawingArea().getDcy())));
 
       th = p.getX();
       tv = p.getY();
 
       p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea()
-          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDCX(),
-              ((IView) intFrame.getView()).getDrawingArea().getDCY())));
+          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDcx(),
+              ((IView) intFrame.getView()).getDrawingArea().getDcy())));
 
       iniX = p.getX();
       iniY = p.getY();
@@ -89,8 +89,8 @@ public class MoveMouseCommand implements Command {
       first = false;
     } else {
       p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea()
-          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDCX(),
-              ((IView) intFrame.getView()).getDrawingArea().getDCY())));
+          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDcx(),
+              ((IView) intFrame.getView()).getDrawingArea().getDcy())));
 
       th = p.getX();
       tv = p.getY();
@@ -102,8 +102,8 @@ public class MoveMouseCommand implements Command {
       ((IView) intFrame.getView()).getViewState().setTranslationY(movY);
 
       p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea()
-          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDCX(),
-              ((IView) intFrame.getView()).getDrawingArea().getDCY())));
+          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDcx(),
+              ((IView) intFrame.getView()).getDrawingArea().getDcy())));
       iniX = p.getX();
       iniY = p.getY();
 

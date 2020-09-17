@@ -33,9 +33,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.HashMap;
 
 /**
- * An abstract class containing the signatures of the methods to access the
- * fundamental solutions.
- * 
+ * An abstract class containing the signatures of the methods to access the fundamental solutions.s
  * @author Filipe Emanuel, Roque Pitangueira, Tatiana Ribeiro.
  * @since May 2011.
  */
@@ -68,30 +66,24 @@ public abstract class FundamentalSolution {
 
   /**
    * Returns the requested kernel.
-   * 
    * @param key The id key tag of the requested kernel.
    * @param nodeP The collocation point.
    * @param nodeQ The field point.
-   * @param vnormal A vector containing the normal direction cosines of the
-   *          surface at the field point.
+   * @param vnormal A vector containing the normal direction cosines of the surface at the field point.
    * @param matValues A map containing the material properties values.
    * @return The matrix containing the requested kernel.
    */
-  public abstract IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vnormal,
-      HashMap<String, Double> matValues);
+  public abstract IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vnormal, HashMap<String, Double> matValues);
 
   /**
    * Returns the requested kernel size as a zeros matrix.
-   * 
    * @param key The id key tag of the requested kernel size.
    * @return The zeros matrix with the size of the requested kernel.
    */
   public abstract IMatrix getKernelSize(int key);
 
   /**
-   * Returns the requested kernel singularity order. - O(ln r) = 1 - O(r-1) = 2
-   * - O(r-2) = 3 - O(r-3) = 4
-   * 
+   * Returns the requested kernel singularity order. - O(ln r) = 1 - O(r-1) = 2 - O(r-2) = 3 - O(r-3) = 4
    * @param key The id key tag of the requested kernel size.
    * @return The singularity order.
    */
@@ -99,7 +91,6 @@ public abstract class FundamentalSolution {
 
   /**
    * Returns the requested free term.
-   * 
    * @param key The id key tag of the requested kernel part.
    * @param matValues A map containing the material properties values.
    * @return The matrix containing the requested free term.
@@ -109,51 +100,44 @@ public abstract class FundamentalSolution {
   }
 
   /**
-   * Returns the requested material constant.
-   * 
+   * Returns the requested constant.
    * @param matValues A map containing the material properties values.
+   * @param le A double (element length).
    * @return The double containing the requested material constant.
    */
-  public double getAnalyticalIntegrationMaterialConstant(HashMap<String, Double> matValues) {
+  public double getAnalyticalIntegrationConstant(HashMap<String, Double> matValues, double le) {
     throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
   }
 
   /**
    * Returns the requested kernel part.
-   * 
    * @param key The id key tag of the requested kernel part.
    * @param nodeP The collocation point.
    * @param nodeQ The field point.
-   * @param vnormal A vector containing the normal direction cosines of the
-   *          surface at the field point.
+   * @param vnormal A vector containing the normal direction cosines of the surface at the field point.
    * @param matValues A map containing the material properties values.
    * @param dnonsing A constant to evaluate the part of the kernel.
    * @return The matrix containing the requested kernel part.
    */
-  public IMatrix getKernelRegularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ,
-      IVector vnormal, HashMap<String, Double> matValues, double dnonsing) {
+  public IMatrix getKernelRegularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vnormal, HashMap<String, Double> matValues, double dnonsing) {
     throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
   }
 
   /**
    * Returns the requested kernel part.
-   * 
    * @param key The id key tag of the requested kernel part.
    * @param nodeP The collocation point.
    * @param nodeQ The field point.
-   * @param vnormal A vector containing the normal direction cosines of the
-   *          surface at the field point.
+   * @param vnormal A vector containing the normal direction cosines of the surface at the field point.
    * @param matValues A map containing the material properties values.
    * @return The matrix containing the requested kernel part.
    */
-  public IMatrix getKernelSingularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP,
-      IPoint3d nodeQ, IVector vnormal, HashMap<String, Double> matValues) {
+  public IMatrix getKernelSingularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vnormal, HashMap<String, Double> matValues) {
     throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
   }
 
   /**
    * Returns the requested kernel part.
-   * 
    * @param key The id key tag of the requested kernel part.
    * @param matValues A map containing the material properties values.
    * @return The matrix containing the requested kernel part.
@@ -164,7 +148,6 @@ public abstract class FundamentalSolution {
 
   /**
    * The method is a factory of the INSANE fundamental solutions.
-   * 
    * @param str an string Identifying a fundamental solution.
    * @return a instance of an specified fundamental solution.
    */

@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.femmodel.shape;
 
 /**
  * A class representing shape for flat shell element.
- * 
  * @author Samuel Silva Penna
  * @since 24/08/2012
  */
@@ -41,19 +40,14 @@ public class FlatShellRmCiT6 extends T6 implements FlatShellShape {
     return FlatShellRmCiT6.class.getSimpleName();
   }
 
-  /**
-   * @see br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape#getBendingShapeFunction()
-   * @return shape.
-   */
+  @Override
   public Shape getBendingShapeFunction() {
     return new RmCiT6();
   }
 
-  /**
-   * @see br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape#getBendingShapeFunction()
-   * @return shape.
-   */
+  @Override
   public Shape getMembraneShapeFunction() {
     return new T6();
   }
+
 }

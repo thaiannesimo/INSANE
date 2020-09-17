@@ -36,7 +36,9 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * AreaMeshingType1 class.
+ **/
 public class AreaMeshingType1 extends AreaMeshing {
 
   private Double lambdaFactor = 1.0;
@@ -53,6 +55,7 @@ public class AreaMeshingType1 extends AreaMeshing {
   public static final String CONSTANT_GIVEN_DIRECTION = "CONSTANT_GIVEN_DIRECTION";
 
   /**
+   * Constructor.
    * @param initialI A AreaMeshLayer.
    * @param domainDiscretizationLength A double.
    * @param lambdaFactor A double.
@@ -70,13 +73,13 @@ public class AreaMeshingType1 extends AreaMeshing {
   }
 
   /**
+   * Constructor.
    * @param initialI A AreaMeshLayer.
    * @param domainDiscretizationLength A Double.
    * @param lambdaFactor A double.
    * @param fixedDirection A double[].
    */
-  public AreaMeshingType1(AreaMeshingLayer initialI, double domainDiscretizationLength, double lambdaFactor,
-      double[] fixedDirection) {
+  public AreaMeshingType1(AreaMeshingLayer initialI, double domainDiscretizationLength, double lambdaFactor, double[] fixedDirection) {
 
     setLayersForElements(new ArrayList<AreaMeshingLayer>());
     getLayersForElements().add(initialI);
@@ -89,13 +92,8 @@ public class AreaMeshingType1 extends AreaMeshing {
 
   }
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
   @Override
-  public void createSurfaceMesh(Model model, GeometrySurface surfaceGeometry, boolean nodesinternal,
-      boolean nodesactive, boolean elementsinternal, boolean elementsactive) {
+  public void createSurfaceMesh(Model model, GeometrySurface surfaceGeometry, boolean nodesinternal, boolean nodesactive, boolean elementsinternal, boolean elementsactive) {
 
     if (consistencyChecks()) {
 
@@ -111,10 +109,8 @@ public class AreaMeshingType1 extends AreaMeshing {
         }
 
         double clength = getAvgSideLengthOfARow(previousRow);
-        createInternalNodesForGivenRow((BemModel) model, surfaceGeometry, initialRow, previousRow, row, clength,
-            nodesinternal, nodesactive);
-        createElementsForGivenRow((BemModel) model, surfaceGeometry, elementsinternal, elementsactive, previousRow,
-            row);
+        createInternalNodesForGivenRow((BemModel) model, surfaceGeometry, initialRow, previousRow, row, clength, nodesinternal, nodesactive);
+        createElementsForGivenRow((BemModel) model, surfaceGeometry, elementsinternal, elementsactive, previousRow, row);
 
         getLayersForElements().add(row);
         accumulatedLength += clength;
@@ -126,6 +122,7 @@ public class AreaMeshingType1 extends AreaMeshing {
   }
 
   /**
+   * createInternalNodesForGivenRow.
    * @param model A BemModel.
    * @param surfaceGeometry A GeometrySurface.
    * @param initialRow A CellMeshingLayer.
@@ -135,8 +132,7 @@ public class AreaMeshingType1 extends AreaMeshing {
    * @param nodesinternal A boolean.
    * @param nodesactive A boolean.
    */
-  private void createInternalNodesForGivenRow(BemModel model, GeometrySurface surfaceGeometry,
-      AreaMeshingLayer initialRow, AreaMeshingLayer previousRow, AreaMeshingLayer row, double clength,
+  private void createInternalNodesForGivenRow(BemModel model, GeometrySurface surfaceGeometry, AreaMeshingLayer initialRow, AreaMeshingLayer previousRow, AreaMeshingLayer row, double clength,
       boolean nodesinternal, boolean nodesactive) {
 
     String elementType = Shapes.get2DElementType(surfaceGeometry.getElementType());
@@ -175,6 +171,7 @@ public class AreaMeshingType1 extends AreaMeshing {
   }
 
   /**
+   * getCoords.
    * @param model A BemModel.
    * @param initialRow A CellMeshLayer.
    * @param previousRow A CellMeshLayer.
@@ -183,8 +180,7 @@ public class AreaMeshingType1 extends AreaMeshing {
    * @param i A int.
    * @return The new node coordinate.
    */
-  private double[] getCoords(BemModel model, AreaMeshingLayer initialRow, AreaMeshingLayer previousRow, double factor,
-      double clength, int i) {
+  private double[] getCoords(BemModel model, AreaMeshingLayer initialRow, AreaMeshingLayer previousRow, double factor, double clength, int i) {
 
     double[] coords = new double[2];
 
@@ -201,6 +197,7 @@ public class AreaMeshingType1 extends AreaMeshing {
   }
 
   /**
+   * getInwardDirectionVector.
    * @param model A BemModel.
    * @param initialNode A BemNode.
    * @return The inward direction vector.
@@ -237,6 +234,7 @@ public class AreaMeshingType1 extends AreaMeshing {
   }
 
   /**
+   * getAvgSideLengthOfARow.
    * @param previousRow A CellMeshingLayer.
    * @return The sideLength.
    */
@@ -257,7 +255,10 @@ public class AreaMeshingType1 extends AreaMeshing {
 
   }
 
-  /** @return A boolean */
+  /**
+   * consistencyChecks.
+   * @return A boolean
+   **/
   public boolean consistencyChecks() {
 
     if (!(getLayersForElements().size() > 0)) {

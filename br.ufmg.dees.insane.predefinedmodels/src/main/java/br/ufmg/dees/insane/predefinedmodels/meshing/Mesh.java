@@ -29,7 +29,9 @@ package br.ufmg.dees.insane.predefinedmodels.meshing;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
-/** */
+/**
+ * Mesh class.
+ **/
 public class Mesh {
 
   public static final String CONSTANT = "ImConstE";
@@ -43,26 +45,18 @@ public class Mesh {
 
   public static final String AS_DEFINED_BY_MODEL = "aDbM";
 
-  // -------------------------------------------------------------------------
-
   public static final StringPointValues SPV_OO = new StringPointValues();
   public static final StringPointValues SPV_OC = new StringPointValues();
   public static final StringPointValues SPV_CC = new StringPointValues();
   public static final StringPointValues SPV_CO = new StringPointValues();
 
-  // -------------------------------------------------------------------------
-
   public static final BooleanPointValues BPV_F = new BooleanPointValues();
   public static final BooleanPointValues BPV_T = new BooleanPointValues();
-
-  // -------------------------------------------------------------------------
 
   public static final BooleanPointValues BPV_FF = new BooleanPointValues();
   public static final BooleanPointValues BPV_FT = new BooleanPointValues();
   public static final BooleanPointValues BPV_TT = new BooleanPointValues();
   public static final BooleanPointValues BPV_TF = new BooleanPointValues();
-
-  // -------------------------------------------------------------------------
 
   public static final BooleanPointValues BPV_FFF = new BooleanPointValues();
   public static final BooleanPointValues BPV_FFT = new BooleanPointValues();
@@ -73,9 +67,10 @@ public class Mesh {
   public static final BooleanPointValues BPV_FTF = new BooleanPointValues();
   public static final BooleanPointValues BPV_TFT = new BooleanPointValues();
 
-  // -------------------------------------------------------------------------
 
-  /**  */
+  /**
+   * init.
+   **/
   public static void init() {
 
     BPV_F.getBooleanPointValue().clear();
@@ -135,6 +130,7 @@ public class Mesh {
   }
 
   /**
+   * getElementNodeTractionPrescriptonStatus.
    * @param restrains A BooleanPointValues.
    * @return A BooleanPointValues.
    */

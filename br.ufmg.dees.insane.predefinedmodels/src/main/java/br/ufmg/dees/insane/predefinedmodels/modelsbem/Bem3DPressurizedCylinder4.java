@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
@@ -48,7 +48,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * Bem3DPressurizedCylinder4 class.
+ **/
 public class Bem3DPressurizedCylinder4 extends BemModelInstance {
 
   private static double w = 1000.0;
@@ -56,21 +58,15 @@ public class Bem3DPressurizedCylinder4 extends BemModelInstance {
   private static double dE = 1000.0;
   private static double dNu = 0.2;
 
-  // ----------------------------------------------
-
   private static Double innerRadius = 1.0 * w;
   private static Double outerRadius = 2.0 * w;
   private static Double lengthz = 2.0 * w;
 
   private static Double q = 1000.0;
 
-  // ----------------------------------------------
-
   private static int nunFactorlessElementsR = 1;
   private static int nunFactorlessElementsC = 2;
   private static int nunFactorlessElementsZ = 2;
-
-  // ----------------------------------------------
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -96,7 +92,7 @@ public class Bem3DPressurizedCylinder4 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       return true;
@@ -116,8 +112,6 @@ public class Bem3DPressurizedCylinder4 extends BemModelInstance {
     // ------------------------------------
 
     ArrayList<GeometryCorner> cornersGeometry = new ArrayList<GeometryCorner>();
-    ArrayList<GeometryEdge> edgesGeometry = new ArrayList<GeometryEdge>();
-    ArrayList<GeometrySurface> surfaceGeometry = new ArrayList<GeometrySurface>();
 
     GeometryCorner fp1 = new GeometryCorner("fp1", Mesh.BPV_FTT, new IPoint3d(innerRadius, 0.0, 0.5 * +lengthz));
     GeometryCorner bp1 = new GeometryCorner("bp1", Mesh.BPV_FTT, new IPoint3d(innerRadius, 0.0, 0.5 * -lengthz));
@@ -161,6 +155,7 @@ public class Bem3DPressurizedCylinder4 extends BemModelInstance {
     GeometryEdge sedge3 = new GeometryLine("sedge3", Mesh.BPV_TFF, bp3, fp3, nunFactorlessElementsZ, Shapes.QUADRATIC);
     GeometryEdge sedge4 = new GeometryLine("sedge4", Mesh.BPV_TFF, bp4, fp4, nunFactorlessElementsZ, Shapes.QUADRATIC);
 
+    ArrayList<GeometryEdge> edgesGeometry = new ArrayList<GeometryEdge>();
     edgesGeometry.add(fedge12);
     edgesGeometry.add(bedge12);
     edgesGeometry.add(sedge1);
@@ -188,6 +183,7 @@ public class Bem3DPressurizedCylinder4 extends BemModelInstance {
     GeometrySurface bfaceA = new GeometrySurface("bfaceA", Mesh.BPV_FFT, bedge41, bedge34, bedge23, bedge12, -1, -1, -1,
         -1);
 
+    ArrayList<GeometrySurface> surfaceGeometry = new ArrayList<GeometrySurface>();
     surfaceGeometry.add(faceA);
     surfaceGeometry.add(faceB);
     surfaceGeometry.add(faceC);

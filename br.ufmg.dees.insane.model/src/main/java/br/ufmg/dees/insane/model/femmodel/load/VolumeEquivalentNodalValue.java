@@ -33,18 +33,14 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 import java.util.ListIterator;
 
 /**
- * A class to obtain the equivalent nodal values associated with a dual value
- * prescribed in a volume of an element.
- * 
+ * A class to obtain the equivalent nodal values associated with a dual value prescribed in a volume of an element.
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007, last modified October 2007
- *
  */
 public class VolumeEquivalentNodalValue extends EquivalentNodalValue {
 
   /**
    * The constructor.
-   * 
    * @param element The element that contains the prescribed dual value
    * @param load The dual value prescribed in a volume of the element
    */
@@ -72,7 +68,7 @@ public class VolumeEquivalentNodalValue extends EquivalentNodalValue {
     dL = (this.getElmLoad().getShape()).getDerivedShapeFunction(naturalCoords, null);
     jacob.mul(dL, cN);
 
-    return (jacob.determinantLU());
+    return (jacob.determinantLu());
   }
 
 }

@@ -35,9 +35,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import java.util.ListIterator;
 
 /**
- * A class representing a thin plate element. (Used in analysis with analytical
- * integration)
- * 
+ * A class representing a thin plate element. (Used in analysis with analytical integration)
  * @author Samir Silva, Roque Pitangueira, Samuel Silva Penna
  * @since 13/09/2006, last modified 24/08/2012
  */
@@ -91,7 +89,6 @@ public abstract class ThinPlateElement extends Element {
 
   /**
    * Returns this FrameElement's PrescribedDegeneration's Height.
-   * 
    * @return This FrameElement's PrescribedDegeneration's Height
    */
   public double getThickness() {
@@ -104,7 +101,7 @@ public abstract class ThinPlateElement extends Element {
   }
 
   /**
-   * 
+   * Returns poisson ratio.
    * @return poisson ratio
    */
   public double getPoissonsRatio() {
@@ -113,7 +110,7 @@ public abstract class ThinPlateElement extends Element {
   }
 
   /**
-   * 
+   * Returns density.
    * @return density
    */
   public double getDensity() {
@@ -127,7 +124,7 @@ public abstract class ThinPlateElement extends Element {
   }
 
   /**
-   * 
+   * Returns damping factor.
    * @return damping
    */
   public double getDampingFactor() {
@@ -141,7 +138,6 @@ public abstract class ThinPlateElement extends Element {
 
   /**
    * Returns an array with this ThinPlateElement's properties.
-   * 
    * @return An array with this ThinPlateElement's properties
    */
   public double[] getPropertiesArray() {

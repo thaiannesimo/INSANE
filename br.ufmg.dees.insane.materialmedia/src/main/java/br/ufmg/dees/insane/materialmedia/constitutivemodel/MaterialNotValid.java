@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 /**
  * Class representing MaterialNotValid.
- * 
  * @author roque
  * @since Nov 17, 2005
  */
@@ -37,13 +36,14 @@ public class MaterialNotValid extends Exception {
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public MaterialNotValid() {
     super();
   }
 
   /**
+   * Constructor.
    * @param message message
    */
   public MaterialNotValid(String message) {

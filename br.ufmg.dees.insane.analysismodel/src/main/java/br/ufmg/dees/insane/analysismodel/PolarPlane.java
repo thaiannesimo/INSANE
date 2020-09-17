@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * A class representing a PolarPlane.
- * 
  * @author Jamile Fuina
  * @since 17/11/2005
  */
@@ -78,7 +77,7 @@ public abstract class PolarPlane extends MicromorphicPlane {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -87,7 +86,7 @@ public abstract class PolarPlane extends MicromorphicPlane {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -100,7 +99,7 @@ public abstract class PolarPlane extends MicromorphicPlane {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("MRz")) {
       b = true;
@@ -109,15 +108,12 @@ public abstract class PolarPlane extends MicromorphicPlane {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
-  // The methods below are mentioned only to class PolarPlaneStrainMicroplane
-  // and
-  // PolarPlaneStressMicroplane.
-  // Those that is common to the too much children of PolarPlane are override
-  // for them.
+  // The methods below are mentioned only to class PolarPlaneStrainMicroplane and PolarPlaneStressMicroplane.
+  // Those that is common to the too much children of PolarPlane are overriden for them.
 
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
@@ -167,15 +163,13 @@ public abstract class PolarPlane extends MicromorphicPlane {
 
   @Override
   public String[] getInternalVariablesLabels() {
-    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_kxzLf",
-        "Strain_kyzLf", "Strain_kzxLf", "Strain_kzyLf" };
+    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_kxzLf", "Strain_kyzLf", "Strain_kzxLf", "Strain_kzyLf" };
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz", "Stress_Sxz/Lf",
-        "Stress_Syz/Lf", "Stress_Szx/Lf", "Stress_Szy/Lf" };
+    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz", "Stress_Sxz/Lf", "Stress_Syz/Lf", "Stress_Szx/Lf", "Stress_Szy/Lf" };
     return dLabels;
   }
 

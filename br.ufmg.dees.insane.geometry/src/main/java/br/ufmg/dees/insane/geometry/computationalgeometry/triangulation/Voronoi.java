@@ -41,7 +41,7 @@ import java.util.TreeSet;
 import java.util.Vector;
 
 /**
- * 
+ * Voronoi class.
  * @author Breno Faria & Pitangueira, Roque
  * @since 27/08/2013
  */
@@ -210,8 +210,9 @@ public class Voronoi extends Delaunay {
 
       Edge edge = new Edge();
       Edge edge2 = new Edge();
-      double angle, angle2;
-      boolean repeted = false;
+      double angle;
+      double angle2;
+      boolean repeated = false;
 
       for (int j = 0; j < vertexEdges.size(); j++) {
         edge = vertexEdges.get(j);
@@ -225,15 +226,15 @@ public class Voronoi extends Delaunay {
             angle = angles.get(n);
             angles.set(n, angle2);
           } else if (angle == angles.get(n)) {
-            repeted = true;
+            repeated = true;
             break;
           }
         }
-        if (!repeted) {
+        if (!repeated) {
           ordenatedEdges.add(edge);
           ordenatedAngles.add(angle);
         } else {
-          repeted = false;
+          repeated = false;
         }
       }
 
@@ -252,7 +253,7 @@ public class Voronoi extends Delaunay {
 
         if ((ordenatedEdges.size() == 2 && angle - Math.PI >= -tolerance) || (edgeI.isOuterEdge() && edgeF.isOuterEdge()
             && angle - Math.PI >= -tolerance && !Vertex.isNonConvexCorner(edgeI, edgeF))) {
-
+          //does nothing
         } else {
           points.add(edgeI.getVEnd());
           points.add(edgeI.getVStart());
@@ -263,19 +264,17 @@ public class Voronoi extends Delaunay {
             points.add(edgeF.getVEnd());
           }
 
-          double x, y, x1, x2, x3, y1, y2, y3;
+          double x1 = points.get(0).getCoords().getX();
+          double x2 = points.get(1).getCoords().getX();
+          double x3 = points.get(2).getCoords().getX();
+          double y1 = points.get(0).getCoords().getY();
+          double y2 = points.get(1).getCoords().getY();
+          double y3 = points.get(2).getCoords().getY();
 
-          x1 = points.get(0).getCoords().getX();
-          x2 = points.get(1).getCoords().getX();
-          x3 = points.get(2).getCoords().getX();
-          y1 = points.get(0).getCoords().getY();
-          y2 = points.get(1).getCoords().getY();
-          y3 = points.get(2).getCoords().getY();
-
-          y = ((x2 - x1) * y3 * y3 + (x1 - x3) * y2 * y2 + (x3 - x2) * y1 * y1 + (x2 - x1) * x3 * x3
+          double  y = ((x2 - x1) * y3 * y3 + (x1 - x3) * y2 * y2 + (x3 - x2) * y1 * y1 + (x2 - x1) * x3 * x3
               + (x1 * x1 - x2 * x2) * x3 + x1 * x2 * x2 - x1 * x1 * x2)
               / ((2 * x2 - 2 * x1) * y3 + (2 * x1 - 2 * x3) * y2 + (2 * x3 - 2 * x2) * y1);
-          x = -((y2 - y1) * y3 * y3 + (-y2 * y2 + y1 * y1 - x2 * x2 + x1 * x1) * y3 + y1 * y2 * y2
+          double x = -((y2 - y1) * y3 * y3 + (-y2 * y2 + y1 * y1 - x2 * x2 + x1 * x1) * y3 + y1 * y2 * y2
               + (-y1 * y1 + x3 * x3 - x1 * x1) * y2 + (x2 * x2 - x3 * x3) * y1)
               / ((2 * x2 - 2 * x1) * y3 + (2 * x1 - 2 * x3) * y2 + (2 * x3 - 2 * x2) * y1);
 
@@ -532,7 +531,8 @@ public class Voronoi extends Delaunay {
    */
   private void fillOuterEdges() {
     for (int j = 0; j < outerVertices.size(); ++j) {
-      String p1, p2;
+      String p1;
+      String p2;
       if (j + 1 < outerVertices.size()) {
         p1 = outerVertices.get(j).getId();
         p2 = outerVertices.get(j + 1).getId();
@@ -556,7 +556,7 @@ public class Voronoi extends Delaunay {
   }
 
   /**
-   * 
+   * getVoronoiVertice.
    * @param id the label of the requested vertex.
    * @return the vertex which the specified id
    */
@@ -644,7 +644,7 @@ public class Voronoi extends Delaunay {
   }
 
   /**
-   * 
+   * Returns the list of triangles of this triangulation.
    * @return the list of triangles of this triangulation
    */
   public HashMap<Integer, List<IPoint3d>> getT3List() {

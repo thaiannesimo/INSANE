@@ -32,9 +32,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.io.Serializable;
 
 /**
- * A class representing shape referring to the quadrilateral plate-bending
- * element of nine node developed by Hughes and Cohen, called Heterosis.
- * 
+ * A class representing shape referring to the quadrilateral plate-bending element of nine node developed by Hughes and
+ * Cohen, called Heterosis.
  * @author Samir Saliba, Roque Pitangueira
  * @since July 2006, last modified September 2007
  */

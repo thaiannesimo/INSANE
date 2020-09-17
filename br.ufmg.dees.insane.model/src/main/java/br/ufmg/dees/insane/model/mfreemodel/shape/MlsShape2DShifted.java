@@ -45,7 +45,6 @@ import java.util.Map;
 
 /**
  * A class representing a Moving Least Square shape function in 2D space.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since April 2008, last modified September 2009
  */
@@ -53,11 +52,8 @@ import java.util.Map;
 public class MlsShape2DShifted extends MfreeShape {
 
   /**
-   * Constructor for moving least square shape function in 2D space, applying a
-   * shift.
-   * 
-   * @param order The order of the polynomial approximation (1=linear,
-   *          2=quadratic, ...)
+   * Constructor for moving least square shape function in 2D space, applying a shift.
+   * @param order The order of the polynomial approximation (1=linear, 2=quadratic, ...)
    */
   public MlsShape2DShifted(int order) {
     setBf(new Poly2d(order));
@@ -65,11 +61,8 @@ public class MlsShape2DShifted extends MfreeShape {
 
   /**
    * Constructor for moving least square shape function in 2D space.
-   * 
-   * @param order The order of the polynomial approximation (1=linear,
-   *          2=quadratic, ...)
-   * @param lagrange If true, the polynomial basis function will be of Lagrange
-   *          type. If not, Pascal type.
+   * @param order The order of the polynomial approximation (1=linear, 2=quadratic, ...)
+   * @param lagrange If true, the polynomial basis function will be of Lagrange type. If not, Pascal type.
    */
   public MlsShape2DShifted(int order, boolean lagrange) {
     if (lagrange) {
@@ -81,11 +74,8 @@ public class MlsShape2DShifted extends MfreeShape {
 
   /**
    * Constructor for moving least square shape function in 2D space.
-   * 
-   * @param order The order of the polynomial approximation (1=linear,
-   *          2=quadratic, ...)
-   * @param lagrange If true, the polynomial basis function will be of Lagrange
-   *          type. If not, Pascal type.
+   * @param order The order of the polynomial approximation (1=linear, 2=quadratic, ...)
+   * @param lagrange If true, the polynomial basis function will be of Lagrange type. If not, Pascal type.
    * @param ortho flag to use orthogonal basis (test)
    */
   public MlsShape2DShifted(int order, boolean lagrange, boolean ortho) {
@@ -119,12 +109,9 @@ public class MlsShape2DShifted extends MfreeShape {
     IVector ph = new IVector(m); // basis functions
     IVector phnh = new IVector(m); // element contribution
     IMatrix dph = new IMatrix(m, 2); // basis functions first derivative
-    IVector phdnx = new IVector(m); // basis functions times derived fem shape
-                                    // function w.r.t. x
-    IVector phdny = new IVector(m); // basis functions times derived fem shape
-                                    // function w.r.t. y
-    IMatrix dphnh = new IMatrix(m, 2); // derived basis functions times fem
-                                       // shape function
+    IVector phdnx = new IVector(m); // basis functions times derived fem shape function w.r.t. x
+    IVector phdny = new IVector(m); // basis functions times derived fem shape function w.r.t. y
+    IMatrix dphnh = new IMatrix(m, 2); // derived basis functions times fem shape function
     dphnh.setZero();
     dph.setZero();
     IPoint3d xqShift = new IPoint3d();
@@ -146,30 +133,19 @@ public class MlsShape2DShifted extends MfreeShape {
       if (insideElement) {
         IMatrix cartesianNodalCoordsMatrix = el.getLocalCartesianNodalCoordsMatrix();
         IVector femShapeFunction = el.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-        IMatrix femDerivedShapeFunction = el.getShape().getDerivedShapeFunction(naturalCoords,
-            cartesianNodalCoordsMatrix);
+        IMatrix femDerivedShapeFunction = el.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix aux = new IMatrix(femDerivedShapeFunction);
         IMatrix jacobian = new IMatrix(femDerivedShapeFunction.getNumRow(), femDerivedShapeFunction.getNumRow());
         jacobian.setZero();
         jacobian.mul(femDerivedShapeFunction, cartesianNodalCoordsMatrix);
-        // double det = jacobian.determinantLU();
-        // if (Math.abs(det) < 1.0e-3) {
-        // System.out.println("inside element " + el.getLabel() + " with
-        // det(jacobian) = " + det);
-        // }
         aux.mul(jacobian.inverse(), femDerivedShapeFunction);
         femDerivedShapeFunction.set(aux);
-        // femDerivedShapeFunction.write("*** Element (" + el.getLabel() + ")
-        // global derived shape function");
-        // femShapeFunction.write("*** Element (" + el.getLabel() + ") shape
-        // function ");
 
         if (debug) {
           System.out.println(" *** Element: " + el.getLabel());
           System.out.print(" *** ElementNode: ");
           for (int i = 0; i < el.getIncidence().size(); i++) {
-            System.out.print("[" + el.getIncidence().get(i).getLabel() + " (" + el.getIncidence().get(i).getX() + ", "
-                + el.getIncidence().get(i).getY() + ") "
+            System.out.print("[" + el.getIncidence().get(i).getLabel() + " (" + el.getIncidence().get(i).getX() + ", " + el.getIncidence().get(i).getY() + ") "
                 + el.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0) + "], ");
           }
           System.out.println();
@@ -183,23 +159,17 @@ public class MlsShape2DShifted extends MfreeShape {
         phdnx.zero();
         phdny.zero();
         dphnh.setZero();
-        // xq.toVector().write(" --> (xq): = ");
 
         for (int i = 0; i < el.getIncidence().size(); i++) {
           mfNode = (MfreeNode) el.getIncidence().get(i).getNode();
           xqShift = mfNode.getShift(xq);
-          // rho = mfNode.getRho();
           if (mfNode.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
             ph = ((Polynomial) getBf()).computeBasis(xqShift);
             dph = ((Polynomial) getBf()).computeBasisFirstDerivative(xqShift);
-            // dph.scale(1.0 / rho);
             dph.setColumn(0, dph.getColumn(0).scaleVector(1.0 / mfNode.getRhoX()));
             dph.setColumn(1, dph.getColumn(1).scaleVector(1.0 / mfNode.getRhoY()));
-            // ph = ((Polynomial) getBf()).computeBasis(xq);
-            // dph = ((Polynomial) getBf()).computeBasisFirstDerivative(xq);
             phnh.add(ph.scale2(femShapeFunction.getElement(i)));
             dphnh.add(dph.scale2(femShapeFunction.getElement(i)));
-            // dphnh.add(dph.scale2(femShapeFunction.getElement(i) / rho));
             phdnx.add(ph.scale2(femDerivedShapeFunction.getElement(0, i)));
             phdny.add(ph.scale2(femDerivedShapeFunction.getElement(1, i)));
 
@@ -218,50 +188,30 @@ public class MlsShape2DShifted extends MfreeShape {
         // begin test
         phdnx.add(dphnh.getColumn(0));
         phdny.add(dphnh.getColumn(1));
-        // phdnx.write(" --> (phdnx): ");
-        // phdny.write(" --> (phdny): ");
-        // end test
-        // dphnh now holds dnh.ph + (nh.dph) * 0 <== incluir qdo usar shift
         dphnh.setColumn(0, phdnx);
         dphnh.setColumn(1, phdny);
-        // dphnh.write(" --> (dphnh): ");
       } // end if outOfBoundary
     } // end while
 
-    // if (!foundElement) {
-    // System.out.format("** Point xq [%e, %e] is inside element %s%n",
-    // xq.getX(), xq.getY(), el.getLabel());
-    // } else {
-    // System.out.format("** Point xq [%e, %e] is not inside any element %n",
-    // xq.getX(), xq.getY());
-    // }
-
-    // int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
-    int nNodes = nodes.size();
+    final int nNodes = nodes.size();
 
     IMatrix a = new IMatrix(m, m); // moment matrix
     a.setZero();
-    IMatrix dAdx = new IMatrix(m, m); // first derivative of the moment matrix
-                                      // w.r.t. x
+    IMatrix dAdx = new IMatrix(m, m); // first derivative of the moment matrix w.r.t. x
     dAdx.setZero();
-    IMatrix dAdy = new IMatrix(m, m); // first derivative of the moment matrix
-                                      // w.r.t. y
+    IMatrix dAdy = new IMatrix(m, m); // first derivative of the moment matrix w.r.t. y
     dAdy.setZero();
     IMatrix aux = new IMatrix(m, m); // holds the inverse of the moment matrix
     aux.setZero();
     IMatrix b = new IMatrix(m, nNodes); // matrix B
     b.setZero();
-    IMatrix dBdx = new IMatrix(m, nNodes); // first derivative of the moment
-                                           // matrix w.r.t. x
+    IMatrix dBdx = new IMatrix(m, nNodes); // first derivative of the moment matrix w.r.t. x
     dBdx.setZero();
-    IMatrix dBdy = new IMatrix(m, nNodes); // first derivative of the moment
-                                           // matrix w.r.t. y
+    IMatrix dBdy = new IMatrix(m, nNodes); // first derivative of the moment matrix w.r.t. y
     dBdy.setZero();
-    IMatrix bt = new IMatrix(nNodes, m); // auxiliary matrix holding the
-                                         // transpose of matrices like matrix B
+    IMatrix bt = new IMatrix(nNodes, m); // auxiliary matrix holding the transpose of matrices like matrix B
     bt.setZero();
     IVector gamma = new IVector(m); // [gamma] = [A]^-1 . [p]^T
-    IVector dGamma = new IVector(m); // [dGamma]
     IVector p = new IVector(m); // basis functions
     IMatrix pp = new IMatrix(m, m); // [p]^T . [p]
     pp.setZero();
@@ -269,27 +219,22 @@ public class MlsShape2DShifted extends MfreeShape {
     pdp.setZero();
     IMatrix dp = new IMatrix(m, 2); // basis functions first derivative
     dp.setZero();
-    IVector paux = new IVector(m); // auxiliary variable to hold vector like
-                                   // quantities
+    IVector paux = new IVector(m); // auxiliary variable to hold vector like quantities
     double w; // node weight
     IVector dw = new IVector(2); // first derivative of node weight
 
     // Loop over mesh free nodes in order to evaluate all variables needed
     // calculate the shape function and its first spatial derivative
     ListIterator<MfreeNode> nodeIter = nodes.listIterator();
-    // nodeIter = nodes.listIterator();
     int i = -1;
     while (nodeIter.hasNext()) {
       mfNode = nodeIter.next();
-      // rho = mfNode.getRho();
       i++;
       xqShift = mfNode.getShift(xq);
       p = ((Polynomial) getBf()).computeBasis(xqShift);
       dp = ((Polynomial) getBf()).computeBasisFirstDerivative(xqShift);
-      // dp.scale(1.0 / rho);
       dp.setColumn(0, dp.getColumn(0).scaleVector(1.0 / mfNode.getRhoX()));
       dp.setColumn(1, dp.getColumn(1).scaleVector(1.0 / mfNode.getRhoY()));
-      // p = ((Polynomial) getBf()).computeBasis(mfNode.getPoint());
       w = mfNode.getNodeWeight(xq);
       dw = mfNode.getNodeWeightFirstDerivative(xq);
 
@@ -309,12 +254,10 @@ public class MlsShape2DShifted extends MfreeShape {
       pdp.scale(w); // w . [p] . [dpdx]^T
       dAdx.add(pdp); // w . [p] . [dpdx]^T + dwdx . [p]^T . [p]
       pdp.transpose(); // w . [dpdx] . [p]^T
-      dAdx.add(pdp); // w . [dpdx] . [p]^T + w . [p] . [dpdx]^T + dwdx . [p]^T .
-                     // [p]
+      dAdx.add(pdp); // w . [dpdx] . [p]^T + w . [p] . [dpdx]^T + dwdx . [p]^T . [p]
 
       // dBdx
-      gamma.scale(dw.getElement(0), p); // dwdx . [p] (gamma temporally holds
-                                        // this result)
+      gamma.scale(dw.getElement(0), p); // dwdx . [p] (gamma temporally holds this result)
       paux.scale(w, dp.getColumn(0)); // w . [dpdx]
       gamma.add(paux); // dwdx . [p] + w . [dpdx]
       dBdx.setColumn(i, gamma); // [dBdx]_I
@@ -326,12 +269,10 @@ public class MlsShape2DShifted extends MfreeShape {
       pdp.scale(w); // w . [p] . [dpdy]^T
       dAdy.add(pdp); // w . [p] . [dpdy]^T + dwdy . [p]^T . [p]
       pdp.transpose(); // w . [dpdy] . [p]^T
-      dAdy.add(pdp); // w . [dpdy] . [p]^T + w . [p] . [dpdy]^T + dwdy . [p]^T .
-                     // [p]
+      dAdy.add(pdp); // w . [dpdy] . [p]^T + w . [p] . [dpdy]^T + dwdy . [p]^T . [p]
 
       // dBdy
-      gamma.scale(dw.getElement(1), p); // dwdy . [p] (gamma temporally holds
-                                        // this result)
+      gamma.scale(dw.getElement(1), p); // dwdy . [p] (gamma temporally holds this result)
       paux.scale(w, dp.getColumn(1)); // w . [dpdx]
       gamma.add(paux); // dwdy . [p] + w . [dpdx]
       dBdy.setColumn(i, gamma); // [dBdy]_I
@@ -343,10 +284,6 @@ public class MlsShape2DShifted extends MfreeShape {
     xqShift.setZ(0);
     p = ((Polynomial) getBf()).computeBasis(xqShift);
     dp = ((Polynomial) getBf()).computeBasisFirstDerivative(xqShift);
-    // p = ((Polynomial) getBf()).computeBasis(xq);
-    // dp = ((Polynomial) getBf()).computeBasisFirstDerivative(xq);
-    IVector phi = new IVector(nodes.size());
-    IMatrix dphi = new IMatrix(nodes.size(), 3);
 
     // Just issues a warning message
     if (nNodes < m) {
@@ -356,38 +293,28 @@ public class MlsShape2DShifted extends MfreeShape {
       } else {
         label = "null";
       }
-      System.out.format(
-          " *** WARNING at MlsShape2DShifted xq(%10.6f, %10.6f) within cell (%s): # of support nodes (%d) is less than expected (%d)\n",
-          xq.getX(), xq.getY(), label, nNodes, m);
+      System.out.format(" *** WARNING at MlsShape2DShifted xq(%10.6f, %10.6f) within cell (%s): # of support nodes (%d) is less than expected (%d)\n", xq.getX(), xq.getY(), label, nNodes, m);
     }
 
-    // aux = a.pseudoInverse(); // Here I should have used a LU decomposition
-    // aux = a.inverse();
     IVector perm = new IVector(a.getNumRow());
     aux.setZero();
     a.lud(aux, perm); // aux stores the LU decomposition of A
 
     phnh.negate(); // -sum([ph.nh]) (ph here stands for the fem contribution)
     p.add(phnh); // [p_aux] = [p] - sum([ph . nh])
-    // gamma.mul(p, aux); // [gamma] = [A]^-1 . [p_aux]^T
     gamma.ludBackSolve(aux, p, perm); // [gamma] = [A]^-1 . [p_aux]^T
     bt.transpose(b);
+    IVector phi = new IVector(nodes.size());
+    IMatrix dphi = new IMatrix(nodes.size(), 3);
     phi.mul(bt, gamma); // [phi]^T = [B]^T . [gamma]
     dphi.setColumn(0, phi);
 
     // dphidx
     p.mul(dAdx, gamma); // [p] = [dAdx] . [gamma]
-    // p.negate(); // [p] = -[dAdx] . [gamma]
-    // paux.set(dphnh.getColumn(0)); // [paux] = sum(dnhdx . [ph] + nh .
-    // [dphdx])
-    // paux.negate(); // [paux] = -sum(dnhdx . [ph] + nh . [dphdx])
-    // paux.add(dp.getColumn(0)); // [paux] = dpdx - sum(dnhdx . [ph] + nh .
-    // [dphdx])
-    // p.add(paux); // [p_x] = [paux] - [dAdx] . [gamma]
-    p.add(dphnh.getColumn(0)); // [p] = [dAdx] . [gamma] + sum(dnhdx . [ph] + nh
-                               // . [dphdx])
+    p.add(dphnh.getColumn(0)); // [p] = [dAdx] . [gamma] + sum(dnhdx . [ph] + nh . [dphdx])
     p.negate(); // [p] = -[p]
-    // dGamma.mul(p, aux); // [dGammaDx] = [A]^(-1) . [p_x]
+
+    IVector dGamma = new IVector(m); // [dGamma]
     dGamma.ludBackSolve(aux, p, perm); // [dGammaDx] = [A]^(-1) . [p_x]
 
     // no need bt.transpose(b);
@@ -400,17 +327,8 @@ public class MlsShape2DShifted extends MfreeShape {
 
     // dphidy
     p.mul(dAdy, gamma); // [p] = [dAdy] . [gamma]
-    // p.negate(); // [p] = -[dAdy] . [gamma]
-    // paux.set(dphnh.getColumn(1)); // [paux] = sum(dnhdy . [ph] + nh .
-    // [dphdy])
-    // paux.negate(); // [paux] = -sum(dnhdy . [ph] + nh . [dphdy])
-    // paux.add(dp.getColumn(1)); // [paux] = dpdy - sum(dnhdy . [ph] + nh .
-    // [dphdy])
-    // p.add(paux); // [p_y] = [paux] - [dAdy] . [gamma]
-    p.add(dphnh.getColumn(1)); // [p] = [dAdy] . [gamma] + sum(dnhdy . [ph] + nh
-                               // . [dphdy])
+    p.add(dphnh.getColumn(1)); // [p] = [dAdy] . [gamma] + sum(dnhdy . [ph] + nh . [dphdy])
     p.negate(); // [p] = -[p]
-    // dGamma.mul(p, aux); // [dGammaDy] = [A]^(-1) . [p_y]
     dGamma.ludBackSolve(aux, p, perm); // [dGammaDy] = [A]^(-1) . [p_y]
 
     bt.transpose(b); // [bt] = [B]^T
@@ -430,10 +348,15 @@ public class MlsShape2DShifted extends MfreeShape {
   }
 
   @Override
+  public IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem, ParametricElement parametric, AnalysisModel analysisModel) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
   public double getShapeFunctionOnly(IPoint3d xq, MfreeNode node) {
     int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
     MfreeNode mfNode;
-    ArrayList<MfreeNode> nodes = node.getSupportDomain();
 
     IMatrix a = new IMatrix(m, m); // moment matrix
     a.setZero();
@@ -441,18 +364,16 @@ public class MlsShape2DShifted extends MfreeShape {
     IMatrix aux = new IMatrix(m, m); // holds the inverse of the moment matrix
     aux.setZero();
 
-    IVector gamma = new IVector(m); // [gamma] = [A]^-1 . [p]^T
-
     IVector p = new IVector(m); // basis functions
 
     IMatrix pp = new IMatrix(m, m); // [p]^T . [p]
     pp.setZero();
 
-    IVector bI = new IVector(m); // B_I = B_I = w . [p]
     double w; // node weight
 
     IPoint3d xqShift = new IPoint3d();
 
+    ArrayList<MfreeNode> nodes = node.getSupportDomain();
     ListIterator<MfreeNode> nodeIter = nodes.listIterator();
     while (nodeIter.hasNext()) {
       mfNode = nodeIter.next();
@@ -472,9 +393,8 @@ public class MlsShape2DShifted extends MfreeShape {
     p = ((Polynomial) getBf()).computeBasis(xqShift);
     w = node.getNodeWeight(xq);
     // compute the matrix B
+    IVector bI = new IVector(m); // B_I = B_I = w . [p]
     bI.scale(w, p); // B_I = w . [p]
-
-    double phi;
 
     IVector perm = new IVector(a.getNumRow());
     aux.setZero();
@@ -482,8 +402,9 @@ public class MlsShape2DShifted extends MfreeShape {
 
     xqShift = node.getShift(xq);
     p = ((Polynomial) getBf()).computeBasis(xqShift);
+    IVector gamma = new IVector(m); // [gamma] = [A]^-1 . [p]^T
     gamma.ludBackSolve(aux, p, perm); // [gamma] = [A]^-1 . [p_aux]^T
-    phi = IVector.mul(bI, gamma); // [phi]^T = [B_I] . [gamma]
+    double phi = IVector.mul(bI, gamma); // [phi]^T = [B_I] . [gamma]
 
     return phi;
   }
@@ -497,16 +418,9 @@ public class MlsShape2DShifted extends MfreeShape {
   }
 
   @Override
-  public IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem,
-      ParametricElement parametric, AnalysisModel analysisModel) {
+  public IMatrix getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem, ParametricElement parametric, AnalysisModel analysisModel) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  @Override
-  public IMatrix getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem,
-      ParametricElement parametric, AnalysisModel analysisModel) {
-    // TODO Auto-generated method stub
-    return null;
-  }
 }

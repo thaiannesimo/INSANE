@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * An interface defining a modal solution.
- * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since October 2007
  */
@@ -39,49 +38,42 @@ public interface ModalSolution {
 
   /**
    * Returns the modal solver.
-   * 
    * @return the modalSolver
    */
   public EigenvalueSolver getModalSolver();
 
   /**
    * Sets the modal solver.
-   * 
    * @param modalSolver the modalSolver to set
    */
   public void setModalSolver(EigenvalueSolver modalSolver);
 
   /**
    * Returns the natural frequencies.
-   * 
    * @return the naturalFrequencies
    */
   public IVector getNaturalFrequencies();
 
   /**
    * Returns the number of modes.
-   * 
    * @return the numberOfModes
    */
   public int getNumberOfModes();
 
   /**
    * Sets the number of modes.
-   * 
    * @param numberOfModes the numberOfModes to set
    */
   public void setNumberOfModes(int numberOfModes);
 
   /**
    * Returns the precision.
-   * 
    * @return the precision
    */
   public double getPrecision();
 
   /**
    * Sets the precision.
-   * 
    * @param precision the precision to set
    */
   public void setPrecision(double precision);

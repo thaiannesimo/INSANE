@@ -162,8 +162,8 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = faces.get(k);
 
       boolean isLine = false;
-      String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-      String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+      String aux = (String) t.getSolid().getValue("AnalysisModel");
+      String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
@@ -184,17 +184,15 @@ public class ContoursNodalResultsComposer implements Composable {
         isLine = true;
       } else if (aux.trim().equals("SpaceFrame")) {
         isLine = true;
-      } else if (aux.trim().equals("Line_1D")) {
+      } else if (aux.trim().equals("Line1D")) {
         isLine = true;
-      } else if (aux.trim().equals("GFemLine_1D")) {
-        isLine = true;
-      } else if (aux.trim().equals("Line_2D")) {
+      } else if (aux.trim().equals("GFemLine1D")) {
         isLine = true;
       } else if (aux.trim().equals("Line2D")) {
         isLine = true;
-      } else if (aux.trim().equals("Line_3D")) {
+      } else if (aux.trim().equals("Line3D")) {
         isLine = true;
-      } else if (aux.trim().equals("HeatTransfer_1D")) {
+      } else if (aux.trim().equals("HeatTransfer1D")) {
         isLine = true;
       } else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStrain")) {
         isLine = true;
@@ -286,8 +284,8 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = modelFemMesh.getFace(faces.get(k).getId());
 
       boolean isLine = false;
-      String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-      String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+      String aux = (String) t.getSolid().getValue("AnalysisModel");
+      String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
@@ -313,8 +311,6 @@ public class ContoursNodalResultsComposer implements Composable {
       } else if (aux.trim().equals("GFemLine_1D")) {
         isLine = true;
       } else if (aux.trim().equals("Line_2D")) {
-        isLine = true;
-      } else if (aux.trim().equals("Line2D")) {
         isLine = true;
       } else if (aux.trim().equals("Line_3D")) {
         isLine = true;
@@ -400,8 +396,8 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = faces.get(k);
 
       boolean isLine = false;
-      String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-      String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+      String aux = (String) t.getSolid().getValue("AnalysisModel");
+      String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
@@ -473,20 +469,17 @@ public class ContoursNodalResultsComposer implements Composable {
           Vertex v = he.getVertex();
 
           if (((Double) v.getValue(meshvisualizable.getXKey())) == null) {
-            v.setValue(meshvisualizable.getXKey(), new Double(0));
+            v.setValue(meshvisualizable.getXKey(), 0.0);
           }
           if (((Double) v.getValue(meshvisualizable.getYKey())) == null) {
-            v.setValue(meshvisualizable.getYKey(), new Double(0));
+            v.setValue(meshvisualizable.getYKey(), 0.0);
           }
           if (((Double) v.getValue(meshvisualizable.getZKey())) == null) {
-            v.setValue(meshvisualizable.getZKey(), new Double(0));
+            v.setValue(meshvisualizable.getZKey(), 0.0);
           }
-          double x = v.getCoords().getX()
-              + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
-          double y = v.getCoords().getY()
-              + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
-          double z = v.getCoords().getZ()
-              + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
+          double x = v.getCoords().getX() + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
+          double y = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
+          double z = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
           IPoint3d p = new IPoint3d(x, y, z);
 
           calc.addVertex(p, value);
@@ -541,8 +534,8 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = modelFemMesh.getFace(faces.get(k).getId());
 
       boolean isLine = false;
-      String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-      String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+      String aux = (String) t.getSolid().getValue("AnalysisModel");
+      String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
@@ -587,7 +580,6 @@ public class ContoursNodalResultsComposer implements Composable {
         isLine = true;
       }
 
-      Loop loop = t.getLoopList().get(0);
       ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
 
       if (this.scaleColorsState.getSpecifiedMax() != null) {
@@ -601,27 +593,26 @@ public class ContoursNodalResultsComposer implements Composable {
         }
       }
 
+      Loop loop = t.getLoopList().get(0);
       ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min, isLine);
       resLimits = calc.getRespLimits();
       for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
         HalfEdge he = loop.getHalfEdgeList().get(j);
         Vertex v = he.getVertex();
         if (((Double) v.getValue(meshvisualizable.getXKey())) == null) {
-          v.setValue(meshvisualizable.getXKey(), new Double(0));
+          v.setValue(meshvisualizable.getXKey(), 0.0);
         }
         if (((Double) v.getValue(meshvisualizable.getYKey())) == null) {
-          v.setValue(meshvisualizable.getYKey(), new Double(0));
+          v.setValue(meshvisualizable.getYKey(), 0.0);
         }
         if (((Double) v.getValue(meshvisualizable.getZKey())) == null) {
-          v.setValue(meshvisualizable.getZKey(), new Double(0));
+          v.setValue(meshvisualizable.getZKey(), 0.0);
         }
-        double x = v.getCoords().getX()
-            + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
-        double y = v.getCoords().getY()
-            + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
-        double z = v.getCoords().getZ()
-            + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
-        IPoint3d p = new IPoint3d(x, y, z);
+
+        double[] coords = new double[3];
+        coords[0] = v.getCoords().getX() + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
+        coords[1] = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
+        coords[2] = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
 
         double value = 0.0;
         if (v.getValues().containsKey(key)) {
@@ -638,6 +629,7 @@ public class ContoursNodalResultsComposer implements Composable {
           }
         }
 
+        IPoint3d p = new IPoint3d(coords);
         calc.addVertex(p, value);
       }
       calc.end();
@@ -663,13 +655,13 @@ public class ContoursNodalResultsComposer implements Composable {
         for (int j = (contoursList.size() - 2); j > 0; j--) {
           Contour contour = contoursList.get(j - 1);
           if (!contour.isLine()) {
-            Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
 
             gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
             gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
             gl.glPolygonOffset(inc, inc);
             gl.glBegin(GL2.GL_POLYGON);
             float[] colorsB = new float[3];
+            Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
             color.getRGBColorComponents(colorsB);
             gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
             for (int i = 0; i < contour.getContoursVertices().size(); i++) {
@@ -677,7 +669,7 @@ public class ContoursNodalResultsComposer implements Composable {
               gl.glVertex3d(p.getX(), p.getY(), p.getZ());
             }
             gl.glEnd();
-            gl.glFlush();
+            // gl.glFlush();
             gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
             inc -= 0.001;
           }
@@ -688,13 +680,13 @@ public class ContoursNodalResultsComposer implements Composable {
         for (int j = (contoursList.size() - 2); j > 0; j--) {
           Contour contour = contoursList.get(j - 1);
           if (contour.isLine()) {
-            Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
 
             gl.glLineWidth(((PostpViewState) this.view.getViewState()).getRangeWidth());
             gl.glEnable(GL2.GL_LINE_SMOOTH);
             gl.glBegin(GL2.GL_LINES);
             gl.glEnable(GL2.GL_LINE_WIDTH);
             float[] colorsB = new float[3];
+            Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
             color.getRGBColorComponents(colorsB);
             gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 
@@ -706,7 +698,7 @@ public class ContoursNodalResultsComposer implements Composable {
             gl.glDisable(GL2.GL_LINE_WIDTH);
             gl.glEnd();
             gl.glDisable(GL2.GL_LINE_SMOOTH);
-            gl.glFlush();
+            // gl.glFlush();
           }
         }
       }
@@ -719,7 +711,6 @@ public class ContoursNodalResultsComposer implements Composable {
         // Bidimensional faces
         for (int j = (contoursList.size() - 2); j > 0; j--) {
           Contour contour = contoursList.get(j - 1);
-          Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
 
           gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
           gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -727,6 +718,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
           gl.glBegin(GL2.GL_POLYGON);
           float[] colorsB = new float[3];
+          Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
           color.getRGBColorComponents(colorsB);
           gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
           for (int i = 0; i < contour.getContoursVertices().size(); i++) {
@@ -734,7 +726,7 @@ public class ContoursNodalResultsComposer implements Composable {
             gl.glVertex3d(p.getX(), p.getY(), p.getZ());
           }
           gl.glEnd();
-          gl.glFlush();
+          // gl.glFlush();
           gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
           inc -= 0.001;
         }
@@ -744,7 +736,6 @@ public class ContoursNodalResultsComposer implements Composable {
         for (int j = (contoursList.size() - 2); j > 0; j--) {
           Contour contour = contoursList.get(j - 1);
           if (contour.isLine()) {
-            Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
 
             gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
             gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -752,6 +743,7 @@ public class ContoursNodalResultsComposer implements Composable {
             gl.glLineWidth(((PostpViewState) this.view.getViewState()).getRangeWidth());
             gl.glBegin(GL2.GL_LINE_STRIP);
             float[] colorsB = new float[3];
+            Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
             color.getRGBColorComponents(colorsB);
             gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 
@@ -760,7 +752,7 @@ public class ContoursNodalResultsComposer implements Composable {
               gl.glVertex3d(p.getX(), p.getY(), p.getZ());
             }
             gl.glEnd();
-            gl.glFlush();
+            // gl.glFlush();
             gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
             inc -= 0.001;
           }
@@ -922,9 +914,7 @@ public class ContoursNodalResultsComposer implements Composable {
   private double findMaxNodeValueSelection() {
     double vMax;
     if ((((PostpController) this.view.getController()).getVisibleVerticesList().get(0)).getValues().containsKey(key)) {
-      vMax = (Double) modelFemMesh
-          .getVertex((((PostpController) this.view.getController()).getVisibleVerticesList().get(0)).getId())
-          .getValue(key);
+      vMax = (Double) modelFemMesh.getVertex((((PostpController) this.view.getController()).getVisibleVerticesList().get(0)).getId()).getValue(key);
     } else {
       vMax = 0.0;
     }
@@ -948,9 +938,7 @@ public class ContoursNodalResultsComposer implements Composable {
   private double findMinNodeValueSelection() {
     double vMin;
     if ((((PostpController) this.view.getController()).getVisibleVerticesList().get(0)).getValues().containsKey(key)) {
-      vMin = (Double) modelFemMesh
-          .getVertex((((PostpController) this.view.getController()).getVisibleVerticesList().get(0)).getId())
-          .getValue(key);
+      vMin = (Double) modelFemMesh.getVertex((((PostpController) this.view.getController()).getVisibleVerticesList().get(0)).getId()).getValue(key);
     } else {
       vMin = 0.0;
     }
@@ -1038,6 +1026,11 @@ public class ContoursNodalResultsComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
@@ -1093,11 +1086,6 @@ public class ContoursNodalResultsComposer implements Composable {
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

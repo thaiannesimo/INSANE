@@ -2355,7 +2355,7 @@ public class LefmCrackGrowthByGfem {
       }
     }
 
-    ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDOFLabels().getPointValue();
+    ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();
 
     // 1) For Heaviside Enrichment:
 

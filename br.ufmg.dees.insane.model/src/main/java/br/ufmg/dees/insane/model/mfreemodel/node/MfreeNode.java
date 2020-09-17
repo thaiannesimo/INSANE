@@ -49,7 +49,6 @@ import java.util.TreeSet;
 
 /**
  * A class representing a Mesh Free node (or field node).
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since April 2008, last modified September 2009
  */
@@ -59,13 +58,10 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   private static final long serialVersionUID = 1L;
 
   /** The DOF Labels. */
-  private StringPointValues dofLables;
+  private StringPointValues dofLabels;
 
   /** The DOF indexes of this node according with global analysis model. */
-  private IntPointValues globalDOFIndexes;
-
-  // /** Flag indicating whether this node is active or not. */
-  // private BooleanPointValues activeNode;
+  private IntPointValues globalDofIndexes;
 
   /** Whether this mesh free node is active or not. */
   public static final String ACTIVE = "ACTIVE";
@@ -90,7 +86,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * The nodal integration weight to set.
-   * 
    * @param nodalIntegrationWeight the weight
    */
   public void setNodalIntegrationWeight(double nodalIntegrationWeight) {
@@ -98,7 +93,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
-   * 
+   * Returns The nodal integration weight.
    * @return The nodal integration weight
    */
   public double getNodalIntegrationWeight() {
@@ -110,24 +105,18 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
    */
   public MfreeNode() {
     super();
-    // super.clone();
-    // this.elementNodeValues = new HashMap<String, Object>(3);
   }
 
   /**
    * Constructs a free node given a 3D point.
-   * 
    * @param n point 3d.
    */
   public MfreeNode(IPoint3d n) {
     super(n);
-    // this.setPoint(n);
-    // this.setNodeValues(new HashMap<String, Object>(3));
   }
 
   /**
    * Constructs a free node given a Node.
-   * 
    * @param n Node used to construct a mesh free node.
    */
   public MfreeNode(Node n) {
@@ -138,7 +127,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Constructs a mesh free node given a MfreeNode.
-   * 
    * @param n MfreeNode used to construct a mesh free node.
    */
   public MfreeNode(MfreeNode n) {
@@ -147,7 +135,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
     this.setLabel(n.getLabel());
     this.setShapeFunctions(n.getShapeFunctions());
     this.setInfluenceDomain(n.getInfluenceDomain());
-    this.setGlobalDOFIndexes(n.getGlobalDOFIndexes());
+    this.setGlobalDofIndexes(n.getGlobalDofIndexes());
     this.setSupportDomain(n.getSupportDomain());
     this.setWeightFunction(n.getWeightFunction());
   }
@@ -158,69 +146,39 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   private WeightFunction wf;
 
   /**
-   * @return the dofLables
+   * Returns the dofLabels.
+   * @return the dofLabels
    */
-  public StringPointValues getDofLables() {
-    return dofLables;
+  public StringPointValues getDofLabels() {
+    return dofLabels;
   }
 
   /**
-   * @param dofLables the dofLables to set
+   * Sets the dofLabels.
+   * @param dofLabels the dofLabels to set
    */
-  public void setDofLables(StringPointValues dofLables) {
-    this.dofLables = dofLables;
+  public void setDofLabels(StringPointValues dofLabels) {
+    this.dofLabels = dofLabels;
   }
 
   /**
+   * Returns the globalDOFIndexes.
    * @return the globalDOFIndexes
    */
-  public IntPointValues getGlobalDOFIndexes() {
-    return globalDOFIndexes;
+  public IntPointValues getGlobalDofIndexes() {
+    return globalDofIndexes;
   }
 
   /**
-   * @param globalDOFIndexes the globalDOFIndexes to set
+   * Sets the globalDOFIndexes.
+   * @param globalDofIndexes the globalDOFIndexes to set
    */
-  public void setGlobalDOFIndexes(IntPointValues globalDOFIndexes) {
-    this.globalDOFIndexes = globalDOFIndexes;
+  public void setGlobalDofIndexes(IntPointValues globalDofIndexes) {
+    this.globalDofIndexes = globalDofIndexes;
   }
 
-  // /**
-  // * @return Returns true if Mfree node is active, false otherwise.
-  // */
-  // public BooleanPointValues getNodeActive() {
-  // return activeNode;
-  // }
-  //
-  // /**
-  // * @param active Sets this mfree node is active.
-  // */
-  // public void setNodeActive(BooleanPointValues active) {
-  // this.activeNode = active;
-  // }
-
-  // /**
-  // * The geometry of this Influence Domain.
-  // */
-  // private Geometry geom;
-  //
-  // /**
-  // * Returns the geometry of this Influence Domain.
-  // * @return the geometry of this Influence Domain.
-  // */
-  // public Geometry getGeometry() {
-  // return this.geom;
-  // }
-  //
-  // /**
-  // * Sets the geometry of this Influence Domain.
-  // * @param idGeom the geometry of this Influence Domain to set.
-  // */
-  // public void setGeometry(Geometry idGeom) {
-  // this.geom = idGeom;
-  // }
-
   /**
+   * setWeightFunction.
    * @param weightFunction the weight function to set.
    */
   public void setWeightFunction(WeightFunction weightFunction) {
@@ -228,27 +186,18 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
+   * getWeightFunction.
    * @return The weight function.
    */
   public WeightFunction getWeightFunction() {
     return this.wf;
   }
 
-  // /**
-  // * Copy constructor for a free node.
-  // * @param n the node to be copied.
-  // */
-  // public MfreeNode(MfreeNode n) {
-  // this.nodeWeight = n.getWeight();
-  // }
-  //
-
   /** Node's support domain. */
   private ArrayList<MfreeNode> sd;
 
   /**
    * Gets the node's support domain.
-   * 
    * @return The support domain for this node.
    */
   public ArrayList<MfreeNode> getSupportDomain() {
@@ -257,7 +206,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Sets the node's support domain.
-   * 
    * @param nsd This node support domain.
    */
   public void setSupportDomain(ArrayList<MfreeNode> nsd) {
@@ -269,7 +217,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Gets the node's mesh free shape functions and their first derivatives.
-   * 
    * @return The node's mesh free shape functions and their first derivatives.
    */
   public IMatrix getShapeFunctions() {
@@ -278,8 +225,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Sets the node's mesh free shape functions and their first derivatives.
-   * 
-   * @param shapeFunctions
+   * @param shapeFunctions shapeFunctions
    */
   public void setShapeFunctions(IMatrix shapeFunctions) {
     this.shapeFunctions = shapeFunctions;
@@ -287,34 +233,23 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Finds this node's support domain given an ArrayList of mesh free nodes.
-   * 
    * @param domainNodes The ArrayList of all domain mesh free nodes.
    * @return An ArrayList of mesh free nodes forming this node's support domain.
    */
   public ArrayList<MfreeNode> findNodeSupportDomain(ArrayList<MfreeNode> domainNodes) {
-    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
-                                                      // the cell's support
-                                                      // domain
-    ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
-                                                                // iterator
+    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
+    ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node iterator
 
-    // Asks whether point x is inside the influence domain of each node given in
-    // domainNodes
+    // Asks whether point x is inside the influence domain of each node given in domainNodes
     while (nodes.hasNext()) {
       MfreeNode node = nodes.next();
-      // if (this.isInside(node)) {
       if (node.isInside(this)) {
-        // if (node.isInside(this) &&
-        // !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
         sn.add(node);
       }
     }
 
-    // Eventually, I should convert the TreeSet to an ArrayList since some
-    // methods
-    // expect such an object
-    // TODO Think about changing this decision by replacing these methods'
-    // signatures
+    // Eventually, I should convert the TreeSet to an ArrayList since some methods expect such an object
+    // TODO Think about changing this decision by replacing these methods' signatures
     ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
     Iterator<MfreeNode> nodeIterator = sn.iterator();
     while (nodeIterator.hasNext()) {
@@ -326,63 +261,43 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Finds this node's support domain given an ArrayList of mesh free nodes.
-   * 
    * @param domainNodes The ArrayList of all domain mesh free nodes.
    * @param listOfSegments A list of segments defining an inner boundary.
    * @return An ArrayList of mesh free nodes forming this node's support domain.
    */
   public ArrayList<MfreeNode> findNodeSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
-    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
-                                                      // the cell's support
-                                                      // domain
-    ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
-                                                                // iterator
+    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
+    ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node iterator
 
-    // Asks whether point x is inside the influence domain of each node given in
-    // domainNodes
-    // System.out.println("MfreeNode # " + this.getLabel());
+    // Asks whether point x is inside the influence domain of each node given in domainNodes
     while (nodes.hasNext()) {
       MfreeNode node = nodes.next();
       if (node.isInside(this)) {
-        // if (this.isInside(node)) {
-        Segment sAB = new Segment(node.getPoint(), this.getPoint());
-        ListIterator<Segment> segments = listOfSegments.listIterator(); // protected
-                                                                        // segment
-                                                                        // list
+        Segment sAb = new Segment(node.getPoint(), this.getPoint());
+        ListIterator<Segment> segments = listOfSegments.listIterator(); // protected segment list
         boolean intersects = false;
         boolean diffractionC = false; // diffraction method point C
         boolean diffractionD = false; // diffraction method point D
         while (segments.hasNext() && !intersects) {
           Segment seg = segments.next();
-          if (sAB.properIntersection(seg)) {
+          if (sAb.properIntersection(seg)) {
             intersects = true;
           }
 
           if (this.getCrackTreatment() == 2) {
-            Segment sAC = new Segment(this.getPoint(), seg.getFirstPoint());
-            Segment sAD = new Segment(this.getPoint(), seg.getSecondPoint());
+            Segment sAc = new Segment(this.getPoint(), seg.getFirstPoint());
+            Segment sAd = new Segment(this.getPoint(), seg.getSecondPoint());
 
-            Segment sCB = new Segment(seg.getFirstPoint(), node.getPoint());
-            Segment sDB = new Segment(seg.getSecondPoint(), node.getPoint());
+            Segment sCb = new Segment(seg.getFirstPoint(), node.getPoint());
+            Segment sDb = new Segment(seg.getSecondPoint(), node.getPoint());
 
-            if ((sAC.getLength() + sCB.getLength()) <= this.getRho()) {
+            if ((sAc.getLength() + sCb.getLength()) <= this.getRho()) {
               diffractionC = true;
             }
-            if ((sAD.getLength() + sDB.getLength()) <= this.getRho()) {
+            if ((sAd.getLength() + sDb.getLength()) <= this.getRho()) {
               diffractionD = true;
             }
           }
-          // intersects || true;
-          /// System.out.println("Segment (" + node.getLabel() + "," +
-          // this.getLabel() + ") intercepts segment ([" +
-          // System.out.println(" Node " + node.getLabel() + " is inside the
-          // domain of influence of node " + this.getLabel() +
-          // " their segment intercepts segment ([" +
-          // seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() +
-          // "],["+
-          // seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() +
-          // "]) ==> node " + node.getLabel() + " not added");
-
         }
         if (!intersects) {
           sn.add(node);
@@ -393,62 +308,48 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
       }
     }
 
-    // // Debug
-    // System.out.print("Support for node # " + this.getLabel() + " [");
-    // Eventually, I should convert the TreeSet to an ArrayList since some
-    // methods
-    // expect such an object
-    // TODO Think about changing this decision by replacing these methods'
-    // signatures
+    // Eventually, I should convert the TreeSet to an ArrayList since some methods expect such an object
+    // TODO Think about changing this decision by replacing these methods' signatures
     ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
     Iterator<MfreeNode> nodeIterator = sn.iterator();
     while (nodeIterator.hasNext()) {
       MfreeNode node = nodeIterator.next();
       dn.add(node);
-      // System.out.print(" " + node.getLabel());
     }
-    // System.out.println("] (" + dn.size() + ")");
     return dn;
   }
 
   /**
+   * Returns MfCrack.
    * @return MfCrack
    */
   public int getMfCrack() {
-    // TODO Auto-generated method stub
     MfreeModel model = new MfreeModel();
     return model.getMfCrack();
   }
 
   /** Elements connected to this node. */
-  // private ArrayList<Element> elemList;
   private TreeSet<Element> elemList;
 
   /**
    * Gets the node's connected elements.
-   * 
    * @return The list of elements connected to this node.
    */
   public TreeSet<Element> getConnectedElements() {
-    // public ArrayList<Element> getConnectedElements() {
     return this.elemList;
   }
 
   /**
    * Sets the node's connected elements.
-   * 
    * @param el This node support domain.
    */
   public void setConnectElements(TreeSet<Element> el) {
-    // public void setConnectElements(ArrayList<Element> el) {
     this.elemList = el;
   }
 
   /**
    * Gets this node's connected element.
-   * 
-   * @return The the first element connected to this node, if one exists. Return
-   *         null otherwise.
+   * @return The the first element connected to this node, if one exists. Return null otherwise.
    */
   public Element getConnectedElement() {
     if (this.elemList != null) {
@@ -460,7 +361,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Adds an element at this node's connected elements.
-   * 
    * @param elem An element to be added.
    */
   public void addElement(Element elem) {
@@ -477,7 +377,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Gets the node's influence domain.
-   * 
    * @return The influence domain for this node.
    */
   public InfluenceDomain getInfluenceDomain() {
@@ -485,11 +384,8 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
-   * Sets this node's influence domain. If the influence domain is tensorial,
-   * each component determines half the size in positive axis direction.
-   * Otherwise, the influence domain is radial, and the first component
-   * determines its radius.
-   * 
+   * Sets this node's influence domain. If the influence domain is tensorial, each component determines half the size in
+   * positive axis direction. Otherwise, the influence domain is radial, and the first component determines its radius.
    * @param id The IVector containing the influence domain to set.
    */
   public void setInfluenceDomain(InfluenceDomain id) {
@@ -497,6 +393,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
+   * getNodeWeight.
    * @param x The point x.
    * @return The weight function value for this node.
    */
@@ -505,6 +402,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
+   * getNodeWeightFirstDerivative.
    * @param x The point x.
    * @return the nodeWeight first derivative w.r.t. (x,y,z)
    */
@@ -514,7 +412,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Gets the shifted point = (x - this) / rho.
-   * 
    * @param x The point x.
    * @return The shifted point corresponding to this node.
    */
@@ -524,7 +421,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Gets rho.
-   * 
    * @return rho.
    */
   public double getRho() {
@@ -533,8 +429,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Gets rho in "dir" direction.
-   * 
-   * @param dir
+   * @param dir dir
    * @return rho_dir.
    */
   public double getRho(int dir) {
@@ -543,7 +438,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Gets rho in "x" direction.
-   * 
    * @return rho_x.
    */
   public double getRhoX() {
@@ -552,7 +446,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Gets rho in "y" direction.
-   * 
    * @return rho_y.
    */
   public double getRhoY() {
@@ -561,7 +454,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * Gets rho in "z" direction.
-   * 
    * @return rho_z.
    */
   public double getRhoZ() {
@@ -569,9 +461,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
-   * Asks whether this node is restrained, i.e., if it has at least one
-   * restraint.
-   * 
+   * Asks whether this node is restrained, i.e., if it has at least one restraint.
    * @return true or false.
    */
   public boolean isRestrained() {
@@ -583,9 +473,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
-   * Asks whether point x is inside the influence domain of the current free
-   * node.
-   * 
+   * Asks whether point x is inside the influence domain of the current free node.
    * @param x A point.
    * @return true or false.
    */
@@ -594,32 +482,19 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   @Override
-  public int compareTo(MfreeNode x) { // throws ClassCastException {
-    // public int compareTo(Object x) throws ClassCastException {
-    // return this.getLabel().compareTo(((MfreeNode) x).getLabel());
+  public int compareTo(MfreeNode x) {
     // TODO Should explore better ways to compare two nodes
     if (!(x instanceof MfreeNode)) {
       throw new ClassCastException("A Mesh Free Node object expected.");
     }
-    // int n = this.getLabel().compareToIgnoreCase(x.getLabel());
-    // System.out.println("this " + this.getLabel() + " compares to " +
-    // x.getLabel() + " = " + n);
-    // int n2 = Integer.parseInt(this.getLabel()) -
-    // Integer.parseInt(x.getLabel());
-    // System.out.println("this (Integer) " + Integer.parseInt(this.getLabel())
-    // + " compares to (Integer)" + Integer.parseInt(x.getLabel()) + " = " +
-    // n2);
     return (Integer.parseInt(this.getLabel()) - Integer.parseInt(x.getLabel()));
-    // return this.getLabel().compareToIgnoreCase(x.getLabel());
-    // return this.hashCode() - x.hashCode();
   }
 
   /**
-   * The method initilizes the unknown variables of the node.
+   * The method initializes the unknown variables of the node.
    */
   public void init() {
-    // this.setNodeValues(DOF_LABELS, dofLabels);
-    StringPointValues dofLabels = this.getDofLables();
+    StringPointValues dofLabels = this.getDofLabels();
     DoublePointValues stateVar = new DoublePointValues();
     DoublePointValues derivedStateVar = new DoublePointValues();
     DoublePointValues secondDerivedStateVar = new DoublePointValues();
@@ -646,10 +521,8 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
-   * The method initilizes the unknown variables of the mesh free node.
-   * 
-   * @param dofLabels The labels of the degrees of freedom of this mesh free
-   *          Node.
+   * The method initializes the unknown variables of the mesh free node.
+   * @param dofLabels The labels of the degrees of freedom of this mesh free Node.
    */
   @Override
   public void init(PointValues dofLabels) {
@@ -677,10 +550,10 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
       statePar.addPointValue(0.0);
     }
     this.setNodeValues(MfreeNode.MLS_PARAMETERS, statePar);
-    // this.setNodeValues(MfreeNode.ACTIVE, false);
   }
 
   /**
+   * Returns crackTreatment.
    * @return crackTreatment
    */
   public int getCrackTreatment() {
@@ -688,6 +561,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
+   * Sets crackTreatment.
    * @param crackTreatment crackTreatment
    */
   public void setCrackTreatment(int crackTreatment) {
@@ -696,7 +570,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
   /**
    * The integration domain of this node.
-   * 
    * @param nodalIntegrationCell The integration cell to set.
    */
   public void setNodalIntegrationCell(Element nodalIntegrationCell) {
@@ -704,6 +577,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
+   * getNodalIntegrationCell.
    * @return The integration domain of this node.
    */
   public Element getNodalIntegrationCell() {
@@ -711,19 +585,19 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
-   * 
-   * @param b The set of matrixes b of this node availed at this node. The
-   *          matrixes are in support domain order.
+   * setMatrixesB.
+   * @param b The set of matrixes b of this node availed at this node. The matrixes are in support domain order.
    */
   public void setMatrixesB(IMatrix b) {
     this.matrixesB = b;
   }
 
   /**
-   * @return The matrixes B of this node availed at this node. The matrixes are
-   *         in support domain order.
+   * getMatrixesB.
+   * @return The matrixes B of this node availed at this node. The matrixes are in support domain order.
    */
   public IMatrix getMatrixesB() {
     return matrixesB;
   }
+
 }

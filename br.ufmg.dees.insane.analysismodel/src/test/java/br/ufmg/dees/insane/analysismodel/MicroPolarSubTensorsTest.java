@@ -12,13 +12,14 @@ import org.junit.Before;
 import org.junit.Test;
 
 /**
- * @author lapo
- *
+ * MicroPolarSubTensorsTest.
+ * @author Lapo Gori
  */
 public class MicroPolarSubTensorsTest extends TestCase {
 
   /**
-   * @throws java.lang.Exception
+   * setUp.
+   * @throws java.lang.Exception exception
    */
   @Before
   public void setUp() throws Exception {

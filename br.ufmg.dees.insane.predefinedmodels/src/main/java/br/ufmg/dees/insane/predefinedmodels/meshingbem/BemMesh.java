@@ -44,7 +44,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/**  */
+/**
+ * BemMesh class.
+ **/
 public abstract class BemMesh {
 
   private BemModel model;
@@ -55,86 +57,115 @@ public abstract class BemMesh {
 
   private int overallDiscretizationFactor;
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /** @param overallFactor The overallFactor to be set. */
+  /**
+   * setOverallFactor.
+   * @param overallFactor The overallFactor to be set.
+   **/
   public void setOverallFactor(int overallFactor) {
     overallDiscretizationFactor = overallFactor;
   }
 
-  /** @param cornersGeometry The cornersGeometry to be set. */
+  /**
+   * setCornersGeometry.
+   * @param cornersGeometry The cornersGeometry to be set.
+   **/
   public void setCornersGeometry(ArrayList<GeometryCorner> cornersGeometry) {
     this.cornersGeometry = cornersGeometry;
   }
 
-  /** @param edgesGeometry The edgesGeometry to be set. */
+  /**
+   * setEdgesGeometry.
+   * @param edgesGeometry The edgesGeometry to be set.
+   **/
   public void setEdgesGeometry(ArrayList<GeometryEdge> edgesGeometry) {
     this.edgesGeometry = edgesGeometry;
   }
 
-  /** @param surfaceGeometry The surfaceGeometry to be set. */
+  /**
+   * setSurfaceGeometry.
+   * @param surfaceGeometry The surfaceGeometry to be set.
+   **/
   public void setSurfaceGeometry(ArrayList<GeometrySurface> surfaceGeometry) {
     this.surfaceGeometry = surfaceGeometry;
   }
 
-  /** @param model A BemModel. */
+  /**
+   * setModel.
+   * @param model A BemModel.
+   **/
   public void setModel(BemModel model) {
     this.model = model;
   }
 
-  /** @return The overallFactor. */
+  /**
+   * getOverallFactor.
+   * @return The overallFactor.
+   **/
   public int getOverallFactor() {
     return overallDiscretizationFactor;
   }
 
-  /** @return The cornersGeometry. */
+  /**
+   * getCornersGeometry.
+   * @return The cornersGeometry.
+   **/
   public ArrayList<GeometryCorner> getCornersGeometry() {
     return cornersGeometry;
   }
 
-  /** @return The edgesGeometry. */
+  /**
+   * getEdgesGeometry.
+   * @return The edgesGeometry.
+   **/
   public ArrayList<GeometryEdge> getEdgesGeometry() {
     return edgesGeometry;
   }
 
-  /** @return The surfaceGeometry. */
+  /**
+   * getSurfaceGeometry.
+   * @return The surfaceGeometry.
+   **/
   public ArrayList<GeometrySurface> getSurfaceGeometry() {
     return surfaceGeometry;
   }
 
-  /** @return The model. */
+  /**
+   * getModel.
+   * @return The model.
+   **/
   public BemModel getModel() {
     return model;
   }
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /**  */
+  /**
+   * createBoundaryNodesAndElements.
+   */
   public abstract void createBoundaryNodesAndElements();
 
-  /**  */
+  /**
+   * createDomainNodesAndElements.
+   */
   public abstract void createDomainNodesAndElements();
 
-  /**  */
+  /**
+   * setImposedElementDiscontinuities.
+   */
   public abstract void setImposedElementDiscontinuities();
 
   /**
+   * locateAllNodesOnPerimeter.
    * @param accumlatedPerimeter A double.
    * @return A double.
    */
   public abstract double locateAllNodesOnPerimeter(double accumlatedPerimeter);
 
   /**
+   * setParticularNodeBoundaryConditionAtArbitraryPoint.
    * @param model A BemModel.
    * @param p A IPoint3d.
    * @param bpv A BooleanPointValues.
    */
-  public static void setParticularNodeBoundaryConditionAtArbitraryPoint(BemModel model, IPoint3d p,
-      BooleanPointValues bpv) {
+  public static void setParticularNodeBoundaryConditionAtArbitraryPoint(BemModel model, IPoint3d p, BooleanPointValues bpv) {
 
     for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
       BemNode n = (BemNode) nl.next();
@@ -151,13 +182,13 @@ public abstract class BemMesh {
   }
 
   /**
+   * setParticularNodeBoundaryConditionAlongArbitraryLine.
    * @param model A BemModel.
    * @param pi A IPoint3d.
    * @param pf A IPoint3d.
    * @param bpv A BooleanPointValues.
    */
-  public static void setParticularNodeBoundaryConditionAlongArbitraryLine(BemModel model, IPoint3d pi, IPoint3d pf,
-      BooleanPointValues bpv) {
+  public static void setParticularNodeBoundaryConditionAlongArbitraryLine(BemModel model, IPoint3d pi, IPoint3d pf, BooleanPointValues bpv) {
 
     boolean consitency = false;
 
@@ -178,6 +209,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * changeNodeElementsBoundaryCondition.
    * @param model A BemModel.
    * @param n A BemNode.
    * @param bpv A BooleanPointValues.
@@ -197,6 +229,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * doesPointBelongsToArbitraryLine.
    * @param p A IPoint3d.
    * @param a A IPoint3d.
    * @param b A IPoint3d.
@@ -213,6 +246,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * setParticularNodeBoundaryConditionAlongGivenGeometry.
    * @param g A Geometry.
    * @param bpv A BooleanPointValues.
    */

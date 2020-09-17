@@ -30,8 +30,8 @@ import com.jogamp.opengl.GL2;
 import com.jogamp.opengl.glu.GLUtessellatorCallback;
 
 /**
- * Tessellator callback implemenation with all the callback routines. You could
- * use GLUtesselatorCallBackAdapter instead.
+ * Tessellator callback implemenation with all the callback routines. 
+ * You could use GLUtesselatorCallBackAdapter instead.
  * 
  * @author Carlos Belem, Samuel Silva Penna
  * @since 10/04/2009.
@@ -42,7 +42,8 @@ public class TessellatorCallBackFunction implements GLUtessellatorCallback {
   private GL2 gl;
 
   /**
-   * @param gl the graphic library.
+   * Constructor.
+   * @param gl the graphic library
    */
   public TessellatorCallBackFunction(GL2 gl) {
     this.gl = gl;
@@ -59,7 +60,8 @@ public class TessellatorCallBackFunction implements GLUtessellatorCallback {
   }
 
   /**
-   * @param vertexData vertexData.
+   * Vertex method.
+   * @param vertexData vertexData
    */
   public void vertex(Object vertexData) {
     double[] pointer;
@@ -74,6 +76,7 @@ public class TessellatorCallBackFunction implements GLUtessellatorCallback {
   }
 
   /**
+   * vertexData method.
    * @param vertexData vertexData
    * @param polygonData polygonData
    */
@@ -107,55 +110,34 @@ public class TessellatorCallBackFunction implements GLUtessellatorCallback {
 
   }
 
-  /**
-   * @param coords coords
-   * @param data Object[] data
-   * @param weight weight
-   * @param outData Object[] outData
-   * @param polygonData the polygonData
-   */
+  @Override
   public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
 
   }
 
-  /**
-   * @param errnum the number of the error
-   */
+  @Override
   public void error(int errnum) {
 
   }
 
-  /**
-   * @param type type
-   * @param polygonData polygonData
-   */
+  @Override
   public void beginData(int type, Object polygonData) {
 
   }
 
-  /**
-   * @param polygonData polygonData
-   */
+  @Override
   public void endData(Object polygonData) {
   }
 
-  /**
-   * @param boundaryEdge the boundary edge
-   */
+  @Override
   public void edgeFlag(boolean boundaryEdge) {
   }
 
-  /**
-   * @param boundaryEdge the boundary edge
-   * @param polygonData polygonData
-   */
+  @Override
   public void edgeFlagData(boolean boundaryEdge, Object polygonData) {
   }
 
-  /**
-   * @param errnum the number of the error
-   * @param polygonData polygonData
-   */
+  @Override
   public void errorData(int errnum, Object polygonData) {
   }
 

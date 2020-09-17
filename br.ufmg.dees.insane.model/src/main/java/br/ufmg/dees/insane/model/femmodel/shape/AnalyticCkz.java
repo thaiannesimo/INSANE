@@ -30,10 +30,8 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ThinPlateElementTriangular;
 
 /**
- * A class representing shape referring to the triangular plate-bending element
- * nonconforming of three nodes developed by Cheung, King and Zienkiewicz called
- * CKZ triangle. Analytic version
- * 
+ * A class representing shape referring to the triangular plate-bending element nonconforming of three nodes developed
+ * by Cheung, King and Zienkiewicz called CKZ triangle. Analytic version
  * @author Samir Silva
  * @since 18/08/2006
  */
@@ -45,4 +43,5 @@ public class AnalyticCkz extends Ckz {
   public Element getElement() {
     return new ThinPlateElementTriangular();
   }
+
 }

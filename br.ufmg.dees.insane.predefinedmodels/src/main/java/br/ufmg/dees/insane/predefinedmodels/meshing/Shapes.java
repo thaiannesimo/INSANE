@@ -36,10 +36,12 @@ import br.ufmg.dees.insane.model.femmodel.shape.BQ8;
 import br.ufmg.dees.insane.model.femmodel.shape.BT1;
 import br.ufmg.dees.insane.model.femmodel.shape.BT3;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry2DSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ElementsGeometry2DSelector;
 
-/**  */
+/**
+ * Shapes class.
+ **/
 public class Shapes {
 
   public static final String CONSTANT = "CONSTANT";
@@ -54,6 +56,7 @@ public class Shapes {
   public static final String SURFACE = "SURFACE";
 
   /**
+   * getShapeForMeshGeneration.
    * @param loc A String.
    * @param elemType A String.
    * @param model A BemModel.
@@ -97,17 +100,6 @@ public class Shapes {
 
     if (loc.equals(Shapes.SURFACE)) {
 
-      // if (Solver.METHOD.equals(MethodSelector.FEM)) {
-      //
-      // if (elemType.equals(Shapes.LINEAR)) {
-      // shape = model.getShape(Q4.class.getSimpleName());
-      // if (shape == null) { shape = new Q4(); model.add(shape); }
-      // return shape;
-      // }
-      //
-      // }
-      //
-      // if (Solver.METHOD.equals(MethodSelector.BEM)) {
       if (elemType.equals(Shapes.CONSTANT) || elemType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
         if (elemGeometry.equals(Shapes.TRIANGULAR)) {
           shape = model.getShape(BT1.class.getSimpleName());
@@ -155,8 +147,6 @@ public class Shapes {
 
     }
 
-    // }
-
     System.out.print("\nError defining shape function while generating mesh.\n\n");
 
     throw new UnsupportedOperationException();
@@ -164,98 +154,98 @@ public class Shapes {
   }
 
   /**
+   * get1DElementType.
    * @param elemType A String.
    * @return A String
    */
   public static String get1DElementType(String elemType) {
 
-    if (Solver.getShapeType1D().equals(Mesh.CONSTANT)) {
+    if (SolverPreDefinedModel.getShapeType1D().equals(Mesh.CONSTANT)) {
       return CONSTANT;
     }
-    if (Solver.getShapeType1D().equals(Mesh.LINEAR)) {
+    if (SolverPreDefinedModel.getShapeType1D().equals(Mesh.LINEAR)) {
       return LINEAR;
     }
-    if (Solver.getShapeType1D().equals(Mesh.QUADRATIC)) {
+    if (SolverPreDefinedModel.getShapeType1D().equals(Mesh.QUADRATIC)) {
       return QUADRATIC;
     }
-    if (Solver.getShapeType1D().equals(Mesh.AS_DEFINED_BY_MODEL)) {
+    if (SolverPreDefinedModel.getShapeType1D().equals(Mesh.AS_DEFINED_BY_MODEL)) {
       return elemType;
     }
 
-    System.out.print("\nError defining shape function order while generating mesh.\n" + "<< " + Solver.getShapeType1D()
-        + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining shape function order while generating mesh.\n" + "<< " + SolverPreDefinedModel.getShapeType1D() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
   }
 
   /**
+   * get2DElementType.
    * @param elemType A String.
    * @return A String
    */
   public static String get2DElementType(String elemType) {
 
-    if (Solver.getShapeType2D().equals(Mesh.CONSTANT)) {
+    if (SolverPreDefinedModel.getShapeType2D().equals(Mesh.CONSTANT)) {
       return CONSTANT;
     }
-    if (Solver.getShapeType2D().equals(Mesh.LINEAR)) {
+    if (SolverPreDefinedModel.getShapeType2D().equals(Mesh.LINEAR)) {
       return LINEAR;
     }
-    if (Solver.getShapeType2D().equals(Mesh.QUADRATIC)) {
+    if (SolverPreDefinedModel.getShapeType2D().equals(Mesh.QUADRATIC)) {
       return QUADRATIC;
     }
-    if (Solver.getShapeType2D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT)) {
+    if (SolverPreDefinedModel.getShapeType2D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT)) {
       return CELL_WITH_EMBEDDED_DISCONT;
     }
-    if (Solver.getShapeType2D().equals(Mesh.AS_DEFINED_BY_MODEL)) {
+    if (SolverPreDefinedModel.getShapeType2D().equals(Mesh.AS_DEFINED_BY_MODEL)) {
       return elemType;
     }
 
-    System.out.print("\nError defining shape function order while generating mesh.\n" + "<< " + Solver.getShapeType2D()
-        + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining shape function order while generating mesh.\n" + "<< " + SolverPreDefinedModel.getShapeType2D() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
   }
 
   /**
+   * get3DElementType.
    * @param elemType A String.
    * @return A String
    */
   public static String get3DElementType(String elemType) {
 
-    if (Solver.getShapeType3D().equals(Mesh.CONSTANT)) {
+    if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.CONSTANT)) {
       return CONSTANT;
     }
-    if (Solver.getShapeType3D().equals(Mesh.LINEAR)) {
+    if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.LINEAR)) {
       return LINEAR;
     }
-    if (Solver.getShapeType3D().equals(Mesh.QUADRATIC)) {
+    if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.QUADRATIC)) {
       return QUADRATIC;
     }
-    if (Solver.getShapeType3D().equals(Mesh.AS_DEFINED_BY_MODEL)) {
+    if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.AS_DEFINED_BY_MODEL)) {
       return elemType;
     }
 
-    System.out.print("\nError defining shape function order while generating mesh.\n" + "<< " + Solver.getShapeType3D()
-        + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining shape function order while generating mesh.\n" + "<< " + SolverPreDefinedModel.getShapeType3D() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
   }
 
   /**
+   * get2DElementGeometry.
    * @param elemGeometry A String.
    * @return A String
    */
   public static String get2DElementGeometry(String elemGeometry) {
 
-    if (Solver.getElementsGeometry2D().equals(ElementsGeometry2DSelector.TRIANGULAR)) {
+    if (SolverPreDefinedModel.getElementsGeometry2D().equals(ElementsGeometry2DSelector.TRIANGULAR)) {
       return TRIANGULAR;
     }
-    if (Solver.getElementsGeometry2D().equals(ElementsGeometry2DSelector.QUADRILATERAL)) {
+    if (SolverPreDefinedModel.getElementsGeometry2D().equals(ElementsGeometry2DSelector.QUADRILATERAL)) {
       return QUADRILATERAL;
     }
 
-    System.out.print("\nError defining 2D Elements geometry while generating mesh.\n" + "<< "
-        + Solver.getElementsGeometry2D() + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining 2D Elements geometry while generating mesh.\n" + "<< " + SolverPreDefinedModel.getElementsGeometry2D() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
   }

@@ -43,6 +43,7 @@ public class ModelList implements Serializable {
   private static HashMap<String, Object> modelList = new HashMap<String, Object>();
 
   /**
+   * Returns the modelList.
    * @return the modelList
    */
   public static HashMap<String, Object> getModelList() {
@@ -50,6 +51,7 @@ public class ModelList implements Serializable {
   }
 
   /**
+   * Sets the modelList.
    * @param modelList the modelList to set
    */
   public static void setModelList(HashMap<String, Object> modelList) {

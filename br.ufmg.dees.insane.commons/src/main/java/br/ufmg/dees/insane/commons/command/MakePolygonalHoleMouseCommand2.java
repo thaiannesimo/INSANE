@@ -80,8 +80,8 @@ public class MakePolygonalHoleMouseCommand2 implements Command {
    */
   private void makeHole() {
     // kills the internal face and creates the hole on the original face
-    CreateHole opKFMH = new CreateHole(dataStructure);
-    opKFMH.makeHoleByVertices(faceOriginal, vList);
+    CreateHole opKfmh = new CreateHole(dataStructure);
+    opKfmh.makeHoleByVertices(faceOriginal, vList);
 
     controller.setModel(dataStructure);
     da.recompose();

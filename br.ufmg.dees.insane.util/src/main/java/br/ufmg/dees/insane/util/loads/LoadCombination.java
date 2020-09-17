@@ -53,14 +53,14 @@ public class LoadCombination implements Serializable {
   /**
    * This constructor.
    * 
-   * @param label
-   *          the load combination label
+   * @param label the load combination label
    */
   public LoadCombination(String label) {
     this.label = label;
   }
 
   /**
+   * getLabel.
    * @return Returns the label.
    */
   public String getLabel() {
@@ -68,14 +68,15 @@ public class LoadCombination implements Serializable {
   }
 
   /**
-   * @param label
-   *          The label to set.
+   * setLabel.
+   * @param label The label to set.
    */
   public void setLabel(String label) {
     this.label = label;
   }
 
   /**
+   * Returns number of load cases.
    * @return number of load cases
    */
   public int getNumberOfLoadCases() {
@@ -83,6 +84,7 @@ public class LoadCombination implements Serializable {
   }
 
   /**
+   * Returns load cases list.
    * @return load cases list
    */
   public ArrayList<LoadCase> getLoadCasesList() {
@@ -90,8 +92,8 @@ public class LoadCombination implements Serializable {
   }
 
   /**
-   * @param a
-   *          LoadCase label
+   * Returns load case with specified label.
+   * @param a LoadCase label
    * @return load case with specified label
    */
   public LoadCase getLoadCase(String a) {
@@ -107,16 +109,16 @@ public class LoadCombination implements Serializable {
   }
 
   /**
-   * @param lc
-   *          LoadCase to add
+   * Adds LoadCase.
+   * @param lc LoadCase to add
    */
   public void add(LoadCase lc) {
     loadCases.add(lc);
   }
 
   /**
-   * @param l
-   *          LoadCase to remove
+   * Removes LoadCase.
+   * @param l LoadCase to remove
    */
   public void remove(LoadCase l) {
     LoadCase lc;

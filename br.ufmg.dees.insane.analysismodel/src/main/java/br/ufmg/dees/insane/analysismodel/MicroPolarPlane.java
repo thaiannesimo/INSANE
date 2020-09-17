@@ -31,10 +31,10 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
+import java.util.ArrayList;
+
 /**
- * A class representing an analysis model for a micro-polar continuum in a plane
- * state.
- * 
+ * A class representing an analysis model for a micro-polar continuum in a plane state.
  * @author Lapo Gori
  * @since March 2016
  */
@@ -51,7 +51,6 @@ public abstract class MicroPolarPlane extends MicroPolar {
 
   /**
    * Returns the inverse of jacobian matrix.
-   * 
    * @param a The jacobian matrix.
    * @return the inverse of jacobian matrix.
    */
@@ -62,7 +61,7 @@ public abstract class MicroPolarPlane extends MicroPolar {
     b.setElement(1, 0, ((-1) * (a.getElement(0, 1))));
     b.setElement(1, 1, a.getElement(0, 0));
     b.transpose();
-    b.setScale(1.0 / a.determinantLU());
+    b.setScale(1.0 / a.determinantLu());
     return (b);
   }
 
@@ -108,16 +107,26 @@ public abstract class MicroPolarPlane extends MicroPolar {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
     spv.addPointValue("MRz");
     return spv;
   }
+  
+  @Override
+  public ArrayList<StringPointValues> getDofLabels(int n) {
+    ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+    StringPointValues spv = this.getDofLabels();
+    for (int i = 0; i < n; i++) {
+      al.add(i, spv);
+    }
+    return al;
+  }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -130,7 +139,7 @@ public abstract class MicroPolarPlane extends MicroPolar {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("MRz")) {
       b = true;
@@ -139,7 +148,7 @@ public abstract class MicroPolarPlane extends MicroPolar {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 

@@ -30,24 +30,22 @@ import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 
 /**
+ * EnrichmentDetector.
  * @author Kelson Wolff
- * 
  */
 public abstract class EnrichmentDetector implements java.io.Serializable {
 
-  /**
-   * Comment for <code>serialVersionUID</code>.
-   */
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public EnrichmentDetector() {
     // TODO Auto-generated constructor stub
   }
 
   /**
+   * setEnrichedNodes.
    * @param enrItem item
    * @param model model
    */

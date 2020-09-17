@@ -41,7 +41,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a Beam analysis model of a FrameElement.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
  * @since September 2003, last modified June 2008
  */
@@ -160,7 +159,7 @@ public class Beam extends FrameElmAnalysis {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dy");
     spv.addPointValue("Rz");
@@ -168,9 +167,9 @@ public class Beam extends FrameElmAnalysis {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -178,7 +177,7 @@ public class Beam extends FrameElmAnalysis {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dy")) {
       return 0;
     } else if (s.trim().equals("Rz")) {
@@ -189,7 +188,7 @@ public class Beam extends FrameElmAnalysis {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dy") || s.trim().equals("Rz")) {
       b = true;
@@ -198,7 +197,7 @@ public class Beam extends FrameElmAnalysis {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 2 * n;
   }
 
@@ -339,8 +338,7 @@ public class Beam extends FrameElmAnalysis {
   }
 
   @Override
-  public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
-      ArrayList<PointValueArray> lfs) {
+  public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs) {
     // Adding the initial node forces
     double fy = ifs.getElement(0);
     double mz = ifs.getElement(1) - fy * x;
@@ -389,8 +387,7 @@ public class Beam extends FrameElmAnalysis {
   }
 
   @Override
-  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da,
-      double[] ps) {
+  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da, double[] ps) {
     // forces at section A
     double mzA = -fa.getDoublePointValue(1);
 

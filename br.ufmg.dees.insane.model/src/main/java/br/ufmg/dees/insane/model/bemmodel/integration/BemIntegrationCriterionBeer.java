@@ -36,7 +36,6 @@ import java.util.ArrayList;
 
 /**
  * A class defining the Beer BEM integration criterion.
- * 
  * @since June 2012
  */
 public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
@@ -47,8 +46,6 @@ public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
 
   /** Integration criterion constructor. */
   public BemIntegrationCriterionBeer() {
-
-    ArrayList<IMatrix> arrayCriterion = new ArrayList<IMatrix>();
 
     IMatrix mIntegCriterion0 = new IMatrix(8, 4);
 
@@ -88,6 +85,7 @@ public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
     mIntegCriterion0.getMatrix()[6][3] = 0.2249;
     mIntegCriterion0.getMatrix()[7][3] = 0.0;
 
+    ArrayList<IMatrix> arrayCriterion = new ArrayList<IMatrix>();
     arrayCriterion.add(0, mIntegCriterion0);
 
     setIntegCriterion(arrayCriterion);
@@ -120,9 +118,7 @@ public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
   }
 
   /**
-   * Set the criterion number of gauss points for 'distant' points. See
-   * criterion for details.
-   * 
+   * Set the criterion number of gauss points for 'distant' points. See criterion for details.
    * @param n A int.
    */
   public static void setNumberOfGaussPointsWhenDistant(int n) {
@@ -130,9 +126,7 @@ public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
   }
 
   /**
-   * Set the criterion number of gauss points for 'close' points. See criterion
-   * for details.
-   * 
+   * Set the criterion number of gauss points for 'close' points. See criterion for details.
    * @param n A int.
    */
   public static void setNumberOfGaussPointsWhenClose(int n) {
@@ -140,9 +134,7 @@ public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
   }
 
   /**
-   * Set the criterion number of gauss points for 'very close' points. See
-   * criterion for details.
-   * 
+   * Set the criterion number of gauss points for 'very close' points. See criterion for details.
    * @param n A int.
    */
   public static void setNumberOfGaussPointsWhenVeryClose(int n) {

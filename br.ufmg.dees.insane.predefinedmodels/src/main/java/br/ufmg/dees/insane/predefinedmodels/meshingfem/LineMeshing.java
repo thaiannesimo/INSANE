@@ -43,17 +43,19 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/**  */
+/**
+ * LineMeshing class.
+ **/
 public abstract class LineMeshing {
 
   /**
+   * createCornersNodes.
    * @param model A BemModel.
-   * @param corners An ArrayList<IPoint3d>.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param corners An ArrayList of IPoint3d.
+   * @param edges An ArrayList of GeometryElement.
    * @param location A String.
    */
-  public static void createCornersNodes(Model model, ArrayList<GeometryCorner> corners, ArrayList<GeometryEdge> edges,
-      String location) {
+  public static void createCornersNodes(Model model, ArrayList<GeometryCorner> corners, ArrayList<GeometryEdge> edges, String location) {
 
     int nodesCount = model.getNumberOfNodes() + 1;
 
@@ -79,8 +81,9 @@ public abstract class LineMeshing {
   }
 
   /**
+   * referenceCornerNodeToEdges.
    * @param c A GeometryCorner.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param edges An ArrayList of GeometryElement.
    */
   public static void referenceCornerNodeToEdges(GeometryCorner c, ArrayList<GeometryEdge> edges) {
 
@@ -100,13 +103,13 @@ public abstract class LineMeshing {
   }
 
   /**
+   * createEdgesNodes.
    * @param model A BemModel.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param edges An ArrayList of GeometryElement.
    * @param overallFactor An Integer.
    * @param location A String.
    */
-  public static void createEdgesNodes(Model model, ArrayList<GeometryEdge> edges, Integer overallFactor,
-      String location) {
+  public static void createEdgesNodes(Model model, ArrayList<GeometryEdge> edges, Integer overallFactor, String location) {
 
     int nodesCount = model.getNumberOfNodes() + 1;
 
@@ -139,13 +142,13 @@ public abstract class LineMeshing {
   }
 
   /**
+   * createEdgesElements.
    * @param model A BemModel.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param edges An ArrayList of GeometryElement.
    * @param overallFactor An Integer.
    * @param location A String.
    */
-  public static void createEdgesElements(Model model, ArrayList<GeometryEdge> edges, Integer overallFactor,
-      String location) {
+  public static void createEdgesElements(Model model, ArrayList<GeometryEdge> edges, Integer overallFactor, String location) {
 
     boolean internalStatus = false;
 
@@ -208,8 +211,7 @@ public abstract class LineMeshing {
 
             for (int k = 0; k < be.getIncidence().size(); k++) {
               HashMap<String, Object> hash = new HashMap<String, Object>();
-              hash.put(ElementNode.TRACTION_PRESCRIBED,
-                  Mesh.getElementNodeTractionPrescriptonStatus(g.displacementPrescribed()));
+              hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(g.displacementPrescribed()));
               be.getIncidence().get(k).setElementNodeValues(hash);
             }
 

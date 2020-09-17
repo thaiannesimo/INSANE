@@ -36,7 +36,7 @@ import java.util.ArrayList;
  * The class represents an lagrangean extrapolation.
  * 
  * @author Samuel Penna, Roque Pitangueira
- * @since novenber 2006
+ * @since november 2006
  */
 public abstract class LagrangeanExtrapolation {
 
@@ -56,10 +56,8 @@ public abstract class LagrangeanExtrapolation {
   /**
    * Initializes the lagrangean extrapolation to it values and it coords.
    * 
-   * @param natCoords
-   *          natCoords
-   * @param values
-   *          values
+   * @param natCoords natCoords
+   * @param values values
    */
   public LagrangeanExtrapolation(ArrayList<INaturalCoords> natCoords, ArrayList<Double> values) {
     this.naturalCoords = new ArrayList<INaturalCoords>();
@@ -72,8 +70,7 @@ public abstract class LagrangeanExtrapolation {
    * The method return the qsi terms matrix of lagrangean's polynomial
    * respective to it natural coords.
    * 
-   * @param p
-   *          The natural coords.
+   * @param p The natural coords.
    * @return fiQsi The matrix with qsi terms.
    */
   protected IMatrix fiQsi(INaturalCoords p) {
@@ -89,8 +86,7 @@ public abstract class LagrangeanExtrapolation {
    * The method return the eta terms matrix of lagrangean's polynomial
    * respective to it natural coords.
    * 
-   * @param p
-   *          The natural coords.
+   * @param p The natural coords.
    * @return fiEta The matrix with eta terms.
    */
   protected IMatrix fiEta(INaturalCoords p) {
@@ -106,8 +102,7 @@ public abstract class LagrangeanExtrapolation {
    * The method return the zeta terms matrix of lagrangean's polynomial
    * respective to it natural coords.
    * 
-   * @param p
-   *          The natural coords.
+   * @param p The natural coords.
    * @return fiZeta The matrix with zeta terms.
    */
   protected IMatrix fiZeta(INaturalCoords p) {
@@ -122,9 +117,7 @@ public abstract class LagrangeanExtrapolation {
   /**
    * The method return the terms of lagrangean's polynomial respective to it
    * natural coords.
-   * 
-   * @param p
-   *          natural coords
+   * @param p natural coords
    * @return fi
    */
   protected abstract IMatrix fi(INaturalCoords p);
@@ -161,8 +154,7 @@ public abstract class LagrangeanExtrapolation {
   /**
    * The extrapolatede values of a point.
    * 
-   * @param p
-   *          The coords of a the point
+   * @param p The coords of a the point
    * @return value The extrapolated value.
    */
   public double extrapolateTo(IPoint3d p) {
@@ -196,6 +188,7 @@ public abstract class LagrangeanExtrapolation {
   }
 
   /**
+   * Returns the naturalCoords.
    * @return the naturalCoords
    */
   public ArrayList<INaturalCoords> getNaturalCoords() {
@@ -203,14 +196,15 @@ public abstract class LagrangeanExtrapolation {
   }
 
   /**
-   * @param naturalCoords
-   *          the naturalCoords to set
+   * Sets the naturalCoords.
+   * @param naturalCoords the naturalCoords to set
    */
   public void setNaturalCoords(ArrayList<INaturalCoords> naturalCoords) {
     this.naturalCoords = naturalCoords;
   }
 
   /**
+   * Returns the values.
    * @return the values
    */
   public ArrayList<Double> getValues() {
@@ -218,8 +212,8 @@ public abstract class LagrangeanExtrapolation {
   }
 
   /**
-   * @param values
-   *          the values to set
+   * Sets the values.
+   * @param values the values to set
    */
   public void setValues(ArrayList<Double> values) {
     this.values = values;

@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
+ * AsymptoticFunction.
  * @author Kelson Wolff
- *
  */
 public class AsymptoticFunction extends EnrichmentFunction {
 
@@ -44,7 +44,7 @@ public class AsymptoticFunction extends EnrichmentFunction {
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public AsymptoticFunction() {
     super();
@@ -70,6 +70,12 @@ public class AsymptoticFunction extends EnrichmentFunction {
   }
 
   @Override
+  public double evaluateYourSelfAt(XfemElement e, XfemElementNode n, Degeneration gp) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
   public IMatrix evaluateYourGradAt(Degeneration gp) {
     // TODO Auto-generated method stub
     return null;
@@ -79,12 +85,6 @@ public class AsymptoticFunction extends EnrichmentFunction {
   public IMatrix evaluateYourGradAt(IPoint3d p) {
     // TODO Auto-generated method stub
     return null;
-  }
-
-  @Override
-  public double evaluateYourSelfAt(XfemElement e, XfemElementNode n, Degeneration gp) {
-    // TODO Auto-generated method stub
-    return 0;
   }
 
 }

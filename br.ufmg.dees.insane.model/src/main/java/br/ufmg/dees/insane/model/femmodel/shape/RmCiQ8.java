@@ -32,7 +32,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for the RMCIQ4 element.
- * 
  * @author Samir Silva
  * @since 06/11/06
  */
@@ -48,7 +47,7 @@ public class RmCiQ8 extends Q8 implements Colocation, Serializable {
 
   @Override
 
-  public IMatrix getAPT(double[] g, IMatrix cN) {
+  public IMatrix getApt(double[] g, IMatrix cN) {
     IMatrix apt = new IMatrix(2, 20);
 
     double a = Math.sqrt(3);

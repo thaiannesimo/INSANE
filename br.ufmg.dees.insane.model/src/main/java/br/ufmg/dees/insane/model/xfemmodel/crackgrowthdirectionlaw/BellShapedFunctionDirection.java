@@ -30,15 +30,15 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
+ * BellShapedFunctionDirection.
  * @author Kelson Wolff
- * 
  */
 public class BellShapedFunctionDirection extends NonLocalPrincipalStressDirection {
 
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public BellShapedFunctionDirection() {
     // TODO Auto-generated constructor stub

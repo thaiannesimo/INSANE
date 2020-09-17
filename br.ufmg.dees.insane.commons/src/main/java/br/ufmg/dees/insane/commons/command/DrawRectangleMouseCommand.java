@@ -70,7 +70,7 @@ public class DrawRectangleMouseCommand implements Command {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     controller.deSelectAll();
     ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDRMsg1"));
@@ -121,8 +121,8 @@ public class DrawRectangleMouseCommand implements Command {
       }
 
       if (!aux) {
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
 
         if (clicks == 1) {
           v1 = dataStructure.getVerticesList().getLast();
@@ -134,8 +134,8 @@ public class DrawRectangleMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
-        opMVFS.addVertex(point);
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
 
         if (clicks == 1) {
           v1 = dataStructure.getVerticesList().getLast();
@@ -153,8 +153,8 @@ public class DrawRectangleMouseCommand implements Command {
           }
         }
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         if (clicks == 1) {
           v1 = dataStructure.getVerticesList().getLast();
         } else {
@@ -168,6 +168,33 @@ public class DrawRectangleMouseCommand implements Command {
     }
   }
 
+  /**
+   * Returns the vertex. If there is only control vertex, null is returned.
+   * 
+   * @param p3dn the vertex coordinates
+   * @return vertex.
+   */
+  public Vertex getVertex(IPoint3d p3dn) {
+    double tolerance = 0.0000001;
+    ListIterator<Vertex> itr = dataStructure.getVerticesList().listIterator();
+    while (itr.hasNext()) {
+      Vertex v = itr.next();
+      IPoint3d p3de = v.getCoords();
+      if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
+        if (!v.isCtrlVertex()) {
+          return v;
+        }
+      }
+      if (Math.abs(p3de.getX() - p3dn.getX()) <= tolerance && Math.abs(p3de.getY() - p3dn.getY()) <= tolerance
+          && Math.abs(p3de.getZ() - p3dn.getZ()) <= tolerance) {
+        if (!v.isCtrlVertex()) {
+          return v;
+        }
+      }
+    }
+    return null;
+  }
+  
   /**
    * Decides what to do, depending on the number of clicks.
    */
@@ -204,18 +231,18 @@ public class DrawRectangleMouseCommand implements Command {
   private void makeRectangle() {
     // creates the vertices of the rectangle
     LinkedList<Vertex> vList = new LinkedList<Vertex>();
-    ConstructVertex opMV = new ConstructVertex(dataStructure);
+    ConstructVertex opMv = new ConstructVertex(dataStructure);
 
     vList.add(v1);
 
     IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY(), v1.getCoords().getZ());
     if (dataStructure.verifyVertex(p1)) {
-      opMV.addVertex(p1);
+      opMv.addVertex(p1);
       vList.add(dataStructure.getVerticesList().getLast());
     } else {
       Vertex vP1 = getVertex(p1);
       if (vP1 == null) {
-        opMV.addVertex(p1);
+        opMv.addVertex(p1);
         vList.add(dataStructure.getVerticesList().getLast());
       } else {
         vList.add(vP1);
@@ -226,54 +253,27 @@ public class DrawRectangleMouseCommand implements Command {
 
     IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY(), v2.getCoords().getZ());
     if (dataStructure.verifyVertex(p2)) {
-      opMV.addVertex(p2);
+      opMv.addVertex(p2);
       vList.add(dataStructure.getVerticesList().getLast());
     } else {
       Vertex vP2 = getVertex(p2);
       if (vP2 == null) {
-        opMV.addVertex(p2);
+        opMv.addVertex(p2);
         vList.add(dataStructure.getVerticesList().getLast());
       } else {
         vList.add(vP2);
       }
     }
 
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    opME.addEdge(vList.get(0), vList.get(1));
-    opME.addEdge(vList.get(1), vList.get(2));
-    opME.addEdge(vList.get(2), vList.get(3));
-    opME.addEdge(vList.get(3), vList.get(0));
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(vList.get(0), vList.get(1));
+    opMe.addEdge(vList.get(1), vList.get(2));
+    opMe.addEdge(vList.get(2), vList.get(3));
+    opMe.addEdge(vList.get(3), vList.get(0));
     v1 = new Vertex();
     v1 = new Vertex();
     clicks = 0;
     point = new IPoint3d();
-  }
-
-  /**
-   * Returns the vertex. If there is only control vertex, null is returned.
-   * 
-   * @param p3dn the vertex coordinates
-   * @return vertex.
-   */
-  public Vertex getVertex(IPoint3d p3dn) {
-    double tolerance = 0.0000001;
-    ListIterator<Vertex> itr = dataStructure.getVerticesList().listIterator();
-    while (itr.hasNext()) {
-      Vertex v = itr.next();
-      IPoint3d p3de = v.getCoords();
-      if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
-        if (!v.isCtrlVertex()) {
-          return v;
-        }
-      }
-      if (Math.abs(p3de.getX() - p3dn.getX()) <= tolerance && Math.abs(p3de.getY() - p3dn.getY()) <= tolerance
-          && Math.abs(p3de.getZ() - p3dn.getZ()) <= tolerance) {
-        if (!v.isCtrlVertex()) {
-          return v;
-        }
-      }
-    }
-    return null;
   }
 
   /** The undo method. */

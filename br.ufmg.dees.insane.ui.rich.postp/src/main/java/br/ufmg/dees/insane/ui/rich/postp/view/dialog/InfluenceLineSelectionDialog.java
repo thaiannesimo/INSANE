@@ -63,8 +63,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 /**
+ * InfluenceLineSelectionDialog.
  * @author Samuel Silva Penna.
- * 
  */
 public class InfluenceLineSelectionDialog extends JFrame {
 
@@ -93,7 +93,6 @@ public class InfluenceLineSelectionDialog extends JFrame {
 
   /**
    * The constructor of this class.
-   * 
    * @param parent The parent interface.
    * @param keys The keys.
    */
@@ -112,7 +111,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
     this.intFrame = parent;
     this.state = (PostpViewState) ((IView) parent.getView()).getViewState();
     // this.bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    // ResourceBundle.getBundle("UiRichPostp",
     // parent.getOwner().getLocale());
     new Thread(new Runnable() {
       public void run() {
@@ -131,9 +130,6 @@ public class InfluenceLineSelectionDialog extends JFrame {
 
   /**
    * Initializes the dialog.
-   */
-  /**
-   * 
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
   private void initComponents() {
@@ -200,31 +196,29 @@ public class InfluenceLineSelectionDialog extends JFrame {
     panel.add(btnView);
 
     JPanel panel1 = new JPanel();
-    panel1.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Values", TitledBorder.LEADING,
-        TitledBorder.TOP, null, null));
+    panel1.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Values", TitledBorder.LEADING, TitledBorder.TOP, null, null));
     panel1.setBounds(8, 12, 180, 195);
     panel.add(panel1);
     panel1.setLayout(new BorderLayout(0, 0));
 
-    JScrollPane valueListScrollPane = new JScrollPane();
     valuesList = new JList<Object>(keysEffortsList);
     valuesList.setBackground(new Color(0, 0, 0));
     valuesList.setForeground(new Color(0, 255, 0));
+    JScrollPane valueListScrollPane = new JScrollPane();
     valueListScrollPane.setViewportView(valuesList);
     panel1.add(valueListScrollPane, BorderLayout.CENTER);
 
     JPanel panel2 = new JPanel();
-    panel2.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Selected", TitledBorder.LEADING,
-        TitledBorder.TOP, null, null));
+    panel2.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Selected", TitledBorder.LEADING, TitledBorder.TOP, null, null));
     panel2.setBounds(327, 12, 180, 195);
     panel.add(panel2);
     panel2.setLayout(new GridLayout(1, 0, 0, 0));
 
-    JScrollPane selectedValuesListScrollPane = new JScrollPane();
     selectedValuesList = new JList<Object>();
     selectedValuesList.setModel(listModel);
     selectedValuesList.setBackground(new Color(0, 0, 0));
     selectedValuesList.setForeground(new Color(255, 153, 0));
+    JScrollPane selectedValuesListScrollPane = new JScrollPane();
     selectedValuesListScrollPane.setViewportView(selectedValuesList);
     panel2.add(selectedValuesListScrollPane);
 
@@ -416,8 +410,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
       InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
 
       visualizable.setIsOn(true);
-      visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel())
-          .toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
+      visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel()).toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
       visualizable.setDiagramSize(pixelSize);
       visualizable.setDiagramOnOff(true);
       ((IView) intFrame.getView()).getDrawingArea().recompose();
@@ -429,8 +422,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
       visualizable.setSectionCoord(Double.parseDouble((String) comboBox3.getSelectedItem()));
 
       visualizable.setIsOn(true);
-      visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel())
-          .toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
+      visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel()).toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
       visualizable.setDiagramSize(pixelSize);
       visualizable.setDiagramOnOff(true);
       ((IView) intFrame.getView()).getDrawingArea().recompose();
@@ -439,7 +431,6 @@ public class InfluenceLineSelectionDialog extends JFrame {
 
   /**
    * The method return the postpModel.
-   * 
    * @return the postpModel.
    */
   public PostpModel getPostpModel() {
@@ -448,7 +439,6 @@ public class InfluenceLineSelectionDialog extends JFrame {
 
   /**
    * Set the postpModel to postpModel.
-   * 
    * @param postpModel the postpModel to set
    */
   public void setPostpModel(PostpModel postpModel) {
@@ -456,8 +446,8 @@ public class InfluenceLineSelectionDialog extends JFrame {
   }
 
   /**
-   * @return Labels of elements which contains at least one sections of
-   *         interest.
+   * getKeysElmLabelsList.
+   * @return Labels of elements which contains at least one sections of interest.
    */
   public String[] getKeysElmLabelsList() {
     return keysElmLabelsList;
@@ -465,7 +455,6 @@ public class InfluenceLineSelectionDialog extends JFrame {
 
   /**
    * Sets labels of elements which contains at least one sections of interest.
-   * 
    * @param keysElmLabelsList labels list.
    */
   public void setKeysElmLabelsList(String[] keysElmLabelsList) {
@@ -473,6 +462,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
   }
 
   /**
+   * getKeysNodesList.
    * @return Nodes labels list.
    */
   public String[] getKeysNodesList() {
@@ -480,6 +470,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
   }
 
   /**
+   * Sets keysNodesList.
    * @param keysNodesList nodes labels list
    */
   public void setKeysNodesList(String[] keysNodesList) {
@@ -487,6 +478,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
   }
 
   /**
+   * Returns Sections of interest.
    * @return Sections of interest.
    */
   public String[] getKeysSectionsList() {
@@ -494,6 +486,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
   }
 
   /**
+   * setKeysSectionsList.
    * @param keysSectionsList sections.
    */
   public void setKeysSectionsList(String[] keysSectionsList) {
@@ -501,6 +494,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
   }
 
   /**
+   * getSectionsMap.
    * @return sections map.
    */
   public HashMap<String, String[]> getSectionsMap() {
@@ -508,127 +502,130 @@ public class InfluenceLineSelectionDialog extends JFrame {
   }
 
   /**
+   * setSectionsMap.
    * @param sectionMap sections map.
    */
   public void setSectionsMap(HashMap<String, String[]> sectionMap) {
     this.sectionsMap = sectionMap;
   }
 
-}
-
-/**
- * A class to specialize a abstract list.
- * 
- * @author Samuel Silva Penna
- */
-class InnerListInfluenceLineModel extends AbstractListModel<Object> {
-
-  private static final long serialVersionUID = 0L;
-
-  private String[] strings = {};
-
   /**
-   * The constructor of this class.
-   * 
-   * @param strings strings.
+   * A class to specialize a abstract list.
+   * @author Samuel Silva Penna
    */
-  public InnerListInfluenceLineModel(String[] strings) {
-    this.strings = strings;
-  }
+  class InnerListInfluenceLineModel extends AbstractListModel<Object> {
 
-  /**
-   * The constructor of this class.
-   */
-  public InnerListInfluenceLineModel() {
+    private static final long serialVersionUID = 0L;
 
-  }
+    private String[] strings = {};
 
-  /**
-   * @param addList addList.
-   */
-  public void add(String[] addList) {
-    ArrayList<String> aux = toList(addList);
-    ArrayList<String> temp = toList(strings);
-    for (int i = 0; i < aux.size(); i++) {
-      if (!temp.contains(aux.get(i))) {
-        temp.add(aux.get(i));
-      }
+    /**
+     * The constructor of this class.
+     * @param strings strings.
+     */
+    public InnerListInfluenceLineModel(String[] strings) {
+      this.strings = strings;
     }
-    this.strings = toArray(temp);
-  }
 
-  /**
-   * @param removeList removeList.
-   */
-  public void remove(String[] removeList) {
-    ArrayList<String> aux = toList(removeList);
-    ArrayList<String> temp = toList(strings);
-    for (int i = 0; i < aux.size(); i++) {
-      String s = aux.get(i);
-      for (int j = 0; j < temp.size(); j++) {
-        if (temp.get(j).equals(s)) {
-          temp.remove(j);
+    /**
+     * The constructor of this class.
+     */
+    public InnerListInfluenceLineModel() {
+
+    }
+
+    /**
+     * add.
+     * @param addList addList.
+     */
+    public void add(String[] addList) {
+      ArrayList<String> aux = toList(addList);
+      ArrayList<String> temp = toList(strings);
+      for (int i = 0; i < aux.size(); i++) {
+        if (!temp.contains(aux.get(i))) {
+          temp.add(aux.get(i));
         }
       }
+      this.strings = toArray(temp);
     }
-    this.strings = toArray(temp);
-  }
 
-  /**
-   * @param temp temp.
-   * @return a list.
-   */
-  public ArrayList<String> toList(String[] temp) {
-    ArrayList<String> strings = new ArrayList<String>();
-    for (int i = 0; i < temp.length; i++) {
-      strings.add(temp[i]);
+    /**
+     * remove.
+     * @param removeList removeList.
+     */
+    public void remove(String[] removeList) {
+      ArrayList<String> aux = toList(removeList);
+      ArrayList<String> temp = toList(strings);
+      for (int i = 0; i < aux.size(); i++) {
+        String s = aux.get(i);
+        for (int j = 0; j < temp.size(); j++) {
+          if (temp.get(j).equals(s)) {
+            temp.remove(j);
+          }
+        }
+      }
+      this.strings = toArray(temp);
     }
-    return strings;
-  }
 
-  /**
-   * @param temp temp.
-   * @return an array.
-   */
-  public String[] toArray(ArrayList<String> temp) {
-    String[] strings = new String[temp.size()];
-    for (int i = 0; i < temp.size(); i++) {
-      strings[i] = temp.get(i);
+    /**
+     * toList.
+     * @param temp temp.
+     * @return a list.
+     */
+    public ArrayList<String> toList(String[] temp) {
+      ArrayList<String> strings = new ArrayList<String>();
+      for (int i = 0; i < temp.length; i++) {
+        strings.add(temp[i]);
+      }
+      return strings;
     }
-    return strings;
-  }
 
-  /**
-   * @param index index.
-   * @return length.
-   */
-  public Object getElementAt(int index) {
-    return strings[index];
-  }
+    /**
+     * toArray.
+     * @param temp temp.
+     * @return an array.
+     */
+    public String[] toArray(ArrayList<String> temp) {
+      String[] strings = new String[temp.size()];
+      for (int i = 0; i < temp.size(); i++) {
+        strings[i] = temp.get(i);
+      }
+      return strings;
+    }
 
-  /**
-   * @return length.
-   */
-  public int getSize() {
-    return strings.length;
-  }
+    /**
+     * getElementAt.
+     * @param index index.
+     * @return length.
+     */
+    public Object getElementAt(int index) {
+      return strings[index];
+    }
 
-  /**
-   * The method return the strings.
-   * 
-   * @return the strings.
-   */
-  public String[] getStrings() {
-    return strings;
-  }
+    /**
+     * getSize.
+     * @return length.
+     */
+    public int getSize() {
+      return strings.length;
+    }
 
-  /**
-   * Set the strings to strings.
-   * 
-   * @param strings the strings to set
-   */
-  public void setStrings(String[] strings) {
-    this.strings = strings;
+    /**
+     * The method return the strings.
+     * @return the strings.
+     */
+    public String[] getStrings() {
+      return strings;
+    }
+
+    /**
+     * Set the strings to strings.
+     * @param strings the strings to set
+     */
+    public void setStrings(String[] strings) {
+      this.strings = strings;
+    }
+
   }
 
 }

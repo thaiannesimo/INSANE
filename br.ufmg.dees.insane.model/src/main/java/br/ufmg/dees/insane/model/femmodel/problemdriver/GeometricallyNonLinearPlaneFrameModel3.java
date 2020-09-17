@@ -32,8 +32,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
+ * GeometricallyNonLinearPlaneFrameModel3.
  * @author Jonatas.
- * 
  */
 public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLinearPlaneFrame {
 
@@ -47,7 +47,7 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
   @Override
   public IMatrix getIncrementalC(Element e) {
     IMatrix k = new IMatrix(6, 6);
-    k.add(this.getKEFromE1(e), this.getKt2FromE2(e));
+    k.add(this.getKeFromE1(e), this.getKt2FromE2(e));
     return k;
   }
 
@@ -60,6 +60,7 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
   }
 
   /**
+   * getL0X.
    * @param e element
    * @return l
    */
@@ -70,6 +71,7 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
   }
 
   /**
+   * getL0Y.
    * @param e element
    * @return l
    */
@@ -80,18 +82,20 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
   }
 
   /**
+   * getL0.
    * @param e element
    * @return l
    */
   private double getL0(Element e) {
-    double lOX = this.getL0X(e);
-    double lOY = this.getL0Y(e);
-    double l = Math.pow((lOX * lOX) + (lOY * lOY), 0.5);
+    double l0x = this.getL0X(e);
+    double l0y = this.getL0Y(e);
+    double l = Math.pow((l0x * l0x) + (l0y * l0y), 0.5);
     return l;
 
   }
 
   /**
+   * getL.
    * @param e element
    * @return l
    */
@@ -104,6 +108,7 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
   }
 
   /**
+   * getAlfa.
    * @param e element
    * @return alfa
    */
@@ -133,6 +138,7 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
   }
 
   /**
+   * getAlfaZero.
    * @param e element
    * @return l
    */
@@ -161,6 +167,7 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
   }
 
   /**
+   * getTransfomationMatrix.
    * @param e element
    * @return matrix
    */
@@ -190,6 +197,7 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
   }
 
   /**
+   * getKt2FromE2.
    * @param e element
    * @return matrix
    */
@@ -205,9 +213,6 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
     double alfa = this.getAlfa(e1);
     double alfaZero = this.getAlfaZero(e1);
 
-    double s = Math.sin(alfa);
-    double c = Math.cos(alfa);
-
     double fiz1 = displacement.getElement(0, 2);
     double fiz2 = displacement.getElement(1, 2);
 
@@ -217,8 +222,7 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
     double tetaZ22 = tetaZ2 * tetaZ2;
 
     double u2 = l - lo;
-    double n = elasticity * a * ((u2 / lo) + ((tetaZ12) / 15) + ((tetaZ22) / 15) - ((tetaZ1 * tetaZ2) / 30)); // dedu�ao
-                                                                                                              // Jonatas
+    double n = elasticity * a * ((u2 / lo) + ((tetaZ12) / 15) + ((tetaZ22) / 15) - ((tetaZ1 * tetaZ2) / 30));
 
     IMatrix kAux1 = new IMatrix(3, 3);
 
@@ -235,6 +239,9 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
     kAux1.setElement(2, 2, (2 * lo * n) / (15));
 
     IMatrix t = new IMatrix(3, 6);
+
+    double s = Math.sin(alfa);
+    double c = Math.cos(alfa);
 
     t.setElement(0, 0, -c);
     t.setElement(0, 1, -s);
@@ -268,10 +275,11 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
   }
 
   /**
+   * getKeFromE1.
    * @param e element
    * @return matrix
    */
-  public IMatrix getKEFromE1(Element e) {
+  public IMatrix getKeFromE1(Element e) {
     FrameElement e1 = (FrameElement) e;
 
     IMatrix displacement = e.getCartesianNodalDisplacementsMatrix();
@@ -338,6 +346,7 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
   }
 
   /**
+   * getFFromE3.
    * @param e element
    * @return vector
    */
@@ -417,8 +426,7 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
 
     kEFromE1.scale(escalar);
 
-    double n = elasticity * a * ((u2 / lo) + ((tetaZ12) / 15) + ((tetaZ22) / 15) - ((tetaZ1 * tetaZ2) / 30)); // dedu�ao
-                                                                                                              // Jonatas
+    double n = elasticity * a * ((u2 / lo) + ((tetaZ12) / 15) + ((tetaZ22) / 15) - ((tetaZ1 * tetaZ2) / 30));
 
     IMatrix kAux1 = new IMatrix(3, 3);
 

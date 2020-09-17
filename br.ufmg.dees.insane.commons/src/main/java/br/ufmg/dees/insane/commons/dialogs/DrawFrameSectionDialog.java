@@ -114,9 +114,14 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
   private int subHor;
   private int subVer;
   private int subHeight;
-  private IPoint3d v1Coords, v2Coords;
-  private double x, y, z;
-  private double length, height, breadth;
+  private IPoint3d v1Coords;
+  private IPoint3d v2Coords;
+  private double x;
+  private double y;
+  private double z;
+  private double length;
+  private double height;
+  private double breadth;
   private double tol;
 
   /**
@@ -132,12 +137,10 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
     ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -441,8 +444,8 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
         if ((ac) & (length > 0) & (breadth > 0) & (height > 0) & (subHor > 0) & (subVer > 0) & (subHeight > 0)
             & (subVer % 2 == 0)) {
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(v1Coords);
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(v1Coords);
           } else {
             if (dataStructure.getFacesList().size() != 0) {
               if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -451,8 +454,8 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
             }
           }
           if (dataStructure.verifyVertex(v1Coords)) {
-            ConstructVertex opMV = new ConstructVertex(dataStructure);
-            opMV.addVertex(v1Coords);
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            opMv.addVertex(v1Coords);
           }
           if (dataStructure.getFacesList().size() != 0) {
             if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -530,12 +533,11 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
     closeButton.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
-        // clearAll();
         close();
       }
     });
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -593,13 +595,16 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
 
         // Creates the vertices.
         LinkedList<Vertex> vList = new LinkedList<Vertex>();
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        ConstructEdge opME = new ConstructEdge(dataStructure);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
         IPoint3d p1 = new IPoint3d();
         IPoint3d p2 = new IPoint3d();
         IPoint3d p3 = new IPoint3d();
         IPoint3d p4 = new IPoint3d();
-        Vertex a1, a2, a3, a4;
+        Vertex a1;
+        Vertex a2;
+        Vertex a3;
+        Vertex a4;
 
         if (xyPlane) {
           p1 = new IPoint3d(x1 + (dx) * (j - 1), y1 + (dy) * (i - 1), z1);
@@ -624,7 +629,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
 
         if (j == 1) {
           if (dataStructure.verifyVertex(p1, tol, tol, tol)) {
-            opMV.addVertex(p1);
+            opMv.addVertex(p1);
             a1 = dataStructure.getVerticesList().getLast();
             vList.add(a1);
           } else {
@@ -632,7 +637,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
           }
 
           if (dataStructure.verifyVertex(p3, tol, tol, tol)) {
-            opMV.addVertex(p3);
+            opMv.addVertex(p3);
             a3 = dataStructure.getVerticesList().getLast();
             vList.add(a3);
           } else {
@@ -640,7 +645,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
           }
         } else {
           if (dataStructure.verifyVertex(p1, tol, tol, tol)) {
-            opMV.addVertex(p1);
+            opMv.addVertex(p1);
             a1 = dataStructure.getVerticesList().getLast();
             vList.add(a1);
           } else {
@@ -648,7 +653,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
           }
 
           if (dataStructure.verifyVertex(p3, tol, tol, tol)) {
-            opMV.addVertex(p3);
+            opMv.addVertex(p3);
             a3 = dataStructure.getVerticesList().getLast();
             vList.add(a3);
           } else {
@@ -658,7 +663,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
 
         if (j == subHor2) {
           if (dataStructure.verifyVertex(p2, tol, tol, tol)) {
-            opMV.addVertex(p2);
+            opMv.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
           } else {
@@ -666,7 +671,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
           }
 
           if (dataStructure.verifyVertex(p4, tol, tol, tol)) {
-            opMV.addVertex(p4);
+            opMv.addVertex(p4);
             a4 = dataStructure.getVerticesList().getLast();
             vList.add(a4);
           } else {
@@ -674,7 +679,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
           }
         } else {
           if (dataStructure.verifyVertex(p2, tol, tol, tol)) {
-            opMV.addVertex(p2);
+            opMv.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
           } else {
@@ -682,7 +687,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
           }
 
           if (dataStructure.verifyVertex(p4, tol, tol, tol)) {
-            opMV.addVertex(p4);
+            opMv.addVertex(p4);
             a4 = dataStructure.getVerticesList().getLast();
             vList.add(a4);
           } else {
@@ -692,21 +697,21 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
 
         // Create the edges
         if (dataStructure.verifyEdge(vList.get(0), vList.get(1))) {
-          opME.addEdge(vList.get(0), vList.get(1));
+          opMe.addEdge(vList.get(0), vList.get(1));
         }
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
         if (j == subHor2) {
           if (dataStructure.verifyEdge(vList.get(2), vList.get(3))) {
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
           }
         } else {
-          opME.addEdge(vList.get(2), vList.get(3));
+          opMe.addEdge(vList.get(2), vList.get(3));
         }
 
         if (dataStructure.verifyEdge(vList.get(3), vList.get(0))) {
-          opME.addEdge(vList.get(3), vList.get(0));
+          opMe.addEdge(vList.get(3), vList.get(0));
         }
 
       }
@@ -719,7 +724,6 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
 }

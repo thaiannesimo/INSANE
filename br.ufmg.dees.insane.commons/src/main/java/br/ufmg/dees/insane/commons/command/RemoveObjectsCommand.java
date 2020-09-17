@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
@@ -41,11 +40,9 @@ public class RemoveObjectsCommand implements Command {
 
   private InternalInterface intFrame;
   private Controller controller;
-  private DrawingArea da;
   private boolean hasFaces;
 
   /**
-   * 
    * Default constructor.
    * 
    * @param parent The InternalInterface
@@ -54,7 +51,6 @@ public class RemoveObjectsCommand implements Command {
   public RemoveObjectsCommand(InternalInterface parent, boolean hasFaces) {
     this.intFrame = parent;
     this.controller = (Controller) ((IView) parent.getView()).getController();
-    this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.hasFaces = hasFaces;
   }
 
@@ -65,19 +61,13 @@ public class RemoveObjectsCommand implements Command {
     boolean v = controller.getSelectedVerticesList().size() == 0;
     boolean e = controller.getSelectedEdgesList().size() == 0;
     boolean f = controller.getSelectedFacesList().size() == 0;
-
-    da.removeAllCommands();
-
     if (v && e && f) {
-      new RemoveObjectsNoneSelectedCommand(intFrame, hasFaces).execute();
+      RemoveObjectsNoneSelectedCommand remove = new RemoveObjectsNoneSelectedCommand(intFrame, hasFaces);
+          remove.execute();
     } else {
-      da.setClickedCommand(new RemoveObjectsSelectedCommand(intFrame));
+      RemoveObjectsSelectedCommand remove = new RemoveObjectsSelectedCommand(intFrame);
+      remove.execute();
     }
-
-    da.setRightClickedCommand(new CancelCommand(intFrame));
-    da.setCursor();
-    da.setShape(null);
-    da.setMovedCommand(new DoesNothingCommand());
   }
 
   /** Impossible to undo - not implemented. */

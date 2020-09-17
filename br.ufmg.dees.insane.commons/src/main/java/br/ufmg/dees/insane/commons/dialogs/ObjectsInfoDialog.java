@@ -89,7 +89,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     if (hasFaces) {
       initComponents1();
@@ -97,8 +97,6 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
       initComponents2();
     }
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog if the model has faces.
@@ -244,11 +242,11 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
           dataStructure.getEdgesList().get(i).setId((i + 1) + "");
         }
         for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-          dataStructure.getFacesList().get(i).setIndex((i + 1) + "");
+          dataStructure.getFacesList().get(i).setId((i + 1) + "");
         }
       }
     });
-  } // end of initComponents1
+  }
 
   /**
    * Initializes the components of the dialog if the model has not faces.
@@ -373,11 +371,11 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
           dataStructure.getEdgesList().get(i).setId((i + 1) + "");
         }
         for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-          dataStructure.getFacesList().get(i).setIndex((i + 1) + "");
+          dataStructure.getFacesList().get(i).setId((i + 1) + "");
         }
       }
     });
-  } // end of initComponents2
+  }
 
   /**
    * The method disposes this dialog.
@@ -391,4 +389,4 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
     // TODO Auto-generated method stub
   }
 
-} // end
+}

@@ -59,6 +59,7 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 /**
+ * TensorResultsNodalsDialog class.
  * @author Samuel Penna, Roque Pitangueira
  */
 public class TensorResultsNodalsDialog extends JDialog {
@@ -86,10 +87,10 @@ public class TensorResultsNodalsDialog extends JDialog {
   private JTextField copyTextField1;
   private JTextField copyTextField2;
   private JTextField copyTextField3;
-  private JTextField tensorXXTextField;
-  private JTextField tensorYXTextField;
-  private JTextField tensorYYTextField;
-  private JTextField tensorXYTextField;
+  private JTextField tensorXxTextField;
+  private JTextField tensorYxTextField;
+  private JTextField tensorYyTextField;
+  private JTextField tensorXyTextField;
   private JTextField value1TextField;
   private JTextField value2TextField;
   private JTextField value3TextField;
@@ -154,10 +155,10 @@ public class TensorResultsNodalsDialog extends JDialog {
     copyButton2 = new JButton();
     copyButton3 = new JButton();
     tensorPanel = new JPanel();
-    tensorXXTextField = new JTextField();
-    tensorXYTextField = new JTextField();
-    tensorYXTextField = new JTextField();
-    tensorYYTextField = new JTextField();
+    tensorXxTextField = new JTextField();
+    tensorXyTextField = new JTextField();
+    tensorYxTextField = new JTextField();
+    tensorYyTextField = new JTextField();
     value1TextField = new JTextField();
     value2TextField = new JTextField();
     value3TextField = new JTextField();
@@ -223,7 +224,7 @@ public class TensorResultsNodalsDialog extends JDialog {
 
       public void actionPerformed(ActionEvent event) {
         copyTextField1.setText(addText(keyListPanel));
-        tensorXXTextField.setText(addText(keyListPanel));
+        tensorXxTextField.setText(addText(keyListPanel));
       }
     });
 
@@ -235,7 +236,7 @@ public class TensorResultsNodalsDialog extends JDialog {
 
       public void actionPerformed(ActionEvent event) {
         copyTextField2.setText(addText(keyListPanel));
-        tensorYYTextField.setText(addText(keyListPanel));
+        tensorYyTextField.setText(addText(keyListPanel));
       }
     });
 
@@ -247,8 +248,8 @@ public class TensorResultsNodalsDialog extends JDialog {
 
       public void actionPerformed(ActionEvent event) {
         copyTextField3.setText(addText(keyListPanel));
-        tensorXYTextField.setText(addText(keyListPanel));
-        tensorYXTextField.setText(addText(keyListPanel));
+        tensorXyTextField.setText(addText(keyListPanel));
+        tensorYxTextField.setText(addText(keyListPanel));
       }
     });
 
@@ -256,37 +257,37 @@ public class TensorResultsNodalsDialog extends JDialog {
     tensorPanel.setLayout(new GridLayout(2, 2));
 
     tensorPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Tensor"));
-    tensorXXTextField.setBackground(new Color(0, 0, 0));
-    tensorXXTextField.setEditable(false);
-    tensorXXTextField.setFont(new Font("Arial", Font.PLAIN, 12));
-    tensorXXTextField.setForeground(new Color(0, 255, 0));
-    tensorXXTextField.setHorizontalAlignment(SwingConstants.CENTER);
-    tensorXXTextField.setText("");
-    tensorPanel.add(tensorXXTextField);
+    tensorXxTextField.setBackground(new Color(0, 0, 0));
+    tensorXxTextField.setEditable(false);
+    tensorXxTextField.setFont(new Font("Arial", Font.PLAIN, 12));
+    tensorXxTextField.setForeground(new Color(0, 255, 0));
+    tensorXxTextField.setHorizontalAlignment(SwingConstants.CENTER);
+    tensorXxTextField.setText("");
+    tensorPanel.add(tensorXxTextField);
 
-    tensorXYTextField.setBackground(new Color(0, 0, 0));
-    tensorXYTextField.setEditable(false);
-    tensorXYTextField.setFont(new Font("Arial", Font.PLAIN, 12));
-    tensorXYTextField.setForeground(new Color(0, 255, 0));
-    tensorXYTextField.setHorizontalAlignment(SwingConstants.CENTER);
-    tensorXYTextField.setText("");
-    tensorPanel.add(tensorXYTextField);
+    tensorXyTextField.setBackground(new Color(0, 0, 0));
+    tensorXyTextField.setEditable(false);
+    tensorXyTextField.setFont(new Font("Arial", Font.PLAIN, 12));
+    tensorXyTextField.setForeground(new Color(0, 255, 0));
+    tensorXyTextField.setHorizontalAlignment(SwingConstants.CENTER);
+    tensorXyTextField.setText("");
+    tensorPanel.add(tensorXyTextField);
 
-    tensorYXTextField.setBackground(new Color(0, 0, 0));
-    tensorYXTextField.setEditable(false);
-    tensorYXTextField.setFont(new Font("Arial", Font.PLAIN, 12));
-    tensorYXTextField.setForeground(new Color(0, 255, 0));
-    tensorYXTextField.setHorizontalAlignment(SwingConstants.CENTER);
-    tensorYXTextField.setText("");
-    tensorPanel.add(tensorYXTextField);
+    tensorYxTextField.setBackground(new Color(0, 0, 0));
+    tensorYxTextField.setEditable(false);
+    tensorYxTextField.setFont(new Font("Arial", Font.PLAIN, 12));
+    tensorYxTextField.setForeground(new Color(0, 255, 0));
+    tensorYxTextField.setHorizontalAlignment(SwingConstants.CENTER);
+    tensorYxTextField.setText("");
+    tensorPanel.add(tensorYxTextField);
 
-    tensorYYTextField.setBackground(new Color(0, 0, 0));
-    tensorYYTextField.setEditable(false);
-    tensorYYTextField.setFont(new Font("Arial", Font.PLAIN, 12));
-    tensorYYTextField.setForeground(new Color(0, 255, 0));
-    tensorYYTextField.setHorizontalAlignment(SwingConstants.CENTER);
-    tensorYYTextField.setText("");
-    tensorPanel.add(tensorYYTextField);
+    tensorYyTextField.setBackground(new Color(0, 0, 0));
+    tensorYyTextField.setEditable(false);
+    tensorYyTextField.setFont(new Font("Arial", Font.PLAIN, 12));
+    tensorYyTextField.setForeground(new Color(0, 255, 0));
+    tensorYyTextField.setHorizontalAlignment(SwingConstants.CENTER);
+    tensorYyTextField.setText("");
+    tensorPanel.add(tensorYyTextField);
 
     getContentPane().add(tensorPanel);
     tensorPanel.setBounds(440, 10, 220, 120);
@@ -375,8 +376,8 @@ public class TensorResultsNodalsDialog extends JDialog {
     addButton.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
-        if (!tensorXXTextField.getText().equals("") || !tensorYYTextField.getText().equals("")
-            || !tensorXYTextField.getText().equals("")) {
+        if (!tensorXxTextField.getText().equals("") || !tensorYyTextField.getText().equals("")
+            || !tensorXyTextField.getText().equals("")) {
           addValues();
         } else {
           String message = "You must fill the values!";
@@ -397,10 +398,10 @@ public class TensorResultsNodalsDialog extends JDialog {
         copyTextField1.setText("");
         copyTextField2.setText("");
         copyTextField3.setText("");
-        tensorXXTextField.setText("");
-        tensorYYTextField.setText("");
-        tensorXYTextField.setText("");
-        tensorYXTextField.setText("");
+        tensorXxTextField.setText("");
+        tensorYyTextField.setText("");
+        tensorXyTextField.setText("");
+        tensorYxTextField.setText("");
       }
     });
 
@@ -454,9 +455,9 @@ public class TensorResultsNodalsDialog extends JDialog {
       LinkedList<Vertex> points = step.getModel().getVerticesList();
       for (int j = 0; j < points.size(); j++) {
         Vertex point = points.get(j);
-        double s1 = (Double) point.getValue(tensorXXTextField.getText());
-        double s2 = (Double) point.getValue(tensorYYTextField.getText());
-        double s3 = (Double) point.getValue(tensorXYTextField.getText());
+        double s1 = (Double) point.getValue(tensorXxTextField.getText());
+        double s2 = (Double) point.getValue(tensorYyTextField.getText());
+        double s3 = (Double) point.getValue(tensorXyTextField.getText());
         double v1 = ((s1 + s2) / 2) + Math.sqrt(Math.pow(((s1 - s2) / 2), 2) + Math.pow(s3, 2));
         double v2 = ((s1 + s2) / 2) - Math.sqrt(Math.pow(((s1 - s2) / 2), 2) + Math.pow(s3, 2));
         double v3 = Math.sqrt(Math.pow(((s1 - s2) / 2), 2) + Math.pow(s3, 2));

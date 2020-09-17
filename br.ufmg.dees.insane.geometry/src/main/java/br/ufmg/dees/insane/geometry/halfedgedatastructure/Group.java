@@ -48,6 +48,7 @@ public class Group extends Curve implements Serializable {
   private IPoint3d pEnd;
 
   /**
+   * Returns the isOuterEdge.
    * @return the isOuterEdge
    */
   public boolean isOuterEdge() {
@@ -55,6 +56,7 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
+   * Sets the isOuterEdge.
    * @param isOuterEdge the isOuterEdge to set
    */
   public void setOuterEdge(boolean isOuterEdge) {
@@ -79,20 +81,10 @@ public class Group extends Curve implements Serializable {
     this.id = id;
     this.edgeList = list;
 
-    // for (int i = 0; i < this.edgeList.size(); i++) { //------------------->
-    // Mudar depois
-    // edgeList.get(i).setValue("group", this);
-    // }
-    // pIni = edgeList.getFirst().getVStart().getCoords();
-    // //-------------------> Mudar depois
-    // pEnd = edgeList.getLast().getVEnd().getCoords();
-
     for (int i = 0; i < list.size(); i++) {
       if (list.get(i).getShapeCurve() == null) {
         list.get(i)
-            .setShapeCurve(new LinearCurve(list.get(i).getVStart().getCoords(), list.get(i).getVEnd().getCoords())); // ------------------->
-                                                                                                                     // Mudar
-                                                                                                                     // depois
+            .setShapeCurve(new LinearCurve(list.get(i).getVStart().getCoords(), list.get(i).getVEnd().getCoords())); 
       }
     }
 
@@ -199,27 +191,31 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
-   * @return the initial point.
+   * Returns the initial point.
+   * @return the initial point
    */
   public IPoint3d getPIni() {
     return pIni;
   }
 
   /**
-   * @param pIni The initial point to be set.
+   * Sets the initial point.
+   * @param pIni The initial point to be set
    */
   public void setPIni(IPoint3d pIni) {
     this.pIni = pIni;
   }
 
   /**
-   * @return the final point.
+   * Returns the final point.
+   * @return the final point
    */
   public IPoint3d getPEnd() {
     return pEnd;
   }
 
   /**
+   * setpEnd.
    * @param pEnd The initial point to be set.
    */
   public void setpEnd(IPoint3d pEnd) {
@@ -227,6 +223,7 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
+   * getId.
    * @return Returns the id.
    */
   public String getId() {
@@ -234,6 +231,7 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
+   * setId.
    * @param id The id to set.
    */
   public void setId(String id) {
@@ -241,6 +239,7 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
+   * getEdgeList.
    * @return Returns the edgeList.
    */
   public LinkedList<Edge> getEdgeList() {
@@ -248,6 +247,7 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
+   * setEdgeList.
    * @param edgeList The edgeList to set.
    */
   public void setEdgeList(LinkedList<Edge> edgeList) {
@@ -255,6 +255,7 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
+   * Returns the values.
    * @return the values
    */
   public HashMap<String, Object> getValues() {
@@ -272,6 +273,7 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
+   * Sets the values.
    * @param values the values to set
    */
   public void setValues(HashMap<String, Object> values) {
@@ -398,7 +400,8 @@ public class Group extends Curve implements Serializable {
       }
     }
 
-    double l1, l2, l;
+    double l1;
+    double l2;
     if (i == 0) {
       l1 = 0.0;
     } else {
@@ -412,7 +415,7 @@ public class Group extends Curve implements Serializable {
       l2 = aux;
     }
 
-    l = (t - l1) / (l2 - l1);
+    double l = (t - l1) / (l2 - l1);
 
     IPoint3d[] mapping = new IPoint3d[1];
     mapping[0] = new IPoint3d(edgeList.get(i).getShapeCurve().getPoint(l));

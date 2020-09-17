@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * A class representing a StretchPlane.
- * 
  * @author Jamile Fuina
  * @since 09/06/2008
  */
@@ -66,7 +65,7 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -76,7 +75,7 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -91,7 +90,7 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("MRz") || s.trim().equals("MS")) {
       b = true;
@@ -100,7 +99,7 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 4 * n;
   }
 
@@ -170,27 +169,19 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
 
   @Override
   public String[] getInternalVariablesLabels() {
-    // GAMMAxx, GAMMAxy, GAMMAyx, GAMMAyy, GAMMAzz, PHI, PHIx*La, PHIy*La,
-    // KAPPAxz*Lf, KAPPAyz*Lf, KAPPAzx*Lf, KAPPAzy*Lf
-    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_Phi",
-        "Strain_Phi_x_X_La", "Strain_Phi_y_X_La", "Strain_kappa_xz_X_Lf", "Strain_kappa_yz_x_Lf",
+    // GAMMAxx, GAMMAxy, GAMMAyx, GAMMAyy, GAMMAzz, PHI, PHIx*La, PHIy*La, KAPPAxz*Lf, KAPPAyz*Lf, KAPPAzx*Lf, KAPPAzy*Lf
+    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_Phi", "Strain_Phi_x_X_La", "Strain_Phi_y_X_La", "Strain_kappa_xz_X_Lf", "Strain_kappa_yz_x_Lf",
         "Strain_kappa_zx_x_Lf", "Strain_kappa_zy_x_Lf" };
-    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy",
-    // "\u03b3zz", "\u03c6", "\u03c6xLa", "\u03c6yLa", "\u03baxzLf",
-    // "\u03bayzLf", "\u03bazxLf", "\u03bazyLf"};
+    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03b3zz", "\u03c6", "\u03c6xLa", "\u03c6yLa", "\u03baxzLf", "\u03bayzLf", "\u03bazxLf", "\u03bazyLf"};
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    // SIGMAxx, SIGMAxy, SIGMAyx, SIGMAyy, SIGMAzz, PSI, LAMBDAx/La, LAMBDAy/La,
-    // MUxz/Lf, MUyz/Lf, MUzx/Lf, MUzy/Lf
-    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz", "Stress_Ps",
-        "Stress_Lb_x/La", "Stress_Lb_y/La", "Stress_MU_xz/Lf", "Stress_MU_yz/Lf", "Stress_MU_zx/Lf",
+    // SIGMAxx, SIGMAxy, SIGMAyx, SIGMAyy, SIGMAzz, PSI, LAMBDAx/La, LAMBDAy/La, MUxz/Lf, MUyz/Lf, MUzx/Lf, MUzy/Lf
+    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz", "Stress_Ps", "Stress_Lb_x/La", "Stress_Lb_y/La", "Stress_MU_xz/Lf", "Stress_MU_yz/Lf", "Stress_MU_zx/Lf",
         "Stress_MU_zy/Lf" };
-    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy",
-    // "\u03c3zz", "\u03c8", "\u03bbx/La", "\u03bby/La", "\u03bcxz/Lf",
-    // "\u03bcyz/Lf", "\u03bczx/Lf", "\u03bczy/Lf"};
+    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03c3zz", "\u03c8", "\u03bbx/La", "\u03bby/La", "\u03bcxz/Lf", "\u03bcyz/Lf", "\u03bczx/Lf", "\u03bczy/Lf"};
     return dLabels;
   }
 
@@ -267,8 +258,7 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
   }
 
   @Override
-  public IMatrix groupIMatrixMicrostretch(IMatrix ctStress, IVector eSigmaPhiTanV, IMatrix ctCouplestress,
-      double eMicrostressTan, IVector eMicrostressGammaTanV, IMatrix eLambdaTanM2) {
+  public IMatrix groupIMatrixMicrostretch(IMatrix ctStress, IVector eSigmaPhiTanV, IMatrix ctCouplestress, double eMicrostressTan, IVector eMicrostressGammaTanV, IMatrix eLambdaTanM2) {
     IMatrix group = new IMatrix(12, 12);
     ctStress.copySubMatrix(0, 0, 5, 5, 0, 0, group);
     for (int i = 0; i < eSigmaPhiTanV.getSize(); i++) {

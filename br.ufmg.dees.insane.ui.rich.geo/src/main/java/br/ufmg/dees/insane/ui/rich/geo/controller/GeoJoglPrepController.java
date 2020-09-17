@@ -141,37 +141,17 @@ public class GeoJoglPrepController extends Controller {
   }
 
   @Override
+  public void setView(IView view) {
+    this.view = (GeoJoglView) view;
+  }
+  
+  @Override
   public void add(Object obj) {
 
   }
 
   @Override
   public void remove(Object obj) {
-    // HalfEdgeDataStructure mdlDataStructure = dataStructure;
-    //
-    // if (obj instanceof Vertex) {
-    // EulerOperatorKV op1 = new EulerOperatorKV(mdlDataStructure);
-    // Vertex aux = (Vertex) obj;
-    // op1.removeVertex(dataStructure.getPlanarSubdivision(), aux.getId());
-    //
-    // }
-    //
-    // if (obj instanceof Edge) {
-    // EulerOperatorKE op2 = new EulerOperatorKE(mdlDataStructure);
-    // Edge aux = (Edge) obj;
-    // op2.removeEdge(dataStructure.getPlanarSubdivision(), aux.getId());
-    //
-    // }
-    //
-    // if (obj instanceof Face) {
-    // EulerOperatorKF op3 = new EulerOperatorKF(mdlDataStructure);
-    // Face aux = (Face) obj;
-    // op3.removeFace(dataStructure.getPlanarSubdivision(), aux.getId());
-    //
-    // }
-    //
-    // this.renumerate(obj);
-    // this.compose();
 
   }
 
@@ -208,7 +188,7 @@ public class GeoJoglPrepController extends Controller {
     ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
     while (itrF.hasNext()) {
       face = itrF.next();
-      face.setIndex("R" + cont);
+      face.setId("R" + cont);
       for (int i = 0; i < face.getLoopList().size(); i++) {
         Loop loop = face.getLoopList().get(i);
         loop.setId("L" + i + "-R" + cont);
@@ -259,7 +239,7 @@ public class GeoJoglPrepController extends Controller {
       ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
       while (itrF.hasNext()) {
         face = itrF.next();
-        face.setIndex("F" + cont);
+        face.setId("F" + cont);
         for (int i = 0; i < face.getLoopList().size(); i++) {
           Loop loop = face.getLoopList().get(i);
           loop.setId("L" + i + "-F" + cont);
@@ -453,12 +433,8 @@ public class GeoJoglPrepController extends Controller {
     }
   }
 
-  @Override
-  public void setView(IView view) {
-    this.view = (GeoJoglView) view;
-  }
-
   /**
+   * Returns the Data Structure.
    * @return the Data Structure
    */
   public HalfEdgeDataStructure getModel() {
@@ -466,6 +442,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Sets Model.
    * @param dataStructure the Data Structure to set
    */
   public void setModel(HalfEdgeDataStructure dataStructure) {
@@ -481,6 +458,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Returns the Vertex Composer.
    * @return the Vertex Composer
    */
   public VertexComposer getVertexComposer() {
@@ -488,6 +466,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Sets VertexComposer.
    * @param vertexComposer the Vertex Composer to set
    */
   public void setVertexComposer(VertexComposer vertexComposer) {
@@ -495,6 +474,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Returns the Edges Composer.
    * @return the Edges Composer
    */
   public EdgesComposer getEdgesComposer() {
@@ -502,6 +482,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Sets EdgesComposer.
    * @param edgesComposer the Edges Composer to set
    */
   public void setEdgesComposer(EdgesComposer edgesComposer) {
@@ -509,6 +490,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Returns the Faces Composer.
    * @return the Faces Composer
    */
   public FacesComposer getFacesComposer() {
@@ -516,6 +498,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Sets FacesComposer.
    * @param facesComposer the Faces Composer to set
    */
   public void setFacesComposer(FacesComposer facesComposer) {
@@ -532,6 +515,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Sets AxisComposer.
    * @param axisComposer the axisComposer to set
    */
   public void setAxisComposer(AxisComposer axisComposer) {
@@ -539,6 +523,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Returns the drawable.
    * @return the drawable
    */
   public GLAutoDrawable getDrawable() {
@@ -546,6 +531,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Sets Drawable.
    * @param drawable the drawable to set
    */
   public void setDrawable(GLAutoDrawable drawable) {
@@ -554,16 +540,12 @@ public class GeoJoglPrepController extends Controller {
 
   @Override
   public Vertex computeBarycenter() {
-    // ArrayList<Vertex> vList = new ArrayList<Vertex>();
-    // for (int i = 0; i < this.getAllPointsList().size(); i++) {
-    // vList.add(new Vertex("", this.getAllPointsList().get(i)));
-    // }
-
     this.setBarycenter(ComputationalGeometry.barycentre2(getAllPointsList()));
     return this.getBarycenter();
   }
 
   /**
+   * Returns the list of selected vertices.
    * @return the list of selected vertices
    */
   public ArrayList<Vertex> getSelectedVerticesList() {
@@ -571,6 +553,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Sets SelectedVerticesList.
    * @param selectedVerticesList the list of selected vertices to set
    */
   public void setSelectedVerticesList(ArrayList<Vertex> selectedVerticesList) {
@@ -578,6 +561,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Returns the list of selected edges.
    * @return the list of selected edges
    */
   public ArrayList<Edge> getSelectedEdgesList() {
@@ -585,6 +569,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Sets SelectedEdgesList.
    * @param selectedEdgesList the list of selected edges to set
    */
   public void setSelectedEdgesList(ArrayList<Edge> selectedEdgesList) {
@@ -592,6 +577,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Returns the list of selected faces.
    * @return the list of selected faces
    */
   public ArrayList<Face> getSelectedFacesList() {
@@ -599,6 +585,7 @@ public class GeoJoglPrepController extends Controller {
   }
 
   /**
+   * Sets SelectedFacesList.
    * @param selectedFacesList the list of selected faces to set
    */
   public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {

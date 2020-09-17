@@ -36,11 +36,10 @@ import java.util.HashMap;
 
 /**
  * A class defining a Displacement Control.
- * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
-public class DisplacementControl implements IterativeStrategy, Serializable {
+public class DisplacementControl extends IterativeStrategyAdapter implements IterativeStrategy, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -57,7 +56,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
   private int directionControl;
   private int eqCtrl;
   private double lambda;
-
+  
   /**
    * Constructor method.
    */
@@ -66,7 +65,6 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   /**
    * (non-Javadoc).
-   * 
    * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
    * @param map map
    */
@@ -78,7 +76,6 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   /**
    * (non-Javadoc).
-   * 
    * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
    * @return keys
    */
@@ -93,9 +90,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   /**
    * Creates new Displacement Control with given attributes.
-   * 
-   * @param loadFactor the displacement adopted to the Displacement Control
-   *          Strategy
+   * @param loadFactor the displacement adopted to the Displacement Control Strategy
    * @param nodeControl node label
    * @param directionControl direction
    */
@@ -111,7 +106,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
   public double getPredictor() {
     eqCtrl = this.getDisplacementControlEquation();
     IVector xp = this.step.getDxp();
-    lambda = loadFactor / xp.getElement(eqCtrl - 1);
+    lambda = (loadFactor/ xp.getElement(eqCtrl - 1));
     return lambda;
   }
 
@@ -119,7 +114,9 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   public double getCorrector() throws Exception {
     eqCtrl = this.getDisplacementControlEquation();
-    lambda = -this.step.getDxq().getElement(eqCtrl - 1) / this.step.getDxp().getElement(eqCtrl - 1);
+    double control = this.getLoadFactorControl();
+    lambda = (-this.step.getDxq().getElement(eqCtrl - 1) / this.step.getDxp().getElement(eqCtrl - 1));
+    lambda = lambda*control;
     return lambda;
   }
 
@@ -146,6 +143,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
   }
 
   /**
+   * getNodeControl.
    * @return Returns the nodeControl.
    */
   public String getNodeControl() {
@@ -154,7 +152,6 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   /**
    * Sets node control.
-   * 
    * @param no node label
    */
   public void setNodeControl(String no) {
@@ -162,6 +159,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
   }
 
   /**
+   * getDirectionControl.
    * @return Returns the directionControl.
    */
   public int getDirectionControl() {
@@ -170,7 +168,6 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   /**
    * Sets direction control.
-   * 
    * @param dir direction
    */
   public void setDirectionControl(int dir) {
@@ -191,21 +188,15 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   /**
    * Returns the displacement control equation number.
-   * 
    * @return the eqCtrl.
    */
   public int getDisplacementControlEquation() {
-
-    int eqNumber = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS)
-        .getIntPointValue(directionControl - 1);
-
+    int eqNumber = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
     if (this.step.getAssembler().getModel() instanceof BemModel) {
-      return eqNumber
-          - ((BemModel) this.step.getAssembler().getModel()).getNumberOfRestrictedDoFsUntilADefinedEqNumber(eqNumber);
+      return eqNumber - ((BemModel) this.step.getAssembler().getModel()).getNumberOfRestrictedDoFsUntilADefinedEqNumber(eqNumber);
     } else {
       return eqNumber;
     }
-
   }
 
 }

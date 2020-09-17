@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a StretchPolarPlaneStressMicroplane.
- * 
  * @author Jamile Fuina
  * @since 04/09/2008
  */

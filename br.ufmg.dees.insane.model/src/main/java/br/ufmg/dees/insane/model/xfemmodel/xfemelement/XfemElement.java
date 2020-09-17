@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialmedia.degeneration.XFEMPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -760,13 +760,13 @@ public abstract class XfemElement extends ParametricElement {
           // Sets standard constitutive model to degeneration
           representation.setCm(this.getConstitutiveModel());
           representation.init();
-          Degeneration newDg = new XFEMPrescribedDegeneration();
+          Degeneration newDg = new XfemPrescribedDegeneration();
           newDg.setRepresentation(representation);
           newDg.setLabel("IP-" + k + "-ABOVE_CRACK");
           newDg.setOriginalLabel(originalLabel);
           ((PrescribedDegeneration) newDg).setMaterial(oldDgMaterial);
           ((PrescribedDegeneration) newDg).setThickness(oldDgThickness);
-          ((XFEMPrescribedDegeneration) newDg).setPosition(1);
+          ((XfemPrescribedDegeneration) newDg).setPosition(1);
           this.getDegenerations().add(newDg);
           k++;
         }
@@ -788,13 +788,13 @@ public abstract class XfemElement extends ParametricElement {
           // Sets standard constitutive model to degeneration
           representation.setCm(this.getConstitutiveModel());
           representation.init();
-          Degeneration newDg = new XFEMPrescribedDegeneration();
+          Degeneration newDg = new XfemPrescribedDegeneration();
           newDg.setRepresentation(representation);
           newDg.setLabel("IP-" + k + "-BELOW_CRACK");
           newDg.setOriginalLabel(originalLabel);
           ((PrescribedDegeneration) newDg).setMaterial(oldDgMaterial);
           ((PrescribedDegeneration) newDg).setThickness(oldDgThickness);
-          ((XFEMPrescribedDegeneration) newDg).setPosition(-1);
+          ((XfemPrescribedDegeneration) newDg).setPosition(-1);
           this.getDegenerations().add(newDg);
           k++;
         }
@@ -834,13 +834,13 @@ public abstract class XfemElement extends ParametricElement {
           ((CohesiveCrackConstModel) representation.getCm()).setKapa(kapaList.get(indexOfDg), representation.getConstitutiveVariables());
           indexOfDg = indexOfDg + 1;
         }
-        Degeneration newDg = new XFEMPrescribedDegeneration();
+        Degeneration newDg = new XfemPrescribedDegeneration();
         newDg.setRepresentation(representation);
         newDg.setLabel("IP-" + j + "-ON_CRACK");
         newDg.setOriginalLabel(originalLabel);
         ((PrescribedDegeneration) newDg).setMaterial(oldDgMaterial);
         ((PrescribedDegeneration) newDg).setThickness(oldDgThickness);
-        ((XFEMPrescribedDegeneration) newDg).setPosition(0);
+        ((XfemPrescribedDegeneration) newDg).setPosition(0);
         this.getDegenerations().add(newDg);
         j++;
       }
@@ -877,13 +877,13 @@ public abstract class XfemElement extends ParametricElement {
         // Sets standard constitutive model to degeneration
         representation.setCm(this.getConstitutiveModel());
         representation.init();
-        Degeneration newDg2D = new XFEMPrescribedDegeneration();
+        Degeneration newDg2D = new XfemPrescribedDegeneration();
         newDg2D.setRepresentation(representation);
         newDg2D.setLabel("IP-" + k + onAboveBelow);
         newDg2D.setOriginalLabel(originalLabel);
         ((PrescribedDegeneration) newDg2D).setMaterial(oldDgMaterial);
         ((PrescribedDegeneration) newDg2D).setThickness(oldDgThickness);
-        ((XFEMPrescribedDegeneration) newDg2D).setPosition(position);
+        ((XfemPrescribedDegeneration) newDg2D).setPosition(position);
         newDegenerations2D.add(newDg2D);
         k++;
       }
@@ -918,13 +918,13 @@ public abstract class XfemElement extends ParametricElement {
         representation.setCm(cohesiveCrackConstModel);
         representation.init();
         representation.getCm().init(representation.getPreviousVariables(), representation.getConstitutiveVariables(), representation.getAnalysisModel(), oldDgMaterial);
-        Degeneration newDg = new XFEMPrescribedDegeneration();
+        Degeneration newDg = new XfemPrescribedDegeneration();
         newDg.setRepresentation(representation);
         newDg.setLabel("IP-" + k + "-ON_CRACK");
         newDg.setOriginalLabel(originalLabel);
         ((PrescribedDegeneration) newDg).setMaterial(oldDgMaterial);
         ((PrescribedDegeneration) newDg).setThickness(oldDgThickness);
-        ((XFEMPrescribedDegeneration) newDg).setPosition(0);
+        ((XfemPrescribedDegeneration) newDg).setPosition(0);
         this.getDegenerations().add(newDg);
         k++;
       }
@@ -958,13 +958,13 @@ public abstract class XfemElement extends ParametricElement {
         // Sets standard constitutive model to degeneration
         representation.setCm(this.getConstitutiveModel());
         representation.init();
-        Degeneration newDg2D = new XFEMPrescribedDegeneration();
+        Degeneration newDg2D = new XfemPrescribedDegeneration();
         newDg2D.setRepresentation(representation);
         newDg2D.setLabel("IP-" + k + onAboveBelow);
         newDg2D.setOriginalLabel(originalLabel);
         ((PrescribedDegeneration) newDg2D).setMaterial(oldDgMaterial);
         ((PrescribedDegeneration) newDg2D).setThickness(oldDgThickness);
-        ((XFEMPrescribedDegeneration) newDg2D).setPosition(position);
+        ((XfemPrescribedDegeneration) newDg2D).setPosition(position);
         newDegenerations2D.add(newDg2D);
         k++;
       }
@@ -999,13 +999,13 @@ public abstract class XfemElement extends ParametricElement {
         representation.setCm(cohesiveCrackConstModel);
         representation.init();
         representation.getCm().init(representation.getPreviousVariables(), representation.getConstitutiveVariables(), representation.getAnalysisModel(), oldDgMaterial);
-        Degeneration newDg = new XFEMPrescribedDegeneration();
+        Degeneration newDg = new XfemPrescribedDegeneration();
         newDg.setRepresentation(representation);
         newDg.setLabel("IP-" + k + "-ON_CRACK");
         newDg.setOriginalLabel(originalLabel);
         ((PrescribedDegeneration) newDg).setMaterial(oldDgMaterial);
         ((PrescribedDegeneration) newDg).setThickness(oldDgThickness);
-        ((XFEMPrescribedDegeneration) newDg).setPosition(0);
+        ((XfemPrescribedDegeneration) newDg).setPosition(0);
         this.getDegenerations().add(newDg);
         k++;
       }
@@ -1325,7 +1325,7 @@ public abstract class XfemElement extends ParametricElement {
       if (node.getIsEnriched()) {
         DoublePointValues displacements = (DoublePointValues) node.getNodeValues(node.STATE_VARIABLE);
         ArrayList<Double> displacems = displacements.getDoublePointValue();
-        int initCount = node.getNumberOfStandardDOFs();
+        int initCount = node.getNumberOfStandardDofs();
         localElementEnrichedDx += shapeFunctions.getElement(j) * displacems.get(initCount);
         localElementEnrichedDy += shapeFunctions.getElement(j) * displacems.get(initCount + 1);
       }
@@ -1370,7 +1370,7 @@ public abstract class XfemElement extends ParametricElement {
    * @return matrix
    */
   public IMatrix getCohesiveCrackDisplacementsAboveCrackAt(Degeneration gaussPoint) {
-    XFEMPrescribedDegeneration dg = (XFEMPrescribedDegeneration) gaussPoint;
+    XfemPrescribedDegeneration dg = (XfemPrescribedDegeneration) gaussPoint;
     IMatrix cartesianNodalCoordsMatrix = this.getCartesianNodalCoordsMatrix();
     double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
     IVector standShapeFunctions = this.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -1438,7 +1438,7 @@ public abstract class XfemElement extends ParametricElement {
    * @return matrix
    */
   public IMatrix getCohesiveCrackDisplacementsBelowCrackAt(Degeneration gaussPoint) {
-    XFEMPrescribedDegeneration dg = (XFEMPrescribedDegeneration) gaussPoint;
+    XfemPrescribedDegeneration dg = (XfemPrescribedDegeneration) gaussPoint;
     IMatrix cartesianNodalCoordsMatrix = this.getCartesianNodalCoordsMatrix();
     double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
     IVector standShapeFunctions = this.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -1649,12 +1649,12 @@ public abstract class XfemElement extends ParametricElement {
     IVector displ = new IVector(this.getStateVariables());
     IMatrix matrixB = null;
     if (this.isEnriched()) {
-      IMatrix matrixBu = ((CohesiveCrackProblemDriver) this.getProblemDriver()).getStandardBmatrixAt(dg, this);
-      IMatrix matrixBa = ((CohesiveCrackProblemDriver) this.getProblemDriver()).getEnrichedBmatrixAt(dg, this);
+      IMatrix matrixBu = ((CohesiveCrackProblemDriver) this.getProblemDriver()).getStandardBMatrixAt(dg, this);
+      IMatrix matrixBa = ((CohesiveCrackProblemDriver) this.getProblemDriver()).getEnrichedBMatrixAt(dg, this);
       matrixBu.followedByAtRight(matrixBa);
       matrixB = matrixBu;
     } else {
-      matrixB = ((CohesiveCrackProblemDriver) this.getProblemDriver()).getStandardBmatrixAt(dg, this);
+      matrixB = ((CohesiveCrackProblemDriver) this.getProblemDriver()).getStandardBMatrixAt(dg, this);
     }
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     return (matrixB.mul(displ));
@@ -1676,7 +1676,7 @@ public abstract class XfemElement extends ParametricElement {
       if (this.isEnriched()) {
         IMatrix matrixBu = this.getAnalysisModel().getInternalVariablesOperator(this.getShape().getDerivedShapeFunction(a, c), this.getShape().getSecondDerivedShapeFunction(a, c),
             this.getShape().getShapeFunction(a, c), c);
-        IMatrix matrixBa = ((CohesiveCrackProblemDriver) this.getProblemDriver()).getEnrichedBmatrixAt(a, this);
+        IMatrix matrixBa = ((CohesiveCrackProblemDriver) this.getProblemDriver()).getEnrichedBMatrixAt(a, this);
         matrixBu.followedByAtRight(matrixBa);
         matrixB = matrixBu;
       } else {

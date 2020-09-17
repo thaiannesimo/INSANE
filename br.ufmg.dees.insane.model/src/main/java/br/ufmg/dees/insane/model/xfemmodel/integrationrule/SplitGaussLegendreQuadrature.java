@@ -49,8 +49,8 @@ import java.util.ListIterator;
 import java.util.Map;
 
 /**
+ * SplitGaussLegendreQuadrature.
  * @author Kelson Wolff
- * 
  */
 public class SplitGaussLegendreQuadrature extends IntegrationRule {
 
@@ -113,6 +113,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * setUpPointsOn1dDomainFor1dComputations.
    * @param e element
    * @param nPoints n points.
    */
@@ -121,6 +122,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * setUpPointsOn1dDomainFor2dComputations.
    * @param e element
    * @param nPoints n points.
    */
@@ -145,36 +147,20 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
     }
 
     IMatrix crackCoords = new IMatrix(2, 2);
-    crackCoords.setElement(0, 0, firstCrackGlobalPoint.getX()); // coord. of
-    // first
-    // crack's
-    // point
+    crackCoords.setElement(0, 0, firstCrackGlobalPoint.getX()); // coord. of first crack's point
     crackCoords.setElement(0, 1, firstCrackGlobalPoint.getY());
 
-    crackCoords.setElement(1, 0, secondCrackGlobalPoint.getX()); // coord.
-    // of
-    // second
-    // crack's
-    // point
+    crackCoords.setElement(1, 0, secondCrackGlobalPoint.getX()); // coord. of second crack's point
     crackCoords.setElement(1, 1, secondCrackGlobalPoint.getY());
 
     List<IPoint3d> newIntegrationPoints = new ArrayList<IPoint3d>();
     List<Double> newWeightArray = new ArrayList<Double>();
 
-    // get the gauss point coordinates for a line integral defined in global
-    // coordinate system
+    // get the gauss point coordinates for a line integral defined in global coordinate system
     IntegrationPoint standardQuad = new GaussPoint();
 
-    List<Double> gpCoordArray = new ArrayList<Double>(); // array containing
-    // the
-    // coordinates
-    // of the Gauss
-    // points
-    List<Double> gpWeightArray = new ArrayList<Double>(); // array
-    // containing
-    // the weights
-    // of the Gauss
-    // points
+    List<Double> gpCoordArray = new ArrayList<Double>(); // array containing the coordinates of the Gauss points
+    List<Double> gpWeightArray = new ArrayList<Double>(); // array containing the weights of the Gauss points
     for (int i = 0; i < nPoints; i++) {
       double gpCoord = standardQuad.getCoord(nPoints - 1, i);
       gpCoordArray.add(gpCoord);
@@ -199,8 +185,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
         xAux += ni.getElement(k) * xCrackCoord;
         yAux += ni.getElement(k) * yCrackCoord;
       }
-      // transform the GP in global coords to local coords of parent plane
-      // (2D) element
+      // transform the GP in global coords to local coords of parent plane (2D) element
       IPoint3d newGlobalIntegrationPoint = new IPoint3d(xAux, yAux);
       IPoint3d newLocalIntegrationPoint = null;
       if (e instanceof XfemTriangular) {
@@ -217,11 +202,11 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
     }
     this.integrationPointsListOn1dDomainFor2dComputations.addAll(newIntegrationPoints);
     this.weightListOn1dDomainFor2dComputations.addAll(newWeightArray);
-    this.numberOfIntegrationPointsOn1dDomainFor2dComputations = this.integrationPointsListOn1dDomainFor2dComputations
-        .size();
+    this.numberOfIntegrationPointsOn1dDomainFor2dComputations = this.integrationPointsListOn1dDomainFor2dComputations.size();
   }
 
   /**
+   * setUpPointsOn1dDomain.
    * @param e element
    * @param nPoints n points.
    */
@@ -255,13 +240,8 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
     // get Gauss points for crack segment
     IntegrationPoint standardQuad = new GaussPoint();
 
-    List<Double> coordArray = new ArrayList<Double>(); // array containing
-    // the coordinates
-    // of the Gauss
-    // points
-    List<Double> weight = new ArrayList<Double>(); // array containing the
-    // weights of the Gauss
-    // points
+    List<Double> coordArray = new ArrayList<Double>(); // array containing the coordinates of the Gauss points
+    List<Double> weight = new ArrayList<Double>(); // array containing the weights of the Gauss points
     for (int i = 0; i < nPoints; i++) {
       double x = standardQuad.getCoord(nPoints - 1, i);
       coordArray.add(x);
@@ -279,14 +259,10 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
     // ********************************************************************************
 
     IMatrix coord = new IMatrix(2, 2);
-    coord.setElement(0, 0, localCrackPoints.get(0).getX()); // coord. of
-    // first crack's
-    // point
+    coord.setElement(0, 0, localCrackPoints.get(0).getX()); // coord. of first crack's point
     coord.setElement(0, 1, localCrackPoints.get(0).getY());
 
-    coord.setElement(1, 0, localCrackPoints.get(1).getX()); // coord. of
-    // second
-    // crack's point
+    coord.setElement(1, 0, localCrackPoints.get(1).getX()); // coord. of second crack's point
     coord.setElement(1, 1, localCrackPoints.get(1).getY());
 
     // ********************************************************************************
@@ -322,9 +298,8 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
-   * Computes the Gauss points for provided XFEMElement e (splited by a crack on
-   * 2D domain) using the triangular sub-elements got from class Partitioning2D.
-   * 
+   * Computes the Gauss points for provided XFEMElement e (splited by a crack on 2D domain) using the triangular
+   * sub-elements got from class Partitioning2D.
    * @param e The provided XFEMElement.
    * @param nPoints The number of integration points for provided XFEMElement e.
    */
@@ -370,22 +345,14 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
       // get Gauss points for each sub-triangles
       IntegrationPoint standardQuad = new AreaGaussPoint();
 
-      List<IPoint3d> coordArray = new ArrayList<IPoint3d>(); // array
-      // containing
-      // the
-      // coordinates
-      // of the
-      // Gauss
-      // points
-      List<Double> weight = new ArrayList<Double>(); // array containing
-      // the weights of
-      // the Gauss points
+      List<IPoint3d> coordArray = new ArrayList<IPoint3d>(); // array containing the coordinates of the Gauss points
+      List<Double> weight = new ArrayList<Double>(); // array containing the weights of the Gauss points
       for (int i = 0; i < nPoints; i++) {
         double x = standardQuad.getCoord(nPoints - 1, 3 * i);
         double y = standardQuad.getCoord(nPoints - 1, (3 * i) + 1);
         double z = standardQuad.getCoord(nPoints - 1, (3 * i) + 2);
-        IPoint3d stdGP = new IPoint3d(x, y, z);
-        coordArray.add(stdGP);
+        IPoint3d stdGp = new IPoint3d(x, y, z);
+        coordArray.add(stdGp);
 
         double w = standardQuad.getWeight(nPoints - 1, i);
         weight.add(w);
@@ -403,22 +370,13 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
       // ********************************************************************************
       for (int j = 0; j < localSubTriAbove.size(); j++) {
         IMatrix coord = new IMatrix(3, 2);
-        coord.setElement(0, 0, localSubTriAbove.get(j).get(0).getX()); // coord.
-        // of
-        // first
-        // vertex
+        coord.setElement(0, 0, localSubTriAbove.get(j).get(0).getX()); // coord. of first vertex
         coord.setElement(0, 1, localSubTriAbove.get(j).get(0).getY());
 
-        coord.setElement(1, 0, localSubTriAbove.get(j).get(1).getX()); // coord.
-        // of
-        // second
-        // vertex
+        coord.setElement(1, 0, localSubTriAbove.get(j).get(1).getX()); // coord. of second vertex
         coord.setElement(1, 1, localSubTriAbove.get(j).get(1).getY());
 
-        coord.setElement(2, 0, localSubTriAbove.get(j).get(2).getX()); // coord.
-        // of
-        // third
-        // vertex
+        coord.setElement(2, 0, localSubTriAbove.get(j).get(2).getX()); // coord. of third vertex
         coord.setElement(2, 1, localSubTriAbove.get(j).get(2).getY());
 
         // compute area of sub-triangle
@@ -431,7 +389,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
         areaSub.setElement(0, 2, 1.0);
         areaSub.setElement(1, 2, 1.0);
         areaSub.setElement(2, 2, 1.0);
-        double area = 0.5 * areaSub.determinantLU(); // area of
+        double area = 0.5 * areaSub.determinantLu(); // area of
         // subtriangle
 
         // ********************************************************************************
@@ -470,22 +428,13 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 
       for (int j = 0; j < localSubTriBelow.size(); j++) {
         IMatrix coord = new IMatrix(3, 2);
-        coord.setElement(0, 0, localSubTriBelow.get(j).get(0).getX()); // coord.
-        // of
-        // first
-        // vertex
+        coord.setElement(0, 0, localSubTriBelow.get(j).get(0).getX()); // coord. of first vertex
         coord.setElement(0, 1, localSubTriBelow.get(j).get(0).getY());
 
-        coord.setElement(1, 0, localSubTriBelow.get(j).get(1).getX()); // coord.
-        // of
-        // second
-        // vertex
+        coord.setElement(1, 0, localSubTriBelow.get(j).get(1).getX()); // coord. of second vertex
         coord.setElement(1, 1, localSubTriBelow.get(j).get(1).getY());
 
-        coord.setElement(2, 0, localSubTriBelow.get(j).get(2).getX()); // coord.
-        // of
-        // third
-        // vertex
+        coord.setElement(2, 0, localSubTriBelow.get(j).get(2).getX()); // coord. of third vertex
         coord.setElement(2, 1, localSubTriBelow.get(j).get(2).getY());
 
         // compute area of sub-triangle
@@ -498,8 +447,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
         areaSub.setElement(0, 2, 1.0);
         areaSub.setElement(1, 2, 1.0);
         areaSub.setElement(2, 2, 1.0);
-        double area = 0.5 * areaSub.determinantLU(); // area of
-        // subtriangle
+        double area = 0.5 * areaSub.determinantLu(); // area of subtriangle
 
         // ********************************************************************************
         // ****** LOOP ON GAUSS POINTS OF EACH SUB-TRIANGLE ******
@@ -535,14 +483,14 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
       this.weightListOn2dDomain.put("IPsWeightBelow", weightBelowArray);
       this.weightListOn2dDomainBelowCrack.put("IPsWeightBelow", weightBelowArray);
 
-      this.numberOfIntegrationPointsOn2dDomain = this.integrationPointsListOn2dDomain.get("IPsAboveCrack").size()
-          + this.integrationPointsListOn2dDomain.get("IPsBelowCrack").size();
+      this.numberOfIntegrationPointsOn2dDomain = this.integrationPointsListOn2dDomain.get("IPsAboveCrack").size() + this.integrationPointsListOn2dDomain.get("IPsBelowCrack").size();
     } else {
       this.setComputedNewGaussPointOn2dDomain(false);
     }
   }
 
   /**
+   * setUpPointsOn3dDomain.
    * @param e element
    * @param nPoints n points.
    */
@@ -551,6 +499,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * getIntegrationPointsListOn2dDomain.
    * @return map.
    */
   public Map<String, List<IPoint3d>> getIntegrationPointsListOn2dDomain() {
@@ -558,6 +507,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * getWeightListOn2dDomain.
    * @return map.
    */
   public Map<String, List<Double>> getWeightListOn2dDomain() {
@@ -565,13 +515,15 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
-   * @return integration points
+   * Returns number of integration points.
+   * @return number of integration points
    */
   public int getNumberOfIntegrationPointsOn2dDomain() {
     return this.numberOfIntegrationPointsOn2dDomain;
   }
 
   /**
+   * getIntegrationPointsListOn1dDomain.
    * @return integration points
    */
   public List<IPoint3d> getIntegrationPointsListOn1dDomain() {
@@ -579,6 +531,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * getWeightListOn1dDomain.
    * @return weight
    */
   public List<Double> getWeightListOn1dDomain() {
@@ -586,6 +539,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * getNumberOfIntegrationPointsOn1dDomain.
    * @return integration point
    */
   public int getNumberOfIntegrationPointsOn1dDomain() {
@@ -593,6 +547,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * getIntegrationPointsListOn1dDomainFor2dComputations.
    * @return the integrationPointsListOn1dDomainFor2dComputations
    */
   public List<IPoint3d> getIntegrationPointsListOn1dDomainFor2dComputations() {
@@ -600,6 +555,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * getNumberOfIntegrationPointsOn1dDomainFor2dComputations.
    * @return the numberOfIntegrationPointsOn1dDomainFor2dComputations
    */
   public int getNumberOfIntegrationPointsOn1dDomainFor2dComputations() {
@@ -607,6 +563,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * getWeightListOn1dDomainFor2dComputations.
    * @return the weightListOn1dDomainFor2dComputations
    */
   public List<Double> getWeightListOn1dDomainFor2dComputations() {
@@ -614,6 +571,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * getIntegrationPointsListOn2dDomainAboveCrack.
    * @return the integrationPointsListOn2dDomainAboveCrack
    */
   public Map<String, List<IPoint3d>> getIntegrationPointsListOn2dDomainAboveCrack() {
@@ -621,15 +579,15 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
-   * @param integrationPointsListOn2dDomainAboveCrack the
-   *          integrationPointsListOn2dDomainAboveCrack to set
+   * setIntegrationPointsListOn2dDomainAboveCrack.
+   * @param integrationPointsListOn2dDomainAboveCrack the integrationPointsListOn2dDomainAboveCrack to set
    */
-  public void setIntegrationPointsListOn2dDomainAboveCrack(
-      Map<String, List<IPoint3d>> integrationPointsListOn2dDomainAboveCrack) {
+  public void setIntegrationPointsListOn2dDomainAboveCrack(Map<String, List<IPoint3d>> integrationPointsListOn2dDomainAboveCrack) {
     this.integrationPointsListOn2dDomainAboveCrack = integrationPointsListOn2dDomainAboveCrack;
   }
 
   /**
+   * getIntegrationPointsListOn2dDomainBelowCrack.
    * @return the integrationPointsListOn2dDomainBelowCrack
    */
   public Map<String, List<IPoint3d>> getIntegrationPointsListOn2dDomainBelowCrack() {
@@ -637,15 +595,15 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
-   * @param integrationPointsListOn2dDomainBelowCrack the
-   *          integrationPointsListOn2dDomainBelowCrack to set
+   * setIntegrationPointsListOn2dDomainBelowCrack.
+   * @param integrationPointsListOn2dDomainBelowCrack the integrationPointsListOn2dDomainBelowCrack to set
    */
-  public void setIntegrationPointsListOn2dDomainBelowCrack(
-      Map<String, List<IPoint3d>> integrationPointsListOn2dDomainBelowCrack) {
+  public void setIntegrationPointsListOn2dDomainBelowCrack(Map<String, List<IPoint3d>> integrationPointsListOn2dDomainBelowCrack) {
     this.integrationPointsListOn2dDomainBelowCrack = integrationPointsListOn2dDomainBelowCrack;
   }
 
   /**
+   * getWeightListOn2dDomainAboveCrack.
    * @return the weightListOn2dDomainAboveCrack
    */
   public Map<String, List<Double>> getWeightListOn2dDomainAboveCrack() {
@@ -653,14 +611,15 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
-   * @param weightListOn2dDomainAboveCrack the weightListOn2dDomainAboveCrack to
-   *          set
+   * setWeightListOn2dDomainAboveCrack.
+   * @param weightListOn2dDomainAboveCrack the weightListOn2dDomainAboveCrack to set
    */
   public void setWeightListOn2dDomainAboveCrack(Map<String, List<Double>> weightListOn2dDomainAboveCrack) {
     this.weightListOn2dDomainAboveCrack = weightListOn2dDomainAboveCrack;
   }
 
   /**
+   * getWeightListOn2dDomainBelowCrack.
    * @return the weightListOn2dDomainBelowCrack
    */
   public Map<String, List<Double>> getWeightListOn2dDomainBelowCrack() {
@@ -668,14 +627,15 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
-   * @param weightListOn2dDomainBelowCrack the weightListOn2dDomainBelowCrack to
-   *          set
+   * setWeightListOn2dDomainBelowCrack.
+   * @param weightListOn2dDomainBelowCrack the weightListOn2dDomainBelowCrack to set
    */
   public void setWeightListOn2dDomainBelowCrack(Map<String, List<Double>> weightListOn2dDomainBelowCrack) {
     this.weightListOn2dDomainBelowCrack = weightListOn2dDomainBelowCrack;
   }
 
   /**
+   * isComputedNewGaussPointOn2dDomain.
    * @return the computedNewGaussPoint
    */
   public boolean isComputedNewGaussPointOn2dDomain() {
@@ -683,6 +643,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * setComputedNewGaussPointOn2dDomain.
    * @param computedNewGaussPoint the computedNewGaussPoint to set
    */
   public void setComputedNewGaussPointOn2dDomain(boolean computedNewGaussPoint) {

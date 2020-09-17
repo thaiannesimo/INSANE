@@ -89,7 +89,11 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.GraphicCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.HideSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.InfluenceLineSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.InformationCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataAllFacesCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataAllVerticesCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataSelectedFacesCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataSelectedVerticesCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.MeshStateOnCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.MeshStateScaleCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
@@ -155,7 +159,6 @@ import javax.swing.event.InternalFrameListener;
 
 /**
  * .
- * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 29/10/2008
  */
@@ -195,6 +198,10 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   private final Command closeCmd = new CloseCommand(this);
 
   private final Command listDataCmd = new ListDataCommand(this);
+  private final Command ListDataSelectedVerticesCommand = new ListDataSelectedVerticesCommand(this);
+  private final Command ListDataAllVerticesCommand = new ListDataAllVerticesCommand(this);
+  private final Command ListDataSelectedFacesCommand = new ListDataSelectedFacesCommand(this);
+  private final Command ListDataAllFacesCommand = new ListDataAllFacesCommand(this);
   private final Command informationCmd = new InformationCommand(this);
 
   private final Command genSettingsCmd = new GeneralSettingsCommand(this);
@@ -263,11 +270,11 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   private final Command lastZoomCmd = new LastZoomCommand(this);
   private final Command redrawCmd = new LimitsDialogCommand();
 
-  private final Command setPlanXYCmd = new SetPlanXyCommand();
-  private final Command setPlanXZCmd = new SetPlanXzCommand();
-  private final Command setPlanYZCmd = new SetPlanYzCommand();
-  private final Command setPerspectiveSECmd = new SetPerspectiveSeCommand();
-  private final Command setPerspectiveSWCmd = new SetPerspectiveSwCommand();
+  private final Command setPlanXyCmd = new SetPlanXyCommand();
+  private final Command setPlanXzCmd = new SetPlanXzCommand();
+  private final Command setPlanYzCmd = new SetPlanYzCommand();
+  private final Command setPerspectiveSeCmd = new SetPerspectiveSeCommand();
+  private final Command setPerspectiveSwCmd = new SetPerspectiveSwCommand();
   private final Command setPerspectiveCmd = new SetPerspectiveCommand();
   private final Command setRotationXCmd = new SetRotationXCommand();
   private final Command setRotationYCmd = new SetRotationYCommand();
@@ -281,67 +288,43 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   // Menu Select
   private static JMenu menuSelect = new JMenu("Select");
-  private static CmdMenu itemSelect = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
+  private static CmdMenu itemSelect = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
   private static CmdMenu itemSelectByLine = new CmdMenu();
-  private static CmdMenu itemSelectByWindow = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
-  private static CmdMenu itemSelectByName = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
-  private static CmdMenu itemSelAllFaces = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
-  private static CmdMenu itemSelAllEdges = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
-  private static CmdMenu itemSelAllVertex = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
+  private static CmdMenu itemSelectByWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
+  private static CmdMenu itemSelectByName = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
+  private static CmdMenu itemSelAllFaces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
+  private static CmdMenu itemSelAllEdges = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
+  private static CmdMenu itemSelAllVertex = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
   private static CmdMenu itemSelectAll = new CmdMenu();
-  private static CmdMenu itemDeSelectAll = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+  private static CmdMenu itemDeSelectAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
   // Menu View
   private static JMenu menuView = new JMenu("View");
-  private static CmdMenu itemModelsSelection = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
+  private static CmdMenu itemModelsSelection = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
   private static CmdMenu itemDisplay = new CmdMenu("Display");
   private static CmdCheckBoxMenu itemBackgroundDefault = new CmdCheckBoxMenu("Background 1");
   private static CmdCheckBoxMenu itemBackground = new CmdCheckBoxMenu("Background 2");
   private static JMenu menuZoom = new JMenu("Zoom");
-  private static CmdMenu itemWindow = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
-  private static CmdMenu itemZoomIn = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
-  private static CmdMenu itemZoomOut = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
-  private static CmdMenu itemExtents = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
-  private static CmdMenu itemAll = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdMenu itemLastZoom = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
-  private static CmdMenu itemRedraw = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
+  private static CmdMenu itemWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
+  private static CmdMenu itemZoomIn = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
+  private static CmdMenu itemZoomOut = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
+  private static CmdMenu itemExtents = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
+  private static CmdMenu itemAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
+  private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdMenu itemRedraw = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
   private static CmdMenu itemMoveDialog = new CmdMenu("Move");
   private static CmdMenu itemShowSelection = new CmdMenu("Show only the selected");
   private static CmdMenu itemHideSelection = new CmdMenu("Hide the selected");
   private static CmdMenu itemShowAll = new CmdMenu("Show all");
-  private static CmdMenu itemProjectionXY = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
-  private static CmdMenu itemProjectionYZ = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
-  private static CmdMenu itemProjectionXZ = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
-  private static CmdMenu itemPerpectiveSE = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
-  private static CmdMenu itemPerpectiveSW = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
-  private static CmdMenu itemPerpective = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Perspective.gif")));
-  private static CmdMenu itemRotationX = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
-  private static CmdMenu itemRotationY = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
-  private static CmdMenu itemRotationZ = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
+  private static CmdMenu itemProjectionXY = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
+  private static CmdMenu itemProjectionYZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
+  private static CmdMenu itemProjectionXZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
+  private static CmdMenu itemPerpectiveSE = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
+  private static CmdMenu itemPerpectiveSW = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
+  private static CmdMenu itemPerpective = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Perspective.gif")));
+  private static CmdMenu itemRotationX = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
+  private static CmdMenu itemRotationY = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
+  private static CmdMenu itemRotationZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
   private static CmdCheckBoxMenu itemViewGlobalAxis = new CmdCheckBoxMenu("View Global Axis");
   private static CmdCheckBoxMenu itemViewLocalAxis = new CmdCheckBoxMenu("View Local Axis");
 
@@ -369,19 +352,26 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   private static CmdMenu itemDiscontinuousElementsPlotContours = new CmdMenu("Discontinuos Contours");
   private static CmdMenu itemGraph = new CmdMenu("Graphic");
   private static CmdMenu itemMeshState = new CmdMenu("Mesh State");
-  private static CmdMenu itemInformation = new CmdMenu("Information");
+  
 
   // Menu Report
   private static JMenu menuReport = new JMenu("Report");
+  private static JMenu menuListData = new JMenu("List Data");
+  private static CmdMenu itemListDataAllVertices = new CmdMenu("All nodes");
+  private static CmdMenu itemListDataSelectedVertices = new CmdMenu("Selected nodes");
+  private static CmdMenu itemListDataAllFaces = new CmdMenu("All elements");
+  private static CmdMenu itemListDataSelectedFaces = new CmdMenu("Selected elements");
+  private static CmdMenu itemInformation = new CmdMenu("Information");
+  
   // private static CmdMenu itemJPEG = new CmdMenu("JPEG Image", new
   // ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
   // private static CmdMenu itemPNG = new CmdMenu("PNG Image", new
   // ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
   // private static CmdMenu itemPS = new CmdMenu("PostScript", new
   // ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
-  private static CmdMenu itemXML = new CmdMenu("XML File",
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
-  private static CmdMenu itemListData = new CmdMenu("List Data");
+  private static CmdMenu itemXML = new CmdMenu("XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
+ 
+  
 
   // Menu Window
   private static JMenu menuWindow = new JMenu();
@@ -390,108 +380,66 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   // ToolBar Select
   private static JToolBar selectToolBar = new JToolBar();
-  private static CmdButton selectButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
-  private static CmdButton nodeSelectButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
-  private static CmdButton elementSelectButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
-  private static CmdButton degenerationSelectButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GaussPoint.gif")));
-  private static CmdButton clearSelectionButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+  private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
+  private static CmdButton nodeSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+  private static CmdButton elementSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+  private static CmdButton degenerationSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GaussPoint.gif")));
+  private static CmdButton clearSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
   // ToolBar Show
   private static JToolBar showToolBar = new JToolBar();
-  private static CmdButton showNodesButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodes.gif")));
-  private static CmdButton showElementsButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElement.gif")));
-  private static CmdButton showDegenerationsButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowGaussPoint.gif")));
-  private static CmdButton showMeshButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowMesh.gif")));
-  private static CmdButton showRestraintsButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowRestraint.gif")));
-  private static CmdButton showNodalLoadsButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
-  private static CmdButton showElementLoadsButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
-  private static CmdButton showNodesLabelButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
-  private static CmdButton showNodesCoordsButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
-  private static CmdButton showElementsLabelsButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
-  private static CmdButton showAllButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
-  private static CmdButton showDefaultButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowDefault.gif")));
-  private static CmdButton showSelectionButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
-  private static CmdButton showRestoreSelectionButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAll.gif")));
-  private static CmdButton hideSelectionButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
+  private static CmdButton showNodesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodes.gif")));
+  private static CmdButton showElementsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElement.gif")));
+  private static CmdButton showDegenerationsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowGaussPoint.gif")));
+  private static CmdButton showMeshButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowMesh.gif")));
+  private static CmdButton showRestraintsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowRestraint.gif")));
+  private static CmdButton showNodalLoadsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
+  private static CmdButton showElementLoadsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
+  private static CmdButton showNodesLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
+  private static CmdButton showNodesCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
+  private static CmdButton showElementsLabelsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
+  private static CmdButton showAllButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
+  private static CmdButton showDefaultButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowDefault.gif")));
+  private static CmdButton showSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
+  private static CmdButton showRestoreSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAll.gif")));
+  private static CmdButton hideSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
   private static CmdButton distortButton = new CmdButton("Ds");
 
   // Tool bar zoom
   private static JToolBar zoomToolBar = new JToolBar();
-  private static CmdButton fit = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
-  private static CmdButton zoom = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
-  private static CmdButton zoomIn = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
-  private static CmdButton zoomOut = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
-  private static CmdButton zoomAll = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdButton zoomPrevious = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
-  private static CmdButton redraw = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
+  private static CmdButton fit = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
+  private static CmdButton zoom = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
+  private static CmdButton zoomIn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
+  private static CmdButton zoomOut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
+  private static CmdButton zoomAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
+  private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdButton redraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 
   // Tool bar plan
   private static JToolBar viewToolBar = new JToolBar();
-  private static CmdButton xyPlanButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
-  private static CmdButton xzPlanButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
-  private static CmdButton yzPlanButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
-  private static CmdButton isoSEButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
-  private static CmdButton isoSWButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
-  private static CmdButton perspectiveButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-  private static CmdButton xRotationButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
-  private static CmdButton yRotationButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
-  private static CmdButton zRotationButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
+  private static CmdButton xyPlanButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
+  private static CmdButton xzPlanButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
+  private static CmdButton yzPlanButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
+  private static CmdButton isoSEButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
+  private static CmdButton isoSWButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
+  private static CmdButton perspectiveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+  private static CmdButton xRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
+  private static CmdButton yRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
+  private static CmdButton zRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
   private static DecimalField setAngleStepField = new DecimalField();
   private static DecimalField setMoveStepField = new DecimalField();
 
   private static JToolBar stepModeToolBar = new JToolBar();
-  private static CmdButton nextStepButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowRight.gif")));
+  private static CmdButton nextStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowRight.gif")));
   private static JTextField currentStepField = new JTextField();
-  private static CmdButton previousStepButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowLeft.gif")));
-  private static CmdButton goToStepButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GoToStep.gif")));
+  private static CmdButton previousStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowLeft.gif")));
+  private static CmdButton goToStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GoToStep.gif")));
   private static JComboBox<String> setStepField = new JComboBox<String>();
-  private static CmdButton startButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Play.gif")));
-  private static CmdButton stopButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stop.gif")));
+  private static CmdButton startButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Play.gif")));
+  private static CmdButton stopButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stop.gif")));
 
   private static JToolBar resultsToolBar = new JToolBar();
-  private static CmdButton nodalResultsButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressRes.gif")));
+  private static CmdButton nodalResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressRes.gif")));
   // private static CmdButton nodalVectorButton = new CmdButton(new
   // ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Vector.gif")));
   // private static CmdButton nodalTensorButton = new CmdButton(new
@@ -502,54 +450,33 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   // ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VectorElement.gif")));
   // private static CmdButton elementsTensorButton = new CmdButton(new
   // ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TensorElement.gif")));
-  private static CmdButton elementsDiscontinuousResultsButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressDicon.gif")));
-  private static CmdButton diagramResultsButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
-  private static CmdButton influenceLineResultsButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
-  private static CmdButton meshStateButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MeshState.gif")));
-  private static CmdButton meshStateScaleButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
-  private static CmdButton graphButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/graph.gif")));
-  private static CmdButton infoButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ListInformation.gif")));
+  private static CmdButton elementsDiscontinuousResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressDicon.gif")));
+  private static CmdButton diagramResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
+  private static CmdButton influenceLineResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
+  private static CmdButton meshStateButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MeshState.gif")));
+  private static CmdButton meshStateScaleButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
+  private static CmdButton graphButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/graph.gif")));
+  private static CmdButton infoButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ListInformation.gif")));
 
   private static JToolBar mouseToolBar = new JToolBar();
-  private static CmdButton moveButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
-  private static CmdButton scaleButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
-  private static CmdButton spinButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
-  private static CmdButton rotationButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
+  private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
+  private static CmdButton scaleButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
+  private static CmdButton spinButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
+  private static CmdButton rotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
 
   private static JToolBar fileToolBar = new JToolBar();
-  private static CmdButton open = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
-  private static CmdButton save = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
-  private static CmdButton saveAs = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
-  private static CmdButton modelSelectionButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
+  private static CmdButton open = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
+  private static CmdButton save = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
+  private static CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
+  private static CmdButton modelSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
 
   private static JToolBar settingsToolBar = new JToolBar();
-  private static CmdButton genSettingsBtn = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GenSettings.gif")));
-  private static CmdButton faceSettingsBtn = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceSettings.gif")));
-  private static CmdButton edgesSettingsBtn = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EdgesSettings.gif")));
-  private static CmdButton vertexSettingsBtn = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VertexSettings.gif")));
-  private static CmdButton scaleColorsSettingsBtn = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleColorsSettings.gif")));
-  private static CmdButton limitsSettingsBtn = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
+  private static CmdButton genSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GenSettings.gif")));
+  private static CmdButton faceSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceSettings.gif")));
+  private static CmdButton edgesSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EdgesSettings.gif")));
+  private static CmdButton vertexSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VertexSettings.gif")));
+  private static CmdButton scaleColorsSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleColorsSettings.gif")));
+  private static CmdButton limitsSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
 
   private static JLabel angle = new JLabel("Angle:");
   private String[] stepLabels;
@@ -568,7 +495,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   /**
    * It's called by the constructor. <br>
    * Sets Panels, components and provides a window listener.
-   * 
    * @throws Exception exception.
    */
   private void init() throws Exception {
@@ -591,7 +517,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the Model.
-   * 
    * @param model The Model to be set.
    */
   public void setModel(HalfEdgeDataStructure model) {
@@ -649,8 +574,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     ((IView) this.view).getDrawingArea().setLimits(1.0 * w, 1.0 * h, 10 * d);
 
     ((IView) intFrame.getView()).getController().computeBarycenter();
-    ((IView) intFrame.getView()).getViewState()
-        .setBasePoint(((IView) intFrame.getView()).getController().getBarycenter());
+    ((IView) intFrame.getView()).getViewState().setBasePoint(((IView) intFrame.getView()).getController().getBarycenter());
     ((PostpView) this.view).getController().fit();
     ((PostpView) this.view).getController().compose();
     ((PostpView) this.view).getDrawingArea().display();
@@ -684,6 +608,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     ((PostpViewState) ((PostpView) this.view).getViewState()).getElementLoadVisualizable().setIsOn(false);
 
     ((PostpViewState) ((PostpView) this.view).getViewState()).getDegenerationVisualizable().setIsOn(false);
+    
 
     ((PostpViewState) ((PostpView) this.view).getViewState()).getDiagramViewState().setIsOn(false);
     ((PostpViewState) ((PostpView) this.view).getViewState()).getDiagramViewState().setDiagramOnOff(false);
@@ -692,12 +617,10 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     ((PostpViewState) ((PostpView) this.view).getViewState()).getInfluenceLineViewState().setDiagramOnOff(false);
 
     ((PostpViewState) ((PostpView) this.view).getViewState()).getNodalsPlotContoursViewState().setIsOn(false);
-    ((PostpViewState) ((PostpView) this.view).getViewState()).getNodalsPlotContoursViewState()
-        .setContourMeshStateOnOff(false);
+    ((PostpViewState) ((PostpView) this.view).getViewState()).getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 
     ((PostpViewState) ((PostpView) this.view).getViewState()).getElementsPlotContoursViewState().setIsOn(false);
-    ((PostpViewState) ((PostpView) this.view).getViewState()).getElementsPlotContoursViewState()
-        .setContourMeshStateOnOff(false);
+    ((PostpViewState) ((PostpView) this.view).getViewState()).getElementsPlotContoursViewState().setContourMeshStateOnOff(false);
 
     ((PostpViewState) ((PostpView) this.view).getViewState()).getScaleColorsViewState().setIsOn(false);
 
@@ -707,6 +630,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   }
 
   /**
+   * setStep.
    * @param model step.
    */
   public synchronized void setStep(HalfEdgeDataStructure model) {
@@ -721,7 +645,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * Returns the properties.
-   * 
    * @return The properties.
    */
   public InsaneProperties getProperties() {
@@ -887,12 +810,30 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     // itemXML.addActionListener(this);
 
     // menuReport.addSeparator();
+    
+   
 
-    menuReport.add(itemListData);
-    itemListData.setCommand(listDataCmd);
-    itemListData.setMnemonic(KeyEvent.VK_D);
-    itemListData.removeListeners();
-    itemListData.addActionListener(this);
+    menuReport.add(menuListData);
+    
+    menuListData.add(itemListDataAllVertices);
+    itemListDataAllVertices.setCommand(ListDataAllVerticesCommand);
+    itemListDataAllVertices.removeListeners();
+    itemListDataAllVertices.addActionListener(this);
+    
+    menuListData.add(itemListDataSelectedVertices);
+    itemListDataSelectedVertices.setCommand(ListDataSelectedVerticesCommand);
+    itemListDataSelectedVertices.removeListeners();
+    itemListDataSelectedVertices.addActionListener(this);
+    
+    menuListData.add(itemListDataAllFaces);
+    itemListDataAllFaces.setCommand(ListDataAllFacesCommand);
+    itemListDataAllFaces.removeListeners();
+    itemListDataAllFaces.addActionListener(this);
+    
+    menuListData.add(itemListDataSelectedFaces);
+    itemListDataSelectedFaces.setCommand(ListDataSelectedFacesCommand);
+    itemListDataSelectedFaces.removeListeners();
+    itemListDataSelectedFaces.addActionListener(this);
 
     menuReport.add(itemInformation);
     itemInformation.setCommand(informationCmd);
@@ -935,7 +876,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * Auxiliar method.
-   * 
    * @return the menu view.
    */
   private JMenu getMenuView() {
@@ -1039,27 +979,27 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
     menuView.add(itemProjectionXY);
     itemProjectionXY.removeListeners();
-    itemProjectionXY.setCommand(setPlanXYCmd);
+    itemProjectionXY.setCommand(setPlanXyCmd);
     itemProjectionXY.addActionListener(this);
 
     menuView.add(itemProjectionYZ);
     itemProjectionYZ.removeListeners();
-    itemProjectionYZ.setCommand(setPlanYZCmd);
+    itemProjectionYZ.setCommand(setPlanYzCmd);
     itemProjectionYZ.addActionListener(this);
 
     menuView.add(itemProjectionXZ);
     itemProjectionXZ.removeListeners();
-    itemProjectionXZ.setCommand(setPlanXZCmd);
+    itemProjectionXZ.setCommand(setPlanXzCmd);
     itemProjectionXZ.addActionListener(this);
 
     menuView.add(itemPerpectiveSE);
     itemPerpectiveSE.removeListeners();
-    itemPerpectiveSE.setCommand(setPerspectiveSECmd);
+    itemPerpectiveSE.setCommand(setPerspectiveSeCmd);
     itemPerpectiveSE.addActionListener(this);
 
     menuView.add(itemPerpectiveSW);
     itemPerpectiveSW.removeListeners();
-    itemPerpectiveSW.setCommand(setPerspectiveSWCmd);
+    itemPerpectiveSW.setCommand(setPerspectiveSwCmd);
     itemPerpectiveSW.addActionListener(this);
 
     menuView.add(itemPerpective);
@@ -1111,7 +1051,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * Makes the Select menu.
-   * 
    * @return menuSelectxt
    */
   private JMenu getMenuSelect() {
@@ -1181,6 +1120,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   }
 
   @Override
+  @SuppressWarnings({ "unchecked", "rawtypes" })
   public ArrayList<JToolBar> getNorthToolBarList() {
     // Setting tools
 
@@ -1515,35 +1455,35 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     viewToolBar.add(xyPlanButton);
     setDimensionButtons(xyPlanButton);
     xyPlanButton.setToolTipText("XY");
-    xyPlanButton.setCommand(setPlanXYCmd);
+    xyPlanButton.setCommand(setPlanXyCmd);
     xyPlanButton.removeListeners();
     xyPlanButton.addActionListener(this);
 
     viewToolBar.add(yzPlanButton);
     setDimensionButtons(yzPlanButton);
     yzPlanButton.setToolTipText("YZ");
-    yzPlanButton.setCommand(setPlanYZCmd);
+    yzPlanButton.setCommand(setPlanYzCmd);
     yzPlanButton.removeListeners();
     yzPlanButton.addActionListener(this);
 
     viewToolBar.add(xzPlanButton);
     setDimensionButtons(xzPlanButton);
     xzPlanButton.setToolTipText("XZ");
-    xzPlanButton.setCommand(setPlanXZCmd);
+    xzPlanButton.setCommand(setPlanXzCmd);
     xzPlanButton.removeListeners();
     xzPlanButton.addActionListener(this);
 
     viewToolBar.add(isoSEButton);
     setDimensionButtons(isoSEButton);
     isoSEButton.setToolTipText("Perspective SE");
-    isoSEButton.setCommand(setPerspectiveSECmd);
+    isoSEButton.setCommand(setPerspectiveSeCmd);
     isoSEButton.removeListeners();
     isoSEButton.addActionListener(this);
 
     viewToolBar.add(isoSWButton);
     setDimensionButtons(isoSWButton);
     isoSWButton.setToolTipText("Perspective SW");
-    isoSWButton.setCommand(setPerspectiveSWCmd);
+    isoSWButton.setCommand(setPerspectiveSwCmd);
     isoSWButton.removeListeners();
     isoSWButton.addActionListener(this);
 
@@ -1820,87 +1760,51 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
    * The method sets the Interface in use.
    */
   public void setInterfaceCommands() {
-    ((LimitsDialogCommand) this.redrawCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((LimitsDialogCommand) this.redrawCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
-    ((SetPlanXyCommand) this.setPlanXYCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPlanXzCommand) this.setPlanXZCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPlanYzCommand) this.setPlanYZCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPerspectiveSeCommand) this.setPerspectiveSECmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPerspectiveSwCommand) this.setPerspectiveSWCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPerspectiveCommand) this.setPerspectiveCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetRotationXCommand) this.setRotationXCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetRotationYCommand) this.setRotationYCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetRotationZCommand) this.setRotationZCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((SetPlanXyCommand) this.setPlanXyCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((SetPlanXzCommand) this.setPlanXzCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((SetPlanYzCommand) this.setPlanYzCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((SetPerspectiveSeCommand) this.setPerspectiveSeCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((SetPerspectiveSwCommand) this.setPerspectiveSwCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((SetPerspectiveCommand) this.setPerspectiveCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((SetRotationXCommand) this.setRotationXCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((SetRotationYCommand) this.setRotationYCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((SetRotationZCommand) this.setRotationZCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
-    ((StepForwardCommand) this.forwardStepCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((StepBackwardCommand) this.backwardStepCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetStepCommand) this.setStepCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((AnimationStartStepCommand) this.startAnimationStepCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((AnimationStopStepCommand) this.stopAnimationStepCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((StepForwardCommand) this.forwardStepCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((StepBackwardCommand) this.backwardStepCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((SetStepCommand) this.setStepCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((AnimationStartStepCommand) this.startAnimationStepCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((AnimationStopStepCommand) this.stopAnimationStepCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
-    ((SetSelectCommand) this.selectCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ElementsSelectionCommand) this.elementsSelectionCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((NodesSelectionCommand) this.nodesSelectionCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((GaussSelectionCommand) this.gaussSelectionCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SelectClearCommand) this.clearSelectionCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((SetSelectCommand) this.selectCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ElementsSelectionCommand) this.elementsSelectionCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((NodesSelectionCommand) this.nodesSelectionCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((GaussSelectionCommand) this.gaussSelectionCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((SelectClearCommand) this.clearSelectionCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
-    ((ShowNodesCommand) this.showNodesCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowElementsCommand) this.showElementsCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowDegenerationsCommand) this.showDegenerationsCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowMeshCommand) this.showMeshCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowRestraintsCommand) this.showRestraintsCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowNodalLoadsCommand) this.showNodalLoadsCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowElementLoadsCommand) this.showElementLoadsCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowNodesLabelsCommand) this.showNodesLabelsCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowNodesCoordsCommand) this.showNodesCoordsCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowElementsLabelsCommand) this.showElementsLabelsCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowAllCommand) this.showAllCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowDefaultCommand) this.showDefaultCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowSelectionCommand) this.showSelectionCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((ShowRestoreSelectionCommand) this.showRestoreSelectionCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((HideSelectionCommand) this.hideSelectionCmd)
-        .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowNodesCommand) this.showNodesCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowElementsCommand) this.showElementsCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowDegenerationsCommand) this.showDegenerationsCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowMeshCommand) this.showMeshCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowRestraintsCommand) this.showRestraintsCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowNodalLoadsCommand) this.showNodalLoadsCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowElementLoadsCommand) this.showElementLoadsCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowNodesLabelsCommand) this.showNodesLabelsCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowNodesCoordsCommand) this.showNodesCoordsCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowElementsLabelsCommand) this.showElementsLabelsCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowAllCommand) this.showAllCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowDefaultCommand) this.showDefaultCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowSelectionCommand) this.showSelectionCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowRestoreSelectionCommand) this.showRestoreSelectionCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((HideSelectionCommand) this.hideSelectionCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
   }
 
   @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
-        currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichPostp", currentLocale);
 
     this.setTitle(bundle.getString("postProcessor") + ": " + postpModel.getLabel());
 
@@ -1966,7 +1870,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     // itemPNG.setText(bundle.getString("uiItemPNG"));
     // itemPS.setText(bundle.getString("uiItemPS"));
     itemXML.setText(bundle.getString("uiItemXML"));
-    itemListData.setText(bundle.getString("uiItemListData"));
+    menuListData.setText(bundle.getString("uiItemListData"));
 
     // Menu window
     menuWindow.setText(bundle.getString("uiMenuWindow"));
@@ -2063,7 +1967,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * Adds a Command to the undoList.
-   * 
    * @param cmd a the desired command
    */
   public void addToUndo(Command cmd) {
@@ -2072,7 +1975,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * Adds a Command to the redoList.
-   * 
    * @param cmd a the desired command
    */
   public void addToRedo(Command cmd) {
@@ -2091,7 +1993,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * Sets the Status Bar coord text.
-   * 
    * @param x The first "X" coordinate.
    * @param y The second "Y" coordinate.
    */
@@ -2102,7 +2003,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * Sets the Status Bar message.
-   * 
    * @param str The text to be shown
    */
   public void setMessage(String str) {
@@ -2136,13 +2036,12 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     frame.getStatusBar().getSnapButton().setEnabled(false);
     frame.getStatusBar().getSnapButton().setSelected(false);
 
-    frame.getStatusBar().getKeyBoardButton().setEnabled(false);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(false);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
   }
 
   /**
    * The method return the postpModel.
-   * 
    * @return Returns The postpModel.
    */
   public PostpModel getPostpModel() {
@@ -2151,7 +2050,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method set the field postpModel from the parameter postpModel.
-   * 
    * @param postpModel The postpModel to set.
    */
   public void setPostpModel(PostpModel postpModel) {
@@ -2173,7 +2071,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method set the dimensions of a button.
-   * 
    * @param btn The button.
    */
   private void setDimensionButtons(CmdButton btn) {
@@ -2321,7 +2218,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * This Method set the view.
-   * 
    * @param view the view
    */
   public void setView(PostpView view) {
@@ -2330,7 +2226,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return a decimal field.
-   * 
    * @return the decimalfield
    */
   public static DecimalField getSetAngleStepField() {
@@ -2339,7 +2234,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * This Method set the view.
-   * 
    * @param setAngleStepField the setAngleStepField
    */
   public static void setSetAngleStepField(DecimalField setAngleStepField) {
@@ -2348,7 +2242,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method returns the move step field.
-   * 
    * @return the step field
    */
   public static DecimalField getSetMoveStepField() {
@@ -2357,7 +2250,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method set the move step filed.
-   * 
    * @param setMoveStepField the setMoveStepField.
    */
   public static void setSetMoveStepField(DecimalField setMoveStepField) {
@@ -2366,7 +2258,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method returns the step field.
-   * 
    * @return the step field
    */
   public static JComboBox<String> getSetStepField() {
@@ -2375,7 +2266,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the step field.
-   * 
    * @param setStepField the step field.
    */
   public static void setSetStepField(JComboBox<String> setStepField) {
@@ -2384,7 +2274,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method returns the current step field.
-   * 
    * @return the step field
    */
   public static JTextField getCurrentStepField() {
@@ -2393,7 +2282,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method set the current step field.
-   * 
    * @param currentStepField the field
    */
   public static void setCurrentStepField(DecimalField currentStepField) {
@@ -2402,7 +2290,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method returns the distort button.
-   * 
    * @return the distort button
    */
   public static CmdButton getDistortButton() {
@@ -2411,7 +2298,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the distort button.
-   * 
    * @param distortButton the button
    */
   public static void setDistortButton(CmdButton distortButton) {
@@ -2425,7 +2311,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getSelectButton.
-   * 
    * @return the selectButton
    */
   public static CmdButton getSelectButton() {
@@ -2434,7 +2319,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param selectButton the selectButton to set
    */
   public static void setSelectButton(CmdButton selectButton) {
@@ -2443,7 +2327,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getNodeSelectButton.
-   * 
    * @return the nodeSelectButton
    */
   public static CmdButton getNodeSelectButton() {
@@ -2452,7 +2335,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param nodeSelectButton the nodeSelectButton to set
    */
   public static void setNodeSelectButton(CmdButton nodeSelectButton) {
@@ -2461,7 +2343,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getElementSelectButton.
-   * 
    * @return the elementSelectButton
    */
   public static CmdButton getElementSelectButton() {
@@ -2470,7 +2351,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param elementSelectButton the elementSelectButton to set
    */
   public static void setElementSelectButton(CmdButton elementSelectButton) {
@@ -2479,7 +2359,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getDegenerationSelectButton.
-   * 
    * @return the degenerationSelectButton
    */
   public static CmdButton getDegenerationSelectButton() {
@@ -2488,7 +2367,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param degenerationSelectButton the degenerationSelectButton to set
    */
   public static void setDegenerationSelectButton(CmdButton degenerationSelectButton) {
@@ -2497,7 +2375,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getShowNodesButton.
-   * 
    * @return the showNodesButton
    */
   public static CmdButton getShowNodesButton() {
@@ -2506,7 +2383,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param showNodesButton the showNodesButton to set
    */
   public static void setShowNodesButton(CmdButton showNodesButton) {
@@ -2515,7 +2391,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getShowElementsButton.
-   * 
    * @return the showElementsButton
    */
   public static CmdButton getShowElementsButton() {
@@ -2524,7 +2399,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param showElementsButton the showElementsButton to set
    */
   public static void setShowElementsButton(CmdButton showElementsButton) {
@@ -2533,7 +2407,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getShowDegenerationsButton.
-   * 
    * @return the showDegenerationsButton
    */
   public static CmdButton getShowDegenerationsButton() {
@@ -2542,7 +2415,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param showDegenerationsButton the showDegenerationsButton to set
    */
   public static void setShowDegenerationsButton(CmdButton showDegenerationsButton) {
@@ -2551,7 +2423,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getShowRestraintsButton.
-   * 
    * @return the showRestraintsButton
    */
   public static CmdButton getShowRestraintsButton() {
@@ -2560,7 +2431,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param showRestraintsButton the showRestraintsButton to set
    */
   public static void setShowRestraintsButton(CmdButton showRestraintsButton) {
@@ -2569,7 +2439,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getShowLoadsButton.
-   * 
    * @return the showLoadsButton
    */
   public static CmdButton getShowNodalLoadsButton() {
@@ -2578,7 +2447,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param showNodalLoadsButton the showLoadsButton to set
    */
   public static void setShowNodalLoadsButton(CmdButton showNodalLoadsButton) {
@@ -2587,7 +2455,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getShowLoadsButton.
-   * 
    * @return the showElementLoadsButton
    */
   public static CmdButton getShowElementLoadsButton() {
@@ -2596,7 +2463,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param showElementLoadsButton the showLoadsButton to set
    */
   public static void setShowLoadsButton(CmdButton showElementLoadsButton) {
@@ -2605,7 +2471,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getShowNodesLabelButton.
-   * 
    * @return the showNodesLabelButton
    */
   public static CmdButton getShowNodesLabelButton() {
@@ -2614,7 +2479,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param showNodesLabelButton the showNodesLabelButton to set
    */
   public static void setShowNodesLabelButton(CmdButton showNodesLabelButton) {
@@ -2623,7 +2487,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getShowNodesCoordsButton.
-   * 
    * @return the showNodesCoordsButton
    */
   public static CmdButton getShowNodesCoordsButton() {
@@ -2632,7 +2495,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param showNodesCoordsButton the showNodesCoordsButton to set
    */
   public static void setShowNodesCoordsButton(CmdButton showNodesCoordsButton) {
@@ -2641,7 +2503,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getShowElementsLabelsButton.
-   * 
    * @return the showElementsLabelsButton
    */
   public static CmdButton getShowElementsLabelsButton() {
@@ -2650,7 +2511,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param showElementsLabelsButton the showElementsLabelsButton to set
    */
   public static void setShowElementsLabelsButton(CmdButton showElementsLabelsButton) {
@@ -2659,7 +2519,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getShowAllButton.
-   * 
    * @return the showAllButton
    */
   public static CmdButton getShowAllButton() {
@@ -2668,7 +2527,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param showAllButton the showAllButton to set
    */
   public static void setShowAllButton(CmdButton showAllButton) {
@@ -2677,7 +2535,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getShowDefaultButton.
-   * 
    * @return the showDefaultButton
    */
   public static CmdButton getShowDefaultButton() {
@@ -2686,7 +2543,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param showDefaultButton the showDefaultButton to set
    */
   public static void setShowDefaultButton(CmdButton showDefaultButton) {
@@ -2695,7 +2551,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method return the getShowMeshButton.
-   * 
    * @return the showMeshButton
    */
   public static CmdButton getShowMeshButton() {
@@ -2704,7 +2559,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * The method sets the CmdButton.
-   * 
    * @param showMeshButton the showMeshButton to set
    */
   public static void setShowMeshButton(CmdButton showMeshButton) {
@@ -2712,7 +2566,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   }
 
   /**
-   * .
+   * getStepLabels.
    * @return the step labels.
    */
   public String[] getStepLabels() {
@@ -2720,6 +2574,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   }
 
   /**
+   * setStepLabels.
    * @param stepLabels labels.
    */
   public void setStepLabels(String[] stepLabels) {
@@ -2727,7 +2582,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   }
 
   /**
-   * .
+   * getDataStructures.
    * @return halfEdgeModelList
    */
   public ArrayList<HalfEdgeDataStructure> getDataStructures() {
@@ -2736,7 +2591,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   /**
    * Return the HalfEdgeDataStructure.
-   * 
    * @return the model the HalfEdgeDataStructure.
    */
   public HalfEdgeDataStructure getModel() {

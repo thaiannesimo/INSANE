@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.predefinedmodels.loadings.FemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshingfem.FemMesh;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ConstitutiveModelSelector;
@@ -43,7 +43,9 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * FemModelInstance class.
+ **/
 public abstract class FemModelInstance {
 
   private static Integer sizeFactor = 1;
@@ -51,10 +53,10 @@ public abstract class FemModelInstance {
   private static ArrayList<FemMesh> femMesh;
 
   /**
+   * create.
    * @param model A BemModel.
    * @param solution A Solution.
-   * @param discretizationFactor An integer defining the overall discretization
-   *          factor.
+   * @param discretizationFactor An integer defining the overall discretization factor.
    * @param sFactor An integer defining an overall size factor.
    */
   public void create(FemModel model, Solution solution, int discretizationFactor, Integer sFactor) {
@@ -63,10 +65,10 @@ public abstract class FemModelInstance {
 
     femMesh = new ArrayList<FemMesh>();
 
-    if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
+    if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
       model.setProblemDriver(new Parametric());
     }
-    if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
+    if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
       model.setProblemDriver(new PhysicallyNonLinear());
     }
 
@@ -81,13 +83,12 @@ public abstract class FemModelInstance {
     dgn.setMaterial(model.getMaterialsList().get(0));
     model.add(dgn);
 
-    if (Solver.getFolderWithModelParameters()) {
+    if (SolverPreDefinedModel.getFolderWithModelParameters()) {
       setModelIdentification(model);
     }
 
     if (!setUpMaterialParameters(model)) {
-      throw new UnsupportedOperationException(
-          "\n\nUnable to set material parameters. \nUndefined material for chosen model. \n\n");
+      throw new UnsupportedOperationException("\n\nUnable to set material parameters. \nUndefined material for chosen model. \n\n");
     }
 
     // ---------------------------------------------------------------
@@ -110,13 +111,13 @@ public abstract class FemModelInstance {
 
     // ---------------------------------------------------------------
 
-    if (!Solver.getIterativeStrategy().equals(IterativeStrategySelector.NONE)) {
+    if (!SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.NONE)) {
       setIterativeStrategy(solution);
     }
 
     // ---------------------------------------------------------------
 
-    model.setLabel(model.getLabel() + "_" + Solver.getAnalysis());
+    model.setLabel(model.getLabel() + "_" + SolverPreDefinedModel.getAnalysis());
 
   }
 
@@ -124,43 +125,55 @@ public abstract class FemModelInstance {
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
-  /** @param model A BemModel. */
+  /**
+   * setModelIdentification.
+   * @param model A BemModel.
+   **/
   public abstract void setModelIdentification(Model model);
 
-  /** @param model A BemModel. */
+  /**
+   * setUpModelParameters.
+   * @param model A BemModel.
+   **/
   public abstract void setUpModelParameters(Model model);
 
   /**
+   * setUpMaterialParameters.
    * @param model A BemModel.
    * @return A boolean.
    */
   public abstract boolean setUpMaterialParameters(Model model);
 
-  /** @param model A Model. */
+  /**
+   * setDifferentMaterial.
+   * @param model A Model.
+   **/
   public void setDifferentMaterial(Model model) {
   }
 
   /**
+   * setUpGeometryAndDiscretizationParameters.
    * @param model A BemModel.
-   * @param femMesh An ArrayList<FemMesh>.
-   * @param discretizationFactor An integer defining an overall discretization
-   *          factor.
+   * @param femMesh An ArrayList of FemMesh.
+   * @param discretizationFactor An integer defining an overall discretization factor.
    */
-  public abstract void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh,
-      Integer discretizationFactor);
+  public abstract void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor);
 
-  /** @param femMesh An ArrayList<FemMesh>. */
+  /**
+   * setUpLoadings.
+   * @param femMesh An ArrayList of FemMesh.
+   **/
   public abstract void setUpLoadings(ArrayList<FemMesh> femMesh);
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /** @param femMesh An ArrayList<FemMesh>. */
+  /**
+   * setParticularBoundaryConditions.
+   * @param femMesh An ArrayList of FemMesh.
+   **/
   public void setParticularBoundaryConditions(ArrayList<FemMesh> femMesh) {
   }
 
   /**
+   * setIterativeStrategyParameters.
    * @param solution A Solution.
    * @return A boolean.
    */
@@ -168,30 +181,31 @@ public abstract class FemModelInstance {
     return false;
   }
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /** @return The sizeFactor model code. */
+  /**
+   * getSizeFactor.
+   * @return The sizeFactor model code.
+   **/
   public Integer getSizeFactor() {
     return sizeFactor;
   }
 
-  /** @param s A string */
+  /**
+   * setFactorLessCode.
+   * @param s A string.
+   **/
   public void setFactorLessCode(String s) {
     factorLessCode = s;
   }
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /** @param solution A Solution. */
+  /**
+   * setIterativeStrategy.
+   * @param solution A Solution.
+   **/
   public void setIterativeStrategy(Solution solution) {
 
     if (solution instanceof StaticEquilibriumPath) {
 
-      if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.LOAD_CONTROL)) {
+      if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.LOAD_CONTROL)) {
         IterativeStrategySelector.setUplIterativeStrategy(1.0, (StaticEquilibriumPath) solution);
         return;
 
@@ -199,8 +213,7 @@ public abstract class FemModelInstance {
         return;
 
       } else {
-        System.out.print("\nUnable to set iterative strategy. \n"
-            + "Chosen model does not define chosen strategy. Choose another type of iterative strategy. \n\n");
+        System.out.print("\nUnable to set iterative strategy. \n" + "Chosen model does not define chosen strategy. Choose another type of iterative strategy. \n\n");
         throw new UnsupportedOperationException();
 
       }
@@ -208,11 +221,8 @@ public abstract class FemModelInstance {
 
   }
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
   /**
+   * getModelLabel.
    * @param model A FemModel.
    * @return A String.
    */
@@ -220,22 +230,22 @@ public abstract class FemModelInstance {
 
     String s = "";
 
-    if (Solver.getFolderWithModelParameters()) {
+    if (SolverPreDefinedModel.getFolderWithModelParameters()) {
       s += factorLessCode + "_";
     }
 
     if (model.getGlobalAnalysisModel().getDominion() == 2) {
-      s += Solver.getShapeType2D();
+      s += SolverPreDefinedModel.getShapeType2D();
     }
     if (model.getGlobalAnalysisModel().getDominion() == 3) {
-      s += Solver.getShapeType3D();
+      s += SolverPreDefinedModel.getShapeType3D();
     }
 
-    if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
-      s += "_" + Solver.getIterativeStrategy();
+    if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
+      s += "_" + SolverPreDefinedModel.getIterativeStrategy();
     }
 
-    s += "_" + Solver.getMaterial();
+    s += "_" + SolverPreDefinedModel.getMaterial();
 
     return s;
 

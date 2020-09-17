@@ -48,7 +48,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a cross section whose properties are given by the user.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Samir Silva, Marcos Fonseca
  * @since 20/09/2006, last modified October 2007
  */
@@ -58,11 +57,13 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /** The values of this Degeneration. */
   private HashMap<String, Double> degenerationValues;
+  //BEGIN_CHANGE
+  private HashMap<String, IVector> discontinuitySurface;
+  //END_CHANGE
 
   /** Constructs a Prescribed Degeneration. */
   public PrescribedDegeneration() { // Default: Secao (0.2 x 0.4)m
-    this.degenerationValues = new HashMap<String, Double>(8); // Default:
-                                                              // espessura 1m
+    this.degenerationValues = new HashMap<String, Double>(8); // Default: espessura 1m
     this.setDegenerationValues(Degeneration.AREA, 8e-2);
     this.setDegenerationValues(Degeneration.FORM_FACTOR_Y, 0.0);
     this.setDegenerationValues(Degeneration.FORM_FACTOR_Z, 0.0);
@@ -71,14 +72,18 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     this.setDegenerationValues(Degeneration.INERTIA_Y, 2.667e-4);
     this.setDegenerationValues(Degeneration.INERTIA_Z, 1.067e-3);
     this.setDegenerationValues(Degeneration.THICKNESS, 1.0);
+    //BEGIN_CHANGE
+    this.discontinuitySurface = new HashMap<String, IVector>(1);
+    this.setDiscontinuitySurface(Degeneration.DISCONTINUITY_SURFACE, new IVector(3));
+    //END_CHANGE
   }
 
   /** The area of this Degeneration. */
   private double area = 0.0;
 
   /**
-   * The moment of inertia about the local X axis of this Degeneration. It is
-   * also known as the torsional moment of the Degeneration.
+   * The moment of inertia about the local X axis of this Degeneration. It is also known as the torsional moment of the
+   * Degeneration.
    */
   private double ix = 0.0;
 
@@ -89,31 +94,27 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   private double iz = 0.0;
 
   /**
-   * The height of the Degeneration.
-   * <p>
-   * It's is initialized with the value 1 to avoid problems when calculating the
-   * equivalent nodal force for temperature changes.
+   * The height of the Degeneration.<br>
+   * It's is initialized with the value 1 to avoid problems when calculating the equivalent nodal force for temperature
+   * changes.
    */
   private double height = 1.0;
 
   /**
-   * The thickness of the Degeneration.
-   * <p>
-   * It's is initialized with the value 1 to avoid problems when calculating the
-   * equivalent nodal force for temperature changes.
+   * The thickness of the Degeneration.<br>
+   * It's is initialized with the value 1 to avoid problems when calculating the equivalent nodal force for temperature
+   * changes.
    */
   private double thickness = 1.0;
 
   /**
-   * The form factor related to displament in y direction.
-   * <p>
+   * The form factor related to displacement in y direction.<br>
    * If its value is 0, the shear deformations are ignored.
    */
   private double formFactorY = 0;
 
   /**
-   * The form factor related to displament in z direction.
-   * <p>
+   * The form factor related to displacement in z direction.<br>
    * If its value is 0, the shear deformations are ignored.
    */
   private double formFactorZ = 0;
@@ -123,7 +124,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Returns the area of this Degeneration.
-   * 
    * @return The area of this Degeneration.
    */
   public double getArea() {
@@ -132,7 +132,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Sets the area of this Degeneration.
-   * 
    * @param a The area of this Degeneration.
    */
   public void setArea(double a) {
@@ -142,7 +141,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Returns the moment of inertia about the local X axis of this Degeneration.
-   * 
    * @return The moment of inertia about the local X axis of this Degeneration.
    */
   public double getIx() {
@@ -151,7 +149,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Sets the moment of inertia about the local X axis of this Degeneration.
-   * 
    * @param a The moment of inertia about the local X axis of this Degeneration.
    */
   public void setIx(double a) {
@@ -161,7 +158,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Returns the moment of inertia about the local Y axis of this Degeneration.
-   * 
    * @return The moment of inertia about the local Y axis of this Degeneration.
    */
   public double getIy() {
@@ -170,7 +166,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Sets the moment of inertia about the local Y axis of this Degeneration.
-   * 
    * @param a The moment of inertia about the local Y axis of this Degeneration.
    */
   public void setIy(double a) {
@@ -180,7 +175,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Returns the moment of inertia about the local Z axis of this Degeneration.
-   * 
    * @return The moment of inertia about the local Z axis of this Degeneration.
    */
   public double getIz() {
@@ -189,7 +183,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Sets the moment of inertia about the local Z axis of this Degeneration.
-   * 
    * @param a The moment of inertia about the local Z axis of this Degeneration.
    */
   public void setIz(double a) {
@@ -199,7 +192,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Returns the height of the Degeneration.
-   * 
    * @return The height of the Degeneration.
    */
   public double getHeight() {
@@ -208,7 +200,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Sets the height of the Degeneration.
-   * 
    * @param a The height of the Degeneration.
    */
   public void setHeight(double a) {
@@ -217,22 +208,16 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   }
 
   /**
-   * Returns the form factor related to displacement in y direction of the
-   * Degeneration.
-   * 
-   * @return The form factor related to displacement in y direction of the
-   *         Degeneration.
+   * Returns the form factor related to displacement in y direction of the Degeneration.
+   * @return The form factor related to displacement in y direction of the Degeneration.
    */
   public double getFormFactorY() {
     return (formFactorY);
   }
 
   /**
-   * Sets the form factor related to displacement in y direction of the
-   * Degeneration.
-   * 
-   * @param a The form factor related to displacement in y direction of the
-   *          Degeneration.
+   * Sets the form factor related to displacement in y direction of the Degeneration.
+   * @param a The form factor related to displacement in y direction of the Degeneration.
    */
   public void setFormFactorY(double a) {
     formFactorY = a;
@@ -240,22 +225,16 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   }
 
   /**
-   * Returns the form factor related to displacement in z direction of the
-   * Degeneration.
-   * 
-   * @return The form factor related to displacement in z direction of the
-   *         Degeneration.
+   * Returns the form factor related to displacement in z direction of the Degeneration.
+   * @return The form factor related to displacement in z direction of the Degeneration.
    */
   public double getFormFactorZ() {
     return (formFactorZ);
   }
 
   /**
-   * Sets the form factor related to displacement in z direction of the
-   * Degeneration.
-   * 
-   * @param a The form factor related to displacement in z direction of the
-   *          Degeneration.
+   * Sets the form factor related to displacement in z direction of the Degeneration.
+   * @param a The form factor related to displacement in z direction of the Degeneration.
    */
   public void setFormFactorZ(double a) {
     formFactorZ = a;
@@ -269,7 +248,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Sets the material of the Degeneration.
-   * 
    * @param a The material of the Degeneration.
    */
   public void setMaterial(Material a) {
@@ -278,7 +256,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Returns the thickness of the Degeneration.
-   * 
    * @return The thickness of the Degeneration
    */
   public double getThickness() {
@@ -287,7 +264,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /**
    * Sets the thickness of the Degeneration.
-   * 
    * @param thickness thickness
    */
   public void setThickness(double thickness) {
@@ -299,8 +275,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
-    IVector stress = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(),
-        repr.getConstitutiveVariables(), repr.getPreviousVariables());
+    IVector stress = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
     stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
@@ -311,24 +286,21 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   public IMatrix mountC() throws Exception {
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
-    return am.modifyDualInternalVariablesOperator(
-        repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
+    return am.modifyDualInternalVariablesOperator(repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
   }
 
   @Override
   public IMatrix mountCs() throws Exception {
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
-    return am.modifyDualInternalVariablesOperator(
-        repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
+    return am.modifyDualInternalVariablesOperator(repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
   }
 
   @Override
   public IMatrix mountCt() throws Exception {
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
-    return am.modifyDualInternalVariablesOperator(
-        repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
+    return am.modifyDualInternalVariablesOperator(repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
   }
 
   @Override
@@ -338,8 +310,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   @Override
   public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
-    return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariablesOperator(b,
-        this.getMaterial().getPt());
+    return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariablesOperator(b, this.getMaterial().getPt());
   }
 
   @Override
@@ -356,6 +327,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     return gp;
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public Object clone() throws CloneNotSupportedException {
     PrescribedDegeneration pdg = new PrescribedDegeneration();
@@ -372,6 +344,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     pdg.iz = this.iz;
     pdg.material = this.material;
     pdg.thickness = this.thickness;
+    pdg.setMeshFreeValues((HashMap<String, Object>) this.getMeshFreeValues().clone());
     return pdg;
   }
 
@@ -379,12 +352,9 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   public void init() {
     Representation repr = this.getRepresentation();
     repr.init();
-    repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(),
-        this.getMaterial());
-    repr.getConstitutiveVariables().put(Degeneration.IVAR,
-        new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
-    repr.getConstitutiveVariables().put(Degeneration.DIVAR,
-        new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
+    repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), this.getMaterial());
+    repr.getConstitutiveVariables().put(Degeneration.IVAR, new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
+    repr.getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
   }
 
   @Override
@@ -485,8 +455,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   @Override
   public void setDegenerationValues(String key, double d) {
-    Double od = new Double(d);
-    degenerationValues.put(key, od);
+    degenerationValues.put(key, d);
   }
 
   public void setDegenerationValues(HashMap<String, Double> map) {
@@ -494,6 +463,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   }
 
   /**
+   * Sets DegenerationValues2.
    * @param map map
    */
   public void setDegenerationValues2(HashMap<String, Double> map) {
@@ -525,6 +495,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   }
 
   /**
+   * Sets DegenerationValues2.
    * @param s label
    * @param value value
    */
@@ -549,4 +520,14 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
     this.getDegenerationValues().put(s, value);
   }
+  
+  //BEGIN_CHANGE
+  public IVector getDiscontinuitySurface(String s) {
+    return discontinuitySurface.get(s);
+  }
+  
+  public void setDiscontinuitySurface(String s, IVector n) {
+    this.discontinuitySurface.put(DISCONTINUITY_SURFACE, n);
+  }
+  //END_CHANGE
 }

@@ -33,17 +33,15 @@ import com.itextpdf.text.Document;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfPTable;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.Iterator;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
- * A class to create a pdf report file from a INSANE xml file for the model
- * nodes.
- * 
+ * A class to create a pdf report file from a INSANE xml file for the model nodes.
  * @author Pitangueira, Roque Luiz.
  * @since 21.05.2011
  */
@@ -54,7 +52,6 @@ public class NodesPdfReport {
 
   /**
    * Constructs an instance of NodesPDFReport and initializes the fields.
-   * 
    * @param xmlFile The xml file name
    * @param doc The document
    */
@@ -65,19 +62,18 @@ public class NodesPdfReport {
 
   /**
    * Creates the document.
-   * 
    * @return The document
    */
   @SuppressWarnings("rawtypes")
   public Document getDoc() {
     try {
-      OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
-      String ns = root.getNamespace().getNamespaceURI();
       Phrase inputInfo = new Phrase();
       Chunk inputTitle = new Chunk("NODE DATA"); // 0 spaces
       inputTitle.setFont(PdfReportTools.boldFont());
       inputInfo.add(inputTitle);
       inputInfo.add(Chunk.NEWLINE);
+      OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
+      String ns = root.getNamespace().getNamespaceURI();
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
       // Read "<NodeList ...>"
       OMElement nodeListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
@@ -111,6 +107,7 @@ public class NodesPdfReport {
   }
 
   /**
+   * Sets the doc.
    * @param doc The doc to set
    */
   public void setDoc(Document doc) {
@@ -118,6 +115,7 @@ public class NodesPdfReport {
   }
 
   /**
+   * Returns the xmlFile.
    * @return the xmlFile
    */
   public String getXmlFile() {
@@ -125,6 +123,7 @@ public class NodesPdfReport {
   }
 
   /**
+   * setXmlFile.
    * @param xmlFile The xmlFile to set.
    */
   public void setXmlFile(String xmlFile) {
@@ -133,7 +132,6 @@ public class NodesPdfReport {
 
   /**
    * Creates a text with the coordinates of a node.
-   * 
    * @param o The axiom xml node
    * @return A text with the coordinates of a node.
    */
@@ -143,23 +141,23 @@ public class NodesPdfReport {
     text = "\nNode Coordinates: \t";
     int cont = stk.countTokens();
     switch (cont) {
-    case 1:
-      text += "X = " + stk.nextToken().trim() + "; ";
-      break;
+      case 1:
+        text += "X = " + stk.nextToken().trim() + "; ";
+        break;
 
-    case 2:
-      text += "X = " + stk.nextToken().trim() + "; ";
-      text += "Y = " + stk.nextToken().trim() + "; ";
-      break;
+      case 2:
+        text += "X = " + stk.nextToken().trim() + "; ";
+        text += "Y = " + stk.nextToken().trim() + "; ";
+        break;
 
-    case 3:
-      text += "X = " + stk.nextToken().trim() + "; ";
-      text += "Y = " + stk.nextToken().trim() + "; ";
-      text += "Z = " + stk.nextToken().trim() + "; ";
-      break;
+      case 3:
+        text += "X = " + stk.nextToken().trim() + "; ";
+        text += "Y = " + stk.nextToken().trim() + "; ";
+        text += "Z = " + stk.nextToken().trim() + "; ";
+        break;
 
-    default:
-      break;
+      default:
+        break;
     }
     Chunk coords = new Chunk(text);
     coords.setFont(PdfReportTools.normalFont());
@@ -168,7 +166,6 @@ public class NodesPdfReport {
 
   /**
    * Creates a text with the label of a node.
-   * 
    * @param node The axiom xml node
    * @return A text with the label of a node.
    */

@@ -47,7 +47,7 @@ import java.util.List;
 /**
  * The controller for the InternalInterfaceDiscreteCrossSection .
  * 
- * @author debora cordeiro
+ * @author Debora Cordeiro
  * @since 2008
  *
  */
@@ -140,6 +140,7 @@ public class DiscreteCrossSectionController extends Controller {
 
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public void fit() {
     ArrayList<IPoint3d> pointsList = ((ArrayList<IPoint3d>) model.getMap().get("Points"));
@@ -198,15 +199,13 @@ public class DiscreteCrossSectionController extends Controller {
 
   }
 
-  /**
-   * @return the view
-   */
   @Override
   public DiscreteCrossSectionView getView() {
     return view;
   }
 
   /**
+   * Sets the view.
    * @param view the view to set
    */
   public void setView(DiscreteCrossSectionView view) {
@@ -214,6 +213,7 @@ public class DiscreteCrossSectionController extends Controller {
   }
 
   /**
+   * Returns the model.
    * @return the model
    */
   public DiscreteCrossSectionModel getDiscreteCrossSectionModel() {
@@ -221,6 +221,7 @@ public class DiscreteCrossSectionController extends Controller {
   }
 
   /**
+   * Sets the model.
    * @param model the model to set
    */
   public void setModel(DiscreteCrossSectionModel model) {
@@ -229,6 +230,7 @@ public class DiscreteCrossSectionController extends Controller {
   }
 
   /**
+   * Returns the discretizationComposer.
    * @return the discretizationComposer
    */
   public DiscretizationComposer getDiscretizationComposer() {
@@ -236,6 +238,7 @@ public class DiscreteCrossSectionController extends Controller {
   }
 
   /**
+   * Sets the discretizationComposer.
    * @param discretizationComposer the discretizationComposer to set
    */
   public void setDiscretizationComposer(DiscretizationComposer discretizationComposer) {
@@ -243,6 +246,7 @@ public class DiscreteCrossSectionController extends Controller {
   }
 
   /**
+   * Returns the materialPointComposer.
    * @return the materialPointComposer
    */
   public MaterialPointComposer getMaterialPointComposer() {
@@ -250,6 +254,7 @@ public class DiscreteCrossSectionController extends Controller {
   }
 
   /**
+   * Sets the materialPointComposer.
    * @param materialPointComposer the materialPointComposer to set
    */
   public void setMaterialPointComposer(MaterialPointComposer materialPointComposer) {
@@ -257,6 +262,7 @@ public class DiscreteCrossSectionController extends Controller {
   }
 
   /**
+   * Returns the drawable.
    * @return the drawable
    */
   public GLAutoDrawable getDrawable() {
@@ -264,6 +270,7 @@ public class DiscreteCrossSectionController extends Controller {
   }
 
   /**
+   * Sets the drawable.
    * @param drawable the drawable to set
    */
   public void setDrawable(GLAutoDrawable drawable) {

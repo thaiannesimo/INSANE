@@ -41,7 +41,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a PolarVonMisesConstMod.
- * 
  * @author Jamile Fuina
  * @since 16/11/2005
  */
@@ -59,8 +58,7 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
   public static final String INC_PLASTIC_MULTIPLIER = "INC_PLASTIC_MULTIPLIER";
 
   /**
-   * The derivative of yield surface w.r.t. stress used in associative
-   * plasticity.
+   * The derivative of yield surface w.r.t. stress used in associative plasticity.
    */
   public static final String DF_DSIG = "DF_DSIG";
 
@@ -87,10 +85,8 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
     IMatrix c1 = c.inverse();
     IMatrix h1 = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
     IMatrix h = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
-    double coeff = 1.5 * ((Double) hm.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue()
-        / (((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.YIELDING).doubleValue()
-            + ((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue()
-                * ((Double) hm.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER)).doubleValue());
+    double coeff = 1.5 * ((Double) hm.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue() / (((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.YIELDING).doubleValue()
+        + ((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue() * ((Double) hm.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER)).doubleValue());
     IMatrix p = ((Micromorphic) am).getPMatrix();
     p.scale(coeff);
     h1.add(c1, p);
@@ -98,12 +94,9 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
     IVector hdFdSig = h.mul(((IVector) hm.get(PolarVonMisesConstModel.DF_DSIG)));
     double denom = ((IVector) hm.get(PolarVonMisesConstModel.DF_DSIG)).dot(hdFdSig);
     double sigmaBarra = ((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.YIELDING).doubleValue()
-        + ((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue()
-            * ((Double) hm.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER)).doubleValue();
-    denom += ((((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue())
-        * sigmaBarra)
-        / (sigmaBarra - (((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue())
-            * ((Double) hm.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue());
+        + ((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue() * ((Double) hm.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER)).doubleValue();
+    denom += ((((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue()) * sigmaBarra) / (sigmaBarra
+        - (((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue()) * ((Double) hm.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue());
     for (int i = 0; i < am.getNumberOfInternalVariables(); i++) {
       for (int j = 0; j < am.getNumberOfInternalVariables(); j++) {
         ct.setElement(i, j, h.getElement(i, j) - (hdFdSig.getElement(i) * hdFdSig.getElement(j) / denom));
@@ -119,8 +112,7 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
   }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector et, AnalysisModel am, Material mat, HashMap<Object, Object> mp,
-      HashMap<Object, Object> previous) throws Exception {
+  public IVector mountDualInternalVariableVector(IVector et, AnalysisModel am, Material mat, HashMap<Object, Object> mp, HashMap<Object, Object> previous) throws Exception {
     this.check(am, mat);
     IVector ep = ((IVector) ((IVector) previous.get(PolarVonMisesConstModel.PLASTIC_DEFORM)).clone());
     mp.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER, previous.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER));
@@ -135,23 +127,18 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
       double denom = ((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue();
       for (int i = 0; i < am.getNumberOfInternalVariables(); i++) {
         for (int j = 0; j < am.getNumberOfInternalVariables(); j++) {
-          denom += ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).getElement(i) * c.getElement(i, j)
-              * ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).getElement(j);
+          denom += ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).getElement(i) * c.getElement(i, j) * ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).getElement(j);
         }
       }
       mp.put(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER, f / denom);
       mp.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER,
-          ((Double) mp.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER)).doubleValue()
-              + ((Double) mp.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue());
+          ((Double) mp.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER)).doubleValue() + ((Double) mp.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue());
       for (int i = 0; i < am.getNumberOfInternalVariables(); i++) {
         for (int j = 0; j < am.getNumberOfInternalVariables(); j++) {
-          stress.setElement(i,
-              stress.getElement(i) - ((Double) mp.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue()
-                  * c.getElement(i, j) * ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).getElement(j));
+          stress.setElement(i, stress.getElement(i)
+              - ((Double) mp.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue() * c.getElement(i, j) * ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).getElement(j));
         }
-        ep.setElement(i,
-            ep.getElement(i) + ((Double) mp.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue()
-                * ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).getElement(i));
+        ep.setElement(i, ep.getElement(i) + ((Double) mp.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue() * ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).getElement(i));
       }
       mp.put(PolarVonMisesConstModel.PLASTIC_DEFORM, ep);
     } else {
@@ -174,18 +161,37 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
   }
 
   @Override
+  public void check(Material mat) throws MaterialNotValid {
+    if (!(mat instanceof PolarVonMises)) {
+      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
+    }
+  }
+
+  /**
+   * check.
+   * @param am am
+   * @param mat mat
+   * @throws Exception Exception
+   */
+  private void check(AnalysisModel am, Material mat) throws Exception {
+    try {
+      this.check(am);
+      this.check(mat);
+    } catch (AnalysisModelNotValid e) {
+      e.printStackTrace();
+      throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
+    } catch (MaterialNotValid e) {
+      e.printStackTrace();
+      throw new Exception("Error MaterialNotValid: " + e.getLocalizedMessage());
+    }
+  }
+
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress) {
       return true;
     }
     return false;
-  }
-
-  @Override
-  public void check(Material mat) throws MaterialNotValid {
-    if (!(mat instanceof PolarVonMises)) {
-      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
-    }
   }
 
   @Override
@@ -199,10 +205,10 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
       e.printStackTrace();
     }
     previous.put(PolarVonMisesConstModel.PLASTIC_DEFORM, new IVector(am.getNumberOfInternalVariables()));
-    previous.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER, new Double(0.0));
+    previous.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER, 0.0);
     cv.put(PolarVonMisesConstModel.PLASTIC_DEFORM, new IVector(am.getNumberOfInternalVariables()));
-    cv.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER, new Double(0.0));
-    cv.put(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER, new Double(0.0));
+    cv.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER, 0.0);
+    cv.put(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER, 0.0);
     cv.put(PolarVonMisesConstModel.DF_DSIG, new IVector(am.getNumberOfInternalVariables()));
   }
 
@@ -224,9 +230,7 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
   }
 
   /**
-   * Returns the yield function value from a given state of stress and internal
-   * variable.
-   * 
+   * Returns the yield function value from a given state of stress and internal variable.
    * @param s s
    * @param am am
    * @param mat mat
@@ -242,16 +246,13 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
       }
     }
     j2 *= 0.5;
-    double f = Math.sqrt(3.0 * j2)
-        - (((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.YIELDING).doubleValue()
-            + ((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue()
-                * ((Double) mp.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER)).doubleValue());
+    double f = Math.sqrt(3.0 * j2) - (((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.YIELDING).doubleValue()
+        + ((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue() * ((Double) mp.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER)).doubleValue());
     return f;
   }
 
   /**
    * Returns the gradient of yield surface w.r.t. the stress components.
-   * 
    * @param s s
    * @param am am
    * @param mp mp
@@ -269,30 +270,9 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
     for (int i = 0; i < am.getNumberOfInternalVariables(); i++) {
       ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).setElement(i, 0.0);
       for (int j = 0; j < am.getNumberOfInternalVariables(); j++) {
-        ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).setElement(i,
-            ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).getElement(i) + p.getElement(i, j) * s.getElement(j));
+        ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).setElement(i, ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).getElement(i) + p.getElement(i, j) * s.getElement(j));
       }
-      ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).setElement(i,
-          ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).getElement(i) * factor);
-    }
-  }
-
-  /**
-   * 
-   * @param am am
-   * @param mat mat
-   * @throws Exception Exception
-   */
-  private void check(AnalysisModel am, Material mat) throws Exception {
-    try {
-      this.check(am);
-      this.check(mat);
-    } catch (AnalysisModelNotValid e) {
-      e.printStackTrace();
-      throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
-    } catch (MaterialNotValid e) {
-      e.printStackTrace();
-      throw new Exception("Error MaterialNotValid: " + e.getLocalizedMessage());
+      ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).setElement(i, ((IVector) mp.get(PolarVonMisesConstModel.DF_DSIG)).getElement(i) * factor);
     }
   }
 

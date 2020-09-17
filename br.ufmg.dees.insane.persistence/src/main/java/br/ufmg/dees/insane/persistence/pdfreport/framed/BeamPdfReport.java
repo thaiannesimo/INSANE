@@ -28,16 +28,13 @@ package br.ufmg.dees.insane.persistence.pdfreport.framed;
 
 /**
  * A class to create a pdf report file from a INSANE xml file for a beam model.
- * 
  * @author Pitangueira, Roque Luiz.
  * @since 21.05.2011
  */
 public class BeamPdfReport extends FramedModelPdfReport {
 
   /**
-   * Constructs an instance of PDFReport for a beam model and initializes the
-   * xml root and name space.
-   * 
+   * Constructs an instance of PDFReport for a beam model and initializes the xml root and name space.
    * @param xmlFile The xml file name
    * @param pdfFile The report pdf file
    */
@@ -46,18 +43,14 @@ public class BeamPdfReport extends FramedModelPdfReport {
   }
 
   /**
-   * Constructs an instance of PDFReport for beam model and initializes the xml
-   * root and name space.
-   * 
+   * Constructs an instance of PDFReport for beam model and initializes the xml root and name space.
    * @param xmlFile The xml file name
    */
   public BeamPdfReport(String xmlFile) {
     super(xmlFile);
   }
 
-  /**
-   * @return the displacementLabels
-   */
+  @Override
   public String[] getDisplacementLabels() {
     String[] s = new String[2];
     s[0] = "Dy";
@@ -65,9 +58,7 @@ public class BeamPdfReport extends FramedModelPdfReport {
     return s;
   }
 
-  /**
-   * @return the displacementLabels
-   */
+  @Override
   public String[] getForceLabels() {
     String[] s = new String[2];
     s[0] = "Fy";

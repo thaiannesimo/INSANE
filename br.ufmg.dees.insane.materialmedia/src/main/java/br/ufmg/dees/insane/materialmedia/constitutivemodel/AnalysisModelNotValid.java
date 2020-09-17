@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 /**
  * Class representing AnalysisModelNotValid.
- * 
  * @author Roque Pitangueira
  * @since Nov 17, 2005
  */
@@ -45,7 +44,6 @@ public class AnalysisModelNotValid extends Exception {
 
   /**
    * Constructs a new AnalysisModelNotValid.
-   * 
    * @param message The Analysis not valid message
    */
   public AnalysisModelNotValid(String message) {

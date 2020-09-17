@@ -39,9 +39,6 @@ import com.itextpdf.text.Rectangle;
 import com.itextpdf.text.pdf.PdfPCell;
 import com.itextpdf.text.pdf.PdfPTable;
 
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.impl.builder.StAXOMBuilder;
-
 import java.io.FileInputStream;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -54,18 +51,19 @@ import java.util.StringTokenizer;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamReader;
 
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 /**
  * A class with public methods to help pdf creation.
- * 
  * @author Pitangueira, Roque Luiz
  * @since 21.05.2011
- *
  */
 public class PdfReportTools {
 
   /**
    * The report text font: HELVETICA, 12pt.
-   * 
    * @return The report text font.
    */
   public static Font normalFont() {
@@ -74,7 +72,6 @@ public class PdfReportTools {
 
   /**
    * The report text bold font: HELVETICA, 12pt.
-   * 
    * @return The report text bold font
    */
   public static Font boldFont() {
@@ -83,7 +80,6 @@ public class PdfReportTools {
 
   /**
    * The report title font: HELVETICA, 15pt, bold.
-   * 
    * @return The report title font
    */
   public static Font titleFont() {
@@ -92,7 +88,6 @@ public class PdfReportTools {
 
   /**
    * The report table font: HELVETICA, 10pt, bold.
-   * 
    * @return The report title font
    */
   public static Font tableFont() {
@@ -101,7 +96,6 @@ public class PdfReportTools {
 
   /**
    * Formats a number as floating point.
-   * 
    * @param d The number.
    * @param nd The number of digits.
    * @return The number in floating point format.
@@ -115,7 +109,6 @@ public class PdfReportTools {
 
   /**
    * Formats a number in scientific notation.
-   * 
    * @param d The number.
    * @param nd The number of decimal digits.
    * @return The number in scientific notation.
@@ -129,7 +122,6 @@ public class PdfReportTools {
 
   /**
    * Creates a table with some data from xml.
-   * 
    * @param dataNode The oxiom element with the data
    * @return A table with some data from xml.
    */
@@ -166,8 +158,7 @@ public class PdfReportTools {
 
   /**
    * Creates a table with some data from xml.
-   * 
-   * @param dataNode The oxiom element with the data
+   * @param dataNode The axiom element with the data
    * @param map The line titles
    * @return A table with some data from xml.
    */
@@ -210,38 +201,7 @@ public class PdfReportTools {
   }
 
   /**
-   * Creates a text describing some data from xml.
-   * 
-   * @param dataNode The oxiom element with the data
-   * @param map The data titles
-   * @return A text describing some data from xml.
-   */
-  @SuppressWarnings("rawtypes")
-  public static String getEnumeration(OMElement dataNode, HashMap<String, String> map) {
-    OMElement xmlElement = dataNode.getFirstElement();
-    String s;
-    String enumeration = "\n";
-    if (!(xmlElement == null)) {
-      Iterator it = dataNode.getChildElements();
-      while (it.hasNext()) {
-        OMElement data = (OMElement) it.next();
-        s = data.getText();
-        StringTokenizer stk = new StringTokenizer(s, " ");
-        int cont = stk.countTokens();
-        s = data.getQName().getLocalPart();
-        enumeration += map.get(s) + " = ";
-        for (int i = 0; i < cont; i++) {
-          s = stk.nextToken();
-          enumeration += s + ";\n";
-        }
-      }
-    }
-    return enumeration;
-  }
-
-  /**
    * Creates a table with some data from xml.
-   * 
    * @param dataNodes The oxiom elements with the data
    * @return A table with some data from xml.
    */
@@ -277,7 +237,6 @@ public class PdfReportTools {
 
   /**
    * Creates a table with some data from xml.
-   * 
    * @param titles The titles of the table lines
    * @param dataNodes The oxiom elements with the data
    * @return A table with some data from xml.
@@ -314,8 +273,36 @@ public class PdfReportTools {
   }
 
   /**
+   * Creates a text describing some data from xml.
+   * @param dataNode The axiom element with the data
+   * @param map The data titles
+   * @return A text describing some data from xml.
+   */
+  @SuppressWarnings("rawtypes")
+  public static String getEnumeration(OMElement dataNode, HashMap<String, String> map) {
+    OMElement xmlElement = dataNode.getFirstElement();
+    String s;
+    String enumeration = "\n";
+    if (!(xmlElement == null)) {
+      Iterator it = dataNode.getChildElements();
+      while (it.hasNext()) {
+        OMElement data = (OMElement) it.next();
+        s = data.getText();
+        StringTokenizer stk = new StringTokenizer(s, " ");
+        int cont = stk.countTokens();
+        s = data.getQName().getLocalPart();
+        enumeration += map.get(s) + " = ";
+        for (int i = 0; i < cont; i++) {
+          s = stk.nextToken();
+          enumeration += s + ";\n";
+        }
+      }
+    }
+    return enumeration;
+  }
+
+  /**
    * A method to get a PdfPCell already formated.
-   * 
    * @param s The PdfPCell text
    * @return The PdfPCell
    */
@@ -331,7 +318,6 @@ public class PdfReportTools {
 
   /**
    * A method to get a PdfPCell already formated.
-   * 
    * @param s The PdfPCell text
    * @param bgColor True if the cell has a light gray background color
    * @return The PdfPCell
@@ -350,48 +336,7 @@ public class PdfReportTools {
   }
 
   /**
-   * Reads the root element from a xml file.
-   * 
-   * @param filename The File Name that will be read
-   * @return The xml file root element - an Axiom OMElement object
-   * @throws Exception An Exception can be thrown
-   */
-  public static OMElement readXmlFile(String filename) throws Exception {
-    // create the parser
-    XMLStreamReader parser;
-    try {
-      // Validates The XML file
-      String validationMsg = ValidateSaxStream.validateXml("file:///" + filename);
-      if (validationMsg.startsWith("Not validated!")) {
-        throw new Exception(validationMsg);
-      }
-      parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
-      // create the builder
-      StAXOMBuilder builder = new StAXOMBuilder(parser);
-      // create the document element
-      OMElement elem = builder.getDocumentElement();
-      return elem;
-    } catch (Exception e) {
-      throw new Exception(e.getLocalizedMessage());
-    }
-  }
-
-  /**
    * A method to get a PdfPCell already formated.
-   * 
-   * @return The PdfPCell
-   */
-  public static PdfPCell getEmptyCell() {
-    Chunk c = new Chunk("");
-    Phrase p = new Phrase(c);
-    PdfPCell cell = new PdfPCell(p);
-    cell.setBorder(Rectangle.NO_BORDER);
-    return cell;
-  }
-
-  /**
-   * A method to get a PdfPCell already formated.
-   * 
    * @param s The PdfPCell text
    * @param bgColor True if the cell has a light gray background color
    * @param span The column span
@@ -408,6 +353,44 @@ public class PdfReportTools {
       cell.setBackgroundColor(new BaseColor(217, 217, 217));
     }
     cell.setColspan(span);
+    return cell;
+  }
+  
+  /**
+   * Reads the root element from a xml file.
+   * @param filename The File Name that will be read
+   * @return The xml file root element - an Axiom OMElement object
+   * @throws Exception An Exception can be thrown
+   */
+  public static OMElement readXmlFile(String filename) throws Exception {
+    // create the parser
+    XMLStreamReader parser;
+    try {
+      // Validates The XML file
+      String validationMsg = ValidateSaxStream.validateXml("file:///" + filename);
+      if (validationMsg.startsWith("Not validated!")) {
+        throw new Exception(validationMsg);
+      }
+      parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
+      // create the builder
+      OMXMLParserWrapper builder = OMXMLBuilderFactory.createStAXOMBuilder(parser);
+      // create the document element
+      OMElement elem = builder.getDocumentElement();
+      return elem;
+    } catch (Exception e) {
+      throw new Exception(e.getLocalizedMessage());
+    }
+  }
+
+  /**
+   * A method to get a PdfPCell already formated.
+   * @return The PdfPCell
+   */
+  public static PdfPCell getEmptyCell() {
+    Chunk c = new Chunk("");
+    Phrase p = new Phrase(c);
+    PdfPCell cell = new PdfPCell(p);
+    cell.setBorder(Rectangle.NO_BORDER);
     return cell;
   }
 

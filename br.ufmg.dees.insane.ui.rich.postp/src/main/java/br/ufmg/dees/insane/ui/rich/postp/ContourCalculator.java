@@ -34,6 +34,7 @@ import java.util.LinkedList;
 import java.util.Locale;
 
 /**
+ * ContourCalculator.
  * @author Penna, S.S. Pitangueira, Roque
  * @since 28/10/2006
  */
@@ -104,8 +105,8 @@ public class ContourCalculator {
     f.setGroupingUsed(false);
     f.setMaximumFractionDigits(digits);
 
-    vMax = new Double(f.format(vMax));
-    vMin = new Double(f.format(vMin));
+    vMax = Double.parseDouble(f.format(vMax));
+    vMin = Double.parseDouble(f.format(vMin));
 
     double delta = (vMax - vMin) / (this.numContoursColors - 1);
     LinkedList<Double> contourLimits = new LinkedList<Double>();
@@ -154,11 +155,11 @@ public class ContourCalculator {
       levelA = level;
     }
 
-    int[] levelsAB = new int[2];
-    levelsAB[0] = levelA;
-    levelsAB[1] = levelB;
+    int[] levelsAb = new int[2];
+    levelsAb[0] = levelA;
+    levelsAb[1] = levelB;
 
-    return levelsAB;
+    return levelsAb;
   }
 
   /**
@@ -236,9 +237,10 @@ public class ContourCalculator {
     f = NumberFormat.getNumberInstance(Locale.UK);
     f.setGroupingUsed(false);
     f.setMaximumFractionDigits(digits);
-    resp = new Double(f.format(resp));
+    resp = Double.parseDouble(f.format(resp));
 
-    int levelA, levelB;
+    int levelA;
+    int levelB;
     if (this.numContoursColors < 1) {
       return;
     }

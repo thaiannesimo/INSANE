@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
+import br.ufmg.dees.insane.persistence.heds.PersistenceHalfEdgeAsXml;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 import java.io.File;
@@ -56,7 +56,6 @@ public class ImportPostpXmlCommand implements Command {
   private InsaneInterface owner;
   private JFileChooser fileChooser = new JFileChooser();
   private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
-  // private PostpModel postpModelMesh;
   private boolean validFile;
   private SetPathLoadingFilesCommand setPath;
 
@@ -87,7 +86,7 @@ public class ImportPostpXmlCommand implements Command {
   /**
    * Calls the file chooser an encode the fem model as a XML file.
    * 
-   * @throws Exception
+   * @throws Exception Exception
    */
   public void execute() {
     validFile = false;

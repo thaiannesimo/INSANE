@@ -31,10 +31,17 @@ import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAbaqusFilesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAnsysFilesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGfemXmlCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGmshMeshFileCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportMeshlessNodesCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.AttributesCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.MeshModelCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.NewProcessorCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.NewStartMenuCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.OpenCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.OpenMeshCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.PostProcessorCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.dialog.NewStartMenuDialog;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeoCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXmlCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
 
@@ -101,14 +108,15 @@ public class Insane {
     frame.getItemOpen().setCommand(new OpenCommand(frame));
     frame.getItemOpenGeometry().setCommand(new OpenGeoCommand(frame));
     frame.getItemOpenMesh().setCommand(new OpenMeshCommand(frame));
-    frame.getItemOpenJOGLResults().setVisible(false);
+    frame.getItemOpenJoglResults().setVisible(false);
     frame.getItemSave().setVisible(false);
     frame.getItemSaveAs().setVisible(false);
     frame.getItemOpenAttributes().setCommand(new ImportGfemXmlCommand(frame));
     frame.getItemAnsysToInsaneFiles().setCommand(new ImportAnsysFilesCommand(frame));
     frame.getItemAbaqusToInsaneFiles().setCommand(new ImportAbaqusFilesCommand(frame));
     frame.getItemMeshlessnodes().setCommand(new ImportMeshlessNodesCommand(frame));
-    frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXmlCommand(frame));
+    frame.getItemGmshToInsane().setCommand(new ImportGmshMeshFileCommand(frame));
+    frame.getItemLoadPostpXmlFile().setCommand(new LoadPostpXmlCommand(frame));
     frame.getItemOpenLinearAnalysisResults().setCommand(new ImportPostpXmlCommand(frame));
     frame.getItemOpenInfluenceLine().setCommand(new LoadPostpXmlCommand(frame));
     frame.getItemOpenModalAnalysisResults().setCommand(new LoadPostpXmlCommand(frame));
@@ -125,7 +133,7 @@ public class Insane {
    * @param args The arguments
    */
   public static void main(String[] args) {
-//    settingLibraryPath();
+    //settingLibraryPath();
     Locale currentLocale = getLocale();
     try {
       splash = SplashScreen.getInstance();
@@ -177,10 +185,10 @@ public class Insane {
       // Internationalizing Swing Elements for portuguese
       if (currentLocale.getLanguage().equals(new Locale("pt", "", "").getLanguage())) {
         // ColorChooser
-        UIManager.put("ColorChooser.sampleText", "Texto Exemplo");
+        UIManager.put("ColorChooser.sampleText", "Texto exemplo");
         UIManager.put("ColorChooser.swatchesNameText", "Escolher");
         UIManager.put("ColorChooser.resetText", "Restaurar");
-        UIManager.put("ColorChooser.previewText", "Pr\u00e9-Visualizar");
+        UIManager.put("ColorChooser.previewText", "Pré-visualizar");
         UIManager.put("ColorChooser.cancelText", "Cancelar");
         UIManager.put("ColorChooser.swatchesRecentText", "Recentes:");
         UIManager.put("ColorChooser.rgbBlueText", "Azul");
@@ -188,45 +196,46 @@ public class Insane {
         UIManager.put("ColorChooser.rgbRedText", "Vermelho");
         // OptionPane
         UIManager.put("OptionPane.cancelButtonText", "Cancelar");
-        UIManager.put("OptionPane.noButtonText", "N\u00e3o");
+        UIManager.put("OptionPane.noButtonText", "Não");
         UIManager.put("OptionPane.okButtonText", "OK");
         UIManager.put("OptionPane.yesButtonText", "Sim");
         // FileChooser
         UIManager.put("FileChooser.acceptAllFileFilterText", "Todos os Arquivos (*.*)");
         UIManager.put("FileChooser.cancelButtonText", "Cancelar");
-        UIManager.put("FileChooser.cancelButtonToolTipText", "Abortar di\u00e1logo de escolha de arquivos");
+        UIManager.put("FileChooser.cancelButtonToolTipText", "Abortar diálogo de escolha de arquivos");
         UIManager.put("FileChooser.detailsViewButtonAccessibleName", "Detalhes");
         UIManager.put("FileChooser.detailsViewButtonToolTipText", "Detalhes");
-        UIManager.put("FileChooser.directoryDescriptionText", "Diret\u00f3rio");
-        UIManager.put("FileChooser.fileDescriptionText", "Arquivo Gen\u00e9rico");
-        UIManager.put("FileChooser.fileNameLabelText", "Nome do Arquivo:");
+        UIManager.put("FileChooser.directoryDescriptionText", "Diretório");
+        UIManager.put("FileChooser.fileDescriptionText", "Arquivo genérico");
+        UIManager.put("FileChooser.fileNameLabelText", "Nome do arquivo:");
         UIManager.put("FileChooser.filesOfTypeLabelText", "Arquivos do tipo:");
         UIManager.put("FileChooser.helpButtonText", "Ajuda");
-        UIManager.put("FileChooser.helpButtonToolTipText", "Ajuda do di\u00e1logo de escolha de arquivo");
+        UIManager.put("FileChooser.helpButtonToolTipText", "Ajuda do diálogo de escolha de arquivo");
         UIManager.put("FileChooser.homeFolderAccessibleName", "Home");
         UIManager.put("FileChooser.homeFolderToolTipText", "Home");
         UIManager.put("FileChooser.listViewButtonAccessibleName", "Listar");
         UIManager.put("FileChooser.listViewButtonToolTipText", "Listar");
         UIManager.put("FileChooser.lookInLabelText", "Procurar em:");
         UIManager.put("FileChooser.saveInLabelText", "Salvar em:");
-        UIManager.put("FileChooser.newFolderAccessibleNam", "Nova Pasta");
+        UIManager.put("FileChooser.newFolderAccessibleNam", "Nova pasta");
         UIManager.put("FileChooser.newFolderErrorText", "Erro ao criar nova pasta:");
-        UIManager.put("FileChooser.newFolderToolTipText", "Criar Nova Pasta");
+        UIManager.put("FileChooser.newFolderToolTipText", "Criar nova pasta");
         UIManager.put("FileChooser.openButtonText", "Abrir");
         UIManager.put("FileChooser.openButtonToolTipText", "Abrir arquivo selecionado");
         UIManager.put("FileChooser.saveButtonText", "Salvar");
         UIManager.put("FileChooser.saveButtonToolTipText", "Salvar arquivo selecionado");
         UIManager.put("FileChooser.updateButtonText", "Atualizar");
-        UIManager.put("FileChooser.updateButtonToolTipText", "Atualizar lista de diret\u00f3rios");
+        UIManager.put("FileChooser.updateButtonToolTipText", "Atualizar lista de diretórios");
         UIManager.put("FileChooser.upFolderAccessibleName", "Acima");
-        UIManager.put("FileChooser.upFolderToolTipText", "Um n\u00edvel acima");
+        UIManager.put("FileChooser.upFolderToolTipText", "Um nível acima");
       }
     } catch (Exception e) {
+      //does nothing
     }
     // setting system properties
     System.setProperty("sun.java2d.noddraw", "true");
     System.setProperty("sun.java2d.ddforcevram", "false");
-    System.setProperty("jogamp.gluegen.UseTempJarCache", "false");
+    //System.setProperty("jogamp.gluegen.UseTempJarCache", "false");
 
     new Insane(currentLocale);
   }
@@ -292,10 +301,10 @@ public class Insane {
     System.out.println(
         "User: " + System.getProperty("user.name") + " has a home directory at: " + System.getProperty("user.home"));
     System.out.println("Desktop environment appears to be: " + System.getProperty("sun.desktop"));
-    File[] roots = File.listRoots();
     System.out.println("Filesystem Information.");
     System.out.println("Temp directory is: " + System.getProperty("java.io.tmpdir"));
     System.out.println();
+    File[] roots = File.listRoots();
     for (File root : roots) {
       System.out.println("File system root path: " + root.getAbsolutePath());
       System.out.println("Total space (Megabytes): " + root.getTotalSpace() / 1048576);
@@ -307,7 +316,7 @@ public class Insane {
     System.out.println(System.getProperty("java.class.path"));
     System.out.println(System.getProperty("os.arch"));
     System.out.println(System.getProperty("os.name"));
-    
+
     try {
       Class<ClassLoader> clazz = ClassLoader.class;
       Field field = clazz.getDeclaredField("sys_paths");
@@ -332,14 +341,16 @@ public class Insane {
 
         if (os.contains("windows") || os.contains("Windows")) {
           if (arq.contains("64")) {
-            System.loadLibrary("jogl_desktop"); // para windows 64 bits
+            System.loadLibrary("libinsaneumfpack_win64"); // para windows 64 bits
+            System.loadLibrary("libinsaneflame_win64");
           }
         }
-        // if (os.contains("linux") || os.contains("Linux")) {
-        // if (arq.contains("64")) {
-        // System.loadLibrary("libjogl_desktop"); // para linux 64 bits
-        // }
-        // }
+        if (os.contains("linux") || os.contains("Linux")) {
+          if (arq.contains("64")) {
+            System.loadLibrary("libinsaneumfpack");
+            System.loadLibrary("libinsaneflame"); // para linux 64 bits
+          }
+        }
 
       } finally {
         field.set(clazz, original);

@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for the element Contact Q4.
- * 
  * @author Saulo Silvestre, Samuel Penna, Roque Pitangueira
  * @since September 2012.
  */

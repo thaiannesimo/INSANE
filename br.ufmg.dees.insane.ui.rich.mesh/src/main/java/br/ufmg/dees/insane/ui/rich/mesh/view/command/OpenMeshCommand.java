@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.persistence.HedsPersistence;
+import br.ufmg.dees.insane.persistence.heds.HedsPersistence;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 
 import java.io.File;
@@ -56,6 +56,7 @@ public class OpenMeshCommand implements Command {
   private HalfEdgeDataStructure heds;
 
   /**
+   * OpenMeshCommand.
    * @param parent parent interface.
    */
   public OpenMeshCommand(InsaneInternalInterface parent) {
@@ -65,7 +66,8 @@ public class OpenMeshCommand implements Command {
   }
 
   /**
-   * @param owner insane interface
+   * Constructor.
+   * @param owner owner InternalInterface
    */
   public OpenMeshCommand(InsaneInterface owner) {
     this.owner = owner;
@@ -103,6 +105,8 @@ public class OpenMeshCommand implements Command {
 
         this.parent = new InternalInterfacePlaneMesh();
         this.owner.addInternalFrame(parent);
+        this.parent.setPath(newdirPath.getParent());
+        this.parent.setModelName(newdirPath.getName().replaceFirst(".imesh", ""));
         (((IView) parent.getView()).getController()).setModel(heds);
         (((IView) parent.getView()).getController()).fit();
         ((IView) parent.getView()).getDrawingArea().recompose();

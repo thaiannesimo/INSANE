@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.solution;
 
 /**
  * An interface defining a modal solution.
- * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since July 2008
  */
@@ -42,62 +41,75 @@ public interface DynamicNonLinearSolution {
   public static final byte BOTH = 3;
 
   /**
+   * Returns the iterationMethod.
    * @return the iterationMethod
    */
   public String getIterationMethod();
 
   /**
+   * Sets the iterationMethod.
    * @param iterationMethod the iterationMethod to set
    */
   public void setIterationMethod(String iterationMethod);
 
   /**
+   * Returns the tolerance.
    * @return the tolerance
    */
   public double getTolerance();
 
   /**
+   * Sets the tolerance.
    * @param tolerance the tolerance to set
    */
   public void setTolerance(double tolerance);
 
   /**
+   * Returns the currentIteration.
    * @return the currentIteration
    */
   public int getCurrentIteration();
 
   /**
+   * Sets the currentIteration.
    * @param currentIteration the currentIteration to set
    */
   public void setCurrentIteration(int currentIteration);
 
   /**
+   * Returns the numMaxIterations.
    * @return the numMaxIterations
    */
   public int getNumMaxIterations();
 
   /**
+   * Sets the numMaxIterations.
    * @param numMaxIterations the numMaxIterations to set
    */
   public void setNumMaxIterations(int numMaxIterations);
 
   /**
+   * Returns if convergence was reached.
    * @return if convergence was reached
    */
   public boolean getConvergence();
 
   /**
+   * Returns last iteration error.
    * @return last iteration error
    */
   public double getError();
 
   /**
+   * Returns the convType.
    * @return the convType
    */
   public byte getConvType();
 
   /**
+   * Sets the convType.
    * @param convType the convType to set
    */
   public void setConvType(byte convType);
+  
 }

@@ -39,9 +39,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A class which is responsible for 2D strongly singular integrations of
- * triangular elements.
- * 
+ * A class which is responsible for 2D strongly singular integrations of triangular elements.
  * @author Rodrigo Peixoto
  * @since May 2013
  */
@@ -50,14 +48,9 @@ public class Strongly2DSemiAnalyticalTelles extends BemIntegrator {
   @Override
   public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
-    // (* J. C. F. Telles. The Boundary Element Method Applied to Inelastic
-    // Problems - Lecture
-    // Notes in Engineering. Edited by C. A. Brebbia and S. A. Orszag.
-    // Springer-Verlag, 1983.
+    // (* J. C. F. Telles. The Boundary Element Method Applied to Inelastic Problems - Lecture
+    // Notes in Engineering. Edited by C. A. Brebbia and S. A. Orszag. Springer-Verlag, 1983.
     // See Chapter 4, Section 4.7, pages 130-139. *)
-
-    ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
-    ArrayList<Double> gaussWeights = new ArrayList<Double>();
 
     Shape shape = e.getShape();
     HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
@@ -68,8 +61,7 @@ public class Strongly2DSemiAnalyticalTelles extends BemIntegrator {
     int numCol = coefficients.getNumCol();
     coefficients.setSize(numRow, numCol * iNodesPerElem);
 
-    // (* iSingularNode represents node Gamma in Figure 4.7.2 of the reference
-    // *)
+    // (* iSingularNode represents node Gamma in Figure 4.7.2 of the reference *)
 
     int iSingularNode = e.coincidesWithWhichIncidence(cp);
 
@@ -78,12 +70,11 @@ public class Strongly2DSemiAnalyticalTelles extends BemIntegrator {
     // (* Eqs. 4.7.4 *)
 
     IVector a = new IVector(3);
-    IVector b = new IVector(3);
-
     a.setElement(0, e.getIncidence().get(2).getX() - e.getIncidence().get(1).getX());
     a.setElement(1, e.getIncidence().get(0).getX() - e.getIncidence().get(2).getX());
     a.setElement(2, e.getIncidence().get(1).getX() - e.getIncidence().get(0).getX());
 
+    IVector b = new IVector(3);
     b.setElement(0, e.getIncidence().get(1).getY() - e.getIncidence().get(2).getY());
     b.setElement(1, e.getIncidence().get(2).getY() - e.getIncidence().get(0).getY());
     b.setElement(2, e.getIncidence().get(0).getY() - e.getIncidence().get(1).getY());
@@ -129,9 +120,11 @@ public class Strongly2DSemiAnalyticalTelles extends BemIntegrator {
 
     double jac = Math.abs(phi2 - phi1) / 2.0;
 
-    // (* Evaluation of Eqs. 4.7.14 and 4.7.15 for construction of coefficients
-    // IMatrix. *)
+    // (* Evaluation of Eqs. 4.7.14 and 4.7.15 for construction of coefficients IMatrix. *)
 
+    ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
+    ArrayList<Double> gaussWeights = new ArrayList<Double>();
+    
     IntegrationPoint.fillArrayWithIntegrationPoints(1, 25, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
     for (int i = 0; i < gaussPoints.size(); i++) {
@@ -147,13 +140,9 @@ public class Strongly2DSemiAnalyticalTelles extends BemIntegrator {
 
       IVector vNormal = new IVector(2);
 
-      IMatrix kernel = fs.getKernel(key, cp.getPoint(),
-          getAuxiliarPointForFSEvaluation(phi1, phi2, gaussPoint[0], cp.getPoint()), vNormal, materialvalues);
+      IMatrix kernel = fs.getKernel(key, cp.getPoint(), getAuxiliarPointForFsEvaluation(phi1, phi2, gaussPoint[0], cp.getPoint()), vNormal, materialvalues);
 
-      // double dist =
-      // cp.getPoint().distance(getAuxiliarPointForFSEvaluation(phi1, phi2,
-      // gaussPoint[0], cp.getPoint()));
-      //
+      // double dist = cp.getPoint().distance(getAuxiliarPointForFSEvaluation(phi1, phi2, gaussPoint[0], cp.getPoint()));
       // kernel.scale(dist);
 
       for (int k = 0; k < iNodesPerElem; k++) {
@@ -175,7 +164,6 @@ public class Strongly2DSemiAnalyticalTelles extends BemIntegrator {
 
   /**
    * Evaluates the angle phi from local natural coordinate.
-   * 
    * @param phi1 The first angle.
    * @param phi2 The second angle.
    * @param localNaturalCoord The natural coordinate.
@@ -191,16 +179,14 @@ public class Strongly2DSemiAnalyticalTelles extends BemIntegrator {
   }
 
   /**
-   * Determines an auxiliar point for evaluation of fundamental solutions given
-   * a local natural coordinate.
-   * 
+   * Determines an auxiliar point for evaluation of fundamental solutions given a local natural coordinate.
    * @param phi1 The first angle.
    * @param phi2 The second angle.
    * @param localNaturalCoord The natural coordinate.
    * @param cp The collocation point.
    * @return pAux The auxiliar point.
    */
-  public IPoint3d getAuxiliarPointForFSEvaluation(double phi1, double phi2, double localNaturalCoord, IPoint3d cp) {
+  public IPoint3d getAuxiliarPointForFsEvaluation(double phi1, double phi2, double localNaturalCoord, IPoint3d cp) {
 
     double phi = this.getPhi(phi1, phi2, localNaturalCoord);
     double dx = Math.cos(phi);

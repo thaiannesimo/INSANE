@@ -44,9 +44,7 @@ import java.util.ListIterator;
 
 /**
  * A class representing a distributed load.<br>
- * It may be a constant distributed load, a trapezoidal distributed load or a
- * triangular distributed load.
- * 
+ * It may be a constant distributed load, a trapezoidal distributed load or a triangular distributed load.
  * @author Flavio Fonseca, Roque Pitangueira, Guilherme Botelho
  * @since September 2003, modified May 2015
  */
@@ -55,8 +53,7 @@ public abstract class ElementLoad implements java.io.Serializable {
   private static final long serialVersionUID = 1L;
 
   /**
-   * An ArrayList containing the multiple PointLoads which form this
-   * ElementLoad.
+   * An ArrayList containing the multiple PointLoads which form this ElementLoad.
    */
   private final ArrayList<PointLoad> pointLoads;
 
@@ -72,7 +69,6 @@ public abstract class ElementLoad implements java.io.Serializable {
 
   /**
    * Constructs a new ElementLoad as a copy of the given one.
-   * 
    * @param el the ElementLoad to be copied
    */
   public ElementLoad(ElementLoad el) {
@@ -87,7 +83,6 @@ public abstract class ElementLoad implements java.io.Serializable {
 
   /**
    * Returns the number of loads of this ElementLoad.
-   * 
    * @return The number of loads of this ElementLoad.
    */
   public int getNumberOfLoads() {
@@ -96,7 +91,6 @@ public abstract class ElementLoad implements java.io.Serializable {
 
   /**
    * Returns the list of PointLoads of this ElementLoad.
-   * 
    * @return The list of PointLoads of this ElementLoad.
    */
   public ArrayList<PointLoad> getPointLoadsList() {
@@ -105,7 +99,6 @@ public abstract class ElementLoad implements java.io.Serializable {
 
   /**
    * Adds a PointLoad to this ElementLoad.
-   * 
    * @param a The PointLoad to be added.
    */
   public void add(PointLoad a) {
@@ -114,7 +107,6 @@ public abstract class ElementLoad implements java.io.Serializable {
 
   /**
    * Scales the load value of this PointLoad.
-   * 
    * @param factor The scaling factor.
    */
   public void scale(double factor) {
@@ -127,7 +119,6 @@ public abstract class ElementLoad implements java.io.Serializable {
 
   /**
    * Returns the function that describes the variation of this ElementLoad.
-   * 
    * @return the function that describes the variation of this ElementLoad
    */
   public Shape getShape() {
@@ -136,7 +127,6 @@ public abstract class ElementLoad implements java.io.Serializable {
 
   /**
    * Sets the function that describes the variation of this ElementLoad.
-   * 
    * @param shape the function to set
    */
   protected void setShape(Shape shape) {
@@ -149,9 +139,7 @@ public abstract class ElementLoad implements java.io.Serializable {
   public abstract void initShape();
 
   /**
-   * A method to transform this ElementLoad to a respective ElementValue,
-   * returning a new ElementValue.
-   * 
+   * A method to transform this ElementLoad to a respective ElementValue, returning a new ElementValue.
    * @return The ElementValue just created.
    */
   public ElementValue toElementValue() {

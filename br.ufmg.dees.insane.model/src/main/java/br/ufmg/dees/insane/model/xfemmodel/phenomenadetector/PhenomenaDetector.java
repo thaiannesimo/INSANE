@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.model.xfemmodel.phenomenadetector;
 
 /**
+ * PhenomenaDetector.
  * @author Kelson Wolff
- * 
  */
 public abstract class PhenomenaDetector implements java.io.Serializable {
 

@@ -38,8 +38,8 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
+ * Vertice.
  * @author Kelson Wolff
- * 
  */
 public class Vertice extends GeometryEntity {
 
@@ -59,7 +59,7 @@ public class Vertice extends GeometryEntity {
   private PiecewiseLinear myParent;
 
   /**
-   * 
+   * Constructor.
    */
   public Vertice() {
     coordinates = new double[3];
@@ -70,6 +70,7 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
+   * getCoordinates.
    * @return Returns the coordinates.
    */
   public double[] getCoordinates() {
@@ -77,6 +78,7 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
+   * getCoordinates.
    * @param i The position of the coordinate.
    * @return Returns the coordinates at position i.
    */
@@ -85,6 +87,7 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
+   * setCoordinates.
    * @param coordinates The coordinates to set.
    */
   public void setCoordinates(double[] coordinates) {
@@ -92,6 +95,7 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
+   * setCoordinates.
    * @param x The coordinate x to set.
    * @param y The coordinate y to set.
    */
@@ -101,6 +105,7 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
+   * getMyParent.
    * @return Returns the myParent.
    */
   public PiecewiseLinear getMyParent() {
@@ -108,44 +113,25 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
+   * setMyParent.
    * @param myParent The myParent to set.
    */
   public void setMyParent(PiecewiseLinear myParent) {
     this.myParent = myParent;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity#
-   * intersects (br.ufmg.dees.insane.util.xfem.Segment)
-   */
   @Override
   public boolean intersects(Segment s) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity#
-   * intersection(br.ufmg.dees.insane.util.xfem.Segment)
-   */
   @Override
   public List<IPoint3d> intersection(Segment s) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity#
-   * interactsWith (br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement)
-   * Returns true if this vertex is inside the provided XFEMElement e and false
-   * if it isn't.
-   */
   @Override
   public boolean interactsWith(XfemElement e) {
     int count = 0;
@@ -154,7 +140,11 @@ public class Vertice extends GeometryEntity {
     double x0 = this.getCoordinates(0);
     double y0 = this.getCoordinates(1);
 
-    double delta, x1, y1, x2, y2;
+    double delta;
+    double x1;
+    double y1;
+    double x2;
+    double y2;
 
     // e.setCCWIncidence();
 
@@ -182,12 +172,9 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
-   * Returns true if this Vertex is inside provided XFEMElement e or false if it
-   * is outside e.
-   * 
+   * Returns true if this Vertex is inside provided XFEMElement e or false if it is outside e.
    * @param e The provided XFEMElement e.
-   * @return True if this Vertex is inside provided XFEMElement e or false if it
-   *         isn't.
+   * @return True if this Vertex is inside provided XFEMElement e or false if it isn't.
    */
   public boolean isInside(XfemElement e) {
     double x = this.getCoordinates(0);
@@ -196,7 +183,11 @@ public class Vertice extends GeometryEntity {
     double tolerance = 1.0e-8;
     int count = 0;
 
-    double delta, x0, y0, x1, y1;
+    double delta;
+    double x0;
+    double y0;
+    double x1;
+    double y1;
 
     int numNodes = e.getNbNodes();
 
@@ -222,12 +213,9 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
-   * Returns true if this Vertex is on any edge of the provided XFEMElement e or
-   * false if it isn't.
-   * 
+   * Returns true if this Vertex is on any edge of the provided XFEMElement e or false if it isn't.
    * @param e The provided XFEMElement e.
-   * @return True if this Vertex is on any edge of the provided XFEMElement e or
-   *         false if it isn't.
+   * @return True if this Vertex is on any edge of the provided XFEMElement e or false if it isn't.
    */
   public boolean isOnEdge(XfemElement e) {
     List<IPoint3d> pts = new ArrayList<IPoint3d>();
@@ -269,12 +257,9 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
-   * Returns true if this vertex coincide with provided node or false if it
-   * don't coincide.
-   * 
+   * Returns true if this vertex coincide with provided node or false if it don't coincide.
    * @param node The provided XFEMElementNode node.
-   * @return True if this vertex coincide with provided node or false if it
-   *         don't coincide.
+   * @return True if this vertex coincide with provided node or false if it don't coincide.
    */
   public boolean isOn(XfemElementNode node) {
     double tolerance = 0.000001;
@@ -307,7 +292,7 @@ public class Vertice extends GeometryEntity {
     incircle.setElement(3, 2, Math.pow(dX, 2.0) + Math.pow(dY, 2.0));
     incircle.setElement(3, 3, 1.0);
 
-    double det = incircle.determinantLU();
+    double det = incircle.determinantLu();
 
     boolean result = false;
     if (det < 0) {
@@ -319,7 +304,6 @@ public class Vertice extends GeometryEntity {
 
   /**
    * Gets the point associated with this vertex.
-   * 
    * @return The point associated with this vertex.
    */
   public IPoint3d getPoint() {

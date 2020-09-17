@@ -72,11 +72,9 @@ import java.util.ListIterator;
 import java.util.TreeSet;
 
 /**
- * A class representing a Mesh Free Nodal Integration Cell, which is the
- * integration domain of a node in nodal integration schemes.
- * 
- * @author Breno Faria, Roque Pitangueira adapted by Hudson C. R. Pereira,
- *         Felicio B. Barros.
+ * A class representing a Mesh Free Nodal Integration Cell, which is the integration domain of a node in nodal
+ * integration schemes.
+ * @author Breno Faria, Roque Pitangueira adapted by Hudson C. R. Pereira, Felicio B. Barros.
  * @since jan 2015
  **/
 public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
@@ -89,19 +87,18 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   private List<Segment> listOfSegments = new ArrayList<Segment>();
 
   /**
-   * A list of the boundaries of this cell. The list is in counterclockwise
-   * direction. The last point is the same as the first one, in another words,
-   * the segments set a closed domain.
+   * A list of the boundaries of this cell. The list is in counterclockwise direction. The last point is the same as the
+   * first one, in another words, the segments set a closed domain.
    */
   private List<Segment> listOfBoundaries = new ArrayList<Segment>();
 
   /**
-   * The list of integration points which will be used to obtain the matrix B of
-   * this node.
+   * The list of integration points which will be used to obtain the matrix B of this node.
    */
   private List<Degeneration> boundariesIntegrationPoints = new ArrayList<Degeneration>();
 
   /**
+   * getBoundariesIntegrationPoints.
    * @return The list of boundaries integration points.
    */
   public List<Degeneration> getBoundariesIntegrationPoints() {
@@ -109,8 +106,8 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * @param boundariesIntegrationPoints The boundaries integration points to
-   *          set.
+   * setBoundariesIntegrationPoints.
+   * @param boundariesIntegrationPoints The boundaries integration points to set.
    */
   public void setBoundariesIntegrationPoints(List<Degeneration> boundariesIntegrationPoints) {
     this.boundariesIntegrationPoints = boundariesIntegrationPoints;
@@ -122,6 +119,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
+   * getElm.
    * @return element.
    */
   public ParametricElement getElm() {
@@ -139,8 +137,8 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * @param dg The Degeneration point to be added to the boundaries integration
-   *          points list.
+   * addBoundaryIntegrationPoint.
+   * @param dg The Degeneration point to be added to the boundaries integration points list.
    */
   public void addBoundaryIntegrationPoint(Degeneration dg) {
     if (dg instanceof PrescribedDegeneration) {
@@ -252,10 +250,8 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * A list of the boundaries of this cell. The list is in counterclockwise
-   * direction. The last point is the same as the first one, in another words,
-   * the segments set a closed domain.
-   * 
+   * A list of the boundaries of this cell. The list is in counterclockwise direction. The last point is the same as the
+   * first one, in another words, the segments set a closed domain.
    * @return the listOfBoundaries of this cell
    */
   public List<Segment> getListOfBoundaries() {
@@ -263,10 +259,8 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * A list of the boundaries of this cell. The list must be in counterclockwise
-   * direction. The last point must be the same from the first one, in another
-   * words, the segments set a closed domain.
-   * 
+   * A list of the boundaries of this cell. The list must be in counterclockwise direction. The last point must be the
+   * same from the first one, in another words, the segments set a closed domain.
    * @param listOfBoundaries the listOfBoundaries to set
    */
   public void setListOfBoundaries(List<Segment> listOfBoundaries) {
@@ -274,7 +268,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * 
+   * Returns the list of vertices of this integration cell.
    * @return The list of vertices of this integration cell
    */
   public ArrayList<IPoint3d> getListOfBoundariesVertices() {
@@ -288,7 +282,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * 
+   * getListOfSegments.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {
@@ -297,7 +291,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
 
   /**
    * Sets the list of inner boundaries.
-   * 
    * @param listOfSegments segments
    */
   public void setListOfSegments(List<Segment> listOfSegments) {
@@ -306,10 +299,9 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
 
   /**
    * Return the number of enriched degrees of freedom of this Element.
-   * 
    * @return The number of enriched degrees of freedom.
    */
-  public int getNumberOfEnrichedDOF() {
+  public int getNumberOfEnrichedDof() {
     ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 
     int ndf = 0;
@@ -356,12 +348,12 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
       for (int i = 0; i < incidence.size(); i++) {
         IPoint3d mfNode = incidence.get(i).getRepresentation().getCartesianCoords();
         if (node.isInside(mfNode)) {
-          Segment sAB = new Segment(node.getPoint(), mfNode);
+          Segment sAb = new Segment(node.getPoint(), mfNode);
           ListIterator<Segment> segments = listOfSegments.listIterator();
           boolean intersects = false;
           while (segments.hasNext() && !intersects) {
             Segment seg = segments.next();
-            if (sAB.properIntersection(seg)) {
+            if (sAb.properIntersection(seg)) {
               intersects = true;
             }
           }
@@ -407,13 +399,13 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
+   * findPointSupportDomain.
    * @param x point 3d
    * @param domainNodes domain nodes
    * @param listOfSegments segments
    * @return mf nodes.
    */
-  public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> domainNodes,
-      List<Segment> listOfSegments) {
+  public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
     return findCellSupportDomain(domainNodes, listOfSegments);
   }
 
@@ -431,11 +423,11 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     Iterator<MfreeNode> nodeIterator = csd.iterator();
     while (nodeIterator.hasNext()) {
       MfreeNode node = nodeIterator.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
-      for (int i = 0; i < nDOF; i++) {
+      int nDof = node.getNumberOfDegreesOfFreedom();
+      for (int i = 0; i < nDof; i++) {
         neq++;
         if (node.getNodeValues(MfreeNode.EQUATIONS).getIntPointValue(0) == 0) {
-
+          //does nothing
         }
       }
       localEquations[j] = neq;
@@ -444,50 +436,40 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     return localEquations;
   }
 
-  // @Override
-  // public int getNumberOfDegreesOfFreedom() {
-  // return
-  // this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
-  // }
   @Override
   public int getNumberOfDegreesOfFreedom() {
     ListIterator<MfreeNode> nds = this.getSupportDomain().listIterator();
     int ndf = 0;
     while (nds.hasNext()) {
       MfreeNode mfNode = (MfreeNode) nds.next();
-      ndf += mfNode.getNumberOfDegreesOfFreedom(); // retorna o numero de graus
-                                                   // de liberdade dentro do
-                                                   // domínio de suporte do nó
+      ndf += mfNode.getNumberOfDegreesOfFreedom(); // retorna o numero de graus de liberdade dentro do domínio de suporte do nó
     }
-    // return
-    // this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
+    // return this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
     return ndf;
   }
 
   @Override
-  public void setDOFLabels() {
+  public void setDofLabels() {
     ArrayList<MfreeNode> sd = getSupportDomain();
-    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(sd.size());
+    ArrayList<StringPointValues> nodalDoflabels = this.getAnalysisModel().getDofLabels(sd.size());
     Iterator<MfreeNode> nodes = sd.iterator();
     int i = 0;
-    StringPointValues oldDOFs = new StringPointValues();
-    StringPointValues newDOFs = new StringPointValues();
+    StringPointValues oldDofs = new StringPointValues();
+    StringPointValues newDofs = new StringPointValues();
 
     while (nodes.hasNext()) {
       MfreeNode node = nodes.next();
-      newDOFs = nodalDOFlabels.get(i);
-      node.setDofLables(newDOFs);
+      newDofs = nodalDoflabels.get(i);
+      node.setDofLabels(newDofs);
 
-      if ((node.getNodeValues(Node.DOF_LABELS) == null)) { // ||
-                                                           // (node.getNodeValues(MfreeNode.MLS_PARAMETERS)
-                                                           // == null)) {
-        this.getMfreeNode(i).init(newDOFs);
+      if ((node.getNodeValues(Node.DOF_LABELS) == null)) {
+        this.getMfreeNode(i).init(newDofs);
       } else {
-        oldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
-        if (newDOFs.getSize() > oldDOFs.getSize()) {
-          this.getMfreeNode(i).init(newDOFs);
+        oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+        if (newDofs.getSize() > oldDofs.getSize()) {
+          this.getMfreeNode(i).init(newDofs);
         } else {
-          this.getMfreeNode(i).init(oldDOFs); // 18/04/2014
+          this.getMfreeNode(i).init(oldDofs);
         }
       }
       i++;
@@ -504,12 +486,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     }
   }
 
-  /**
-   * Sets the dof indexes in the element according with global analysis model.
-   * <p>
-   * Method must be called after the method init() of the element.
-   * 
-   */
   @Override
   public void setElementGlobalIndexes() {
     MfreeNode node;
@@ -517,39 +493,31 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
 
     while (nodes.hasNext()) {
       node = nodes.next();
-      StringPointValues dofLabels = node.getDofLables();
-      int nDOF = dofLabels.getSize();
+      StringPointValues dofLabels = node.getDofLabels();
+      int nDof = dofLabels.getSize();
       IntPointValues indexes = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
-        int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j), nDOF);
+      for (int j = 0; j < nDof; j++) {
+        int index = this.getGlobalAnalysisModel().getDofIndex(dofLabels.getStringPointValue(j), nDof);
         indexes.addPointValue(index);
       }
-      node.setGlobalDOFIndexes(indexes);
+      node.setGlobalDofIndexes(indexes);
     }
   }
 
   /**
-   * Returns the Node in the specified position of the support domain of this
-   * cell.
-   * 
-   * @param a The position of the desired Node in the support domain of the
-   *          cell.
-   * @return The Node in the specified position of the support domain of this
-   *         cell.
+   * Returns the Node in the specified position of the support domain of this cell.
+   * @param a The position of the desired Node in the support domain of the cell.
+   * @return The Node in the specified position of the support domain of this cell.
    */
-  // @Override
   public MfreeNode getMfreeNode(int a) {
     return getSupportDomain().get(a);
   }
 
   /**
-   * Returns the Node of the support domain of this cell with the specified
-   * label.
-   * 
+   * Returns the Node of the support domain of this cell with the specified label.
    * @param a The label of the desired Node.
    * @return The Node with the specified label in this cell's support domain.
    */
-  // @Override
   public MfreeNode getMfreeNode(String a) {
     MfreeNode node;
     Iterator<MfreeNode> nodes = getSupportDomain().iterator();
@@ -564,7 +532,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
 
   /**
    * Gets this cell's list of all coupling elements.
-   * 
    * @return This cell's list of all coupling elements.
    */
   public ArrayList<Element> getCouplingElementsList() {
@@ -573,7 +540,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
 
   /**
    * Sets the list of coupling elements to this cell.
-   * 
    * @param el This cell's list of all coupling elements.
    */
   public void setCouplingElementsList(ArrayList<Element> el) {
@@ -582,7 +548,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
 
   /**
    * Gets this cell's coupling element.
-   * 
    * @return couplingElement This cell's coupling element.
    */
   public Element getCouplingElement() {
@@ -591,7 +556,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
 
   /**
    * Sets this cell's coupling element.
-   * 
    * @param couplingElement This cell coupling element.
    */
   public void setCouplingElement(Element couplingElement) {
@@ -606,7 +570,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
       dgn.init();
     }
     this.setProblemDriver();
-    this.setDOFLabels();
+    this.setDofLabels();
     this.initDegenerations();
     this.getDegenerations().get(0).init();
     // this.setDOFLabels();
@@ -615,10 +579,9 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * This method calculates and sets the ListOfBoundaries of this class. This
-   * method uses the ArrayList of IPoint3d under the key "VORONOIVERTICES" of a
-   * Mesh Free Node. The Boundaries are of Segment type and are in
-   * counterclockwise way.
+   * This method calculates and sets the ListOfBoundaries of this class. This method uses the ArrayList of IPoint3d
+   * under the key "VORONOIVERTICES" of a Mesh Free Node. The Boundaries are of Segment type and are in counterclockwise
+   * way.
    */
   @SuppressWarnings("unchecked")
   private void initBoundaries() {
@@ -640,7 +603,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
 
   @Override
   public void initDegenerations() {
-    MfreeShape mfShape = this.getMfreeShape();
     // HpCloudEnrichedShape enrichedShape = (HpCloudEnrichedShape)
     // this.getMfreeShape();
     // String labelProblemDriver = this.getProblemDriver().getLabel();
@@ -659,16 +621,10 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     IPoint3d xq = new IPoint3d(this.getIncidence().get(0).getCoords());
     ArrayList<MfreeNode> degsd = getSupportDomain();
     meshFreeValues.put(Degeneration.SUPPORT_DOMAIN, degsd);
-    meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS,
-        mfShape.getShapeFunction(xq, degsd, null, null, this.getAnalysisModel()));
+    MfreeShape mfShape = this.getMfreeShape();
+    meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, mfShape.getShapeFunction(xq, degsd, null, null, this.getAnalysisModel()));
 
-    // if (labelProblemDriver == "HpCloudParametricSCNI") { //acrescentado
-    // 29/01/2015 - Hudson
-    meshFreeValues.put(Degeneration.INTERNAL_VAR_OPERATOR,
-        ((HpCloudParametricScni) this.getProblemDriver()).getInternalVariablesOperator(this)); // acrescentado
-                                                                                               // 29/01/2015
-                                                                                               // -
-                                                                                               // Hudson
+    meshFreeValues.put(Degeneration.INTERNAL_VAR_OPERATOR, ((HpCloudParametricScni) this.getProblemDriver()).getInternalVariablesOperator(this));
     // } else {
     // meshFreeValues.put(Degeneration.INTERNAL_VAR_OPERATOR,
     // ((MfreeParametricSCNI)
@@ -679,10 +635,10 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
+   * getArea.
    * @return The area of this integration cell.
    */
   public double getArea() {
-    double area = 0.0;
     double s1 = 0.0;
     double s2 = 0.0;
 
@@ -700,7 +656,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
       s2 = s2 + coords.get(i).getY() * coords.get(i + 1).getX();
     }
 
-    area = 0.5 * (s1 - s2);
+    double area = 0.5 * (s1 - s2);
 
     return area;
   }
@@ -754,14 +710,10 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * Return the IVector containing the cartesian coordinates of a specified
-   * point.
-   * 
+   * Return the IVector containing the cartesian coordinates of a specified point.
    * @param points The boundary segment points.
    * @param point The natural coordinates of the specified point.
-   * 
-   * @return The IVector containing the cartesian coordinates of the specified
-   *         point.
+   * @return The IVector containing the cartesian coordinates of the specified point.
    */
   private IVector getCartesianPointCoords(ArrayList<IPoint3d> points, double[] point) {
     IMatrix pointsCartesianCoords = this.getCartesianNodalCoordsMatrix(points);
@@ -773,7 +725,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
 
   /**
    * Returns the cartesian point coordinates matrix of a list of IPoint3d.
-   * 
    * @param points The list of IPoint3d.
    * @return The cartesian point coordinates matrix.
    */
@@ -792,12 +743,9 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * Return the IMatrix containing the constant Internal Variables in the
-   * element. This method places the Internal Variables in one column of output
-   * matrix.
-   * 
-   * @return elementInternalVariable The constant Internal Variables in the
-   *         element.
+   * Return the IMatrix containing the constant Internal Variables in the element. This method places the Internal
+   * Variables in one column of output matrix.
+   * @return elementInternalVariable The constant Internal Variables in the element.
    */
   public IMatrix getNodalPointInternalVariables() {
     double[] a = null;
@@ -808,12 +756,9 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * Return the IMatrix containing the constant Dual Internal Variables in the
-   * element. This method places the Dual Internal Variables in one column of
-   * output matrix.
-   * 
-   * @return elementDualInternalVariable The constant Dual Internal Variables in
-   *         the element.
+   * Return the IMatrix containing the constant Dual Internal Variables in the element. This method places the Dual
+   * Internal Variables in one column of output matrix.
+   * @return elementDualInternalVariable The constant Dual Internal Variables in the element.
    */
   public IMatrix getNodalPointDualInternalVariables() {
     double[] a = null;
@@ -829,10 +774,8 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * Return the IMatrix containing the constant Internal Variables in the
-   * element. This method places the Internal Variables in one column of output
-   * matrix.
-   * 
+   * Return the IMatrix containing the constant Internal Variables in the element. This method places the Internal
+   * Variables in one column of output matrix.
    * @return The constant Internal Variables in the element
    */
   public IMatrix getExtrapolatedNodalPointInternalVariables() {
@@ -840,10 +783,8 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * Return the IMatrix containing the constant Dual Internal Variables in the
-   * element. This method places the Dual Internal Variables in one column of
-   * output matrix.
-   * 
+   * Return the IMatrix containing the constant Dual Internal Variables in the element. This method places the Dual
+   * Internal Variables in one column of output matrix.
    * @return The constant Dual Internal Variables in the element.
    * @throws Exception An Exception can be thrown
    */
@@ -852,10 +793,8 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * Return the IMatrix containing the constant Damage Variables in the element.
-   * This method places all constant Damage Variables in one column of output
-   * matrix.
-   * 
+   * Return the IMatrix containing the constant Damage Variables in the element. This method places all constant Damage
+   * Variables in one column of output matrix.
    * @return values The constant Damage Variables in the element.
    * @throws Exception An Exception can be thrown
    */
@@ -865,7 +804,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
 
   /**
    * Returns the support domain MLS Parameters of this mesh free cell.
-   * 
    * @return MLS Parameters array.
    */
   public double[] getStateVariables() {
@@ -878,111 +816,100 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
       // StringPointValues dofLabels = node.getDofLables();
       PointValues pv = node.getNodeValues(Node.DOF_LABELS);
       // int nDOF = dofLabels.getSize();
-      int nDOF = pv.getSize();
-      int ka = getGlobalAnalysisModel().getNumberOfDOF(1);
+      int nDof = pv.getSize();
+      //int ka = getGlobalAnalysisModel().getNumberOfDof(1);
 
       // int nDOF = dofLabels.getSize();
-      for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
-          // elmNodeStateVariables[k + j] =
-          // node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
-          elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.STATE_VARIABLE)
-              .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+      for (int i = 0; i < nDof; i++) {
+        if (nDof == getGlobalAnalysisModel().getNumberOfDof(1)) {
+          // elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+          elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.STATE_VARIABLE).getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
         } else {
-          // elmNodeStateVariables[k + j] =
-          // node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i);
+          // elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i);
           // System.out.println("Xq in node " + node.getLabel());
           // if (node.getNodeValues(MfreeNode.STATE_VARIABLE) == null) {
-          // System.out.println("Nodal state Variable null in node " +
-          // node.getLabel()); }
+          // System.out.println("Nodal state Variable null in node " + node.getLabel()); }
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.STATE_VARIABLE).getDoublePointValue(i);
         }
         k++;
       }
-      j = (j + nDOF);
+      j = (j + nDof);
     }
     return (elmNodeStateVariables);
   }
 
   /**
    * Returns the MLS Parameters of the specified MfreeNode array.
-   * 
    * @param sd The MfreeNode array.
    * @return MLS Parameters array.
    */
   public double[] getStateVariables(ArrayList<MfreeNode> sd) {
-    double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDOF(sd.size())];
+    double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDof(sd.size())];
     ListIterator<MfreeNode> nodes = sd.listIterator();
     int j = 0;
     while (nodes.hasNext()) {
       int k = 0;
       MfreeNode node = nodes.next();
-      StringPointValues dofLabels = node.getDofLables();
-      int nDOF = dofLabels.getSize();
-      for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
-          // elmNodeStateVariables[k + j] =
-          // node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
-          elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.STATE_VARIABLE)
-              .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+      StringPointValues dofLabels = node.getDofLabels();
+      int nDof = dofLabels.getSize();
+      for (int i = 0; i < nDof; i++) {
+        if (nDof == getGlobalAnalysisModel().getNumberOfDof(1)) {
+          // elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+          elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.STATE_VARIABLE).getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
         } else {
-          // elmNodeStateVariables[k + j] =
-          // node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i);
+          // elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i);
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.STATE_VARIABLE).getDoublePointValue(i);
         }
         k++;
       }
-      j = (j + nDOF);
+      j = (j + nDof);
     }
     return (elmNodeStateVariables);
   }
 
   /**
-   * Return the Internal Variables at the node point. This Internal Variables is
-   * NOT availed using the shape functions derivatives. This is the standard
-   * procedure at SCNI.
-   * 
+   * Return the Internal Variables at the node point. This Internal Variables is NOT availed using the shape functions
+   * derivatives. This is the standard procedure at SCNI.
    * @param a A null array.
    * @return The IVector containing the Internal Variables at the node point.
    */
   public IVector getPointInternalVariables(double[] a) {
-    /**
-     * IPoint3d xq = new
-     * IPoint3d(this.getIncidence().get(0).getNode().getCoords());
-     * ArrayList<MfreeNode> sd = this.getSupportDomain(); IVector displ = new
-     * IVector(this.getStateVariables()); AnalysisModel am = getAnalysisModel();
-     * IMatrix aux = getMfreeShape().getShapeFunction(xq, sd, null); IVector phi
-     * = new IVector(aux.getNumCol()); aux.getRow(0, phi); IMatrix dphi = new
-     * IMatrix(aux.getNumRow() - 1, aux.getNumCol()); aux.copySubMatrix(1, 0,
-     * aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi); IMatrix matrixB =
-     * am.getInternalVariablesOperator(dphi, null, phi, null); matrixB =
-     * getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-     * IVector intVarMls = matrixB.mul(displ);
-     * 
-     * return intVarMls;
-     **/
-
     IVector displ = new IVector(this.getStateVariables());
     IMatrix matrixB;
     matrixB = (IMatrix) this.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.INTERNAL_VAR_OPERATOR);
     matrixB = getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
     IVector intVarMls = matrixB.mul(displ);
-
     return intVarMls;
-
   }
 
   /**
-   * Return the Internal Variables at the node point. This Internal Variables is
-   * availed using the shape functions derivatives. This procedure is just
-   * additional to the SCNI, not required.
-   * 
+   * Return the constant Internal Variables in the element.
+   * @param node A MfreeNode, unnecessary at this class.
+   * @return The IVector containing the constant Internal Variables in the element.
+   */
+  public IVector getPointInternalVariables(MfreeNode node) {
+    double[] a = null;
+    return this.getPointInternalVariables(a);
+  }
+
+  /**
+   * Return the constant Internal Variables in the element.
+   * @param dg A Degeneration, unnecessary at this class.
+   * @return The IVector containing the constant Internal Variables in the element.
+   */
+  public IVector getPointInternalVariables(Degeneration dg) {
+    double[] a = null;
+    return this.getPointInternalVariables(a);
+  }
+
+  /**
+   * Return the Internal Variables at the node point. This Internal Variables is availed using the shape functions
+   * derivatives. This procedure is just additional to the SCNI, not required.
    * @return The IVector containing the Internal Variables at the node point.
    */
   public IVector getPointInternalVariablesB() {
     IPoint3d xq = new IPoint3d(this.getIncidence().get(0).getNode().getCoords());
     ArrayList<MfreeNode> sd = this.getSupportDomain();
-    IVector displ = new IVector(this.getStateVariables());
     AnalysisModel am = getAnalysisModel();
     IMatrix aux = getMfreeShape().getShapeFunction(xq, sd, null);
     IVector phi = new IVector(aux.getNumCol());
@@ -991,16 +918,15 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
     IMatrix matrixB = am.getInternalVariablesOperator(dphi, null, phi, null);
     matrixB = getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+    IVector displ = new IVector(this.getStateVariables());
     IVector intVarMls = matrixB.mul(displ);
 
     return intVarMls;
   }
 
   /**
-   * Return the IVector containing the Dual Internal Variables at the node
-   * point. This IVector is computed using shape functions derivatives. This
-   * procedure is just additional to the SCNI, not required.
-   * 
+   * Return the IVector containing the Dual Internal Variables at the node point. This IVector is computed using shape
+   * functions derivatives. This procedure is just additional to the SCNI, not required.
    * @return p The Dual Internal Variables at the node point.
    */
   public IVector getPointDualInternalVariablesB() {
@@ -1014,36 +940,10 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
-   * Return the constant Internal Variables in the element.
-   * 
-   * @param node A MfreeNode, unnecessary at this class.
-   * @return The IVector containing the constant Internal Variables in the
-   *         element.
-   */
-  public IVector getPointInternalVariables(MfreeNode node) {
-    double[] a = null;
-    return this.getPointInternalVariables(a);
-  }
-
-  /**
-   * Return the constant Internal Variables in the element.
-   * 
-   * @param dg A Degeneration, unnecessary at this class.
-   * @return The IVector containing the constant Internal Variables in the
-   *         element.
-   */
-  public IVector getPointInternalVariables(Degeneration dg) {
-    double[] a = null;
-    return this.getPointInternalVariables(a);
-  }
-
-  /**
    * Check whether point x is inside one of the elements of elemList.
-   * 
    * @param x A query point.
    * @param elemList A list of elements to be searched.
-   * @return Returns a reference to an element in case x is inside it, otherwise
-   *         returns null.
+   * @return Returns a reference to an element in case x is inside it, otherwise returns null.
    */
   public Element getElementContainingPoint(IPoint3d x, ArrayList<Element> elemList) {
     return null;
@@ -1062,8 +962,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate
-        || am instanceof ReissnerMindlinPlate) {
+    if (am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate || am instanceof ReissnerMindlinPlate) {
       return true;
     }
     return false;
@@ -1178,4 +1077,5 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
       this.getDegenerations().add(dgn);
     }
   }
+
 }

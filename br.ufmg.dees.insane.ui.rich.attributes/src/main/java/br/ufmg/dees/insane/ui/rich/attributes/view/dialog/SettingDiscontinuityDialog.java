@@ -77,7 +77,10 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
   private JButton btnClose;
-  private JButton btnAdd, btnRemove, btnModify, btnApply;
+  private JButton btnAdd;
+  private JButton btnRemove;
+  private JButton btnModify;
+  private JButton btnApply;
 
   private JPanel propertiesPanel;
   private JPanel sectionPanel;
@@ -115,7 +118,7 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
     this.coordsLabel.add(" X ");
     this.coordsLabel.add(" Y ");
     this.coordsLabel.add(" Z ");
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
     this.w = 500;
     init();
@@ -136,8 +139,6 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
     nf.setMaximumFractionDigits(3);
     nf.setMinimumFractionDigits(3);
     this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-
-    // ......................................................................
 
     container = getContentPane();
     container.add(BorderLayout.NORTH, getDiscontinuityPanel());
@@ -162,16 +163,11 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
   }
 
   /**
+   * Returns discontinuityPanel.
    * @return discontinuityPanel
    */
   private JPanel getDiscontinuityListPanel() {
-    Dimension dimMaterialPanel = new Dimension(200, 220);
     Dimension dimPanelCombo = new Dimension(200, 60);
-    Dimension dimComboBox = new Dimension(180, 25);
-    Dimension dimPanelList = new Dimension(200, 160);
-    Dimension dimScrollPanel = new Dimension(180, 125);
-
-    // ---------------------------------------------------------------------
 
     JPanel panel1 = new JPanel();
     panel1.setBorder(BorderFactory.createTitledBorder("Types of discontinuity"));
@@ -186,15 +182,15 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
     for (int i = 0; i < idDiscontinuityList.size(); i++) {
       cmbDiscontType.addItem(idDiscontinuityList.get(i));
     }
+    Dimension dimComboBox = new Dimension(180, 25);
     cmbDiscontType.setPreferredSize(dimComboBox);
 
     panel1.add(cmbDiscontType);
 
-    // ----------------------------------------------------------------------
-
     JPanel panel2 = new JPanel();
     panel2.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg2")));
     panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+    Dimension dimPanelList = new Dimension(200, 160);
     this.setDimensionComponent(panel2, dimPanelList);
 
     listPanel = new JList<String>(updatesDiscontinuitiesNames());
@@ -225,14 +221,14 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
     scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
     listPanel.setForeground(new Color(0, 255, 0));
     listPanel.setBackground(new Color(0, 0, 0));
+    Dimension dimScrollPanel = new Dimension(180, 125);
     this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
     panel2.add(scrollPanel);
 
-    // ----------------------------------------------------------------------
-
     JPanel discontinuityPanel = new JPanel();
     discontinuityPanel.setLayout(new BoxLayout(discontinuityPanel, BoxLayout.Y_AXIS));
+    Dimension dimMaterialPanel = new Dimension(200, 220);
     this.setDimensionComponent(discontinuityPanel, dimMaterialPanel);
 
     discontinuityPanel.add(panel1);
@@ -242,14 +238,15 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
   }
 
   /**
+   * Returns propertiesPanel.
    * @return propertiesPanel
    */
   private JPanel getPropertiesPanel() {
-    Dimension dimPanelC2 = new Dimension(290, 220);
 
     propertiesPanel = new JPanel();
     propertiesPanel.setBorder(BorderFactory.createTitledBorder("First and Last Point - Coordinates"));
     propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.X_AXIS));
+    Dimension dimPanelC2 = new Dimension(290, 220);
     this.setDimensionComponent(propertiesPanel, dimPanelC2);
 
     LinkedList<Vertex> vertices;
@@ -308,6 +305,7 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
   }
 
   /**
+   * Returns panelButtons.
    * @return panelButtons
    */
   private JPanel getButtonsPanel() {
@@ -315,7 +313,6 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
     panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
     this.setDimensionComponent(panelButtons, new Dimension(w, 100));
 
-    // ----------------------------------------------------------------------
     Dimension dimButtons = new Dimension(100, 25);
 
     btnAdd = new JButton(bundle.getString("btnAdd"));

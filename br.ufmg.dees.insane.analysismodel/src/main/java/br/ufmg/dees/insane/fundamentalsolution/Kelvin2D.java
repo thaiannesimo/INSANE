@@ -33,17 +33,15 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.HashMap;
 
 /**
- * A abstract class containing the Kelvin2D set of fundamental solutions which
- * are shared for PlaneStrain and PlaneStress analysis.
- * 
+ * A abstract class containing the Kelvin2D set of fundamental solutions which are shared for PlaneStrain and
+ * PlaneStress analysis.
  * @author Luiza Barroso, Carolina Resende, Filipe Emanuel, Rodrigo Peixoto.
  * @since May 2011.
  */
 public abstract class Kelvin2D extends FundamentalSolution {
 
   @Override
-  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
-      HashMap<String, Double> matValues) {
+  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 
     double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
     double dNu = getPoissonCoefficient(matValues.get("POISSON"));
@@ -160,19 +158,13 @@ public abstract class Kelvin2D extends FundamentalSolution {
           statSekij = new IMatrix(4, 2);
         }
 
-        statSekij.getMatrix()[0][0] = c1
-            * (4 * dNu * n1 * r1 * r1 + c2 * n1 * (2 * r1 * r1 + 1) + 2 * co * r1 * (1 + 2 * dNu - 4 * r1 * r1));
-        statSekij.getMatrix()[1][0] = c1
-            * (4 * dNu * n2 * r1 * r2 + c2 * n1 * (2 * r2 * r2 - 1) + 2 * co * r1 * (1 - 4 * r2 * r2));
-        statSekij.getMatrix()[2][0] = c1 * (2 * dNu * (n2 * r1 * r1 + n1 * r1 * r2) + c2 * (n2 + 2 * n1 * r1 * r2)
-            + 2 * co * r2 * (dNu - 4 * r1 * r1));
+        statSekij.getMatrix()[0][0] = c1 * (4 * dNu * n1 * r1 * r1 + c2 * n1 * (2 * r1 * r1 + 1) + 2 * co * r1 * (1 + 2 * dNu - 4 * r1 * r1));
+        statSekij.getMatrix()[1][0] = c1 * (4 * dNu * n2 * r1 * r2 + c2 * n1 * (2 * r2 * r2 - 1) + 2 * co * r1 * (1 - 4 * r2 * r2));
+        statSekij.getMatrix()[2][0] = c1 * (2 * dNu * (n2 * r1 * r1 + n1 * r1 * r2) + c2 * (n2 + 2 * n1 * r1 * r2) + 2 * co * r2 * (dNu - 4 * r1 * r1));
 
-        statSekij.getMatrix()[0][1] = c1
-            * (4 * dNu * n1 * r1 * r2 + c2 * n2 * (2 * r1 * r1 - 1) + 2 * co * r2 * (1 - 4 * r1 * r1));
-        statSekij.getMatrix()[1][1] = c1
-            * (4 * dNu * n2 * r2 * r2 + c2 * n2 * (2 * r2 * r2 + 1) + 2 * co * r2 * (1 + 2 * dNu - 4 * r2 * r2));
-        statSekij.getMatrix()[2][1] = c1 * (2 * dNu * (n2 * r1 * r2 + n1 * r2 * r2) + c2 * (n1 + 2 * n2 * r1 * r2)
-            + 2 * co * r1 * (dNu - 4 * r2 * r2));
+        statSekij.getMatrix()[0][1] = c1 * (4 * dNu * n1 * r1 * r2 + c2 * n2 * (2 * r1 * r1 - 1) + 2 * co * r2 * (1 - 4 * r1 * r1));
+        statSekij.getMatrix()[1][1] = c1 * (4 * dNu * n2 * r2 * r2 + c2 * n2 * (2 * r2 * r2 + 1) + 2 * co * r2 * (1 + 2 * dNu - 4 * r2 * r2));
+        statSekij.getMatrix()[2][1] = c1 * (2 * dNu * (n2 * r1 * r2 + n1 * r2 * r2) + c2 * (n1 + 2 * n2 * r1 * r2) + 2 * co * r1 * (dNu - 4 * r2 * r2));
 
         return statSekij;
 
@@ -243,19 +235,13 @@ public abstract class Kelvin2D extends FundamentalSolution {
           statSkij = new IMatrix(4, 2);
         }
 
-        statSkij.getMatrix()[0][0] = c1 * (-c3 * n1 + 4 * dNu * n1 * r1 * r1 + c2 * n1 * (2 + 2 * r1 * r1)
-            + 2 * co * r1 * (c2 + 2 * dNu - 4 * r1 * r1));
-        statSkij.getMatrix()[1][0] = c1
-            * (-c3 * n1 + 4 * dNu * n2 * r1 * r2 + 2 * c2 * n1 * r2 * r2 + 2 * co * r1 * (c2 - 4 * r2 * r2));
-        statSkij.getMatrix()[2][0] = c1 * (2 * dNu * (n2 * r1 * r1 + n1 * r1 * r2) + c2 * (n2 + 2 * n1 * r1 * r2)
-            + 2 * co * r2 * (dNu - 4 * r1 * r1));
+        statSkij.getMatrix()[0][0] = c1 * (-c3 * n1 + 4 * dNu * n1 * r1 * r1 + c2 * n1 * (2 + 2 * r1 * r1) + 2 * co * r1 * (c2 + 2 * dNu - 4 * r1 * r1));
+        statSkij.getMatrix()[1][0] = c1 * (-c3 * n1 + 4 * dNu * n2 * r1 * r2 + 2 * c2 * n1 * r2 * r2 + 2 * co * r1 * (c2 - 4 * r2 * r2));
+        statSkij.getMatrix()[2][0] = c1 * (2 * dNu * (n2 * r1 * r1 + n1 * r1 * r2) + c2 * (n2 + 2 * n1 * r1 * r2) + 2 * co * r2 * (dNu - 4 * r1 * r1));
 
-        statSkij.getMatrix()[0][1] = c1
-            * (-c3 * n2 + 4 * dNu * n1 * r1 * r2 + 2 * c2 * n2 * r1 * r1 + 2 * co * r2 * (c2 - 4 * r1 * r1));
-        statSkij.getMatrix()[1][1] = c1 * (-c3 * n2 + 4 * dNu * n2 * r2 * r2 + c2 * n2 * (2 + 2 * r2 * r2)
-            + 2 * co * r2 * (c2 + 2 * dNu - 4 * r2 * r2));
-        statSkij.getMatrix()[2][1] = c1 * (2 * dNu * (n2 * r1 * r2 + n1 * r2 * r2) + c2 * (n1 + 2 * n2 * r1 * r2)
-            + 2 * co * r1 * (dNu - 4 * r2 * r2));
+        statSkij.getMatrix()[0][1] = c1 * (-c3 * n2 + 4 * dNu * n1 * r1 * r2 + 2 * c2 * n2 * r1 * r1 + 2 * co * r2 * (c2 - 4 * r1 * r1));
+        statSkij.getMatrix()[1][1] = c1 * (-c3 * n2 + 4 * dNu * n2 * r2 * r2 + c2 * n2 * (2 + 2 * r2 * r2) + 2 * co * r2 * (c2 + 2 * dNu - 4 * r2 * r2));
+        statSkij.getMatrix()[2][1] = c1 * (2 * dNu * (n2 * r1 * r2 + n1 * r2 * r2) + c2 * (n1 + 2 * n2 * r1 * r2) + 2 * co * r1 * (dNu - 4 * r2 * r2));
 
         if (this instanceof Kelvin2DPlaneStrain) {
           statSkij.getMatrix()[3][0] = dNu * (statSkij.getElement(0, 0) + statSkij.getElement(1, 0));
@@ -379,7 +365,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
   }
 
   @Override
-  public double getAnalyticalIntegrationMaterialConstant(HashMap<String, Double> matValues) {
+  public double getAnalyticalIntegrationConstant(HashMap<String, Double> matValues, double le) {
 
     double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
     double dNu = getPoissonCoefficient(matValues.get("POISSON"));
@@ -388,7 +374,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 
     double c1 = ((3.0 - 4.0 * dNu)) / (8.0 * Math.PI * dG * (1.0 - dNu));
 
-    return c1;
+    return le * c1;
 
   }
 
@@ -471,8 +457,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
   }
 
   @Override
-  public IMatrix getKernelRegularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
-      HashMap<String, Double> matValues, double gXi) {
+  public IMatrix getKernelRegularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues, double gXi) {
 
     double dNu = getPoissonCoefficient(matValues.get("POISSON"));
     double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
@@ -500,8 +485,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
   }
 
   @Override
-  public IMatrix getKernelSingularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
-      HashMap<String, Double> matValues) {
+  public IMatrix getKernelSingularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 
     double dNu = getPoissonCoefficient(matValues.get("POISSON"));
     double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
@@ -542,17 +526,14 @@ public abstract class Kelvin2D extends FundamentalSolution {
   }
 
   /**
-   * Gets the altered Poisson's coefficient due to plane stress state or plane
-   * strain state analysis. * @param dNu The unaltered Poisson's coefficient.
-   * 
+   * Gets the altered Poisson's coefficient due to plane stress state or plane strain state analysis. * @param dNu The
+   * unaltered Poisson's coefficient.
    * @return The altered Poisson's coefficient as a double.
    */
   protected abstract double getPoissonCoefficient(double dNu);
 
   /**
-   * Gets the altered Young's modulus due to plane stress state or plane strain
-   * state analysis.
-   * 
+   * Gets the altered Young's modulus due to plane stress state or plane strain state analysis.
    * @param dE The unaltered Young's modulus.
    * @param dNu The unaltered Poisson's coefficient.
    * @return The altered Young's modulus as a double.
@@ -561,7 +542,6 @@ public abstract class Kelvin2D extends FundamentalSolution {
 
   /**
    * Returns the R term of the State Variable Boundary Integral Equation.
-   * 
    * @param nodeP The collocation point.
    * @param nodeQ The field point.
    * @param matValues A map containing the material properties values.
@@ -570,9 +550,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
   protected abstract IMatrix getRKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
 
   /**
-   * Returns the V term of the State Internal Variable Boundary Integral
-   * Equation.
-   * 
+   * Returns the V term of the State Internal Variable Boundary Integral Equation.
    * @param nodeP The collocation point.
    * @param nodeQ The field point.
    * @param matValues A map containing the material properties values.
@@ -581,9 +559,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
   protected abstract IMatrix getVKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
 
   /**
-   * Returns the V term of the State Internal Variable Boundary Integral
-   * Equation.
-   * 
+   * Returns the V term of the State Internal Variable Boundary Integral Equation.
    * @param nodeP The collocation point.
    * @param nodeQ The field point.
    * @param matValues A map containing the material properties values.
@@ -592,18 +568,14 @@ public abstract class Kelvin2D extends FundamentalSolution {
   protected abstract IMatrix getVeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
 
   /**
-   * Returns the a non-linear Free Term H of the State Internal Variable
-   * Boundary Integral Equation).
-   * 
+   * Returns the a non-linear Free Term H of the State Internal Variable Boundary Integral Equation).
    * @param matValues A map containing the material properties values
    * @return The matrix containing the H term coefficients.
    */
   protected abstract IMatrix getNonLinearFreeTermH(HashMap<String, Double> matValues);
 
   /**
-   * Returns the a non-linear Free Term H of the State Internal Variable
-   * Boundary Integral Equation).
-   * 
+   * Returns the a non-linear Free Term H of the State Internal Variable Boundary Integral Equation).
    * @param matValues A map containing the material properties values
    * @return The matrix containing the H term coefficients.
    */

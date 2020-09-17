@@ -32,10 +32,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.io.Serializable;
 
 /**
- * A class representing shape referring to the rectangular plate-bending element
- * nonconforming of four node developed by Melosh, Zienkiewicz and Cheung,
- * called MZC.
- * 
+ * A class representing shape referring to the rectangular plate-bending element nonconforming of four node developed by
+ * Melosh, Zienkiewicz and Cheung, called MZC.
  * @author Samir Silva
  * @since 01/06/2006
  */
@@ -246,12 +244,11 @@ public class Mzc extends NcsQuadrilateral implements Serializable {
 
   @Override
   public String getType() {
-    return "MZC";
+    return "Mzc";
   }
 
   /**
    * Return the jacobian matrix.
-   * 
    * @param dl The matrix of local derivates.
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
@@ -263,7 +260,7 @@ public class Mzc extends NcsQuadrilateral implements Serializable {
   }
 
   /**
-   * 
+   * getCte.
    * @param x x
    * @param y y
    * @return cte

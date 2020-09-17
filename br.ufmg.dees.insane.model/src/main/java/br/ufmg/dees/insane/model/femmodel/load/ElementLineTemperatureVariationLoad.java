@@ -33,9 +33,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.L4;
 
 /**
  * A class representing a distributed load.<br>
- * It may be a constant distributed load, a trapezoidal distributed load or a
- * triangular distributed load.
- * 
+ * It may be a constant distributed load, a trapezoidal distributed load or a triangular distributed load.
  * @author Guilherme Botelho, Roque Pitangueira
  * @since July 2015
  */
@@ -52,7 +50,6 @@ public class ElementLineTemperatureVariationLoad extends ElementLoad implements 
 
   /**
    * Constructs a new ElementLoad as a copy of the given one.
-   * 
    * @param el the ElementLoad to be copied
    */
   public ElementLineTemperatureVariationLoad(ElementLoad el) {
@@ -65,20 +62,20 @@ public class ElementLineTemperatureVariationLoad extends ElementLoad implements 
    */
   public void initShape() {
     switch (this.getPointLoadsList().size()) {
-    case 1:
-      this.setShape(new L1());
-      break;
-    case 2:
-      this.setShape(new L2());
-      break;
-    case 3:
-      this.setShape(new L3());
-      break;
-    case 4:
-      this.setShape(new L4());
-      break;
-    default:
-      break;
+      case 1:
+        this.setShape(new L1());
+        break;
+      case 2:
+        this.setShape(new L2());
+        break;
+      case 3:
+        this.setShape(new L3());
+        break;
+      case 4:
+        this.setShape(new L4());
+        break;
+      default:
+        break;
     }
   }
 

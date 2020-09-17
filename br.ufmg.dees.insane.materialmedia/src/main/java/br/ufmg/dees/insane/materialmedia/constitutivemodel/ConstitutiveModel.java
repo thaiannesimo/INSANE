@@ -26,86 +26,113 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMBiDissipativeDamageModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMVolumetricDamageKirchhoffPlateFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMVolumetricDamageModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMVolumetricDeviatoricDamageModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCSolidFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMKirchhoffPlateFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMReissnerMindlinPlateFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCSolidFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMDruckerPrager;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMDruckerPragerMixH;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMLemaitre;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMaterialPointVonMises;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMicropolarVonMises;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMohrCoulomb;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMOttosen;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMRankine;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMTresca;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVMisesMixHardening;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVonMises;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCM_UnidimensionalPlasticity;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFGICMDeviatoricVolumetricMicroPolarMazars;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMDeVree;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMIFIDamage;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMJu;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMKPlateSIDamageMazars;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMLemaitreChaboche;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMaterialPointLemaitreChaboche;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMazars;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMazarsLemaitre;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarDeVree;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarJu;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarLemaitreChaboche;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarMazarsA;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarMazarsB;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarMazarsLemaitre;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarSimoJu;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMModifiedMazars;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMOliver;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMRMPlateSIDamageMazars;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSIDamageMazars;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSIDamageMicropolarMazarsA;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSIDamageMicropolarMazarsB;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSimoJu;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFMMLeukartRamm;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMPseudoRankine;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSpaceFrameFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MLFICM_NonLocal_VolumetricDamageModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MLFOCM_NonLocal_RotationalSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_DeVree;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_Ju;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_LemaitreChaboche;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_Mazars;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_MazarsLemaitre;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_SIDamageMazars;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_SimoJu;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFOCM_NonLocal_SODamageDeBorst_Filter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensor;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorDarwinPecknoldAlternative;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPitangueiraAlternative;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPrincipalDirections;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPrincipalDirectionsAlternative;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorVoyiadjis;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmBiDissipativeDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageKirchhoffPlateFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDeviatoricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScAxisymmetricFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStrainFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressCrackCsdaFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilterCyclic;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScSolidFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmKirchhoffPlateFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmReissnerMindlinPlateFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScAxisymmetricFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStrainFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScSolidFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterRotationalSmearedCracking;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCracking;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCrackingAlternative;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCrackingCyclic;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmThemodynamicalForceDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfgiCmDeviatoricVolumetricMicroPolarMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVree;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVreeCyclic;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmIfiDamage;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmKPlateSiDamageMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChaboche;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChabocheCyclic;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMaterialPointLemaitreChaboche;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsCyclic;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsMisesDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarDeVree;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarDeVreeB;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarLemaitreChaboche;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarMazarsA;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarMazarsB;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarMazarsLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarSimoJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedMazarsDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmOliver;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmRmPlateSiDamageMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCsda;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCyclic;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMicropolarMazarsA;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMicropolarMazarsB;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJuCrackCsda;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfmmLeukartRamm;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmMicropolarOrthotropicDamageFilterA;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmMicropolarOrthotropicDamageFilterB;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmPseudoRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSpaceFrameFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmDruckerPragerMixH;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMaterialPointVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMicropolarVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMohrCoulomb;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmOttosen;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmTresca;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVMisesMixHardening;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfiCmNonLocalVolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfoCmNonLocalRotationalScPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalDeVree;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalLemaitreChaboche;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalMazarsLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalOliver;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSiDamageMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSimoJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfoCmNonLocalSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.EquivalentStrain;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.JuVDEquivStrain;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.LemaitreVDEquivStrain;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.MazarsVDEquivStrain;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.SimoJuVDEquivStrain;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.ThermodynamicVDEquivStrain;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.VreeVDEquivStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.JuVdEquivStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.LemaitreVdEquivStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.MazarsVdEquivStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.SimoJuVdEquivStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.ThermodynamicVdEquivStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.VreeVdEquivStrain;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * A class representing a Constitutive Model.
@@ -177,8 +204,7 @@ public abstract class ConstitutiveModel {
    *           execution when runned by web Service - substitution of
    *           system.exit)
    */
-  public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
 
@@ -262,8 +288,7 @@ public abstract class ConstitutiveModel {
    *           execution when runned by web Service - substitution of
    *           system.exit)
    */
-  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
 
@@ -283,8 +308,7 @@ public abstract class ConstitutiveModel {
    *           execution when runned by web Service - substitution of
    *           system.exit)
    */
-  public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat,
-      HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
 
@@ -341,7 +365,6 @@ public abstract class ConstitutiveModel {
    * @param cv A map with the real constitutive variables
    * @param am A AnalysisModel
    * @param mat A Material
-   * 
    */
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     throw new UnsupportedOperationException("Constitutive model not valid!");
@@ -354,10 +377,8 @@ public abstract class ConstitutiveModel {
    * @param cv A map with the real constitutive variables
    * @param cpm A Continuous Point Model
    * @param mat A Material
-   * 
    */
-  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm,
-      Material mat) {
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
 
@@ -451,11 +472,11 @@ public abstract class ConstitutiveModel {
     if (ContactConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new ContactConstitutiveModel();
     }
-    if (ContactConstitutiveModelDE.class.getSimpleName().equals(constModel)) {
-      cm = new ContactConstitutiveModelDE();
+    if (ContactConstitutiveModelDe.class.getSimpleName().equals(constModel)) {
+      cm = new ContactConstitutiveModelDe();
     }
-    if (ContactConstitutiveModelDI.class.getSimpleName().equals(constModel)) {
-      cm = new ContactConstitutiveModelDI();
+    if (ContactConstitutiveModelDi.class.getSimpleName().equals(constModel)) {
+      cm = new ContactConstitutiveModelDi();
     }
     if (VonMisesConstModel.class.getSimpleName().equals(constModel)) {
       cm = new VonMisesConstModel();
@@ -463,26 +484,29 @@ public abstract class ConstitutiveModel {
     if (PolarVonMisesConstModel.class.getSimpleName().equals(constModel)) {
       cm = new PolarVonMisesConstModel();
     }
-    if (SCFDTangentEquilibrium.class.getSimpleName().equals(constModel)) {
-      cm = new SCFDTangentEquilibrium();
+    if (ScfdTangentEquilibrium.class.getSimpleName().equals(constModel)) {
+      cm = new ScfdTangentEquilibrium();
     }
-    if (SCFDSecantEquilibrium.class.getSimpleName().equals(constModel)) {
-      cm = new SCFDSecantEquilibrium();
+    if (ScfdSecantEquilibrium.class.getSimpleName().equals(constModel)) {
+      cm = new ScfdSecantEquilibrium();
     }
-    if (SCRDTangentEquilibrium.class.getSimpleName().equals(constModel)) {
-      cm = new SCRDTangentEquilibrium();
+    if (ScrdTangentEquilibrium.class.getSimpleName().equals(constModel)) {
+      cm = new ScrdTangentEquilibrium();
     }
-    if (SCRDSecantEquilibrium.class.getSimpleName().equals(constModel)) {
-      cm = new SCRDSecantEquilibrium();
+    if (ScrdSecantEquilibrium.class.getSimpleName().equals(constModel)) {
+      cm = new ScrdSecantEquilibrium();
     }
-    if (SORotationalDamage.class.getSimpleName().equals(constModel)) {
-      cm = new SORotationalDamage();
+    if (SoRotationalDamage.class.getSimpleName().equals(constModel)) {
+      cm = new SoRotationalDamage();
     }
-    if (SOFixedDamage.class.getSimpleName().equals(constModel)) {
-      cm = new SOFixedDamage();
+    if (SoFixedDamage.class.getSimpleName().equals(constModel)) {
+      cm = new SoFixedDamage();
     }
-    if (SIDamage.class.getSimpleName().equals(constModel)) {
-      cm = new SIDamage();
+    if (SiDamage.class.getSimpleName().equals(constModel)) {
+      cm = new SiDamage();
+    }
+    if (PhaseFieldIsotropicConstitutiveModel.class.getSimpleName().equals(constModel)) {
+      cm = new PhaseFieldIsotropicConstitutiveModel();
     }
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
@@ -493,340 +517,572 @@ public abstract class ConstitutiveModel {
     // MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
     // SLFMM: Single Loading Function Microplane Model
     if (constModel.equals("SLFICM_Mazars")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Mazars");
-      SLFICMMazars filter = new SLFICMMazars();
+      SlfiCmMazars filter = new SlfiCmMazars();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_Mazars_Cyclic")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Mazars_Cyclic");
+      SlfiCmMazarsCyclic filter = new SlfiCmMazarsCyclic();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Modified_Mazars")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Modified_Mazars");
-      SLFICMModifiedMazars filter = new SLFICMModifiedMazars();
+      SlfiCmModifiedMazars filter = new SlfiCmModifiedMazars();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Micropolar_Mazars_A")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micropolar_Mazars_A");
-      SLFICMMicropolarMazarsA filter = new SLFICMMicropolarMazarsA();
+      SlfiCmMicropolarMazarsA filter = new SlfiCmMicropolarMazarsA();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Micropolar_Mazars_B")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micropolar_Mazars_B");
-      SLFICMMicropolarMazarsB filter = new SLFICMMicropolarMazarsB();
+      SlfiCmMicropolarMazarsB filter = new SlfiCmMicropolarMazarsB();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_NonLocal_Mazars")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Mazars");
-      SLFICM_NonLocal_Mazars filter = new SLFICM_NonLocal_Mazars();
+      SlfiCmNonLocalMazars filter = new SlfiCmNonLocalMazars();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_SIDamage_DeVree")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_DeVree");
-      SLFICMDeVree filter = new SLFICMDeVree();
+      SlfiCmDeVree filter = new SlfiCmDeVree();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_SIDamage_DeVree_Cyclic")) {
+        cm = new UcmSingleLoadingFunction();
+        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_DeVree_Cyclic");
+        SlfiCmDeVreeCyclic filter = new SlfiCmDeVreeCyclic();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      }
     if (constModel.equals("SLFICM_NonLocal_SIDamage_DeVree")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SIDamage_DeVree");
-      SLFICM_NonLocal_DeVree filter = new SLFICM_NonLocal_DeVree();
+      SlfiCmNonLocalDeVree filter = new SlfiCmNonLocalDeVree();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_SIDamage_Micropolar_DeVree")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micropolar_DeVree");
-      SLFICMMicropolarDeVree filter = new SLFICMMicropolarDeVree();
+      SlfiCmMicropolarDeVree filter = new SlfiCmMicropolarDeVree();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_SIDamage_Micropolar_DeVree_B")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micropolar_DeVree_B");
+      SlfiCmMicropolarDeVreeB filter = new SlfiCmMicropolarDeVreeB();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_SIDamage_LemaitreChaboche")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_LemaitreChaboche");
-      SLFICMLemaitreChaboche filter = new SLFICMLemaitreChaboche();
+      SlfiCmLemaitreChaboche filter = new SlfiCmLemaitreChaboche();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    // BRUNA BEGIN
+    if(constModel.equals("SLFICM_SIDamage_LemaitreChaboche_Cyclic")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_LemaitreChaboche_Cyclic");
+      SlfiCmLemaitreChabocheCyclic filter = new SlfiCmLemaitreChabocheCyclic();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    // BRUNA END
     if (constModel.equals("SLFICM_SIDamage_Micropolar_LemaitreChaboche")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micropolar_LemaitreChaboche");
-      SLFICMMicropolarLemaitreChaboche filter = new SLFICMMicropolarLemaitreChaboche();
+      SlfiCmMicropolarLemaitreChaboche filter = new SlfiCmMicropolarLemaitreChaboche();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_NonLocal_SIDamage_LemaitreChaboche")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SIDamage_LemaitreChaboche");
-      SLFICM_NonLocal_LemaitreChaboche filter = new SLFICM_NonLocal_LemaitreChaboche();
+      SlfiCmNonLocalLemaitreChaboche filter = new SlfiCmNonLocalLemaitreChaboche();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_MazarsLemaitre")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsLemaitre");
-      SLFICMMazarsLemaitre filter = new SLFICMMazarsLemaitre();
+      SlfiCmMazarsLemaitre filter = new SlfiCmMazarsLemaitre();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_MazarsDruckerPrager")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsDruckerPrager");
+      SlfiCmMazarsDruckerPrager filter = new SlfiCmMazarsDruckerPrager();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_ModifiedMazarsDruckerPrager")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_ModifiedMazarsDruckerPrager");
+      SlfiCmModifiedMazarsDruckerPrager filter = new SlfiCmModifiedMazarsDruckerPrager();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_MazarsMisesDruckerPrager")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsMisesDruckerPrager");
+      SlfiCmMazarsMisesDruckerPrager filter = new SlfiCmMazarsMisesDruckerPrager();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+
     if (constModel.equals("SLFICM_NonLocal_MazarsLemaitre")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_MazarsLemaitre");
-      SLFICM_NonLocal_MazarsLemaitre filter = new SLFICM_NonLocal_MazarsLemaitre();
+      SlfiCmNonLocalMazarsLemaitre filter = new SlfiCmNonLocalMazarsLemaitre();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Micropolar_MazarsLemaitre")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micropolar_MazarsLemaitre");
-      SLFICMMicropolarMazarsLemaitre filter = new SLFICMMicropolarMazarsLemaitre();
+      SlfiCmMicropolarMazarsLemaitre filter = new SlfiCmMicropolarMazarsLemaitre();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_SimoJu")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SimoJu");
-      SLFICMSimoJu filter = new SLFICMSimoJu();
+      SlfiCmSimoJu filter = new SlfiCmSimoJu();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_SimoJu_CrackCSDA")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SimoJu_CrackCSDA");
+      SlfiCmSimoJuCrackCsda filter = new SlfiCmSimoJuCrackCsda();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Micropolar_SimoJu")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micropolar_SimoJu");
-      SLFICMMicropolarSimoJu filter = new SLFICMMicropolarSimoJu();
+      SlfiCmMicropolarSimoJu filter = new SlfiCmMicropolarSimoJu();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Oliver")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Oliver");
-      SLFICMOliver filter = new SLFICMOliver();
+      SlfiCmOliver filter = new SlfiCmOliver();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_NonLocal_SimoJu")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SimoJu");
-      SLFICM_NonLocal_SimoJu filter = new SLFICM_NonLocal_SimoJu();
+      SlfiCmNonLocalSimoJu filter = new SlfiCmNonLocalSimoJu();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_NonLocal_Oliver")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Oliver");
+      SlfiCmOliver filter = new SlfiCmNonLocalOliver();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFGICM_MixedDeviatoricVolumetricMicroPolarMazars")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFGICM_MixedDeviatoricVolumetricMicroPolarMazars");
-      SLFGICMDeviatoricVolumetricMicroPolarMazars filter = new SLFGICMDeviatoricVolumetricMicroPolarMazars();
+      SlfgiCmDeviatoricVolumetricMicroPolarMazars filter = new SlfgiCmDeviatoricVolumetricMicroPolarMazars();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_Lemaitre")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Lemaitre");
-      SLFEPCMLemaitre filter = new SLFEPCMLemaitre();
+      SlfepCmLemaitre filter = new SlfepCmLemaitre();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_IFIDamage")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_IFIDamage");
-      SLFICMIFIDamage filter = new SLFICMIFIDamage();
+      SlfiCmIfiDamage filter = new SlfiCmIfiDamage();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Ju")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Ju");
-      SLFICMJu filter = new SLFICMJu();
+      SlfiCmJu filter = new SlfiCmJu();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Micropolar_Ju")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micropolar_Ju");
-      SLFICMMicropolarJu filter = new SLFICMMicropolarJu();
+      SlfiCmMicropolarJu filter = new SlfiCmMicropolarJu();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_NonLocal_Ju")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Ju");
-      SLFICM_NonLocal_Ju filter = new SLFICM_NonLocal_Ju();
+      SlfiCmNonLocalJu filter = new SlfiCmNonLocalJu();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_SIDamage_Mazars")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Mazars");
-      SLFICMSIDamageMazars filter = new SLFICMSIDamageMazars();
+      SlfiCmSiDamageMazars filter = new SlfiCmSiDamageMazars();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_SIDamage_Mazars_Cyclic")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Mazars_Cyclic");
+      SlfiCmSiDamageMazarsCyclic filter = new SlfiCmSiDamageMazarsCyclic();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_SIDamage_Mazars_CrackCSDA")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Mazars_CrackCSDA");
+      SlfiCmSiDamageMazarsCrackCsda filter = new SlfiCmSiDamageMazarsCrackCsda();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }    
     if (constModel.equals("SLFICM_SIDamage_Micropolar_Mazars_A")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micropolar_Mazars_A");
-      SLFICMSIDamageMicropolarMazarsA filter = new SLFICMSIDamageMicropolarMazarsA();
+      SlfiCmSiDamageMicropolarMazarsA filter = new SlfiCmSiDamageMicropolarMazarsA();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_SIDamage_Micropolar_Mazars_B")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micropolar_Mazars_B");
-      SLFICMSIDamageMicropolarMazarsB filter = new SLFICMSIDamageMicropolarMazarsB();
+      SlfiCmSiDamageMicropolarMazarsB filter = new SlfiCmSiDamageMicropolarMazarsB();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_NonLocal_SIDamage_Mazars")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SIDamage_Mazars");
-      SLFICM_NonLocal_SIDamageMazars filter = new SLFICM_NonLocal_SIDamageMazars();
+      SlfiCmNonLocalSiDamageMazars filter = new SlfiCmNonLocalSiDamageMazars();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFOCM_SODamage_DeBorst")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_SODamage_DeBorst");
-      SLFOCMSODamageDeBorstFilter filter = new SLFOCMSODamageDeBorstFilter();
+      SlfoCmSoDamageDeBorstFilter filter = new SlfoCmSoDamageDeBorstFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFOCM_NonLocal_SODamage_DeBorst")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_NonLocal_SODamage_DeBorst");
-      SLFOCM_NonLocal_SODamageDeBorst_Filter filter = new SLFOCM_NonLocal_SODamageDeBorst_Filter();
+      SlfoCmNonLocalSoDamageDeBorstFilter filter = new SlfoCmNonLocalSoDamageDeBorstFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFOCM_OrthotropicDamage_Micropolar_A")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_OrthotropicDamage_Micropolar_A");
+      SlfoCmMicropolarOrthotropicDamageFilterA filter = new SlfoCmMicropolarOrthotropicDamageFilterA();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFOCM_OrthotropicDamage_Micropolar_B")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_OrthotropicDamage_Micropolar_B");
+      SlfoCmMicropolarOrthotropicDamageFilterB filter = new SlfoCmMicropolarOrthotropicDamageFilterB();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFOCM_Plasticity_VonMises")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_Plasticity_VonMises");
-      SLFEPCMVonMises filter = new SLFEPCMVonMises();
+      SlfepCmVonMises filter = new SlfepCmVonMises();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_Tresca")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Tresca");
-      SLFEPCMTresca filter = new SLFEPCMTresca();
+      SlfepCmTresca filter = new SlfepCmTresca();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_Mix_Hardening_VonMises")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Mix_Hardening_VonMises");
-      SLFEPCMVMisesMixHardening filter = new SLFEPCMVMisesMixHardening();
+      SlfepCmVMisesMixHardening filter = new SlfepCmVMisesMixHardening();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_DruckerPrager")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_DruckerPrager");
-      SLFEPCMDruckerPrager filter = new SLFEPCMDruckerPrager();
+      SlfepCmDruckerPrager filter = new SlfepCmDruckerPrager();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_DruckerPrager_MixH")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_DruckerPrager_MixH");
-      SLFEPCMDruckerPragerMixH filter = new SLFEPCMDruckerPragerMixH();
+      SlfepCmDruckerPragerMixH filter = new SlfepCmDruckerPragerMixH();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_MohrCoulomb")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_MohrCoulomb");
-      SLFEPCMMohrCoulomb filter = new SLFEPCMMohrCoulomb();
+      SlfepCmMohrCoulomb filter = new SlfepCmMohrCoulomb();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_Rankine")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Rankine");
-      SLFEPCMRankine filter = new SLFEPCMRankine();
+      SlfepCmRankine filter = new SlfepCmRankine();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_Ottosen")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Ottosen");
-      SLFEPCMOttosen filter = new SLFEPCMOttosen();
+      SlfepCmOttosen filter = new SlfepCmOttosen();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_Micromorphic_Plasticity_VonMises")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Micromorphic_Plasticity_VonMises");
-      SLFEPCMMicropolarVonMises filter = new SLFEPCMMicropolarVonMises();
+      SlfepCmMicropolarVonMises filter = new SlfepCmMicropolarVonMises();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("MLFOCM_Themodynamical_Force_Damage")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_Themodynamical_Force_Damage");
-      MLFOCMThemodynamicalForceDamageModelFilter filter = new MLFOCMThemodynamicalForceDamageModelFilter();
+      MlfoCmThemodynamicalForceDamageModelFilter filter = new MlfoCmThemodynamicalForceDamageModelFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFOCM_PseudoRankine")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_PseudoRankine");
-      SLFOCMPseudoRankine filter = new SLFOCMPseudoRankine();
+      SlfoCmPseudoRankine filter = new SlfoCmPseudoRankine();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("MLFICM_BD_DamageModel")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFICM_BD_DamageModel");
-      MLFICMBiDissipativeDamageModelFilter filter = new MLFICMBiDissipativeDamageModelFilter();
+      MlfiCmBiDissipativeDamageModelFilter filter = new MlfiCmBiDissipativeDamageModelFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("MLFICM_Volumetric_DamageModel")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_DamageModel");
-      MLFICMVolumetricDamageModelFilter filter = new MLFICMVolumetricDamageModelFilter();
+      MlfiCmVolumetricDamageModelFilter filter = new MlfiCmVolumetricDamageModelFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("MLFICM_NonLocal_Volumetric_DamageModel")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFICM_NonLocal_Volumetric_DamageModel");
-      MLFICM_NonLocal_VolumetricDamageModelFilter filter = new MLFICM_NonLocal_VolumetricDamageModelFilter();
+      MlfiCmNonLocalVolumetricDamageModelFilter filter = new MlfiCmNonLocalVolumetricDamageModelFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("MLFICM_Volumetric_Deviatoric_DamageModel")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_Deviatoric_DamageModel");
-      MLFICMVolumetricDeviatoricDamageModelFilter filter = new MLFICMVolumetricDeviatoricDamageModelFilter();
+      MlfiCmVolumetricDeviatoricDamageModelFilter filter = new MlfiCmVolumetricDeviatoricDamageModelFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
-    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStress")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMfree")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CompositeReinforcedConcrete")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStress")) {
-      cm = new UCMMultipleLoadingFunction();
+    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMfree") 
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMeshfree") 
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CompositeReinforcedConcrete") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStress")) {
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
-      MLFOCMFixedSCPlaneStressFilter filter = new MLFOCMFixedSCPlaneStressFilter();
+      MlfoCmFixedScPlaneStressFilter filter = new MlfoCmFixedScPlaneStressFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
-    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrain")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrainMfree")
+    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CrackCSDA_PlaneStress")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD_CrackCSDA");
+      MlfoCmFixedScPlaneStressCrackCsdaFilter filter = new MlfoCmFixedScPlaneStressCrackCsdaFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrainMfree")
         || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStrain")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
-      MLFOCMFixedSCPlaneStrainFilter filter = new MLFOCMFixedSCPlaneStrainFilter();
+      MlfoCmFixedScPlaneStrainFilter filter = new MlfoCmFixedScPlaneStrainFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
-    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_Axisymmetric")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_AxisymmetricMfree")) {
-      cm = new UCMMultipleLoadingFunction();
+    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_Axisymmetric") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_AxisymmetricMfree")) {
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
-      MLFOCMFixedSCAxisymmetricFilter filter = new MLFOCMFixedSCAxisymmetricFilter();
+      MlfoCmFixedScAxisymmetricFilter filter = new MlfoCmFixedScAxisymmetricFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_Solid")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
-      MLFOCMFixedSCSolidFilter filter = new MLFOCMFixedSCSolidFilter();
+      MlfoCmFixedScSolidFilter filter = new MlfoCmFixedScSolidFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
-    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStress")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStressMfree")
+    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStressMfree")
         || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_GFemPlaneStress")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
-      MLFOCMRotationalSCPlaneStressFilter filter = new MLFOCMRotationalSCPlaneStressFilter();
+      MlfoCmRotationalScPlaneStressFilter filter = new MlfoCmRotationalScPlaneStressFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_NonLocal_PlaneStress")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD_NonLocal");
-      MLFOCM_NonLocal_RotationalSCPlaneStressFilter filter = new MLFOCM_NonLocal_RotationalSCPlaneStressFilter();
+      MlfoCmNonLocalRotationalScPlaneStressFilter filter = new MlfoCmNonLocalRotationalScPlaneStressFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
-    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrain")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrainMfree")
+    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrainMfree")
         || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_GFemPlaneStrain")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
-      MLFOCMRotationalSCPlaneStrainFilter filter = new MLFOCMRotationalSCPlaneStrainFilter();
+      MlfoCmRotationalScPlaneStrainFilter filter = new MlfoCmRotationalScPlaneStrainFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
-    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_Axisymmetric")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_AxisymmetricMfree")) {
-      cm = new UCMMultipleLoadingFunction();
+    if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_Axisymmetric") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_AxisymmetricMfree")) {
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
-      MLFOCMRotationalSCAxisymmetricFilter filter = new MLFOCMRotationalSCAxisymmetricFilter();
+      MlfoCmRotationalScAxisymmetricFilter filter = new MlfoCmRotationalScAxisymmetricFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_Solid")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
-      MLFOCMRotationalSCSolidFilter filter = new MLFOCMRotationalSCSolidFilter();
+      MlfoCmRotationalScSolidFilter filter = new MlfoCmRotationalScSolidFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    
+    // *************************************************************
+    // Initializing Constitutive models using damage effect tensors.
+    // *************************************************************
+    if ((constModel).equals("MLFOCMTDE_SCM_PD")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_PD");
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCracking();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorPrincipalDirections();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_PD_Cyclic")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_PD_Cyclic");
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingCyclic();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorPrincipalDirections();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_ROT_PD")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_ROT_PD");
+      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new  MlfoCmTensorialDamageFilterRotationalSmearedCracking();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorPrincipalDirections();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_PD_Alternative")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_PD_Alternative");
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternative();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorPrincipalDirectionsAlternative();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_PD_Alternative_Cyclic")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_PD_Alternative_Cyclic");
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorPrincipalDirectionsAlternative();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_ROT_PD_Alternative")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_ROT_PD_Alternative");
+      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new  MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorPrincipalDirectionsAlternative();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_Pitangueira_Alternative")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pitangueira_Alternative");
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternative();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorPitangueiraAlternative();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_Pitangueira_Alternative_Cyclic")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pitangueira_Alternative_Cyclic");
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorPitangueiraAlternative();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_Pitangueira_ROT_Alternative")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pitangueira_ROT_Alternative");
+      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new  MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorPitangueiraAlternative();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_Pecknold_Alternative")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pecknold_Alternative");
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternative();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorDarwinPecknoldAlternative();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_Pecknold_Alternative_Cyclic")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pecknold_Alternative_Cyclic");
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorDarwinPecknoldAlternative();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_Pecknold_ROT_Alternative")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pecknold_ROT_Alternative");
+      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new  MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorDarwinPecknoldAlternative();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_Voyiadjis")) { //nao funciona
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Voyiadjis");
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCracking();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorVoyiadjis();
+      filter.setDamageEffect(det);
+    }
+    
+    if ((constModel).equals("MLFOCMTDE_SCM_ROT_Voyiadjis")) { //nao funciona
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_ROT_Voyiadjis");
+      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new  MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorVoyiadjis();
+      filter.setDamageEffect(det);
+    }
+
+    if ((constModel).equals("MLFOCM_SCM_FD_Cyclic")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD_Cyclic");
+      MlfoCmFixedScPlaneStressFilterCyclic filter = new MlfoCmFixedScPlaneStressFilterCyclic();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+
     // *********************************************************
     // Initializing Constitutive models of degeneration models.
     // *********************************************************
@@ -835,108 +1091,109 @@ public abstract class ConstitutiveModel {
       cm = new OnePointConstModel();
     }
     if ((constModel).equals("SLFOCM_SpaceFrame")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_SpaceFrame");
-      SLFOCMSpaceFrameFilter filter = new SLFOCMSpaceFrameFilter();
+      SlfoCmSpaceFrameFilter filter = new SlfoCmSpaceFrameFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel).equals("SLFEPCM_UnidimensionalPlasticity")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_UnidimensionalPlasticity");
-      SLFEPCM_UnidimensionalPlasticity filter = new SLFEPCM_UnidimensionalPlasticity();
+      SlfepCmUnidimensionalPlasticity filter = new SlfepCmUnidimensionalPlasticity();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel).equals("SLFICM_Kirchhoff_Plate_SIDamage_Mazars")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Kirchhoff_Plate_SIDamage_Mazars");
-      SLFICMKPlateSIDamageMazars filter = new SLFICMKPlateSIDamageMazars();
+      SlfiCmKPlateSiDamageMazars filter = new SlfiCmKPlateSiDamageMazars();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel).equals("SLFICM_ReissnerMindlin_Plate_SIDamage_Mazars")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_ReissnerMindlin_Plate_SIDamage_Mazars");
-      SLFICMRMPlateSIDamageMazars filter = new SLFICMRMPlateSIDamageMazars();
+      SlfiCmRmPlateSiDamageMazars filter = new SlfiCmRmPlateSiDamageMazars();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel).equals("MLFOCM_SCM_FD_KirchhoffPlate")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD_KirchhoffPlate");
-      MLFOCMKirchhoffPlateFilter filter = new MLFOCMKirchhoffPlateFilter();
+      MlfoCmKirchhoffPlateFilter filter = new MlfoCmKirchhoffPlateFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel).equals("MLFOCM_SCM_FD_ReissnerMindlinPlate")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD_ReissnerMindlinPlate");
-      MLFOCMReissnerMindlinPlateFilter filter = new MLFOCMReissnerMindlinPlateFilter();
+      MlfoCmReissnerMindlinPlateFilter filter = new MlfoCmReissnerMindlinPlateFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel).equals("MLFICM_Volumetric_Damage_KirchhoffPlate")) {
-      cm = new UCMMultipleLoadingFunction();
+      cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_Damage_KirchhoffPlate");
-      MLFICMVolumetricDamageKirchhoffPlateFilter filter = new MLFICMVolumetricDamageKirchhoffPlateFilter();
+      MlfiCmVolumetricDamageKirchhoffPlateFilter filter = new MlfiCmVolumetricDamageKirchhoffPlateFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel).equals("SLFEPCM_MP_VonMises")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_MP_VonMises");
-      SLFEPCMMaterialPointVonMises filter = new SLFEPCMMaterialPointVonMises();
+      SlfepCmMaterialPointVonMises filter = new SlfepCmMaterialPointVonMises();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel).equals("SLFICM_MP_LemaitreChaboche")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MP_LemaitreChaboche");
-      SLFICMMaterialPointLemaitreChaboche filter = new SLFICMMaterialPointLemaitreChaboche();
+      SlfiCmMaterialPointLemaitreChaboche filter = new SlfiCmMaterialPointLemaitreChaboche();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     // Constitutive Models with Equivalent Strain
     if ((constModel).equals("SLFMMLeukartRamm_JuVDEquivStrain")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_JuVDEquivStrain");
-      SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+      SlfmmLeukartRamm filter = new SlfmmLeukartRamm();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      EquivalentStrain eqvs = EquivalentStrain.createInstance(JuVDEquivStrain.class.getSimpleName());
+      EquivalentStrain eqvs = EquivalentStrain.createInstance(JuVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
     if ((constModel).equals("SLFMMLeukartRamm_LemaitreVDEquivStrain")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_LemaitreVDEquivStrain");
-      SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+      SlfmmLeukartRamm filter = new SlfmmLeukartRamm();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      EquivalentStrain eqvs = EquivalentStrain.createInstance(LemaitreVDEquivStrain.class.getSimpleName());
+      EquivalentStrain eqvs = EquivalentStrain.createInstance(LemaitreVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
     if ((constModel).equals("SLFMMLeukartRamm_MazarsVDEquivStrain")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_MazarsVDEquivStrain");
-      SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+      SlfmmLeukartRamm filter = new SlfmmLeukartRamm();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      EquivalentStrain eqvs = EquivalentStrain.createInstance(MazarsVDEquivStrain.class.getSimpleName());
+      EquivalentStrain eqvs = EquivalentStrain.createInstance(MazarsVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
     if ((constModel).equals("SLFMMLeukartRamm_SimoJuVDEquivStrain")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_SimoJuVDEquivStrain");
-      SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+      SlfmmLeukartRamm filter = new SlfmmLeukartRamm();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      EquivalentStrain eqvs = EquivalentStrain.createInstance(SimoJuVDEquivStrain.class.getSimpleName());
+      EquivalentStrain eqvs = EquivalentStrain.createInstance(SimoJuVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
     if ((constModel).equals("SLFMMLeukartRamm_ThermodynamicVDEquivStrain")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_ThermodynamicVDEquivStrain");
-      SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+      SlfmmLeukartRamm filter = new SlfmmLeukartRamm();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      EquivalentStrain eqvs = EquivalentStrain.createInstance(ThermodynamicVDEquivStrain.class.getSimpleName());
+      EquivalentStrain eqvs = EquivalentStrain.createInstance(ThermodynamicVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
     if ((constModel).equals("SLFMMLeukartRamm_VreeVDEquivStrain")) {
-      cm = new UCMSingleLoadingFunction();
+      cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_VreeVDEquivStrain");
-      SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+      SlfmmLeukartRamm filter = new SlfmmLeukartRamm();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      EquivalentStrain eqvs = EquivalentStrain.createInstance(VreeVDEquivStrain.class.getSimpleName());
+      EquivalentStrain eqvs = EquivalentStrain.createInstance(VreeVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
     return cm;
   }
+
 }

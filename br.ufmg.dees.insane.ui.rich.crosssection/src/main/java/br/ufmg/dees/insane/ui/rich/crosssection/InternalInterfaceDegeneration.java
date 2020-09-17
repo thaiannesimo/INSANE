@@ -80,41 +80,28 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
   // Menu Draw Beam
   private static JMenu menuDrawB = new JMenu();
 
-  private static CmdMenu drawUniversalBeamM = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-  private static CmdMenu drawTBeamM = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
-  private static CmdMenu drawLBeamM = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionL.gif")));
-  private static CmdMenu drawCBeamM = new CmdMenu(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionC.gif")));
+  private static CmdMenu drawUniversalBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+  private static CmdMenu drawTBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
+  private static CmdMenu drawLBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionL.gif")));
+  private static CmdMenu drawCBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionC.gif")));
 
   // Draw Tool Bar Beam
   private static JToolBar drawBToolBar = new JToolBar();
 
-  private static CmdButton drawUniversalBeamCommand = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-  private static CmdButton drawTBeamCommand = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
-  private static CmdButton drawLBeamCommand = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionL.gif")));
-  private static CmdButton drawCBeamCommand = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionC.gif")));
+  private static CmdButton drawUniversalBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+  private static CmdButton drawTBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
+  private static CmdButton drawLBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionL.gif")));
+  private static CmdButton drawCBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionC.gif")));
 
   // XML Tool Bar
   private static JToolBar fileToolBar = new JToolBar();
-  private static CmdButton saveXmlCommand = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
-  private static CmdButton saveAsXmlCommand = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
-  private static CmdButton loadXmlCommand = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
+  private static CmdButton saveXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
+  private static CmdButton saveAsXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
+  private static CmdButton loadXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
 
   // Properties Tool Bar
-  private static CmdButton meshConstructor = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-  private static CmdButton calculateProperties = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Inquiry16.gif")));
+  private static CmdButton meshConstructor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
+  private static CmdButton calculateProperties = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Inquiry16.gif")));
 
   // Command Draw Beam
   private Command addCmdIbeam = new DrawUniversalBeamCommand2(this);
@@ -178,25 +165,25 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     drawUniversalBeamM.setCommand(addCmdIbeam);
     drawUniversalBeamM.removeListeners();
     drawUniversalBeamM.addActionListener(this);
-    drawUniversalBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_U, InputEvent.SHIFT_MASK));
+    drawUniversalBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_U, InputEvent.SHIFT_DOWN_MASK));
 
     menuDrawB.add(drawTBeamM);
     drawTBeamM.setCommand(addCmdTbeam);
     drawTBeamM.removeListeners();
     drawTBeamM.addActionListener(this);
-    drawTBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_T, InputEvent.SHIFT_MASK));
+    drawTBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_T, InputEvent.SHIFT_DOWN_MASK));
 
     menuDrawB.add(drawLBeamM);
     drawLBeamM.setCommand(addCmdLbeam);
     drawLBeamM.removeListeners();
     drawLBeamM.addActionListener(this);
-    drawLBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, InputEvent.SHIFT_MASK));
+    drawLBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, InputEvent.SHIFT_DOWN_MASK));
 
     menuDrawB.add(drawCBeamM);
     drawCBeamM.setCommand(addCmdCbeam);
     drawCBeamM.removeListeners();
     drawCBeamM.addActionListener(this);
-    drawCBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_C, InputEvent.SHIFT_MASK));
+    drawCBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_C, InputEvent.SHIFT_DOWN_MASK));
 
     menuDrawB.addSeparator();
 
@@ -332,16 +319,14 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     frame.getStatusBar().enableStateButtons();
     frame.getStatusBar().setStateButtons();
 
-    frame.getStatusBar().getGridButton().setEnabled(true); // REVISAO: false -->
-                                                           // true
+    frame.getStatusBar().getGridButton().setEnabled(true);
     frame.getStatusBar().getGridButton().setSelected(false);
 
-    frame.getStatusBar().getSnapButton().setEnabled(true); // REVISAO: false -->
-                                                           // true
+    frame.getStatusBar().getSnapButton().setEnabled(true);
     frame.getStatusBar().getSnapButton().setSelected(false);
 
-    frame.getStatusBar().getKeyBoardButton().setEnabled(true);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(true);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
 
     frame.getStatusBar().getMeshBtn().setEnabled(false);
     frame.getStatusBar().getMeshBtn().setSelected(false);

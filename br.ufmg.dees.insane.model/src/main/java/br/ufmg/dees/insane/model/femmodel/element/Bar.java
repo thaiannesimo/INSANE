@@ -51,7 +51,6 @@ import java.util.List;
 
 /**
  * A class representing a bar parametric element.
- * 
  * @author Marcelo Lucas, Roque Pitangueira
  * @since September 2004
  */
@@ -60,11 +59,10 @@ public class Bar extends ParametricElement {
 
   private static final long serialVersionUID = 1L;
 
-  // private double integrationPointType = 0;
-
   private double orientation = 0;
 
   /**
+   * Returns the orientation.
    * @return the orientation
    */
   public double getOrientation() {
@@ -72,6 +70,7 @@ public class Bar extends ParametricElement {
   }
 
   /**
+   * Sets the orientation.
    * @param orientation the orientation to set
    */
   public void setOrientation(double orientation) {
@@ -143,22 +142,21 @@ public class Bar extends ParametricElement {
 
   /**
    * Returns the given point in natural coordinates.
-   * 
    * @param aPoint The XYZ coordinates of the point.
    * @return natCoord The natural coordinates of the point.
    */
   public IPoint3d getNaturalCoords(IPoint3d aPoint) {
     IMatrix cn = this.getCartesianNodalCoordsMatrix(); // Nodes Coordinates
-    double stepXYZ = aPoint.toVector().norm(); // Cartesian coordinates
-    double stepRST = 0.0; // Natural coordinates
+    double stepXyz = aPoint.toVector().norm(); // Cartesian coordinates
+    double stepRst = 0.0; // Natural coordinates
     double rstInc = 0.0; // Natural coordinates increment
-    double[] stepRSTarray = new double[1];
+    double[] stepRstArray = new double[1];
 
     double tol = 1.0e-8; // Tolerance for convergence
     int numberOfIterations = 100;
     for (int j = 0; j < numberOfIterations; j++) {
-      stepRSTarray[0] = stepRST;
-      IMatrix dSdR = this.getShape().getDerivedShapeFunction(stepRSTarray, cn);
+      stepRstArray[0] = stepRst;
+      IMatrix dSdR = this.getShape().getDerivedShapeFunction(stepRstArray, cn);
       dSdR.mul(cn);
       IMatrix dSdRtranspose = new IMatrix(dSdR);
       dSdRtranspose.transpose();
@@ -168,22 +166,22 @@ public class Bar extends ParametricElement {
         rstInc = 0.0;
       } else {
         double dRdS = 1.0 / det;
-        stepRSTarray[0] = stepRST;
-        IVector iterationXYZarray = this.getCartesianPointCoords(stepRSTarray);
-        double iterationXYZ = iterationXYZarray.norm();
-        double xyzInc = stepXYZ - iterationXYZ;
+        stepRstArray[0] = stepRst;
+        IVector iterationXyzArray = this.getCartesianPointCoords(stepRstArray);
+        double iterationXyz = iterationXyzArray.norm();
+        double xyzInc = stepXyz - iterationXyz;
         rstInc = dRdS * xyzInc;
-        stepRST += rstInc;
-        if (convergence(rstInc, stepRST, tol) && convergence(xyzInc, stepXYZ, tol)) {
+        stepRst += rstInc;
+        if (convergence(rstInc, stepRst, tol) && convergence(xyzInc, stepXyz, tol)) {
           break;
         }
       }
     }
-    return (new IPoint3d(stepRST, 0.0, 0.0));
+    return (new IPoint3d(stepRst, 0.0, 0.0));
   }
 
   /**
-   * 
+   * convergence.
    * @param dV dv
    * @param v v
    * @param tol tol
@@ -195,8 +193,7 @@ public class Bar extends ParametricElement {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Line || am instanceof TimoshenkoSpaceFrame || am instanceof ContactLinePlane
-        || am instanceof ContactLineSolid) {
+    if (am instanceof Line || am instanceof TimoshenkoSpaceFrame || am instanceof ContactLinePlane || am instanceof ContactLineSolid) {
 
       return true;
     }
@@ -204,6 +201,7 @@ public class Bar extends ParametricElement {
   }
 
   /**
+   * getPointInternalVariables.
    * @see br.ufmg.dees.insane.model.femmodel.element.Element#getPointInternalVariables(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
    * @param dg degeneration
    * @return internal variable vector.
@@ -213,7 +211,6 @@ public class Bar extends ParametricElement {
     Shape shape = this.getShape();
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IMatrix b = this.getCartesianNodalCoordsMatrix();
-    IVector displ = new IVector(this.getStateVariables());
     IMatrix t;
     if (analysisModel instanceof ContactPointPlane) {
       double angle = this.getOrientation();
@@ -222,9 +219,9 @@ public class Bar extends ParametricElement {
       t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
     }
     IMatrix matrixB;
-    matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b),
-        shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
+    matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
     matrixB = dg.internalVariableOperatorModifier(matrixB);
+    IVector displ = new IVector(this.getStateVariables());
     IVector res = (matrixB.mul(t.mul(displ)));
     return res;
   }
@@ -232,6 +229,6 @@ public class Bar extends ParametricElement {
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
     // TODO Auto-generated method stub
-
   }
+
 }

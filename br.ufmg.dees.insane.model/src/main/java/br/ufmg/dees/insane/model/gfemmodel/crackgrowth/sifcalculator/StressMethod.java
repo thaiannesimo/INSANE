@@ -23,10 +23,8 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
+package br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -37,12 +35,15 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 /**
  * A class representing a stress method to calculate SIF for LEFM.
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
- * @see A comparison of stress intensity factors obtained through crack closure integral
- *      and other approaches using eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587-605
+ * @see A comparison of stress intensity factors obtained through crack closure integral and other approaches using
+ *      eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587-605
  */
 public class StressMethod {
   private Model model;
@@ -81,7 +82,8 @@ public class StressMethod {
   }
 
   /**
-   * A method to obtain the element(s) around the crack tip, except those elements that intersected completely by the crack.
+   * A method to obtain the element(s) around the crack tip, except those elements that intersected completely by the
+   * crack.
    * @return list of element(s)
    */
   public ArrayList<Element> getCrackTipElements() {
@@ -109,11 +111,11 @@ public class StressMethod {
     }
     return listOfElement;
   }
-  
+
   /**
-   * A method to obtain Sigma22(Sigma_yy) for each Gauss point of each element. 
+   * A method to obtain Sigma22(Sigma_yy) for each Gauss point of each element.
    * @return list of doubles, first element of the inner array is the Sigma_yy, second one is r and third one is theta.
-   * @throws Exception
+   * @throws Exception exception
    */
   public ArrayList<ArrayList<Double>> getSigma22() throws Exception {
     ArrayList<ArrayList<Double>> sigma22 = new ArrayList<ArrayList<Double>>();
@@ -160,11 +162,11 @@ public class StressMethod {
     }
     return sigma22;
   }
-  
+
   /**
    * A method to calculate modeI SIF from the Sigma_yy around the crack.
    * @return double KI
-   * @throws Exception
+   * @throws Exception exception
    */
   public double getK1() throws Exception {
     ArrayList<ArrayList<Double>> sigma22 = this.getSigma22();
@@ -216,11 +218,11 @@ public class StressMethod {
     }
     return K1;
   }
-    
+
   /**
-   * A method to obtain Sigma12(Tau_xy) for each Gauss point of each element. 
+   * A method to obtain Sigma12(Tau_xy) for each Gauss point of each element.
    * @return list of doubles, first element of the inner array is the Sigma_xy, second one is r and third one is theta.
-   * @throws Exception
+   * @throws Exception exception
    */
   public ArrayList<ArrayList<Double>> getSigma12() throws Exception {
     ArrayList<ArrayList<Double>> sigma12 = new ArrayList<ArrayList<Double>>();
@@ -268,11 +270,11 @@ public class StressMethod {
     }
     return sigma12;
   }
-  
+
   /**
    * A method to calculate modeII SIF from the Sigma_xy around the crack.
    * @return double KII
-   * @throws Exception
+   * @throws Exception exception
    */
   public double getK2() throws Exception {
     double K2temp = 0;
@@ -392,9 +394,9 @@ public class StressMethod {
     }
     return K3temp / Q1.size();
   }
-  
+
   /**
-   * return r & theta of a point in relation to the crack tip. 
+   * return r & theta of a point in relation to the crack tip.
    * @param coordinates coordinates.
    * @return list.
    */
@@ -406,7 +408,8 @@ public class StressMethod {
     double a = coordinates[0];
     double b = coordinates[1];
 
-    double lx, ly;
+    double lx;
+    double ly;
 
     double x0 = crackTip[0];
     double y0 = crackTip[1];

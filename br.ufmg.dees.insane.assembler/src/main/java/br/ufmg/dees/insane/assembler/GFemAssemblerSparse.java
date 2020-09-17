@@ -40,18 +40,13 @@ import java.util.ListIterator;
 import java.util.TreeSet;
 
 /**
- * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F
- * partitioned in the form. <br>
+ * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
  * 
- * | Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
- * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--|
- * <br>
+ * <p>| Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
+ * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--| <br>
  * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
- * 
- * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca,
- *         Jamile Fuina
- * @since July 2005, last modified September 2007, Sparse storage Ramon P Silva
- *        2015
+ * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina
+ * @since July 2005, last modified September 2007, Sparse storage Ramon P Silva 2015
  */
 public class GFemAssemblerSparse extends GFemAssembler {
 
@@ -69,7 +64,6 @@ public class GFemAssemblerSparse extends GFemAssembler {
 
   /**
    * The row pointers of the sparse data structure.
-   * 
    * @return ai An int[nnz] vector.
    */
   public int[] getAi() {
@@ -78,7 +72,6 @@ public class GFemAssemblerSparse extends GFemAssembler {
 
   /**
    * The row pointers of the sparse data structure.
-   * 
    * @param ai An int[nnz] vector to set.
    */
   public void setAi(int[] ai) {
@@ -87,7 +80,6 @@ public class GFemAssemblerSparse extends GFemAssembler {
 
   /**
    * The column pointers of the sparse data structure.
-   * 
    * @return ap An int[n+1] vector.
    */
   public int[] getAp() {
@@ -96,7 +88,6 @@ public class GFemAssemblerSparse extends GFemAssembler {
 
   /**
    * Sets the column pointers of the sparse data structure.
-   * 
    * @param ap An int[n+1] vector to set.
    */
   public void setAp(int[] ap) {
@@ -127,21 +118,16 @@ public class GFemAssemblerSparse extends GFemAssembler {
     while (nodes.hasNext()) {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDof(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -161,11 +147,7 @@ public class GFemAssemblerSparse extends GFemAssembler {
         }
       }
     }
-    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking
-                                                                      // kappa -
-                                                                      // cauchy
-                                                                      // boundary
-                                                                      // condition
+    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking kappa - cauchy boundary condition
     if (kappa != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -212,21 +194,16 @@ public class GFemAssemblerSparse extends GFemAssembler {
     while (nodes.hasNext()) {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
+        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDof()); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -273,21 +250,16 @@ public class GFemAssemblerSparse extends GFemAssembler {
     while (nodes.hasNext()) {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
+        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDof()); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -313,7 +285,7 @@ public class GFemAssemblerSparse extends GFemAssembler {
   /**
    * Sets the Sparse Data Structure (SDS).
    */
-  public void setSparseDS() {
+  public void setSparseDs() {
 
     long startTime = System.currentTimeMillis();
 
@@ -322,8 +294,9 @@ public class GFemAssemblerSparse extends GFemAssembler {
     int n = this.getSizeOfXu(); // number of equations
     Element e; // auxiliary
     int[] elmEqs; // Element's equation numbers
-    int nd, // Number of equations
-        a, b; // auxiliary variables holding equations numbers
+    int nd; // Number of equations
+    int a;
+    int b; // auxiliary variables holding equations numbers
     int nnz = 0; // Number of non zeros
 
     // An entry in this array list refers to a column, which stores the number
@@ -347,8 +320,7 @@ public class GFemAssemblerSparse extends GFemAssembler {
         for (int j = 0; j < nd; j++) {
           b = elmEqs[j];
           if (a > 0 && b > 0) {
-            if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown
-                                               // b (or vice-versa)
+            if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
               nnz++; // counts only if it's a new coupling
             }
           } // end if
@@ -412,11 +384,12 @@ public class GFemAssemblerSparse extends GFemAssembler {
 
     this.getModel().init();
     this.numberEquations();
-    this.setSparseDS();
+    this.setSparseDs();
     this.initLoading();
 
     long endTime = System.currentTimeMillis();
     System.out.println("Init GFemAssemblerSparse took " + (endTime - startTime) + "ms");
 
   }
+  
 }

@@ -40,14 +40,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * 
  * A class to evaluate force and displacement diagrams in a given plane frame
  * bar.
  * 
  * @author Pitangueira, Roque
  * @since 15.05.2011
  * @version 1.0
- * @see IVector, PointValues, PointValueArray
  *
  */
 public class PlaneFrameDiagrams extends BarDiagrams {

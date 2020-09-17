@@ -72,7 +72,7 @@ public class DrawArcMouseCommand implements Command {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     controller.deSelectAll();
     ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDAMsg1"));
@@ -136,17 +136,17 @@ public class DrawArcMouseCommand implements Command {
       }
 
       if (!aux) {
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
 
         if (clicks == 2) {
-          opMV.addVertex(point);
+          opMv.addVertex(point);
           start = dataStructure.getVerticesList().getLast();
         } else if (clicks == 1) {
-          opMV.addVertex(point);
+          opMv.addVertex(point);
           center = dataStructure.getVerticesList().getLast();
           center.setCtrlVertex(true);
         } else if (clicks == 3) {
-          opMV.addVertex(par.getEndPoint());
+          opMv.addVertex(par.getEndPoint());
           end = dataStructure.getVerticesList().getLast();
         }
       }
@@ -154,16 +154,16 @@ public class DrawArcMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
+        InitHeds opMvfs = new InitHeds(dataStructure);
         if (clicks == 2) {
-          opMVFS.addVertex(point);
+          opMvfs.addVertex(point);
           start = dataStructure.getVerticesList().getLast();
         } else if (clicks == 1) {
-          opMVFS.addVertex(point);
+          opMvfs.addVertex(point);
           center = dataStructure.getVerticesList().getLast();
           center.setCtrlVertex(true);
         } else if (clicks == 3) {
-          opMVFS.addVertex(par.getEndPoint());
+          opMvfs.addVertex(par.getEndPoint());
           end = dataStructure.getVerticesList().getLast();
         }
 
@@ -176,16 +176,16 @@ public class DrawArcMouseCommand implements Command {
             dataStructure.getFacesList().removeFirst();
           }
         }
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
         if (clicks == 2) {
-          opMV.addVertex(point);
+          opMv.addVertex(point);
           start = dataStructure.getVerticesList().getLast();
         } else if (clicks == 1) {
-          opMV.addVertex(point);
+          opMv.addVertex(point);
           center = dataStructure.getVerticesList().getLast();
           center.setCtrlVertex(true);
         } else if (clicks == 3) {
-          opMV.addVertex(par.getEndPoint());
+          opMv.addVertex(par.getEndPoint());
           end = dataStructure.getVerticesList().getLast();
         }
 
@@ -249,8 +249,8 @@ public class DrawArcMouseCommand implements Command {
 
     end.setCoords(curve.getEnd().getCoords());
 
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    opME.addEdge(start, end, center, curve);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(start, end, center, curve);
     controller.setModel(dataStructure);
     da.recompose();
     da.display();

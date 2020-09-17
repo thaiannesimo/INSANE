@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a generalized Reissner Mindlin Plate.
- * 
  * @author Felicio Bruzzi, Roque Pitangueira
  * @since 10/28/2013, last modified October 2013
  */
@@ -127,33 +126,5 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     }
     return matrixN;
   }
-  
-  public IMatrix getStateVariablesOperator(IMatrix matrixD, IMatrix n) {
-    int nNodes = matrixD.getNumCol();
-    IMatrix matrixDn = new IMatrix(6, (3 * nNodes));
-    int j = 0;
-    for (int i = 0; i < matrixD.getNumCol(); i++) {
-      matrixDn.setElement(0, j, matrixD.getElement(0, i));
-      matrixDn.setElement(1, j, matrixD.getElement(1, i));
-      matrixDn.setElement(2, (j + 1), matrixD.getElement(0, i));
-      matrixDn.setElement(3, (j + 1), matrixD.getElement(1, i));
-      matrixDn.setElement(4, (j + 2), matrixD.getElement(0, i));
-      matrixDn.setElement(5, (j + 2), matrixD.getElement(1, i));
-      j = j + 3;
-    }
-    return matrixDn;
-  }
+
 }
-
-  // @Override
-  // public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
-  // int nDoF = n.getSize();
-  // IMatrix matrixN = new IMatrix(3, (3 * nDoF));
-  // for (int i = 0; i < nDoF; i++) {
-  // for (int j = 0; j < 3; j++) {
-  // matrixN.setElement(j, (3 * i) + j, (n.getElement(i)));
-  // }
-  // }
-  // return matrixN;
-  // }
-

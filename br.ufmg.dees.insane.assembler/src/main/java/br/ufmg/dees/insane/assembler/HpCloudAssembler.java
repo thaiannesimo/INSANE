@@ -51,26 +51,25 @@ import java.util.ListIterator;
 import java.util.Map;
 
 /**
- * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F
- * partitioned in the form. <br>
+ * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
  * 
- * | Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
- * |-------|-------| |---| + |-------|-------| |---| + |-------|-------| |--| =
- * |--| - |--| <br>
+ * <p>| Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
+ * |-------|-------| |---| + |-------|-------| |---| + |-------|-------| |--| = |--| - |--| <br>
  * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
  * 
- * or, when using the Lagrange Multipliers Constraint Imposition Method:
+ * <p>or, when using the Lagrange Multipliers Constraint Imposition Method: | Cuu | G | | Xu | |Rp | |Fp| <br>
  * 
- * | Cuu | G | | Xu | |Rp | |Fp| <br>
- * |-------|-------| |-------| = |---| - |--| <br>
+ * <p>|-------|-------| |-------| = |---| - |--| <br>
  * | G^T | 0 | |Lambda | |Qlm| |0 | <br>
+ * | Rp | | Np + Ep |
  * 
- * | Rp | | Np + Ep | Np = vetor de for�as prescricas aplicadas diretamente
- * nos n�s; Ep = vetor de for�as prescritas nodais equivalentes a carga de
- * corpo |--- | = | ------ | |Qlm | | Nu + Eu | Nu e Eu = vetor de for�as
- * inc�gntas an�logas �s anteriores <br>
- *
- * @author Hudson C. Reis Pereira, Fel�cio B. Barros
+ * <p>Np = vetor de forças prescritas aplicadas diretamente nos nós;<br>
+ * Ep = vetor de forças prescritas nodais equivalentes a carga de corpo
+ * 
+ * <p>|--- | = | ------ | |Qlm | | Nu + Eu |
+ * 
+ * <p>Nu e Eu = vetor de forças incógntas análogas às anteriores
+ * @author Hudson C. Reis Pereira, Felício B. Barros
  * @since 2014
  */
 public class HpCloudAssembler extends MfreeAssembler {
@@ -80,9 +79,6 @@ public class HpCloudAssembler extends MfreeAssembler {
 
   private IMatrix cuuEnergyStrain = null;
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   @Override
@@ -91,42 +87,31 @@ public class HpCloudAssembler extends MfreeAssembler {
     Node node;
     // ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
     Iterator<Node> nodes = ((HpCloudModel) getModel()).getNodesList().iterator();
-    int contador1 = 0;
-    int contador2 = 0;
-    int contador3 = 0;
     while (nodes.hasNext()) {
       node = nodes.next();
       // int enrichDOF = node.getNumberOfEnrichedDOF();
 
-      int numberDOF = node.getNumberOfDegreesOfFreedom();
-      for (int i = 0; i < numberDOF; i++) {
-        if (!node.nodeValuesContainsKey(Node.RESTRAINTS)
-            || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
+      int numberDof = node.getNumberOfDegreesOfFreedom();
+      for (int i = 0; i < numberDof; i++) {
+        if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
           this.setSizeOfXu(this.getSizeOfXu() + 1);
           node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
-          contador1++;
         } else {
           this.setSizeOfXp(this.getSizeOfXp() + 1);
           node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
-          contador2++;
         }
         this.setSizeOfX(this.getSizeOfX() + 1);
-        contador3++;
       }
     }
-    if (this.getModel().getConstraintImpositionMethod()
-        .equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       Node boundaryNode;
-      Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) getModel())
-          .getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
       while (boundaryNodes.hasNext()) {
         boundaryNode = boundaryNodes.next();
         for (int i = 0; i < boundaryNode.getNumberOfDegreesOfFreedom(); i++) {
           this.setSizeOfXu(this.getSizeOfXu() + 1);
-          contador1++;
           boundaryNode.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
           this.setSizeOfX(this.getSizeOfX() + 1);
-          contador3++;
         }
       }
     }
@@ -144,26 +129,24 @@ public class HpCloudAssembler extends MfreeAssembler {
       IntPointValues ipv = new IntPointValues();
       node = nodes.next();
       // int enrichNumberDOF = node.getNumberOfEnrichedDOF();
-      int numberDOF = node.getNumberOfDegreesOfFreedom();
-      for (int i = 0; i < numberDOF; i++) {
+      int numberDof = node.getNumberOfDegreesOfFreedom();
+      for (int i = 0; i < numberDof; i++) {
         ipv.addPointValue(0);
       }
       node.setNodeValues(Node.EQUATIONS, ipv);
     }
 
-    if (this.getModel().getConstraintImpositionMethod()
-        .equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       Node boundaryNode;
       // Iterator<MfreeNode> boundaryNodes = ((HpCloudModel)
       // getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
-      Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) getModel())
-          .getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
       while (boundaryNodes.hasNext()) {
         IntPointValues ipv = new IntPointValues();
         boundaryNode = boundaryNodes.next();
-        int boundNodeDOF = boundaryNode.getNumberOfDegreesOfFreedom();
+        int boundNodeDof = boundaryNode.getNumberOfDegreesOfFreedom();
         // int boundNodeDOF = boundaryNode.getNumberOfEnrichedDOF();
-        for (int i = 0; i < boundNodeDOF; i++) {
+        for (int i = 0; i < boundNodeDof; i++) {
           ipv.addPointValue(0);
         }
         boundaryNode.setNodeValues(Node.EQUATIONS, ipv);
@@ -178,15 +161,14 @@ public class HpCloudAssembler extends MfreeAssembler {
     while (iterator.hasNext()) {
       Node node = iterator.next();
       DoublePointValues dualVar = new DoublePointValues();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
-      for (int i = 0; i < nDOF; i++) {
+      int nDof = node.getNumberOfDegreesOfFreedom();
+      for (int i = 0; i < nDof; i++) {
         dualVar.addPointValue(0.0);
       }
       node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
     }
 
-    Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) this.getModel())
-        .getMfreeBoundaryNodesList(MfreeModel.NATURAL_BOUNDARIES).iterator();
+    Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) this.getModel()).getMfreeBoundaryNodesList(MfreeModel.NATURAL_BOUNDARIES).iterator();
     while (boundaryNodes.hasNext()) {
       Node boundaryNode = boundaryNodes.next();
       DoublePointValues dualVar = new DoublePointValues();
@@ -195,13 +177,12 @@ public class HpCloudAssembler extends MfreeAssembler {
       }
       boundaryNode.setNodeValues(Node.DUAL_VARIABLE, dualVar);
     }
-    boundaryNodes = ((HpCloudModel) this.getModel())
-        .getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
+    boundaryNodes = ((HpCloudModel) this.getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
     while (boundaryNodes.hasNext()) {
       Node boundaryNode = boundaryNodes.next();
       DoublePointValues dualVar = new DoublePointValues();
-      int boudaryNumberDOF = boundaryNode.getNumberOfDegreesOfFreedom();
-      for (int i = 0; i < boudaryNumberDOF; i++) {
+      int boudaryNumberDof = boundaryNode.getNumberOfDegreesOfFreedom();
+      for (int i = 0; i < boudaryNumberDof; i++) {
         dualVar.addPointValue(0.0);
       }
       boundaryNode.setNodeValues(Node.DUAL_VARIABLE, dualVar);
@@ -220,8 +201,7 @@ public class HpCloudAssembler extends MfreeAssembler {
       Iterator<ElementNode> iteratorElmNode = elm.getIncidence().iterator();
       while (iteratorElmNode.hasNext()) {
         ElementNode elmNode = iteratorElmNode.next();
-        elmNode.getElementNodeValues()
-            .remove(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE);
+        elmNode.getElementNodeValues().remove(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE);
       }
     }
   }
@@ -232,25 +212,23 @@ public class HpCloudAssembler extends MfreeAssembler {
     int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
     // If Element is a cell, loop over element's support domain.
     // Otherwise, loop over element's incidence.
-    if (e instanceof HpCloudMfreeCell || e instanceof HpQuadrilateralCell
-        || e instanceof HexahedralCell || e instanceof HpBarCell || e instanceof TriangularCell
-        || e instanceof NodalIntegrationCell || e instanceof HpCloudNodalIntegrationCell) {
+    if (e instanceof HpCloudMfreeCell || e instanceof HpQuadrilateralCell || e instanceof HexahedralCell || e instanceof HpBarCell || e instanceof TriangularCell || e instanceof NodalIntegrationCell
+        || e instanceof HpCloudNodalIntegrationCell) {
       MfreeNode node;
       Iterator<MfreeNode> nodes = e.getSupportDomain().iterator();
       int i = 0;
       while (nodes.hasNext()) {
         node = nodes.next();
         // int nDOF = node.getDofLables().getSize();
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int j = 0; j < nDOF; j++) {
-          if (nDOF == this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1)) {
-            equations[j + i] = node.getNodeValues(Node.EQUATIONS)
-                .getIntPointValue(node.getGlobalDOFIndexes().getIntPointValue(j));
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int j = 0; j < nDof; j++) {
+          if (nDof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
+            equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDofIndexes().getIntPointValue(j));
           } else {
             equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
           }
         }
-        i += nDOF;
+        i += nDof;
       }
     } else {
       equations = super.getElementEquations(e);
@@ -268,14 +246,12 @@ public class HpCloudAssembler extends MfreeAssembler {
       node.assignInitialState();
     }
 
-    Iterator<MfreeNode> iteratorBoundaryNode = ((HpCloudModel) getModel())
-        .getMfreeBoundaryNodesList(HpCloudModel.NATURAL_BOUNDARIES).iterator();
+    Iterator<MfreeNode> iteratorBoundaryNode = ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.NATURAL_BOUNDARIES).iterator();
     while (iteratorBoundaryNode.hasNext()) {
       Node boundaryNode = iteratorBoundaryNode.next();
       boundaryNode.assignInitialState();
     }
-    iteratorBoundaryNode = ((HpCloudModel) getModel())
-        .getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
+    iteratorBoundaryNode = ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
     while (iteratorBoundaryNode.hasNext()) {
       Node boundaryNode = iteratorBoundaryNode.next();
       boundaryNode.assignInitialState();
@@ -287,14 +263,12 @@ public class HpCloudAssembler extends MfreeAssembler {
       cell.assignInitialState();
     }
 
-    Iterator<Element> iteratorBoundaryCell = ((HpCloudModel) getModel())
-        .getMfreeBoundaryElementsList(HpCloudModel.NATURAL_BOUNDARIES).iterator();
+    Iterator<Element> iteratorBoundaryCell = ((HpCloudModel) getModel()).getMfreeBoundaryElementsList(HpCloudModel.NATURAL_BOUNDARIES).iterator();
     while (iteratorBoundaryCell.hasNext()) {
       Element boundaryCell = iteratorBoundaryCell.next();
       boundaryCell.assignInitialState();
     }
-    iteratorBoundaryCell = ((HpCloudModel) getModel())
-        .getMfreeBoundaryElementsList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
+    iteratorBoundaryCell = ((HpCloudModel) getModel()).getMfreeBoundaryElementsList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
     while (iteratorBoundaryCell.hasNext()) {
       Element boundaryCell = iteratorBoundaryCell.next();
       boundaryCell.assignInitialState();
@@ -334,15 +308,14 @@ public class HpCloudAssembler extends MfreeAssembler {
     }
 
     if (!(this.getModel().getConstraintImpositionMethod().equals(""))) {
-      ListIterator<Element> boundaryElements = ((HpCloudModel) getModel())
-          .getMfreeBoundaryElementsList(HpCloudModel.NATURAL_BOUNDARIES).listIterator();
+      ListIterator<Element> boundaryElements = ((HpCloudModel) getModel()).getMfreeBoundaryElementsList(HpCloudModel.NATURAL_BOUNDARIES).listIterator();
       while (boundaryElements.hasNext()) {
         Element boundaryElement = boundaryElements.next();
-        int nDOF = boundaryElement.getNumberOfDegreesOfFreedom();
+        int nDof = boundaryElement.getNumberOfDegreesOfFreedom();
         int[] redEquations = getElementEquations(boundaryElement);
         IVector e = boundaryElement.getE();
 
-        for (int i = 0; i < nDOF; i++) {
+        for (int i = 0; i < nDof; i++) {
           int a = redEquations[i];
           if (a > 0) {
             efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
@@ -361,8 +334,7 @@ public class HpCloudAssembler extends MfreeAssembler {
       return k0;
     } else {
       IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-      ListIterator<Element> elements = ((HpCloudModel) getModel()).getMfreeElementsList()
-          .listIterator();
+      ListIterator<Element> elements = ((HpCloudModel) getModel()).getMfreeElementsList().listIterator();
       // ListIterator<Element> elements = ((MfreeModel)
       // getModel()).getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -394,8 +366,7 @@ public class HpCloudAssembler extends MfreeAssembler {
       return k0;
     } else {
       IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-      ListIterator<Element> elements = ((HpCloudModel) getModel()).getMfreeElementsList()
-          .listIterator();
+      ListIterator<Element> elements = ((HpCloudModel) getModel()).getMfreeElementsList().listIterator();
       // ListIterator<Element> elements = ((MfreeModel)
       // getModel()).getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -427,8 +398,7 @@ public class HpCloudAssembler extends MfreeAssembler {
       return k0;
     } else {
       IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-      ListIterator<Element> elements = ((HpCloudModel) getModel()).getMfreeElementsList()
-          .listIterator();
+      ListIterator<Element> elements = ((HpCloudModel) getModel()).getMfreeElementsList().listIterator();
       // ListIterator<Element> elements = ((MfreeModel)
       // getModel()).getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -442,8 +412,7 @@ public class HpCloudAssembler extends MfreeAssembler {
           for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
             int b = redEquations[j];
             if (a < 0 && b < 0) {
-              k.setElement((-a) - 1, (-b) - 1,
-                  k.getElement((-a) - 1, (-b) - 1) + c.getElement(i, j));
+              k.setElement((-a) - 1, (-b) - 1, k.getElement((-a) - 1, (-b) - 1) + c.getElement(i, j));
             }
           }
         }
@@ -459,13 +428,10 @@ public class HpCloudAssembler extends MfreeAssembler {
       Iterator<MfreeNode> nodes = ((HpCloudModel) getModel()).getMfreeNodesList().iterator();
       while (nodes.hasNext()) {
         MfreeNode node = nodes.next();
-        if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)
-            && node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE) && node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
           for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-            double value = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i)
-                + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
-            ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).setPointValueAsDouble(i,
-                value);
+            double value = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
+            ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).setPointValueAsDouble(i, value);
           }
         }
       }
@@ -481,8 +447,7 @@ public class HpCloudAssembler extends MfreeAssembler {
     } else {
       pdv = new IVector(this.getSizeOfXp());
       MfreeNode node;
-      ListIterator<MfreeNode> nodes = ((HpCloudModel) getModel()).getMfreeNodesList()
-          .listIterator();
+      ListIterator<MfreeNode> nodes = ((HpCloudModel) getModel()).getMfreeNodesList().listIterator();
       while (nodes.hasNext()) {
         node = nodes.next();
         // Storing nodes' equivalent DualVariable vector to model's prescribed X
@@ -491,8 +456,7 @@ public class HpCloudAssembler extends MfreeAssembler {
           int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (a < 0) {
             if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-              pdv.setElement(-a - 1,
-                  node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
+              pdv.setElement(-a - 1, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
             } else {
               pdv.setElement(-a - 1, 0.0);
             }
@@ -534,6 +498,7 @@ public class HpCloudAssembler extends MfreeAssembler {
   }
 
   /**
+   * Sets Xu1.
    * @param xu IVector
    */
   public void setXu1(IVector xu) {
@@ -550,8 +515,7 @@ public class HpCloudAssembler extends MfreeAssembler {
           // node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i,
           // xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)
           // - 1));
-          node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i,
-              xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
         } else {
           // node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i,
           // 0.0);
@@ -562,22 +526,20 @@ public class HpCloudAssembler extends MfreeAssembler {
       }
     }
 
-    if (this.getModel().getConstraintImpositionMethod()
-        .equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       MfreeNode restNode;
-      Iterator<MfreeNode> restNodes = ((HpCloudModel) getModel())
-          .getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> restNodes = ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
       while (restNodes.hasNext()) {
         restNode = restNodes.next();
         for (int i = 0; i < restNode.getNumberOfDegreesOfFreedom(); i++) {
-          restNode.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i,
-              xu.getElement(restNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          restNode.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(restNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
         }
       }
     }
   }
 
   /**
+   * Sets Xu2.
    * @param xu IVector
    */
   public void setXu2(IVector xu) {
@@ -595,8 +557,7 @@ public class HpCloudAssembler extends MfreeAssembler {
           // node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i,
           // xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)
           // - 1));
-          node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).setPointValueAsDouble(i,
-              xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
         } else {
           // node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i,
           // 0.0);
@@ -607,16 +568,13 @@ public class HpCloudAssembler extends MfreeAssembler {
       }
     }
 
-    if (this.getModel().getConstraintImpositionMethod()
-        .equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       MfreeNode restNode;
-      Iterator<MfreeNode> restNodes = ((HpCloudModel) getModel())
-          .getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> restNodes = ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
       while (restNodes.hasNext()) {
         restNode = restNodes.next();
         for (int i = 0; i < restNode.getNumberOfDegreesOfFreedom(); i++) {
-          restNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).setPointValueAsDouble(i,
-              xu.getElement(restNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          restNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(restNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
         }
       }
     }
@@ -624,17 +582,15 @@ public class HpCloudAssembler extends MfreeAssembler {
 
   @Override
   public void setXu(IVector xu) {
-    IVector u = this.getXuFromMLS(xu);
+    IVector u = this.getXuFromMls(xu);
     MfreeNode node;
     Iterator<MfreeNode> nodes = ((HpCloudModel) getModel()).getMfreeNodesList().iterator();
     while (nodes.hasNext()) {
       node = nodes.next();
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
         if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-          node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i,
-              u.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
-          node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i,
-              xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, u.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
           // node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i,
           // xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)
           // - 1));
@@ -649,46 +605,37 @@ public class HpCloudAssembler extends MfreeAssembler {
       if (this.getModel().getIntegrationScheme().equals(Model.SCNI)) {
         // IMatrix strains =
         // node.getNodalIntegrationCell().getNodalPointInternalVariables();
-        IMatrix strains = ((NodalIntegrationCell) node.getNodalIntegrationCell())
-            .getNodalPointInternalVariables();
+        IMatrix strains = ((NodalIntegrationCell) node.getNodalIntegrationCell()).getNodalPointInternalVariables();
         IMatrix stresses = null;
         try {
           stresses = node.getNodalIntegrationCell().getNodalPointDualInternalVariables();
         } catch (Exception e) {
           e.printStackTrace();
         }
-        for (int i = 0; i < node.getNodalIntegrationCell().getAnalysisModel()
-            .getNumberOfInternalVariables(); ++i) {
-          node.getNodeValues(MfreeNode.MFREE_NODAL_STRAINS).setPointValueAsDouble(i,
-              strains.getElement(i, 0));
+        for (int i = 0; i < node.getNodalIntegrationCell().getAnalysisModel().getNumberOfInternalVariables(); ++i) {
+          node.getNodeValues(MfreeNode.MFREE_NODAL_STRAINS).setPointValueAsDouble(i, strains.getElement(i, 0));
         }
-        for (int i = 0; i < node.getNodalIntegrationCell().getAnalysisModel()
-            .getNumberOfDualInternalVariables(); ++i) {
-          node.getNodeValues(MfreeNode.MFREE_NODAL_STRESSES).setPointValueAsDouble(i,
-              stresses.getElement(i, 0));
+        for (int i = 0; i < node.getNodalIntegrationCell().getAnalysisModel().getNumberOfDualInternalVariables(); ++i) {
+          node.getNodeValues(MfreeNode.MFREE_NODAL_STRESSES).setPointValueAsDouble(i, stresses.getElement(i, 0));
         }
       }
 
     }
-    if (this.getModel().getConstraintImpositionMethod()
-        .equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       MfreeNode boundaryNode;
-      Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) getModel())
-          .getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
       while (boundaryNodes.hasNext()) {
         boundaryNode = boundaryNodes.next();
         for (int i = 0; i < boundaryNode.getNumberOfDegreesOfFreedom(); i++) {
-          boundaryNode.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i,
-              xu.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
-          boundaryNode.getNodeValues(MfreeNode.STATE_VARIABLE).setPointValueAsDouble(i,
-              u.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          boundaryNode.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, xu.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          boundaryNode.getNodeValues(MfreeNode.STATE_VARIABLE).setPointValueAsDouble(i, u.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
         }
       }
     }
   }
 
   @Override
-  public IVector getXuFromMLS(IVector xu) {
+  public IVector getXuFromMls(IVector xu) {
     // int equacoesContorno = xu.getSize() - Math.abs(this.getSizeOfXu() -
     // ((HpCloudModel)
     // getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).size()
@@ -708,10 +655,8 @@ public class HpCloudAssembler extends MfreeAssembler {
     while (nodes.hasNext()) {
       node = nodes.next();
       if (node.getNumberOfDegreesOfFreedom() == 0) {
-        System.out.println(
-            " *** Node: " + node.getLabel() + " " + node.getDofLables().getStringPointValue(0)
-                + ", " + node.getDofLables().getStringPointValue(1) + " [nDOF = "
-                + node.getNumberOfDegreesOfFreedom() + "]");
+        System.out.println(" *** Node: " + node.getLabel() + " " + node.getDofLabels().getStringPointValue(0) + ", " + node.getDofLabels().getStringPointValue(1) + " [nDOF = "
+            + node.getNumberOfDegreesOfFreedom() + "]");
       }
       Element couplingElement = node.getConnectedElement();
       IMatrix aux = null;
@@ -724,28 +669,27 @@ public class HpCloudAssembler extends MfreeAssembler {
 
       // N�o � poss�vel enrquecer as dire��es do n�, apenas o n�
       // como um todo
-      int originalDOFs = node.getDofLables().getSize();
+      int originalDofs = node.getDofLabels().getSize();
       // int multiplicador = node.getNumberOfDegreesOfFreedom() / originalDOFs;
 
       // IVector phi = new IVector(aux.getNumCol());
-      IMatrix phi = new IMatrix(originalDOFs, aux.getNumCol()); // 12/01/2015
-      IMatrix identity = new IMatrix(originalDOFs, originalDOFs);
-      IVector unitary = new IVector(originalDOFs);
+      IMatrix phi = new IMatrix(originalDofs, aux.getNumCol()); // 12/01/2015
+      IMatrix identity = new IMatrix(originalDofs, originalDofs);
+      IVector unitary = new IVector(originalDofs);
       identity.setIdentity();
 
-      for (int i = 0; i < originalDOFs; i++) {
+      for (int i = 0; i < originalDofs; i++) {
         unitary.setElement(i, 1.00000000000E00);
       }
 
       // aux.getRow(0, phi);
-      aux.copySubMatrix(0, 0, originalDOFs, aux.getNumCol(), 0, 0, phi); // 11/01/2015
+      aux.copySubMatrix(0, 0, originalDofs, aux.getNumCol(), 0, 0, phi); // 11/01/2015
       // Matriz de par�metros de deslocamentos
       // IMatrix xuDOF = new IMatrix(originalDOFs, multiplicador *
       // node.getSupportDomain().size()); // 14/01/2015
-      IMatrix xuDOF = new IMatrix(originalDOFs, aux.getNumCol()); // 14/01/2015
+      IMatrix xuDof = new IMatrix(originalDofs, aux.getNumCol()); // 14/01/2015
       // IVector xuDOF = new IVector(2 * phi.getSize());
-      IVector dFEM = new IVector(originalDOFs);
-      IVector x = new IVector(originalDOFs);
+      IVector dFem = new IVector(originalDofs);
       /////////////////////////////////////
       // IMatrix matrixPhi = new IMatrix(problemDimension, 2 * phi.getSize());
       // IVector desloc1 = new IVector(2 * phi.getSize());
@@ -791,16 +735,16 @@ public class HpCloudAssembler extends MfreeAssembler {
         // int nodalDOF = suppNode.getNumberOfDegreesOfFreedom();
         // int iiiii = suppNode.getDofLables().getSize();
         int countIndex = 0;
-        int realNodeDOF = suppNode.getNumberOfDegreesOfFreedom();
+        int realNodeDof = suppNode.getNumberOfDegreesOfFreedom();
         // int nodeDOF = node.getNumberOfDegreesOfFreedom();
-        for (int j = 0; j < realNodeDOF / originalDOFs; j++) {
-          for (int i = 0; i < originalDOFs; i++) {
+        for (int j = 0; j < realNodeDof / originalDofs; j++) {
+          for (int i = 0; i < originalDofs; i++) {
             numEq = suppNode.getNodeValues(Node.EQUATIONS).getIntPointValue(countIndex);
             if (numEq > 0) {
-              xuDOF.setElement(i, countNodes, xu.getElement(numEq - 1));
+              xuDof.setElement(i, countNodes, xu.getElement(numEq - 1));
               countIndex++;
             } else {
-              xuDOF.setElement(i, countNodes, 0.0);
+              xuDof.setElement(i, countNodes, 0.0);
               countIndex++;
             }
           }
@@ -821,24 +765,22 @@ public class HpCloudAssembler extends MfreeAssembler {
       // }
 
       // xuDOF.mul(phi);
-      IMatrix xuDofPhi = new IMatrix(originalDOFs, originalDOFs);
-      IMatrix displMatrix = new IMatrix(originalDOFs, originalDOFs);
-      IVector d = new IVector(originalDOFs);
+      IMatrix xuDofPhi = new IMatrix(originalDofs, originalDofs);
+      IMatrix displMatrix = new IMatrix(originalDofs, originalDofs);
 
       phi.transpose();
-      xuDofPhi.mul(xuDOF, phi);
+      xuDofPhi.mul(xuDof, phi);
       displMatrix.mul(xuDofPhi, identity);
       displMatrix.setPrincipalDiagonal();
+      IVector d = new IVector(originalDofs);
       d.mul(displMatrix, unitary);
       // d.mul(xuDOF, phi);
 
       if (couplingElement != null) {
         double[] naturalCoords = couplingElement.getNaturalCoords(node.getPoint()).getCoords();
         IMatrix cartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
-        IVector femShapeFunction = couplingElement.getShape().getShapeFunction(naturalCoords,
-            cartesianNodalCoordsMatrix);
-        IMatrix femDOF = new IMatrix(node.getNumberOfDegreesOfFreedom(),
-            femShapeFunction.getSize());
+        IVector femShapeFunction = couplingElement.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix femDof = new IMatrix(node.getNumberOfDegreesOfFreedom(), femShapeFunction.getSize());
 
         for (int j = 0; j < couplingElement.getIncidence().size(); j++) {
           Node incNode = couplingElement.getIncidence().get(j);
@@ -848,21 +790,22 @@ public class HpCloudAssembler extends MfreeAssembler {
           for (int i = 0; i < incNode.getNumberOfDegreesOfFreedom(); i++) {
             numEq = incNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
             if (numEq > 0) {
-              femDOF.setElement(i, j, xu.getElement(numEq - 1));
+              femDof.setElement(i, j, xu.getElement(numEq - 1));
             } else {
-              femDOF.setElement(i, j, 0.0);
+              femDof.setElement(i, j, 0.0);
             }
           }
         }
-        dFEM.mul(femDOF, femShapeFunction);
+        dFem.mul(femDof, femShapeFunction);
       }
-      x.add(d, dFEM);
 
-      for (int i = 0; i < originalDOFs; i++) {
+      IVector x = new IVector(originalDofs);
+      x.add(d, dFem);
+
+      for (int i = 0; i < originalDofs; i++) {
         int numEquation = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
         if (numEquation > 0) {
-          mlsDisplacement.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
-              x.getElement(i));
+          mlsDisplacement.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1, x.getElement(i));
           // mlsDisplace.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)
           // - 1, x.getElement(i));
           // count++;
@@ -870,11 +813,9 @@ public class HpCloudAssembler extends MfreeAssembler {
       }
     }
 
-    if (this.getModel().getConstraintImpositionMethod()
-        .equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      int boundaryEquations = Math.abs(this.getSizeOfXu()
-          - ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES)
-              .size() * this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1));
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+      int boundaryEquations = Math
+          .abs(this.getSizeOfXu() - ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).size() * this.getModel().getGlobalAnalysisModel().getNumberOfDof(1));
       for (int i = boundaryEquations; i < getSizeOfXu(); i++) {
         // for (int i = boundaryEquations; i < getSizeOfXu(); i++) {
         // mlsDisplace.setElement(mlsDisplace.getSize() - equacoesContorno + i -
@@ -887,25 +828,20 @@ public class HpCloudAssembler extends MfreeAssembler {
   }
 
   /**
-   * Mounts the problem equation's vector Qlm (force vector Qlm from Lagrange
-   * Multipliers Method). In Mesh Free Methods this method must loop over
-   * Essential Boundary Elements List. This vector must be added to vector R.
-   * 
-   * @return The force vector Qlm from Lagrange Multipliers Method, to be added
-   *         to R.
+   * Mounts the problem equation's vector Qlm (force vector Qlm from Lagrange Multipliers Method). In Mesh Free Methods
+   * this method must loop over Essential Boundary Elements List. This vector must be added to vector R.
+   * @return The force vector Qlm from Lagrange Multipliers Method, to be added to R.
    * @throws Exception An exception can be trown.
    */
   public IVector getQlm() throws Exception {
     IVector qlm = new IVector(this.getSizeOfXu());
     qlm.zero();
-    ListIterator<Element> restElements = ((HpCloudModel) getModel())
-        .getMfreeBoundaryElementsList(HpCloudModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> restElements = ((HpCloudModel) getModel()).getMfreeBoundaryElementsList(HpCloudModel.ESSENTIAL_BOUNDARIES).listIterator();
 
     while (restElements.hasNext()) {
       Element restElement = restElements.next();
-      int nDOF = restElement.getGlobalAnalysisModel()
-          .getNumberOfDOF(restElement.getShape().getNumberOfNodes());
-      int[] restElementEquations = getFEMElementEquations(restElement);
+      int nDof = restElement.getGlobalAnalysisModel().getNumberOfDof(restElement.getShape().getNumberOfNodes());
+      int[] restElementEquations = getFemElementEquations(restElement);
       IVector q = restElement.getQlm();
 
       // teste
@@ -927,7 +863,7 @@ public class HpCloudAssembler extends MfreeAssembler {
       // }
       // //teste
 
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = restElementEquations[i];
         if (a > 0) {
           qlm.setElement(a - 1, qlm.getElement(a - 1) + q.getElement(i));
@@ -938,40 +874,34 @@ public class HpCloudAssembler extends MfreeAssembler {
   }
 
   /**
-   * Numbers the FEM equations of a Boundary Element, only needed for Lagrange
-   * Multipliers.
-   * <p>
-   * <b><i>Method numberEquations() must have been previously called.</i></b>
-   * <p>
-   * Positive numbers are related to possible displacements.<br>
-   * There is no negative numbers in Mesh Free Methods with Lagrange
-   * Multipliers.<br>
-   * Zero is related to invalid displacement to that type of AnalysisModel.
+   * Numbers the FEM equations of a Boundary Element, only needed for Lagrange Multipliers.
    * 
+   * <p><b><i>Method numberEquations() must have been previously called.</i></b>
+   * 
+   * <p>Positive numbers are related to possible displacements.<br>
+   * There is no negative numbers in Mesh Free Methods with Lagrange Multipliers.<br>
+   * Zero is related to invalid displacement to that type of AnalysisModel.
    * @param e The Boundary Element
    * @return The Boundary Element equations
    */
-  protected int[] getFEMElementEquations(Element e) {
-    int[] equations = new int[e.getGlobalAnalysisModel()
-        .getNumberOfDOF(e.getShape().getNumberOfNodes())];
+  protected int[] getFemElementEquations(Element e) {
+    int[] equations = new int[e.getGlobalAnalysisModel().getNumberOfDof(e.getShape().getNumberOfNodes())];
     int i = 0;
 
-    if (this.getModel().getConstraintImpositionMethod()
-        .equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       MfreeNode boundaryMfreeNode;
       Iterator<ElementNode> boundaryNodes = e.getIncidence().iterator();
       while (boundaryNodes.hasNext()) {
         boundaryMfreeNode = boundaryNodes.next().getMfreeNode();
-        int dOF = boundaryMfreeNode.getNumberOfDegreesOfFreedom();
-        for (int j = 0; j < dOF; j++) {
-          if (dOF == this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1)) {
-            equations[j + i] = boundaryMfreeNode.getNodeValues(Node.EQUATIONS)
-                .getIntPointValue(boundaryMfreeNode.getGlobalDOFIndexes().getIntPointValue(j));
+        int dof = boundaryMfreeNode.getNumberOfDegreesOfFreedom();
+        for (int j = 0; j < dof; j++) {
+          if (dof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
+            equations[j + i] = boundaryMfreeNode.getNodeValues(Node.EQUATIONS).getIntPointValue(boundaryMfreeNode.getGlobalDofIndexes().getIntPointValue(j));
           } else {
             equations[j + i] = boundaryMfreeNode.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
           }
         }
-        i += dOF;
+        i += dof;
       }
     }
     return equations;
@@ -983,8 +913,7 @@ public class HpCloudAssembler extends MfreeAssembler {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     // ListIterator<Element> elements =
     // getModel().getElementsList().listIterator();
-    ListIterator<Element> elements = ((HpCloudModel) getModel()).getMfreeElementsList()
-        .listIterator();
+    ListIterator<Element> elements = ((HpCloudModel) getModel()).getMfreeElementsList().listIterator();
 
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -998,15 +927,15 @@ public class HpCloudAssembler extends MfreeAssembler {
       }
       IMatrix c = element.getC();
       // Adding cells' stiffness matrix to model's stiffness matrix
-      int elementDOF = 0;
+      int elementDof = 0;
       if (element instanceof HpCloudNodalIntegrationCell) { // 04/02/2015
-        elementDOF = element.getNumberOfDegreesOfFreedom();
+        elementDof = element.getNumberOfDegreesOfFreedom();
       } else {
-        elementDOF = element.getParametricElm().getNumberOfDegreesOfFreedom();
+        elementDof = element.getParametricElm().getNumberOfDegreesOfFreedom();
       }
-      for (int i = 0; i < elementDOF; i++) {
+      for (int i = 0; i < elementDof; i++) {
         int a = redEquations[i];
-        for (int j = 0; j < elementDOF; j++) {
+        for (int j = 0; j < elementDof; j++) {
           int b = redEquations[j];
           if (a > 0 && b > 0) {
             kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
@@ -1052,8 +981,7 @@ public class HpCloudAssembler extends MfreeAssembler {
     // get the system environment variables
     Map<String, String> envMap = System.getenv();
     boolean debug = false;
-    if (envMap.get("INSANE_DEBUG") != null
-        && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
+    if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
       debug = true;
     }
     if (debug) {
@@ -1077,19 +1005,16 @@ public class HpCloudAssembler extends MfreeAssembler {
         for (int i = 0; i < mFreeNodeDof; i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1)
-                + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
     this.setCuuEnergyStrain(kr);
-    if (this.getModel().getConstraintImpositionMethod()
-        .equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       ///////////////////////////////////////
       // inicioteste
-      Iterator<MfreeNode> mFreeNodeArrayList = ((HpCloudModel) getModel()).getMfreeNodesList()
-          .iterator();
+      Iterator<MfreeNode> mFreeNodeArrayList = ((HpCloudModel) getModel()).getMfreeNodesList().iterator();
 
       int sizeK = 0;
       while (mFreeNodeArrayList.hasNext()) {
@@ -1108,8 +1033,7 @@ public class HpCloudAssembler extends MfreeAssembler {
       // modif - d�bora 13/08/2015 - para ver a matriz k completa ap�s
       // acr�scimo das linhas e colunas da matriz G
       debug = true;
-      if (envMap.get("INSANE_DEBUG") != null
-          && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
+      if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
         debug = true;
       }
       if (debug) {
@@ -1123,30 +1047,24 @@ public class HpCloudAssembler extends MfreeAssembler {
         }
       }
 
-    } else if (this.getModel().getConstraintImpositionMethod()
-        .equalsIgnoreCase(Model.PENALTY_METHOD)) {
+    } else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
       kr.add(this.getCpm());
     }
     return kr;
   }
 
   /**
-   * Returns the matrix G from Lagrange Multipliers method. This matrix is not
-   * reduced because the length of Xu is the same length of X for Mesh Free
-   * Models with Lagrange Multipliers. This method loop over the list of
-   * Essential Boundary Elements.
-   * 
+   * Returns the matrix G from Lagrange Multipliers method. This matrix is not reduced because the length of Xu is the
+   * same length of X for Mesh Free Models with Lagrange Multipliers. This method loop over the list of Essential
+   * Boundary Elements.
    * @return The matrix G from Lagrange Multipliers method.
    * @throws Exception An exception can be thrown
    */
   protected IMatrix getGlm() throws Exception {
-    int femDOF = ((HpCloudModel) this.getModel()).getGlobalAnalysisModel()
-        .getNumberOfDOF(((HpCloudModel) this.getModel())
-            .getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size());
+    int femDof = ((HpCloudModel) this.getModel()).getGlobalAnalysisModel().getNumberOfDof(((HpCloudModel) this.getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size());
     //////////////////////////
     // inicio teste
-    Iterator<MfreeNode> mFreeNodeArrayList = ((HpCloudModel) getModel()).getMfreeNodesList()
-        .iterator();
+    Iterator<MfreeNode> mFreeNodeArrayList = ((HpCloudModel) getModel()).getMfreeNodesList().iterator();
     int mFreeDofTotalElement = 0;
     while (mFreeNodeArrayList.hasNext()) {
       MfreeNode mfreeNodeIterDegeneration = mFreeNodeArrayList.next();
@@ -1157,22 +1075,20 @@ public class HpCloudAssembler extends MfreeAssembler {
     // int mfDOF = ((HpCloudModel)
     // this.getModel()).getGlobalAnalysisModel().getNumberOfDOF(((HpCloudModel)
     // this.getModel()).getMfreeNodesList().size());
-    IMatrix glm = new IMatrix(mFreeDofTotalElement, femDOF);
-    ListIterator<Element> elements = ((HpCloudModel) getModel())
-        .getMfreeBoundaryElementsList(HpCloudModel.ESSENTIAL_BOUNDARIES).listIterator();
+    IMatrix glm = new IMatrix(mFreeDofTotalElement, femDof);
+    ListIterator<Element> elements = ((HpCloudModel) getModel()).getMfreeBoundaryElementsList(HpCloudModel.ESSENTIAL_BOUNDARIES).listIterator();
 
     while (elements.hasNext()) {
       Element boundaryElement = elements.next();
       int[] redEquations = this.getElementEquations(boundaryElement);
-      int[] boundaryElementEquations = this.getFEMElementEquations(boundaryElement);
-      int femElementDOF = boundaryElement.getAnalysisModel()
-          .getNumberOfDOF(boundaryElement.getShape().getNumberOfNodes());
-      int mFreeElementdOF = boundaryElement.getNumberOfDegreesOfFreedom();
+      int[] boundaryElementEquations = this.getFemElementEquations(boundaryElement);
+      int femElementDof = boundaryElement.getAnalysisModel().getNumberOfDof(boundaryElement.getShape().getNumberOfNodes());
+      int mFreeElementDof = boundaryElement.getNumberOfDegreesOfFreedom();
       IMatrix g = boundaryElement.getGlm();
 
-      for (int i = 0; i < mFreeElementdOF; i++) {
+      for (int i = 0; i < mFreeElementDof; i++) {
         int a = redEquations[i];
-        for (int j = 0; j < femElementDOF; j++) {
+        for (int j = 0; j < femElementDof; j++) {
           int b = boundaryElementEquations[j] - mFreeDofTotalElement;
           if (a > 0 && b > 0) {
             glm.setElement(a - 1, b - 1, glm.getElement(a - 1, b - 1) - g.getElement(i, j));
@@ -1185,28 +1101,24 @@ public class HpCloudAssembler extends MfreeAssembler {
   }
 
   /**
-   * Returns the matrix C from Penalty method. This matrix is not reduced
-   * because the length of Xu is the same length of X for Mesh Free Models with
-   * Penalty Factor. This method loop over the list of Essential Boundary
-   * Elements.
-   * 
+   * Returns the matrix C from Penalty method. This matrix is not reduced because the length of Xu is the same length of
+   * X for Mesh Free Models with Penalty Factor. This method loop over the list of Essential Boundary Elements.
    * @return The matrix C from Penalty method.
    * @throws Exception An exception can be thrown
    */
   protected IMatrix getCpm() throws Exception {
     double penaltyFactor = ((HpCloudModel) this.getModel()).getPenaltyParameter();
     IMatrix kpm = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    ListIterator<Element> boundaryElements = ((HpCloudModel) getModel())
-        .getMfreeBoundaryElementsList(HpCloudModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> boundaryElements = ((HpCloudModel) getModel()).getMfreeBoundaryElementsList(HpCloudModel.ESSENTIAL_BOUNDARIES).listIterator();
 
     while (boundaryElements.hasNext()) {
       Element element = boundaryElements.next();
-      int nDOF = element.getNumberOfDegreesOfFreedom();
+      int nDof = element.getNumberOfDegreesOfFreedom();
       int[] redEquations = this.getElementEquations(element);
       IMatrix cpm = element.getCpm();
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
-        for (int j = 0; j < nDOF; j++) {
+        for (int j = 0; j < nDof; j++) {
           int b = redEquations[j];
           if (a > 0 && b > 0) {
             kpm.setElement(a - 1, b - 1, kpm.getElement(a - 1, b - 1) + cpm.getElement(i, j));
@@ -1238,17 +1150,14 @@ public class HpCloudAssembler extends MfreeAssembler {
       }
     }
 
-    if (this.getModel().getConstraintImpositionMethod()
-        .equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) getModel())
-          .getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+      Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
       MfreeNode boundaryNode;
       while (boundaryNodes.hasNext()) {
         boundaryNode = boundaryNodes.next();
         if (boundaryNode.nodeValuesContainsKey(MfreeNode.STATE_VARIABLE)) {
           for (int i = 0; i < boundaryNode.getNumberOfDegreesOfFreedom(); i++) {
-            aux.setElement(j,
-                boundaryNode.getNodeValues(MfreeNode.STATE_VARIABLE).getDoublePointValue(i));
+            aux.setElement(j, boundaryNode.getNodeValues(MfreeNode.STATE_VARIABLE).getDoublePointValue(i));
             j++;
           }
         }
@@ -1260,7 +1169,6 @@ public class HpCloudAssembler extends MfreeAssembler {
 
   /**
    * Gets the mesh free nodal parameters.
-   * 
    * @return the nodal mesh free parameters.
    */
   public IVector getMfreeXu() {
@@ -1281,17 +1189,14 @@ public class HpCloudAssembler extends MfreeAssembler {
       }
     }
 
-    if (this.getModel().getConstraintImpositionMethod()
-        .equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) getModel())
-          .getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+      Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).iterator();
       MfreeNode boundaryNode;
       while (boundaryNodes.hasNext()) {
         boundaryNode = boundaryNodes.next();
         if (boundaryNode.nodeValuesContainsKey(MfreeNode.MLS_PARAMETERS)) {
           for (int i = 0; i < boundaryNode.getNumberOfDegreesOfFreedom(); i++) {
-            aux.setElement(j,
-                boundaryNode.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
+            aux.setElement(j, boundaryNode.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
             j++;
           }
         }
@@ -1302,7 +1207,6 @@ public class HpCloudAssembler extends MfreeAssembler {
 
   /**
    * Sets the mesh free nodal parameters.
-   * 
    * @param xu IVector
    */
   public void setMfreeXu(IVector xu) {
@@ -1313,24 +1217,20 @@ public class HpCloudAssembler extends MfreeAssembler {
       if (node.nodeValuesContainsKey(MfreeNode.MLS_PARAMETERS)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-            node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i,
-                xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+            node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
           }
         }
       }
     }
 
-    if (this.getModel().getConstraintImpositionMethod()
-        .equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) getModel())
-          .getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+      Iterator<MfreeNode> boundaryNodes = ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
       MfreeNode boundaryNode;
       while (boundaryNodes.hasNext()) {
         boundaryNode = boundaryNodes.next();
         if (boundaryNode.nodeValuesContainsKey(MfreeNode.MLS_PARAMETERS)) {
           for (int i = 0; i < boundaryNode.getNumberOfDegreesOfFreedom(); i++) {
-            boundaryNode.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i,
-                xu.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+            boundaryNode.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, xu.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
           }
         }
       }
@@ -1349,8 +1249,7 @@ public class HpCloudAssembler extends MfreeAssembler {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
             pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
-                pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1)
-                    + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+                pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
           }
         }
       }
@@ -1361,7 +1260,6 @@ public class HpCloudAssembler extends MfreeAssembler {
 
   /**
    * Get the Cuu without the influence of Lagrange multiplier ou penalty factor.
-   * 
    * @return Cuu for energy strain calculus
    */
   public IMatrix getCuuEnergyStrain() {
@@ -1369,11 +1267,8 @@ public class HpCloudAssembler extends MfreeAssembler {
   }
 
   /**
-   * Sets the Cuu without the influence of Lagrange multiplier ou penalty
-   * factor.
-   * 
-   * @param cuuEnergyStrain cuu without the influence of Lagrange multiplier ou
-   *          penalty factor
+   * Sets the Cuu without the influence of Lagrange multiplier ou penalty factor.
+   * @param cuuEnergyStrain cuu without the influence of Lagrange multiplier ou penalty factor
    */
   public void setCuuEnergyStrain(IMatrix cuuEnergyStrain) {
     this.cuuEnergyStrain = cuuEnergyStrain;
@@ -1383,8 +1278,7 @@ public class HpCloudAssembler extends MfreeAssembler {
   public IVector getFp() throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
-    ListIterator<Element> elements = ((((HpCloudModel) this.getModel()).getMfreeElementsList()))
-        .listIterator();
+    ListIterator<Element> elements = ((((HpCloudModel) this.getModel()).getMfreeElementsList())).listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
       int[] redEquations = this.getElementEquations(element);

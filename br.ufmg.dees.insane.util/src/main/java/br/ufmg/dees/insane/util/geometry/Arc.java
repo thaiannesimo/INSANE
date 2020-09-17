@@ -229,16 +229,17 @@ public class Arc extends Curve implements Serializable, Cloneable {
     double[] vector0 = new double[2];
     vector0[0] = aux.getX() - center.getX();
     vector0[1] = aux.getY() - center.getY();
-    IVector iv0 = new IVector(vector0);
 
     double[] vector1 = new double[2];
     vector1[0] = end.getX() - center.getX();
     vector1[1] = end.getY() - center.getY();
-    IVector iv1 = new IVector(vector1);
 
     double[] vector2 = new double[2];
     vector2[0] = start.getX() - center.getX();
     vector2[1] = start.getY() - center.getY();
+
+    IVector iv0 = new IVector(vector0);
+    IVector iv1 = new IVector(vector1);
     IVector iv2 = new IVector(vector2);
 
     angStart = getAngleBetweenVectors(iv2, iv0);
@@ -257,7 +258,9 @@ public class Arc extends Curve implements Serializable, Cloneable {
       angArc = 5.0;
     }
     int np = (int) Math.round(angArc / angleIncr);
-    double x, y, angle;
+    double x;
+    double y;
+    double angle;
     double z = this.start.getZ();
     double r = this.getRadius();
 
@@ -314,12 +317,12 @@ public class Arc extends Curve implements Serializable, Cloneable {
     double x = 0;
     double y = 0;
     double angle;
-    double z = this.start.getZ();
     double r = this.getRadius();
     angle = angStart + angleIncr * (t);
     x = (r * Math.cos(angle * Math.PI / 180)) + this.getCenter().getX();
     y = (r * Math.sin(angle * Math.PI / 180)) + this.getCenter().getY();
     IPoint3d[] mapping = new IPoint3d[1];
+    double z = this.start.getZ();
     mapping[0] = new IPoint3d(x, y, z);
     this.setDiscrete(mapping);
     return this.getDiscrete()[0];

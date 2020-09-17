@@ -35,8 +35,8 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetTransfiniteReferenceDialo
 import javax.swing.JOptionPane;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * SetTransfiniteReferenceCommand.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since May, 2016.
  */
 public class SetTransfiniteReferenceCommand implements Command {
@@ -45,7 +45,8 @@ public class SetTransfiniteReferenceCommand implements Command {
   private Controller controller;
 
   /**
-   * @param parent
+   * Constructor.
+   * @param parent parent InternalInterface
    */
   public SetTransfiniteReferenceCommand(InternalInterface parent) {
     this.intFrame = parent;
@@ -53,9 +54,7 @@ public class SetTransfiniteReferenceCommand implements Command {
     controller.deSelectAll();
   }
 
-  /**
-   * @see br.ufmg.dees.insane.commons.command.Command#execute()
-   */
+  @Override
   public void execute() {
 
     int e = controller.getSelectedEdgesList().size();
@@ -73,16 +72,12 @@ public class SetTransfiniteReferenceCommand implements Command {
 
   }
 
-  /**
-   * @see br.ufmg.dees.insane.commons.command.Command#undo()
-   */
+  @Override
   public void undo() {
 
   }
 
-  /**
-   * @see br.ufmg.dees.insane.commons.command.Command#redo()
-   */
+  @Override
   public void redo() {
 
   }

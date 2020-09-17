@@ -32,6 +32,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.ListIterator;
 
 /**
  * This class represents a vertex of a half-edge data structure.
@@ -42,7 +43,6 @@ import java.util.List;
  */
 public class Vertex implements Serializable {
 
-  /**   */
   private static final long serialVersionUID = 1L;
 
   private String id;
@@ -51,7 +51,7 @@ public class Vertex implements Serializable {
   private ArrayList<String> keys;
   private boolean isCtrlVertex = false;
   private boolean isNotMovable = false;
-  private ArrayList<String> facesID;
+  private ArrayList<String> facesId;
   private static final double TOLERANCE = 0.000000000001;
 
   /**
@@ -60,7 +60,7 @@ public class Vertex implements Serializable {
   public Vertex() {
     this.values = new HashMap<String, Object>();
     this.keys = new ArrayList<String>();
-    this.facesID = new ArrayList<String>();
+    this.facesId = new ArrayList<String>();
   }
 
   /**
@@ -74,6 +74,18 @@ public class Vertex implements Serializable {
     this.values = new HashMap<String, Object>();
     this.keys = new ArrayList<String>();
     this.coords = (IPoint3d) coords;
+  }
+  
+  /**
+   * The constructor of this class.
+   * @param id The vertex identification.
+   * @param point a point
+   */
+  public Vertex(String id, IPoint3d point) {
+    this.id = id;
+    this.values = new HashMap<String, Object>();
+    this.keys = new ArrayList<String>();
+    this.coords =  point;
   }
 
   /**
@@ -100,6 +112,7 @@ public class Vertex implements Serializable {
   }
 
   /**
+   * getId.
    * @return Returns the id.
    */
   public String getId() {
@@ -107,6 +120,7 @@ public class Vertex implements Serializable {
   }
 
   /**
+   * setId.
    * @param id The id to set.
    */
   public void setId(String id) {
@@ -169,6 +183,7 @@ public class Vertex implements Serializable {
   }
 
   /**
+   * setKeys.
    * @param keys The keys to set.
    */
   public void setKeys(ArrayList<String> keys) {
@@ -176,6 +191,7 @@ public class Vertex implements Serializable {
   }
 
   /**
+   * setValues.
    * @param values The values of this vertex.
    */
   public void setValues(HashMap<String, Object> values) {
@@ -192,6 +208,7 @@ public class Vertex implements Serializable {
   }
 
   /**
+   * Sets CtrlVertex.
    * @param isCtrlVertex the isCtrlVertex to set
    */
   public void setCtrlVertex(boolean isCtrlVertex) {
@@ -208,6 +225,7 @@ public class Vertex implements Serializable {
   }
 
   /**
+   * Sets NotMovable.
    * @param isNotMovable the isNotMovable to set
    */
   public void setNotMovable(boolean isNotMovable) {
@@ -215,21 +233,21 @@ public class Vertex implements Serializable {
   }
 
   /**
-   * Return the ArrayList<String>.
+   * Returns the ArrayList of String.
    * 
-   * @return the facesID the ArrayList<String>.
+   * @return the facesId the ArrayList of String.
    */
-  public ArrayList<String> getFacesID() {
-    return facesID;
+  public ArrayList<String> getFacesId() {
+    return facesId;
   }
 
   /**
-   * Set the ArrayList<String> to facesID.
+   * Set the ArrayList of String to facesID.
    * 
-   * @param facesID the facesID to set
+   * @param facesId the facesID to set
    */
-  public void setFacesID(ArrayList<String> facesID) {
-    this.facesID = facesID;
+  public void setFacesId(ArrayList<String> facesId) {
+    this.facesId = facesId;
   }
 
   /**
@@ -247,9 +265,6 @@ public class Vertex implements Serializable {
     Vertex verticeA = new Vertex();
     Vertex verticeB = new Vertex();
     Vertex verticeC = new Vertex();
-    double angle = 0.0;
-    double dx = 0.0;
-    double dy = 0.0;
 
     if (edgeF.getVStart().getId().equalsIgnoreCase(edgeI.getVStart().getId())) {
       verticeA = edgeI.getVEnd();
@@ -272,10 +287,10 @@ public class Vertex implements Serializable {
       verticeC = edgeF.getVStart();
     }
 
-    dx = (verticeB.getCoords().getX() - verticeA.getCoords().getX());
-    dy = (verticeB.getCoords().getY() - verticeA.getCoords().getY());
+    double dx = (verticeB.getCoords().getX() - verticeA.getCoords().getX());
+    double dy = (verticeB.getCoords().getY() - verticeA.getCoords().getY());
 
-    angle = Math.acos(dx / Math.sqrt(dx * dx + dy * dy));
+    double angle = Math.acos(dx / Math.sqrt(dx * dx + dy * dy));
 
     if (dy < 0) {
       angle = 2 * Math.PI - angle;
@@ -353,7 +368,10 @@ public class Vertex implements Serializable {
     double totalAngle = 0.0;
     double teta = 0.0;
     for (int i = 0; i < polygonal.size(); ++i) {
-      double x1, y1, x2, y2;
+      double x1;
+      double y1;
+      double x2;
+      double y2;
       if (i != (polygonal.size() - 1)) {
         x1 = polygonal.get(i).getCoords().getX() - this.getCoords().getX();
         y1 = polygonal.get(i).getCoords().getY() - this.getCoords().getY();
@@ -385,6 +403,117 @@ public class Vertex implements Serializable {
     }
 
     return isInside;
+  }
+  
+  /**
+   * A method that evaluates if a point belong to the informed face. 
+   * The condition is evaluated with the "winding number method". The 
+   * code is adapted from "http://geomalgorithms.com":
+   * 
+   * <p>Copyright 2000 softSurfer, 2012 Dan Sunday
+   * This code may be freely used and modified for any purpose providing 
+   * that this copyright notice is included with it. SoftSurfer makes no 
+   * warranty for this code, and cannot be held liable for any real or 
+   * imagined damage resulting from its use. Users of this code must verify 
+   * correctness for their application.
+   * 
+   * <p>This version works only for 2D cases in the plane X-Y. //TODO
+   * @param face a face
+   * @return true if the vertex is inside the face
+   */
+  public Boolean isInsideWn(Face face) {
+    
+    //The winding number
+    int wn = 0;
+    
+    //The point of this vertex
+    IPoint3d point = this.getCoords();
+    
+    //The points for testing
+    IPoint3d p0;
+    IPoint3d p1;
+
+    //Cycle over the loops of the face
+    ListIterator<Loop> loops = face.getLoopList().listIterator();
+    Loop loop;
+    
+    while (loops.hasNext()) {
+      
+      loop = loops.next();
+      
+      //Cycle over the half-edges of the loop
+      ListIterator<HalfEdge> halfEdges = loop.getHalfEdgeList().listIterator();
+      HalfEdge halfEdge;
+      
+      while (halfEdges.hasNext()) {
+        halfEdge = halfEdges.next();
+        
+        //The points of this half-edge
+        p0 = halfEdge.getVertex().getCoords();
+        HalfEdge auxRight = halfEdge.getEdge().getRightHalfEdge();
+        HalfEdge auxLeft = halfEdge.getEdge().getLeftHalfEdge();
+        if (auxRight.getVertex().isTheSame(halfEdge.getVertex())) {
+          p1 = auxLeft.getVertex().getCoords();
+        } else {
+          p1 = auxRight.getVertex().getCoords();
+        }
+        
+        if (p0.getY() <= point.getY()) {
+          if (p1.getY() > point.getY()) { //upward crossing
+            if (Vertex.isLeft(p0, p1, point)) {
+              wn++;
+            }
+          }
+        } else {
+          if (p1.getY() <= point.getY()) { //downward crossing
+            if (!Vertex.isLeft(p0, p1, point)) {
+              wn--;
+            }
+          }
+        }
+        
+      }
+    }
+    
+    if (wn == 0) {
+      return false;
+    }
+    
+    return true;
+  }
+  
+  /**
+   * Tests if the vertex p2 is left or right of the line passing from 
+   * p0 and p1 (in that order).
+   * @param p0 the first point of the line
+   * @param p1 the second point of the line
+   * @param p2 the point to test
+   * @return true if p2 is on the left of p0-p1
+   */
+  public static boolean isLeft(IPoint3d p0, IPoint3d p1, IPoint3d p2) {
+    
+    double orientedArea = (p1.getX() - p0.getX()) * (p2.getY() - p0.getY()) 
+        - (p2.getX() - p0.getX()) * (p1.getY() - p0.getY());
+    
+    if (orientedArea > 0) {
+      return true;
+    }
+    
+    return false;
+    
+  }
+  
+  /**
+   * Test if this vertex is left or right to the line passing from 
+   * p0 and p1 (in that order).
+   * @param p0 the first point of the line
+   * @param p1 the second point of the line
+   * @return true if this vertex is on the left of p0-p1
+   */
+  public boolean isLeft(IPoint3d p0, IPoint3d p1) {
+    
+    IPoint3d p2 = this.getCoords();
+    return Vertex.isLeft(p0, p1, p2);
   }
 
   // Mudanca do original.
@@ -432,4 +561,6 @@ public class Vertex implements Serializable {
 
     return dist;
   }
+
+  
 }

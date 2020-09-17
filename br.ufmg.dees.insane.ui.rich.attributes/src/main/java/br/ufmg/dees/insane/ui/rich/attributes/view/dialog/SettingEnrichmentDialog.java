@@ -26,6 +26,20 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.ODCrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -59,20 +73,6 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.ODCrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
-
 /**
  * This class allows the user to create new enrichments.
  * 
@@ -86,7 +86,10 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
   private JButton btnClose;
-  private JButton btnAdd, btnRemove, btnModify, btnApply;
+  private JButton btnAdd;
+  private JButton btnRemove;
+  private JButton btnModify;
+  private JButton btnApply;
 
   private JPanel propertiesPanel;
   private JPanel panelMonomios;
@@ -131,7 +134,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
     this.coordsLabel.add(" X ");
     this.coordsLabel.add(" Y ");
     this.coordsLabel.add(" Z ");
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
     this.w = 500;
     init();
@@ -152,8 +155,6 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
     nf.setMaximumFractionDigits(3);
     nf.setMinimumFractionDigits(3);
     this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-
-    // ......................................................................
 
     container = getContentPane();
     container.add(BorderLayout.NORTH, getEnrichmentPanel());
@@ -178,16 +179,11 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns enrichmentPanel.
    * @return enrichmentPanel
    */
   private JPanel getEnrichmentListPanel() {
-    Dimension dimMaterialPanel = new Dimension(200, 220);
     Dimension dimPanelCombo = new Dimension(200, 60);
-    Dimension dimComboBox = new Dimension(180, 25);
-    Dimension dimPanelList = new Dimension(200, 160);
-    Dimension dimScrollPanel = new Dimension(180, 125);
-
-    // ---------------------------------------------------------------------
 
     JPanel panel1 = new JPanel();
     panel1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgEnrichment_msg4")));
@@ -201,15 +197,15 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
     for (int i = 0; i < idEnrichmentList.size(); i++) {
       cmbEnrType.addItem(idEnrichmentList.get(i));
     }
+    Dimension dimComboBox = new Dimension(180, 25);
     cmbEnrType.setPreferredSize(dimComboBox);
 
     panel1.add(cmbEnrType);
 
-    // ----------------------------------------------------------------------
-
     JPanel panel2 = new JPanel();
     panel2.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg2")));
     panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+    Dimension dimPanelList = new Dimension(200, 160);
     this.setDimensionComponent(panel2, dimPanelList);
 
     listPanel = new JList<String>(updatesEnrichmentNames());
@@ -241,18 +237,16 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
     scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
     listPanel.setForeground(new Color(0, 255, 0));
     listPanel.setBackground(new Color(0, 0, 0));
+    Dimension dimScrollPanel = new Dimension(180, 125);
     this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
     panel2.add(scrollPanel);
 
-    // ----------------------------------------------------------------------
-
     setEnrichmentTypeToShow(enrichmentList.get(listPanel.getSelectedIndex()));
-
-    // ----------------------------------------------------------------------
 
     JPanel enrichmentPanel = new JPanel();
     enrichmentPanel.setLayout(new BoxLayout(enrichmentPanel, BoxLayout.Y_AXIS));
+    Dimension dimMaterialPanel = new Dimension(200, 220);
     this.setDimensionComponent(enrichmentPanel, dimMaterialPanel);
 
     enrichmentPanel.add(panel1);
@@ -262,12 +256,11 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns propertiesPanel.
    * @return propertiesPanel
    */
   private JPanel getPropertiesPanel() {
     Dimension dimPanelP = new Dimension(290, 220);
-    Dimension dimPanelM = new Dimension(290, 50);
-    Dimension dimPanelC2 = new Dimension(290, 170);
 
     propertiesPanel = new JPanel();
     propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
@@ -276,16 +269,12 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
     parametersPanel = new JPanel();
     parametersPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
     parametersPanel.setLayout(new BoxLayout(parametersPanel, BoxLayout.X_AXIS));
+    Dimension dimPanelC2 = new Dimension(290, 170);
     this.setDimensionComponent(parametersPanel, dimPanelC2);
 
     EnrichmentType enrichment = combinable.getEnrichmentMap().get(enrichmentList.get(enrIndex));
 
     if (enrichment instanceof ODCrackEnrichmentMode1) {
-      ArrayList<Double> initialPoint = ((ODCrackEnrichmentMode1) enrichment).getInitialPoint();
-      double lambda = ((ODCrackEnrichmentMode1) enrichment).getLambda();
-      double q = ((ODCrackEnrichmentMode1) enrichment).getQ();
-      double theta0 = ((ODCrackEnrichmentMode1) enrichment).getTheta0();
-
       int numRows = 1;
       int numColumns = dominion + 3;
 
@@ -305,6 +294,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
       table.setZero();
 
+      ArrayList<Double> initialPoint = ((ODCrackEnrichmentMode1) enrichment).getInitialPoint();
       if (initialPoint.size() == 3) {
         for (int i = 0; i < dominion; i++) {
           table.setComponentValue(0, i, initialPoint.get(i));
@@ -314,12 +304,15 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
           table.setComponentValue(0, i, 0.0);
         }
       }
+      double lambda = ((ODCrackEnrichmentMode1) enrichment).getLambda();
+      double q = ((ODCrackEnrichmentMode1) enrichment).getQ();
+      double theta0 = ((ODCrackEnrichmentMode1) enrichment).getTheta0();
       table.setComponentValue(0, (dominion), lambda);
       table.setComponentValue(0, (dominion + 1), q);
       table.setComponentValue(0, (dominion + 2), theta0);
 
     } else if (enrichment instanceof GlobalLocalEnrichment) {
-
+      // does nothing
     } else if (enrichment instanceof PolynomialEnrichment) {
       ArrayList<Integer> parametersX = ((PolynomialEnrichment) enrichment).getEnrichmentParametersX();
       ArrayList<Integer> parametersY = ((PolynomialEnrichment) enrichment).getEnrichmentParametersY();
@@ -398,6 +391,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
     panelMonomios = new JPanel();
     panelMonomios.setBorder(BorderFactory.createTitledBorder("Rows"));
+    Dimension dimPanelM = new Dimension(290, 50);
     this.setDimensionComponent(panelMonomios, dimPanelM);
     panelMonomios.setLayout(null);
     panelMonomios.setEnabled(false);
@@ -419,7 +413,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
           EnrichmentType enrichment = combinable.getEnrichmentMap().get(enrichmentList.get(enrIndex));
 
           if (enrichment instanceof PolynomialEnrichment) {
-            ArrayList<Integer> parametersX = ((PolynomialEnrichment) enrichment).getEnrichmentParametersX();
+
             ArrayList<Integer> parametersY = ((PolynomialEnrichment) enrichment).getEnrichmentParametersY();
             ArrayList<Integer> parametersZ = ((PolynomialEnrichment) enrichment).getEnrichmentParametersZ();
 
@@ -433,7 +427,8 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
             table.updateTable(dimPolyColumn, numMon, numColumns, header);
 
             table.setZero();
-
+            
+            ArrayList<Integer> parametersX = ((PolynomialEnrichment) enrichment).getEnrichmentParametersX();
             if (parametersX != null) {
               for (int i = 0; i < numMon; i++) {
                 if (i < parametersX.size()) {
@@ -463,7 +458,6 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
             table.repaint();
 
           } else if (enrichment instanceof TrigonometricEnrichment) {
-            ArrayList<Double> associateFrequency = ((TrigonometricEnrichment) enrichment).getAssociateFrequency();
 
             header = new ArrayList<String>();
             header.add(" Associate Frequency ");
@@ -471,7 +465,8 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
             table.updateTable(dimTrigoColumn, numMon, 1, header);
 
             table.setZero();
-
+            
+            ArrayList<Double> associateFrequency = ((TrigonometricEnrichment) enrichment).getAssociateFrequency();
             if (associateFrequency != null) {
               for (int i = 0; i < numMon; i++) {
                 if (i < associateFrequency.size()) {
@@ -536,6 +531,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns panelButtons.
    * @return panelButtons
    */
   private JPanel getButtonsPanel() {
@@ -543,7 +539,6 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
     panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
     this.setDimensionComponent(panelButtons, new Dimension(w, 100));
 
-    // ----------------------------------------------------------------------
     Dimension dimButtons = new Dimension(100, 25);
 
     btnAdd = new JButton(bundle.getString("btnAdd"));
@@ -577,12 +572,11 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
     btnAdd.setEnabled(true);
     btnRemove.setEnabled(true);
     btnModify.setEnabled(true);
-    
+
     btnClose = new JButton(bundle.getString("btnClose"));
     this.setDimensionComponent(btnClose, dimButtons);
     btnClose.addActionListener(this);
     getRootPane().setDefaultButton(btnClose);
-
 
     JPanel panelButtons2 = new JPanel();
     this.setDimensionComponent(panelButtons2, new Dimension(w, 35));
@@ -622,13 +616,6 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
     EnrichmentType enrichment = combinable.getEnrichmentMap().get(enrichmentList.get(enrIndex));
 
     if (enrichment instanceof ODCrackEnrichmentMode1) {
-      ArrayList<Double> initialPoint = ((ODCrackEnrichmentMode1) enrichment).getInitialPoint();
-      double lambda = ((ODCrackEnrichmentMode1) enrichment).getLambda();
-      double q = ((ODCrackEnrichmentMode1) enrichment).getQ();
-      double theta0 = ((ODCrackEnrichmentMode1) enrichment).getTheta0();
-
-      int numRows = 1;
-      int numColumns = dominion + 3;
 
       header = new ArrayList<String>();
       for (int i = 0; i < dominion; i++) {
@@ -638,10 +625,13 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
       header.add(" Q ");
       header.add(" Theta ");
 
+      int numRows = 1;
+      int numColumns = dominion + 3;
       table.updateTable(dimCrackColumn, numRows, numColumns, header);
 
       table.setZero();
 
+      ArrayList<Double> initialPoint = ((ODCrackEnrichmentMode1) enrichment).getInitialPoint();
       if (initialPoint.size() == 3) {
         for (int i = 0; i < dominion; i++) {
           table.setComponentValue(0, i, initialPoint.get(i));
@@ -651,6 +641,9 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
           table.setComponentValue(0, i, 0.0);
         }
       }
+      double lambda = ((ODCrackEnrichmentMode1) enrichment).getLambda();
+      double q = ((ODCrackEnrichmentMode1) enrichment).getQ();
+      double theta0 = ((ODCrackEnrichmentMode1) enrichment).getTheta0();
       table.setComponentValue(0, (dominion), lambda);
       table.setComponentValue(0, (dominion + 1), q);
       table.setComponentValue(0, (dominion + 2), theta0);
@@ -658,7 +651,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
       textMon.setText("");
 
     } else if (enrichment instanceof GlobalLocalEnrichment) {
-
+      //does nothing
     } else if (enrichment instanceof PolynomialEnrichment) {
       ArrayList<Integer> parametersX = ((PolynomialEnrichment) enrichment).getEnrichmentParametersX();
       ArrayList<Integer> parametersY = ((PolynomialEnrichment) enrichment).getEnrichmentParametersY();
@@ -896,9 +889,6 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
         
         if (enrichment instanceof ODCrackEnrichmentMode1) {
           ArrayList<Double> initialPoint = new ArrayList<Double>();
-          double lambda;
-          double q;
-          double theta0;
 
           for (int i = 0; i < dominion; i++) {
             initialPoint.add((Double) table.getComponentValue(0, i));
@@ -906,9 +896,9 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
           for (int i = 0; i < (3 - dominion); i++) {
             initialPoint.add(0.0);
           }
-          lambda = (Double) table.getComponentValue(0, (dominion));
-          q = (Double) table.getComponentValue(0, (dominion + 1));
-          theta0 = (Double) table.getComponentValue(0, (dominion + 2));
+          double lambda = (Double) table.getComponentValue(0, (dominion));
+          double q = (Double) table.getComponentValue(0, (dominion + 1));
+          double theta0 = (Double) table.getComponentValue(0, (dominion + 2));
 
           ((ODCrackEnrichmentMode1) enrichment).setInitialPoint(initialPoint);
           ((ODCrackEnrichmentMode1) enrichment).setLambda(lambda);
@@ -916,7 +906,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
           ((ODCrackEnrichmentMode1) enrichment).setTheta0(theta0);
 
         } else if (enrichment instanceof GlobalLocalEnrichment) {
-
+          //does nothing
         } else if (enrichment instanceof PolynomialEnrichment) {
           ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
           ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();

@@ -34,16 +34,14 @@ import com.itextpdf.text.Element;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfPTable;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.Iterator;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
- * A class to create a pdf report file from a INSANE xml file for any type of
- * cross section.
- * 
+ * A class to create a pdf report file from a INSANE xml file for any type of cross section.
  * @author Pitangueira, Roque Luiz.
  * @since 21.05.2011
  */
@@ -54,7 +52,6 @@ public class SectionsPdfReport {
 
   /**
    * Constructs an instance of SectionsPDFReport and initializes the fields.
-   * 
    * @param xmlFile The xml file name
    * @param doc The document
    */
@@ -65,19 +62,18 @@ public class SectionsPdfReport {
 
   /**
    * Creates the document.
-   * 
    * @return The document
    */
   @SuppressWarnings("rawtypes")
   public Document getDoc() {
     try {
-      OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
-      String ns = root.getNamespace().getNamespaceURI();
       Phrase inputInfo = new Phrase();
       Chunk inputTitle = new Chunk("CROSS SECTION DATA"); // 0 spaces
       inputTitle.setFont(PdfReportTools.boldFont());
       inputInfo.add(inputTitle);
       inputInfo.add(Chunk.NEWLINE);
+      OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
+      String ns = root.getNamespace().getNamespaceURI();
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
       // Read "<DegenerationList ...>"
       OMElement degenerationListElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
@@ -106,6 +102,7 @@ public class SectionsPdfReport {
   }
 
   /**
+   * Sets the doc.
    * @param doc The doc to set
    */
   public void setDoc(Document doc) {
@@ -113,6 +110,7 @@ public class SectionsPdfReport {
   }
 
   /**
+   * Returns the xmlFile.
    * @return the xmlFile
    */
   public String getXmlFile() {
@@ -120,6 +118,7 @@ public class SectionsPdfReport {
   }
 
   /**
+   * setXmlFile.
    * @param xmlFile The xmlFile to set.
    */
   public void setXmlFile(String xmlFile) {
@@ -128,7 +127,6 @@ public class SectionsPdfReport {
 
   /**
    * Creates a text with the label, section type and section properties.
-   * 
    * @param node The axiom xml node
    * @return A text with the label, section type and section properties.
    */

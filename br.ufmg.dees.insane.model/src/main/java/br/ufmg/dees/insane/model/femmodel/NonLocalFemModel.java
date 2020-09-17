@@ -40,7 +40,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing a NonLocal FEM model.
- *
  * @author Samuel Silva Penna
  * @since October 2010, (13/10/2010)
  * @see FemModel
@@ -55,7 +54,6 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 
   /**
    * (non-Javadoc).
-   * 
    * @see br.ufmg.dees.insane.model.femmodel.FemModel#init()
    */
   public void init() {
@@ -77,8 +75,7 @@ public class NonLocalFemModel extends FemModel implements Serializable {
         dgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA, this.getDistributionFunction());
         double[] naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
         double weight = dgn.getRepresentation().getWeight();
-        double jac = elem.getAnalysisModel().getJacobianTransformation(
-            shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix), cartesianNodalCoordsMatrix);
+        double jac = elem.getAnalysisModel().getJacobianTransformation(shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix), cartesianNodalCoordsMatrix);
         dgn.getRepresentation().setConstitutiveVariables(Degeneration.W, weight);
         dgn.getRepresentation().setConstitutiveVariables(Degeneration.J, jac);
       }
@@ -91,7 +88,6 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 
   /**
    * Return the Alpha.
-   * 
    * @return the distributionFunction the Alpha.
    */
   public DistributionFunction getDistributionFunction() {
@@ -100,7 +96,6 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 
   /**
    * Set the Alpha to distributionFunction.
-   * 
    * @param distributionFunction the distributionFunction to set
    */
   public void setDistributionFunction(DistributionFunction distributionFunction) {

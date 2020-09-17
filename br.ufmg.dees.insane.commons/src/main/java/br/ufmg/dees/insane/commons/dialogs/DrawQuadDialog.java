@@ -76,29 +76,29 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
-  private JLabel labelVStartID;
+  private JLabel labelVStartId;
   private JLabel labelVStartCoordX;
   private JLabel labelVStartCoordY;
   private JLabel labelVStartCoordZ;
-  private JLabel labelVEndID;
+  private JLabel labelVEndId;
   private JLabel labelVEndCoordX;
   private JLabel labelVEndCoordY;
   private JLabel labelVEndCoordZ;
-  private JLabel labelVControlID;
+  private JLabel labelVControlId;
   private JLabel labelVControlCoordX;
   private JLabel labelVControlCoordY;
   private JLabel labelVControlCoordZ;
 
   // fields
-  private DecimalField fieldVStartID;
+  private DecimalField fieldVStartId;
   private DecimalField fieldVStartCoordX;
   private DecimalField fieldVStartCoordY;
   private DecimalField fieldVStartCoordZ;
-  private DecimalField fieldVEndID;
+  private DecimalField fieldVEndId;
   private DecimalField fieldVEndCoordX;
   private DecimalField fieldVEndCoordY;
   private DecimalField fieldVEndCoordZ;
-  private DecimalField fieldVControlID;
+  private DecimalField fieldVControlId;
   private DecimalField fieldVControlCoordX;
   private DecimalField fieldVControlCoordY;
   private DecimalField fieldVControlCoordZ;
@@ -131,13 +131,13 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
   private ViewState state;
   private ResourceBundle bundle;
 
-  private String vStartID;
+  private String vStartId;
   private IPoint3d vStartCoords;
   private Vertex vStart;
-  private String vEndID;
+  private String vEndId;
   private IPoint3d vEndCoords;
   private Vertex vEnd;
-  private String vControlID;
+  private String vControlId;
   private IPoint3d vControlCoords;
   private Vertex vControl;
   private boolean hasFaces;
@@ -156,7 +156,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
     this.state = ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     this.hasFaces = hasFaces;
     if (hasFaces) {
@@ -165,8 +165,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
       initComponents2();
     }
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog if the model has faces.
@@ -198,19 +196,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     panelVertex1.setBounds(5, 5, 140, 170);
     getContentPane().add(panelVertex1);
 
-    // label vertex 1 ID
-    labelVStartID = new JLabel();
-    labelVStartID.setText(bundle.getString("dlgVertexID"));
-    labelVStartID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(labelVStartID);
-    labelVStartID.setBounds(10, 38, 65, 25);
+    // label vertex 1 Id
+    labelVStartId = new JLabel();
+    labelVStartId.setText(bundle.getString("dlgVertexId"));
+    labelVStartId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(labelVStartId);
+    labelVStartId.setBounds(10, 38, 65, 25);
 
-    // field vertex 1 ID
-    fieldVStartID = new DecimalField();
-    fieldVStartID.setText("0");
-    fieldVStartID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(fieldVStartID);
-    fieldVStartID.setBounds(80, 38, 50, 25);
+    // field vertex 1 Id
+    fieldVStartId = new DecimalField();
+    fieldVStartId.setText("0");
+    fieldVStartId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(fieldVStartId);
+    fieldVStartId.setBounds(80, 38, 50, 25);
 
     // label vertex 1 coordinate X
     labelVStartCoordX = new JLabel();
@@ -265,19 +263,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     panelVertex2.setBounds(150, 5, 140, 170);
     getContentPane().add(panelVertex2);
 
-    // label vertex 2 ID
-    labelVEndID = new JLabel();
-    labelVEndID.setText(bundle.getString("dlgVertexID"));
-    labelVEndID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(labelVEndID);
-    labelVEndID.setBounds(10, 38, 65, 25);
+    // label vertex 2 Id
+    labelVEndId = new JLabel();
+    labelVEndId.setText(bundle.getString("dlgVertexId"));
+    labelVEndId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(labelVEndId);
+    labelVEndId.setBounds(10, 38, 65, 25);
 
-    // field vertex 2 ID
-    fieldVEndID = new DecimalField();
-    fieldVEndID.setText("0");
-    fieldVEndID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(fieldVEndID);
-    fieldVEndID.setBounds(80, 38, 50, 25);
+    // field vertex 2 Id
+    fieldVEndId = new DecimalField();
+    fieldVEndId.setText("0");
+    fieldVEndId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(fieldVEndId);
+    fieldVEndId.setBounds(80, 38, 50, 25);
 
     // label vertex 2 coordinate X
     labelVEndCoordX = new JLabel();
@@ -332,19 +330,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     panelVertex3.setBounds(295, 5, 140, 170);
     getContentPane().add(panelVertex3);
 
-    // label vertex 3 ID
-    labelVControlID = new JLabel();
-    labelVControlID.setText(bundle.getString("dlgVertexID"));
-    labelVControlID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex3.add(labelVControlID);
-    labelVControlID.setBounds(10, 38, 65, 25);
+    // label vertex 3 Id
+    labelVControlId = new JLabel();
+    labelVControlId.setText(bundle.getString("dlgVertexId"));
+    labelVControlId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex3.add(labelVControlId);
+    labelVControlId.setBounds(10, 38, 65, 25);
 
-    // field vertex 3 ID
-    fieldVControlID = new DecimalField();
-    fieldVControlID.setText("0");
-    fieldVControlID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex3.add(fieldVControlID);
-    fieldVControlID.setBounds(80, 38, 50, 25);
+    // field vertex 3 Id
+    fieldVControlId = new DecimalField();
+    fieldVControlId.setText("0");
+    fieldVControlId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex3.add(fieldVControlId);
+    fieldVControlId.setBounds(80, 38, 50, 25);
 
     // label vertex 3 coordinate X
     labelVControlCoordX = new JLabel();
@@ -402,18 +400,18 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent event) {
         if (existingVStartRadioButton.isSelected()) {
           vStart = null;
-          vStartID = fieldVStartID.getText().trim();
-          vStart = dataStructure.getVertex(vStartID);
+          vStartId = fieldVStartId.getText().trim();
+          vStart = dataStructure.getVertex(vStartId);
         }
         if (existingVEndRadioButton.isSelected()) {
           vEnd = null;
-          vEndID = fieldVEndID.getText().trim();
-          vEnd = dataStructure.getVertex(vEndID);
+          vEndId = fieldVEndId.getText().trim();
+          vEnd = dataStructure.getVertex(vEndId);
         }
         if (existingVControlRadioButton.isSelected()) {
           vControl = null;
-          vControlID = fieldVControlID.getText().trim();
-          vControl = dataStructure.getVertex(vControlID);
+          vControlId = fieldVControlId.getText().trim();
+          vControl = dataStructure.getVertex(vControlId);
           dataStructure.getVertex(vControlCoords).setCtrlVertex(true);
         }
         if (newVStartRadioButton.isSelected()) {
@@ -424,8 +422,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
           vStartCoords = new IPoint3d(x, y, z);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(vStartCoords);
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(vStartCoords);
           } else {
             if (dataStructure.getFacesList().size() != 0) {
               if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -434,12 +432,10 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
             }
 
             if (dataStructure.verifyVertex(vStartCoords)) {
-              ConstructVertex opMV = new ConstructVertex(dataStructure);
-              opMV.addVertex(vStartCoords);
+              ConstructVertex opMv = new ConstructVertex(dataStructure);
+              opMv.addVertex(vStartCoords);
             } else {
-              // JOptionPane.showMessageDialog(intFrame,
-              // bundle.getString("dlgVertexExists"), "Ooops...",
-              // 2);
+              // JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
             }
           }
           vStart = dataStructure.getVertex(vStartCoords);
@@ -452,8 +448,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
           vEndCoords = new IPoint3d(x, y, z);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(vEndCoords);
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(vEndCoords);
           } else {
             if (dataStructure.getFacesList().size() != 0) {
               if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -462,12 +458,10 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
             }
 
             if (dataStructure.verifyVertex(vEndCoords)) {
-              ConstructVertex opMV = new ConstructVertex(dataStructure);
-              opMV.addVertex(vEndCoords);
+              ConstructVertex opMv = new ConstructVertex(dataStructure);
+              opMv.addVertex(vEndCoords);
             } else {
-              // JOptionPane.showMessageDialog(intFrame,
-              // bundle.getString("dlgVertexExists"), "Ooops...",
-              // 2);
+              // JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
             }
           }
           vEnd = dataStructure.getVertex(vEndCoords);
@@ -479,8 +473,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
           vControlCoords = new IPoint3d(x, y, z);
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(vControlCoords);
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(vControlCoords);
             dataStructure.getVertex(vControlCoords).setCtrlVertex(true);
             dataStructure.getVertex(vControlCoords).setNotMovable(true);
           } else {
@@ -491,14 +485,12 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
             }
 
             if (dataStructure.verifyVertex(vControlCoords)) {
-              ConstructVertex opMV = new ConstructVertex(dataStructure);
-              opMV.addVertex(vControlCoords);
+              ConstructVertex opMv = new ConstructVertex(dataStructure);
+              opMv.addVertex(vControlCoords);
               dataStructure.getVertex(vControlCoords).setCtrlVertex(true);
               dataStructure.getVertex(vControlCoords).setNotMovable(true);
             } else {
-              // JOptionPane.showMessageDialog(intFrame,
-              // bundle.getString("dlgVertexExists"), "Ooops...",
-              // 2);
+              // JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
             }
           }
           vControl = dataStructure.getVertex(vControlCoords);
@@ -567,8 +559,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
           fieldVStartCoordY.setEnabled(false);
           labelVStartCoordZ.setEnabled(false);
           fieldVStartCoordZ.setEnabled(false);
-          labelVStartID.setEnabled(true);
-          fieldVStartID.setEnabled(true);
+          labelVStartId.setEnabled(true);
+          fieldVStartId.setEnabled(true);
         } else if (!newVStartRadioButton.isSelected()) {
           existingVStartRadioButton.setSelected(true);
         }
@@ -588,8 +580,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newVStartRadioButton.isSelected()) {
           existingVStartRadioButton.setSelected(false);
-          labelVStartID.setEnabled(false);
-          fieldVStartID.setEnabled(false);
+          labelVStartId.setEnabled(false);
+          fieldVStartId.setEnabled(false);
           labelVStartCoordX.setEnabled(true);
           fieldVStartCoordX.setEnabled(true);
           labelVStartCoordY.setEnabled(true);
@@ -621,8 +613,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
           fieldVEndCoordY.setEnabled(false);
           labelVEndCoordZ.setEnabled(false);
           fieldVEndCoordZ.setEnabled(false);
-          labelVEndID.setEnabled(true);
-          fieldVEndID.setEnabled(true);
+          labelVEndId.setEnabled(true);
+          fieldVEndId.setEnabled(true);
         } else if (!newVEndRadioButton.isSelected()) {
           existingVEndRadioButton.setSelected(true);
         }
@@ -642,8 +634,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newVEndRadioButton.isSelected()) {
           existingVEndRadioButton.setSelected(false);
-          labelVEndID.setEnabled(false);
-          fieldVEndID.setEnabled(false);
+          labelVEndId.setEnabled(false);
+          fieldVEndId.setEnabled(false);
           labelVEndCoordX.setEnabled(true);
           fieldVEndCoordX.setEnabled(true);
           labelVEndCoordY.setEnabled(true);
@@ -675,8 +667,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
           fieldVControlCoordY.setEnabled(false);
           labelVControlCoordZ.setEnabled(false);
           fieldVControlCoordZ.setEnabled(false);
-          labelVControlID.setEnabled(true);
-          fieldVControlID.setEnabled(true);
+          labelVControlId.setEnabled(true);
+          fieldVControlId.setEnabled(true);
         } else if (!newVControlRadioButton.isSelected()) {
           existingVControlRadioButton.setSelected(true);
         }
@@ -696,8 +688,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newVControlRadioButton.isSelected()) {
           existingVControlRadioButton.setSelected(false);
-          labelVControlID.setEnabled(false);
-          fieldVControlID.setEnabled(false);
+          labelVControlId.setEnabled(false);
+          fieldVControlId.setEnabled(false);
           labelVControlCoordX.setEnabled(true);
           fieldVControlCoordX.setEnabled(true);
           labelVControlCoordY.setEnabled(true);
@@ -722,8 +714,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     labelVStartCoordZ.setEnabled(false);
     fieldVStartCoordZ.setEnabled(false);
     existingVStartRadioButton.setSelected(true);
-    labelVStartID.setEnabled(true);
-    fieldVStartID.setEnabled(true);
+    labelVStartId.setEnabled(true);
+    fieldVStartId.setEnabled(true);
 
     newVEndRadioButton.setSelected(false);
     labelVEndCoordX.setEnabled(false);
@@ -733,8 +725,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     labelVEndCoordZ.setEnabled(false);
     fieldVEndCoordZ.setEnabled(false);
     existingVEndRadioButton.setSelected(true);
-    labelVEndID.setEnabled(true);
-    fieldVEndID.setEnabled(true);
+    labelVEndId.setEnabled(true);
+    fieldVEndId.setEnabled(true);
 
     newVControlRadioButton.setSelected(false);
     labelVControlCoordX.setEnabled(false);
@@ -744,17 +736,15 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     labelVControlCoordZ.setEnabled(false);
     fieldVControlCoordZ.setEnabled(false);
     existingVControlRadioButton.setSelected(true);
-    labelVControlID.setEnabled(true);
-    fieldVControlID.setEnabled(true);
+    labelVControlId.setEnabled(true);
+    fieldVControlId.setEnabled(true);
 
     // initial: "close polygon" not selected and "make face" disabled
     closePolyCheckBox.setSelected(false);
     makeFaceCheckBox.setSelected(false);
     makeFaceCheckBox.setEnabled(false);
 
-  } // end of initComponents1
-
-  // ****************************************************************************
+  }
 
   /**
    * Initializes the components of the dialog if the model has not faces.
@@ -786,29 +776,28 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     panelVertex1.setBounds(5, 5, 140, 170);
     getContentPane().add(panelVertex1);
 
-    // label vertex 1 ID
-    labelVStartID = new JLabel();
-    labelVStartID.setText(bundle.getString("dlgVertexID"));
-    labelVStartID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(labelVStartID);
-    labelVStartID.setBounds(10, 38, 85, 25);
+    // label vertex 1 Id
+    labelVStartId = new JLabel();
+    labelVStartId.setText(bundle.getString("dlgVertexId"));
+    labelVStartId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(labelVStartId);
+    labelVStartId.setBounds(10, 38, 85, 25);
 
-    // field vertex 1 ID
-    fieldVStartID = new DecimalField();
-    fieldVStartID.setText("0");
-    fieldVStartID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(fieldVStartID);
-    fieldVStartID.setBounds(100, 38, 30, 25);
-    fieldVStartID.addFocusListener(new FocusListener() {
+    // field vertex 1 Id
+    fieldVStartId = new DecimalField();
+    fieldVStartId.setText("0");
+    fieldVStartId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(fieldVStartId);
+    fieldVStartId.setBounds(100, 38, 30, 25);
+    fieldVStartId.addFocusListener(new FocusListener() {
 
       public void focusGained(FocusEvent e) {
-        fieldVStartID.setSelectionStart(0);
-        fieldVStartID.setSelectionEnd(fieldVStartID.getText().length());
+        fieldVStartId.setSelectionStart(0);
+        fieldVStartId.setSelectionEnd(fieldVStartId.getText().length());
       }
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -835,7 +824,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -862,7 +850,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -892,7 +879,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -905,29 +891,28 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     panelVertex2.setBounds(150, 5, 140, 170);
     getContentPane().add(panelVertex2);
 
-    // label vertex 2 ID
-    labelVEndID = new JLabel();
-    labelVEndID.setText(bundle.getString("dlgVertexID"));
-    labelVEndID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(labelVEndID);
-    labelVEndID.setBounds(10, 38, 85, 25);
+    // label vertex 2 Id
+    labelVEndId = new JLabel();
+    labelVEndId.setText(bundle.getString("dlgVertexId"));
+    labelVEndId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(labelVEndId);
+    labelVEndId.setBounds(10, 38, 85, 25);
 
-    // field vertex 2 ID
-    fieldVEndID = new DecimalField();
-    fieldVEndID.setText("0");
-    fieldVEndID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(fieldVEndID);
-    fieldVEndID.setBounds(100, 38, 30, 25);
-    fieldVEndID.addFocusListener(new FocusListener() {
+    // field vertex 2 Id
+    fieldVEndId = new DecimalField();
+    fieldVEndId.setText("0");
+    fieldVEndId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(fieldVEndId);
+    fieldVEndId.setBounds(100, 38, 30, 25);
+    fieldVEndId.addFocusListener(new FocusListener() {
 
       public void focusGained(FocusEvent e) {
-        fieldVEndID.setSelectionStart(0);
-        fieldVEndID.setSelectionEnd(fieldVEndID.getText().length());
+        fieldVEndId.setSelectionStart(0);
+        fieldVEndId.setSelectionEnd(fieldVEndId.getText().length());
       }
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -954,7 +939,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -981,7 +965,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -1011,7 +994,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -1024,29 +1006,28 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     panelVertex3.setBounds(295, 5, 140, 170);
     getContentPane().add(panelVertex3);
 
-    // label vertex 3 ID
-    labelVControlID = new JLabel();
-    labelVControlID.setText(bundle.getString("dlgVertexID"));
-    labelVControlID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex3.add(labelVControlID);
-    labelVControlID.setBounds(10, 38, 85, 25);
+    // label vertex 3 Id
+    labelVControlId = new JLabel();
+    labelVControlId.setText(bundle.getString("dlgVertexId"));
+    labelVControlId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex3.add(labelVControlId);
+    labelVControlId.setBounds(10, 38, 85, 25);
 
-    // field vertex 3 ID
-    fieldVControlID = new DecimalField();
-    fieldVControlID.setText("0");
-    fieldVControlID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex3.add(fieldVControlID);
-    fieldVControlID.setBounds(100, 38, 30, 25);
-    fieldVControlID.addFocusListener(new FocusListener() {
+    // field vertex 3 Id
+    fieldVControlId = new DecimalField();
+    fieldVControlId.setText("0");
+    fieldVControlId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex3.add(fieldVControlId);
+    fieldVControlId.setBounds(100, 38, 30, 25);
+    fieldVControlId.addFocusListener(new FocusListener() {
 
       public void focusGained(FocusEvent e) {
-        fieldVControlID.setSelectionStart(0);
-        fieldVControlID.setSelectionEnd(fieldVControlID.getText().length());
+        fieldVControlId.setSelectionStart(0);
+        fieldVControlId.setSelectionEnd(fieldVControlId.getText().length());
       }
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -1073,7 +1054,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -1100,7 +1080,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -1130,7 +1109,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -1149,16 +1127,16 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
         try {
           if (existingVStartRadioButton.isSelected()) {
-            vStartID = fieldVStartID.getText().trim();
-            vStartCoords = dataStructure.getVertex(vStartID).getCoords();
+            vStartId = fieldVStartId.getText().trim();
+            vStartCoords = dataStructure.getVertex(vStartId).getCoords();
           }
           if (existingVEndRadioButton.isSelected()) {
-            vEndID = fieldVEndID.getText().trim();
-            vEndCoords = dataStructure.getVertex(vEndID).getCoords();
+            vEndId = fieldVEndId.getText().trim();
+            vEndCoords = dataStructure.getVertex(vEndId).getCoords();
           }
           if (existingVControlRadioButton.isSelected()) {
-            vControlID = fieldVControlID.getText().trim();
-            vControlCoords = dataStructure.getVertex(vControlID).getCoords();
+            vControlId = fieldVControlId.getText().trim();
+            vControlCoords = dataStructure.getVertex(vControlId).getCoords();
           }
           aux1 = true;
         } catch (NullPointerException npe) {
@@ -1208,85 +1186,85 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
               dataStructure.getFacesList().removeFirst();
             }
 
-            ConstructVertex opMV = new ConstructVertex(dataStructure);
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
             if (newVStartRadioButton.isSelected()) {
-              opMV.addVertex(vStartCoords);
+              opMv.addVertex(vStartCoords);
               vStart = dataStructure.getVerticesList().getLast();
             } else {
-              if (!dataStructure.getVertex(vStartID).isCtrlVertex()) {
-                vStart = dataStructure.getVertex(vStartID);
+              if (!dataStructure.getVertex(vStartId).isCtrlVertex()) {
+                vStart = dataStructure.getVertex(vStartId);
               } else {
-                opMV.addVertex(vStartCoords);
+                opMv.addVertex(vStartCoords);
                 vStart = dataStructure.getVerticesList().getLast();
               }
             }
 
             if (newVEndRadioButton.isSelected()) {
-              opMV.addVertex(vEndCoords);
+              opMv.addVertex(vEndCoords);
               vEnd = dataStructure.getVerticesList().getLast();
             } else {
-              if (!dataStructure.getVertex(vEndID).isCtrlVertex()) {
-                vEnd = dataStructure.getVertex(vEndID);
+              if (!dataStructure.getVertex(vEndId).isCtrlVertex()) {
+                vEnd = dataStructure.getVertex(vEndId);
               } else {
-                opMV.addVertex(vEndCoords);
+                opMv.addVertex(vEndCoords);
                 vEnd = dataStructure.getVerticesList().getLast();
               }
             }
 
             if (newVControlRadioButton.isSelected()) {
-              opMV.addVertex(vControlCoords);
+              opMv.addVertex(vControlCoords);
               vControl = dataStructure.getVerticesList().getLast();
               vControl.setCtrlVertex(true);
             } else {
-              if (dataStructure.verifyEdge(vControlID)) {
-                opMV.addVertex(vControlCoords);
+              if (dataStructure.verifyEdge(vControlId)) {
+                opMv.addVertex(vControlCoords);
                 vControl = dataStructure.getVerticesList().getLast();
                 vControl.setCtrlVertex(true);
               } else {
-                vControl = dataStructure.getVertex(vControlID);
+                vControl = dataStructure.getVertex(vControlId);
                 vControl.setCtrlVertex(true);
               }
             }
 
           } else {
-            InitHeds opMVFS = new InitHeds(dataStructure);
+            InitHeds opMvFs = new InitHeds(dataStructure);
 
             if (newVStartRadioButton.isSelected()) {
-              opMVFS.addVertex(vStartCoords);
+              opMvFs.addVertex(vStartCoords);
               vStart = dataStructure.getVerticesList().getLast();
             } else {
-              if (!dataStructure.getVertex(vStartID).isCtrlVertex()) {
-                vStart = dataStructure.getVertex(vStartID);
+              if (!dataStructure.getVertex(vStartId).isCtrlVertex()) {
+                vStart = dataStructure.getVertex(vStartId);
               } else {
-                opMVFS.addVertex(vStartCoords);
+                opMvFs.addVertex(vStartCoords);
                 vStart = dataStructure.getVerticesList().getLast();
               }
             }
 
-            ConstructVertex opMV = new ConstructVertex(dataStructure);
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
             if (newVEndRadioButton.isSelected()) {
-              opMV.addVertex(vEndCoords);
+              opMv.addVertex(vEndCoords);
               vEnd = dataStructure.getVerticesList().getLast();
             } else {
-              if (!dataStructure.getVertex(vEndID).isCtrlVertex()) {
-                vEnd = dataStructure.getVertex(vEndID);
+              if (!dataStructure.getVertex(vEndId).isCtrlVertex()) {
+                vEnd = dataStructure.getVertex(vEndId);
               } else {
-                opMV.addVertex(vEndCoords);
+                opMv.addVertex(vEndCoords);
                 vEnd = dataStructure.getVerticesList().getLast();
               }
             }
 
             if (newVControlRadioButton.isSelected()) {
-              opMV.addVertex(vControlCoords);
+              opMv.addVertex(vControlCoords);
               vControl = dataStructure.getVerticesList().getLast();
               vControl.setCtrlVertex(true);
             } else {
-              if (dataStructure.verifyEdge(vControlID)) {
-                opMV.addVertex(vControlCoords);
+              if (dataStructure.verifyEdge(vControlId)) {
+                opMv.addVertex(vControlCoords);
                 vControl = dataStructure.getVerticesList().getLast();
                 vControl.setCtrlVertex(true);
               } else {
-                vControl = dataStructure.getVertex(vControlID);
+                vControl = dataStructure.getVertex(vControlId);
                 vControl.setCtrlVertex(true);
               }
             }
@@ -1334,8 +1312,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
           fieldVStartCoordY.setEnabled(false);
           labelVStartCoordZ.setEnabled(false);
           fieldVStartCoordZ.setEnabled(false);
-          labelVStartID.setEnabled(true);
-          fieldVStartID.setEnabled(true);
+          labelVStartId.setEnabled(true);
+          fieldVStartId.setEnabled(true);
         } else if (!newVStartRadioButton.isSelected()) {
           existingVStartRadioButton.setSelected(true);
         }
@@ -1355,8 +1333,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newVStartRadioButton.isSelected()) {
           existingVStartRadioButton.setSelected(false);
-          labelVStartID.setEnabled(false);
-          fieldVStartID.setEnabled(false);
+          labelVStartId.setEnabled(false);
+          fieldVStartId.setEnabled(false);
           labelVStartCoordX.setEnabled(true);
           fieldVStartCoordX.setEnabled(true);
           labelVStartCoordY.setEnabled(true);
@@ -1388,8 +1366,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
           fieldVEndCoordY.setEnabled(false);
           labelVEndCoordZ.setEnabled(false);
           fieldVEndCoordZ.setEnabled(false);
-          labelVEndID.setEnabled(true);
-          fieldVEndID.setEnabled(true);
+          labelVEndId.setEnabled(true);
+          fieldVEndId.setEnabled(true);
         } else if (!newVEndRadioButton.isSelected()) {
           existingVEndRadioButton.setSelected(true);
         }
@@ -1409,8 +1387,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newVEndRadioButton.isSelected()) {
           existingVEndRadioButton.setSelected(false);
-          labelVEndID.setEnabled(false);
-          fieldVEndID.setEnabled(false);
+          labelVEndId.setEnabled(false);
+          fieldVEndId.setEnabled(false);
           labelVEndCoordX.setEnabled(true);
           fieldVEndCoordX.setEnabled(true);
           labelVEndCoordY.setEnabled(true);
@@ -1442,8 +1420,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
           fieldVControlCoordY.setEnabled(false);
           labelVControlCoordZ.setEnabled(false);
           fieldVControlCoordZ.setEnabled(false);
-          labelVControlID.setEnabled(true);
-          fieldVControlID.setEnabled(true);
+          labelVControlId.setEnabled(true);
+          fieldVControlId.setEnabled(true);
         } else if (!newVControlRadioButton.isSelected()) {
           existingVControlRadioButton.setSelected(true);
         }
@@ -1463,8 +1441,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newVControlRadioButton.isSelected()) {
           existingVControlRadioButton.setSelected(false);
-          labelVControlID.setEnabled(false);
-          fieldVControlID.setEnabled(false);
+          labelVControlId.setEnabled(false);
+          fieldVControlId.setEnabled(false);
           labelVControlCoordX.setEnabled(true);
           fieldVControlCoordX.setEnabled(true);
           labelVControlCoordY.setEnabled(true);
@@ -1489,8 +1467,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     labelVStartCoordZ.setEnabled(false);
     fieldVStartCoordZ.setEnabled(false);
     existingVStartRadioButton.setSelected(true);
-    labelVStartID.setEnabled(true);
-    fieldVStartID.setEnabled(true);
+    labelVStartId.setEnabled(true);
+    fieldVStartId.setEnabled(true);
 
     newVEndRadioButton.setSelected(false);
     labelVEndCoordX.setEnabled(false);
@@ -1500,8 +1478,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     labelVEndCoordZ.setEnabled(false);
     fieldVEndCoordZ.setEnabled(false);
     existingVEndRadioButton.setSelected(true);
-    labelVEndID.setEnabled(true);
-    fieldVEndID.setEnabled(true);
+    labelVEndId.setEnabled(true);
+    fieldVEndId.setEnabled(true);
 
     newVControlRadioButton.setSelected(false);
     labelVControlCoordX.setEnabled(false);
@@ -1511,10 +1489,10 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     labelVControlCoordZ.setEnabled(false);
     fieldVControlCoordZ.setEnabled(false);
     existingVControlRadioButton.setSelected(true);
-    labelVControlID.setEnabled(true);
-    fieldVControlID.setEnabled(true);
+    labelVControlId.setEnabled(true);
+    fieldVControlId.setEnabled(true);
 
-  } // end of initComponents2
+  }
 
   /**
    * The method disposes this dialog.
@@ -1526,7 +1504,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
   /**
@@ -1536,8 +1513,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
       QuadraticCurve curve = new QuadraticCurve(vStart.getCoords(), vControl.getCoords(), vEnd.getCoords());
 
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(vStart, vEnd, vControl, null, curve);
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(vStart, vEnd, vControl, null, curve);
       controller.setModel(dataStructure);
       if (dataStructure.getFacesList().size() != 0) {
         if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -1567,37 +1544,37 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     if (state.isZLocked()) {
       fieldVStartCoordZ.setText("" + state.getZ());
     }
-    fieldVStartID.setText("0");
+    fieldVStartId.setText("0");
     fieldVEndCoordX.setText("0.0");
     fieldVEndCoordY.setText("0.0");
     fieldVEndCoordZ.setText("0.0");
     if (state.isZLocked()) {
       fieldVEndCoordZ.setText("" + state.getZ());
     }
-    fieldVEndID.setText("0");
+    fieldVEndId.setText("0");
     fieldVControlCoordX.setText("0.0");
     fieldVControlCoordY.setText("0.0");
     fieldVControlCoordZ.setText("0.0");
     if (state.isZLocked()) {
       fieldVControlCoordZ.setText("" + state.getZ());
     }
-    fieldVControlID.setText("0");
+    fieldVControlId.setText("0");
 
     fieldVStartCoordX.repaint();
     fieldVStartCoordY.repaint();
     fieldVStartCoordZ.repaint();
-    fieldVStartID.repaint();
+    fieldVStartId.repaint();
     fieldVEndCoordX.repaint();
     fieldVEndCoordY.repaint();
     fieldVEndCoordZ.repaint();
-    fieldVEndID.repaint();
+    fieldVEndId.repaint();
     fieldVControlCoordX.repaint();
     fieldVControlCoordY.repaint();
     fieldVControlCoordZ.repaint();
     if (state.isZLocked()) {
       fieldVControlCoordZ.setText("" + state.getZ());
     }
-    fieldVControlID.repaint();
+    fieldVControlId.repaint();
 
     da.recompose();
     da.display();
@@ -1621,11 +1598,11 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
   private void closePoly() {
     dataStructure.getVertex(vControlCoords).setCtrlVertex(false);
 
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    ConstructVertex opMV = new ConstructVertex(dataStructure);
-    opMV.addVertex(vControl.getCoords());
-    opME.addEdge(vStart, dataStructure.getVerticesList().getLast());
-    opME.addEdge(vEnd, dataStructure.getVerticesList().getLast());
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    ConstructVertex opMv = new ConstructVertex(dataStructure);
+    opMv.addVertex(vControl.getCoords());
+    opMe.addEdge(vStart, dataStructure.getVerticesList().getLast());
+    opMe.addEdge(vEnd, dataStructure.getVerticesList().getLast());
     controller.setModel(dataStructure);
     da.recompose();
     da.display();
@@ -1638,15 +1615,14 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     dataStructure.getVertex(vControlCoords).setCtrlVertex(false);
 
     if (dataStructure.verifyEdge(vStart, vControl) && dataStructure.verifyEdge(vEnd, vControl)) {
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(vStart, vControl);
-      opME.addEdge(vEnd, vControl);
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(vStart, vControl);
+      opMe.addEdge(vEnd, vControl);
       controller.setModel(dataStructure);
       da.recompose();
       da.display();
     } else {
-      // JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
-      // "Ooops...", 2);
+      // JOptionPane.showMessageDialog(intFrame, opMe.getMessage(), "Ooops...", 2);
     }
 
     ArrayList<Edge> eList = new ArrayList<Edge>();
@@ -1658,16 +1634,16 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
     heList = dataStructure.getHalfEdgesToFace(eList);
 
-    if (dataStructure.verifyFaceHE(heList)) {
-      ConstructFace opMF = new ConstructFace(dataStructure);
-      opMF.addFace(heList);
+    if (dataStructure.verifyFaceHe(heList)) {
+      ConstructFace opMf = new ConstructFace(dataStructure);
+      opMf.addFace(heList);
       controller.setModel(dataStructure);
       da.recompose();
       da.display();
     } else {
-      // JOptionPane.showMessageDialog(intFrame, opMF.getMessage(),
-      // "Ooops...", 2);
+      // JOptionPane.showMessageDialog(intFrame, opMf.getMessage(),
+      //  "Ooops...", 2);
     }
   }
 
-} // end
+}

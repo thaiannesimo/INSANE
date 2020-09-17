@@ -37,8 +37,7 @@ import java.util.LinkedList;
 /**
  * A class to organize the transfinite mapping mesh generator.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since September, 2014.
  */
 public class TransfiniteMeshConstructor implements Runnable {
@@ -76,6 +75,7 @@ public class TransfiniteMeshConstructor implements Runnable {
   }
 
   /**
+   * setDlg.
    * @param dlg The associated dialog to be set.
    */
   public void setDlg(GeneratingMeshDialog dlg) {
@@ -83,6 +83,7 @@ public class TransfiniteMeshConstructor implements Runnable {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -90,6 +91,7 @@ public class TransfiniteMeshConstructor implements Runnable {
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -97,6 +99,7 @@ public class TransfiniteMeshConstructor implements Runnable {
   }
 
   /**
+   * Returns outerEdges.
    * @return outerEdges
    */
   public LinkedList<Edge> getOuterEdges() {
@@ -104,7 +107,8 @@ public class TransfiniteMeshConstructor implements Runnable {
   }
 
   /**
-   * @param outerEdges
+   * Sets outerEdges.
+   * @param outerEdges outerEdges to set
    */
   public void setOuterEdges(LinkedList<Edge> outerEdges) {
     this.outerEdges = outerEdges;

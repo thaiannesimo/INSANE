@@ -110,8 +110,6 @@ public class EdgesStateComposer implements Composable {
     for (int i = 0; i < this.edges.size(); i++) {
       Edge edge = this.edges.get(i);
       if (!edgeVisualizable.getInvisibleList().contains(edge)) {
-        Vertex v1 = edge.getVStart();
-        Vertex v2 = edge.getVEnd();
 
         double value1X = 0.0;
         double value1Y = 0.0;
@@ -120,6 +118,7 @@ public class EdgesStateComposer implements Composable {
         double value2Y = 0.0;
         double value2Z = 0.0;
 
+        Vertex v1 = edge.getVStart();
         if (v1.getValues().containsKey(keyX)) {
           value1X = (Double) v1.getValue(keyX);
         }
@@ -130,6 +129,7 @@ public class EdgesStateComposer implements Composable {
           value1Z = (Double) v1.getValue(keyZ);
         }
 
+        Vertex v2 = edge.getVEnd();
         if (v2.getValues().containsKey(keyX)) {
           value2X = (Double) v2.getValue(keyX);
         }
@@ -166,8 +166,6 @@ public class EdgesStateComposer implements Composable {
     for (int i = 0; i < this.edges.size(); i++) {
       Edge edge = this.edges.get(i);
       if (((PostpController) view.getController()).getVisibleEdgesList().contains(edge)) {
-        Vertex v1 = edge.getVStart();
-        Vertex v2 = edge.getVEnd();
 
         double value1X = 0.0;
         double value1Y = 0.0;
@@ -176,6 +174,7 @@ public class EdgesStateComposer implements Composable {
         double value2Y = 0.0;
         double value2Z = 0.0;
 
+        Vertex v1 = edge.getVStart();
         if (v1.getValues().containsKey(keyX)) {
           value1X = (Double) v1.getValue(keyX);
         }
@@ -186,6 +185,7 @@ public class EdgesStateComposer implements Composable {
           value1Z = (Double) v1.getValue(keyZ);
         }
 
+        Vertex v2 = edge.getVEnd();
         if (v2.getValues().containsKey(keyX)) {
           value2X = (Double) v2.getValue(keyX);
         }
@@ -233,6 +233,11 @@ public class EdgesStateComposer implements Composable {
     // TODO Auto-generated method stub
   }
 
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
   @Override
   public void selectAll() {
     // TODO Auto-generated method stub
@@ -288,11 +293,6 @@ public class EdgesStateComposer implements Composable {
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

@@ -32,25 +32,21 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a polynomial basis function in 2D space.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since May 2008, last modified June 2008
- *
  */
 
 public class Poly2d extends Polynomial {
 
   /**
    * Constructor for a polynomial in 2D space.
-   * 
    * @param order The polynomial's order (1=linear, 2=quadratic, ...)
    */
   public Poly2d(int order) {
     setDegree(order);
     setNumberOfMonomials();
     setNumberOfBasisFunctions(getNumberOfMonomials() * (getNumberOfMonomials() + 1) / 2);
-    System.out.println(" *** Polynomial basis: Polynomial 2D degree = " + order + " # of basis functions = "
-        + getNumberOfBasisFunctions());
+    System.out.println(" *** Polynomial basis: Polynomial 2D degree = " + order + " # of basis functions = " + getNumberOfBasisFunctions());
   }
 
   @Override
@@ -72,19 +68,6 @@ public class Poly2d extends Polynomial {
       }
     }
 
-    // if (getDegree() == 1) {
-    // p.setElement(0, 1);
-    // p.setElement(1, x);
-    // p.setElement(2, y);
-    // } else if (getDegree() == 2) {
-    // p.setElement(0, 1);
-    // p.setElement(1, x);
-    // p.setElement(2, x * x);
-    // p.setElement(3, y);
-    // p.setElement(4, x * y);
-    // p.setElement(5, y * y);
-    // }
-
     return p;
   }
 
@@ -102,7 +85,6 @@ public class Poly2d extends Polynomial {
     for (int i = 0; i < nm; i++) {
       for (int j = 0; j < nm; j++) {
         if ((i + j) <= n) {
-          // if ((x == 0) && (j == 0)) {
           if (j == 0) {
             dp.setElement(k, 0, 0.0);
           } else {
@@ -118,7 +100,6 @@ public class Poly2d extends Polynomial {
     for (int i = 0; i < nm; i++) {
       for (int j = 0; j < nm; j++) {
         if ((i + j) <= n) {
-          // if ((y == 0) && (i == 0)) {
           if (i == 0) {
             dp.setElement(k, 1, 0.0);
           } else {
@@ -128,34 +109,6 @@ public class Poly2d extends Polynomial {
         }
       }
     }
-
-    // // dp/dx
-    // if (getDegree() == 1) {
-    // dp.setElement(0, 0, 0);
-    // dp.setElement(1, 0, 1);
-    // dp.setElement(2, 0, 0);
-    // } else if (getDegree() == 2) {
-    // dp.setElement(0, 0, 0);
-    // dp.setElement(1, 0, 1);
-    // dp.setElement(2, 0, 2 * x);
-    // dp.setElement(3, 0, 0);
-    // dp.setElement(4, 0, y);
-    // dp.setElement(5, 0, 0);
-    // }
-    //
-    // // dp/dy
-    // if (getDegree() == 1) {
-    // dp.setElement(0, 1, 0);
-    // dp.setElement(1, 1, 0);
-    // dp.setElement(2, 1, 1);
-    // } else if (getDegree() == 2) {
-    // dp.setElement(0, 1, 0);
-    // dp.setElement(1, 1, 0);
-    // dp.setElement(2, 1, 0);
-    // dp.setElement(3, 1, 1);
-    // dp.setElement(4, 1, x);
-    // dp.setElement(5, 1, 2 * y);
-    // }
 
     return dp;
   }

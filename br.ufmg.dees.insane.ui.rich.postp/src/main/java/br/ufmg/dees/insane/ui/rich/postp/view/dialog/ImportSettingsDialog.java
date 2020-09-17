@@ -72,7 +72,7 @@ public final class ImportSettingsDialog extends JDialog {
    */
   public ImportSettingsDialog(InsaneInterface parent) {
     this.owner = parent;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp", owner.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPostp", owner.getLocale());
     initComponents();
   }
 
@@ -166,7 +166,7 @@ public final class ImportSettingsDialog extends JDialog {
   }
 
   /**
-   * 
+   * action method.
    */
   private void action() {
     owner.getImportSettings().setInternalVariableOn(internalVariableCheckBox.isSelected());
@@ -177,6 +177,7 @@ public final class ImportSettingsDialog extends JDialog {
   }
 
   /**
+   * Main method.
    * @param args the command line arguments.
    */
   public static void main(String[] args) {

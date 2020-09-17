@@ -27,9 +27,11 @@
 package br.ufmg.dees.insane.model.bemmodel.element;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.degeneration.BEMDegenerationForCSDA;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -40,26 +42,28 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.ArrayList;
 
 /**
- * A class representing a criterion to generate internal boundary elements with
- * embedded discontnuity for non-linear analysis.
- * 
+ * A class representing a criterion to generate internal boundary elements with embedded discontinuity for non-linear
+ * analysis.
  * @since September 2015
  */
-public class CellWithEmbeddedDiscontinuityGenerationCriteria {
+public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerationCriteria {
+
+  private static double newElementScaleFactor = 1.0;
+
+  private static boolean stopGrowingElementSize = false;
 
   /**
    * Returns a List of new internal elements.
-   * 
-   * @param model A bemmodel.
+   * @param model A BemModel.
    * @return newbes A list of new internal elements.
    */
-  public static ArrayList<BemElement> check(BemModel model) {
+  public ArrayList<BemElement> check(BemModel model) {
 
     ArrayList<BemElement> newbes = new ArrayList<BemElement>();
 
-    ArrayList<BemNode> eNodes = getEligibleNodesList(model);
+    ArrayList<BemNode> elemNodes = getEligibleNodesList(model);
 
-    for (BemNode node : eNodes) {
+    for (BemNode node : elemNodes) {
 
       if (checkNode(node)) {
         ArrayList<BemElement> aiie = createNewInternalElements(model, node);
@@ -78,33 +82,45 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria {
 
   /**
    * Checks if a given node is in the non-linear regime.
-   * 
    * @param node A BemNode.
    * @return a boolean.
    */
-  public static boolean checkNode(BemNode node) {
+  private static boolean checkNode(BemNode node) {
 
-    if ((node.getDgn().getRepresentation().getCm() instanceof UnifiedConstitutiveModel)
-        && !(node.getDgn() instanceof BEMDegenerationForCSDA)) {
+    if ((node.getDgn().getRepresentation().getCm() instanceof UnifiedConstitutiveModel) && !(node.getDgn() instanceof BemDegenerationForCsda)) {
 
-      if (((UnifiedConstitutiveModel) node.getDgn().getRepresentation().getCm())
-          .getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
-        if (((IVector) node.getDgn().getRepresentation()
-            .getConstitutiveVariables(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0) != 0.0) {
+      // (* Conventional non-linear analysis:
+
+      if (((UnifiedConstitutiveModel) node.getDgn().getRepresentation().getCm()).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
+        if (((IVector) node.getDgn().getRepresentation().getConstitutiveVariables(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0) != 0.0) {
           return true;
         }
-      } else if (((UnifiedConstitutiveModel) node.getDgn().getRepresentation().getCm())
-          .getFilter() instanceof IsotropicConstitutiveModelFilter) {
-        if ((Double) node.getDgn().getRepresentation()
-            .getConstitutiveVariables(IsotropicConstitutiveModelFilter.SDAMAGE) != 0.0) {
+      } else if (((UnifiedConstitutiveModel) node.getDgn().getRepresentation().getCm()).getFilter() instanceof IsotropicConstitutiveModelFilter) {
+        if ((Double) node.getDgn().getRepresentation().getConstitutiveVariables(IsotropicConstitutiveModelFilter.SDAMAGE) != 0.0) {
           return true;
         }
       }
 
+      // *)
+
     }
 
-    if (node.getDgn() instanceof BEMDegenerationForCSDA) {
-      return ((BEMDegenerationForCSDA) node.getDgn()).getDiscontActiveStatus();
+    if (node.getDgn() instanceof BemDegenerationForCsda) {
+
+      // (* Continuum Strong Discontinuity Approach:
+
+      // ---------- Cells generation interruption: needs improvement ----------
+
+      if (node.getPoint().getY() > 290.0) {
+        return false;
+      }
+
+      // ----------------------------------------------------------------------
+
+      return ((BemDegenerationForCsda) node.getDgn()).getDiscontActiveStatus();
+
+      // *)
+
     }
 
     return false;
@@ -112,15 +128,13 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria {
   }
 
   /**
-   * Returns a list of eligible nodes: nodes to be verified for generation of an
-   * adjacent internal element.
-   * 
-   * @param model A bemmodel.
+   * Returns a list of eligible nodes: nodes to be verified for generation of an adjacent internal element.
+   * @param model A BemModel.
    * @return a list of eligible nodes.
    */
-  public static ArrayList<BemNode> getEligibleNodesList(BemModel model) {
+  private static ArrayList<BemNode> getEligibleNodesList(BemModel model) {
 
-    ArrayList<BemNode> eNodes = new ArrayList<BemNode>();
+    ArrayList<BemNode> elemNodes = new ArrayList<BemNode>();
 
     ArrayList<BemElement> activeElems = model.getActiveElementsList();
 
@@ -131,19 +145,18 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria {
 
           for (int i = 0; i < ((BemElementWithEmbeddedDiscont) ae).getGeomIncOfDiscontFinalEdge().size(); i++) {
 
-            BemNode n = new BemNode(
-                ((BemElementWithEmbeddedDiscont) ae).getGeomIncOfDiscontFinalEdge().get(i).getNode().getPoint());
+            BemNode node = new BemNode(((BemElementWithEmbeddedDiscont) ae).getGeomIncOfDiscontFinalEdge().get(i).getNode().getPoint());
 
             int count = 0;
             for (BemElement be : activeElems) {
-              if (be.isInternal() && be.coincidesWithAnElementBoundaryPoint(n)) {
+              if (be.isInternal() && be.coincidesWithAnElementBoundaryPoint(node)) {
                 count++;
               }
             }
 
             if (count == 1) {
-              if (!eNodes.contains((BemNode) ae.getIncidence().get(0).getNode())) {
-                eNodes.add((BemNode) ae.getIncidence().get(0).getNode());
+              if (!elemNodes.contains(ae.getIncidence().get(0).getNode())) {
+                elemNodes.add((BemNode) ae.getIncidence().get(0).getNode());
               }
             }
 
@@ -154,46 +167,48 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria {
 
     }
 
-    return eNodes;
+    return elemNodes;
 
   }
 
   /**
-   * Returns a list of new internal elements which are adjacent to an eligible
-   * node.
-   * 
-   * @param model A bemmodel.
+   * Returns a list of new internal elements which are adjacent to an eligible node.
+   * @param model A BemModel.
    * @param node The eligible node.
    * @return a list of new elements.
    */
-  public static ArrayList<BemElement> createNewInternalElements(BemModel model, BemNode node) {
-
-    ArrayList<BemElement> aiiElems = new ArrayList<BemElement>();
+  private static ArrayList<BemElement> createNewInternalElements(BemModel model, BemNode node) {
 
     ArrayList<BemElement> nie = model.getNodeInternalElements(node);
     BemElementWithEmbeddedDiscont refElem = (BemElementWithEmbeddedDiscont) nie.get(0);
 
     IVector refDirection = refElem.getDiscontinuityDirection();
-    // refDirection.scale(1.0 / refDirection.norm());
-    // refDirection.scale(refElem.getFinalDiscontinuityEdgeLength());
 
-    IPoint3d refPoint = refElem.getFinalDiscontPoint(0.5);
-    // IPoint3d refPoint =
-    // refElem.getFinalDiscontPoint(refElem.getFinalDiscontPos());
+    // ---------- Cells growth control: needs improvement ----------
+
+    if (refDirection.norm() >= 8.0) {
+      stopGrowingElementSize = true;
+    }
+    if (!stopGrowingElementSize) {
+      refDirection.scale(newElementScaleFactor);
+      newElementScaleFactor = newElementScaleFactor * 1.001;
+    }
+
+    // -------------------------------------------------------------
+
+    IPoint3d refPoint = refElem.getFinalDiscontPoint(refElem.getFinalDiscontPos());
     refPoint.setX(refPoint.getX() + refDirection.getElement(0));
     refPoint.setY(refPoint.getY() + refDirection.getElement(1));
 
-    IPoint3d p1 = new IPoint3d(refPoint.getX() + 0.5 * refDirection.getElement(1),
-        refPoint.getY() - 0.5 * refDirection.getElement(0));
-    IPoint3d p2 = new IPoint3d(refPoint.getX() - 0.5 * refDirection.getElement(1),
-        refPoint.getY() + 0.5 * refDirection.getElement(0));
-
+    IPoint3d p1 = new IPoint3d(refPoint.getX() + 0.5 * refDirection.getElement(1), refPoint.getY() - 0.5 * refDirection.getElement(0));
     BemNode n1 = new BemNode(p1);
-    BemNode n2 = new BemNode(p2);
     n1.setInternal(true);
     n1.setActive(true);
     n1.setLabel("GN" + (model.getGeometricNodesList().size() + 1));
     model.getGeometricNodesList().add(n1);
+
+    IPoint3d p2 = new IPoint3d(refPoint.getX() - 0.5 * refDirection.getElement(1), refPoint.getY() + 0.5 * refDirection.getElement(0));
+    BemNode n2 = new BemNode(p2);
     n2.setInternal(true);
     n2.setActive(true);
     n2.setLabel("GN" + (model.getGeometricNodesList().size() + 1));
@@ -216,16 +231,27 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria {
     newElem.setActive(true);
     model.add(newElem);
 
-    newElem.init(model.getGlobalAnalysisModel(), model.getMaterialsList().get(0),
-        model.getConstitutiveModelsList().get(0));
-    ((BemNode) newElem.getIncidence().get(0).getNode()).init(model.getGlobalAnalysisModel(),
-        model.getMaterialsList().get(0), model.getConstitutiveModelsList().get(0));
+    // ---------------------
+
+    Material mat = Material.createInstance(model.getMaterialsList().get(0).getLabel());
+    mat.setMaterialValues(model.getMaterialsList().get(0).getMaterialValues());
+    double gf = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getGf();
+    double ro = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getRo();
+    double kparam = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getK();
+    double beta = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getBeta();
+    boolean sd = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getDirectStrongDiscontRegime();
+    mat.setDamageLaw(new DamageLawExponentialForCsda(gf, ro, kparam, beta, sd));
+    model.add(mat);
+
+    // ---------------------
+
+    newElem.init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
+    ((BemNode) newElem.getIncidence().get(0).getNode()).init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
     newElem.addDegeneration(((BemNode) newElem.getIncidence().get(0).getNode()).getDgn());
     model.add(newElem.getIncidence().get(0).getNode());
 
     for (int i = 0; i < newElem.getGeometricIncidences().size(); i++) {
-      ((BemNode) newElem.getGeometricIncidences().get(i).getNode()).init(model.getGlobalAnalysisModel(),
-          model.getMaterialsList().get(0), model.getConstitutiveModelsList().get(0));
+      ((BemNode) newElem.getGeometricIncidences().get(i).getNode()).init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
     }
 
     ArrayList<ElementNode> iieInitialEdge = new ArrayList<ElementNode>();
@@ -233,7 +259,12 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria {
     iieInitialEdge.add(newElem.getGeometricIncidences().get(1));
     newElem.setGeomIncOfDiscontInitialEdge(iieInitialEdge);
     newElem.setInitDiscontPos(1.0 - refElem.getFinalDiscontPos());
-    // newElem.setInitDiscontPos(0.5);
+
+    IVector prevNormal = ((BemDegenerationForCsda) ((BemNode) refElem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector();
+    ((BemDegenerationForCsda) ((BemNode) newElem.getIncidence().get(0).getNode()).getDgn()).setPrevDiscontinuityNormalVector(prevNormal);
+
+    ArrayList<BemElement> aiiElems = new ArrayList<BemElement>();
+
     aiiElems.add(newElem);
 
     return aiiElems;

@@ -28,10 +28,8 @@ package br.ufmg.dees.insane.model.mfreemodel.basis;
 
 /**
  * A class representing a polynomial basis function.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since May 2008, last modified June 2008
- *
  */
 
 public abstract class Polynomial extends BasisFunction {
@@ -47,7 +45,6 @@ public abstract class Polynomial extends BasisFunction {
 
   /**
    * Get the degree of approximation for this shape.
-   * 
    * @return The degree of the approximation.
    */
   public int getDegree() {
@@ -55,10 +52,8 @@ public abstract class Polynomial extends BasisFunction {
   }
 
   /**
-   * Set the degree of the approximation for this shape. It also sets internal
-   * parameters, such as the number of monomials (nm) corresponding to a 1D, and
-   * the number of basis functions (nbf) for this shape.
-   * 
+   * Set the degree of the approximation for this shape. It also sets internal parameters, such as the number of
+   * monomials (nm) corresponding to a 1D, and the number of basis functions (nbf) for this shape.
    * @param order The order of the approximation (1=linear, 2=quadratic, ...)
    */
   public void setDegree(int order) {
@@ -67,7 +62,6 @@ public abstract class Polynomial extends BasisFunction {
 
   /**
    * Get the number of monomials for this shape.
-   * 
    * @return Returns the number of monomials.
    */
   public int getNumberOfMonomials() {
@@ -75,17 +69,14 @@ public abstract class Polynomial extends BasisFunction {
   }
 
   /**
-   * Set the number of monomials for this shape according to the degree of the
-   * approximation.
+   * Set the number of monomials for this shape according to the degree of the approximation.
    */
   public void setNumberOfMonomials() {
     nm = getDegree() + 1;
   }
 
   /**
-   * Get the number of basis functions for this shape according to the degree of
-   * approximation.
-   * 
+   * Get the number of basis functions for this shape according to the degree of approximation.
    * @return nbf The number of basis functions for this shape.
    */
   public int getNumberOfBasisFunctions() {
@@ -93,9 +84,7 @@ public abstract class Polynomial extends BasisFunction {
   }
 
   /**
-   * Set the number of basis functions for this shape according to the degree of
-   * approximation.
-   * 
+   * Set the number of basis functions for this shape according to the degree of approximation.
    * @param n The number of basis functions to be set.
    */
   public void setNumberOfBasisFunctions(int n) {

@@ -48,48 +48,30 @@ import java.util.ListIterator;
 import java.util.Map;
 
 /**
+ * CrackTip.
  * @author Kelson Wolff
- * 
  */
 public class CrackTip extends EnrichmentItem {
 
-  /**
-   * Comment for <code>serialVersionUID</code>.
-   */
   private static final long serialVersionUID = 1L;
 
-  /**
-   * 
-   */
   private Segment tipSegment;
 
-  /**
-   * 
-   */
   private boolean isActive;
 
-  /**
-   * 
-   */
   private CrackInterior myCrackInterior;
 
   /**
-   * The boolean information if this crack tip is on an element edge or not. If
-   * isOnElementEdge holds true, this crack tip is on element edge. If
-   * isOnElementEdge holds false, this crack tip is inside an element or on a
-   * node.
+   * The boolean information if this crack tip is on an element edge or not. If isOnElementEdge holds true, this crack
+   * tip is on element edge. If isOnElementEdge holds false, this crack tip is inside an element or on a node.
    */
   private boolean isOnElementEdge;
 
-  /**
-   * 
-   */
   private boolean stillInTipElement;
 
   /**
-   * The boolean information if this crack tip is on an node or not. If isOnNode
-   * holds true, this crack tip is on node. If isOnNode holds false, this crack
-   * tip is inside an element or on element edge.
+   * The boolean information if this crack tip is on an node or not. If isOnNode holds true, this crack tip is on node.
+   * If isOnNode holds false, this crack tip is inside an element or on element edge.
    */
   private boolean isOnNode;
 
@@ -110,11 +92,10 @@ public class CrackTip extends EnrichmentItem {
   private IVector crackOrientationVector;
 
   /**
-   * 
+   * Constructor.
    */
   public CrackTip() {
     super();
-    // TODO Auto-generated constructor stub
     this.setMyGeometry(new Vertice());
     this.tipSegment = null;
     this.isActive = true;
@@ -128,6 +109,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * isStillInTipElement.
    * @return Returns the stillInTipElement.
    */
   public boolean isStillInTipElement() {
@@ -135,6 +117,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setStillInTipElement.
    * @param stillInTipElement The stillInTipElement to set.
    */
   public void setStillInTipElement(boolean stillInTipElement) {
@@ -142,10 +125,8 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
-   * Gets the boolean information if this crack tip is on an node or not. If
-   * isOnNode holds true, this crack tip is on node. If isOnNode holds false,
-   * this crack tip is inside an element or on an element edge.
-   * 
+   * Gets the boolean information if this crack tip is on an node or not. If isOnNode holds true, this crack tip is on
+   * node. If isOnNode holds false, this crack tip is inside an element or on an element edge.
    * @return Returns the isOnNode.
    */
   public boolean isOnNode() {
@@ -153,6 +134,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * isParallelToElementEdge.
    * @return the isParallelToElementEdge
    */
   public boolean isParallelToElementEdge() {
@@ -160,6 +142,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setParallelToElementEdge.
    * @param isParallelToElementEdge the isParallelToElementEdge to set
    */
   public void setParallelToElementEdge(boolean isParallelToElementEdge) {
@@ -167,6 +150,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * isInsideElement.
    * @return the isInsideElement
    */
   public boolean isInsideElement() {
@@ -174,6 +158,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setInsideElement.
    * @param isInsideElement the isInsideElement to set
    */
   public void setInsideElement(boolean isInsideElement) {
@@ -181,10 +166,8 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
-   * Sets the boolean information if this crack tip is on an node or not. If
-   * isOnNode holds true, this crack tip is on node. If isOnNode holds false,
-   * this crack tip is inside an element or on an element edge.
-   * 
+   * Sets the boolean information if this crack tip is on an node or not. If isOnNode holds true, this crack tip is on
+   * node. If isOnNode holds false, this crack tip is inside an element or on an element edge.
    * @param isOnNode The isOnNode to set.
    */
   public void setOnNode(boolean isOnNode) {
@@ -192,6 +175,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * getNormalCrackVector.
    * @return the normalCrackVector
    */
   public IVector getNormalCrackVector() {
@@ -199,6 +183,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setNormalCrackVector.
    * @param normalCrackVector the normalCrackVector to set
    */
   public void setNormalCrackVector(IVector normalCrackVector) {
@@ -206,6 +191,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * isActive.
    * @return Returns the isActive.
    */
   public boolean isActive() {
@@ -213,6 +199,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * getMyCrackInterior.
    * @return Returns the myCrackInterior.
    */
   public CrackInterior getMyCrackInterior() {
@@ -227,6 +214,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * getTipSegment.
    * @return Returns the tipSegment.
    */
   public Segment getTipSegment() {
@@ -239,6 +227,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setTipSegment.
    * @param tipSegment The tipSegment to set.
    */
   public void setTipSegment(Segment tipSegment) {
@@ -246,6 +235,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setActive.
    * @param isActive The isActive to set.
    */
   public void setActive(boolean isActive) {
@@ -253,6 +243,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setMyCrackInterior.
    * @param myCrackInterior The myCrackInterior to set.
    */
   public void setMyCrackInterior(CrackInterior myCrackInterior) {
@@ -260,6 +251,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * giveState.
    * @return true or false
    */
   public boolean giveState() {
@@ -267,31 +259,24 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
-   * 
+   * kill.
    */
   public void kill() {
     this.isActive = false;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem#
-   * resolveLinearDependency()
-   */
   @Override
   public void resolveLinearDependency(XFemModel model) {
     // TODO Auto-generated method stub
-
   }
 
   @Override
   public void updateMyGeometry(CrackGrowthDirectionLaw dirLaw, CrackGrowthIncrementLaw incLaw) {
     // TODO Auto-generated method stub
-
   }
 
   /**
+   * updateMyGeometry.
    * @param model model
    * @throws Exception e
    */
@@ -301,30 +286,25 @@ public class CrackTip extends EnrichmentItem {
     XfemElement currentTipElement = this.getInteractedElements().get(lastIndex);
     IPoint3d currentCrackTipPoint = null;
     if (this.getInteractedElements().size() == 1) {
-      currentCrackTipPoint = new IPoint3d(this.getTipSegment().getFirstPoint().getX(),
-          this.getTipSegment().getFirstPoint().getY());
+      currentCrackTipPoint = new IPoint3d(this.getTipSegment().getFirstPoint().getX(), this.getTipSegment().getFirstPoint().getY());
     } else {
-      currentCrackTipPoint = new IPoint3d(this.getTipSegment().getSecondPoint().getX(),
-          this.getTipSegment().getSecondPoint().getY());
+      currentCrackTipPoint = new IPoint3d(this.getTipSegment().getSecondPoint().getX(), this.getTipSegment().getSecondPoint().getY());
     }
     IPoint3d center = currentCrackTipPoint;
 
     double inCircleRadius = 1.5 * Math.sqrt(currentTipElement.getMyArea());
     double gaussPointsRadius = 2.0 * Math.sqrt(currentTipElement.getMyArea());
-    // double declineLRadius = 3.0 *
-    // Math.sqrt(currentTipElement.getMyArea());
+    // double declineLRadius = 3.0 * Math.sqrt(currentTipElement.getMyArea());
     // ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).setDeclineL(declineLRadius);
 
     String a = "ENRICHED ELEMENTS ARE EXCLUDED";
 
-    List<XfemElement> setOfElms = this.getSetOfElementsForCrackDirectionComputation(currentTipElement, center,
-        inCircleRadius, a);
+    List<XfemElement> setOfElms = this.getSetOfElementsForCrackDirectionComputation(currentTipElement, center, inCircleRadius, a);
 
     double tensileStrengthFactor = 1.0 * ((CohesiveCrackPropagation) model.getCrackPropagation()).getTensileStrength();
 
     if (a.equals("AHEAD TIP ELEMENTS") && this.crackOrientationVector != null) {
-      IPoint3d tgDirection = new IPoint3d(this.crackOrientationVector.getElement(0),
-          this.crackOrientationVector.getElement(1));
+      IPoint3d tgDirection = new IPoint3d(this.crackOrientationVector.getElement(0), this.crackOrientationVector.getElement(1));
       double radius2 = 0.5 * Math.sqrt(currentTipElement.getMyArea());
       double x2 = currentCrackTipPoint.getX() + (tgDirection.getX() * radius2);
       double y2 = currentCrackTipPoint.getY() + (tgDirection.getY() * radius2);
@@ -337,11 +317,9 @@ public class CrackTip extends EnrichmentItem {
 
     IVector normalDirection;
     if (this.normalCrackVector == null) {
-      normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getInitialDirection(setOfElms,
-          center, gaussPointsRadius, tensileStrengthFactor, this);
+      normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getInitialDirection(setOfElms, center, gaussPointsRadius, tensileStrengthFactor, this);
     } else {
-      normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getDirection(setOfElms, center,
-          gaussPointsRadius, tensileStrengthFactor, this);
+      normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getDirection(setOfElms, center, gaussPointsRadius, tensileStrengthFactor, this);
     }
     // normalDirection = new IVector(2);
     // normalDirection.setElement(0, 1.0);
@@ -358,32 +336,26 @@ public class CrackTip extends EnrichmentItem {
     CohesiveCrackPropagation crackPropagation = (CohesiveCrackPropagation) model.getCrackPropagation();
     if (crackPropagation.verifyPhenomenonOccurrence(currentTipElement) && (!this.isOnBoundaryMesh())) {
 
-      IPoint3d updatedCrackTipPoint = ((BoundaryElementIncrement) model.getIncrementLaw())
-          .getCrackTip(currentTipElement, this.getCrackOrientationVector(), this);
+      IPoint3d updatedCrackTipPoint = ((BoundaryElementIncrement) model.getIncrementLaw()).getCrackTip(currentTipElement, this.getCrackOrientationVector(), this);
       if (updatedCrackTipPoint == null) {
-        // Try moving crack tip point to nearest corner node and find
-        // other tip element
+        // Try moving crack tip point to nearest corner node and find other tip element
         if (this.isCloseToCornerNode(currentTipElement)) {
           XfemElementNode cornerNode = this.getClosestCornerNode(currentTipElement);
           this.drawTipToNode(cornerNode, model);
           currentTipElement = this.getInteractedElements().get(lastIndex);
-          updatedCrackTipPoint = ((BoundaryElementIncrement) model.getIncrementLaw()).getCrackTip(currentTipElement,
-              this.getCrackOrientationVector(), this);
+          updatedCrackTipPoint = ((BoundaryElementIncrement) model.getIncrementLaw()).getCrackTip(currentTipElement, this.getCrackOrientationVector(), this);
         }
         if (updatedCrackTipPoint == null) {
           inCircleRadius = 3.0 * Math.sqrt(currentTipElement.getMyArea());
           gaussPointsRadius = 3.0 * Math.sqrt(currentTipElement.getMyArea());
           a = "SPLITTED ELEMENTS ARE EXCLUDED";
-          setOfElms = this.getSetOfElementsForCrackDirectionComputation(currentTipElement, currentCrackTipPoint,
-              inCircleRadius, a);
+          setOfElms = this.getSetOfElementsForCrackDirectionComputation(currentTipElement, currentCrackTipPoint, inCircleRadius, a);
           tensileStrengthFactor = 1.0 * ((CohesiveCrackPropagation) model.getCrackPropagation()).getTensileStrength();
-          normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getDirection(setOfElms,
-              currentCrackTipPoint, gaussPointsRadius, tensileStrengthFactor, this);
+          normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getDirection(setOfElms, currentCrackTipPoint, gaussPointsRadius, tensileStrengthFactor, this);
           this.setCrackSystemVectors(normalDirection);
           System.out.println("NEW CRACK NORMAL VECTOR = " + this.getNormalCrackVector());
           System.out.println("NEW CRACK ORIENTATION VECTOR = " + this.getCrackOrientationVector());
-          updatedCrackTipPoint = ((BoundaryElementIncrement) model.getIncrementLaw()).getCrackTip(currentTipElement,
-              this.getCrackOrientationVector(), this);
+          updatedCrackTipPoint = ((BoundaryElementIncrement) model.getIncrementLaw()).getCrackTip(currentTipElement, this.getCrackOrientationVector(), this);
         }
         if (updatedCrackTipPoint == null) {
           System.out.println(" ========= I CAN'T UPDATE MY CRACK TIP POINT - NEW TIP ELEMENT WASN'T FOUND =========");
@@ -393,11 +365,9 @@ public class CrackTip extends EnrichmentItem {
 
       if (this.isOnElementEdge()) {
         if (this.getEnrichmentAreaCriterion(currentTipElement)) {
-          // The area above or below crack of splitted element is
-          // smallest than area inclusion criterion
+          // The area above or below crack of splitted element is smallest than area inclusion criterion
           if (this.getEnrichmentLengthCriterion(currentTipElement)) {
-            // the length of the cohesive crack is larger than
-            // length inclusion criterion
+            // the length of the cohesive crack is larger than length inclusion criterion
             this.setParallelToElementEdge(true);
           } else {
             this.setOnNode(true);
@@ -415,10 +385,8 @@ public class CrackTip extends EnrichmentItem {
     }
   }
 
-  // @SuppressWarnings("unchecked")
   @Override
   public void updateEnrichment(XFemModel model) {
-    // TODO Auto-generated method stub
 
     // get the old tip element
     int k = this.getInteractedElements().size() - 1;
@@ -458,8 +426,7 @@ public class CrackTip extends EnrichmentItem {
             }
           }
         } else if ((this.isOnNode || this.isParallelToElementEdge) && (!this.isOnElementEdge)) {
-          // Tests if new crack tip will be parallel to new element's
-          // edge
+          // Tests if new crack tip will be parallel to new element's edge
           boolean foundParallelToEdge = false;
           List<XfemElement> newTipElements = new ArrayList<XfemElement>();
           Vertice auxCTip = this.getTip();
@@ -474,9 +441,7 @@ public class CrackTip extends EnrichmentItem {
             while (segs.hasNext() && !foundParallel) {
               Segment elmEdgeSegment = segs.next();
               if (elmEdgeSegment.on(auxCrackTip)) {
-                foundParallel = true; // the crack tip segment
-                // is parallel to
-                // element edge
+                foundParallel = true; // the crack tip segment is parallel to element edge
                 newTipElements.add(neighbor);
               }
             }
@@ -494,8 +459,7 @@ public class CrackTip extends EnrichmentItem {
               xMiddle = xMiddle + nd.getNode().getPoint().getX();
               yMiddle = yMiddle + nd.getNode().getPoint().getY();
             }
-            IPoint3d middlePoint = new IPoint3d(xMiddle / tipNeighbor.getIncidence().size(),
-                yMiddle / tipNeighbor.getIncidence().size());
+            final IPoint3d middlePoint = new IPoint3d(xMiddle / tipNeighbor.getIncidence().size(), yMiddle / tipNeighbor.getIncidence().size());
             double[] basePoint = new double[3];
             basePoint[0] = this.getTipSegment().getSecondPoint().getX();
             basePoint[1] = this.getTipSegment().getSecondPoint().getY();
@@ -504,8 +468,7 @@ public class CrackTip extends EnrichmentItem {
             normal[0] = this.getNormalCrackVector().getElement(0);
             normal[1] = this.getNormalCrackVector().getElement(1);
             normal[2] = 0.0;
-            int position = ((PiecewiseLinear) (this.getMyCrackInterior().getMyGeometry()))
-                .getPositionComparedTo(middlePoint, basePoint, normal);
+            int position = ((PiecewiseLinear) (this.getMyCrackInterior().getMyGeometry())).getPositionComparedTo(middlePoint, basePoint, normal);
             if (position == 1) {
               foundOnPositiveOmega = true;
               newTipElem = tipNeighbor;
@@ -564,8 +527,7 @@ public class CrackTip extends EnrichmentItem {
         // ATTENTION, FIXED ENRICHMENT AREA !!!
         newTipElem.setEnrichmentForMyNodes(this, model);
 
-        // 2. Enrich new split-element with the tip's associated
-        // CrackInterior
+        // 2. Enrich new split-element with the tip's associated CrackInterior
         newTipElem.isEnrichedWith(this.getMyCrackInterior());
         this.myCrackInterior.setInteractedElements(newTipElem);
 
@@ -590,7 +552,6 @@ public class CrackTip extends EnrichmentItem {
         // Set node position to current tip element nodes
         if (currentTipElement.isCohesiveCrackSplited() || currentTipElement.isPartitioned()) {
           double[] point = new double[3];
-          double[] normal = new double[3];
           IPoint3d oldTip = this.getTipSegment().getFirstPoint();
           point[0] = oldTip.getX();
           point[1] = oldTip.getY();
@@ -599,6 +560,7 @@ public class CrackTip extends EnrichmentItem {
           if (cartNormal == null) {
             cartNormal = this.getNormalCrackVector();
           }
+          double[] normal = new double[3];
           normal[0] = cartNormal.getElement(0);
           normal[1] = cartNormal.getElement(1);
           normal[2] = 0.0;
@@ -663,14 +625,11 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
-   * Finds the new XFEMElement(s) that holds the updated crack tip. Used for
-   * crack advance computation with NonLocalPrincipalStressDirection and
-   * BoundaryElementIncrement class.
-   * 
+   * Finds the new XFEMElement(s) that holds the updated crack tip. Used for crack advance computation with
+   * NonLocalPrincipalStressDirection and BoundaryElementIncrement class.
    * @return A List with element(s) that hold the updated crack tip.
    */
   public List<XfemElement> defineNewTipElements() {
-    // TODO Auto-generated method stub
     List<XfemElement> newTipElements = new ArrayList<XfemElement>();
     IPoint3d updCrackTip = new IPoint3d(this.getTip().getCoordinates(0), this.getTip().getCoordinates(1));
 
@@ -726,7 +685,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
-   * 
+   * defineUpdatedElements.
    * @return list
    */
   public List<XfemElement> defineUpdatedElements() {
@@ -735,7 +694,6 @@ public class CrackTip extends EnrichmentItem {
 
   /**
    * Gets the tip of this CrackTip.
-   * 
    * @return The vertex associated with the tip of this CrackTip.
    */
   public Vertice getTip() {
@@ -743,11 +701,8 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
-   * Gets the boolean information if this crack tip is on an element edge or
-   * not. If isOnElementEdge hold true, this crack tip is on element edge. If
-   * isOnElementEdge hold false, this crack tip is inside an element or on a
-   * node.
-   * 
+   * Gets the boolean information if this crack tip is on an element edge or not. If isOnElementEdge hold true, this
+   * crack tip is on element edge. If isOnElementEdge hold false, this crack tip is inside an element or on a node.
    * @return Returns the isOnElementEdge.
    */
   public boolean isOnElementEdge() {
@@ -755,11 +710,8 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
-   * Sets the boolean information if this crack tip is on an element edge or
-   * not. If isOnElementEdge hold true, this crack tip is on element edge. If
-   * isOnElementEdge hold false, this crack tip is inside an element or on a
-   * node.
-   * 
+   * Sets the boolean information if this crack tip is on an element edge or not. If isOnElementEdge hold true, this
+   * crack tip is on element edge. If isOnElementEdge hold false, this crack tip is inside an element or on a node.
    * @param isOnElementEdge The isOnElementEdge to set.
    */
   public void setOnElementEdge(boolean isOnElementEdge) {
@@ -767,6 +719,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * isOnBoundaryMesh.
    * @return the isOnBoundaryMesh
    */
   public boolean isOnBoundaryMesh() {
@@ -774,6 +727,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setOnBoundaryMesh.
    * @param isOnBoundaryMesh the isOnBoundaryMesh to set
    */
   public void setOnBoundaryMesh(boolean isOnBoundaryMesh) {
@@ -781,22 +735,19 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * getInclusionCriterion.
    * @param e element
    * @return true or false
    */
   public boolean getInclusionCriterion(XfemElement e) {
-    double eps = 0.001;
+    final double eps = 0.001;
     boolean inclusion = true;
     double areaSupport = 0.0; // A is the area of the support
     double areaAbove = 0.0; // the area above the CrackInterior
     double areaBelow = 0.0; // the area below the CrackInterior
     XfemElement currentTipElm = e;
     areaSupport = e.getMyArea();
-    areaAbove = currentTipElm.computeAreaAboveEnrItem(this); // area of part
-    // of
-    // element
-    // above the
-    // enrItem
+    areaAbove = currentTipElm.computeAreaAboveEnrItem(this); // area of part of element above the enrItem
     areaBelow = areaSupport - areaAbove;
     if ((areaAbove / areaSupport < eps) || (areaBelow / areaSupport < eps)) {
       double caractLength = Math.sqrt(areaSupport);
@@ -809,22 +760,19 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * getEnrichmentAreaCriterion.
    * @param e element
    * @return true or false
    */
   public boolean getEnrichmentAreaCriterion(XfemElement e) {
-    double eps = 0.02;
+    final double eps = 0.02;
     boolean inclusion = false;
     double areaSupport = 0.0; // A is the area of the support
     double areaAbove = 0.0; // the area above the CrackInterior
     double areaBelow = 0.0; // the area below the CrackInterior
     XfemElement currentTipElm = e;
     areaSupport = e.getMyArea();
-    areaAbove = currentTipElm.computeAreaAboveEnrItem(this); // area of part
-    // of
-    // element
-    // above the
-    // enrItem
+    areaAbove = currentTipElm.computeAreaAboveEnrItem(this); // area of part of element above the enrItem
     areaBelow = areaSupport - areaAbove;
     if ((areaAbove / areaSupport < eps) || (areaBelow / areaSupport < eps)) {
       inclusion = true;
@@ -833,6 +781,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * getEnrichmentLengthCriterion.
    * @param e element
    * @return true pr false
    */
@@ -850,7 +799,6 @@ public class CrackTip extends EnrichmentItem {
 
   /**
    * Gets the unit vector oriented from last to next crack tip.
-   * 
    * @return The unit vector oriented from last to next crack tip.
    */
   public IVector getCrackOrientationVector() {
@@ -859,24 +807,18 @@ public class CrackTip extends EnrichmentItem {
 
   /**
    * Sets the unit vector oriented from last to next crack tip.
-   * 
-   * @param crackOrientationVector The unit vector oriented from last to next
-   *          crack tip to set.
+   * @param crackOrientationVector The unit vector oriented from last to next crack tip to set.
    */
   public void setCrackOrientationVector(IVector crackOrientationVector) {
     this.crackOrientationVector = crackOrientationVector;
   }
 
   /**
-   * Gets a list of XFEMElements that has one node at least inside the provided
-   * circle.
-   * 
-   * @param currentTipElement The provided XFEMElement that holds the provided
-   *          center of the circle
+   * Gets a list of XFEMElements that has one node at least inside the provided circle.
+   * @param currentTipElement The provided XFEMElement that holds the provided center of the circle
    * @param center The center of the circle
    * @param radius The radius of the circle
-   * @return A list of XFEMElements that has one node at least inside the
-   *         provided circle.
+   * @return A list of XFEMElements that has one node at least inside the provided circle.
    */
   public List<XfemElement> getInCircleElms(XfemElement currentTipElement, IPoint3d center, double radius) {
     List<XfemElement> inCircleElms = new ArrayList<XfemElement>();
@@ -916,21 +858,16 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
-   * Gets the corner XFEMElementNode that belongs to provided XFEMElement e and
-   * is closest to this crack tip.
-   * 
+   * Gets the corner XFEMElementNode that belongs to provided XFEMElement e and is closest to this crack tip.
    * @param e The provided XFEMElement.
-   * @return The corner XFEMElementNode that belongs to provided XFEMElement e
-   *         and is closest to this crack tip.
+   * @return The corner XFEMElementNode that belongs to provided XFEMElement e and is closest to this crack tip.
    */
   public XfemElementNode getClosestCornerNode(XfemElement e) {
     IPoint3d currentCrackTipPoint = null;
     if (this.getInteractedElements().size() == 1) {
-      currentCrackTipPoint = new IPoint3d(this.getTipSegment().getFirstPoint().getX(),
-          this.getTipSegment().getFirstPoint().getY());
+      currentCrackTipPoint = new IPoint3d(this.getTipSegment().getFirstPoint().getX(), this.getTipSegment().getFirstPoint().getY());
     } else {
-      currentCrackTipPoint = new IPoint3d(this.getTipSegment().getSecondPoint().getX(),
-          this.getTipSegment().getSecondPoint().getY());
+      currentCrackTipPoint = new IPoint3d(this.getTipSegment().getSecondPoint().getX(), this.getTipSegment().getSecondPoint().getY());
     }
     IPoint3d tipPoint = currentCrackTipPoint;
 
@@ -974,21 +911,16 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
-   * Returns true when this crack tip is close to any corner Node that belongs
-   * to provided XFEMElement e.
-   * 
+   * Returns true when this crack tip is close to any corner Node that belongs to provided XFEMElement e.
    * @param e The provided XFEMElement.
-   * @return True when this crack tip is close to any corner Node that belongs
-   *         to provided XFEMElement e.
+   * @return True when this crack tip is close to any corner Node that belongs to provided XFEMElement e.
    */
   public boolean isCloseToCornerNode(XfemElement e) {
     IPoint3d currentCrackTipPoint = null;
     if (this.getInteractedElements().size() == 1) {
-      currentCrackTipPoint = new IPoint3d(this.getTipSegment().getFirstPoint().getX(),
-          this.getTipSegment().getFirstPoint().getY());
+      currentCrackTipPoint = new IPoint3d(this.getTipSegment().getFirstPoint().getX(), this.getTipSegment().getFirstPoint().getY());
     } else {
-      currentCrackTipPoint = new IPoint3d(this.getTipSegment().getSecondPoint().getX(),
-          this.getTipSegment().getSecondPoint().getY());
+      currentCrackTipPoint = new IPoint3d(this.getTipSegment().getSecondPoint().getX(), this.getTipSegment().getSecondPoint().getY());
     }
     IPoint3d tipPoint = currentCrackTipPoint;
 
@@ -1042,6 +974,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * drawTipToNode.
    * @param cornerNode cornerNode
    * @param model model
    */
@@ -1056,7 +989,7 @@ public class CrackTip extends EnrichmentItem {
     double y1 = y0 * d;
     double x = cornerNode.getNode().getPoint().getX() + x1;
     double y = cornerNode.getNode().getPoint().getY() + y1;
-    IPoint3d newCrackTip = new IPoint3d(x, y);
+    final IPoint3d newCrackTip = new IPoint3d(x, y);
     this.setInsideElement(false);
     this.setOnElementEdge(false);
     this.setParallelToElementEdge(false);
@@ -1109,11 +1042,11 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setCrackSystemVectors.
    * @param normalDirection direction
    */
   private void setCrackSystemVectors(IVector normalDirection) {
-    double norm1 = Math
-        .sqrt(Math.pow(normalDirection.getElement(0), 2.0) + Math.pow(normalDirection.getElement(1), 2.0));
+    double norm1 = Math.sqrt(Math.pow(normalDirection.getElement(0), 2.0) + Math.pow(normalDirection.getElement(1), 2.0));
     double xNorm1 = normalDirection.getElement(0) / norm1;
     double yNorm1 = normalDirection.getElement(1) / norm1;
     IVector normalDirectionNorm = new IVector(3);
@@ -1147,14 +1080,14 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * getSetOfElementsForCrackDirectionComputation.
    * @param currentTipElement currentTipElement
    * @param center center
    * @param radius radius
    * @param a a
    * @return list
    */
-  private List<XfemElement> getSetOfElementsForCrackDirectionComputation(XfemElement currentTipElement, IPoint3d center,
-      double radius, String a) {
+  private List<XfemElement> getSetOfElementsForCrackDirectionComputation(XfemElement currentTipElement, IPoint3d center, double radius, String a) {
     List<XfemElement> setOfElms = null;
     List<XfemElement> inCircleElms = null;
     if (a.equals("TIP ELEMENT")) {

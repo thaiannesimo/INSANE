@@ -50,7 +50,6 @@ import java.util.ListIterator;
 
 /**
  * Class representing FrameProblemDriver.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Samir Silva
  * @since September 2006, last modified August 2007
  */
@@ -111,7 +110,6 @@ public class Frame extends SolidMech {
 
   /**
    * Rotates given vector to given element's original local axis.
-   * 
    * @param e element defining local axis
    * @param v the vector to be rotated
    * @return rotated vector
@@ -161,14 +159,10 @@ public class Frame extends SolidMech {
   }
 
   /**
-   * Returns the corrected local stiffness matrix of the specified FrameElement,
-   * accordingly to this AnalysisModel type. This matrix is corrected to
-   * consider the liberations at the extremities of the FrameElement.
-   * 
-   * @param elm The FrameElement whose corrected local stiffness matrix is
-   *          desired.
-   * @return The corrected local stiffness matrix of the specified FrameElement,
-   *         accordingly to this AnalysisModel type.
+   * Returns the corrected local stiffness matrix of the specified FrameElement, accordingly to this AnalysisModel type.
+   * This matrix is corrected to consider the liberations at the extremities of the FrameElement.
+   * @param elm The FrameElement whose corrected local stiffness matrix is desired.
+   * @return The corrected local stiffness matrix of the specified FrameElement, accordingly to this AnalysisModel type.
    */
   private IMatrix localCorrectedStiffnessMatrix(FrameElement elm) {
     FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
@@ -177,13 +171,16 @@ public class Frame extends SolidMech {
 
     if (elm.hasLiberations()) {
 
-      int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
+      int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
 
       IMatrix mat2 = new IMatrix(ndf, ndf);
 
       // Changing stiffness matrix because of liberations at extremity
       int l = -1;
-      double kmj, klj, kll, kml;
+      double kmj;
+      double klj;
+      double kll;
+      double kml;
       boolean[] liberations = elm.getLiberations();
       for (int i = 0; i < ndf; i++) {
         l++;
@@ -206,19 +203,16 @@ public class Frame extends SolidMech {
   }
 
   /**
-   * Returns the local equivalent nodal force vector of the specified
-   * FrameElement, accordingly to this AnalysisModel type. This vector does not
-   * consider the possible liberations at the extremities of the FrameElement.
-   * 
-   * @param elm The FrameElement whose local equivalent nodal force vector is
-   *          desired.
-   * @return The local equivalent nodal force vector of the specified
-   *         FrameElement, accordingly to this AnalysisModel type.
+   * Returns the local equivalent nodal force vector of the specified FrameElement, accordingly to this AnalysisModel
+   * type. This vector does not consider the possible liberations at the extremities of the FrameElement.
+   * @param elm The FrameElement whose local equivalent nodal force vector is desired.
+   * @return The local equivalent nodal force vector of the specified FrameElement, accordingly to this AnalysisModel
+   *         type.
    */
   @SuppressWarnings("unchecked")
   private IVector localEquivalentForceVector(FrameElement elm) {
-    int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
-    int ndfByNode = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
+    int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
+    int ndfByNode = elm.getAnalysisModel().getDofLabels(1).get(0).getSize();
     FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
     CcsUnidimensional shp = (CcsUnidimensional) elm.getShape();
 
@@ -239,19 +233,18 @@ public class Frame extends SolidMech {
 
     // Calculating equivalent forces for elmPointForces
     if (elm.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
-      PointLoad elmPF;
-      ListIterator<PointLoad> elmPFs = ((ArrayList<PointLoad>) elm.getElementValues().get(Element.POINT_DUAL_VARIABLE))
-          .listIterator();
+      PointLoad elmPf;
+      ListIterator<PointLoad> elmPFs = ((ArrayList<PointLoad>) elm.getElementValues().get(Element.POINT_DUAL_VARIABLE)).listIterator();
       while (elmPFs.hasNext()) {
-        elmPF = elmPFs.next();
+        elmPf = elmPFs.next();
 
         // Setting the values for vector a: (fe = N * a)
         for (int i = 0; i < ndfByNode; i++) {
-          a.setElement(i, elmPF.getLoad(i));
+          a.setElement(i, elmPf.getLoad(i));
         }
 
         IPoint3d pt = new IPoint3d();
-        pt.setX(elmPF.getCoord().getX());
+        pt.setX(elmPf.getCoord().getX());
 
         v1 = shp.getShapeFunction(pt, cn);
         v3 = shp.getDerivedShapeFunction(pt, cn);
@@ -269,8 +262,7 @@ public class Frame extends SolidMech {
       PointLoad pf1;
       PointLoad pf2;
       @SuppressWarnings("rawtypes")
-      ListIterator<ElementLoad> bfs = ((ArrayList) elm.getElementValues().get(Element.LINE_DUAL_VARIABLE))
-          .listIterator();
+      ListIterator<ElementLoad> bfs = ((ArrayList) elm.getElementValues().get(Element.LINE_DUAL_VARIABLE)).listIterator();
       while (bfs.hasNext()) {
         bf = bfs.next();
         pf1 = bf.getPointLoadsList().get(0);
@@ -314,8 +306,7 @@ public class Frame extends SolidMech {
       if (elm.getHeight() != 0) {
         f1.zero();
         f1 = new IVector(ndf);
-        double factor1 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getArea()
-            * ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(1);
+        double factor1 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getArea() * ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(1);
         double factor2 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getIz() / elm.getHeight()
             * (((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(2)
                 - ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(0));
@@ -375,21 +366,17 @@ public class Frame extends SolidMech {
   }
 
   /**
-   * Returns the corrected local equivalent nodal force vector of the specified
-   * FrameElement, accordingly to this AnalysisModel type. This matrix is
-   * corrected to consider the liberations at the extremities of the
-   * FrameElement.
-   * 
-   * @param elm The FrameElement whose corrected local equivalent nodal force
-   *          vector is desired.
-   * @return The corrected local equivalent nodal force vector of the specified
-   *         FrameElement, accordingly to this AnalysisModel type.
+   * Returns the corrected local equivalent nodal force vector of the specified FrameElement, accordingly to this
+   * AnalysisModel type. This matrix is corrected to consider the liberations at the extremities of the FrameElement.
+   * @param elm The FrameElement whose corrected local equivalent nodal force vector is desired.
+   * @return The corrected local equivalent nodal force vector of the specified FrameElement, accordingly to this
+   *         AnalysisModel type.
    */
   protected IVector localCorrectedEquivalentForceVector(FrameElement elm) {
     IVector vec = this.localEquivalentForceVector(elm);
 
     if (elm.hasLiberations()) {
-      int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
+      int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
       FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 
       IVector vec2 = new IVector(ndf);
@@ -403,7 +390,12 @@ public class Frame extends SolidMech {
       IMatrix mat2 = new IMatrix(ndf, ndf);
 
       int l = -1;
-      double kmj, klj, kll, kml, fl, fm;
+      double kmj;
+      double klj;
+      double kll;
+      double kml;
+      double fl;
+      double fm;
       boolean[] liberations = elm.getLiberations();
       for (int i = 0; i < ndf; i++) {
         l++;

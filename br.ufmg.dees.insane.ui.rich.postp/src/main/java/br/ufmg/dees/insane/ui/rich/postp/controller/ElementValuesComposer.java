@@ -237,39 +237,38 @@ public class ElementValuesComposer implements Composable {
   }
 
   @Override
-
   public void select(Point p) {
 
   }
 
   @Override
+  public void select(IPoint3d p) {
 
+  }
+  
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
   @Override
-
   public String getLabel() {
     return ElementValuesComposer.ELEMENT_VALUE_COMPOSER;
   }
 
   @Override
-
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
   @Override
-
   public void deSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
   @Override
-
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return elementLoadVisualizable;
@@ -305,11 +304,6 @@ public class ElementValuesComposer implements Composable {
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
-
   }
 
 }

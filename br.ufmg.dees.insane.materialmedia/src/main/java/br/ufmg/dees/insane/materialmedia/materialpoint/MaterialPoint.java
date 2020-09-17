@@ -39,9 +39,7 @@ import java.util.HashMap;
 
 /**
  * A class representing MaterialPoint.
- * 
- * @author CENOURA!!!, Anderson Renato Vobornik Wolenski, Samuel Penna, Roque
- *         Pitangueira
+ * @author Marcos Fonseca, Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 04/05/2005
  * @version 22/11/2012, last modified November 2012
  */
@@ -74,14 +72,12 @@ public class MaterialPoint implements Cloneable, Serializable {
   private HashMap<Object, Object> constitutiveVariables;
 
   /**
-   * The map with previous variables of this MaterialPoint used in nonlinear
-   * analysis.
+   * The map with previous variables of this MaterialPoint used in nonlinear analysis.
    */
   private HashMap<Object, Object> previousVariables;
 
   /**
    * Constructs a MaterialPoint and sets its Ipoint3d.
-   * 
    * @param p The IPoint3d of this MaterialPoint.
    */
   public MaterialPoint(IPoint3d p) {
@@ -92,7 +88,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Constructs a MaterialPoint and sets its Ipoint3d and its constitutiveModel.
-   * 
    * @param p The IPoint3d of this MaterialPoint.
    * @param constm The constitutiveModel of this MaterialPoint.
    */
@@ -104,9 +99,7 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
-   * Constructs a MaterialPoint and sets its Ipoint3d, its constitutiveModel and
-   * its material.
-   * 
+   * Constructs a MaterialPoint and sets its Ipoint3d, its constitutiveModel and its material.
    * @param p The IPoint3d of this MaterialPoint.
    * @param constm The constitutiveModel of this MaterialPoint.
    * @param mat The material of this MaterialPoint.
@@ -120,9 +113,7 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
-   * Constructs a MaterialPoint and sets its Ipoint3d, its constitutiveModel and
-   * its material.
-   * 
+   * Constructs a MaterialPoint and sets its Ipoint3d, its constitutiveModel and its material.
    * @param p The IPoint3d of this MaterialPoint.
    * @param constm The constitutiveModel of this MaterialPoint.
    * @param cpm The ContinuousPointModel of this MaterialPoint.
@@ -139,7 +130,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Constructs a MaterialPoint and sets its Ipoint3d and its area.
-   * 
    * @param p The IPoint3d of this MaterialPoint.
    * @param d1 One side of this MaterialPoint area.
    * @param d2 Other side of this MaterialPoint area.
@@ -151,9 +141,7 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
-   * Constructs a MaterialPoint and sets its Ipoint3d, its area and its
-   * constitutiveModel.
-   * 
+   * Constructs a MaterialPoint and sets its Ipoint3d, its area and its constitutiveModel.
    * @param p The IPoint3d of this MaterialPoint.
    * @param constm The constitutiveModel of this MaterialPoint.
    * @param d1 One side of this MaterialPoint area.
@@ -167,9 +155,7 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
-   * Constructs a MaterialPoint and sets its Ipoint3d, its area, its material
-   * and its constitutiveModel.
-   * 
+   * Constructs a MaterialPoint and sets its Ipoint3d, its area, its material and its constitutiveModel.
    * @param p The IPoint3d of this MaterialPoint.
    * @param constm The constitutiveModel of this MaterialPoint.
    * @param d1 One side of this MaterialPoint area.
@@ -185,9 +171,7 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
-   * Constructs a MaterialPoint and sets its Ipoint3d, its area, its material
-   * and its constitutiveModel.
-   * 
+   * Constructs a MaterialPoint and sets its Ipoint3d, its area, its material and its constitutiveModel.
    * @param p The IPoint3d of this MaterialPoint.
    * @param constm The constitutiveModel of this MaterialPoint.
    * @param cpm The ContinuousPointModel of this MaterialPoint.
@@ -195,8 +179,7 @@ public class MaterialPoint implements Cloneable, Serializable {
    * @param d2 Other side of this MaterialPoint area.
    * @param mat The material of this MaterialPoint.
    */
-  public MaterialPoint(IPoint3d p, ConstitutiveModel constm, ContinuousPointModel cpm, Material mat, double d1,
-      double d2) {
+  public MaterialPoint(IPoint3d p, ConstitutiveModel constm, ContinuousPointModel cpm, Material mat, double d1, double d2) {
     this.point = p;
     this.cm = constm;
     this.setArea(d1, d2);
@@ -213,7 +196,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Returns the label of this MaterialPoint.
-   * 
    * @return Returns the label of this MaterialPoint.
    */
   public String getLabel() {
@@ -222,7 +204,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets the label of this MaterialPoint.
-   * 
    * @param label The label to set.
    */
   public void setLabel(String label) {
@@ -231,7 +212,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Returns the ConstitutiveModel of this MaterialPoint.
-   * 
    * @return The ConstitutiveModelof this MaterialPoint.
    */
   public ConstitutiveModel getCm() {
@@ -240,7 +220,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets the ConstitutiveModel of this MaterialPoint.
-   * 
    * @param cm The ConstitutiveModel of this MaterialPoint.
    */
   public void setCm(ConstitutiveModel cm) {
@@ -248,6 +227,7 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
+   * getContinuousPointModel.
    * @return Returns the ContinuousPointModel.
    */
   public ContinuousPointModel getContinuousPointModel() {
@@ -255,6 +235,7 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
+   * setContinuousPointModel.
    * @param continuousPointModel The continuousPointModel to set.
    */
   public void setContinuousPointModel(ContinuousPointModel continuousPointModel) {
@@ -263,7 +244,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Returns the material of this MaterialPoint.
-   * 
    * @return Returns the material.
    */
   public Material getMaterial() {
@@ -272,7 +252,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets the material of this MaterialPoint.
-   * 
    * @param material The material to set.
    */
   public void setMaterial(Material material) {
@@ -281,7 +260,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Returns the IPoint3d of this MaterialPoint.
-   * 
    * @return The IPoint3d of this MaterialPoint.
    */
   public IPoint3d getPoint() {
@@ -290,7 +268,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets the IPoint3d of this MaterialPoint.
-   * 
    * @param p The IPoint3d of this MaterialPoint.
    */
   public void setPoint(IPoint3d p) {
@@ -299,7 +276,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets the coordinates of this MaterialPoint.
-   * 
    * @param y The Y coordinate of the point
    * @param z The Z coordinate of the point
    */
@@ -310,7 +286,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Returns the Volume of this MaterialPoint.
-   * 
    * @return The Volume.
    */
   public IVolume getVolume() {
@@ -319,7 +294,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Returns the Volume Value of this MaterialPoint.
-   * 
    * @return The Volume Value.
    */
   public double getVolumeValue() {
@@ -328,7 +302,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets the volume of this MaterialPoint.
-   * 
    * @param dx The X size of the volume
    * @param dy The Y size of the volume
    * @param dz The Z size of the volume
@@ -339,7 +312,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets the volume of this MaterialPoint.
-   * 
    * @param v The volume of this MaterialPoint.
    */
   public void setVolume(IVolume v) {
@@ -348,7 +320,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets the area of this MaterialPoint.
-   * 
    * @param dy The Y size of the area.
    * @param dz The Z size of the area.
    */
@@ -358,7 +329,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets the area of this MaterialPoint.
-   * 
    * @param a The area of this MaterialPoint.
    */
   public void setArea(double a) {
@@ -367,7 +337,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Returns the geometricPoint of this MaterialPoint.
-   * 
    * @return Returns the geometricPoint.
    */
   public IGeometricPoint getGeometricPoint() {
@@ -376,7 +345,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Returns the previous variables object of this MaterialPoint.
-   * 
    * @param key The key of the previous variables object of this MaterialPoint.
    * @return The previous variables object of this MaterialPoint.
    */
@@ -385,12 +353,17 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
-   * Returns true if the MaterialPoint has the previous variables object for the
-   * key.
-   * 
+   * getPreviousVariables.
+   * @return Returns the previousVariables.
+   */
+  public HashMap<Object, Object> getPreviousVariables() {
+    return previousVariables;
+  }
+
+  /**
+   * Returns true if the MaterialPoint has the previous variables object for the key.
    * @param key The key of the previous variables object.
-   * @return True if the MaterialPoint has the previous variables object for the
-   *         key.
+   * @return True if the MaterialPoint has the previous variables object for the key.
    */
   public boolean previousVariablesContainsKey(String key) {
     return previousVariables.containsKey(key);
@@ -398,7 +371,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets a variables object of this MaterialPoint at a key.
-   * 
    * @param key The key to set the point object.
    * @param obj The object to set.
    */
@@ -408,7 +380,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets a hashMap to the previous variables.
-   * 
    * @param pv A HashMap The key to set the point object.
    */
   public void setPreviousVariablesMap(HashMap<Object, Object> pv) {
@@ -417,7 +388,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Gets a hashMap with the previous variables.
-   * 
    * @return A hashMap with the previous variables
    */
   public HashMap<Object, Object> getPreviousVariablesMap() {
@@ -426,9 +396,7 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Returns the Constitutive variables object of this MaterialPoint.
-   * 
-   * @param key The key of the Constitutive variables object of this
-   *          MaterialPoint.
+   * @param key The key of the Constitutive variables object of this MaterialPoint.
    * @return The Constitutive variables object of this MaterialPoint.
    */
   public Object getConstitutiveVariables(String key) {
@@ -436,12 +404,17 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
-   * Returns true if the MaterialPoint has the Constitutive variables object for
-   * the key.
-   * 
+   * getConstitutiveVariables.
+   * @return Returns the constitutiveVariables.
+   */
+  public HashMap<Object, Object> getConstitutiveVariables() {
+    return constitutiveVariables;
+  }
+
+  /**
+   * Returns true if the MaterialPoint has the Constitutive variables object for the key.
    * @param key The key of the Constitutive variables object.
-   * @return True if the MaterialPoint has the Constitutive variables object for
-   *         the key.
+   * @return True if the MaterialPoint has the Constitutive variables object for the key.
    */
   public boolean constitutiveContainsKey(String key) {
     return constitutiveVariables.containsKey(key);
@@ -449,7 +422,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets a Constitutive variables object of this MaterialPoint at a key.
-   * 
    * @param key The key to set the object.
    * @param obj The object to set.
    */
@@ -459,7 +431,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Sets a HashMap to the Constitutive variables.
-   * 
    * @param cv The HasMap to be set.
    */
   public void setConstitutiveVariablesMap(HashMap<Object, Object> cv) {
@@ -468,7 +439,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Gets the HashMap with the Constitutive variables.
-   * 
    * @return The HashMap with the Constitutive variables.
    */
   public HashMap<Object, Object> getConstitutiveVariablesMap() {
@@ -485,8 +455,7 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
-   * Asks to the constitutive model to update the internal variables of this
-   * material point.
+   * Asks to the constitutive model to update the internal variables of this material point.
    */
   public void update() {
     this.cm.update(this.previousVariables, this.constitutiveVariables);
@@ -507,31 +476,16 @@ public class MaterialPoint implements Cloneable, Serializable {
 
   /**
    * Returns the vector DualInternalVariable of this MaterialPoint.
-   * 
    * @param v the InternalVariable of this MaterialPoint.
    * @return The vector DualInternalVariable of this MaterialPoint.
    * @throws Exception To prevent invalid data
    */
   public IVector getDualInternalVariables(IVector v) throws Exception {
-    return this.getCm().mountDualInternalVariableVector(v, this.getContinuousPointModel(), this.getMaterial(),
-        this.getConstitutiveVariables(), this.getPreviousVariables());
+    return this.getCm().mountDualInternalVariableVector(v, this.getContinuousPointModel(), this.getMaterial(), this.getConstitutiveVariables(), this.getPreviousVariables());
   }
 
   /**
-   * @return Returns the constitutiveVariables.
-   */
-  public HashMap<Object, Object> getConstitutiveVariables() {
-    return constitutiveVariables;
-  }
-
-  /**
-   * @return Returns the previousVariables.
-   */
-  public HashMap<Object, Object> getPreviousVariables() {
-    return previousVariables;
-  }
-
-  /**
+   * Returns the angle of material point direction.
    * @return the angle of material point direction
    */
   public double getAngle() {
@@ -539,9 +493,11 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
+   * Sets the angle of material point direction.
    * @param angle the to set
    */
   public void setAngle(double angle) {
     this.angle = angle;
   }
+
 }

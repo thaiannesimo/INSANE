@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a generalized TimoSpaceFrame.
- * 
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 2/05/2011, last modified May 2011
  */
@@ -103,10 +102,5 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
     }
     return n1;
   }
-
-  @Override
-  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
-    // TODO Auto-generated method stub
-    return null;
-  }
+  
 }

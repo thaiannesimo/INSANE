@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.FemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingfem.FemMesh;
@@ -46,30 +46,24 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * FemTensionTestSpecimen4 class.
+ **/
 public class FemTensionTestSpecimen4 extends FemModelInstance {
 
   private static double a = 1.0;
 
-  // ----------------------------------------------
-
   private static double dE = 70000.0;
   private static double dNu = 0.2;
-
-  // ----------------------------------------------
 
   private static Double b1 = 10.0 * a;
   private static Double b2 = 5.0 * a;
   private static Double h1 = 30.0 * a;
   private static Double r = 50.0 * a;
 
-  // ----------------------------------------------
-
   private static int numberElementsBase = 1;
   private static int numberElementsHeight = 1;
   private static int numberElementsCircle = 2;
-
-  // ----------------------------------------------
 
   @Override
   public void setModelIdentification(Model model) {
@@ -92,7 +86,7 @@ public class FemTensionTestSpecimen4 extends FemModelInstance {
   @Override
   public boolean setUpMaterialParameters(Model model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       return true;
@@ -130,35 +124,35 @@ public class FemTensionTestSpecimen4 extends FemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-    GeometryEdge edgeAB = new GeometryLine("edgeAB", Mesh.BPV_FT, a, b, numberElementsBase, Shapes.LINEAR);
-    GeometryEdge edgeBC = new GeometryCircle("edgeBC", Mesh.BPV_FF, b, c, r, center, Math.PI, Math.PI - theta,
+    GeometryEdge edgeAb = new GeometryLine("edgeAB", Mesh.BPV_FT, a, b, numberElementsBase, Shapes.LINEAR);
+    GeometryEdge edgeBc = new GeometryCircle("edgeBC", Mesh.BPV_FF, b, c, r, center, Math.PI, Math.PI - theta,
         numberElementsCircle, Shapes.LINEAR);
-    GeometryEdge edgeCD = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, numberElementsHeight, Shapes.LINEAR);
-    GeometryEdge edgeDE = new GeometryLine("edgeDE", Mesh.BPV_FF, d, e, numberElementsBase, Shapes.LINEAR);
-    GeometryEdge edgeEF = new GeometryLine("edgeEF", Mesh.BPV_TF, e, f, numberElementsHeight, Shapes.LINEAR);
-    GeometryEdge edgeFA = new GeometryLine("edgeFG", Mesh.BPV_TF, f, a, numberElementsCircle, Shapes.LINEAR);
+    GeometryEdge edgeCd = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, numberElementsHeight, Shapes.LINEAR);
+    GeometryEdge edgeDe = new GeometryLine("edgeDE", Mesh.BPV_FF, d, e, numberElementsBase, Shapes.LINEAR);
+    GeometryEdge edgeEf = new GeometryLine("edgeEF", Mesh.BPV_TF, e, f, numberElementsHeight, Shapes.LINEAR);
+    GeometryEdge edgeFa = new GeometryLine("edgeFG", Mesh.BPV_TF, f, a, numberElementsCircle, Shapes.LINEAR);
 
-    GeometryEdge internalEdgeCF = new GeometryLine("internalEdgeCF", Mesh.BPV_FF, c, f, numberElementsBase,
+    GeometryEdge internalEdgeCf = new GeometryLine("internalEdgeCF", Mesh.BPV_FF, c, f, numberElementsBase,
         Shapes.LINEAR);
 
-    edgesGeometryI.add(edgeAB);
-    edgesGeometryI.add(edgeBC);
-    edgesGeometryI.add(edgeCD);
-    edgesGeometryI.add(edgeDE);
-    edgesGeometryI.add(edgeEF);
-    edgesGeometryI.add(edgeFA);
+    edgesGeometryI.add(edgeAb);
+    edgesGeometryI.add(edgeBc);
+    edgesGeometryI.add(edgeCd);
+    edgesGeometryI.add(edgeDe);
+    edgesGeometryI.add(edgeEf);
+    edgesGeometryI.add(edgeFa);
 
-    edgesGeometryI.add(internalEdgeCF);
+    edgesGeometryI.add(internalEdgeCf);
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    GeometrySurface internalFaceFABC = new GeometrySurface("internalFaceABML", Mesh.BPV_FF, edgeFA, edgeAB, edgeBC,
-        internalEdgeCF, +1, +1, +1, +1);
-    GeometrySurface internalFaceCDEF = new GeometrySurface("internalFaceBCNM", Mesh.BPV_FF, edgeCD, edgeDE, edgeEF,
-        internalEdgeCF, +1, +1, +1, -1);
+    GeometrySurface internalFaceFabc = new GeometrySurface("internalFaceABML", Mesh.BPV_FF, edgeFa, edgeAb, edgeBc,
+        internalEdgeCf, +1, +1, +1, +1);
+    GeometrySurface internalFaceCdef = new GeometrySurface("internalFaceBCNM", Mesh.BPV_FF, edgeCd, edgeDe, edgeEf,
+        internalEdgeCf, +1, +1, +1, -1);
 
-    surfacesGeometryI.add(internalFaceFABC);
-    surfacesGeometryI.add(internalFaceCDEF);
+    surfacesGeometryI.add(internalFaceFabc);
+    surfacesGeometryI.add(internalFaceCdef);
 
     FemMesh boundaryI = new FemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
 

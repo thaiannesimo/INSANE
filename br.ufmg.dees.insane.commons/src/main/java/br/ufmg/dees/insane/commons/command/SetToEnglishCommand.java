@@ -39,7 +39,7 @@ import javax.swing.JFrame;
 import javax.swing.UIManager;
 
 /**
- *
+ * SetToEnglish Command.
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since March 2006
  */
@@ -60,7 +60,7 @@ public class SetToEnglishCommand implements Command {
   public void execute() {
     parent.setLocale(new Locale("", "", ""));
     parent.setAllLabels();
-    this.updateUI();
+    this.updateUi();
     this.savePropertiesFile();
     parent.addOutputText("Language changed to English.");
   }
@@ -73,7 +73,10 @@ public class SetToEnglishCommand implements Command {
   public void redo() {
   }
 
-  public void updateUI() {
+  /**
+   * Updates the user interface.
+   */
+  public void updateUi() {
 
     UIManager.put("ColorChooser.sampleText", "Sample Text");
     UIManager.put("ColorChooser.swatchesNameText", "Choose");
@@ -136,7 +139,7 @@ public class SetToEnglishCommand implements Command {
       File propertiesFile = new File(insanePath, "Insane.properties");
       properties.store(new FileOutputStream(propertiesFile), "#Insane properties file");
     } catch (IOException e) {
-      ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+      ResourceBundle bundle = ResourceBundle.getBundle("UiRichFull",
           parent.getLocale());
       parent.addOutputText(bundle.getString("cmSavingFile"));
     }

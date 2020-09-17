@@ -28,7 +28,7 @@ public class TensorTestVecProduct {
     b.setValue(2, 1, 7);
     b.setValue(2, 2, 8);
 
-    Tensor c = a.ijVECkl(b);
+    Tensor c = a.ijveckl(b);
 
     assertEquals(5, c.getValue(1, 1, 1, 1), 0.0);
     assertEquals(6, c.getValue(1, 1, 1, 2), 0.0);
@@ -84,7 +84,7 @@ public class TensorTestVecProduct {
     b.setValue(3, 1, 2, 8.0);
     b.setValue(3, 1, 3, 9.0);
 
-    Tensor c = a.mijVECnkl(b);
+    Tensor c = a.mijvecnkl(b);
 
     assertEquals(1.0, c.getValue(1, 1, 1, 1, 1, 1), 0.0);
     assertEquals(2.0, c.getValue(1, 1, 1, 1, 1, 2), 0.0);
@@ -168,5 +168,51 @@ public class TensorTestVecProduct {
     System.out.println("b = " + b + " ");
     System.out.println("c = " + c + " ");
     System.out.println("-------------------------------------------------");
+  }
+  
+  @Test
+  public void testIkVeclj() {
+    System.out.println("-------------------------------------------------");
+    System.out.println("TEST: Tensor Product ikVEClj");
+    
+    Tensor a = new Tensor(2, 2);
+    a.setValue(1, 1, 1.0);
+    a.setValue(1, 2, 2.0);
+    a.setValue(2, 1, 3.0);
+    a.setValue(2, 2, 4.0);
+    
+    Tensor b = new Tensor(2, 2);
+    b.setValue(1, 1, 5.0);
+    b.setValue(1, 2, 6.0);
+    b.setValue(2, 1, 7.0);
+    b.setValue(2, 2, 8.0);
+    
+    Tensor c = a.ikveclj(b);
+    
+    System.out.println("a = " + a + " ");
+    System.out.println("b = " + b + " ");
+    System.out.println("c = " + c + " ");
+    System.out.println("-------------------------------------------------");
+    
+    assertEquals(5.0, c.getValue(1, 1, 1, 1), 0.0);
+    assertEquals(7.0, c.getValue(1, 1, 1, 2), 0.0);
+    assertEquals(10.0, c.getValue(1, 1, 2, 1), 0.0);
+    assertEquals(14.0, c.getValue(1, 1, 2, 2), 0.0);
+    
+    assertEquals(6.0, c.getValue(1, 2, 1, 1), 0.0);
+    assertEquals(8.0, c.getValue(1, 2, 1, 2), 0.0);
+    assertEquals(12.0, c.getValue(1, 2, 2, 1), 0.0);
+    assertEquals(16.0, c.getValue(1, 2, 2, 2), 0.0);
+    
+    assertEquals(15.0, c.getValue(2, 1, 1, 1), 0.0);
+    assertEquals(21.0, c.getValue(2, 1, 1, 2), 0.0);
+    assertEquals(20.0, c.getValue(2, 1, 2, 1), 0.0);
+    assertEquals(28.0, c.getValue(2, 1, 2, 2), 0.0);
+    
+    assertEquals(18.0, c.getValue(2, 2, 1, 1), 0.0);
+    assertEquals(24.0, c.getValue(2, 2, 1, 2), 0.0);
+    assertEquals(24.0, c.getValue(2, 2, 2, 1), 0.0);
+    assertEquals(32.0, c.getValue(2, 2, 2, 2), 0.0);
+    
   }
 }

@@ -33,7 +33,6 @@ import java.io.IOException;
 
 /**
  * Class responsible for transcription file information from Nastran to model.
- * 
  * @author Frederico Mol
  * @since 15/05/2013
  */
@@ -50,6 +49,7 @@ public class TranscriptionNastranToModelData {
   }
 
   /**
+   * fillModelFromNastran method.
    * @param nomeArq File name to be read
    * @throws IOException exception
    */
@@ -60,15 +60,15 @@ public class TranscriptionNastranToModelData {
 
     model = new TranscriptionModel(classeM, problema);
 
-    FileReader fiTE = null;
+    FileReader fiTe = null;
     int[] val = null;
     try {
-      fiTE = new FileReader(nomeArq);
+      fiTe = new FileReader(nomeArq);
 
-      val = FillingModelDataFromNastranFiles.readElementType(fiTE, model);
+      val = FillingModelDataFromNastranFiles.readElementType(fiTe, model);
 
     } catch (Exception e) {
-      String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
+      String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       System.out.println(msg);
     }
 
@@ -78,16 +78,16 @@ public class TranscriptionNastranToModelData {
     // Material
 
     try {
-      fiTE = new FileReader(nomeArq);
+      fiTe = new FileReader(nomeArq);
 
-      FillingModelDataFromNastranFiles.readMaterial(fiTE, model);
+      FillingModelDataFromNastranFiles.readMaterial(fiTe, model);
 
     } catch (Exception e) {
-      String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
+      String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       System.out.println(msg);
     }
 
-    // Secao
+    // Section
     for (int i = 0; i < 1; i++) {
       model.setSections(FillingModelDataFromNastranFiles.readSection(model));
     }
@@ -95,50 +95,39 @@ public class TranscriptionNastranToModelData {
     // Nodes
 
     try {
-      fiTE = new FileReader(nomeArq);
+      fiTe = new FileReader(nomeArq);
 
-      FillingModelDataFromNastranFiles.readNode(fiTE, model, gL);
+      FillingModelDataFromNastranFiles.readNode(fiTe, model, gL);
 
     } catch (Exception e) {
-      String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
+      String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       System.out.println(msg);
     }
 
-    // Restraints
-
-    // try {
-    // fiTE = new FileReader(nomeArq);
-    //
-    // FillingModelDataFromNastranFiles.readRestriction(fiTE, gL, model);
-    //
-    // } catch (Exception e) {
-    // String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
-    // System.out.println(msg);
-    // }
-
     boolean[] rest = null;
     for (int i = 0; i < model.getNodes().length; i++) {
-      rest = model.getNodes()[i].getRestr();
-      for (int j = 0; j < model.getNodes()[i].getRestrGL().length; j++) {
-        rest[j] = model.getNodes()[i].getRestrGL()[j];
+      rest = model.getNodes()[i].getRestraint();
+      for (int j = 0; j < model.getNodes()[i].getRestraintDof().length; j++) {
+        rest[j] = model.getNodes()[i].getRestraintDof()[j];
       }
-      model.getNodes()[i].setRestr(rest);
+      model.getNodes()[i].setRestraint(rest);
     }
 
     // Elements
 
     try {
-      fiTE = new FileReader(nomeArq);
+      fiTe = new FileReader(nomeArq);
 
-      FillingModelDataFromNastranFiles.readElement(fiTE, model, ref, model.getSections()[0]);
+      FillingModelDataFromNastranFiles.readElement(fiTe, model, ref, model.getSections()[0]);
 
     } catch (Exception e) {
-      String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
+      String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       System.out.println(msg);
     }
   }
 
   /**
+   * Returns model.
    * @return model
    */
   public TranscriptionModel getModel() {
@@ -146,6 +135,7 @@ public class TranscriptionNastranToModelData {
   }
 
   /**
+   * Sets model.
    * @param model model.
    */
   public void setModel(TranscriptionModel model) {

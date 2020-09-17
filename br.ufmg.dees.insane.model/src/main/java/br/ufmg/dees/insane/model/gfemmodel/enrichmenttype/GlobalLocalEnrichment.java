@@ -43,7 +43,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a polynomial enriched.
- * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since October 2010
  */
@@ -64,8 +63,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
   @SuppressWarnings("unchecked")
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element localElement) {
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
@@ -77,8 +75,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     g[2] = c;
 
     // dissimulation for take shape with localElementPU
-    ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement
-        .getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")); // storing
+    ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")); // storing
                                                                                   // the
     // original local elements
     ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating

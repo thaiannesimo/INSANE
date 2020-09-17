@@ -39,6 +39,7 @@ import java.awt.Shape;
 import java.util.ArrayList;
 
 /**
+ * ElementLineLoadDraw class.
  * @author Debora Cordeiro
  * @since March 2010
  */
@@ -55,7 +56,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   /**
    * Inner class DX.
    */
-  public static class DX extends ElementLineLoadDraw {
+  public static class Dx extends ElementLineLoadDraw {
 
     /**
      * The constructor of this class.
@@ -70,7 +71,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public DX(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
+    public Dx(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
         double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
@@ -87,7 +88,7 @@ public abstract class ElementLineLoadDraw extends Draw {
     public void draw(GL2 gl) {
 
       for (int i = 0; i < this.getList().size(); i++) {
-        LoadDraw draw = new LoadDraw.DX(this.getList().get(i), this.getView(), null, this.getM());
+        LoadDraw draw = new LoadDraw.Dx(this.getList().get(i), this.getView(), null, this.getM());
         double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
         draw.setDelta(Math.abs(heigth));
         if (heigth >= 0.0) {
@@ -104,7 +105,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   /**
    * Inner class DY.
    */
-  public static class DY extends ElementLineLoadDraw {
+  public static class Dy extends ElementLineLoadDraw {
 
     /**
      * The constructor of this class.
@@ -119,7 +120,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public DY(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
+    public Dy(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
         double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
@@ -135,7 +136,7 @@ public abstract class ElementLineLoadDraw extends Draw {
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
-        LoadDraw draw = new LoadDraw.DY(this.getList().get(i), this.getView(), null, this.getM());
+        LoadDraw draw = new LoadDraw.Dy(this.getList().get(i), this.getView(), null, this.getM());
         double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
         draw.setDelta(Math.abs(heigth));
         if (heigth >= 0.0) {
@@ -153,7 +154,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   /**
    * Inner class DZ.
    */
-  public static class DZ extends ElementLineLoadDraw {
+  public static class Dz extends ElementLineLoadDraw {
 
     /**
      * The constructor of this class.
@@ -168,7 +169,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public DZ(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
+    public Dz(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
         double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
@@ -184,7 +185,7 @@ public abstract class ElementLineLoadDraw extends Draw {
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
-        LoadDraw draw = new LoadDraw.DZ(this.getList().get(i), this.getView(), null, this.getM());
+        LoadDraw draw = new LoadDraw.Dz(this.getList().get(i), this.getView(), null, this.getM());
         double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
         draw.setDelta(Math.abs(heigth));
         if (heigth >= 0.0) {
@@ -203,7 +204,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   /**
    * Inner class RX.
    */
-  public static class RX extends ElementLineLoadDraw {
+  public static class Rx extends ElementLineLoadDraw {
 
     /**
      * The constructor of this class.
@@ -218,7 +219,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public RX(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
+    public Rx(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
         double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
@@ -234,7 +235,7 @@ public abstract class ElementLineLoadDraw extends Draw {
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
-        LoadDraw draw = new LoadDraw.RX(this.getList().get(i), this.getView(), null, this.getM());
+        LoadDraw draw = new LoadDraw.Rx(this.getList().get(i), this.getView(), null, this.getM());
         double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
         draw.setDelta(Math.abs(heigth));
         if (heigth >= 0.0) {
@@ -252,7 +253,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   /**
    * Inner class RXPlate.
    */
-  public static class RXPlate extends ElementLineLoadDraw {
+  public static class RxPlate extends ElementLineLoadDraw {
 
     /**
      * The constructor of this class.
@@ -267,7 +268,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public RXPlate(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
+    public RxPlate(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
         double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
@@ -283,7 +284,7 @@ public abstract class ElementLineLoadDraw extends Draw {
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
-        LoadDraw draw = new LoadDraw.RXPlate(this.getList().get(i), this.getView(), null, this.getM());
+        LoadDraw draw = new LoadDraw.RxPlate(this.getList().get(i), this.getView(), null, this.getM());
         double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
         draw.setDelta(Math.abs(heigth));
         if (heigth >= 0.0) {
@@ -300,7 +301,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   /**
    * Inner class RY.
    */
-  public static class RY extends ElementLineLoadDraw {
+  public static class Ry extends ElementLineLoadDraw {
 
     /**
      * The constructor of this class.
@@ -315,7 +316,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public RY(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
+    public Ry(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
         double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
@@ -331,7 +332,7 @@ public abstract class ElementLineLoadDraw extends Draw {
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
-        LoadDraw draw = new LoadDraw.RY(this.getList().get(i), this.getView(), null, this.getM());
+        LoadDraw draw = new LoadDraw.Ry(this.getList().get(i), this.getView(), null, this.getM());
         double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
         draw.setDelta(Math.abs(heigth));
         if (heigth >= 0.0) {
@@ -348,7 +349,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   /**
    * Inner class RYPlate.
    */
-  public static class RYPlate extends ElementLineLoadDraw {
+  public static class RyPlate extends ElementLineLoadDraw {
 
     /**
      * The constructor of this class.
@@ -363,7 +364,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public RYPlate(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
+    public RyPlate(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
         double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
@@ -379,7 +380,7 @@ public abstract class ElementLineLoadDraw extends Draw {
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
-        LoadDraw draw = new LoadDraw.RYPlate(this.getList().get(i), this.getView(), null, this.getM());
+        LoadDraw draw = new LoadDraw.RyPlate(this.getList().get(i), this.getView(), null, this.getM());
         double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
         draw.setDelta(Math.abs(heigth));
         if (heigth >= 0.0) {
@@ -397,7 +398,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   /**
    * Inner class RZ.
    */
-  public static class RZ extends ElementLineLoadDraw {
+  public static class Rz extends ElementLineLoadDraw {
 
     /**
      * The constructor of this class.
@@ -412,7 +413,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public RZ(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
+    public Rz(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
         double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
@@ -428,7 +429,7 @@ public abstract class ElementLineLoadDraw extends Draw {
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
-        LoadDraw draw = new LoadDraw.RZ(this.getList().get(i), this.getView(), null, this.getM());
+        LoadDraw draw = new LoadDraw.Rz(this.getList().get(i), this.getView(), null, this.getM());
         double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
         draw.setDelta(Math.abs(heigth));
         if (heigth >= 0.0) {
@@ -462,14 +463,16 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Returns height in draw units.
    * @param x x
-   * @return value.
+   * @return height in draw units
    */
   public double getHeightInDrawUnits(double x) {
     return (valueA + ((valueB - valueA) / lenght) * (x - listLocal.get(0))) * scaleFactor;
   }
 
   /**
+   * Returns the m.
    * @return the m
    */
   public IMatrix getM() {
@@ -477,6 +480,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Returns the list.
    * @return the list
    */
   public ArrayList<IPoint3d> getList() {
@@ -484,6 +488,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Sets the list.
    * @param list the list to set
    */
   public void setList(ArrayList<IPoint3d> list) {
@@ -491,6 +496,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Returns the scaleFactor.
    * @return the scaleFactor
    */
   public double getScaleFactor() {
@@ -498,6 +504,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Sets the scaleFactor.
    * @param scaleFactor the scaleFactor to set
    */
   public void setScaleFactor(double scaleFactor) {
@@ -505,6 +512,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Returns the valueA.
    * @return the valueA
    */
   public double getValueA() {
@@ -512,6 +520,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Sets the valueA.
    * @param valueA the valueA to set
    */
   public void setValueA(double valueA) {
@@ -519,6 +528,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Returns the valueB.
    * @return the valueB
    */
   public double getValueB() {
@@ -526,6 +536,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Sets the valueB.
    * @param valueB the valueB to set
    */
   public void setValueB(double valueB) {
@@ -533,6 +544,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Returns the lenght.
    * @return the lenght
    */
   public double getLenght() {
@@ -540,6 +552,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Sets the lenght.
    * @param lenght the lenght to set
    */
   public void setLenght(double lenght) {
@@ -547,6 +560,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Returns the listLocal.
    * @return the listLocal
    */
   public ArrayList<Double> getListLocal() {
@@ -554,6 +568,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Sets the listLocal.
    * @param listLocal the listLocal to set
    */
   public void setListLocal(ArrayList<Double> listLocal) {
@@ -561,6 +576,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * Sets m.
    * @param m the m to set
    */
   public void setM(IMatrix m) {
@@ -587,6 +603,6 @@ public abstract class ElementLineLoadDraw extends Draw {
   @Override
   public void setLocation(Point loc) {
     // TODO Auto-generated method stub
-
   }
+  
 }

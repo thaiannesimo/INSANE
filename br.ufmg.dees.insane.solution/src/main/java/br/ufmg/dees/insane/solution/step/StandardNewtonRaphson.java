@@ -26,20 +26,19 @@
 
 package br.ufmg.dees.insane.solution.step;
 
-import java.io.Serializable;
-import java.util.Observable;
-
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategyAdapter;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
+import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
-import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
-import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
+
+import java.io.Serializable;
+import java.util.Observable;
 
 /**
  * A class defining a Standard Newton-Raphson.
@@ -74,13 +73,13 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   protected double initialLoadFactor;
   protected int numEq;
   protected double tolerance;
-  protected IterativeStrategy is;
+  protected IterativeStrategyAdapter is;
   protected boolean convResult;
   protected byte convType;
   protected byte equilibriumType = 1;
   protected int label;
-
-  protected ToleranceControl toleranceControl = new ToleranceControl();
+  protected SolverType solverType;
+  protected ToleranceControl toleranceControl = new ToleranceControl(false);
   protected SolverAdapter solverAdapter;
   protected double loadFactorMultiplier;
 
@@ -95,17 +94,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     this.loadFactorTotal = 0.0;
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
+    if (this.solverAdapter == null) {
+      this.solverAdapter = new FemSolverAdapter();
+    }
   }
 
   /**
    * Constructor method.
    * 
-   * @param numMaxIterations
-   *          numMaxIterations
-   * @param tolerance
-   *          tolerance
-   * @param convType
-   *          convType
+   * @param numMaxIterations numMaxIterations
+   * @param tolerance tolerance
+   * @param convType convType
    */
   public StandardNewtonRaphson(int numMaxIterations, double tolerance, byte convType) {
     this.numMaxIterations = numMaxIterations;
@@ -114,6 +113,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     this.loadFactorTotal = 0.0;
     this.convResult = false;
     loadFactorMultiplier = 1.0;
+    if (this.solverAdapter == null) {
+      this.solverAdapter = new FemSolverAdapter();
+    }
   }
 
   @Override
@@ -134,18 +136,18 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     q = new IVector(r.getSize());
 
     solverAdapter.setAssembler(assembler);
+    solverAdapter.setSolverType(this.solverType);
     solverAdapter.initIterationSolverVariables();
 
     stepCount++;
 
     currentIteration = 1;
     for (int j = 0; j < numMaxIterations; j++) {
-      System.out.print(".");
-
+      
       if (toleranceControl.isControled()) {
         tolerance = toleranceControl.getTolerance(tolerance, j);
       }
-
+      
       if (equilibriumType == (byte) 1) {
         this.cuu = assembler.getIncrementalCuu();
       } else if (equilibriumType == (byte) 2) {
@@ -156,9 +158,10 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
         this.cuu = assembler.getIncrementalCuu();
       }
 
-       this.getXPXQ();
-      //this.getXPandXQ();
+      this.getXpXq();
+      //this.getXpAndXq();
 
+      is.setIterationCounter(currentIteration);
       double lf;
       if (currentIteration == 1) {
         if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
@@ -169,16 +172,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       } else {
         lf = is.getCorrector();
       }
+      
       this.assignStepState(lf);
 
       this.f = assembler.getFp();
 
       q.sub(r, this.f);
+      
       setConvergence();
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
-
       if (!convResult) {
         if (tempCount == 50) {
           tempCount = 0;
@@ -202,20 +206,22 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     }
   }
 
-  /** Evaluates XP and XQ. */
-  protected void getXPXQ() {
+  /**
+   * Evaluates XP and XQ.
+   **/
+  protected void getXpXq() {
     Thread[] threads = new Thread[2];
     threads[0] = new Thread() {
       @Override
       public void run() {
-        dxp = solverAdapter.getXP(cuu, p);
+        dxp = solverAdapter.getXp(cuu, p);
       }
     };
 
     threads[1] = new Thread() {
       @Override
       public void run() {
-        dxq = solverAdapter.getXQ(cuu, q);
+        dxq = solverAdapter.getXq(cuu, q);
       }
     };
 
@@ -232,71 +238,29 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
   }
 
-  /** Evaluates XP and XQ. */
-  protected void getXPandXQ() {
-    if (cuu instanceof SkylineMatrix) { // LDL^T with skyline storage
-      IVector x = new IVector(p);
-      dxp = ((SkylineMatrix) this.cuu).ldltSolver(x, 3);
-      x = new IVector(q);
-      dxq = ((SkylineMatrix) this.cuu).ldltSolver(x, 2);
-    } else if (cuu instanceof FlameMatrix) { // libFlame
-      int n = p.getSize();
-      double[] x = new double[n * 2];
-      double[] b = new double[n * 2];
-      // libFlame works with matrices stored as a contiguous vector of doubles.
-      // Thus, copy p then q to the right hand side "matrix" b.
-      // More, libFlame solves for multiple right hand sides.
-      for (int i = 0; i < n; i++) {
-        b[i] = p.getElement(i);
-        b[n + i] = q.getElement(i);
-      }
-      x = ((FlameMatrix) cuu).flameSolve(b, x, n, 2);
-      // The solution should now be placed in its right place.
-      dxp = new IVector(n);
-      dxq = new IVector(n);
-      for (int i = 0; i < n; i++) {
-        dxp.setElement(i, x[i]);
-        dxq.setElement(i, x[n + i]);
-      }
-    } else if (cuu instanceof SparseMatrix) { // Sparse solver
-      double[] w = new double[p.getSize()];
-      if (assembler instanceof GFemAssembler) {
-        w = ((SparseMatrix) cuu).babuskaSparseSolver(p.getVector(), w);
-      } else {
-        w = ((SparseMatrix) cuu).sparseSolver(p.getVector(), w);
-      }
-      dxp = new IVector(w);
-      if (assembler instanceof GFemAssembler) {
-        w = ((SparseMatrix) cuu).babuskaSparseSolver(q.getVector(), w);
-      } else {
-        w = ((SparseMatrix) cuu).sparseSolver(q.getVector(), w);
-      }
-      dxq = new IVector(w);
-    } else if (assembler instanceof GFemAssembler) { // Babuska Method with
-                                                     // Crout whithout
-                                                     // preconditioner
-      dxp = this.solverAdapter.getXP(this.cuu, this.p);
-      dxq = this.solverAdapter.getXQ(this.cuu, this.q);
+  /**
+   * Evaluates XP and XQ.
+   **/
+  protected void getXpAndXq() {
+    LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
+    sel.setSystem(cuu, p);
+    sel.solveEquations();
+    dxp = sel.getXVector();
 
-    } else { // LU with pivoting : the LU decomposition overwrites cuu
-      IVector permutation = new IVector(this.cuu.getNumRow());
-      this.cuu.ludOwr(permutation);
-      dxp = new IVector(this.cuu.getNumRow());
-      dxq = new IVector(this.cuu.getNumRow());
-      dxp.ludBackSolve(this.cuu, p, permutation);
-      dxq.ludBackSolve(this.cuu, q, permutation);
-    }
+    sel.setBVector(q);
+    sel.solveEquations();
+    dxq = sel.getXVector();
   }
 
   @Override
-  public IVector getXP() {
-    dxp = this.solverAdapter.getXP(this.cuu, this.p);
+  public IVector getXp() {
+    dxp = this.solverAdapter.getXp(this.cuu, this.p);
     return dxp;
   }
 
   @Override
-  public IVector getXQ() throws Exception {
-    dxq = this.solverAdapter.getXQ(this.cuu, this.q);
+  public IVector getXq() throws Exception {
+    dxq = this.solverAdapter.getXq(this.cuu, this.q);
     return dxq;
   }
 
@@ -339,11 +303,13 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   @Override
-  public void setNumMaxIterations(int numMI) {
-    numMaxIterations = numMI;
+  public void setNumMaxIterations(int numMi) {
+    numMaxIterations = numMi;
   }
 
   /**
+   * Returns the initialX.
+   * 
    * @return the initialX
    */
   public IVector getInitialX() {
@@ -351,74 +317,73 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   /**
-   * @param initialX
-   *          the initialX to set
+   * Sets the initialX.
+   * 
+   * @param initialX the initialX to set
    */
   public void setInitialX(IVector initialX) {
     this.initialX = initialX;
   }
 
-  /**
-   * @return the x
-   */
+  @Override
   public IVector getX() {
     return x;
   }
 
   /**
-   * @param x
-   *          the x to set
+   * Sets the x.
+   * 
+   * @param x the x to set
    */
   public void setX(IVector x) {
     this.x = x;
   }
 
-  /**
-   * @return the dx
-   */
+  @Override
   public IVector getDx() {
     return dx;
   }
 
   /**
-   * @param dx
-   *          the dx to set
+   * Sets dx.
+   * 
+   * @param dx the dx to set
    */
   public void setDx(IVector dx) {
     this.dx = dx;
   }
 
-  /**
-   * @return the dxp
-   */
+  @Override
   public IVector getDxp() {
     return dxp;
   }
 
   /**
-   * @param dxp
-   *          the dxp to set
+   * Sets dxp.
+   * 
+   * @param dxp the dxp to set
    */
   public void setDxp(IVector dxp) {
     this.dxp = dxp;
   }
 
-  /**
-   * @return the dxq
-   */
+  @Override
   public IVector getDxq() {
     return dxq;
   }
 
   /**
-   * @param dxq
-   *          the dxq to set
+   * Sets dxq.
+   * 
+   * @param dxq the dxq to set
    */
   public void setDxq(IVector dxq) {
     this.dxq = dxq;
   }
 
   /**
+   * Returns the p.
+   * 
    * @return the p
    */
   public IVector getP() {
@@ -426,14 +391,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   /**
-   * @param p
-   *          the p to set
+   * Sets the p.
+   * 
+   * @param p the p to set
    */
   public void setP(IVector p) {
     this.p = p;
   }
 
   /**
+   * Returns the r.
+   * 
    * @return the r
    */
   public IVector getR() {
@@ -441,14 +409,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   /**
-   * @param r
-   *          the r to set
+   * Sets the r.
+   * 
+   * @param r the r to set
    */
   public void setR(IVector r) {
     this.r = r;
   }
 
   /**
+   * Returns the cuu.
+   * 
    * @return the cuu
    */
   public IMatrix getCuu() {
@@ -456,14 +427,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   /**
-   * @param cuu
-   *          the cuu to set
+   * Sets the cuu.
+   * 
+   * @param cuu the cuu to set
    */
   public void setCuu(IMatrix cuu) {
     this.cuu = cuu;
   }
 
   /**
+   * Returns the f.
+   * 
    * @return the f
    */
   public IVector getF() {
@@ -471,14 +445,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   /**
-   * @param f
-   *          the f to set
+   * Sets the f.
+   * 
+   * @param f the f to set
    */
   public void setF(IVector f) {
     this.f = f;
   }
 
   /**
+   * Returns the unbalancedForce.
+   * 
    * @return the unbalancedForce
    */
   public IVector getQ() {
@@ -486,14 +463,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   /**
-   * @param unbalancedForce
-   *          the unbalancedForce to set
+   * Sets the unbalancedForce.
+   * 
+   * @param unbalancedForce the unbalancedForce to set
    */
   public void setQ(IVector unbalancedForce) {
     this.q = unbalancedForce;
   }
 
   /**
+   * Returns the numEq.
+   * 
    * @return the numEq
    */
   public int getNumEq() {
@@ -501,14 +481,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   /**
-   * @param numEq
-   *          the numEq to set
+   * Sets the numEq.
+   * 
+   * @param numEq the numEq to set
    */
   public void setNumEq(int numEq) {
     this.numEq = numEq;
   }
 
   /**
+   * Returns the is.
+   * 
    * @return the is
    */
   public IterativeStrategy getIs() {
@@ -516,14 +499,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   /**
-   * @param is
-   *          the is to set
+   * Sets the is.
+   * 
+   * @param is the is to set
    */
   public void setIs(IterativeStrategy is) {
-    this.is = is;
+    this.is = (IterativeStrategyAdapter)is;
   }
 
   /**
+   * Returns the convResult.
+   * 
    * @return the convResult
    */
   public boolean isConvResult() {
@@ -531,24 +517,27 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   /**
-   * @param convResult
-   *          the convResult to set
+   * Sets the convResult.
+   * 
+   * @param convResult the convResult to set
    */
   public void setConvResult(boolean convResult) {
     this.convResult = convResult;
   }
 
   /**
-   * @param currentIteration
-   *          the currentIteration to set
+   * Sets CurrentIteration.
+   * 
+   * @param currentIteration the currentIteration to set
    */
   public void setCurrentIteration(int currentIteration) {
     this.currentIteration = currentIteration;
   }
 
   /**
-   * @param currentError
-   *          the currentError to set
+   * Sets CurrentError.
+   * 
+   * @param currentError the currentError to set
    */
   public void setCurrentError(double currentError) {
     this.currentError = currentError;
@@ -566,11 +555,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   @Override
-  public LinearEquationSystems getLES() {
-    return new LinearEquationSystems();
-  }
-
-  @Override
   public double getTolerance() {
     return tolerance;
   }
@@ -582,7 +566,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
   @Override
   public void setIterativeStrategy(IterativeStrategy itestr) {
-    is = itestr;
+    is = (IterativeStrategyAdapter)itestr;
   }
 
   @Override
@@ -663,63 +647,32 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     this.notifyObservers();
   }
 
-  /**
-   * The method return the getToleranceControl.
-   * 
-   * @return the toleranceControl
-   */
+  @Override
   public ToleranceControl getToleranceControl() {
     return toleranceControl;
   }
 
-  /**
-   * The method sets the ToleranceControl.
-   * 
-   * @param toleranceControl
-   *          the toleranceControl to set
-   */
+  @Override
   public void setToleranceControl(ToleranceControl toleranceControl) {
     this.toleranceControl = toleranceControl;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.step.Step#getEquilibriumType()
-   * @return byte
-   */
+  @Override
   public byte getEquilibriumType() {
     return equilibriumType;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.step.Step#setEquilibriumType(byte)
-   * @param eqlType
-   *          byte.
-   */
+  @Override
   public void setEquilibriumType(byte eqlType) {
     this.equilibriumType = eqlType;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.step.Step#getSolverAdapter()
-   * @return solver adapter.
-   */
+  @Override
   public SolverAdapter getSolverAdapter() {
     return solverAdapter;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.step.Step#setSolverAdapter(br.ufmg.dees.insane.solution.solveradapter.SolverAdapter)
-   * @param solverAdapter
-   *          solverAdapter.
-   */
+  @Override
   public void setSolverAdapter(SolverAdapter solverAdapter) {
     this.solverAdapter = solverAdapter;
   }
@@ -734,6 +687,16 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     this.loadFactorMultiplier = loadFactorMultiplier;
   }
 
+  @Override
+  public void setSolverType(SolverType solverType) {
+    this.solverType = solverType;
+  }
+
+  @Override
+  public SolverType getSolverType() {
+    return this.solverType;
+  }
+  
   @Override
   public double getConditionNumber() {
     return this.conditionNumber;

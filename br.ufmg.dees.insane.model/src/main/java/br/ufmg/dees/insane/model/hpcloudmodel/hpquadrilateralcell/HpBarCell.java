@@ -59,25 +59,16 @@ import java.util.TreeSet;
 
 /**
  * A class representing a H-p Cloud Bar cell.
- * 
  * @author Hudson C. Reis Pereira, Fel�cio Bruzzi Barros, Roque Pitangueira
  * @since Jun 2014
  **/
 public class HpBarCell extends Bar {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   private ParametricElement parametricElement;
 
   private int crackTreatment;
-
-  // public HpBarCell() {
-  // super();
-  // // TODO Auto-generated constructor stub
-  // }
 
   @Override
   public void setParametricElm(Element parametricElement) {
@@ -93,7 +84,7 @@ public class HpBarCell extends Bar {
   private List<Segment> listOfSegments = new ArrayList<Segment>();
 
   /**
-   * 
+   * getLabel.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {
@@ -101,13 +92,15 @@ public class HpBarCell extends Bar {
   }
 
   /**
-   * @return int
+   * Returns CrackTreatment.
+   * @return CrackTreatment
    */
   public int getCrackTreatment() {
     return crackTreatment;
   }
 
   /**
+   * Sets CrackTreatment.
    * @param crackTreatment int
    */
   public void setCrackTreatment(int crackTreatment) {
@@ -116,7 +109,6 @@ public class HpBarCell extends Bar {
 
   /**
    * Sets the list of inner boundaries.
-   * 
    * @param listOfSegments segments
    */
   public void setListOfSegments(List<Segment> listOfSegments) {
@@ -140,7 +132,7 @@ public class HpBarCell extends Bar {
     // this.addDegeneration(this.getDegenerations().get(0));
     // }
     this.setProblemDriver();
-    this.setDOFLabels();
+    this.setDofLabels();
     this.initDegenerations();
     ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
     while (dgs.hasNext()) {
@@ -164,7 +156,6 @@ public class HpBarCell extends Bar {
 
   /**
    * Gets the integration order of this element.
-   * 
    * @return Returns the integration order of this element.
    */
   public int[] getIntegrationOrder() {
@@ -173,7 +164,6 @@ public class HpBarCell extends Bar {
 
   /**
    * Sets the integration order of this element.
-   * 
    * @param io The IntegrationOrder to set.
    */
   public void setIntegrationOrder(int[] io) {
@@ -181,68 +171,51 @@ public class HpBarCell extends Bar {
   }
 
   /**
-   * Inits the integration order of this element with the default integration
-   * order informed by the shape. If another integration order was previously
-   * informed, as to reduce it, this method does nothing.
-   */
-  private void initIntegrationOrder() {
-    if (integrationOrder == null) {
-      integrationOrder = this.getShape().getDerivedIntegrationOrder();
-    }
-    if (integrationOrder[0] == 0) {
-      int[] defaultIO = this.getShape().getDerivedIntegrationOrder();
-      for (int i = 0; i < defaultIO.length; i++) {
-        integrationOrder[i] = defaultIO[i];
-      }
-    }
-  }
-
-  /**
    * Sets DOF labels.
    */
   @Override
-  public void setDOFLabels() {
+  public void setDofLabels() {
     ArrayList<MfreeNode> incidence = getSupportDomain();
-    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(incidence.size());
+    ArrayList<StringPointValues> nodalDoflabels = this.getAnalysisModel().getDofLabels(incidence.size());
     Iterator<MfreeNode> nodes = incidence.iterator();
     int i = 0;
-    StringPointValues oldDOFs = new StringPointValues();
-    StringPointValues newDOFs = new StringPointValues();
+    StringPointValues oldDofs = new StringPointValues();
+    StringPointValues newDofs = new StringPointValues();
     while (nodes.hasNext()) {
       MfreeNode node = nodes.next();
-      newDOFs = nodalDOFlabels.get(i);
-      node.setDofLables(newDOFs);
+      newDofs = nodalDoflabels.get(i);
+      node.setDofLabels(newDofs);
       if ((node.getNodeValues(Node.DOF_LABELS) == null)) {
-        this.getMfreeNode(i).init(newDOFs);
+        this.getMfreeNode(i).init(newDofs);
       } else {
-        oldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
-        if (newDOFs.getSize() > oldDOFs.getSize()) {
-          this.getMfreeNode(i).init(newDOFs);
+        oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+        if (newDofs.getSize() > oldDofs.getSize()) {
+          this.getMfreeNode(i).init(newDofs);
         } else { // HpCloud
-          this.getMfreeNode(i).init(oldDOFs); // HpCloud
+          this.getMfreeNode(i).init(oldDofs); // HpCloud
         }
       }
       i++;
     }
     ArrayList<ElementNode> shapeIncidence = getIncidence(); // Aqui
-    nodalDOFlabels = getAnalysisModel().getDOFLabels(shapeIncidence.size());
-    oldDOFs = new StringPointValues();
-    newDOFs = new StringPointValues();
+    nodalDoflabels = getAnalysisModel().getDofLabels(shapeIncidence.size());
+    oldDofs = new StringPointValues();
+    newDofs = new StringPointValues();
     Iterator<ElementNode> elmNodes = shapeIncidence.iterator();
     i = 0;
     while (elmNodes.hasNext()) {
       MfreeNode mfNode = elmNodes.next().getMfreeNode();
       if (!(mfNode == null)) {
-        newDOFs = nodalDOFlabels.get(i);
-        mfNode.setDofLables(newDOFs);
+        newDofs = nodalDoflabels.get(i);
+        mfNode.setDofLabels(newDofs);
         if ((mfNode.getNodeValues(Node.DOF_LABELS) == null)) {
-          this.getNode(i).getMfreeNode().init(newDOFs);
+          this.getNode(i).getMfreeNode().init(newDofs);
         } else {
-          oldDOFs = (StringPointValues) mfNode.getNodeValues(Node.DOF_LABELS);
-          if (newDOFs.getSize() > oldDOFs.getSize()) {
-            this.getNode(i).getMfreeNode().init(newDOFs);
+          oldDofs = (StringPointValues) mfNode.getNodeValues(Node.DOF_LABELS);
+          if (newDofs.getSize() > oldDofs.getSize()) {
+            this.getNode(i).getMfreeNode().init(newDofs);
           } else {
-            this.getNode(i).getMfreeNode().init(oldDOFs); // HpCloud
+            this.getNode(i).getMfreeNode().init(oldDofs); // HpCloud
           }
         }
         i++;
@@ -250,6 +223,11 @@ public class HpBarCell extends Bar {
     }
   }
 
+  /**
+   * findCellSupportDomain.
+   * @param domainNodes domainNodes
+   * @return ArrayList
+   */
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence();
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
@@ -285,12 +263,12 @@ public class HpBarCell extends Bar {
       for (int i = 0; i < incidence.size(); i++) {
         MfreeNode mfNode = new MfreeNode(incidence.get(i).getNode());
         if (node.isInside(mfNode)) {
-          Segment sAB = new Segment(node.getPoint(), mfNode.getPoint());
+          Segment sAb = new Segment(node.getPoint(), mfNode.getPoint());
           ListIterator<Segment> segments = listOfSegments.listIterator();
           boolean intersects = false;
           while (segments.hasNext() && !intersects) {
             Segment seg = segments.next();
-            if (sAB.properIntersection(seg)) {
+            if (sAb.properIntersection(seg)) {
               intersects = true;
             }
           }
@@ -307,15 +285,7 @@ public class HpBarCell extends Bar {
       MfreeNode node = nodeIterator.next();
       dn.add(node);
     }
-
-    // altera��o d�bora 31/08/2015
-    // boolean deb = false;
-    // if (deb) {
-    // return domainNodes;
-    // } else {
     return dn;
-    // }
-
   }
 
   @Override
@@ -359,25 +329,25 @@ public class HpBarCell extends Bar {
   }
 
   /**
+   * findPointSupportDomain.
    * @param x point 3d
    * @param cellSupportNodes support cells
    * @param listOfSegments segments
    * @return mf nodes.
    */
-  public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes,
-      List<Segment> listOfSegments) {
+  public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes, List<Segment> listOfSegments) {
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
     ListIterator<MfreeNode> nodes = cellSupportNodes.listIterator();
 
     while (nodes.hasNext()) {
       MfreeNode node = nodes.next();
       if (node.isInside(x)) {
-        Segment sAB = new Segment(node.getPoint(), x);
+        Segment sAb = new Segment(node.getPoint(), x);
         ListIterator<Segment> segments = listOfSegments.listIterator();
         boolean intersects = false;
         while (segments.hasNext() && !intersects) {
           Segment seg = segments.next();
-          if (sAB.properIntersection(seg)) {
+          if (sAb.properIntersection(seg)) {
             intersects = true;
           }
         }
@@ -394,7 +364,6 @@ public class HpBarCell extends Bar {
       dn.add(node);
     }
 
-    // altera��o d�bora 13/08/2015
     boolean deb = false;
     if (deb) {
       return cellSupportNodes;
@@ -428,11 +397,11 @@ public class HpBarCell extends Bar {
     Iterator<MfreeNode> nodeIterator = csd.iterator();
     while (nodeIterator.hasNext()) {
       MfreeNode node = nodeIterator.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
-      for (int i = 0; i < nDOF; i++) {
+      int nDof = node.getNumberOfDegreesOfFreedom();
+      for (int i = 0; i < nDof; i++) {
         neq++;
         if (node.getNodeValues(MfreeNode.EQUATIONS).getIntPointValue(0) == 0) {
-
+          //does nothing
         }
       }
       localEquations[j] = neq;
@@ -447,20 +416,15 @@ public class HpBarCell extends Bar {
     int ndf = 0;
     while (nds.hasNext()) {
       MfreeNode mfNode = (MfreeNode) nds.next();
-      ndf += mfNode.getNumberOfDegreesOfFreedom(); // retorna o numero de graus
-                                                   // de liberdade dentro do
-                                                   // dom�nio de suporte do n�
+      ndf += mfNode.getNumberOfDegreesOfFreedom(); // retorna o numero de graus de liberdade dentro do domínio de suporte do nó
     }
-    // return
-    // this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
+    // return this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
     return ndf;
   }
 
   /**
-   * Sets the dof indexes in the element according with global analysis model.
-   * <p>
+   * Sets the dof indexes in the element according with global analysis model.<br>
    * Method must be called after the method init() of the element.
-   * 
    */
   @Override
   public void setElementGlobalIndexes() {
@@ -468,37 +432,34 @@ public class HpBarCell extends Bar {
     Iterator<MfreeNode> nodes = getSupportDomain().iterator();
     while (nodes.hasNext()) {
       node = nodes.next();
-      StringPointValues dofLabels = node.getDofLables();
-      int nDOF = dofLabels.getSize();
+      StringPointValues dofLabels = node.getDofLabels();
+      int nDof = dofLabels.getSize();
       IntPointValues indexes = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
-        int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j), nDOF);
+      for (int j = 0; j < nDof; j++) {
+        int index = this.getGlobalAnalysisModel().getDofIndex(dofLabels.getStringPointValue(j), nDof);
         indexes.addPointValue(index);
       }
-      node.setGlobalDOFIndexes(indexes);
+      node.setGlobalDofIndexes(indexes);
     }
 
     Iterator<ElementNode> elmNodes = getIncidence().iterator();
     while (elmNodes.hasNext()) {
       node = elmNodes.next().getMfreeNode();
-      StringPointValues dofLabels = node.getDofLables();
-      int nDOF = dofLabels.getSize();
+      StringPointValues dofLabels = node.getDofLabels();
+      int nDof = dofLabels.getSize();
       IntPointValues indexes = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
-        int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j), nDOF);
+      for (int j = 0; j < nDof; j++) {
+        int index = this.getGlobalAnalysisModel().getDofIndex(dofLabels.getStringPointValue(j), nDof);
         indexes.addPointValue(index);
       }
-      node.setGlobalDOFIndexes(indexes);
+      node.setGlobalDofIndexes(indexes);
     }
   }
 
   /**
-   * Returns the Node in the specified position of the incidence of this
-   * Element.
-   * 
+   * Returns the Node in the specified position of the incidence of this Element.
    * @param a The position of the desired Node in the incidence.
-   * @return The Node in the specified position of the incidence of this
-   *         Element.
+   * @return The Node in the specified position of the incidence of this Element.
    */
   public MfreeNode getMfreeNode(int a) {
     return getSupportDomain().get(a);
@@ -506,7 +467,6 @@ public class HpBarCell extends Bar {
 
   /**
    * Returns the Node with the specified label.
-   * 
    * @param a The label of the desired Node.
    * @return The Node with the specified label.
    */
@@ -529,7 +489,6 @@ public class HpBarCell extends Bar {
 
   /**
    * Gets this cell's list of all coupling elements.
-   * 
    * @return This cell's list of all coupling elements.
    */
   public ArrayList<Element> getCouplingElementsList() {
@@ -538,7 +497,6 @@ public class HpBarCell extends Bar {
 
   /**
    * Sets the list of coupling elements to this cell.
-   * 
    * @param el This cell's list of all coupling elements.
    */
   public void setCouplingElementsList(ArrayList<Element> el) {
@@ -552,7 +510,6 @@ public class HpBarCell extends Bar {
 
   /**
    * Gets this cell's coupling element.
-   * 
    * @return couplingElement This cell's coupling element.
    */
   public Element getCouplingElement() {
@@ -561,7 +518,6 @@ public class HpBarCell extends Bar {
 
   /**
    * Sets this cell's coupling element.
-   * 
    * @param couplingElement This cell coupling element.
    */
   public void setCouplingElement(Element couplingElement) {
@@ -582,8 +538,7 @@ public class HpBarCell extends Bar {
         IPoint3d xq = new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).toDoubleArray());
         ArrayList<MfreeNode> degsd = findPointSupportDomain(xq, getSupportDomain(), getListOfSegments());
         meshFreeValues.put(Degeneration.SUPPORT_DOMAIN, degsd);
-        meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, mfShape.getShapeFunction(xq, degsd, couplingElement,
-            parametricElement, parametricElement.getAnalysisModel()));
+        meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, mfShape.getShapeFunction(xq, degsd, couplingElement, parametricElement, parametricElement.getAnalysisModel()));
         if ((i == 0 || i == (this.getIntegrationOrder()[0] - 1))) {
           meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
         } else {
@@ -616,8 +571,7 @@ public class HpBarCell extends Bar {
 
         meshFreeValues.put(Degeneration.SUPPORT_DOMAIN, degsd);
 
-        meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, enrichedShape.getShapeFunction(xq, degsd, couplingElement,
-            parametricElement, parametricElement.getAnalysisModel()));
+        meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, enrichedShape.getShapeFunction(xq, degsd, couplingElement, parametricElement, parametricElement.getAnalysisModel()));
         if ((i == 0 || i == (this.getIntegrationOrder()[0] - 1))) {
           meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
         } else {
@@ -640,10 +594,8 @@ public class HpBarCell extends Bar {
   }
 
   /**
-   * Return the IMatrix containing the Internal Variables in all element nodes.
-   * This method places all Internal Variables at each node in one column of
-   * output matrix.
-   * 
+   * Return the IMatrix containing the Internal Variables in all element nodes. This method places all Internal
+   * Variables at each node in one column of output matrix.
    * @return nodalInternalVar The Internal Variables in all element nodes.
    */
   public IMatrix getNodalPointInternalVariables() {
@@ -661,18 +613,15 @@ public class HpBarCell extends Bar {
   }
 
   /**
-   * Return the IMatrix containing the Internal Variables in all element nodes.
-   * This method places all Internal Variables at each node in one column of
-   * output matrix.
-   * 
+   * Return the IMatrix containing the Internal Variables in all element nodes. This method places all Internal
+   * Variables at each node in one column of output matrix.
    * @return nodalInternalVar The Internal Variables in all element nodes.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getNodalPointDualInternalVariables() throws Exception {
     IMatrix c = this.getCartesianNodalCoordsMatrix();
     IMatrix natCoords = getShape().getNaturalNodalCoords();
-    IMatrix nodalDualInternalVar = new IMatrix(getAnalysisModel().getNumberOfDualInternalVariables(),
-        natCoords.getNumCol());
+    IMatrix nodalDualInternalVar = new IMatrix(getAnalysisModel().getNumberOfDualInternalVariables(), natCoords.getNumCol());
     double[] aNodeNatCoord = new double[natCoords.getNumRow()];
     for (int i = 0; i < natCoords.getNumCol(); i++) {
       for (int j = 0; j < natCoords.getNumRow(); j++) {
@@ -684,12 +633,9 @@ public class HpBarCell extends Bar {
   }
 
   /**
-   * Return the IMatrix containing the Extrapolated Internal Variables in all
-   * element nodes. This method places all Extrapolated Internal Variables at
-   * each node in one column of output matrix.
-   * 
-   * @return nodalInternalVar The Extrapolated Internal Variables in all element
-   *         nodes.
+   * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all
+   * Extrapolated Internal Variables at each node in one column of output matrix.
+   * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
    */
   public IMatrix getExtrapolatedNodalPointInternalVariables() {
     ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
@@ -724,12 +670,9 @@ public class HpBarCell extends Bar {
   }
 
   /**
-   * Return the IMatrix containing the Extrapolated Internal Variables in all
-   * element nodes. This method places all Extrapolated Internal Variables at
-   * each node in one column of output matrix.
-   * 
-   * @return nodalInternalVar The Extrapolated Internal Variables in all element
-   *         nodes.
+   * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all
+   * Extrapolated Internal Variables at each node in one column of output matrix.
+   * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception {
@@ -765,12 +708,9 @@ public class HpBarCell extends Bar {
   }
 
   /**
-   * Return the IMatrix containing the Extrapolated damage Variables in all
-   * element nodes. This method places all Extrapolated damage Variables at each
-   * node in one column of output matrix.
-   * 
-   * @return nodalDamageVar The Extrapolated damage Variables in all element
-   *         nodes.
+   * Return the IMatrix containing the Extrapolated damage Variables in all element nodes. This method places all
+   * Extrapolated damage Variables at each node in one column of output matrix.
+   * @return nodalDamageVar The Extrapolated damage Variables in all element nodes.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getExtrapolatedNodalPointDamageVariables() throws Exception {
@@ -783,10 +723,7 @@ public class HpBarCell extends Bar {
         numDegToExtrapolate++;
       }
     }
-    IMatrix allValues = new IMatrix(
-        ((IVector) degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES))
-            .getSize(),
-        numDegToExtrapolate);
+    IMatrix allValues = new IMatrix(((IVector) degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), numDegToExtrapolate);
     int count = 0;
     for (int i = 0; i < degenerations.size(); i++) {
       Degeneration dg = degenerations.get(i);
@@ -799,10 +736,7 @@ public class HpBarCell extends Bar {
         count++;
       }
     }
-    IMatrix values = new IMatrix(
-        ((IVector) degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES))
-            .getSize(),
-        this.getIncidence().size());
+    IMatrix values = new IMatrix(((IVector) degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), this.getIncidence().size());
     for (int i = 0; i < allValues.getNumRow(); i++) {
       ArrayList<Double> a = allValues.getRow(i);
       IVector extrapolated = extrapolatesToNodes(coords, a);
@@ -825,7 +759,6 @@ public class HpBarCell extends Bar {
 
   /**
    * Returns the nodal state variable of this mesh free cell.
-   * 
    * @return state variables array (e.g. displacements).
    */
   public double[] getStateVariables() {
@@ -835,63 +768,57 @@ public class HpBarCell extends Bar {
     while (nodes.hasNext()) {
       int k = 0;
       MfreeNode node = nodes.next();
-      StringPointValues dofLabels = node.getDofLables();
-      int nDOF = dofLabels.getSize();
-      for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
-          elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
-              .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+      StringPointValues dofLabels = node.getDofLabels();
+      int nDof = dofLabels.getSize();
+      for (int i = 0; i < nDof; i++) {
+        if (nDof == getGlobalAnalysisModel().getNumberOfDof(1)) {
+          elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
         } else {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i);
         }
         k++;
       }
-      j = (j + nDOF);
+      j = (j + nDof);
     }
     return (elmNodeStateVariables);
   }
 
   /**
    * Returns the nodal state variable of this mesh free cell.
-   * 
    * @param sd mf nodes.
    * @return state variables array (e.g. displacements).
    */
   public double[] getStateVariables(ArrayList<MfreeNode> sd) {
-    double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDOF(sd.size())];
+    double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDof(sd.size())];
     ListIterator<MfreeNode> nodes = sd.listIterator();
     int j = 0;
     while (nodes.hasNext()) {
       int k = 0;
       MfreeNode node = nodes.next();
-      StringPointValues dofLabels = node.getDofLables();
-      int nDOF = dofLabels.getSize();
-      for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
-          elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
-              .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+      StringPointValues dofLabels = node.getDofLabels();
+      int nDof = dofLabels.getSize();
+      for (int i = 0; i < nDof; i++) {
+        if (nDof == getGlobalAnalysisModel().getNumberOfDof(1)) {
+          elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
         } else {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i);
         }
         k++;
       }
-      j = (j + nDOF);
+      j = (j + nDof);
     }
     return (elmNodeStateVariables);
   }
 
   /**
    * Return the Internal Variables in a provided point.
-   * 
    * @param a The array containing the tree natural coordinates of the point.
-   * @return iv The IVector containing the internal variables in a provided
-   *         point
+   * @return iv The IVector containing the internal variables in a provided point
    */
   public IVector getPointInternalVariables(double[] a) {
     IMatrix c = this.getCartesianNodalCoordsMatrix();
     IPoint3d xq = new IPoint3d(a[0], a[1]);
     ArrayList<MfreeNode> sd = this.findPointSupportDomain(xq, getSupportDomain());
-    IVector displ = new IVector(this.getStateVariables(sd));
     AnalysisModel am = getAnalysisModel();
     Element couplingElement = this.getElementContainingPoint(xq, this.getCouplingElementsList());
     IMatrix aux = getMfreeShape().getShapeFunction(xq, sd, couplingElement);
@@ -904,12 +831,12 @@ public class HpBarCell extends Bar {
       Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
       Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
       IMatrix cl = ((PlaneShell) am).getLocalCoords(am.getRotationMatrix(null, c), c);
-      matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl),
-          ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl), bs.getDerivedShapeFunction(a, cl),
-          bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
+      matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),
+          bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
     } else {
       matrixB = am.getInternalVariablesOperator(dphi, null, phi, c);
     }
+    IVector displ = new IVector(this.getStateVariables(sd));
     matrixB = getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
     IVector intVarMls = matrixB.mul(displ);
     IVector intVarFem = new IVector(intVarMls.getSize());
@@ -925,26 +852,23 @@ public class HpBarCell extends Bar {
         Shape femShape = couplingElement.getShape();
         IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
         IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
-        IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords,
-            elemCartesianNodalCoordsMatrix);
-        IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords,
-            elemCartesianNodalCoordsMatrix);
+        IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+        IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
 
         AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
-        IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction,
-            femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
+        IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
         femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 
         IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
         IVector femDispl = new IVector(couplingElement.getStateVariables());
 
-        int nodeDOF;
+        int nodeDof;
         for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
-          nodeDOF = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
+          nodeDof = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
           if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
-            for (int n = 0; n < nodeDOF; n++) {
+            for (int n = 0; n < nodeDof; n++) {
               for (int j = 0; j < femB.getNumRow(); j++) {
-                femMatrixB.setElement(j, i * nodeDOF + n, femB.getElement(j, i * nodeDOF + n));
+                femMatrixB.setElement(j, i * nodeDof + n, femB.getElement(j, i * nodeDof + n));
               }
             }
           }
@@ -960,19 +884,14 @@ public class HpBarCell extends Bar {
 
   /**
    * Return the Internal Variables in a provided point.
-   * 
    * @param node The array containing the tree natural coordinates of the point.
-   * @return iv The IVector containing the internal variables in a provided
-   *         point
+   * @return iv The IVector containing the internal variables in a provided point
    */
   public IVector getPointInternalVariables(MfreeNode node) {
     System.out.println("getPointInternalVariables(MfreeNode node) called for cell # " + this.getLabel());
     IMatrix c = this.getCartesianNodalCoordsMatrix();
-    IVector displ = new IVector(this.getStateVariables());
     AnalysisModel am = getAnalysisModel();
-    IPoint3d xq = node.getPoint();
     double[] a = node.getCoords();
-    Element couplingElement = this.getElementContainingPoint(xq, this.getCouplingElementsList());
     IMatrix aux = node.getShapeFunctions();
     IVector phi = new IVector(aux.getNumCol()); // shape function in global
     aux.getRow(0, phi);
@@ -983,42 +902,41 @@ public class HpBarCell extends Bar {
       Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
       Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
       IMatrix cl = ((PlaneShell) am).getLocalCoords(am.getRotationMatrix(null, c), c);
-      matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl),
-          ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl), bs.getDerivedShapeFunction(a, cl),
-          bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
+      matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),
+          bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
     } else {
       matrixB = am.getInternalVariablesOperator(dphi, null, phi, c);
     }
+    IVector displ = new IVector(this.getStateVariables());
     matrixB = getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
     IVector intVarMls = matrixB.mul(displ);
     IVector intVarFem = new IVector(intVarMls.getSize());
 
+    IPoint3d xq = node.getPoint();
+    Element couplingElement = this.getElementContainingPoint(xq, this.getCouplingElementsList());
     if (couplingElement != null) {
       double[] elemNaturalCoords = a;
 
       Shape femShape = couplingElement.getShape();
       IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
       IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
-      IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords,
-          elemCartesianNodalCoordsMatrix);
-      IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords,
-          elemCartesianNodalCoordsMatrix);
+      IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+      IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
 
       AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
-      IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction,
-          femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
+      IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
       femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 
       IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
       IVector femDispl = new IVector(couplingElement.getStateVariables());
 
-      int nodeDOF;
+      int nodeDof;
       for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
-        nodeDOF = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
+        nodeDof = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
         if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
-          for (int n = 0; n < nodeDOF; n++) {
+          for (int n = 0; n < nodeDof; n++) {
             for (int j = 0; j < femB.getNumRow(); j++) {
-              femMatrixB.setElement(j, i * nodeDOF + n, femB.getElement(j, i * nodeDOF + n));
+              femMatrixB.setElement(j, i * nodeDof + n, femB.getElement(j, i * nodeDof + n));
             }
           }
         }
@@ -1031,7 +949,6 @@ public class HpBarCell extends Bar {
 
   /**
    * Return the Internal Variables in a provided point.
-   * 
    * @param dg The Degeneration located in the point.
    * @return The IVector containing the Internal Variables in a provided point
    */
@@ -1039,12 +956,9 @@ public class HpBarCell extends Bar {
   public IVector getPointInternalVariables(Degeneration dg) {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IMatrix c = this.getCartesianNodalCoordsMatrix();
-    ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
-    IVector displ = new IVector(this.getStateVariables(degsd));
     AnalysisModel am = getAnalysisModel();
     IPoint3d xq = new IPoint3d(getCartesianPointCoords(a).toDoubleArray());
 
-    Element couplingElement = (Element) dg.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
     IMatrix aux = (IMatrix) dg.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
     IVector phi = new IVector(aux.getNumCol()); // shape function in global
     aux.getRow(0, phi);
@@ -1054,16 +968,18 @@ public class HpBarCell extends Bar {
     if (am instanceof PlaneShell) {
       Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
       Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
-      matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, c),
-          ms.getSecondDerivedShapeFunction(a, c), ms.getShapeFunction(a, c), bs.getDerivedShapeFunction(a, c),
+      matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, c), ms.getSecondDerivedShapeFunction(a, c), ms.getShapeFunction(a, c), bs.getDerivedShapeFunction(a, c),
           bs.getSecondDerivedShapeFunction(a, c), bs.getShapeFunction(a, c), c);
     } else {
       matrixB = am.getInternalVariablesOperator(dphi, null, phi, c);
     }
+    ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+    IVector displ = new IVector(this.getStateVariables(degsd));
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     IVector intVarMls = matrixB.mul(displ);
     IVector intVarFem = new IVector(intVarMls.getSize());
 
+    Element couplingElement = (Element) dg.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
     if (couplingElement != null) {
       double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
       boolean insideElement = true;
@@ -1075,24 +991,21 @@ public class HpBarCell extends Bar {
         Shape femShape = couplingElement.getShape();
         IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
         IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
-        IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords,
-            elemCartesianNodalCoordsMatrix);
-        IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords,
-            elemCartesianNodalCoordsMatrix);
+        IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+        IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
 
         AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
-        IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction,
-            femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
+        IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
         femB = dg.internalVariableOperatorModifier(femB);
         IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
         IVector femDispl = new IVector(couplingElement.getStateVariables());
-        int nodeDOF;
+        int nodeDof;
         for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
-          nodeDOF = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
+          nodeDof = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
           if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
-            for (int n = 0; n < nodeDOF; n++) {
+            for (int n = 0; n < nodeDof; n++) {
               for (int j = 0; j < femB.getNumRow(); j++) {
-                femMatrixB.setElement(j, i * nodeDOF + n, femB.getElement(j, i * nodeDOF + n));
+                femMatrixB.setElement(j, i * nodeDof + n, femB.getElement(j, i * nodeDof + n));
               }
             }
           }
@@ -1106,11 +1019,9 @@ public class HpBarCell extends Bar {
 
   /**
    * Check whether point x is inside one of the elements of elemList.
-   * 
    * @param x A query point.
    * @param elemList A list of elements to be searched.
-   * @return Returns a reference to an element in case x is inside it, otherwise
-   *         returns null.
+   * @return Returns a reference to an element in case x is inside it, otherwise returns null.
    */
   public Element getElementContainingPoint(IPoint3d x, ArrayList<Element> elemList) {
     boolean foundElement = false;
@@ -1133,7 +1044,7 @@ public class HpBarCell extends Bar {
   }
 
   /**
-   * 
+   * Returns the length of this colinear nodes element.
    * @return the length of this colinear nodes element
    */
   public double getLength() {
@@ -1155,9 +1066,8 @@ public class HpBarCell extends Bar {
   }
 
   /**
-   * Pre Initializes the BarCell degenerations. This method is necessary because
-   * the way the domain support of a long bar must be set, not by the nodes
-   * domain support, but by the degenerations AND nodes domain supports. Must be
+   * Pre Initializes the BarCell degenerations. This method is necessary because the way the domain support of a long
+   * bar must be set, not by the nodes domain support, but by the degenerations AND nodes domain supports. Must be
    * called before BarCell.init().
    */
   public void preInitDegenerations() {

@@ -1022,7 +1022,7 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
                                   
                               initialPoint = vertexIntersectionBarEdge;
                               
-                              lineShape = (NcsUnidimensional) intFrame.getCombinable().getNCSQuadrilateralShape().getLineShape();
+                              lineShape = (NcsUnidimensional) intFrame.getCombinable().getNcsQuadrilateralShape().getLineShape();
                               
                               if (!(lineShape instanceof L2)) {
 
@@ -1093,7 +1093,7 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
                     	      ConstructEdge opME = new ConstructEdge(dataStructureBars);
                             opME.addEdge(initialPoint, finalPoint);
                             
-                            lineShape = (NcsUnidimensional) intFrame.getCombinable().getNCSQuadrilateralShape().getLineShape();
+                            lineShape = (NcsUnidimensional) intFrame.getCombinable().getNcsQuadrilateralShape().getLineShape();
                             
                             if (!(lineShape instanceof L2)) {
                            

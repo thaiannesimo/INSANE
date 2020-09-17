@@ -43,7 +43,9 @@ import java.io.File;
 import java.util.Observable;
 import java.util.Observer;
 
-/** */
+/**
+ * FemAnalysis class.
+ */
 public class FemAnalysis implements Observer {
 
   private Model model;
@@ -60,16 +62,16 @@ public class FemAnalysis implements Observer {
   private String modelId1;
   private String modelId2;
 
-  /** */
+  /**
+   * execute.
+   **/
   public void execute() {
 
     long overall = System.currentTimeMillis();
 
-    for (int s = Solver.getSizeFactorInitial(); s <= Solver.getSizeFactorFinal(); s += Solver.getSizeFactorStep()) {
-      for (int i = Solver.getDiscretizationFactorInitial(); i <= Solver.getDiscretizationFactorFinal(); i += Solver
-          .getDiscretizationFactorStep()) {
-        for (int j = Solver.getNumberOfStepsInitial(); j <= Solver.getNumberOfStepsFinal(); j += Solver
-            .getNumberOfStepsStep()) {
+    for (int s = SolverPreDefinedModel.getSizeFactorInitial(); s <= SolverPreDefinedModel.getSizeFactorFinal(); s += SolverPreDefinedModel.getSizeFactorStep()) {
+      for (int i = SolverPreDefinedModel.getDiscretizationFactorInitial(); i <= SolverPreDefinedModel.getDiscretizationFactorFinal(); i += SolverPreDefinedModel.getDiscretizationFactorStep()) {
+        for (int j = SolverPreDefinedModel.getNumberOfStepsInitial(); j <= SolverPreDefinedModel.getNumberOfStepsFinal(); j += SolverPreDefinedModel.getNumberOfStepsStep()) {
 
           currentParameterFactor = s;
           currentDiscretizationFactor = i;
@@ -81,11 +83,11 @@ public class FemAnalysis implements Observer {
           solution = AnalysisSelector.create(currentNumberOfSteps);
           model = FemModelCreator.create(solution, currentDiscretizationFactor, currentParameterFactor);
 
-          if (Solver.solveConsistencyChecks(model)) {
+          if (SolverPreDefinedModel.solveConsistencyChecks(model)) {
 
             setUpPersistence();
 
-            if (Solver.getSolve()) {
+            if (SolverPreDefinedModel.getSolve()) {
 
               setUpAssembler();
               try {
@@ -122,8 +124,7 @@ public class FemAnalysis implements Observer {
 
     if (solution instanceof StaticEquilibriumPath) {
       if (((StaticEquilibriumPath) solution).getCurrentStep() != ((StaticEquilibriumPath) solution).getNumMaxSteps()) {
-        label = ((StaticEquilibriumPath) solution).getNumMaxSteps() + "_"
-            + ((StaticEquilibriumPath) solution).getCurrentStep();
+        label = ((StaticEquilibriumPath) solution).getNumMaxSteps() + "_" + ((StaticEquilibriumPath) solution).getCurrentStep();
         path = subPath + "\\" + modelId2 + "\\compactOutputPerStep";
       }
     }
@@ -135,8 +136,7 @@ public class FemAnalysis implements Observer {
 
     // Nodes results prints:
     if (solution instanceof StaticEquilibriumPath) {
-      CompactOutput.writeNodalResults(model, solution, subPath + "\\" + modelId2 + "\\nodalResults",
-          ((StaticEquilibriumPath) solution).getCurrentStep(),
+      CompactOutput.writeNodalResults(model, solution, subPath + "\\" + modelId2 + "\\nodalResults", ((StaticEquilibriumPath) solution).getCurrentStep(),
           ((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal());
     }
 
@@ -147,13 +147,15 @@ public class FemAnalysis implements Observer {
 
   }
 
-  /** */
+  /**
+   * setUpPersistence.
+   **/
   private void setUpPersistence() {
 
     persistence = new PersistenceAsXml();
 
     subPath = model.getLabel();
-    if (!Solver.getSolve()) {
+    if (!SolverPreDefinedModel.getSolve()) {
       subPath += "_ONLY_MESH";
     }
 
@@ -161,8 +163,7 @@ public class FemAnalysis implements Observer {
 
     modelId1 = FemModelInstance.getModelLabel(model);
 
-    modelId2 = modelId1 + "_S" + currentParameterFactor + "_F" + currentDiscretizationFactor + "_N"
-        + model.getNumberOfNodes();
+    modelId2 = modelId1 + "_S" + currentParameterFactor + "_F" + currentDiscretizationFactor + "_N" + model.getNumberOfNodes();
 
     if (solution instanceof StaticEquilibriumPath) {
       modelId2 += "_" + currentNumberOfSteps + "steps";
@@ -173,7 +174,7 @@ public class FemAnalysis implements Observer {
 
     persistence.setModel(model);
     persistence.setSolution(solution);
-    persistence.setPath(Solver.MAIN_FOLDER);
+    persistence.setPath(SolverPreDefinedModel.MAIN_FOLDER);
     persistence.setFileName(modelId2);
     persistence.setSubPath(path);
 
@@ -182,7 +183,9 @@ public class FemAnalysis implements Observer {
 
   }
 
-  /** */
+  /**
+   * setUpAssembler.
+   **/
   private void setUpAssembler() {
 
     assembler.setModel(model);
@@ -196,44 +199,49 @@ public class FemAnalysis implements Observer {
 
   }
 
-  /** */
+  /**
+   * printInputFile.
+   **/
   private void printInputFile() {
 
-    (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath)).mkdirs();
+    (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath)).mkdirs();
     persistence.fillFileFromModelInputData();
-    persistence
-        .serializeTreeIntoXMLDocument(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\input_" + modelId2 + ".xml");
+    persistence.serializeTreeIntoXmlDocument(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\input_" + modelId2 + ".xml");
 
   }
 
-  /** */
+  /**
+   * writeAdditionalResults.
+   **/
   private void writeAdditionalResults() {
 
     model.setLabel(modelId1);
 
     MaxValuesOutput.printMaxValues(model, subPath, model.getNumberOfNodes(), MaxValuesOutput.BY_NUMBER_OF_NODES);
 
-    if (Solver.getSizeFactorInitial() != Solver.getSizeFactorFinal()) {
+    if (SolverPreDefinedModel.getSizeFactorInitial() != SolverPreDefinedModel.getSizeFactorFinal()) {
       MaxValuesOutput.printMaxValues(model, subPath, currentParameterFactor, MaxValuesOutput.BY_SIZE_FACTOR);
     }
 
-    if (Solver.getNumberOfStepsInitial() != Solver.getNumberOfStepsFinal()) {
-      MaxValuesOutput.printMaxValues(model, subPath, currentNumberOfSteps,
-          MaxValuesOutput.BY_NUMBER_OF_NONLINEAR_STEPS);
+    if (SolverPreDefinedModel.getNumberOfStepsInitial() != SolverPreDefinedModel.getNumberOfStepsFinal()) {
+      MaxValuesOutput.printMaxValues(model, subPath, currentNumberOfSteps, MaxValuesOutput.BY_NUMBER_OF_NONLINEAR_STEPS);
     }
 
   }
 
-  /** @param overall A long */
+  /**
+   * writeFileAndTimeInformation.
+   * @param overall A long
+   **/
   private void writeFileAndTimeInformation(long overall) {
 
-    float seconds = (System.currentTimeMillis() - overall) / 1000F;
+    final float seconds = (System.currentTimeMillis() - overall) / 1000F;
 
-    MaxValuesOutput.printFileOperationsInformation(Solver.getPrint());
-    SequenceOutput.printFileOperationsInformation(Solver.getPrint());
-    CompactOutput.printFileOperationsInformation(Solver.getPrint());
+    MaxValuesOutput.printFileOperationsInformation(SolverPreDefinedModel.getPrint());
+    SequenceOutput.printFileOperationsInformation(SolverPreDefinedModel.getPrint());
+    CompactOutput.printFileOperationsInformation(SolverPreDefinedModel.getPrint());
 
-    System.out.print(CompactOutput.printDateAndExectutionTime(seconds, Solver.getPrint()));
+    System.out.print(CompactOutput.printDateAndExectutionTime(seconds, SolverPreDefinedModel.getPrint()));
 
   }
 

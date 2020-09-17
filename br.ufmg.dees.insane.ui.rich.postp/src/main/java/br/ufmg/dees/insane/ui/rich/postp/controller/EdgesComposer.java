@@ -101,10 +101,9 @@ public class EdgesComposer implements Composable {
     edgesDraw = new ArrayList<LineDraw>();
     for (int i = 0; i < this.edges.size(); i++) {
       Edge edge = this.edges.get(i);
-
-      boolean cntrl = edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision().getValues().containsKey("info");
+      boolean cntrl = edge.getLeftHalfEdge().getLoop().getFace().getSolid().getValues().containsKey("info");
       if (cntrl) {
-        String info = (String) edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision().getValue("info");
+        String info = (String) edge.getLeftHalfEdge().getLoop().getFace().getSolid().getValue("info");
         if (info.equals("Reinforcement_Bar")) {
           LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
           line.setWidth(3.0f);
@@ -172,11 +171,9 @@ public class EdgesComposer implements Composable {
       LineDraw draw = edgesDraw.get(i);
       if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
         this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
-        this.view.getController().getSelections().add((Edge) draw.getRepresents());
       } else if (draw.contains(p)
           & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
         this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
-        this.view.getController().getSelections().remove((Edge) draw.getRepresents());
       }
     } // end of "for"
     this.view.getDrawingArea().recompose();
@@ -185,22 +182,19 @@ public class EdgesComposer implements Composable {
 
   @Override
   public void select(IPoint3d p) {
-    // if (edgeVisualizable.isSelectable()) {
+    if (edgeVisualizable.isSelectable()) {
 
-    for (int i = 0; i < edgesDraw.size(); i++) {
-      LineDraw draw = edgesDraw.get(i);
+      for (int i = 0; i < edgesDraw.size(); i++) {
+        LineDraw draw = edgesDraw.get(i);
 
-      if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-        this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
-        this.view.getController().getSelections().add((Edge) draw.getRepresents());
-      } else if (draw.contains(p)
-          & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-        this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
-        this.view.getController().getSelections().remove((Edge) draw.getRepresents());
-      }
-    } // end of "for"
-    this.view.getDrawingArea().recompose();
-    // } // end of "if"
+        if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+          this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
+        } else if (draw.contains(p) & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+          this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
+        }
+      } // end of "for"
+      this.view.getDrawingArea().recompose();
+    } // end of "if"
   }
 
   @Override

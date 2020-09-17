@@ -35,22 +35,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * StandardDescription.
  * @author Kelson Wolff
- * 
  */
 public class StandardDescription extends GeometryDescription {
 
-  /**
-   * Comment for <code>serialVersionUID</code>.
-   */
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public StandardDescription() {
     super();
-    // TODO Auto-generated constructor stub
   }
 
   @Override

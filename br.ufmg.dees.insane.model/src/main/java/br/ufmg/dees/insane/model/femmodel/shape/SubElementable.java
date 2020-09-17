@@ -37,15 +37,12 @@ public interface SubElementable {
 
   /**
    * Get the shape of the sub-element of a given element.
-   * 
    * @return The shape of the sub-element.
    */
   public Shape getSubElementShape();
 
   /**
-   * Get an array of nodes natural coordinates for the creation of the
-   * sub-elements of the shape.
-   * 
+   * Get an array of nodes natural coordinates for the creation of the sub-elements of the shape.
    * @param n The reference incidence.
    * @param lb The shift parameter.
    * @return Array with the nodes numbers.
@@ -53,24 +50,19 @@ public interface SubElementable {
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinates(int n, double[] lb);
 
   /**
-   * Get an array of nodes natural coordinates for the creation of the
-   * sub-elements for a constant element.
-   * 
+   * Get an array of nodes natural coordinates for the creation of the sub-elements for a constant element.
    * @return Array with the nodes numbers.
    */
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem();
 
   /**
    * Get the shape of the boundary of a given element.
-   * 
    * @return The shape of the boundary.
    */
   public Shape getBoundaryShape();
 
   /**
-   * Get an array of nodes natural coordinates for the creation of the outer
-   * boundary elements of the shape.
-   * 
+   * Get an array of nodes natural coordinates for the creation of the outer boundary elements of the shape.
    * @param n The reference incidence.
    * @param lb The shift parameter.
    * @return Array with the nodes numbers.
@@ -78,27 +70,22 @@ public interface SubElementable {
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb);
 
   /**
-   * Get an array of nodes natural coordinates for the creation of the outer
-   * boundary elements for a constant element.
-   * 
+   * Get an array of nodes natural coordinates for the creation of the outer boundary elements for a constant element.
    * @return Array with the nodes numbers.
    */
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem();
 
   /**
-   * Get an IMatrix containing nodal coordinates of this shape in natural
-   * system. This method consider the lambda parameters of discontinuous
-   * elements.
-   * 
+   * Get an IMatrix containing nodal coordinates of this shape in natural system. This method consider the lambda
+   * parameters of discontinuous elements.
    * @param lb The shift parameter.
    * @return An IMatrix.
    */
   public IMatrix getNaturalNodalCoords(double[] lb);
 
   /**
-   * Get an double array containing nodal natural coordinates specifically used
-   * during weakly and strongly singular integration procedures.
-   * 
+   * Get an double array containing nodal natural coordinates specifically used during weakly and strongly singular
+   * integration procedures.
    * @param n The reference incidence.
    * @param lb The shift parameter.
    * @return A double array.

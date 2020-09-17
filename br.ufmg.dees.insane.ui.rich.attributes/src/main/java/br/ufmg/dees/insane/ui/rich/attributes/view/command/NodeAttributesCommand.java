@@ -59,7 +59,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
   public NodeAttributesCommand(InternalInterfaceAttributes parent, int pane) {
     this.intFrame = parent;
     this.pane = pane;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getLocale());
   }
 

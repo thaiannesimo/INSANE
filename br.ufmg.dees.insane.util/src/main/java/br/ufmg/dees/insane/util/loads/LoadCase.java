@@ -48,21 +48,21 @@ public class LoadCase implements Serializable {
   /**
    * The constructor of this class.
    * 
-   * @param label
-   *          label.
+   * @param label label.
    */
   public LoadCase(String label) {
     this.label = label;
   }
 
   /**
-   * The constructor of this class..
+   * The constructor of this class.
    */
   public LoadCase() {
 
   }
 
   /**
+   * getScalarFunction.
    * @return Returns the factor.
    */
   public ScalarFunction getScalarFunction() {
@@ -70,14 +70,15 @@ public class LoadCase implements Serializable {
   }
 
   /**
-   * @param function
-   *          The function to set.
+   * setScalarFunction.
+   * @param function The function to set.
    */
   public void setScalarFunction(ScalarFunction function) {
     this.function = function;
   }
 
   /**
+   * isIncremental.
    * @return Returns the isIncremental.
    */
   public boolean isIncremental() {
@@ -85,14 +86,15 @@ public class LoadCase implements Serializable {
   }
 
   /**
-   * @param isIncremental
-   *          The isIncremental to set.
+   * setIsIncremental.
+   * @param isIncremental The isIncremental to set.
    */
   public void setIsIncremental(boolean isIncremental) {
     this.isIncremental = isIncremental;
   }
 
   /**
+   * getLabel.
    * @return Returns the label.
    */
   public String getLabel() {
@@ -100,8 +102,8 @@ public class LoadCase implements Serializable {
   }
 
   /**
-   * @param label
-   *          The label to set.
+   * setLabel.
+   * @param label The label to set.
    */
   public void setLabel(String label) {
     this.label = label;
@@ -110,8 +112,7 @@ public class LoadCase implements Serializable {
   /**
    * Returns the value of the scalar function in the time given.
    * 
-   * @param time
-   *          The time in which the function will be evaluated.
+   * @param time The time in which the function will be evaluated.
    * @return The value of the scalar function in the time given.
    */
   public double getValue(double time) {
@@ -119,6 +120,7 @@ public class LoadCase implements Serializable {
   }
 
   /**
+   * Returns the loadings.
    * @return the loadings
    */
   public Loading getLoading() {
@@ -126,8 +128,8 @@ public class LoadCase implements Serializable {
   }
 
   /**
-   * @param loadings
-   *          the loadings to set
+   * Sets the loadings.
+   * @param loadings the loadings to set
    */
   public void setLoading(Loading loadings) {
     this.loadings = loadings;

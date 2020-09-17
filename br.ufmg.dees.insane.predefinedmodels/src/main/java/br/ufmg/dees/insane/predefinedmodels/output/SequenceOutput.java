@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.BufferedWriter;
@@ -43,20 +43,23 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-/**  */
+/**
+ * SequenceOutput class.
+ **/
 public class SequenceOutput {
 
   private static ArrayList<String> sequenceOutputFilesInformation = new ArrayList<String>();
 
   /**
+   * getSequences.
    * @param model A BemModel.
    * @return A ArrayList of Strings.
    */
   public static ArrayList<String> getSequences(BemModel model) {
 
     ArrayList<String> sequencesList = new ArrayList<String>();
-    for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
-      sequencesList.add(model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
+    for (int i = 0; i < model.getGlobalAnalysisModel().getDofLabels().getSize(); i++) {
+      sequencesList.add(model.getGlobalAnalysisModel().getDofLabels().getStringPointValue(i));
     }
     BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
     if (pd.getSecondBieKey() != BemProblemDriver.NONE) {
@@ -71,12 +74,13 @@ public class SequenceOutput {
   }
 
   /**
+   * printBoundarySequences.
    * @param model A BemModel.
    * @param subPath A String.
    */
   public static void printBoundarySequences(BemModel model, String subPath) {
 
-    if (Solver.getWrite()) {
+    if (SolverPreDefinedModel.getWrite()) {
 
       // sequenceOutputFilesInformation.clear();
 
@@ -86,8 +90,8 @@ public class SequenceOutput {
 
         try {
 
-          (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\")).mkdirs();
-          File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\", s + ".txts");
+          (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\")).mkdirs();
+          File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\", s + ".txts");
           setFileInformation(file, subPath);
 
           FileWriter fstream;
@@ -108,6 +112,7 @@ public class SequenceOutput {
   }
 
   /**
+   * writeBoundarySequencesXvalues.
    * @param model A BemModel.
    * @return A String.
    */
@@ -128,14 +133,15 @@ public class SequenceOutput {
   }
 
   /**
+   * writeBoundarySequencesYvalues.
    * @param label A String.
    * @param model A BemModel.
    * @return A String.
    */
   public static String writeBoundarySequencesYvalues(String label, BemModel model) {
     String s = "";
-    for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
-      if (label.equals(model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i))) {
+    for (int i = 0; i < model.getGlobalAnalysisModel().getDofLabels().getSize(); i++) {
+      if (label.equals(model.getGlobalAnalysisModel().getDofLabels().getStringPointValue(i))) {
         ListIterator<Node> list = model.getNodesList().listIterator();
         while (list.hasNext()) {
           BemNode n = (BemNode) list.next();
@@ -154,8 +160,7 @@ public class SequenceOutput {
           while (list.hasNext()) {
             BemNode n = (BemNode) list.next();
             if (n.isActive() && !n.isInternal()) {
-              s += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR)).getElement(i)
-                  + "\t";
+              s += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR)).getElement(i) + "\t";
             }
           }
         }
@@ -166,8 +171,7 @@ public class SequenceOutput {
           while (list.hasNext()) {
             BemNode n = (BemNode) list.next();
             if (n.isActive() && !n.isInternal()) {
-              s += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR)).getElement(i)
-                  + "\t";
+              s += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR)).getElement(i) + "\t";
             }
           }
         }
@@ -177,30 +181,31 @@ public class SequenceOutput {
   }
 
   /**
+   * setFileInformation.
    * @param file A File.
    * @param subPath A String.
    */
   private static void setFileInformation(File file, String subPath) {
 
     if (!file.exists()) {
-      sequenceOutputFilesInformation
-          .add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      sequenceOutputFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
     } else {
-      sequenceOutputFilesInformation
-          .add("[SEQUENCE ADDED TO] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      sequenceOutputFilesInformation.add("[SEQUENCE ADDED TO] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
     }
 
   }
 
-  /** @param print A boolean. */
+  /**
+   * printFileOperationsInformation.
+   * @param print A boolean
+   **/
   public static void printFileOperationsInformation(boolean print) {
     if (print) {
       System.out.print("\n\n");
       for (int i = 0; i < sequenceOutputFilesInformation.size(); i++) {
         System.out.print(sequenceOutputFilesInformation.get(i) + "\n");
       }
-      System.out.print(
-          "\n------------------------------------------------------------------------------------------------------------------");
+      System.out.print("\n------------------------------------------------------------------------------------------------------------------");
     }
   }
 

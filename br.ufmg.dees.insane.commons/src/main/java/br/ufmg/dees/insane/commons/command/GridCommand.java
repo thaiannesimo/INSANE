@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import java.util.ResourceBundle;
 
 /**
- *
+ * Grid Command.
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since January 2004 - Modified April 2007
  */
@@ -52,7 +52,7 @@ public class GridCommand implements Command {
   @Override
   public void execute() {
 
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichFull",
         parent.getLocale());
     InternalInterface intFrame = parent.getActiveInternalFrame();
 
@@ -79,5 +79,4 @@ public class GridCommand implements Command {
   public void redo() {
   }
 
-  // ****************************************************************************
 }

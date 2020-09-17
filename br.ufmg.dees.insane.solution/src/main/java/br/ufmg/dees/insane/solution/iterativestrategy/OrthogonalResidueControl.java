@@ -33,11 +33,10 @@ import java.util.HashMap;
 
 /**
  * A class defining a Orthogonal Residue Control.
- * 
  * @author Jamile Fuina, Roque Pitangueira
  * @since July 2005
  */
-public class OrthogonalResidueControl implements IterativeStrategy {
+public class OrthogonalResidueControl  extends IterativeStrategyAdapter implements IterativeStrategy {
 
   private static final long serialVersionUID = 1L;
   private Step step;
@@ -52,22 +51,13 @@ public class OrthogonalResidueControl implements IterativeStrategy {
   public OrthogonalResidueControl() {
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
-   * @param map map
-   */
+
+  @Override
   public void setIterativeStrategy(HashMap<String, Object> map) {
     this.loadFactor = (Double) map.get(OrthogonalResidueControl.LOAD_FACTOR);
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
-   * @return keys
-   */
+  @Override
   public String[] getKeys() {
     String[] keys = new String[1];
     keys[0] = OrthogonalResidueControl.LOAD_FACTOR;
@@ -75,54 +65,46 @@ public class OrthogonalResidueControl implements IterativeStrategy {
   }
 
   /**
-   * @param loadFactor the load factor adopted to the Orthogonal Residue Control
-   *          Strategy
+   * Constructor.
+   * @param loadFactor the load factor adopted to the Orthogonal Residue Control Strategy
    */
   public OrthogonalResidueControl(double loadFactor) {
     this.loadFactor = loadFactor;
   }
 
   @Override
-
   public double getPredictor() {
     lambda = this.loadFactor;
     return lambda;
   }
 
   @Override
-
   public double getCorrector() {
-    lambda = ((OrthogonalResidueStandardNewtonRaphson) this.step).getCsi()
-        * ((OrthogonalResidueStandardNewtonRaphson) this.step).getDIncFactor();
+    lambda = ((OrthogonalResidueStandardNewtonRaphson) this.step).getCsi() * ((OrthogonalResidueStandardNewtonRaphson) this.step).getDIncFactor();
     return lambda;
   }
 
   @Override
-
   public double getLoadFactor() {
     return loadFactor;
   }
 
   @Override
-
   public void setLoadFactor(double lf) {
     this.loadFactor = lf;
   }
 
   @Override
-
   public double getLambda() {
     return lambda;
   }
 
   @Override
-
   public void setStep(Step sp) {
     this.step = sp;
   }
 
   @Override
-
   public Step getStep() {
     return step;
   }

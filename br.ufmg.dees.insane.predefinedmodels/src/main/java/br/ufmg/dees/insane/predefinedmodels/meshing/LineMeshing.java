@@ -40,8 +40,8 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.BoundaryContinuity;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.BoundaryContinuity;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -50,17 +50,19 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/**  */
+/**
+ * LineMeshing class.
+ **/
 public abstract class LineMeshing {
 
   /**
+   * createCornersNodes.
    * @param model A BemModel.
-   * @param corners An ArrayList<IPoint3d>.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param corners An ArrayList of IPoint3d.
+   * @param edges An ArrayList of GeometryElement.
    * @param location A String.
    */
-  public static void createCornersNodes(BemModel model, ArrayList<GeometryCorner> corners,
-      ArrayList<GeometryEdge> edges, String location) {
+  public static void createCornersNodes(BemModel model, ArrayList<GeometryCorner> corners, ArrayList<GeometryEdge> edges, String location) {
 
     int nodesCount = model.getNumberOfActiveNodes() + 1;
 
@@ -90,8 +92,9 @@ public abstract class LineMeshing {
   }
 
   /**
+   * referenceCornerNodeToEdges.
    * @param c A GeometryCorner.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param edges An ArrayList of GeometryElement.
    */
   public static void referenceCornerNodeToEdges(GeometryCorner c, ArrayList<GeometryEdge> edges) {
 
@@ -111,13 +114,13 @@ public abstract class LineMeshing {
   }
 
   /**
+   * createEdgesNodes.
    * @param model A BemModel.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param edges An ArrayList of GeometryElement.
    * @param overallFactor An Integer.
    * @param location A String.
    */
-  public static void createEdgesNodes(BemModel model, ArrayList<GeometryEdge> edges, Integer overallFactor,
-      String location) {
+  public static void createEdgesNodes(BemModel model, ArrayList<GeometryEdge> edges, Integer overallFactor, String location) {
 
     int nodesCount = model.getNumberOfActiveNodes() + 1;
 
@@ -157,13 +160,13 @@ public abstract class LineMeshing {
   }
 
   /**
+   * createEdgesElements.
    * @param model A BemModel.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param edges An ArrayList of GeometryElement.
    * @param overallFactor An Integer.
    * @param location A String.
    */
-  public static void createEdgesElements(BemModel model, ArrayList<GeometryEdge> edges, Integer overallFactor,
-      String location) {
+  public static void createEdgesElements(BemModel model, ArrayList<GeometryEdge> edges, Integer overallFactor, String location) {
 
     boolean internalStatus = false;
 
@@ -175,8 +178,7 @@ public abstract class LineMeshing {
 
       if ((!g.isInternal() && location == Geometry.BOUNDARY) || (g.isInternal() && location == Geometry.DOMAIN)) {
 
-        Shape shape = Shapes.getShapeForMeshGeneration(Shapes.EDGE, Shapes.get1DElementType(g.getElementType()), null,
-            model);
+        Shape shape = Shapes.getShapeForMeshGeneration(Shapes.EDGE, Shapes.get1DElementType(g.getElementType()), null, model);
 
         Integer numberOfElements = (int) Math.pow(2, overallFactor) * g.getFactorlessNumberOfLinearElements();
 
@@ -222,8 +224,7 @@ public abstract class LineMeshing {
 
             for (int k = 0; k < be.getIncidence().size(); k++) {
               HashMap<String, Object> hash = new HashMap<String, Object>();
-              hash.put(ElementNode.TRACTION_PRESCRIBED,
-                  Mesh.getElementNodeTractionPrescriptonStatus(g.displacementPrescribed()));
+              hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(g.displacementPrescribed()));
               be.getIncidence().get(k).setElementNodeValues(hash);
             }
 
@@ -234,10 +235,13 @@ public abstract class LineMeshing {
     }
   }
 
-  /** @param model A BemModel. */
+  /**
+   * setImposedElementDiscontinuities.
+   * @param model A BemModel.
+   **/
   public static void setImposedElementDiscontinuities(BemModel model) {
 
-    if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
+    if (SolverPreDefinedModel.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
       for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
         BemElement be = (BemElement) el.next();
         if (be.getElementValues().get(Element.LAMBDA) != null) {
@@ -248,19 +252,19 @@ public abstract class LineMeshing {
       return;
     }
 
-    if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY)) {
+    if (SolverPreDefinedModel.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY)) {
       for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
         BemElement be = (BemElement) el.next();
         double[] lb = new double[2];
         for (int i = 0; i < 2; i++) {
-          lb[i] = Solver.getBoundaryLambda();
+          lb[i] = SolverPreDefinedModel.getBoundaryLambda();
         }
         be.getElementValues().put(Element.LAMBDA, lb);
       }
       return;
     }
 
-    if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
+    if (SolverPreDefinedModel.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
       for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
         BemElement be = (BemElement) el.next();
         double[] lb = checkForCornersAndDefineLambdas(model, be);
@@ -269,14 +273,14 @@ public abstract class LineMeshing {
       return;
     }
 
-    System.out.print("\nError defining elements discontinuities. " + "<< " + Solver.getBoundaryElementsContinuity()
-        + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining elements discontinuities. " + "<< " + SolverPreDefinedModel.getBoundaryElementsContinuity() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
 
   }
 
   /**
+   * checkForCornersAndDefineLambdas.
    * @param model A BemModel.
    * @param be A BemElement.
    * @return A double[].
@@ -293,8 +297,8 @@ public abstract class LineMeshing {
     ArrayList<BemElement> n0Elements = model.getNodeBoundaryElements(n0);
     double dTheta0 = be.getAngleBetweenElementsOutwardNormalVectors(n0, n0Elements);
 
-    if (Math.abs(dTheta0) >= Solver.getBoundaryDeltaTheta()) {
-      lb[0] = Solver.getBoundaryLambda();
+    if (Math.abs(dTheta0) >= SolverPreDefinedModel.getBoundaryDeltaTheta()) {
+      lb[0] = SolverPreDefinedModel.getBoundaryLambda();
     } else {
       lb[0] = 1.0;
     }
@@ -307,8 +311,8 @@ public abstract class LineMeshing {
     ArrayList<BemElement> n1Elements = model.getNodeBoundaryElements(n1);
     double dTheta1 = be.getAngleBetweenElementsOutwardNormalVectors(n1, n1Elements);
 
-    if (Math.abs(dTheta1) >= Solver.getBoundaryDeltaTheta()) {
-      lb[1] = Solver.getBoundaryLambda();
+    if (Math.abs(dTheta1) >= SolverPreDefinedModel.getBoundaryDeltaTheta()) {
+      lb[1] = SolverPreDefinedModel.getBoundaryLambda();
     } else {
       lb[1] = 1.0;
     }
@@ -320,7 +324,8 @@ public abstract class LineMeshing {
   }
 
   /**
-   * @param edges An ArrayList<GeometryElement>.
+   * locateAllNodesOnPerimeter.
+   * @param edges An ArrayList of GeometryElement.
    * @param accumlatedPerimeter A double.
    * @return A double.
    */
@@ -361,7 +366,8 @@ public abstract class LineMeshing {
   }
 
   /**
-   * @param edges An ArrayList<GeometryEdge>.
+   * setEdgeElementsLambdas.
+   * @param edges An ArrayList of GeometryEdge.
    * @param dmlb A double.
    */
   public static void setEdgeElementsLambdas(ArrayList<GeometryEdge> edges, double dmlb) {
@@ -383,6 +389,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * setEdgeElementsLambdas.
    * @param edge A GeometryEdge.
    * @param dmlb A double.
    */
@@ -400,6 +407,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * setEdgeElementsLambdas.
    * @param edge A GeometryEdge.
    * @param dilb A double.
    * @param dmlb A double.

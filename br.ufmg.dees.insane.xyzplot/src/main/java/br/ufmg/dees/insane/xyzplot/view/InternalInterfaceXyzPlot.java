@@ -49,7 +49,9 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.plotmodel.PlotModel;
 import br.ufmg.dees.insane.xyzplot.controller.XyzPlotController;
 import br.ufmg.dees.insane.xyzplot.view.command.AddSequencesCommand;
+import br.ufmg.dees.insane.xyzplot.view.command.BackwardIndexCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.ControlSequencesDialogCommand;
+import br.ufmg.dees.insane.xyzplot.view.command.ForwardIndexCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.ListDataCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.OpenMaxValuesCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.OpenPlotModelCommand;
@@ -61,6 +63,7 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
 import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -70,8 +73,10 @@ import java.util.Observer;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
+import javax.swing.JComboBox;
 import javax.swing.JMenu;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
@@ -82,11 +87,10 @@ import javax.swing.event.InternalFrameListener;
  * 
  * @author Samuel Silva Penna
  */
-public class InternalInterfaceXyzPlot extends InsaneInternalInterface
-    implements ActionListener, InternalFrameListener, Observer {
+public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements ActionListener, InternalFrameListener, Observer {
 
   private static final long serialVersionUID = 1L;
-
+  
   private Locale currentLocale;
   private InsaneProperties properties = new InsaneProperties();
   private IView view = new XyzPlotView(this);
@@ -102,6 +106,9 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
   private final Command openMaxValuesCmd = new OpenMaxValuesCommand(this);
   private final Command listDataCmd = new ListDataCommand(this);
 
+  private final Command forwardIndexCmd = new ForwardIndexCommand(this);
+  private final Command backwardIndexCmd = new BackwardIndexCommand(this);
+  
   // Command Zoom
   private Command redrawCmd = new RedrawCommand(this);
   private Command zoomCmd = new ZoomCommand(this);
@@ -118,35 +125,33 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
   // Buttons
   private static CmdButton saveSeqs = new CmdButton("Save");
   private static CmdButton openSequences = new CmdButton("Open");
-  private static CmdButton listData = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/iNotePadIcon.gif")));
+  private static CmdButton listData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/iNotePadIcon.gif")));
   private static CmdButton controlSeqs = new CmdButton("ControlSeqs");
   private static CmdButton addSeqs = new CmdButton("AddSequences");
   private static CmdButton openMaxValues = new CmdButton("OpenMaxValues");
+  
+  //Navigation buttons
+  private static JToolBar indexModeToolBar = new JToolBar();
+  private static CmdButton forwardIndexButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowRight.gif")));
+  private static JTextField currentStepField = new JTextField();
+  private static CmdButton backwardIndexButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowLeft.gif")));
+  private static CmdButton goToIndexButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GoToStep.gif")));
+  private static JComboBox<String> setIndexField = new JComboBox<String>();
 
   // Tool bar zoom
   private static JToolBar zoomToolBar = new JToolBar();
-  private static CmdButton fit = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
-  private static CmdButton zoom = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
-  private static CmdButton zoomIn = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
-  private static CmdButton zoomOut = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
-  private static CmdButton zoomAll = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
-  private static CmdButton redraw = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
+  private static CmdButton fit = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
+  private static CmdButton zoom = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
+  private static CmdButton zoomIn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
+  private static CmdButton zoomOut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
+  private static CmdButton zoomAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
+  private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdButton redraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 
   // Tool bar plan
   private static JToolBar mouseToolBar = new JToolBar();
-  private static CmdButton moveButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
-  private static CmdButton rotationButton = new CmdButton(
-      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
+  private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
+  private static CmdButton rotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
 
   /**
    * The constructor method. <br>
@@ -457,10 +462,75 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
     listData.setCommand(listDataCmd);
     listData.removeListeners();
     listData.addActionListener(this);
+    
+
+ // Setting stepModeBar tool bar
+    indexModeToolBar.removeAll();
+    indexModeToolBar.setFloatable(true);
+    indexModeToolBar.setSize(new Dimension(300, 30));
+    indexModeToolBar.setMaximumSize(new Dimension(300, 30));
+    indexModeToolBar.setMinimumSize(new Dimension(300, 30));
+    indexModeToolBar.setPreferredSize(new Dimension(300, 30));
+
+    indexModeToolBar.add(backwardIndexButton);
+    setDimensionButtons(backwardIndexButton);
+    backwardIndexButton.setToolTipText("Backward");
+    backwardIndexButton.setCommand(backwardIndexCmd);
+    backwardIndexButton.setMnemonic(KeyEvent.VK_B);
+    backwardIndexButton.removeListeners();
+    backwardIndexButton.addActionListener(this);
+
+//    // currentStepField.setColumns(10);
+//    // currentStepField.setFormat(numberFormat);
+//    currentStepField.setText(((PostpViewState) ((IView) this.view).getViewState()).getCurrentStep());
+//    currentStepField.setSize(40, 30);
+//    currentStepField.setMinimumSize(new Dimension(40, 30));
+//    currentStepField.setMaximumSize(new Dimension(40, 30));
+//    currentStepField.setPreferredSize(new Dimension(40, 30));
+//    currentStepField.setEditable(false);
+//    currentStepField.setBackground(Color.WHITE);
+//    currentStepField.setHorizontalAlignment(JTextField.CENTER);
+//    currentStepField.setToolTipText("Current Step");
+//    // currentStepField.removeListeners();
+//    currentStepField.addActionListener(this);
+//    indexModeToolBar.add(currentStepField);
+//
+    indexModeToolBar.add(forwardIndexButton);
+    setDimensionButtons(forwardIndexButton);
+    forwardIndexButton.setToolTipText("Next Step");
+    forwardIndexButton.setCommand(forwardIndexCmd);
+    forwardIndexButton.setMnemonic(KeyEvent.VK_F);
+    forwardIndexButton.removeListeners();
+    forwardIndexButton.addActionListener(this);
+//
+//    indexModeToolBar.add(new JLabel("   "));
+//
+//    indexModeToolBar.add(goToIndexButton);
+//    setDimensionButtons(goToIndexButton);
+//    goToIndexButton.setToolTipText("Set Step");
+//    goToIndexButton.setCommand(setStepCmd);
+//    goToIndexButton.removeListeners();
+//    goToIndexButton.addActionListener(this);
+//
+//    setIndexField.setSize(60, 30);
+//    setIndexField.setMinimumSize(new Dimension(60, 30));
+//    setIndexField.setMaximumSize(new Dimension(60, 30));
+//    setIndexField.setPreferredSize(new Dimension(60, 30));
+//    setIndexField.setEditable(false);
+//    setIndexField.setBackground(Color.WHITE);
+//    setIndexField.setAutoscrolls(true);
+//    setIndexField.setModel(new DefaultComboBoxModel(stepLabels));
+//    stepModeToolBar.add(setIndexField);
+//    setIndexField.setToolTipText("Set Step");
+//    
+    
+    
+    
 
     // Setting tool bar
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(settingsBar);
+    tbs.add(indexModeToolBar);
 
     return tbs;
   }
@@ -488,6 +558,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
 
   /**
    * Sets all labels.
+   * 
    * @param currentLocale current locale
    */
   public void setAllLabels(Locale currentLocale) {
@@ -501,6 +572,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
 
   /**
    * The currentLocale.
+   * 
    * @return the currentLocale.
    */
   public Locale getCurrentLocale() {
@@ -508,6 +580,8 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
   }
 
   /**
+   * setCurrentLocale.
+   * 
    * @param currentLocale the currentLocale to set.
    */
   public void setCurrentLocale(Locale currentLocale) {
@@ -516,6 +590,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
 
   /**
    * (non-Javadoc).
+   * 
    * @param arg0 arg.
    */
   public void internalFrameActivated(InternalFrameEvent arg0) {
@@ -524,6 +599,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
 
   /**
    * (non-Javadoc).
+   * 
    * @param arg0 arg.
    */
   public void internalFrameClosed(InternalFrameEvent arg0) {
@@ -532,6 +608,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
 
   /**
    * (non-Javadoc).
+   * 
    * @param arg0 arg.
    */
   public void internalFrameClosing(InternalFrameEvent arg0) {
@@ -540,6 +617,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
 
   /**
    * (non-Javadoc).
+   * 
    * @param arg0 arg.
    */
   public void internalFrameDeactivated(InternalFrameEvent arg0) {
@@ -548,6 +626,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
 
   /**
    * (non-Javadoc).
+   * 
    * @param arg0 arg.
    */
   public void internalFrameDeiconified(InternalFrameEvent arg0) {
@@ -556,6 +635,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
 
   /**
    * (non-Javadoc).
+   * 
    * @param arg0 arg.
    */
   public void internalFrameIconified(InternalFrameEvent arg0) {
@@ -564,6 +644,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
 
   /**
    * (non-Javadoc).
+   * 
    * @param arg0 arg.
    */
   public void internalFrameOpened(InternalFrameEvent arg0) {
@@ -572,6 +653,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
 
   /**
    * (non-Javadoc).
+   * 
    * @return HEDS
    */
   public HalfEdgeDataStructure getModel() {

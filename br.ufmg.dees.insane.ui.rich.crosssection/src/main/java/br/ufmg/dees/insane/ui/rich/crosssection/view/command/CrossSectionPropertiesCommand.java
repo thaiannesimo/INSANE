@@ -47,6 +47,7 @@ public class CrossSectionPropertiesCommand implements Command {
   private InternalInterfaceCrossSection parent;
 
   /**
+   * Constructor.
    * @param parent the {@link InternalInterfaceCrossSection}
    */
   public CrossSectionPropertiesCommand(InternalInterfaceCrossSection parent) {
@@ -58,7 +59,7 @@ public class CrossSectionPropertiesCommand implements Command {
   public void execute() {
     String msg1 = "";
     ResourceBundle bundle = ResourceBundle
-        .getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection", parent.getLocale());
+        .getBundle("UiRichCrossSection", parent.getLocale());
 
     int size = ((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection()
         .getDataStructure().getFacesList().size();

@@ -39,99 +39,221 @@ import java.util.ArrayList;
 
 /**
  * A class representing a general enriched.
- * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since October 2010, last modified May 2014
  */
 public abstract class EnrichmentType {
 
   /**
-   * @param parX
-   *          parX
-   * @param parY
-   *          parY
-   * @param parZ
-   *          parZ
+   * setEnrichmentParameters.
+   * @param parX parX
+   * @param parY parY
+   * @param parZ parZ
    */
-  public abstract void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY,
-      ArrayList<Integer> parZ);
+  public abstract void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ);
 
   /**
-   * @param parX
-   *          parX
+   * setEnrichmentParameterX.
+   * @param parX parX
    */
   public abstract void setEnrichmentParameterX(ArrayList<Integer> parX);
 
   /**
-   * @param parY
-   *          parY
+   * setEnrichmentParameterY.
+   * @param parY parY
    */
   public abstract void setEnrichmentParameterY(ArrayList<Integer> parY);
 
   /**
-   * @param parZ
-   *          parZ
+   * setEnrichmentParameterZ.
+   * @param parZ parZ
    */
   public abstract void setEnrichmentParameterZ(ArrayList<Integer> parZ);
 
   /**
-   * @param naturalCoordsInGlobalCoords
-   *          naturalCoordsInGlobalCoords
-   * @param currentNode
-   *          currentNode
-   * @param element
-   *          element
+   * getEnrichmentMultipliers.
+   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+   * @param currentNode currentNode
    * @return EnrichmentMultipliers
    */
-  public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element element);
+  public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element);
 
   /**
-   * @param naturalCoordsInGlobalCoords
-   *          naturalCoordsInGlobalCoords
-   * @param element
-   *          element
+   * getEnrichmentMultipliers.
+   * @param coordsOfxq coordinates of IPoint3D
+   * @param mfreeNode mfreeNode for Meshless Methods
+   * @return EnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode);
+
+  /**
+   * getEnrichmentMultipliers.
+   * @param coordsOfxq coordinates of IPoint3D
+   * @param currentMfreeNode mfreeNode for Meshless Methods
+   * @param parametricElement a parametric element for meshless method
+   * @return EnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode, Element element, ParametricElement parametricElement,
+      AnalysisModel analysisModel);
+
+  /**
+   * getEnrichmentMultipliers.
+   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+   * @param g Integration point
+   * @param currentNode currentNode
+   * @param element element
+   * @return EnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element element);
+
+  /**
+  /**
+   * getXDerivedEnrichmentMultipliers.
+   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+   * @param element element
    * @return XDerivedEnrichmentMultipliers
    */
-  public abstract ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      Element element);
+  public abstract ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element);
 
   /**
-   * @param naturalCoordsInGlobalCoords
-   *          naturalCoordsInGlobalCoords
-   * @param element
-   *          element
+   * getXDerivedEnrichmentMultipliers.
+   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+   * @param currentNode currentNode
+   * @param localElement localElement
+   * @return XDerivedEnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement);
+
+  /**
+   * getXDerivedEnrichmentMultipliers.
+   * @param coordsOfxq coordinates of IPoint3D
+   * @param mfreeNode mfreeNode for Meshless Methods
+   * @return XDerivedEnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode);
+
+  /**
+   * getXDerivedEnrichmentMultipliers.
+   * @param coordsOfxq coordinates of IPoint3D
+   * @param mfreeNode mfreeNode for Meshless Methods
+   * @param parametricElement a parametric element for meshless method
+   * @return XDerivedEnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement);
+
+  /**
+   * getXDerivedEnrichmentMultipliers.
+   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+   * @param g Integration point
+   * @param currentNode currentNode
+   * @param localElement localElement
+   * @return XDerivedEnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement);
+
+  /**
+   * getYDerivedEnrichmentMultipliers.
+   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+   * @param element element
    * @return YDerivedEnrichmentMultipliers
    */
-  public abstract ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      Element element);
+  public abstract ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element);
 
   /**
-   * @param naturalCoordsInGlobalCoords
-   *          naturalCoordsInGlobalCoords
-   * @param element
-   *          element
+   * getYDerivedEnrichmentMultipliers.
+   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+   * @param currentNode currentNode
+   * @param localElement localElement
+   * @return YDerivedEnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement);
+
+  /**
+   * getYDerivedEnrichmentMultipliers.
+   * @param coordsOfxq coordinates of IPoint3D
+   * @param mfreeNode mfreeNode for Meshless Methods
+   * @return YDerivedEnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode);
+
+  /**
+   * getYDerivedEnrichmentMultipliers.
+   * @param coordsOfxq coordinates of IPoint3D
+   * @param mfreeNode mfreeNode for Meshless Methods
+   * @param parametricElement a parametric element for meshless method
+   * @return YDerivedEnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement);
+
+  /**
+   * getYDerivedEnrichmentMultipliers.
+   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+   * @param g Integration point
+   * @param currentNode currentNode
+   * @param localElement localElement
+   * @return YDerivedEnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement);
+
+  /**
+   * getZDerivedEnrichmentMultipliers.
+   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+   * @param element element
    * @return ZDerivedEnrichmentMultipliers
    */
-  public abstract ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      Element element);
+  public abstract ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element);
 
   /**
-   * @param label
-   *          label
+   * getZDerivedEnrichmentMultipliers.
+   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+   * @param currentNode currentNode
+   * @param localElement localElement
+   * @return ZDerivedEnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement);
+
+  /**
+   * getZDerivedEnrichmentMultipliers.
+   * @param coordsOfxq coordinates of IPoint3D
+   * @param mfreeNode mfreeNode for Meshless Methods
+   * @return YDerivedEnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode);
+
+  /**
+   * getZDerivedEnrichmentMultipliers.
+   * @param coordsOfxq coordinates of IPoint3D
+   * @param mfreeNode mfreeNode for Meshless Methods
+   * @param parametricElement a parametric element for meshless method
+   * @return ZDerivedEnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement);
+
+  /**
+   * getZDerivedEnrichmentMultipliers.
+   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+   * @param g Integration point
+   * @param currentNode currentNode
+   * @param localElement localElement
+   * @return ZDerivedEnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement);
+
+  /**
+   * Sets label.
+   * @param label label
    */
   public abstract void setLabel(String label);
 
   /**
+   * Returns Label.
    * @return Label
    */
   public abstract String getLabel();
 
   /**
    * Creates a instance of EnrichmentType according with its label.
-   * 
-   * @param s
-   *          The string label of the EnrichmentType to be created
+   * @param s The string label of the EnrichmentType to be created
    * @return A instance of PEnrichmentType according with its label
    */
   public static EnrichmentType createInstance(String s) {
@@ -150,136 +272,13 @@ public abstract class EnrichmentType {
   }
 
   /**
+   * Returns NumberOfParameters.
    * @return NumberOfParameters
    */
   public abstract int getNumberOfParameters();
 
   /**
-   * @param naturalCoordsInGlobalCoords
-   *          naturalCoordsInGlobalCoords
-   * @param currentNode
-   *          currentNode
-   * @param localElement
-   *          localElement
-   * @return XDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement);
-
-  /**
-   * @param naturalCoordsInGlobalCoords
-   *          naturalCoordsInGlobalCoords
-   * @param currentNode
-   *          currentNode
-   * @param localElement
-   *          localElement
-   * @return YDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement);
-
-  /**
-   * @param naturalCoordsInGlobalCoords
-   *          naturalCoordsInGlobalCoords
-   * @param currentNode
-   *          currentNode
-   * @param localElement
-   *          localElement
-   * @return ZDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement);
-
-  /**
-   * @param coordsOfxq
-   *          coordinates of IPoint3D
-   * @param mfreeNode
-   *          mfreeNode for Meshless Methods
-   * @return EnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode);
-
-  /**
-   * @param coordsOfxq
-   *          coordinates of IPoint3D
-   * @param mfreeNode
-   *          mfreeNode for Meshless Methods
-   * @return XDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq,
-      MfreeNode mfreeNode);
-
-  /**
-   * @param coordsOfxq
-   *          coordinates of IPoint3D
-   * @param mfreeNode
-   *          mfreeNode for Meshless Methods
-   * @return YDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq,
-      MfreeNode mfreeNode);
-
-  /**
-   * @param coordsOfxq
-   *          coordinates of IPoint3D
-   * @param mfreeNode
-   *          mfreeNode for Meshless Methods
-   * @return YDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq,
-      MfreeNode mfreeNode);
-
-  /**
-   * @param coordsOfxq
-   *          coordinates of IPoint3D
-   * @param currentMfreeNode
-   *          mfreeNode for Meshless Methods
-   * @param parametricElement
-   *          a parametric element for meshless method
-   * @return EnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
-      Element element, ParametricElement parametricElement, AnalysisModel analysisModel);
-
-  /**
-   * @param coordsOfxq
-   *          coordinates of IPoint3D
-   * @param mfreeNode
-   *          mfreeNode for Meshless Methods
-   * @param parametricElement
-   *          a parametric element for meshless method
-   * @return XDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement);
-
-  /**
-   * @param coordsOfxq
-   *          coordinates of IPoint3D
-   * @param mfreeNode
-   *          mfreeNode for Meshless Methods
-   * @param parametricElement
-   *          a parametric element for meshless method
-   * @return YDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement);
-
-  /**
-   * @param coordsOfxq
-   *          coordinates of IPoint3D
-   * @param mfreeNode
-   *          mfreeNode for Meshless Methods
-   * @param parametricElement
-   *          a parametric element for meshless method
-   * @return ZDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement);
-
-  /**
    * Returns a list with all instanciable enrichments.
-   * 
    * @return A list with all instanciable enrichments.
    */
   public static ArrayList<String> getInstanciables() {
@@ -293,10 +292,7 @@ public abstract class EnrichmentType {
 
   /**
    * Get the name of instance of the enrichment.
-   * 
-   * @param enr
-   *          The enrichment whose the name of instance is required.
-   * 
+   * @param enr The enrichment whose the name of instance is required.
    * @return The name of instance of the enrichment
    */
   public static String getNameOfInstance(EnrichmentType enr) {
@@ -319,71 +315,14 @@ public abstract class EnrichmentType {
   }
 
   /**
-   * @param naturalCoordsInGlobalCoords
-   *          naturalCoordsInGlobalCoords
-   * @param g
-   *          Integration point
-   * @param currentNode
-   *          currentNode
-   * @param element
-   *          element
-   * @return EnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element element);
-
-  /**
-   * @param naturalCoordsInGlobalCoords
-   *          naturalCoordsInGlobalCoords
-   * @param g
-   *          Integration point
-   * @param currentNode
-   *          currentNode
-   * @param localElement
-   *          localElement
-   * @return XDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] g, ElementNode currentNode, Element localElement);
-
-  /**
-   * @param naturalCoordsInGlobalCoords
-   *          naturalCoordsInGlobalCoords
-   * @param g
-   *          Integration point
-   * @param currentNode
-   *          currentNode
-   * @param localElement
-   *          localElement
-   * @return YDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] g, ElementNode currentNode, Element localElement);
-
-  /**
-   * @param naturalCoordsInGlobalCoords
-   *          naturalCoordsInGlobalCoords
-   * @param g
-   *          Integration point
-   * @param currentNode
-   *          currentNode
-   * @param localElement
-   *          localElement
-   * @return ZDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] g, ElementNode currentNode, Element localElement);
-
-  /**
+   * Returns the original shape.
    * @return the original shape
    */
   public abstract Shape getOriginalShape();
 
   /**
    * Set the original shape.
-   * 
-   * @param originalShape
-   *          original shape.
+   * @param originalShape original shape.
    */
   public abstract void setOriginalShape(Shape originalShape);
 
@@ -425,7 +364,6 @@ public abstract class EnrichmentType {
    * strategy. Suitable only for CrackEnrichmentMode1, CrackEnrichmentMode2 and
    * CohesiveCrackEnrichment
    * 
-   * @by Bruna Caroline
    * @return initialPoint
    */
 
@@ -438,7 +376,6 @@ public abstract class EnrichmentType {
    * apply the integration strategy. Suitable only for CrackEnrichmentMode1,
    * CrackEnrichmentMode2 and CohesiveCrackEnrichment
    * 
-   * @by Bruna Caroline
    * @return intersectionPoint
    */
 
@@ -451,7 +388,6 @@ public abstract class EnrichmentType {
    * apply the integration strategy. Suitable only for CrackEnrichmentMode1,
    * CrackEnrichmentMode2 and CohesiveCrackEnrichment
    * 
-   * @by Bruna Caroline
    * @param intersectionPoint
    */
 
@@ -463,7 +399,6 @@ public abstract class EnrichmentType {
    * strategy. Suitable only for CrackEnrichmentMode1, CrackEnrichmentMode2 and
    * CohesiveCrackEnrichment
    * 
-   * @by Bruna Caroline
    * @return theta0
    */
 
@@ -476,7 +411,6 @@ public abstract class EnrichmentType {
    * strategy. Suitable only for CrackEnrichmentMode1, CrackEnrichmentMode2 and
    * CohesiveCrackEnrichment
    * 
-   * @by Bruna Caroline
    * @param theta0
    */
 
@@ -500,7 +434,5 @@ public abstract class EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
-
-  // BRUNA END
 
 }

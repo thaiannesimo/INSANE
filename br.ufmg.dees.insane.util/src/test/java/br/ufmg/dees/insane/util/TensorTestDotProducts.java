@@ -16,8 +16,7 @@ import junit.framework.TestCase;
 public class TensorTestDotProducts extends TestCase {
 
   /**
-   * (non-Javadoc)
-   * 
+   * setUp.
    * @see junit.framework.TestCase#setUp()
    */
   protected void setUp() throws Exception {
@@ -26,7 +25,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#iDOTi(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#idoti(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIdoTiTensor() {
 
@@ -46,16 +45,16 @@ public class TensorTestDotProducts extends TestCase {
 
     System.out.println("a = " + a + " ");
     System.out.println("b = " + b + " ");
-    System.out.println("c = " + a.iDOTi(b) + " ");
+    System.out.println("c = " + a.idoti(b) + " ");
     System.out.println("-------------------------------------------------");
 
-    assertEquals(70.0, a.iDOTi(b).getValue(), 0.0);
+    assertEquals(70.0, a.idoti(b).getValue(), 0.0);
 
   }
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#iDOTij(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#idotij(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIdoTijTensor() {
 
@@ -78,7 +77,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(4, 1, 3.0);
     b.setValue(4, 2, 1.0);
 
-    Tensor c = a.iDOTij(b);
+    Tensor c = a.idotij(b);
 
     assertEquals(18.0, c.getValue(1), 0.0);
     assertEquals(11, c.getValue(2), 0.0);
@@ -92,7 +91,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#iDOTijk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#idotijk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIdoTijkTensor() {
 
@@ -124,7 +123,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(2, 3, 2, 2.0);
     b.setValue(2, 3, 3, 1.0);
 
-    Tensor c = a.iDOTijk(b);
+    Tensor c = a.idotijk(b);
     assertEquals(7.0, c.getValue(1, 1), 0.0);
     assertEquals(6.0, c.getValue(1, 2), 0.0);
     assertEquals(13.0, c.getValue(1, 3), 0.0);
@@ -143,7 +142,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#iDOTijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#idotijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIdoTijklTensor() {
 
@@ -185,7 +184,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(2, 3, 2, 1, 3.0);
     b.setValue(2, 3, 2, 2, 1.0);
 
-    Tensor c = a.iDOTijkl(b);
+    Tensor c = a.idotijkl(b);
 
     System.out.println("a = " + a + " ");
     System.out.println("b = " + b + " ");
@@ -211,7 +210,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijDOTj(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijdotj(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIjDoTjTensor() {
 
@@ -232,7 +231,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(4, 1, 3.0);
     b.setValue(4, 2, 1.0);
 
-    Tensor c = b.ijDOTj(a);
+    Tensor c = b.ijdotj(a);
 
     assertEquals(4.0, c.getValue(1), 0.0);
     assertEquals(7.0, c.getValue(2), 0.0);
@@ -247,7 +246,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijDOTij(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijdotij(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIjDoTijTensor() {
     System.out.println("-------------------------------------------------");
@@ -265,7 +264,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(2, 1, 5.0);
     b.setValue(2, 2, 2.0);
 
-    Tensor c = a.ijDOTij(b);
+    Tensor c = a.ijdotij(b);
 
     assertEquals(28.0, c.getValue(), 0.0);
 
@@ -277,7 +276,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijDOTijk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijdotijk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIjDoTijkTensor() {
 
@@ -315,7 +314,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(2, 3, 2, 2.0);
     b.setValue(2, 3, 3, 1.0);
 
-    Tensor c = a.ijDOTijk(b);
+    Tensor c = a.ijdotijk(b);
     assertEquals(24.0, c.getValue(1), 0.0);
     assertEquals(16.0, c.getValue(2), 0.0);
     assertEquals(18.0, c.getValue(3), 0.0);
@@ -329,7 +328,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijDOTijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijdotijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIjDoTijklTensor() {
 
@@ -353,7 +352,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(2, 2, 1, 1, 2.0);
     b.setValue(2, 2, 2, 1, 3.0);
 
-    Tensor c = a.ijDOTijkl(b);
+    Tensor c = a.ijdotijkl(b);
     assertEquals(24.0, c.getValue(1, 1), 0.0);
     assertEquals(31.0, c.getValue(2, 1), 0.0);
 
@@ -366,7 +365,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#nmDOTnmijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#nmdotnmijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testNmDoTnmijklTensor() {
     System.out.println("-------------------------------------------------");
@@ -500,7 +499,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(2, 2, 2, 3, 2, 1, 3.0);
     b.setValue(2, 2, 2, 3, 2, 2, 1.0);
 
-    Tensor c = a.nmDOTnmijkl(b);
+    Tensor c = a.nmdotnmijkl(b);
 
     System.out.println("a = " + a + " ");
     System.out.println("b = " + b + " ");
@@ -541,7 +540,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkDOTk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkdotk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIjkDoTkTensor() {
     System.out.println("-------------------------------------------------");
@@ -573,7 +572,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(2, 3, 2, 2.0);
     b.setValue(2, 3, 3, 1.0);
 
-    Tensor c = b.ijkDOTk(a);
+    Tensor c = b.ijkdotk(a);
     assertEquals(8.0, c.getValue(1, 1), 0.0);
     assertEquals(11.0, c.getValue(1, 2), 0.0);
     assertEquals(13.0, c.getValue(1, 3), 0.0);
@@ -589,7 +588,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkDOTjk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkdotjk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIjkDoTjkTensor() {
     System.out.println("-------------------------------------------------");
@@ -628,7 +627,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(2, 3, 2, 2.0);
     b.setValue(2, 3, 3, 1.0);
 
-    Tensor c = b.ijkDOTjk(a);
+    Tensor c = b.ijkdotjk(a);
     assertEquals(31.0, c.getValue(1), 0.0);
     assertEquals(50.0, c.getValue(2), 0.0);
 
@@ -640,7 +639,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkDOTijk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkdotijk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIjkDoTijkTensor() {
     System.out.println("-------------------------------------------------");
@@ -670,7 +669,7 @@ public class TensorTestDotProducts extends TestCase {
 
     Tensor a = new Tensor(b);
 
-    Tensor c = b.ijkDOTijk(a);
+    Tensor c = b.ijkdotijk(a);
     assertEquals(118.0, c.getValue(), 0.0);
 
     System.out.println("a = " + a + " ");
@@ -681,7 +680,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkDOTijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkdotijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIjkDoTijklTensor() {
     System.out.println("-------------------------------------------------");
@@ -709,7 +708,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(2, 2, 1, 1, 2.0);
     b.setValue(2, 2, 2, 1, 3.0);
 
-    Tensor c = a.ijkDOTijkl(b);
+    Tensor c = a.ijkdotijkl(b);
     assertEquals(50.0, c.getValue(1), 0.0);
 
     System.out.println("a = " + a + " ");
@@ -720,7 +719,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijklDOT2l(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkldot2l(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIjklDoTlTensor() {
     System.out.println("-------------------------------------------------");
@@ -762,7 +761,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(1, 1.0);
     b.setValue(2, 2.0);
 
-    Tensor c = a.ijklDOTl(b);
+    Tensor c = a.ijkldotl(b);
 
     System.out.println("a = " + a + " ");
     System.out.println("b = " + b + " ");
@@ -786,7 +785,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijklDOTkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkldotkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIjklDoTklTensor() {
     System.out.println("-------------------------------------------------");
@@ -830,7 +829,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(2, 1, 3.0);
     b.setValue(2, 2, 1.0);
 
-    Tensor c = a.ijklDOTkl(b);
+    Tensor c = a.ijkldotkl(b);
 
     System.out.println("a = " + a + " ");
     System.out.println("b = " + b + " ");
@@ -847,7 +846,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijklDOTjkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkldotjkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIjklDoTjklTensor() {
     System.out.println("-------------------------------------------------");
@@ -902,7 +901,7 @@ public class TensorTestDotProducts extends TestCase {
     b.setValue(3, 2, 1, 1.0);
     b.setValue(3, 2, 2, 2.0);
 
-    Tensor c = a.ijklDOTjkl(b);
+    Tensor c = a.ijkldotjkl(b);
 
     System.out.println("a = " + a + " ");
     System.out.println("b = " + b + " ");
@@ -915,7 +914,7 @@ public class TensorTestDotProducts extends TestCase {
 
   /**
    * Test method for
-   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijklDOTijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
+   * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkldotijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
   public void testIjklDoTijklTensor() {
 
@@ -956,7 +955,7 @@ public class TensorTestDotProducts extends TestCase {
 
     Tensor b = new Tensor(a);
 
-    Tensor c = a.ijklDOTijkl(b);
+    Tensor c = a.ijkldotijkl(b);
 
     System.out.println("a = " + a + " ");
     System.out.println("b = " + b + " ");
@@ -965,5 +964,113 @@ public class TensorTestDotProducts extends TestCase {
 
     assertEquals(192.0, c.getValue(), 0.0);
   }
+  
+  /**
+   * Test testIjmnDoTmnklTensor.
+   */
+  public void testIjmnDoTmnklTensor() {
+    
+    System.out.println("-------------------------------------------------");
+    System.out.println("TEST: ijmnDOTmnkl");
+    
+    int[] dimA = { 2, 2, 2, 2 };
+    int[] dimB = { 2, 2, 1, 1 };
+    
+    Tensor a = new Tensor(4, dimA);
+    a.setValue(1, 1, 1, 1, 1.0);
+    a.setValue(1, 1, 1, 2, 2.0);
+    a.setValue(1, 1, 2, 1, 3.0);
+    a.setValue(1, 1, 2, 2, 4.0);
+    
+    a.setValue(1, 2, 1, 1, 5.0);
+    a.setValue(1, 2, 1, 2, 6.0);
+    a.setValue(1, 2, 2, 1, 7.0);
+    a.setValue(1, 2, 2, 2, 8.0);
+    
+    a.setValue(2, 1, 1, 1, 9.0);
+    a.setValue(2, 1, 1, 2, 10.0);
+    a.setValue(2, 1, 2, 1, 11.0);
+    a.setValue(2, 1, 2, 2, 12.0);
+    
+    a.setValue(2, 2, 1, 1, 13.0);
+    a.setValue(2, 2, 1, 2, 14.0);
+    a.setValue(2, 2, 2, 1, 15.0);
+    a.setValue(2, 2, 2, 2, 16.0);
+    
+    Tensor b = new Tensor(4, dimB);
+    b.setValue(1, 1, 1, 1, 1.0);
+    b.setValue(1, 2, 1, 1, 2.0);
+    b.setValue(2, 1, 1, 1, 3.0);
+    b.setValue(2, 2, 1, 1, 4.0);
+    
+    Tensor c = a.ijmndotmnkl(b);
+    
+    System.out.println("a = " + a + " ");
+    System.out.println("b = " + b + " ");
+    System.out.println("c = " + c + " ");
+    System.out.println("-------------------------------------------------");
 
+    assertEquals(30.0, c.getValue(1, 1, 1, 1), 0.0);
+    assertEquals(70.0, c.getValue(1, 2, 1, 1), 0.0);
+    assertEquals(110.0, c.getValue(2, 1, 1, 1), 0.0);
+    assertEquals(150.0, c.getValue(2, 2, 1, 1), 0.0);
+    
+    
+  }
+  
+  /**
+   * Test testIjmnDoTklmnTensor.
+   */
+  public void testIjmnDoTklmnTensor() {
+    
+    System.out.println("-------------------------------------------------");
+    System.out.println("TEST: ijmnDOTklmn");
+    
+    int[] dimA = { 2, 2, 2, 2 };
+    int[] dimB = { 1, 1, 2, 2 };
+    
+    Tensor a = new Tensor(4, dimA);
+    a.setValue(1, 1, 1, 1, 1.0);
+    a.setValue(1, 1, 1, 2, 2.0);
+    a.setValue(1, 1, 2, 1, 3.0);
+    a.setValue(1, 1, 2, 2, 4.0);
+    
+    a.setValue(1, 2, 1, 1, 5.0);
+    a.setValue(1, 2, 1, 2, 6.0);
+    a.setValue(1, 2, 2, 1, 7.0);
+    a.setValue(1, 2, 2, 2, 8.0);
+    
+    a.setValue(2, 1, 1, 1, 9.0);
+    a.setValue(2, 1, 1, 2, 10.0);
+    a.setValue(2, 1, 2, 1, 11.0);
+    a.setValue(2, 1, 2, 2, 12.0);
+    
+    a.setValue(2, 2, 1, 1, 13.0);
+    a.setValue(2, 2, 1, 2, 14.0);
+    a.setValue(2, 2, 2, 1, 15.0);
+    a.setValue(2, 2, 2, 2, 16.0);
+    
+    Tensor b = new Tensor(4, dimB);
+    b.setValue(1, 1, 1, 1, 1.0);
+    b.setValue(1, 1, 1, 2, 2.0);
+    b.setValue(1, 1, 2, 1, 3.0);
+    b.setValue(1, 1, 2, 2, 4.0);
+    
+    Tensor c = a.ijmndotklmn(b);
+    
+    System.out.println("a = " + a + " ");
+    System.out.println("b = " + b + " ");
+    System.out.println("c = " + c + " ");
+    System.out.println("-------------------------------------------------");
+
+    assertEquals(30.0, c.getValue(1, 1, 1, 1), 0.0);
+    assertEquals(70.0, c.getValue(1, 2, 1, 1), 0.0);
+    assertEquals(110.0, c.getValue(2, 1, 1, 1), 0.0);
+    assertEquals(150.0, c.getValue(2, 2, 1, 1), 0.0);
+    
+    
+  }
+
+  
+  
 }

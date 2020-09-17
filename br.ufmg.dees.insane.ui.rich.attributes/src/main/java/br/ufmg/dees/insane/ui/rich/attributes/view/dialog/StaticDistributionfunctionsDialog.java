@@ -107,7 +107,7 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
     this.frame = (InsaneInterface) intFrame.getOwner();
     this.combinable = intFrame.getCombinable();
 
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
     this.w = 500;
     columnName = new String[2];
@@ -135,7 +135,6 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
     nf.setMaximumFractionDigits(3);
     nf.setMinimumFractionDigits(3);
 
-    // ......................................................................
     mainPanel = new JPanel();
     mainPanel.setLayout(null);
     mainPanel.setBounds(0, 0, 500, 200);
@@ -143,7 +142,6 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
     mainPanel.add(getButtonsPanel());
     container = getContentPane();
     container.add(BorderLayout.CENTER, mainPanel);
-    // set up para testar se for nuloi funcao e voltar
   }
 
   /**
@@ -162,8 +160,8 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
   }
 
   /**
-   * @return the panel with combobox for choosing function and than get it
-   *         selected in tesxt field below it
+   * Returns the panel with combobox for choosing function and than get it selected in text field below it.
+   * @return the panel with combobox for choosing function and than get it selected in text field below it
    */
   private JPanel getFunctionsListComboBoxPanel() {
     JPanel panel1 = new JPanel();
@@ -178,20 +176,17 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
     this.cmbNonLocalMedia = new JComboBox<String>(nonLocalFunctionsLabel);
     cmbNonLocalMedia.setBounds(10, 15, 160, 30);
     cmbNonLocalMedia.setSelectedIndex(0);
-    ((NonLocalStaticAnalysis) combinable).InitFunctions(cmbNonLocalMedia.getSelectedItem().toString());
+    ((NonLocalStaticAnalysis) combinable).initFunctions(cmbNonLocalMedia.getSelectedItem().toString());
     cmbNonLocalMedia.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         updatesFunctionsLabel();
         String aux = cmbNonLocalMedia.getSelectedItem().toString();
         funcaoescolhida.setText(aux);
-        // DistributionFunction.createInstance(aux);
         updateTable(aux);
       }
 
     });
     panel1.add(cmbNonLocalMedia);
-
-    // ----------------------------------------------------------------------
 
     JPanel panel2 = new JPanel();
     // panel abaixo do panel1
@@ -221,7 +216,8 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
   }
 
   /**
-   * @return
+   * Returns PropertiesPanel.
+   * @return PropertiesPanel
    */
   private JPanel getPropertiesPanel() {
 
@@ -230,7 +226,7 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
     propertiesPanel.setBounds(201, 0, 290, 130);
     propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgNonLocalFunction_msg3")));
 
-    ((NonLocalStaticAnalysis) combinable).InitFunctions(cmbNonLocalMedia.getSelectedItem().toString());
+    ((NonLocalStaticAnalysis) combinable).initFunctions(cmbNonLocalMedia.getSelectedItem().toString());
 
     ArrayList<String> keys = new ArrayList<String>();
     HashMap<String, Double> pDefaultValuesFromCombinable = ((NonLocalStaticAnalysis) combinable).getFunctionsMap();
@@ -265,7 +261,8 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
   }
 
   /**
-   * @return
+   * Returns ButtonsPanel.
+   * @return ButtonsPanel
    */
   private JPanel getButtonsPanel() {
 
@@ -273,16 +270,12 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
     panelButtons.setBounds(0, 150, w, 50);
     panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
     this.setDimensionComponent(panelButtons, new Dimension(w, 50));
-    // JPanel panelButtons = new JPanel();
-    // panelButtons.setLayout(null);
-    // this.setBounds(10, 305, w, 50);
 
-    // ----------------------------------------------------------------------
-    Dimension dimButtons = new Dimension(100, 25);
     JPanel panelButtons1 = new JPanel();
     this.setDimensionComponent(panelButtons1, new Dimension(w, 35));
     panelButtons1.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 5));
 
+    Dimension dimButtons = new Dimension(100, 25);
     btnApply = new JButton(bundle.getString("btnApply"));
     this.setDimensionComponent(btnApply, dimButtons);
     btnApply.addActionListener(this);
@@ -317,16 +310,11 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
     return panelButtons;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see
-   * java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     if (e.getSource() == btnApply) {
       btnApply.setEnabled(false);
-      ((NonLocalStaticAnalysis) combinable).InitFunctions(cmbNonLocalMedia.getSelectedItem().toString());
+      ((NonLocalStaticAnalysis) combinable).initFunctions(cmbNonLocalMedia.getSelectedItem().toString());
       int cont = ((NonLocalStaticAnalysis) combinable).getFunctionsMap().size();
       Double[] value = new Double[cont];
       for (int i = 0; i < cont; i++) {
@@ -334,7 +322,6 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
       }
       ((NonLocalStaticAnalysis) combinable).function.setParameters(value);
 
-      // ((NonLocalStaticAnalysis) combinable).function.setParameters());
       System.out.println(" ok escolheu tudo");
       this.dispose();
     }
@@ -375,8 +362,9 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
   }
 
   /**
-   * @param comp
-   * @param dim
+   * Sets DimensionComponent.
+   * @param comp comp
+   * @param dim dim
    */
   private void setDimensionComponent(Component comp, Dimension dim) {
     comp.setSize(dim);
@@ -386,10 +374,11 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
   }
 
   /**
-   * @param functionlabel
+   * Updates Table.
+   * @param functionlabel functionlabel
    */
   public void updateTable(String functionlabel) {
-    this.function = ((NonLocalStaticAnalysis) combinable).InitFunctions(cmbNonLocalMedia.getSelectedItem().toString());
+    this.function = ((NonLocalStaticAnalysis) combinable).initFunctions(cmbNonLocalMedia.getSelectedItem().toString());
     pDefaultValues = function.getParametersMap();
     ArrayList<String> keys = new ArrayList<String>();
     Iterator<String> itr = this.pDefaultValues.keySet().iterator();

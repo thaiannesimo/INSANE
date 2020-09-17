@@ -75,6 +75,7 @@ public final class LoadingSplashScreen extends JProgressBar {
   }
 
   /**
+   * LoadingSplashScreen.
    * @return The instance splash.
    */
   public static LoadingSplashScreen getInstance() {
@@ -126,7 +127,7 @@ public final class LoadingSplashScreen extends JProgressBar {
   }
 
   /**
-   * 
+   * advance method.
    */
   public synchronized void advance() {
     progress += 1;
@@ -135,6 +136,7 @@ public final class LoadingSplashScreen extends JProgressBar {
     try {
       wait();
     } catch (InterruptedException ie) {
+      //does nothing
     }
   }
 

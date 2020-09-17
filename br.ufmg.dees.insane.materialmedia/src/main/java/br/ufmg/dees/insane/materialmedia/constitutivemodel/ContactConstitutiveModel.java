@@ -37,7 +37,6 @@ import java.util.HashMap;
 
 /**
  * A class representing constitutiveModel of bond-slip problem.
- * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since August 2012,last modified July 2012
  */
@@ -54,28 +53,27 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 
-    int nIV = am.getNumberOfInternalVariables();
+    int nIv = am.getNumberOfInternalVariables();
 
-    cv.put(ContactConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
-    cv.put(ContactConstitutiveModel.STRESS_REFERENCE, new IVector(nIV));
-    cv.put(ContactConstitutiveModel.SLIP_REFERENCE, new IVector(nIV));
-    cv.put(ContactConstitutiveModel.ELASTIC_MODULUS, new IVector(nIV));
+    cv.put(ContactConstitutiveModel.SLIP_CURRENT, new IVector(nIv));
+    cv.put(ContactConstitutiveModel.STRESS_REFERENCE, new IVector(nIv));
+    cv.put(ContactConstitutiveModel.SLIP_REFERENCE, new IVector(nIv));
+    cv.put(ContactConstitutiveModel.ELASTIC_MODULUS, new IVector(nIv));
 
-    previous.put(ContactConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
-    previous.put(ContactConstitutiveModel.STRESS_REFERENCE, new IVector(nIV));
-    previous.put(ContactConstitutiveModel.SLIP_REFERENCE, new IVector(nIV));
-    previous.put(ContactConstitutiveModel.ELASTIC_MODULUS, new IVector(nIV));
+    previous.put(ContactConstitutiveModel.SLIP_CURRENT, new IVector(nIv));
+    previous.put(ContactConstitutiveModel.STRESS_REFERENCE, new IVector(nIv));
+    previous.put(ContactConstitutiveModel.SLIP_REFERENCE, new IVector(nIv));
+    previous.put(ContactConstitutiveModel.ELASTIC_MODULUS, new IVector(nIv));
 
-    cv.put(ContactConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
+    cv.put(ContactConstitutiveModel.LOADING_FUNCTION, 0.0);
 
-    previous.put(ContactConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
-    previous.put(ContactConstitutiveModel.SLIP_PREVIOUS, new IVector(nIV));
+    previous.put(ContactConstitutiveModel.LOADING_FUNCTION, 0.0);
+    previous.put(ContactConstitutiveModel.SLIP_PREVIOUS, new IVector(nIv));
 
   }
 
   /**
    * The method computes the unload law.
-   * 
    * @param mat material.
    * @param cv constitutive variables.
    * @param previous constitutive variables.
@@ -101,11 +99,10 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
     cv.put(ContactConstitutiveModel.ELASTIC_MODULUS, elasticModulus);
     cv.put(ContactConstitutiveModel.SLIP_REFERENCE, slipRef);
 
-  };
+  }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
     cv.put(ContactConstitutiveModel.SLIP_CURRENT, e);
     ContactAnalysisModel contact = (ContactAnalysisModel) am;
@@ -228,6 +225,12 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
     }
   }
 
+  /**
+   * check.
+   * @param am am
+   * @param mat mat
+   * @throws Exception exception
+   */
   public void check(AnalysisModel am, Material mat) throws Exception {
     try {
       this.check(am);

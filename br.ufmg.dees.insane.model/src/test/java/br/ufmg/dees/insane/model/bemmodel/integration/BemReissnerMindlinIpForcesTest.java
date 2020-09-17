@@ -45,13 +45,13 @@ import br.ufmg.dees.insane.model.femmodel.shape.BU1;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import junit.framework.TestCase;
 
 import java.util.HashMap;
 
+import junit.framework.TestCase;
+
 /**
  * A test of the integrations for ReissnerMindlin solutions.
- * 
  * @author Adimar Fernandes Maia.
  * @since September 2012.
  */
@@ -67,7 +67,6 @@ public class BemReissnerMindlinIpForcesTest extends TestCase {
 
   private BemNode cp1 = new BemNode(new IPoint3d(0.5, 1.0));
 
-  /**  */
   @Override
   public void setUp() {
 
@@ -182,22 +181,16 @@ public class BemReissnerMindlinIpForcesTest extends TestCase {
 
   /**
    * Regular Integration due to the fundamental solution of displacement.
-   * 
-   * @throws Exception
+   * @throws Exception exception
    */
   public void testGetUMatrix() throws Exception {
 
     HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-    BemElement e;
 
     HashMap<String, int[]> integrations = new HashMap<String, int[]>();
     integrations.put("D", new int[] { FundamentalSolution.D, BemRegularIntegrator.SHAPE_KERNEL });
 
-    // --------------------------------------------------------
-
-    e = (BemElement) model.getElement("E4");
-
-    // --------------------------------------------------------
+    BemElement e = (BemElement) model.getElement("E4");
 
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
@@ -255,22 +248,16 @@ public class BemReissnerMindlinIpForcesTest extends TestCase {
 
   /**
    * Regular Integration due to the fundamental solution of superficial force.
-   * 
-   * @throws Exception
+   * @throws Exception exception
    */
   public void testGetTMatrix() throws Exception {
 
     HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-    BemElement e;
-
+    
     HashMap<String, int[]> integrations = new HashMap<String, int[]>();
     integrations.put("S", new int[] { FundamentalSolution.S, BemRegularIntegrator.SHAPE_KERNEL });
 
-    // --------------------------------------------------------
-
-    e = (BemElement) model.getElement("E4");
-
-    // --------------------------------------------------------
+    BemElement e = (BemElement) model.getElement("E4");
 
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
@@ -328,14 +315,9 @@ public class BemReissnerMindlinIpForcesTest extends TestCase {
 
   /**
    * Concentrated Load(n4) Regular Integral (cp1).
-   * 
-   * @throws Exception
+   * @throws Exception exception
    */
   public void testGetConcentratedLoad1() throws Exception {
-
-    HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-    IMatrix m;
-    BemElement e;
 
     IVector p1Load = new IVector(3);
     p1Load.setElement(2, -10.0);
@@ -343,16 +325,13 @@ public class BemReissnerMindlinIpForcesTest extends TestCase {
     HashMap<String, int[]> integrations = new HashMap<String, int[]>();
     integrations.put("D3", new int[] { ReissnerMindlinPlate.D3, BemRegularIntegrator.SHAPE_KERNEL });
 
-    // --------------------------------------------------------
+    BemElement e = (BemElement) model.getElement("E1");
 
-    e = (BemElement) model.getElement("E1");
-
-    // --------------------------------------------------------
-
+    HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
-    m = coefficients.get("D3");
+    IMatrix m = coefficients.get("D3");
 
     IVector displacement = m.mul(p1Load);
 
@@ -366,34 +345,24 @@ public class BemReissnerMindlinIpForcesTest extends TestCase {
 
   /**
    * Linear Element Load(n3,n4) Regular Integral (cp1).
-   * 
-   * @throws Exception
+   * @throws Exception exception
    */
   public void testGetCLineLoad1() throws Exception {
-
-    HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-    IMatrix m;
-    BemElement e;
 
     IVector p2Load = new IVector(6);
     p2Load.setElement(2, -10.0);
     p2Load.setElement(5, -10.0);
 
-    // ------------------------------------
-
     HashMap<String, int[]> integrations = new HashMap<String, int[]>();
     integrations.put("D3", new int[] { ReissnerMindlinPlate.D3, BemRegularIntegrator.SHAPE_KERNEL });
 
-    // --------------------------------------------------------
+    BemElement e = (BemElement) model.getElement("E2");
 
-    e = (BemElement) model.getElement("E2");
-
-    // --------------------------------------------------------
-
+    HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
-    m = coefficients.get("D3");
+    IMatrix m = coefficients.get("D3");
 
     IVector displacement = m.mul(p2Load);
 
@@ -407,14 +376,9 @@ public class BemReissnerMindlinIpForcesTest extends TestCase {
 
   /**
    * Cell Load(n1, n2, n3,n4) Regular Integral (cp1).
-   * 
-   * @throws Exception
+   * @throws Exception exception
    */
   public void testGetCCellLoad1() throws Exception {
-
-    HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-    IMatrix m;
-    BemElement e;
 
     IVector p3Load = new IVector(12);
     p3Load.setElement(2, -10.0);
@@ -425,16 +389,13 @@ public class BemReissnerMindlinIpForcesTest extends TestCase {
     HashMap<String, int[]> integrations = new HashMap<String, int[]>();
     integrations.put("D3", new int[] { ReissnerMindlinPlate.D3, BemRegularIntegrator.SHAPE_KERNEL });
 
-    // --------------------------------------------------------
+    BemElement e = (BemElement) model.getElement("E3");
 
-    e = (BemElement) model.getElement("E3");
-
-    // --------------------------------------------------------
-
+    HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
-    m = coefficients.get("D3");
+    IMatrix m = coefficients.get("D3");
 
     IVector displacement = m.mul(p3Load);
 
@@ -448,56 +409,41 @@ public class BemReissnerMindlinIpForcesTest extends TestCase {
 
   /**
    * Countour Load Method Test.
-   * 
-   * @throws Exception
+   * @throws Exception exception
    */
   public void testGetCCountourLoad1() throws Exception {
-
-    HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-    BemElement e;
 
     IVector p4Load = new IVector(6);
     p4Load.setElement(2, -10.0);
     p4Load.setElement(5, -10.0);
 
-    // ------------------------------------
-
     HashMap<String, int[]> integrations = new HashMap<String, int[]>();
     integrations.put("Q", new int[] { ReissnerMindlinPlate.Q, BemRegularIntegrator.SHAPE_KERNEL });
 
-    // --------------------------------------------------------
+    BemElement e = (BemElement) model.getElement("E5");
 
-    e = (BemElement) model.getElement("E5");
-
+    HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
-    IVector displacement1 = coefficients.get("Q").mul(p4Load);
-
-    // --------------------------------------------------------
+    final IVector displacement1 = coefficients.get("Q").mul(p4Load);
 
     e = (BemElement) model.getElement("E6");
 
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
-    IVector displacement2 = coefficients.get("Q").mul(p4Load);
-
-    // --------------------------------------------------------
+    final IVector displacement2 = coefficients.get("Q").mul(p4Load);
 
     e = (BemElement) model.getElement("E7");
 
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
-    IVector displacement3 = coefficients.get("Q").mul(p4Load);
-
-    // --------------------------------------------------------
+    final IVector displacement3 = coefficients.get("Q").mul(p4Load);
 
     e = (BemElement) model.getElement("E8");
 
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
-    IVector displacement4 = coefficients.get("Q").mul(p4Load);
-
-    // --------------------------------------------------------
+    final IVector displacement4 = coefficients.get("Q").mul(p4Load);
 
     IVector displacement = displacement1.add2(displacement2).add2(displacement3).add2(displacement4);
 
@@ -508,4 +454,5 @@ public class BemReissnerMindlinIpForcesTest extends TestCase {
     assertEquals("error", 1.0, -0.524231295 / displacement.getElement(4), 1e-5);
 
   }
+
 }

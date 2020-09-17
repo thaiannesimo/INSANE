@@ -46,7 +46,6 @@ import java.util.Iterator;
 
 /**
  * A class representing a stable global-local enrichment.
- *
  * @author Felicio Barros, Mohammad Malekan
  * @since October 2014
  */
@@ -66,9 +65,9 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
     this.label = label;
   }
 
+  @SuppressWarnings("unchecked")
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element localElement) {
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
@@ -345,7 +344,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
         j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
         j1.setElement(1, 1, jacobian.getElement(0, 0));
         j1.transpose();
-        j1.setScale(1.0 / jacobian.determinantLU());
+        j1.setScale(1.0 / jacobian.determinantLu());
       } else if (problemDimension == 3) {
         j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
             - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
@@ -367,7 +366,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
             - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
         j1.transpose();
-        j1.setScale((1.0 / (jacobian.determinantLU())));
+        j1.setScale((1.0 / (jacobian.determinantLu())));
       }
     } else {
       j1 = new IMatrix(1, 1);
@@ -559,7 +558,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
         j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
         j1.setElement(1, 1, jacobian.getElement(0, 0));
         j1.transpose();
-        j1.setScale(1.0 / jacobian.determinantLU());
+        j1.setScale(1.0 / jacobian.determinantLu());
       } else if (problemDimension == 3) {
         j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
             - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
@@ -581,7 +580,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
             - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
         j1.transpose();
-        j1.setScale((1.0 / (jacobian.determinantLU())));
+        j1.setScale((1.0 / (jacobian.determinantLu())));
       }
     } else {
       j1 = new IMatrix(1, 1);
@@ -772,7 +771,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
         j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
         j1.setElement(1, 1, jacobian.getElement(0, 0));
         j1.transpose();
-        j1.setScale(1.0 / jacobian.determinantLU());
+        j1.setScale(1.0 / jacobian.determinantLu());
       } else if (problemDimension == 3) {
         j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
             - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
@@ -794,7 +793,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
             - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
         j1.transpose();
-        j1.setScale((1.0 / (jacobian.determinantLU())));
+        j1.setScale((1.0 / (jacobian.determinantLu())));
       }
     } else {
       j1 = new IMatrix(1, 1);

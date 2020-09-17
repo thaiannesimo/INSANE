@@ -40,7 +40,9 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/**  */
+/**
+ * FemMesh class.
+ **/
 public abstract class FemMesh {
 
   private Model model;
@@ -51,74 +53,98 @@ public abstract class FemMesh {
 
   private int overallDiscretizationFactor;
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /** @param overallFactor The overallFactor to be set. */
+  /**
+   * setOverallFactor.
+   * @param overallFactor The overallFactor to be set.
+   **/
   public void setOverallFactor(int overallFactor) {
     overallDiscretizationFactor = overallFactor;
   }
 
-  /** @param cornersGeometry The cornersGeometry to be set. */
+  /**
+   * setCornersGeometry.
+   * @param cornersGeometry The cornersGeometry to be set.
+   **/
   public void setCornersGeometry(ArrayList<GeometryCorner> cornersGeometry) {
     this.cornersGeometry = cornersGeometry;
   }
 
-  /** @param edgesGeometry The edgesGeometry to be set. */
+  /**
+   * setEdgesGeometry.
+   * @param edgesGeometry The edgesGeometry to be set.
+   **/
   public void setEdgesGeometry(ArrayList<GeometryEdge> edgesGeometry) {
     this.edgesGeometry = edgesGeometry;
   }
 
-  /** @param surfaceGeometry The surfaceGeometry to be set. */
+  /**
+   * setSurfaceGeometry.
+   * @param surfaceGeometry The surfaceGeometry to be set.
+   **/
   public void setSurfaceGeometry(ArrayList<GeometrySurface> surfaceGeometry) {
     this.surfaceGeometry = surfaceGeometry;
   }
 
-  /** @param model A BemModel. */
+  /**
+   * setModel.
+   * @param model A BemModel.
+   **/
   public void setModel(Model model) {
     this.model = model;
   }
 
-  /** @return The overallFactor. */
+  /**
+   * getOverallFactor.
+   * @return The overallFactor.
+   **/
   public int getOverallFactor() {
     return overallDiscretizationFactor;
   }
 
-  /** @return The cornersGeometry. */
+  /**
+   * getCornersGeometry.
+   * @return The cornersGeometry.
+   **/
   public ArrayList<GeometryCorner> getCornersGeometry() {
     return cornersGeometry;
   }
 
-  /** @return The edgesGeometry. */
+  /**
+   * getEdgesGeometry.
+   * @return The edgesGeometry.
+   **/
   public ArrayList<GeometryEdge> getEdgesGeometry() {
     return edgesGeometry;
   }
 
-  /** @return The surfaceGeometry. */
+  /**
+   * getSurfaceGeometry.
+   * @return The surfaceGeometry.
+   **/
   public ArrayList<GeometrySurface> getSurfaceGeometry() {
     return surfaceGeometry;
   }
 
-  /** @return The model. */
+  /**
+   * getModel.
+   * @return The model.
+   **/
   public Model getModel() {
     return model;
   }
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /**  */
+  /**
+   * createDomainNodesAndElements.
+   */
   public abstract void createDomainNodesAndElements();
 
   /**
+   * setParticularNodeBoundaryConditionAtArbitraryPoint.
    * @param model A Model.
    * @param p A IPoint3d.
    * @param bpv A BooleanPointValues.
    */
-  public static void setParticularNodeBoundaryConditionAtArbitraryPoint(Model model, IPoint3d p,
-      BooleanPointValues bpv) {
+  public static void setParticularNodeBoundaryConditionAtArbitraryPoint(Model model, IPoint3d p, BooleanPointValues bpv) {
 
     for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
       Node n = nl.next();
@@ -134,13 +160,13 @@ public abstract class FemMesh {
   }
 
   /**
+   * setParticularNodeBoundaryConditionAlongArbitraryLine.
    * @param model A BemModel.
    * @param pi A IPoint3d.
    * @param pf A IPoint3d.
    * @param bpv A BooleanPointValues.
    */
-  public static void setParticularNodeBoundaryConditionAlongArbitraryLine(BemModel model, IPoint3d pi, IPoint3d pf,
-      BooleanPointValues bpv) {
+  public static void setParticularNodeBoundaryConditionAlongArbitraryLine(BemModel model, IPoint3d pi, IPoint3d pf, BooleanPointValues bpv) {
 
     boolean consitency = false;
 
@@ -160,6 +186,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * doesPointBelongsToArbitraryLine.
    * @param p A IPoint3d.
    * @param a A IPoint3d.
    * @param b A IPoint3d.
@@ -176,6 +203,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * getNodeElements.
    * @param model model
    * @param node node
    * @return The elements which share the given node.

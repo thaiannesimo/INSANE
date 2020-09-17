@@ -56,7 +56,7 @@ public class ExitCommand implements Command {
 
   @Override
   public void execute() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichPrep",
         parent.getLocale());
 
     Object[] options = { "Exit without saving", "No" };

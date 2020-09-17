@@ -39,9 +39,7 @@ import java.util.ArrayList;
 
 /**
  * A class representing a solid analysis model of a ParametricElement.
- * 
- * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Ramon Silva, Jamile
- *         Fuina, Samuel Penna
+ * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Ramon Silva, Jamile Fuina, Samuel Penna
  * @since September 2004, last modified June 2008
  */
 public class Solid extends AnalysisModel implements Serializable {
@@ -445,8 +443,7 @@ public class Solid extends AnalysisModel implements Serializable {
   public String[] getDualInternalVariablesLabels() {
     // "sigmaXX", "sigmaYY", "sigmaZZ", "tauXY", "tauXZ", "tauYZ"
     String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Szz", "Stress_Sxy", "Stress_Sxz", "Stress_Syz" };
-    // String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c3zz", "\u03c3xy",
-    // "\u03c3xz", "\u03c3yz"};
+    // String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c3zz", "\u03c3xy", "\u03c3xz", "\u03c3yz"};
     return dLabels;
   }
 
@@ -454,9 +451,7 @@ public class Solid extends AnalysisModel implements Serializable {
   public String[] getInternalVariablesLabels() {
     // "epsilonXX", "epsilonYY", "epsilonZZ", "gammaXY", "gammaXZ", "gammaYZ"
     String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_ezz", "Strain_2exy", "Strain_2exz", "Strain_2eyz" };
-    // String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5zz", "2\u03b5xy",
-    // "2\u03b5xz",
-    // "2\u03b5yz"};
+    // String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5zz", "2\u03b5xy", "2\u03b5xz", "2\u03b5yz"};
     return dLabels;
   }
 
@@ -464,12 +459,11 @@ public class Solid extends AnalysisModel implements Serializable {
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
     jacobian.mul(dl, cN);
-    return jacobian.determinantLU();
+    return jacobian.determinantLu();
   }
 
   /**
    * Returns the jacobian matrix.
-   * 
    * @param dl The matrix of local derivates.
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
@@ -482,7 +476,6 @@ public class Solid extends AnalysisModel implements Serializable {
 
   /**
    * Return the inverse of jacobian matrix.
-   * 
    * @param a The jacobian matrix.
    * @return the inverse of jacobian matrix.
    */
@@ -490,21 +483,17 @@ public class Solid extends AnalysisModel implements Serializable {
     IMatrix b = new IMatrix(3, 3);
 
     b.setElement(0, 0, (((a.getElement(1, 1)) * (a.getElement(2, 2))) - ((a.getElement(1, 2)) * (a.getElement(2, 1)))));
-    b.setElement(0, 1,
-        (-1) * (((a.getElement(1, 0)) * (a.getElement(2, 2))) - ((a.getElement(1, 2)) * (a.getElement(2, 0)))));
+    b.setElement(0, 1, (-1) * (((a.getElement(1, 0)) * (a.getElement(2, 2))) - ((a.getElement(1, 2)) * (a.getElement(2, 0)))));
     b.setElement(0, 2, (((a.getElement(1, 0)) * (a.getElement(2, 1))) - ((a.getElement(1, 1)) * (a.getElement(2, 0)))));
-    b.setElement(1, 0,
-        (-1) * (((a.getElement(0, 1)) * (a.getElement(2, 2))) - ((a.getElement(0, 2)) * (a.getElement(2, 1)))));
+    b.setElement(1, 0, (-1) * (((a.getElement(0, 1)) * (a.getElement(2, 2))) - ((a.getElement(0, 2)) * (a.getElement(2, 1)))));
     b.setElement(1, 1, (((a.getElement(0, 0)) * (a.getElement(2, 2))) - ((a.getElement(0, 2)) * (a.getElement(2, 0)))));
-    b.setElement(1, 2,
-        (-1) * (((a.getElement(0, 0)) * (a.getElement(2, 1))) - ((a.getElement(0, 1)) * (a.getElement(2, 0)))));
+    b.setElement(1, 2, (-1) * (((a.getElement(0, 0)) * (a.getElement(2, 1))) - ((a.getElement(0, 1)) * (a.getElement(2, 0)))));
     b.setElement(2, 0, (((a.getElement(0, 1)) * (a.getElement(1, 2))) - ((a.getElement(0, 2)) * (a.getElement(1, 1)))));
-    b.setElement(2, 1,
-        (-1) * (((a.getElement(0, 0)) * (a.getElement(1, 2))) - ((a.getElement(0, 2)) * (a.getElement(1, 0)))));
+    b.setElement(2, 1, (-1) * (((a.getElement(0, 0)) * (a.getElement(1, 2))) - ((a.getElement(0, 2)) * (a.getElement(1, 0)))));
     b.setElement(2, 2, (((a.getElement(0, 0)) * (a.getElement(1, 1))) - ((a.getElement(0, 1)) * (a.getElement(1, 0)))));
 
     b.transpose();
-    b.setScale((1.0 / (a.determinantLU())));
+    b.setScale((1.0 / (a.determinantLu())));
 
     return b;
   }
@@ -695,32 +684,23 @@ public class Solid extends AnalysisModel implements Serializable {
     te.setElement(3, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
     te.setElement(3, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
     te.setElement(3, 2, 2.0 * eigenVectors.getElement(0, 2) * eigenVectors.getElement(1, 2));
-    te.setElement(3, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1)
-        + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
-    te.setElement(3, 4, eigenVectors.getElement(0, 2) * eigenVectors.getElement(1, 0)
-        + eigenVectors.getElement(1, 2) * eigenVectors.getElement(0, 0));
-    te.setElement(3, 5, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 2)
-        + eigenVectors.getElement(1, 1) * eigenVectors.getElement(0, 2));
+    te.setElement(3, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+    te.setElement(3, 4, eigenVectors.getElement(0, 2) * eigenVectors.getElement(1, 0) + eigenVectors.getElement(1, 2) * eigenVectors.getElement(0, 0));
+    te.setElement(3, 5, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 2) + eigenVectors.getElement(1, 1) * eigenVectors.getElement(0, 2));
 
     te.setElement(4, 0, 2.0 * eigenVectors.getElement(2, 0) * eigenVectors.getElement(0, 0));
     te.setElement(4, 1, 2.0 * eigenVectors.getElement(2, 1) * eigenVectors.getElement(0, 1));
     te.setElement(4, 2, 2.0 * eigenVectors.getElement(2, 2) * eigenVectors.getElement(0, 2));
-    te.setElement(4, 3, eigenVectors.getElement(2, 0) * eigenVectors.getElement(0, 1)
-        + eigenVectors.getElement(0, 0) * eigenVectors.getElement(2, 1));
-    te.setElement(4, 4, eigenVectors.getElement(2, 2) * eigenVectors.getElement(0, 0)
-        + eigenVectors.getElement(0, 2) * eigenVectors.getElement(2, 0));
-    te.setElement(4, 5, eigenVectors.getElement(2, 1) * eigenVectors.getElement(0, 2)
-        + eigenVectors.getElement(0, 1) * eigenVectors.getElement(2, 2));
+    te.setElement(4, 3, eigenVectors.getElement(2, 0) * eigenVectors.getElement(0, 1) + eigenVectors.getElement(0, 0) * eigenVectors.getElement(2, 1));
+    te.setElement(4, 4, eigenVectors.getElement(2, 2) * eigenVectors.getElement(0, 0) + eigenVectors.getElement(0, 2) * eigenVectors.getElement(2, 0));
+    te.setElement(4, 5, eigenVectors.getElement(2, 1) * eigenVectors.getElement(0, 2) + eigenVectors.getElement(0, 1) * eigenVectors.getElement(2, 2));
 
     te.setElement(5, 0, 2.0 * eigenVectors.getElement(1, 0) * eigenVectors.getElement(2, 0));
     te.setElement(5, 1, 2.0 * eigenVectors.getElement(1, 1) * eigenVectors.getElement(2, 1));
     te.setElement(5, 2, 2.0 * eigenVectors.getElement(1, 2) * eigenVectors.getElement(2, 2));
-    te.setElement(5, 3, eigenVectors.getElement(1, 0) * eigenVectors.getElement(2, 1)
-        + eigenVectors.getElement(2, 0) * eigenVectors.getElement(1, 1));
-    te.setElement(5, 4, eigenVectors.getElement(1, 2) * eigenVectors.getElement(2, 0)
-        + eigenVectors.getElement(2, 2) * eigenVectors.getElement(1, 0));
-    te.setElement(5, 5, eigenVectors.getElement(1, 1) * eigenVectors.getElement(2, 2)
-        + eigenVectors.getElement(2, 1) * eigenVectors.getElement(1, 2));
+    te.setElement(5, 3, eigenVectors.getElement(1, 0) * eigenVectors.getElement(2, 1) + eigenVectors.getElement(2, 0) * eigenVectors.getElement(1, 1));
+    te.setElement(5, 4, eigenVectors.getElement(1, 2) * eigenVectors.getElement(2, 0) + eigenVectors.getElement(2, 2) * eigenVectors.getElement(1, 0));
+    te.setElement(5, 5, eigenVectors.getElement(1, 1) * eigenVectors.getElement(2, 2) + eigenVectors.getElement(2, 1) * eigenVectors.getElement(1, 2));
 
     return te;
   }
@@ -758,6 +738,7 @@ public class Solid extends AnalysisModel implements Serializable {
   }
 
   /**
+   * Returns deviatoric internal variable.
    * @param e e
    * @param b b
    * @return deviatoric internal variable
@@ -776,7 +757,6 @@ public class Solid extends AnalysisModel implements Serializable {
 
   /**
    * Returns the Lame's First Parameter for Solid.
-   * 
    * @param e elastic modulus
    * @param v Poisson
    * @return Lame's First Parameter
@@ -799,7 +779,7 @@ public class Solid extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public IVector getdJ2dSIG(IVector s) {
+  public IVector getdJ2dSig(IVector s) {
     IVector derivate = new IVector(6);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -830,7 +810,7 @@ public class Solid extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public IVector getdJ3dSIG(IVector s) {
+  public IVector getdJ3dSig(IVector s) {
     IVector derivate = new IVector(6);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -839,12 +819,9 @@ public class Solid extends AnalysisModel implements Serializable {
     double s4 = s.getElement(4);
     double s5 = s.getElement(5);
 
-    double dJ3dsx = (4.0 * s1 * s2 + 2.0 * s0 * (s0 - s1 - s2) - s1 * s1 - s2 * s2
-        + 3.0 * (s3 * s3 + s4 * s4 - 2.0 * s5 * s5)) / 9.0;
-    double dJ3dsy = (4.0 * s0 * s2 + 2.0 * s1 * (s1 - s0 - s2) - s0 * s0 - s2 * s2
-        + 3.0 * (s3 * s3 + s5 * s5 - 2.0 * s4 * s4)) / 9.0;
-    double dJ3dsz = (4.0 * s0 * s1 + 2.0 * s2 * (s2 - s0 - s1) - s0 * s0 - s1 * s1
-        + 3.0 * (s4 * s4 + s5 * s5 - 2.0 * s3 * s3)) / 9.0;
+    double dJ3dsx = (4.0 * s1 * s2 + 2.0 * s0 * (s0 - s1 - s2) - s1 * s1 - s2 * s2 + 3.0 * (s3 * s3 + s4 * s4 - 2.0 * s5 * s5)) / 9.0;
+    double dJ3dsy = (4.0 * s0 * s2 + 2.0 * s1 * (s1 - s0 - s2) - s0 * s0 - s2 * s2 + 3.0 * (s3 * s3 + s5 * s5 - 2.0 * s4 * s4)) / 9.0;
+    double dJ3dsz = (4.0 * s0 * s1 + 2.0 * s2 * (s2 - s0 - s1) - s0 * s0 - s1 * s1 + 3.0 * (s4 * s4 + s5 * s5 - 2.0 * s3 * s3)) / 9.0;
     double dJ3dsxy = (s3 * (s0 + s1 - 2.0 * s2) + 3.0 * s4 * s5) * 2.0 / 3.0;
     double dJ3dsxz = (s4 * (s0 + s2 - 2.0 * s1) + 3.0 * s3 * s5) * 2.0 / 3.0;
     double dJ3dsyz = (s5 * (s1 + s2 - 2.0 * s0) + 3.0 * s3 * s4) * 2.0 / 3.0;
@@ -864,7 +841,7 @@ public class Solid extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public IVector getdI1dSIG(IVector s) {
+  public IVector getdI1dSig(IVector s) {
     IVector derivate = new IVector(3);
     derivate.setElement(0, 1.0);
     derivate.setElement(1, 1.0);
@@ -884,7 +861,7 @@ public class Solid extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public IVector getdI2dSIG(IVector s) {
+  public IVector getdI2dSig(IVector s) {
     IVector derivate = new IVector(6);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -914,7 +891,7 @@ public class Solid extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public IVector getdI3dSIG(IVector s) {
+  public IVector getdI3dSig(IVector s) {
     IVector derivate = new IVector(6);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -933,7 +910,7 @@ public class Solid extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -943,9 +920,9 @@ public class Solid extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -953,7 +930,7 @@ public class Solid extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -966,7 +943,7 @@ public class Solid extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Dz")) {
       b = true;
@@ -975,7 +952,7 @@ public class Solid extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
@@ -1004,7 +981,6 @@ public class Solid extends AnalysisModel implements Serializable {
     int nNos = d.getNumCol();
     IMatrix invertJacobian;
     IMatrix dG = new IMatrix(3, d.getNumCol());
-    IMatrix b = new IMatrix(9, (3 * nNos));
     IMatrix bTilde = new IMatrix(3, 3 * nNos - 2);
 
     invertJacobian = this.invertJacobian(this.getJacobian(d, c));
@@ -1016,6 +992,7 @@ public class Solid extends AnalysisModel implements Serializable {
       bTilde.setElement(2, 3 * i, dG.getElement(2, i)); // dw/dz
     }
 
+    IMatrix b = new IMatrix(9, (3 * nNos));
     bTilde.copySubMatrix(0, 0, 3, 3 * nNos - 2, 0, 0, b);
     bTilde.copySubMatrix(0, 0, 3, 3 * nNos - 2, 3, 1, b);
     bTilde.copySubMatrix(0, 0, 3, 3 * nNos - 2, 6, 2, b);
@@ -1131,4 +1108,9 @@ public class Solid extends AnalysisModel implements Serializable {
     temperatureAffectedInternalVariables.addPointValue(false);
     return temperatureAffectedInternalVariables;
   }
+  
+  public Tensor getDualInternalVariablesOperatorTensorExpanded(Tensor s) {
+    return s;
+  }
+
 }

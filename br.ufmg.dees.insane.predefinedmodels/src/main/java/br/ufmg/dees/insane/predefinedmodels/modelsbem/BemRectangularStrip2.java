@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
@@ -52,10 +52,10 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemRectangularStrip2 class.
+ **/
 public class BemRectangularStrip2 extends BemModelInstance {
-
-  // ----------------------------------------------
 
   private static double a = 1000.0;
 
@@ -80,13 +80,8 @@ public class BemRectangularStrip2 extends BemModelInstance {
 
   private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
 
-  // ---------------------------------------------------------------------------------------------------------------
-  // ---------------------------------------------------------------------------------------------------------------
-  // ---------------------------------------------------------------------------------------------------------------
-
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ---------------------------------------------------------------------------------------------------------------
     // The essential boundary conditions should not be changed here.
@@ -114,29 +109,29 @@ public class BemRectangularStrip2 extends BemModelInstance {
     // Instantiating geometry edges:
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
-    GeometryEdge edgeEF = new GeometryLine("edgeEF", Mesh.BPV_TF, e, f, nunFactorlessElementsH, Shapes.LINEAR);
-    edgesGeometryI.add(edgeEF);
-    GeometryEdge edgeFA = new GeometryLine("edgeFA", Mesh.BPV_TF, f, a, nunFactorlessElementsH, Shapes.LINEAR);
-    edgesGeometryI.add(edgeFA);
-    GeometryEdge edgeAB = new GeometryLine("edgeAB", Mesh.BPV_FF, a, b, nunFactorlessElementsL, Shapes.LINEAR);
-    edgesGeometryI.add(edgeAB);
-    GeometryEdge edgeBC = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, nunFactorlessElementsH, Shapes.LINEAR);
-    edgesGeometryI.add(edgeBC);
-    GeometryEdge edgeCD = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, nunFactorlessElementsH, Shapes.LINEAR);
-    edgesGeometryI.add(edgeCD);
-    GeometryEdge edgeDE = new GeometryLine("edgeDE", Mesh.BPV_FF, d, e, nunFactorlessElementsL, Shapes.LINEAR);
-    edgesGeometryI.add(edgeDE);
+    GeometryEdge edgeEf = new GeometryLine("edgeEF", Mesh.BPV_TF, e, f, nunFactorlessElementsH, Shapes.LINEAR);
+    edgesGeometryI.add(edgeEf);
+    GeometryEdge edgeFa = new GeometryLine("edgeFA", Mesh.BPV_TF, f, a, nunFactorlessElementsH, Shapes.LINEAR);
+    edgesGeometryI.add(edgeFa);
+    GeometryEdge edgeAb = new GeometryLine("edgeAB", Mesh.BPV_FF, a, b, nunFactorlessElementsL, Shapes.LINEAR);
+    edgesGeometryI.add(edgeAb);
+    GeometryEdge edgeBc = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, nunFactorlessElementsH, Shapes.LINEAR);
+    edgesGeometryI.add(edgeBc);
+    GeometryEdge edgeCd = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, nunFactorlessElementsH, Shapes.LINEAR);
+    edgesGeometryI.add(edgeCd);
+    GeometryEdge edgeDe = new GeometryLine("edgeDE", Mesh.BPV_FF, d, e, nunFactorlessElementsL, Shapes.LINEAR);
+    edgesGeometryI.add(edgeDe);
 
-    GeometryEdge iEdgeFC = new GeometryLine("iEdgeFC", f, c, nunFactorlessElementsL, Shapes.LINEAR);
-    edgesGeometryI.add(iEdgeFC);
+    GeometryEdge iEdgeFc = new GeometryLine("iEdgeFC", f, c, nunFactorlessElementsL, Shapes.LINEAR);
+    edgesGeometryI.add(iEdgeFc);
 
     // Instantiating geometry surfaces:
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
-    GeometrySurface iSurfaceABCF = new GeometrySurface("iSurfaceABCF", edgeAB, edgeBC, iEdgeFC, edgeFA, +1, +1, -1, +1);
-    surfacesGeometryI.add(iSurfaceABCF);
-    GeometrySurface iSurfaceFCDE = new GeometrySurface("iSurfaceFCDE", iEdgeFC, edgeCD, edgeDE, edgeEF, +1, +1, +1, +1);
-    surfacesGeometryI.add(iSurfaceFCDE);
+    GeometrySurface iSurfaceAbcf = new GeometrySurface("iSurfaceABCF", edgeAb, edgeBc, iEdgeFc, edgeFa, +1, +1, -1, +1);
+    surfacesGeometryI.add(iSurfaceAbcf);
+    GeometrySurface iSurfaceFcde = new GeometrySurface("iSurfaceFCDE", iEdgeFc, edgeCd, edgeDe, edgeEf, +1, +1, +1, +1);
+    surfacesGeometryI.add(iSurfaceFcde);
 
     // Instantiating geometry to mesh:
 
@@ -149,8 +144,7 @@ public class BemRectangularStrip2 extends BemModelInstance {
   public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
 
     BemModel model = mesh.get(0).getModel();
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height),
-        Mesh.BPV_TT);
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height), Mesh.BPV_TT);
 
   }
 
@@ -182,14 +176,12 @@ public class BemRectangularStrip2 extends BemModelInstance {
   public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
 
     ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeAB", edgesGeometryI), Solver.getBoundaryLambda());
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeBC", edgesGeometryI), Solver.getBoundaryLambda());
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeCD", edgesGeometryI), Solver.getBoundaryLambda());
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeDE", edgesGeometryI), Solver.getBoundaryLambda());
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeEF", edgesGeometryI), Solver.getBoundaryLambda(),
-        Solver.getBoundaryLambda(), 1.);
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeFA", edgesGeometryI), 1.,
-        Solver.getBoundaryLambda(), Solver.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeAB", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeBC", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeCD", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeDE", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeEF", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda(), SolverPreDefinedModel.getBoundaryLambda(), 1.);
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeFA", edgesGeometryI), 1., SolverPreDefinedModel.getBoundaryLambda(), SolverPreDefinedModel.getBoundaryLambda());
 
   }
 
@@ -200,48 +192,43 @@ public class BemRectangularStrip2 extends BemModelInstance {
 
     switch (load) {
 
-    case UNIFORM_TRACTION_I: // Should not be altered.
+      case UNIFORM_TRACTION_I: // Should not be altered.
 
-      double[] dLoadUTp = new double[] { +q, 0.0 };
+        double[] dLoadUTp = new double[] { +q, 0.0 };
 
-      BemLoadings.applyConstantLoad(dLoadUTp, Geometry.getGeometryEdge("edgeBC", mesh.get(0).getEdgesGeometry()),
-          model);
-      BemLoadings.applyConstantLoad(dLoadUTp, Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()),
-          model);
+        BemLoadings.applyConstantLoad(dLoadUTp, Geometry.getGeometryEdge("edgeBC", mesh.get(0).getEdgesGeometry()), model);
+        BemLoadings.applyConstantLoad(dLoadUTp, Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()), model);
 
-      break;
+        break;
 
-    case UNIFORM_TRACTION_III: // Should not be altered.
+      case UNIFORM_TRACTION_III: // Should not be altered.
 
-      double[] qLoadUDS = new double[] { q, 2. * q, 0. };
-      BemLoadings.applyConstantLoadOnDomain(qLoadUDS, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+        double[] qLoadUds = new double[] { q, 2. * q, 0. };
+        BemLoadings.applyConstantLoadOnDomain(qLoadUds, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 
-      break;
+        break;
 
-    case PURE_BENDING_I: // Should not be altered. ( Prescribed linear varying
-                         // horizontal TRACTION along vertical boundaries. )
+      case PURE_BENDING_I: // Should not be altered. ( Prescribed linear varying horizontal TRACTION along vertical boundaries. )
 
-      double[] pbILoadPBp = new double[] { +q, 0. };
-      double[] pbILoadPBn = new double[] { 0., 0. };
-      double[] pbILoadPBm = new double[] { -q, 0. };
+        double[] pbILoadPBp = new double[] { +q, 0. };
+        double[] pbILoadPBn = new double[] { 0., 0. };
+        double[] pbILoadPBm = new double[] { -q, 0. };
 
-      BemLoadings.applyLinearVaryingLoadOnEdge(pbILoadPBp, pbILoadPBn,
-          Geometry.getGeometryEdge("edgeBC", mesh.get(0).getEdgesGeometry()), model);
-      BemLoadings.applyLinearVaryingLoadOnEdge(pbILoadPBn, pbILoadPBm,
-          Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()), model);
+        BemLoadings.applyLinearVaryingLoadOnEdge(pbILoadPBp, pbILoadPBn, Geometry.getGeometryEdge("edgeBC", mesh.get(0).getEdgesGeometry()), model);
+        BemLoadings.applyLinearVaryingLoadOnEdge(pbILoadPBn, pbILoadPBm, Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()), model);
 
-      break;
+        break;
 
-    case CUSTOMIZED: // Do all changes and tests in loading conditions here:
+      case CUSTOMIZED: // Do all changes and tests in loading conditions here:
 
-      // -----------------------------------------------------------------------------------
-      // -----------------------------------------------------------------------------------
+        // -----------------------------------------------------------------------------------
+        // -----------------------------------------------------------------------------------
 
-      break;
+        break;
 
-    default:
-      System.out.print("\n Could not apply load. \n\n");
-      throw new UnsupportedOperationException();
+      default:
+        System.out.print("\n Could not apply load. \n\n");
+        throw new UnsupportedOperationException();
     }
 
   }
@@ -311,16 +298,16 @@ public class BemRectangularStrip2 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       MaterialSelector.setLinearElastic(model, 0, dE, dNu);
       return true;
     }
-    if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
       MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
       MaterialSelector.setLinearVonMises(model, 1, dE, dNu, matVonParams1);
       return true;
     }
-    if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
       MaterialSelector.setExponentialMazarsLemaitre(model, 0, dE, dNu, matMazParams0);
       MaterialSelector.setExponentialMazarsLemaitre(model, 1, dE, dNu, matMazParams1);
       return true;
@@ -333,7 +320,7 @@ public class BemRectangularStrip2 extends BemModelInstance {
   @Override
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
-    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
       IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
       return true;
     }

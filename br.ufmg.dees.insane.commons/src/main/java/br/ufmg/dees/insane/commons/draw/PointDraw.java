@@ -39,6 +39,8 @@ import java.awt.Shape;
 import java.awt.geom.GeneralPath;
 
 /**
+ * PointDraw class.
+ * 
  * @author Samuel Penna, Carlos Belem
  * @since September 2008
  * @version 11/02/2009
@@ -81,7 +83,6 @@ public class PointDraw extends Draw {
   public void draw(GL2 gl) {
     if (!isSelected) {
       gl.glEnable(GL2.GL_DEPTH_TEST);
-      // gl.glLoadName(label);
       gl.glPointSize(size);
       gl.glBegin(GL2.GL_POINTS);
       float[] colors = new float[3];
@@ -93,9 +94,9 @@ public class PointDraw extends Draw {
       gl.glVertex3d(x, y, z);
       gl.glEnd();
       gl.glDisable(GL2.GL_DEPTH_TEST);
-      gl.glFlush();
+      // gl.glFlush();
     } else {
-
+      // does nothing
     }
 
   }
@@ -114,6 +115,12 @@ public class PointDraw extends Draw {
     return shape.contains(p);
   }
 
+  /**
+   * Returns if the given point is contained.
+   * 
+   * @param p the point to be checked
+   * @return if the given point is contained
+   */
   public boolean contains(IPoint3d p) {
     boolean control = false;
 

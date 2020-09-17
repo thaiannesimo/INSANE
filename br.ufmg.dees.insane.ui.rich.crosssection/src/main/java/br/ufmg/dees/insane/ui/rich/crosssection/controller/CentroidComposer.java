@@ -136,6 +136,11 @@ public class CentroidComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
 
   }
@@ -200,6 +205,7 @@ public class CentroidComposer implements Composable {
   }
 
   /**
+   * Returns the crossSection.
    * @return the crossSection
    */
   public CrossSectionGeometricModel getCrossSection() {
@@ -207,6 +213,7 @@ public class CentroidComposer implements Composable {
   }
 
   /**
+   * Sets the crossSection.
    * @param crossSection the crossSection to set
    */
   public void setCrossSection(CrossSectionGeometricModel crossSection) {
@@ -241,6 +248,7 @@ public class CentroidComposer implements Composable {
   }
 
   /**
+   * Returns the discreteCrossSectionModel.
    * @return the discreteCrossSectionModel
    */
   public DiscreteCrossSectionModel getDiscreteCrossSection() {
@@ -248,6 +256,7 @@ public class CentroidComposer implements Composable {
   }
 
   /**
+   * Sets the discreteCrossSectionModel.
    * @param discreteCrossSection the discreteCrossSectionModel to set
    */
   public void setDiscreteCrossSectionModel(DiscreteCrossSectionModel discreteCrossSection) {
@@ -255,6 +264,7 @@ public class CentroidComposer implements Composable {
   }
 
   /**
+   * Returns the controller.
    * @return the controller
    */
   public Controller getController() {
@@ -262,18 +272,11 @@ public class CentroidComposer implements Composable {
   }
 
   /**
+   * Sets the controller.
    * @param controller the controller to set
    */
   public void setController(Controller controller) {
     this.controller = controller;
-  }
-
-  /**
-   * @param p the point
-   */
-  public void select(IPoint3d p) {
-    // TODO Auto-generated method stub
-
   }
 
 }

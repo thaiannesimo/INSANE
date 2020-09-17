@@ -78,7 +78,7 @@ public class ColorsPalette32ChooserDialog extends JDialog {
   public ColorsPalette32ChooserDialog(GeneralInternalInterfacePostp parent, ViewState vs) {
     this.parent = parent;
     this.state = vs;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    this.bundle = ResourceBundle.getBundle("UiRichPostp",
         parent.getOwner().getLocale());
     Image ico = Toolkit.getDefaultToolkit()
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -93,7 +93,7 @@ public class ColorsPalette32ChooserDialog extends JDialog {
     ActionListener list1 = new ChoiceListenerFullPaletteCheckBoxOn();
     full32ColorsPaletteCheckBox.setText(bundle.getString("dlgFull32PaletteCheckBox"));
     full32ColorsPaletteCheckBox.addActionListener(list1);
-    ActionListener list2 = new ChoiceListenerBWRPaletteCheckBoxOn();
+    ActionListener list2 = new ChoiceListenerBwrPaletteCheckBoxOn();
     bwr32ColorsPaletteCheckBox.setText(bundle.getString("dlgRWB32PaletteCheckBox"));
     bwr32ColorsPaletteCheckBox.addActionListener(list2);
     ActionListener list3 = new ChoiceListenerGrayScalePaletteCheckBoxOn();
@@ -102,9 +102,6 @@ public class ColorsPalette32ChooserDialog extends JDialog {
 
     okButton = new JButton(bundle.getString("dlgOK2"));
     cancelButton = new JButton(bundle.getString("dlgCancel2"));
-
-    ColorsPalete32Panel colors = new ColorsPalete32Panel();
-    Line32ColorsPanel line = new Line32ColorsPanel();
 
     okButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
@@ -119,11 +116,16 @@ public class ColorsPalette32ChooserDialog extends JDialog {
       }
     });
 
+    ColorsPalete32Panel colors = new ColorsPalete32Panel();
+    
     contentPane.setLayout(null);
     addComponent(contentPane, colors, 20, 5, 400, 200);
     addComponent(contentPane, this.full32ColorsPaletteCheckBox, 20, 210, 130, 30);
     addComponent(contentPane, this.bwr32ColorsPaletteCheckBox, 160, 210, 130, 30);
     addComponent(contentPane, this.grayScale32ColorsPaletteCheckBox, 300, 210, 130, 30);
+    
+    Line32ColorsPanel line = new Line32ColorsPanel();
+    
     addComponent(contentPane, line, 0, 250, 500, 10);
     addComponent(contentPane, okButton, 110, 265, 80, 30);
     addComponent(contentPane, cancelButton, 200, 265, 85, 30);
@@ -204,7 +206,7 @@ public class ColorsPalette32ChooserDialog extends JDialog {
   /**
    * Auxiliary class.
    */
-  private class ChoiceListenerBWRPaletteCheckBoxOn implements ActionListener {
+  private class ChoiceListenerBwrPaletteCheckBoxOn implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent event) {
       if (bwr32ColorsPaletteCheckBox.isSelected()) {
@@ -228,63 +230,64 @@ public class ColorsPalette32ChooserDialog extends JDialog {
       }
     }
   }
+
+  /**
+   * Inner class to draw 32 colors palette.
+   * 
+   * @author Samuel Silva Penna
+   * 
+   */
+  class ColorsPalete32Panel extends JPanel {
+    private static final long serialVersionUID = 1L;
+  
+    @Override
+    public void paintComponent(Graphics g) {
+      LinkedList<Color> palete = ColorsPalette.colorsPaletteFull32();
+      int deltaY = 0;
+      for (int i = 0; i < palete.size(); i++) {
+        g.setColor(palete.get(i));
+        g.fillRect(0, deltaY, 40, 6);
+        deltaY += 6;
+      }
+      g.setColor(Color.BLACK);
+      g.drawRect(0, 0, 40, 192);
+  
+      palete = ColorsPalette.colorsPaletteBwr32();
+      deltaY = 0;
+      for (int i = 0; i < palete.size(); i++) {
+        g.setColor(palete.get(i));
+        g.fillRect(140, deltaY, 40, 6);
+        deltaY += 6;
+      }
+      g.setColor(Color.BLACK);
+      g.drawRect(140, 0, 40, 192);
+  
+      palete = ColorsPalette.colorsPaletteGrayScale32();
+      deltaY = 0;
+      for (int i = 0; i < palete.size(); i++) {
+        g.setColor(palete.get(i));
+        g.fillRect(280, deltaY, 40, 6);
+        deltaY += 6;
+      }
+      g.setColor(Color.BLACK);
+      g.drawRect(280, 0, 40, 192);
+    }
+  } // end of this class
+  
+  /**
+   * Auxiliary class.
+   * 
+   * @author Samuel Silva Penna
+   * 
+   */
+  class Line32ColorsPanel extends JPanel {
+    private static final long serialVersionUID = 1L;
+  
+    @Override
+    public void paintComponent(Graphics g) {
+      g.setColor(Color.GRAY);
+      g.drawLine(0, 0, 1000, 0);
+    }
+  } // end of this class
+
 } // end of ColorsPalete32Chooser
-
-/**
- * Inner class to draw 32 colors palette.
- * 
- * @author Samuel Silva Penna
- * 
- */
-class ColorsPalete32Panel extends JPanel {
-  private static final long serialVersionUID = 1L;
-
-  @Override
-  public void paintComponent(Graphics g) {
-    LinkedList<Color> palete = ColorsPalette.colorsPaletteFull32();
-    int deltaY = 0;
-    for (int i = 0; i < palete.size(); i++) {
-      g.setColor(palete.get(i));
-      g.fillRect(0, deltaY, 40, 6);
-      deltaY += 6;
-    }
-    g.setColor(Color.BLACK);
-    g.drawRect(0, 0, 40, 192);
-
-    palete = ColorsPalette.colorsPaletteBWR32();
-    deltaY = 0;
-    for (int i = 0; i < palete.size(); i++) {
-      g.setColor(palete.get(i));
-      g.fillRect(140, deltaY, 40, 6);
-      deltaY += 6;
-    }
-    g.setColor(Color.BLACK);
-    g.drawRect(140, 0, 40, 192);
-
-    palete = ColorsPalette.colorsPaletteGrayScale32();
-    deltaY = 0;
-    for (int i = 0; i < palete.size(); i++) {
-      g.setColor(palete.get(i));
-      g.fillRect(280, deltaY, 40, 6);
-      deltaY += 6;
-    }
-    g.setColor(Color.BLACK);
-    g.drawRect(280, 0, 40, 192);
-  }
-} // end of this class
-
-/**
- * Auxiliary class.
- * 
- * @author Samuel Silva Penna
- * 
- */
-class Line32ColorsPanel extends JPanel {
-  private static final long serialVersionUID = 1L;
-
-  @Override
-  public void paintComponent(Graphics g) {
-    g.setColor(Color.GRAY);
-    g.drawLine(0, 0, 1000, 0);
-  }
-} // end of this class

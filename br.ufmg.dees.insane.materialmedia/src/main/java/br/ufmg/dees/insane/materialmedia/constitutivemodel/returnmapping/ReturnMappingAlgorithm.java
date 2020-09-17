@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -35,10 +35,8 @@ import java.util.HashMap;
 
 /**
  * A class representing a return Mapping Algorithm.
- * 
  * @author Danilo Bento Oliveira, Samuel Silva Penna;
  * @since Abril 2015
- *
  */
 public abstract class ReturnMappingAlgorithm {
 
@@ -46,7 +44,6 @@ public abstract class ReturnMappingAlgorithm {
 
   /**
    * Returns the label of this ReturnMappingAlgorithm.
-   * 
    * @return Returns the label.
    */
   public String getLabel() {
@@ -54,6 +51,7 @@ public abstract class ReturnMappingAlgorithm {
   }
 
   /**
+   * Sets Label.
    * @param label the label to set
    */
 
@@ -63,7 +61,6 @@ public abstract class ReturnMappingAlgorithm {
 
   /**
    * Return Mapping Algorithm algorithm.
-   * 
    * @param e strain vector
    * @param filter the filter to set
    * @param am am
@@ -72,12 +69,11 @@ public abstract class ReturnMappingAlgorithm {
    * @param previous pr
    * @throws ReturnNotAchieved exception
    */
-  public abstract void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am,
-      Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved;
+  public abstract void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)
+      throws ReturnNotAchieved;
 
   /**
    * The method is a factory of the INSANE analysis models.
-   * 
    * @param rm an string Identifying an analysis model.
    * @return a instance of an specified analysis model.
    */
@@ -102,31 +98,29 @@ public abstract class ReturnMappingAlgorithm {
   }
 
   /**
-   * Checks if an given returnMappingAlgorithm is combinable with this
-   * constitutive model.
-   * 
+   * Checks if an given returnMappingAlgorithm is combinable with this constitutive model.
    * @param am The analysis model to be checked.
-   * @return Returns true if the analysis model is combinable with this
-   *         constitutive model.
+   * @return Returns true if the analysis model is combinable with this constitutive model.
    */
   public boolean isCombinable(AnalysisModel am) {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
 
-}
-
-/**
- * @author Samuel Silva Penna A class for a exception.
- */
-final class ReturnNotAchieved extends Exception {
-  private static final long serialVersionUID = 1L;
-
   /**
-   * Constructor.
-   * 
-   * @param message message
+   * ReturnNotAchieved.
+   * @author Samuel Silva Penna A class for a exception.
    */
-  ReturnNotAchieved(String message) {
-    super("Return not achieved with the " + message + " algorithm");
+  final class ReturnNotAchieved extends Exception {
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * Constructor.
+     * @param message message
+     */
+    ReturnNotAchieved(String message) {
+      super("Return not achieved with the " + message + " algorithm");
+    }
+
   }
+
 }

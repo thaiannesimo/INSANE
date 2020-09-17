@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * Test class for OneDimensionalContact_3DOF.
- * 
  * @author Saulo Silvestre de Castro
  * @since Agosto 2012
  */
@@ -67,8 +66,7 @@ public class LineContactSolidTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d,
-   * IMatrix d2, IVector n, IMatrix c).
+   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c).
    */
   public void testGetInternalVariablesOperator() {
 
@@ -104,8 +102,7 @@ public class LineContactSolidTest extends TestCase {
   }
 
   /**
-   * Class under test for double getIntegrationFactor(IVector n, IMatrix
-   * cN,GeometricProperties gps).
+   * Class under test for double getIntegrationFactor(IVector n, IMatrix cN,GeometricProperties gps).
    */
   public void testGetJacobianTransformation() {
     double j = 0.866025403785;
@@ -114,11 +111,9 @@ public class LineContactSolidTest extends TestCase {
   }
 
   /**
-   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix
-   * cN).
+   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix cN).
    */
   public void testGetTransformationMatrix() {
-    IMatrix t = new IMatrix(cN.getNumRow() * 3, cN.getNumRow() * 3);
 
     double l = 0.577350269189;
     double m = 0.577350269189;
@@ -139,6 +134,7 @@ public class LineContactSolidTest extends TestCase {
     tn.setElement(2, 1, -m * n / d);
     tn.setElement(2, 2, d);
 
+    IMatrix t = new IMatrix(cN.getNumRow() * 3, cN.getNumRow() * 3);
     t.add(tn, 0, 0);
     t.add(tn, 3, 3);
     t.add(tn, 6, 6);
@@ -153,8 +149,7 @@ public class LineContactSolidTest extends TestCase {
   }
 
   /**
-   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d,
-   * IVector n, IMatrix c).
+   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c).
    */
   public void testGetStateVariablesOperator() {
 
@@ -231,4 +226,5 @@ public class LineContactSolidTest extends TestCase {
       }
     }
   }
+  
 }

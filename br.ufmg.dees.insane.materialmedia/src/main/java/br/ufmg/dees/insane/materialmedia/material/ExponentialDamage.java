@@ -28,8 +28,9 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -39,7 +40,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Damage Material.
- * 
  * @author Samuel Silva Penna
  * @since May 2009
  */
@@ -99,14 +99,14 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
    * Constructs a Concrete bilinear Material.
    */
   public ExponentialDamage() {
-    this.setLabel("ExponentialDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
     variables = new HashMap<String, Object>();
   }
 
   /**
    * Constructs a Concrete bilinear Material and sets its keys.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param ko ko
@@ -115,7 +115,8 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
    * @param betha betha
    */
   public ExponentialDamage(double e0, double ni, double ko, double bth, double alpha, double betha) {
-    this.setLabel("ExponentialDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(8, 1));
     this.setMaterialValues(ExponentialDamage.E0, e0);
     this.setMaterialValues(ExponentialDamage.KAPPA_0, ko);
@@ -193,7 +194,6 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
 
   /**
    * Return an Specified secant material properties.
-   * 
    * @param eps Equivalent Strain.
    * @return an Secant material properties
    */
@@ -225,7 +225,6 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
 
   /**
    * Return an Specified tangent material properties.
-   * 
    * @param eps Equivalent Strain.
    * @return an Tangent material properties
    */
@@ -240,8 +239,7 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
         w = 0.0;
       }
       if (eps > ko) {
-        w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko))))
-            + (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
+        w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko)))) + (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
       }
     }
 
@@ -256,6 +254,14 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
     return w;
   }
 
+  /**
+   * getDamageS.
+   * @param eps eps
+   * @param alpha alpha
+   * @param betha betha
+   * @param ko ko
+   * @return w
+   */
   public double getDamageS(double eps, double alpha, double betha, double ko) {
     double w = 0;
 
@@ -279,6 +285,14 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
     return w;
   }
 
+  /**
+   * getDamageT.
+   * @param eps eps
+   * @param alpha alpha
+   * @param betha betha
+   * @param ko ko
+   * @return w
+   */
   public double getDamageT(double eps, double alpha, double betha, double ko) {
     double w = 0;
 
@@ -287,8 +301,7 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
         w = 0.0;
       }
       if (eps > ko) {
-        w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko))))
-            + (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
+        w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko)))) + (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
       }
     }
 
@@ -310,10 +323,9 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
 
   /**
    * The method return the getZERO.
-   * 
    * @return the zERO
    */
-  public static double getZERO() {
+  public static double getZero() {
     return ZERO;
   }
 
@@ -327,8 +339,8 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
 
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCMSODamageDeBorstFilter) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfoCmSoDamageDeBorstFilter) {
         return true;
       }
     }

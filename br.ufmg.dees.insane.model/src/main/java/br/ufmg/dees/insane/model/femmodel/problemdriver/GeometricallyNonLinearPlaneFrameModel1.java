@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * Problem driver for geometrically non-linear analysis of frame elements.
- * 
  * @author Jonatas Medeiros, Roque Pitangueira
  * @since May 2010, last modified January 2011
  */
@@ -47,16 +46,18 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
   }
 
   /**
+   * getIncrementalC.
    * @param e element
    * @return matrix c
    */
   public IMatrix getIncrementalC(Element e) {
     IMatrix k = new IMatrix(6, 6);
-    k.add(this.getKEFromE1(e), this.getKGFromE1(e));
+    k.add(this.getKeFromE1(e), this.getKgFromE1(e));
     return k;
   }
 
   /**
+   * getF.
    * @param e element
    * @return f
    */
@@ -68,6 +69,7 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
   }
 
   /**
+   * getL0X.
    * @param e element
    * @return l
    */
@@ -78,6 +80,7 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
   }
 
   /**
+   * getL0Y.
    * @param e element
    * @return l
    */
@@ -88,18 +91,20 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
   }
 
   /**
+   * getL0.
    * @param e element
    * @return l
    */
   private double getL0(Element e) {
-    double lOX = this.getL0X(e);
-    double lOY = this.getL0Y(e);
-    double l = Math.pow((lOX * lOX) + (lOY * lOY), 0.5);
+    double l0x = this.getL0X(e);
+    double l0y = this.getL0Y(e);
+    double l = Math.pow((l0x * l0x) + (l0y * l0y), 0.5);
     return l;
 
   }
 
   /**
+   * getL.
    * @param e element
    * @return l
    */
@@ -112,6 +117,7 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
   }
 
   /**
+   * getAlfa.
    * @param e element
    * @return alfa
    */
@@ -141,6 +147,7 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
   }
 
   /**
+   * getAlfaZero.
    * @param e element
    * @return alpha
    */
@@ -169,6 +176,7 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
   }
 
   /**
+   * getTransfomationMatrix.
    * @param e element
    * @return vector f
    */
@@ -198,10 +206,11 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
   }
 
   /**
+   * getKEFromE1.
    * @param e element
    * @return vector f
    */
-  public IMatrix getKEFromE1(Element e) {
+  public IMatrix getKeFromE1(Element e) {
     FrameElement e1 = (FrameElement) e;
 
     IMatrix displacement = e.getCartesianNodalDisplacementsMatrix();
@@ -268,10 +277,11 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
   }
 
   /**
+   * getKgFromE1.
    * @param e element
    * @return matrix
    */
-  public IMatrix getKGFromE1(Element e) {
+  public IMatrix getKgFromE1(Element e) {
     FrameElement e1 = (FrameElement) e;
 
     IMatrix displacement = e.getCartesianNodalDisplacementsMatrix();
@@ -346,6 +356,7 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
   }
 
   /**
+   * getFFromE1.
    * @param e element
    * @return vector f
    */

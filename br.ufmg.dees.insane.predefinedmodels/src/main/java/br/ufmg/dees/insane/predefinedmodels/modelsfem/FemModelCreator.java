@@ -27,57 +27,57 @@
 package br.ufmg.dees.insane.predefinedmodels.modelsfem;
 
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ModelSelector;
 import br.ufmg.dees.insane.solution.Solution;
 
-/** */
+/**
+ * FemModelCreator class.
+ **/
 public class FemModelCreator {
 
   /**
+   * create.
    * @param solution A Solution.
-   * @param discretizationFactor An integer defining the overall discretization
-   *          factor.
+   * @param discretizationFactor An integer defining the overall discretization factor.
    * @param sFactor An integer defining an overall size factor.
    * @return A Model.
    */
   public static FemModel create(Solution solution, int discretizationFactor, int sFactor) {
 
-    FemModel model = new FemModel();
-
-    long startTime = System.currentTimeMillis();
+    final long startTime = System.currentTimeMillis();
     FemModelInstance mI = null;
 
     // ----------------------------------------------------------------
 
-    if (Solver.getProblem().equals(ModelSelector.FEM_PERFORATED_STRIP_4)) {
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_PERFORATED_STRIP_4)) {
       mI = new FemPerfuratedStrip4();
     }
-    if (Solver.getProblem().equals(ModelSelector.FEM_CIRCULAR_NOTCHED_STRIP_4)) {
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_CIRCULAR_NOTCHED_STRIP_4)) {
       mI = new FemCircularNotchedStrip4();
     }
-    if (Solver.getProblem().equals(ModelSelector.FEM_THREE_POINT_BENDING_2)) {
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_THREE_POINT_BENDING_2)) {
       mI = new FemThreePointBending2();
     }
-    if (Solver.getProblem().equals(ModelSelector.FEM_FOUR_POINT_BENDING_TYPE1)) {
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_FOUR_POINT_BENDING_TYPE1)) {
       mI = new FemFourPointBendingType1();
     }
-    if (Solver.getProblem().equals(ModelSelector.FEM_PRESSURIZED_CYLINDER_4)) {
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_PRESSURIZED_CYLINDER_4)) {
       mI = new FemPressurizedCylinder4();
     }
-    if (Solver.getProblem().equals(ModelSelector.FEM_TENSION_TEST_SPECIMEN_4)) {
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_TENSION_TEST_SPECIMEN_4)) {
       mI = new FemTensionTestSpecimen4();
     }
-    if (Solver.getProblem().equals(ModelSelector.FEM_DAMAGED_BEAM)) {
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_DAMAGED_BEAM)) {
       mI = new FemDamagedBeam();
     }
-    if (Solver.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_1)) {
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_1)) {
       mI = new FemRectangularStrip1();
     }
-    if (Solver.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_2)) {
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_2)) {
       mI = new FemRectangularStrip2();
     }
-    if (Solver.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_4)) {
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_4)) {
       mI = new FemRectangularStrip4();
     }
 
@@ -87,15 +87,15 @@ public class FemModelCreator {
       throw new UnsupportedOperationException("\n\nUndefined model for FEM analysis. \n\n");
     }
 
+    FemModel model = new FemModel();
     mI.create(model, solution, discretizationFactor, sFactor);
 
     // ----------------------------------------------------------------
 
     long endTime = System.currentTimeMillis();
     float seconds = (endTime - startTime) / 1000F;
-    if (Solver.getPrint()) {
-      System.out
-          .print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n");
+    if (SolverPreDefinedModel.getPrint()) {
+      System.out.print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n");
     }
 
     return model;

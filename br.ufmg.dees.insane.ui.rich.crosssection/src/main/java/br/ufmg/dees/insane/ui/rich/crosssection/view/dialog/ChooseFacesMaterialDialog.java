@@ -120,7 +120,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (ViewState) ((IView) intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
+    this.bundle = ResourceBundle.getBundle("UiRichCrossSection",
         intFrame.getOwner().getLocale());
     this.selectedFacesList = ((CrossSectionController) ((IView) intFrame.getView()).getController())
         .getSelectedFacesList();
@@ -464,7 +464,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
   } // end of initComponents
 
   /**
-   * This method returns a String array list with the existing materials names.
+   * Returns a String array list with the existing materials names.
    * 
    * @return matList the list of existing materials labels.
    */

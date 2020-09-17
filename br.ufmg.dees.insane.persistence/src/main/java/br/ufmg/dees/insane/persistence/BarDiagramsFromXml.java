@@ -38,8 +38,6 @@ import br.ufmg.dees.insane.util.pointvalues.PointValueArray;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.scalarfunction.Increment;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -48,14 +46,13 @@ import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
  * A class to construct force and displacement diagrams from XML file data.
- * 
  * @author Pitangueira, Roque
  * @since 15.05.2011
  * @version 1.0
- * @see IVector, PointValues, PointValueArray, OMElement
- *
  */
 public class BarDiagramsFromXml {
 
@@ -67,7 +64,6 @@ public class BarDiagramsFromXml {
 
   /**
    * Constructs a instance.
-   * 
    * @param xmlFile The xml file
    */
   public BarDiagramsFromXml(String xmlFile) {
@@ -76,6 +72,7 @@ public class BarDiagramsFromXml {
   }
 
   /**
+   * Returns the xmlFile.
    * @return the xmlFile
    */
   public String getXmlFile() {
@@ -83,6 +80,7 @@ public class BarDiagramsFromXml {
   }
 
   /**
+   * Sets the xmlFile.
    * @param xmlFile the xmlFile to set
    */
   public void setXmlFile(String xmlFile) {
@@ -91,7 +89,6 @@ public class BarDiagramsFromXml {
 
   /**
    * Returns a bar deformed shape.
-   * 
    * @param bar The bar label
    * @param displacementDiagrams The displacement diagrams.
    * @return A bar deformed shape.
@@ -104,20 +101,18 @@ public class BarDiagramsFromXml {
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
       // Read "<ElementList ...>"
       OMElement barListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
-      OMElement barElement = this.getOneBarFromXML(bar, barListElement);
+      OMElement barElement = this.getOneBarFromXml(bar, barListElement);
       String analysisModel = barElement.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
       BarDiagrams barDiagram = BarDiagrams.createInstance(analysisModel);
       deformedShape = barDiagram.getDeformedShape(displacementDiagrams);
     } catch (Exception e) {
-      System.out.println(
-          "Error in BarDiagramsFromXML->getDeformedShape(String bar, HashMap<String, ArrayList<IPoint3d>> displacementDiagrams)");
+      System.out.println("Error in BarDiagramsFromXML->getDeformedShape(String bar, HashMap<String, ArrayList<IPoint3d>> displacementDiagrams)");
     }
     return deformedShape;
   }
 
   /**
    * Returns a bar displacement Diagrams.
-   * 
    * @param bar The label of the bar
    * @param forceDiagrams The force diagrams
    * @return A bar displacement Diagrams
@@ -130,7 +125,7 @@ public class BarDiagramsFromXml {
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
       // Read "<ElementList ...>"
       OMElement barListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
-      OMElement barElement = this.getOneBarFromXML(bar, barListElement);
+      OMElement barElement = this.getOneBarFromXml(bar, barListElement);
       String analysisModel = barElement.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
       // get nodes as string
       String incidence = barElement.getFirstChildWithName(new QName(ns, "Incidence")).getText().trim();
@@ -139,8 +134,8 @@ public class BarDiagramsFromXml {
       String finalNode = stk.nextToken();
 
       OMElement nodeListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
-      OMElement iNode = this.getOneNodeFromXML(initialNode, nodeListElement);
-      OMElement fNode = this.getOneNodeFromXML(finalNode, nodeListElement);
+      OMElement iNode = this.getOneNodeFromXml(initialNode, nodeListElement);
+      OMElement fNode = this.getOneNodeFromXml(finalNode, nodeListElement);
 
       // get initial node coordinates
       String sin = iNode.getFirstChildWithName(new QName(ns, "Coord")).getText().trim();
@@ -166,19 +161,17 @@ public class BarDiagramsFromXml {
       dispElem[0] = sDispINode;
       dispElem[1] = sDispFNode;
 
-      IVector dispVector = this.getVectorFromString(dispElem);
-
       // get Cross section properties
       String sectionlabel = barElement.getFirstChildWithName(new QName(ns, "ElmDegenerations")).getText().trim();
       OMElement sectionsElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
-      ArrayList<OMElement> sectionListElement = this.getAllPrescribedSectionFromXML(sectionsElement);
-      OMElement sectionElement = this.getOMElementByLabel(sectionlabel, sectionListElement);
+      ArrayList<OMElement> sectionListElement = this.getAllPrescribedSectionFromXml(sectionsElement);
+      OMElement sectionElement = this.getOmElementByLabel(sectionlabel, sectionListElement);
 
       // get Material properties
       String materialLabel = sectionElement.getFirstChildWithName(new QName(ns, "CSMaterial")).getText().trim();
       OMElement materialsElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
-      ArrayList<OMElement> materialListElement = this.getAllElasticMaterialFromXML(materialsElement);
-      OMElement materialElement = this.getOMElementByLabel(materialLabel, materialListElement);
+      ArrayList<OMElement> materialListElement = this.getAllElasticMaterialFromXml(materialsElement);
+      OMElement materialElement = this.getOmElementByLabel(materialLabel, materialListElement);
 
       // creates a instance of SectionProperties
       OMElement elasticity = materialElement.getFirstChildWithName(new QName(ns, "Elasticity"));
@@ -213,22 +206,18 @@ public class BarDiagramsFromXml {
       }
       SectionProperties secProperties = new SectionProperties(a, dix, diy, diz, e, g);
 
+      IVector dispVector = this.getVectorFromString(dispElem);
       dispDriagram = barDiagram.getDisplacementDiagrams(forceDiagrams, dispVector, secProperties);
     } catch (Exception e) {
-      System.out.println(
-          "Error in BarDiagramsFromXML->getDisplacementDiagram(String bar, HashMap<String, ArrayList<IPoint3d>> forceDiagrams): "
-              + e.getMessage());
+      System.out.println("Error in BarDiagramsFromXML->getDisplacementDiagram(String bar, HashMap<String, ArrayList<IPoint3d>> forceDiagrams): " + e.getMessage());
     }
     return dispDriagram;
   }
 
   /**
-   * 
    * Returns a bar Force Diagrams into a hash.
-   * 
    * @param bar The label of the bar
-   * @param inc The precision of the diagram related to the bar length (in
-   *          percent)
+   * @param inc The precision of the diagram related to the bar length (in percent)
    * @return the bar Force Diagrams.
    */
   public HashMap<String, ISequence> getForceDiagram(String bar, double inc) {
@@ -239,7 +228,7 @@ public class BarDiagramsFromXml {
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
       // Read "<ElementList ...>"
       OMElement barListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
-      OMElement barElement = this.getOneBarFromXML(bar, barListElement);
+      OMElement barElement = this.getOneBarFromXml(bar, barListElement);
       String analysisModel = barElement.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
       // get nodes as string
       String incidence = barElement.getFirstChildWithName(new QName(ns, "Incidence")).getText().trim();
@@ -248,8 +237,8 @@ public class BarDiagramsFromXml {
       String finalNode = stk.nextToken();
 
       OMElement nodeListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
-      OMElement iNode = this.getOneNodeFromXML(initialNode, nodeListElement);
-      OMElement fNode = this.getOneNodeFromXML(finalNode, nodeListElement);
+      OMElement iNode = this.getOneNodeFromXml(initialNode, nodeListElement);
+      OMElement fNode = this.getOneNodeFromXml(finalNode, nodeListElement);
 
       // get initial node coordinates
       String sin = iNode.getFirstChildWithName(new QName(ns, "Coord")).getText().trim();
@@ -276,16 +265,7 @@ public class BarDiagramsFromXml {
       OMElement loadCombination = loadCombElement.getFirstChildWithName(new QName(ns, "LoadCombination"));
 
       // get load cases from the load combination in case
-      ArrayList<OMElement> loadCases = this.getAllValidChild(loadCombination); // each
-                                                                               // load
-                                                                               // case
-                                                                               // has
-                                                                               // one
-                                                                               // loading
-                                                                               // and
-                                                                               // one
-                                                                               // load
-                                                                               // function
+      ArrayList<OMElement> loadCases = this.getAllValidChild(loadCombination); // each load case has one loading and one load function
 
       // get loading list
       OMElement loadingsElement = root.getFirstChildWithName(new QName(ns, "LoadingList"));
@@ -301,12 +281,12 @@ public class BarDiagramsFromXml {
         OMElement lCase = (OMElement) itLoadings.next();
         String loadingLabel = lCase.getAttributeValue(new QName(null, "loading"));
         String functionLabel = lCase.getAttributeValue(new QName(null, "scalarFunction"));
-        OMElement loadind = this.getOMElementByLabel(loadingLabel, loadings);
-        OMElement loadFunction = this.getOMElementByLabel(functionLabel, loadFunctions);
+        OMElement loadind = this.getOmElementByLabel(loadingLabel, loadings);
+        OMElement loadFunction = this.getOmElementByLabel(functionLabel, loadFunctions);
         double loadScale = Double.parseDouble(loadFunction.getFirstChildWithName(new QName(ns, "Amplitude")).getText());
 
         // Add all point Loads on the bar diagrams
-        ArrayList<OMElement> pointLoadsNode = this.getAllPointLoadsFromXML(loadind);
+        ArrayList<OMElement> pointLoadsNode = this.getAllPointLoadsFromXml(loadind);
         if (!(pointLoadsNode == null)) {
           ListIterator<OMElement> itPointLoads = pointLoadsNode.listIterator();
           while (itPointLoads.hasNext()) {
@@ -319,7 +299,7 @@ public class BarDiagramsFromXml {
           }
         }
         // Add all line Loads on the bar diagrams
-        ArrayList<OMElement> lineLoadsNode = this.getAllLineLoadsFromXML(loadind);
+        ArrayList<OMElement> lineLoadsNode = this.getAllLineLoadsFromXml(loadind);
         if (!(lineLoadsNode == null)) {
           ListIterator<OMElement> itLineLoads = lineLoadsNode.listIterator();
           while (itLineLoads.hasNext()) {
@@ -341,7 +321,6 @@ public class BarDiagramsFromXml {
 
   /**
    * Transforms a string in a vector of doubles.
-   * 
    * @param s The string
    * @return A IVector of doubles with the numbers at string.
    */
@@ -357,7 +336,6 @@ public class BarDiagramsFromXml {
 
   /**
    * Transforms an array of strings in a vector of doubles.
-   * 
    * @param sArray The array of strings
    * @return A IVector of doubles with the numbers at string.
    */
@@ -372,7 +350,6 @@ public class BarDiagramsFromXml {
 
   /**
    * Gets the force at the initial node of a bar from a xml file.
-   * 
    * @param omElement The xml element with teh bar
    * @return The force at the initial node of a bar from a xml file
    */
@@ -386,7 +363,6 @@ public class BarDiagramsFromXml {
 
   /**
    * Gets the line load on a bar from a xml file.
-   * 
    * @param omElement The xml element with the line load
    * @param scale The scale to be applied to load
    * @param ns The name space
@@ -411,7 +387,6 @@ public class BarDiagramsFromXml {
 
   /**
    * Gets the point load on a bar from a xml file.
-   * 
    * @param xmlElement The xml element with the point load
    * @param scale The scale to be applied to load
    * @param ns The name space
@@ -445,12 +420,11 @@ public class BarDiagramsFromXml {
 
   /**
    * Gets all point loads from a list of loads into a xml file.
-   * 
    * @param loadind The list of loads
    * @return All point loads from a list of loads
    */
   @SuppressWarnings("rawtypes")
-  private ArrayList<OMElement> getAllPointLoadsFromXML(OMElement loadind) {
+  private ArrayList<OMElement> getAllPointLoadsFromXml(OMElement loadind) {
     ArrayList<OMElement> list = null;
     if (!(loadind == null)) {
       list = new ArrayList<OMElement>();
@@ -467,12 +441,11 @@ public class BarDiagramsFromXml {
 
   /**
    * Gets all line load from a list of loads into a xml file.
-   * 
    * @param loadind The list of loads
    * @return All line load from a list of loads.
    */
   @SuppressWarnings("rawtypes")
-  private ArrayList<OMElement> getAllLineLoadsFromXML(OMElement loadind) {
+  private ArrayList<OMElement> getAllLineLoadsFromXml(OMElement loadind) {
     ArrayList<OMElement> list = null;
     if (!(loadind == null)) {
       list = new ArrayList<OMElement>();
@@ -489,13 +462,12 @@ public class BarDiagramsFromXml {
 
   /**
    * Gets a node from a list of nodes into a xml file.
-   * 
    * @param node The node label
    * @param nodesElement The list of nodes
    * @return A node from a list of nodes
    */
   @SuppressWarnings("rawtypes")
-  private OMElement getOneNodeFromXML(String node, OMElement nodesElement) {
+  private OMElement getOneNodeFromXml(String node, OMElement nodesElement) {
     OMElement theNode = null;
     if (!(nodesElement == null)) {
       Iterator nodesIter = nodesElement.getChildElements();
@@ -515,20 +487,18 @@ public class BarDiagramsFromXml {
 
   /**
    * Gets a bar from a list of bar into a xml file.
-   * 
    * @param bar The bar label
    * @param barsNode The list of bars
    * @return A bar from a list of bar into a xml file.
    */
   @SuppressWarnings("rawtypes")
-  private OMElement getOneBarFromXML(String bar, OMElement barsNode) {
+  private OMElement getOneBarFromXml(String bar, OMElement barsNode) {
     OMElement theBar = null;
     if (!(barsNode == null)) {
       Iterator elementListIter = barsNode.getChildElements();
       while (elementListIter.hasNext()) {
         OMElement elementNode = (OMElement) elementListIter.next();
-        if (!(elementNode == null) && elementNode.getAttributeValue(new QName(null, "class")).trim()
-            .equals("FrameElement.LinearCubic1DCart")) {
+        if (!(elementNode == null) && elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement.LinearCubic1DCart")) {
           String label = elementNode.getAttributeValue(new QName(null, "label")).trim();
           if (bar.equals(label)) {
             theBar = elementNode;
@@ -542,19 +512,17 @@ public class BarDiagramsFromXml {
 
   /**
    * Gets all materials from a xml file.
-   * 
    * @param materialsNode The material list
    * @return All materials from a xml file.
    */
   @SuppressWarnings("rawtypes")
-  private ArrayList<OMElement> getAllElasticMaterialFromXML(OMElement materialsNode) {
+  private ArrayList<OMElement> getAllElasticMaterialFromXml(OMElement materialsNode) {
     ArrayList<OMElement> materialList = new ArrayList<OMElement>();
     if (!(materialsNode == null)) {
       Iterator materialListIter = materialsNode.getChildElements();
       while (materialListIter.hasNext()) {
         OMElement matNode = (OMElement) materialListIter.next();
-        if (!(matNode == null)
-            && matNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticIsotropic")) {
+        if (!(matNode == null) && matNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticIsotropic")) {
           materialList.add(matNode);
         }
       }
@@ -564,19 +532,17 @@ public class BarDiagramsFromXml {
 
   /**
    * Gets all prescribed cross section from a xml file.
-   * 
    * @param sectionsNode The section list
    * @return All prescribed cross section from a xml file
    */
   @SuppressWarnings("rawtypes")
-  private ArrayList<OMElement> getAllPrescribedSectionFromXML(OMElement sectionsNode) {
+  private ArrayList<OMElement> getAllPrescribedSectionFromXml(OMElement sectionsNode) {
     ArrayList<OMElement> sectionList = new ArrayList<OMElement>();
     if (!(sectionsNode == null)) {
       Iterator secListIter = sectionsNode.getChildElements();
       while (secListIter.hasNext()) {
         OMElement secNode = (OMElement) secListIter.next();
-        if (!(secNode == null)
-            && secNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
+        if (!(secNode == null) && secNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
           sectionList.add(secNode);
         }
       }
@@ -586,7 +552,6 @@ public class BarDiagramsFromXml {
 
   /**
    * Get all valid (not null) xml element from a header.
-   * 
    * @param node The header
    * @return All valid (not null) xml element from a header
    */
@@ -607,12 +572,11 @@ public class BarDiagramsFromXml {
 
   /**
    * Get a xml element by its label.
-   * 
    * @param label The label
    * @param list The list of xml element
    * @return A xml element by its label
    */
-  private OMElement getOMElementByLabel(String label, ArrayList<OMElement> list) {
+  private OMElement getOmElementByLabel(String label, ArrayList<OMElement> list) {
     ListIterator<OMElement> listIterator = list.listIterator();
     OMElement found = null;
     while (listIterator.hasNext()) {
@@ -627,7 +591,6 @@ public class BarDiagramsFromXml {
 
   /**
    * Get a IPoint3d from a string.
-   * 
    * @param s The string
    * @return A IPoint3d from a string
    */
@@ -643,13 +606,15 @@ public class BarDiagramsFromXml {
   }
 
   /**
-   * @return the rotatioMatrix
+   * Returns the rotationMatrix.
+   * @return the rotationMatrix
    */
   public IMatrix getRotationMatrix() {
     return rotationMatrix;
   }
 
   /**
+   * Sets the rotationMatrix.
    * @param rotatioMatrix the rotatioMatrix to set
    */
   public void setRotatioMatrix(IMatrix rotatioMatrix) {

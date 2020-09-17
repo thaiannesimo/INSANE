@@ -36,18 +36,15 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 import java.util.ListIterator;
 
 /**
- * A class to obtain the equivalent nodal values associated with temperature
- * variations prescribed in an area of an element.
- * 
+ * A class to obtain the equivalent nodal values associated with temperature variations prescribed in an area of an
+ * element.
  * @author Guilherme Botelho, Roque Pitangueira
  * @since July 2015
- * 
  */
 public class AreaTemperatureVariationEquivalentNodalValue extends TemperatureVariationEquivalentNodalValue {
 
   /**
    * The constructor.
-   * 
    * @param element The element that contains the prescribed initial strain
    * @param load The load prescribed in an area of the element
    */
@@ -60,14 +57,10 @@ public class AreaTemperatureVariationEquivalentNodalValue extends TemperatureVar
 
     PointLoad pf;
     IMatrix n;
-    IPoint3d a = new IPoint3d();
-    IPoint3d b = new IPoint3d();
-    IPoint3d aVecB = new IPoint3d();
     IVector vectorX = new IVector(this.getElmLoad().getPointLoadsList().size());
     IVector vectorY = new IVector(this.getElmLoad().getPointLoadsList().size());
     IVector vectorZ = new IVector(this.getElmLoad().getPointLoadsList().size());
     IVector nXi = new IVector(this.getElmLoad().getPointLoadsList().size());
-    IVector nEta = new IVector(this.getElmLoad().getPointLoadsList().size());
 
     ListIterator<PointLoad> pfs = this.getElmLoad().getPointLoadsList().listIterator();
     int i = 0;
@@ -78,16 +71,20 @@ public class AreaTemperatureVariationEquivalentNodalValue extends TemperatureVar
       vectorZ.setElement(i, ((pf.getCoord()).getZ()));
       i++;
     }
+    IVector nEta = new IVector(this.getElmLoad().getPointLoadsList().size());
     n = (this.getElmLoad().getShape()).getDerivedShapeFunction(naturalCoords, null);
     n.getRow(0, nXi);
     n.getRow(1, nEta);
+    IPoint3d a = new IPoint3d();
     a.setX(nXi.dot(vectorX));
     a.setY(nXi.dot(vectorY));
     a.setZ(nXi.dot(vectorZ));
+    IPoint3d b = new IPoint3d();
     b.setX(nEta.dot(vectorX));
     b.setY(nEta.dot(vectorY));
     b.setZ(nEta.dot(vectorZ));
 
+    IPoint3d aVecB = new IPoint3d();
     aVecB.setX((a.getY() * b.getZ()) - (a.getZ() * b.getY()));
     aVecB.setY((a.getZ() * b.getX()) - (a.getX() * b.getZ()));
     aVecB.setZ((a.getX() * b.getY()) - (a.getY() * b.getX()));

@@ -70,7 +70,7 @@ public class DrawEdgeMouseCommand implements Command {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     controller.deSelectAll();
     ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDEMsg1"));
@@ -126,8 +126,8 @@ public class DrawEdgeMouseCommand implements Command {
       }
 
       if (!aux) {
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
 
         if (clicks == 1) {
           v1 = dataStructure.getVerticesList().getLast();
@@ -139,8 +139,8 @@ public class DrawEdgeMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
-        opMVFS.addVertex(point);
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
 
         if (clicks == 1) {
           v1 = dataStructure.getVerticesList().getLast();
@@ -158,8 +158,8 @@ public class DrawEdgeMouseCommand implements Command {
           }
         }
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         if (clicks == 1) {
           v1 = dataStructure.getVerticesList().getLast();
         } else {
@@ -203,8 +203,8 @@ public class DrawEdgeMouseCommand implements Command {
    * Makes a line connecting the two selected vertices.
    */
   private void makeEdge() {
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    opME.addEdge(v1, v2);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(v1, v2);
     controller.setModel(dataStructure);
     da.recompose();
     da.display();

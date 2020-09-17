@@ -58,7 +58,6 @@ import java.util.ListIterator;
 
 /**
  * A class defining a mesh free parametric-based solid mechanic problem driver.
- * 
  * @author Ramon Silva, Roque Pitangueira, Marcella Andrade
  * @since September 2009, last modified April 2016
  */
@@ -71,6 +70,7 @@ public class MfreeParametric extends SolidMech {
     return "MfreeParametric";
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -90,9 +90,9 @@ public class MfreeParametric extends SolidMech {
     int k = 0;
     while (sdNodes.hasNext()) {
       MfreeNode node = sdNodes.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
+      int nDof = node.getNumberOfDegreesOfFreedom();
       IntPointValues nodeEq = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
+      for (int j = 0; j < nDof; j++) {
         nodeEq.addPointValue(eqn);
         eqn++;
       }
@@ -103,12 +103,8 @@ public class MfreeParametric extends SolidMech {
     // Loop over gauss points
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
-      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
       couplingElement = (Element) degeneration.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
 
@@ -126,9 +122,11 @@ public class MfreeParametric extends SolidMech {
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
       stiffnessMatrix.setScale(weight * jac * coeff);
 
@@ -140,30 +138,26 @@ public class MfreeParametric extends SolidMech {
         Shape femShape = couplingElement.getShape();
         IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
         IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
-        IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords,
-            elemCartesianNodalCoordsMatrix);
-        IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords,
-            elemCartesianNodalCoordsMatrix);
+        IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+        IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
 
         // Evaluate B^T D B for fem
         AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
-        IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction,
-            femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
+        IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
         femB = degeneration.internalVariableOperatorModifier(femB);
-        // femB =
-        // couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
+        // femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
         IMatrix femStiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
         IMatrix femMatrixB = new IMatrix(matrixB.getNumRow(), matrixB.getNumCol());
         // Maps matrix B from FEM to EFG
-        int nodeDOF;
+        int nodeDof;
         for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
-          nodeDOF = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
+          nodeDof = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
           if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
             int index = lookup(couplingElement.getIncidence().get(i).getLabel(), degsd);
             // Copy ...
-            for (int n = 0; n < nodeDOF; n++) {
+            for (int n = 0; n < nodeDof; n++) {
               for (int j = 0; j < femB.getNumRow(); j++) {
-                femMatrixB.setElement(j, index * nodeDOF + n, femB.getElement(j, i * nodeDOF + n));
+                femMatrixB.setElement(j, index * nodeDof + n, femB.getElement(j, i * nodeDof + n));
               }
             }
           }
@@ -192,23 +186,23 @@ public class MfreeParametric extends SolidMech {
       } // end while
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
-      int[] degLocalEqn = new int[dgDOF];
+      int dgDof = e.getAnalysisModel().getNumberOfDof(degsd.size());
+      int[] degLocalEqn = new int[dgDof];
       k = 0;
       int n = 0;
 
       while (dgNodes.hasNext()) {
         MfreeNode node = dgNodes.next();
         n = lookup(node.getLabel(), sd);
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int i = 0; i < nDOF; i++) {
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int i = 0; i < nDof; i++) {
           degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
           k++;
         }
       }
 
-      for (int i = 0; i < dgDOF; i++) {
-        for (int j = 0; j < dgDOF; j++) {
+      for (int i = 0; i < dgDof; i++) {
+        for (int j = 0; j < dgDof; j++) {
           cellStiffnessMatrix.setElement(degLocalEqn[i], degLocalEqn[j], stiffnessMatrix.getElement(i, j));
         }
       }
@@ -220,6 +214,7 @@ public class MfreeParametric extends SolidMech {
     return (finalStiffnessMatrix);
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getCnm(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -239,9 +234,9 @@ public class MfreeParametric extends SolidMech {
     int k = 0;
     while (sdNodes.hasNext()) {
       MfreeNode node = sdNodes.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
+      int nDof = node.getNumberOfDegreesOfFreedom();
       IntPointValues nodeEq = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
+      for (int j = 0; j < nDof; j++) {
         nodeEq.addPointValue(eqn);
         eqn++;
       }
@@ -252,16 +247,8 @@ public class MfreeParametric extends SolidMech {
     // Loop over gauss points
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
-      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      // IMatrix secondDerivedShapeFunction =
-      // shape.getSecondDerivedShapeFunction(naturalCoords,
-      // cartesianNodalCoordsMatrix);
+      // IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 
-      // Support domain of this degeneration
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
       // aux to phi, dphi
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       // shape function in global coordinates
@@ -276,15 +263,14 @@ public class MfreeParametric extends SolidMech {
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       IMatrix nitscheSecTerm = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
       IMatrix matrixC = degeneration.mountC();
-      IMatrix matrixCB = new IMatrix(matrixC.getNumRow(), matrixB.getNumCol());
+      IMatrix matrixCb = new IMatrix(matrixC.getNumRow(), matrixB.getNumCol());
       // C . B
-      matrixCB.mul(matrixC, matrixB);
-      // criando a matrix com n sendo o vetor ortogonal ja e transposta por
-      // definicao
+      matrixCb.mul(matrixC, matrixB);
+      // criando a matrix com n sendo o vetor ortogonal ja e transposta por definicao
       IMatrix ort = getOrtogonalMatrix(e);
       // k1 = n^t . C . B
-      IMatrix k1 = new IMatrix(ort.getNumRow(), matrixCB.getNumCol());
-      k1.mul(ort, matrixCB);
+      IMatrix k1 = new IMatrix(ort.getNumRow(), matrixCb.getNumCol());
+      k1.mul(ort, matrixCb);
       // Matriz das funcoes de forma N
       IMatrix stateVariableOperator = analysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
       // Montagem do segundo termo Transpoe N e faz N^t(n^tDB)
@@ -292,44 +278,42 @@ public class MfreeParametric extends SolidMech {
 
       // Termos da integração
       double weight = degeneration.getRepresentation().getWeight();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
 
       // Realiza a integracao de contorno
       nitscheSecTerm.setScale(weight * jac * coeff);
 
-      // Each degeneration has a different number of mesh free nodes in its
-      // supporting domain.
-      // Thus, it is necessary to add each entry of 'stiffnessMatrix' to its
-      // correct corresponding entry in the final cell stiffness matrix.
-      // TODO this should be changed, since each node could have different DOF's
-      // dgDOF should be accounted for by counting the nDOF of each node in
-      // degsd list
+      // Each degeneration has a different number of mesh free nodes in its supporting domain.
+      // Thus, it is necessary to add each entry of 'stiffnessMatrix' to its correct corresponding entry in the final cell stiffness matrix.
+      // TODO this should be changed, since each node could have different DOF's dgDOF should be accounted for by counting the nDOF of each node in degsd list
 
-      // Assembler do Segundo termo local em coordenadas globais colocando na
-      // finalStifenesMatrix as contribuicoes de cada celula
+      // Support domain of this degeneration
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+      // Assembler do Segundo termo local em coordenadas globais colocando na finalStifenesMatrix as contribuicoes de cada celula
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
-      int[] degLocalEqn = new int[dgDOF];
+      int dgDof = e.getAnalysisModel().getNumberOfDof(degsd.size());
+      int[] degLocalEqn = new int[dgDof];
       k = 0;
       int n = 0;
 
       while (dgNodes.hasNext()) {
         MfreeNode node = dgNodes.next();
         n = lookup(node.getLabel(), sd);
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int i = 0; i < nDOF; i++) {
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int i = 0; i < nDof; i++) {
           degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
           k++;
         }
       }
 
-      for (int i = 0; i < dgDOF; i++) {
-        for (int j = 0; j < dgDOF; j++) {
-          cellStiffnessMatrix.setElement(degLocalEqn[i], degLocalEqn[j],
-              (nitscheSecTerm.getElement(i, j) + nitscheSecTerm.getElement(j, i)));
+      for (int i = 0; i < dgDof; i++) {
+        for (int j = 0; j < dgDof; j++) {
+          cellStiffnessMatrix.setElement(degLocalEqn[i], degLocalEqn[j], (nitscheSecTerm.getElement(i, j) + nitscheSecTerm.getElement(j, i)));
         }
       }
 
@@ -341,10 +325,8 @@ public class MfreeParametric extends SolidMech {
   }
 
   /**
-   * Provides the normal vector to the integration line written in (transposed)
-   * matrix form. The line incidence must be oriented in such way that it's
-   * normal vector points outward.
-   * 
+   * Provides the normal vector to the integration line written in (transposed) matrix form. The line incidence must be
+   * oriented in such way that it's normal vector points outward.
    * @param e the line element from which the normal vector will be evaluated.
    * @return an orthogonal matrix
    */
@@ -370,10 +352,8 @@ public class MfreeParametric extends SolidMech {
   }
 
   /**
-   * Lookup the index of a node which label equals key inside the list of this
-   * cell supporting domain. Note: a binary search tree could be used. However,
-   * this will be postponed.
-   * 
+   * Lookup the index of a node which label equals key inside the list of this cell supporting domain. Note: a binary
+   * search tree could be used. However, this will be postponed.
    * @param key The label of a node.
    * @param cellSupport The target list on which the index is to be returned.
    * @return The index of a node with label 'key'.
@@ -392,6 +372,7 @@ public class MfreeParametric extends SolidMech {
     return -1;
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public IVector getE(Element e) {
     // return new IVector(e.getNumberOfDegreesOfFreedom()); //null;
@@ -399,15 +380,13 @@ public class MfreeParametric extends SolidMech {
 
     IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
 
-    if (e instanceof BarCell || e instanceof QuadrilateralCell || e instanceof HexahedralCell
-        || e instanceof TriangularCell) {
+    if (e instanceof BarCell || e instanceof QuadrilateralCell || e instanceof HexahedralCell || e instanceof TriangularCell) {
       e1.add(getN(e));
     } else {
 
       // add Point Equivalent Node Values
       if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
-        ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues()
-            .get(Element.POINT_DUAL_VARIABLE);
+        ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
         Iterator<PointLoad> it = dualVariables.iterator();
         while (it.hasNext()) {
           PointLoad el = it.next();
@@ -418,8 +397,7 @@ public class MfreeParametric extends SolidMech {
 
       // add Line Equivalent Node Values
       if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
-        ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues()
-            .get(Element.LINE_DUAL_VARIABLE);
+        ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
         Iterator<ElementLoad> it = dualVariables.iterator();
         while (it.hasNext()) {
           ElementLoad el = it.next();
@@ -430,8 +408,7 @@ public class MfreeParametric extends SolidMech {
 
       // add Area Equivalent Node Values
       if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
-        ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues()
-            .get(Element.AREA_DUAL_VARIABLE);
+        ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
         Iterator<ElementLoad> it = dualVariables.iterator();
         while (it.hasNext()) {
           ElementLoad el = it.next();
@@ -442,8 +419,7 @@ public class MfreeParametric extends SolidMech {
 
       // add Volume Equivalent Node Values
       if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)) {
-        ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues()
-            .get(Element.VOLUME_DUAL_VARIABLE);
+        ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
         Iterator<ElementLoad> it = dualVariables.iterator();
         while (it.hasNext()) {
           ElementLoad el = it.next();
@@ -459,7 +435,7 @@ public class MfreeParametric extends SolidMech {
   public IVector getQlm(Element e) {
     AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
     AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
-    Shape shapeFEM = e.getShape();
+    Shape shapeFem = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     int nod = e.getShape().getNumberOfNodes();
     int d = globalAnalysisModel.getDominion();
@@ -477,39 +453,35 @@ public class MfreeParametric extends SolidMech {
     }
 
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
-    IVector finalQLM = new IVector(e.getGlobalAnalysisModel().getNumberOfDOF(nod));
+    IVector finalQlm = new IVector(e.getGlobalAnalysisModel().getNumberOfDof(nod));
 
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shapeFEM.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector prescribedStateVariable = new IVector(boundaryElementAnalysisModel.getDominion());
-      prescribedStateVariable.mult(shapeFunction, prescribedX);
-      IMatrix derivedShapeFunction = shapeFEM.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix stateVariableFEMOperator = globalAnalysisModel.getStateVariablesOperator(derivedShapeFunction,
-          shapeFunction, cartesianNodalCoordsMatrix);
-      stateVariableFEMOperator.transpose();
-      IVector qLM = new IVector(stateVariableFEMOperator.getNumRow());
+      prescribedStateVariable.mul(shapeFunction, prescribedX);
+      IMatrix derivedShapeFunction = shapeFem.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix stateVariableFemOperator = globalAnalysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      stateVariableFemOperator.transpose();
+      IVector qLm = new IVector(stateVariableFemOperator.getNumRow());
 
-      qLM.mul(stateVariableFEMOperator, prescribedStateVariable);
+      qLm.mul(stateVariableFemOperator, prescribedStateVariable);
 
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      // double integrationFactor =
-      // globalAnalysisModel.getIntegrationFactor(shapeFunction,
-      // cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-      double integrationFactor = boundaryElementAnalysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      // double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double integrationFactor = boundaryElementAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
-      qLM.scale(weight * jac * coeff);
+      qLm.scale(weight * jac * coeff);
 
-      finalQLM.add(qLM);
-      qLM.zero();
+      finalQlm.add(qLm);
+      qLm.zero();
     }
-    return (finalQLM.scale2(-1));
+    return (finalQlm.scale2(-1));
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public IVector getF(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -517,7 +489,6 @@ public class MfreeParametric extends SolidMech {
     internalForce.zero();
     IVector cellInternalForce = new IVector(numberOfDegreesOfFreedom);
     cellInternalForce.zero();
-    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     AnalysisModel analysisModel = e.getAnalysisModel();
     int domain = analysisModel.getDominion();
     Shape shape = e.getShape();
@@ -541,9 +512,9 @@ public class MfreeParametric extends SolidMech {
       if (debug) {
         System.out.print(" " + node.getLabel());
       }
-      int nDOF = node.getNumberOfDegreesOfFreedom();
+      int nDof = node.getNumberOfDegreesOfFreedom();
       IntPointValues nodeEq = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
+      for (int j = 0; j < nDof; j++) {
         nodeEq.addPointValue(eqn);
         eqn++;
       }
@@ -556,21 +527,15 @@ public class MfreeParametric extends SolidMech {
 
     // TODO Number local equations
 
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
-      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      // IMatrix secondDerivedShapeFunction =
-      // shape.getSecondDerivedShapeFunction(naturalCoords,
-      // cartesianNodalCoordsMatrix);
+      // IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       // Find degeneration's Cartesian coordinates
-      // IPoint3d xq = new
-      // IPoint3d(e.getCartesianPointCoords(naturalCoords).toDoubleArray());
+      // IPoint3d xq = new IPoint3d(e.getCartesianPointCoords(naturalCoords).toDoubleArray());
       // Find degeneration's support domain
       // ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
       couplingElement = (Element) degeneration.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
 
@@ -587,10 +552,8 @@ public class MfreeParametric extends SolidMech {
       // end debug
 
       // Finally, evaluates shape function and its derivatives
-      // couplingElement = ((QuadrilateralCell) e).getElementContainingPoint(xq,
-      // ((QuadrilateralCell) e).getCouplingElementsList());
-      // IMatrix aux = mfShape.getShapeFunction(xq, degsd, couplingElement); //
-      // aux to phi, dphi
+      // couplingElement = ((QuadrilateralCell) e).getElementContainingPoint(xq, ((QuadrilateralCell) e).getCouplingElementsList());
+      // IMatrix aux = mfShape.getShapeFunction(xq, degsd, couplingElement); // aux to phi, dphi
       IVector phi = new IVector(aux.getNumCol()); // shape function in
       // global coordinates
       aux.getRow(0, phi);
@@ -598,13 +561,10 @@ public class MfreeParametric extends SolidMech {
       // derivatives of phi
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
       // TODO I should have implemented the 2nd derivative
-      // IMatrix matrixB =
-      // analysisModel.getInternalVariablesOperator(derivedShapeFunction,
-      // secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      // IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix);
       IVector f = new IVector(matrixB.getNumCol());
-      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 
       // Loop over this cell's coupling elements
@@ -612,10 +572,8 @@ public class MfreeParametric extends SolidMech {
       IMatrix femMatrixB = new IMatrix(matrixB.getNumRow(), matrixB.getNumCol());
 
       if (couplingElement != null) {
-        // Since couplingElement coincides with the integration cell,
-        // there is no need to map global to natural space. Use the
-        // double[] elemNaturalCoords =
-        // couplingElement.getNaturalCoords(xq).getCoords();
+        // Since couplingElement coincides with the integration cell, there is no need to map global to natural space. Use the
+        // double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
         double[] elemNaturalCoords = naturalCoords;
 
         // If xq is inside coupling element, then evaluate its contribution
@@ -623,33 +581,29 @@ public class MfreeParametric extends SolidMech {
         Shape femShape = couplingElement.getShape();
         IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
         IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
-        IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords,
-            elemCartesianNodalCoordsMatrix);
-        IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords,
-            elemCartesianNodalCoordsMatrix);
+        IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+        IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
         // Evaluate B^T for fem
         AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
-        IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction,
-            femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
+        IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
         femB = degeneration.internalVariableOperatorModifier(femB);
 
         // Maps matrix B from FEM to EFG
-        int nodeDOF;
+        int nodeDof;
         if (debug) {
           System.out.println("Coupling element " + couplingElement.getLabel() + " incidence:");
         }
         for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
-          nodeDOF = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
+          nodeDof = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
           if (debug) {
-            System.out.print(" " + couplingElement.getIncidence().get(i).getLabel() + " ("
-                + couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0) + ")");
+            System.out.print(" " + couplingElement.getIncidence().get(i).getLabel() + " (" + couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0) + ")");
           }
           if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
             int index = lookup(couplingElement.getIncidence().get(i).getLabel(), degsd);
             // Copy ...
-            for (int n = 0; n < nodeDOF; n++) {
+            for (int n = 0; n < nodeDof; n++) {
               for (int j = 0; j < femB.getNumRow(); j++) {
-                femMatrixB.setElement(j, index * nodeDOF + n, femB.getElement(j, i * nodeDOF + n));
+                femMatrixB.setElement(j, index * nodeDof + n, femB.getElement(j, i * nodeDof + n));
               }
             }
           }
@@ -674,33 +628,35 @@ public class MfreeParametric extends SolidMech {
       } else {
         f.mul(matrixB, ((HexahedralCell) e).getDegenerationDualInternalVariables(degeneration));
       }
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       double weight = degeneration.getRepresentation().getWeight();
       double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
       f.scale(integrationCoef);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
-      int[] degLocalEqn = new int[dgDOF];
+      int dgDof = e.getAnalysisModel().getNumberOfDof(degsd.size());
+      int[] degLocalEqn = new int[dgDof];
       k = 0;
       int n = 0;
 
       while (dgNodes.hasNext()) {
         MfreeNode node = dgNodes.next();
         n = lookup(node.getLabel(), sd);
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int i = 0; i < nDOF; i++) {
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int i = 0; i < nDof; i++) {
           degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
           k++;
         }
       }
 
-      for (int i = 0; i < dgDOF; i++) {
+      for (int i = 0; i < dgDof; i++) {
         cellInternalForce.setElement(degLocalEqn[i], f.getElement(i));
 
         if (debug) {
-          System.out.println("i = " + i + " degLocalEqn[" + i + "] = " + degLocalEqn[i] + " f[" + i + "] = "
-              + f.getElement(i) + " ==> " + cellInternalForce.getElement(i));
+          System.out.println("i = " + i + " degLocalEqn[" + i + "] = " + degLocalEqn[i] + " f[" + i + "] = " + f.getElement(i) + " ==> " + cellInternalForce.getElement(i));
         }
       }
 
@@ -760,11 +716,11 @@ public class MfreeParametric extends SolidMech {
   @SuppressWarnings("unchecked")
   public IMatrix getCpn(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-    IMatrix cellKPM = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    IMatrix finalKPM = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    IMatrix cellKpm = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    IMatrix finalKpm = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     // AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
     AnalysisModel analysisModel = e.getAnalysisModel();
-    Shape shapeFEMFunction = e.getShape();
+    Shape shapeFemFunction = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     ArrayList<MfreeNode> sd = e.getSupportDomain();
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
@@ -776,93 +732,84 @@ public class MfreeParametric extends SolidMech {
     while (sdNodes.hasNext()) {
       // sdNodes guarda os nos do dominio de infleuncia de cada no
       MfreeNode node = sdNodes.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
+      int nDof = node.getNumberOfDegreesOfFreedom();
       IntPointValues nodeEq = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
+      for (int j = 0; j < nDof; j++) {
         nodeEq.addPointValue(eqn);
         eqn++;
       }
       cellEq.add(k, nodeEq);
 
-      // Adiciona no arrayList cellEq os valores de eqn, de 0 ou 1 ou seja
-      // nodeEq tera o tamanho
-      // numero de nos que estao nesse dominio de influencia multiplicado pelo
-      // numero de graus de liberdade de cada no
-      // e como conteudo tera a label do no que faz parte do dominio de
-      // influencia
-      // K guarda o numero de nos de infleuncia que tem, e nessa posicao
-      // coloca-se o Node que esta dentro do dominio de influencia
+      // Adiciona no arrayList cellEq os valores de eqn, de 0 ou 1 ou seja nodeEq tera o tamanho
+      // numero de nos que estao nesse dominio de influencia multiplicado pelo numero de graus de liberdade de cada no
+      // e como conteudo tera a label do no que faz parte do dominio de influencia
+      // K guarda o numero de nos de infleuncia que tem, e nessa posicao coloca-se o Node que esta dentro do dominio de influencia
 
       k++;
     }
 
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
-      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFEM = shapeFEMFunction.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFEM = shapeFEMFunction.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       IVector phi = new IVector(aux.getNumCol());
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
       aux.getRow(0, phi);
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
-      // Asssemblas as funcoes de forma em nx e ny sendo nas linhas 1 e 2
-      // respectivamente
-      // IMatrix stateVariableOperator =
-      // globalAnalysisModel.getStateVariablesOperator(dphi, phi,
-      // cartesianNodalCoordsMatrix);
+      // Asssemblas as funcoes de forma em nx e ny sendo nas linhas 1 e 2 respectivamente
+      // IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
       IMatrix stateVariableOperator = analysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
-      IMatrix kPM = new IMatrix(stateVariableOperator.getNumCol(), stateVariableOperator.getNumCol());
+      IMatrix kPm = new IMatrix(stateVariableOperator.getNumCol(), stateVariableOperator.getNumCol());
 
-      kPM.mulTransposeLeft(stateVariableOperator, stateVariableOperator);
+      kPm.mulTransposeLeft(stateVariableOperator, stateVariableOperator);
 
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFEM, cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFEM, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IVector shapeFem = shapeFemFunction.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFem = shapeFemFunction.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFem, cartesianNodalCoordsMatrix);
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFem, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
-      kPM.scale(weight * jac * coeff);
+      kPm.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = analysisModel.getNumberOfDOF(degsd.size());
-      int[] degLocalEqn = new int[dgDOF];
+      int dgDof = analysisModel.getNumberOfDof(degsd.size());
+      int[] degLocalEqn = new int[dgDof];
       k = 0;
       int n = 0;
 
       while (dgNodes.hasNext()) {
         MfreeNode node = dgNodes.next();
         n = lookup(node.getLabel(), sd);
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int i = 0; i < nDOF; i++) {
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int i = 0; i < nDof; i++) {
           degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
           k++;
         }
       }
 
-      for (int i = 0; i < dgDOF; i++) {
-        for (int j = 0; j < dgDOF; j++) {
-          cellKPM.setElement(degLocalEqn[i], degLocalEqn[j], kPM.getElement(i, j));
+      for (int i = 0; i < dgDof; i++) {
+        for (int j = 0; j < dgDof; j++) {
+          cellKpm.setElement(degLocalEqn[i], degLocalEqn[j], kPm.getElement(i, j));
         }
       }
 
-      finalKPM.add(cellKPM);
-      cellKPM.setZero();
+      finalKpm.add(cellKpm);
+      cellKpm.setZero();
     }
 
-    return finalKPM;
+    return finalKpm;
   }
 
   @Override
   @SuppressWarnings("unchecked")
   public IMatrix getCpm(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-    IMatrix cellKPM = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    IMatrix finalKPM = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    IMatrix cellKpm = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    IMatrix finalKpm = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     // AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
     AnalysisModel analysisModel = e.getAnalysisModel();
-    Shape shapeFEMFunction = e.getShape();
+    Shape shapeFemFunction = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     ArrayList<MfreeNode> sd = e.getSupportDomain();
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
@@ -874,111 +821,102 @@ public class MfreeParametric extends SolidMech {
     while (sdNodes.hasNext()) {
       // sdNodes guarda os nos do dominio de infleuncia de cada no
       MfreeNode node = sdNodes.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
+      int nDof = node.getNumberOfDegreesOfFreedom();
       IntPointValues nodeEq = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
+      for (int j = 0; j < nDof; j++) {
         nodeEq.addPointValue(eqn);
         eqn++;
       }
       cellEq.add(k, nodeEq);
 
-      // Adiciona no arrayList cellEq os valores de eqn, de 0 ou 1 ou seja
-      // nodeEq tera o tamanho
-      // numero de nos que estao nesse dominio de influencia multiplicado pelo
-      // numero de graus de liberdade de cada no
-      // e como conteudo tera a label do no que faz parte do dominio de
-      // influencia
-      // K guarda o numero de nos de infleuncia que tem, e nessa posicao
-      // coloca-se o Node que esta dentro do dominio de influencia
+      // Adiciona no arrayList cellEq os valores de eqn, de 0 ou 1 ou seja nodeEq tera o tamanho
+      // numero de nos que estao nesse dominio de influencia multiplicado pelo numero de graus de liberdade de cada no
+      // e como conteudo tera a label do no que faz parte do dominio de influencia
+      // K guarda o numero de nos de infleuncia que tem, e nessa posicao coloca-se o Node que esta dentro do dominio de influencia
 
       k++;
     }
 
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
-      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFEM = shapeFEMFunction.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFEM = shapeFEMFunction.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       IVector phi = new IVector(aux.getNumCol());
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
       aux.getRow(0, phi);
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
-      // Asssemblas as funcoes de forma em nx e ny sendo nas linhas 1 e 2
-      // respectivamente
+      // Asssemblas as funcoes de forma em nx e ny sendo nas linhas 1 e 2 respectivamente
       IMatrix stateVariableOperator = analysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
-      IMatrix kPM = new IMatrix(stateVariableOperator.getNumCol(), stateVariableOperator.getNumCol());
+      IMatrix kPm = new IMatrix(stateVariableOperator.getNumCol(), stateVariableOperator.getNumCol());
 
-      kPM.mulTransposeLeft(stateVariableOperator, stateVariableOperator);
+      kPm.mulTransposeLeft(stateVariableOperator, stateVariableOperator);
 
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFEM, cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFEM, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IVector shapeFem = shapeFemFunction.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFem = shapeFemFunction.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+      
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFem, cartesianNodalCoordsMatrix);
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFem, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
-      kPM.scale(weight * jac * coeff);
+      kPm.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = analysisModel.getNumberOfDOF(degsd.size());
-      int[] degLocalEqn = new int[dgDOF];
+      int dgDof = analysisModel.getNumberOfDof(degsd.size());
+      int[] degLocalEqn = new int[dgDof];
       k = 0;
       int n = 0;
 
       while (dgNodes.hasNext()) {
         MfreeNode node = dgNodes.next();
         n = lookup(node.getLabel(), sd);
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int i = 0; i < nDOF; i++) {
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int i = 0; i < nDof; i++) {
           degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
           k++;
         }
       }
 
-      for (int i = 0; i < dgDOF; i++) {
-        for (int j = 0; j < dgDOF; j++) {
-          cellKPM.setElement(degLocalEqn[i], degLocalEqn[j], kPM.getElement(i, j));
+      for (int i = 0; i < dgDof; i++) {
+        for (int j = 0; j < dgDof; j++) {
+          cellKpm.setElement(degLocalEqn[i], degLocalEqn[j], kPm.getElement(i, j));
         }
       }
 
-      finalKPM.add(cellKPM);
-      cellKPM.setZero();
+      finalKpm.add(cellKpm);
+      cellKpm.setZero();
     }
     IMatrix compCpm = this.getComplementaryCpm(e);
     // System.out.println(" a matriz complementar eh " + compCpm);
-    return (finalKPM.sub2(compCpm));
+    return (finalKpm.sub2(compCpm));
   }
 
   /**
-   * Returns the complement of matrix Cpm (called ComplementaryCpm) of the
-   * specified element in the global coords. This matrix should be subtracted
-   * from Cpm in order to impose a mixed boundary condition at a boundary node.
-   * 
+   * Returns the complement of matrix Cpm (called ComplementaryCpm) of the specified element in the global coords. This
+   * matrix should be subtracted from Cpm in order to impose a mixed boundary condition at a boundary node.
    * @param e The Boundary Element.
    * @return The complement of matrix Cpm from Penalty Method.
    */
   @SuppressWarnings("unchecked")
   protected IMatrix getComplementaryCpm(Element e) {
-    int mfDOF = e.getNumberOfDegreesOfFreedom();
+    int mfDof = e.getNumberOfDegreesOfFreedom();
     // AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
     AnalysisModel analysisModel = e.getAnalysisModel();
-    Shape shapeFEM = e.getShape();
+    Shape shapeFem = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     ArrayList<MfreeNode> sd = e.getSupportDomain();
 
-    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     Iterator<MfreeNode> sdNodes = sd.iterator();
-    IMatrix finalCompCpm = new IMatrix(mfDOF, mfDOF);
+    IMatrix finalCompCpm = new IMatrix(mfDof, mfDof);
     ArrayList<IntPointValues> cellEq = new ArrayList<IntPointValues>(sd.size());
     int eqn = 0;
     int k = 0;
 
     while (sdNodes.hasNext()) {
       MfreeNode node = sdNodes.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
+      int nDof = node.getNumberOfDegreesOfFreedom();
       IntPointValues nodeEq = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
+      for (int j = 0; j < nDof; j++) {
         nodeEq.addPointValue(eqn);
         eqn++;
       }
@@ -988,17 +926,15 @@ public class MfreeParametric extends SolidMech {
 
     int nod = e.getShape().getNumberOfNodes();
     int d = analysisModel.getDominion();
-    IMatrix prescribedX = new IMatrix(d, nod * mfDOF);
+    IMatrix prescribedX = new IMatrix(d, nod * mfDof);
     prescribedX.setZero();
     for (int dir = 0; dir < d; ++dir) {
       for (int node = 0; node < nod; ++node) {
         ElementNode n = e.getNode(node);
         if (!(n.getNode().getNodeValues(Node.RESTRAINTS).getBooleanPointValue(dir))) {
-          ArrayList<MfreeNode> pointsSd = (ArrayList<MfreeNode>) n.getMfreeNode().getSupportDomain();
           IMatrix aux;
           if (n.getMfreeNode().getShapeFunctions() == null) {
-            n.getMfreeNode().setShapeFunctions(
-                e.getMfreeShape().getShapeFunction(n.getNode().getPoint(), n.getMfreeNode().getSupportDomain(), null));
+            n.getMfreeNode().setShapeFunctions(e.getMfreeShape().getShapeFunction(n.getNode().getPoint(), n.getMfreeNode().getSupportDomain(), null));
             aux = (IMatrix) n.getMfreeNode().getShapeFunctions();
           } else {
             aux = (IMatrix) n.getMfreeNode().getShapeFunctions();
@@ -1007,87 +943,86 @@ public class MfreeParametric extends SolidMech {
           aux.getRow(0, phi);
           IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
           aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
-          IMatrix stateVariableOperator = analysisModel.getStateVariablesOperator(dphi, phi,
-              cartesianNodalCoordsMatrix);
+          IMatrix stateVariableOperator = analysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
+          ArrayList<MfreeNode> pointsSd = (ArrayList<MfreeNode>) n.getMfreeNode().getSupportDomain();
           Iterator<MfreeNode> pointSd = pointsSd.iterator();
-          int pointDOF = e.getAnalysisModel().getNumberOfDOF(pointsSd.size());
-          int[] pointLocalEqn = new int[pointDOF];
+          int pointDof = e.getAnalysisModel().getNumberOfDof(pointsSd.size());
+          int[] pointLocalEqn = new int[pointDof];
           int l = 0;
           int i = 0;
 
           while (pointSd.hasNext()) {
             MfreeNode point = pointSd.next();
             i = lookup(point.getLabel(), sd);
-            int nDOF = point.getNumberOfDegreesOfFreedom();
-            for (int r = 0; r < nDOF; r++) {
+            int nDof = point.getNumberOfDegreesOfFreedom();
+            for (int r = 0; r < nDof; r++) {
               pointLocalEqn[l] = cellEq.get(i).getIntPointValue(r);
               l++;
             }
           }
 
-          for (int s = 0; s < pointDOF; s++) {
-            prescribedX.setElement(dir, (node * mfDOF) + pointLocalEqn[s], stateVariableOperator.getElement(dir, s));
+          for (int s = 0; s < pointDof; s++) {
+            prescribedX.setElement(dir, (node * mfDof) + pointLocalEqn[s], stateVariableOperator.getElement(dir, s));
           }
 
         }
       }
     }
 
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
-      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shapeFEM.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shapeFEM.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       IVector phi = new IVector(aux.getNumCol());
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
       aux.getRow(0, phi);
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
       IMatrix dGstateVariableOperator = analysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
-      IMatrix stateVariableOperator = new IMatrix(d, mfDOF);
-      IMatrix compCpm = new IMatrix(mfDOF, mfDOF);
+      IMatrix stateVariableOperator = new IMatrix(d, mfDof);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
-      int[] degLocalEqn = new int[dgDOF];
+      int dgDof = e.getAnalysisModel().getNumberOfDof(degsd.size());
+      int[] degLocalEqn = new int[dgDof];
       k = 0;
       int n = 0;
 
       while (dgNodes.hasNext()) {
         MfreeNode node = dgNodes.next();
         n = lookup(node.getLabel(), sd);
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int i = 0; i < nDOF; i++) {
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int i = 0; i < nDof; i++) {
           degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
           k++;
         }
       }
 
       for (int i = 0; i < d; i++) {
-        for (int j = 0; j < dgDOF; j++) {
+        for (int j = 0; j < dgDof; j++) {
           stateVariableOperator.setElement(i, degLocalEqn[j], dGstateVariableOperator.getElement(i, j));
         }
       }
 
-      IMatrix prescribedStateVariable = new IMatrix(d, mfDOF);
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+
+      IMatrix prescribedStateVariable = new IMatrix(d, mfDof);
       prescribedStateVariable.setZero();
       for (int dir = 0; dir < d; ++dir) {
         for (int node = 0; node < nod; ++node) {
-          for (int i = 0; i < mfDOF; ++i) {
-            prescribedStateVariable.setElement(dir, i, prescribedStateVariable.getElement(dir, i)
-                + prescribedX.getElement(dir, (node * mfDOF) + i) * shapeFunction.getElement(node));
+          for (int i = 0; i < mfDof; ++i) {
+            prescribedStateVariable.setElement(dir, i, prescribedStateVariable.getElement(dir, i) + prescribedX.getElement(dir, (node * mfDof) + i) * shapeFunction.getElement(node));
           }
         }
       }
 
+      IMatrix compCpm = new IMatrix(mfDof, mfDof);
       compCpm.mulTransposeLeft(stateVariableOperator, prescribedStateVariable);
 
       double weight = degeneration.getRepresentation().getWeight();
+      IMatrix derivedShapeFunction = shapeFem.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
       compCpm.scale(weight * jac * coeff);
 
@@ -1102,12 +1037,12 @@ public class MfreeParametric extends SolidMech {
   public IMatrix getGlm(Element e) throws Exception {
     AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
     AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
-    Shape shapeFEM = e.getShape();
-    int mFreeDOF = e.getNumberOfDegreesOfFreedom();
-    int lambdaDOF = globalAnalysisModel.getNumberOfDOF(shapeFEM.getNumberOfNodes());
+    Shape shapeFem = e.getShape();
+    int mFreeDof = e.getNumberOfDegreesOfFreedom();
+    int lambdaDof = globalAnalysisModel.getNumberOfDof(shapeFem.getNumberOfNodes());
     ArrayList<MfreeNode> sd = e.getSupportDomain();
-    IMatrix cellG = new IMatrix(mFreeDOF, lambdaDOF);
-    IMatrix finalG = new IMatrix(mFreeDOF, lambdaDOF);
+    IMatrix cellG = new IMatrix(mFreeDof, lambdaDof);
+    IMatrix finalG = new IMatrix(mFreeDof, lambdaDof);
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     Iterator<MfreeNode> sdNodes = sd.iterator();
@@ -1117,9 +1052,9 @@ public class MfreeParametric extends SolidMech {
     int k = 0;
     while (sdNodes.hasNext()) {
       MfreeNode node = sdNodes.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
+      int nDof = node.getNumberOfDegreesOfFreedom();
       IntPointValues nodeEq = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
+      for (int j = 0; j < nDof; j++) {
         nodeEq.addPointValue(eqn);
         eqn++;
       }
@@ -1130,50 +1065,45 @@ public class MfreeParametric extends SolidMech {
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shapeFEM.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shapeFEM.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
+      IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shapeFem.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       IVector phi = new IVector(aux.getNumCol());
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
       aux.getRow(0, phi);
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
-      IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi,
-          cartesianNodalCoordsMatrix);
-      IMatrix stateVariableFEMOperator = globalAnalysisModel.getStateVariablesOperator(derivedShapeFunction,
-          shapeFunction, cartesianNodalCoordsMatrix);
-      IMatrix gLM = new IMatrix(stateVariableOperator.getNumCol(), stateVariableFEMOperator.getNumCol());
+      IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
+      IMatrix stateVariableFemOperator = globalAnalysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix gLm = new IMatrix(stateVariableOperator.getNumCol(), stateVariableFemOperator.getNumCol());
 
-      gLM.mulTransposeLeft(stateVariableOperator, stateVariableFEMOperator);
+      gLm.mulTransposeLeft(stateVariableOperator, stateVariableFemOperator);
 
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
-      gLM.scale(weight * jac * coeff);
+      gLm.scale(weight * jac * coeff);
 
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
-      int[] degLocalEqn = new int[dgDOF];
+      int dgDof = e.getGlobalAnalysisModel().getNumberOfDof(degsd.size());
+      int[] degLocalEqn = new int[dgDof];
       k = 0;
       int n = 0;
 
       while (dgNodes.hasNext()) {
         MfreeNode node = dgNodes.next();
         n = lookup(node.getLabel(), sd);
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int i = 0; i < nDOF; i++) {
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int i = 0; i < nDof; i++) {
           degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
           k++;
         }
       }
 
-      for (int i = 0; i < dgDOF; i++) {
-        for (int j = 0; j < lambdaDOF; j++) {
-          cellG.setElement(degLocalEqn[i], j, gLM.getElement(i, j));
+      for (int i = 0; i < dgDof; i++) {
+        for (int j = 0; j < lambdaDof; j++) {
+          cellG.setElement(degLocalEqn[i], j, gLm.getElement(i, j));
         }
       }
 
@@ -1184,33 +1114,30 @@ public class MfreeParametric extends SolidMech {
   }
 
   /**
-   * Returns the complement of matrix Glm (called ComplementaryGlm) of the
-   * specified element in the global coords. This matrix should be subtracted
-   * from Glm in order to impose a mixed boundary condition at a boundary node.
-   * 
+   * Returns the complement of matrix Glm (called ComplementaryGlm) of the specified element in the global coords. This
+   * matrix should be subtracted from Glm in order to impose a mixed boundary condition at a boundary node.
    * @param e The Boundary Element.
    * @return The complement of matrix Glm from Lagrange Multipliers Method.
    */
   protected IMatrix getComplementaryGlm(Element e) {
     AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
     AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
-    Shape shapeFEM = e.getShape();
-    int mfDOF = e.getNumberOfDegreesOfFreedom();
-    int lambdaDOF = globalAnalysisModel.getNumberOfDOF(shapeFEM.getNumberOfNodes());
+    Shape shapeFem = e.getShape();
+    int mfDof = e.getNumberOfDegreesOfFreedom();
+    int lambdaDof = globalAnalysisModel.getNumberOfDof(shapeFem.getNumberOfNodes());
     ArrayList<MfreeNode> sd = e.getSupportDomain();
-    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     Iterator<MfreeNode> sdNodes = sd.iterator();
-    IMatrix finalCompGlm = new IMatrix(lambdaDOF, mfDOF);
+    IMatrix finalCompGlm = new IMatrix(lambdaDof, mfDof);
     ArrayList<IntPointValues> cellEq = new ArrayList<IntPointValues>(sd.size());
     int eqn = 0;
     int k = 0;
 
     while (sdNodes.hasNext()) {
       MfreeNode node = sdNodes.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
+      int nDof = node.getNumberOfDegreesOfFreedom();
       IntPointValues nodeEq = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
+      for (int j = 0; j < nDof; j++) {
         nodeEq.addPointValue(eqn);
         eqn++;
       }
@@ -1220,17 +1147,15 @@ public class MfreeParametric extends SolidMech {
 
     int nod = e.getShape().getNumberOfNodes();
     int d = globalAnalysisModel.getDominion();
-    IMatrix prescribedX = new IMatrix(d, nod * mfDOF);
+    IMatrix prescribedX = new IMatrix(d, nod * mfDof);
     prescribedX.setZero();
     for (int dir = 0; dir < d; ++dir) {
       for (int node = 0; node < nod; ++node) {
         ElementNode n = e.getNode(node);
         if (!(n.getNode().getNodeValues(Node.RESTRAINTS).getBooleanPointValue(dir))) {
-          ArrayList<MfreeNode> pointsSd = (ArrayList<MfreeNode>) n.getMfreeNode().getSupportDomain();
           IMatrix aux;
           if (n.getMfreeNode().getShapeFunctions() == null) {
-            n.getMfreeNode().setShapeFunctions(
-                e.getMfreeShape().getShapeFunction(n.getNode().getPoint(), n.getMfreeNode().getSupportDomain(), null));
+            n.getMfreeNode().setShapeFunctions(e.getMfreeShape().getShapeFunction(n.getNode().getPoint(), n.getMfreeNode().getSupportDomain(), null));
             aux = (IMatrix) n.getMfreeNode().getShapeFunctions();
           } else {
             aux = (IMatrix) n.getMfreeNode().getShapeFunctions();
@@ -1239,64 +1164,59 @@ public class MfreeParametric extends SolidMech {
           aux.getRow(0, phi);
           IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
           aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
-          IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi,
-              cartesianNodalCoordsMatrix);
+          IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
+          ArrayList<MfreeNode> pointsSd = (ArrayList<MfreeNode>) n.getMfreeNode().getSupportDomain();
           Iterator<MfreeNode> pointSd = pointsSd.iterator();
-          int pointDOF = e.getGlobalAnalysisModel().getNumberOfDOF(pointsSd.size());
-          int[] pointLocalEqn = new int[pointDOF];
+          int pointDof = e.getGlobalAnalysisModel().getNumberOfDof(pointsSd.size());
+          int[] pointLocalEqn = new int[pointDof];
           int l = 0;
           int i = 0;
 
           while (pointSd.hasNext()) {
             MfreeNode point = pointSd.next();
             i = lookup(point.getLabel(), sd);
-            int nDOF = point.getNumberOfDegreesOfFreedom();
-            for (int r = 0; r < nDOF; r++) {
+            int nDof = point.getNumberOfDegreesOfFreedom();
+            for (int r = 0; r < nDof; r++) {
               pointLocalEqn[l] = cellEq.get(i).getIntPointValue(r);
               l++;
             }
           }
 
-          for (int s = 0; s < pointDOF; s++) {
-            prescribedX.setElement(dir, (node * mfDOF) + pointLocalEqn[s], stateVariableOperator.getElement(dir, s));
+          for (int s = 0; s < pointDof; s++) {
+            prescribedX.setElement(dir, (node * mfDof) + pointLocalEqn[s], stateVariableOperator.getElement(dir, s));
           }
         }
       }
     }
 
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shapeFEM.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shapeFEM.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix stateVariableFEMOperator = globalAnalysisModel.getStateVariablesOperator(derivedShapeFunction,
-          shapeFunction, cartesianNodalCoordsMatrix);
-      IMatrix compGlm = new IMatrix(lambdaDOF, mfDOF);
+      IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shapeFem.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix stateVariableFemOperator = globalAnalysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix compGlm = new IMatrix(lambdaDof, mfDof);
 
-      IMatrix prescribedStateVariable = new IMatrix(d, mfDOF);
+      IMatrix prescribedStateVariable = new IMatrix(d, mfDof);
       prescribedStateVariable.setZero();
       for (int dir = 0; dir < d; ++dir) {
         for (int node = 0; node < nod; ++node) {
-          for (int i = 0; i < mfDOF; ++i) {
-            prescribedStateVariable.setElement(dir, i, prescribedStateVariable.getElement(dir, i)
-                + prescribedX.getElement(dir, (node * mfDOF) + i) * shapeFunction.getElement(node));
+          for (int i = 0; i < mfDof; ++i) {
+            prescribedStateVariable.setElement(dir, i, prescribedStateVariable.getElement(dir, i) + prescribedX.getElement(dir, (node * mfDof) + i) * shapeFunction.getElement(node));
           }
         }
       }
 
-      compGlm.mulTransposeLeft(stateVariableFEMOperator, prescribedStateVariable);
+      compGlm.mulTransposeLeft(stateVariableFemOperator, prescribedStateVariable);
 
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
       compGlm.scale(weight * jac * coeff);
 
-      // IMatrix matrixT =
-      // boundaryElementAnalysisModel.getTransformationMatrix(derivedShapeFunction,
-      // cartesianNodalCoordsMatrix);
+      // IMatrix matrixT = boundaryElementAnalysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       // matrixT.transpose();
       // compGlm.mul(matrixT, compGlm);
 
@@ -1315,23 +1235,24 @@ public class MfreeParametric extends SolidMech {
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Line || am instanceof Plane
-    // || am instanceof PolarPlane
-    // || am instanceof KirchhoffPlate
-    // || am instanceof ReissnerMindlinPlate
-    // || am instanceof TimoSpaceFrame
-    // || am instanceof EulerSpaceFrame
+        // || am instanceof PolarPlane
+        // || am instanceof KirchhoffPlate
+        // || am instanceof ReissnerMindlinPlate
+        // || am instanceof TimoSpaceFrame
+        // || am instanceof EulerSpaceFrame
         || am instanceof Solid) {
       return true;
     }
     return false;
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public IVector getRpm(Element e) {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     // AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
     AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
-    Shape shapeFEM = e.getShape();
+    Shape shapeFem = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     ArrayList<MfreeNode> sd = e.getSupportDomain();
 
@@ -1352,17 +1273,17 @@ public class MfreeParametric extends SolidMech {
 
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     Iterator<MfreeNode> sdNodes = sd.iterator();
-    IVector cellRPM = new IVector(numberOfDegreesOfFreedom);
-    IVector finalRPM = new IVector(numberOfDegreesOfFreedom);
+    IVector cellRpm = new IVector(numberOfDegreesOfFreedom);
+    IVector finalRpm = new IVector(numberOfDegreesOfFreedom);
     ArrayList<IntPointValues> cellEq = new ArrayList<IntPointValues>(sd.size());
     int eqn = 0;
     int k = 0;
 
     while (sdNodes.hasNext()) {
       MfreeNode node = sdNodes.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
+      int nDof = node.getNumberOfDegreesOfFreedom();
       IntPointValues nodeEq = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
+      for (int j = 0; j < nDof; j++) {
         nodeEq.addPointValue(eqn);
         eqn++;
       }
@@ -1373,66 +1294,59 @@ public class MfreeParametric extends SolidMech {
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shapeFEM.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector prescribedStateVariable = new IVector(boundaryElementAnalysisModel.getDominion());
-      prescribedStateVariable.mult(shapeFunction, prescribedX);
-      IMatrix derivedShapeFunction = shapeFEM.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
+      prescribedStateVariable.mul(shapeFunction, prescribedX);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       IVector phi = new IVector(aux.getNumCol());
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
       aux.getRow(0, phi);
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
-      // IMatrix stateVariableOperator =
-      // globalAnalysisModel.getStateVariablesOperator(dphi, phi,
-      // cartesianNodalCoordsMatrix);
-      IMatrix stateVariableOperator = boundaryElementAnalysisModel.getStateVariablesOperator(dphi, phi,
-          cartesianNodalCoordsMatrix);
+      // IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
+      IMatrix stateVariableOperator = boundaryElementAnalysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
       stateVariableOperator.transpose();
-      IVector rPM = new IVector(stateVariableOperator.getNumRow());
+      IVector rPm = new IVector(stateVariableOperator.getNumRow());
 
-      rPM.mul(stateVariableOperator, prescribedStateVariable);
+      rPm.mul(stateVariableOperator, prescribedStateVariable);
 
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      // This way the thickness of the globlas problem was used and affected the
-      // force vector
-      // double integrationFactor =
-      // globalAnalysisModel.getIntegrationFactor(shapeFunction,
-      // cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-      double integrationFactor = boundaryElementAnalysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      IMatrix derivedShapeFunction = shapeFem.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+      double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      // This way the thickness of the globlas problem was used and affected the force vector
+      // double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double integrationFactor = boundaryElementAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
-      rPM.scale(weight * jac * coeff);
+      rPm.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
-      int[] degLocalEqn = new int[dgDOF];
+      int dgDof = e.getGlobalAnalysisModel().getNumberOfDof(degsd.size());
+      int[] degLocalEqn = new int[dgDof];
       k = 0;
       int n = 0;
 
       while (dgNodes.hasNext()) {
         MfreeNode node = dgNodes.next();
         n = lookup(node.getLabel(), sd);
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int i = 0; i < nDOF; i++) {
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int i = 0; i < nDof; i++) {
           degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
           k++;
         }
       }
 
-      for (int i = 0; i < dgDOF; i++) {
-        cellRPM.setElement(degLocalEqn[i], rPM.getElement(i));
+      for (int i = 0; i < dgDof; i++) {
+        cellRpm.setElement(degLocalEqn[i], rPm.getElement(i));
       }
 
-      finalRPM.add(cellRPM);
-      cellRPM.zero();
+      finalRpm.add(cellRpm);
+      cellRpm.zero();
     }
-    return (finalRPM);
+    return (finalRpm);
   }
 
+  @SuppressWarnings("unchecked")
+  @Override
   public IVector getRNm(Element e) {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     // numero de deslocamentos possiveis dentro do dominio de suporte do Bar
@@ -1440,14 +1354,13 @@ public class MfreeParametric extends SolidMech {
     // plne Stress
     AnalysisModel analysisModel = e.getAnalysisModel();
     // line 2d
-    Shape shapeFEM = e.getShape();
+    Shape shapeFem = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     // Matriz organizada em (x1 y1 / x2 y2)
     ArrayList<MfreeNode> sd = e.getSupportDomain();
     // Pega o dominio de suporte do elemento
     int nod = e.getShape().getNumberOfNodes();
-    // pega o numero de deslocamentos por elemento se e L2 entao 2 se e L3 entao
-    // 3
+    // pega o numero de deslocamentos por elemento se e L2 entao 2 se e L3 entao 3
     int d = analysisModel.getDominion();
     // pega se a analise é plana ou espacial
 
@@ -1466,17 +1379,17 @@ public class MfreeParametric extends SolidMech {
 
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     Iterator<MfreeNode> sdNodes = sd.iterator();
-    IVector cellRPM = new IVector(numberOfDegreesOfFreedom);
-    IVector finalRPM = new IVector(numberOfDegreesOfFreedom);
+    IVector cellRpm = new IVector(numberOfDegreesOfFreedom);
+    IVector finalRpm = new IVector(numberOfDegreesOfFreedom);
     ArrayList<IntPointValues> cellEq = new ArrayList<IntPointValues>(sd.size());
     int eqn = 0;
     int k = 0;
 
     while (sdNodes.hasNext()) {
       MfreeNode node = sdNodes.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
+      int nDof = node.getNumberOfDegreesOfFreedom();
       IntPointValues nodeEq = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
+      for (int j = 0; j < nDof; j++) {
         nodeEq.addPointValue(eqn);
         eqn++;
       }
@@ -1487,14 +1400,10 @@ public class MfreeParametric extends SolidMech {
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shapeFEM.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector prescribedStateVariable = new IVector(analysisModel.getDominion());
-      prescribedStateVariable.mult(shapeFunction, prescribedX);
-      // Avliando pela funcao de forma do line 2d considerando apenas as funcoes
-      // N1 e N2 da barra e iguais tanto em x quanto em y
-      IMatrix derivedShapeFunction = shapeFEM.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
+      prescribedStateVariable.mul(shapeFunction, prescribedX);
+      // Avliando pela funcao de forma do line 2d considerando apenas as funcoes N1 e N2 da barra e iguais tanto em x quanto em y
       // dominio de suporte da celula, 4 oou do ponto de Gauss???
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       IVector phi = new IVector(aux.getNumCol());
@@ -1503,45 +1412,46 @@ public class MfreeParametric extends SolidMech {
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
       IMatrix stateVariableOperator = analysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
       stateVariableOperator.transpose();
-      IVector rPM = new IVector(stateVariableOperator.getNumRow());
+      IVector rPm = new IVector(stateVariableOperator.getNumRow());
 
-      rPM.mul(stateVariableOperator, prescribedStateVariable);
+      rPm.mul(stateVariableOperator, prescribedStateVariable);
 
       double weight = degeneration.getRepresentation().getWeight();
+      IMatrix derivedShapeFunction = shapeFem.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
       double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
-      rPM.scale(weight * jac * coeff);
+      rPm.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
-      int[] degLocalEqn = new int[dgDOF];
+      int dgDof = e.getGlobalAnalysisModel().getNumberOfDof(degsd.size());
+      int[] degLocalEqn = new int[dgDof];
       k = 0;
       int n = 0;
 
       while (dgNodes.hasNext()) {
-        // Faz as interacoes em cada incidencia da celula, talvez deveria ser
-        // pelo dominio de suporte
+        // Faz as interacoes em cada incidencia da celula, talvez deveria ser pelo dominio de suporte
         MfreeNode node = dgNodes.next();
         n = lookup(node.getLabel(), sd);
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int i = 0; i < nDOF; i++) {
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int i = 0; i < nDof; i++) {
           degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
           k++;
         }
       }
 
-      for (int i = 0; i < dgDOF; i++) {
-        cellRPM.setElement(degLocalEqn[i], rPM.getElement(i));
+      for (int i = 0; i < dgDof; i++) {
+        cellRpm.setElement(degLocalEqn[i], rPm.getElement(i));
       }
 
-      finalRPM.add(cellRPM);
-      cellRPM.zero();
+      finalRpm.add(cellRpm);
+      cellRpm.zero();
     }
-    return (finalRPM);
+    return (finalRpm);
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public IVector getRNmComplementary(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -1575,9 +1485,9 @@ public class MfreeParametric extends SolidMech {
     int k = 0;
     while (sdNodes.hasNext()) {
       MfreeNode node = sdNodes.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
+      int nDof = node.getNumberOfDegreesOfFreedom();
       IntPointValues nodeEq = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
+      for (int j = 0; j < nDof; j++) {
         nodeEq.addPointValue(eqn);
         eqn++;
       }
@@ -1590,14 +1500,8 @@ public class MfreeParametric extends SolidMech {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      // IMatrix secondDerivedShapeFunction =
-      // shape.getSecondDerivedShapeFunction(naturalCoords,
-      // cartesianNodalCoordsMatrix);
+      // IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 
-      // Support domain of this degeneration
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
       // aux to phi, dphi
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       // shape function in global coordinates
@@ -1605,7 +1509,7 @@ public class MfreeParametric extends SolidMech {
       aux.getRow(0, phi);
       // first derivatives of phi
       IVector prescribedStateVariable = new IVector(analysisModel.getDominion());
-      prescribedStateVariable.mult(shapeFunction, prescribedX);
+      prescribedStateVariable.mul(shapeFunction, prescribedX);
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
       // TODO I should have implemented the 2nd derivative
@@ -1613,48 +1517,48 @@ public class MfreeParametric extends SolidMech {
       IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix); // rps
       matrixB = degeneration.internalVariableOperatorModifier(matrixB); // rps
       IMatrix matrixC = degeneration.mountC();
-      IMatrix matrixCB = new IMatrix(matrixC.getNumRow(), matrixB.getNumCol());
+      IMatrix matrixCb = new IMatrix(matrixC.getNumRow(), matrixB.getNumCol());
       // C . B
-      matrixCB.mul(matrixC, matrixB);
-      // criando a matrix com n sendo o vetor ortogonal ja e transposta por
-      // definicao
+      matrixCb.mul(matrixC, matrixB);
+      // criando a matrix com n sendo o vetor ortogonal ja e transposta por definicao
       IMatrix ort = getOrtogonalMatrix(e);
       // k1 = n^t . C . B
-      IMatrix k1 = new IMatrix(ort.getNumRow(), matrixCB.getNumCol());
-      k1.mul(ort, matrixCB);
+      IMatrix k1 = new IMatrix(ort.getNumRow(), matrixCb.getNumCol());
+      k1.mul(ort, matrixCb);
       k1.transpose();
       IVector force = new IVector(k1.getNumRow());
       force.mul(k1, prescribedStateVariable);
 
       // Termos da integracao
       double weight = degeneration.getRepresentation().getWeight();
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
 
       // Realiza a integracao de contorno
       force.scale(weight * jac * coeff);
 
+      // Support domain of this degeneration
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
-      int[] degLocalEqn = new int[dgDOF];
+      int dgDof = e.getAnalysisModel().getNumberOfDof(degsd.size());
+      int[] degLocalEqn = new int[dgDof];
       k = 0;
       int n = 0;
 
       while (dgNodes.hasNext()) {
-        // Faz as interacoes em cada incidencia da celula, talvez deveria ser
-        // pelo dominio de suporte
+        // Faz as interacoes em cada incidencia da celula, talvez deveria ser pelo dominio de suporte
         MfreeNode node = dgNodes.next();
         n = lookup(node.getLabel(), sd);
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int i = 0; i < nDOF; i++) {
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int i = 0; i < nDof; i++) {
           degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
           k++;
         }
       }
 
-      for (int i = 0; i < dgDOF; i++) {
+      for (int i = 0; i < dgDof; i++) {
         cellForceVector.setElement(degLocalEqn[i], force.getElement(i));
       }
 
@@ -1667,7 +1571,6 @@ public class MfreeParametric extends SolidMech {
 
   /**
    * Calculates the force vector N due to prescribed points forces.
-   * 
    * @param e The Boundary Element at the Natural Boundaries.
    * @return The force vector N for this Boundary Element.
    */
@@ -1676,7 +1579,7 @@ public class MfreeParametric extends SolidMech {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
     AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
-    Shape shapeFEM = e.getShape();
+    Shape shapeFem = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     ArrayList<MfreeNode> sd = e.getSupportDomain();
 
@@ -1700,9 +1603,9 @@ public class MfreeParametric extends SolidMech {
 
     while (sdNodes.hasNext()) {
       MfreeNode node = sdNodes.next();
-      int nDOF = node.getNumberOfDegreesOfFreedom();
+      int nDof = node.getNumberOfDegreesOfFreedom();
       IntPointValues nodeEq = new IntPointValues();
-      for (int j = 0; j < nDOF; j++) {
+      for (int j = 0; j < nDof; j++) {
         nodeEq.addPointValue(eqn);
         eqn++;
       }
@@ -1713,57 +1616,51 @@ public class MfreeParametric extends SolidMech {
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shapeFEM.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector prescribedForces = new IVector(boundaryElementAnalysisModel.getDominion());
-      prescribedForces.mult(shapeFunction, prescribedT);
-      IMatrix derivedShapeFunction = shapeFEM.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
+      prescribedForces.mul(shapeFunction, prescribedT);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       IVector phi = new IVector(aux.getNumCol());
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
       aux.getRow(0, phi);
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
-      IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi,
-          cartesianNodalCoordsMatrix);
+      IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
       stateVariableOperator.transpose();
       IVector prescribedN = new IVector(stateVariableOperator.getNumRow());
 
       prescribedN.mul(stateVariableOperator, prescribedForces);
 
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      // double integrationFactor =
-      // globalAnalysisModel.getIntegrationFactor(shapeFunction,
-      // cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-      double integrationFactor = boundaryElementAnalysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      IMatrix derivedShapeFunction = shapeFem.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      // double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double integrationFactor = boundaryElementAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
-      if (shapeFEM instanceof L1) {
+      if (shapeFem instanceof L1) {
         weight = 1.0;
         jac = 1.0;
         coeff = 1.0;
       }
       prescribedN.scale(weight * jac * coeff);
 
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
-      int[] degLocalEqn = new int[dgDOF];
+      int dgDof = e.getGlobalAnalysisModel().getNumberOfDof(degsd.size());
+      int[] degLocalEqn = new int[dgDof];
       k = 0;
       int n = 0;
 
       while (dgNodes.hasNext()) {
         MfreeNode node = dgNodes.next();
         n = lookup(node.getLabel(), sd);
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int i = 0; i < nDOF; i++) {
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int i = 0; i < nDof; i++) {
           degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
           k++;
         }
       }
 
-      for (int i = 0; i < dgDOF; i++) {
+      for (int i = 0; i < dgDof; i++) {
         cellN.setElement(degLocalEqn[i], prescribedN.getElement(i));
       }
 

@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.model.femmodel.shape.L4;
 
 /**
  * A class representing a generic restraint.<br>
- * 
  * @author Guilherme Botelho, Roque Pitangueira,
  * @since November 2015
  */
@@ -50,7 +49,6 @@ public class ElementLineRestraint extends ElementRestraint implements java.io.Se
 
   /**
    * Constructs a new ElementLoad as a copy of the given one.
-   * 
    * @param el the ElementLoad to be copied
    */
   public ElementLineRestraint(ElementRestraint el) {
@@ -63,20 +61,21 @@ public class ElementLineRestraint extends ElementRestraint implements java.io.Se
    */
   public void initShape() {
     switch (this.getNumberOfPrescribedValues()) {
-    case 1:
-      this.setShape(new L1());
-      break;
-    case 2:
-      this.setShape(new L2());
-      break;
-    case 3:
-      this.setShape(new L3());
-      break;
-    case 4:
-      this.setShape(new L4());
-      break;
-    default:
-      break;
+      case 1:
+        this.setShape(new L1());
+        break;
+      case 2:
+        this.setShape(new L2());
+        break;
+      case 3:
+        this.setShape(new L3());
+        break;
+      case 4:
+        this.setShape(new L4());
+        break;
+      default:
+        break;
     }
   }
+
 }

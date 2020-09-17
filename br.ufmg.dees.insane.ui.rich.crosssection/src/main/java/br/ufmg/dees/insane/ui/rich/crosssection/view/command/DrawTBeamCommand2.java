@@ -44,17 +44,14 @@ public class DrawTBeamCommand2 implements Command {
   private InternalInterfaceDegeneration parent;
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor. 
    * @param parent the internal interface
    */
   public DrawTBeamCommand2(InternalInterfaceDegeneration parent) {
     this.parent = parent;
   }
 
-  /**
-   * Calls the dialog.
-   */
+  @Override
   public void execute() {
     ((IView) parent.getView()).getDrawingArea().removeAllCommands();
 
@@ -77,6 +74,7 @@ public class DrawTBeamCommand2 implements Command {
   }
 
   /**
+   * Returns the parent.
    * @return the parent
    */
   public InternalInterfaceDegeneration getParent() {
@@ -84,6 +82,7 @@ public class DrawTBeamCommand2 implements Command {
   }
 
   /**
+   * Sets the parent.
    * @param parent the parent to set
    */
   public void setParent(InternalInterfaceDegeneration parent) {

@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class defining a Newmark-Beta Dynamic Solution.
- * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since January 2005, last modified February 2008
  */
@@ -51,8 +50,8 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
   @Override
   protected void kinematicSolver() throws Exception {
     double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
-    this.qVector(deltaT); // initializes the Q vector
-    this.rVector(deltaT); // initializes the R vector
+    this.qvector(deltaT); // initializes the Q vector
+    this.rvector(deltaT); // initializes the R vector
 
     if (iterationMethod.equals(DynamicNonLinearSolution.STANDARD_NEWTON_RAPHSON)) {
       this.standardNewtonRaphsonSolver(deltaT);
@@ -75,20 +74,16 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
   }
 
   /**
-   * Solves the problem for displacements, using the modified Newton-Raphson
-   * scheme.
-   * 
+   * Solves the problem for displacements, using the modified Newton-Raphson scheme.
    * @param deltaT the time interval of each time step
    * @throws Exception An Exception can be thrown
    */
   private void modifiedNewtonRaphsonSolver(double deltaT) throws Exception {
-    this.setCuut(this.getAssembler().getIncrementalCuu()); // initializes the
-                                                           // cuut matrix
+    this.setCuut(this.getAssembler().getIncrementalCuu()); // initializes the cuut matrix
     this.updateDampingMatrix(); // updates damping matrix
-    IMatrix kTilde = new IMatrix(this.kTilde(deltaT)); // initializes the kTilde
-                                                       // matrix
-    this.qVector(deltaT); // initializes the Q vector
-    this.rVector(deltaT); // initializes the R vector
+    IMatrix kTilde = new IMatrix(this.ktilde(deltaT)); // initializes the kTilde matrix
+    this.qvector(deltaT); // initializes the Q vector
+    this.rvector(deltaT); // initializes the R vector
     this.getDeltaX().zero();
     IVector deltaF = new IVector(getForces().getColumn(1));
     deltaF.sub(getForces().getColumn(0));
@@ -99,7 +94,7 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
     IVector dx = new IVector(dR1.getSize());
     this.setCurrentIteration(1);
 
-    // perfoming iterations
+    // performing iterations
     while (this.getCurrentIteration() <= this.getNumMaxIterations()) {
 
       // calculating dx
@@ -140,20 +135,16 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
   }
 
   /**
-   * Solves the problem for displacements, using the standard Newton-Raphson
-   * scheme.
-   * 
+   * Solves the problem for displacements, using the standard Newton-Raphson scheme.
    * @param deltaT the time interval of each time step
    * @throws Exception An Exception can be thrown
    */
   private void standardNewtonRaphsonSolver(double deltaT) throws Exception {
-    this.setCuut(this.getAssembler().getIncrementalCuu()); // initializes the
-                                                           // cuut matrix
+    this.setCuut(this.getAssembler().getIncrementalCuu()); // initializes the cuut matrix
     this.updateDampingMatrix(); // updates damping matrix
-    IMatrix kTilde = new IMatrix(this.kTilde(deltaT)); // initializes the kTilde
-                                                       // matrix
-    this.qVector(deltaT); // initializes the Q vector
-    this.rVector(deltaT); // initializes the R vector
+    IMatrix kTilde = new IMatrix(this.ktilde(deltaT)); // initializes the kTilde matrix
+    this.qvector(deltaT); // initializes the Q vector
+    this.rvector(deltaT); // initializes the R vector
     this.getDeltaX().zero();
     IVector deltaF = new IVector(getForces().getColumn(1));
     deltaF.sub(getForces().getColumn(0));
@@ -167,12 +158,11 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
     // perfoming iterations
     while (this.getCurrentIteration() <= this.getNumMaxIterations()) {
 
-      this.setCuut(this.getAssembler().getIncrementalCuu()); // updates de cuut
-                                                             // matrix
+      this.setCuut(this.getAssembler().getIncrementalCuu()); // updates de cuut matrix
       this.updateDampingMatrix(); // updates damping matrix
-      kTilde = new IMatrix(this.kTilde(deltaT)); // updates de kTilde matrix
-      this.qVector(deltaT); // updates the Q vector
-      this.rVector(deltaT); // updates the R vector
+      kTilde = new IMatrix(this.ktilde(deltaT)); // updates de kTilde matrix
+      this.qvector(deltaT); // updates the Q vector
+      this.rvector(deltaT); // updates the R vector
 
       // calculating dx
       IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
@@ -225,7 +215,6 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 
   /**
    * Checks if the convergence occurs.
-   * 
    * @param v1 first vector
    * @param v2 second vector
    * @return if the convergence occurs
@@ -243,7 +232,7 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
   }
 
   @Override
-  protected IMatrix kTilde(double deltaT) {
+  protected IMatrix ktilde(double deltaT) {
     IMatrix kTilde = new IMatrix(this.getCuut());
     kTilde.scale(1 + this.getHilberFactor());
     IMatrix aux = new IMatrix(this.getAuu());
@@ -344,6 +333,7 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
   }
 
   /**
+   * Returns the cuut.
    * @return the cuut
    */
   public IMatrix getCuut() {
@@ -351,6 +341,7 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
   }
 
   /**
+   * Sets the cuut.
    * @param cuut the cuut to set
    */
   public void setCuut(IMatrix cuut) {

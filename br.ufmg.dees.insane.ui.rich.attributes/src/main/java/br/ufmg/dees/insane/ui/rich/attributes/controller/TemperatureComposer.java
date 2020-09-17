@@ -57,8 +57,7 @@ import java.util.ListIterator;
 /**
  * The class compose the nodal loads.
  * 
- * @author Samuel Silva Penna,Debora Coelho Cordeiro, Fernanda Mello, Tulio
- *         Antunes
+ * @author Samuel Silva Penna,Debora Coelho Cordeiro, Fernanda Mello, Tulio Antunes
  * @since 13 November 2009 Last Update: December 2012.
  */
 public class TemperatureComposer implements Composable {
@@ -103,15 +102,6 @@ public class TemperatureComposer implements Composable {
   @Override
 
   public void compose() {
-    // if (this.nodalLoadVisualizable.isOn() &&
-    // !this.viewState.isInAction()) {
-    // if (((MeshJOGLPrepController) ((IViewJOGL)
-    // view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-    // restraintsCompose();
-    // } else {
-    // restraintsComposeSelection();
-    // }
-    // }
     if (this.temperatureVisualizable.isOn()) {
       temperatureCompose();
     }
@@ -141,10 +131,6 @@ public class TemperatureComposer implements Composable {
               HashMap<String, ArrayList<DomainLoad>> map = loading.getElementLoads();
               ArrayList<String> list = new ArrayList<String>();
               list.addAll(map.keySet());
-
-              // for (int j = 0; j < list.size(); j++) {
-              // edges.add(view.getControllerJOGL().getDataStructure().getEdge(list.get(j)));
-              // }
 
               Edge edge = new Edge();
 
@@ -186,7 +172,7 @@ public class TemperatureComposer implements Composable {
 
                 // TS
                 if (ts != 0.0) {
-                  TemperatureDraw draw = new TemperatureDraw.DXP(vo, view, null, rot);
+                  TemperatureDraw draw = new TemperatureDraw.DxP(vo, view, null, rot);
                   draw.setRepresents(edges);
                   draw.setOrientation(1);
                   draw.setLabelOn(false);
@@ -195,7 +181,7 @@ public class TemperatureComposer implements Composable {
 
                 // TM
                 if (tm != 0.0) {
-                  TemperatureDraw draw = new TemperatureDraw.DXP(vo, view, null, rot);
+                  TemperatureDraw draw = new TemperatureDraw.DxP(vo, view, null, rot);
                   draw.setRepresents(edges);
                   draw.setOrientation(1);
                   draw.setLabelOn(false);
@@ -204,7 +190,7 @@ public class TemperatureComposer implements Composable {
 
                 // TI
                 if (ti != 0.0) {
-                  TemperatureDraw draw = new TemperatureDraw.DXP(vo, view, null, rot);
+                  TemperatureDraw draw = new TemperatureDraw.DxP(vo, view, null, rot);
                   draw.setRepresents(edges);
                   draw.setOrientation(1);
                   draw.setLabelOn(false);
@@ -220,7 +206,7 @@ public class TemperatureComposer implements Composable {
       }
 
     } catch (Exception e) {
-
+      //TODO
     }
 
   }
@@ -245,6 +231,11 @@ public class TemperatureComposer implements Composable {
     // TODO Auto-generated method stub
   }
 
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
   @Override
   public void selectAll() {
 
@@ -283,60 +274,29 @@ public class TemperatureComposer implements Composable {
   }
 
   @Override
-  public void select(IPoint3d p) {
-    // TODO Auto-generated method stub
-  }
-
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
-   * @return label
-   */
   public String getLabel() {
     return ELEMENTS_COMPOSER;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
-   * @return true or false
-   */
+  @Override
   public boolean isOn() {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
-   * @param isOn true or false
-   */
+  @Override
   public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#setVisualizable(br.ufmg.dees.insane.commons.visualizable.Visualizable)
-   * @param visualizable visualizable
-   */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.temperatureVisualizable = (TemperatureVisualizable) visualizable;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#getVisualizable()
-   * @return visualizable
-   */
+  @Override
   public Visualizable getVisualizable() {
-
     return temperatureVisualizable;
   }
 

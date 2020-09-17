@@ -33,11 +33,10 @@ import java.util.HashMap;
 
 /**
  * A class defining a Load Control.
- * 
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
-public class LoadControl implements IterativeStrategy, Serializable {
+public class LoadControl  extends IterativeStrategyAdapter implements IterativeStrategy, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -51,22 +50,12 @@ public class LoadControl implements IterativeStrategy, Serializable {
   public LoadControl() {
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
-   * @param map map
-   */
+  @Override
   public void setIterativeStrategy(HashMap<String, Object> map) {
     this.loadFactor = (Double) map.get(LoadControl.LOAD_FACTOR);
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
-   * @return keys
-   */
+  @Override
   public String[] getKeys() {
     String[] keys = new String[1];
     keys[0] = LoadControl.LOAD_FACTOR;
@@ -74,6 +63,7 @@ public class LoadControl implements IterativeStrategy, Serializable {
   }
 
   /**
+   * Constructor.
    * @param loadFactor the load factor adopted to the Load Control Strategy
    */
   public LoadControl(double loadFactor) {
@@ -81,42 +71,35 @@ public class LoadControl implements IterativeStrategy, Serializable {
   }
 
   @Override
-
   public double getPredictor() {
     return loadFactor;
   }
 
   @Override
-
   public double getCorrector() {
     return 0.0;
   }
 
   @Override
-
   public double getLoadFactor() {
     return loadFactor;
   }
 
   @Override
-
   public void setLoadFactor(double lf) {
     this.loadFactor = lf;
   }
 
   @Override
-
   public double getLambda() {
     return loadFactor;
   }
 
   @Override
-
   public void setStep(Step sp) {
   }
 
   @Override
-
   public Step getStep() {
     return null;
   }

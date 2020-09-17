@@ -30,14 +30,13 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import junit.framework.TestCase;
-
 import java.text.DecimalFormat;
 import java.util.HashMap;
 
+import junit.framework.TestCase;
+
 /**
  * A test of class Kelvin3D.
- * 
  * @author Luiza Barroso, Carolina Resende, Rodrigo Peixoto.
  * @since July 2011.
  */
@@ -104,8 +103,6 @@ public class Kelvin3DTest extends TestCase {
   private IPoint3d p1 = new IPoint3d(2.5, -1.68, 1.43);
   private IPoint3d p2 = new IPoint3d(-9.87, -1.54, 3.88);
 
-  // -------------------------------------------------------------------------------
-
   // Displacement BIE Fundamental Solutions.
   private IMatrix mUij = fundSol.getKernel(FundamentalSolution.U, p1, p2, vnormal, matValues);
   private IMatrix mTij = fundSol.getKernel(FundamentalSolution.T, p1, p2, vnormal, matValues);
@@ -128,8 +125,6 @@ public class Kelvin3DTest extends TestCase {
   private IMatrix mVeijkl = fundSol.getKernel(FundamentalSolution.VE, p1, p2, vnormal, matValues);
   private IMatrix mHeijkl = fundSol.getSecondBieFreeTerm(FundamentalSolution.HE, matValues);
 
-  // -------------------------------------------------------------------------------
-
   private IVector stress = new IVector(iDIV);
   private IVector strain = new IVector(iDIV);
 
@@ -139,7 +134,9 @@ public class Kelvin3DTest extends TestCase {
   private IVector stressDueInitialStress = new IVector(iDIV);
   private IVector stressDueInitialStrain = new IVector(iDIV);
 
-  /**  */
+  /**
+   * testGetUKernel.
+   **/
   public void testGetUKernel() {
 
     IMatrix m = mUij;
@@ -158,7 +155,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetTKernel.
+   **/
   public void testGetTKernel() {
 
     IMatrix m = mTij;
@@ -177,7 +176,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetEKernel.
+   **/
   public void testGetEKernel() {
 
     IMatrix m = mEijk;
@@ -205,7 +206,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetRKernel.
+   **/
   public void testGetRKernel() {
 
     IMatrix m = mRijk;
@@ -233,7 +236,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetDKernel.
+   **/
   public void testGetDKernel() {
 
     IMatrix m = mDkij;
@@ -264,7 +269,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetDeKernel.
+   **/
   public void testGetDeKernel() {
 
     IMatrix m = mDekij;
@@ -295,7 +302,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetSKernel.
+   **/
   public void testGetSKernel() {
 
     IMatrix m = mSkij;
@@ -326,7 +335,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetSeKernel.
+   **/
   public void testGetSeKernel() {
 
     IMatrix m = mSekij;
@@ -357,7 +368,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetWKernel.
+   **/
   public void testGetWKernel() {
 
     IMatrix m = mWijkl;
@@ -406,7 +419,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetWeKernel.
+   **/
   public void testGetWeKernel() {
 
     IMatrix m = mWeijkl;
@@ -455,7 +470,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetVeKernel.
+   **/
   public void testGetVeKernel() {
 
     IMatrix m = mVeijkl;
@@ -504,7 +521,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetVKernel.
+   **/
   public void testGetVKernel() {
 
     IMatrix m = mVijkl;
@@ -553,7 +572,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetFreeTermMatrixF.
+   **/
   public void testGetFreeTermMatrixF() {
 
     IMatrix m = mFijkl;
@@ -596,7 +617,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetFreeTermMatrixFe.
+   **/
   public void testGetFreeTermMatrixFe() {
 
     IMatrix m = mFeijkl;
@@ -639,7 +662,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetFreeTermMatrixH.
+   **/
   public void testGetFreeTermMatrixH() {
 
     IMatrix m = mHijkl;
@@ -682,7 +707,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetFreeTermMatrixHe.
+   **/
   public void testGetFreeTermMatrixHe() {
 
     IMatrix m = mHeijkl;
@@ -725,7 +752,9 @@ public class Kelvin3DTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testDijkDeijk.
+   **/
   public void testDijkDeijk() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDoF; j++) {
@@ -739,7 +768,9 @@ public class Kelvin3DTest extends TestCase {
     check3DElasticStressStrainRelation(stress, strain);
   }
 
-  /**  */
+  /**
+   * testSijkSeijk.
+   **/
   public void testSijkSeijk() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDoF; j++) {
@@ -753,7 +784,9 @@ public class Kelvin3DTest extends TestCase {
     check3DElasticStressStrainRelation(stress, strain);
   }
 
-  /**  */
+  /**
+   * testFijklFeijkl.
+   **/
   public void testFijklFeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -769,7 +802,9 @@ public class Kelvin3DTest extends TestCase {
     check3DElasticStressStrainRelation(stress, strain);
   }
 
-  /**  */
+  /**
+   * testHijklHeijkl.
+   **/
   public void testHijklHeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -785,7 +820,9 @@ public class Kelvin3DTest extends TestCase {
     check3DElasticStressStrainRelation(stress, strain);
   }
 
-  /**  */
+  /**
+   * testWijklWeijkl.
+   **/
   public void testWijklWeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -799,7 +836,9 @@ public class Kelvin3DTest extends TestCase {
     check3DElasticStressStrainRelation(stress, strain);
   }
 
-  /**  */
+  /**
+   * testVijklVeijkl.
+   **/
   public void testVijklVeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -813,7 +852,9 @@ public class Kelvin3DTest extends TestCase {
     check3DElasticStressStrainRelation(stress, strain);
   }
 
-  /**  */
+  /**
+   * testWeijklVeijkl.
+   **/
   public void testWeijklVeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -827,7 +868,9 @@ public class Kelvin3DTest extends TestCase {
     assertVectors(strainDueInitialStress, strainDueInitialStrain);
   }
 
-  /**  */
+  /**
+   * testWijklVijkl.
+   **/
   public void testWijklVijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -841,7 +884,9 @@ public class Kelvin3DTest extends TestCase {
     assertVectors(stressDueInitialStress, stressDueInitialStrain);
   }
 
-  /**  */
+  /**
+   * testFeijklHeijkl.
+   **/
   public void testFeijklHeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -855,7 +900,9 @@ public class Kelvin3DTest extends TestCase {
     assertVectors(strainDueInitialStress, strainDueInitialStrain);
   }
 
-  /**  */
+  /**
+   * testFijklHijkl.
+   **/
   public void testFijklHijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -869,7 +916,9 @@ public class Kelvin3DTest extends TestCase {
     assertVectors(stressDueInitialStress, stressDueInitialStrain);
   }
 
-  /**  */
+  /**
+   * testEijRijk.
+   **/
   public void testEijRijk() {
     for (int i = 0; i < iDoF; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -884,8 +933,9 @@ public class Kelvin3DTest extends TestCase {
   }
 
   /**
-   * @param v1 The first vector.
-   * @param v2 The second vector.
+   * assertVectors.
+   * @param v1 The first vector
+   * @param v2 The second vector
    */
   private void assertVectors(IVector v1, IVector v2) {
 
@@ -910,8 +960,9 @@ public class Kelvin3DTest extends TestCase {
   }
 
   /**
-   * @param stress A vector containing the (6) stress components.
-   * @param strain A vector containing the (6) strain components.
+   * check3DElasticStressStrainRelation.
+   * @param stress A vector containing the (6) stress components
+   * @param strain A vector containing the (6) strain components
    */
   private static void check3DElasticStressStrainRelation(IVector stress, IVector strain) {
 

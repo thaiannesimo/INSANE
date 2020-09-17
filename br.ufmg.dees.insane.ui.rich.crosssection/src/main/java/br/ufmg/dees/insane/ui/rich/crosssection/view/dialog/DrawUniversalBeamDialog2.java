@@ -94,7 +94,7 @@ public class DrawUniversalBeamDialog2 extends JDialog {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (GeoJoglViewState) ((IView) intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
+    this.bundle = ResourceBundle.getBundle("UiRichCrossSection",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -245,6 +245,7 @@ public class DrawUniversalBeamDialog2 extends JDialog {
   }
 
   /**
+   * Returns the state.
    * @return the state
    */
   public GeoJoglViewState getState() {
@@ -252,6 +253,7 @@ public class DrawUniversalBeamDialog2 extends JDialog {
   }
 
   /**
+   * Sets the state.
    * @param state the state to set
    */
   public void setState(GeoJoglViewState state) {

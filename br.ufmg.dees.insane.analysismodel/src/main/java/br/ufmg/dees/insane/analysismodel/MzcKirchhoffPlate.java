@@ -34,10 +34,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing analysis model referring to the rectangular
- * plate-bending element nonconforming of four node developed by Melosh,
- * Zienkiewicz and Cheung, called MZC.
- * 
+ * A class representing analysis model referring to the rectangular plate-bending element nonconforming of four node
+ * developed by Melosh, Zienkiewicz and Cheung, called MZC.
  * @author Samir Silva
  * @since 26/07/2006
  */
@@ -75,7 +73,7 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   @Override
   public String getLabel() {
-    return "MZCKirchhoffPlate";
+    return "MzcKirchhoffPlate";
   }
 
   @Override
@@ -86,7 +84,7 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dz");
     spv.addPointValue("Rx");
@@ -95,9 +93,9 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -105,7 +103,7 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dz")) {
       return 0;
     } else if (s.trim().equals("Rx")) {
@@ -118,7 +116,7 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dz") || s.trim().equals("Rx") || s.trim().equals("Rz")) {
       b = true;
@@ -127,7 +125,7 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
@@ -144,16 +142,12 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   @Override
   public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
-    int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
+    int numberOfDegreesOfFreedom = this.getDofLabels(1).get(0).getSize() * cN.getNumRow();
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0))
-        + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 4;
-    double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1))
-        + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 4;
-    double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1))
-        + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 4;
-    double b2 = (Math.abs(cN.getElement(3, 0) - cN.getElement(0, 0))
-        + Math.abs(cN.getElement(2, 0) - cN.getElement(1, 0))) / 4;
+    double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 4;
+    double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 4;
+    double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 4;
+    double b2 = (Math.abs(cN.getElement(3, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(2, 0) - cN.getElement(1, 0))) / 4;
 
     double a = this.getCte(a1, a2);
     double b = this.getCte(b1, b2);
@@ -171,8 +165,7 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
     for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
       for (int j = 0; j < numberOfDegreesOfFreedom; j++) {
-        finalStiffnessMatrix.setElement(i, j,
-            (k1.getElement(i, j) + k2.getElement(i, j) + k3.getElement(i, j) + k4.getElement(i, j)));
+        finalStiffnessMatrix.setElement(i, j, (k1.getElement(i, j) + k2.getElement(i, j) + k3.getElement(i, j) + k4.getElement(i, j)));
       }
     }
 
@@ -182,22 +175,13 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   @Override
   public IMatrix getMassMatrix(IMatrix cN, double[] properties) {
-    double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0))
-        + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 4;
-    double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1))
-        + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 4;
-    double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1))
-        + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 4;
-    double b2 = (Math.abs(cN.getElement(3, 0) - cN.getElement(0, 0))
-        + Math.abs(cN.getElement(2, 0) - cN.getElement(1, 0))) / 4;
+    double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 4;
+    double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 4;
+    double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 4;
+    double b2 = (Math.abs(cN.getElement(3, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(2, 0) - cN.getElement(1, 0))) / 4;
 
     double a = this.getCte(a1, a2);
     double b = this.getCte(b1, b2);
-
-    double t = properties[0];
-    double d = properties[3];
-
-    double c = d * t * a * b / 3150.0;
 
     IMatrix m = new IMatrix(12, 12);
 
@@ -285,6 +269,10 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
         m.setElement(i, j, (m.getElement(j, i)));
       }
     }
+
+    double t = properties[0];
+    double d = properties[3];
+    double c = d * t * a * b / 3150.0;
 
     m.setScale(c);
     return m;
@@ -292,22 +280,13 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   @Override
   public IMatrix getDampingMatrix(IMatrix cN, double[] properties) {
-    double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0))
-        + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 4;
-    double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1))
-        + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 4;
-    double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1))
-        + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 4;
-    double b2 = (Math.abs(cN.getElement(3, 0) - cN.getElement(0, 0))
-        + Math.abs(cN.getElement(2, 0) - cN.getElement(1, 0))) / 4;
+    double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 4;
+    double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 4;
+    double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 4;
+    double b2 = (Math.abs(cN.getElement(3, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(2, 0) - cN.getElement(1, 0))) / 4;
 
     double a = this.getCte(a1, a2);
     double b = this.getCte(b1, b2);
-
-    double t = properties[0];
-    double d = properties[4];
-
-    double c = d * t * a * b / 3150.0;
 
     IMatrix m = new IMatrix(12, 12);
 
@@ -396,13 +375,16 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
       }
     }
 
+    double t = properties[0];
+    double d = properties[4];
+    double c = d * t * a * b / 3150.0;
+
     m.setScale(c);
     return m;
   }
 
   /**
    * Mounts the K1 matrix of the final stiffness matrix.
-   * 
    * @param a half of the length of the side of the element in direction x.
    * @param b half of the length of the side of the element in direction y.
    * @return k1 matrix.
@@ -485,7 +467,6 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   /**
    * Mounts the K2 matrix of the final stiffness matrix.
-   * 
    * @param a half of the length of the side of the element in direction x.
    * @param b half of the length of the side of the element in direction y.
    * @return k2 matrix.
@@ -568,7 +549,6 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   /**
    * Mounts the K3 matrix of the final stiffness matrix.
-   * 
    * @param a half of the length of the side of the element in direction x.
    * @param b half of the length of the side of the element in direction y.
    * @param v v
@@ -642,7 +622,6 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   /**
    * Mounts the K4 matrix of the final stiffness matrix.
-   * 
    * @param a half of the length of the side of the element in direction x.
    * @param b half of the length of the side of the element in direction y.
    * @param v v
@@ -771,7 +750,7 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   /**
-   * 
+   * getCte.
    * @param x x
    * @param y y
    * @return cte

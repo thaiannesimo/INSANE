@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 /**
  * A class representing an initial equivalent nodal value .
- * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since May 2011
  */
@@ -57,7 +56,6 @@ public class InitialEquivalentNodalValue implements java.io.Serializable {
 
   /**
    * Constructs a new PointValue as a copy of the given one.
-   * 
    * @param pl the PointValue to be copied
    */
   public InitialEquivalentNodalValue(InitialEquivalentNodalValue pl) {
@@ -67,7 +65,6 @@ public class InitialEquivalentNodalValue implements java.io.Serializable {
 
   /**
    * Returns the size of this PointValue.
-   * 
    * @return The size for this PointValue
    */
   public int getSize() {
@@ -76,7 +73,6 @@ public class InitialEquivalentNodalValue implements java.io.Serializable {
 
   /**
    * Returns the restraints of this PointValue at the specified position.
-   * 
    * @param a The position of the restraint.
    * @return The restraint at the specified position.
    */
@@ -86,7 +82,6 @@ public class InitialEquivalentNodalValue implements java.io.Serializable {
 
   /**
    * Return the restraint of this PointValue.
-   * 
    * @return The DoublePointValues with the all restraints of this PointValue.
    */
   public DoublePointValues getValues() {
@@ -95,7 +90,6 @@ public class InitialEquivalentNodalValue implements java.io.Serializable {
 
   /**
    * Sets the displacement of this PointValue at the specified position.
-   * 
    * @param a The position of the displacement.
    * @param b The displacement at the specified position.
    */
@@ -105,9 +99,7 @@ public class InitialEquivalentNodalValue implements java.io.Serializable {
 
   /**
    * Set the displacement of this PointValue.
-   * 
-   * @param a The DoublePointValues with all possible displacements of this
-   *          PointValue.
+   * @param a The DoublePointValues with all possible displacements of this PointValue.
    */
   public void setValue(DoublePointValues a) {
     value = a;
@@ -115,7 +107,6 @@ public class InitialEquivalentNodalValue implements java.io.Serializable {
 
   /**
    * Set the value of displacement to the sum of itself and a.
-   * 
    * @param a The IVector that will be added.
    */
   public void addValue(DoublePointValues a) {
@@ -124,7 +115,6 @@ public class InitialEquivalentNodalValue implements java.io.Serializable {
 
   /**
    * Scales the load value of this PointValue.
-   * 
    * @param factor The scaling factor.
    */
   public void scale(double factor) {
@@ -132,6 +122,7 @@ public class InitialEquivalentNodalValue implements java.io.Serializable {
   }
 
   /**
+   * Returns the nodeLabel.
    * @return the nodeLabel
    */
   public String getNodeLabel() {
@@ -139,6 +130,7 @@ public class InitialEquivalentNodalValue implements java.io.Serializable {
   }
 
   /**
+   * Sets the nodeLabel.
    * @param nodeLabel the nodeLabel to set
    */
   public void setNodeLabel(String nodeLabel) {
@@ -146,6 +138,7 @@ public class InitialEquivalentNodalValue implements java.io.Serializable {
   }
 
   /**
+   * Returns the element.
    * @return the element
    */
   public Element getElement() {
@@ -153,6 +146,7 @@ public class InitialEquivalentNodalValue implements java.io.Serializable {
   }
 
   /**
+   * Sets the element.
    * @param elm the element to set
    */
   public void setElement(Element elm) {

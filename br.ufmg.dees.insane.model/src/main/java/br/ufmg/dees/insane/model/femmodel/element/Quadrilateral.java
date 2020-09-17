@@ -58,7 +58,6 @@ import java.util.List;
 
 /**
  * A class representing a Quadrilateral Parametric Element.
- * 
  * @author Marcelo Lucas, Roque Pitangueira, Anderson Renato Vobornik Wolenski
  * @since June 2004
  * @version 18/09/2012, last modified September 2012
@@ -190,8 +189,9 @@ public class Quadrilateral extends ParametricElement {
         nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, i));
         nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, j));
         representation.setNaturalcoords(nc);
-        representation.setWeight(
-            ip.getWeight(this.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIntegrationOrder()[0] - 1, j));
+        //Setting the cartesian coordinates of the integration point
+        representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).getVector()));
+        representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIntegrationOrder()[0] - 1, j));
         representation.setAnalysisModel(this.getAnalysisModel());
         representation.setCm(this.getConstitutiveModel());
         (this.getDegenerations().get(k - 1)).setRepresentation(representation);
@@ -220,8 +220,7 @@ public class Quadrilateral extends ParametricElement {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate
-        || am instanceof ReissnerMindlinPlate) {
+    if (am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate || am instanceof ReissnerMindlinPlate) {
       return true;
     }
     return false;
@@ -230,7 +229,6 @@ public class Quadrilateral extends ParametricElement {
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
     // TODO Auto-generated method stub
-
   }
 
 }

@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -38,7 +38,6 @@ import java.util.HashMap;
 
 /**
  * This class represents Cutting Plane algorithm.
- * 
  * @author Danilo Bento Oliveira
  * @since 07/04/2015
  */
@@ -57,8 +56,8 @@ public class CuttingPlane extends ReturnMappingAlgorithm {
   }
 
   @Override
-  public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am,
-      Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
+  public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)
+      throws ReturnNotAchieved {
     // Simo and Hughes "Cutting Plane" Algorithm p�g. 149.
     Tensor totalStrain = new Tensor(2);
     totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
@@ -74,7 +73,7 @@ public class CuttingPlane extends ReturnMappingAlgorithm {
       // 2. - Compute stresses, hardening moduli, and yield function
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
-      Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain);
+      Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
       // computing hardening law
       q = filter.getInternalVariables(am, mat, alpha, cv);
@@ -111,8 +110,8 @@ public class CuttingPlane extends ReturnMappingAlgorithm {
       aux4.setElement(0, d2Gamma);
 
       // 4. Update state variables and consistency parameter
-      Tensor plasticStrainsINC = filter.getPlasticStrainsIncrements(aux3, am);
-      plasticStrain = plasticStrain.add2(plasticStrainsINC);
+      Tensor plasticStrainsInc = filter.getPlasticStrainsIncrements(aux3, am);
+      plasticStrain = plasticStrain.add2(plasticStrainsInc);
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
       // IVector internalVariablesINC =

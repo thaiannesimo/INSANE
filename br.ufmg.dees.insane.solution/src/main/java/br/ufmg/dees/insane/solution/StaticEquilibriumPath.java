@@ -64,16 +64,15 @@ import java.util.HashMap;
 public class StaticEquilibriumPath extends EquilibriumPath {
 
   private static final long serialVersionUID = 1L;
-  private Step step;
-  private IterativeStrategy[] iterativeStrategy;
-  private LoadCombination loadCombination;
+  protected Step step;
+  protected IterativeStrategy[] iterativeStrategy;
+  protected LoadCombination loadCombination;
 
   public static final String STEP = "STEP";
   public static final String NUM_MAX_STEPS = "NUM_MAX_STEPS";
   public static final String NUM_MAX_ITERATIONS = "NUM_MAX_ITERATIONS";
   public static final String TOLERANCE = "TOLERANCE";
   public static final String CONVERGENCE_TYPE = "CONVERGENCE_TYPE";
-  public static final String EQUILIBRIUM_TYPE = "EQUILIBRIUM_TYPE";
   public static final String ITERATIVE_STRATEGY = "ITERATIVE_STRATEGY";
 
   /**
@@ -94,20 +93,20 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     this.setNumMaxIterations((Integer) map.get(StaticEquilibriumPath.NUM_MAX_ITERATIONS));
     this.setTolerance((Double) map.get(StaticEquilibriumPath.TOLERANCE));
     this.step.setConvType((Byte) map.get(StaticEquilibriumPath.CONVERGENCE_TYPE));
-    this.step.setEquilibriumType((Byte) map.get(StaticEquilibriumPath.EQUILIBRIUM_TYPE));
     this.setIterativeStrategy((IterativeStrategy[]) map.get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
   }
 
   /**
+   * Returns keys.
+   * 
    * @return keys
    */
   public String[] getKeys() {
-    String[] keys = new String[5];
+    String[] keys = new String[4];
     keys[0] = StaticEquilibriumPath.NUM_MAX_STEPS;
     keys[1] = StaticEquilibriumPath.NUM_MAX_ITERATIONS;
     keys[2] = StaticEquilibriumPath.TOLERANCE;
     keys[3] = StaticEquilibriumPath.CONVERGENCE_TYPE;
-    keys[4] = StaticEquilibriumPath.EQUILIBRIUM_TYPE;
 
     return keys;
   }
@@ -117,6 +116,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     int cont = 0;
     step.addObserver(this);
     step.setIterativeStrategy(iterativeStrategy[cont]);
+    step.setSolverType(this.getSolverType());
 
     System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 
@@ -242,11 +242,9 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof Axisymmetric
-        || am instanceof Beam || am instanceof Grid || am instanceof Line1D || am instanceof Line2D
-        || am instanceof Line3D || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress
-        || am instanceof PlaneTruss || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
-        || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame) {
+    if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof Axisymmetric || am instanceof Beam || am instanceof Grid || am instanceof Line1D || am instanceof Line2D
+        || am instanceof Line3D || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof Solid || am instanceof SpaceFrame
+        || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame) {
       return true;
     }
     return false;
@@ -261,7 +259,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
   @Override
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
-
   }
 
 }

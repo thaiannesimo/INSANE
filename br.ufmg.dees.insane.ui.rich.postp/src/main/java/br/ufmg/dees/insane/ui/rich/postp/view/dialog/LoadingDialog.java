@@ -65,7 +65,7 @@ public final class LoadingDialog extends JDialog {
   public LoadingDialog(InsaneInterface owner) {
     Image ico = Toolkit.getDefaultToolkit()
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp", owner.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPostp", owner.getLocale());
     this.setIconImage(ico);
     this.parent = owner;
     this.setSize(new Dimension(500, 300));
@@ -124,7 +124,7 @@ public final class LoadingDialog extends JDialog {
    */
   public void approvedPerform() {
     try {
-
+      //does nothing?
     } catch (Exception err) {
       Toolkit.getDefaultToolkit().beep();
       this.setVisible(false);

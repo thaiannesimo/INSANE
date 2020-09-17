@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * Test class for Contact_1D.
- * 
  * @author Saulo Silvestre de Castro
  * @since Agosto 2012
  */
@@ -62,8 +61,7 @@ public class LineContactPlaneTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d,
-   * IMatrix d2, IVector n, IMatrix c).
+   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c).
    */
   public void testGetInternalVariablesOperator() {
 
@@ -88,44 +86,8 @@ public class LineContactPlaneTest extends TestCase {
 
   }
 
-  // /**
-  // * Class under test for double getIntegrationFactor(IVector n, IMatrix
-  // * cN,GeometricProperties gps).
-  // */
-  // public void testGetJacobianTransformation() {
-  // double j = 0.5;
-  // assertEquals(j, contact.getJacobianTransformation(null, cN));
-  //
-  // }
-
   /**
-   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix
-   * cN).
-   */
-  // public void testGetTransformationMatrix() {
-  // IMatrix t = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
-  //
-  // double cos = 1;
-  // double sen = 0;
-  // IMatrix tn = new IMatrix(2, 2);
-  //
-  // tn.setElement(0, 0, cos);
-  // tn.setElement(0, 1, sen);
-  // tn.setElement(1, 0, -sen);
-  // tn.setElement(1, 1, cos);
-  //
-  // int index = 0;
-  // for (int i = 0; i < cN.getNumRow(); i++) {
-  // t.add(tn, index, index);
-  // index = index + 2;
-  // }
-  //
-  // assertEquals(t, contact.getTransformationMatrix(null, cN));
-  // }
-
-  /**
-   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d,
-   * IVector n, IMatrix c).
+   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c).
    */
   public void testGetStateVariablesOperator() {
 

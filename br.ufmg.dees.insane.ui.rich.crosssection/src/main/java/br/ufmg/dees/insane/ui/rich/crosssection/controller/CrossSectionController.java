@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crosssection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crosssection.model.GenericPolygonCrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crosssection.model.RectangularCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.CrossSectionView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -62,11 +63,11 @@ public class CrossSectionController extends Controller {
 
   private CrossSectionGeometricModel model;
 
-  private EdgesComposerCS edgesComposer;
+  private EdgesComposerCs edgesComposer;
 
-  private FacesComposerCS facesComposer;
+  private FacesComposerCs facesComposer;
 
-  private VertexComposerCS verticesComposer;
+  private VertexComposerCs verticesComposer;
 
   private CentroidComposer centroidComposer;
 
@@ -76,7 +77,7 @@ public class CrossSectionController extends Controller {
 
   private boolean showAxis = true;
 
-  private boolean alreadyHasCS = false;
+  private boolean alreadyHasCs = false;
 
   /**
    * The constructor of this class.
@@ -102,16 +103,16 @@ public class CrossSectionController extends Controller {
   public synchronized void init() {
     this.clearComposers();
 
-    facesComposer = new FacesComposerCS(view, model);
+    facesComposer = new FacesComposerCs(view, model);
     this.getComposers().add(facesComposer);
 
     ((FaceVisualizable) facesComposer.getVisualizable()).getColorBodyList().put("colorCrossSection",
         ((FaceVisualizable) facesComposer.getVisualizable()).getColor());
 
-    edgesComposer = new EdgesComposerCS(view, model);
+    edgesComposer = new EdgesComposerCs(view, model);
     this.getComposers().add(edgesComposer);
 
-    verticesComposer = new VertexComposerCS(view, model);
+    verticesComposer = new VertexComposerCs(view, model);
     this.getComposers().add(verticesComposer);
 
     centroidComposer = new CentroidComposer(view, model);
@@ -121,14 +122,14 @@ public class CrossSectionController extends Controller {
   /**
    * Sets an empty model in every composer.
    */
-  public void clearCS() {
+  public void clearCs() {
     // Setting an empty model in all composers
-    CrossSectionGeometricModel clearCS = new GenericPolygonCrossSectionGeometricModel();
-    this.setCrossSection(clearCS);
-    this.getEdgesComposer().setCrossSection(clearCS);
-    this.getVertexComposer().setCrossSection(clearCS);
-    this.getFacesComposer().setCrossSection(clearCS);
-    this.getCentroidComposer().setCrossSection(clearCS);
+    CrossSectionGeometricModel clearCs = new GenericPolygonCrossSectionGeometricModel();
+    this.setCrossSection(clearCs);
+    this.getEdgesComposer().setCrossSection(clearCs);
+    this.getVertexComposer().setCrossSection(clearCs);
+    this.getFacesComposer().setCrossSection(clearCs);
+    this.getCentroidComposer().setCrossSection(clearCs);
 
     // Clearing the draw lists
     removeAll();
@@ -146,6 +147,11 @@ public class CrossSectionController extends Controller {
    */
   public void setView(CrossSectionView newView) {
     this.view = newView;
+  }
+
+  @Override
+  public void setView(IView view) {
+    this.view = (CrossSectionView) view;
   }
 
   @Override
@@ -201,14 +207,21 @@ public class CrossSectionController extends Controller {
       }
     }
     if (showAxis) {
-
+      //does nothing
     }
   }
 
+  
+  
   @Override
   public synchronized Rectangle2D.Double findMinMax() {
-
-    return null;
+    RectangularCrossSectionGeometricModel cS = (RectangularCrossSectionGeometricModel) this.model;
+    double yMin = cS.getH() - (1.0 / 100) * cS.getB();
+    double yMax = cS.getH() + (1.0 / 100) * cS.getB();
+    double xMin = cS.getB() - (1.0 / 100) * cS.getB();
+    double xMax = cS.getB() + (1.0 / 100) * cS.getB();
+    Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
+    return limits;
   }
 
   @Override
@@ -259,21 +272,10 @@ public class CrossSectionController extends Controller {
   }
 
   @Override
-  public void setView(IView view) {
-    this.view = (CrossSectionView) view;
-  }
-
-  /**
-   * @return the crossSection
-   */
-  @Override
   public HalfEdgeDataStructure getModel() {
     return model.getDataStructure();
   }
 
-  /**
-   * @param dataStructure the data structure to set
-   */
   @Override
   public void setModel(HalfEdgeDataStructure dataStructure) {
     this.model.setDataStructure(dataStructure);
@@ -288,6 +290,7 @@ public class CrossSectionController extends Controller {
   }
 
   /**
+   * Returns the crossSection.
    * @return the crossSection
    */
   public CrossSectionGeometricModel getCrossSection() {
@@ -295,6 +298,7 @@ public class CrossSectionController extends Controller {
   }
 
   /**
+   * Sets the crossSection.
    * @param model the crossSection to set
    */
   public void setCrossSection(CrossSectionGeometricModel model) {
@@ -302,6 +306,7 @@ public class CrossSectionController extends Controller {
   }
 
   /**
+   * Returns the drawable.
    * @return the drawable
    */
   public GLAutoDrawable getDrawable() {
@@ -309,6 +314,7 @@ public class CrossSectionController extends Controller {
   }
 
   /**
+   * Sets the drawable.
    * @param drawable the drawable to set
    */
   public void setDrawable(GLAutoDrawable drawable) {
@@ -328,48 +334,55 @@ public class CrossSectionController extends Controller {
   }
 
   /**
+   * Returns the edgesComposer.
    * @return the edgesComposer
    */
-  public EdgesComposerCS getEdgesComposer() {
+  public EdgesComposerCs getEdgesComposer() {
     return edgesComposer;
   }
 
   /**
+   * Sets the edgesComposer.
    * @param edgesComposer the edgesComposer to set
    */
-  public void setEdgesComposer(EdgesComposerCS edgesComposer) {
+  public void setEdgesComposer(EdgesComposerCs edgesComposer) {
     this.edgesComposer = edgesComposer;
   }
 
   /**
+   * Returns the facesComposer.
    * @return the facesComposer
    */
-  public FacesComposerCS getFacesComposer() {
+  public FacesComposerCs getFacesComposer() {
     return facesComposer;
   }
 
   /**
+   * Sets the facesComposer.
    * @param facesComposer the facesComposer to set
    */
-  public void setFacesComposer(FacesComposerCS facesComposer) {
+  public void setFacesComposer(FacesComposerCs facesComposer) {
     this.facesComposer = facesComposer;
   }
 
   /**
+   * Returns the verticesComposer.
    * @return the verticesComposer
    */
-  public VertexComposerCS getVertexComposer() {
+  public VertexComposerCs getVertexComposer() {
     return verticesComposer;
   }
 
   /**
+   * Sets the verticesComposer.
    * @param verticesComposer the verticesComposer to set
    */
-  public void setVertexComposer(VertexComposerCS verticesComposer) {
+  public void setVertexComposer(VertexComposerCs verticesComposer) {
     this.verticesComposer = verticesComposer;
   }
 
   /**
+   * Returns the showAxis.
    * @return the showAxis
    */
   public boolean isShowAxis() {
@@ -377,6 +390,7 @@ public class CrossSectionController extends Controller {
   }
 
   /**
+   * Sets the showAxis.
    * @param showAxis the showAxis to set
    */
   public void setShowAxis(boolean showAxis) {
@@ -384,20 +398,23 @@ public class CrossSectionController extends Controller {
   }
 
   /**
+   * Returns the alreadyHasCS.
    * @return the alreadyHasCS
    */
-  public boolean isAlreadyHasCS() {
-    return alreadyHasCS;
+  public boolean isAlreadyHasCs() {
+    return alreadyHasCs;
   }
 
   /**
-   * @param alreadyHasCS the alreadyHasCS to set
+   * Sets the alreadyHasCS.
+   * @param alreadyHasCs the alreadyHasCS to set
    */
-  public void setAlreadyHasCS(boolean alreadyHasCS) {
-    this.alreadyHasCS = alreadyHasCS;
+  public void setAlreadyHasCs(boolean alreadyHasCs) {
+    this.alreadyHasCs = alreadyHasCs;
   }
 
   /**
+   * Returns the centroidComposer.
    * @return the centroidComposer
    */
   public CentroidComposer getCentroidComposer() {
@@ -405,6 +422,7 @@ public class CrossSectionController extends Controller {
   }
 
   /**
+   * Sets he centroidComposer.
    * @param centroidComposer the centroidComposer to set
    */
   public void setCentroidComposer(CentroidComposer centroidComposer) {

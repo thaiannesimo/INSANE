@@ -33,105 +33,38 @@ import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 
 /**
  * An interface representing a mesh free's influence domain.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since April 2008, last modified September 2009
  */
 
 public interface InfluenceDomain {
 
-  // /**
-  // * The point at which a weight function is centered.
-  // */
-  // private MfreeNode center;
-  //
-  // /**
-  // * The weight function.
-  // */
-  // private WeightFunction wf;
-  //
-  // /**
-  // * The geometry of this Influence Domain.
-  // */
-  // private Geometry geom;
-  //
-  // /**
-  // * Returns the geometry of this Influence Domain.
-  // * @return the geometry of this Influence Domain.
-  // */
-  // public Geometry getGeometry() {
-  // return this.geom;
-  // }
-  //
-  // /**
-  // * Sets the geometry of this Influence Domain.
-  // * @param idGeom the geometry of this Influence Domain to set.
-  // */
-  // public void setGeometry(Geometry idGeom) {
-  // this.geom = idGeom;
-  // }
-  //
-  // /**
-  // * Sets the influence domain's center.
-  // * @param xq the point to be set.
-  // */
-  // public void setCenter(MfreeNode xq) {
-  // this.center = xq;
-  // }
-  //
-  // /**
-  // * Gets the influence domain's center.
-  // * @return center the influence domain's center.
-  // */
-  // public MfreeNode getCenter() {
-  // return this.center;
-  // }
-  //
-  // /**
-  // * @param weightFunction the weight function to set.
-  // */
-  // public void setWeightFunction(WeightFunction weightFunction) {
-  // this.wf = weightFunction;
-  // }
-  //
-  // /**
-  // * @return The weight function.
-  // */
-  // public WeightFunction getWeightFunction() {
-  // return this.wf;
-  // }
-
   /**
    * Sets The influence domain's label.
-   * 
    * @param label The influence domain's label.
    */
   public abstract void setLabel(String label);
 
   /**
    * Gets The influence domain's label.
-   * 
    * @return Returns the label of this influence domain.
    */
   public abstract String getLabel();
 
   /**
    * Sets the weight function.
-   * 
    * @param wf The weight function to set.
    */
   public abstract void setWeightFunction(WeightFunction wf);
 
   /**
    * Gets the weight function.
-   * 
    * @return The weight function.
    */
   public abstract WeightFunction getWeightFunction();
 
   /**
    * Returns the weight function value for node center at point x.
-   * 
    * @param x The Cartesian coordinates of point x.
    * @param center The field node at which the influence domain is centered.
    * @return The weight function value.
@@ -139,9 +72,7 @@ public interface InfluenceDomain {
   public abstract double getPointWeight(IPoint3d x, MfreeNode center);
 
   /**
-   * Returns the first derivative of the weight function value for node center
-   * at point x.
-   * 
+   * Returns the first derivative of the weight function value for node center at point x.
    * @param x The Cartesian coordinate of point x.
    * @param center The field node at which the influence domain is centered.
    * @return The value of the derived weight function.
@@ -149,9 +80,7 @@ public interface InfluenceDomain {
   public abstract IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode center);
 
   /**
-   * Asks whether point x is inside the influence domain of the current free
-   * node (center).
-   * 
+   * Asks whether point x is inside the influence domain of the current free node (center).
    * @param x A point.
    * @param center The field node at which the influence domain is centered.
    * @return true or false.
@@ -159,9 +88,7 @@ public interface InfluenceDomain {
   public abstract boolean isInside(IPoint3d x, IPoint3d center);
 
   /**
-   * Gets the shifted point = (x - center) / rho, where rho is defined by this
-   * node influence domain.
-   * 
+   * Gets the shifted point = (x - center) / rho, where rho is defined by this node influence domain.
    * @param x The point x.
    * @param center The field node at which the influence domain is centered.
    * @return The shifted point corresponding to this node.
@@ -170,37 +97,33 @@ public interface InfluenceDomain {
 
   /**
    * Gets rho.
-   * 
    * @return rho.
    */
   public abstract double getRho();
 
   /**
+   * Gets rho in "dir" direction.
+   * @param dir dir.
+   * @return rho_dir.
+   */
+  public abstract double getRho(int dir);
+
+  /**
    * Gets rho in x direction.
-   * 
    * @return rho_x.
    */
   public abstract double getRhoX();
 
   /**
    * Gets rho in y direction.
-   * 
    * @return rho_y.
    */
   public abstract double getRhoY();
 
   /**
    * Gets rho in z direction.
-   * 
    * @return rho_z.
    */
   public abstract double getRhoZ();
 
-  /**
-   * Gets rho in "dir" direction.
-   * 
-   * @param dir dir.
-   * @return rho_dir.
-   */
-  public abstract double getRho(int dir);
 }

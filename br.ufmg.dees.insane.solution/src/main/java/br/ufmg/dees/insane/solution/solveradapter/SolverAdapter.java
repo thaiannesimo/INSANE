@@ -29,34 +29,33 @@ package br.ufmg.dees.insane.solution.solveradapter;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 /**
  * A class defining a solution form for Newton Raphson Scheme.
- * 
  * @author Samuel Silva Penna
  * @since August 2012
  */
 public abstract class SolverAdapter {
 
   private Assembler assembler;
+  private SolverType solverType;
 
   /**
    * Evaluates and returns the xp vector.
-   * 
    * @param c The current equation system matrix.
    * @param p The vector p.
    * @return The xp vector.
    */
-  public abstract IVector getXP(IMatrix c, IVector p);
+  public abstract IVector getXp(IMatrix c, IVector p);
 
   /**
    * Evaluates and returns the dxq vector.
-   * 
    * @param c The current equation system matrix.
    * @param q The current vector q.
    * @return The dxq vector.
    */
-  public abstract IVector getXQ(IMatrix c, IVector q);
+  public abstract IVector getXq(IMatrix c, IVector q);
 
   /**
    * Initializes the solver adaptor variables.
@@ -66,7 +65,6 @@ public abstract class SolverAdapter {
 
   /**
    * Assigns and updates the solver adaptor variables.
-   * 
    * @param lambda The control variable.
    */
   public void assignAndUpdateSolverVariables(double lambda) {
@@ -74,7 +72,6 @@ public abstract class SolverAdapter {
 
   /**
    * Updates the solver adaptor variables for new active nodes in the model.
-   * 
    * @param factor A double.
    * @return A boolean indicating if new nodes were activated.
    */
@@ -82,14 +79,34 @@ public abstract class SolverAdapter {
     return false;
   }
 
-  /** @return the assembler */
+  /**
+   * Returns the assembler.
+   * @return the assembler
+   **/
   public Assembler getAssembler() {
     return assembler;
   }
 
-  /** @param assembler the assembler to set */
+  /**
+   * Sets the assembler.
+   * @param assembler the assembler to set
+   **/
   public void setAssembler(Assembler assembler) {
     this.assembler = assembler;
   }
+  
+  /**Sets the Solver Type.
+   * @param solverType an instance of SolverType
+   */
+  public void setSolverType(SolverType solverType) {
+    this.solverType = solverType;
+  }
 
+  /**Gets the Solver Type.
+   * @return an instance of SolverType
+   */
+  public SolverType getSolverType() {
+    return this.solverType;
+  }
+  
 }

@@ -37,7 +37,6 @@ import java.util.Iterator;
 
 /**
  * A class defining a Wilson-Theta Dynamic Solution.
- * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since February 2008, last modified April 2014
  */
@@ -54,26 +53,19 @@ public class WilsonTheta extends DirectIntegration {
   private IVector deltaX;
 
   /**
-   * A LinearEquationSystems instance to enable kinematicSolver() to use
-   * different methods.
+   * A LinearEquationSystems instance to enable kinematicSolver() to use different methods.
    */
-  private final LinearEquationSystems sel = new LinearEquationSystems();
+  private LinearEquationSystems sel;
 
   /**
    * Initializes the solution from a map.
-   * 
    * @param map map
    */
   public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.DynamicEquilibriumPath#getKeys()
-   * @return keys
-   */
+  @Override
   public String[] getKeys() {
 
     return null;
@@ -111,7 +103,6 @@ public class WilsonTheta extends DirectIntegration {
       this.setChanged();
       this.notifyObservers(this);
 
-      IVector aux = new IVector(this.getAssembler().getSizeOfXu());
       this.setForces(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
       deltaX = new IVector(this.getAssembler().getSizeOfXu());
       this.setNumMaxSteps((int) (this.getEndTime() / this.getTimeStepLength()));
@@ -123,6 +114,8 @@ public class WilsonTheta extends DirectIntegration {
 
       this.getAssembler().initLoading();
       this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
+      
+      IVector aux = new IVector(this.getAssembler().getSizeOfXu());
       aux = this.getAssembler().getNp();
       aux.add(this.getAssembler().getEp());
       aux.add(this.getPrescribedStateVarEqForces());
@@ -154,8 +147,7 @@ public class WilsonTheta extends DirectIntegration {
       this.notifyObservers(this);
       // End of the first integration step
 
-      for (this.setCurrentStep(2); this.getCurrentStep() <= this.getNumMaxSteps(); this
-          .setCurrentStep(this.getCurrentStep() + 1)) {
+      for (this.setCurrentStep(2); this.getCurrentStep() <= this.getNumMaxSteps(); this.setCurrentStep(this.getCurrentStep() + 1)) {
         this.getTimeVector()[0] = this.getTimeVector()[1];
         this.getTimeVector()[1] = this.getCurrentStep() * this.getTimeStepLength();
 
@@ -195,7 +187,6 @@ public class WilsonTheta extends DirectIntegration {
 
   /**
    * Solves the kinematic problems of the driver.
-   * 
    * @throws Exception An Exception can be thrown
    */
   protected void kinematicSolver() throws Exception {
@@ -204,41 +195,13 @@ public class WilsonTheta extends DirectIntegration {
     double deltaT = (this.getTimeVector()[1] - this.getTimeVector()[0]);
     double thetaDeltaT = thetaFactor * deltaT;
 
-    IMatrix kTilde = new IMatrix(this.kTilde(thetaDeltaT));
+    sel = new LinearEquationSystems(this.getSolverType());
+    IMatrix kTilde = new IMatrix(this.ktilde(thetaDeltaT));
     IVector deltaFTilde = this.deltaFTilde(deltaF, thetaDeltaT);
     sel.setAMatrix(kTilde);
     sel.setBVector(deltaFTilde);
-
-    // Calculating displacements
-    // Choice of the solver:
-    if (this.getSolverType() == 1) { // Cholesky method
-      sel.choleskySolver(kTilde, deltaFTilde);
-      deltaX = sel.getXVector();
-
-    } else if (this.getSolverType() == 2) { // Crout method
-      sel.croutSolver(kTilde, deltaFTilde);
-      deltaX = sel.getXVector();
-
-    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate
-                                            // Gradients method
-      sel.preconditionedConjugateGradientsSolver(kTilde, deltaFTilde);
-      deltaX = sel.getXVector();
-
-    } else if (this.getSolverType() == 4) { // Babuska Method
-      sel.babuskaSolverWithPCCGDiag(kTilde, deltaFTilde);
-      deltaX = sel.getXVector();
-
-    } else {
-      IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-      IVector p = new IVector(kTilde.getNumRow());
-      kTilde.lud(lu, p);
-      deltaX.ludBackSolve(lu, deltaFTilde, p);
-    }
-
-    // IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-    // IVector p = new IVector(kTilde.getNumRow());
-    // kTilde.lud(lu, p);
-    // deltaX.ludBackSolve(lu, deltaFTilde, p);
+    sel.solveEquations();
+    deltaX = sel.getXVector();
 
     IVector deltaAccelerations = new IVector(deltaX);
     deltaAccelerations.scale(6.0 / (thetaDeltaT * thetaDeltaT));
@@ -272,7 +235,6 @@ public class WilsonTheta extends DirectIntegration {
 
   /**
    * Returns the deltaF~ vector of this solution.
-   * 
    * @param deltaF the force variation within the current time step.
    * @param thetaDeltaT the time length of the current integration step.
    * @return The deltaFTilde vector
@@ -280,13 +242,13 @@ public class WilsonTheta extends DirectIntegration {
   protected IVector deltaFTilde(IVector deltaF, double thetaDeltaT) {
     IVector deltaFTilde = new IVector(deltaF);
     deltaFTilde.scale(thetaFactor);
-    IVector aux = new IVector(deltaF.getSize());
     IMatrix aux1 = new IMatrix(deltaF.getSize(), deltaF.getSize());
     IMatrix aux2 = new IMatrix(deltaF.getSize(), deltaF.getSize());
 
     aux1.scale(6.0 / thetaDeltaT, this.getAuu());
     aux2.scale(3.0, this.getBuu());
     aux1.add(aux2);
+    IVector aux = new IVector(deltaF.getSize());
     aux.mul(aux1, this.getDerivedX());
     deltaFTilde.add(aux);
 
@@ -301,11 +263,10 @@ public class WilsonTheta extends DirectIntegration {
 
   /**
    * Returns the K~ matrix of this solution.
-   * 
    * @param thetaDeltaT the time length of the current integration step.
    * @return The kTilde vector
    */
-  protected IMatrix kTilde(double thetaDeltaT) {
+  protected IMatrix ktilde(double thetaDeltaT) {
     IMatrix kTilde = new IMatrix(this.getCuu());
     IMatrix aux = new IMatrix(this.getAuu());
     aux.scale(6.0 / (thetaDeltaT * thetaDeltaT));
@@ -320,57 +281,30 @@ public class WilsonTheta extends DirectIntegration {
    * Calculates the first acceleration of this solution.
    */
   private void initialAcceleration() {
-    IMatrix mm = new IMatrix(this.getAuu());
+
     IVector f = new IVector(getForces().getColumn(0));
     IVector aux = new IVector(f.getSize());
     aux.mul(this.getBuu(), this.getDerivedX());
     f.sub(aux);
     aux.mul(this.getCuu(), this.getX());
     f.sub(aux);
-
-    if (this.getSolverType() == 1) { // Cholesky method
-      sel.choleskySolver(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else if (this.getSolverType() == 2) { // Crout method
-      sel.croutSolver(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate
-                                            // Gradients method
-      sel.preconditionedConjugateGradientsSolver(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else if (this.getSolverType() == 4) { // Babuska Method
-      // sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
-      sel.babuskaSolverWithPCCGDiag(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else {
-      IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
-      IVector p = new IVector(this.getAuu().getNumRow());
-      this.getAuu().lud(lu, p);
-      aux.ludBackSolve(lu, f, p);
-      this.setSecondDerivedX(new IVector(aux));
-    }
-
-    // IMatrix lu = new IMatrix(this.getAuu().getNumRow(),
-    // this.getAuu().getNumCol());
-    // IVector p = new IVector(this.getAuu().getNumRow());
-    // this.getAuu().lud(lu, p);
-    // aux.ludBackSolve(lu, f, p);
-    // this.setSecondDerivedX(new IVector(aux));
-
+    sel = new LinearEquationSystems(this.getSolverType());
+    IMatrix mm = new IMatrix(this.getAuu());
+    sel.setSystem(mm, f);
+    sel.solveEquations();
+    this.setSecondDerivedX(sel.getXVector());
   }
 
   /**
-   * @return the theta factor.
+   * Returns the theta factor.
+   * @return the theta factor
    */
   public double getThetaFactor() {
     return thetaFactor;
   }
 
   /**
+   * Sets the theta factor.
    * @param thetaFactor the theta factor to set
    */
   public void setThetaFactor(double thetaFactor) {
@@ -378,6 +312,7 @@ public class WilsonTheta extends DirectIntegration {
   }
 
   /**
+   * Returns the deltaX.
    * @return the deltaX
    */
   public IVector getDeltaX() {
@@ -385,6 +320,7 @@ public class WilsonTheta extends DirectIntegration {
   }
 
   /**
+   * Sets the deltaX.
    * @param deltaX the deltaX to set
    */
   public void setDeltaX(IVector deltaX) {
@@ -400,13 +336,6 @@ public class WilsonTheta extends DirectIntegration {
   @Override
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
-  }
-
-  /**
-   * @return the sel
-   */
-  public LinearEquationSystems getSel() {
-    return sel;
   }
 
 }

@@ -37,7 +37,6 @@ import java.util.Iterator;
 
 /**
  * A class representing a modal solution.
- * 
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
  * @since January 2005, last modified April 2014
  */
@@ -132,8 +131,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
       IVector aux = new IVector(this.getAssembler().getSizeOfXu());
 
-      for (this.setCurrentStep(1); this.getCurrentStep() <= this.getNumMaxSteps(); this
-          .setCurrentStep(this.getCurrentStep() + 1)) {
+      for (this.setCurrentStep(1); this.getCurrentStep() <= this.getNumMaxSteps(); this.setCurrentStep(this.getCurrentStep() + 1)) {
 
         this.updateTimeVectors(this.stepTimeVector());
 
@@ -184,8 +182,8 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   protected abstract void kinematicSolver();
 
   /**
-   * Calculates the solution of the modal problem of this fem model. The natural
-   * frequencies and damped natural frequencies are obtained here.
+   * Calculates the solution of the modal problem of this fem model. The natural frequencies and damped natural
+   * frequencies are obtained here.
    */
   protected void modalSolver() {
     myModal.setModalProblem(this.getCuu(), this.getAuu());
@@ -236,8 +234,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
     IVector aux = new IVector(principalAccelerations.getSize());
     for (int i = 0; i < myModal.getNumOfModes(); i++) {
-      aux.setElement(i, -principalVelocities.getElement(i) * principalDampVector.getElement(i)
-          - Math.pow(2, omega.getElement(i)) * principalDisplacements.getElement(i));
+      aux.setElement(i, -principalVelocities.getElement(i) * principalDampVector.getElement(i) - Math.pow(2, omega.getElement(i)) * principalDisplacements.getElement(i));
     }
     principalAccelerations.sub(aux);
     this.setSecondDerivedX(new IVector(globalDirectionProjector(principalAccelerations)));
@@ -245,7 +242,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Returns the damped frequencies IVector of this Solution.
-   * 
    * @return omegad the IVector of this Solution.
    */
   public IVector getOmegad() {
@@ -254,7 +250,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Sets the damped frequencies IVector of this Solution.
-   * 
    * @param aux The damped frequencies IVector to be set for this Solution.
    */
   public void setOmegad(IVector aux) {
@@ -263,7 +258,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Returns the damp factor IVector of this Solution.
-   * 
    * @return xi the damp factor IVector of this Solution.
    */
   public IVector getXi() {
@@ -272,7 +266,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Sets the damp factor IVector of this Solution.
-   * 
    * @param aux The damp factor IVector to be set for this Solution.
    */
   public void setXi(IVector aux) {
@@ -281,7 +274,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Gets the Solution's Natural Frequencies.
-   * 
    * @return omega the natural frequencies vector of this solution.
    */
   public IVector getNaturalFrequencies() {
@@ -289,16 +281,18 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
-   * Integrates the principal displacements. Calculates the Duhamel's integral
-   * per Gauss quadrature.
+   * Integrates the principal displacements. Calculates the Duhamel's integral per Gauss quadrature.
    */
   protected void duhamel() {
 
-    // Creates an instance of the Integrationpoint.
+    // Creates an instance of the IntegrationPoint.
     GaussPoint intPoint = new GaussPoint();
 
     // weight, variable time, temporary variables to store the integrals
-    double w, tau, intgl1, intgl2;
+    double w;
+    double tau;
+    double intgl1;
+    double intgl2;
     double d = this.getTimeVector()[1] - this.getTimeVector()[0];
 
     intgl1 = 0;
@@ -319,33 +313,25 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
         tau = timeIntegrationVector.getElement(k) - this.getTimeVector()[0];
         w = intPoint.getWeight(integrationOrder - 1, k);
 
-        intgl1 = pf.getElement(j, k) * Math.exp(-xi.getElement(j) * omega.getElement(j) * (d - tau))
-            * Math.sin(omegad.getElement(j) * (d - tau)) * jacobianVector.getElement(k) * w + intgl1;
+        intgl1 = pf.getElement(j, k) * Math.exp(-xi.getElement(j) * omega.getElement(j) * (d - tau)) * Math.sin(omegad.getElement(j) * (d - tau)) * jacobianVector.getElement(k) * w + intgl1;
 
         intgl2 = pf.getElement(j, k) * Math.exp(-xi.getElement(j) * omega.getElement(j) * (d - tau))
-            * (-xi.getElement(j) * omega.getElement(j) * Math.sin(omegad.getElement(j) * (d - tau))
-                + omegad.getElement(j) * Math.cos(omegad.getElement(j) * (d - tau)))
-            * jacobianVector.getElement(k) * w + intgl2;
+            * (-xi.getElement(j) * omega.getElement(j) * Math.sin(omegad.getElement(j) * (d - tau)) + omegad.getElement(j) * Math.cos(omegad.getElement(j) * (d - tau))) * jacobianVector.getElement(k)
+            * w + intgl2;
       }
 
-      principalDisplacements.setElement(j, intgl1 / omegad.getElement(j)
-          + ipd.getElement(j) * Math.exp(-xi.getElement(j) * omega.getElement(j) * d)
-              * Math.cos(omegad.getElement(j) * d)
-          + 1 / omegad.getElement(j) * (ipv.getElement(j) + xi.getElement(j) * omega.getElement(j) * ipd.getElement(j))
-              * Math.exp(-xi.getElement(j) * omega.getElement(j) * d) * Math.sin(omegad.getElement(j) * d));
+      principalDisplacements.setElement(j,
+          intgl1 / omegad.getElement(j) + ipd.getElement(j) * Math.exp(-xi.getElement(j) * omega.getElement(j) * d) * Math.cos(omegad.getElement(j) * d) + 1 / omegad.getElement(j)
+              * (ipv.getElement(j) + xi.getElement(j) * omega.getElement(j) * ipd.getElement(j)) * Math.exp(-xi.getElement(j) * omega.getElement(j) * d) * Math.sin(omegad.getElement(j) * d));
 
       principalVelocities.setElement(j,
-          intgl2 / omegad.getElement(j) + Math.exp(-xi.getElement(j) * omega.getElement(j) * d) * (-ipd.getElement(j)
-              * (xi.getElement(j) * omega.getElement(j) * Math.cos(omegad.getElement(j) * d)
-                  + omegad.getElement(j) * Math.sin(omegad.getElement(j) * d))
-              + 1 / omegad.getElement(j)
-                  * (ipv.getElement(j) + xi.getElement(j) * omega.getElement(j) * ipd.getElement(j))
-                  * (-xi.getElement(j) * omega.getElement(j) * Math.sin(omegad.getElement(j) * d)
-                      + omegad.getElement(j) * Math.cos(omegad.getElement(j) * d))));
+          intgl2 / omegad.getElement(j) + Math.exp(-xi.getElement(j) * omega.getElement(j) * d)
+              * (-ipd.getElement(j) * (xi.getElement(j) * omega.getElement(j) * Math.cos(omegad.getElement(j) * d) + omegad.getElement(j) * Math.sin(omegad.getElement(j) * d))
+                  + 1 / omegad.getElement(j) * (ipv.getElement(j) + xi.getElement(j) * omega.getElement(j) * ipd.getElement(j))
+                      * (-xi.getElement(j) * omega.getElement(j) * Math.sin(omegad.getElement(j) * d) + omegad.getElement(j) * Math.cos(omegad.getElement(j) * d))));
 
       principalAccelerations.setElement(j,
-          epf.getElement(j) - Math.pow(omega.getElement(j), 2) * principalDisplacements.getElement(j)
-              - 2 * xi.getElement(j) * omega.getElement(j) * principalVelocities.getElement(j));
+          epf.getElement(j) - Math.pow(omega.getElement(j), 2) * principalDisplacements.getElement(j) - 2 * xi.getElement(j) * omega.getElement(j) * principalVelocities.getElement(j));
     }
   }
 
@@ -354,11 +340,11 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
    */
   protected void rigidBodyIntegral() {
 
-    // Creates an instance of the Integrationpoint
+    // Creates an instance of the IntegrationPoint
     GaussPoint intPoint1 = new GaussPoint();
     GaussPoint intPoint2 = new GaussPoint();
 
-    // Initializes the inital principal values.
+    // Initializes the initial principal values.
     IVector ipd = new IVector(principalDisplacements);
     IVector ipv = new IVector(principalVelocities);
     IMatrix pf = new IMatrix(this.principalDirectionProjector(this.getForces()));
@@ -366,23 +352,19 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
     for (int i = 0; i < myModal.getNumOfNullEigenValues(); i++) {
       for (int j = 0; j < integrationOrder; j++) {
         for (int k = 0; k < integrationOrder; k++) {
-          principalDisplacements
-              .setElement(i,
-                  intPoint1.getWeight(integrationOrder, j) * intPoint2.getWeight(integrationOrder, k)
-                      * pf.getElement(i, k) * jacobianVector.getElement(j) * jacobianVector.getElement(k)
-                      + principalDisplacements.getElement(i));
+          principalDisplacements.setElement(i,
+              intPoint1.getWeight(integrationOrder, j) * intPoint2.getWeight(integrationOrder, k) * pf.getElement(i, k) * jacobianVector.getElement(j) * jacobianVector.getElement(k)
+                  + principalDisplacements.getElement(i));
         }
-        principalDisplacements.setElement(i, principalDisplacements.getElement(i)
-            + (this.getTimeVector()[1] - this.getTimeVector()[0]) * ipv.getElement(i) + ipd.getElement(j));
+        principalDisplacements.setElement(i, principalDisplacements.getElement(i) + (this.getTimeVector()[1] - this.getTimeVector()[0]) * ipv.getElement(i) + ipd.getElement(j));
       }
     }
   }
 
   /**
    * Obtains the projection of the vector in the principal directions.
-   * 
-   * @return the projection of the given vector in the principal directions.
    * @param vector the vectors to be projected.
+   * @return the projection of the given vector in the principal directions.
    */
   protected IVector principalDirectionProjector(IVector vector) {
     IMatrix aux1 = new IMatrix(myModal.getEigenVectors());
@@ -394,11 +376,9 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
-   * Obtains the projection of the vector gathered in a matrix in the principal
-   * directions.
-   * 
-   * @return aux the projection of the given vector in the principal directions.
+   * Obtains the projection of the vector gathered in a matrix in the principal directions.
    * @param vectors the vectors to be projected.
+   * @return aux the projection of the given vector in the principal directions.
    */
   protected IMatrix principalDirectionProjector(IMatrix vectors) {
     IMatrix aux = new IMatrix(myModal.getNumOfModes(), vectors.getNumCol());
@@ -408,17 +388,15 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Obtains the projection of the vector in the principal directions.
-   * 
-   * @return the projection of the given vector in the principal directions.
    * @param vector the vectors to be projected.
+   * @return the projection of the given vector in the principal directions.
    */
   protected IVector globalToPrincipal(IVector vector) {
     int size = myModal.getNumOfModes();
     IVector xp = new IVector(size);
 
     for (int i = 0; i < size; i++) {
-      xp.setElement(i, (myModal.getEigenVectors().getColumn(i).dot(vector))
-          / myModal.getEigenVectors().getColumn(i).dot(myModal.getEigenVectors().getColumn(i)));
+      xp.setElement(i, (myModal.getEigenVectors().getColumn(i).dot(vector)) / myModal.getEigenVectors().getColumn(i).dot(myModal.getEigenVectors().getColumn(i)));
     }
 
     return xp;
@@ -426,9 +404,8 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Diagonalizes the given matrix to the global directions.
-   * 
-   * @return the given matrix diagonalized to the global directions
    * @param matrix the matrix to be diagonalized.
+   * @return the given matrix diagonalized to the global directions
    */
   protected IMatrix globalToPrincipal(IMatrix matrix) {
     IMatrix aux = new IMatrix(myModal.getNumOfModes(), matrix.getNumCol());
@@ -440,10 +417,8 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Obtains the projection of a principal vector in the global directions.
-   * 
-   * @return aux the projection of the given principal vector in the global
-   *         directions.
    * @param vector which is to be projected in the global direction.
+   * @return aux the projection of the given principal vector in the global directions.
    */
   protected IVector globalDirectionProjector(IVector vector) {
     IVector aux = new IVector(myModal.getEigenVectors().getNumRow());
@@ -452,12 +427,9 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
-   * Obtains the projection of a principal vector gathered in a matrix in the
-   * global directions.
-   * 
-   * @return vectors the projection of the given principal vectors in the global
-   *         directions.
+   * Obtains the projection of a principal vector gathered in a matrix in the global directions.
    * @param vectors the principal vectors to be projected.
+   * @return vectors the projection of the given principal vectors in the global directions.
    */
   protected IMatrix globalDirectionProjector(IMatrix vectors) {
     IMatrix aux = new IMatrix(myModal.getEigenVectors().getNumRow(), vectors.getNumCol());
@@ -467,7 +439,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Returns the principal damp IVector of this Solution.
-   * 
    * @return principalDampVector the of this Solution.
    */
   public IVector getPrincipalDampVector() {
@@ -476,7 +447,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Sets the principal damp IVector of this Solution.
-   * 
    * @param aux The principal damp IVector to be set for this Solution.
    */
   public void setPrincipalDampVector(IVector aux) {
@@ -485,7 +455,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Updates the force matrix.
-   * 
    * @param aux a matrix
    */
   protected void updateForcesMatrix(IMatrix aux) {
@@ -511,19 +480,12 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Sets the time IVector of this Solution.
-   * 
    * @param time The time IVector to be set for this Solution.
    */
   protected void updateTimeVectors(IVector time) {
-    IVector pc = new IVector(integrationOrder); // polinomial coeficients that
-                                                // generates the time vector
     IntegrationPoint ip = new GaussPoint(); // the integration point
-    IVector dpc = new IVector(integrationOrder - 1); // the polinomial
-                                                     // coeficients of the
-                                                     // derivated time vector
-                                                     // polinomial
-    IVector aux = new IVector(integrationOrder); // auxiliary temporary
-                                                 // variable.
+    IVector dpc = new IVector(integrationOrder - 1); // the polinomial coeficients of the derivated time vector polinomial
+    IVector aux = new IVector(integrationOrder); // auxiliary temporary variable.
 
     this.getTimeVector()[0] = time.getElement(0);
     this.getTimeVector()[1] = time.getElement(time.getSize() - 1);
@@ -533,6 +495,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
       aux.setElement(i, ip.getCoord(integrationOrder - 1, i));
     }
 
+    IVector pc = new IVector(integrationOrder); // polinomial coeficients that generates the time vector
     pc.set(time.polynomialCoeficients());
     time.set(aux);
     timeIntegrationVector = new IVector(pc.polynomialEvaluation(time));
@@ -556,7 +519,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Calculates the number of integration steps of this driver.
-   * 
    * @param get the global end time.
    */
   protected void timeIntegrationSteps(double get) {
@@ -569,7 +531,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Calculates the time vector for the current integration step.
-   * 
    * @return time this step time vector.
    */
   protected IVector stepTimeVector() {
@@ -584,7 +545,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
   /**
    * Returns the time vector of the current integration step.
-   * 
    * @return the time vector of the current integration step.
    */
   protected IVector integrationTimeVector() {
@@ -592,11 +552,9 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
     for (int i = 0; i < this.integrationOrder; i++) {
       if (this.getCurrentStep() == this.getNumMaxSteps()) {
-        aux1.setElement(this.integrationOrder - i,
-            this.timeIntegrationVector.getElement(this.numOfIntegrationPoints - 1 - i));
+        aux1.setElement(this.integrationOrder - i, this.timeIntegrationVector.getElement(this.numOfIntegrationPoints - 1 - i));
       } else {
-        aux1.setElement(i,
-            this.timeIntegrationVector.getElement((this.getCurrentStep() - 1) * (this.integrationOrder - 1) + i));
+        aux1.setElement(i, this.timeIntegrationVector.getElement((this.getCurrentStep() - 1) * (this.integrationOrder - 1) + i));
       }
     }
 
@@ -640,6 +598,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Returns the myModal.
    * @return the myModal
    */
   public EigenvalueSolver getMyModal() {
@@ -647,6 +606,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Sets the myModal.
    * @param myModal the myModal to set
    */
   public void setMyModal(EigenvalueSolver myModal) {
@@ -654,6 +614,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Returns the principalDisplacements.
    * @return the principalDisplacements
    */
   public IVector getPrincipalDisplacements() {
@@ -661,6 +622,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Sets the principalDisplacements.
    * @param principalDisplacements the principalDisplacements to set
    */
   public void setPrincipalDisplacements(IVector principalDisplacements) {
@@ -668,6 +630,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Returns the principalAccelerations.
    * @return the principalAccelerations
    */
   public IVector getPrincipalAccelerations() {
@@ -675,6 +638,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Sets the principalAccelerations.
    * @param principalAccelerations the principalAccelerations to set
    */
   public void setPrincipalAccelerations(IVector principalAccelerations) {
@@ -682,6 +646,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Returns the principalVelocities.
    * @return the principalVelocities
    */
   public IVector getPrincipalVelocities() {
@@ -689,6 +654,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Sets the principalVelocities.
    * @param principalVelocities the principalVelocities to set
    */
   public void setPrincipalVelocities(IVector principalVelocities) {
@@ -696,6 +662,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Return the omegas.
    * @return the omega
    */
   public IVector getOmega() {
@@ -703,6 +670,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Sets the omega.
    * @param omega the omega to set
    */
   public void setOmega(IVector omega) {
@@ -710,6 +678,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Returns the timeIntegrationVector.
    * @return the timeIntegrationVector
    */
   public IVector getTimeIntegrationVector() {
@@ -717,6 +686,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Sets the timeIntegrationVector.
    * @param timeIntegrationVector the timeIntegrationVector to set
    */
   public void setTimeIntegrationVector(IVector timeIntegrationVector) {
@@ -724,6 +694,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Returns the jacobianVector.
    * @return the jacobianVector
    */
   public IVector getJacobianVector() {
@@ -731,6 +702,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Sets the jacobianVector.
    * @param jacobianVector the jacobianVector to set
    */
   public void setJacobianVector(IVector jacobianVector) {
@@ -738,6 +710,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Returns the endForces.
    * @return the endForces
    */
   public IVector getEndForces() {
@@ -745,6 +718,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Sets the endForces.
    * @param endForces the endForces to set
    */
   public void setEndForces(IVector endForces) {
@@ -752,6 +726,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Returns the solveModalProblem.
    * @return the solveModalProblem
    */
   public boolean isSolveModalProblem() {
@@ -759,6 +734,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Sets the solveModalProblem.
    * @param solveModalProblem the solveModalProblem to set
    */
   public void setSolveModalProblem(boolean solveModalProblem) {
@@ -766,6 +742,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Returns the numOfIntegrationPoints.
    * @return the numOfIntegrationPoints
    */
   public int getNumOfIntegrationPoints() {
@@ -773,6 +750,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Sets the numOfIntegrationPoints.
    * @param numOfIntegrationPoints the numOfIntegrationPoints to set
    */
   public void setNumOfIntegrationPoints(int numOfIntegrationPoints) {
@@ -780,6 +758,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   }
 
   /**
+   * Returns the integrationOrder.
    * @return the integrationOrder
    */
   public byte getIntegrationOrder() {

@@ -59,8 +59,7 @@ import javax.swing.event.ChangeListener;
 /**
  * The dialog to choose the refining method and start the mesh generation.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since July, 2015.
  */
 public class LineBasedMeshDialog extends JDialog implements ActionListener {
@@ -69,7 +68,7 @@ public class LineBasedMeshDialog extends JDialog implements ActionListener {
    * The constructor of this class.
    * 
    * @param parent The parent.
-   * @param modal
+   * @param modal modal
    * @param list The vertex list.
    */
   public LineBasedMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, ArrayList<IPoint3d> list) {
@@ -85,7 +84,7 @@ public class LineBasedMeshDialog extends JDialog implements ActionListener {
    * The constructor of this class.
    * 
    * @param parent The parent.
-   * @param modal
+   * @param modal modal
    * @param edge The edge.
    */
   public LineBasedMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, Edge edge) {
@@ -117,7 +116,7 @@ public class LineBasedMeshDialog extends JDialog implements ActionListener {
   private JSlider sliderSmoothLevel;
 
   // fields
-  private DecimalField fieldSL;
+  private DecimalField fieldSl;
 
   // buttons
   private JButton okButton;
@@ -256,44 +255,41 @@ public class LineBasedMeshDialog extends JDialog implements ActionListener {
     sliderSmoothLevel = new JSlider(0, 100);
     sliderSmoothLevel.setBounds(180, 70, 200, 40);
     getContentPane().add(sliderSmoothLevel);
-    // sliderSmoothLevel.addChangeListener(this);
     sliderSmoothLevel.setMinorTickSpacing(10);
     sliderSmoothLevel.setMajorTickSpacing(20);
     sliderSmoothLevel.setPaintTicks(true);
-    // sliderSmoothLevel.setPaintLabels(true);
     panelCenterDecision.add(sliderSmoothLevel);
 
     ChangeListener changeListener = new ChangeListener() {
       public void stateChanged(ChangeEvent changeEvent) {
         if (!sliderSmoothLevel.getValueIsAdjusting()) {
           System.out.println(sliderSmoothLevel.getValue());
-          double sParam = (double) new Integer(sliderSmoothLevel.getValue());
+          double sParam = (double) Double.valueOf(sliderSmoothLevel.getValue());
           double s = 0.5 + sParam * 0.01;
-          // double s = 0.0005 * Math.pow(sParam, 2.0) - 0.015 * sParam + 0.5;
           s = Math.round(s * 10000.0) / 10000.0;
-          fieldSL.setText(s + "");
+          fieldSl.setText(s + "");
         }
       }
     };
     sliderSmoothLevel.addChangeListener(changeListener);
 
     // field smooth level
-    fieldSL = new DecimalField();
+    fieldSl = new DecimalField();
     if (controller.getModel().getValues().containsKey("smooth")) {
-      fieldSL.setText("" + ((Double) controller.getModel().getValue("smooth")));
+      fieldSl.setText("" + ((Double) controller.getModel().getValue("smooth")));
     } else {
-      fieldSL.setText("1.0");
+      fieldSl.setText("1.0");
     }
-    fieldSL.setFont(new Font("Arial", Font.PLAIN, 11));
-    getContentPane().add(fieldSL);
-    fieldSL.setBounds(390, 70, 50, 20);
-    panelCenterDecision.add(fieldSL);
+    fieldSl.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(fieldSl);
+    fieldSl.setBounds(390, 70, 50, 20);
+    panelCenterDecision.add(fieldSl);
 
-    fieldSL.addFocusListener(new FocusListener() {
+    fieldSl.addFocusListener(new FocusListener() {
 
       public void focusGained(FocusEvent e) {
-        fieldSL.setSelectionStart(0);
-        fieldSL.setSelectionEnd(fieldSL.getText().length());
+        fieldSl.setSelectionStart(0);
+        fieldSl.setSelectionEnd(fieldSl.getText().length());
       }
 
       public void focusLost(FocusEvent e) {
@@ -323,25 +319,7 @@ public class LineBasedMeshDialog extends JDialog implements ActionListener {
         double range = Double.parseDouble(fieldRange.getText());
         double rate = Double.parseDouble(fieldRate.getText());
 
-        double sL = Double.parseDouble(fieldSL.getText());
-
-        // if (p2 == null) {
-        //
-        // //PBRefinementMeshConstructor meshConstructor = new
-        // PBRefinementMeshConstructor(controller, original, p1, range, rate,
-        // false, sL);
-        // LBRefinementMeshConstructor meshConstructor = new
-        // LBRefinementMeshConstructor(controller, original, p1, null, range,
-        // rate, sL);
-        // Thread threadMesh = new Thread(meshConstructor);
-        //
-        // GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame,
-        // threadMesh, false);
-        // meshConstructor.setDlg(dlg);
-        //
-        // threadMesh.start();
-        //
-        // } else {
+        double sL = Double.parseDouble(fieldSl.getText());
 
         LineBasedMeshConstructor meshConstructor;
 
@@ -356,8 +334,6 @@ public class LineBasedMeshDialog extends JDialog implements ActionListener {
         meshConstructor.setDlg(dlg);
 
         threadMesh.start();
-
-        // }
 
         clearAll();
         close();
@@ -395,12 +371,9 @@ public class LineBasedMeshDialog extends JDialog implements ActionListener {
     controller = null;
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
 }

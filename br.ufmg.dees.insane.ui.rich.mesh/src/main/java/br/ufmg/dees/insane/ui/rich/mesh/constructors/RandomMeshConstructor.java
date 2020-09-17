@@ -34,8 +34,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 /**
  * A class to organize the random mesh generator.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */
 public class RandomMeshConstructor implements Runnable {
@@ -62,6 +61,7 @@ public class RandomMeshConstructor implements Runnable {
   }
 
   /**
+   * setDlg.
    * @param dlg The associated dialog to be set.
    */
   public void setDlg(GeneratingMeshDialog dlg) {
@@ -69,6 +69,7 @@ public class RandomMeshConstructor implements Runnable {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -76,6 +77,7 @@ public class RandomMeshConstructor implements Runnable {
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {

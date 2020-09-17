@@ -45,8 +45,8 @@ import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * GridBasedDialog.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */
 public class GridBasedDialog extends JDialog implements ActionListener {
@@ -55,7 +55,6 @@ public class GridBasedDialog extends JDialog implements ActionListener {
 
   // labels
   private JLabel label1;
-  // private JLabel label2;
 
   // fields
   private DecimalField fieldElementSize;
@@ -65,12 +64,7 @@ public class GridBasedDialog extends JDialog implements ActionListener {
   private JButton closeButton;
 
   private InternalInterface intFrame;
-  // private HalfEdgeDataStructure dataStructure;
-  // private Controller controller;
-  // private DrawingArea da;
-  // private ResourceBundle bundle;
   private double elementSize;
-  // private GridBasedDialog thisObject;
 
   /**
    * The default constructor.
@@ -82,20 +76,11 @@ public class GridBasedDialog extends JDialog implements ActionListener {
     super(parent.getOwner(), modal);
     clearAll();
     this.intFrame = parent;
-    // this.controller = (Controller) ((IView)
-    // intFrame.getView()).getController();
-    // this.da = ((IView) intFrame.getView()).getDrawingArea();
-    // this.dataStructure = ((Controller) ((IView)
-    // parent.getView()).getController()).getModel();
-    // this.bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langPack.UiRichPrep",
-    // intFrame.getOwner().getLocale());
-    // thisObject = this;
     initComponents();
   }
 
   /**
-   * 
+   * initComponents.
    */
   public void initComponents() {
 
@@ -203,10 +188,6 @@ public class GridBasedDialog extends JDialog implements ActionListener {
    */
   private void clearAll() {
     intFrame = null;
-    // dataStructure = null;
-    // controller = null;
-    // da = null;
-    // bundle = null;
     elementSize = 0;
 
   }
@@ -219,12 +200,9 @@ public class GridBasedDialog extends JDialog implements ActionListener {
     close();
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
 }

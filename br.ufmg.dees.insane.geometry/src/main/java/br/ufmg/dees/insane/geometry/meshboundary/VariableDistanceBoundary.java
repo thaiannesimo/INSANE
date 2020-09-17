@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -52,8 +52,7 @@ import java.util.LinkedList;
  * A class to represent the boundary of a plane region, witn differet node
  * distances.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since February, 2015.
  */
 public class VariableDistanceBoundary {
@@ -79,10 +78,8 @@ public class VariableDistanceBoundary {
    * The default constructor.
    * 
    * @param dataStructure The dataStructure to be set.
-   * @param exp Defines the algorithm that calculates the size distribution
-   *          function.
-   * @param smoothLevel The smoothness level to be used in the size distribution
-   *          function.
+   * @param exp Defines the algorithm that calculates the size distribution function.
+   * @param smoothLevel The smoothness level to be used in the size distribution function.
    */
   public VariableDistanceBoundary(HalfEdgeDataStructure dataStructure, boolean exp, double smoothLevel) {
     super();
@@ -105,8 +102,7 @@ public class VariableDistanceBoundary {
    * The default constructor.
    * 
    * @param dataStructure The dataStructure to be set.
-   * @param smoothLevel The smoothness level to be used in the size distribution
-   *          function.
+   * @param smoothLevel The smoothness level to be used in the size distribution function.
    * @param line The line used in the refinement.
    * @param r The range of the refinement.
    * @param size The average size of the mesh in he boundary.
@@ -126,6 +122,7 @@ public class VariableDistanceBoundary {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -133,13 +130,15 @@ public class VariableDistanceBoundary {
   }
 
   /**
-   * @param dataStructure
+   * Sets OriginalDataStructure.
+   * @param dataStructure dataStructure
    */
   public void setOriginalDataStructure(HalfEdgeDataStructure dataStructure) {
     this.originalDataStructure = dataStructure;
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -147,6 +146,7 @@ public class VariableDistanceBoundary {
   }
 
   /**
+   * Returns boundaryNodes.
    * @return boundaryNodes
    */
   public LinkedList<IPoint3d> getBoundaryNodes() {
@@ -154,6 +154,7 @@ public class VariableDistanceBoundary {
   }
 
   /**
+   * Returns maxDist.
    * @return maxDist
    */
   public double getMaxDist() {
@@ -161,6 +162,7 @@ public class VariableDistanceBoundary {
   }
 
   /**
+   * Returns minDist.
    * @return minDist
    */
   public double getMinDist() {
@@ -168,6 +170,7 @@ public class VariableDistanceBoundary {
   }
 
   /**
+   * Returns references.
    * @return references
    */
   public LinkedList<Vertex> getReferences() {
@@ -175,6 +178,7 @@ public class VariableDistanceBoundary {
   }
 
   /**
+   * Returns tol.
    * @return tol
    */
   public double getTol() {
@@ -182,13 +186,15 @@ public class VariableDistanceBoundary {
   }
 
   /**
-   * @param tol
+   * Sets tol.
+   * @param tol tol
    */
   public void setTol(double tol) {
     this.tol = tol;
   }
 
   /**
+   * Returns smoothLevel.
    * @return smoothLevel
    */
   public double getSmoothLevel() {
@@ -196,13 +202,15 @@ public class VariableDistanceBoundary {
   }
 
   /**
-   * @param smoothLevel
+   * Sets smoothLevel.
+   * @param smoothLevel smoothLevel
    */
   public void setSmoothLevel(double smoothLevel) {
     this.smoothLevel = smoothLevel;
   }
 
   /**
+   * Returns exp.
    * @return exp
    */
   public boolean isExp() {
@@ -210,7 +218,8 @@ public class VariableDistanceBoundary {
   }
 
   /**
-   * @param exp
+   * Sets exp.
+   * @param exp exp
    */
   public void setExp(boolean exp) {
     this.exp = exp;
@@ -250,9 +259,9 @@ public class VariableDistanceBoundary {
     }
 
     newDataStructure = new HalfEdgeDataStructure();
-    ConstructVertex opMV = new ConstructVertex(newDataStructure);
+    ConstructVertex opMv = new ConstructVertex(newDataStructure);
     for (int i = 0; i < boundaryNodes.size(); i++) {
-      opMV.addVertex(boundaryNodes.get(i));
+      opMv.addVertex(boundaryNodes.get(i));
     }
 
   }
@@ -470,7 +479,7 @@ public class VariableDistanceBoundary {
             np = 1;
           }
         } catch (Exception e) {
-
+          //does nothing
         }
 
         IPoint3d pIni = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVStart().getCoords();
@@ -653,9 +662,9 @@ public class VariableDistanceBoundary {
     }
 
     newDataStructure = new HalfEdgeDataStructure();
-    ConstructVertex opMV = new ConstructVertex(newDataStructure);
+    ConstructVertex opMv = new ConstructVertex(newDataStructure);
     for (int i = 0; i < boundaryNodes.size(); i++) {
-      opMV.addVertex(boundaryNodes.get(i));
+      opMv.addVertex(boundaryNodes.get(i));
     }
 
     computeHoles(l);
@@ -768,10 +777,10 @@ public class VariableDistanceBoundary {
     }
     for (int i = 0; i < n; i++) {
       for (int j = 0; j < references.size(); j++) {
-        double oND = (Double) references.get(j).getValue("originalNodalDistance");
+        double oNd = (Double) references.get(j).getValue("originalNodalDistance");
         double nD = (Double) references.get(j).getValue("nodalDistance");
-        double rND = getNodalDistance(references.get(j).getCoords());
-        double nodalDistance = nD * oND / rND;
+        double rNd = getNodalDistance(references.get(j).getCoords());
+        double nodalDistance = nD * oNd / rNd;
         references.get(j).setValue("nodalDistance", nodalDistance);
       }
     }
@@ -884,7 +893,7 @@ public class VariableDistanceBoundary {
                 np = 1;
               }
             } catch (Exception e) {
-
+              //does nothing
             }
 
             IPoint3d pIni = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVStart().getCoords();
@@ -1022,9 +1031,6 @@ public class VariableDistanceBoundary {
 
             }
 
-            // double lastDist =
-            // curveList[i].getDiscrete()[0].distance(curveList[i].getDiscrete()[np]);
-
             for (int k = 0; k <= np; k++) {
 
               IPoint3d candidate = new IPoint3d(curveList[i].getDiscrete()[k]);
@@ -1094,6 +1100,7 @@ public class VariableDistanceBoundary {
   }
 
   /**
+   * getDistanceToReferenceLine.
    * @param candidate The candidate.
    * @return the distance to the reference line
    */
@@ -1122,9 +1129,10 @@ public class VariableDistanceBoundary {
   }
 
   /**
-   * @param candidate The candidate.
-   * @param p1
-   * @param p2
+   * Returns the distance to the reference line.
+   * @param candidate The candidate
+   * @param p1 p1
+   * @param p2 p2
    * @return the distance to the reference line
    */
   public double getDistanceToLine(IPoint3d candidate, IPoint3d p1, IPoint3d p2) {

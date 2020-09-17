@@ -35,7 +35,6 @@ import java.io.Serializable;
 
 /**
  * A class representing PlaneStress.
- * 
  * @author Jamile Fuina, Samuel Penna
  * @since 05/05/2005
  */
@@ -289,8 +288,7 @@ public class PlaneStress extends Plane implements Serializable {
     IVector vector = new IVector(6);
     vector.setElement(0, a.getElement(0, 0));
     vector.setElement(1, a.getElement(1, 1));
-    vector.setElement(2,
-        (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (a.getElement(0, 0) + a.getElement(1, 1)));
+    vector.setElement(2, (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (a.getElement(0, 0) + a.getElement(1, 1)));
     vector.setElement(3, a.getElement(0, 1) * 2.0);
     return vector;
   }
@@ -382,19 +380,16 @@ public class PlaneStress extends Plane implements Serializable {
   @Override
   public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {
     IVector deviatoric = new IVector(4);
-    double p = (e.getElement(0) + e.getElement(1)
-        + (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (e.getElement(0) + e.getElement(1))) / 3.0;
+    double p = (e.getElement(0) + e.getElement(1) + (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (e.getElement(0) + e.getElement(1))) / 3.0;
     deviatoric.setElement(0, e.getElement(0) - p);
     deviatoric.setElement(1, e.getElement(1) - p);
     deviatoric.setElement(2, e.getElement(2));
-    deviatoric.setElement(3,
-        ((-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (e.getElement(0) + e.getElement(1))) - p);
+    deviatoric.setElement(3, ((-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (e.getElement(0) + e.getElement(1))) - p);
     return deviatoric;
   }
 
   /**
    * Returns the Lame's First Parameter for EPT.
-   * 
    * @param e elastic modulus
    * @param v Poisson
    * @return Lame's First Parameter
@@ -407,13 +402,12 @@ public class PlaneStress extends Plane implements Serializable {
   @Override
   public double getJ2(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
-    double j2 = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1)
-        + dev.getElement(3) * dev.getElement(3)) / 2.0 + dev.getElement(2) * dev.getElement(2);
+    double j2 = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1) + dev.getElement(3) * dev.getElement(3)) / 2.0 + dev.getElement(2) * dev.getElement(2);
     return j2;
   }
 
   @Override
-  public IVector getdJ2dSIG(IVector s) {
+  public IVector getdJ2dSig(IVector s) {
     IVector derivate = new IVector(3);
     derivate.setElement(0, (2.0 * s.getElement(0) - s.getElement(1)) / 3.0);
     derivate.setElement(1, (2.0 * s.getElement(1) - s.getElement(0)) / 3.0);
@@ -424,18 +418,17 @@ public class PlaneStress extends Plane implements Serializable {
   @Override
   public double getJ3(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
-    double j3 = dev.getElement(0) * dev.getElement(1) * dev.getElement(2)
-        - dev.getElement(3) * dev.getElement(3) * dev.getElement(2);
+    double j3 = dev.getElement(0) * dev.getElement(1) * dev.getElement(2) - dev.getElement(3) * dev.getElement(3) * dev.getElement(2);
     return j3;
   }
 
   @Override
-  public IVector getdJ3dSIG(IVector s) {
+  public IVector getdJ3dSig(IVector s) {
     IVector derivate = new IVector(3);
-    double dJ3dsx = ((1.0 / 9.0) * (-2.0 * s.getElement(0) * s.getElement(1) - s.getElement(1) * s.getElement(1)
-        + 2.0 * s.getElement(0) * s.getElement(0))) + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
-    double dJ3dsy = ((1.0 / 9.0) * (-2.0 * s.getElement(0) * s.getElement(1) - s.getElement(0) * s.getElement(0)
-        + 2.0 * s.getElement(1) * s.getElement(1))) + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
+    double dJ3dsx = ((1.0 / 9.0) * (-2.0 * s.getElement(0) * s.getElement(1) - s.getElement(1) * s.getElement(1) + 2.0 * s.getElement(0) * s.getElement(0)))
+        + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
+    double dJ3dsy = ((1.0 / 9.0) * (-2.0 * s.getElement(0) * s.getElement(1) - s.getElement(0) * s.getElement(0) + 2.0 * s.getElement(1) * s.getElement(1)))
+        + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
     double dJ3dsxy = ((2.0 / 3.0) * s.getElement(2) * (s.getElement(0) + s.getElement(1)));
     derivate.setElement(0, dJ3dsx);
     derivate.setElement(1, dJ3dsy);
@@ -449,7 +442,7 @@ public class PlaneStress extends Plane implements Serializable {
   }
 
   @Override
-  public IVector getdI1dSIG(IVector s) {
+  public IVector getdI1dSig(IVector s) {
     IVector derivate = new IVector(2);
     derivate.setElement(0, 1.0);
     derivate.setElement(1, 1.0);
@@ -462,7 +455,7 @@ public class PlaneStress extends Plane implements Serializable {
   }
 
   @Override
-  public IVector getdI2dSIG(IVector s) {
+  public IVector getdI2dSig(IVector s) {
     IVector derivate = new IVector(3);
     derivate.setElement(0, s.getElement(1));
     derivate.setElement(1, s.getElement(0));
@@ -476,7 +469,7 @@ public class PlaneStress extends Plane implements Serializable {
   }
 
   @Override
-  public IVector getdI3dSIG(IVector s) {
+  public IVector getdI3dSig(IVector s) {
     return null;
   }
 
@@ -507,22 +500,6 @@ public class PlaneStress extends Plane implements Serializable {
   }
 
   @Override
-  public String[] getInternalVariablesLabels() {
-    // EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
-    String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_exy" };
-    // String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz" };
-    return dLabels;
-  }
-
-  @Override
-  public String[] getDualInternalVariablesLabels() {
-    // SIGMAxx, SIGMAyy, TAUxy, SIGMAzz
-    String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Sxy" };
-    // String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz" };
-    return dLabels;
-  }
-
-  @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     int nNos = d.getNumCol();
     IMatrix dG = new IMatrix(2, d.getNumCol());
@@ -543,6 +520,22 @@ public class PlaneStress extends Plane implements Serializable {
       b.setElement(2, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
     }
     return b;
+  }
+
+  @Override
+  public String[] getInternalVariablesLabels() {
+    // EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
+    String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_exy" };
+    // String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz" };
+    return dLabels;
+  }
+
+  @Override
+  public String[] getDualInternalVariablesLabels() {
+    // SIGMAxx, SIGMAyy, TAUxy, SIGMAzz
+    String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Sxy" };
+    // String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz" };
+    return dLabels;
   }
 
   @Override

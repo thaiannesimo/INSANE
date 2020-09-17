@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * Unit test for class InfluenceDomain.
- * 
  * @author Ramon Silva, Roque Pitangueira
  * @since April 2008, last modified September 2009
  **/
@@ -50,18 +49,17 @@ public class InfluenceDomainTest extends TestCase {
    **/
   public final void testIsInsideRectangle() {
     MfreeNode node; // a node
-    IPoint3d coord; // node Cartesian coordinates
-    InfluenceDomain id; // influence domain
-
-    System.out.println("Test isInside (Rectangle)");
 
     node = new MfreeNode();
     node.setLabel("1");
     node.setPoint(new IPoint3d(0.0, 0.0, 0.0));
+
+    InfluenceDomain id; // influence domain
     id = new Rectangle(1.0, 1.0);
     node.setInfluenceDomain(id);
 
     // test inside
+    IPoint3d coord; // node Cartesian coordinates
     coord = new IPoint3d(0.5, 0.5, 0.0);
     assertEquals("** Error: it should be inside ***", true, node.isInside(coord));
 
@@ -81,18 +79,17 @@ public class InfluenceDomainTest extends TestCase {
    **/
   public final void testIsInsideBrick() {
     MfreeNode node; // a node
-    IPoint3d coord; // node Cartesian coordinates
-    InfluenceDomain id; // influence domain
-
-    System.out.println("Test isInside (Brick)");
 
     node = new MfreeNode();
     node.setLabel("1");
     node.setPoint(new IPoint3d(0.0, 0.0, 0.0));
+
+    InfluenceDomain id; // influence domain
     id = new Brick(1.0, 1.0, 1.0);
     node.setInfluenceDomain(id);
 
     // test inside
+    IPoint3d coord; // node Cartesian coordinates
     coord = new IPoint3d(0.5, 0.5, 0.5);
     assertEquals("** Error: it should be inside ***", true, node.isInside(coord));
 
@@ -109,18 +106,17 @@ public class InfluenceDomainTest extends TestCase {
    **/
   public final void testIsInsideCircle() {
     MfreeNode node; // a node
-    IPoint3d coord; // node Cartesian coordinates
-    InfluenceDomain id; // influence domain
-
-    System.out.println("Test isInside (Circle)");
 
     node = new MfreeNode();
     node.setLabel("1");
     node.setPoint(new IPoint3d(0.0, 0.0, 0.0));
+
+    InfluenceDomain id; // influence domain
     id = new Circle(1.0);
     node.setInfluenceDomain(id);
 
     // test inside
+    IPoint3d coord; // node Cartesian coordinates
     coord = new IPoint3d(0.5, 0.5, 0.0);
     assertEquals("** Error: it should be inside ***", true, node.isInside(coord));
 
@@ -141,18 +137,17 @@ public class InfluenceDomainTest extends TestCase {
    **/
   public final void testIsInsideSphere() {
     MfreeNode node; // a node
-    IPoint3d coord; // node Cartesian coordinates
-    InfluenceDomain id; // influence domain
-
-    System.out.println("Test isInside (Sphere)");
 
     node = new MfreeNode();
     node.setLabel("1");
     node.setPoint(new IPoint3d(0.0, 0.0, 0.0));
+
+    InfluenceDomain id; // influence domain
     id = new Sphere(1.0);
     node.setInfluenceDomain(id);
 
     // test inside
+    IPoint3d coord; // node Cartesian coordinates
     coord = new IPoint3d(0.5, 0.5, 0.5);
     assertEquals("** Error: it should be inside ***", true, node.isInside(coord));
 

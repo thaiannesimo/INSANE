@@ -41,6 +41,7 @@ public class MakePolygonalHoleKeyboardCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public MakePolygonalHoleKeyboardCommand(InternalInterface parent) {
@@ -48,9 +49,7 @@ public class MakePolygonalHoleKeyboardCommand implements Command {
 
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
     MakePolygonalHoleDialog deg = new MakePolygonalHoleDialog(parent, false);
     deg.setVisible(true);

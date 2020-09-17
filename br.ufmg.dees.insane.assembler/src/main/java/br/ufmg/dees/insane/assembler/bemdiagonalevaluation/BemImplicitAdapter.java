@@ -32,12 +32,12 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * The BemImplicitAdapter abstract class.
- * 
  * @since January 2014
  */
 public abstract class BemImplicitAdapter {
 
   /**
+   * evaluateStrainSolutionVectorDueToP.
    * @param assembler A BemImplicit.
    * @param c A IMatrix.
    * @param p A IVector.
@@ -46,6 +46,7 @@ public abstract class BemImplicitAdapter {
   public abstract IVector evaluateStrainSolutionVectorDueToP(BemImplicit assembler, IMatrix c, IVector p);
 
   /**
+   * evaluateStrainSolutionVectorDueToQ.
    * @param assembler A BemImplicit.
    * @param c A IMatrix.
    * @param deq A IVector.
@@ -54,6 +55,7 @@ public abstract class BemImplicitAdapter {
   public abstract IVector evaluateStrainSolutionVectorDueToQ(BemImplicit assembler, IMatrix c, IVector deq);
 
   /**
+   * getInitalStressDueToP.
    * @param assembler A BemImplicit.
    * @param iCuu A IMatrix.
    * @param ep A IVector.

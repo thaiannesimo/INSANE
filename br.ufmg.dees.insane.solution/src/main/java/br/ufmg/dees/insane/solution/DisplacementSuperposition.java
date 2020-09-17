@@ -33,7 +33,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a modal solution by displacement superposition.
- * 
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
  * @since January 2005, last modified October 2007
  */
@@ -51,7 +50,6 @@ public class DisplacementSuperposition extends ModeSuperposition {
 
   /**
    * Initializes the solution from a map.
-   * 
    * @param map map
    */
   public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
@@ -61,7 +59,6 @@ public class DisplacementSuperposition extends ModeSuperposition {
 
   /**
    * (non-Javadoc).
-   * 
    * @see br.ufmg.dees.insane.solution.DynamicEquilibriumPath#getKeys()
    * @return keys
    */

@@ -31,13 +31,12 @@ import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.util.Observer;
 
 /**
  * A class defining a Step.
- * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Silva Penna
  * @since March 2005, modified august 2012
  */
@@ -45,57 +44,49 @@ public interface Step {
 
   /**
    * Returns Xp.
-   * 
    * @return Xp
    */
-  public IVector getXP();
+  public IVector getXp();
 
   /**
    * Returns X.
-   * 
    * @return X
    */
   public IVector getX();
 
   /**
    * Returns current iteration.
-   * 
    * @return current iteration.
    */
   public int getCurrentIteration();
 
   /**
    * Returns num max iterations.
-   * 
    * @return num max iterations
    */
   public int getNumMaxIterations();
 
   /**
    * Sets num max iterations.
-   * 
-   * @param numMI num max iterations
+   * @param numMi num max iterations
    */
-  public void setNumMaxIterations(int numMI);
+  public void setNumMaxIterations(int numMi);
 
   /**
    * Returns unbalanced X.
-   * 
    * @return unbalanced X
    * @throws Exception An Exception can be thrown
    */
-  public IVector getXQ() throws Exception;
+  public IVector getXq() throws Exception;
 
   /**
    * Assigns step state.
-   * 
    * @param lambda lambda
    */
   public void assignStepState(double lambda);
 
   /**
    * Returns convergence.
-   * 
    * @return convergence
    */
   public boolean getConvergence();
@@ -107,63 +98,54 @@ public interface Step {
 
   /**
    * Returns tolerance.
-   * 
    * @return tolerance
    */
   public double getTolerance();
 
   /**
    * Returns current error.
-   * 
    * @return current error
    */
   public double getCurrentError();
 
   /**
    * Sets tolerance.
-   * 
    * @param tol tolerance
    */
   public void setTolerance(double tol);
 
   /**
    * Executes the step.
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void execute() throws Exception;
 
   /**
    * Sets iterative strategy.
-   * 
    * @param itestr iterative strategy
    */
   public void setIterativeStrategy(IterativeStrategy itestr);
 
   /**
    * Returns iterative strategy.
-   * 
    * @return iterative strategy
    */
   public IterativeStrategy getIterativeStrategy();
 
   /**
    * Sets assembler.
-   * 
    * @param ass assembler
    */
   public void setAssembler(Assembler ass);
 
   /**
    * Returns assembler.
-   * 
    * @return assembler
    */
   public Assembler getAssembler();
 
   /**
    * Returns proportional load.
-   * 
    * @return proportional load.
    * @throws Exception An Exception can be thrown
    */
@@ -171,7 +153,6 @@ public interface Step {
 
   /**
    * Returns constant load.
-   * 
    * @return constant load.
    * @throws Exception An Exception can be thrown
    */
@@ -179,68 +160,66 @@ public interface Step {
 
   /**
    * Returns label.
-   * 
    * @return label
    */
   public int getLabel();
 
   /**
+   * Returns Load Factor.
    * @return Load Factor
    */
   public abstract double getLoadFactorTotal();
 
   /**
    * Sets load factor total.
-   * 
    * @param totalLoadFactor load factor total
    */
   public abstract void setLoadFactorTotal(double totalLoadFactor);
 
   /**
-   * Returns Linear Equation System.
-   * 
-   * @return Linear Equation System
-   */
-  public LinearEquationSystems getLES();
-
-  /**
+   * Sets label.
    * @param lb the label of the step
    */
   public void setLabel(int lb);
 
   /**
-   * @return Returns the convType.
+   * Returns the convType.
+   * @return the convType
    */
   public byte getConvType();
 
   /**
-   * @return Returns the convType.
+   * Returns the EquilibriumType.
+   * @return the EquilibriumType
    */
   public byte getEquilibriumType();
 
   /**
-   * @param convType The convType to set.
+   * Sets convType.
+   * @param convType The convType to set
    */
   public void setConvType(byte convType);
 
   /**
-   * @param eqlType The convType to set.
+   * Sets the EquilibriumType.
+   * @param eqlType The EquilibriumType to set
    */
   public void setEquilibriumType(byte eqlType);
 
   /**
-   * @return Returns the initialLoadFactor.
+   * Returns the initialLoadFactor.
+   * @return the initialLoadFactor
    */
   public double getInitialLoadFactor();
 
   /**
-   * @param initialLoadFactor The initialLoadFactor to set.
+   * Sets the initialLoadFactor.
+   * @param initialLoadFactor The initialLoadFactor to set
    */
   public void setInitialLoadFactor(double initialLoadFactor);
 
   /**
    * Adds an observer.
-   * 
    * @param arg0 the observer to add
    */
   public abstract void addObserver(Observer arg0);
@@ -251,76 +230,91 @@ public interface Step {
   public abstract void update();
 
   /**
+   * Sets ProportionalLoad.
    * @param proportionalLoad the proportionalLoad to set
    */
   public void setProportionalLoad(IVector proportionalLoad);
 
   /**
+   * Sets ConstantLoad.
    * @param constantLoad the constantLoad to set
    */
   public void setConstantLoad(IVector constantLoad);
 
   /**
+   * Returns the dxp.
    * @return the dxp
    */
   public IVector getDxp();
 
   /**
+   * Returns the dxq.
    * @return the dxq
    */
   public IVector getDxq();
 
   /**
+   * Returns the cuu.
    * @return the cuu
    */
   public IMatrix getCuu();
 
   /**
+   * Returns the dx.
    * @return the dx
    */
   public IVector getDx();
 
   /**
-   * @return the ToleranceControl.
+   * Returns the ToleranceControl.
+   * @return the ToleranceControl
    */
   public ToleranceControl getToleranceControl();
 
   /**
-   * @param tolCtrl ToleranceControl.
+   * Sets the ToleranceControl.
+   * @param tolCtrl ToleranceControl
    */
   public void setToleranceControl(ToleranceControl tolCtrl);
 
   /**
-   * @return solverAdapter.
+   * Returns solverAdapter.
+   * @return solverAdapter
    */
   public SolverAdapter getSolverAdapter();
 
   /**
-   * @param sA solver Adapter.
+   * Sets solverAdapter.
+   * @param sA solver Adapter
    */
   public void setSolverAdapter(SolverAdapter sA);
 
   /**
    * Gets the load factor multiplier for the first load step.
-   * 
-   * @return the loadFactorMultiplier the load factor multiplier for the first
-   *         load step.
+   * @return the loadFactorMultiplier the load factor multiplier for the first load step.
    */
   public double getLoadFactorMultiplier();
 
   /**
-   * Sets the load factor multiplier for the first load step. This helps
-   * skipping the linear elastic range when the load factor is tiny. Thus, the
-   * analysis would start near the transition to the nonlinear range. The user
-   * must assure the next load step starts undamged.
-   * 
+   * Sets the load factor multiplier for the first load step. This helps skipping the linear elastic range when the load
+   * factor is tiny. Thus, the analysis would start near the transition to the nonlinear range. The user must assure the
+   * next load step starts undamaged.
    * @param loadFactorMultiplier the load factor multiplier to set.
    */
   public void setLoadFactorMultiplier(double loadFactorMultiplier);
   
+  /**Sets solver type.
+   * @param solverType an instance of SolverType
+   */
+  public void setSolverType(SolverType solverType);
+  
+  /**Returns solver type.
+   * @return solver type an instance of SolverType
+   */
+  public SolverType getSolverType();
+  
   /**
    * Gets the condition number at the end of the step
-   * 
    * @return the Cuu condition number
    * 
    */
@@ -328,7 +322,6 @@ public interface Step {
 
   /**
    * Sets the value of condition number of Cuu, at the end of the step
-   * 
    * @param cN value of condition number.
    */
   public void setConditionNumber(double cN);

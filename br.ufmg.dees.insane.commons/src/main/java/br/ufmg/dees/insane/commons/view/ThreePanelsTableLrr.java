@@ -45,8 +45,7 @@ import javax.swing.SwingConstants;
 /**
  * A class that represents a table composed by 3 panels (Left + Right + Right).
  * 
- * @author Samuel Silva Penna & Carlos Henrique Belem Vilela & Debora Coelho
- *         Cordeiro
+ * @author Samuel Silva Penna & Carlos Henrique Belem Vilela & Debora Coelho Cordeiro
  * @since 1 September 2009
  */
 public class ThreePanelsTableLrr extends Container {
@@ -169,8 +168,6 @@ public class ThreePanelsTableLrr extends Container {
    */
   private void makeLists() {
     // the left side list
-    ArrayList<JComponent> leftComp = new ArrayList<JComponent>();
-
     JTextField headerL = new JTextField(leftHeader);
     headerL.setHorizontalAlignment(SwingConstants.CENTER);
     headerL.setBackground(headerColor);
@@ -181,6 +178,8 @@ public class ThreePanelsTableLrr extends Container {
     headerL.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
     headerL.setBounds(0, 1, dimHeader.width, dimHeader.height);
     headerL.setEditable(false);
+
+    ArrayList<JComponent> leftComp = new ArrayList<JComponent>();
     leftComp.add(headerL);
 
     for (int i = 0; i < list.size(); i++) {
@@ -199,8 +198,6 @@ public class ThreePanelsTableLrr extends Container {
     this.listL = leftComp;
 
     // the right side list (1)
-    ArrayList<JComponent> rightComp1 = new ArrayList<JComponent>();
-
     JTextField headerR1 = new JTextField(rightHeader1);
     headerR1.setHorizontalAlignment(SwingConstants.CENTER);
     headerR1.setBackground(headerColor);
@@ -211,6 +208,8 @@ public class ThreePanelsTableLrr extends Container {
     headerR1.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
     headerR1.setBounds(0, 1, dimHeader.width, dimHeader.height);
     headerR1.setEditable(false);
+
+    ArrayList<JComponent> rightComp1 = new ArrayList<JComponent>();
     rightComp1.add(headerR1);
 
     if (compType == COMPONENT_JCHECKBOX) {
@@ -239,8 +238,6 @@ public class ThreePanelsTableLrr extends Container {
     this.listR1 = rightComp1;
 
     // the right side list (2)
-    ArrayList<JComponent> rightComp2 = new ArrayList<JComponent>();
-
     JTextField headerR2 = new JTextField(rightHeader2);
     headerR2.setHorizontalAlignment(SwingConstants.CENTER);
     headerR2.setBackground(headerColor);
@@ -251,6 +248,8 @@ public class ThreePanelsTableLrr extends Container {
     headerR2.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
     headerR2.setBounds(0, 1, dimHeader.width, dimHeader.height);
     headerR2.setEditable(false);
+
+    ArrayList<JComponent> rightComp2 = new ArrayList<JComponent>();
     rightComp2.add(headerR2);
 
     if (compType == COMPONENT_JCHECKBOX) {

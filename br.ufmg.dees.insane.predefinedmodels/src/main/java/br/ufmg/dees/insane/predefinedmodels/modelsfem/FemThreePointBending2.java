@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.FemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingfem.FemMesh;
@@ -48,24 +48,20 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * FemThreePointBending2 class.
+ **/
 public class FemThreePointBending2 extends FemModelInstance {
 
   private static double a = 1.0;
 
-  // ----------------------------------------------
-
   private static double dE = 70000.0;
   private static double dNu = 0.2;
-
-  // ----------------------------------------------
 
   private static Double b1 = 30.0 * a;
   private static Double h1 = 5.0 * a;
   private static Double r = 2.0 * a;
   private static Double h2 = 3.0 * a;
-
-  // ----------------------------------------------
 
   private static int numberElementsBase1 = 1;
   private static int numberElementsBase2 = 2;
@@ -73,16 +69,12 @@ public class FemThreePointBending2 extends FemModelInstance {
   private static int numberElementsHeight1 = 2;
   private static int numberElementsEighthCircle = 3;
 
-  // ----------------------------------------------
-
   @Override
   public void setModelIdentification(Model model) {
 
-    model.setLabel(model.getLabel() + "_" + "b" + b1.intValue() + "h" + h1.intValue() + r.intValue() + h2.intValue()
-        + "r" + r.intValue());
+    model.setLabel(model.getLabel() + "_" + "b" + b1.intValue() + "h" + h1.intValue() + r.intValue() + h2.intValue() + "r" + r.intValue());
 
-    setFactorLessCode("" + numberElementsBase1 + numberElementsBase2 + numberElementsBase3 + numberElementsHeight1
-        + numberElementsEighthCircle);
+    setFactorLessCode("" + numberElementsBase1 + numberElementsBase2 + numberElementsBase3 + numberElementsHeight1 + numberElementsEighthCircle);
 
   }
 
@@ -97,13 +89,13 @@ public class FemThreePointBending2 extends FemModelInstance {
   @Override
   public boolean setUpMaterialParameters(Model model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       return true;
     }
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
       model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
       model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 243.0);
@@ -121,8 +113,7 @@ public class FemThreePointBending2 extends FemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor) {
 
     double halfb1 = 0.5 * (b1 - h2 - r);
     double halfb2 = 1.0 * (b1 - h2 - r);
@@ -170,84 +161,67 @@ public class FemThreePointBending2 extends FemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-    GeometryEdge edgeAB = new GeometryLine("edgeAB", Mesh.BPV_FF, a, b, numberElementsBase1, Shapes.LINEAR);
-    GeometryEdge edgeBC = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, numberElementsBase2, Shapes.LINEAR);
-    GeometryEdge edgeCD = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, numberElementsBase3, Shapes.LINEAR);
-    GeometryEdge edgeDE = new GeometryLine("edgeDE", Mesh.BPV_FF, d, e, numberElementsHeight1, Shapes.LINEAR);
-    GeometryEdge edgeEF = new GeometryCircle("edgeEF", Mesh.BPV_FF, e, f, r, center, Math.PI, (3.0 * Math.PI) / 4.0,
-        numberElementsEighthCircle, Shapes.LINEAR);
-    GeometryEdge edgeFG = new GeometryCircle("edgeFG", Mesh.BPV_FF, f, g, r, center, (3.0 * Math.PI) / 4.0,
-        Math.PI / 2.0, numberElementsEighthCircle, Shapes.LINEAR);
-    GeometryEdge edgeGH = new GeometryLine("edgeGH", Mesh.BPV_TF, g, h, numberElementsBase3, Shapes.LINEAR);
-    GeometryEdge edgeHI = new GeometryLine("edgeHI", Mesh.BPV_FF, h, i, numberElementsEighthCircle, Shapes.LINEAR);
-    GeometryEdge edgeIJ = new GeometryLine("edgeIJ", Mesh.BPV_FF, i, j, numberElementsBase2, Shapes.LINEAR);
-    GeometryEdge edgeJK = new GeometryLine("edgeJK", Mesh.BPV_FF, j, k, numberElementsBase1, Shapes.LINEAR);
-    GeometryEdge edgeKL = new GeometryLine("edgeKL", Mesh.BPV_FF, k, l, numberElementsEighthCircle, Shapes.LINEAR);
-    GeometryEdge edgeLA = new GeometryLine("edgeLA", Mesh.BPV_FF, l, a, numberElementsHeight1, Shapes.LINEAR);
+    GeometryEdge edgeAb = new GeometryLine("edgeAB", Mesh.BPV_FF, a, b, numberElementsBase1, Shapes.LINEAR);
+    GeometryEdge edgeBc = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, numberElementsBase2, Shapes.LINEAR);
+    GeometryEdge edgeCd = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, numberElementsBase3, Shapes.LINEAR);
+    GeometryEdge edgeDe = new GeometryLine("edgeDE", Mesh.BPV_FF, d, e, numberElementsHeight1, Shapes.LINEAR);
+    GeometryEdge edgeEf = new GeometryCircle("edgeEF", Mesh.BPV_FF, e, f, r, center, Math.PI, (3.0 * Math.PI) / 4.0, numberElementsEighthCircle, Shapes.LINEAR);
+    GeometryEdge edgeFg = new GeometryCircle("edgeFG", Mesh.BPV_FF, f, g, r, center, (3.0 * Math.PI) / 4.0, Math.PI / 2.0, numberElementsEighthCircle, Shapes.LINEAR);
+    GeometryEdge edgeGh = new GeometryLine("edgeGH", Mesh.BPV_TF, g, h, numberElementsBase3, Shapes.LINEAR);
+    GeometryEdge edgeHi = new GeometryLine("edgeHI", Mesh.BPV_FF, h, i, numberElementsEighthCircle, Shapes.LINEAR);
+    GeometryEdge edgeIj = new GeometryLine("edgeIJ", Mesh.BPV_FF, i, j, numberElementsBase2, Shapes.LINEAR);
+    GeometryEdge edgeJk = new GeometryLine("edgeJK", Mesh.BPV_FF, j, k, numberElementsBase1, Shapes.LINEAR);
+    GeometryEdge edgeKl = new GeometryLine("edgeKL", Mesh.BPV_FF, k, l, numberElementsEighthCircle, Shapes.LINEAR);
+    GeometryEdge edgeLa = new GeometryLine("edgeLA", Mesh.BPV_FF, l, a, numberElementsHeight1, Shapes.LINEAR);
 
-    GeometryEdge internalEdgeBM = new GeometryLine("internalEdgeBM", Mesh.BPV_FF, b, m, numberElementsHeight1,
-        Shapes.LINEAR);
-    GeometryEdge internalEdgeMJ = new GeometryLine("internalEdgeMJ", Mesh.BPV_FF, m, j, numberElementsEighthCircle,
-        Shapes.LINEAR);
-    GeometryEdge internalEdgeCN = new GeometryLine("internalEdgeCN", Mesh.BPV_FF, c, n, numberElementsHeight1,
-        Shapes.LINEAR);
-    GeometryEdge internalEdgeNI = new GeometryLine("internalEdgeNI", Mesh.BPV_FF, n, i, numberElementsEighthCircle,
-        Shapes.LINEAR);
-    GeometryEdge internalEdgeLM = new GeometryLine("internalEdgeLM", Mesh.BPV_FF, l, m, numberElementsBase1,
-        Shapes.LINEAR);
-    GeometryEdge internalEdgeMN = new GeometryLine("internalEdgeMN", Mesh.BPV_FF, m, n, numberElementsBase2,
-        Shapes.LINEAR);
-    GeometryEdge internalEdgeNE = new GeometryLine("internalEdgeNE", Mesh.BPV_FF, n, e, numberElementsBase3,
-        Shapes.LINEAR);
-    GeometryEdge internalEdgeIF = new GeometryLine("internalEdgeIF", Mesh.BPV_FF, i, f, numberElementsBase3,
-        Shapes.LINEAR);
+    GeometryEdge internalEdgeBm = new GeometryLine("internalEdgeBM", Mesh.BPV_FF, b, m, numberElementsHeight1, Shapes.LINEAR);
+    GeometryEdge internalEdgeMj = new GeometryLine("internalEdgeMJ", Mesh.BPV_FF, m, j, numberElementsEighthCircle, Shapes.LINEAR);
+    GeometryEdge internalEdgeCn = new GeometryLine("internalEdgeCN", Mesh.BPV_FF, c, n, numberElementsHeight1, Shapes.LINEAR);
+    GeometryEdge internalEdgeNi = new GeometryLine("internalEdgeNI", Mesh.BPV_FF, n, i, numberElementsEighthCircle, Shapes.LINEAR);
+    GeometryEdge internalEdgeLm = new GeometryLine("internalEdgeLM", Mesh.BPV_FF, l, m, numberElementsBase1, Shapes.LINEAR);
+    GeometryEdge internalEdgeMn = new GeometryLine("internalEdgeMN", Mesh.BPV_FF, m, n, numberElementsBase2, Shapes.LINEAR);
+    GeometryEdge internalEdgeNe = new GeometryLine("internalEdgeNE", Mesh.BPV_FF, n, e, numberElementsBase3, Shapes.LINEAR);
+    GeometryEdge internalEdgeIf = new GeometryLine("internalEdgeIF", Mesh.BPV_FF, i, f, numberElementsBase3, Shapes.LINEAR);
 
-    edgesGeometryI.add(edgeAB);
-    edgesGeometryI.add(edgeBC);
-    edgesGeometryI.add(edgeCD);
-    edgesGeometryI.add(edgeDE);
-    edgesGeometryI.add(edgeEF);
-    edgesGeometryI.add(edgeFG);
-    edgesGeometryI.add(edgeGH);
-    edgesGeometryI.add(edgeHI);
-    edgesGeometryI.add(edgeIJ);
-    edgesGeometryI.add(edgeJK);
-    edgesGeometryI.add(edgeKL);
-    edgesGeometryI.add(edgeLA);
+    edgesGeometryI.add(edgeAb);
+    edgesGeometryI.add(edgeBc);
+    edgesGeometryI.add(edgeCd);
+    edgesGeometryI.add(edgeDe);
+    edgesGeometryI.add(edgeEf);
+    edgesGeometryI.add(edgeFg);
+    edgesGeometryI.add(edgeGh);
+    edgesGeometryI.add(edgeHi);
+    edgesGeometryI.add(edgeIj);
+    edgesGeometryI.add(edgeJk);
+    edgesGeometryI.add(edgeKl);
+    edgesGeometryI.add(edgeLa);
 
-    edgesGeometryI.add(internalEdgeBM);
-    edgesGeometryI.add(internalEdgeMJ);
-    edgesGeometryI.add(internalEdgeCN);
-    edgesGeometryI.add(internalEdgeNI);
-    edgesGeometryI.add(internalEdgeLM);
-    edgesGeometryI.add(internalEdgeMN);
-    edgesGeometryI.add(internalEdgeNE);
-    edgesGeometryI.add(internalEdgeIF);
+    edgesGeometryI.add(internalEdgeBm);
+    edgesGeometryI.add(internalEdgeMj);
+    edgesGeometryI.add(internalEdgeCn);
+    edgesGeometryI.add(internalEdgeNi);
+    edgesGeometryI.add(internalEdgeLm);
+    edgesGeometryI.add(internalEdgeMn);
+    edgesGeometryI.add(internalEdgeNe);
+    edgesGeometryI.add(internalEdgeIf);
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    GeometrySurface internalFaceABML = new GeometrySurface("internalFaceABML", Mesh.BPV_FF, edgeAB, internalEdgeBM,
-        internalEdgeLM, edgeLA, +1, +1, -1, +1);
-    GeometrySurface internalFaceBCNM = new GeometrySurface("internalFaceBCNM", Mesh.BPV_FF, edgeBC, internalEdgeCN,
-        internalEdgeMN, internalEdgeBM, +1, +1, -1, -1);
-    GeometrySurface internalFaceCDEN = new GeometrySurface("internalFaceCDEN", Mesh.BPV_FF, edgeCD, edgeDE,
-        internalEdgeNE, internalEdgeCN, +1, +1, -1, -1);
-    GeometrySurface internalFaceLMJK = new GeometrySurface("internalFaceLMJK", Mesh.BPV_FF, edgeJK, edgeKL,
-        internalEdgeLM, internalEdgeMJ, +1, +1, +1, +1);
-    GeometrySurface internalFaceMNIJ = new GeometrySurface("internalFaceMNIJ", Mesh.BPV_FF, edgeIJ, internalEdgeMJ,
-        internalEdgeMN, internalEdgeNI, +1, -1, +1, +1);
-    GeometrySurface internalFaceNEFI = new GeometrySurface("internalFaceNEFI", Mesh.BPV_FF, edgeEF, internalEdgeIF,
-        internalEdgeNI, internalEdgeNE, +1, -1, -1, +1);
-    GeometrySurface internalFaceFGHI = new GeometrySurface("internalFaceFGHI", Mesh.BPV_FF, edgeFG, edgeGH, edgeHI,
-        internalEdgeIF, +1, +1, +1, +1);
+    GeometrySurface internalFaceAbml = new GeometrySurface("internalFaceABML", Mesh.BPV_FF, edgeAb, internalEdgeBm, internalEdgeLm, edgeLa, +1, +1, -1, +1);
+    GeometrySurface internalFaceBcnm = new GeometrySurface("internalFaceBCNM", Mesh.BPV_FF, edgeBc, internalEdgeCn, internalEdgeMn, internalEdgeBm, +1, +1, -1, -1);
+    GeometrySurface internalFaceCden = new GeometrySurface("internalFaceCDEN", Mesh.BPV_FF, edgeCd, edgeDe, internalEdgeNe, internalEdgeCn, +1, +1, -1, -1);
+    GeometrySurface internalFaceLmjk = new GeometrySurface("internalFaceLMJK", Mesh.BPV_FF, edgeJk, edgeKl, internalEdgeLm, internalEdgeMj, +1, +1, +1, +1);
+    GeometrySurface internalFaceMnij = new GeometrySurface("internalFaceMNIJ", Mesh.BPV_FF, edgeIj, internalEdgeMj, internalEdgeMn, internalEdgeNi, +1, -1, +1, +1);
+    GeometrySurface internalFaceNefi = new GeometrySurface("internalFaceNEFI", Mesh.BPV_FF, edgeEf, internalEdgeIf, internalEdgeNi, internalEdgeNe, +1, -1, -1, +1);
+    GeometrySurface internalFaceFghi = new GeometrySurface("internalFaceFGHI", Mesh.BPV_FF, edgeFg, edgeGh, edgeHi, internalEdgeIf, +1, +1, +1, +1);
 
-    surfacesGeometryI.add(internalFaceABML);
-    surfacesGeometryI.add(internalFaceBCNM);
-    surfacesGeometryI.add(internalFaceCDEN);
-    surfacesGeometryI.add(internalFaceLMJK);
-    surfacesGeometryI.add(internalFaceMNIJ);
-    surfacesGeometryI.add(internalFaceNEFI);
-    surfacesGeometryI.add(internalFaceFGHI);
+    surfacesGeometryI.add(internalFaceAbml);
+    surfacesGeometryI.add(internalFaceBcnm);
+    surfacesGeometryI.add(internalFaceCden);
+    surfacesGeometryI.add(internalFaceLmjk);
+    surfacesGeometryI.add(internalFaceMnij);
+    surfacesGeometryI.add(internalFaceNefi);
+    surfacesGeometryI.add(internalFaceFghi);
 
     FemMesh boundaryI = new FemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
 
@@ -263,12 +237,9 @@ public class FemThreePointBending2 extends FemModelInstance {
     // ------------------------------------
 
     double[] dLoad = new double[] { 0.0, -0.02 };
-    FemLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeHI", femMesh.get(0).getEdgesGeometry()),
-        model);
-    FemLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeIJ", femMesh.get(0).getEdgesGeometry()),
-        model);
-    FemLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeJK", femMesh.get(0).getEdgesGeometry()),
-        model);
+    FemLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeHI", femMesh.get(0).getEdgesGeometry()), model);
+    FemLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeIJ", femMesh.get(0).getEdgesGeometry()), model);
+    FemLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeJK", femMesh.get(0).getEdgesGeometry()), model);
 
     // ------------------------------------
 

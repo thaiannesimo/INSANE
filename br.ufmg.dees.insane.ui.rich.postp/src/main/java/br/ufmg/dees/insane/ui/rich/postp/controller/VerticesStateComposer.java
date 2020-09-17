@@ -114,7 +114,6 @@ public class VerticesStateComposer implements Composable {
     for (int i = 0; i < vertices.size(); i++) {
       Vertex vertex = this.vertices.get(i);
       if (!vertexVisualizable.getInvisibleList().contains(vertex)) {
-        IPoint3d coords = vertex.getCoords();
 
         double valueX = 0.0;
         double valueY = 0.0;
@@ -130,6 +129,7 @@ public class VerticesStateComposer implements Composable {
           valueZ = (Double) vertex.getValue(keyZ);
         }
 
+        IPoint3d coords = vertex.getCoords();
         double x = coords.getX() + valueX * meshVisualizable.getXScale();
         double y = coords.getY() + valueY * meshVisualizable.getYScale();
         double z = coords.getZ() + valueZ * meshVisualizable.getZScale();
@@ -154,15 +154,15 @@ public class VerticesStateComposer implements Composable {
     for (int i = 0; i < vertices.size(); i++) {
       Vertex vertex = this.vertices.get(i);
       if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().contains(vertex)) {
-        IPoint3d coords = vertex.getCoords();
+
         if ((Double) vertex.getValue(keyX) == null) {
-          vertex.setValue(keyX, new Double(0));
+          vertex.setValue(keyX, 0.0);
         }
         if ((Double) vertex.getValue(keyY) == null) {
-          vertex.setValue(keyY, new Double(0));
+          vertex.setValue(keyY, 0.0);
         }
         if ((Double) vertex.getValue(keyZ) == null) {
-          vertex.setValue(keyZ, new Double(0));
+          vertex.setValue(keyZ, 0.0);
         }
 
         double x = vertex.getCoords().getX()
@@ -173,6 +173,7 @@ public class VerticesStateComposer implements Composable {
             + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
 
         IPoint3d p = new IPoint3d(x, y, z);
+        IPoint3d coords = vertex.getCoords();
         PointDraw pD = new PointDraw(coords, (IView) this.view, new Vertex(vertex.getId(), p));
         pD.setSize(1);
         verticesStateDraw.add(pD);
@@ -216,7 +217,7 @@ public class VerticesStateComposer implements Composable {
       if (this.getVisualizable().isLabelOn()) {
         gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta),
             (float) (v.getCoords().getZ()));
-        glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) pD.getRepresents()).getId());
+        glut.glutBitmapString(vertexVisualizable.getFontOpenGl(), ((Vertex) pD.getRepresents()).getId());
       }
 
       if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
@@ -228,45 +229,46 @@ public class VerticesStateComposer implements Composable {
         numberFormat.setMaximumFractionDigits(3);
 
         gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-        glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
+        glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
             "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
       }
     }
   }
 
   @Override
-
   public void select(Point p) {
     // TODO Auto-generated method stub
   }
 
   @Override
-
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
   @Override
-
   public String getLabel() {
     return VerticesStateComposer.VERTICES_STATE_COMPOSER;
   }
 
   @Override
-
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
   @Override
-
   public void deSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
   /**
+   * Returns if is selected.
    * @return true or false
    */
   public boolean isSelected() {
@@ -278,83 +280,44 @@ public class VerticesStateComposer implements Composable {
         return true;
       }
     }
-
     return false;
-
   }
 
   @Override
-
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return vertexStateVisualizable;
   }
 
   @Override
-
   public void setVisualizable(Visualizable visualizable) {
     this.vertexStateVisualizable = (VertexStateVisualizable) visualizable;
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#getDataStructure()
-   * @return heds
-   */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
-   * @return true or false
-   */
+  @Override
   public boolean isOn() {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#removeAll()
-   */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#select(br.ufmg.dees.insane.util.geometry.IPoint3d)
-   * @param p ip3d
-   */
-  public void select(IPoint3d p) {
-    // TODO Auto-generated method stub
-  }
-
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#setDataStructure(br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure)
-   * @param dataStructure heds
-   */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
-   * @param isOn true or false
-   */
-  public void setIsOn(boolean isOn) {
+  @Override  public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
   }
 

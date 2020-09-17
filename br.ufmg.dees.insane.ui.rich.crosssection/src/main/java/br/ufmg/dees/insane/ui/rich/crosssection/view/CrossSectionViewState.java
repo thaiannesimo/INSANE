@@ -39,9 +39,7 @@ import java.io.Serializable;
 public class CrossSectionViewState extends ViewState implements Serializable {
 
   private CentroidVisualizable centroidVisualizable = new CentroidVisualizable();
-  /**
-   * Comment for <code>serialVersionUID</code>.
-   */
+  
   private static final long serialVersionUID = 1L;
 
   /**
@@ -53,6 +51,7 @@ public class CrossSectionViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the centroidVisualizable.
    * @return the centroidVisualizable
    */
   public CentroidVisualizable getCentroidVisualizable() {
@@ -60,6 +59,7 @@ public class CrossSectionViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the centroidVisualizable.
    * @param centroidVisualizable the centroidVisualizable to set
    */
   public void setCentroidVisualizable(CentroidVisualizable centroidVisualizable) {

@@ -41,6 +41,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
+ * TDraw class.
  * @author Debora Cordeiro
  * @since 2008
  */
@@ -126,7 +127,6 @@ public class TDraw extends CrossSectionDraw {
   @Override
   public boolean contains(Point p) {
     DrawingArea da = ((IView) this.getView()).getDrawingArea();
-    boolean isPointInPolygon = false;
 
     Point pv0 = da.getViewPoint(this.getPointsList().get(1));
     shape[0].addPoint(pv0.x, pv0.y);
@@ -136,6 +136,8 @@ public class TDraw extends CrossSectionDraw {
     shape[0].addPoint(pv2.x, pv2.y);
     Point pv7 = da.getViewPoint(this.getPointsList().get(3));
     shape[0].addPoint(pv7.x, pv7.y);
+    
+    boolean isPointInPolygon = false;
     isPointInPolygon = shape[0].contains(p);
 
     if (isPointInPolygon) {

@@ -38,9 +38,7 @@ import java.io.Serializable;
 
 /**
  * A class representing a distributed temperature variation load.<br>
- * It may be a constant distributed load, a trapezoidal distributed load or a
- * triangular distributed load.
- * 
+ * It may be a constant distributed load, a trapezoidal distributed load or a triangular distributed load.
  * @author Guilherme Botelho, Roque Pitangueira
  * @since July 2015
  */
@@ -57,7 +55,6 @@ public class ElementAreaTemperatureVariationLoad extends ElementLoad implements 
 
   /**
    * Constructs a new ElementLoad as a copy of the given one.
-   * 
    * @param el the ElementLoad to be copied
    */
   public ElementAreaTemperatureVariationLoad(ElementLoad el) {
@@ -70,29 +67,29 @@ public class ElementAreaTemperatureVariationLoad extends ElementLoad implements 
    */
   public void initShape() {
     switch (this.getNumberOfLoads()) {
-    case 3:
-      this.setShape(new T3());
-      break;
-    case 4:
-      this.setShape(new Q4());
-      break;
-    case 6:
-      this.setShape(new T6());
-      break;
-    case 8:
-      this.setShape(new Q8());
-      break;
-    case 9:
-      this.setShape(new Q9());
-      break;
-    case 10:
-      this.setShape(new T10());
-      break;
-    case 11:
-      this.setShape(new Q16());
-      break;
-    default:
-      break;
+      case 3:
+        this.setShape(new T3());
+        break;
+      case 4:
+        this.setShape(new Q4());
+        break;
+      case 6:
+        this.setShape(new T6());
+        break;
+      case 8:
+        this.setShape(new Q8());
+        break;
+      case 9:
+        this.setShape(new Q9());
+        break;
+      case 10:
+        this.setShape(new T10());
+        break;
+      case 11:
+        this.setShape(new Q16());
+        break;
+      default:
+        break;
     }
   }
 

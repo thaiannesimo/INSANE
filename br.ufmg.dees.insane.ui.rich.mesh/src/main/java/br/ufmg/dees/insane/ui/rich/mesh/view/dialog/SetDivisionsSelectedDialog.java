@@ -49,17 +49,16 @@ import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * SetDivisionsSelectedDialog.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since September, 2014.
  */
 public class SetDivisionsSelectedDialog extends JDialog implements ActionListener {
 
   /**
    * The constructor.
-   * 
-   * @param parent
-   * @param modal
+   * @param parent parent
+   * @param modal modal
    */
   public SetDivisionsSelectedDialog(InternalInterface parent, boolean modal) {
     super(parent.getOwner(), modal);
@@ -67,10 +66,7 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
     this.intFrame = parent;
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
-    // this.dataStructure = ((Controller) ((IView)
-    // parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
-        intFrame.getOwner().getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", intFrame.getOwner().getLocale());
     initComponents();
   }
 
@@ -88,19 +84,16 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
   private JButton closeButton;
 
   private InternalInterface intFrame;
-  // private HalfEdgeDataStructure dataStructure;
-  // private Edge edge;
   private Controller controller;
   private DrawingArea da;
   private ResourceBundle bundle;
   private int nDivisions;
 
   /**
-   * 
+   * initComponents.
    */
   public void initComponents() {
-    Image ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
     Dimension dim = new Dimension(300, 150);
@@ -208,8 +201,6 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
    */
   private void clearAll() {
     intFrame = null;
-    // dataStructure = null;
-    // edge = null;
     controller = null;
     da = null;
     bundle = null;
@@ -217,12 +208,9 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
 
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
 }

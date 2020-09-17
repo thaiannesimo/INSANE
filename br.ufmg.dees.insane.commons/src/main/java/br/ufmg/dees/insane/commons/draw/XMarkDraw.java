@@ -35,8 +35,8 @@ import java.awt.Rectangle;
 import java.awt.Shape;
 
 /**
+ * XMarkDraw class.
  * @author gabriel
- *
  */
 public class XMarkDraw extends Draw {
 
@@ -50,25 +50,25 @@ public class XMarkDraw extends Draw {
   private LineDraw l6;
 
   /**
-   * @param p
-   * @param s
+   * Constructor.
+   * @param p point
+   * @param s size
    */
   public XMarkDraw(IPoint3d p, double s) {
     this.center = p;
     this.size = s;
 
     IPoint3d p1 = new IPoint3d(center.getX() + size * 0.707, center.getY() + size * 0.707, center.getZ());
-    IPoint3d p2 = new IPoint3d(center.getX() + size * 0.707, center.getY() - size * 0.707, center.getZ());
-    IPoint3d p3 = new IPoint3d(center.getX() - size * 0.707, center.getY() + size * 0.707, center.getZ());
-    IPoint3d p4 = new IPoint3d(center.getX() - size * 0.707, center.getY() - size * 0.707, center.getZ());
-    IPoint3d p5 = new IPoint3d(center.getX(), center.getY(), center.getZ() + size);
-    IPoint3d p6 = new IPoint3d(center.getX(), center.getY(), center.getZ() - size);
-
     l1 = new LineDraw(center, p1);
+    IPoint3d p2 = new IPoint3d(center.getX() + size * 0.707, center.getY() - size * 0.707, center.getZ());
     l2 = new LineDraw(center, p2);
+    IPoint3d p3 = new IPoint3d(center.getX() - size * 0.707, center.getY() + size * 0.707, center.getZ());
     l3 = new LineDraw(center, p3);
+    IPoint3d p4 = new IPoint3d(center.getX() - size * 0.707, center.getY() - size * 0.707, center.getZ());
     l4 = new LineDraw(center, p4);
+    IPoint3d p5 = new IPoint3d(center.getX(), center.getY(), center.getZ() + size);
     l5 = new LineDraw(center, p5);
+    IPoint3d p6 = new IPoint3d(center.getX(), center.getY(), center.getZ() - size);
     l6 = new LineDraw(center, p6);
 
   }
@@ -86,7 +86,8 @@ public class XMarkDraw extends Draw {
   }
 
   /**
-   * @param loc
+   * Sets location.
+   * @param loc location
    */
   public void setLocation(Point loc) {
 

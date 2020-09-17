@@ -32,9 +32,7 @@ import java.io.FileReader;
 import java.io.IOException;
 
 /**
- * Class responsible for transcription file information of ANSYS to model the
- * data.
- * 
+ * Class responsible for transcription file information of ANSYS to model the data.
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
@@ -57,6 +55,7 @@ public class TranscriptionAnsysToModelData {
   }
 
   /**
+   * fillModelFromAnsys method.
    * @throws IOException e
    */
   public void fillModelFromAnsys() throws IOException {
@@ -67,12 +66,12 @@ public class TranscriptionAnsysToModelData {
     model = new TranscriptionModel(classeM, problema);
 
     String nomeArqElemT = elementTypeFile;
-    FileReader fiTE = null;
+    FileReader fiTe = null;
     int[] val = null;
     try {
-      fiTE = new FileReader(nomeArqElemT);
+      fiTe = new FileReader(nomeArqElemT);
 
-      val = FillingModelDataFromAnsysFiles.readElementType(fiTE, model);
+      val = FillingModelDataFromAnsysFiles.readElementType(fiTe, model);
 
     } catch (Exception e) {
       String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
@@ -95,7 +94,7 @@ public class TranscriptionAnsysToModelData {
       System.out.println(msg);
     }
 
-    // Secao
+    // Section
     for (int i = 0; i < 1; i++) {
       model.setSections(FillingModelDataFromAnsysFiles.readSection(model));
     }
@@ -109,7 +108,7 @@ public class TranscriptionAnsysToModelData {
       FillingModelDataFromAnsysFiles.readNode(fiN, model, gL);
 
     } catch (Exception e) {
-      String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
+      String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       System.out.println(msg);
     }
 
@@ -122,17 +121,17 @@ public class TranscriptionAnsysToModelData {
       FillingModelDataFromAnsysFiles.readRestriction(fiR, gL, model);
 
     } catch (Exception e) {
-      String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
+      String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       System.out.println(msg);
     }
 
     boolean[] rest = null;
     for (int i = 0; i < model.getNodes().length; i++) {
-      rest = model.getNodes()[i].getRestr();
-      for (int j = 0; j < model.getNodes()[i].getRestrGL().length; j++) {
-        rest[j] = model.getNodes()[i].getRestrGL()[j];
+      rest = model.getNodes()[i].getRestraint();
+      for (int j = 0; j < model.getNodes()[i].getRestraintDof().length; j++) {
+        rest[j] = model.getNodes()[i].getRestraintDof()[j];
       }
-      model.getNodes()[i].setRestr(rest);
+      model.getNodes()[i].setRestraint(rest);
     }
 
     // Elements
@@ -144,12 +143,13 @@ public class TranscriptionAnsysToModelData {
       FillingModelDataFromAnsysFiles.readElement(fiE, model, ref, model.getSections()[0]);
 
     } catch (Exception e) {
-      String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
+      String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       System.out.println(msg);
     }
   }
 
   /**
+   * Returns model.
    * @return model
    */
   public TranscriptionModel getModel() {
@@ -157,6 +157,7 @@ public class TranscriptionAnsysToModelData {
   }
 
   /**
+   * Sets model.
    * @param model model.
    */
   public void setModel(TranscriptionModel model) {
@@ -164,13 +165,15 @@ public class TranscriptionAnsysToModelData {
   }
 
   /**
-   * @return string
+   * Returns elementTypeFile.
+   * @return elementTypeFile
    */
   public String getElementTypeFile() {
     return elementTypeFile;
   }
 
   /**
+   * Sets elementTypeFile.
    * @param elementTypeFile string
    */
   public void setElementTypeFile(String elementTypeFile) {
@@ -178,13 +181,15 @@ public class TranscriptionAnsysToModelData {
   }
 
   /**
-   * @return string.
+   * Returns materialListFile.
+   * @return materialListFile
    */
   public String getMaterialListFile() {
     return materialListFile;
   }
 
   /**
+   * Sets materialListFile.
    * @param materialListFile string
    */
   public void setMaterialListFile(String materialListFile) {
@@ -192,13 +197,15 @@ public class TranscriptionAnsysToModelData {
   }
 
   /**
-   * @return string.
+   * Returns nodeListFile.
+   * @return nodeListFile
    */
   public String getNodeListFile() {
     return nodeListFile;
   }
 
   /**
+   * Sets nodeListFile.
    * @param nodeListFile string
    */
   public void setNodeListFile(String nodeListFile) {
@@ -206,27 +213,31 @@ public class TranscriptionAnsysToModelData {
   }
 
   /**
-   * @return string.
+   * Returns restraintsListFile.
+   * @return restraintsListFile
    */
   public String getRestraintsListFile() {
     return restraintsListFile;
   }
 
   /**
-   * @param restraintsListFile string
+   * Sets restraintsListFile.
+   * @param restraintsListFile restraintsListFile
    */
   public void setRestraintsListFile(String restraintsListFile) {
     this.restraintsListFile = restraintsListFile;
   }
 
   /**
-   * @return string
+   * Returns elementListFile.
+   * @return elementListFile
    */
   public String getElementListFile() {
     return elementListFile;
   }
 
   /**
+   * Sets elementListFile.
    * @param elementListFile string
    */
   public void setElementListFile(String elementListFile) {

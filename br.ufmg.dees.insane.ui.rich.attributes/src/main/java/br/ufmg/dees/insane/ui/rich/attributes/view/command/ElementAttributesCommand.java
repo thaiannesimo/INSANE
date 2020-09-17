@@ -26,11 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
-import java.util.LinkedList;
-import java.util.ResourceBundle;
-
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
@@ -39,6 +34,11 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.ElementAttributesDialog;
+
+import java.util.LinkedList;
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
 
 /**
  * This command sets the attributes of the selected elements.
@@ -61,7 +61,8 @@ public class ElementAttributesCommand implements Command, Cloneable {
   public ElementAttributesCommand(/* General */InternalInterfaceAttributes parent, int pane) {
     this.intFrame = parent;
     this.pane = pane;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl", intFrame.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichMeshJogl",
+        intFrame.getLocale());
   }
 
   /** Execute method. */
@@ -132,7 +133,7 @@ public class ElementAttributesCommand implements Command, Cloneable {
         for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
           selectedEdge.add(controller.getSelectedEdgesList().get(i));
         }
-        
+
         ((IView) intFrame.getView()).getDrawingArea().recompose();
         ((IView) intFrame.getView()).getDrawingArea().display();
       }

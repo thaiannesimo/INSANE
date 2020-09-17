@@ -33,9 +33,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Tetra4;
 
 /**
  * A class representing a distributed load.<br>
- * It may be a constant distributed load, a trapezoidal distributed load or a
- * triangular distributed load.
- * 
+ * It may be a constant distributed load, a trapezoidal distributed load or a triangular distributed load.
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2003, modified August 2007
  */
@@ -52,7 +50,6 @@ public class ElementVolumeLoad extends ElementLoad implements java.io.Serializab
 
   /**
    * Constructs a new ElementLoad as a copy of the given one.
-   * 
    * @param el the ElementLoad to be copied
    */
   public ElementVolumeLoad(ElementLoad el) {
@@ -65,20 +62,20 @@ public class ElementVolumeLoad extends ElementLoad implements java.io.Serializab
    */
   public void initShape() {
     switch (this.getNumberOfLoads()) {
-    case 4:
-      this.setShape(new Tetra4());
-      break;
-    case 8:
-      this.setShape(new H8());
-      break;
-    case 10:
-      this.setShape(new Tetra10());
-      break;
-    case 20:
-      this.setShape(new H20());
-      break;
-    default:
-      break;
+      case 4:
+        this.setShape(new Tetra4());
+        break;
+      case 8:
+        this.setShape(new H8());
+        break;
+      case 10:
+        this.setShape(new Tetra10());
+        break;
+      case 20:
+        this.setShape(new H20());
+        break;
+      default:
+        break;
     }
   }
 

@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a PolarPlaneStressMicroplane.
- * 
  * @author Jamile Fuina
  * @since 03/09/2008
  */

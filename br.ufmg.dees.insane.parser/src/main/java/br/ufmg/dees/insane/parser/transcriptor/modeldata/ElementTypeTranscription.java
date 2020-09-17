@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
 /**
  * A class that represents the type of model element ANSYS.
- * 
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
@@ -36,23 +35,21 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 public class ElementTypeTranscription {
 
   private String id;
-  private String typeET;
+  private String typeEt;
 
   /**
    * The constructor of this class.
-   * 
    * @param id id
    * @param tipo type
    */
   public ElementTypeTranscription(String id, String tipo) {
     super();
     this.id = id;
-    this.typeET = tipo;
+    this.typeEt = tipo;
   }
 
   /**
    * Return the String.
-   * 
    * @return the id the String.
    */
   public String getId() {
@@ -61,7 +58,6 @@ public class ElementTypeTranscription {
 
   /**
    * Set the String to id.
-   * 
    * @param id the id to set
    */
   public void setId(String id) {
@@ -70,20 +66,18 @@ public class ElementTypeTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the typeET the String.
    */
-  public String getTypeET() {
-    return typeET;
+  public String getTypeEt() {
+    return typeEt;
   }
 
   /**
    * Set the String to typeET.
-   * 
-   * @param typeET the typeET to set
+   * @param typeEt the typeET to set
    */
-  public void setTypeET(String typeET) {
-    this.typeET = typeET;
+  public void setTypeEt(String typeEt) {
+    this.typeEt = typeEt;
   }
 
 }

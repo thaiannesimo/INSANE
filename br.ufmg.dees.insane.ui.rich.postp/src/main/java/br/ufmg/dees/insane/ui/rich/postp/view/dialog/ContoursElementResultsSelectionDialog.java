@@ -108,7 +108,7 @@ public class ContoursElementResultsSelectionDialog extends JDialog {
     this.keysList[keysList.length - 1] = "";
     this.intFrame = parent;
     this.state = (PostpViewState) ((IView) parent.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    this.bundle = ResourceBundle.getBundle("UiRichPostp",
         parent.getOwner().getLocale());
     new Thread(new Runnable() {
 

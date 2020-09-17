@@ -30,8 +30,7 @@ import br.ufmg.dees.insane.commons.dialogs.LockZDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * 
- * @author
+ * LockZ Command.
  * @since April 2009
  */
 public class LockZCommand implements Command {
@@ -39,6 +38,7 @@ public class LockZCommand implements Command {
   private InternalInterface intFrame;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    */
   public LockZCommand(InternalInterface parent) {

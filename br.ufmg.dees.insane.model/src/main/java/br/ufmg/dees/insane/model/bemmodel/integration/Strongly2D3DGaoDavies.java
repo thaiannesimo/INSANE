@@ -43,7 +43,6 @@ import java.util.ListIterator;
 
 /**
  * A class which is responsible for 2D and 3D strongly singular integrations.
- * 
  * @author Filipe Emanuel
  * @since August 2012
  */
@@ -86,10 +85,8 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
 
     // (* Evaluation for each sub element. *)
 
-    int subElementShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getSubElementShape()
-        .getNumberOfNaturalCoords();
-    IntegrationPoint.fillArrayWithIntegrationPoints(subElementShapeNumberOfNaturalCoords, wn, IntegrationPoint.GAUSS,
-        gaussPoints, gaussWeights);
+    int subElementShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getSubElementShape().getNumberOfNaturalCoords();
+    IntegrationPoint.fillArrayWithIntegrationPoints(subElementShapeNumberOfNaturalCoords, wn, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
     ArrayList<BemElement> subElementsArray = e.instanciateSubElements(cp);
     ListIterator<BemElement> subElementsIterator = subElementsArray.listIterator();
@@ -105,25 +102,21 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
         double gaussWeight = gaussWeights.get(i);
 
         IMatrix subDerivedShapeFunction = subShape.getDerivedShapeFunction(gaussPoint, subCartesianNodalCoordsMatrix);
-        double subElementJacobian = analysisModel.getJacobianTransformation(subDerivedShapeFunction,
-            subCartesianNodalCoordsMatrix);
+        double subElementJacobian = analysisModel.getJacobianTransformation(subDerivedShapeFunction, subCartesianNodalCoordsMatrix);
 
         double[] modifiedNaturalCoords = subElement.getCartesianPointCoords(gaussPoint).toDoubleArray();
 
         IVector shapeFunction = shape.getShapeFunction(modifiedNaturalCoords, null, lb);
         IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, null, lb);
         IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
-        IPoint3d cartesianGaussPoint = new IPoint3d(
-            e.getCartesianPointCoords(modifiedNaturalCoords, lb).toDoubleArray());
-        double elementJacobian = analysisModel.getJacobianTransformation(derivedShapeFunction,
-            cartesianNodalCoordsMatrix);
+        IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(modifiedNaturalCoords, lb).toDoubleArray());
+        double elementJacobian = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
         double jac = elementJacobian * subElementJacobian;
 
         IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
         for (int k = 0; k < iNodesPerElem; k++) {
-          IMatrix scaledKernel = kernel
-              .scale2((shapeFunction.getElement(k) - shapeFunctionSing.getElement(k)) * jac * gaussWeight);
+          IMatrix scaledKernel = kernel.scale2((shapeFunction.getElement(k) - shapeFunctionSing.getElement(k)) * jac * gaussWeight);
           coefficients.add(scaledKernel, 0, numCol * k);
         }
       }
@@ -131,10 +124,8 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
 
     // (* Evaluation of each outer boundary. *)
 
-    int outerBoundaryShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getBoundaryShape()
-        .getNumberOfNaturalCoords();
-    IntegrationPoint.fillArrayWithIntegrationPoints(outerBoundaryShapeNumberOfNaturalCoords, sn, IntegrationPoint.GAUSS,
-        gaussPoints, gaussWeights);
+    int outerBoundaryShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getBoundaryShape().getNumberOfNaturalCoords();
+    IntegrationPoint.fillArrayWithIntegrationPoints(outerBoundaryShapeNumberOfNaturalCoords, sn, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
     ArrayList<BemElement> outerBoundariesList = e.instanciateOuterElementBoundaries(cp);
     ListIterator<BemElement> outerBoundaries = outerBoundariesList.listIterator();
@@ -150,10 +141,8 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
         double[] gaussPoint = gaussPoints.get(i);
         double gaussWeight = gaussWeights.get(i);
 
-        IMatrix outerDerivedShapeFunction = outerShape.getDerivedShapeFunction(gaussPoint,
-            outerCartesianNodalCoordsMatrix);
-        double jac = analysisModel.getJacobianTransformation(outerDerivedShapeFunction,
-            outerCartesianNodalCoordsMatrix);
+        IMatrix outerDerivedShapeFunction = outerShape.getDerivedShapeFunction(gaussPoint, outerCartesianNodalCoordsMatrix);
+        double jac = analysisModel.getJacobianTransformation(outerDerivedShapeFunction, outerCartesianNodalCoordsMatrix);
         IVector outerNormal = cOuterBoundary.getNormal(outerDerivedShapeFunction, outerCartesianNodalCoordsMatrix);
 
         IPoint3d cartesianGaussPoint = new IPoint3d(cOuterBoundary.getCartesianPointCoords(gaussPoint).toDoubleArray());
@@ -180,9 +169,7 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
   }
 
   /**
-   * Set the number of gauss points for the weakly singular part integration.
-   * See criterion for details.
-   * 
+   * Set the number of gauss points for the weakly singular part integration. See criterion for details.
    * @param n A int.
    */
   public static void setNumberOfGaussPointsWeaklySingPart(int n) {
@@ -190,9 +177,7 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
   }
 
   /**
-   * Set the number of gauss points for the strongly singular part integration.
-   * See criterion for details.
-   * 
+   * Set the number of gauss points for the strongly singular part integration. See criterion for details.
    * @param n A int.
    */
   public static void setNumberOfGaussPointsStronglySingPart(int n) {

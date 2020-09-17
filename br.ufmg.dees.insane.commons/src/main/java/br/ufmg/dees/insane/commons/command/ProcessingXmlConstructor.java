@@ -30,15 +30,14 @@ import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.persistence.HedsPersistence;
+import br.ufmg.dees.insane.persistence.heds.HedsPersistence;
 
 import java.io.File;
 
 /**
  * A class to organize the random mesh generator.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since April, 2015.
  */
 public class ProcessingXmlConstructor implements Runnable {
@@ -75,6 +74,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * setDlg.
    * @param dlg The associated dialog to be set.
    */
   public void setDlg(XmlDialog dlg) {
@@ -82,6 +82,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * setNewdirPath.
    * @param newdirPath The file being processed.
    */
   public void setNewdirPath(File newdirPath) {
@@ -89,6 +90,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * setIsLoad.
    * @param isLoad If the method used is the LoadXmlCommand.
    */
   public void setIsLoad(Boolean isLoad) {
@@ -96,6 +98,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * setIsSave.
    * @param isSave If the method used is the SaveXmlCommand.
    */
   public void setIsSave(Boolean isSave) {
@@ -103,6 +106,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * setP.
    * @param p Sets the HEDSPersistence.
    */
   public void setP(HedsPersistence p) {
@@ -110,6 +114,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -117,6 +122,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -139,8 +145,7 @@ public class ProcessingXmlConstructor implements Runnable {
 
       loadFile();
 
-      (((IView) parent.getView()).getController()).setModel(heds);
-      // (((IView) parent.getView()).getController()).fit();
+      (((IView) parent.getView()).getController()).setModel(heds);      // (((IView) parent.getView()).getController()).fit();
       ((IView) parent.getView()).getDrawingArea().recompose();
       ((IView) parent.getView()).getDrawingArea().display();
 
@@ -148,6 +153,7 @@ public class ProcessingXmlConstructor implements Runnable {
         dlg.dispose();
         threadDlg.stop();
       } catch (Exception e2) {
+        //does nothing
       }
 
     }
@@ -182,6 +188,7 @@ public class ProcessingXmlConstructor implements Runnable {
         dlg.dispose();
         threadDlg.stop();
       } catch (Exception e2) {
+        //does nothing
       }
 
     }

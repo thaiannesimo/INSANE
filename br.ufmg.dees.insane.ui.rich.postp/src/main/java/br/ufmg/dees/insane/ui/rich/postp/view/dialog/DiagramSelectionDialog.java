@@ -87,6 +87,7 @@ public class DiagramSelectionDialog extends JDialog {
   private JScrollPane selectedValuesListScrollPane;
   private JSlider diagramSizeSlider;
   private JCheckBox fillOnOffJCheckBox;
+  private JCheckBox valuesOnOffJCheckBox;
   private JCheckBox lineOnOffJCheckBox;
   private JCheckBox openNewWindowJCheckBox;
   // End of variables declaration
@@ -120,12 +121,12 @@ public class DiagramSelectionDialog extends JDialog {
     this.intFrame = parent;
     this.state = (PostpViewState) ((IView) parent.getView()).getViewState();
     // this.bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    // ResourceBundle.getBundle("UiRichPostp",
     // parent.getOwner().getLocale());
     // initComponents();
     // setUp();
     // this.bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    // ResourceBundle.getBundle("UiRichPostp",
     // parent.getOwner().getLocale());
     new Thread(new Runnable() {
       public void run() {
@@ -174,6 +175,7 @@ public class DiagramSelectionDialog extends JDialog {
     diagramSizePanel = new JPanel();
     diagramSizeSlider = new JSlider();
     fillOnOffJCheckBox = new JCheckBox();
+    valuesOnOffJCheckBox = new JCheckBox();
     lineOnOffJCheckBox = new JCheckBox();
     openNewWindowJCheckBox = new JCheckBox();
 
@@ -316,6 +318,12 @@ public class DiagramSelectionDialog extends JDialog {
     mainPanel.add(fillOnOfLabel);
     mainPanel.add(fillOnOffJCheckBox);
     fillOnOffJCheckBox.setBounds(10, 270, 20, 25);
+    
+    JLabel valuesOnOfLabel = new JLabel("Values On/Off");
+    valuesOnOfLabel.setBounds(30, 300, 70, 25);
+    mainPanel.add(valuesOnOfLabel);
+    mainPanel.add(valuesOnOffJCheckBox);
+    valuesOnOffJCheckBox.setBounds(10, 300, 20, 25);
 
     JLabel lineOnOfLabel = new JLabel("Line On/Off");
     lineOnOfLabel.setBounds(125, 270, 70, 25);
@@ -429,6 +437,7 @@ public class DiagramSelectionDialog extends JDialog {
       visualizable.setDiagramOnOff(true);
       visualizable.setLineOn(this.lineOnOffJCheckBox.isSelected());
       visualizable.setFillOn(this.fillOnOffJCheckBox.isSelected());
+      visualizable.setValuesOn(this.valuesOnOffJCheckBox.isSelected());
       ((IView) intFrame.getView()).getDrawingArea().recompose();
     } else {
       this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
@@ -443,6 +452,7 @@ public class DiagramSelectionDialog extends JDialog {
       visualizable.setDiagramOnOff(true);
       visualizable.setLineOn(this.lineOnOffJCheckBox.isSelected());
       visualizable.setFillOn(this.fillOnOffJCheckBox.isSelected());
+      visualizable.setValuesOn(this.valuesOnOffJCheckBox.isSelected());
       ((IView) intFrame.getView()).getDrawingArea().recompose();
     }
   }
@@ -457,6 +467,7 @@ public class DiagramSelectionDialog extends JDialog {
     diagramSizeSlider.setValue(pixelSize);
     this.lineOnOffJCheckBox.setSelected(visualizable.isLineOn());
     this.fillOnOffJCheckBox.setSelected(visualizable.isFillOn());
+    this.valuesOnOffJCheckBox.setSelected(visualizable.isValuesOn());
     if (visualizable.getKeyValues().size() != 0) {
       this.listModel = new InnerListModel();
       listModel.setStrings(listModel.toArray(visualizable.getKeyValues()));
@@ -501,6 +512,7 @@ public class DiagramSelectionDialog extends JDialog {
   }
 
   /**
+   * Returns the model.
    * @return the model
    */
   public HalfEdgeDataStructure getModel() {
@@ -508,6 +520,7 @@ public class DiagramSelectionDialog extends JDialog {
   }
 
   /**
+   * Sets the model.
    * @param model the model to set
    */
   public void setModel(HalfEdgeDataStructure model) {
@@ -531,121 +544,127 @@ public class DiagramSelectionDialog extends JDialog {
   // this.stepPostp = stepPostp;
   // }
 
-}
-
-/**
- * A class to specialize a abstract list.
- * 
- * @author Samuel Silva Penna
- */
-class InnerListModel extends AbstractListModel<String> {
-
-  private static final long serialVersionUID = 0L;
-
-  private String[] strings = {};
-
   /**
-   * The constructor of this class.
+   * A class to specialize a abstract list.
    * 
-   * @param strings strings.
+   * @author Samuel Silva Penna
    */
-  public InnerListModel(String[] strings) {
-    this.strings = strings;
-  }
-
-  /**
-   * The constructor of this class.
-   */
-  public InnerListModel() {
-
-  }
-
-  /**
-   * @param addList addList.
-   */
-  public void add(String[] addList) {
-    ArrayList<String> aux = toList(addList);
-    ArrayList<String> temp = toList(strings);
-    for (int i = 0; i < aux.size(); i++) {
-      if (!temp.contains(aux.get(i))) {
-        temp.add(aux.get(i));
-      }
+  class InnerListModel extends AbstractListModel<String> {
+  
+    private static final long serialVersionUID = 0L;
+  
+    private String[] strings = {};
+  
+    /**
+     * The constructor of this class.
+     * 
+     * @param strings strings.
+     */
+    public InnerListModel(String[] strings) {
+      this.strings = strings;
     }
-    this.strings = toArray(temp);
-  }
-
-  /**
-   * @param removeList removeList.
-   */
-  public void remove(String[] removeList) {
-    ArrayList<String> aux = toList(removeList);
-    ArrayList<String> temp = toList(strings);
-    for (int i = 0; i < aux.size(); i++) {
-      String s = aux.get(i);
-      for (int j = 0; j < temp.size(); j++) {
-        if (temp.get(j).equals(s)) {
-          temp.remove(j);
+  
+    /**
+     * The constructor of this class.
+     */
+    public InnerListModel() {
+  
+    }
+  
+    /**
+     * add.
+     * @param addList addList.
+     */
+    public void add(String[] addList) {
+      ArrayList<String> aux = toList(addList);
+      ArrayList<String> temp = toList(strings);
+      for (int i = 0; i < aux.size(); i++) {
+        if (!temp.contains(aux.get(i))) {
+          temp.add(aux.get(i));
         }
       }
+      this.strings = toArray(temp);
     }
-    this.strings = toArray(temp);
-  }
-
-  /**
-   * @param temp temp.
-   * @return a list.
-   */
-  public ArrayList<String> toList(String[] temp) {
-    ArrayList<String> strings = new ArrayList<String>();
-    for (int i = 0; i < temp.length; i++) {
-      strings.add(temp[i]);
+  
+    /**
+     * remove.
+     * @param removeList removeList.
+     */
+    public void remove(String[] removeList) {
+      ArrayList<String> aux = toList(removeList);
+      ArrayList<String> temp = toList(strings);
+      for (int i = 0; i < aux.size(); i++) {
+        String s = aux.get(i);
+        for (int j = 0; j < temp.size(); j++) {
+          if (temp.get(j).equals(s)) {
+            temp.remove(j);
+          }
+        }
+      }
+      this.strings = toArray(temp);
     }
-    return strings;
-  }
-
-  /**
-   * @param temp temp.
-   * @return an array.
-   */
-  public String[] toArray(ArrayList<String> temp) {
-    String[] strings = new String[temp.size()];
-    for (int i = 0; i < temp.size(); i++) {
-      strings[i] = temp.get(i);
+  
+    /**
+     * toList.
+     * @param temp temp.
+     * @return a list.
+     */
+    public ArrayList<String> toList(String[] temp) {
+      ArrayList<String> strings = new ArrayList<String>();
+      for (int i = 0; i < temp.length; i++) {
+        strings.add(temp[i]);
+      }
+      return strings;
     }
-    return strings;
-  }
-
-  /**
-   * @param index index.
-   * @return length.
-   */
-  public String getElementAt(int index) {
-    return strings[index];
-  }
-
-  /**
-   * @return length.
-   */
-  public int getSize() {
-    return strings.length;
-  }
-
-  /**
-   * The method return the strings.
-   * 
-   * @return the strings.
-   */
-  public String[] getStrings() {
-    return strings;
-  }
-
-  /**
-   * Set the strings to strings.
-   * 
-   * @param strings the strings to set
-   */
-  public void setStrings(String[] strings) {
-    this.strings = strings;
+  
+    /**
+     * toArray.
+     * @param temp temp.
+     * @return an array.
+     */
+    public String[] toArray(ArrayList<String> temp) {
+      String[] strings = new String[temp.size()];
+      for (int i = 0; i < temp.size(); i++) {
+        strings[i] = temp.get(i);
+      }
+      return strings;
+    }
+  
+    /**
+     * getElementAt.
+     * @param index index.
+     * @return length.
+     */
+    public String getElementAt(int index) {
+      return strings[index];
+    }
+  
+    /**
+     * getSize.
+     * @return length.
+     */
+    public int getSize() {
+      return strings.length;
+    }
+  
+    /**
+     * The method return the strings.
+     * 
+     * @return the strings.
+     */
+    public String[] getStrings() {
+      return strings;
+    }
+  
+    /**
+     * Set the strings to strings.
+     * 
+     * @param strings the strings to set
+     */
+    public void setStrings(String[] strings) {
+      this.strings = strings;
+    }
+  
   }
 
 }

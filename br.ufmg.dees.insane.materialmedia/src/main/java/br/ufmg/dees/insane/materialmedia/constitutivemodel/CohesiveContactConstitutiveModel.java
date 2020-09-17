@@ -37,7 +37,6 @@ import java.util.HashMap;
 
 /**
  * A class representing constitutiveModel of bond-slip problem.
- * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since August 2012,last modified July 2012
  */
@@ -54,24 +53,23 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 
-    int nIV = am.getNumberOfInternalVariables();
+    int nIv = am.getNumberOfInternalVariables();
 
-    cv.put(CohesiveContactConstitutiveModel.HISTORY_STRESS, new IVector(nIV));
-    cv.put(CohesiveContactConstitutiveModel.HISTORY_SLIP, new IVector(nIV));
-    cv.put(CohesiveContactConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
-    cv.put(CohesiveContactConstitutiveModel.TANGENT_MODULUS, new IVector(nIV));
-    cv.put(CohesiveContactConstitutiveModel.SECANT_MODULUS, new IVector(nIV));
-    cv.put(CohesiveContactConstitutiveModel.LOADING_FUNCTION, new IVector(nIV));
+    cv.put(CohesiveContactConstitutiveModel.HISTORY_STRESS, new IVector(nIv));
+    cv.put(CohesiveContactConstitutiveModel.HISTORY_SLIP, new IVector(nIv));
+    cv.put(CohesiveContactConstitutiveModel.SLIP_CURRENT, new IVector(nIv));
+    cv.put(CohesiveContactConstitutiveModel.TANGENT_MODULUS, new IVector(nIv));
+    cv.put(CohesiveContactConstitutiveModel.SECANT_MODULUS, new IVector(nIv));
+    cv.put(CohesiveContactConstitutiveModel.LOADING_FUNCTION, new IVector(nIv));
 
-    previous.put(CohesiveContactConstitutiveModel.HISTORY_STRESS, new IVector(nIV));
-    previous.put(CohesiveContactConstitutiveModel.HISTORY_SLIP, new IVector(nIV));
-    previous.put(CohesiveContactConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
+    previous.put(CohesiveContactConstitutiveModel.HISTORY_STRESS, new IVector(nIv));
+    previous.put(CohesiveContactConstitutiveModel.HISTORY_SLIP, new IVector(nIv));
+    previous.put(CohesiveContactConstitutiveModel.LOADING_FUNCTION, 0.0);
 
   }
 
   /**
    * The method computes the unload law.
-   * 
    * @param mat material.
    * @param cv constitutive variables.
    * @param previous constitutive variables.
@@ -109,11 +107,10 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
     cv.put(CohesiveContactConstitutiveModel.SECANT_MODULUS, secModulus);
     cv.put(CohesiveContactConstitutiveModel.LOADING_FUNCTION, loadingFunction);
 
-  };
+  }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
     cv.put(CohesiveContactConstitutiveModel.SLIP_CURRENT, e);
     ContactAnalysisModel contact = (ContactAnalysisModel) am;
@@ -155,11 +152,9 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 
-    previous.put(CohesiveContactConstitutiveModel.HISTORY_STRESS,
-        cv.get(CohesiveContactConstitutiveModel.HISTORY_STRESS));
+    previous.put(CohesiveContactConstitutiveModel.HISTORY_STRESS, cv.get(CohesiveContactConstitutiveModel.HISTORY_STRESS));
     previous.put(CohesiveContactConstitutiveModel.HISTORY_SLIP, cv.get(CohesiveContactConstitutiveModel.HISTORY_SLIP));
-    previous.put(CohesiveContactConstitutiveModel.LOADING_FUNCTION,
-        cv.get(CohesiveContactConstitutiveModel.LOADING_FUNCTION));
+    previous.put(CohesiveContactConstitutiveModel.LOADING_FUNCTION, cv.get(CohesiveContactConstitutiveModel.LOADING_FUNCTION));
 
   }
 
@@ -244,6 +239,12 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
     }
   }
 
+  /**
+   * check.
+   * @param am am
+   * @param mat mat
+   * @throws Exception exception
+   */
   public void check(AnalysisModel am, Material mat) throws Exception {
     try {
       this.check(am);

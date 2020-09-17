@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a shape function for the H8 hexahedral element.
- * 
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since August 2004, last modified September 2007
  */

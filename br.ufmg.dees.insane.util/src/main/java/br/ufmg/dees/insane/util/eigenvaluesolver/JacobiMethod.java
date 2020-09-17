@@ -78,13 +78,13 @@ public class JacobiMethod {
   private void getApq() {
     double max = 0.0;
     this.apq = 0.0;
-    for (int i = 0; i < this.matrix.getNumRow(); i++) {
-      for (int j = 0; j < this.matrix.getNumCol(); j++) {
+    for (int i = 0; i < matrix.getNumRow(); i++) {
+      for (int j = 0; j < matrix.getNumCol(); j++) {
         if (i != j) {
-          if (Math.abs(this.matrix.getElement(i, j)) > tol) {
-            if (Math.abs(this.matrix.getElement(i, j)) > max) {
-              max = Math.abs(this.matrix.getElement(i, j));
-              this.apq = this.matrix.getElement(i, j);
+          if (Math.abs(matrix.getElement(i, j)) > tol) {
+            if (Math.abs(matrix.getElement(i, j)) > max) {
+              max = Math.abs(matrix.getElement(i, j));
+              this.apq = matrix.getElement(i, j);
               this.p = i;
               this.q = j;
             }
@@ -167,7 +167,6 @@ public class JacobiMethod {
     // zero.
     if (Math.abs(this.apq) > tol) {
       for (int cont = 0; cont < numMaxIterations - 1; cont++) {
-        IMatrix a = new IMatrix(this.matrix);
         getApq();
         computeParameters();
         computeEpqMatrix();
@@ -178,7 +177,8 @@ public class JacobiMethod {
 
         IMatrix epqT = new IMatrix(epq.getNumRow(), epq.getNumCol());
         epqT.transpose(epq);
-
+        
+        IMatrix a = new IMatrix(this.matrix);
         epqT.mul(a);
         epqT.mul(epq);
 

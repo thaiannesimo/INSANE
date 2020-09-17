@@ -40,9 +40,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A class which is responsible for 2D regular integrations of triangular
- * constant elements.
- * 
+ * A class which is responsible for 2D regular integrations of triangular constant elements.
  * @author Rodrigo Peixoto
  * @since July 2013
  */
@@ -51,10 +49,8 @@ public class NearStrongly2DSemiAnalyticalTellesCe extends Strongly2DSemiAnalytic
   @Override
   public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
-    // (* Adapted from: J. C. F. Telles. The Boundary Element Method Applied to
-    // Inelastic Problems -
-    // Lecture Notes in Engineering. Edited by C. A. Brebbia and S. A. Orszag.
-    // Springer-Verlag, 1983.
+    // (* Adapted from: J. C. F. Telles. The Boundary Element Method Applied to Inelastic Problems -
+    // Lecture Notes in Engineering. Edited by C. A. Brebbia and S. A. Orszag. Springer-Verlag, 1983.
     // See Chapter 4, Section 4.7, pages 130-139. *)
 
     Shape shape = e.getShape();
@@ -80,23 +76,22 @@ public class NearStrongly2DSemiAnalyticalTellesCe extends Strongly2DSemiAnalytic
     IVector a = new IVector(3);
     IVector b = new IVector(3);
 
-    IVector a1 = new IVector(3);
-    IVector a2 = new IVector(3);
-    IVector b1 = new IVector(3);
-    IVector b2 = new IVector(3);
-
-    IVector areas = new IVector(3);
-
     // Triangle Gamma-3-2. See figure 4.7.3.
 
     a.setElement(0, limitPoints.get("p1").getX() - limitPoints.get("p2").getX());
     b.setElement(0, limitPoints.get("p2").getY() - limitPoints.get("p1").getY());
 
+    IVector b1 = new IVector(3);
+    IVector b2 = new IVector(3);
     b1.setElement(0, limitPoints.get("p1").getY() - gamma.getY());
     b2.setElement(0, gamma.getY() - limitPoints.get("p2").getY());
+
+    IVector a1 = new IVector(3);
+    IVector a2 = new IVector(3);
     a1.setElement(0, gamma.getX() - limitPoints.get("p1").getX());
     a2.setElement(0, limitPoints.get("p2").getX() - gamma.getX());
 
+    IVector areas = new IVector(3);
     areas.setElement(0, 0.5 * (b1.getElement(0) * a2.getElement(0) - b2.getElement(0) * a1.getElement(0)));
 
     // Triangle Gamma-1-3. See figure 4.7.3.
@@ -169,40 +164,30 @@ public class NearStrongly2DSemiAnalyticalTellesCe extends Strongly2DSemiAnalytic
 
       double phi13 = getPhi(phi1, phi3, gaussPoint[0]);
 
-      double r2 = (-2.0 * areas.getElement(1))
-          / (b.getElement(1) * Math.cos(phi13) + a.getElement(1) * Math.sin(phi13));
-      double r3 = (-2.0 * areas.getElement(2))
-          / (b.getElement(2) * Math.cos(phi13) + a.getElement(2) * Math.sin(phi13));
+      double r2 = (-2.0 * areas.getElement(1)) / (b.getElement(1) * Math.cos(phi13) + a.getElement(1) * Math.sin(phi13));
+      double r3 = (-2.0 * areas.getElement(2)) / (b.getElement(2) * Math.cos(phi13) + a.getElement(2) * Math.sin(phi13));
 
       double radlim13 = Math.log(r3 / r2);
 
       IVector vNormal = new IVector(2);
 
-      IMatrix kernel13 = fs.getKernel(key, cp.getPoint(),
-          getAuxiliarPointForFSEvaluation(phi1, phi3, gaussPoint[0], cp.getPoint()), vNormal, materialvalues);
+      IMatrix kernel13 = fs.getKernel(key, cp.getPoint(), getAuxiliarPointForFsEvaluation(phi1, phi3, gaussPoint[0], cp.getPoint()), vNormal, materialvalues);
 
-      // double dist =
-      // cp.getPoint().distance(getAuxiliarPointForFSEvaluation(phi1, phi3,
-      // gaussPoint[0], cp.getPoint()));
+      // double dist = cp.getPoint().distance(getAuxiliarPointForFSEvaluation(phi1, phi3, gaussPoint[0], cp.getPoint()));
       // kernel13.scale(dist);
 
       // Second integral: phi3 to phi2.
 
       double phi32 = getPhi(phi3, phi2, gaussPoint[0]);
 
-      double r1 = (-2.0 * areas.getElement(0))
-          / (b.getElement(0) * Math.cos(phi32) + a.getElement(0) * Math.sin(phi32));
-      double cr3 = (-2.0 * areas.getElement(2))
-          / (b.getElement(2) * Math.cos(phi32) + a.getElement(2) * Math.sin(phi32));
+      double r1 = (-2.0 * areas.getElement(0)) / (b.getElement(0) * Math.cos(phi32) + a.getElement(0) * Math.sin(phi32));
+      double cr3 = (-2.0 * areas.getElement(2)) / (b.getElement(2) * Math.cos(phi32) + a.getElement(2) * Math.sin(phi32));
 
       double radlim32 = Math.log(cr3 / r1);
 
-      IMatrix kernel32 = fs.getKernel(key, cp.getPoint(),
-          getAuxiliarPointForFSEvaluation(phi3, phi2, gaussPoint[0], cp.getPoint()), vNormal, materialvalues);
+      IMatrix kernel32 = fs.getKernel(key, cp.getPoint(), getAuxiliarPointForFsEvaluation(phi3, phi2, gaussPoint[0], cp.getPoint()), vNormal, materialvalues);
 
-      // double dist =
-      // cp.getPoint().distance(getAuxiliarPointForFSEvaluation(phi3, phi2,
-      // gaussPoint[0], cp.getPoint()));
+      // double dist = cp.getPoint().distance(getAuxiliarPointForFSEvaluation(phi3, phi2, gaussPoint[0], cp.getPoint()));
       // kernel132.scale(dist);
 
       for (int k = 0; k < iNodesPerElem; k++) {

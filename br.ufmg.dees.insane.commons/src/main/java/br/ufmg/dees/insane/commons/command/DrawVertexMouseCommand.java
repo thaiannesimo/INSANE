@@ -62,7 +62,7 @@ public class DrawVertexMouseCommand implements Command {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     controller.deSelectAll();
     ((InsaneInterface) intFrame.getOwner()).getStatusBar()
@@ -81,8 +81,8 @@ public class DrawVertexMouseCommand implements Command {
     }
 
     if (dataStructure.getVerticesList().size() == 0) {
-      InitHeds opMVFS = new InitHeds(dataStructure);
-      opMVFS.addVertex(vertex);
+      InitHeds opMvfs = new InitHeds(dataStructure);
+      opMvfs.addVertex(vertex);
       dataStructure.getVertex(vertex).setCtrlVertex(false);
       dataStructure.getVertex(vertex).setNotMovable(false);
 
@@ -96,8 +96,8 @@ public class DrawVertexMouseCommand implements Command {
         }
       }
 
-      ConstructVertex opMV = new ConstructVertex(dataStructure);
-      opMV.addVertex(vertex);
+      ConstructVertex opMv = new ConstructVertex(dataStructure);
+      opMv.addVertex(vertex);
       dataStructure.getVertex(vertex).setCtrlVertex(false);
       dataStructure.getVertex(vertex).setNotMovable(false);
 

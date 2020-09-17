@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.FemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingfem.FemMesh;
@@ -45,27 +45,21 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * FemFourPointBendingType1 class.
+ **/
 public class FemFourPointBendingType1 extends FemModelInstance {
 
   private static double a = 1.0;
 
-  // ----------------------------------------------
-
   private static double dE = 202000.0;
   private static double dNu = 0.2;
-
-  // ----------------------------------------------
 
   private static Double b1 = 50.0 * a;
   private static Double h1 = 5.0 * a;
 
-  // ----------------------------------------------
-
   private static int numberElementsBase1 = 6;
   private static int numberElementsHeight1 = 1;
-
-  // ----------------------------------------------
 
   @Override
   public void setModelIdentification(Model model) {
@@ -87,7 +81,7 @@ public class FemFourPointBendingType1 extends FemModelInstance {
   @Override
   public boolean setUpMaterialParameters(Model model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       return true;
@@ -98,8 +92,7 @@ public class FemFourPointBendingType1 extends FemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor) {
 
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
@@ -131,43 +124,38 @@ public class FemFourPointBendingType1 extends FemModelInstance {
     GeometryEdge edgeAiBi = new GeometryLine("edgeAiBi", Mesh.BPV_FF, ai, bi, numberElementsBase1, Shapes.LINEAR);
     GeometryEdge edgeBiB = new GeometryLine("edgeBiB", Mesh.BPV_FF, bi, b, numberElementsHeight1, Shapes.LINEAR);
 
-    GeometryEdge edgeBC = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, numberElementsHeight1, Shapes.LINEAR);
+    GeometryEdge edgeBc = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, numberElementsHeight1, Shapes.LINEAR);
 
     GeometryEdge edgeCCi = new GeometryLine("edgeCCi", Mesh.BPV_FF, c, ci, numberElementsHeight1, Shapes.LINEAR);
     GeometryEdge edgeCiDi = new GeometryLine("edgeCiDi", Mesh.BPV_FF, ci, di, numberElementsBase1, Shapes.LINEAR);
     GeometryEdge edgeDiD = new GeometryLine("edgeDiD", Mesh.BPV_FF, di, d, numberElementsHeight1, Shapes.LINEAR);
 
-    GeometryEdge edgeDA = new GeometryLine("edgeDA", Mesh.BPV_FF, d, a, numberElementsHeight1, Shapes.LINEAR);
+    GeometryEdge edgeDa = new GeometryLine("edgeDA", Mesh.BPV_FF, d, a, numberElementsHeight1, Shapes.LINEAR);
 
-    GeometryEdge internalEdgeAiDi = new GeometryLine("internalEdgeAiDi", Mesh.BPV_FF, ai, di, numberElementsHeight1,
-        Shapes.LINEAR);
-    GeometryEdge internalEdgeBiCi = new GeometryLine("internalEdgeBiCi", Mesh.BPV_FF, bi, ci, numberElementsHeight1,
-        Shapes.LINEAR);
+    GeometryEdge internalEdgeAiDi = new GeometryLine("internalEdgeAiDi", Mesh.BPV_FF, ai, di, numberElementsHeight1, Shapes.LINEAR);
+    GeometryEdge internalEdgeBiCi = new GeometryLine("internalEdgeBiCi", Mesh.BPV_FF, bi, ci, numberElementsHeight1, Shapes.LINEAR);
 
     edgesGeometryI.add(edgeAAi);
     edgesGeometryI.add(edgeAiBi);
     edgesGeometryI.add(edgeBiB);
-    edgesGeometryI.add(edgeBC);
+    edgesGeometryI.add(edgeBc);
     edgesGeometryI.add(edgeCCi);
     edgesGeometryI.add(edgeCiDi);
     edgesGeometryI.add(edgeDiD);
-    edgesGeometryI.add(edgeDA);
+    edgesGeometryI.add(edgeDa);
 
     edgesGeometryI.add(internalEdgeAiDi);
     edgesGeometryI.add(internalEdgeBiCi);
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    GeometrySurface internalFaceAAiDiD = new GeometrySurface("internalFaceAAiDiD", Mesh.BPV_FF, edgeAAi,
-        internalEdgeAiDi, edgeDiD, edgeDA, +1, +1, +1, +1);
-    GeometrySurface internalFaceAiBiCiDi = new GeometrySurface("internalFaceAiBiCiDi", Mesh.BPV_FF, edgeAiBi,
-        internalEdgeBiCi, edgeCiDi, internalEdgeAiDi, +1, +1, +1, -1);
-    GeometrySurface internalFaceBiBCCi = new GeometrySurface("internalFaceBiBCCi", Mesh.BPV_FF, edgeBiB, edgeBC,
-        edgeCCi, internalEdgeBiCi, +1, +1, +1, -1);
+    GeometrySurface internalFaceAAiDiD = new GeometrySurface("internalFaceAAiDiD", Mesh.BPV_FF, edgeAAi, internalEdgeAiDi, edgeDiD, edgeDa, +1, +1, +1, +1);
+    GeometrySurface internalFaceAiBiCiDi = new GeometrySurface("internalFaceAiBiCiDi", Mesh.BPV_FF, edgeAiBi, internalEdgeBiCi, edgeCiDi, internalEdgeAiDi, +1, +1, +1, -1);
+    GeometrySurface internalFaceBiBcCi = new GeometrySurface("internalFaceBiBCCi", Mesh.BPV_FF, edgeBiB, edgeBc, edgeCCi, internalEdgeBiCi, +1, +1, +1, -1);
 
     surfacesGeometryI.add(internalFaceAAiDiD);
     surfacesGeometryI.add(internalFaceAiBiCiDi);
-    surfacesGeometryI.add(internalFaceBiBCCi);
+    surfacesGeometryI.add(internalFaceBiBcCi);
 
     FemMesh boundaryI = new FemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
 
@@ -183,8 +171,7 @@ public class FemFourPointBendingType1 extends FemModelInstance {
     // ------------------------------------
 
     double[] dLoad = new double[] { 0.0, -200 };
-    FemLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeDiD", femMesh.get(0).getEdgesGeometry()),
-        model);
+    FemLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeDiD", femMesh.get(0).getEdgesGeometry()), model);
 
     // ------------------------------------
 

@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.predefinedmodels.selectors;
 
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
@@ -38,7 +38,9 @@ import br.ufmg.dees.insane.solution.iterativestrategy.StrainControl;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-/** */
+/**
+ * IterativeStrategySelector class.
+ */
 public class IterativeStrategySelector {
 
   public static final String NONE = "NONE";
@@ -52,6 +54,7 @@ public class IterativeStrategySelector {
   public static final String STRAIN_CONTROL = "SC";
 
   /**
+   * setUplIterativeStrategy.
    * @param loadFactor A double.
    * @param solution A StaticEquilibriumPath.
    */
@@ -59,19 +62,19 @@ public class IterativeStrategySelector {
 
     IterativeStrategy[] its = new IterativeStrategy[1];
 
-    if (Solver.getIterativeStrategy().equals(LOAD_CONTROL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(LOAD_CONTROL)) {
       its[0] = new LoadControl(loadFactor / solution.getNumMaxSteps());
     }
 
-    if (Solver.getIterativeStrategy().equals(DISPLACEMENT_GENERALIZED_CONTROL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(DISPLACEMENT_GENERALIZED_CONTROL)) {
       its[0] = new GeneralizedDisplacementControl(loadFactor / solution.getNumMaxSteps());
     }
 
-    if (Solver.getIterativeStrategy().equals(ARC_LENGHT_CYLINDRICAL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(ARC_LENGHT_CYLINDRICAL)) {
       its[0] = new CilindricalArcLengthControl(loadFactor / solution.getNumMaxSteps());
     }
 
-    if (Solver.getIterativeStrategy().equals(ARC_LENGHT_INITIAL_ORTHOGONAL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(ARC_LENGHT_INITIAL_ORTHOGONAL)) {
       its[0] = new InitialOrthogonalArcLengthControl(loadFactor / solution.getNumMaxSteps());
     }
 
@@ -80,13 +83,13 @@ public class IterativeStrategySelector {
   }
 
   /**
+   * setUpDisplacementControlIterativeStrategy.
    * @param dispTotalFactor A double.
    * @param nodeControl A String.
    * @param directionControl An int.
    * @param solution A StaticEquilibriumPath.
    */
-  public static void setUpDisplacementControlIterativeStrategy(double dispTotalFactor, String nodeControl,
-      int directionControl, StaticEquilibriumPath solution) {
+  public static void setUpDisplacementControlIterativeStrategy(double dispTotalFactor, String nodeControl, int directionControl, StaticEquilibriumPath solution) {
 
     IterativeStrategy[] its = new IterativeStrategy[1];
     its[0] = new DisplacementControl(dispTotalFactor / solution.getNumMaxSteps(), nodeControl, directionControl);
@@ -95,6 +98,7 @@ public class IterativeStrategySelector {
   }
 
   /**
+   * setUpDisplacementControlIterativeStrategy.
    * @param solution A StaticEquilibriumPath.
    * @param params A Double[].
    */
@@ -103,19 +107,18 @@ public class IterativeStrategySelector {
     String nodeControl = params[0].toString().split("\\.")[0];
     int directionControl = params[1].intValue();
     double dispTotalFactor = params[2];
-    IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl,
-        solution);
+    IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
 
   }
 
   /**
+   * setUpStrainControlIterativeStrategy.
    * @param strainTotalFactor A double.
    * @param nodeControl A String.
    * @param mC An IVector.
    * @param solution A StaticEquilibriumPath.
    */
-  public static void setUpStrainControlIterativeStrategy(double strainTotalFactor, String nodeControl, IVector mC,
-      StaticEquilibriumPath solution) {
+  public static void setUpStrainControlIterativeStrategy(double strainTotalFactor, String nodeControl, IVector mC, StaticEquilibriumPath solution) {
 
     IterativeStrategy[] its = new IterativeStrategy[1];
     its[0] = new StrainControl(strainTotalFactor / solution.getNumMaxSteps(), nodeControl, mC);
@@ -124,6 +127,7 @@ public class IterativeStrategySelector {
   }
 
   /**
+   * setUpStrainControlIterativeStrategy.
    * @param solution A StaticEquilibriumPath.
    * @param params A Double[].
    */
@@ -140,6 +144,7 @@ public class IterativeStrategySelector {
   }
 
   /**
+   * setUpJumpStartValue.
    * @param elasticFactor A double.
    * @param solution A StaticEquilibriumPath.
    */

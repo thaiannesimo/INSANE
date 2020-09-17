@@ -59,8 +59,7 @@ import javax.swing.plaf.FontUIResource;
  * It's used to manage the whole program in order to have an efficient kind of
  * consistence.
  * 
- * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque
- *         & Penna, Samuel.
+ * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel.
  * @version 22/05/2007
  * @since November 2003
  */
@@ -93,7 +92,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * The constructor method.
-   * 
    * @param locale locale
    */
   public Interface(Locale locale) {
@@ -145,12 +143,12 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
       UIManager.put("Tree.font", fontResourceNew);
       UIManager.put("Viewport.font", fontResourceNew);
     } catch (Exception e) {
+      //does nothing
     }
   }
 
   /**
    * Returns the properties.
-   * 
    * @return The properties.
    */
   public InsaneProperties getProperties() {
@@ -159,7 +157,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Returns the ToolPanel North.
-   * 
    * @return toolPanelN.
    */
   public JPanel getToolPaneN() {
@@ -168,7 +165,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Returns the ToolPanel West.
-   * 
    * @return toolPanelW.
    */
   public JPanel getToolPaneW() {
@@ -177,7 +173,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Returns the ToolPanel East.
-   * 
    * @return toolPanelE.
    */
   public JPanel getToolPaneE() {
@@ -191,14 +186,12 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Adds a Command to the undoList.
-   * 
    * @param cmd command
    */
   public abstract void addToUndo(Command cmd);
 
   /**
    * Adds a Command to the redoList.
-   * 
    * @param cmd command
    */
   public abstract void addToRedo(Command cmd);
@@ -220,7 +213,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Appends a message to the output panel.
-   * 
    * @param str The message to be appended.
    */
   public abstract void addOutputText(String str);
@@ -243,7 +235,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Returns the JDesktopPane of this Interface.
-   * 
    * @return The JDesktopPane of this Interface.
    */
   public JDesktopPane getDesktop() {
@@ -252,7 +243,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Returns the views array.
-   * 
    * @return Returns the views.
    */
   public ArrayList<IView> getViews() {
@@ -261,7 +251,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Sets the views array.
-   * 
    * @param views The views to set.
    */
   public void setViews(ArrayList<IView> views) {
@@ -270,7 +259,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Adds an IView to the views array.
-   * 
    * @param view The views to set.
    */
   public void addView(IView view) {
@@ -279,7 +267,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Returns the interface components.
-   * 
    * @return Returns interface components.
    */
   public ArrayList<InterfaceComponent> getInterfaceComponents() {
@@ -288,7 +275,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Sets the interface components.
-   * 
    * @param interfaceComponents interface components.
    */
   public void setInterfaceComponents(ArrayList<InterfaceComponent> interfaceComponents) {
@@ -297,7 +283,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Adds an interface component to the interface components array.
-   * 
    * @param interfaceComponent interface component.
    */
   public void addInterfaceComponent(InterfaceComponent interfaceComponent) {
@@ -306,7 +291,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Adds an JInternalFrame to the desktop.
-   * 
    * @param intFrame the JInternalFrame to be added.
    */
   public void addInternalFrame(JInternalFrame intFrame) {
@@ -344,9 +328,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Returns the tool panel related to the specified position.
-   * 
-   * @param position The position desired. Options: Inteface.NORTH,
-   *          Inteface.EAST and Inteface.WEST
+   * @param position The position desired. Options: Inteface.NORTH, Inteface.EAST and Inteface.WEST
    * @return The tool panel related to the specified position.
    */
   protected JPanel getToolPane(int position) {
@@ -362,7 +344,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Returns the active InternalFrame.
-   * 
    * @return The active InternalFrame
    */
   public InternalInterface getActiveInternalFrame() {
@@ -371,7 +352,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
   /**
    * Sets the active InternalFrame.
-   * 
    * @param activeFrame The new activeInternalFrame
    */
   public void setActiveInternalFrame(InternalInterface activeFrame) {
@@ -381,7 +361,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   /**
    * Adds the menus in the specified ArrayList to the menu bar.<br>
    * They will be placed with the menus defined by the interface.
-   * 
    * @param menus the menus to be added
    */
   public abstract void addMenu(ArrayList<JMenu> menus);
@@ -389,7 +368,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   /**
    * Adds the specified menu to the menu bar.<br>
    * It will be placed after the already existing menus.
-   * 
    * @param menu the menu to be added
    */
   public abstract void addMenu(JMenu menu);
@@ -397,7 +375,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   /**
    * Adds the toolbars in the specified ArrayList to the north toolbar bar. <br>
    * They will be placed with the toolbars defined by the interface.
-   * 
    * @param toolbars the toolbars to be added
    */
   public abstract void addToolbar(ArrayList<JToolBar> toolbars);
@@ -405,16 +382,13 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   /**
    * Adds the specified toolbar to the north toolbar bar.<br>
    * It will be placed after already existing toolbars.
-   * 
    * @param toolbar the toolbar to be added
    */
   public abstract void addToolbar(JToolBar toolbar);
 
   /**
-   * Adds the toolbars in the specified ArrayList to the specified toolbar bar
-   * panel.<br>
+   * Adds the toolbars in the specified ArrayList to the specified toolbar bar panel.<br>
    * They will be placed with the toolbars defined by the interface.
-   * 
    * @param toolbars the toolbars to be added
    * @param position a flag indicating to which toolbar panel they must be added
    */
@@ -423,7 +397,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   /**
    * Adds the specified toolbar to the specified toolbar bar panel.<br>
    * It will be placed after the already existing toolbars.
-   * 
    * @param toolbars the toolbar to be added
    * @param position a flag indicating to which toolbar panel they must be added
    */
@@ -443,6 +416,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Sets MenuBar.
    * @param menuBar the menuBar to set
    */
   public void setMenuBar(JMenuBar menuBar) {
@@ -450,6 +424,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Returns ToolPanelN.
    * @return the toolPanelN
    */
   public JPanel getToolPanelN() {
@@ -457,6 +432,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Sets ToolPanelN.
    * @param toolPanelN the toolPanelN to set
    */
   public void setToolPanelN(JPanel toolPanelN) {
@@ -464,6 +440,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Returns the toolPanelE.
    * @return the toolPanelE
    */
   public JPanel getToolPanelE() {
@@ -471,6 +448,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Sets the toolPanelE.
    * @param toolPanelE the toolPanelE to set
    */
   public void setToolPanelE(JPanel toolPanelE) {
@@ -478,6 +456,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Returns the toolPanelW.
    * @return the toolPanelW
    */
   public JPanel getToolPanelW() {
@@ -485,6 +464,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Sets the toolPanelW.
    * @param toolPanelW the toolPanelW to set
    */
   public void setToolPanelW(JPanel toolPanelW) {
@@ -492,6 +472,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Returns the internalFramesCount.
    * @return the internalFramesCount
    */
   public int getInternalFramesCount() {
@@ -499,6 +480,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Sets the internalFramesCount.
    * @param internalFramesCount the internalFramesCount to set
    */
   public void setInternalFramesCount(int internalFramesCount) {
@@ -506,6 +488,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Returns the activeFrame.
    * @return the activeFrame
    */
   public InternalInterface getActiveFrame() {
@@ -513,6 +496,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Sets the activeFrame.
    * @param activeFrame the activeFrame to set
    */
   public void setActiveFrame(InternalInterface activeFrame) {
@@ -520,6 +504,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Returns the currentLocale.
    * @return the currentLocale
    */
   public Locale getCurrentLocale() {
@@ -527,6 +512,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Sets the currentLocale.
    * @param currentLocale the currentLocale to set
    */
   public void setCurrentLocale(Locale currentLocale) {
@@ -534,6 +520,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Sets properties.
    * @param properties the properties to set
    */
   public void setProperties(InsaneProperties properties) {
@@ -541,6 +528,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   }
 
   /**
+   * Sets desktop.
    * @param desktop the desktop to set
    */
   public void setDesktop(JDesktopPane desktop) {
@@ -555,7 +543,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   /**
    * Return the number of visible internal frames. It is computed as the number
    * of internal frames minus the number of ghost internal frames.
-   * 
    * @return The number of visible internal frames
    */
   public int getNumVisibleInternalFrames() {
@@ -574,9 +561,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
   /**
    * Returns an array containing only the visible (non-ghost) internal
    * interfaces.
-   * 
-   * @return An array containing only the visible (non-ghost) internal
-   *         interfaces
+   * @return An array containing only the visible (non-ghost) internal interfaces
    */
   public InternalInterface[] getVisibleInternalInterfaces() {
     JInternalFrame[] intFrames = desktop.getAllFrames();
@@ -593,56 +578,32 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
     return visIntFrames;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @param e event.
-   */
+  @Override
   public void internalFrameOpened(InternalFrameEvent e) {
     // TODO Auto-generated method stub
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @param e event.
-   */
+  @Override
   public void internalFrameClosing(InternalFrameEvent e) {
     // TODO Auto-generated method stub
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @param e event.
-   */
+  @Override
   public void internalFrameClosed(InternalFrameEvent e) {
     // TODO Auto-generated method stub
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @param e event.
-   */
+  @Override
   public void internalFrameIconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @param e event.
-   */
+  @Override
   public void internalFrameDeiconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @param e event.
-   */
+  @Override
   public void internalFrameDeactivated(InternalFrameEvent e) {
     // TODO Auto-generated method stub
   }

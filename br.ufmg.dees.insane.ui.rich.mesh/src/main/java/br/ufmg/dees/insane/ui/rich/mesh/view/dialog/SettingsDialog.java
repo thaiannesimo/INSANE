@@ -81,7 +81,8 @@ public class SettingsDialog extends JDialog implements ActionListener {
   private ResourceBundle bundle;
   private ViewState state;
 
-  private int width, height;
+  private int width;
+  private int height;
   private JTabbedPane tabbedPane;
   private JCheckBox applyToAllViews;
 
@@ -97,23 +98,55 @@ public class SettingsDialog extends JDialog implements ActionListener {
   private ReleasesVisualizable releasesVisualizable;
   private ElementLoadVisualizable elementLoadVisualizable;
 
-  private boolean vOn, eOn, vID, eID, vSel, eSel;
-  private boolean vCoords, eControl;
+  private boolean vOn;
+  private boolean eOn;
+  private boolean vId;
+  private boolean eId;
+  private boolean vSel;
+  private boolean eSel;
+  private boolean vCoords;
+  private boolean eControl;
   private int vMark;
   private float eWidth;
-  private int vFontSize, eFontSize;
-  private Color vColorUS, vColorS, eColorUS, eColorS;
-  private boolean showRestraints, showSprings, showPreDisp, showNodalLoads;
-  private boolean showReleases, showTemperature, showCrossSectionID, showElementLoads;
+  private int vFontSize;
+  private int eFontSize;
+  private Color vColorUs;
+  private Color vColorS;
+  private Color eColorUs;
+  private Color eColorS;
+  private boolean showRestraints;
+  private boolean showSprings;
+  private boolean showPreDisp;
+  private boolean showNodalLoads;
+  private boolean showReleases;
+  private boolean showTemperature;
+  private boolean showCrossSectionId;
+  private boolean showElementLoads;
 
-  private boolean vOnFINAL, eOnFINAL, vIDFINAL, eIDFINAL, vSelFINAL, eSelFINAL;
-  private boolean vCoordsFINAL, eControlFINAL;
-  private int vMarkFINAL;
-  private float eWidthFINAL;
-  private int vFontSizeFINAL, eFontSizeFINAL;
-  private Color vColorUSFINAL, vColorSFINAL, eColorUSFINAL, eColorSFINAL;
-  private boolean showRestraintsFINAL, showSpringsFINAL, showPreDispFINAL, showNodalLoadsFINAL;
-  private boolean showReleasesFINAL, showTemperatureFINAL, showCrossSectionIDFINAL, showElementLoadsFINAL;
+  private boolean vOnFinal;
+  private boolean eOnFinal;
+  private boolean vIdFinal;
+  private boolean eIdFinal;
+  private boolean vSelFinal;
+  private boolean eSelFinal;
+  private boolean vCoordsFinal;
+  private boolean eControlFinal;
+  private int vMarkFinal;
+  private float eWidthFinal;
+  private int vFontSizeFinal;
+  private int eFontSizeFinal;
+  private Color vColorUsFinal;
+  private Color vColorSFinal;
+  private Color eColorUsFinal;
+  private Color eColorSFinal;
+  private boolean showRestraintsFinal;
+  private boolean showSpringsFinal;
+  private boolean showPreDispFinal;
+  private boolean showNodalLoadsFinal;
+  private boolean showReleasesFinal;
+  private boolean showTemperatureFinal;
+  private boolean showCrossSectionIdFinal;
+  private boolean showElementLoadsFinal;
 
   /**
    * The Constructor method for this class.
@@ -126,7 +159,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
     this.intFrame = parent;
     this.state = (ViewState) ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
 
     this.vertexVisualizable = state.getVertexVisualizable();
@@ -190,11 +223,6 @@ public class SettingsDialog extends JDialog implements ActionListener {
   private JPanel getTabVertices() {
 
     Dimension dim1 = new Dimension(width - 20, 120);
-    Dimension dim2 = new Dimension(width - 20, 80);
-    Dimension dim3 = new Dimension(width - 20, 70);
-
-    JPanel verticesPanel = new JPanel();
-
     JPanel generalPanel = new JPanel();
     final JCheckBox show = new JCheckBox();
     final JCheckBox selectable = new JCheckBox();
@@ -202,13 +230,11 @@ public class SettingsDialog extends JDialog implements ActionListener {
     final JComboBox<String> markSizeValues = new JComboBox<String>();
     final JCheckBox coords = new JCheckBox();
 
-    JPanel colorsPanel = new JPanel();
     final JLabel unselected = new JLabel();
     final JButton unselectedColor = new JButton();
     final JLabel selected = new JLabel();
     final JButton selectedColor = new JButton();
 
-    JPanel idPanel = new JPanel();
     final JCheckBox idOn = new JCheckBox();
     final JLabel fontSize = new JLabel();
     final JComboBox<String> fontSizeOptions = new JComboBox<String>();
@@ -251,14 +277,14 @@ public class SettingsDialog extends JDialog implements ActionListener {
           fontSizeOptions.setEnabled(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        vOnFINAL = show.isSelected();
+        vOnFinal = show.isSelected();
         setVisible(true);
       }
     });
     if (vOn) {
       show.setSelected(true);
     }
-    vOnFINAL = show.isSelected();
+    vOnFinal = show.isSelected();
     generalPanel.add(show);
 
     selectable.setText(bundle.getString("dlgSSelecV"));
@@ -272,7 +298,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
           vertexVisualizable.setSelectable(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        vSelFINAL = selectable.isSelected();
+        vSelFinal = selectable.isSelected();
         setVisible(true);
       }
     });
@@ -284,7 +310,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     } else {
       selectable.setEnabled(false);
     }
-    vSelFINAL = selectable.isSelected();
+    vSelFinal = selectable.isSelected();
     generalPanel.add(selectable);
 
     markSize.setText(bundle.getString("dlgSMarkSize"));
@@ -306,7 +332,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         vertexVisualizable.setMarkSize(markSizeValues.getSelectedIndex() + 1);
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        vMarkFINAL = (markSizeValues.getSelectedIndex() + 1);
+        vMarkFinal = (markSizeValues.getSelectedIndex() + 1);
         setVisible(true);
       }
     });
@@ -316,7 +342,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     } else {
       markSizeValues.setEnabled(false);
     }
-    vMarkFINAL = (markSizeValues.getSelectedIndex() + 1);
+    vMarkFinal = (markSizeValues.getSelectedIndex() + 1);
     generalPanel.add(markSizeValues);
 
     coords.setText(bundle.getString("dlgSShowCoords"));
@@ -330,7 +356,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
           vertexVisualizable.setCoordsOn(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        vCoordsFINAL = coords.isSelected();
+        vCoordsFinal = coords.isSelected();
         setVisible(true);
       }
     });
@@ -342,12 +368,14 @@ public class SettingsDialog extends JDialog implements ActionListener {
     } else {
       coords.setEnabled(false);
     }
-    vCoordsFINAL = coords.isSelected();
+    vCoordsFinal = coords.isSelected();
     generalPanel.add(coords);
 
+    JPanel colorsPanel = new JPanel();
     colorsPanel.setLayout(null);
     colorsPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSColors"),
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    Dimension dim2 = new Dimension(width - 20, 80);
     this.setDimensionComponent(colorsPanel, dim2);
 
     unselected.setText(bundle.getString("dlgSUnselected"));
@@ -360,24 +388,24 @@ public class SettingsDialog extends JDialog implements ActionListener {
     }
     colorsPanel.add(unselected);
 
-    unselectedColor.setBackground(vColorUS);
+    unselectedColor.setBackground(vColorUs);
     unselectedColor.setBounds(105, 15, 105, 25);
     unselectedColor.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         unselectedColor.setBackground(JColorChooser.showDialog(intFrame, "", unselectedColor.getBackground()));
         vertexVisualizable.setColor(unselectedColor.getBackground());
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        vColorUSFINAL = unselectedColor.getBackground();
+        vColorUsFinal = unselectedColor.getBackground();
         setVisible(true);
       }
     });
-    unselectedColor.setBackground(vColorUS);
+    unselectedColor.setBackground(vColorUs);
     if (vOn) {
       unselectedColor.setEnabled(true);
     } else {
       unselectedColor.setEnabled(false);
     }
-    vColorUSFINAL = unselectedColor.getBackground();
+    vColorUsFinal = unselectedColor.getBackground();
     colorsPanel.add(unselectedColor);
 
     selected.setText(bundle.getString("dlgSSelected"));
@@ -397,7 +425,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
         selectedColor.setBackground(JColorChooser.showDialog(intFrame, "", selectedColor.getBackground()));
         selectionVisualizable.setVertexSelectedColor(selectedColor.getBackground());
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        vColorSFINAL = selectedColor.getBackground();
+        vColorSFinal = selectedColor.getBackground();
         setVisible(true);
       }
     });
@@ -407,12 +435,14 @@ public class SettingsDialog extends JDialog implements ActionListener {
     } else {
       selectedColor.setEnabled(false);
     }
-    vColorSFINAL = selectedColor.getBackground();
+    vColorSFinal = selectedColor.getBackground();
     colorsPanel.add(selectedColor);
 
+    JPanel idPanel = new JPanel();
     idPanel.setLayout(null);
     idPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSID"),
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    Dimension dim3 = new Dimension(width - 20, 70);
     this.setDimensionComponent(idPanel, dim3);
 
     idOn.setText(bundle.getString("dlgSIDOnOff"));
@@ -426,11 +456,11 @@ public class SettingsDialog extends JDialog implements ActionListener {
           vertexVisualizable.setLabelOn(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        vIDFINAL = idOn.isSelected();
+        vIdFinal = idOn.isSelected();
         setVisible(true);
       }
     });
-    if (vID) {
+    if (vId) {
       idOn.setSelected(true);
     }
     if (vOn) {
@@ -438,7 +468,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     } else {
       idOn.setEnabled(false);
     }
-    vIDFINAL = idOn.isSelected();
+    vIdFinal = idOn.isSelected();
     idPanel.add(idOn);
 
     fontSize.setText(bundle.getString("dlgSFontSize"));
@@ -459,14 +489,14 @@ public class SettingsDialog extends JDialog implements ActionListener {
     fontSizeOptions.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         if (fontSizeOptions.getSelectedIndex() == 0) {
-          vertexVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_10);
-          vFontSizeFINAL = GLUT.BITMAP_HELVETICA_10;
+          vertexVisualizable.setFontOpenGl(GLUT.BITMAP_HELVETICA_10);
+          vFontSizeFinal = GLUT.BITMAP_HELVETICA_10;
         } else if (fontSizeOptions.getSelectedIndex() == 1) {
-          vertexVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_12);
-          vFontSizeFINAL = GLUT.BITMAP_HELVETICA_12;
+          vertexVisualizable.setFontOpenGl(GLUT.BITMAP_HELVETICA_12);
+          vFontSizeFinal = GLUT.BITMAP_HELVETICA_12;
         } else {
-          vertexVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_18);
-          vFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
+          vertexVisualizable.setFontOpenGl(GLUT.BITMAP_HELVETICA_18);
+          vFontSizeFinal = GLUT.BITMAP_HELVETICA_18;
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
         setVisible(true);
@@ -485,14 +515,15 @@ public class SettingsDialog extends JDialog implements ActionListener {
       fontSizeOptions.setEnabled(false);
     }
     if (fontSizeOptions.getSelectedIndex() == 0) {
-      vFontSizeFINAL = GLUT.BITMAP_HELVETICA_10;
+      vFontSizeFinal = GLUT.BITMAP_HELVETICA_10;
     } else if (fontSizeOptions.getSelectedIndex() == 1) {
-      vFontSizeFINAL = GLUT.BITMAP_HELVETICA_12;
+      vFontSizeFinal = GLUT.BITMAP_HELVETICA_12;
     } else {
-      vFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
+      vFontSizeFinal = GLUT.BITMAP_HELVETICA_18;
     }
     idPanel.add(fontSizeOptions);
 
+    JPanel verticesPanel = new JPanel();
     verticesPanel.add(BorderLayout.NORTH, generalPanel);
     verticesPanel.add(BorderLayout.CENTER, colorsPanel);
     verticesPanel.add(BorderLayout.SOUTH, idPanel);
@@ -508,10 +539,6 @@ public class SettingsDialog extends JDialog implements ActionListener {
   private JPanel getTabEdges() {
 
     Dimension dim1 = new Dimension(width - 20, 120);
-    Dimension dim2 = new Dimension(width - 20, 80);
-    Dimension dim3 = new Dimension(width - 20, 70);
-
-    JPanel edgesPanel = new JPanel();
 
     JPanel generalPanel = new JPanel();
     final JCheckBox show = new JCheckBox();
@@ -520,13 +547,11 @@ public class SettingsDialog extends JDialog implements ActionListener {
     final JComboBox<String> thicknessValues = new JComboBox<String>();
     final JCheckBox ctrlPts = new JCheckBox();
 
-    JPanel colorsPanel = new JPanel();
     final JLabel unselected = new JLabel();
     final JButton unselectedColor = new JButton();
     final JLabel selected = new JLabel();
     final JButton selectedColor = new JButton();
 
-    JPanel idPanel = new JPanel();
     final JCheckBox idOn = new JCheckBox();
     final JLabel fontSize = new JLabel();
     final JComboBox<String> fontSizeOptions = new JComboBox<String>();
@@ -569,14 +594,14 @@ public class SettingsDialog extends JDialog implements ActionListener {
           fontSizeOptions.setEnabled(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        eOnFINAL = show.isSelected();
+        eOnFinal = show.isSelected();
         setVisible(true);
       }
     });
     if (eOn) {
       show.setSelected(true);
     }
-    eOnFINAL = show.isSelected();
+    eOnFinal = show.isSelected();
     generalPanel.add(show);
 
     selectable.setText(bundle.getString("dlgSSelecE"));
@@ -590,7 +615,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
           edgeVisualizable.setSelectable(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        eSelFINAL = selectable.isSelected();
+        eSelFinal = selectable.isSelected();
         setVisible(true);
       }
     });
@@ -602,7 +627,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     } else {
       selectable.setEnabled(false);
     }
-    eSelFINAL = selectable.isSelected();
+    eSelFinal = selectable.isSelected();
     generalPanel.add(selectable);
 
     thickness.setText(bundle.getString("dlgSThickness"));
@@ -624,7 +649,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         edgeVisualizable.setWidth(thicknessValues.getSelectedIndex() + 1);
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        eWidthFINAL = (thicknessValues.getSelectedIndex() + 1);
+        eWidthFinal = (thicknessValues.getSelectedIndex() + 1);
         setVisible(true);
       }
     });
@@ -634,7 +659,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     } else {
       thicknessValues.setEnabled(false);
     }
-    eWidthFINAL = (thicknessValues.getSelectedIndex() + 1);
+    eWidthFinal = (thicknessValues.getSelectedIndex() + 1);
     generalPanel.add(thicknessValues);
 
     ctrlPts.setText(bundle.getString("dlgSShowCtrl"));
@@ -648,7 +673,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
           vertexVisualizable.setCtrlPtsOn(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        eControlFINAL = ctrlPts.isSelected();
+        eControlFinal = ctrlPts.isSelected();
         setVisible(true);
       }
     });
@@ -660,12 +685,14 @@ public class SettingsDialog extends JDialog implements ActionListener {
     } else {
       ctrlPts.setEnabled(false);
     }
-    eControlFINAL = ctrlPts.isSelected();
+    eControlFinal = ctrlPts.isSelected();
     generalPanel.add(ctrlPts);
 
+    JPanel colorsPanel = new JPanel();
     colorsPanel.setLayout(null);
     colorsPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSColors"),
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    Dimension dim2 = new Dimension(width - 20, 80);
     this.setDimensionComponent(colorsPanel, dim2);
 
     unselected.setText(bundle.getString("dlgSUnselected"));
@@ -678,24 +705,24 @@ public class SettingsDialog extends JDialog implements ActionListener {
     }
     colorsPanel.add(unselected);
 
-    unselectedColor.setBackground(eColorUS);
+    unselectedColor.setBackground(eColorUs);
     unselectedColor.setBounds(105, 15, 105, 25);
     unselectedColor.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         unselectedColor.setBackground(JColorChooser.showDialog(intFrame, "", unselectedColor.getBackground()));
         edgeVisualizable.setColor(unselectedColor.getBackground());
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        eColorUSFINAL = unselectedColor.getBackground();
+        eColorUsFinal = unselectedColor.getBackground();
         setVisible(true);
       }
     });
-    unselectedColor.setBackground(eColorUS);
+    unselectedColor.setBackground(eColorUs);
     if (eOn) {
       unselectedColor.setEnabled(true);
     } else {
       unselectedColor.setEnabled(false);
     }
-    eColorUSFINAL = unselectedColor.getBackground();
+    eColorUsFinal = unselectedColor.getBackground();
     colorsPanel.add(unselectedColor);
 
     selected.setText(bundle.getString("dlgSSelected"));
@@ -715,7 +742,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
         selectedColor.setBackground(JColorChooser.showDialog(intFrame, "", selectedColor.getBackground()));
         selectionVisualizable.setEdgeSelectedColor(selectedColor.getBackground());
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        eColorSFINAL = selectedColor.getBackground();
+        eColorSFinal = selectedColor.getBackground();
         setVisible(true);
       }
     });
@@ -725,12 +752,14 @@ public class SettingsDialog extends JDialog implements ActionListener {
     } else {
       selectedColor.setEnabled(false);
     }
-    eColorSFINAL = selectedColor.getBackground();
+    eColorSFinal = selectedColor.getBackground();
     colorsPanel.add(selectedColor);
 
+    JPanel idPanel = new JPanel();
     idPanel.setLayout(null);
     idPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSID"),
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    Dimension dim3 = new Dimension(width - 20, 70);
     this.setDimensionComponent(idPanel, dim3);
 
     idOn.setText(bundle.getString("dlgSIDOnOff"));
@@ -744,11 +773,11 @@ public class SettingsDialog extends JDialog implements ActionListener {
           edgeVisualizable.setLabelOn(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        eIDFINAL = idOn.isSelected();
+        eIdFinal = idOn.isSelected();
         setVisible(true);
       }
     });
-    if (eID) {
+    if (eId) {
       idOn.setSelected(true);
     }
     if (eOn) {
@@ -756,7 +785,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     } else {
       idOn.setEnabled(false);
     }
-    eIDFINAL = idOn.isSelected();
+    eIdFinal = idOn.isSelected();
     idPanel.add(idOn);
 
     fontSize.setText(bundle.getString("dlgSFontSize"));
@@ -777,14 +806,14 @@ public class SettingsDialog extends JDialog implements ActionListener {
     fontSizeOptions.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         if (fontSizeOptions.getSelectedIndex() == 0) {
-          edgeVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_10);
-          eFontSizeFINAL = GLUT.BITMAP_HELVETICA_10;
+          edgeVisualizable.setFontOpenGl(GLUT.BITMAP_HELVETICA_10);
+          eFontSizeFinal = GLUT.BITMAP_HELVETICA_10;
         } else if (fontSizeOptions.getSelectedIndex() == 1) {
-          edgeVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_12);
-          eFontSizeFINAL = GLUT.BITMAP_HELVETICA_12;
+          edgeVisualizable.setFontOpenGl(GLUT.BITMAP_HELVETICA_12);
+          eFontSizeFinal = GLUT.BITMAP_HELVETICA_12;
         } else {
-          edgeVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_18);
-          eFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
+          edgeVisualizable.setFontOpenGl(GLUT.BITMAP_HELVETICA_18);
+          eFontSizeFinal = GLUT.BITMAP_HELVETICA_18;
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
         setVisible(true);
@@ -803,14 +832,15 @@ public class SettingsDialog extends JDialog implements ActionListener {
       fontSizeOptions.setEnabled(false);
     }
     if (fontSizeOptions.getSelectedIndex() == 0) {
-      eFontSizeFINAL = GLUT.BITMAP_HELVETICA_10;
+      eFontSizeFinal = GLUT.BITMAP_HELVETICA_10;
     } else if (fontSizeOptions.getSelectedIndex() == 1) {
-      eFontSizeFINAL = GLUT.BITMAP_HELVETICA_12;
+      eFontSizeFinal = GLUT.BITMAP_HELVETICA_12;
     } else {
-      eFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
+      eFontSizeFinal = GLUT.BITMAP_HELVETICA_18;
     }
     idPanel.add(fontSizeOptions);
 
+    JPanel edgesPanel = new JPanel();
     edgesPanel.add(BorderLayout.NORTH, generalPanel);
     edgesPanel.add(BorderLayout.CENTER, colorsPanel);
     edgesPanel.add(BorderLayout.SOUTH, idPanel);
@@ -827,198 +857,197 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
     Dimension dim = new Dimension(width - 20, 120);
 
-    JPanel attPanel = new JPanel();
-
     JPanel nodePanel = new JPanel();
-    final JCheckBox showRestraintsCB = new JCheckBox();
-    final JCheckBox showSpringsCB = new JCheckBox();
-    final JCheckBox showPreDispCB = new JCheckBox();
-    final JCheckBox showNodalLoadsCB = new JCheckBox();
+    final JCheckBox showRestraintsCb = new JCheckBox();
+    final JCheckBox showSpringsCb = new JCheckBox();
+    final JCheckBox showPreDispCb = new JCheckBox();
+    final JCheckBox showNodalLoadsCb = new JCheckBox();
 
-    JPanel elementPanel = new JPanel();
-    final JCheckBox showReleasesCB = new JCheckBox();
-    final JCheckBox showTemperatureCB = new JCheckBox();
-    final JCheckBox showCrossSectionCB = new JCheckBox();
-    final JCheckBox showElementLoadsCB = new JCheckBox();
+    final JCheckBox showReleasesCb = new JCheckBox();
+    final JCheckBox showTemperatureCb = new JCheckBox();
+    final JCheckBox showCrossSectionCb = new JCheckBox();
+    final JCheckBox showElementLoadsCb = new JCheckBox();
 
     nodePanel.setLayout(null);
     nodePanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCEPanelNode"),
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     this.setDimensionComponent(nodePanel, dim);
 
-    showRestraintsCB.setText(bundle.getString("dlgCEShowRestraints"));
-    showRestraintsCB.setFont(new Font("Arial", Font.PLAIN, 11));
-    showRestraintsCB.setBounds(10, 15, width - 50, 25);
-    showRestraintsCB.addActionListener(new ActionListener() {
+    showRestraintsCb.setText(bundle.getString("dlgCEShowRestraints"));
+    showRestraintsCb.setFont(new Font("Arial", Font.PLAIN, 11));
+    showRestraintsCb.setBounds(10, 15, width - 50, 25);
+    showRestraintsCb.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        if (showRestraintsCB.isSelected()) {
+        if (showRestraintsCb.isSelected()) {
           restraintsVisualizable.setIsOn(true);
         } else {
           restraintsVisualizable.setIsOn(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        showRestraintsFINAL = showRestraintsCB.isSelected();
+        showRestraintsFinal = showRestraintsCb.isSelected();
         setVisible(true);
       }
     });
     if (showRestraints) {
-      showRestraintsCB.setSelected(true);
+      showRestraintsCb.setSelected(true);
     }
-    showRestraintsFINAL = showRestraintsCB.isSelected();
-    nodePanel.add(showRestraintsCB);
+    showRestraintsFinal = showRestraintsCb.isSelected();
+    nodePanel.add(showRestraintsCb);
 
-    showSpringsCB.setText(bundle.getString("dlgCEShowSprings"));
-    showSpringsCB.setFont(new Font("Arial", Font.PLAIN, 11));
-    showSpringsCB.setBounds(10, 40, width - 50, 25);
-    showSpringsCB.addActionListener(new ActionListener() {
+    showSpringsCb.setText(bundle.getString("dlgCEShowSprings"));
+    showSpringsCb.setFont(new Font("Arial", Font.PLAIN, 11));
+    showSpringsCb.setBounds(10, 40, width - 50, 25);
+    showSpringsCb.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        if (showSpringsCB.isSelected()) {
+        if (showSpringsCb.isSelected()) {
           springsVisualizable.setIsOn(true);
         } else {
           springsVisualizable.setIsOn(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        showSpringsFINAL = showSpringsCB.isSelected();
+        showSpringsFinal = showSpringsCb.isSelected();
         setVisible(true);
       }
     });
     if (showSprings) {
-      showSpringsCB.setSelected(true);
+      showSpringsCb.setSelected(true);
     }
-    showSpringsFINAL = showSpringsCB.isSelected();
-    nodePanel.add(showSpringsCB);
+    showSpringsFinal = showSpringsCb.isSelected();
+    nodePanel.add(showSpringsCb);
 
-    showPreDispCB.setText(bundle.getString("dlgCEShowPreDisp"));
-    showPreDispCB.setFont(new Font("Arial", Font.PLAIN, 11));
-    showPreDispCB.setBounds(10, 65, width - 50, 25);
-    showPreDispCB.addActionListener(new ActionListener() {
+    showPreDispCb.setText(bundle.getString("dlgCEShowPreDisp"));
+    showPreDispCb.setFont(new Font("Arial", Font.PLAIN, 11));
+    showPreDispCb.setBounds(10, 65, width - 50, 25);
+    showPreDispCb.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        if (showPreDispCB.isSelected()) {
+        if (showPreDispCb.isSelected()) {
           preDisplacementsVisualizable.setIsOn(true);
         } else {
           preDisplacementsVisualizable.setIsOn(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        showPreDispFINAL = showPreDispCB.isSelected();
+        showPreDispFinal = showPreDispCb.isSelected();
         setVisible(true);
       }
     });
     if (showPreDisp) {
-      showPreDispCB.setSelected(true);
+      showPreDispCb.setSelected(true);
     }
-    showPreDispFINAL = showPreDispCB.isSelected();
-    nodePanel.add(showPreDispCB);
+    showPreDispFinal = showPreDispCb.isSelected();
+    nodePanel.add(showPreDispCb);
 
-    showNodalLoadsCB.setText(bundle.getString("dlgCEShowNodalLoads"));
-    showNodalLoadsCB.setFont(new Font("Arial", Font.PLAIN, 11));
-    showNodalLoadsCB.setBounds(10, 90, width - 50, 25);
-    showNodalLoadsCB.addActionListener(new ActionListener() {
+    showNodalLoadsCb.setText(bundle.getString("dlgCEShowNodalLoads"));
+    showNodalLoadsCb.setFont(new Font("Arial", Font.PLAIN, 11));
+    showNodalLoadsCb.setBounds(10, 90, width - 50, 25);
+    showNodalLoadsCb.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        if (showNodalLoadsCB.isSelected()) {
+        if (showNodalLoadsCb.isSelected()) {
           nodalLoadVisualizable.setIsOn(true);
         } else {
           nodalLoadVisualizable.setIsOn(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        showNodalLoadsFINAL = showNodalLoadsCB.isSelected();
+        showNodalLoadsFinal = showNodalLoadsCb.isSelected();
         setVisible(true);
       }
     });
     if (showNodalLoads) {
-      showNodalLoadsCB.setSelected(true);
+      showNodalLoadsCb.setSelected(true);
     }
-    showNodalLoadsFINAL = showNodalLoadsCB.isSelected();
-    nodePanel.add(showNodalLoadsCB);
+    showNodalLoadsFinal = showNodalLoadsCb.isSelected();
+    nodePanel.add(showNodalLoadsCb);
 
+    JPanel elementPanel = new JPanel();
     elementPanel.setLayout(null);
     elementPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCEPanelElement"),
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     this.setDimensionComponent(elementPanel, dim);
 
-    showReleasesCB.setText(bundle.getString("dlgCEShowReleases"));
-    showReleasesCB.setFont(new Font("Arial", Font.PLAIN, 11));
-    showReleasesCB.setBounds(10, 15, width - 50, 25);
-    showReleasesCB.addActionListener(new ActionListener() {
+    showReleasesCb.setText(bundle.getString("dlgCEShowReleases"));
+    showReleasesCb.setFont(new Font("Arial", Font.PLAIN, 11));
+    showReleasesCb.setBounds(10, 15, width - 50, 25);
+    showReleasesCb.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        if (showReleasesCB.isSelected()) {
+        if (showReleasesCb.isSelected()) {
           releasesVisualizable.setIsOn(true);
         } else {
           releasesVisualizable.setIsOn(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        showReleasesFINAL = showReleasesCB.isSelected();
+        showReleasesFinal = showReleasesCb.isSelected();
         setVisible(true);
       }
     });
     if (showReleases) {
-      showReleasesCB.setSelected(true);
+      showReleasesCb.setSelected(true);
     }
-    showReleasesFINAL = showReleasesCB.isSelected();
-    elementPanel.add(showReleasesCB);
+    showReleasesFinal = showReleasesCb.isSelected();
+    elementPanel.add(showReleasesCb);
 
-    showTemperatureCB.setText(bundle.getString("dlgCEShowTemperature"));
-    showTemperatureCB.setFont(new Font("Arial", Font.PLAIN, 11));
-    showTemperatureCB.setBounds(10, 40, width - 50, 25);
-    showTemperatureCB.addActionListener(new ActionListener() {
+    showTemperatureCb.setText(bundle.getString("dlgCEShowTemperature"));
+    showTemperatureCb.setFont(new Font("Arial", Font.PLAIN, 11));
+    showTemperatureCb.setBounds(10, 40, width - 50, 25);
+    showTemperatureCb.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        if (showTemperatureCB.isSelected()) {
+        if (showTemperatureCb.isSelected()) {
           edgeVisualizable.setTemperatureOn(true);
         } else {
           edgeVisualizable.setTemperatureOn(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        showTemperatureFINAL = showTemperatureCB.isSelected();
+        showTemperatureFinal = showTemperatureCb.isSelected();
         setVisible(true);
       }
     });
     if (showTemperature) {
-      showTemperatureCB.setSelected(true);
+      showTemperatureCb.setSelected(true);
     }
-    showTemperatureFINAL = showTemperatureCB.isSelected();
-    elementPanel.add(showTemperatureCB);
+    showTemperatureFinal = showTemperatureCb.isSelected();
+    elementPanel.add(showTemperatureCb);
 
-    showCrossSectionCB.setText(bundle.getString("dlgCEShowCrossSection"));
-    showCrossSectionCB.setFont(new Font("Arial", Font.PLAIN, 11));
-    showCrossSectionCB.setBounds(10, 65, width - 40, 25);
-    showCrossSectionCB.addActionListener(new ActionListener() {
+    showCrossSectionCb.setText(bundle.getString("dlgCEShowCrossSection"));
+    showCrossSectionCb.setFont(new Font("Arial", Font.PLAIN, 11));
+    showCrossSectionCb.setBounds(10, 65, width - 40, 25);
+    showCrossSectionCb.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        if (showCrossSectionCB.isSelected()) {
+        if (showCrossSectionCb.isSelected()) {
           edgeVisualizable.setCrossSectionOn(true);
         } else {
           edgeVisualizable.setCrossSectionOn(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        showCrossSectionIDFINAL = showCrossSectionCB.isSelected();
+        showCrossSectionIdFinal = showCrossSectionCb.isSelected();
         setVisible(true);
       }
     });
-    if (showCrossSectionID) {
-      showCrossSectionCB.setSelected(true);
+    if (showCrossSectionId) {
+      showCrossSectionCb.setSelected(true);
     }
-    showCrossSectionIDFINAL = showCrossSectionCB.isSelected();
-    elementPanel.add(showCrossSectionCB);
+    showCrossSectionIdFinal = showCrossSectionCb.isSelected();
+    elementPanel.add(showCrossSectionCb);
 
-    showElementLoadsCB.setText(bundle.getString("dlgCEShowElementLoads"));
-    showElementLoadsCB.setFont(new Font("Arial", Font.PLAIN, 11));
-    showElementLoadsCB.setBounds(10, 90, width - 50, 25);
-    showElementLoadsCB.addActionListener(new ActionListener() {
+    showElementLoadsCb.setText(bundle.getString("dlgCEShowElementLoads"));
+    showElementLoadsCb.setFont(new Font("Arial", Font.PLAIN, 11));
+    showElementLoadsCb.setBounds(10, 90, width - 50, 25);
+    showElementLoadsCb.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        if (showElementLoadsCB.isSelected()) {
+        if (showElementLoadsCb.isSelected()) {
           elementLoadVisualizable.setIsOn(true);
         } else {
           elementLoadVisualizable.setIsOn(false);
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        showElementLoadsFINAL = showElementLoadsCB.isSelected();
+        showElementLoadsFinal = showElementLoadsCb.isSelected();
         setVisible(true);
       }
     });
     if (showElementLoads) {
-      showElementLoadsCB.setSelected(true);
+      showElementLoadsCb.setSelected(true);
     }
-    showElementLoadsFINAL = showElementLoadsCB.isSelected();
-    elementPanel.add(showElementLoadsCB);
+    showElementLoadsFinal = showElementLoadsCb.isSelected();
+    elementPanel.add(showElementLoadsCb);
 
+    JPanel attPanel = new JPanel();
     attPanel.add(BorderLayout.NORTH, nodePanel);
     attPanel.add(BorderLayout.CENTER, elementPanel);
 
@@ -1032,8 +1061,6 @@ public class SettingsDialog extends JDialog implements ActionListener {
    * @return panelButtos
    */
   private JPanel getPanelButtons() {
-    Dimension dimButtons = new Dimension((width / 2) - 40, 25);
-
     JButton btnOk = new JButton(bundle.getString("dlgAccept"));
     btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
     btnOk.setBounds(17, 8, (width / 2) - 30, 25);
@@ -1047,76 +1074,77 @@ public class SettingsDialog extends JDialog implements ActionListener {
             InternalInterface intF = (InternalInterface) desktopViews[i];
 
             VertexVisualizable vertV = ((IView) intF.getView()).getViewState().getVertexVisualizable();
-            EdgeVisualizable edgeV = ((IView) intF.getView()).getViewState().getEdgeVisualizable();
+
+            vertV.setIsOn(vOnFinal);
+            vertV.setLabelOn(vIdFinal);
+            vertV.setSelectable(vSelFinal);
+            vertV.setMarkSize(vMarkFinal);
+            vertV.setCoordsOn(vCoordsFinal);
+            vertV.setFontOpenGl(vFontSizeFinal);
+            vertV.setColor(vColorUsFinal);
+
             SelectionVisualizable seleV = ((IView) intF.getView()).getViewState().getSelectionVisualizable();
+            seleV.setVertexSelectedColor(vColorSFinal);
+
+            EdgeVisualizable edgeV = ((IView) intF.getView()).getViewState().getEdgeVisualizable();
+            edgeV.setIsOn(eOnFinal);
+            edgeV.setLabelOn(eIdFinal);
+            edgeV.setSelectable(eSelFinal);
+            edgeV.setWidth(eWidthFinal);
+            vertV.setCtrlPtsOn(eControlFinal);
+            edgeV.setFontOpenGl(eFontSizeFinal);
+            edgeV.setColor(eColorUsFinal);
+            seleV.setEdgeSelectedColor(eColorSFinal);
+
             RestraintsVisualizable restV = ((IView) intF.getView()).getViewState().getRestraintsVisualizable();
+            restV.setIsOn(showRestraintsFinal);
             SpringsVisualizable spriV = ((IView) intF.getView()).getViewState().getSpringsVisualizable();
-            PreDisplacementsVisualizable predV = ((IView) intF.getView()).getViewState()
-                .getPreDisplacementsVisualizable();
+            spriV.setIsOn(showSpringsFinal);
+            PreDisplacementsVisualizable predV = ((IView) intF.getView()).getViewState().getPreDisplacementsVisualizable();
+            predV.setIsOn(showPreDispFinal);
             NodalLoadVisualizable nodaV = ((IView) intF.getView()).getViewState().getNodalLoadVisualizable();
+            nodaV.setIsOn(showNodalLoadsFinal);
+
             ReleasesVisualizable releV = ((IView) intF.getView()).getViewState().getReleasesVisualizable();
+            releV.setIsOn(showReleasesFinal);
+            edgeV.setTemperatureOn(showTemperatureFinal);
+            edgeV.setCrossSectionOn(showCrossSectionIdFinal);
+
             ElementLoadVisualizable elemV = ((IView) intF.getView()).getViewState().getElementLoadVisualizable();
-
-            vertV.setIsOn(vOnFINAL);
-            vertV.setLabelOn(vIDFINAL);
-            vertV.setSelectable(vSelFINAL);
-            vertV.setMarkSize(vMarkFINAL);
-            vertV.setCoordsOn(vCoordsFINAL);
-            vertV.setFontOpenGL(vFontSizeFINAL);
-            vertV.setColor(vColorUSFINAL);
-            seleV.setVertexSelectedColor(vColorSFINAL);
-
-            edgeV.setIsOn(eOnFINAL);
-            edgeV.setLabelOn(eIDFINAL);
-            edgeV.setSelectable(eSelFINAL);
-            edgeV.setWidth(eWidthFINAL);
-            vertV.setCtrlPtsOn(eControlFINAL);
-            edgeV.setFontOpenGL(eFontSizeFINAL);
-            edgeV.setColor(eColorUSFINAL);
-            seleV.setEdgeSelectedColor(eColorSFINAL);
-
-            restV.setIsOn(showRestraintsFINAL);
-            spriV.setIsOn(showSpringsFINAL);
-            predV.setIsOn(showPreDispFINAL);
-            nodaV.setIsOn(showNodalLoadsFINAL);
-
-            releV.setIsOn(showReleasesFINAL);
-            edgeV.setTemperatureOn(showTemperatureFINAL);
-            edgeV.setCrossSectionOn(showCrossSectionIDFINAL);
-            elemV.setIsOn(showElementLoadsFINAL);
+            elemV.setIsOn(showElementLoadsFinal);
 
             DrawingArea da = ((IView) intF.getView()).getDrawingArea();
             da.recompose();
             da.display();
           }
         } else {
-          vertexVisualizable.setIsOn(vOnFINAL);
-          vertexVisualizable.setLabelOn(vIDFINAL);
-          vertexVisualizable.setSelectable(vSelFINAL);
-          vertexVisualizable.setMarkSize(vMarkFINAL);
-          vertexVisualizable.setCoordsOn(vCoordsFINAL);
-          vertexVisualizable.setFontOpenGL(vFontSizeFINAL);
-          vertexVisualizable.setColor(vColorUSFINAL);
-          selectionVisualizable.setVertexSelectedColor(vColorSFINAL);
+          vertexVisualizable.setIsOn(vOnFinal);
+          vertexVisualizable.setLabelOn(vIdFinal);
+          vertexVisualizable.setSelectable(vSelFinal);
+          vertexVisualizable.setMarkSize(vMarkFinal);
+          vertexVisualizable.setCoordsOn(vCoordsFinal);
+          vertexVisualizable.setFontOpenGl(vFontSizeFinal);
+          vertexVisualizable.setColor(vColorUsFinal);
+          selectionVisualizable.setVertexSelectedColor(vColorSFinal);
 
-          edgeVisualizable.setIsOn(eOnFINAL);
-          edgeVisualizable.setLabelOn(eIDFINAL);
-          edgeVisualizable.setSelectable(eSelFINAL);
-          edgeVisualizable.setWidth(eWidthFINAL);
-          vertexVisualizable.setCtrlPtsOn(eControlFINAL);
-          edgeVisualizable.setFontOpenGL(eFontSizeFINAL);
-          edgeVisualizable.setColor(eColorUSFINAL);
-          selectionVisualizable.setEdgeSelectedColor(eColorSFINAL);
+          edgeVisualizable.setIsOn(eOnFinal);
+          edgeVisualizable.setLabelOn(eIdFinal);
+          edgeVisualizable.setSelectable(eSelFinal);
+          edgeVisualizable.setWidth(eWidthFinal);
+          vertexVisualizable.setCtrlPtsOn(eControlFinal);
+          edgeVisualizable.setFontOpenGl(eFontSizeFinal);
+          edgeVisualizable.setColor(eColorUsFinal);
+          selectionVisualizable.setEdgeSelectedColor(eColorSFinal);
 
-          restraintsVisualizable.setIsOn(showRestraintsFINAL);
-          springsVisualizable.setIsOn(showSpringsFINAL);
-          preDisplacementsVisualizable.setIsOn(showPreDispFINAL);
-          nodalLoadVisualizable.setIsOn(showNodalLoadsFINAL);
+          restraintsVisualizable.setIsOn(showRestraintsFinal);
+          springsVisualizable.setIsOn(showSpringsFinal);
+          preDisplacementsVisualizable.setIsOn(showPreDispFinal);
+          nodalLoadVisualizable.setIsOn(showNodalLoadsFinal);
 
-          releasesVisualizable.setIsOn(showReleasesFINAL);
-          edgeVisualizable.setTemperatureOn(showTemperatureFINAL);
-          edgeVisualizable.setCrossSectionOn(showCrossSectionIDFINAL);
-          elementLoadVisualizable.setIsOn(showElementLoadsFINAL);
+          releasesVisualizable.setIsOn(showReleasesFinal);
+          edgeVisualizable.setTemperatureOn(showTemperatureFinal);
+          edgeVisualizable.setCrossSectionOn(showCrossSectionIdFinal);
+          elementLoadVisualizable.setIsOn(showElementLoadsFinal);
 
           DrawingArea da = ((IView) intFrame.getView()).getDrawingArea();
           da.recompose();
@@ -1127,6 +1155,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     });
     getRootPane().setDefaultButton(btnOk);
 
+    Dimension dimButtons = new Dimension((width / 2) - 40, 25);
     JButton btnCancel = new JButton(bundle.getString("dlgCancel"));
     this.setDimensionComponent(btnCancel, dimButtons);
     btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -1141,42 +1170,43 @@ public class SettingsDialog extends JDialog implements ActionListener {
             InternalInterface intF = (InternalInterface) desktopViews[i];
 
             VertexVisualizable vertV = ((IView) intF.getView()).getViewState().getVertexVisualizable();
-            EdgeVisualizable edgeV = ((IView) intF.getView()).getViewState().getEdgeVisualizable();
-            SelectionVisualizable seleV = ((IView) intF.getView()).getViewState().getSelectionVisualizable();
-            RestraintsVisualizable restV = ((IView) intF.getView()).getViewState().getRestraintsVisualizable();
-            SpringsVisualizable spriV = ((IView) intF.getView()).getViewState().getSpringsVisualizable();
-            PreDisplacementsVisualizable predV = ((IView) intF.getView()).getViewState()
-                .getPreDisplacementsVisualizable();
-            NodalLoadVisualizable nodaV = ((IView) intF.getView()).getViewState().getNodalLoadVisualizable();
-            ReleasesVisualizable releV = ((IView) intF.getView()).getViewState().getReleasesVisualizable();
-            ElementLoadVisualizable elemV = ((IView) intF.getView()).getViewState().getElementLoadVisualizable();
 
             vertV.setIsOn(vOn);
-            vertV.setLabelOn(vID);
+            vertV.setLabelOn(vId);
             vertV.setSelectable(vSel);
             vertV.setMarkSize(vMark);
             vertV.setCoordsOn(vCoords);
-            vertV.setFontOpenGL(vFontSize);
-            vertV.setColor(vColorUS);
+            vertV.setFontOpenGl(vFontSize);
+            vertV.setColor(vColorUs);
+
+            SelectionVisualizable seleV = ((IView) intF.getView()).getViewState().getSelectionVisualizable();
             seleV.setVertexSelectedColor(vColorS);
 
+            EdgeVisualizable edgeV = ((IView) intF.getView()).getViewState().getEdgeVisualizable();
             edgeV.setIsOn(eOn);
-            edgeV.setLabelOn(eID);
+            edgeV.setLabelOn(eId);
             edgeV.setSelectable(eSel);
             edgeV.setWidth(eWidth);
             vertV.setCtrlPtsOn(eControl);
-            edgeV.setFontOpenGL(eFontSize);
-            edgeV.setColor(eColorUS);
+            edgeV.setFontOpenGl(eFontSize);
+            edgeV.setColor(eColorUs);
             seleV.setEdgeSelectedColor(eColorS);
 
+            RestraintsVisualizable restV = ((IView) intF.getView()).getViewState().getRestraintsVisualizable();
             restV.setIsOn(showRestraints);
+            SpringsVisualizable spriV = ((IView) intF.getView()).getViewState().getSpringsVisualizable();
             spriV.setIsOn(showSprings);
+            PreDisplacementsVisualizable predV = ((IView) intF.getView()).getViewState().getPreDisplacementsVisualizable();
             predV.setIsOn(showPreDisp);
+            NodalLoadVisualizable nodaV = ((IView) intF.getView()).getViewState().getNodalLoadVisualizable();
             nodaV.setIsOn(showNodalLoads);
 
+            ReleasesVisualizable releV = ((IView) intF.getView()).getViewState().getReleasesVisualizable();
             releV.setIsOn(showReleases);
             edgeV.setTemperatureOn(showTemperature);
-            edgeV.setCrossSectionOn(showCrossSectionID);
+            edgeV.setCrossSectionOn(showCrossSectionId);
+
+            ElementLoadVisualizable elemV = ((IView) intF.getView()).getViewState().getElementLoadVisualizable();
             elemV.setIsOn(showElementLoads);
 
             DrawingArea da = ((IView) intF.getView()).getDrawingArea();
@@ -1185,21 +1215,21 @@ public class SettingsDialog extends JDialog implements ActionListener {
           }
         } else {
           vertexVisualizable.setIsOn(vOn);
-          vertexVisualizable.setLabelOn(vID);
+          vertexVisualizable.setLabelOn(vId);
           vertexVisualizable.setSelectable(vSel);
           vertexVisualizable.setMarkSize(vMark);
           vertexVisualizable.setCoordsOn(vCoords);
-          vertexVisualizable.setFontOpenGL(vFontSize);
-          vertexVisualizable.setColor(vColorUS);
+          vertexVisualizable.setFontOpenGl(vFontSize);
+          vertexVisualizable.setColor(vColorUs);
           selectionVisualizable.setVertexSelectedColor(vColorS);
 
           edgeVisualizable.setIsOn(eOn);
-          edgeVisualizable.setLabelOn(eID);
+          edgeVisualizable.setLabelOn(eId);
           edgeVisualizable.setSelectable(eSel);
           edgeVisualizable.setWidth(eWidth);
           vertexVisualizable.setCtrlPtsOn(eControl);
-          edgeVisualizable.setFontOpenGL(eFontSize);
-          edgeVisualizable.setColor(eColorUS);
+          edgeVisualizable.setFontOpenGl(eFontSize);
+          edgeVisualizable.setColor(eColorUs);
           selectionVisualizable.setEdgeSelectedColor(eColorS);
 
           restraintsVisualizable.setIsOn(showRestraints);
@@ -1209,7 +1239,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
           releasesVisualizable.setIsOn(showReleases);
           edgeVisualizable.setTemperatureOn(showTemperature);
-          edgeVisualizable.setCrossSectionOn(showCrossSectionID);
+          edgeVisualizable.setCrossSectionOn(showCrossSectionId);
           elementLoadVisualizable.setIsOn(showElementLoads);
 
           DrawingArea da = ((IView) intFrame.getView()).getDrawingArea();
@@ -1236,21 +1266,21 @@ public class SettingsDialog extends JDialog implements ActionListener {
    */
   private void getInitialStatus() {
     vOn = vertexVisualizable.isOn();
-    vID = vertexVisualizable.isLabelOn();
+    vId = vertexVisualizable.isLabelOn();
     vSel = vertexVisualizable.isSelectable();
     vMark = vertexVisualizable.getMarkSize();
     vCoords = vertexVisualizable.isCoordsOn();
-    vFontSize = vertexVisualizable.getFontOpenGL();
-    vColorUS = vertexVisualizable.getColor();
+    vFontSize = vertexVisualizable.getFontOpenGl();
+    vColorUs = vertexVisualizable.getColor();
     vColorS = selectionVisualizable.getVertexSelectedColor();
 
     eOn = edgeVisualizable.isOn();
-    eID = edgeVisualizable.isLabelOn();
+    eId = edgeVisualizable.isLabelOn();
     eSel = edgeVisualizable.isSelectable();
     eWidth = edgeVisualizable.getWidth();
     eControl = vertexVisualizable.isCtrlPtsOn();
-    eFontSize = edgeVisualizable.getFontOpenGL();
-    eColorUS = edgeVisualizable.getColor();
+    eFontSize = edgeVisualizable.getFontOpenGl();
+    eColorUs = edgeVisualizable.getColor();
     eColorS = selectionVisualizable.getEdgeSelectedColor();
 
     showRestraints = restraintsVisualizable.isOn();
@@ -1260,13 +1290,11 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
     showReleases = releasesVisualizable.isOn();
     showTemperature = edgeVisualizable.isTemperatureOn();
-    showCrossSectionID = edgeVisualizable.isCrossSectionOn();
+    showCrossSectionId = edgeVisualizable.isCrossSectionOn();
     showElementLoads = elementLoadVisualizable.isOn();
   }
 
-  /**
-   * @param e the ActionEvent e.
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
   }
 

@@ -35,11 +35,10 @@ import java.util.HashMap;
 
 /**
  * This class represents a unified constitutive model filter.
- * 
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
-public class OrthotropicConstitutiveModelFilter extends MLFConstitutiveModelFilter implements Serializable {
+public class OrthotropicConstitutiveModelFilter extends MlfConstitutiveModelFilter implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -49,6 +48,7 @@ public class OrthotropicConstitutiveModelFilter extends MLFConstitutiveModelFilt
   }
 
   /**
+   * getElasticTensor.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.

@@ -81,15 +81,15 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
   private DecimalField fFontSizeField;
 
   // check boxes
-  private JCheckBox vIDCheckBox;
+  private JCheckBox vIdCheckBox;
   private JCheckBox vSelectableCheckBox;
   private JCheckBox vOnCheckBox;
   private JCheckBox vShowCoordsCheckBox;
-  private JCheckBox eIDCheckBox;
+  private JCheckBox eIdCheckBox;
   private JCheckBox eSelectableCheckBox;
   private JCheckBox eOnCheckBox;
   private JCheckBox eShowControlPointsCheckBox;
-  private JCheckBox fIDCheckBox;
+  private JCheckBox fIdCheckBox;
   private JCheckBox fSelectableCheckBox;
   private JCheckBox fOnCheckBox;
 
@@ -117,9 +117,17 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
   private EdgeVisualizable edgeVisualizable;
   private FaceVisualizable faceVisualizable;
 
-  private boolean vOn, eOn, fOn, vID, eID, fID;
-  private boolean vSel, eSel, fSel;
-  private boolean vCoords, eControl;
+  private boolean vOn;
+  private boolean eOn;
+  private boolean fOn;
+  private boolean vId;
+  private boolean eId;
+  private boolean fId;
+  private boolean vSel;
+  private boolean eSel;
+  private boolean fSel;
+  private boolean vCoords;
+  private boolean eControl;
   private int vMark;
 
   /**
@@ -138,13 +146,11 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
     this.vertexVisualizable = (VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable();
     this.edgeVisualizable = (EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable();
     this.faceVisualizable = (FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     getInitialStatus();
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -203,12 +209,12 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
     verticesPanel.add(vOnCheckBox);
     vOnCheckBox.setBounds(10, 40, 140, 25);
 
-    // checkbox "vertices' IDs"
-    vIDCheckBox = new JCheckBox();
-    vIDCheckBox.setText(bundle.getString("dlgCEVerticesID"));
-    vIDCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
-    verticesPanel.add(vIDCheckBox);
-    vIDCheckBox.setBounds(10, 70, 140, 25);
+    // checkbox "vertices' Ids"
+    vIdCheckBox = new JCheckBox();
+    vIdCheckBox.setText(bundle.getString("dlgCEVerticesId"));
+    vIdCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+    verticesPanel.add(vIdCheckBox);
+    vIdCheckBox.setBounds(10, 70, 140, 25);
 
     // checkbox "vertices are selectable?"
     vSelectableCheckBox = new JCheckBox();
@@ -252,8 +258,6 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
     verticesPanel.add(vShowCoordsCheckBox);
     vShowCoordsCheckBox.setBounds(10, 190, 140, 25);
 
-    // ************************************************************************************************************************************
-
     // panel "edges"
     edgesPanel = new JPanel();
     edgesPanel.setLayout(null);
@@ -290,12 +294,12 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
     edgesPanel.add(eOnCheckBox);
     eOnCheckBox.setBounds(10, 40, 140, 25);
 
-    // checkbox "edges' IDs"
-    eIDCheckBox = new JCheckBox();
-    eIDCheckBox.setText(bundle.getString("dlgCEEdgesID"));
-    eIDCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
-    edgesPanel.add(eIDCheckBox);
-    eIDCheckBox.setBounds(10, 70, 140, 25);
+    // checkbox "edges' Ids"
+    eIdCheckBox = new JCheckBox();
+    eIdCheckBox.setText(bundle.getString("dlgCEEdgesId"));
+    eIdCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+    edgesPanel.add(eIdCheckBox);
+    eIdCheckBox.setBounds(10, 70, 140, 25);
 
     // checkbox "edges are selectable?"
     eSelectableCheckBox = new JCheckBox();
@@ -324,8 +328,6 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
     eShowControlPointsCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
     edgesPanel.add(eShowControlPointsCheckBox);
     eShowControlPointsCheckBox.setBounds(10, 190, 140, 25);
-
-    // ************************************************************************************************************************************
 
     // panel "faces"
     facesPanel = new JPanel();
@@ -363,12 +365,12 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
     facesPanel.add(fOnCheckBox);
     fOnCheckBox.setBounds(10, 40, 140, 25);
 
-    // checkbox "faces' IDs"
-    fIDCheckBox = new JCheckBox();
-    fIDCheckBox.setText(bundle.getString("dlgCEFacesID"));
-    fIDCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
-    facesPanel.add(fIDCheckBox);
-    fIDCheckBox.setBounds(10, 70, 140, 25);
+    // checkbox "faces' Ids"
+    fIdCheckBox = new JCheckBox();
+    fIdCheckBox.setText(bundle.getString("dlgCEFacesId"));
+    fIdCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+    facesPanel.add(fIdCheckBox);
+    fIdCheckBox.setBounds(10, 70, 140, 25);
 
     // checkbox "faces are selectable?"
     fSelectableCheckBox = new JCheckBox();
@@ -400,8 +402,6 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 
     // field "faces' filling"
 
-    // ************************************************************************************************************************************
-
     // apply button
     applyButton = new JButton();
     applyButton.setText(bundle.getString("dlgApply"));
@@ -430,18 +430,18 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
           faceVisualizable.setIsOn(false);
         }
 
-        // IDs
-        if (vIDCheckBox.isSelected()) {
+        // Ids
+        if (vIdCheckBox.isSelected()) {
           vertexVisualizable.setLabelOn(true);
         } else {
           vertexVisualizable.setLabelOn(false);
         }
-        if (eIDCheckBox.isSelected()) {
+        if (eIdCheckBox.isSelected()) {
           edgeVisualizable.setLabelOn(true);
         } else {
           edgeVisualizable.setLabelOn(false);
         }
-        if (fIDCheckBox.isSelected()) {
+        if (fIdCheckBox.isSelected()) {
           faceVisualizable.setLabelOn(true);
         } else {
           faceVisualizable.setLabelOn(false);
@@ -463,14 +463,6 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
         } else {
           faceVisualizable.setSelectable(false);
         }
-
-        // font sizes
-        // vertexVisualizable.setLabelSize((int)
-        // Double.parseDouble(vFontSizeField.getText()));
-        // edgeVisualizable.setLabelSize((int)
-        // Double.parseDouble(eFontSizeField.getText()));
-        // faceVisualizable.setLabelSize((int)
-        // Double.parseDouble(fFontSizeField.getText()));
 
         // mark size
         vertexVisualizable.setMarkSize((int) Double.parseDouble(vMarkSizeField.getText()));
@@ -525,18 +517,18 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
           faceVisualizable.setIsOn(false);
         }
 
-        // IDs
-        if (vIDCheckBox.isSelected()) {
+        // Ids
+        if (vIdCheckBox.isSelected()) {
           vertexVisualizable.setLabelOn(true);
         } else {
           vertexVisualizable.setLabelOn(false);
         }
-        if (eIDCheckBox.isSelected()) {
+        if (eIdCheckBox.isSelected()) {
           edgeVisualizable.setLabelOn(true);
         } else {
           edgeVisualizable.setLabelOn(false);
         }
-        if (fIDCheckBox.isSelected()) {
+        if (fIdCheckBox.isSelected()) {
           faceVisualizable.setLabelOn(true);
         } else {
           faceVisualizable.setLabelOn(false);
@@ -558,14 +550,6 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
         } else {
           faceVisualizable.setSelectable(false);
         }
-
-        // font sizes
-        // vertexVisualizable.setLabelSize((int)
-        // Double.parseDouble(vFontSizeField.getText()));
-        // edgeVisualizable.setLabelSize((int)
-        // Double.parseDouble(eFontSizeField.getText()));
-        // faceVisualizable.setLabelSize((int)
-        // Double.parseDouble(fFontSizeField.getText()));
 
         // mark size
         vertexVisualizable.setMarkSize((int) Double.parseDouble(vMarkSizeField.getText()));
@@ -621,18 +605,18 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
           faceVisualizable.setIsOn(false);
         }
 
-        // IDs
-        if (vID) {
+        // Ids
+        if (vId) {
           vertexVisualizable.setLabelOn(true);
         } else {
           vertexVisualizable.setLabelOn(false);
         }
-        if (eID) {
+        if (eId) {
           edgeVisualizable.setLabelOn(true);
         } else {
           edgeVisualizable.setLabelOn(false);
         }
-        if (fID) {
+        if (fId) {
           faceVisualizable.setLabelOn(true);
         } else {
           faceVisualizable.setLabelOn(false);
@@ -654,14 +638,6 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
         } else {
           faceVisualizable.setSelectable(false);
         }
-
-        // font sizes
-        // vertexVisualizable.setLabelSize((int)
-        // Double.parseDouble(vFontSizeField.getText()));
-        // edgeVisualizable.setLabelSize((int)
-        // Double.parseDouble(eFontSizeField.getText()));
-        // faceVisualizable.setLabelSize((int)
-        // Double.parseDouble(fFontSizeField.getText()));
 
         // mark size
         vertexVisualizable.setMarkSize(vMark);
@@ -689,8 +665,6 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
       }
     });
 
-    // ************************************************************************************************************************************
-
     // show?
     if (vertexVisualizable.isOn()) {
       vOnCheckBox.setSelected(true);
@@ -708,21 +682,21 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
       fOnCheckBox.setSelected(false);
     }
 
-    // ID's
+    // Id's
     if (vertexVisualizable.isLabelOn()) {
-      vIDCheckBox.setSelected(true);
+      vIdCheckBox.setSelected(true);
     } else {
-      vIDCheckBox.setSelected(false);
+      vIdCheckBox.setSelected(false);
     }
     if (edgeVisualizable.isLabelOn()) {
-      eIDCheckBox.setSelected(true);
+      eIdCheckBox.setSelected(true);
     } else {
-      eIDCheckBox.setSelected(false);
+      eIdCheckBox.setSelected(false);
     }
     if (faceVisualizable.isLabelOn()) {
-      fIDCheckBox.setSelected(true);
+      fIdCheckBox.setSelected(true);
     } else {
-      fIDCheckBox.setSelected(false);
+      fIdCheckBox.setSelected(false);
     }
 
     // selectable?
@@ -767,7 +741,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
     // type of filling
     fFillingLabel.setEnabled(false);
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -779,17 +753,18 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
-  /** */
+  /**
+   * getInitialStatus method.
+   **/
   private void getInitialStatus() {
     vOn = vertexVisualizable.isOn();
     eOn = edgeVisualizable.isOn();
     fOn = faceVisualizable.isOn();
-    vID = vertexVisualizable.isLabelOn();
-    eID = edgeVisualizable.isLabelOn();
-    fID = faceVisualizable.isLabelOn();
+    vId = vertexVisualizable.isLabelOn();
+    eId = edgeVisualizable.isLabelOn();
+    fId = faceVisualizable.isLabelOn();
     vSel = vertexVisualizable.isSelectable();
     eSel = edgeVisualizable.isSelectable();
     fSel = faceVisualizable.isSelectable();
@@ -798,4 +773,4 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
     vMark = vertexVisualizable.getMarkSize();
   }
 
-} // end
+}

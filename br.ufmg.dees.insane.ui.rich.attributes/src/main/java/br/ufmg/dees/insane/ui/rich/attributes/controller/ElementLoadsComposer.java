@@ -66,8 +66,7 @@ import java.util.ListIterator;
 /**
  * The class compose the element loads.
  * 
- * @author Samuel Silva Penna,Debora Coelho Cordeiro, Fernanda Mello, Tulio
- *         Antunes
+ * @author Samuel Silva Penna,Debora Coelho Cordeiro, Fernanda Mello, Tulio Antunes
  * @since 13 November 2009 Last Update: December 2012.
  */
 public class ElementLoadsComposer implements Composable {
@@ -132,21 +131,21 @@ public class ElementLoadsComposer implements Composable {
         IPoint3d v1 = new IPoint3d(edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(),
             edge.getVStart().getCoords().getZ());
 
-        LoadDraw draw1 = new LoadDraw.DXA(v1, view, null, rot);
+        LoadDraw draw1 = new LoadDraw.DxA(v1, view, null, rot);
         draw1.setRepresents(edges);
         draw1.setOrientation(1);
         draw1.setLabelOn(false);
 
         loadDraw.add(draw1);
 
-        LoadDraw draw2 = new LoadDraw.DYA(v1, view, null, rot);
+        LoadDraw draw2 = new LoadDraw.DyA(v1, view, null, rot);
         draw2.setRepresents(edges);
         draw2.setOrientation(1);
         draw2.setLabelOn(false);
 
         loadDraw.add(draw2);
 
-        LoadDraw draw3 = new LoadDraw.DZA(v1, view, null, rot);
+        LoadDraw draw3 = new LoadDraw.DzA(v1, view, null, rot);
         draw3.setRepresents(edges);
         draw3.setOrientation(1);
         draw3.setLabelOn(false);
@@ -165,7 +164,7 @@ public class ElementLoadsComposer implements Composable {
       LoadCombination loadCombinationUtil = null;
 
       // the directions
-      ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
+      ArrayList<String> directions = combinable.getAnalysisModelDofLabels().getPointValue();
 
       for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
         if (combinable.getLoadCombinations().get(f).getLabel()
@@ -255,7 +254,7 @@ public class ElementLoadsComposer implements Composable {
 
                       // RESTRAINT DX
                       if (rdx != 0.0) {
-                        LoadDraw draw = new LoadDraw.DX(vo, view, null, rot);
+                        LoadDraw draw = new LoadDraw.Dx(vo, view, null, rot);
                         draw.setRepresents(edges);
 
                         if (rdx > 0) {
@@ -272,7 +271,7 @@ public class ElementLoadsComposer implements Composable {
 
                       // RESTRAINT DY
                       if (rdy != 0.0) {
-                        LoadDraw draw = new LoadDraw.DY(vo, view, null, rot);
+                        LoadDraw draw = new LoadDraw.Dy(vo, view, null, rot);
                         draw.setRepresents(edges);
 
                         if (rdy > 0) {
@@ -290,7 +289,7 @@ public class ElementLoadsComposer implements Composable {
 
                       // RESTRAINT DZ
                       if (rdz != 0.0) {
-                        LoadDraw draw = new LoadDraw.DZ(vo, view, null, rot);
+                        LoadDraw draw = new LoadDraw.Dz(vo, view, null, rot);
                         draw.setRepresents(edges);
 
                         if (rdz > 0) {
@@ -310,9 +309,9 @@ public class ElementLoadsComposer implements Composable {
                         LoadDraw draw;
                         if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
                             .getAnalysisModel() instanceof Plate) {
-                          draw = new LoadDraw.RXPlate(vo, view, null, rot);
+                          draw = new LoadDraw.RxPlate(vo, view, null, rot);
                         } else {
-                          draw = new LoadDraw.RX(vo, view, null, rot);
+                          draw = new LoadDraw.Rx(vo, view, null, rot);
                         }
                         draw.setRepresents(edges);
 
@@ -333,9 +332,9 @@ public class ElementLoadsComposer implements Composable {
                         LoadDraw draw;
                         if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
                             .getAnalysisModel() instanceof Plate) {
-                          draw = new LoadDraw.RYPlate(vo, view, null, rot);
+                          draw = new LoadDraw.RyPlate(vo, view, null, rot);
                         } else {
-                          draw = new LoadDraw.RY(vo, view, null, rot);
+                          draw = new LoadDraw.Ry(vo, view, null, rot);
                         }
                         draw.setRepresents(edges);
 
@@ -353,7 +352,7 @@ public class ElementLoadsComposer implements Composable {
 
                       // Restraint RZ
                       if (rrz != 0.0) {
-                        LoadDraw draw = new LoadDraw.RZ(vo, view, null, rot);
+                        LoadDraw draw = new LoadDraw.Rz(vo, view, null, rot);
                         draw.setRepresents(edges);
 
                         if (rrz > 0) {
@@ -456,7 +455,7 @@ public class ElementLoadsComposer implements Composable {
 
                       // RESTRAINT DX
                       if (rdxa != 0.0 || rdxb != 0.0) {
-                        ElementLineLoadDraw draw = new ElementLineLoadDraw.DX(listVo, listXLocal, view, null, rot,
+                        ElementLineLoadDraw draw = new ElementLineLoadDraw.Dx(listVo, listXLocal, view, null, rot,
                             scaleFactor, rdxa, rdxb, length);
                         if (rdxa > 0) {
                           draw.setOrientation(1);
@@ -472,7 +471,7 @@ public class ElementLoadsComposer implements Composable {
 
                       // RESTRAINT DY
                       if (rdya != 0.0 || rdyb != 0.0) {
-                        ElementLineLoadDraw draw = new ElementLineLoadDraw.DY(listVo, listXLocal, view, null, rot,
+                        ElementLineLoadDraw draw = new ElementLineLoadDraw.Dy(listVo, listXLocal, view, null, rot,
                             scaleFactor, rdya, rdyb, length);
 
                         if (rdya > 0) {
@@ -490,7 +489,7 @@ public class ElementLoadsComposer implements Composable {
 
                       // RESTRAINT DZ
                       if (rdza != 0.0 || rdzb != 0.0) {
-                        ElementLineLoadDraw draw = new ElementLineLoadDraw.DZ(listVo, listXLocal, view, null, rot,
+                        ElementLineLoadDraw draw = new ElementLineLoadDraw.Dz(listVo, listXLocal, view, null, rot,
                             scaleFactor, rdza, rdzb, length);
                         if (rdza > 0) {
                           draw.setOrientation(1);
@@ -509,10 +508,10 @@ public class ElementLoadsComposer implements Composable {
                         ElementLineLoadDraw draw;
                         if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
                             .getAnalysisModel() instanceof Plate) {
-                          draw = new ElementLineLoadDraw.RXPlate(listVo, listXLocal, view, null, rot, scaleFactor, rrxa,
+                          draw = new ElementLineLoadDraw.RxPlate(listVo, listXLocal, view, null, rot, scaleFactor, rrxa,
                               rrxb, length);
                         } else {
-                          draw = new ElementLineLoadDraw.RX(listVo, listXLocal, view, null, rot, scaleFactor, rrxa,
+                          draw = new ElementLineLoadDraw.Rx(listVo, listXLocal, view, null, rot, scaleFactor, rrxa,
                               rrxb, length);
                         }
 
@@ -533,10 +532,10 @@ public class ElementLoadsComposer implements Composable {
                         ElementLineLoadDraw draw;
                         if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
                             .getAnalysisModel() instanceof Plate) {
-                          draw = new ElementLineLoadDraw.RYPlate(listVo, listXLocal, view, null, rot, scaleFactor, rrya,
+                          draw = new ElementLineLoadDraw.RyPlate(listVo, listXLocal, view, null, rot, scaleFactor, rrya,
                               rryb, length);
                         } else {
-                          draw = new ElementLineLoadDraw.RY(listVo, listXLocal, view, null, rot, scaleFactor, rrya,
+                          draw = new ElementLineLoadDraw.Ry(listVo, listXLocal, view, null, rot, scaleFactor, rrya,
                               rryb, length);
                         }
 
@@ -552,7 +551,7 @@ public class ElementLoadsComposer implements Composable {
 
                       // Restraint RZ
                       if (rrza != 0.0 || rrzb != 0.0) {
-                        ElementLineLoadDraw draw = new ElementLineLoadDraw.RZ(listVo, listXLocal, view, null, rot,
+                        ElementLineLoadDraw draw = new ElementLineLoadDraw.Rz(listVo, listXLocal, view, null, rot,
                             scaleFactor, rrza, rrzb, length);
                         if (rrza > 0) {
                           draw.setOrientation(1);
@@ -581,10 +580,6 @@ public class ElementLoadsComposer implements Composable {
                 // required
                 if (face.getLoopList().get(0).getHalfEdgeList().size() == 4) {
                   IMatrix dl = new IMatrix(2, 4);
-                  IMatrix cn = new IMatrix(4, 2);
-                  IMatrix j = new IMatrix(2, 2);
-                  double detJ;
-                  double area;
 
                   dl.setElement(0, 0, -0.25);
                   dl.setElement(0, 1, 0.25);
@@ -595,6 +590,7 @@ public class ElementLoadsComposer implements Composable {
                   dl.setElement(1, 2, 0.25);
                   dl.setElement(1, 3, 0.25);
 
+                  IMatrix cn = new IMatrix(4, 2);
                   cn.setElement(0, 0,
                       face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getX());
                   cn.setElement(0, 1,
@@ -612,20 +608,17 @@ public class ElementLoadsComposer implements Composable {
                   cn.setElement(3, 1,
                       face.getLoopList().get(0).getHalfEdgeList().get(3).getVertex().getCoords().getY());
 
+                  IMatrix j = new IMatrix(2, 2);
                   j.mul(dl, cn);
-                  detJ = j.determinantLU();
+                  double detJ = j.determinantLu();
 
-                  area = 2 * 2 * detJ;
+                  double area = 2 * 2 * detJ;
 
                   delta1 = (0.2 * Math.pow(area, 0.5)) / 4;
 
                   heigth = 0.5 * 0.2 * Math.pow(area, 0.5);
                 } else if (face.getLoopList().get(0).getHalfEdgeList().size() == 3) {
                   IMatrix dl = new IMatrix(2, 4);
-                  IMatrix cn = new IMatrix(4, 2);
-                  IMatrix j = new IMatrix(2, 2);
-                  double detJ;
-                  double area;
 
                   dl.setElement(0, 0, -0.25);
                   dl.setElement(0, 1, 0.25);
@@ -636,6 +629,7 @@ public class ElementLoadsComposer implements Composable {
                   dl.setElement(1, 2, 0.25);
                   dl.setElement(1, 3, 0.25);
 
+                  IMatrix cn = new IMatrix(4, 2);
                   cn.setElement(0, 0,
                       face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getX());
                   cn.setElement(0, 1,
@@ -657,10 +651,11 @@ public class ElementLoadsComposer implements Composable {
                   cn.setElement(3, 1,
                       face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getY());
 
+                  IMatrix j = new IMatrix(2, 2);
                   j.mul(dl, cn);
-                  detJ = j.determinantLU();
+                  double detJ = j.determinantLu();
 
-                  area = 2 * 2 * detJ;
+                  double area = 2 * 2 * detJ;
 
                   delta1 = (0.1 * Math.pow(area, 0.5)) / 4;
 
@@ -727,7 +722,7 @@ public class ElementLoadsComposer implements Composable {
                           for (int j = 0; j < 5; j++) {
                             IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
 
-                            LoadDraw draw = new LoadDraw.DX(vo, view, null, rot);
+                            LoadDraw draw = new LoadDraw.Dx(vo, view, null, rot);
                             draw.setRepresents(faces);
                             draw.setDelta(heigth);
 
@@ -751,7 +746,7 @@ public class ElementLoadsComposer implements Composable {
                           for (int j = 0; j < 5; j++) {
                             IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
 
-                            LoadDraw draw = new LoadDraw.DY(vo, view, null, rot);
+                            LoadDraw draw = new LoadDraw.Dy(vo, view, null, rot);
                             draw.setRepresents(faces);
                             draw.setDelta(heigth);
 
@@ -776,7 +771,7 @@ public class ElementLoadsComposer implements Composable {
                           for (int j = 0; j < 5; j++) {
                             IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
 
-                            LoadDraw draw = new LoadDraw.DZ(vo, view, null, rot);
+                            LoadDraw draw = new LoadDraw.Dz(vo, view, null, rot);
                             draw.setRepresents(faces);
                             draw.setDelta(heigth);
 
@@ -803,9 +798,9 @@ public class ElementLoadsComposer implements Composable {
                             LoadDraw draw;
                             if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
                                 .getAnalysisModel() instanceof Plate) {
-                              draw = new LoadDraw.RXPlate(vo, view, null, rot);
+                              draw = new LoadDraw.RxPlate(vo, view, null, rot);
                             } else {
-                              draw = new LoadDraw.RX(vo, view, null, rot);
+                              draw = new LoadDraw.Rx(vo, view, null, rot);
                             }
                             draw.setRepresents(faces);
                             draw.setDelta(heigth);
@@ -833,9 +828,9 @@ public class ElementLoadsComposer implements Composable {
                             LoadDraw draw;
                             if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
                                 .getAnalysisModel() instanceof Plate) {
-                              draw = new LoadDraw.RYPlate(vo, view, null, rot);
+                              draw = new LoadDraw.RyPlate(vo, view, null, rot);
                             } else {
-                              draw = new LoadDraw.RY(vo, view, null, rot);
+                              draw = new LoadDraw.Ry(vo, view, null, rot);
                             }
                             draw.setRepresents(faces);
                             draw.setDelta(heigth);
@@ -860,7 +855,7 @@ public class ElementLoadsComposer implements Composable {
                           for (int j = 0; j < 5; j++) {
                             IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
 
-                            LoadDraw draw = new LoadDraw.RZ(vo, view, null, rot);
+                            LoadDraw draw = new LoadDraw.Rz(vo, view, null, rot);
                             draw.setRepresents(faces);
                             draw.setDelta(heigth);
 
@@ -886,6 +881,7 @@ public class ElementLoadsComposer implements Composable {
         }
       }
     } catch (Exception e) {
+      //TODO
     }
   }
 
@@ -950,14 +946,11 @@ public class ElementLoadsComposer implements Composable {
     double y = 0;
     double z = 0;
     for (int i = 0; i < verticesList.size(); i++) {
-      // IMatrix m = new IMatrix(4, 4);
-      // m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
       IMatrix pt = new IMatrix(1, 4);
       pt.setElement(0, 0, (verticesList.get(i)).getCoords().getX());
       pt.setElement(0, 1, (verticesList.get(i)).getCoords().getY());
       pt.setElement(0, 2, (verticesList.get(i)).getCoords().getZ());
       pt.setElement(0, 3, 1);
-      // pt.mul(m);
       x += pt.getElement(0, 0);
       y += pt.getElement(0, 1);
       z += pt.getElement(0, 2);
@@ -970,6 +963,11 @@ public class ElementLoadsComposer implements Composable {
     // TODO Auto-generated method stub
   }
 
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
   @Override
   public void selectAll() {
 
@@ -1008,60 +1006,29 @@ public class ElementLoadsComposer implements Composable {
   }
 
   @Override
-  public void select(IPoint3d p) {
-    // TODO Auto-generated method stub
-  }
-
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
-   * @return label
-   */
   public String getLabel() {
     return ELEMENTS_COMPOSER;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
-   * @return true or false
-   */
+  @Override
   public boolean isOn() {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
-   * @param isOn true or false
-   */
+  @Override
   public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#setVisualizable(br.ufmg.dees.insane.commons.visualizable.Visualizable)
-   * @param visualizable visualizable
-   */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.elementLoadVisualizable = (ElementLoadVisualizable) visualizable;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#getVisualizable()
-   * @return visualizable
-   */
+  @Override
   public Visualizable getVisualizable() {
-
     return elementLoadVisualizable;
   }
 

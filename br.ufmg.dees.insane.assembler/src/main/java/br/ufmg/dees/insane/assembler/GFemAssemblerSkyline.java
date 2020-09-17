@@ -42,18 +42,13 @@ import java.util.ListIterator;
 import java.util.TreeSet;
 
 /**
- * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F
- * partitioned in the form. <br>
+ * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
  * 
- * | Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
- * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--|
- * <br>
+ * <p>| Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
+ * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--| <br>
  * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
- * 
- * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca,
- *         Jamile Fuina
- * @since July 2005, last modified September 2007, Skyline storage Ramon P Silva
- *        2015
+ * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina
+ * @since July 2005, last modified September 2007, Skyline storage Ramon P Silva 2015
  */
 public class GFemAssemblerSkyline extends GFemAssembler {
 
@@ -66,7 +61,6 @@ public class GFemAssemblerSkyline extends GFemAssembler {
 
   /**
    * Init the profile of this system of equations in order to store Cuu.
-   * 
    * @param p The profile being set.
    */
   public void setProfile(int[] p) {
@@ -75,7 +69,6 @@ public class GFemAssemblerSkyline extends GFemAssembler {
 
   /**
    * Get the profile of this system of equations in order to store Cuu.
-   * 
    * @return The profile (skyline).
    */
   public int[] getProfile() {
@@ -106,21 +99,16 @@ public class GFemAssemblerSkyline extends GFemAssembler {
     while (nodes.hasNext()) {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDof(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -140,11 +128,7 @@ public class GFemAssemblerSkyline extends GFemAssembler {
         }
       }
     }
-    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking
-                                                                      // kappa -
-                                                                      // cauchy
-                                                                      // boundary
-                                                                      // condition
+    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking kappa - cauchy boundary condition
     if (kappa != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -191,21 +175,16 @@ public class GFemAssemblerSkyline extends GFemAssembler {
     while (nodes.hasNext()) {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
+        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDof()); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -252,21 +231,16 @@ public class GFemAssemblerSkyline extends GFemAssembler {
     while (nodes.hasNext()) {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
+        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDof()); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -291,7 +265,6 @@ public class GFemAssemblerSkyline extends GFemAssembler {
 
   /**
    * Returns the nodal incidence to be used by a reordering algorithm.
-   * 
    * @param elementsList The list of elements.
    * @return adjacency A list containing the nodal adjacency.
    */
@@ -350,8 +323,7 @@ public class GFemAssemblerSkyline extends GFemAssembler {
   public void numberEquations() {
     initEquations();
 
-    // Addtional steps to renumber the nodes prior to numbering the nodal
-    // equations
+    // Additional steps to renumber the nodes prior to numbering the nodal equations
     int[][] adjacency = findAdjacency(this.getModel().getElementsList());
 
     long startTime = System.currentTimeMillis();
@@ -372,8 +344,7 @@ public class GFemAssemblerSkyline extends GFemAssembler {
     for (int k = 0; k < listNodes.size(); k++) {
       node = listNodes.get(ordering[k]);
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-        if (!node.nodeValuesContainsKey(Node.RESTRAINTS)
-            || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
+        if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
           this.setSizeOfXu(this.getSizeOfXu() + 1);
           node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
         } else {
@@ -390,9 +361,7 @@ public class GFemAssemblerSkyline extends GFemAssembler {
   }
 
   /**
-   * Sets the column heights of the system equation associated to the element
-   * being processed.
-   * 
+   * Sets the column heights of the system equation associated to the element being processed.
    * @param lm The element's nodal equation numbering.
    * @param mht The updated column height.
    */
@@ -422,7 +391,6 @@ public class GFemAssemblerSkyline extends GFemAssembler {
 
   /**
    * Init the profile of this system of equations in order to store Cuu.
-   * 
    * @return The int[] vector containing the matrix profile (skyline).
    */
   public int[] initProfile() {

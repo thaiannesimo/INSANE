@@ -31,24 +31,24 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 /**
  * This class was adapted from JAMA: A Java Matrix Package
  * (http://math.nist.gov/javanumerics/jama/) in 25/05/2010.
+ *  * 
+ * Eigenvalues and eigenvectors of a real matrix.
+ * 
+ * <p>If A is symmetric, then A = V*D*V' where the eigenvalue matrix D is
+ * diagonal and the eigenvector matrix V is orthogonal. I.e. A =
+ * V.times(D.times(V.transpose())) and V.times(V.transpose()) equals the
+ * identity matrix.
+ * 
+ * <p>If A is not symmetric, then the eigenvalue matrix D is block diagonal
+ * with the real eigenvalues in 1-by-1 blocks and any complex
+ * eigenvalues, lambda + i*mu, in 2-by-2 blocks, [lambda, mu; -mu,
+ * lambda]. The columns of V represent the eigenvectors in the sense that
+ * A*V = V*D, i.e. A.times(V) equals V.times(D). The matrix V may be
+ * badly conditioned, or even singular, so the validity of the equation A
+ * = V*D*inverse(V) depends upon V.cond().
  * 
  * @author Samuel Silva Penna, Kelson Wolff.
  * @since 25/05/2010
- * 
- *        Eigenvalues and eigenvectors of a real matrix.
- *        <P>
- *        If A is symmetric, then A = V*D*V' where the eigenvalue matrix D is
- *        diagonal and the eigenvector matrix V is orthogonal. I.e. A =
- *        V.times(D.times(V.transpose())) and V.times(V.transpose()) equals the
- *        identity matrix.
- *        <P>
- *        If A is not symmetric, then the eigenvalue matrix D is block diagonal
- *        with the real eigenvalues in 1-by-1 blocks and any complex
- *        eigenvalues, lambda + i*mu, in 2-by-2 blocks, [lambda, mu; -mu,
- *        lambda]. The columns of V represent the eigenvectors in the sense that
- *        A*V = V*D, i.e. A.times(V) equals V.times(D). The matrix V may be
- *        badly conditioned, or even singular, so the validity of the equation A
- *        = V*D*inverse(V) depends upon V.cond().
  */
 public class IEigenvalueDecomposition implements java.io.Serializable {
 
@@ -288,7 +288,7 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
           }
           d[l] = e[l] / (p + r);
           d[l + 1] = e[l] * (p + r);
-          double dl1 = d[l + 1];
+          final double dl1 = d[l + 1];
           double h = g - d[l];
           for (int i = l + 2; i < n; i++) {
             d[i] -= h;
@@ -466,17 +466,15 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
   }
 
   /**
-   * @param xr
-   *          xr.
-   * @param xi
-   *          xi.
-   * @param yr
-   *          yr.
-   * @param yi
-   *          yi.
+   * cdiv.
+   * @param xr xr.
+   * @param xi xi.
+   * @param yr yr.
+   * @param yi yi.
    */
   private void cdiv(double xr, double xi, double yr, double yi) {
-    double r, d;
+    double r;
+    double d;
     if (Math.abs(yr) > Math.abs(yi)) {
       r = yi / yr;
       d = yr + r * yi;
@@ -510,7 +508,15 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
     int high = nn - 1;
     double eps = Math.pow(2.0, -52.0);
     double exshift = 0.0;
-    double p = 0, q = 0, r = 0, s = 0, z = 0, t, w, x, y;
+    double p = 0;
+    double q = 0;
+    double r = 0;
+    double s = 0;
+    double z = 0;
+    double t;
+    double w;
+    double x;
+    double y;
 
     // Store roots isolated by balanc and compute matrix norm
 
@@ -861,7 +867,10 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
         hss[n][n - 1] = 0.0;
         hss[n][n] = 1.0;
         for (int i = n - 2; i >= 0; i--) {
-          double ra, sa, vr, vi;
+          double ra;
+          double sa;
+          double vr;
+          double vi;
           ra = 0.0;
           sa = 0.0;
           for (int j = l; j <= n; j++) {
@@ -1052,10 +1061,9 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
   }
 
   /**
-   * @param a
-   *          a.
-   * @param b
-   *          b.
+   * hypot.
+   * @param a a.
+   * @param b b.
    * @return value.
    */
   private double hypot(double a, double b) {

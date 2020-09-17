@@ -34,7 +34,6 @@ import java.util.List;
 
 /**
  * A class to automatic nodal distribution.
- * 
  * @author Breno Faria & Pitangueira, Roque
  * @since 04/2014
  */
@@ -58,6 +57,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
+   * Constructor. 
    * @param domainVertices The domain vertices
    */
   public AutomaticNodalDistribution(List<IPoint3d> domainVertices) {
@@ -65,7 +65,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
-   * Compute!
+   * Compute.
    */
   public void compute() {
     computeDomainLimits();
@@ -76,8 +76,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
-   * Creates a instance of AutomaticNodalDistribution according with its label.
-   * 
+   * Creates an instance of AutomaticNodalDistribution according with its label.
    * @param s The string label of the instance to be created
    * @return A instance of AutomaticNodalDistribution according with its label
    */
@@ -93,17 +92,20 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
+   * Returns outer nodes.
    * @return outer nodes
    */
   protected abstract List<Node> computeOuterNodes();
 
   /**
+   * Returns inner nodes.
    * @return inner nodes
    */
   protected abstract List<Node> computeInnerNodes();
 
   /**
-   * @return the domain limits.
+   * Returns the domain limits.
+   * @return the domain limits
    */
   public List<Double> getDomainLimits() {
     return domainLimits;
@@ -115,7 +117,7 @@ public abstract class AutomaticNodalDistribution {
   protected abstract void computeDomainLimits();
 
   /**
-   * 
+   * Returns true if domainLimits is empty. False if otherwise.
    * @return true if domainLimits is empty. False if otherwise.
    */
   public boolean isDomainLimitsEmpty() {
@@ -127,6 +129,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
+   * Returns the domainVertices.
    * @return the domainVertices
    */
   public List<IPoint3d> getDomainVertices() {
@@ -134,6 +137,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
+   * Sets the domainVertices.
    * @param domainVertices the domainVertices to set
    */
   public void setDomainVertices(List<IPoint3d> domainVertices) {
@@ -141,6 +145,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
+   * Sets DomainLimits.
    * @param domainLimits the domainLimits to set
    */
   public void setDomainLimits(List<Double> domainLimits) {
@@ -149,7 +154,6 @@ public abstract class AutomaticNodalDistribution {
 
   /**
    * The nodes of the domain, automatically distributed.
-   * 
    * @return the domainNodes
    */
   public List<Node> getDomainNodes() {
@@ -161,6 +165,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
+   * Sets DomainNodes.
    * @param domainNodes the domainNodes to set
    */
   public void setDomainNodes(List<Node> domainNodes) {
@@ -168,6 +173,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
+   * Returns the innerNodes.
    * @return the innerNodes
    */
   public List<Node> getInnerNodes() {
@@ -175,6 +181,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
+   * Sets the innerNodes.
    * @param innerNodes the innerNodes to set
    */
   public void setInnerNodes(List<Node> innerNodes) {
@@ -182,6 +189,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
+   * Returns the outerNodes.
    * @return the outerNodes
    */
   public List<Node> getOuterNodes() {
@@ -189,6 +197,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
+   * Sets the outerNodes.
    * @param outerNodes the outerNodes to set
    */
   public void setOuterNodes(List<Node> outerNodes) {
@@ -196,6 +205,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
+   * Returns the label.
    * @return the label
    */
   public String getLabel() {
@@ -203,6 +213,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
+   * Sets the label.
    * @param label the label to set
    */
   public void setLabel(String label) {
@@ -210,9 +221,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
-   * The distance between two nodes in the X direction, valid to cartesian
-   * regular distribution.
-   * 
+   * The distance between two nodes in the X direction, valid to cartesian regular distribution.
    * @return the dx
    */
   public double getDx() {
@@ -220,9 +229,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
-   * The distance between two nodes in the X direction, valid to cartesian
-   * regular distribution.
-   * 
+   * The distance between two nodes in the X direction, valid to cartesian regular distribution.
    * @param dx the dx to set
    */
   public void setDx(double dx) {
@@ -230,9 +237,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
-   * The distance between two nodes in the Y direction, valid to cartesian
-   * regular distribution.
-   * 
+   * The distance between two nodes in the Y direction, valid to cartesian regular distribution.
    * @return the dy
    */
   public double getDy() {
@@ -240,9 +245,7 @@ public abstract class AutomaticNodalDistribution {
   }
 
   /**
-   * The distance between two nodes in the Y direction, valid to cartesian
-   * regular distribution.
-   * 
+   * The distance between two nodes in the Y direction, valid to cartesian regular distribution.
    * @param dy the dy to set
    */
   public void setDy(double dy) {
@@ -251,7 +254,6 @@ public abstract class AutomaticNodalDistribution {
 
   /**
    * The number of nodes that there is on a domain border.
-   * 
    * @return the borderNodesNumber
    */
   public List<Integer> getBorderNodesNumber() {
@@ -260,7 +262,6 @@ public abstract class AutomaticNodalDistribution {
 
   /**
    * The number of nodes that there is on a domain border.
-   * 
    * @param borderNodesNumber the borderNodesNumber to set
    */
   public void setBorderNodesNumber(List<Integer> borderNodesNumber) {

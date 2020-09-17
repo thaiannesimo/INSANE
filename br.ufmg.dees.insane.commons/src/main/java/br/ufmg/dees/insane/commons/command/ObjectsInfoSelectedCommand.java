@@ -45,8 +45,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
 /**
- * A command to show the info of the selected vertices and/or edges and/or
- * faces.
+ * A command to show the info of the selected vertices and/or edges and/or faces.
  * 
  * @author Vilela, Carlos Henrique Belem
  * @since 11 fev 2009
@@ -74,7 +73,7 @@ public class ObjectsInfoSelectedCommand implements Command {
     this.intFrame = parent;
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     this.hasFaces = hasFaces;
     this.execute();
@@ -160,19 +159,19 @@ public class ObjectsInfoSelectedCommand implements Command {
     if (hasFaces) {
       if (fList.size() != 0) {
         for (int f = 0; f < fList.size(); f++) {
-          String vID = "";
+          String vId = "";
           for (int a = 0; a < dataStructure.getVertices(fList.get(f)).size(); a++) {
             String temp = dataStructure.getVertices(fList.get(f)).get(a).getId();
             if (temp != null) {
-              vID = vID + temp + ", ";
+              vId = vId + temp + ", ";
             }
           }
-          String eID = "";
+          String eId = "";
           for (int b = 0; b < dataStructure.getEdges(fList.get(f)).size(); b++) {
-            eID = eID + dataStructure.getEdges(fList.get(f)).get(b).getId() + ", ";
+            eId = eId + dataStructure.getEdges(fList.get(f)).get(b).getId() + ", ";
           }
-          info += "Face " + fList.get(f).getId() + bundle.getString("cmdOIS15") + eID + bundle.getString("cmdOIS16")
-              + vID + ".\n";
+          info += "Face " + fList.get(f).getId() + bundle.getString("cmdOIS15") + eId + bundle.getString("cmdOIS16")
+              + vId + ".\n";
         }
       }
     }

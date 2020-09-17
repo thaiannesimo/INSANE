@@ -28,14 +28,13 @@ package br.ufmg.dees.insane.persistence;
 
 /**
  * A class that represents a Q16 sub-parametric element.
- * 
  * @author Lapo Gori
  * @since december 2014
- *
  */
 public class SubQ16 extends SubParametricQuadrilateral {
 
   /**
+   * Constructor.
    * @param nNodes number of nodes
    */
   public SubQ16(int nNodes) {
@@ -105,4 +104,5 @@ public class SubQ16 extends SubParametricQuadrilateral {
     setInternalNode("16", -1. / 3, 1. / 3);
 
   }
+  
 }

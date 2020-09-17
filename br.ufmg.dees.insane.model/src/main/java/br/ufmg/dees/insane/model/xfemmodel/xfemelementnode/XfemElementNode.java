@@ -42,8 +42,8 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
+ * XfemElementNode.
  * @author Kelson Wolff
- * 
  */
 public class XfemElementNode extends ElementNode {
 
@@ -60,6 +60,7 @@ public class XfemElementNode extends ElementNode {
   public static final String IS_UPDATED = "IS_UPDATED";
 
   /**
+   * Constructor.
    * @param n node
    */
   public XfemElementNode(Node n) {
@@ -67,13 +68,14 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
-   * 
+   * Constructor.
    */
   public XfemElementNode() {
     super();
   }
 
   /**
+   * getElementsThatIbelongTo.
    * @return Returns the elementsThatIbelongTo.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -85,6 +87,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * setElementsThatIbelongTo.
    * @param element elementsThatIbelongTo The elementsThatIbelongTo to set.
    */
   @SuppressWarnings({ "rawtypes", "unchecked" })
@@ -96,6 +99,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * isUpdated.
    * @return Returns the isUpdated.
    */
   @SuppressWarnings("unchecked")
@@ -107,6 +111,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * setUpdated.
    * @param isUpdated The isUpdated to set.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -126,6 +131,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * getIsEnriched.
    * @return Returns the isEnriched.
    */
   @SuppressWarnings("unchecked")
@@ -137,6 +143,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * setIsEnriched.
    * @param isEnriched The isEnriched to set.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -148,6 +155,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * getEnrichmentItemListOfNode.
    * @return Returns the enrichmentitemListOfNode.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -159,6 +167,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * setEnrichmentItemListOfNode.
    * @param enrichmentitemListOfNode The enrichmentitemListOfNode to set.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -170,9 +179,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
-   * Adds the provided enrichmentitem at the List of Enrichment Items that
-   * belong to this XFEMElementNode.
-   * 
+   * Adds the provided enrichment item at the List of Enrichment Items that belong to this XFEMElementNode.
    * @param enrichmentitem The provided Enrichment Item.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -195,19 +202,16 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
-   * Verifies if the list of Enrichment Items of this Node contains both a
-   * CrackTip and a CrackInterior then remove the CrackInterior from the list.
+   * Verifies if the list of Enrichment Items of this Node contains both a CrackTip and a CrackInterior then remove the
+   * CrackInterior from the list.
    */
   public void resolveConflictsInEnrichment() {
 
   }
 
   /**
-   * Returns true if this XFEMElementNode is enriched by the step function and
-   * false if it isn't.
-   * 
-   * @return True if this XFEMElementNode is enriched by the step function and
-   *         false if it isn't.
+   * Returns true if this XFEMElementNode is enriched by the step function and false if it isn't.
+   * @return True if this XFEMElementNode is enriched by the step function and false if it isn't.
    */
   public boolean isStepEnriched() {
     if (this.getIsEnriched()) {
@@ -233,11 +237,9 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
-   * If this XFEMElementNode is enriched with EnrichmentItem enrItem, then
-   * insert enrItem into the list of Enrichment Items and insert this
-   * XFEMElementNode into the list of enriched nodes belonging to provided
-   * XFemModel model. Also sets member isEnriched equals to 1.
-   * 
+   * If this XFEMElementNode is enriched with EnrichmentItem enrItem, then insert enrItem into the list of Enrichment
+   * Items and insert this XFEMElementNode into the list of enriched nodes belonging to provided XFemModel model. Also
+   * sets member isEnriched equals to 1.
    * @param enrItem The provided Enrichment Item.
    * @param model The provided XFemModel.
    */
@@ -253,9 +255,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
-   * Removes the provided EnrichmentItem enrItem from enrichmentitemListOfNode
-   * member.
-   * 
+   * Removes the provided EnrichmentItem enrItem from enrichmentitemListOfNode member.
    * @param enrItem The provided Enrichment Item.
    */
   public void deleteEnrichmentItem(EnrichmentItem enrItem) {
@@ -263,7 +263,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
-   * 
+   * resolveLinearDependency.
    * @param enrItem The provided Enrichment Item.
    * @param model model
    */
@@ -325,17 +325,13 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
-   * If this Node is enriched, then adds the new degrees of freedom at this
-   * Node.
+   * If this Node is enriched, then adds the new degrees of freedom at this Node.
    */
   @SuppressWarnings("rawtypes")
   public void update() {
     if (this.isUpdated()) {
       // Adds new DOF labels to Node
       Node node = this.getNode();
-      PointValues stdDofLabels = new StringPointValues();
-      PointValues enrDofLabels = new StringPointValues();
-      PointValues newDofLabels = new StringPointValues();
 
       ArrayList<String> stdDofLbls = new ArrayList<String>();
       stdDofLbls.addAll(node.getNodeValues(Node.DOF_LABELS).getStringPointValue());
@@ -355,8 +351,11 @@ public class XfemElementNode extends ElementNode {
         newDofLbls.add(enrDofLbls.get(j));
       }
 
+      PointValues stdDofLabels = new StringPointValues();
       stdDofLabels.setPointValueAsString(stdDofLbls);
+      PointValues enrDofLabels = new StringPointValues();
       enrDofLabels.setPointValueAsString(enrDofLbls);
+      PointValues newDofLabels = new StringPointValues();
       newDofLabels.setPointValueAsString(newDofLbls);
 
       if (node.nodeValuesContainsKey(Node.DOF_LABELS)) {
@@ -485,6 +484,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * setUnenriched.
    * @param model model
    */
   public void setUnenriched(XFemModel model) {
@@ -537,25 +537,21 @@ public class XfemElementNode extends ElementNode {
 
   /**
    * Gets the number of standard degrees of freedom associated with this node.
-   * 
-   * @return The number of standard degrees of freedom associated with this
-   *         node.
+   * @return The number of standard degrees of freedom associated with this node.
    */
-  public int getNumberOfStandardDOFs() {
+  public int getNumberOfStandardDofs() {
     Node node = this.getNode();
     if (this.getIsEnriched() && node.nodeValuesContainsKey(XfemElementNode.STANDARD_DOF_LABELS)) {
       PointValues pv = this.getNodeValues(XfemElementNode.STANDARD_DOF_LABELS);
       if (pv.getSize() != 2) {
-        System.out.println("O ERRO EST� NA CLASSE XFEMElementNode NO M�TODO getNumberOfStandardDOFs NO NO "
-            + this.getLabel() + " LOOP 1 - PV.SIZE = " + pv.getSize());
+        System.out.println("O ERRO EST� NA CLASSE XFEMElementNode NO M�TODO getNumberOfStandardDOFs NO NO " + this.getLabel() + " LOOP 1 - PV.SIZE = " + pv.getSize());
         return 2;
       } else {
         return pv.getSize();
       }
     } else {
       if (this.getNumberOfDegreesOfFreedom() != 2) {
-        System.out.println("O ERRO EST� NA CLASSE XFEMElementNode NO M�TODO getNumberOfStandardDOFs NO NO "
-            + this.getLabel() + " LOOP 2 - PV.SIZE = " + this.getNumberOfDegreesOfFreedom());
+        System.out.println("O ERRO EST� NA CLASSE XFEMElementNode NO M�TODO getNumberOfStandardDOFs NO NO " + this.getLabel() + " LOOP 2 - PV.SIZE = " + this.getNumberOfDegreesOfFreedom());
         return 2;
       } else {
         return (this.getNumberOfDegreesOfFreedom());
@@ -565,13 +561,10 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
-   * Gets the number of additional degrees of freedom associated with this node
-   * when it is enriched.
-   * 
-   * @return The number of additional degrees of freedom associated with this
-   *         node.
+   * Gets the number of additional degrees of freedom associated with this node when it is enriched.
+   * @return The number of additional degrees of freedom associated with this node.
    */
-  public int getNumberOfEnrichedDOFs() {
+  public int getNumberOfEnrichedDofs() {
     Node node = this.getNode();
     if (this.getIsEnriched() && node.nodeValuesContainsKey(XfemElementNode.ENRICHED_DOF_LABELS)) {
       PointValues pv = this.getNodeValues(XfemElementNode.ENRICHED_DOF_LABELS);
@@ -582,6 +575,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * getPosition.
    * @return Returns the Position in regard of crack.
    */
   @SuppressWarnings("unchecked")
@@ -593,6 +587,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * setPosition.
    * @param position Sets the Position in regard of crack.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -604,6 +599,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * isEnrichable.
    * @return true or false
    */
   @SuppressWarnings("unchecked")
@@ -615,6 +611,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * isEnrichable.
    * @param value true or false
    */
   @SuppressWarnings({ "rawtypes", "unchecked" })
@@ -626,6 +623,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * getAreaInclusionCriterion.
    * @param tip tip
    * @return true or false
    */
@@ -667,7 +665,6 @@ public class XfemElementNode extends ElementNode {
 
   /**
    * Return the number of degress of freedom of this Node.
-   * 
    * @return The number of degrees of freedom.
    */
   public int getNumberOfDegreesOfFreedom() {

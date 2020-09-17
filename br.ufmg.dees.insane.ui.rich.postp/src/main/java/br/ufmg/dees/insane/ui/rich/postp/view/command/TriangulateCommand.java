@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -56,9 +57,9 @@ import java.util.ListIterator;
 public class TriangulateCommand implements Command {
 
   private GeneralInternalInterfacePostp intFrame;
-  private LinkedList<HalfEdgeDataStructure> hedts = new LinkedList<HalfEdgeDataStructure>();;
+  private LinkedList<HalfEdgeDataStructure> hedts = new LinkedList<HalfEdgeDataStructure>();
   private HalfEdgeDataStructure heModel;
-  private LinkedList<Face> faces;
+  private ArrayList<Face> faces;
   private boolean check = true;
 
   private double l = 5;
@@ -77,9 +78,8 @@ public class TriangulateCommand implements Command {
    */
   public void execute() {
     check = true;
-    Face face = ((PostpController) ((IView) this.intFrame.getView()).getController()).getFacesComposer()
-        .getSelectedFaces().get(0);
-    faces = ((PostpController) ((IView) this.intFrame.getView()).getController()).getFacesComposer().getSelectedFaces();
+    Face face = ((PostpController) ((IView) this.intFrame.getView()).getController()).getSelectedFacesList().get(0);
+    faces = ((PostpController) ((IView) this.intFrame.getView()).getController()).getSelectedFacesList();
 
     Iterator<Face> it = faces.iterator();
     while (it.hasNext()) {
@@ -140,7 +140,6 @@ public class TriangulateCommand implements Command {
    * Auxiliar method.
    * 
    * @param face a face.
-   * @return a list of vertices.
    * @param heModel the he model.
    */
   private LinkedList<Vertex> computeVertices(Face face, HalfEdgeDataStructure heModel) {
@@ -155,7 +154,7 @@ public class TriangulateCommand implements Command {
   }
 
   /**
-   * Auxiliar method.
+   * Auxiliary method.
    * 
    * @param face a face.
    * @return a list of vertices.
@@ -192,15 +191,12 @@ public class TriangulateCommand implements Command {
       double z = v1.getCoords().getZ() + 0.5 * (v2.getCoords().getZ() - v1.getCoords().getZ());
       Vertex v = new Vertex(v1.getId() + v2.getId() + "", new IPoint3d(x, y, z));
       res.add(v);
-      // System.out.println("Adicionou: " + v.getId());
     }
-    // System.out.println("Vertices da calculados: " + res.size());
-
     return res;
   }
 
   /**
-   * Auxiliar method.
+   * Auxiliary method.
    * 
    * @param faces faces list.
    * @param edges edges list.
@@ -296,7 +292,7 @@ public class TriangulateCommand implements Command {
   }
 
   /**
-   * Auxiliar method.
+   * Auxiliary method.
    * 
    * @param vrts a face.
    * @return a vertex.

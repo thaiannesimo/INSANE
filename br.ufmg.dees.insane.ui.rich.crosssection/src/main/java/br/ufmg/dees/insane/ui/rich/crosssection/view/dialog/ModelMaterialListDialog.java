@@ -76,7 +76,10 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
   private JButton btnClose;
-  private JButton btnAdd, btnRemove, btnModify, btnApply;
+  private JButton btnAdd;
+  private JButton btnRemove;
+  private JButton btnModify;
+  private JButton btnApply;
 
   private JPanel propertiesPanel;
 
@@ -107,7 +110,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     this.combinable = intFrame.getCombinable();
     this.materialsList = combinable.getMaterialsKeys();
     this.sectionsList = combinable.getDegenerationsKeys();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
     this.w = 500;
     columnName = new String[2];
@@ -156,14 +159,15 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns materialPanel.
    * @return materialPanel
    */
   private JPanel getMaterialListPanel() {
-    Dimension dimMaterialPanel = new Dimension(200, 220);
+
     Dimension dimPanelCombo = new Dimension(200, 60);
-    Dimension dimComboBox = new Dimension(180, 25);
-    Dimension dimPanelList = new Dimension(200, 160);
-    Dimension dimScrollPanel = new Dimension(180, 125);
+
+
+
 
     // ---------------------------------------------------------------------
 
@@ -179,6 +183,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     for (int i = 0; i < idMaterialList.size(); i++) {
       cmbMatMedia.addItem(idMaterialList.get(i));
     }
+    Dimension dimComboBox = new Dimension(180, 25);
     cmbMatMedia.setPreferredSize(dimComboBox);
     cmbMatMedia.setSelectedIndex(0);
 
@@ -189,6 +194,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     JPanel panel2 = new JPanel();
     panel2.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg2")));
     panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+    Dimension dimPanelList = new Dimension(200, 160);
     this.setDimensionComponent(panel2, dimPanelList);
 
     listPanel = new JList<String>(updatesMaterialNames());
@@ -219,12 +225,14 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
     listPanel.setForeground(new Color(0, 255, 0));
     listPanel.setBackground(new Color(0, 0, 0));
+    Dimension dimScrollPanel = new Dimension(180, 125);
     this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
     panel2.add(scrollPanel);
 
     // ----------------------------------------------------------------------
 
+    Dimension dimMaterialPanel = new Dimension(200, 220);
     JPanel materialPanel = new JPanel();
     materialPanel.setLayout(new BoxLayout(materialPanel, BoxLayout.Y_AXIS));
     this.setDimensionComponent(materialPanel, dimMaterialPanel);
@@ -236,14 +244,15 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns propertiesPanel.
    * @return propertiesPanel
    */
   private JPanel getPropertiesPanel() {
-    Dimension dimPanelC2 = new Dimension(290, 220);
 
     propertiesPanel = new JPanel();
     propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
     propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.X_AXIS));
+    Dimension dimPanelC2 = new Dimension(290, 220);
     this.setDimensionComponent(propertiesPanel, dimPanelC2);
 
     if (materialsList.isEmpty()) {
@@ -276,6 +285,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns panelButtons.
    * @return panelButtons
    */
   private JPanel getButtonsPanel() {

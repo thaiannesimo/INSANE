@@ -69,7 +69,7 @@ public class GraphicCommand implements Command {
   public void execute() {
     if (this.intFrame != null) {
       ArrayList<String> keys = new ArrayList<String>();
-      ArrayList<String> keysDG = new ArrayList<String>();
+      ArrayList<String> keysDg = new ArrayList<String>();
       this.model = this.intFrame.getModel();
 
       for (int i = 0; i < this.model.getVerticesList().size(); i++) {
@@ -114,8 +114,8 @@ public class GraphicCommand implements Command {
             String key = v.getKeys().get(j);
             if (v.getValue(key) instanceof Double) {
               // add the keys if only the keys wasn't add yet.
-              if (!this.checkKey(keysDG, key)) {
-                keysDG.add(key);
+              if (!this.checkKey(keysDg, key)) {
+                keysDg.add(key);
               }
             }
           }
@@ -124,33 +124,34 @@ public class GraphicCommand implements Command {
       }
 
       // degenerations list
-      String[] keysStringDG = new String[keysDG.size() + 1];
-      for (int k = 0; k < keysDG.size(); k++) {
-        keysStringDG[k] = keysDG.get(k);
+      String[] keysStringDg = new String[keysDg.size() + 1];
+      for (int k = 0; k < keysDg.size(); k++) {
+        keysStringDg[k] = keysDg.get(k);
       }
 
       this.vs = ((IView) this.intFrame.getView()).getViewState();
 
-      ArrayList<Object> aux = ((IView) ((GeneralInternalInterfacePostp) this.intFrame).getView()).getController()
-          .getSelections();
-      ArrayList<Vertex> selection = new ArrayList<Vertex>();
-      for (int i = 0; i < aux.size(); i++) {
-        if (aux.get(i) instanceof Vertex) {
-          selection.add((Vertex) aux.get(i));
-        }
-      }
+      // ArrayList<Object> aux = ((IView) ((GeneralInternalInterfacePostp)
+      // this.intFrame).getView()).getController().getSelections();
+      ArrayList<Vertex> selection = ((IView) ((GeneralInternalInterfacePostp) this.intFrame).getView()).getController().getSelectedVerticesList();
+      // for (int i = 0; i < aux.size(); i++) {
+      // if (aux.get(i) instanceof Vertex) {
+      // selection.add((Vertex) aux.get(i));
+      // }
+      // }
+      
       AddGraphicDialog dlg = new AddGraphicDialog(this.intFrame, this.vs);
       dlg.setPostpModel(this.postpModel);
       dlg.setKeysValues(keysString);
-      dlg.setKeysValuesDG(keysStringDG);
+      dlg.setKeysValuesDg(keysStringDg);
       dlg.setSelection(selection);
       dlg.init();
       if (selection.size() > 0) {
         if (selection.get(0).getId().contains("IP")) {
           dlg.getOnDegeneration().setSelected(true);
           dlg.getOnNodes().setSelected(false);
-          dlg.getxAxisValuesCombo().setModel(new DefaultComboBoxModel(keysStringDG));
-          dlg.getyAxisValuesCombo().setModel(new DefaultComboBoxModel(keysStringDG));
+          dlg.getxAxisValuesCombo().setModel(new DefaultComboBoxModel(keysStringDg));
+          dlg.getyAxisValuesCombo().setModel(new DefaultComboBoxModel(keysStringDg));
         } else {
           dlg.getOnDegeneration().setSelected(false);
           dlg.getOnNodes().setSelected(true);

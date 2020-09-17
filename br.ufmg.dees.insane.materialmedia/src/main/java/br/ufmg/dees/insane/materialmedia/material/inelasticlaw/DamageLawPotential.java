@@ -31,7 +31,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Potential Damage Law.
- * 
  * @author Samuel Silva Penna
  * @since September 2012
  */
@@ -55,7 +54,6 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
 
   /**
    * Constructs a DamageLaw Potential.
-   * 
    * @param parameters The parameters of the Inelastic Law
    */
   public DamageLawPotential(HashMap<String, Double> parameters) {
@@ -71,7 +69,6 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -85,7 +82,6 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param eps equivalente strain.
    * @return an secant material properties
    */
@@ -120,7 +116,6 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
 
   /**
    * Return an specified tangent material properties.
-   * 
    * @param eps equivalente strain.
    * @return an tangent material properties
    */
@@ -132,8 +127,7 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
         dw = 0.0;
       }
       if (eps > k0) {
-        dw = -b * Math.pow(k0 / eps, b - 1.0) * (-k0 / (eps * eps)) * Math.pow((kf - eps) / (kf - k0), a)
-            - Math.pow(k0 / eps, b) * a * Math.pow((kf - eps) / (kf - k0), a - 1.0) * (-1.0 / (kf - k0));
+        dw = -b * Math.pow(k0 / eps, b - 1.0) * (-k0 / (eps * eps)) * Math.pow((kf - eps) / (kf - k0), a) - Math.pow(k0 / eps, b) * a * Math.pow((kf - eps) / (kf - k0), a - 1.0) * (-1.0 / (kf - k0));
       }
     }
     if (eps < 0.0) {
@@ -154,7 +148,6 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the alpha the double.
    */
   public double getA() {
@@ -163,7 +156,6 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to alpha.
-   * 
    * @param alpha the alpha to set
    */
   public void setA(double alpha) {
@@ -172,7 +164,6 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the betha the double.
    */
   public double getB() {
@@ -181,7 +172,6 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to betha.
-   * 
    * @param betha the betha to set
    */
   public void setB(double betha) {
@@ -190,7 +180,6 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the kappa the double.
    */
   public double getK0() {
@@ -199,7 +188,6 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to kappa.
-   * 
    * @param kappa the kappa to set
    */
   public void setK0(double kappa) {
@@ -208,7 +196,6 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the kappa the double.
    */
   public double getKf() {
@@ -217,7 +204,6 @@ public class DamageLawPotential extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to kappa.
-   * 
    * @param kappa the kappa to set
    */
   public void setKf(double kappa) {

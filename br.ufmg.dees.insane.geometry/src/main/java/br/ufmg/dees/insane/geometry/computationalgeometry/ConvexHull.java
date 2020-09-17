@@ -34,30 +34,12 @@ import java.util.ListIterator;
 import java.util.Vector;
 
 /**
- * @author Penna,S.S. & Pitangueira, Roque
- * @since 19/10/2006
- * 
- *        ConvexHull.java
- * 
+ * ConvexHull.
  *        Adapted from Sedgewick, Algorithms And FreeMind - A Program for
  *        creating and viewing Mindmaps Copyright (C) 2000-2001 Joerg Mueller
  *        joergmueller@bigfoot.com See COPYING for Details
- *
- *        This program is free software; you can redistribute it and/or modify
- *        it under the terms of the GNU General Public License as published by
- *        the Free Software Foundation; either version 2 of the License, or (at
- *        your option) any later version.
- *
- *        This program is distributed in the hope that it will be useful, but
- *        WITHOUT ANY WARRANTY; without even the implied warranty of
- *        MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- *        General Public License for more details.
- *
- *        You should have received a copy of the GNU General Public License
- *        along with this program; if not, write to the Free Software
- *        Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307,
- *        USA.
- * 
+ * @author Penna,S.S. & Pitangueira, Roque
+ * @since 19/10/2006
  */
 public final class ConvexHull {
 
@@ -77,11 +59,10 @@ public final class ConvexHull {
    * @return An integer.
    */
   private int ccw(Point2D.Double p0, Point2D.Double p1, Point2D.Double p2) {
-    double dx1, dx2, dy1, dy2;
-    dx1 = p1.x - p0.x;
-    dy1 = p1.y - p0.y;
-    dx2 = p2.x - p0.x;
-    dy2 = p2.y - p0.y;
+    double dx1 = p1.x - p0.x;
+    double dy1 = p1.y - p0.y;
+    double dx2 = p2.x - p0.x;
+    double dy2 = p2.y - p0.y;
     double comp = dx1 * dy2 - dy1 * dx2;
     if (comp > 0) {
       return 1;
@@ -135,14 +116,12 @@ public final class ConvexHull {
         return -1;
       }
       // here, the points are collinear with p0 (i.e. p0,p1,p2 are on one line).
-      // So we reverse the compare relation to get that nearer points are
-      // greater.
+      // So we reverse the compare relation to get that nearer points are greater.
       // we take the point that is nearer to p0:
-      double dx1, dx2, dy1, dy2;
-      dx1 = ((Point2D.Double) p1).x - (p0).x;
-      dy1 = ((Point2D.Double) p1).y - (p0).y;
-      dx2 = ((Point2D.Double) p2).x - (p0).x;
-      dy2 = ((Point2D.Double) p2).y - (p0).y;
+      double dx1 = ((Point2D.Double) p1).x - (p0).x;
+      double dy1 = ((Point2D.Double) p1).y - (p0).y;
+      double dx2 = ((Point2D.Double) p2).x - (p0).x;
+      double dy2 = ((Point2D.Double) p2).y - (p0).y;
       double comp2 = (dx1 * dx1 + dy1 * dy1) - (dx2 * dx2 + dy2 * dy2);
       if (comp2 > 0) {
         return -1;
@@ -161,12 +140,11 @@ public final class ConvexHull {
      * @return The angle.
      */
     private double theta(Point2D.Double p1, Point2D.Double p2) {
-      double dx, dy, ax, ay;
       double t;
-      dx = p2.x - p1.x;
-      ax = Math.abs(dx);
-      dy = p2.y - p1.y;
-      ay = Math.abs(dy);
+      double dx = p2.x - p1.x;
+      double ax = Math.abs(dx);
+      double dy = p2.y - p1.y;
+      double ay = Math.abs(dy);
       if ((dx == 0) && (dy == 0)) {
         t = 0;
       } else {
@@ -210,8 +188,8 @@ public final class ConvexHull {
    * @return The convex hull.
    */
   private Vector<Point2D> doGraham(Vector<Point2D> points) {
-    int i, min, m;
-    Point2D.Double t;
+    int i;
+    int min;
     min = 0;
     // search for minimum:
     for (i = 1; i < points.size(); ++i) {
@@ -227,15 +205,14 @@ public final class ConvexHull {
       }
     }
     // swap:
-    t = (Point2D.Double) points.get(0);
+    Point2D.Double t = (Point2D.Double) points.get(0);
     points.set(0, points.get(min));
     points.set(min, t);
     ThetaComparator comp = new ThetaComparator((Point2D.Double) points.get(0));
     Collections.sort(points, comp);
     points.add(0, new Point2D.Double(((Point2D.Double) points.get(points.size() - 1)).x,
-        ((Point2D.Double) points.get(points.size() - 1)).y)); // the first is
-                                                              // the last.
-    m = 3;
+        ((Point2D.Double) points.get(points.size() - 1)).y)); // the first is the last.
+    int m = 3;
     for (i = 4; i < points.size(); ++i) {
       while (ccw((Point2D.Double) points.get(m), (Point2D.Double) points.get(m - 1),
           (Point2D.Double) points.get(i)) >= 0) {

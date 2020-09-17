@@ -48,8 +48,8 @@ import java.util.Date;
 import java.util.LinkedList;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * TransfiniteMapping class.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since September, 2014.
  */
 public class TransfiniteMapping extends Mesh {
@@ -71,6 +71,7 @@ public class TransfiniteMapping extends Mesh {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -78,6 +79,7 @@ public class TransfiniteMapping extends Mesh {
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -85,6 +87,7 @@ public class TransfiniteMapping extends Mesh {
   }
 
   /**
+   * Returns outerEdges.
    * @return outerEdges
    */
   public LinkedList<Edge> getOuterEdges() {
@@ -92,7 +95,8 @@ public class TransfiniteMapping extends Mesh {
   }
 
   /**
-   * @param outerEdges
+   * Sets outerEdges.
+   * @param outerEdges outerEdges
    */
   public void setOuterEdges(LinkedList<Edge> outerEdges) {
     this.outerEdges = outerEdges;
@@ -111,6 +115,7 @@ public class TransfiniteMapping extends Mesh {
       if ((originalDataStructure.getFacesList().get(i).getLoopList().size() == 1) && ((originalDataStructure
           .getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size() == 3)
           || (originalDataStructure.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size() == 4))) {
+        //does nothing
       } else {
         ok = false;
       }
@@ -248,10 +253,7 @@ public class TransfiniteMapping extends Mesh {
 
           }
 
-          int d = Divisions.getNumberOfDivisions(face.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
-
-          double[] d1, d2, d3;
-
+          double[] d1;
           d1 = Divisions.getReferences(face.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
           if (invertList[0]) {
             double aux = d1[0];
@@ -259,6 +261,7 @@ public class TransfiniteMapping extends Mesh {
             d1[1] = aux;
           }
 
+          double[] d2;
           d2 = Divisions.getReferences(face.getLoopList().getFirst().getHalfEdgeList().get(1).getEdge());
           if (invertList[1]) {
             double aux = d2[0];
@@ -266,6 +269,7 @@ public class TransfiniteMapping extends Mesh {
             d2[1] = aux;
           }
 
+          double[] d3;
           d3 = Divisions.getReferences(face.getLoopList().getFirst().getHalfEdgeList().get(2).getEdge());
           if (invertList[2]) {
             double aux = d3[0];
@@ -274,6 +278,7 @@ public class TransfiniteMapping extends Mesh {
           }
 
           Trilinear constructor = new Trilinear(this);
+          int d = Divisions.getNumberOfDivisions(face.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
           constructor.generateMesh(curveList[0], d1, curveList[1], d2, curveList[2], d3, d);
 
           newDataStructure = constructor.getDataStructure();
@@ -424,11 +429,7 @@ public class TransfiniteMapping extends Mesh {
 
           }
 
-          int h = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
-          int v = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(1).getEdge());
-
-          double[] d1, d2, d3, d4;
-
+          double[] d1;
           d1 = Divisions.getReferences(faceAux.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
           if (invertList[0]) {
             double aux = d1[0];
@@ -436,6 +437,7 @@ public class TransfiniteMapping extends Mesh {
             d1[1] = aux;
           }
 
+          double[] d2;
           d2 = Divisions.getReferences(faceAux.getLoopList().getFirst().getHalfEdgeList().get(1).getEdge());
           if (invertList[1]) {
             double aux = d2[0];
@@ -443,6 +445,7 @@ public class TransfiniteMapping extends Mesh {
             d2[1] = aux;
           }
 
+          double[] d3;
           d3 = Divisions.getReferences(faceAux.getLoopList().getFirst().getHalfEdgeList().get(2).getEdge());
           if (invertList[2]) {
             double aux = d3[0];
@@ -450,6 +453,7 @@ public class TransfiniteMapping extends Mesh {
             d3[1] = aux;
           }
 
+          double[] d4;
           d4 = Divisions.getReferences(faceAux.getLoopList().getFirst().getHalfEdgeList().get(3).getEdge());
           if (invertList[3]) {
             double aux = d4[0];
@@ -458,6 +462,8 @@ public class TransfiniteMapping extends Mesh {
           }
 
           Bilinear constructor = new Bilinear(this);
+          int h = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
+          int v = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(1).getEdge());
           constructor.generateMesh(curveList[0], d1, curveList[1], d2, curveList[2], d3, curveList[3], d4, h, v);
 
           newDataStructure = constructor.getDataStructure();

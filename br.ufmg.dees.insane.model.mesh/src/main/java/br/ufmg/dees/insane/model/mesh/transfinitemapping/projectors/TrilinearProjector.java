@@ -30,8 +30,8 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * TrilinearProjector class.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since September, 2014.
  */
 public class TrilinearProjector extends Projector {
@@ -71,7 +71,9 @@ public class TrilinearProjector extends Projector {
     double v = ((double) j) / d;
     double w = ((double) k) / d;
 
-    double x, y, z;
+    double x;
+    double y;
+    double z;
 
     if (u == 1) {
 

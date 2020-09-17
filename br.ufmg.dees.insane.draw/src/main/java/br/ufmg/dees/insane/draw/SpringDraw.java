@@ -38,6 +38,7 @@ import java.awt.Shape;
 import java.util.ArrayList;
 
 /**
+ * SpringDraw class.
  * @author Samuel Penna, Debora Cordeiro
  * @since September 2009
  */
@@ -48,7 +49,7 @@ public abstract class SpringDraw extends Draw {
   /**
    * Inner class DX.
    */
-  public static class DX extends SpringDraw {
+  public static class Dx extends SpringDraw {
 
     /**
      * Constructor.
@@ -57,7 +58,7 @@ public abstract class SpringDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public DX(IPoint3d vo, IView view, Object represents) {
+    public Dx(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -65,33 +66,6 @@ public abstract class SpringDraw extends Draw {
 
     @Override
     public void draw(GL2 gl) {
-      // delta value;
-      double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
-
-      // computing the points of this draw
-      IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-      IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY(), this.getVo().getZ());
-      IPoint3d p2 = new IPoint3d(this.getVo().getX() - 1.5 * delta / 3.0, this.getVo().getY() - delta / 3.0,
-          this.getVo().getZ());
-      IPoint3d p3 = new IPoint3d(this.getVo().getX() - 2.0 * delta / 3.0, this.getVo().getY() + delta / 3.0,
-          this.getVo().getZ());
-      IPoint3d p4 = new IPoint3d(this.getVo().getX() - 2.5 * delta / 3.0, this.getVo().getY() - delta / 3.0,
-          this.getVo().getZ());
-      IPoint3d p5 = new IPoint3d(this.getVo().getX() - 3.0 * delta / 3.0, this.getVo().getY() + delta / 3.0,
-          this.getVo().getZ());
-      IPoint3d p6 = new IPoint3d(this.getVo().getX() - 3.5 * delta / 3.0, this.getVo().getY() - delta / 3.0,
-          this.getVo().getZ());
-      IPoint3d p7 = new IPoint3d(this.getVo().getX() - 4.0 * delta / 3.0, this.getVo().getY(), this.getVo().getZ());
-      IPoint3d p8 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY(), this.getVo().getZ());
-
-      IPoint3d p9 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY() - delta / 3.0,
-          this.getVo().getZ() + delta / 3.0);
-      IPoint3d p10 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY() + delta / 3.0,
-          this.getVo().getZ() + delta / 3.0);
-      IPoint3d p11 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY() + delta / 3.0,
-          this.getVo().getZ() - delta / 3.0);
-      IPoint3d p12 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY() - delta / 3.0,
-          this.getVo().getZ() - delta / 3.0);
 
       Color color1 = new Color(10, 50, 200);
       float[] colors1 = new float[3];
@@ -102,6 +76,18 @@ public abstract class SpringDraw extends Draw {
       gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
+
+      // computing the points of this draw
+      double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
+      IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+      IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY(), this.getVo().getZ());
+      IPoint3d p2 = new IPoint3d(this.getVo().getX() - 1.5 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+      IPoint3d p3 = new IPoint3d(this.getVo().getX() - 2.0 * delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ());
+      IPoint3d p4 = new IPoint3d(this.getVo().getX() - 2.5 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+      IPoint3d p5 = new IPoint3d(this.getVo().getX() - 3.0 * delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ());
+      IPoint3d p6 = new IPoint3d(this.getVo().getX() - 3.5 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+      IPoint3d p7 = new IPoint3d(this.getVo().getX() - 4.0 * delta / 3.0, this.getVo().getY(), this.getVo().getZ());
+      IPoint3d p8 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY(), this.getVo().getZ());
 
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor3f(colors1[0], colors1[1], colors1[2]);
@@ -116,6 +102,11 @@ public abstract class SpringDraw extends Draw {
       gl.glVertex3d(p8.getX(), p8.getY(), p8.getZ());
       gl.glEnd();
       gl.glFlush();
+
+      IPoint3d p9 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() + delta / 3.0);
+      IPoint3d p10 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() + delta / 3.0);
+      IPoint3d p11 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() - delta / 3.0);
+      IPoint3d p12 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() - delta / 3.0);
 
       // bottom
       gl.glBegin(GL2.GL_POLYGON);
@@ -145,7 +136,7 @@ public abstract class SpringDraw extends Draw {
   /**
    * Inner class DY.
    */
-  public static class DY extends SpringDraw {
+  public static class Dy extends SpringDraw {
 
     /**
      * Constructor.
@@ -154,7 +145,7 @@ public abstract class SpringDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public DY(IPoint3d vo, IView view, Object represents) {
+    public Dy(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -162,33 +153,6 @@ public abstract class SpringDraw extends Draw {
 
     @Override
     public void draw(GL2 gl) {
-      // delta value;
-      double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
-
-      // computing the points of this draw
-      IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-      IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ());
-      IPoint3d p2 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 1.5 * delta / 3.0,
-          this.getVo().getZ());
-      IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 2.0 * delta / 3.0,
-          this.getVo().getZ());
-      IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 2.5 * delta / 3.0,
-          this.getVo().getZ());
-      IPoint3d p5 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 3.0 * delta / 3.0,
-          this.getVo().getZ());
-      IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 3.5 * delta / 3.0,
-          this.getVo().getZ());
-      IPoint3d p7 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 4.0 * delta / 3.0, this.getVo().getZ());
-      IPoint3d p8 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 4.5 * delta / 3.0, this.getVo().getZ());
-
-      IPoint3d p9 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 4.5 * delta / 3.0,
-          this.getVo().getZ() + delta / 3.0);
-      IPoint3d p10 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 4.5 * delta / 3.0,
-          this.getVo().getZ() + delta / 3.0);
-      IPoint3d p11 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 4.5 * delta / 3.0,
-          this.getVo().getZ() - delta / 3.0);
-      IPoint3d p12 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 4.5 * delta / 3.0,
-          this.getVo().getZ() - delta / 3.0);
 
       Color color1 = new Color(180, 15, 15);
       float[] colors1 = new float[3];
@@ -199,6 +163,18 @@ public abstract class SpringDraw extends Draw {
       gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
+
+      // computing the points of this draw
+      double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
+      IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+      IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+      IPoint3d p2 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 1.5 * delta / 3.0, this.getVo().getZ());
+      IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 2.0 * delta / 3.0, this.getVo().getZ());
+      IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 2.5 * delta / 3.0, this.getVo().getZ());
+      IPoint3d p5 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 3.0 * delta / 3.0, this.getVo().getZ());
+      IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 3.5 * delta / 3.0, this.getVo().getZ());
+      IPoint3d p7 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 4.0 * delta / 3.0, this.getVo().getZ());
+      IPoint3d p8 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 4.5 * delta / 3.0, this.getVo().getZ());
 
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor3f(colors1[0], colors1[1], colors1[2]);
@@ -214,6 +190,11 @@ public abstract class SpringDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      IPoint3d p9 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 4.5 * delta / 3.0, this.getVo().getZ() + delta / 3.0);
+      IPoint3d p10 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 4.5 * delta / 3.0, this.getVo().getZ() + delta / 3.0);
+      IPoint3d p11 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 4.5 * delta / 3.0, this.getVo().getZ() - delta / 3.0);
+      IPoint3d p12 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 4.5 * delta / 3.0, this.getVo().getZ() - delta / 3.0);
+      
       // bottom
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 1.0f);
@@ -241,7 +222,7 @@ public abstract class SpringDraw extends Draw {
   /**
    * Inner class DZ.
    */
-  public static class DZ extends SpringDraw {
+  public static class Dz extends SpringDraw {
 
     /**
      * Constructor.
@@ -250,7 +231,7 @@ public abstract class SpringDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public DZ(IPoint3d vo, IView view, Object represents) {
+    public Dz(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -258,33 +239,6 @@ public abstract class SpringDraw extends Draw {
 
     @Override
     public void draw(GL2 gl) {
-      // delta value;
-      double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
-
-      // computing the points of this draw
-      IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-      IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - delta / 3.0);
-      IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0,
-          this.getVo().getZ() - 1.5 * delta / 3.0);
-      IPoint3d p3 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 3.0,
-          this.getVo().getZ() - 2.0 * delta / 3.0);
-      IPoint3d p4 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0,
-          this.getVo().getZ() - 2.5 * delta / 3.0);
-      IPoint3d p5 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 3.0,
-          this.getVo().getZ() - 3.0 * delta / 3.0);
-      IPoint3d p6 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0,
-          this.getVo().getZ() - 3.5 * delta / 3.0);
-      IPoint3d p7 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - 4.0 * delta / 3.0);
-      IPoint3d p8 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - 4.5 * delta / 3.0);
-
-      IPoint3d p9 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - delta / 3.0,
-          this.getVo().getZ() - 4.5 * delta / 3.0);
-      IPoint3d p10 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() + delta / 3.0,
-          this.getVo().getZ() - 4.5 * delta / 3.0);
-      IPoint3d p11 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() + delta / 3.0,
-          this.getVo().getZ() - 4.5 * delta / 3.0);
-      IPoint3d p12 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - delta / 3.0,
-          this.getVo().getZ() - 4.5 * delta / 3.0);
 
       Color color1 = new Color(15, 180, 15);
       float[] colors1 = new float[3];
@@ -295,6 +249,18 @@ public abstract class SpringDraw extends Draw {
       gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
+
+      // computing the points of this draw
+      double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
+      IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+      IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - delta / 3.0);
+      IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 1.5 * delta / 3.0);
+      IPoint3d p3 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 3.0, this.getVo().getZ() - 2.0 * delta / 3.0);
+      IPoint3d p4 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 2.5 * delta / 3.0);
+      IPoint3d p5 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 3.0, this.getVo().getZ() - 3.0 * delta / 3.0);
+      IPoint3d p6 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 3.5 * delta / 3.0);
+      IPoint3d p7 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - 4.0 * delta / 3.0);
+      IPoint3d p8 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - 4.5 * delta / 3.0);
 
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 1.0f);
@@ -310,6 +276,11 @@ public abstract class SpringDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      IPoint3d p9 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 4.5 * delta / 3.0);
+      IPoint3d p10 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() - 4.5 * delta / 3.0);
+      IPoint3d p11 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() - 4.5 * delta / 3.0);
+      IPoint3d p12 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 4.5 * delta / 3.0);
+      
       // bottom
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor3f(0.0f, 1.0f, 0.0f);
@@ -337,7 +308,7 @@ public abstract class SpringDraw extends Draw {
   /**
    * Inner class RX.
    */
-  public static class RX extends SpringDraw {
+  public static class Rx extends SpringDraw {
 
     /**
      * Constructor.
@@ -346,7 +317,7 @@ public abstract class SpringDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public RX(IPoint3d vo, IView view, Object represents) {
+    public Rx(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -374,11 +345,6 @@ public abstract class SpringDraw extends Draw {
       IPoint3d pf = new IPoint3d(pLast.getX(), pLast.getY(), pLast.getZ() + delta / 6.0);
       plist.add(pf);
 
-      IPoint3d p9 = new IPoint3d(pf.getX() + delta / 3.0, pf.getY() - delta / 3.0, pf.getZ());
-      IPoint3d p10 = new IPoint3d(pf.getX() + delta / 3.0, pf.getY() + delta / 3.0, pf.getZ());
-      IPoint3d p11 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() + delta / 3.0, pf.getZ());
-      IPoint3d p12 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() - delta / 3.0, pf.getZ());
-
       Color color = new Color(10, 50, 200);
       float[] colors = new float[3];
       color.getRGBColorComponents(colors);
@@ -397,6 +363,11 @@ public abstract class SpringDraw extends Draw {
 
       gl.glEnd();
       gl.glFlush();
+
+      IPoint3d p9 = new IPoint3d(pf.getX() + delta / 3.0, pf.getY() - delta / 3.0, pf.getZ());
+      IPoint3d p10 = new IPoint3d(pf.getX() + delta / 3.0, pf.getY() + delta / 3.0, pf.getZ());
+      IPoint3d p11 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() + delta / 3.0, pf.getZ());
+      IPoint3d p12 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() - delta / 3.0, pf.getZ());
 
       // bottom
       gl.glBegin(GL2.GL_POLYGON);
@@ -425,7 +396,7 @@ public abstract class SpringDraw extends Draw {
   /**
    * Inner class RXPlate.
    */
-  public static class RXPlate extends SpringDraw {
+  public static class RxPlate extends SpringDraw {
 
     /**
      * Constructor.
@@ -434,7 +405,7 @@ public abstract class SpringDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public RXPlate(IPoint3d vo, IView view, Object represents) {
+    public RxPlate(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -462,11 +433,6 @@ public abstract class SpringDraw extends Draw {
       IPoint3d pf = new IPoint3d(pLast.getX() + delta / 6.0, pLast.getY(), pLast.getZ());
       plist.add(pf);
 
-      IPoint3d p9 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() - delta / 3.0);
-      IPoint3d p10 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() + delta / 3.0);
-      IPoint3d p11 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() + delta / 3.0);
-      IPoint3d p12 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() - delta / 3.0);
-
       Color color = new Color(10, 50, 200);
       float[] colors = new float[3];
       color.getRGBColorComponents(colors);
@@ -486,6 +452,11 @@ public abstract class SpringDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      IPoint3d p9 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() - delta / 3.0);
+      IPoint3d p10 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() + delta / 3.0);
+      IPoint3d p11 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() + delta / 3.0);
+      IPoint3d p12 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() - delta / 3.0);
+      
       // bottom
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
@@ -513,7 +484,7 @@ public abstract class SpringDraw extends Draw {
   /**
    * Inner class RY.
    */
-  public static class RY extends SpringDraw {
+  public static class Ry extends SpringDraw {
 
     /**
      * Constructor.
@@ -522,7 +493,7 @@ public abstract class SpringDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public RY(IPoint3d vo, IView view, Object represents) {
+    public Ry(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -550,11 +521,6 @@ public abstract class SpringDraw extends Draw {
       IPoint3d pf = new IPoint3d(pLast.getX() + delta / 6.0, pLast.getY(), pLast.getZ());
       plist.add(pf);
 
-      IPoint3d p9 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() - delta / 3.0);
-      IPoint3d p10 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() + delta / 3.0);
-      IPoint3d p11 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() + delta / 3.0);
-      IPoint3d p12 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() - delta / 3.0);
-
       Color color = new Color(180, 15, 15);
       float[] colors = new float[3];
       color.getRGBColorComponents(colors);
@@ -574,6 +540,11 @@ public abstract class SpringDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      IPoint3d p9 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() - delta / 3.0);
+      IPoint3d p10 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() + delta / 3.0);
+      IPoint3d p11 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() + delta / 3.0);
+      IPoint3d p12 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() - delta / 3.0);
+      
       // bottom
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
@@ -601,7 +572,7 @@ public abstract class SpringDraw extends Draw {
   /**
    * Inner class RYPlate.
    */
-  public static class RYPlate extends SpringDraw {
+  public static class RyPlate extends SpringDraw {
 
     /**
      * Constructor.
@@ -610,7 +581,7 @@ public abstract class SpringDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public RYPlate(IPoint3d vo, IView view, Object represents) {
+    public RyPlate(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -638,11 +609,6 @@ public abstract class SpringDraw extends Draw {
       IPoint3d pf = new IPoint3d(pLast.getX(), pLast.getY(), pLast.getZ() + delta / 6.0);
       plist.add(pf);
 
-      IPoint3d p9 = new IPoint3d(pf.getX() + delta / 3.0, pf.getY() - delta / 3.0, pf.getZ());
-      IPoint3d p10 = new IPoint3d(pf.getX() + delta / 3.0, pf.getY() + delta / 3.0, pf.getZ());
-      IPoint3d p11 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() + delta / 3.0, pf.getZ());
-      IPoint3d p12 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() - delta / 3.0, pf.getZ());
-
       Color color = new Color(180, 15, 15);
       float[] colors = new float[3];
       color.getRGBColorComponents(colors);
@@ -662,6 +628,12 @@ public abstract class SpringDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      IPoint3d p9 = new IPoint3d(pf.getX() + delta / 3.0, pf.getY() - delta / 3.0, pf.getZ());
+      IPoint3d p10 = new IPoint3d(pf.getX() + delta / 3.0, pf.getY() + delta / 3.0, pf.getZ());
+      IPoint3d p11 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() + delta / 3.0, pf.getZ());
+      IPoint3d p12 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() - delta / 3.0, pf.getZ());
+
+      
       // bottom
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
@@ -689,7 +661,7 @@ public abstract class SpringDraw extends Draw {
   /**
    * Inner class RZ.
    */
-  public static class RZ extends SpringDraw {
+  public static class Rz extends SpringDraw {
 
     /**
      * Constructor.
@@ -698,7 +670,7 @@ public abstract class SpringDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public RZ(IPoint3d vo, IView view, Object represents) {
+    public Rz(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -726,11 +698,6 @@ public abstract class SpringDraw extends Draw {
       IPoint3d pf = new IPoint3d(pLast.getX() + delta / 6.0, pLast.getY(), pLast.getZ());
       plist.add(pf);
 
-      IPoint3d p9 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() + delta / 3.0);
-      IPoint3d p10 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() + delta / 3.0);
-      IPoint3d p11 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() - delta / 3.0);
-      IPoint3d p12 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() - delta / 3.0);
-
       Color color = new Color(15, 180, 15);
       float[] colors = new float[3];
       color.getRGBColorComponents(colors);
@@ -749,6 +716,11 @@ public abstract class SpringDraw extends Draw {
 
       gl.glEnd();
       gl.glFlush();
+
+      IPoint3d p9 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() + delta / 3.0);
+      IPoint3d p10 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() + delta / 3.0);
+      IPoint3d p11 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() - delta / 3.0);
+      IPoint3d p12 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() - delta / 3.0);
 
       // bottom
       gl.glBegin(GL2.GL_POLYGON);
@@ -775,6 +747,7 @@ public abstract class SpringDraw extends Draw {
   }
 
   /**
+   * Returns the vo.
    * @return the vo
    */
   public IPoint3d getVo() {
@@ -782,6 +755,7 @@ public abstract class SpringDraw extends Draw {
   }
 
   /**
+   * Sets the vo.
    * @param vo the vo to set
    */
   public void setVo(IPoint3d vo) {

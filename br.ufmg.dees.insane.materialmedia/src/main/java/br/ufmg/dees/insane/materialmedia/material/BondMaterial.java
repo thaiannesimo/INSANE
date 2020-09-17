@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.material.bondlaw.BondLaw;
+import br.ufmg.dees.insane.materialmedia.material.bondlaw.EligehausenBondLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -37,7 +39,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Bond Material.
- * 
  * @author Saulo Silvestre de Castro
  * @since June 2012
  */
@@ -61,10 +62,11 @@ public class BondMaterial extends Material implements Serializable {
   private BondLaw lawZ;
 
   /**
-   * Construtor da classe.
+   * Constructor.
    */
   public BondMaterial() {
-    this.setLabel("BondMaterial");
+    String label = BondMaterial.class.getSimpleName();
+    this.setLabel(label);
     lawX = new EligehausenBondLaw();
     lawY = new EligehausenBondLaw();
     lawZ = new EligehausenBondLaw();
@@ -89,6 +91,25 @@ public class BondMaterial extends Material implements Serializable {
     return pt;
   }
 
+  /**
+   * Returns pt.
+   * @param e e
+   * @return pt
+   */
+  public IVector getPt(IVector e) {
+    IVector ps = new IVector(e.getSize());
+    ps.setElement(0, this.getLawX().getTangentModulus(e.getElement(0)));
+
+    if (ps.getSize() > 1) {
+      ps.setElement(1, this.getLawY().getTangentModulus(e.getElement(1)));
+    }
+    if (ps.getSize() > 2) {
+      ps.setElement(2, this.getLawZ().getTangentModulus(e.getElement(2)));
+    }
+
+    return ps;
+  }
+
   @Override
   public IMatrix getPs() {
     IMatrix ps = new IMatrix(3, 3);
@@ -107,6 +128,11 @@ public class BondMaterial extends Material implements Serializable {
     return ps;
   }
 
+  /**
+   * Returns ps.
+   * @param e e
+   * @return ps
+   */
   public IVector getPs(IVector e) {
     IVector ps = new IVector(e.getSize());
     ps.setElement(0, this.getLawX().getSecantModulus(e.getElement(0)));
@@ -121,21 +147,8 @@ public class BondMaterial extends Material implements Serializable {
     return ps;
   }
 
-  public IVector getPt(IVector e) {
-    IVector ps = new IVector(e.getSize());
-    ps.setElement(0, this.getLawX().getTangentModulus(e.getElement(0)));
-
-    if (ps.getSize() > 1) {
-      ps.setElement(1, this.getLawY().getTangentModulus(e.getElement(1)));
-    }
-    if (ps.getSize() > 2) {
-      ps.setElement(2, this.getLawZ().getTangentModulus(e.getElement(2)));
-    }
-
-    return ps;
-  }
-
   /**
+   * Returns the lawX.
    * @return the lawX
    */
   public BondLaw getLawX() {
@@ -143,6 +156,7 @@ public class BondMaterial extends Material implements Serializable {
   }
 
   /**
+   * Sets the lawX.
    * @param lawX the lawX to set
    */
   public void setLawX(BondLaw lawX) {
@@ -150,6 +164,7 @@ public class BondMaterial extends Material implements Serializable {
   }
 
   /**
+   * Returns the lawY.
    * @return the lawY
    */
   public BondLaw getLawY() {
@@ -157,6 +172,7 @@ public class BondMaterial extends Material implements Serializable {
   }
 
   /**
+   * Sets the lawY.
    * @param lawY the lawY to set
    */
   public void setLawY(BondLaw lawY) {
@@ -164,6 +180,7 @@ public class BondMaterial extends Material implements Serializable {
   }
 
   /**
+   * Returns the lawZ.
    * @return the lawZ
    */
   public BondLaw getLawZ() {
@@ -171,6 +188,7 @@ public class BondMaterial extends Material implements Serializable {
   }
 
   /**
+   * Sets the lawZ.
    * @param lawZ the lawZ to set
    */
   public void setLawZ(BondLaw lawZ) {
@@ -179,7 +197,6 @@ public class BondMaterial extends Material implements Serializable {
 
   /**
    * Returns a vector with values of tangent modulus for a given vector of slip.
-   * 
    * @param slip slip.
    * @return Tangent modulus
    */
@@ -197,11 +214,10 @@ public class BondMaterial extends Material implements Serializable {
     }
 
     return tgModulus;
-  };
+  }
 
   /**
    * Returns a vector with values of secant modulus for a given vector of slip.
-   * 
    * @param slip slip
    * @return Secant modulus
    */
@@ -217,11 +233,10 @@ public class BondMaterial extends Material implements Serializable {
       secModulus.setElement(2, this.getLawZ().getSecantModulus(slip.getElement(2)));
     }
     return secModulus;
-  };
+  }
 
   /**
    * Returns a vector with values of stress for a given vector of slip.
-   * 
    * @param slip slip
    * @return stress
    */

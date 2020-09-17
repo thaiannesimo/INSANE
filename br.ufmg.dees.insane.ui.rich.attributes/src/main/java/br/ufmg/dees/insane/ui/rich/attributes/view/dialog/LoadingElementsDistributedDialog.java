@@ -52,6 +52,8 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -102,11 +104,12 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
   private ArrayList<Edge> edgeList;
   private Combinable combinable;
   private ArrayList<String> leftList;
-  private ArrayList<String> loadingsID;
+  private ArrayList<String> loadingsId;
   private ArrayList<DomainLoad> lineLoadsList;
-  private ArrayList<String> lineLoadsID;
+  private ArrayList<String> lineLoadsId;
   private Image ico;
-  private NumberFormat numberFormat;
+  
+  private NumberFormat numberFormat = new DecimalFormat("0.######");
   private static Dimension dimPanelImg = new Dimension(160, 190);
   private static Dimension dimButtons = new Dimension(100, 25);
 
@@ -117,18 +120,22 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
    * @param edgeList ArrayList of edges
    */
   public LoadingElementsDistributedDialog(InternalInterfaceAttributes parent, ArrayList<Edge> edgeList) {
+    
+    DecimalFormatSymbols otherSymbols = new DecimalFormatSymbols(Locale.getDefault());
+    otherSymbols.setDecimalSeparator('.');
+    numberFormat = new DecimalFormat("0.######", otherSymbols);
+    
     this.intFrame = parent;
     this.edgeList = edgeList;
     this.combinable = intFrame.getCombinable();
-    this.loadingsID = combinable.getLoadingsLabels();
-    this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+    this.loadingsId = combinable.getLoadingsLabels();
+    this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
     this.lineLoadsList = new ArrayList<DomainLoad>();
-    this.lineLoadsID = new ArrayList<String>();
-    numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-    numberFormat.setMaximumFractionDigits(3);
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.lineLoadsId = new ArrayList<String>();
+    
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
     this.w = 520;
     init();
@@ -144,9 +151,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
   /** Initializes the components of the dialog. */
   public void init() {
     fieldDistA = new JTextField();
-    fieldDistA.setText("0.0");
-    NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-    numberFormat.setMaximumFractionDigits(3);
+    fieldDistA.setText("0");
 
     String length = numberFormat.format(edgeList.get(0).getLength());
     fieldDistB = new JTextField();
@@ -192,11 +197,11 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
     loadings = new JComboBox<String>();
     this.setDimensionComponent(loadings, dimComboBox);
 
-    for (int i = 0; i < loadingsID.size(); i++) {
-      loadings.addItem(loadingsID.get(i));
+    for (int i = 0; i < loadingsId.size(); i++) {
+      loadings.addItem(loadingsId.get(i));
     }
 
-    if (loadingsID.size() != 0) {
+    if (loadingsId.size() != 0) {
       loadings.setSelectedIndex(0);
     }
     loadings.addActionListener(this);
@@ -259,14 +264,10 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
     distancePanel.setLayout(new BoxLayout(distancePanel, BoxLayout.X_AXIS));
     this.setDimensionComponent(distancePanel, dimDistancePanel);
 
-    NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-    numberFormat.setMaximumFractionDigits(3);
-
-    String length = numberFormat.format(edgeList.get(0).getLength());
-
     JPanel panelLength = new JPanel();
     panelLength.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
     panelLength.setBorder(BorderFactory.createTitledBorder(bundle2.getString("length")));
+    String length = numberFormat.format(edgeList.get(0).getLength());
     fieldLenght = new JTextField();
     fieldLenght.setText("" + length);
 
@@ -316,7 +317,6 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
   private JPanel getAnalysisPanel() {
 
     Dimension dimAnalysisPanel = new Dimension(w, 45);
-    Dimension dimTxtf = new Dimension(w - 20, 20);
 
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -324,6 +324,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
     this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
     JLabel label = new JLabel(combinable.getAnalysisModelLabel());
+    Dimension dimTxtf = new Dimension(w - 20, 20);
     this.setDimensionComponent(label, dimTxtf);
 
     elemAnalysisPanel.add(label);
@@ -417,8 +418,6 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
     return panelButtons;
   }
 
-  // ****************************************************************************
-
   /**
    * Sets the dimensions for the components.
    * 
@@ -472,15 +471,15 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
   /**
    * Updates the line loads IDs.
    */
-  public void updateLineLoadsID() {
+  public void updateLineLoadsId() {
     try {
-      lineLoadsID = new ArrayList<String>();
+      lineLoadsId = new ArrayList<String>();
       Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
       ArrayList<DomainLoad> values = l.getElementLoads().get(edgeList.get(0).getId());
 
       for (int i = 0; i < values.size(); i++) {
         if (values.get(i) instanceof DomainLineLoad) {
-          lineLoadsID.add(values.get(i).getId());
+          lineLoadsId.add(values.get(i).getId());
         }
       }
     } catch (NullPointerException e) {
@@ -509,8 +508,6 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
                 "" + l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX());
             if (edgeList.get(0).getLength() == l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1)
                 .getCoord().getX()) {
-              NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-              numberFormat.setMaximumFractionDigits(3);
               String length = numberFormat.format(edgeList.get(0).getLength());
               fieldDistB.setText("" + length);
             } else {
@@ -578,7 +575,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
         }
       }
     } else if (e.getSource() == loadings) {
-      this.updateLineLoadsID();
+      this.updateLineLoadsId();
       this.updateLineLoads();
 
       // Habilita o botao modify se existir algum carregamento selecionado.
@@ -609,7 +606,6 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
       try {
         if (edgeList.size() > 1) {
           for (int i = 0; i < edgeList.size(); i++) {
-            ArrayList<PointLoad> pl = new ArrayList<PointLoad>();
 
             DoublePointValues valuesA = new DoublePointValues();
             DoublePointValues valuesB = new DoublePointValues();
@@ -622,6 +618,8 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
                   .setLoadValue((Double) tableLoads.getComponentValue(k, 2));
             }
 
+            ArrayList<PointLoad> pl = new ArrayList<PointLoad>();
+            
             // Point Load A
             PointLoad plA = new PointLoad();
             plA.setLoad(valuesA);
@@ -671,8 +669,6 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
         } else {
           boolean control = false;
 
-          NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-          numberFormat.setMaximumFractionDigits(3);
           String length = numberFormat.format(edgeList.get(0).getLength());
 
           if (Double.parseDouble(fieldDistA.getText()) >= 0
@@ -684,7 +680,6 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
           }
 
           if (control) {
-            ArrayList<PointLoad> pl = new ArrayList<PointLoad>();
 
             DoublePointValues valuesA = new DoublePointValues();
             DoublePointValues valuesB = new DoublePointValues();
@@ -697,6 +692,8 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
                   .setLoadValue((Double) tableLoads.getComponentValue(k, 2));
             }
 
+            ArrayList<PointLoad> pl = new ArrayList<PointLoad>();
+            
             // Point Load A
             PointLoad plA = new PointLoad();
             plA.setLoad(valuesA);
@@ -762,6 +759,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
   }
 
   /**
+   * Returns the lineLoads.
    * @return the lineLoads
    */
   public JComboBox<String> getLineLoads() {
@@ -769,6 +767,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
   }
 
   /**
+   * Sets the lineLoads.
    * @param lineLoads the lineLoads to set
    */
   public void setLineLoads(JComboBox<String> lineLoads) {
@@ -776,32 +775,33 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
   }
 
   /**
-   * @return the lineLoadsID
+   * Returns the lineLoadsId.
+   * @return the lineLoadsId
    */
-  public ArrayList<String> getLineLoadsID() {
-    return lineLoadsID;
+  public ArrayList<String> getLineLoadsId() {
+    return lineLoadsId;
   }
 
   /**
-   * @param lineLoadsID the lineLoadsID to set
+   * Sets the lineLoadsId.
+   * @param lineLoadsId the lineLoadsID to set
    */
-  public void setLineLoadsID(ArrayList<String> lineLoadsID) {
-    this.lineLoadsID = lineLoadsID;
+  public void setLineLoadsId(ArrayList<String> lineLoadsId) {
+    this.lineLoadsId = lineLoadsId;
   }
 
-  /**
-   * @param e the event
-   */
+  @Override
   public void stateChanged(ChangeEvent e) {
     // TODO Auto-generated method stub
 
   }
 
   /**
-   * @return the allLineLoadsID
+   * Returns the allLineLoadsId.
+   * @return the allLineLoadsId
    */
-  public ArrayList<String> getAllLineLoadsID() {
-    ArrayList<String> allLineLoadsID = new ArrayList<String>();
+  public ArrayList<String> getAllLineLoadsId() {
+    ArrayList<String> allLineLoadsId = new ArrayList<String>();
     Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 
     ArrayList<String> keys = new ArrayList<String>();
@@ -810,20 +810,21 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
     for (int i = 0; i < keys.size(); i++) {
       ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
       for (int j = 0; j < values.size(); j++) {
-        if (values.get(j) instanceof DomainLineLoad && !allLineLoadsID.contains(values.get(j).getId())) {
-          allLineLoadsID.add(values.get(j).getId());
+        if (values.get(j) instanceof DomainLineLoad && !allLineLoadsId.contains(values.get(j).getId())) {
+          allLineLoadsId.add(values.get(j).getId());
         }
       }
     }
 
-    return allLineLoadsID;
+    return allLineLoadsId;
   }
 
   /**
-   * @return the allLoadID
+   * Returns the allLoadId.
+   * @return the allLoadId
    */
-  public ArrayList<String> getAllLoadID() {
-    ArrayList<String> allLoadID = new ArrayList<String>();
+  public ArrayList<String> getAllLoadId() {
+    ArrayList<String> allLoadId = new ArrayList<String>();
     Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 
     ArrayList<String> keys = new ArrayList<String>();
@@ -832,11 +833,11 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
     for (int i = 0; i < keys.size(); i++) {
       ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
       for (int j = 0; j < values.size(); j++) {
-        allLoadID.add(values.get(j).getId());
+        allLoadId.add(values.get(j).getId());
       }
     }
 
-    return allLoadID;
+    return allLoadId;
   }
 
 }

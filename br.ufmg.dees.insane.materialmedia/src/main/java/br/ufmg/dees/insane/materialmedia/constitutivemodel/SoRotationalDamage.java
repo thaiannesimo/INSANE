@@ -1,0 +1,281 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.materialmedia.constitutivemodel;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.Axisymmetric;
+import br.ufmg.dees.insane.analysismodel.PlaneStrain;
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SoRotationalDamageFilter;
+import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.io.Serializable;
+import java.util.HashMap;
+
+/**
+ * This class represents a damage constitutive model.
+ * @author Samuel Silva Penna
+ * @since 12/06/2008
+ */
+public class SoRotationalDamage extends ScalarDamageConstitutiveModel implements Serializable {
+
+  private static final long serialVersionUID = 1L;
+
+  private SoRotationalDamageFilter filter;
+
+  /**
+   * The default constructor.
+   */
+  public SoRotationalDamage() {
+    filter = new SoRotationalDamageFilter();
+  }
+
+  @Override
+  public String getLabel() {
+    return "SORotationalDamage";
+  }
+
+  @Override
+  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    IMatrix dSl = this.filter.getConstitutiveMatrix(am, mat, cv);
+    IMatrix delta = this.filter.getTangetOperatorMatrix(am, mat, cv);
+
+    dSl.add(delta);
+
+    // the strains transformation matrix
+    IMatrix te = (IMatrix) cv.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX);
+
+    IMatrix tet = new IMatrix(te);
+    tet.transpose();
+
+    // Operation local to global
+    tet.mul(dSl);
+    tet.mul(te);
+
+    IMatrix temp = new IMatrix(tet);
+    temp.transpose();
+    temp.add(tet);
+    temp.scale(0.5);
+
+    return temp;
+  }
+
+  @Override
+  public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    // Local secant matrix
+    IMatrix dSl = this.filter.getConstitutiveMatrix(am, mat, cv);
+
+    // the strains transformation matrix
+    IMatrix te = (IMatrix) cv.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX);
+
+    IMatrix tet = new IMatrix(te);
+    tet.transpose();
+
+    // Operation local to global
+    tet.mul(dSl);
+    tet.mul(te);
+
+    IMatrix temp = new IMatrix(tet);
+    temp.transpose();
+    temp.add(tet);
+    temp.scale(0.5);
+
+    return temp;
+  }
+
+  @Override
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    IMatrix aux = am.getActiveInternalVariablesTensor(e);
+    aux.trim(2, 2);
+    IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+    IMatrix values = ievd.getD();
+
+    IMatrix strainEigenvalues = new IMatrix(values);
+    cv.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+
+    IMatrix ev = new IMatrix(ievd.getV());
+    ev.transpose();
+    IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
+    cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
+
+    double eqvStrain = this.getEquivalentStrain(strainEigenvalues);
+    cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
+
+    // Getting the maximum positive eigenvalue
+    double evCur = strainEigenvalues.getElement(0, 0);
+    for (int i = 0; i < strainEigenvalues.getNumCol(); i++) {
+      double v = strainEigenvalues.getElement(i, i);
+      if (evCur <= v && v > 0.0) {
+        evCur = v;
+      }
+    }
+
+    // Computing the history variable.
+    double preMaxStrain = (Double) previous.get(ScalarDamageConstitutiveModel.KAPPA);
+    double curEqvS = evCur;
+    if (preMaxStrain <= curEqvS) {
+      cv.put(ScalarDamageConstitutiveModel.KAPPA, curEqvS);
+    } else {
+      cv.put(ScalarDamageConstitutiveModel.KAPPA, preMaxStrain);
+    }
+
+    this.unLoadLaw((IMatrix) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES), am, mat, cv, previous);
+
+    IMatrix dCs = mountCs(am, mat, cv);
+    IVector res = dCs.mul(e);
+
+    return res;
+  }
+
+  /**
+   * The eqv starin.
+   * @param eigenvalues IMatrix eigenvalues
+   * @return Mazar's equivalent strain
+   */
+  public double getEquivalentStrain(IMatrix eigenvalues) {
+    double es = 0.0;
+    for (int i = 0; i < eigenvalues.getNumCol(); i++) {
+      double aux = eigenvalues.getElement(i, i);
+      if (aux > 0) {
+        aux = Math.pow(eigenvalues.getElement(i, i), 2);
+      } else {
+        aux = 0.0;
+      }
+      es += aux;
+    }
+    es = Math.sqrt(es);
+
+    return es;
+  }
+
+  @Override
+  public int getNumberOfPreviousVariables() {
+    return 10;
+  }
+
+  @Override
+  public int getNumberOfVariables() {
+    return 10;
+  }
+
+  @Override
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    int nIv = am.getNumberOfInternalVariables();
+
+    cv.put("IS_LOADING", true);
+
+    previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIv, nIv));
+    previous.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IMatrix(nIv, nIv));
+    previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIv, nIv));
+    previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, 0.0);
+    previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIv, nIv));
+    previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, false);
+
+    previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getDamage(0.0));
+    previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getInelasticModulus(0.0));
+
+    double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
+
+    previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, 0.0);
+    previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
+
+    cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIv, nIv));
+    cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIv, nIv));
+    cv.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IMatrix(nIv, nIv));
+    cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIv, nIv));
+    cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, 0.0);
+    cv.put(ScalarDamageConstitutiveModel.SDAMAGE, 0.0);
+    cv.put(ScalarDamageConstitutiveModel.TDAMAGE, 0.0);
+    cv.put(ScalarDamageConstitutiveModel.IS_DAMAGE, false);
+
+    cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, 0.0);
+    cv.put(ScalarDamageConstitutiveModel.KAPPA, k0);
+  }
+
+  @Override
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+    previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES));
+    previous.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, cv.get(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES));
+    previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, cv.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX));
+    previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN));
+    previous.put(ScalarDamageConstitutiveModel.SDAMAGE, cv.get(ScalarDamageConstitutiveModel.SDAMAGE));
+    previous.put(ScalarDamageConstitutiveModel.TDAMAGE, cv.get(ScalarDamageConstitutiveModel.TDAMAGE));
+    previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, cv.get(ScalarDamageConstitutiveModel.IS_DAMAGE));
+    previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, cv.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
+    previous.put(ScalarDamageConstitutiveModel.KAPPA, cv.get(ScalarDamageConstitutiveModel.KAPPA));
+    previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS));
+  }
+
+  /**
+   * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
+   * @param am The AnalysisModel to check.
+   * @param mat The Material to check.
+   * @throws Exception An Exception can be thrown
+   */
+  public void check(AnalysisModel am, Material mat) throws Exception {
+    try {
+      this.check(am);
+      this.check(mat);
+    } catch (AnalysisModelNotValid e) {
+      e.printStackTrace();
+      // System.exit(0);
+      throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
+    } catch (MaterialNotValid e) {
+      e.printStackTrace();
+      // System.exit(0);
+      throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
+    }
+  }
+
+  @Override
+  public void check(AnalysisModel am) throws AnalysisModelNotValid {
+    if (!(this.isCombinable(am))) {
+      throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
+    }
+  }
+
+  @Override
+  public void check(Material mat) throws MaterialNotValid {
+    if (!(mat instanceof ExponentialDamage)) {
+      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
+    }
+  }
+
+  @Override
+  public boolean isCombinable(AnalysisModel am) {
+    if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof Axisymmetric) {
+      return true;
+    }
+    return true;
+  }
+
+}

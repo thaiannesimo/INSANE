@@ -43,8 +43,7 @@ import javax.swing.WindowConstants;
 /**
  * A class to perform let the user know that he mesh is being generated..
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */
 public class GeneratingCavendishhDialog extends JDialog implements ActionListener, Runnable {
@@ -52,7 +51,6 @@ public class GeneratingCavendishhDialog extends JDialog implements ActionListene
   private static final long serialVersionUID = 1L;
   private CavendishDialog dlg;
   private InternalInterface intFrame;
-  // private ResourceBundle bundle;
 
   /**
    * Default constructor.
@@ -65,13 +63,10 @@ public class GeneratingCavendishhDialog extends JDialog implements ActionListene
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.dlg = dlg;
-    // this.bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
-    // intFrame.getOwner().getLocale());
   }
 
   /**
-   * The ren method.
+   * The run method.
    */
   public void run() {
     initComponents();
@@ -84,7 +79,7 @@ public class GeneratingCavendishhDialog extends JDialog implements ActionListene
   private JButton cancelButton;
 
   /**
-   * 
+   * initComponents.
    */
   public void initComponents() {
     Image ico = Toolkit.getDefaultToolkit()
@@ -140,16 +135,12 @@ public class GeneratingCavendishhDialog extends JDialog implements ActionListene
    */
   private void clearAll() {
     intFrame = null;
-    // bundle = null;
 
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
 }

@@ -28,24 +28,24 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMMLFBiDissipativeModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmMlfBiDissipativeModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMBiDissipativeDamageModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMVolumetricDamageModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMVolumetricDeviatoricDamageModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMPseudoRankine;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmBiDissipativeDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDeviatoricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScAxisymmetricFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStrainFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScAxisymmetricFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStrainFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmThemodynamicalForceDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmPseudoRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -56,7 +56,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Leukart's and Ramm's material.
- * 
  * @author Anderson Renato Vobornik Wolenski
  * @since 18/09/2012
  * @version 15/09/2013, last modified September 2013
@@ -70,7 +69,6 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 
   /**
    * Return the DamageLaw.
-   * 
    * @return damageLaw The Evolution Damage Function.
    */
   public InelasticLaw getDamageLaw() {
@@ -79,7 +77,6 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 
   /**
    * Set the DamageLaw to damageLaw.
-   * 
    * @param damageLaw The Evolution Damage Function.
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
@@ -88,7 +85,6 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 
   /**
    * Return the Secant Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -98,7 +94,6 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -107,25 +102,23 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
   }
 
   /**
-   * Constructs a material used in the microplane constitutive model and sets
-   * its type to "LeukartRammMaterial".
+   * Constructs a material used in the microplane constitutive model and sets its type to "LeukartRammMaterial".
    */
   public LeukartRammMaterial() {
-    this.setLabel("LeukartRammMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
   }
 
   /**
-   * Constructs a material used in the microplane constitutive model and sets
-   * its type to "LeukartRammMaterial".
-   * 
+   * Constructs a material used in the microplane constitutive model and sets its type to "LeukartRammMaterial".
    * @param elast The modulus of elasticity of this Material.
    * @param nu The modulus of Poisson of this Material.
-   * @param ratio Its Parameter that represents the ratio between the uniaxial
-   *          compressive and tensile strength.
+   * @param ratio Its Parameter that represents the ratio between the uniaxial compressive and tensile strength.
    */
   public LeukartRammMaterial(double elast, double nu, double ratio) {
-    this.setLabel("LeukartRammMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(Material.POISSON, nu);
@@ -139,7 +132,6 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 
   /**
    * Returns the initial volumetric elasticity module.
-   * 
    * @return The initial volumetric elasticity module.
    */
   public double getEvo() {
@@ -148,7 +140,6 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 
   /**
    * Returns the initial deviatoric elasticity module.
-   * 
    * @return The initial deviatoric elasticity module.
    */
   public double getEdo() {
@@ -169,31 +160,29 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
-    if (a instanceof UCMMLFBiDissipativeModel) {
+    if (a instanceof UcmMlfBiDissipativeModel) {
       return true;
     }
-    if (a instanceof UCMMultipleLoadingFunction) {
-      if (!(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCPlaneStressFilter)
-          && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCPlaneStrainFilter)
-          && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCAxisymmetricFilter)
-          && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCPlaneStressFilter)
-          && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCPlaneStrainFilter)
-          && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCAxisymmetricFilter)
-          && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMThemodynamicalForceDamageModelFilter)
-          && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFICMBiDissipativeDamageModelFilter)
-          && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFICMVolumetricDamageModelFilter)
-          && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFICMVolumetricDeviatoricDamageModelFilter)) {
+    if (a instanceof UcmMultipleLoadingFunction) {
+      if (!(((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStressFilter) && !(((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStrainFilter)
+          && !(((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScAxisymmetricFilter)
+          && !(((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScPlaneStressFilter)
+          && !(((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScPlaneStrainFilter)
+          && !(((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScAxisymmetricFilter)
+          && !(((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmThemodynamicalForceDamageModelFilter)
+          && !(((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfiCmBiDissipativeDamageModelFilter)
+          && !(((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfiCmVolumetricDamageModelFilter)
+          && !(((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfiCmVolumetricDeviatoricDamageModelFilter)) {
         return true;
       }
     }
-    if (a instanceof UCMSingleLoadingFunction) {
-      if (!(((UCMSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter)
-          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof ElastoPlasticConstitutiveModelFilter)
-          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMPseudoRankine)
-          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMSODamageDeBorstFilter)) {
+    if (a instanceof UcmSingleLoadingFunction) {
+      if (!(((UcmSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter) && !(((UcmSingleLoadingFunction) a).getFilter() instanceof ElastoPlasticConstitutiveModelFilter)
+          && !(((UcmSingleLoadingFunction) a).getFilter() instanceof SlfoCmPseudoRankine) && !(((UcmSingleLoadingFunction) a).getFilter() instanceof SlfoCmSoDamageDeBorstFilter)) {
         return true;
       }
     }
     return false;
   }
+
 }

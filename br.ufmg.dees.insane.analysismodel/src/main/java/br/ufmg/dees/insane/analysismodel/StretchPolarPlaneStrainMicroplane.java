@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a StretchPolarPlaneStrain.
- * 
  * @author Jamile Fuina
  * @since 28/08/2008
  */

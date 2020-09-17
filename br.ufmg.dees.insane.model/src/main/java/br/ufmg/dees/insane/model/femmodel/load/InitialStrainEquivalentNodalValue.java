@@ -39,9 +39,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * A class to obtain the equivalent nodal values associated with a dual value
- * prescribed in an element.
- * 
+ * A class to obtain the equivalent nodal values associated with a dual value prescribed in an element.
  * @author Guilherme Botelho, Roque Pitangueira
  * @since May 2015
  * @see Element
@@ -51,7 +49,6 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue {
 
   /**
    * Constructor.
-   * 
    * @param element The element that contains the prescribed dual value
    * @param load The dual value prescribed in the element
    */
@@ -60,13 +57,10 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue {
   }
 
   /**
-   * Obtains the equivalent nodal values based on the integration of the
-   * internal variable operator matrix times the constitutive matrix times the
-   * initial strain vector.
-   * 
-   * 
+   * Obtains the equivalent nodal values based on the integration of the internal variable operator matrix times the
+   * constitutive matrix times the initial strain vector.
    * @return A vector with the Equivalent Nodal value
-   * @throws Exception
+   * @throws Exception exception
    */
   public IVector getEquivalentNodalValues() {
     Element e = super.getElement();
@@ -79,55 +73,23 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue {
     IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) shape).getIntegrationPointsNaturalCoords();
     IVector integrationPointsWeights = ((NaturalCoordsShape) shape).getIntegrationPointsWeights();
     AnalysisModel analysisModel = e.getAnalysisModel();
-    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix(); // ****
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
       double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
-      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural
-                                                                   // coordinates
-                                                                   // in the
-                                                                   // parent
-                                                                   // element
-                                                                   // system
+      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural coordinates in the parent element system
       IVector elementShapeFunction = e.getShape().getShapeFunction(rst, cartesianNodalCoordsMatrix);
-      IMatrix matrixB = super.getInternalVariableOperatorFunctionMatrix(rst); // Está
-                                                                              // utilizando
-                                                                              // a
-                                                                              // Degeneração0
-                                                                              // para
-                                                                              // obter
-                                                                              // a
-                                                                              // matriz
-                                                                              // B
-                                                                              // também.
-                                                                              // //TODO:
-                                                                              // Avaliar
-                                                                              // a
-                                                                              // aplicação
-                                                                              // de
-                                                                              // carregamentos
-                                                                              // na
-                                                                              // degeneração
+      IMatrix matrixB = super.getInternalVariableOperatorFunctionMatrix(rst); // Está utilizando a Degeneração0 para obter a matriz B também.
+      //TODO: Avaliar a aplicação de carregamentos na degeneração
       IMatrix matrixC;
       try {
-        matrixC = e.getDegenerations().get(0).mountC(); // TODO: Avaliar a
-                                                        // aplicação de
-                                                        // carregamentos na
-                                                        // degeneração
+        matrixC = e.getDegenerations().get(0).mountC(); // TODO: Avaliar a aplicação de carregamentos na degeneração
         IMatrix matrizBtransposeC = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
         matrizBtransposeC.mulTransposeLeft(matrixB, matrixC);
         // Calculate the initial strain at the active Gauss Point:
         IVector initialStrain = getInitrialStrainAtLoadNaturalCoordinate(naturalCoords);
         feqActiveGaussPoint.mul(matrizBtransposeC, initialStrain);
-        double intFactor = analysisModel.getIntegrationFactor(elementShapeFunction, cartesianNodalCoordsMatrix,
-            e.getDegenerations().get(0).getGeometricProperties());
-        double jac = this.getTransformationFactor(naturalCoords); // The
-                                                                  // transformation
-                                                                  // factor
-                                                                  // between
-                                                                  // global and
-                                                                  // load
-                                                                  // natural
-                                                                  // system
+        double intFactor = analysisModel.getIntegrationFactor(elementShapeFunction, cartesianNodalCoordsMatrix, e.getDegenerations().get(0).getGeometricProperties());
+        double jac = this.getTransformationFactor(naturalCoords); // The transformation factor between global and load natural system
         // if (e.getAnalysisModel() instanceof Axisymmetric) {
         // jac *= this.getAxisymmetricFactor(naturalCoords);
         // }
@@ -150,9 +112,9 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue {
   }
 
   /**
-   * 
-   * @param elementNaturalCoords
-   * @return
+   * getInitialStrainAtElementNaturalCoordinate.
+   * @param elementNaturalCoords elementNaturalCoords
+   * @return IVector
    */
   public IVector getInitialStrainAtElementNaturalCoordinate(double[] elementNaturalCoords) {
     // The source code was commented because this implementation can�t deal with
@@ -190,13 +152,12 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue {
 
   /**
    * Mounts the dual variable vector using an interpolation function.
-   * 
    * @param naturalCoords The natural coordinates of the a point
    * @return the dual variable vector using an interpolation function
    */
   public IVector getLoadVector(double[] naturalCoords) {
     ElementLoad elementLoad = super.getElmLoad();
-    Element elem = super.getElement();
+    // Element elem = super.getElement();
 
     IVector loadFunction = (elementLoad.getShape()).getShapeFunction(naturalCoords, null);
     int nloads = loadFunction.getSize();
@@ -212,8 +173,7 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue {
         PointLoad pf;
         pf = pfs.next();
         tnodal.setElement(k, ((pf.getLoads()).getDoublePointValue(i)));
-        // for all point loads, puts in k position of tNi the values associated
-        // with DOF i
+        // for all point loads, puts in k position of tNi the values associated with DOF i
         k++;
       }
       double ti = loadFunction.dot(tnodal);

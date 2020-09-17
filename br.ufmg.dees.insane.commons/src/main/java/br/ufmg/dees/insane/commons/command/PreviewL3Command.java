@@ -37,6 +37,7 @@ import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 
 /**
+ * PreviewL3 Command.
  * @author gabriel
  */
 public class PreviewL3Command implements Command {
@@ -81,12 +82,18 @@ public class PreviewL3Command implements Command {
     }
   }
 
-  /** @return the angArc */
+  /**
+   * Returns the angArc.
+   * @return the angArc
+   **/
   public double getAngleArc() {
     return angStart;
   }
 
-  /** @return the angStart */
+  /** 
+   * Returns the angStart.
+   * @return the angStart
+   **/
   public double getAngleStart() {
     return angArc;
   }

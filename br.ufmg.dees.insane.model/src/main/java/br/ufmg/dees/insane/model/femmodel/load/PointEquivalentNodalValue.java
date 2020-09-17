@@ -34,12 +34,9 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 /**
- * A class to obtain the equivalent nodal values associated with a dual value
- * prescribed in point of an element.
- * 
+ * A class to obtain the equivalent nodal values associated with a dual value prescribed in point of an element.
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007, last modified October 2007
- *
  */
 public class PointEquivalentNodalValue extends EquivalentNodalValue {
 
@@ -47,7 +44,6 @@ public class PointEquivalentNodalValue extends EquivalentNodalValue {
 
   /**
    * The Constructor.
-   * 
    * @param element The element that contains the prescribed dual value
    * @param load The dual value prescribed in a point of the element
    */
@@ -58,13 +54,7 @@ public class PointEquivalentNodalValue extends EquivalentNodalValue {
 
   @Override
   public IVector getEquivalentNodalValues() {
-    double[] rst = this.getElement().getNaturalCoords(load.getCoord()).getCoords(); // natural
-                                                                                    // coordinates
-                                                                                    // in
-                                                                                    // the
-                                                                                    // parent
-                                                                                    // element
-                                                                                    // system
+    double[] rst = this.getElement().getNaturalCoords(load.getCoord()).getCoords(); // natural coordinates in the parent element system
     IMatrix n;
     if (!(this.getElement() instanceof GFemElement)) {
       n = this.getStateVariableFunctionMatrix(rst);
@@ -78,7 +68,6 @@ public class PointEquivalentNodalValue extends EquivalentNodalValue {
 
   /**
    * Putting the double values into a vector.
-   * 
    * @return vector
    */
   private IVector getLoad() {

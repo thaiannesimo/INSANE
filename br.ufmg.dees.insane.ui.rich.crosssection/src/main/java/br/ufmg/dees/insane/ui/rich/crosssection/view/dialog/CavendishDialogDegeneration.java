@@ -88,7 +88,7 @@ public class CavendishDialogDegeneration extends JDialog implements ActionListen
     clearAll();
     this.intFrame = parent;
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -299,9 +299,7 @@ public class CavendishDialogDegeneration extends JDialog implements ActionListen
     close();
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

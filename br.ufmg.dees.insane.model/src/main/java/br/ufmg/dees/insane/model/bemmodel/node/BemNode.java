@@ -44,7 +44,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a BEM node.
- * 
  * @author Filipe Emanuel, Roque Pitangueira
  * @since September 2011
  */
@@ -60,7 +59,6 @@ public class BemNode extends Node {
 
   /**
    * Constructs a BemNode settings its point and initializing the map.
-   * 
    * @param p The point of this Node.
    */
   public BemNode(IPoint3d p) {
@@ -70,7 +68,6 @@ public class BemNode extends Node {
 
   /**
    * Constructs a BemNode settings its point and initializing the map.
-   * 
    * @param p The point of this Node.
    * @param l The label of this Node.
    */
@@ -92,7 +89,6 @@ public class BemNode extends Node {
 
   /**
    * Get this node degeneration.
-   * 
    * @return This node degeneration.
    */
   public Degeneration getDgn() {
@@ -101,7 +97,6 @@ public class BemNode extends Node {
 
   /**
    * Set this node degeneration.
-   * 
    * @param dgn The degeneration to be set.
    */
   public void setDgn(Degeneration dgn) {
@@ -110,7 +105,6 @@ public class BemNode extends Node {
 
   /**
    * Get if this node is internal or not.
-   * 
    * @return This node internal status (true/false).
    */
   public boolean isInternal() {
@@ -119,7 +113,6 @@ public class BemNode extends Node {
 
   /**
    * Set this node internal status (true/false).
-   * 
    * @param internal The boolean value to be set.
    */
   public void setInternal(boolean internal) {
@@ -128,7 +121,6 @@ public class BemNode extends Node {
 
   /**
    * Get if this node is active-as-collocation-point or not.
-   * 
    * @return This node internal status (true/false).
    */
   public boolean isActive() {
@@ -137,7 +129,6 @@ public class BemNode extends Node {
 
   /**
    * Set this node active-as-collocation-point status (true/false).
-   * 
    * @param active The boolean value to be set.
    */
   public void setActive(boolean active) {
@@ -146,7 +137,6 @@ public class BemNode extends Node {
 
   /**
    * Set this node as detached from elements (true/false).
-   * 
    * @param detached The boolean value to be set.
    */
   public void setDetached(boolean detached) {
@@ -155,7 +145,6 @@ public class BemNode extends Node {
 
   /**
    * Get if this node is detached from elements.
-   * 
    * @return This node internal status (true/false).
    */
   public boolean isDetached() {
@@ -164,7 +153,6 @@ public class BemNode extends Node {
 
   /**
    * Initialize BemNodeDegeneration.
-   * 
    * @param am AnalysisModel.
    * @param mat Material.
    * @param cm ConstitutiveModel.
@@ -189,13 +177,11 @@ public class BemNode extends Node {
 
     }
 
-    // ----------------------------------------
-
-    clearDOFLables();
-    ArrayList<StringPointValues> nodalDOFlabels = am.getDOFLabels(1);
-    StringPointValues newDOFs = new StringPointValues();
-    newDOFs = nodalDOFlabels.get(0);
-    init(newDOFs);
+    clearDofLables();
+    ArrayList<StringPointValues> nodalDoflabels = am.getDofLabels(1);
+    StringPointValues newDofs = new StringPointValues();
+    newDofs = nodalDoflabels.get(0);
+    init(newDofs);
 
   }
 
@@ -225,7 +211,6 @@ public class BemNode extends Node {
 
   /**
    * Check if a node coincides with another.
-   * 
    * @param n A node.
    * @return A boolean.
    */
@@ -249,7 +234,6 @@ public class BemNode extends Node {
 
   /**
    * Check if a node coincides with another.
-   * 
    * @param n1 A node.
    * @param n2 A node.
    * @return A boolean.

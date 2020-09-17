@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
@@ -49,17 +49,15 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemReissnerPseudoMushroomPlate3 class.
+ **/
 public class BemReissnerPseudoMushroomPlate3 extends BemModelInstance {
 
   private static double a = 1000.0;
 
-  // ----------------------------------------------
-
   private static double dE = 70000.0;
   private static double dNu = 0.2;
-
-  // ----------------------------------------------
 
   private static Double halfbase = 10.0 * a;
   private static Double halfheight = 18.0 * a;
@@ -69,14 +67,10 @@ public class BemReissnerPseudoMushroomPlate3 extends BemModelInstance {
 
   private static double thickness = 0.1 * a;
 
-  // ----------------------------------------------
-
   private static int numberElementsA = 1;
   private static int numberElementsB = 2;
   private static int numberElementsC = 4;
   private static int numberElementsD = 10;
-
-  // ----------------------------------------------
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -101,7 +95,7 @@ public class BemReissnerPseudoMushroomPlate3 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       model.getMaterialsList().get(0).setMaterialValues("THICKNESS", thickness);
@@ -113,12 +107,11 @@ public class BemReissnerPseudoMushroomPlate3 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 
-    ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
+    ArrayList<GeometryCorner> cornersGeometry1 = new ArrayList<GeometryCorner>();
 
     GeometryCorner a = new GeometryCorner("a", Mesh.BPV_FFF, new IPoint3d(-halfbase, -halfheight));
     GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FFF, new IPoint3d(-halfBaseSupport, -halfheight));
@@ -138,38 +131,38 @@ public class BemReissnerPseudoMushroomPlate3 extends BemModelInstance {
     GeometryCorner ic = new GeometryCorner("ic", Mesh.BPV_TTT, new IPoint3d(+halfBaseSupport, +halfHeightSupport));
     GeometryCorner id = new GeometryCorner("id", Mesh.BPV_TTT, new IPoint3d(-halfBaseSupport, +halfHeightSupport));
 
-    cornersGeometryI.add(a);
-    cornersGeometryI.add(b);
-    cornersGeometryI.add(c);
-    cornersGeometryI.add(d);
-    cornersGeometryI.add(e);
-    cornersGeometryI.add(f);
-    cornersGeometryI.add(g);
-    cornersGeometryI.add(h);
-    cornersGeometryI.add(i);
-    cornersGeometryI.add(j);
-    cornersGeometryI.add(k);
-    cornersGeometryI.add(l);
+    cornersGeometry1.add(a);
+    cornersGeometry1.add(b);
+    cornersGeometry1.add(c);
+    cornersGeometry1.add(d);
+    cornersGeometry1.add(e);
+    cornersGeometry1.add(f);
+    cornersGeometry1.add(g);
+    cornersGeometry1.add(h);
+    cornersGeometry1.add(i);
+    cornersGeometry1.add(j);
+    cornersGeometry1.add(k);
+    cornersGeometry1.add(l);
 
-    cornersGeometryI.add(ia);
-    cornersGeometryI.add(ib);
-    cornersGeometryI.add(ic);
-    cornersGeometryI.add(id);
+    cornersGeometry1.add(ia);
+    cornersGeometry1.add(ib);
+    cornersGeometry1.add(ic);
+    cornersGeometry1.add(id);
 
-    ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
+    ArrayList<GeometryEdge> edgesGeometry1 = new ArrayList<GeometryEdge>();
 
-    GeometryLine edgeAB = new GeometryLine("AB", Mesh.BPV_FFF, a, b, numberElementsC, Shapes.QUADRATIC);
-    GeometryLine edgeBC = new GeometryLine("BC", Mesh.BPV_FFF, b, c, numberElementsA, Shapes.QUADRATIC);
-    GeometryLine edgeCD = new GeometryLine("CD", Mesh.BPV_FFF, c, d, numberElementsC, Shapes.QUADRATIC);
-    GeometryLine edgeDE = new GeometryLine("DE", Mesh.BPV_FFF, d, e, numberElementsB, Shapes.QUADRATIC);
-    GeometryLine edgeEF = new GeometryLine("EF", Mesh.BPV_FFF, e, f, numberElementsD, Shapes.QUADRATIC);
-    GeometryLine edgeFG = new GeometryLine("FG", Mesh.BPV_FFF, f, g, numberElementsB, Shapes.QUADRATIC);
-    GeometryLine edgeGH = new GeometryLine("GH", Mesh.BPV_FFF, g, h, numberElementsC, Shapes.QUADRATIC);
-    GeometryLine edgeHI = new GeometryLine("HI", Mesh.BPV_FFF, h, i, numberElementsA, Shapes.QUADRATIC);
-    GeometryLine edgeIJ = new GeometryLine("IJ", Mesh.BPV_FFF, i, j, numberElementsC, Shapes.QUADRATIC);
-    GeometryLine edgeJK = new GeometryLine("JK", Mesh.BPV_FFF, j, k, numberElementsB, Shapes.QUADRATIC);
-    GeometryLine edgeKL = new GeometryLine("KL", Mesh.BPV_FFF, k, l, numberElementsD, Shapes.QUADRATIC);
-    GeometryLine edgeLA = new GeometryLine("LA", Mesh.BPV_FFF, l, a, numberElementsB, Shapes.QUADRATIC);
+    GeometryLine edgeAb = new GeometryLine("AB", Mesh.BPV_FFF, a, b, numberElementsC, Shapes.QUADRATIC);
+    GeometryLine edgeBc = new GeometryLine("BC", Mesh.BPV_FFF, b, c, numberElementsA, Shapes.QUADRATIC);
+    GeometryLine edgeCd = new GeometryLine("CD", Mesh.BPV_FFF, c, d, numberElementsC, Shapes.QUADRATIC);
+    GeometryLine edgeDe = new GeometryLine("DE", Mesh.BPV_FFF, d, e, numberElementsB, Shapes.QUADRATIC);
+    GeometryLine edgeEf = new GeometryLine("EF", Mesh.BPV_FFF, e, f, numberElementsD, Shapes.QUADRATIC);
+    GeometryLine edgeFg = new GeometryLine("FG", Mesh.BPV_FFF, f, g, numberElementsB, Shapes.QUADRATIC);
+    GeometryLine edgeGh = new GeometryLine("GH", Mesh.BPV_FFF, g, h, numberElementsC, Shapes.QUADRATIC);
+    GeometryLine edgeHi = new GeometryLine("HI", Mesh.BPV_FFF, h, i, numberElementsA, Shapes.QUADRATIC);
+    GeometryLine edgeIj = new GeometryLine("IJ", Mesh.BPV_FFF, i, j, numberElementsC, Shapes.QUADRATIC);
+    GeometryLine edgeJk = new GeometryLine("JK", Mesh.BPV_FFF, j, k, numberElementsB, Shapes.QUADRATIC);
+    GeometryLine edgeKl = new GeometryLine("KL", Mesh.BPV_FFF, k, l, numberElementsD, Shapes.QUADRATIC);
+    GeometryLine edgeLa = new GeometryLine("LA", Mesh.BPV_FFF, l, a, numberElementsB, Shapes.QUADRATIC);
 
     GeometryLine edgeiAiD = new GeometryLine("iAiD", Mesh.BPV_TTT, ia, id, numberElementsD, Shapes.QUADRATIC);
     GeometryLine edgeiDiC = new GeometryLine("iDiC", Mesh.BPV_TTT, id, ic, numberElementsA, Shapes.QUADRATIC);
@@ -185,62 +178,54 @@ public class BemReissnerPseudoMushroomPlate3 extends BemModelInstance {
     GeometryLine internalEdgeKiD = new GeometryLine("edgeKiD", k, id, numberElementsC, Shapes.QUADRATIC);
     GeometryLine internalEdgeLiA = new GeometryLine("edgeLiA", l, ia, numberElementsC, Shapes.QUADRATIC);
 
-    edgesGeometryI.add(edgeAB);
-    edgesGeometryI.add(edgeBC);
-    edgesGeometryI.add(edgeCD);
-    edgesGeometryI.add(edgeDE);
-    edgesGeometryI.add(edgeEF);
-    edgesGeometryI.add(edgeFG);
-    edgesGeometryI.add(edgeGH);
-    edgesGeometryI.add(edgeHI);
-    edgesGeometryI.add(edgeIJ);
-    edgesGeometryI.add(edgeJK);
-    edgesGeometryI.add(edgeKL);
-    edgesGeometryI.add(edgeLA);
+    edgesGeometry1.add(edgeAb);
+    edgesGeometry1.add(edgeBc);
+    edgesGeometry1.add(edgeCd);
+    edgesGeometry1.add(edgeDe);
+    edgesGeometry1.add(edgeEf);
+    edgesGeometry1.add(edgeFg);
+    edgesGeometry1.add(edgeGh);
+    edgesGeometry1.add(edgeHi);
+    edgesGeometry1.add(edgeIj);
+    edgesGeometry1.add(edgeJk);
+    edgesGeometry1.add(edgeKl);
+    edgesGeometry1.add(edgeLa);
 
-    edgesGeometryI.add(edgeiAiD);
-    edgesGeometryI.add(edgeiDiC);
-    edgesGeometryI.add(edgeiCiB);
-    edgesGeometryI.add(edgeiBiA);
+    edgesGeometry1.add(edgeiAiD);
+    edgesGeometry1.add(edgeiDiC);
+    edgesGeometry1.add(edgeiCiB);
+    edgesGeometry1.add(edgeiBiA);
 
-    edgesGeometryI.add(internalEdgeBiA);
-    edgesGeometryI.add(internalEdgeCiB);
-    edgesGeometryI.add(internalEdgeEiB);
-    edgesGeometryI.add(internalEdgeFiC);
-    edgesGeometryI.add(internalEdgeHiC);
-    edgesGeometryI.add(internalEdgeIiD);
-    edgesGeometryI.add(internalEdgeKiD);
-    edgesGeometryI.add(internalEdgeLiA);
+    edgesGeometry1.add(internalEdgeBiA);
+    edgesGeometry1.add(internalEdgeCiB);
+    edgesGeometry1.add(internalEdgeEiB);
+    edgesGeometry1.add(internalEdgeFiC);
+    edgesGeometry1.add(internalEdgeHiC);
+    edgesGeometry1.add(internalEdgeIiD);
+    edgesGeometry1.add(internalEdgeKiD);
+    edgesGeometry1.add(internalEdgeLiA);
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    GeometrySurface internalFaceABiAL = new GeometrySurface("ABiAL", edgeLA, edgeAB, internalEdgeBiA, internalEdgeLiA,
-        +1, +1, +1, -1);
-    GeometrySurface internalFaceCDEiB = new GeometrySurface("CDEiB", edgeCD, edgeDE, internalEdgeEiB, internalEdgeCiB,
-        +1, +1, +1, -1);
-    GeometrySurface internalFaceFGHiC = new GeometrySurface("FGHiC", edgeFG, edgeGH, internalEdgeHiC, internalEdgeFiC,
-        +1, +1, +1, -1);
-    GeometrySurface internalFaceIJKiD = new GeometrySurface("IJKiD", edgeIJ, edgeJK, internalEdgeKiD, internalEdgeIiD,
-        +1, +1, +1, -1);
-    GeometrySurface internalFaceBCiBiA = new GeometrySurface("BCiBiA", edgeBC, internalEdgeCiB, edgeiBiA,
-        internalEdgeBiA, +1, +1, +1, -1);
-    GeometrySurface internalFaceHIiDiC = new GeometrySurface("HIiDiC", edgeHI, internalEdgeIiD, edgeiDiC,
-        internalEdgeHiC, +1, +1, +1, -1);
-    GeometrySurface internalFaceEFiCiB = new GeometrySurface("EFiCiB", edgeEF, internalEdgeFiC, edgeiCiB,
-        internalEdgeEiB, +1, +1, +1, -1);
-    GeometrySurface internalFaceKLiAiD = new GeometrySurface("KLiAiD", edgeKL, internalEdgeLiA, edgeiAiD,
-        internalEdgeKiD, +1, +1, +1, -1);
+    GeometrySurface internalFaceAbiAl = new GeometrySurface("ABiAL", edgeLa, edgeAb, internalEdgeBiA, internalEdgeLiA, +1, +1, +1, -1);
+    GeometrySurface internalFaceCdeiB = new GeometrySurface("CDEiB", edgeCd, edgeDe, internalEdgeEiB, internalEdgeCiB, +1, +1, +1, -1);
+    GeometrySurface internalFaceFghiC = new GeometrySurface("FGHiC", edgeFg, edgeGh, internalEdgeHiC, internalEdgeFiC, +1, +1, +1, -1);
+    GeometrySurface internalFaceIjkiD = new GeometrySurface("IJKiD", edgeIj, edgeJk, internalEdgeKiD, internalEdgeIiD, +1, +1, +1, -1);
+    GeometrySurface internalFaceBCiBiA = new GeometrySurface("BCiBiA", edgeBc, internalEdgeCiB, edgeiBiA, internalEdgeBiA, +1, +1, +1, -1);
+    GeometrySurface internalFaceHIiDiC = new GeometrySurface("HIiDiC", edgeHi, internalEdgeIiD, edgeiDiC, internalEdgeHiC, +1, +1, +1, -1);
+    GeometrySurface internalFaceEFiCiB = new GeometrySurface("EFiCiB", edgeEf, internalEdgeFiC, edgeiCiB, internalEdgeEiB, +1, +1, +1, -1);
+    GeometrySurface internalFaceKLiAiD = new GeometrySurface("KLiAiD", edgeKl, internalEdgeLiA, edgeiAiD, internalEdgeKiD, +1, +1, +1, -1);
 
-    surfacesGeometryI.add(internalFaceABiAL);
-    surfacesGeometryI.add(internalFaceCDEiB);
-    surfacesGeometryI.add(internalFaceFGHiC);
-    surfacesGeometryI.add(internalFaceIJKiD);
+    surfacesGeometryI.add(internalFaceAbiAl);
+    surfacesGeometryI.add(internalFaceCdeiB);
+    surfacesGeometryI.add(internalFaceFghiC);
+    surfacesGeometryI.add(internalFaceIjkiD);
     surfacesGeometryI.add(internalFaceBCiBiA);
     surfacesGeometryI.add(internalFaceHIiDiC);
     surfacesGeometryI.add(internalFaceEFiCiB);
     surfacesGeometryI.add(internalFaceKLiAiD);
 
-    BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
+    BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometry1, edgesGeometry1, surfacesGeometryI);
 
     bemMesh.add(boundaryI);
 
@@ -289,7 +274,7 @@ public class BemReissnerPseudoMushroomPlate3 extends BemModelInstance {
   public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
 
     ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
-    LineMeshing.setEdgeElementsLambdas(edgesGeometryI, Solver.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(edgesGeometryI, SolverPreDefinedModel.getBoundaryLambda());
 
   }
 

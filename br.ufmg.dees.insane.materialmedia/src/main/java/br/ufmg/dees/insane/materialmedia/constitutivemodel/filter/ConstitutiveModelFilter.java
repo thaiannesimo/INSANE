@@ -36,11 +36,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * This class represents a filter of the constitutive model. It can be applied
- * to select the correct characteristic of the respective constitutive model.
- * 
+ * This class represents a filter of the constitutive model. It can be applied to select the correct characteristic of
+ * the respective constitutive model.
  * @author Samuel Silva Penna
- * 
  */
 public abstract class ConstitutiveModelFilter implements Serializable {
 
@@ -54,6 +52,7 @@ public abstract class ConstitutiveModelFilter implements Serializable {
   }
 
   /**
+   * getConstitutiveMatrix.
    * @param am the analysis model.
    * @param mat the material.
    * @param cv the constitutive variables.
@@ -64,6 +63,7 @@ public abstract class ConstitutiveModelFilter implements Serializable {
   }
 
   /**
+   * getTangetOperatorMatrix.
    * @param am the analysis model.
    * @param mat the material.
    * @param cv the constitutive variables.

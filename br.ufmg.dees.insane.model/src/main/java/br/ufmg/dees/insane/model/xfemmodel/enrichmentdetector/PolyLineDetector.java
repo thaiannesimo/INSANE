@@ -30,31 +30,20 @@ import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 
 /**
+ * PolyLineDetector.
  * @author Kelson Wolff
- *
  */
 public abstract class PolyLineDetector extends EnrichmentDetector {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public PolyLineDetector() {
 
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see
-   * br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector.EnrichmentDetector#
-   * setEnrichedNodes(br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.
-   * EnrichmentItem)
-   */
   @Override
   public abstract void setEnrichedNodes(EnrichmentItem enrItem, XFemModel model);
 

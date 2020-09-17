@@ -29,8 +29,7 @@ package br.ufmg.dees.insane.model.mesh.isoparametricmapping.coordinates;
 /**
  * A class to represent the mesh in the local coordinate system for triangles.
  * 
- * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz
- *         da Silva Pitangueira.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
  * @since March, 2014.
  */
 public class Csi3Mesh {
@@ -41,6 +40,7 @@ public class Csi3Mesh {
   private int nElements = 0;
 
   /**
+   * Returns mesh.
    * @return mesh
    */
   public Csi3[] getMesh() {
@@ -48,6 +48,7 @@ public class Csi3Mesh {
   }
 
   /**
+   * Sets mesh.
    * @param m The mesh to be set.
    */
   public void setMesh(Csi3[] m) {
@@ -55,6 +56,7 @@ public class Csi3Mesh {
   }
 
   /**
+   * Returns elementList.
    * @return elementList
    */
   public Csi3Element[] getElementList() {
@@ -62,6 +64,7 @@ public class Csi3Mesh {
   }
 
   /**
+   * Sets elementList.
    * @param l The elementList to be set.
    */
   public void setElementList(Csi3Element[] l) {
@@ -69,6 +72,7 @@ public class Csi3Mesh {
   }
 
   /**
+   * Returns nPoints.
    * @return nPoints
    */
   public int getnPoints() {
@@ -76,6 +80,7 @@ public class Csi3Mesh {
   }
 
   /**
+   * Sets nPoints.
    * @param nPoints The nPoints to be set.
    */
   public void setnPoints(int nPoints) {
@@ -83,6 +88,7 @@ public class Csi3Mesh {
   }
 
   /**
+   * Returns divisions.
    * @return divisions
    */
   public int getDivisions() {
@@ -90,6 +96,7 @@ public class Csi3Mesh {
   }
 
   /**
+   * Sets divisions.
    * @param d The divisions to be set.
    */
   public void setDivisions(int d) {
@@ -97,6 +104,7 @@ public class Csi3Mesh {
   }
 
   /**
+   * Returns nElements.
    * @return nElements
    */
   public int getnElements() {
@@ -104,6 +112,7 @@ public class Csi3Mesh {
   }
 
   /**
+   * Sets nElements.
    * @param n The nElements to be set.
    */
   public void setnElements(int n) {
@@ -256,13 +265,13 @@ public class Csi3Mesh {
         conte += 1;
 
         if (j != d + 1 - i) {
-          int nElement2 = conte;
-          Csi3Element e2 = new Csi3Element(10, nElement2);
 
           csi1o = this.getPoint(contp + 2).getCsi1();
           csi2o = this.getPoint(contp + d + 4 - i).getCsi2();
           csi3o = this.getPoint(contp + d + 3 - i).getCsi3();
 
+          int nElement2 = conte;
+          Csi3Element e2 = new Csi3Element(10, nElement2);
           e2.setKnot(1, new Csi3(csi1o, csi2o - 3 * delta, csi3o - 3 * delta, 1));
           e2.setKnot(2, new Csi3(csi1o - 1 * delta, csi2o - 2 * delta, csi3o - 3 * delta, 2));
           e2.setKnot(3, new Csi3(csi1o - 2 * delta, csi2o - 1 * delta, csi3o - 3 * delta, 3));

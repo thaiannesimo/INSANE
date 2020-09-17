@@ -30,78 +30,14 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 
 import java.util.ArrayList;
 
-public class CellGenerationCriteria {
-
-  // public static ArrayList<BemElement> check(bemmodel model) {
-  //
-  // ArrayList<BemElement> newbes = new ArrayList<BemElement>();
-  //
-  // for (Node n : model.getNodesList()) {
-  //
-  // BemNode bn = (BemNode) n;
-  //
-  // Double alpha = (Double)
-  // bn.getDgn().getRepresentation().getConstitutiveVariables(ElastoPlasticConstitutiveModelFilter.ALPHA);
-  //
-  // if (alpha > 0.0) {
-  //
-  // ArrayList<BemElement> nbes =
-  // BemInternalElementGeneration.getNodeReferenceBaseElements(model, bn);
-  // ArrayList<IVector[]> dirs = new ArrayList<IVector[]>();
-  // ArrayList<Double> lengths = new ArrayList<Double>();
-  //
-  //
-  // for (BemElement nbe : nbes) {
-  // dirs.add(nbe.getBoudaryElementNodalScaledNormals(-1.0));
-  // lengths.add(nbe.getElementLength().getElement(0));
-  // }
-  //
-  // if (nbes.size() > 1) {
-  //
-  // IVector dirAverage =
-  // dirs.get(0)[nbes.get(0).coincidesWithWhichIncidence(bn)].add2(dirs.get(1)[nbes.get(1).coincidesWithWhichIncidence(bn)]);
-  // dirAverage.scale(0.5);
-  // dirs.get(0)[nbes.get(0).coincidesWithWhichIncidence(bn)].set(dirAverage);
-  // dirs.get(1)[nbes.get(1).coincidesWithWhichIncidence(bn)].set(dirAverage);
-  //
-  // }
-  //
-  // for (int i = 0; i < nbes.size(); i++) {
-  // newbes.add(BemInternalElementGeneration.createInternalElement(model,
-  // nbes.get(i), lengths.get(i), dirs.get(i)));
-  // }
-  //
-  // }
-  //
-  // }
-  //
-  // return newbes;
-  //
-  // }
+/** An abstract class for cells generation criteria. */
+public abstract class CellGenerationCriteria {
 
   /**
    * Returns a List of new internal elements.
-   * 
-   * @param model A bemmodel.
+   * @param model A BemModel.
    * @return newbes A list of internal elements.
    */
-  public static ArrayList<BemElement> check(BemModel model) {
-
-    // for (Node node : model.getNodesList()) {
-    //
-    // if (CellActivatorCriteria.checkNode((BemNode) node)) {
-    // BemElementWithEmbeddedDiscont bed = (BemElementWithEmbeddedDiscont)
-    // model.getNodeActiveInternalElements((BemNode) node).get(0);
-    //// BemElement ref = bed.getFinalEgdeLocalBemElement();
-    // IVector direction = bed.getDiscontinuityDirection();
-    // return BemInternalElementGeneration.createInternalElement(model, ref,
-    // direction.norm(), new IVector[] {direction, direction});
-    // }
-    //
-    // }
-    //
-    return new ArrayList<BemElement>();
-    //
-  }
+  public abstract ArrayList<BemElement> check(BemModel model);
 
 }

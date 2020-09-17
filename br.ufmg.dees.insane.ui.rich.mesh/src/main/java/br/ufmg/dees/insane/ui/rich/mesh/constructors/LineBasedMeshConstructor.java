@@ -40,8 +40,7 @@ import java.util.ArrayList;
 /**
  * The constructor of line based mesh refinement.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since March, 2016.
  */
 public class LineBasedMeshConstructor implements Runnable {
@@ -133,6 +132,7 @@ public class LineBasedMeshConstructor implements Runnable {
   }
 
   /**
+   * setDlg.
    * @param dlg The associated dialog to be set.
    */
   public void setDlg(GeneratingMeshDialog dlg) {
@@ -140,6 +140,7 @@ public class LineBasedMeshConstructor implements Runnable {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -147,6 +148,7 @@ public class LineBasedMeshConstructor implements Runnable {
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -177,8 +179,6 @@ public class LineBasedMeshConstructor implements Runnable {
       controller.deSelectAll();
       controller.getView().getDrawingArea().recompose();
       controller.getView().getDrawingArea().display();
-      
-      controller.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
 
       try {
         dlg.dispose();

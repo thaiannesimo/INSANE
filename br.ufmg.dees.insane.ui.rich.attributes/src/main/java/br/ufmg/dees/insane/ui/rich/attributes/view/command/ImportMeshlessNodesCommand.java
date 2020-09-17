@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionNastranToModelData;
 import br.ufmg.dees.insane.parser.transcriptor.XmlWritterNastranToMeshlessModel;
-import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
+import br.ufmg.dees.insane.persistence.heds.PersistenceHalfEdgeAsXml;
 import br.ufmg.dees.insane.ui.rich.attributes.GfemInternalInterfaceAttributes;
 
 import java.io.File;
@@ -43,8 +43,8 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
- * @author frederico
- *
+ * ImportMeshlessNodes Command.
+ * @author frederico *
  */
 public class ImportMeshlessNodesCommand implements Command {
 
@@ -54,6 +54,7 @@ public class ImportMeshlessNodesCommand implements Command {
   private boolean validFile;
 
   /**
+   * Constructor.
    * @param parent parentinterface
    */
   public ImportMeshlessNodesCommand(InsaneInterface parent) {
@@ -116,7 +117,7 @@ public class ImportMeshlessNodesCommand implements Command {
     XmlWritterNastranToMeshlessModel writter = new XmlWritterNastranToMeshlessModel(fileName);
     writter.setModel(transcriptor.getModel());
     try {
-      writter.fillXMLFromModelData();
+      writter.fillXmlFromModelData();
     } catch (IOException e1) {
       e1.printStackTrace();
     }
@@ -149,17 +150,13 @@ public class ImportMeshlessNodesCommand implements Command {
 
   }
 
-  /**
-   * @see br.ufmg.dees.insane.commons.command.Command#undo()
-   */
+  @Override
   public void undo() {
     // TODO Auto-generated method stub
 
   }
 
-  /**
-   * @see br.ufmg.dees.insane.commons.command.Command#redo()
-   */
+  @Override
   public void redo() {
     // TODO Auto-generated method stub
 

@@ -36,8 +36,8 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
+ * PiecewiseLinear.
  * @author Kelson Wolff
- * 
  */
 public class PiecewiseLinear extends GeometryEntity {
 
@@ -47,19 +47,17 @@ public class PiecewiseLinear extends GeometryEntity {
   private static final long serialVersionUID = 1L;
 
   /**
-   * The List holding each Vertex that belongs to this PiecewiseLinear
-   * GeometryEntity.
+   * The List holding each Vertex that belongs to this PiecewiseLinear GeometryEntity.
    */
   private List<Vertice> vertexList;
 
   /**
-   * The List holding each Segment that belongs to this PiecewiseLinear
-   * GeometryEntity.
+   * The List holding each Segment that belongs to this PiecewiseLinear GeometryEntity.
    */
   private List<Segment> segmentList;
 
   /**
-   * 
+   * Constructor.
    */
   public PiecewiseLinear() {
     super();
@@ -70,6 +68,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
+   * getSegmentList.
    * @return Returns the segmentList.
    */
   public List<Segment> getSegmentList() {
@@ -80,6 +79,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
+   * setSegmentList.
    * @param segmentList The segmentList to set.
    */
   public void setSegmentList(List<Segment> segmentList) {
@@ -87,12 +87,11 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
-   * Returns the IPoint3d associated with the Vertex of index i from the List of
-   * vertices of this PiecewiseLinear GeometryEntity.
-   * 
+   * Returns the IPoint3d associated with the Vertex of index i from the List of vertices of this PiecewiseLinear
+   * GeometryEntity.
    * @param i The position of the Vertex.
-   * @return The IPoint3d associated with the Vertex of index i from the List of
-   *         vertices of this PiecewiseLinear GeometryEntity.
+   * @return The IPoint3d associated with the Vertex of index i from the List of vertices of this PiecewiseLinear
+   *         GeometryEntity.
    */
   public IPoint3d getVertex(int i) {
     double x = this.getVertexList().get(i).getCoordinates(0);
@@ -102,7 +101,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
-   * 
+   * Sets Vertex.
    * @param vertex vertex
    */
   public void setVertex(Vertice vertex) {
@@ -111,6 +110,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
+   * getVertexList.
    * @return Returns the vertexList.
    */
   public List<Vertice> getVertexList() {
@@ -118,6 +118,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
+   * setVertexList.
    * @param vertexList The vertexList to set.
    */
   public void setVertexList(List<Vertice> vertexList) {
@@ -156,9 +157,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
-   * Gets the segment that belongs to this PiecewiseLinear geometry entity which
-   * is closest to provided point.
-   * 
+   * Gets the segment that belongs to this PiecewiseLinear geometry entity which is closest to provided point.
    * @param point The provided point.
    * @return The segment which is closest to provided point.
    */
@@ -177,6 +176,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
+   * getSignedDistanceOfPoint.
    * @param p point
    * @return sign
    */
@@ -185,16 +185,13 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
-   * Gets the position of provided point with regard to this PiecewiseLinear
-   * geometry entity using the "Orientation Test": returns 1 if provided point
-   * is above this; returns -1 if provided point is below this and returns 0 if
+   * Gets the position of provided point with regard to this PiecewiseLinear geometry entity using the "Orientation
+   * Test": returns 1 if provided point is above this; returns -1 if provided point is below this and returns 0 if
    * provided point is on this.
-   * 
    * @param point The provided point for "Orientation Test".
    * @param p The provided point base for crack normal vector.
    * @param m The provided crack normal vector.
-   * @return 1, -1 or 0 if provided point is above, below or on, respectively,
-   *         w.r.t. this geometry entity.
+   * @return 1, -1 or 0 if provided point is above, below or on, respectively, w.r.t. this geometry entity.
    */
   public int getPositionComparedTo(IPoint3d point, double[] p, double[] m) {
     double epsilon = 0.00001;
@@ -213,9 +210,8 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
-   * Defines the connected Segments of this PiecewiseLinear GeometryEntity from
-   * the vertices so that can use methods of Segment Class.
-   * 
+   * Defines the connected Segments of this PiecewiseLinear GeometryEntity from the vertices so that can use methods of
+   * Segment Class.
    * @return The list of Segments
    */
   public List<Segment> makeSegments() {
@@ -234,7 +230,6 @@ public class PiecewiseLinear extends GeometryEntity {
 
   /**
    * Returns the segment that contains the crack tip.
-   * 
    * @param tip The crack tip.
    * @return The segment that contains the crack tip.
    */
@@ -246,17 +241,11 @@ public class PiecewiseLinear extends GeometryEntity {
     IPoint3d point = new IPoint3d(x, y);
 
     // check first segment
-    if (point.getX() == this.getSegmentList().get(0).getFirstPoint().getX()
-        && point.getY() == this.getSegmentList().get(0).getFirstPoint().getY()) { // point
-      // is
-      // the
-      // first
-      // TIP
+    if (point.getX() == this.getSegmentList().get(0).getFirstPoint().getX() && point.getY() == this.getSegmentList().get(0).getFirstPoint().getY()) { // point is the first TIP
       Segment seg = new Segment(this.getVertex(1), this.getVertex(0));
       segmentContainTip = seg;
     }
-    if (point.getX() == this.getSegmentList().get(0).getSecondPoint().getX()
-        && point.getY() == this.getSegmentList().get(0).getSecondPoint().getY()) {
+    if (point.getX() == this.getSegmentList().get(0).getSecondPoint().getX() && point.getY() == this.getSegmentList().get(0).getSecondPoint().getY()) {
       Segment seg = new Segment(this.getVertex(0), this.getVertex(1));
       segmentContainTip = seg;
     }
@@ -264,8 +253,7 @@ public class PiecewiseLinear extends GeometryEntity {
     // check last segment
     int lastSegmentIndex = this.getSegmentList().size() - 1;
     int lastVertexIndex = this.getVertexList().size() - 1;
-    if (point.getX() == this.getSegmentList().get(lastSegmentIndex).getSecondPoint().getX()
-        && point.getY() == this.getSegmentList().get(lastSegmentIndex).getSecondPoint().getY()) {
+    if (point.getX() == this.getSegmentList().get(lastSegmentIndex).getSecondPoint().getX() && point.getY() == this.getSegmentList().get(lastSegmentIndex).getSecondPoint().getY()) {
       Segment seg = new Segment(this.getVertex(lastVertexIndex - 1), this.getVertex(lastVertexIndex));
       segmentContainTip = seg;
     }
@@ -273,9 +261,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
-   * Inserts the vertex v at initial position of the List of vertices belonging
-   * to this PiecewiseLinear GeometryEntity.
-   * 
+   * Inserts the vertex v at initial position of the List of vertices belonging to this PiecewiseLinear GeometryEntity.
    * @param v The vertex to insert.
    */
   public void insertNewVertexInFront(Vertice v) {
@@ -283,9 +269,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
-   * Inserts the vertex v at last position of the List of vertices belonging to
-   * this PiecewiseLinear GeometryEntity.
-   * 
+   * Inserts the vertex v at last position of the List of vertices belonging to this PiecewiseLinear GeometryEntity.
    * @param v The vertex to insert.
    */
   public void insertNewVertexAtBack(Vertice v) {
@@ -293,9 +277,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
-   * Inserts the Segment s at initial position of the List of segments belonging
-   * to this PiecewiseLinear GeometryEntity.
-   * 
+   * Inserts the Segment s at initial position of the List of segments belonging to this PiecewiseLinear GeometryEntity.
    * @param s The segment to insert.
    */
   public void insertNewSegmentInFront(Segment s) {
@@ -303,9 +285,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
-   * Inserts the Segment s at last position of the List of segments belonging to
-   * this PiecewiseLinear GeometryEntity.
-   * 
+   * Inserts the Segment s at last position of the List of segments belonging to this PiecewiseLinear GeometryEntity.
    * @param s The segment to insert.
    */
   public void insertNewSegmentAtBack(Segment s) {
@@ -313,12 +293,9 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
-   * Returns true if the provided IPoint3d p belong to this PiecewiseLinear
-   * GeometryEntity or false if it don't belong.
-   * 
+   * Returns true if the provided IPoint3d p belong to this PiecewiseLinear GeometryEntity or false if it don't belong.
    * @param p The provided point.
-   * @return True if the provided IPoint3d p belong to this PiecewiseLinear
-   *         GeometryEntity or false if it don't belong.
+   * @return True if the provided IPoint3d p belong to this PiecewiseLinear GeometryEntity or false if it don't belong.
    */
   public boolean isBelongToMe(IPoint3d p) {
     boolean found = false;

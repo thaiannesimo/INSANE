@@ -55,17 +55,16 @@ public class SpatialAverage {
   }
 
   /**
+   * Returns the vector containing the average values.
    * @return the vector containing the average values.
    */
   public IVector getSpatialAverageVector() {
     IVector average = new IVector(((IVector) values.get(0)).getSize());
     // double volume = 0.0;
     double volume = this.getVolume();
-    // BRUNA BEGIN
     if(volume == 0) {
       System.out.println("\n No points to compute average \n");
     }
-    // BRUNA END
     for (int i = 0; i < this.points.size(); i++) {
       IPoint3d s = points.get(i);
       IVector v = new IVector((IVector) values.get(i));
@@ -82,6 +81,7 @@ public class SpatialAverage {
   }
 
   /**
+   * Returns the vector containing the average values.
    * @return the vector containing the average values.
    */
   public IMatrix getSpatialAverageMatrix() {
@@ -103,6 +103,7 @@ public class SpatialAverage {
   }
 
   /**
+   * Returns the volume of the spatial distribution.
    * @return the volume of the spatial distribution.
    */
   public double getVolume() {
@@ -156,6 +157,7 @@ public class SpatialAverage {
   }
 
   /**
+   * Return the points.
    * @return the points
    */
   public ArrayList<IPoint3d> getPoints() {
@@ -163,14 +165,15 @@ public class SpatialAverage {
   }
 
   /**
-   * @param points
-   *          the points to set
+   * Sets the points.
+   * @param points the points to set
    */
   public void setPoints(ArrayList<IPoint3d> points) {
     this.points = points;
   }
 
   /**
+   * Returns the values.
    * @return the values
    */
   public ArrayList<Object> getValues() {
@@ -178,14 +181,15 @@ public class SpatialAverage {
   }
 
   /**
-   * @param values
-   *          the values to set
+   * Sets the values.
+   * @param values the values to set
    */
   public void setValues(ArrayList<Object> values) {
     this.values = values;
   }
 
   /**
+   * Returns the weight.
    * @return the weight
    */
   public ArrayList<Object> getWeight() {
@@ -193,8 +197,8 @@ public class SpatialAverage {
   }
 
   /**
-   * @param weight
-   *          the weight to set
+   * Sets the weight.
+   * @param weight the weight to set
    */
   public void setWeight(ArrayList<Object> weight) {
     this.weight = weight;

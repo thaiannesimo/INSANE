@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * Class representing KirchhoffThinPlate.
- * 
  * @author Samir Silva, Flavio Fonseca
  * @since 12/09/2006, last modified March 2008
  */
@@ -143,7 +142,6 @@ public class KirchhoffThinPlate extends SolidMech {
 
   /**
    * Returns the centroid of the element.
-   * 
    * @param cN The matrix containing nodal coordinates in cartesian system.
    * @return the centroid of the element.
    */
@@ -154,14 +152,11 @@ public class KirchhoffThinPlate extends SolidMech {
     double x = (cN.getElement(0, 0) + cN.getElement(1, 0)) / 2;
     double y = (cN.getElement(0, 1) + cN.getElement(1, 1)) / 2;
 
-    double xAF = 0.0;
-    double yAF = 0.0;
+    double xAf = 0.0;
+    double yAf = 0.0;
     double af = 0.0;
 
     for (int i = 0; i < (n - 1); i++) {
-      double a = 0.0;
-      double xo = 0.0;
-      double yo = 0.0;
       double x1 = 0.0;
       double y1 = 0.0;
       double x2 = 0.0;
@@ -177,17 +172,17 @@ public class KirchhoffThinPlate extends SolidMech {
         y2 = cN.getElement((i + 2), 1);
       }
 
-      a = 0.5 * (x * y1 + y * x2 + y2 * x1 - y1 * x2 - y * x1 - x * y2);
-      xo = (x + x1 + x2) / 3;
-      yo = (y + y1 + y2) / 3;
+      double a = 0.5 * (x * y1 + y * x2 + y2 * x1 - y1 * x2 - y * x1 - x * y2);
+      double xo = (x + x1 + x2) / 3;
+      double yo = (y + y1 + y2) / 3;
 
-      xAF = xAF + (xo * a);
-      yAF = yAF + (yo * a);
+      xAf = xAf + (xo * a);
+      yAf = yAf + (yo * a);
       af = af + a;
     }
 
-    c.setElement(0, (xAF / af));
-    c.setElement(1, (yAF / af));
+    c.setElement(0, (xAf / af));
+    c.setElement(1, (yAf / af));
 
     return c;
   }

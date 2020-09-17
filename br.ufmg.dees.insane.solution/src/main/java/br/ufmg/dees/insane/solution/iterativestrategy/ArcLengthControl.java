@@ -33,11 +33,11 @@ import java.util.HashMap;
 
 /**
  * A class defining an Arc Length Control.
- * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
+ * @
  */
-public abstract class ArcLengthControl implements IterativeStrategy {
+public abstract class ArcLengthControl  extends IterativeStrategyAdapter implements IterativeStrategy {
 
   private static final long serialVersionUID = 1L;
 
@@ -60,22 +60,12 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
-   * @param map map
-   */
+  @Override
   public void setIterativeStrategy(HashMap<String, Object> map) {
     this.loadFactor = (Double) map.get(ArcLengthControl.LOAD_FACTOR);
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
-   * @return keys
-   */
+  @Override
   public String[] getKeys() {
     String[] keys = new String[1];
     keys[0] = ArcLengthControl.LOAD_FACTOR;
@@ -83,15 +73,14 @@ public abstract class ArcLengthControl implements IterativeStrategy {
   }
 
   /**
-   * @param loadFactor the displacement adopted to the Displacement Control
-   *          Strategy
+   * Constructor.
+   * @param loadFactor the displacement adopted to the Displacement Control Strategy
    */
   public ArcLengthControl(double loadFactor) {
     this.loadFactor = loadFactor;
   }
 
   @Override
-
   public double getPredictor() throws Exception {
     IVector xp = this.step.getDxp();
     int n = xp.getSize();
@@ -128,36 +117,32 @@ public abstract class ArcLengthControl implements IterativeStrategy {
   }
 
   @Override
-
   public double getLoadFactor() {
     return loadFactor;
   }
 
   @Override
-
   public void setLoadFactor(double lf) {
     this.loadFactor = lf;
   }
 
   @Override
-
   public double getLambda() {
     return lambda;
   }
 
   @Override
-
   public void setStep(Step sp) {
     this.step = sp;
   }
 
   @Override
-
   public Step getStep() {
     return step;
   }
 
   /**
+   * Returns the arcLength.
    * @return the arcLength
    */
   public double getArcLength() {
@@ -165,6 +150,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
   }
 
   /**
+   * Sets the arcLength.
    * @param arcLength the arcLength to set
    */
   public void setArcLength(double arcLength) {
@@ -172,6 +158,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
   }
 
   /**
+   * Returns the incXinicial.
    * @return the incXinicial
    */
   public IVector getIncXinicial() {
@@ -179,6 +166,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
   }
 
   /**
+   * Sets the incXinicial.
    * @param incXinicial the incXinicial to set
    */
   public void setIncXinicial(IVector incXinicial) {
@@ -186,6 +174,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
   }
 
   /**
+   * Returns the incX.
    * @return the incX
    */
   public IVector getIncX() {
@@ -193,6 +182,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
   }
 
   /**
+   * Sets the incX.
    * @param incX the incX to set
    */
   public void setIncX(IVector incX) {
@@ -200,6 +190,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
   }
 
   /**
+   * Returns the q.
    * @return the q
    */
   public int getQ() {
@@ -207,6 +198,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
   }
 
   /**
+   * Sets the q.
    * @param q the q to set
    */
   public void setQ(int q) {
@@ -214,6 +206,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
   }
 
   /**
+   * Sets Lambda.
    * @param lambda the lambda to set
    */
   public void setLambda(double lambda) {
@@ -222,7 +215,6 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 
   /**
    * The method return the getStepIncX.
-   * 
    * @return the stepIncX
    */
   public IVector getStepIncX() {
@@ -231,7 +223,6 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 
   /**
    * The method sets the IVector.
-   * 
    * @param stepIncX the stepIncX to set
    */
   public void setStepIncX(IVector stepIncX) {
@@ -240,7 +231,6 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 
   /**
    * The method return the getSignControl.
-   * 
    * @return the signControl
    */
   public SignControl getSignControl() {
@@ -249,7 +239,6 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 
   /**
    * The method sets the SignControl.
-   * 
    * @param signControl the signControl to set
    */
   public void setSignControl(SignControl signControl) {

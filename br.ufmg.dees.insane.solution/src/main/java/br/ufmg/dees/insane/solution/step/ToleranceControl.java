@@ -30,7 +30,6 @@ import java.io.Serializable;
 
 /**
  * A class representing Convergence.
- * 
  * @author Samuel Penna
  * @since November 2008
  */
@@ -50,8 +49,16 @@ public class ToleranceControl implements Serializable {
   public ToleranceControl() {
 
   }
+  
+  /**
+   * Creates a new Convergence.
+   */
+  public ToleranceControl(boolean isControled) {
+    this.isControled = isControled;
+  }
 
   /**
+   * Returns the tolerance.
    * @param tolerance the tolerance value
    * @param iteration the iteration value
    * @return the tolerance
@@ -70,7 +77,6 @@ public class ToleranceControl implements Serializable {
 
   /**
    * The method return the getCurrentTolerance.
-   * 
    * @return the currentTolerance
    */
   public double getCurrentTolerance() {
@@ -79,7 +85,6 @@ public class ToleranceControl implements Serializable {
 
   /**
    * The method sets the double.
-   * 
    * @param currentTolerance the currentTolerance to set
    */
   public void setCurrentTolerance(double currentTolerance) {
@@ -88,7 +93,6 @@ public class ToleranceControl implements Serializable {
 
   /**
    * The method return the getToleranceLimit.
-   * 
    * @return the toleranceLimit
    */
   public double getToleranceLimit() {
@@ -97,7 +101,6 @@ public class ToleranceControl implements Serializable {
 
   /**
    * The method sets the double.
-   * 
    * @param toleranceLimit the toleranceLimit to set
    */
   public void setToleranceLimit(double toleranceLimit) {
@@ -106,7 +109,6 @@ public class ToleranceControl implements Serializable {
 
   /**
    * The method return the isControled.
-   * 
    * @return the isControled
    */
   public boolean isControled() {
@@ -115,7 +117,6 @@ public class ToleranceControl implements Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isControled the isControled to set
    */
   public void setControled(boolean isControled) {
@@ -124,7 +125,6 @@ public class ToleranceControl implements Serializable {
 
   /**
    * The method return the getIncFactor.
-   * 
    * @return the incFactor
    */
   public double getIncFactor() {
@@ -133,7 +133,6 @@ public class ToleranceControl implements Serializable {
 
   /**
    * The method sets the double.
-   * 
    * @param incFactor the incFactor to set
    */
   public void setIncFactor(double incFactor) {
@@ -142,7 +141,6 @@ public class ToleranceControl implements Serializable {
 
   /**
    * The method return the getIterationControl.
-   * 
    * @return the iterationControl
    */
   public int getIterationControl() {
@@ -151,7 +149,6 @@ public class ToleranceControl implements Serializable {
 
   /**
    * The method sets the int.
-   * 
    * @param iterationControl the iterationControl to set
    */
   public void setIterationControl(int iterationControl) {

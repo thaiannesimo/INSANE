@@ -33,17 +33,19 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * StrayNodes class.
+ **/
 public class StrayNodes {
 
   /**
+   * meshGeometricElementsForInternalControlPoints.
    * @param takes A integer.
    * @param numberPerTake A integer.
    * @param model A BemModel.
    * @param internalNodesGeometricElements A ArrayList with GeometryElements.
    */
-  public static void meshGeometricElementsForInternalControlPoints(int takes, int numberPerTake, BemModel model,
-      ArrayList<GeometryEdge> internalNodesGeometricElements) {
+  public static void meshGeometricElementsForInternalControlPoints(int takes, int numberPerTake, BemModel model, ArrayList<GeometryEdge> internalNodesGeometricElements) {
 
     int nodesCount = model.getNumberOfActiveAndInactiveInternalNodes();
 
@@ -78,12 +80,12 @@ public class StrayNodes {
   }
 
   /**
+   * meshGeometricElementsForInternalControlPointsEvenly.
    * @param number A integer.
    * @param model A BemModel.
    * @param internalNodesGeometricElements A ArrayList with GeometryElements.
    */
-  public static void meshGeometricElementsForInternalControlPointsEvenly(int number, BemModel model,
-      ArrayList<GeometryEdge> internalNodesGeometricElements) {
+  public static void meshGeometricElementsForInternalControlPointsEvenly(int number, BemModel model, ArrayList<GeometryEdge> internalNodesGeometricElements) {
 
     int nodesCount = model.getNumberOfActiveAndInactiveInternalNodes();
 

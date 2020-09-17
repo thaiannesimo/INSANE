@@ -49,8 +49,8 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
+ * CrackInterior.
  * @author Kelson Wolff
- * 
  */
 public class CrackInterior extends EnrichmentItem {
 
@@ -64,17 +64,17 @@ public class CrackInterior extends EnrichmentItem {
   private ConstitutiveModel myConstitutiveModel;
 
   /**
-   * 
+   * Constructor.
    */
   public CrackInterior() {
     super();
-    // TODO Auto-generated constructor stub
     this.setMyEnrDetector(new SplitElementDetect());
     this.setMyGeometry(new PiecewiseLinear());
     this.myTips = new ArrayList<CrackTip>();
   }
 
   /**
+   * getMyTips.
    * @return Returns the myTips.
    */
   public List<CrackTip> getMyTips() {
@@ -82,6 +82,7 @@ public class CrackInterior extends EnrichmentItem {
   }
 
   /**
+   * setMyTips.
    * @param myTips The myTips to set.
    */
   public void setMyTips(List<CrackTip> myTips) {
@@ -94,7 +95,7 @@ public class CrackInterior extends EnrichmentItem {
   }
 
   /**
-   * 
+   * setMyTips.
    * @param tip tip
    */
   public void setMyTips(CrackTip tip) {
@@ -102,12 +103,6 @@ public class CrackInterior extends EnrichmentItem {
     tip.setMyCrackInterior(this);
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem#
-   * resolveLinearDependency()
-   */
   @Override
   public void resolveLinearDependency(XFemModel model) {
     // TODO Auto-generated method stub
@@ -133,8 +128,7 @@ public class CrackInterior extends EnrichmentItem {
     while (ckdNodes.hasNext()) {
       XfemElementNode nd = ckdNodes.next();
       if (nd.isStepEnriched()) {
-        // if node lies on the crack, always enriched by H(x),i.e., no
-        // need to check :)
+        // if node lies on the crack, always enriched by H(x),i.e., no need to check :)
         int check = nd.getPosition();
         if (check == 1 || check == -1) {
           nd.resolveLinearDependency(this, model);
@@ -144,7 +138,7 @@ public class CrackInterior extends EnrichmentItem {
   }
 
   /**
-   *
+   * resolveConflictsInNodalEnrichment.
    */
   public void resolveConflictsInNodalEnrichment() {
 
@@ -157,13 +151,14 @@ public class CrackInterior extends EnrichmentItem {
   }
 
   /**
-   * Inserts new tips into list of vertices correctly when crack grow. Code's
-   * convention: - Crack with two tips : [left tip right tip] - Crack with one
-   * tip : [right tip]
+   * Inserts new tips into list of vertices correctly when crack grow. Code's convention: - Crack with two tips : [left
+   * tip right tip] - Crack with one tip : [right tip]
    */
   public void updateMyGeometry() {
-    Vertice t, tip;
-    Segment s, seg;
+    Vertice t;
+    Vertice tip;
+    Segment s;
+    Segment seg;
     PiecewiseLinear geo = (PiecewiseLinear) this.getMyGeometry();
 
     // CrackInterior with ONE tip
@@ -210,12 +205,6 @@ public class CrackInterior extends EnrichmentItem {
     }
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem#
-   * updateEnrichment()
-   */
   @Override
   public void updateEnrichment(XFemModel model) {
     // TODO Auto-generated method stub
@@ -223,10 +212,9 @@ public class CrackInterior extends EnrichmentItem {
   }
 
   /**
-   * Finds the exact position of myTips (the tips that belong to this
-   * CrackInterior) inside the mesh. Tests if each tip is inside an element or
-   * on his edges. Then, sets the interaction that exists between each tip and
-   * interacted element inside both objects the tip and the interacted element.
+   * Finds the exact position of myTips (the tips that belong to this CrackInterior) inside the mesh. Tests if each tip
+   * is inside an element or on his edges. Then, sets the interaction that exists between each tip and interacted
+   * element inside both objects the tip and the interacted element.
    */
   public void treatMeshGeoInteractionForMyTips() {
     List<XfemElement> interactedElems = this.getInteractedElements();
@@ -309,7 +297,7 @@ public class CrackInterior extends EnrichmentItem {
   }
 
   /**
-   * 
+   * getCrackLength.
    * @return crack length
    */
   public double getCrackLength() {
@@ -324,7 +312,7 @@ public class CrackInterior extends EnrichmentItem {
   }
 
   /**
-   * 
+   * isABranchedCrack.
    * @return true or false
    */
   public boolean isABranchedCrack() {
@@ -332,16 +320,15 @@ public class CrackInterior extends EnrichmentItem {
   }
 
   /**
-   *
+   * treatJunctionEnrichment.
    */
   public void treatJunctionEnrichment() {
 
   }
 
   /**
-   * Check if provided element interacts with this enrichment item or not. If
-   * so, insert this element into the list of each enrichment item.
-   * 
+   * Check if provided element interacts with this enrichment item or not. If so, insert this element into the list of
+   * each enrichment item.
    * @param e The provided XFEMElement e.
    * @param model model.
    * @throws Exception e
@@ -358,8 +345,7 @@ public class CrackInterior extends EnrichmentItem {
       } else if (tip.isOnEdge(e)) {
 
         double radius = 1.5 * Math.sqrt(e.getMyArea());
-        IPoint3d currentCrackTipPoint = new IPoint3d(cTip.getTipSegment().getFirstPoint().getX(),
-            cTip.getTipSegment().getFirstPoint().getY());
+        IPoint3d currentCrackTipPoint = new IPoint3d(cTip.getTipSegment().getFirstPoint().getX(), cTip.getTipSegment().getFirstPoint().getY());
 
         List<XfemElement> setOfElms = null;
         List<XfemElement> inCircleElms = null;
@@ -376,18 +362,14 @@ public class CrackInterior extends EnrichmentItem {
         if (setOfElms.isEmpty()) {
           setOfElms.add(e);
         }
-        double tensileStrengthFactor = 0.0
-            * ((CohesiveCrackPropagation) model.getCrackPropagation()).getTensileStrength();
+        double tensileStrengthFactor = 0.0 * ((CohesiveCrackPropagation) model.getCrackPropagation()).getTensileStrength();
         IVector normalDirection;
         if (cTip.getNormalCrackVector() == null) {
-          normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getInitialDirection(setOfElms,
-              currentCrackTipPoint, radius, tensileStrengthFactor, cTip);
+          normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getInitialDirection(setOfElms, currentCrackTipPoint, radius, tensileStrengthFactor, cTip);
         } else {
-          normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getDirection(setOfElms,
-              currentCrackTipPoint, radius, tensileStrengthFactor, cTip);
+          normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getDirection(setOfElms, currentCrackTipPoint, radius, tensileStrengthFactor, cTip);
         }
-        double norm1 = Math
-            .sqrt(Math.pow(normalDirection.getElement(0), 2.0) + Math.pow(normalDirection.getElement(1), 2.0));
+        double norm1 = Math.sqrt(Math.pow(normalDirection.getElement(0), 2.0) + Math.pow(normalDirection.getElement(1), 2.0));
         double xNorm1 = normalDirection.getElement(0) / norm1;
         double yNorm1 = normalDirection.getElement(1) / norm1;
         IVector normalCrackVectorNorm = new IVector(3);
@@ -462,6 +444,7 @@ public class CrackInterior extends EnrichmentItem {
   }
 
   /**
+   * getMyConstitutiveModel.
    * @return the myConstitutiveModel
    */
   public ConstitutiveModel getMyConstitutiveModel() {
@@ -469,6 +452,7 @@ public class CrackInterior extends EnrichmentItem {
   }
 
   /**
+   * setMyConstitutiveModel.
    * @param myConstitutiveModel the myConstitutiveModel to set
    */
   public void setMyConstitutiveModel(ConstitutiveModel myConstitutiveModel) {

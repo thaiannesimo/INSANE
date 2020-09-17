@@ -47,10 +47,8 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
   /**
    * This constructor receives four points.
    * 
-   * @param p1
-   *          point 1
-   * @param p2
-   *          point 2
+   * @param p1 point 1
+   * @param p2 point 2
    */
   public LinearCurve(IPoint3d p1, IPoint3d p2) {
     this.pIni = p1;
@@ -85,18 +83,16 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
    * Discretizes this curve.
    */
   public void discrete() {
-    double nx, ny, t1, t2;
-    double p1x, p1y, p2x, p2y;
-    p1x = pIni.getX();
-    p1y = pIni.getY();
-    p2x = pEnd.getX();
-    p2y = pEnd.getY();
+    double p1x = pIni.getX();
+    double p1y = pIni.getY();
+    double p2x = pEnd.getX();
+    double p2y = pEnd.getY();
     IPoint3d[] mapping = new IPoint3d[this.getNParts() + 1];
     for (int count = 0; count <= this.getNParts(); count++) {
-      t1 = (double) count / this.getNParts();
-      t2 = 1.0 - t1;
-      nx = t1 * p2x + t2 * p1x;
-      ny = t1 * p2y + t2 * p1y;
+      double t1 = (double) count / this.getNParts();
+      double t2 = 1.0 - t1;
+      double nx = t1 * p2x + t2 * p1x;
+      double ny = t1 * p2y + t2 * p1y;
       mapping[count] = new IPoint3d(nx, ny, pIni.getZ());
     }
     this.setDiscrete(mapping);
@@ -105,21 +101,18 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
   /**
    * Returns a point in the curve given the parameter 0 <= t <= 1.
    * 
-   * @param t
-   *          the parameterized variable.
+   * @param t the parameterized variable.
    * @return an array of IPoint3d with the discrete points of this curve
    */
   public IPoint3d getPoint(double t) {
-    double nx, ny, t1, t2;
-    double p1x, p1y, p2x, p2y;
-    t1 = t;
-    t2 = 1.0 - t;
-    p1x = pIni.getX();
-    p1y = pIni.getY();
-    p2x = pEnd.getX();
-    p2y = pEnd.getY();
-    nx = t1 * p2x + t2 * p1x;
-    ny = t1 * p2y + t2 * p1y;
+    double t1 = t;
+    double t2 = 1.0 - t;
+    double p1x = pIni.getX();
+    double p1y = pIni.getY();
+    double p2x = pEnd.getX();
+    double p2y = pEnd.getY();
+    double nx = t1 * p2x + t2 * p1x;
+    double ny = t1 * p2y + t2 * p1y;
     IPoint3d[] mapping = new IPoint3d[1];
     mapping[0] = new IPoint3d(nx, ny, pIni.getZ());
     this.setDiscrete(mapping);
@@ -127,16 +120,16 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
   }
 
   /**
-   * @param ini
-   *          the pIni to set
+   * Sets the PIni.
+   * @param ini the pIni to set
    */
   public void setPIni(IPoint3d ini) {
     pIni = ini;
   }
 
   /**
-   * @param end
-   *          the pEnd to set
+   * Sets the pEnd.
+   * @param end the pEnd to set
    */
   public void setPEnd(IPoint3d end) {
     pEnd = end;
@@ -149,6 +142,46 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
     IPoint3d aux = (IPoint3d) pIni.clone();
     pIni = (IPoint3d) pEnd.clone();
     pEnd = (IPoint3d) aux;
+  }
+
+  @Override
+  public boolean isPointOnCurve(IPoint3d point) {
+
+    double x = point.getX();
+    double y = point.getY();
+    double z = point.getZ();
+
+    double x1 = this.pIni.getX();
+    double y1 = this.pIni.getY();
+    double z1 = this.pIni.getZ();
+
+    double x2 = this.pEnd.getX();
+    double y2 = this.pEnd.getY();
+    double z2 = this.pEnd.getZ();
+
+    // double length = this.pIni.distance(pEnd);
+    // double length2 = this.pIni.distance(point);
+
+    // TODO How to set this tolerance?
+    double toll = 0.0000001;
+
+    boolean isInside = false;
+
+    if (z != 0 || z1 != 0 || z2 != 0) {
+      throw new UnsupportedOperationException("The method isPointOnCurve is available only in the plane (x,y)");
+    } else {
+      double cross = (y - y1) * (x2 - x1) - (x - x1) * (y2 - y1);
+      if (cross < toll && cross > -toll) {
+        if (x >= Math.min(x1, x2) && x <= Math.max(x1, x2)) {
+          if (y >= Math.min(y1, y2) && y <= Math.max(y1, y2)) {
+            isInside = true;
+          }
+        }
+      }
+    }
+
+    return isInside;
+
   }
 
 }

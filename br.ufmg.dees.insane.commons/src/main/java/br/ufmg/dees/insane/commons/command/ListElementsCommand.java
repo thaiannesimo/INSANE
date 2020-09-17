@@ -147,34 +147,34 @@ public class ListElementsCommand implements Command {
     Vertex vDelete = null;
 
     switch (type) {
-    case 1:
-      v1 = e1.getVEnd();
-      v2 = e2.getVStart();
-      vDelete = e1.getVStart();
-      break;
-    case 2:
-      v1 = e1.getVEnd();
-      v2 = e2.getVEnd();
-      vDelete = e1.getVStart();
-      break;
-    case 3:
-      v1 = e1.getVStart();
-      v2 = e2.getVEnd();
-      vDelete = e2.getVStart();
-      break;
-    case 4:
-      v1 = e1.getVStart();
-      v2 = e2.getVStart();
-      vDelete = e2.getVStart();
-      break;
-    default:
-      break;
+      case 1:
+        v1 = e1.getVEnd();
+        v2 = e2.getVStart();
+        vDelete = e1.getVStart();
+        break;
+      case 2:
+        v1 = e1.getVEnd();
+        v2 = e2.getVEnd();
+        vDelete = e1.getVStart();
+        break;
+      case 3:
+        v1 = e1.getVStart();
+        v2 = e2.getVEnd();
+        vDelete = e2.getVStart();
+        break;
+      case 4:
+        v1 = e1.getVStart();
+        v2 = e2.getVStart();
+        vDelete = e2.getVStart();
+        break;
+      default:
+        break;
     }
 
     if (v1 != null && v2 != null && vDelete != null) {
       // getting the common faces
-      ArrayList<Face> f1 = controller.getModel().getFacesWithTheEdge(e1);
-      ArrayList<Face> f2 = controller.getModel().getFacesWithTheEdge(e2);
+      ArrayList<Face> f1 = controller.getModel().getFaces(e1);
+      ArrayList<Face> f2 = controller.getModel().getFaces(e2);
       ArrayList<Face> commonFacesList = new ArrayList<Face>();
 
       for (int i = 0; i < f1.size(); i++) { // for each face of the edge 1
@@ -198,12 +198,12 @@ public class ListElementsCommand implements Command {
       }
 
       // deleting the common vertex
-      RemoveVertex opKV = new RemoveVertex(controller.getModel());
-      opKV.removeVertex(vDelete.getId());
+      RemoveVertex opKv = new RemoveVertex(controller.getModel());
+      opKv.removeVertex(vDelete.getId());
 
       // creating the new joined edge
-      ConstructEdge opME = new ConstructEdge(controller.getModel());
-      opME.addEdge(v1, v2);
+      ConstructEdge opMe = new ConstructEdge(controller.getModel());
+      opMe.addEdge(v1, v2);
       Edge edge = controller.getModel().getEdgesList().getLast();
 
       // recreating the faces (if they exist)
@@ -212,13 +212,12 @@ public class ListElementsCommand implements Command {
 
           // getting the original edges, without the divided edge
           ArrayList<Edge> eList = new ArrayList<Edge>();
-          String id = commonFacesList.get(j).getId();
           for (int k = 0; k < commonFacesList.get(j).getLoopList().size(); k++) {
             for (int l = 0; l < commonFacesList.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
               Edge edgeOld = commonFacesList.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
-              double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
-              double edgeID = Double.parseDouble(edge.getId().trim());
-              if (edgeOldID != edgeID) {
+              double edgeOldId = Double.parseDouble(edgeOld.getId().trim());
+              double edgeId = Double.parseDouble(edge.getId().trim());
+              if (edgeOldId != edgeId) {
                 eList.add(edgeOld);
               }
             }
@@ -230,9 +229,10 @@ public class ListElementsCommand implements Command {
           // recreating the old face
           LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
           heList = controller.getModel().getHalfEdgesToFace(eList);
-          ConstructFace opMF = new ConstructFace(controller.getModel());
-          opMF.addFace(heList);
-          controller.getModel().getFacesList().getLast().setIndex(id);
+          ConstructFace opMf = new ConstructFace(controller.getModel());
+          opMf.addFace(heList);
+          String id = commonFacesList.get(j).getId();
+          controller.getModel().getFacesList().getLast().setId(id);
 
         } // end of "for j"
       }
@@ -243,4 +243,4 @@ public class ListElementsCommand implements Command {
 
   }
 
-} // end of this class
+}

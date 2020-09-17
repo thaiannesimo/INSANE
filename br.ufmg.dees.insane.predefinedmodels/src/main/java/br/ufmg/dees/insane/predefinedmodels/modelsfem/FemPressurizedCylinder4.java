@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.FemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingfem.FemMesh;
@@ -48,23 +48,19 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * FemPressurizedCylinder4 class.
+ **/
 public class FemPressurizedCylinder4 extends FemModelInstance {
 
   private static double dE = 120000.0;
   private static double dNu = 0.3;
 
-  // ----------------------------------------------
-
   private static Double innerRadius = 100.0;
   private static Double outerRadius = 200.0;
 
-  // ----------------------------------------------
-
   private static int nunFactorlessElementsR = 1;
   private static int nunFactorlessElementsT = 2;
-
-  // ----------------------------------------------
 
   @Override
   public void setModelIdentification(Model model) {
@@ -87,13 +83,13 @@ public class FemPressurizedCylinder4 extends FemModelInstance {
   @Override
   public boolean setUpMaterialParameters(Model model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       return true;
     }
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
       model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
       model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 240);
@@ -110,8 +106,7 @@ public class FemPressurizedCylinder4 extends FemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 
@@ -131,24 +126,21 @@ public class FemPressurizedCylinder4 extends FemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-    GeometryEdge edgeAB = new GeometryLine("edgeAB", Mesh.BPV_FT, a, b, nunFactorlessElementsR, Shapes.LINEAR);
-    GeometryEdge edgeBC = new GeometryCircle("edgeBC", Mesh.BPV_FF, b, c, outerRadius, center, 0.0, Math.PI / 2.0,
-        nunFactorlessElementsT, Shapes.QUADRATIC);
-    GeometryEdge edgeCD = new GeometryLine("edgeCD", Mesh.BPV_TF, c, d, nunFactorlessElementsR, Shapes.LINEAR);
-    GeometryEdge edgeDA = new GeometryCircle("edgeDE", Mesh.BPV_FF, d, a, innerRadius, center, Math.PI / 2.0, 0.0,
-        nunFactorlessElementsT, Shapes.QUADRATIC);
+    GeometryEdge edgeAb = new GeometryLine("edgeAB", Mesh.BPV_FT, a, b, nunFactorlessElementsR, Shapes.LINEAR);
+    GeometryEdge edgeBc = new GeometryCircle("edgeBC", Mesh.BPV_FF, b, c, outerRadius, center, 0.0, Math.PI / 2.0, nunFactorlessElementsT, Shapes.QUADRATIC);
+    GeometryEdge edgeCd = new GeometryLine("edgeCD", Mesh.BPV_TF, c, d, nunFactorlessElementsR, Shapes.LINEAR);
+    GeometryEdge edgeDa = new GeometryCircle("edgeDE", Mesh.BPV_FF, d, a, innerRadius, center, Math.PI / 2.0, 0.0, nunFactorlessElementsT, Shapes.QUADRATIC);
 
-    edgesGeometryI.add(edgeAB);
-    edgesGeometryI.add(edgeBC);
-    edgesGeometryI.add(edgeCD);
-    edgesGeometryI.add(edgeDA);
+    edgesGeometryI.add(edgeAb);
+    edgesGeometryI.add(edgeBc);
+    edgesGeometryI.add(edgeCd);
+    edgesGeometryI.add(edgeDa);
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    GeometrySurface internalFaceABCD = new GeometrySurface("internalFaceABCD", Mesh.BPV_FF, edgeBC, edgeCD, edgeDA,
-        edgeAB, +1, +1, +1, +1);
+    GeometrySurface internalFaceAbcd = new GeometrySurface("internalFaceABCD", Mesh.BPV_FF, edgeBc, edgeCd, edgeDa, edgeAb, +1, +1, +1, +1);
 
-    surfacesGeometryI.add(internalFaceABCD);
+    surfacesGeometryI.add(internalFaceAbcd);
 
     FemMesh boundaryI = new FemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
 
@@ -164,8 +156,7 @@ public class FemPressurizedCylinder4 extends FemModelInstance {
     // ------------------------------------
 
     double[] dLoad1 = new double[] { 0.0, -181.5 };
-    FemLoadings.applyConstantLoadOnEdgeLocalSystem(dLoad1,
-        Geometry.getGeometryEdge("edgeDE", femMesh.get(0).getEdgesGeometry()), model);
+    FemLoadings.applyConstantLoadOnEdgeLocalSystem(dLoad1, Geometry.getGeometryEdge("edgeDE", femMesh.get(0).getEdgesGeometry()), model);
 
     // ------------------------------------
 

@@ -47,11 +47,12 @@ public class VerifyDataConsistenceCommand implements Command {
   private ResourceBundle bundle;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    */
   public VerifyDataConsistenceCommand(InternalInterfaceAttributes parent) {
     this.intFrame = parent;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getLocale());
   }
 

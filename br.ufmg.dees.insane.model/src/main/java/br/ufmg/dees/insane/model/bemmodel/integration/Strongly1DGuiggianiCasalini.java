@@ -40,7 +40,6 @@ import java.util.HashMap;
 
 /**
  * A class which is responsible for 1D strongly singular integrations.
- * 
  * @author Filipe Emanuel
  * @since August 2012
  */
@@ -56,13 +55,8 @@ public class Strongly1DGuiggianiCasalini extends BemIntegrator {
     IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
     int iIntegrationOrder = 10;
 
-    HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
-
-    BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
     Shape shape = e.getShape();
-    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
     int iNodesPerElem = shape.getNumberOfNodes();
-    double[] lb = e.getShiftLambda();
 
     IMatrix coefficients = fs.getKernelSize(key);
     int numRow = coefficients.getNumRow();
@@ -75,15 +69,19 @@ public class Strongly1DGuiggianiCasalini extends BemIntegrator {
     intrinsicPtA[0] = -1;
     double[] intrinsicPtB = new double[1];
     intrinsicPtB[0] = 1;
+    double[] lb = e.getShiftLambda();
+    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
     IMatrix derivedShapeFunctionPtA = shape.getDerivedShapeFunction(intrinsicPtA, cartesianNodalCoordsMatrix, lb);
     IMatrix derivedShapeFunctionPtB = shape.getDerivedShapeFunction(intrinsicPtB, cartesianNodalCoordsMatrix, lb);
+
+    BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
     double jacPtA = analysisModel.getJacobianTransformation(derivedShapeFunctionPtA, cartesianNodalCoordsMatrix);
     double jacPtB = analysisModel.getJacobianTransformation(derivedShapeFunctionPtB, cartesianNodalCoordsMatrix);
 
+    HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
     IMatrix mH = fs.getKernelPartFor1DStronglyIntegration(key, materialvalues);
 
-    // (* Evaluation of the number of sub-regions due to the location of the
-    // singular node. *)
+    // (* Evaluation of the number of sub-regions due to the location of the singular node. *)
 
     int iSingularNode = e.coincidesWithWhichIncidence(cp);
     int iNumSubReg = 0;
@@ -98,8 +96,7 @@ public class Strongly1DGuiggianiCasalini extends BemIntegrator {
 
       if (k == iSingularNode) {
 
-        // (* Singular node. Evaluation using sub-element coordinate
-        // transformation.*)
+        // (* Singular node. Evaluation using sub-element coordinate transformation.*)
 
         for (int region = 0; region < iNumSubReg; region++) {
 
@@ -125,10 +122,8 @@ public class Strongly1DGuiggianiCasalini extends BemIntegrator {
             naturalGaussCoords[0] = dTransformedGaussCoord;
 
             IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-            IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix,
-                lb);
-            IPoint3d cartesianGaussPoint = new IPoint3d(
-                e.getCartesianPointCoords(naturalGaussCoords, lb).toDoubleArray());
+            IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+            IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords, lb).toDoubleArray());
             double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, i);
             double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
             IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -158,18 +153,15 @@ public class Strongly1DGuiggianiCasalini extends BemIntegrator {
 
       } else {
 
-        // (* Not the singular node. Evaluation using Gauss standard
-        // quadrature.*)
+        // (* Not the singular node. Evaluation using Gauss standard quadrature.*)
 
         for (int i = 0; i < iIntegrationOrder; ++i) {
 
           double[] naturalGaussCoords = new double[2];
           naturalGaussCoords[0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, i);
           IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-          IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix,
-              lb);
-          IPoint3d cartesianGaussPoint = new IPoint3d(
-              e.getCartesianPointCoords(naturalGaussCoords, lb).toDoubleArray());
+          IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+          IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords, lb).toDoubleArray());
           double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, i);
           double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
           IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);

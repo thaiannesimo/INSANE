@@ -33,10 +33,13 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * GeometryLine class.
+ **/
 public class GeometryLine extends GeometryEdge {
 
   /**
+   * Constructor.
    * @param label A String.
    * @param pi A IPoint3d.
    * @param pf A IPoint3d.
@@ -49,6 +52,7 @@ public class GeometryLine extends GeometryEdge {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param pi A IPoint3d.
    * @param pf A IPoint3d.
@@ -61,6 +65,7 @@ public class GeometryLine extends GeometryEdge {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param bpv A BooleanPointValues.
    * @param pi A IPoint3d.
@@ -68,8 +73,7 @@ public class GeometryLine extends GeometryEdge {
    * @param nunFactorlessElements A int.
    * @param elemType A String.
    */
-  public GeometryLine(String label, BooleanPointValues bpv, GeometryCorner pi, GeometryCorner pf,
-      int nunFactorlessElements, String elemType) {
+  public GeometryLine(String label, BooleanPointValues bpv, GeometryCorner pi, GeometryCorner pf, int nunFactorlessElements, String elemType) {
     setElementType(elemType);
     setNunOfFactorlessElements(nunFactorlessElements);
     setPi(pi);
@@ -81,6 +85,7 @@ public class GeometryLine extends GeometryEdge {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param pi A IPoint3d.
    * @param pf A IPoint3d.

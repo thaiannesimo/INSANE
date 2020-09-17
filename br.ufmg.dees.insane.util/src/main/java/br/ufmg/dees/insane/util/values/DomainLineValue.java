@@ -30,31 +30,34 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing a load.
+ * A class representing a value on a line.
  * 
  * @author Debora Cordeiro, Roque Pitangueira
- * @since 19/10/2009
+ * @since 19/10/2009, modified on july 2017 by Lapo Gori
  */
 public class DomainLineValue extends DomainValue implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Default empty constructor.
    */
   public DomainLineValue() {
-    super.setList(new ArrayList<PointValue>());
   }
 
   /**
-   * @param id
-   *          the label
+   * Construct a domain line value and set its values list.
+   * @param list the list of values
+   */
+  public DomainLineValue(ArrayList<PointValue> list) {
+    super(list);
+  }
+
+  /**
+   * Constructor a domain line value and set its label.
+   * @param id the label
    */
   public DomainLineValue(String id) {
-    super.setList(new ArrayList<PointValue>());
     super.setId(id);
   }
 

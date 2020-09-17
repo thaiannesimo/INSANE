@@ -63,17 +63,8 @@ import java.util.ListIterator;
 
 /**
  * A class representing a Mesh Free model.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since April 2008, last modified May 2011
- * @see MfreeNode
- * @see Element
- * @see AnalysisModel
- * @see ContinuousPointModel
- * @see Shape
- * @see Degeneration
- * @see ProblemDriver
- * @see MaterialMedia
  **/
 
 public class MfreeModel extends FemModel {
@@ -81,16 +72,12 @@ public class MfreeModel extends FemModel {
   private static final long serialVersionUID = 1L;
 
   /** This MfreeModel's Nodes list. */
-  // private TreeSet<MfreeNode> mfNodes = new TreeSet<MfreeNode>();
   private ArrayList<MfreeNode> mfNodes = new ArrayList<MfreeNode>();
 
   /** This MfreeModel's Elements list. */
-  // private TreeSet<Element> mfElements = new TreeSet<Element>();
   private ArrayList<Element> mfElements = new ArrayList<Element>();
 
   /** This MfreeModel's InfluenceDomain list. */
-  // private TreeSet<InfluenceDomain> influenceDomains = new
-  // TreeSet<InfluenceDomain>();
   private ArrayList<InfluenceDomain> influenceDomains = new ArrayList<InfluenceDomain>();
 
   /** This MfreeModel's shape. */
@@ -122,32 +109,29 @@ public class MfreeModel extends FemModel {
   public static final String NATURAL_BOUNDARIES = "NATURAL_BOUNDARIES";
 
   /**
-   * The tag that defines which elements list will be shown by the INSANE post
-   * processor. False: it shows triangular elements. True: it shows the Voronoi
-   * cells.
+   * The tag that defines which elements list will be shown by the INSANE post processor. False: it shows triangular
+   * elements. True: it shows the Voronoi cells.
    */
   private boolean voronoiPostProcessor = false;
 
   /**
-   * An auxiliary list which holds the domain limits nodes. Filled when
-   * automatic distribution nodes is used.
+   * An auxiliary list which holds the domain limits nodes. Filled when automatic distribution nodes is used.
    */
   private List<Node> outerNodes;
 
   /**
-   * An auxiliary list which holds the domain limits vertices. Filled when
-   * automatic distribution nodes is used.
+   * An auxiliary list which holds the domain limits vertices. Filled when automatic distribution nodes is used.
    */
   private List<IPoint3d> outerVertices;
 
   /**
-   * The tag that defines if the nodal distribution domain is going to be done
-   * by automatic way (true) or manually (false).
+   * The tag that defines if the nodal distribution domain is going to be done by automatic way (true) or manually
+   * (false).
    */
   private boolean automaticNodalDistribution = false;
 
   /**
-   * 
+   * getListOfSegments.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {
@@ -156,7 +140,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Sets the list of inner boundaries.
-   * 
    * @param listOfSegments segments.
    */
   public void setListOfSegments(List<Segment> listOfSegments) {
@@ -164,6 +147,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
+   * getMfreeBoundaryNodesList.
    * @param key The type of Boundary Condition.
    * @return A list of Boundary Nodes with the specified key.
    */
@@ -173,7 +157,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Sets the list of Mfree Boundary Nodes with the specified key.
-   * 
    * @param key The type of Boundary Condition.
    * @param mfBoundaryNode The Boundary Node to be added.
    */
@@ -183,6 +166,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
+   * getMfreeBoundaryElementsList.
    * @param key The type of Boundary Condition.
    * @return A list of Boundary Elements with the specified key.
    */
@@ -192,7 +176,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Sets the list of Mfree Boundary Elements with the specified key.
-   * 
    * @param key The type of Boundary Condition.
    * @param mfBoundaryElement The Boundary Element to be added.
    */
@@ -201,43 +184,24 @@ public class MfreeModel extends FemModel {
     boundaryElements.add(mfBoundaryElement);
   }
 
-  // /** This MfreeModel's weight. */
-  // private MfreeWeight weight;
-
-  // /**
-  // * Mesh Model Constructor.
-  // */
-  // public MfreeModel() {
-  // super();
-  // }
-
   /**
    * Returns the MfreeModel's field nodes (or mesh free nodes).
-   * 
    * @return The field nodes list.
    */
-  // public TreeSet<MfreeNode> getMfreeNodesList() {
-  // return this.mfNodes;
-  // }
   public ArrayList<MfreeNode> getMfreeNodesList() {
     return this.mfNodes;
   }
 
   /**
    * Sets the MfreeModel's field nodes (or mesh free nodes).
-   * 
    * @param n The field nodes list.
    */
-  // public void setMfreeNodesList(TreeSet<MfreeNode> n) {
-  // this.mfNodes = n;
-  // }
   public void setMfreeNodesList(ArrayList<MfreeNode> n) {
     this.mfNodes = n;
   }
 
   /**
    * Returns the MfreeNode with the specified label.
-   * 
    * @param a The label of the desired MfreeNode.
    * @return The MfreeNode with the specified label.
    */
@@ -255,7 +219,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Returns the MfreeNode with the specified coords.
-   * 
    * @param x The coordinate X of the desired MfreeNode.
    * @param y The coordinate Y of the desired MfreeNode.
    * @return The MfreeNode with the specified coords.
@@ -274,7 +237,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Returns the number of mfreeElements of this Mesh Free Model.
-   * 
    * @return The number of mfreeElements of this Model.
    */
 
@@ -284,7 +246,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Returns this Mesh Free Model's mfreeElements list.
-   * 
    * @return This Mesh Free Model's mfreeElements list.
    */
   public ArrayList<Element> getMfreeElementsList() {
@@ -293,7 +254,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Sets this Mesh Free Model's mfreeElements list.
-   * 
    * @param el The Mesh Free Element's list.
    */
   public void setMfreeElementsList(ArrayList<Element> el) {
@@ -302,7 +262,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Returns the Mesh Free Element with the specified label.
-   * 
    * @param a The label of the desired MfreeElement.
    * @return The MfreeElement with the specified label.
    */
@@ -320,7 +279,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Adds the specified MfreeElement to the MfreeElement list.
-   * 
    * @param a The MfreeElement to be added to the MfreeElement list.
    */
   public void addMfreeElement(Element a) {
@@ -328,17 +286,13 @@ public class MfreeModel extends FemModel {
   }
 
   /**
-   * Creates an MfreeElement with the ElementValue parameter and adds this new
-   * MfreeElement to the MfreeBoundaryElements list with the adequate Boundary
-   * Condition type and integration order. If the integration order is not
-   * specified, the integration order of the element shape is used (not always
-   * good).
-   * 
+   * Creates an MfreeElement with the ElementValue parameter and adds this new MfreeElement to the MfreeBoundaryElements
+   * list with the adequate Boundary Condition type and integration order. If the integration order is not specified,
+   * the integration order of the element shape is used (not always good).
    * @param a The MfreeElement to be added to the MfreeBoundary list.
    * @param label The title for this new MfreeElement.
    * @param type The type of boundary condition. True if essential
-   * @param intOrder The order of integration of this boundary element
-   *          condition, false if not.
+   * @param intOrder The order of integration of this boundary element condition, false if not.
    * @return The Boundary Element just created.
    */
   public Element addMfreeBoundaryElement(ElementValue a, String label, boolean type, int intOrder) {
@@ -346,8 +300,6 @@ public class MfreeModel extends FemModel {
 
     String boundaryConditionType = "";
     String boundaryElementType = a.getBoundaryElementType(MfreeModel.class.getSimpleName());
-    String boundaryElementAnalysisModelLabel = a.getBoundaryElementAnalysisModelLabel(MfreeModel.class.getSimpleName(),
-        this.getGlobalAnalysisModel().getDominion());
 
     int[] io = new int[3];
     for (int i = 0; i < a.getShape().getNumberOfNaturalCoords(); ++i) {
@@ -358,6 +310,7 @@ public class MfreeModel extends FemModel {
       }
     }
 
+    String boundaryElementAnalysisModelLabel = a.getBoundaryElementAnalysisModelLabel(MfreeModel.class.getSimpleName(), this.getGlobalAnalysisModel().getDominion());
     elm = Element.createInstance(boundaryElementType);
     elm.setShape(a.getShape());
     AnalysisModel boundaryElementAnalysisModel = AnalysisModel.createInstance(boundaryElementAnalysisModelLabel);
@@ -414,26 +367,20 @@ public class MfreeModel extends FemModel {
   }
 
   /**
-   * Creates an MfreeElement with the ElementValue parameter and adds this new
-   * MfreeElement to the MfreeBoundaryElements list with the adequate Boundary
-   * Condition type and integration order. If the integration order is not
-   * specified, the integration order of the element shape is used (not always
-   * good).
-   * 
+   * Creates an MfreeElement with the ElementValue parameter and adds this new MfreeElement to the MfreeBoundaryElements
+   * list with the adequate Boundary Condition type and integration order. If the integration order is not specified,
+   * the integration order of the element shape is used (not always good).
    * @param a The MfreeElement to be added to the MfreeBoundary list.
    * @param label The title for this new MfreeElement.
    * @param type The type of boundary condition. True if essential
    * @param intOrder The order of integration of this boundary element
-   * @param cell the cell attached to this restraint line condition, false if
-   *          not.
+   * @param cell the cell attached to this restraint line condition, false if not.
    * @return The Boundary Element just created.
    */
   public Element addMfreeBoundaryElement(ElementValue a, String label, boolean type, int intOrder, Element cell) {
     Element elm;
     String boundaryConditionType = "";
     String boundaryElementType = a.getBoundaryElementType(MfreeModel.class.getSimpleName());
-    String boundaryElementAnalysisModelLabel = a.getBoundaryElementAnalysisModelLabel(MfreeModel.class.getSimpleName(),
-        this.getGlobalAnalysisModel().getDominion());
 
     int[] io = new int[3];
     for (int i = 0; i < a.getShape().getNumberOfNaturalCoords(); ++i) {
@@ -444,13 +391,10 @@ public class MfreeModel extends FemModel {
       }
     }
 
-    // System.out.println(boundaryElementType);
-    // System.out.println(boundaryElementAnalysisModelLabel);
-
+    String boundaryElementAnalysisModelLabel = a.getBoundaryElementAnalysisModelLabel(MfreeModel.class.getSimpleName(), this.getGlobalAnalysisModel().getDominion());
     elm = Element.createInstance(boundaryElementType);
     elm.setShape(a.getShape());
     AnalysisModel boundaryElementAnalysisModel = AnalysisModel.createInstance(boundaryElementAnalysisModelLabel);
-    // AnalysisModel boundaryElementAnalysisModel = cell.getAnalysisModel();
     elm.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
     elm.setAnalysisModel(boundaryElementAnalysisModel);
     elm.setMyProblemDriver(this.getProblemDriver());
@@ -462,12 +406,6 @@ public class MfreeModel extends FemModel {
       cm = this.getConstitutiveModelsList().get(0);
     }
     elm.setConstitutiveModel(cm);
-    // System.out.println("this degeneration = " +
-    // this.getDegenerationsList().get(0).getLabel());
-    // if (cell != null) {
-    // System.out.println("cell degeneration = " +
-    // cell.getDegenerations().get(0).getLabel());
-    // }
     elm.addDegeneration(this.getDegenerationsList().get(0));
     ((BarCell) elm).setCell(cell);
 
@@ -482,9 +420,6 @@ public class MfreeModel extends FemModel {
 
       if (type) {
         node.setNodeValues(Node.PRE_STATE_VARIABLE, pvList.get(i).getValues());
-        // System.out.println(pvList.get(i).getValues().getDoublePointValue(0));
-        // System.out.println(pvList.get(i).getValues().getDoublePointValue(1));
-        // System.out.println(Node.PRE_STATE_VARIABLE.toString());
         node.setNodeValues(Node.RESTRAINTS, pvList.get(i).getNatures());
         boundaryConditionType = ESSENTIAL_BOUNDARIES;
       } else {
@@ -519,9 +454,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
-   * Search inside the vector of Mfree Boundary Elements by an element with the
-   * specified label.
-   * 
+   * Search inside the vector of Mfree Boundary Elements by an element with the specified label.
    * @param key The type of Boundary Condition.
    * @param label The title of the wanted Boundary Element.
    * @return The Boundary Mfree Element with the label.
@@ -539,7 +472,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Removes the specified MfreeElement.
-   * 
    * @param a The MfreeElement to be removed.
    */
   public void removeMfreeElement(Element a) {
@@ -555,37 +487,27 @@ public class MfreeModel extends FemModel {
 
   /**
    * Returns the MfreeModel's Influence Domains list.
-   * 
    * @return The Influence Domains list.
    */
-  // public TreeSet<InfluenceDomain> getInfluenceDomainList() {
-  // return this.influenceDomains;
-  // }
   public ArrayList<InfluenceDomain> getInfluenceDomainList() {
     return this.influenceDomains;
   }
 
   /**
    * Sets the MfreeModel's Influence Domains list.
-   * 
    * @param id The cells list.
    */
-  // public void setInfluenceDomainList(TreeSet<InfluenceDomain> id) {
-  // this.influenceDomains = id;
-  // }
   public void setInfluenceDomainList(ArrayList<InfluenceDomain> id) {
     this.influenceDomains = id;
   }
 
   /**
    * Returns an Influence Domain by its label on the list of Influence Domains.
-   * 
    * @param label The label of this influence domain.
    * @return The Influence Domain.
    */
   // TODO Try to implement a binary search algorithm
   public InfluenceDomain getInfluenceDomain(String label) {
-    // Iterator<InfluenceDomain> idIterator = influenceDomains.iterator();
     ListIterator<InfluenceDomain> idIterator = influenceDomains.listIterator();
     while (idIterator.hasNext()) {
       InfluenceDomain id = idIterator.next();
@@ -598,7 +520,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Adds an influence domain to its corresponding list.
-   * 
    * @param id The influence domain to add.
    */
   public void add(InfluenceDomain id) {
@@ -606,13 +527,39 @@ public class MfreeModel extends FemModel {
   }
 
   /**
-   * Removes an Influence Domain by its label from the list of Influence
-   * Domains.
-   * 
+   * Adds a Mesh Free Node to its corresponding list.
+   * @param node The mesh free node to add.
+   */
+  public void add(MfreeNode node) {
+    this.mfNodes.add(node);
+  }
+
+  /**
+   * Adds the specified ValueCase to the Values list.
+   * @param a The Values to be added to the Values list.
+   */
+  public void add(FemValues a) {
+    if (restraints.isEmpty()) {
+      restraints.add(a);
+      return;
+    } else {
+      FemValues lc;
+      ListIterator<FemValues> lcs = restraints.listIterator();
+      while (lcs.hasNext()) {
+        lc = lcs.next();
+        if (!lc.getLabel().equals(a.getLabel())) {
+          restraints.add(a);
+          return;
+        }
+      }
+    }
+  }
+
+  /**
+   * Removes an Influence Domain by its label from the list of Influence Domains.
    * @param a The influence domain to be removed.
    */
   public void remove(InfluenceDomain a) {
-    // Iterator<InfluenceDomain> idIterator = influenceDomains.iterator();
     ListIterator<InfluenceDomain> idIterator = influenceDomains.listIterator();
     while (idIterator.hasNext()) {
       InfluenceDomain id = idIterator.next();
@@ -623,21 +570,10 @@ public class MfreeModel extends FemModel {
   }
 
   /**
-   * Adds a Mesh Free Node to its corresponding list.
-   * 
-   * @param node The mesh free node to add.
-   */
-  public void add(MfreeNode node) {
-    this.mfNodes.add(node);
-  }
-
-  /**
    * Removes a Mesh Free node by its label from its list.
-   * 
    * @param a The node to be removed.
    */
   public void remove(MfreeNode a) {
-    // Iterator<MfreeNode> nodeIterator = mfNodes.iterator();
     ListIterator<MfreeNode> nodeIterator = mfNodes.listIterator();
     while (nodeIterator.hasNext()) {
       MfreeNode node = nodeIterator.next();
@@ -649,7 +585,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Returns the mesh free model's shape.
-   * 
    * @return The shape
    */
   public MfreeShape getMfreeShape() {
@@ -658,7 +593,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * Sets the mesh free model's shape.
-   * 
    * @param shp The shape to set.
    */
   public void setMfreeShape(MfreeShape shp) {
@@ -666,24 +600,18 @@ public class MfreeModel extends FemModel {
   }
 
   /**
-  * Inits the static variables of the node, according the Model Problem
-  * Driver.
-  */
+   * Inits the static variables of the node, according the Model Problem Driver.
+   */
   @Override
   public void initKeys() {
     MfreeNode.setNodeLabels(MfreeNode.STATE_VARIABLE, this.getProblemDriver().getStateVariableLabel());
     MfreeNode.setNodeLabels(MfreeNode.DERIVED_STATE_VARIABLE, this.getProblemDriver().getDerivedStateVariableLabel());
-    MfreeNode.setNodeLabels(MfreeNode.SECOND_DERIVED_STATE_VARIABLE,
-        this.getProblemDriver().getSecondDerivedStateVariableLabel());
+    MfreeNode.setNodeLabels(MfreeNode.SECOND_DERIVED_STATE_VARIABLE, this.getProblemDriver().getSecondDerivedStateVariableLabel());
     MfreeNode.setNodeLabels(MfreeNode.DUAL_VARIABLE, this.getProblemDriver().getDualVariableLabel());
-    MfreeNode.setNodeLabels(MfreeNode.PRE_STATE_VARIABLE,
-        "Prescribed " + this.getProblemDriver().getStateVariableLabel());
-    MfreeNode.setNodeLabels(MfreeNode.PRE_DERIVED_STATE_VARIABLE,
-        "Prescribed " + this.getProblemDriver().getDerivedStateVariableLabel());
-    MfreeNode.setNodeLabels(MfreeNode.PRE_DUAL_VARIABLE,
-        "Prescribed " + this.getProblemDriver().getDualVariableLabel());
-    MfreeNode.setNodeLabels(MfreeNode.UNKNOWN_DUAL_VARIABLE,
-        "Unknown " + this.getProblemDriver().getDualVariableLabel());
+    MfreeNode.setNodeLabels(MfreeNode.PRE_STATE_VARIABLE, "Prescribed " + this.getProblemDriver().getStateVariableLabel());
+    MfreeNode.setNodeLabels(MfreeNode.PRE_DERIVED_STATE_VARIABLE, "Prescribed " + this.getProblemDriver().getDerivedStateVariableLabel());
+    MfreeNode.setNodeLabels(MfreeNode.PRE_DUAL_VARIABLE, "Prescribed " + this.getProblemDriver().getDualVariableLabel());
+    MfreeNode.setNodeLabels(MfreeNode.UNKNOWN_DUAL_VARIABLE, "Unknown " + this.getProblemDriver().getDualVariableLabel());
     MfreeNode.setNodeLabels(MfreeNode.COEFFICIENTS_A, this.getProblemDriver().getCoefficientALabel());
     MfreeNode.setNodeLabels(MfreeNode.COEFFICIENTS_B, this.getProblemDriver().getCoefficientBLabel());
     MfreeNode.setNodeLabels(MfreeNode.COEFFICIENTS_C, this.getProblemDriver().getCoefficientCLabel());
@@ -708,41 +636,14 @@ public class MfreeModel extends FemModel {
     ListIterator<Node> i = getNodesList().listIterator();
     while (i.hasNext()) {
       Node node = i.next();
-      node.clearDOFLables();
+      node.clearDofLables();
     }
-
-    // Add Protected Segment - for visibility in meshless
-    // this.listOfSegments.add(new Segment(new IPoint3d( 0.0, 0.0), new
-    // IPoint3d(250.0, 250.0))); // USE THIS ONE!
-    // Begin Test
-    // this.listOfSegments.add(new Segment(new IPoint3d(250.0, 250.0), new
-    // IPoint3d(250.0, 0.0)));
-    // this.listOfSegments.add(new Segment(new IPoint3d( 0.0, 250.0), new
-    // IPoint3d(250.0, 250.0)));
-    // this.listOfSegments.add(new Segment(new IPoint3d( 0.499, 0.5), new
-    // IPoint3d(0.499, -5.0))); // this one should do the trick
-    // this.listOfSegments.add(new Segment(new IPoint3d(0.499, 0.25), new
-    // IPoint3d(0.499, -5.0))); // this one should do the trick
-    // End
 
     // List of mesh free nodes.
     Iterator<MfreeNode> k = getMfreeNodesList().iterator();
     while (k.hasNext()) {
       Node node = k.next();
-      // node.clearDOFLables();
-      // ((MfreeNode) node).init(node.getDofLables());
-      // ((MfreeNode) node).setSupportDomain(((MfreeNode)
-      // node).findNodeSupportDomain(mfNodes));
       ((MfreeNode) node).setSupportDomain(((MfreeNode) node).findNodeSupportDomain(this.mfNodes, this.listOfSegments));
-      // begin debug
-      // ArrayList<MfreeNode> nsd = ((MfreeNode) node).getSupportDomain();
-      // System.out.print("Support domain for node " + node.getLabel() + ": [");
-      // for (int is = 0; is < nsd.size(); is++) {
-      // System.out.print(nsd.get(is).getLabel() + " ");
-      // }
-      // System.out.println("]");
-      // end debug
-      // node.setSupportDomain(node.findNodeSupportDomain(mfNodes));
     }
 
     Iterator<MfreeNode> kr = getMfreeBoundaryNodesList(NATURAL_BOUNDARIES).iterator();
@@ -761,9 +662,6 @@ public class MfreeModel extends FemModel {
     while (j.hasNext()) {
       Element elem = j.next();
       elem.setGlobalAnalysisModel(getGlobalAnalysisModel());
-      // elem.setSupportDomain(elem.findCellSupportDomain(mfNodes));
-      // elem.setSupportDomain(elem.findCellSupportDomain(mfNodes,
-      // this.listOfSegments));
       elem.init();
       // Find elements attached to each mesh free node
       for (int ie = 0; ie < elem.getIncidence().size(); ie++) {
@@ -779,7 +677,6 @@ public class MfreeModel extends FemModel {
       Element cell = jm.next();
       cell.setMfreeShape(this.getMfreeShape());
       cell.setGlobalAnalysisModel(getGlobalAnalysisModel());
-      // cell.setSupportDomain(cell.findCellSupportDomain(mfNodes));
       if (getGlobalAnalysisModel().getDominion() == 2) {
         if (cell instanceof QuadrilateralCell) {
           ((QuadrilateralCell) cell).setListOfSegments(listOfSegments);
@@ -795,12 +692,6 @@ public class MfreeModel extends FemModel {
         ((NodalIntegrationCell) cell).initBoundariesIntegrationPoints();
       }
       cell.setSupportDomain(cell.findCellSupportDomain(this.mfNodes, this.listOfSegments));
-      // cell.init();
-
-      //// Find elements attached to each mesh free node
-      // for (int ie = 0; ie < elem.getIncidence().size(); ie++) {
-      // this.getMfreeNode(elem.getIncidence().get(ie).getLabel()).addElement(elem);
-      // }
 
       // Sets the list of coupling elements to this cell
       if (getGlobalAnalysisModel().getDominion() == 2) {
@@ -824,8 +715,7 @@ public class MfreeModel extends FemModel {
           int cellNumNodes = cell.getIncidence().size();
           int index = incidence.size() / cellNumNodes;
           for (int ie = 0; ie < cellNumNodes; ie++) {
-            foundElement = foundElement && (incidence.get(index * ie).getNode().getLabel()
-                .equalsIgnoreCase(cell.getIncidence().get(ie).getNode().getLabel()));
+            foundElement = foundElement && (incidence.get(index * ie).getNode().getLabel().equalsIgnoreCase(cell.getIncidence().get(ie).getNode().getLabel()));
           }
           if (foundElement) {
             if (getGlobalAnalysisModel().getDominion() == 2) {
@@ -838,16 +728,11 @@ public class MfreeModel extends FemModel {
               ((HexahedralCell) cell).setCouplingElement(couplingElement);
             }
             count++;
-            // System.out.println("Coupling element " + ((QuadrilateralCell)
-            // cell).getCouplingElement().getLabel() + " belongs to cell " +
-            // cell.getLabel());
           } // endif
         } while (j.hasNext() && !foundElement);
       }
 
       cell.init();
-
-      // System.out.println();
 
       // Evaluates the cell's nodes shape functions
       MfreeShape mfShape = this.getMfreeShape();
@@ -855,13 +740,7 @@ public class MfreeModel extends FemModel {
       for (int ie = 0; ie < cell.getIncidence().size(); ie++) {
         MfreeNode node = this.getMfreeNode(cell.getIncidence().get(ie).getLabel());
         if (node.getShapeFunctions() == null) {
-          // System.out.print("N" + node.getLabel() + "(" +
-          // node.getSupportDomain().size() + ") ");
-          node.setShapeFunctions(
-              mfShape.getShapeFunction(node.getPoint(), node.getSupportDomain(), node.getConnectedElement()));
-          // node.setShapeFunctions(mfShape.getShapeFunction(node.getPoint(),
-          // node.getSupportDomain(), ((QuadrilateralCell)
-          // cell).getCouplingElement()));
+          node.setShapeFunctions(mfShape.getShapeFunction(node.getPoint(), node.getSupportDomain(), node.getConnectedElement()));
         }
       }
     } // end while jm
@@ -902,8 +781,7 @@ public class MfreeModel extends FemModel {
     }
 
     // Update essential boundary elements
-    ListIterator<Element> boundaryElements = this.getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES)
-        .listIterator();
+    ListIterator<Element> boundaryElements = this.getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
     while (boundaryElements.hasNext()) {
       Element bar = boundaryElements.next();
       bar.update();
@@ -911,28 +789,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
-   * Adds the specified ValueCase to the Values list.
-   * 
-   * @param a The Values to be added to the Values list.
-   */
-  public void add(FemValues a) {
-    if (restraints.isEmpty()) {
-      restraints.add(a);
-      return;
-    } else {
-      FemValues lc;
-      ListIterator<FemValues> lcs = restraints.listIterator();
-      while (lcs.hasNext()) {
-        lc = lcs.next();
-        if (!lc.getLabel().equals(a.getLabel())) {
-          restraints.add(a);
-          return;
-        }
-      }
-    }
-  }
-
-  /**
+   * Returns mfCrack.
    * @return mfCrack
    */
   public int getMfCrack() {
@@ -940,6 +797,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
+   * Sets mfCrack.
    * @param crack crack
    */
   public void setMfCrack(int crack) {
@@ -948,7 +806,6 @@ public class MfreeModel extends FemModel {
 
   /**
    * The voronoi post processor to set.
-   * 
    * @param b true to show voronoi cells. False to show triangular elements.
    */
   public void setVoronoiPostProcessor(boolean b) {
@@ -956,6 +813,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
+   * getVoronoiPostProcessor.
    * @return true to show voronoi cells. False to show triangular elements.
    */
   public boolean getVoronoiPostProcessor() {
@@ -963,6 +821,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
+   * Returns the outerNodes.
    * @return the outerNodes
    */
   public List<Node> getOuterNodes() {
@@ -970,6 +829,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
+   * Sets the outerNodes.
    * @param outerNodes the outerNodes to set
    */
   public void setOuterNodes(List<Node> outerNodes) {
@@ -978,23 +838,22 @@ public class MfreeModel extends FemModel {
 
   /**
    * The nodal distribution way to set.
-   * 
-   * @param b true to automatic nodal distribution. False to manually nodal
-   *          distribution.
+   * @param b true to automatic nodal distribution. False to manually nodal distribution.
    */
   public void setAutomaticNodalDistribution(boolean b) {
     this.automaticNodalDistribution = b;
   }
 
   /**
-   * @return true to automatic nodal distribution. False to manually nodal
-   *         distribution.
+   * getAutomaticNodalDistribution.
+   * @return true to automatic nodal distribution. False to manually nodal distribution.
    */
   public boolean getAutomaticNodalDistribution() {
     return automaticNodalDistribution;
   }
 
   /**
+   * Returns the outerVertices.
    * @return the outerVertices
    */
   public List<IPoint3d> getOuterVertices() {
@@ -1002,6 +861,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
+   * Sets the outerVertices.
    * @param outerVertices the outerVertices to set
    */
   public void setOuterVertices(List<IPoint3d> outerVertices) {
@@ -1009,8 +869,8 @@ public class MfreeModel extends FemModel {
   }
 
   /**
-   * This method takes the list of nodes and reorganizes it in order to be
-   * possible a automatic triangulation by Delaunay.
+   * This method takes the list of nodes and reorganizes it in order to be possible a automatic triangulation by
+   * Delaunay.
    */
   public void reorganizeNodesList() {
     List<Node> nodes = this.getNodesList();
@@ -1064,21 +924,16 @@ public class MfreeModel extends FemModel {
   }
 
   /**
-   * This method gets the natural borders defined at the XML file and redefine
-   * then in order to have more accurate results when using SCNI. This is
-   * necessary because the SCNI scheme assumes only constant strain into the
-   * Voronoi cell. So the traction (stress at the natural borders) also must be
-   * constant.
-   *
-   * Attention: this method has some blind points, which can be fixed whith a
-   * best algorithm (I don't have the time right now): 1 - It doesn't recognizes
-   * when the line load is just tangent to the Voronoi cell or it cuts it; 2 -
-   * It ignores when there is just one Voronoi vertice into a BarCell line load.
-   * In other words, this method only works when there is two Voronoi vertices
-   * over a line load.
+   * This method gets the natural borders defined at the XML file and redefine then in order to have more accurate
+   * results when using SCNI. This is necessary because the SCNI scheme assumes only constant strain into the Voronoi
+   * cell. So the traction (stress at the natural borders) also must be constant. Attention: this method has some blind
+   * points, which can be fixed whith a best algorithm (I don't have the time right now): 1 - It doesn't recognizes when
+   * the line load is just tangent to the Voronoi cell or it cuts it; 2 - It ignores when there is just one Voronoi
+   * vertice into a BarCell line load. In other words, this method only works when there is two Voronoi vertices over a
+   * line load.
    */
   @SuppressWarnings("unchecked")
-  public void improveSCNInaturalBorder() {
+  public void improveScniNaturalBorder() {
     ArrayList<Element> natElm = this.getMfreeBoundaryElementsList(NATURAL_BOUNDARIES);
     ArrayList<MfreeNode> mfNodes = this.getMfreeNodesList();
     ArrayList<ElementLineLoad> elementLoads = new ArrayList<ElementLineLoad>();
@@ -1095,7 +950,7 @@ public class MfreeModel extends FemModel {
         ElementNode n2 = elm.getIncidence().get(elm.getIncidence().size() - 1);
         Segment seg = new Segment(n1, n2);
 
-        Shape shapeFEM = elm.getShape();
+        Shape shapeFem = elm.getShape();
         double length = elm.getLength();
         double jac = 2.0 / length;
 
@@ -1120,71 +975,59 @@ public class MfreeModel extends FemModel {
         }
 
         if (vertices.size() == 2) {
-          ElementLineLoad elmLoad = new ElementLineLoad();
-          DoublePointValues dpv1 = new DoublePointValues();
-          DoublePointValues dpv2 = new DoublePointValues();
-          PointLoad ptLoad1 = new PointLoad();
-          PointLoad ptLoad2 = new PointLoad();
-          double[] naturalCoords1 = new double[1];
-          double[] naturalCoords2 = new double[1];
-          double[] naturalCoords3 = new double[1];
-          IVector force1 = new IVector(d);
-          IVector force2 = new IVector(d);
-          IVector force3 = new IVector(d);
-          IVector force = new IVector(d);
-          // double vorLength = 0.0;
 
           intOrders.add(elm.getIntegrationOrder()[0]);
 
           IPoint3d v1 = vertices.get(0);
           IPoint3d v2 = vertices.get(1);
 
+          double[] naturalCoords1 = new double[1];
+          double[] naturalCoords2 = new double[1];
+          double[] naturalCoords3 = new double[1];
           naturalCoords1[0] = (v1.distance(n1.getNode().getPoint()) - length * 0.5) * jac;
           naturalCoords2[0] = (v2.distance(n1.getNode().getPoint()) - length * 0.5) * jac;
-
           naturalCoords3[0] = (naturalCoords1[0] + naturalCoords2[0]) * 0.5;
 
-          // vorLength = v1.distance(v2);
+          IVector shapeFunction1 = shapeFem.getShapeFunction(naturalCoords1, null);
+          IVector shapeFunction2 = shapeFem.getShapeFunction(naturalCoords2, null);
 
-          IVector shapeFunction1 = shapeFEM.getShapeFunction(naturalCoords1, null);
-          IVector shapeFunction2 = shapeFEM.getShapeFunction(naturalCoords2, null);
+          IVector shapeFunction3 = shapeFem.getShapeFunction(naturalCoords3, null);
 
-          IVector shapeFunction3 = shapeFEM.getShapeFunction(naturalCoords3, null);
+          IVector force1 = new IVector(d);
+          IVector force2 = new IVector(d);
+          IVector force3 = new IVector(d);
+          
+          force1.mul(shapeFunction1, prescribedT);
+          force2.mul(shapeFunction2, prescribedT);
+          force3.mul(shapeFunction3, prescribedT);
 
-          force1.mult(shapeFunction1, prescribedT);
-          force2.mult(shapeFunction2, prescribedT);
-
-          force3.mult(shapeFunction3, prescribedT);
-
+          IVector force = new IVector(d);
           force.setElement(0, (force1.getElement(0) + force2.getElement(0)) * 0.5);
           force.setElement(1, (force1.getElement(1) + force2.getElement(1)) * 0.5);
 
-          // force.setElement(0, (force1.getElement(0) / 3.0 +
-          // force2.getElement(0) / 3.0 + force3.getElement(0) * 4.0 / 3.0) /
-          // 2);
-          // force.setElement(1, (force1.getElement(1) / 3.0 +
-          // force2.getElement(1) / 3.0 + force3.getElement(1) * 4.0 / 3.0) /
-          // 2);
-
+          PointLoad ptLoad1 = new PointLoad();
+          PointLoad ptLoad2 = new PointLoad();
           ptLoad1.setCoord(v1);
           ptLoad2.setCoord(v2);
 
+          DoublePointValues dpv1 = new DoublePointValues();
           dpv1.addPointValue(force.getElement(0));
           dpv1.addPointValue(force.getElement(1));
 
+          DoublePointValues dpv2 = new DoublePointValues();
           dpv2.addPointValue(force.getElement(0));
           dpv2.addPointValue(force.getElement(1));
 
           ptLoad1.setLoad(dpv1);
           ptLoad2.setLoad(dpv2);
 
+          ElementLineLoad elmLoad = new ElementLineLoad();
           elmLoad.add(ptLoad1);
           elmLoad.add(ptLoad2);
 
           elementLoads.add(elmLoad);
         } else if (!(vertices.isEmpty()) && vertices.size() != 1) {
-          System.out.println(
-              "*** ERRO: N�mero de v�rtices de Voronoi por elemento de borda natural n�o previsto: " + vertices.size());
+          System.out.println("*** ERRO: Número de vértices de Voronoi por elemento de borda natural não previsto: " + vertices.size());
         }
       }
     }
@@ -1211,8 +1054,8 @@ public class MfreeModel extends FemModel {
         load.addLineLoad(elm, elmLoad);
       }
     } else if (pontual && linear) {
-      System.out.println(
-          "*** ERRO: O sistema ainda n�o suporta cargas pontuais misturadas com cargas linearmente distribu�das.");
+      System.out.println("*** ERRO: O sistema ainda não suporta cargas pontuais misturadas com cargas linearmente distribu�das.");
     }
   }
+
 }

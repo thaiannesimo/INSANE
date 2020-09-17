@@ -40,6 +40,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
+ * PolygonDraw class.
  * @author Debora Cordeiro
  * @since 2008
  */
@@ -49,7 +50,6 @@ public class PolygonDraw extends CrossSectionDraw {
 
   /**
    * The constructor of this class.
-   * 
    * @param pointsList the list of points.
    */
   public PolygonDraw(ArrayList<IPoint3d> pointsList) {
@@ -59,7 +59,6 @@ public class PolygonDraw extends CrossSectionDraw {
 
   /**
    * The constructor of this class.
-   * 
    * @param pointsList the list of points.
    * @param rep the representation.
    */
@@ -71,7 +70,6 @@ public class PolygonDraw extends CrossSectionDraw {
 
   /**
    * The constructor of this class.
-   * 
    * @param pointsList the list of points.
    * @param view the view.
    */
@@ -82,7 +80,6 @@ public class PolygonDraw extends CrossSectionDraw {
 
   /**
    * The constructor of this class.
-   * 
    * @param verticesList the list of vertices.
    * @param rep the representation.
    */
@@ -103,8 +100,7 @@ public class PolygonDraw extends CrossSectionDraw {
       this.getColorB().getRGBColorComponents(colorsB);
       gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
       for (int i = 0; i < this.getPointsList().size(); i++) {
-        gl.glVertex3d(this.getPointsList().get(i).getX(), this.getPointsList().get(i).getY(),
-            this.getPointsList().get(i).getZ());
+        gl.glVertex3d(this.getPointsList().get(i).getX(), this.getPointsList().get(i).getY(), this.getPointsList().get(i).getZ());
       }
       gl.glEnd();
 
@@ -113,8 +109,7 @@ public class PolygonDraw extends CrossSectionDraw {
       this.getColorL().getRGBColorComponents(colorsL);
       gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
       for (int i = 0; i < this.getPointsList().size(); i++) {
-        gl.glVertex3d(this.getPointsList().get(i).getX(), this.getPointsList().get(i).getY(),
-            this.getPointsList().get(i).getZ());
+        gl.glVertex3d(this.getPointsList().get(i).getX(), this.getPointsList().get(i).getY(), this.getPointsList().get(i).getZ());
       }
 
       gl.glEnd();
@@ -130,20 +125,16 @@ public class PolygonDraw extends CrossSectionDraw {
       this.getColorSelected().getRGBColorComponents(colorsB);
       gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
       for (int i = 0; i < this.getPointsList().size(); i++) {
-        gl.glVertex3d(this.getPointsList().get(i).getX(), this.getPointsList().get(i).getY(),
-            this.getPointsList().get(i).getZ());
+        gl.glVertex3d(this.getPointsList().get(i).getX(), this.getPointsList().get(i).getY(), this.getPointsList().get(i).getZ());
       }
       gl.glEnd();
 
       gl.glBegin(GL2.GL_LINE_LOOP);
-      // gl.glLineStipple(3, );
-      // gl.glLineWidth(33f);
       float[] colorsL = new float[3];
       this.getColorL().getRGBColorComponents(colorsL);
       gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
       for (int i = 0; i < this.getPointsList().size(); i++) {
-        gl.glVertex3d(this.getPointsList().get(i).getX(), this.getPointsList().get(i).getY(),
-            this.getPointsList().get(i).getZ());
+        gl.glVertex3d(this.getPointsList().get(i).getX(), this.getPointsList().get(i).getY(), this.getPointsList().get(i).getZ());
       }
       gl.glEnd();
 
@@ -200,6 +191,7 @@ public class PolygonDraw extends CrossSectionDraw {
   }
 
   /**
+   * Returns the shape.
    * @return the shape
    */
   public Polygon getShape() {
@@ -207,6 +199,7 @@ public class PolygonDraw extends CrossSectionDraw {
   }
 
   /**
+   * Sets the shape.
    * @param shape the shape to set
    */
   public void setShape(Polygon shape) {

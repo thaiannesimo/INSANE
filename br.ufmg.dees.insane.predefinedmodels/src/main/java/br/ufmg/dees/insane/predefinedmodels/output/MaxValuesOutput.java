@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.MethodSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.MethodSelector;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -50,7 +50,9 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-/**  */
+/**
+ * MaxValuesOutput class.
+ **/
 public class MaxValuesOutput {
 
   private static ArrayList<String> outputFilesFilesInformation = new ArrayList<String>();
@@ -60,6 +62,7 @@ public class MaxValuesOutput {
   public static final String BY_SIZE_FACTOR = "bySizeFactor";
 
   /**
+   * getSequences.
    * @param model A BemModel.
    * @return A ArrayList of Strings.
    */
@@ -67,13 +70,12 @@ public class MaxValuesOutput {
 
     ArrayList<String> sequencesList = new ArrayList<String>();
 
-    for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
-      sequencesList.add("Max." + model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
-      sequencesList.add("Min." + model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
+    for (int i = 0; i < model.getGlobalAnalysisModel().getDofLabels().getSize(); i++) {
+      sequencesList.add("Max." + model.getGlobalAnalysisModel().getDofLabels().getStringPointValue(i));
+      sequencesList.add("Min." + model.getGlobalAnalysisModel().getDofLabels().getStringPointValue(i));
     }
 
-    if ((model.getProblemDriver() instanceof BemProblemDriver
-        && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE)
+    if ((model.getProblemDriver() instanceof BemProblemDriver && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE)
         || model.getProblemDriver() instanceof Parametric) {
 
       for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
@@ -91,6 +93,7 @@ public class MaxValuesOutput {
   }
 
   /**
+   * printMaxValues.
    * @param model A BemModel.
    * @param subPath A String.
    * @param iAbs A int.
@@ -98,7 +101,7 @@ public class MaxValuesOutput {
    */
   public static void printMaxValues(Model model, String subPath, int iAbs, String abs) {
 
-    if (Solver.getWrite()) {
+    if (SolverPreDefinedModel.getWrite()) {
 
       // outputFilesStatus.clear();
       // outputCompletePath.clear();
@@ -111,9 +114,8 @@ public class MaxValuesOutput {
 
         try {
 
-          (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\")).mkdirs();
-          File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\",
-              s + ".txtm");
+          (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\")).mkdirs();
+          File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\", s + ".txtm");
 
           boolean preExistingModelSequence = false;
           boolean fileFound = file.exists();
@@ -239,6 +241,7 @@ public class MaxValuesOutput {
   }
 
   /**
+   * writeValues.
    * @param s0 A String.
    * @param s1 A String.
    * @param model A BemModel.
@@ -252,9 +255,9 @@ public class MaxValuesOutput {
     String vL = "";
     boolean first = true;
 
-    for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
+    for (int i = 0; i < model.getGlobalAnalysisModel().getDofLabels().getSize(); i++) {
 
-      if (s1.equals(model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i))) {
+      if (s1.equals(model.getGlobalAnalysisModel().getDofLabels().getStringPointValue(i))) {
         ListIterator<Node> list = model.getNodesList().listIterator();
         while (list.hasNext()) {
           Node n = list.next();
@@ -279,10 +282,9 @@ public class MaxValuesOutput {
 
     }
 
-    if (Solver.getMethod().equals(MethodSelector.BEM)) {
+    if (SolverPreDefinedModel.getMethod().equals(MethodSelector.BEM)) {
 
-      if ((model.getProblemDriver() instanceof BemProblemDriver
-          && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE)) {
+      if ((model.getProblemDriver() instanceof BemProblemDriver && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE)) {
 
         for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
 
@@ -319,7 +321,7 @@ public class MaxValuesOutput {
         }
       }
 
-    } else if (Solver.getMethod().equals(MethodSelector.FEM)) {
+    } else if (SolverPreDefinedModel.getMethod().equals(MethodSelector.FEM)) {
 
       for (int i = 0; i < model.getGlobalAnalysisModel().getInternalVariablesLabels().length; i++) {
         if (s1.equals(model.getGlobalAnalysisModel().getInternalVariablesLabels()[i])) {
@@ -352,9 +354,9 @@ public class MaxValuesOutput {
         if (s1.equals(model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i])) {
           for (Element e : model.getElementsList()) {
             try {
-              IMatrix mDIVars = e.getNodalPointDualInternalVariables();
-              for (int j = 0; j < mDIVars.getNumCol(); j++) {
-                double ds = mDIVars.getElement(i, j);
+              IMatrix mDiVars = e.getNodalPointDualInternalVariables();
+              for (int j = 0; j < mDiVars.getNumCol(); j++) {
+                double ds = mDiVars.getElement(i, j);
                 if (s0.equals("Max")) {
                   if (v <= ds || first) {
                     v = ds;
@@ -383,38 +385,36 @@ public class MaxValuesOutput {
   }
 
   /**
+   * setFileStatus.
    * @param file A File.
    * @param subPath A String.
    * @param fileFound A boolean.
    * @param valueAdded A boolean.
    * @param valueChanged A boolean.
    */
-  private static void setFileStatus(File file, String subPath, boolean fileFound, boolean valueAdded,
-      boolean valueChanged) {
+  private static void setFileStatus(File file, String subPath, boolean fileFound, boolean valueAdded, boolean valueChanged) {
 
     if (!fileFound) {
-      outputFilesFilesInformation
-          .add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      outputFilesFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
     } else if (valueChanged) {
-      outputFilesFilesInformation
-          .add("[RESULTS MODIFIED IN] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      outputFilesFilesInformation.add("[RESULTS MODIFIED IN] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
     } else if (valueAdded) {
-      outputFilesFilesInformation
-          .add("[RESULTS ADDED TO] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      outputFilesFilesInformation.add("[RESULTS ADDED TO] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
     }
 
   }
 
-  /** @param print A boolean. */
+  /**
+   * printFileOperationsInformation.
+   * @param print A boolean
+   **/
   public static void printFileOperationsInformation(boolean print) {
     if (print) {
-      System.out.print(
-          "\n-------- AUXILIARY FILES OPERATIONS LOG --------------------------------------------------------------------------\n\n");
+      System.out.print("\n-------- AUXILIARY FILES OPERATIONS LOG --------------------------------------------------------------------------\n\n");
       for (int i = 0; i < outputFilesFilesInformation.size(); i++) {
         System.out.print(outputFilesFilesInformation.get(i) + "\n");
       }
-      System.out.print(
-          "\n------------------------------------------------------------------------------------------------------------------");
+      System.out.print("\n------------------------------------------------------------------------------------------------------------------");
     }
   }
 

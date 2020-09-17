@@ -69,24 +69,24 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 
   private static final long serialVersionUID = 1L;
   // labels
-  private JLabel labelSelFaceID;
-  private JLabel labelV1ID;
+  private JLabel labelSelFaceId;
+  private JLabel labelV1Id;
   private JLabel labelV1CoordX;
   private JLabel labelV1CoordY;
   private JLabel labelV1CoordZ;
-  private JLabel labelV2ID;
+  private JLabel labelV2Id;
   private JLabel labelV2CoordX;
   private JLabel labelV2CoordY;
   private JLabel labelV2CoordZ;
   private JLabel warning1;
 
   // fields
-  private DecimalField fieldSelFaceID;
-  private DecimalField fieldV1ID;
+  private DecimalField fieldSelFaceId;
+  private DecimalField fieldV1Id;
   private DecimalField fieldV1CoordX;
   private DecimalField fieldV1CoordY;
   private DecimalField fieldV1CoordZ;
-  private DecimalField fieldV2ID;
+  private DecimalField fieldV2Id;
   private DecimalField fieldV2CoordX;
   private DecimalField fieldV2CoordY;
   private DecimalField fieldV2CoordZ;
@@ -112,14 +112,14 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
   private DrawingArea da;
   private ResourceBundle bundle;
 
-  private String v1ID;
+  private String v1Id;
   private IPoint3d v1Coords;
   private Vertex v1;
-  private String v2ID;
+  private String v2Id;
   private IPoint3d v2Coords;
   private Vertex v2;
   private Face faceOriginal;
-  private String faceID;
+  private String faceId;
   private Face faceHole;
 
   /**
@@ -134,12 +134,10 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -171,19 +169,19 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
     panelSelectFace.setBounds(5, 5, 120, 170);
     getContentPane().add(panelSelectFace);
 
-    // label face ID
-    labelSelFaceID = new JLabel();
-    labelSelFaceID.setText(bundle.getString("dlgFaceID"));
-    labelSelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelSelectFace.add(labelSelFaceID);
-    labelSelFaceID.setBounds(10, 38, 65, 25);
+    // label face Id
+    labelSelFaceId = new JLabel();
+    labelSelFaceId.setText(bundle.getString("dlgFaceId"));
+    labelSelFaceId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelSelectFace.add(labelSelFaceId);
+    labelSelFaceId.setBounds(10, 38, 65, 25);
 
-    // field face ID
-    fieldSelFaceID = new DecimalField();
-    fieldSelFaceID.setText("0");
-    fieldSelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelSelectFace.add(fieldSelFaceID);
-    fieldSelFaceID.setBounds(60, 38, 50, 25);
+    // field face Id
+    fieldSelFaceId = new DecimalField();
+    fieldSelFaceId.setText("0");
+    fieldSelFaceId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelSelectFace.add(fieldSelFaceId);
+    fieldSelFaceId.setBounds(60, 38, 50, 25);
 
     // panel vertex 1
     panelVertex1 = new JPanel();
@@ -193,19 +191,19 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
     panelVertex1.setBounds(130, 5, 140, 170);
     getContentPane().add(panelVertex1);
 
-    // label vertex 1 ID
-    labelV1ID = new JLabel();
-    labelV1ID.setText(bundle.getString("dlgVertexID"));
-    labelV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(labelV1ID);
-    labelV1ID.setBounds(10, 38, 65, 25);
+    // label vertex 1 Id
+    labelV1Id = new JLabel();
+    labelV1Id.setText(bundle.getString("dlgVertexId"));
+    labelV1Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(labelV1Id);
+    labelV1Id.setBounds(10, 38, 65, 25);
 
-    // field vertex 1 ID
-    fieldV1ID = new DecimalField();
-    fieldV1ID.setText("0");
-    fieldV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(fieldV1ID);
-    fieldV1ID.setBounds(80, 38, 50, 25);
+    // field vertex 1 Id
+    fieldV1Id = new DecimalField();
+    fieldV1Id.setText("0");
+    fieldV1Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(fieldV1Id);
+    fieldV1Id.setBounds(80, 38, 50, 25);
 
     // label vertex 1 coordinate X
     labelV1CoordX = new JLabel();
@@ -257,19 +255,19 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
     panelVertex2.setBounds(275, 5, 140, 170);
     getContentPane().add(panelVertex2);
 
-    // label vertex 2 ID
-    labelV2ID = new JLabel();
-    labelV2ID.setText(bundle.getString("dlgVertexID"));
-    labelV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(labelV2ID);
-    labelV2ID.setBounds(10, 38, 65, 25);
+    // label vertex 2 Id
+    labelV2Id = new JLabel();
+    labelV2Id.setText(bundle.getString("dlgVertexId"));
+    labelV2Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(labelV2Id);
+    labelV2Id.setBounds(10, 38, 65, 25);
 
-    // field vertex 2 ID
-    fieldV2ID = new DecimalField();
-    fieldV2ID.setText("0");
-    fieldV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(fieldV2ID);
-    fieldV2ID.setBounds(80, 38, 50, 25);
+    // field vertex 2 Id
+    fieldV2Id = new DecimalField();
+    fieldV2Id.setText("0");
+    fieldV2Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(fieldV2Id);
+    fieldV2Id.setBounds(80, 38, 50, 25);
 
     // label vertex 2 coordinate X
     labelV2CoordX = new JLabel();
@@ -323,18 +321,18 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 
       public void actionPerformed(ActionEvent event) {
         faceOriginal = null;
-        faceID = fieldSelFaceID.getText().trim();
-        faceOriginal = dataStructure.getFace(faceID);
+        faceId = fieldSelFaceId.getText().trim();
+        faceOriginal = dataStructure.getFace(faceId);
 
         if (existingV1RadioButton.isSelected()) {
           v1 = null;
-          v1ID = fieldV1ID.getText().trim();
-          v1 = dataStructure.getVertex(v1ID);
+          v1Id = fieldV1Id.getText().trim();
+          v1 = dataStructure.getVertex(v1Id);
         }
         if (existingV2RadioButton.isSelected()) {
           v2 = null;
-          v2ID = fieldV2ID.getText().trim();
-          v2 = dataStructure.getVertex(v2ID);
+          v2Id = fieldV2Id.getText().trim();
+          v2 = dataStructure.getVertex(v2Id);
         }
         if (newV1RadioButton.isSelected()) {
           double x1 = Double.parseDouble(fieldV1CoordX.getText());
@@ -344,8 +342,8 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
           v1Coords = new IPoint3d(x1, y1, z1);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(v1Coords);
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(v1Coords);
           } else {
             if (dataStructure.getFacesList().size() != 0) {
               if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -354,11 +352,10 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
             }
 
             if (dataStructure.verifyVertex(v1Coords)) {
-              ConstructVertex opMV = new ConstructVertex(dataStructure);
-              opMV.addVertex(v1Coords);
+              ConstructVertex opMv = new ConstructVertex(dataStructure);
+              opMv.addVertex(v1Coords);
             } else {
-              // JOptionPane.showMessageDialog(intFrame,
-              // bundle.getString("dlgVertexExists"), "Ooops...", 2);
+              // JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
             }
           }
           v1 = dataStructure.getVerticesList().getLast();
@@ -371,8 +368,8 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
           v2Coords = new IPoint3d(x2, y2, z2);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(v2Coords);
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(v2Coords);
           } else {
             if (dataStructure.getFacesList().size() != 0) {
               if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -381,11 +378,10 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
             }
 
             if (dataStructure.verifyVertex(v2Coords)) {
-              ConstructVertex opMV = new ConstructVertex(dataStructure);
-              opMV.addVertex(v2Coords);
+              ConstructVertex opMv = new ConstructVertex(dataStructure);
+              opMv.addVertex(v2Coords);
             } else {
-              // JOptionPane.showMessageDialog(intFrame,
-              // bundle.getString("dlgVertexExists"), "Ooops...", 2);
+              // JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
             }
           }
           v2 = dataStructure.getVerticesList().getLast();
@@ -432,8 +428,8 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
           fieldV1CoordY.setEnabled(false);
           labelV1CoordZ.setEnabled(false);
           fieldV1CoordZ.setEnabled(false);
-          labelV1ID.setEnabled(true);
-          fieldV1ID.setEnabled(true);
+          labelV1Id.setEnabled(true);
+          fieldV1Id.setEnabled(true);
         } else if (!newV1RadioButton.isSelected()) {
           existingV1RadioButton.setSelected(true);
         }
@@ -453,8 +449,8 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
       public void actionPerformed(ActionEvent e) {
         if (newV1RadioButton.isSelected()) {
           existingV1RadioButton.setSelected(false);
-          labelV1ID.setEnabled(false);
-          fieldV1ID.setEnabled(false);
+          labelV1Id.setEnabled(false);
+          fieldV1Id.setEnabled(false);
           labelV1CoordX.setEnabled(true);
           fieldV1CoordX.setEnabled(true);
           labelV1CoordY.setEnabled(true);
@@ -486,8 +482,8 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
           fieldV2CoordY.setEnabled(false);
           labelV2CoordZ.setEnabled(false);
           fieldV2CoordZ.setEnabled(false);
-          labelV2ID.setEnabled(true);
-          fieldV2ID.setEnabled(true);
+          labelV2Id.setEnabled(true);
+          fieldV2Id.setEnabled(true);
         } else if (!newV2RadioButton.isSelected()) {
           existingV2RadioButton.setSelected(true);
         }
@@ -507,8 +503,8 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
       public void actionPerformed(ActionEvent e) {
         if (newV2RadioButton.isSelected()) {
           existingV2RadioButton.setSelected(false);
-          labelV2ID.setEnabled(false);
-          fieldV2ID.setEnabled(false);
+          labelV2Id.setEnabled(false);
+          fieldV2Id.setEnabled(false);
           labelV2CoordX.setEnabled(true);
           fieldV2CoordX.setEnabled(true);
           labelV2CoordY.setEnabled(true);
@@ -533,8 +529,8 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
     labelV1CoordZ.setEnabled(false);
     fieldV1CoordZ.setEnabled(false);
     existingV1RadioButton.setSelected(true);
-    labelV1ID.setEnabled(true);
-    fieldV1ID.setEnabled(true);
+    labelV1Id.setEnabled(true);
+    fieldV1Id.setEnabled(true);
 
     newV2RadioButton.setSelected(false);
     labelV2CoordX.setEnabled(false);
@@ -544,8 +540,8 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
     labelV2CoordZ.setEnabled(false);
     fieldV2CoordZ.setEnabled(false);
     existingV2RadioButton.setSelected(true);
-    labelV2ID.setEnabled(true);
-    fieldV2ID.setEnabled(true);
+    labelV2Id.setEnabled(true);
+    fieldV2Id.setEnabled(true);
 
     // warnings
     warning1 = new JLabel();
@@ -554,7 +550,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
     getContentPane().add(warning1);
     warning1.setBounds(5, 210, 410, 25);
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -576,28 +572,28 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
     if ((v1 != v2) & (v1 != null) & (v2 != null)) {
       // creates the vertices of the rectangle
       LinkedList<Vertex> vList = new LinkedList<Vertex>();
-      ConstructVertex opMV = new ConstructVertex(dataStructure);
+      ConstructVertex opMv = new ConstructVertex(dataStructure);
 
       vList.add(dataStructure.getVertex(v1.getCoords()));
 
       IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY());
-      opMV.addVertex(p1);
+      opMv.addVertex(p1);
       vList.add(dataStructure.getVerticesList().getLast());
 
       vList.add(dataStructure.getVertex(v2.getCoords()));
 
       IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY());
-      opMV.addVertex(p2);
+      opMv.addVertex(p2);
       vList.add(dataStructure.getVerticesList().getLast());
 
       // creates the edges and the rectangular face
-      ConstructFace opMF = new ConstructFace(dataStructure);
-      opMF.addFaceByVertices(vList);
+      ConstructFace opMf = new ConstructFace(dataStructure);
+      opMf.addFaceByVertices(vList);
       faceHole = dataStructure.getFacesList().getLast();
 
       // kills the internal face and creates the hole on the original face
-      CreateHole opKFME = new CreateHole(dataStructure);
-      opKFME.makeHole(faceOriginal, faceHole);
+      CreateHole opKfMe = new CreateHole(dataStructure);
+      opKfMe.makeHole(faceOriginal, faceHole);
 
       controller.setModel(dataStructure);
     }
@@ -607,25 +603,25 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
    * Clears and repaints all fields.
    */
   private void repaintAll() {
-    fieldSelFaceID.setText("0");
+    fieldSelFaceId.setText("0");
     fieldV1CoordX.setText("0.0");
     fieldV1CoordY.setText("0.0");
     fieldV1CoordZ.setText("0.0");
-    fieldV1ID.setText("0");
+    fieldV1Id.setText("0");
     fieldV2CoordX.setText("0.0");
     fieldV2CoordY.setText("0.0");
     fieldV2CoordZ.setText("0.0");
-    fieldV2ID.setText("0");
+    fieldV2Id.setText("0");
 
-    fieldSelFaceID.repaint();
+    fieldSelFaceId.repaint();
     fieldV1CoordX.repaint();
     fieldV1CoordY.repaint();
     fieldV1CoordZ.repaint();
-    fieldV1ID.repaint();
+    fieldV1Id.repaint();
     fieldV2CoordX.repaint();
     fieldV2CoordY.repaint();
     fieldV2CoordZ.repaint();
-    fieldV2ID.repaint();
+    fieldV2Id.repaint();
 
     da.recompose();
     da.display();
@@ -642,4 +638,4 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
     v2 = null;
   }
 
-} // end
+}

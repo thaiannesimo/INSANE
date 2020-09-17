@@ -39,7 +39,7 @@ import junit.framework.TestCase;
  */
 public class KirchhoffPlatePointTest extends TestCase {
 
-  private KirchhoffPlatePoint kPP;
+  private KirchhoffPlatePoint kpp;
   private IMatrix e;
   private IMatrix c;
 
@@ -49,7 +49,7 @@ public class KirchhoffPlatePointTest extends TestCase {
 
   @Override
   protected void setUp() throws Exception {
-    kPP = new KirchhoffPlatePoint();
+    kpp = new KirchhoffPlatePoint();
 
     e = new IMatrix(6, 6);
     e.setZero();
@@ -105,7 +105,7 @@ public class KirchhoffPlatePointTest extends TestCase {
     l.setElement(1, 1, 0.1);
     l.setElement(2, 2, 0.1);
 
-    assertEquals(l, kPP.getInternalVariableOperator(null, null, null, c));
+    assertEquals(l, kpp.getInternalVariableOperator(null, null, null, c));
   }
 
   /**
@@ -128,7 +128,7 @@ public class KirchhoffPlatePointTest extends TestCase {
 
     for (int i = 0; i < d.getNumRow(); i++) {
       for (int j = 0; j < d.getNumCol(); j++) {
-        assertEquals("error", d.getElement(i, j), kPP.getDualInternalVariableOperator(e).getElement(i, j), 0.001);
+        assertEquals("error", d.getElement(i, j), kpp.getDualInternalVariableOperator(e).getElement(i, j), 0.001);
       }
     }
   }
@@ -137,14 +137,14 @@ public class KirchhoffPlatePointTest extends TestCase {
    * testGetNumberOfInternalVariables.
    */
   public void testGetNumberOfInternalVariables() {
-    assertEquals("error", 3, kPP.getNumberOfInternalVariables(), 0);
+    assertEquals("error", 3, kpp.getNumberOfInternalVariables(), 0);
   }
 
   /**
    * testGetNumberOfDualInternalVariables.
    */
   public void testGetNumberOfDualInternalVariables() {
-    assertEquals("error", 3, kPP.getNumberOfDualInternalVariables(), 0);
+    assertEquals("error", 3, kpp.getNumberOfDualInternalVariables(), 0);
   }
 
   /**
@@ -157,7 +157,7 @@ public class KirchhoffPlatePointTest extends TestCase {
     v.setElement(1, 2);
     v.setElement(2, 3);
 
-    assertEquals(v, kPP.expandVector(iV));
+    assertEquals(v, kpp.expandVector(iV));
   }
 
   /**
@@ -172,7 +172,7 @@ public class KirchhoffPlatePointTest extends TestCase {
     m.setElement(1, 0, 3);
     m.setElement(1, 1, 2);
 
-    assertEquals(m, kPP.toTensor(iV));
+    assertEquals(m, kpp.toTensor(iV));
   }
 
   /**
@@ -185,7 +185,7 @@ public class KirchhoffPlatePointTest extends TestCase {
     v.setElement(1, 2);
     v.setElement(2, 3);
 
-    assertEquals(v, kPP.reducedVector(a));
+    assertEquals(v, kpp.reducedVector(a));
   }
 
   /**
@@ -198,7 +198,7 @@ public class KirchhoffPlatePointTest extends TestCase {
     v.setElement(1, 2);
     v.setElement(2, 3);
 
-    assertEquals(v, kPP.toVector(a1));
+    assertEquals(v, kpp.toVector(a1));
   }
 
 }

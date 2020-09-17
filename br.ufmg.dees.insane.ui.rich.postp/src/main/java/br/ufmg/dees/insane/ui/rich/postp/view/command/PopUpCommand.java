@@ -201,6 +201,7 @@ public class PopUpCommand implements Command {
       }
 
       /**
+       * maybeShowPopup.
        * @param e Mouse event.
        */
       private void maybeShowPopup(MouseEvent e) {
@@ -210,6 +211,7 @@ public class PopUpCommand implements Command {
       }
 
       /**
+       * Returns the popup.
        * @return the popup
        */
       public JPopupMenu getPopup() {
@@ -217,6 +219,7 @@ public class PopUpCommand implements Command {
       }
 
       /**
+       * Sets the popup.
        * @param popup the popup to set
        */
       public void setPopup(JPopupMenu popup) {

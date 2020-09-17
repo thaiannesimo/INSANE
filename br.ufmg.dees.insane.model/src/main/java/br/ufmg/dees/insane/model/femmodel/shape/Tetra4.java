@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a shape function for the T4 tetrahedral element.
- * 
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since August 2004, last modified September 2007
  */
@@ -163,8 +162,7 @@ public class Tetra4 extends NcsTetrahedral implements Serializable {
     return 4;
   }
 
-  // The following private methods generate the six lists of nodes of this
-  // tetrahedral shape
+  // The following private methods generate the six lists of nodes of this tetrahedral shape
 
   @Override
   protected ArrayList<ElementNode> getNodesOfL1(ArrayList<ElementNode> incidence) {
@@ -214,8 +212,7 @@ public class Tetra4 extends NcsTetrahedral implements Serializable {
     return nodes;
   }
 
-  // The following private methods generate the four areas of this tetrahedral
-  // shape
+  // The following private methods generate the four areas of this tetrahedral shape
 
   @Override
   protected ArrayList<ElementNode> getNodesOfA1(ArrayList<ElementNode> incidence) {

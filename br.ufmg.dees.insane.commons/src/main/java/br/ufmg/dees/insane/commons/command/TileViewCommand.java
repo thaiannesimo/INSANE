@@ -36,8 +36,8 @@ import java.beans.PropertyVetoException;
 import javax.swing.JInternalFrame;
 
 /**
- * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque
- *         & Penna, Samuel.
+ * TileViewCommand.
+ * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
  * @since 2009
  */
 
@@ -73,10 +73,8 @@ public class TileViewCommand implements Command {
         }
       }
 
-      int w, h;
-
-      w = frame.getWidth() - (frame.getToolPaneW().getWidth() + frame.getToolPaneE().getWidth() + 5);
-      h = (frame.getHeight() - (frame.getJMenuBar().getHeight() + frame.getToolPaneN().getHeight() + 95)) / 2;
+      int w = frame.getWidth() - (frame.getToolPaneW().getWidth() + frame.getToolPaneE().getWidth() + 5);
+      int h = (frame.getHeight() - (frame.getJMenuBar().getHeight() + frame.getToolPaneN().getHeight() + 95)) / 2;
 
       if (intFrames.length == 2) {
         intFrames[0].reshape(0, 0, w / 2, 2 * h);

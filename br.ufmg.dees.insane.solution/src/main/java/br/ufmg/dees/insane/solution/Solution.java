@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -36,38 +37,35 @@ import java.util.Observable;
 import java.util.Observer;
 
 /**
- * A class defining a solution for the discretized equation Ax" + Bx' + Cx = R -
- * F.
- * 
+ * A class defining a solution for the discretized equation Ax" + Bx' + Cx = R - F.
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
 public abstract class Solution extends Observable {
 
-  private int solverType;
-  private int GlobalSolverType;
-  private int LocalSolverType;
-  private int GlobalLocalSolverType;
+  private SolverType solverType;
+  private SolverType GlobalSolverType;
+  private SolverType LocalSolverType;
+  private SolverType GlobalLocalSolverType;
   private int GlobalLocalIterations;
+
 
   /**
    * Solves the discretized equation Ax" + Bx' + Cx = R - F.
-   * 
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
   public abstract void execute() throws Exception;
 
   /**
+   * Returns this Assembler.
    * @return this Assembler
    */
   public abstract Assembler getAssembler();
 
   /**
    * Sets the assembler.
-   * 
-   * @param assembler the assmbler to set.
+   * @param assembler the assembler to set.
    */
   public abstract void setAssembler(Assembler assembler);
 
@@ -77,28 +75,31 @@ public abstract class Solution extends Observable {
   }
 
   /**
+   * Returns the loadCombination.
    * @return the loadCombination
    */
   public abstract LoadCombination getLoadCombination();
 
   /**
+   * Returns the restraintCombination.
    * @return the restraintCombination
    */
   public abstract ValueCombination getRestraintCombination();
 
   /**
+   * Sets LoadCombination.
    * @param loadCombination the loadCombination to set
    */
   public abstract void setLoadCombination(LoadCombination loadCombination);
 
   /**
+   * Sets RestraintCombination.
    * @param rc the restraintCombination to set
    */
   public abstract void setRestraintCombination(ValueCombination rc);
 
   /**
    * Returns a list with all instanciable solutions.
-   * 
    * @return A list with all instanciable solutions.
    */
   public static ArrayList<Solution> getInstanciables() {
@@ -117,19 +118,15 @@ public abstract class Solution extends Observable {
 
   /**
    * Checks if an given analysisModel is combinable with this solution.
-   * 
    * @param am The analysis model to be checked.
-   * @return Returns true if the analysis model is combinable with this
-   *         solution.
+   * @return Returns true if the analysis model is combinable with this solution.
    */
   public abstract boolean isCombinable(AnalysisModel am);
 
   /**
    * Generates a list of the solutions that combine with a given analysis model.
-   * 
    * @param am The given analysis model
-   * @return An array with the solutions that combine with the given analysis
-   *         model
+   * @return An array with the solutions that combine with the given analysis model
    */
   public static ArrayList<Solution> getCombinables(AnalysisModel am) {
     ArrayList<Solution> solList = new ArrayList<Solution>();
@@ -145,7 +142,6 @@ public abstract class Solution extends Observable {
 
   /**
    * Creates an instance of AnalysisModel according with its label.
-   * 
    * @param am The string label of the analysis model to be created
    * @return An instance of AnalysisModel according with its label
    */
@@ -161,62 +157,71 @@ public abstract class Solution extends Observable {
   }
 
   /**
-   * @return solvertupe
+   * Returns solver type.
+   * @return solvertype
    */
-  public int getSolverType() {
+  public SolverType getSolverType() {
     return solverType;
   }
 
   /**
+   * Sets solver type.
    * @param solverType solverType
    */
-  public void setSolverType(int solverType) {
+  public void setSolverType(SolverType solverType) {
     this.solverType = solverType;
   }
 
   /**
-   * @return GlobalSolvertupe
+   * Returns GlobalSolverType.
+   * @return GlobalSolverType
    */
-  public int getGlobalSolverType() {
+  public SolverType getGlobalSolverType() {
     return GlobalSolverType;
   }
 
   /**
-   * @param GlobalSolverType GlobalSolverType
+   * Sets GlobalSolverType.
+   * @param globalSolverType GlobalSolverType
    */
-  public void setGlobalSolverType(int GlobalSolverType) {
-    this.GlobalSolverType = GlobalSolverType;
+  public void setGlobalSolverType(SolverType globalSolverType) {
+    this.GlobalSolverType = globalSolverType;
   }
 
   /**
-   * @return LocalSolvertupe
+   * Returns LocalSolverType.
+   * @return LocalSolverType
    */
-  public int getLocalSolverType() {
+  public SolverType getLocalSolverType() {
     return LocalSolverType;
   }
 
   /**
-   * @param LocalSolverType LocalSolverType
+   * Sets LocalSolverType.
+   * @param localSolverType LocalSolverType
    */
-  public void setLocalSolverType(int LocalSolverType) {
-    this.LocalSolverType = LocalSolverType;
+  public void setLocalSolverType(SolverType localSolverType) {
+    this.LocalSolverType = localSolverType;
   }
 
   /**
-   * @return GlobalLocalSolvertupe
+   * Returns GlobalLocalSolverType.
+   * @return GlobalLocalSolverType
    */
-  public int getGlobalLocalSolverType() {
+  public SolverType getGlobalLocalSolverType() {
     return GlobalLocalSolverType;
   }
 
   /**
-   * @param solverType solverType
+   * Sets GlobalLocalSolverType.
+   * @param globalLocalSolverType globalLocalSolverType
    */
-  public void setGlobalLocalSolverType(int GlobalLocalSolverType) {
-    this.GlobalLocalSolverType = GlobalLocalSolverType;
+  public void setGlobalLocalSolverType(SolverType globalLocalSolverType) {
+    this.GlobalLocalSolverType = globalLocalSolverType;
   }
 
   /**
+   * Returns GlobalLocalIterations.
    * @return GlobalLocalIterations
    */
   public int getGlobalLocalIterations() {
@@ -224,9 +229,57 @@ public abstract class Solution extends Observable {
   }
 
   /**
+   * Sets GlobalLocalIterations.
    * @param globalLocalIterations globalLocalIterations
    */
   public void setGlobalLocalIterations(int globalLocalIterations) {
     GlobalLocalIterations = globalLocalIterations;
+  }
+  
+
+  /** Assembler Factory class.
+   * @author gabriela
+   */
+  public static class SolutionFactory {
+    
+    /**
+     * The factory method to create a object Assembler.
+     * @return a new Assembler corresponding to the input parameters
+     * @throws Exception If an invalid solution name is passed
+     */
+    public static Solution createInstance(String solutionName) throws Exception {
+    
+      if (solutionName.equals(SteadyState.class.getSimpleName())) {
+        return new SteadyState();
+      } else if (solutionName.equals(InfluenceLine.class.getSimpleName())) {
+        return new InfluenceLine();
+      } else if (solutionName.equals(StaticEquilibriumPath.class.getSimpleName())) {
+        return new StaticEquilibriumPath();//LÍVIA - start
+      } else if (solutionName.equals(StaticCyclicEquilibriumPath.class.getSimpleName())) {
+        return new StaticCyclicEquilibriumPath();//LÍVIA - end
+      } else if (solutionName.equals(ModalVibration.class.getSimpleName())) {
+        return new ModalVibration();
+      } else if (solutionName.equals(NewmarkBeta.class.getSimpleName())) {
+        return new NewmarkBeta();
+      } else if (solutionName.equals(AccelerationSuperposition.class.getSimpleName())) {
+        return new AccelerationSuperposition();
+      } else if (solutionName.equals(DisplacementSuperposition.class.getName())) {
+        return new DisplacementSuperposition();
+      } else if (solutionName.equals(CentralDifference.class.getSimpleName())) {
+        return new CentralDifference();
+      } else if (solutionName.equals(WilsonTheta.class.getSimpleName())) {
+        return new WilsonTheta();
+      } else if (solutionName.equals(NonLinearNewmarkBeta.class.getSimpleName())) {
+        return new NonLinearNewmarkBeta();
+      } else if (solutionName.equals(NonLinearWilsonTheta.class.getSimpleName())) {
+        return new NonLinearWilsonTheta();
+      } else if (solutionName.equals(GlobalLocal.class.getSimpleName())) {
+        return new GlobalLocal();
+      } else if (solutionName.equals(BemSteadyState.class.getSimpleName())) {
+        return new BemSteadyState();
+      } else {
+        throw new Exception("Invalid Solution Class");
+      }
+    }
   }
 }

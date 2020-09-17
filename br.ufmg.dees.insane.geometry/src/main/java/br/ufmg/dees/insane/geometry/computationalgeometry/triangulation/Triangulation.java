@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -38,6 +39,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
+ * Triangulation.
  * @author Penna,S.S. & Pitangueira, Roque
  * @since 19/10/2006
  */
@@ -55,6 +57,28 @@ public class Triangulation {
    */
   public Triangulation(LinkedList<Vertex> vertices) {
     this.halfEdge = new HalfEdgeDataStructure();
+    pointArray = new NodeD[vertices.size()];
+    for (int i = 0; i < vertices.size(); i++) {
+      NodeD node = new NodeD(vertices.get(i).getCoords().getX(), (vertices.get(i)).getCoords().getY(),
+          vertices.get(i).getCoords().getZ(), (vertices.get(i)).getId());
+      node.setValues(vertices.get(i).getValues());
+      pointArray[i] = node;
+    }
+  }
+  
+  /**
+   * Construct a Delaunay triangulation from the provided vertices list. 
+   * The provided half-edge data structure will be filled with the method 
+   * fillHalfEdge3. Instead of filling a new empty half-edge data structure, 
+   * the provided data structure is filled after the triangulation. This 
+   * has to be used triangulation performed by faces of the original data 
+   * structure.
+   * 
+   * @param vertices a vertices list
+   * @param heds the original half-edge data structure
+   */
+  public Triangulation(LinkedList<Vertex> vertices, HalfEdgeDataStructure heds) {
+    this.halfEdge = heds;
     pointArray = new NodeD[vertices.size()];
     for (int i = 0; i < vertices.size(); i++) {
       NodeD node = new NodeD(vertices.get(i).getCoords().getX(), (vertices.get(i)).getCoords().getY(),
@@ -88,25 +112,23 @@ public class Triangulation {
    */
   public HalfEdgeDataStructure fillHalfEdge2() {
     HalfEdgeDataStructure he = new HalfEdgeDataStructure();
-    // int cont = 0;
     for (int i = 0; i < this.delaunay.getTris().size(); i++) {
       TriangleD t = this.delaunay.getTris().elementAt(i);
-      LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-      Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(),
+      Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(), 
           new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
       v1.setValues(t.getEdge().getP1().getValues());
       Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(),
-          new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(),
-              t.getEdge().getNextE().getP1().getZ()));
+          new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getNextE().getP1().getZ()));
       v2.setValues(t.getEdge().getNextE().getP1().getValues());
       Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(),
-          new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(),
-              t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
+          new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
       v3.setValues(t.getEdge().getNextE().getNextE().getP1().getValues());
-      vertices.add(v1);
-      vertices.add(v2);
+      LinkedList<Vertex> vertices = new LinkedList<Vertex>();
       vertices.add(v3);
-      he.fillModelFromAFace(vertices, "T" + (i + 1));
+      vertices.add(v2);
+      vertices.add(v1);
+      Solid solid = new Solid("" + (i + 1));
+      he.fillModelFromAFace(vertices, "" + (i + 1), solid);
     }
     he.setId("DelaunayHalfEdgeModel");
     return he;
@@ -119,7 +141,8 @@ public class Triangulation {
    * @return The halfedge data structure.
    */
   public HalfEdgeDataStructure fillHalfEdge() {
-    HalfEdgeDataStructure hEDS = new HalfEdgeDataStructure();
+    long st = System.currentTimeMillis();
+    HalfEdgeDataStructure hEds = new HalfEdgeDataStructure();
     LinkedList<Edge> outerEdges = new LinkedList<Edge>();
     int contEdge = 1;
     int contFace = 1;
@@ -171,13 +194,13 @@ public class Triangulation {
       }
 
       if (!alreadyExists1) {
-        hEDS.getVerticesList().add(v1);
+        hEds.getVerticesList().add(v1);
       }
       if (!alreadyExists2) {
-        hEDS.getVerticesList().add(v2);
+        hEds.getVerticesList().add(v2);
       }
       if (!alreadyExists3) {
-        hEDS.getVerticesList().add(v3);
+        hEds.getVerticesList().add(v3);
       }
 
       Edge newEdge1 = new Edge(v1, v2);
@@ -209,19 +232,19 @@ public class Triangulation {
       }
 
       if (!alreadyExists1) {
-        hEDS.getEdgesList().add(contEdge - 1, newEdge1);
+        hEds.getEdgesList().add(contEdge - 1, newEdge1);
         contEdge += 1;
         outerEdges.add(newEdge1);
       }
 
       if (!alreadyExists2) {
-        hEDS.getEdgesList().add(contEdge - 1, newEdge2);
+        hEds.getEdgesList().add(contEdge - 1, newEdge2);
         contEdge += 1;
         outerEdges.add(newEdge2);
       }
 
       if (!alreadyExists3) {
-        hEDS.getEdgesList().add(contEdge - 1, newEdge3);
+        hEds.getEdgesList().add(contEdge - 1, newEdge3);
         contEdge += 1;
         outerEdges.add(newEdge3);
       }
@@ -245,7 +268,7 @@ public class Triangulation {
       aux.add(newEdge3);
 
       LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-      heList = hEDS.getHalfEdgesToFace(aux);
+      heList = hEds.getHalfEdgesToFace(aux);
 
       Loop loopAux = new Loop("T" + contFace);
       loopAux.setHalfEdgeList(heList);
@@ -257,14 +280,18 @@ public class Triangulation {
       Face faceAux = new Face(("T" + contFace) + "", loopAux);
       loopAux.setFace(faceAux);
 
-      hEDS.addFace(faceAux);
+      hEds.addFace(faceAux);
       contFace++;
     }
-    this.setHalfEdge(hEDS);
-    hEDS.setId("DelaunayHalfEdgeModel");
-    return hEDS;
+    this.setHalfEdge(hEds);
+    hEds.setId("DelaunayHalfEdgeModel");
+    
+    
+    long et = System.currentTimeMillis();
+    System.out.println(""+(et-st));
+    return hEds;
   }
-
+  
   /**
    * Returns the new points after the triangulation.
    */

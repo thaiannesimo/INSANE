@@ -55,15 +55,12 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 /**
+ * INotePad.
  * @author Penna, Samuel
- * @since august 2007 Adapted from "Bloco de Notas" Autor: Felipe Borges Alves
- *        Email: fbafelipe@zipmail.com.br
+ * @since august 2007 Adapted from "Bloco de Notas" Autor: Felipe Borges Alves Email: fbafelipe@zipmail.com.br
  */
 public class INotePad extends JFrame implements ActionListener {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
   private static INotePad window;
   private JMenuBar menuBar;
@@ -108,8 +105,7 @@ public class INotePad extends JFrame implements ActionListener {
       }
     });
     setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
-    Image ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
     this.setSize(600, 410);
 
@@ -191,6 +187,7 @@ public class INotePad extends JFrame implements ActionListener {
     panelTextArea = new JPanel(new BorderLayout());
     textArea = new JTextArea();
     scroll = new JScrollPane(textArea);
+    // textArea.setFont(new java.awt.Font("Monospaced", 0, 14));
     panelTextArea.add(scroll, "Center");
 
     panel = new JPanel(new BorderLayout());
@@ -213,7 +210,10 @@ public class INotePad extends JFrame implements ActionListener {
    * Load data.
    */
   public void load() {
-    int load = 0, lin = 0, col = 0, tempPos = 0;
+    int load = 0;
+    int lin = 0;
+    int col = 0;
+    int tempPos = 0;
     String txt;
     while (true) {
       if (load != textArea.getSelectionEnd()) {
@@ -239,6 +239,7 @@ public class INotePad extends JFrame implements ActionListener {
       try {
         Thread.sleep(100);
       } catch (Exception erro) {
+        // does nothing
       }
     }
   }
@@ -265,7 +266,8 @@ public class INotePad extends JFrame implements ActionListener {
     if (file != null) {
       try {
         BufferedReader in = new BufferedReader(new FileReader(file));
-        String str, str2 = "";
+        String str;
+        String str2 = "";
         textArea.setText("");
         while ((str = in.readLine()) != null) {
           str2 += str + "\n";
@@ -278,10 +280,6 @@ public class INotePad extends JFrame implements ActionListener {
         } else {
           x = (file.getAbsoluteFile() + "").lastIndexOf("\\");
         }
-        // int x = ((arquivo.getAbsoluteFile() + "").lastIndexOf("\\") == -1 ?
-        // (arquivo.getAbsoluteFile() + "").lastIndexOf("/") :
-        // (arquivo.getAbsoluteFile() +
-        // "").lastIndexOf("\\"));
 
         folder = (file + "").substring(0, x);
         title = (file + "").substring(x + 1);
@@ -308,10 +306,6 @@ public class INotePad extends JFrame implements ActionListener {
         } else {
           x = (file.getAbsoluteFile() + "").lastIndexOf("\\");
         }
-        // x = ((file.getAbsoluteFile() + "").lastIndexOf("\\") == -1 ?
-        // (file.getAbsoluteFile() + "").lastIndexOf("/") :
-        // (file.getAbsoluteFile() +
-        // "").lastIndexOf("\\"));
 
         folder = (file.getAbsoluteFile() + "").substring(0, x + 1);
         title = (file.getAbsoluteFile() + "").substring(x + 1);
@@ -325,7 +319,6 @@ public class INotePad extends JFrame implements ActionListener {
 
   /**
    * Save as.
-   * 
    * @param file the file
    */
   private void saveAs(String file) {
@@ -351,8 +344,7 @@ public class INotePad extends JFrame implements ActionListener {
       this.setVisible(false);
       this.dispose();
     } else {
-      int aux = JOptionPane.showConfirmDialog(null, "Save the file?", "Bloco de Notas",
-          JOptionPane.YES_NO_CANCEL_OPTION);
+      int aux = JOptionPane.showConfirmDialog(null, "Save the file?", "Bloco de Notas", JOptionPane.YES_NO_CANCEL_OPTION);
       if (aux == JOptionPane.YES_OPTION) {
         saveAs(folder + title);
         this.setVisible(false);
@@ -371,8 +363,7 @@ public class INotePad extends JFrame implements ActionListener {
   private void timeDate() {
     Date data = new Date();
     String txt = data.toString();
-    String txt2 = textArea.getText().substring(0, textArea.getSelectionStart()) + txt
-        + textArea.getText().substring(textArea.getSelectionEnd());
+    String txt2 = textArea.getText().substring(0, textArea.getSelectionStart()) + txt + textArea.getText().substring(textArea.getSelectionEnd());
     textArea.setText(txt2);
   }
 
@@ -380,7 +371,8 @@ public class INotePad extends JFrame implements ActionListener {
    * Find.
    */
   private void find() {
-    int pesquisa = 0, x = textArea.getSelectionEnd();
+    int pesquisa = 0;
+    int x = textArea.getSelectionEnd();
     String txt = textArea.getText().toLowerCase().substring(x);
 
     if (path == null) {
@@ -388,8 +380,6 @@ public class INotePad extends JFrame implements ActionListener {
     } else {
       path = JOptionPane.showInputDialog(null, "Find:", path);
     }
-    // path = JOptionPane.showInputDialog(null, "Find:", path == null ? "" :
-    // path);
 
     if (path != null) {
       path = path.toLowerCase();
@@ -404,14 +394,14 @@ public class INotePad extends JFrame implements ActionListener {
 
   /**
    * Find next.
-   * 
    * @param begin the start point.
    */
   private void findNext(boolean begin) {
     if (path == null) {
       find();
     } else {
-      int pesquisa = 0, x = textArea.getSelectionEnd();
+      int pesquisa = 0;
+      int x = textArea.getSelectionEnd();
       String txt = textArea.getText().toLowerCase().substring(x);
       pesquisa = txt.indexOf(path);
       if (pesquisa == -1) {
@@ -423,7 +413,8 @@ public class INotePad extends JFrame implements ActionListener {
   }
 
   /**
-   * @return the file.
+   * Returns the file.
+   * @return the file
    */
   private File setFile() {
     JFileChooser fileChooser = new JFileChooser();
@@ -437,7 +428,8 @@ public class INotePad extends JFrame implements ActionListener {
   }
 
   /**
-   * @return the file.
+   * Returns the file.
+   * @return the file
    */
   private File getFile() {
     JFileChooser fileChooser = new JFileChooser();
@@ -450,10 +442,7 @@ public class INotePad extends JFrame implements ActionListener {
     }
   }
 
-  /**
-   * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent).
-   * @param e event.
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     if (e.getSource() == menuItemNew) {
       newFile();
@@ -477,20 +466,23 @@ public class INotePad extends JFrame implements ActionListener {
   }
 
   /**
-   * @return text area.
+   * Returns text area.
+   * @return text area
    */
   public JTextArea getTextArea() {
     return textArea;
   }
 
   /**
-   * @param textArea the new text area.
+   * Sets text area.
+   * @param textArea the new text area
    */
   public void setTextArea(JTextArea textArea) {
     this.textArea = textArea;
   }
 
   /**
+   * Main method.
    * @param args arguments.
    */
   public static void main(String[] args) {
@@ -506,17 +498,19 @@ public class INotePad extends JFrame implements ActionListener {
   }
 
   /**
-   * @return the current thread.
+   * Returns the current thread.
+   * @return the current thread
    */
   public Thread getCurrentThread() {
     return currentThread;
   }
 
   /**
+   * Sets the current thread.
    * @param current set the thread.
    */
   public void setCurrentThread(Thread current) {
     this.currentThread = current;
   }
 
-} // end of this class
+}

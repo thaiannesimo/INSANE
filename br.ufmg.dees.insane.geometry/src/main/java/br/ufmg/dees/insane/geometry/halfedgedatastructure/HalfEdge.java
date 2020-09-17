@@ -62,6 +62,7 @@ public class HalfEdge implements Serializable {
     this.vertex = vertex;
     this.loop = loop;
     this.edge = edge;
+    this.id = vertex.getId();
   }
 
   /**
@@ -73,9 +74,11 @@ public class HalfEdge implements Serializable {
   public HalfEdge(Vertex vertex, Edge edge) {
     this.vertex = vertex;
     this.edge = edge;
+    this.id = vertex.getId();
   }
 
   /**
+   * getEdge.
    * @return Returns the edge.
    */
   public Edge getEdge() {
@@ -83,6 +86,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * setEdge.
    * @param edge The edge to set.
    */
   public void setEdge(Edge edge) {
@@ -90,6 +94,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * getVertex.
    * @return Returns the vertex.
    */
   public Vertex getVertex() {
@@ -97,6 +102,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * setVertex.
    * @param vertex The vertex to set.
    */
   public void setVertex(Vertex vertex) {
@@ -104,6 +110,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * getLoop.
    * @return Returns the loop.
    */
   public Loop getLoop() {
@@ -111,6 +118,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * setLoop.
    * @param loop The loop to set.
    */
   public void setLoop(Loop loop) {
@@ -118,6 +126,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * getId.
    * @return Returns the id.
    */
   public String getId() {
@@ -125,6 +134,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * setId.
    * @param id The id to set.
    */
   public void setId(String id) {
@@ -132,9 +142,39 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * Returns the internalVertices.
    * @return the internalVertices
    */
   public LinkedList<Vertex> getInternalVertices() {
     return internalVertices;
+  }
+  
+  /**
+   * Check if this half-edge belongs to an outer edge.
+   * @return true if the h-e belongs to an outer edge
+   */
+  public boolean isOuter() {
+    
+    //The condition
+    boolean isOuter = false;
+    
+    if (this.edge.getRightHalfEdge() == null) {
+      return true;
+    } else if (this.edge.getRightHalfEdge().getLoop() == null) {
+      return true;
+    } else if (this.edge.getRightHalfEdge().getLoop().getFace() == null) {
+      return true;
+    }
+    
+    if (this.edge.getLeftHalfEdge() == null) {
+      return true;
+    } else if (this.edge.getLeftHalfEdge().getLoop() == null) {
+      return true;
+    } else if (this.edge.getLeftHalfEdge().getLoop().getFace() == null) {
+      return true;
+    }
+    
+    return isOuter;
+    
   }
 }

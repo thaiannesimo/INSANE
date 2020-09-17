@@ -77,30 +77,23 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A class to combine the numerical core classes resulting in a framed static
- * linear analysis.
- * 
+ * A class to combine the numerical core classes resulting in a framed static linear analysis.
  * @author Samuel Penna & Roque Pitangueira & Carlos Belem & Debora Cordeiro.
  * @since 22/07/2009
  */
 public class FramedStaticLinearAnalysis extends Combinable implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructor default.
+   * Default constructor.
    */
   public FramedStaticLinearAnalysis() {
 
   }
 
   /**
-   * Constructs a Framed Static Linear Analysis and assigns the chosen analysis
-   * model.
-   * 
+   * Constructs a Framed Static Linear Analysis and assigns the chosen analysis model.
    * @param analysisModelLabel the label of the chosen analysis model
    */
   public FramedStaticLinearAnalysis(String analysisModelLabel) {
@@ -111,10 +104,10 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     super.setMaterialsMap(new HashMap<String, Material>());
     super.setDegenerationsMap(new HashMap<String, Degeneration>());
 
-    // Setting the defaut Degeneration
+    // Setting the default Degeneration
     this.addDegeneration("Section", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
 
-    // setting the defaut Material
+    // setting the default Material
     this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
 
     // setting the default Material at default Degeneration
@@ -133,15 +126,13 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 
   }
 
-  /**
-   * @return the label of this class.
-   */
+  @Override
   public String getLabel() {
     return "Framed Static Linear Analysis";
   }
 
   @Override
-  protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
+  protected ArrayList<AnalysisModel> getValidAnalysisModelsFromInsane() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new PlaneFrame());
     anlModelList.add(new PlaneTruss());
@@ -153,17 +144,15 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
   }
 
   @Override
-  protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
+  protected ArrayList<Degeneration> getValidDegenerationsFromInsane() {
     ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
     return degenerationsList;
 
   }
 
-  /**
-   * @return the arraylist of degenerations.
-   */
+  @Override
   public ArrayList<String> getValidDegenerationTypes() {
-    ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromINSANE();
+    ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromInsane();
     ArrayList<String> m = new ArrayList<String>();
     for (int i = 0; i < degenerationList.size(); i++) {
 
@@ -178,19 +167,13 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 
   }
 
-  /**
-   * This method returns a hash map with the necessary values for a given
-   * instance.
-   * 
-   * @param s the instance name
-   * @return the material values
-   */
+  @Override
   public Object getValidDegenerationMap(String s) {
     ArrayList<String> degenerationsList = this.getValidDegenerationTypes();
     Degeneration deg = null;
     for (int i = 0; i < degenerationsList.size(); i++) {
       if (degenerationsList.get(i).equals(s)) {
-        deg = this.getValidDegenerationsFromINSANE().get(i);
+        deg = this.getValidDegenerationsFromInsane().get(i);
         i = degenerationsList.size();
       }
     }
@@ -212,13 +195,6 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     return values;
   }
 
-  /**
-   * Allows the degeneration creation.
-   * 
-   * @param label the degeneration's label.
-   * @param instance the type.
-   * @param values the degeneration's value.
-   */
   @SuppressWarnings("unchecked")
   @Override
   public void addDegeneration(String label, String instance, Object values) {
@@ -239,14 +215,12 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       deg.setOriginalLabel(label);
       deg.setMaterial(this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
 
-      HalfEdgeDataStructure data = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values)
-          .get("DiscreteDataStructure"));
+      HalfEdgeDataStructure data = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure"));
 
       ArrayList<MaterialPoint> matPoints = new ArrayList<MaterialPoint>();
 
       for (int i = 0; i < data.getFacesList().size(); i++) {
-        Face f = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure"))
-            .getFacesList().get(i);
+        Face f = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getFacesList().get(i);
         MaterialPoint matPoint = new MaterialPoint();
         matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
         matPoint.setPoint((IPoint3d) f.getValue("point"));
@@ -257,8 +231,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       deg.setMaterialPoints(matPoints);
 
       data.getVerticesList().get(0).setValue("AREA", ((HashMap<String, Object>) values).get("AREA"));
-      data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ",
-          ((HashMap<String, Object>) values).get("PRODUCT_OF_INERTIA_YZ"));
+      data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ", ((HashMap<String, Object>) values).get("PRODUCT_OF_INERTIA_YZ"));
       data.getVerticesList().get(0).setValue("INERTIA_X", ((HashMap<String, Object>) values).get("INERTIA_X"));
       data.getVerticesList().get(0).setValue("INERTIA_y", ((HashMap<String, Object>) values).get("INERTIA_y"));
       data.getVerticesList().get(0).setValue("INERTIA_Z", ((HashMap<String, Object>) values).get("INERTIA_Z"));
@@ -302,7 +275,6 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 
   /**
    * Allows the degeneration creation.
-   * 
    * @param data the data structure
    * @return the map
    */
@@ -317,22 +289,17 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       double dy = (Double) face.getValue("dy");
       double dz = (Double) face.getValue("dz");
 
-      IGeometricPoint newGeoP = new IGeometricPoint(new IPoint3d(-p.getZ(), p.getY(), -p.getX()),
-          new IVolume(dz, dy, dx));
+      IGeometricPoint newGeoP = new IGeometricPoint(new IPoint3d(-p.getZ(), p.getY(), -p.getX()), new IVolume(dz, dy, dx));
 
       newGeoPoints.add(newGeoP);
 
     }
 
-    DomainDiscretizedGeometricProperties domainDiscretizedGeoProp = new DomainDiscretizedGeometricProperties(
-        newGeoPoints);
+    DomainDiscretizedGeometricProperties domainDiscretizedGeoProp = new DomainDiscretizedGeometricProperties(newGeoPoints);
 
     double a = domainDiscretizedGeoProp.getArea();
     double ix = domainDiscretizedGeoProp.getInertiaZ();
     double iy = domainDiscretizedGeoProp.getInertiaY();
-    // double iz = domainDiscretizedGeoProp.getInertiaX();
-    double fy = domainDiscretizedGeoProp.getFormFactorY();
-    double fx = domainDiscretizedGeoProp.getFormFactorZ();
 
     double dA = (Double) data.getFacesList().get(0).getValue("dx") * (Double) data.getFacesList().get(0).getValue("dy");
     double auxQy = 0.0;
@@ -350,46 +317,37 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     double xC = auxQy / a;
     double yC = auxQx / a;
 
-    // Moment of inertia (xC, yC)
-    // applying Parallel Axis Theorem... (iC = i - area * d * d)
-    double iCX = ix - a * yC * yC;
-    double iCY = iy - a * xC * xC;
-
-    double iCXY = 0.0;
+    double icxy = 0.0;
 
     for (int i = 0; i < data.getFacesList().size(); i++) {
-      iCXY += dA * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getX() - xC)
-          * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getY() - yC);
+      icxy += dA * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getX() - xC) * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getY() - yC);
     }
 
-    System.out.println("Icxy: discrete " + iCXY);
-
-    data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ", iCXY);
-    data.getVerticesList().get(0).setValue("INERTIA_y", iCY);
-    data.getVerticesList().get(0).setValue("INERTIA_X", iCX + iCY);
-    data.getVerticesList().get(0).setValue("INERTIA_Z", iCX);
-    data.getVerticesList().get(0).setValue("AREA", iCX);
+    // Moment of inertia (xC, yC) applying Parallel Axis Theorem... (iC = i - area * d * d)
+    double icx = ix - a * yC * yC;
+    double icy = iy - a * xC * xC;
+    
+    data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ", icxy);
+    data.getVerticesList().get(0).setValue("INERTIA_y", icy);
+    data.getVerticesList().get(0).setValue("INERTIA_X", icx + icy);
+    data.getVerticesList().get(0).setValue("INERTIA_Z", icx);
+    data.getVerticesList().get(0).setValue("AREA", icx);
     data.getVerticesList().get(0).setValue("Centroid", new IPoint3d(xC, yC, 0.0));
 
     HashMap<String, Double> map = new HashMap<String, Double>();
     map.put("AREA", a);
-    map.put("INERTIA_X", iCX + iCY);
-    map.put("INERTIA_y", iCY);
-    map.put("INERTIA_Z", iCX);
+    map.put("INERTIA_X", icx + icy);
+    map.put("INERTIA_y", icy);
+    map.put("INERTIA_Z", icx);
     map.put("HEIGHT", 0.0);
     map.put("THICKNESS", 0.0);
-    map.put("FORM_FACTOR_Y", fy);
-    map.put("FORM_FACTOR_Z", fx);
+    map.put("FORM_FACTOR_Y", domainDiscretizedGeoProp.getFormFactorY());
+    map.put("FORM_FACTOR_Z", domainDiscretizedGeoProp.getFormFactorZ());
 
     return map;
   }
 
-  /**
-   * This method returns an object with the existing degeneration values.
-   * 
-   * @param key the material's name
-   * @return the map with the materials values
-   */
+  @Override
   public HashMap<String, Double> getDegenerationValues(String key) {
     HashMap<String, Double> map = new HashMap<String, Double>();
     if (this.getDegenerationsMap().keySet().contains(key)) {
@@ -398,8 +356,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 
       } else {
         map = new HashMap<String, Double>();
-        map.put("MATERIAL_POINTS",
-            Double.parseDouble("" + this.getDegenerationsMap().get(key).getMaterialPoints().size()));
+        map.put("MATERIAL_POINTS", Double.parseDouble("" + this.getDegenerationsMap().get(key).getMaterialPoints().size()));
       }
     }
 
@@ -407,37 +364,16 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 
   }
 
-  /**
-   * This method sets a degeneration value by receiving the degeneration's
-   * label, the value's key and the value itself.
-   * 
-   * @param key the values's name
-   * @param label the degeneration's label
-   * @param value the value
-   */
+  @Override
   public void setDegenerationValues(String label, String key, double value) {
     ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
   }
 
-  /**
-   * This method sets a material value by receiving the material's label, the
-   * value's key and the value itself.
-   * 
-   * @param key the values's name
-   * @param label the degeneration's label
-   * @param value the value
-   */
+  @Override
   public void setMaterialValues(String label, String key, double value) {
     this.getMaterialsMap().get(label).setMaterialValues(key, value);
   }
 
-  /**
-   * Sets a material at a prescribed degeneration.
-   * 
-   * @param label the degeneration's label.
-   * @param instance the type.
-   * @param mat the degeneration's material.
-   */
   @Override
   public void setMaterialAtDegeneration(String label, String instance, String mat) {
     if (instance.equals("PrescribedDegeneration")) {
@@ -466,12 +402,6 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     return usedMat;
   }
 
-  /**
-   * Gets the material of a prescribed degeneration.
-   * 
-   * @param deg the degeneration's label
-   * @return mat the material's label
-   */
   @Override
   public String getMaterialOfDegeneration(String deg) {
     Degeneration degeneration = this.getDegenerationsMap().get(deg);
@@ -484,14 +414,9 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     return mat;
   }
 
-  /**
-   * Builder of the finite element model.
-   * 
-   * @param dataStructure the data structure
-   * @return femModel
-   */
+  @Override
   public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
-    ArrayList<String> dOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
+    ArrayList<String> dofLabels = super.getAnalysisModelDofLabels().getPointValue();
 
     FemModel model = new FemModel();
 
@@ -533,29 +458,27 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       DoublePointValues springs = new DoublePointValues();
       springs.setPoint(vertex.getCoords());
 
-      for (int j = 0; j < dOFLabels.size(); j++) {
+      for (int j = 0; j < dofLabels.size(); j++) {
         try {
-          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dOFLabels.get(j))); // "RESTRAINT-"
-                                                                                                 // -->
-                                                                                                 // "RESTRAINTS-"
+          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           restraints.addPointValue(false);
         }
 
         try {
-          preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacements.addPointValue(0.0);
         }
 
         try {
-          mass.addPointValue((Double) vertex.getValue("MASS-" + dOFLabels.get(j)));
+          mass.addPointValue((Double) vertex.getValue("MASS-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           mass.addPointValue(0.0);
         }
 
         try {
-          springs.addPointValue((Double) vertex.getValue("SPRING-" + dOFLabels.get(j)));
+          springs.addPointValue((Double) vertex.getValue("SPRING-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           springs.addPointValue(0.0);
         }
@@ -565,11 +488,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       node.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
       node.setNodeValues(Node.COEFFICIENTS_C, springs);
       node.setNodeValues(Node.COEFFICIENTS_A, mass);
-
-      /*****************************************/
       node.setAngle(0.0);
-      /*****************************************/
-
       model.add(node);
     }
 
@@ -581,29 +500,21 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       element.setLabel(edge.getId());
       element.setAnalysisModel(super.getAnalysisModel());
       element.setProblemDriver(super.getProblemDriver());
-      /*****************************************/
       element.setShape(new LinearCubic1DCart());
-      /*****************************************/
       element.setConstitutiveModel(super.getConstitutiveModel());
       element.addDegeneration((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
 
-      /*****************************************/
-      if (!model.getDegenerationsList()
-          .contains((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))) {
+      if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))) {
         model.add((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
       }
 
-      if (!model.getMaterialsList()
-          .contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial())) {
+      if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial())) {
         model.add(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial());
       }
 
       if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
         model.add(super.getConstitutiveModel());
       }
-      /*****************************************/
-
-      ArrayList<ElementNode> list = new ArrayList<ElementNode>();
 
       // initial incidence node
       ElementNode enStart = new ElementNode();
@@ -625,27 +536,27 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       DoublePointValues preDisplacementsF = new DoublePointValues();
       preDisplacementsF.setPoint(edge.getVStart().getCoords());
 
-      for (int j = 0; j < dOFLabels.size(); j++) {
+      for (int j = 0; j < dofLabels.size(); j++) {
         try {
-          releasesI.addPointValue((Boolean) edge.getValue("RELEASE-" + dOFLabels.get(j) + "-I"));
+          releasesI.addPointValue((Boolean) edge.getValue("RELEASE-" + dofLabels.get(j) + "-I"));
         } catch (NullPointerException e) {
           releasesI.addPointValue(false);
         }
 
         try {
-          releasesF.addPointValue((Boolean) edge.getValue("RELEASE-" + dOFLabels.get(j) + "-F"));
+          releasesF.addPointValue((Boolean) edge.getValue("RELEASE-" + dofLabels.get(j) + "-F"));
         } catch (NullPointerException e) {
           releasesF.addPointValue(false);
         }
 
         try {
-          preDisplacementsI.addPointValue((Double) edge.getVStart().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacementsI.addPointValue((Double) edge.getVStart().getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacementsI.addPointValue(0.0);
         }
 
         try {
-          preDisplacementsF.addPointValue((Double) edge.getVEnd().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacementsF.addPointValue((Double) edge.getVEnd().getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacementsF.addPointValue(0.0);
         }
@@ -657,11 +568,10 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       enStart.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacementsI);
       enEnd.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacementsF);
 
-      /*****************************************/
       enStart.setAngle(0.0);
       enEnd.setAngle(0.0);
-      /*****************************************/
 
+      ArrayList<ElementNode> list = new ArrayList<ElementNode>();
       list.add(enStart);
       list.add(enEnd);
 
@@ -706,7 +616,6 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 
             pointLoads.add(pl);
           } else if (domainLoads.get(k) instanceof DomainLineLoad) {
-            ElementLoad el = new ElementLineLoad();
 
             PointLoad pl1 = new PointLoad();
             pl1.setCoord(domainLoads.get(k).getList().get(0).getCoord());
@@ -716,10 +625,10 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
             pl2.setCoord(domainLoads.get(k).getList().get(1).getCoord());
             pl2.setLoad(domainLoads.get(k).getList().get(1).getLoads());
 
+            ElementLoad el = new ElementLineLoad();
             ((ElementLineLoad) el).add(pl1);
             ((ElementLineLoad) el).add(pl2);
             ((ElementLineLoad) el).initShape();
-
             elementLoads.add(el);
           }
         }
@@ -742,8 +651,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
           InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
 
           iniEqLoad.setElement(model.getElement(keysIniEq.get(j).split("-")[0].trim()));
-          iniEqLoad
-              .setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[0].trim())).getIncidence().get(0).getLabel());
+          iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[0].trim())).getIncidence().get(0).getLabel());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
 
           arrayIniEq.add(iniEqLoad);
@@ -753,8 +661,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
           InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
 
           iniEqLoad.setElement(model.getElement(keysIniEq.get(j).split("-")[0].trim()));
-          iniEqLoad
-              .setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[0].trim())).getIncidence().get(1).getLabel());
+          iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[0].trim())).getIncidence().get(1).getLabel());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
 
           arrayIniEq.add(iniEqLoad);
@@ -804,16 +711,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     return model;
   }
 
-  /**
-   * Verifies if everything is ok with the model information. a) Element without
-   * section b) Section without material c) Section with null area d) Section
-   * with null inertia e) Section without alpha (if there is a temperature
-   * change) f) Section without height (if there is a temperature change) g) No
-   * load combinations h) Load combination without load cases
-   * 
-   * @param dataStructure the Half Edge Data Structure to verify
-   * @return message The error message.
-   */
+  @Override
   public String verifyDataConsistency(HalfEdgeDataStructure dataStructure) {
     int a = 0;
     int b = 0;
@@ -831,8 +729,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       ArrayList<String> list = new ArrayList<String>();
       list.addAll(l.getTemperature().keySet());
       for (int k = 0; k < list.size(); k++) {
-        if ((l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0)
-            || (l.getTemperature().get(list.get(k)).getDoublePointValue(1) != 0.0)
+        if ((l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0) || (l.getTemperature().get(list.get(k)).getDoublePointValue(1) != 0.0)
             || (l.getTemperature().get(list.get(k)).getDoublePointValue(2) != 0.0)) {
 
           edgesWithTemp.add(list.get(k));
@@ -851,59 +748,46 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
           b++;
         }
 
-        if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof PlaneTruss
-            || this.getAnalysisModel() instanceof SpaceFrame || this.getAnalysisModel() instanceof SpaceTruss) {
-          if ((Degeneration) super.getDegenerationsMap()
-              .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
-                .get(Degeneration.AREA) == 0.0) {
+        if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof PlaneTruss || this.getAnalysisModel() instanceof SpaceFrame
+            || this.getAnalysisModel() instanceof SpaceTruss) {
+          if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.AREA) == 0.0) {
               c++;
             }
           }
         }
 
         if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof Beam) {
-          if ((Degeneration) super.getDegenerationsMap()
-              .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
-                .get(Degeneration.INERTIA_Z) == 0.0) {
+          if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
               d++;
             }
           }
         } else if (this.getAnalysisModel() instanceof Grid) {
-          if ((Degeneration) super.getDegenerationsMap()
-              .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
-                .get(Degeneration.INERTIA_X) == 0.0
-                || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-                    .getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
+          if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
+                || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
               d++;
             }
           }
         } else if (this.getAnalysisModel() instanceof SpaceFrame) {
-          if ((Degeneration) super.getDegenerationsMap()
-              .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
-                .get(Degeneration.INERTIA_X) == 0.0
-                || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-                    .getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0
-                || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-                    .getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
+          if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
+                || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0
+                || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
               d++;
             }
           }
         }
 
         if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial() != null) {
-          if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial()
-              .getMaterialValues(Material.THERMAL_COEFF) == 0.0 && (edgesWithTemp.contains(edge.getId()))) {
+          if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
+              && (edgesWithTemp.contains(edge.getId()))) {
             e++;
           }
         }
-        if ((Degeneration) super.getDegenerationsMap()
-            .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-          if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
-              .get(Degeneration.HEIGHT) == 0.0 && (edgesWithTemp.contains(edge.getId()))) {
+        if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+          if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0 && (edgesWithTemp.contains(edge.getId()))) {
             f++;
           }
         }
@@ -971,64 +855,44 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     return msg;
   }
 
-  /**
-   * This method returns a String array list with the instanciable material
-   * classes.
-   * 
-   * @return m the string array list
-   */
+  @Override
   public ArrayList<String> getValidIterativeStrategyTypes() {
     ArrayList<String> m = new ArrayList<String>();
     m.add("Not Supported");
     return m;
   }
 
-  /**
-   * @return the analysis type list.
-   */
-  protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromINSANE() {
+  @Override
+  protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromInsane() {
     return null;
   }
 
-  /**
-   * This method returns a Hash Map with the existing materials values.
-   * 
-   * @param key the material's name
-   * @return the map with the materials values
-   */
+  @Override
   public String[] getIterativeStrategyKeys(String key) {
     String[] isKeys = new String[1];
     isKeys[0] = "Not Supported";
     return isKeys;
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public String getSolutionName() {
     return "SteadyState";
   }
 
-  /**
-   * @return the analysis type list.
-   */
-  public String[] getValidStepsFromINSANE() {
+  @Override
+  public String[] getValidStepsFromInsane() {
     String[] keys = new String[1];
     keys[0] = "Not Supported";
     return keys;
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public String[] getSolutionValues() {
     SteadyState sol = new SteadyState();
     return sol.getKeys();
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public Solution getSolution() {
     SteadyState sep = new SteadyState();
     return sep;

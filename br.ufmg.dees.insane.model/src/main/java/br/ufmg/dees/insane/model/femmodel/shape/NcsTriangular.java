@@ -42,7 +42,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing the shape functions of triangular C0 elements.
- * 
  * @author Samuel Penna & Roque Pitangueira
  * @since September 2007
  */

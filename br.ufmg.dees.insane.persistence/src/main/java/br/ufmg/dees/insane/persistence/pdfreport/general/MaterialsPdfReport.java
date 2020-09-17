@@ -34,16 +34,14 @@ import com.itextpdf.text.Document;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfPTable;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.Iterator;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
- * A class to create a pdf report file from a INSANE xml file for any type of
- * material.
- * 
+ * A class to create a pdf report file from a INSANE xml file for any type of material.
  * @author Pitangueira, Roque Luiz.
  * @since 21.05.2011
  */
@@ -53,7 +51,6 @@ public class MaterialsPdfReport {
 
   /**
    * Constructs an instance of MaterialsPDFReport and initializes the fields.
-   * 
    * @param xmlFile The xml file name
    * @param doc The document
    */
@@ -64,19 +61,18 @@ public class MaterialsPdfReport {
 
   /**
    * Creates the document.
-   * 
    * @return The document
    */
   @SuppressWarnings("rawtypes")
   public Document getDoc() {
     try {
-      OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
-      String ns = root.getNamespace().getNamespaceURI();
       Phrase inputInfo = new Phrase();
       Chunk inputTitle = new Chunk("MATERIAL DATA"); // 0 spaces
       inputTitle.setFont(PdfReportTools.boldFont());
       inputInfo.add(inputTitle);
       inputInfo.add(Chunk.NEWLINE);
+      OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
+      String ns = root.getNamespace().getNamespaceURI();
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
       // Read "<MaterialList ...>"
       OMElement materialListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
@@ -104,6 +100,7 @@ public class MaterialsPdfReport {
   }
 
   /**
+   * Sets the doc.
    * @param doc The doc to set
    */
   public void setDoc(Document doc) {
@@ -111,6 +108,7 @@ public class MaterialsPdfReport {
   }
 
   /**
+   * Returns the xmlFile.
    * @return the xmlFile
    */
   public String getXmlFile() {
@@ -118,6 +116,7 @@ public class MaterialsPdfReport {
   }
 
   /**
+   * setXmlFile.
    * @param xmlFile The xmlFile to set.
    */
   public void setXmlFile(String xmlFile) {

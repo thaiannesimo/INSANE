@@ -49,14 +49,11 @@ public class MakeHoleCommand implements Command {
   private InternalInterface intFrame;
   private Controller controller;
 
-  // *****************************************************************************
-
   /** This constructor default. */
   public MakeHoleCommand() {
   }
 
   /**
-   * 
    * Default constructor.
    * 
    * @param parent The InternalInterfaceGeo
@@ -65,8 +62,6 @@ public class MakeHoleCommand implements Command {
     this.intFrame = parent;
     this.controller = intFrame.getView().getController();
   }
-
-  // ***************************************************************************
 
   /**
    * The execute method.<br>
@@ -82,13 +77,13 @@ public class MakeHoleCommand implements Command {
       LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
       heList = dataStructure.getHalfEdgesToFace(eList);
 
-      ConstructFace opMF = new ConstructFace(dataStructure);
-      opMF.addFace(heList);
+      ConstructFace opMf = new ConstructFace(dataStructure);
+      opMf.addFace(heList);
       Face faceHole = dataStructure.getFacesList().getLast();
 
       // kills the internal face and creates the hole on the original face
-      CreateHole opKFMH = new CreateHole(dataStructure);
-      opKFMH.makeHole(faceOriginal, faceHole);
+      CreateHole opKfmh = new CreateHole(dataStructure);
+      opKfmh.makeHole(faceOriginal, faceHole);
 
       controller.setModel(dataStructure);
       controller.getView().getDrawingArea().recompose();
@@ -103,18 +98,12 @@ public class MakeHoleCommand implements Command {
 
   }
 
-  // ****************************************************************************
-
   /** Impossible to undo - not implemented. */
   public void undo() {
   }
-
-  // ****************************************************************************
 
   /** Impossible to redo - not implemented. */
   public void redo() {
   }
 
-  // ****************************************************************************
-
-} // end of this class
+}

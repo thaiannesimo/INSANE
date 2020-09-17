@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.material.inelasticlaw;
 
 /**
  * A class representing constitutiveModel for moment curvature models.
- * 
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
@@ -51,7 +50,6 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 
   /**
    * Returns the value of tangent modulus for a given slip.
-   * 
    * @param c curvature
    * @return Tangent modulus
    */
@@ -77,7 +75,6 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 
   /**
    * Returns the value of secant modulus for a given slip.
-   * 
    * @param c curvature
    * @return Secant modulus
    */
@@ -100,9 +97,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#getLabel()
+   * Returns label.
    * @return label
    */
   public String getLabel() {
@@ -110,9 +105,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#setLabel(java.lang.String)
+   * Sets label.
    * @param label label
    */
   public void setLabel(String label) {
@@ -130,13 +123,15 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
-   * @return mr.
+   * Returns mr.
+   * @return mr
    */
   public double getMr() {
     return mr;
   }
 
   /**
+   * Sets mr.
    * @param mr mr
    */
   public void setMr(double mr) {
@@ -144,6 +139,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns my.
    * @return my
    */
   public double getMy() {
@@ -151,6 +147,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets my.
    * @param my my
    */
   public void setMy(double my) {
@@ -158,6 +155,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns mu.
    * @return mu
    */
   public double getMu() {
@@ -165,6 +163,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets mu.
    * @param mu mu
    */
   public void setMu(double mu) {
@@ -172,6 +171,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns cr.
    * @return cr
    */
   public double getCr() {
@@ -179,6 +179,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets cr.
    * @param cr cr
    */
   public void setCr(double cr) {
@@ -186,6 +187,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns cy.
    * @return cy
    */
   public double getCy() {
@@ -193,6 +195,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets cy.
    * @param cy cy
    */
   public void setCy(double cy) {
@@ -200,6 +203,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns cu.
    * @return cu
    */
   public double getCu() {
@@ -207,6 +211,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets cu.
    * @param cu cu
    */
   public void setCu(double cu) {
@@ -214,6 +219,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns mrn.
    * @return mrn
    */
   public double getMrn() {
@@ -221,6 +227,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets mrn.
    * @param mrn mrn
    */
   public void setMrn(double mrn) {
@@ -228,6 +235,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns myn.
    * @return myn
    */
   public double getMyn() {
@@ -235,6 +243,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets myn.
    * @param myn myn
    */
   public void setMyn(double myn) {
@@ -242,6 +251,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns mun.
    * @return mun
    */
   public double getMun() {
@@ -249,6 +259,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets mun.
    * @param mun mun
    */
   public void setMun(double mun) {
@@ -256,6 +267,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns crn.
    * @return crn
    */
   public double getCrn() {
@@ -263,6 +275,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets crn.
    * @param crn crn
    */
   public void setCrn(double crn) {
@@ -270,6 +283,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns cyn.
    * @return cyn
    */
   public double getCyn() {
@@ -277,6 +291,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets cyn.
    * @param cyn cyn
    */
   public void setCyn(double cyn) {
@@ -284,6 +299,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns cun.
    * @return cun
    */
   public double getCun() {
@@ -291,6 +307,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets cun.
    * @param cun cun
    */
   public void setCun(double cun) {

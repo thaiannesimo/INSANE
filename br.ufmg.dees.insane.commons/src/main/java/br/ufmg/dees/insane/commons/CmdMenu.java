@@ -33,6 +33,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JMenuItem;
 
 /**
+ * CmdMenu.
  * @author Fonseca,Flavio & Pitangueira, Roque & Penna, Samuel
  */
 public class CmdMenu extends JMenuItem implements CommandHolder {

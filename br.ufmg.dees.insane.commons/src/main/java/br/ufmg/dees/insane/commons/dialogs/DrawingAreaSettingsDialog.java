@@ -65,30 +65,42 @@ import javax.swing.JTextField;
  */
 public class DrawingAreaSettingsDialog extends JDialog implements ActionListener {
 
-  // -----------------------------------------------------------------------------
-  // Fields
-  // -----------------------------------------------------------------------------
-
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private JButton btnApply, btnOk, btnCancel, btnBackground, btnGridColor, btnCaptureLimits;
+  private JButton btnApply;
+  private JButton btnOk;
+  private JButton btnCancel;
+  private JButton btnBackground;
+  private JButton btnGridColor;
+  private JButton btnCaptureLimits;
   private int optionButton = CANCEL_OPTION;
   private Container container;
   private final InternalInterface intFrame;
   private final InsaneInterface frame;
   private final ResourceBundle bundle;
-  private JTextField txtfX0, txtfY0, txtfZ0, txtfW, txtfH, txtfD, txtfGridColor, txtfBackground;
-  private JLabel lblX0, lblY0, lblZ0, lblW, lblH, lblD, lblCapture, lblColor1, lblColor2;
+  private JTextField txtfX0;
+  private JTextField txtfY0;
+  private JTextField txtfZ0;
+  private JTextField txtfW;
+  private JTextField txtfH;
+  private JTextField txtfD;
+  private JTextField txtfGridColor;
+  private JTextField txtfBackground;
+  private JLabel lblX0;
+  private JLabel lblY0;
+  private JLabel lblZ0;
+  private JLabel lblW;
+  private JLabel lblH;
+  private JLabel lblD;
+  private JLabel lblCapture;
+  private JLabel lblColor1;
+  private JLabel lblColor2;
   private double gridw;
   private double gridh;
   private final ViewState state;
   private double[] limits = new double[6];
   private NumberFormat numberFormat;
-
-  // -----------------------------------------------------------------------------
-  // Constructor
-  // -----------------------------------------------------------------------------
 
   /**
    * Default constructor.
@@ -100,7 +112,7 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
     this.frame = (InsaneInterface) intFrame.getOwner();
     this.state = ((IView) this.intFrame.getView()).getViewState();
     this.limits = (state.getLimits());
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", frame.getLocale());
+    bundle = ResourceBundle.getBundle("Commons", frame.getLocale());
     this.setTitle(bundle.getString("dlgLimDialog_msg0"));
 
     setUpFormat();
@@ -174,14 +186,13 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
     lblColor2 = new JLabel(bundle.getString("dlgLimDialog_msg9"));
     this.setDimensionComponent(lblColor2, new Dimension(80, 25));
 
-    // ----------------------------------------------------------------------
     // Buttons
-    Dimension dimButtons = new Dimension(85, 25);
-
     btnCaptureLimits = new JButton(bundle.getString("btnCaptureLimits"));
     this.setDimensionComponent(btnCaptureLimits, new Dimension(100, 25));
     btnCaptureLimits.addActionListener(this);
 
+    Dimension dimButtons = new Dimension(85, 25);
+    
     btnApply = new JButton("Apply");
     this.setDimensionComponent(btnApply, dimButtons);
     btnApply.addActionListener(this);
@@ -203,7 +214,6 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
     this.setDimensionComponent(btnGridColor, new Dimension(100, 25));
     btnGridColor.addActionListener(this);
 
-    // ----------------------------------------------------------------------
     // panel Limits
     FlowLayout layout = new FlowLayout(FlowLayout.LEFT);
     layout.setHgap(5);
@@ -248,16 +258,14 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
     panelLimits.add(panelln3);
     panelLimits.add(panelln4);
 
-    // ----------------------------------------------------------------------
     // panel Color
-    FlowLayout layout2 = new FlowLayout(FlowLayout.LEFT);
-    // layout2.setHgap(15);
-
     JPanel panelColor = new JPanel();
     panelColor.setBorder(BorderFactory.createTitledBorder(bundle.getString("uiColorsGridSettings")));
     panelColor.setLayout(new BoxLayout(panelColor, BoxLayout.Y_AXIS));
     this.setDimensionComponent(panelColor, new Dimension(270, 85));
 
+    FlowLayout layout2 = new FlowLayout(FlowLayout.LEFT);
+    
     JPanel panelGridColor = new JPanel();
     panelGridColor.setLayout(layout2);
     this.setDimensionComponent(panelGridColor, new Dimension(270, 30));
@@ -275,7 +283,6 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
     panelColor.add(pabelBackground);
     panelColor.add(panelGridColor);
 
-    // ----------------------------------------------------------------------
     // panelNorth
     JPanel panelNorth = new JPanel();
     panelNorth.setLayout(new BoxLayout(panelNorth, BoxLayout.Y_AXIS));
@@ -283,19 +290,15 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
     panelNorth.add(panelLimits);
     panelNorth.add(panelColor);
 
-    // ----------------------------------------------------------------------
     // panelButtons
     JPanel panelButtons = new JPanel();
     FlowLayout layout3 = new FlowLayout(FlowLayout.CENTER);
-    // layout3.setHgap(35);
     panelButtons.setLayout(layout3);
     this.setDimensionComponent(panelButtons, new Dimension(270, 40));
     panelButtons.add(btnApply);
     panelButtons.add(btnOk);
     panelButtons.add(btnCancel);
-    // panelButtons.add(new JLabel(" "));
 
-    // ----------------------------------------------------------------------
     // The Container
     container = getContentPane();
     container.setLayout(new BorderLayout());
@@ -335,8 +338,6 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
     } else if (e.getSource() == btnApply) {
       this.applySettings();
       this.applyColors();
-      // this.optionButton = OK_OPTION;
-      // this.setVisible(false);
     } else if (e.getSource() == btnBackground) {
       txtfBackground.setBackground(
           JColorChooser.showDialog(this, bundle.getString("dlgLimDialog_msg6"), txtfBackground.getBackground()));
@@ -444,4 +445,4 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
     this.gridh = gridh;
   }
 
-} // end
+}

@@ -27,21 +27,16 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 /**
- * A class representing a general isotropic damageable material, to be used in
- * combination with the filters that inherits from
- * "SLFGeneralIsotropicConstitutiveModelFilter". The reductive factors Bk, Bg,
- * and Ba (with values from 1 to 0), are used to obtain three different damage
- * variable from a scalar function F(D), depending on a single scalar damage
- * variable one as
+ * A class representing a general isotropic damageable material, to be used in combination with the filters that
+ * inherits from "SLFGeneralIsotropicConstitutiveModelFilter". The reductive factors Bk, Bg, and Ba (with values from 1
+ * to 0), are used to obtain three different damage variable from a scalar function F(D), depending on a single scalar
+ * damage variable one as
  * 
- * Dk = Bk * F(D); Dg = Bg * F(D); Da = Ba * F(D)
+ * <p>Dk = Bk * F(D); Dg = Bg * F(D); Da = Ba * F(D)
  * 
- * These damage variables are applied, respectively, to the volumetric, shear,
- * and Cosserat shear moduli.
- * 
+ * <p>These damage variables are applied, respectively, to the volumetric, shear, and Cosserat shear moduli.
  * @author Lapo Gori
  * @since May 2016
- *
  */
 public abstract class GeneralIsotropicDeviatoricVolumetricDamageableMaterial extends Material {
 
@@ -56,11 +51,8 @@ public abstract class GeneralIsotropicDeviatoricVolumetricDamageableMaterial ext
   /** The Cosserat shear reductive factor. */
   public static final String BETA_SHEAR_COSSERAT_DAMAGE_FACTOR = "BETA_SHEAR_COSSERAT_DAMAGE_FACTOR";
 
-  /** The zero value of this Material. */
-  private static final double ZERO = 0.000000001;
-
   /**
-   * 
+   * Constructor.
    */
   public GeneralIsotropicDeviatoricVolumetricDamageableMaterial() {
     // TODO Auto-generated constructor stub

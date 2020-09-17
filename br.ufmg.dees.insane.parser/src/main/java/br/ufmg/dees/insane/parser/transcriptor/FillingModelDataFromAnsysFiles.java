@@ -39,13 +39,13 @@ import java.util.StringTokenizer;
 
 /**
  * A class to fill the model data file of ANSYS.
- * 
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
 public class FillingModelDataFromAnsysFiles {
 
   /**
+   * readLine.
    * @param fi file reader
    * @return string.
    * @throws Exception e
@@ -69,12 +69,13 @@ public class FillingModelDataFromAnsysFiles {
       }
       return temp;
     } catch (Exception e) {
-      String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
+      String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       throw new Exception(msg);
     }
   }
 
   /**
+   * findLineStartingWithString method.
    * @param fi file reader
    * @param s string
    * @return string
@@ -93,12 +94,12 @@ public class FillingModelDataFromAnsysFiles {
   }
 
   /**
+   * readMaterial method.
    * @param fi file reader
    * @param md model
    */
   public static void readMaterial(FileReader fi, TranscriptionModel md) {
 
-    MaterialTranscription[] mat = new MaterialTranscription[1];
     double ex = 0;
     double n = 0;
     double g = 0;
@@ -133,6 +134,7 @@ public class FillingModelDataFromAnsysFiles {
 
     g = ex / (2 * (1 + n));
 
+    MaterialTranscription[] mat = new MaterialTranscription[1];
     mat[0] = new MaterialTranscription(ex, n, g);
 
     md.setMaterials(mat);
@@ -140,6 +142,7 @@ public class FillingModelDataFromAnsysFiles {
   }
 
   /**
+   * readSection method.
    * @param md model
    * @return array
    */
@@ -152,6 +155,7 @@ public class FillingModelDataFromAnsysFiles {
   }
 
   /**
+   * readNode method.
    * @param fi file reader
    * @param md model
    * @param gL gl
@@ -199,6 +203,7 @@ public class FillingModelDataFromAnsysFiles {
   }
 
   /**
+   * defElementsNodes method.
    * @param md model.
    */
   public static void defElementsNodes(TranscriptionModel md) {
@@ -224,6 +229,7 @@ public class FillingModelDataFromAnsysFiles {
   }
 
   /**
+   * readRestriction method.
    * @param fi file reader
    * @param gL gl
    * @param md model
@@ -244,31 +250,31 @@ public class FillingModelDataFromAnsysFiles {
             String label = st.nextToken().trim();
 
             switch (gL) {
-            case 1:
-              if (label.equalsIgnoreCase("UX")) {
-                md.getNode(id).getRestrGL()[0] = true;
-              }
-              break;
+              case 1:
+                if (label.equalsIgnoreCase("UX")) {
+                  md.getNode(id).getRestraintDof()[0] = true;
+                }
+                break;
 
-            case 2:
-              if (label.equalsIgnoreCase("UX")) {
-                md.getNode(id).getRestrGL()[0] = true;
-              } else if (label.equalsIgnoreCase("UY")) {
-                md.getNode(id).getRestrGL()[1] = true;
-              }
-              break;
+              case 2:
+                if (label.equalsIgnoreCase("UX")) {
+                  md.getNode(id).getRestraintDof()[0] = true;
+                } else if (label.equalsIgnoreCase("UY")) {
+                  md.getNode(id).getRestraintDof()[1] = true;
+                }
+                break;
 
-            case 3:
-              if (label.equalsIgnoreCase("UX")) {
-                md.getNode(id).getRestrGL()[0] = true;
-              } else if (label.equalsIgnoreCase("UY")) {
-                md.getNode(id).getRestrGL()[1] = true;
-              } else if (label.equalsIgnoreCase("UZ")) {
-                md.getNode(id).getRestrGL()[2] = true;
-              }
-              break;
-            default:
-              break;
+              case 3:
+                if (label.equalsIgnoreCase("UX")) {
+                  md.getNode(id).getRestraintDof()[0] = true;
+                } else if (label.equalsIgnoreCase("UY")) {
+                  md.getNode(id).getRestraintDof()[1] = true;
+                } else if (label.equalsIgnoreCase("UZ")) {
+                  md.getNode(id).getRestraintDof()[2] = true;
+                }
+                break;
+              default:
+                break;
             }
           }
 
@@ -283,6 +289,7 @@ public class FillingModelDataFromAnsysFiles {
   }
 
   /**
+   * readElement method.
    * @param fi file reader
    * @param md model
    * @param ref ref
@@ -310,299 +317,298 @@ public class FillingModelDataFromAnsysFiles {
           int nt = st.countTokens();
 
           switch (ref) {
-          case 1:
-            if (nt == 14) {
+            case 1:
+              if (nt == 14) {
 
-              for (int i = 0; i < qV.length; i++) {
-                qV[i] = st.nextToken();
-              }
+                for (int i = 0; i < qV.length; i++) {
+                  qV[i] = st.nextToken();
+                }
 
-              String[] qN = new String[8];
-              for (int i = 0; i < qN.length; i++) {
-                qN[i] = st.nextToken();
-              }
+                String[] qN = new String[8];
+                for (int i = 0; i < qN.length; i++) {
+                  qN[i] = st.nextToken();
+                }
 
-              ArrayList<String> incNosArray = new ArrayList<String>();
-              incNosArray.add(qN[0]);
-              boolean verifique = false;
-              for (int i = 1; i < qN.length; i++) {
-                for (int j = 0; j < incNosArray.size(); j++) {
-                  if (!incNosArray.get(j).equalsIgnoreCase(qN[i])) {
-                    verifique = true;
-                  } else {
-                    verifique = false;
-                    j = incNosArray.size() - 1;
+                ArrayList<String> incNosArray = new ArrayList<String>();
+                incNosArray.add(qN[0]);
+                boolean check = false;
+                for (int i = 1; i < qN.length; i++) {
+                  for (int j = 0; j < incNosArray.size(); j++) {
+                    if (!incNosArray.get(j).equalsIgnoreCase(qN[i])) {
+                      check = true;
+                    } else {
+                      check = false;
+                      j = incNosArray.size() - 1;
+                    }
+                  }
+                  if (check) {
+                    incNosArray.add(qN[i]);
                   }
                 }
-                if (verifique) {
-                  incNosArray.add(qN[i]);
+
+                NodeTranscription[] incNos = new NodeTranscription[incNosArray.size()];
+                for (int i = 0; i < incNosArray.size(); i++) {
+                  incNos[i] = md.getNode(incNosArray.get(i));
                 }
-              }
 
-              NodeTranscription[] incNos = new NodeTranscription[incNosArray.size()];
-              for (int i = 0; i < incNosArray.size(); i++) {
-                incNos[i] = md.getNode(incNosArray.get(i));
-              }
-
-              if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("SOLID45") && incNos.length == 8) {
-                classeE = "ParametricElement.Hexahedral.H8";
-              } else if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("SOLID185") && incNos.length == 8) {
-                classeE = "ParametricElement.Hexahedral.H8";
-              } else if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("SOLID45") && incNos.length == 4) {
-                classeE = "ParametricElement.Tetrahedral.Tetra4";
-              } else if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("SOLID185") && incNos.length == 4) {
-                classeE = "ParametricElement.Tetrahedral.Tetra4";
-              } else if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE183") && incNos.length == 8) {
-                classeE = "ParametricElement.Quadrilateral.Q8";
-              } else if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE183") && incNos.length == 6) {
-                classeE = "ParametricElement.Triangular.T6";
-              }
-
-              String nome = "E" + qV[0].trim();
-              aux = new ElementTranscription(incNos, nome, classeE, s, md);
-
-              el.add(aux);
-            }
-            break;
-          case 2:
-            if (nt == 14) {
-
-              for (int i = 0; i < qV.length; i++) {
-                qV[i] = st.nextToken();
-              }
-              for (int i = 0; i < oitoLUm.length; i++) {
-                oitoLUm[i] = st.nextToken();
-              }
-            } else if (nt == 8) {
-
-              for (int i = 0; i < oitoLDois.length; i++) {
-                oitoLDois[i] = st.nextToken();
-              }
-            } else if (nt == 4) {
-
-              String[] qN = new String[20];
-              NodeTranscription[] incA = new NodeTranscription[20];
-              for (int i = 0; i < ultQVinte.length; i++) {
-                ultQVinte[i] = st.nextToken();
-              }
-              for (int i = 0; i < oitoLUm.length; i++) {
-                qN[i] = oitoLUm[i];
-              }
-              for (int i = 0; i < oitoLDois.length; i++) {
-                qN[i + oitoLUm.length] = oitoLDois[i];
-              }
-              for (int i = 0; i < ultQVinte.length; i++) {
-                qN[i + oitoLUm.length + oitoLDois.length] = ultQVinte[i];
-              }
-
-              if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("SOLID186")) {
-                classeE = "ParametricElement.Hexahedral.H20";
-                for (int i = 0; i < 20; i++) {
-                  incA[i] = md.getNode(qN[i]);
+                if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("SOLID45") && incNos.length == 8) {
+                  classeE = "ParametricElement.Hexahedral.H8";
+                } else if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("SOLID185") && incNos.length == 8) {
+                  classeE = "ParametricElement.Hexahedral.H8";
+                } else if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("SOLID45") && incNos.length == 4) {
+                  classeE = "ParametricElement.Tetrahedral.Tetra4";
+                } else if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("SOLID185") && incNos.length == 4) {
+                  classeE = "ParametricElement.Tetrahedral.Tetra4";
+                } else if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("PLANE183") && incNos.length == 8) {
+                  classeE = "ParametricElement.Quadrilateral.Q8";
+                } else if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("PLANE183") && incNos.length == 6) {
+                  classeE = "ParametricElement.Triangular.T6";
                 }
-              }
 
-              NodeTranscription[] incNos = { incA[3], incA[10], incA[2], incA[18], incA[6], incA[14], incA[7], incA[19],
-                  incA[11], incA[9], incA[13], incA[15], incA[0], incA[8], incA[1], incA[17], incA[5], incA[12],
-                  incA[4], incA[16] };
+                String nome = qV[0].trim();
+                aux = new ElementTranscription(incNos, nome, classeE, s, md);
 
-              String nome = "E" + qV[0].trim();
-              aux = new ElementTranscription(incNos, nome, classeE, s, md);
+                el.add(aux);
+              }
+              break;
+            case 2:
+              if (nt == 14) {
 
-              el.add(aux);
-            }
-            break;
-          case 3:
-            if (nt == 14) {
+                for (int i = 0; i < qV.length; i++) {
+                  qV[i] = st.nextToken();
+                }
+                for (int i = 0; i < oitoLUm.length; i++) {
+                  oitoLUm[i] = st.nextToken();
+                }
+              } else if (nt == 8) {
 
-              for (int i = 0; i < qV.length; i++) {
-                qV[i] = st.nextToken();
-              }
-              for (int i = 0; i < oitoLUm.length; i++) {
-                oitoLUm[i] = st.nextToken();
-              }
+                for (int i = 0; i < oitoLDois.length; i++) {
+                  oitoLDois[i] = st.nextToken();
+                }
+              } else if (nt == 4) {
 
-            } else if (nt == 2) {
+                String[] qN = new String[20];
+                NodeTranscription[] incA = new NodeTranscription[20];
+                for (int i = 0; i < ultQVinte.length; i++) {
+                  ultQVinte[i] = st.nextToken();
+                }
+                for (int i = 0; i < oitoLUm.length; i++) {
+                  qN[i] = oitoLUm[i];
+                }
+                for (int i = 0; i < oitoLDois.length; i++) {
+                  qN[i + oitoLUm.length] = oitoLDois[i];
+                }
+                for (int i = 0; i < ultQVinte.length; i++) {
+                  qN[i + oitoLUm.length + oitoLDois.length] = ultQVinte[i];
+                }
 
-              String[] qN = new String[10];
-              NodeTranscription[] incNos = new NodeTranscription[10];
-              for (int i = 0; i < ultQDez.length; i++) {
-                ultQDez[i] = st.nextToken();
-              }
-              for (int i = 0; i < oitoLUm.length; i++) {
-                qN[i] = oitoLUm[i];
-              }
-              for (int i = 0; i < ultQDez.length; i++) {
-                qN[i + oitoLUm.length] = ultQDez[i];
-              }
-              for (int i = 0; i < qN.length; i++) {
-                incNos[i] = md.getNode(qN[i]);
-              }
+                if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("SOLID186")) {
+                  classeE = "ParametricElement.Hexahedral.H20";
+                  for (int i = 0; i < 20; i++) {
+                    incA[i] = md.getNode(qN[i]);
+                  }
+                }
 
-              if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("SOLID187")) {
-                classeE = "ParametricElement.Tetrahedral.Tetra10";
-                for (int i = 0; i < 10; i++) {
+                NodeTranscription[] incNos = { incA[3], incA[10], incA[2], incA[18], incA[6], incA[14], incA[7], incA[19], incA[11], incA[9], incA[13], incA[15], incA[0], incA[8], incA[1], incA[17],
+                    incA[5], incA[12], incA[4], incA[16] };
+
+                String nome = "E" + qV[0].trim();
+                aux = new ElementTranscription(incNos, nome, classeE, s, md);
+
+                el.add(aux);
+              }
+              break;
+            case 3:
+              if (nt == 14) {
+
+                for (int i = 0; i < qV.length; i++) {
+                  qV[i] = st.nextToken();
+                }
+                for (int i = 0; i < oitoLUm.length; i++) {
+                  oitoLUm[i] = st.nextToken();
+                }
+
+              } else if (nt == 2) {
+
+                String[] qN = new String[10];
+                NodeTranscription[] incNos = new NodeTranscription[10];
+                for (int i = 0; i < ultQDez.length; i++) {
+                  ultQDez[i] = st.nextToken();
+                }
+                for (int i = 0; i < oitoLUm.length; i++) {
+                  qN[i] = oitoLUm[i];
+                }
+                for (int i = 0; i < ultQDez.length; i++) {
+                  qN[i + oitoLUm.length] = ultQDez[i];
+                }
+                for (int i = 0; i < qN.length; i++) {
                   incNos[i] = md.getNode(qN[i]);
                 }
-              }
 
-              String nome = "E" + qV[0].trim();
-              aux = new ElementTranscription(incNos, nome, classeE, s, md);
-
-              el.add(aux);
-            }
-            break;
-          case 4:
-            if (nt == 10) {
-
-              for (int i = 0; i < qV.length; i++) {
-                qV[i] = st.nextToken();
-              }
-
-              String[] qN = new String[4];
-              for (int i = 0; i < qN.length; i++) {
-                qN[i] = st.nextToken();
-              }
-
-              ArrayList<String> incNosArray = new ArrayList<String>();
-              incNosArray.add(qN[0]);
-              boolean verifique = false;
-              for (int i = 1; i < qN.length; i++) {
-                for (int j = 0; j < incNosArray.size(); j++) {
-                  if (!incNosArray.get(j).equalsIgnoreCase(qN[i])) {
-                    verifique = true;
-                  } else {
-                    verifique = false;
-                    j = incNosArray.size() - 1;
+                if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("SOLID187")) {
+                  classeE = "ParametricElement.Tetrahedral.Tetra10";
+                  for (int i = 0; i < 10; i++) {
+                    incNos[i] = md.getNode(qN[i]);
                   }
                 }
-                if (verifique) {
-                  incNosArray.add(qN[i]);
+
+                String nome = "E" + qV[0].trim();
+                aux = new ElementTranscription(incNos, nome, classeE, s, md);
+
+                el.add(aux);
+              }
+              break;
+            case 4:
+              if (nt == 10) {
+
+                for (int i = 0; i < qV.length; i++) {
+                  qV[i] = st.nextToken();
                 }
-              }
 
-              NodeTranscription[] incNos = new NodeTranscription[incNosArray.size()];
-              for (int i = 0; i < incNosArray.size(); i++) {
-                incNos[i] = md.getNode(incNosArray.get(i));
-              }
+                String[] qN = new String[4];
+                for (int i = 0; i < qN.length; i++) {
+                  qN[i] = st.nextToken();
+                }
 
-              if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE42") && incNos.length == 3) {
-                classeE = "ParametricElement.Triangular.T3";
-              } else if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE42") && incNos.length == 4) {
-                classeE = "ParametricElement.Quadrilateral.Q4";
-              } else if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE182") && incNos.length == 4) {
-                classeE = "ParametricElement.Quadrilateral.Q4";
-              }
-
-              String nome = "E" + qV[0].trim();
-              aux = new ElementTranscription(incNos, nome, classeE, s, md);
-
-              el.add(aux);
-
-            }
-            break;
-          case 5:
-            if (nt == 14) {
-
-              for (int i = 0; i < qV.length; i++) {
-                qV[i] = st.nextToken();
-              }
-
-              String[] qN = new String[8];
-              for (int i = 0; i < qN.length; i++) {
-                qN[i] = st.nextToken();
-              }
-
-              ArrayList<String> incNosArray = new ArrayList<String>();
-              incNosArray.add(qN[0]);
-              boolean verifique = false;
-              for (int i = 1; i < qN.length; i++) {
-                for (int j = 0; j < incNosArray.size(); j++) {
-                  if (!incNosArray.get(j).equalsIgnoreCase(qN[i])) {
-                    verifique = true;
-                  } else {
-                    verifique = false;
-                    j = incNosArray.size() - 1;
+                ArrayList<String> incNosArray = new ArrayList<String>();
+                incNosArray.add(qN[0]);
+                boolean check = false;
+                for (int i = 1; i < qN.length; i++) {
+                  for (int j = 0; j < incNosArray.size(); j++) {
+                    if (!incNosArray.get(j).equalsIgnoreCase(qN[i])) {
+                      check = true;
+                    } else {
+                      check = false;
+                      j = incNosArray.size() - 1;
+                    }
+                  }
+                  if (check) {
+                    incNosArray.add(qN[i]);
                   }
                 }
-                if (verifique) {
-                  incNosArray.add(qN[i]);
+
+                NodeTranscription[] incNos = new NodeTranscription[incNosArray.size()];
+                for (int i = 0; i < incNosArray.size(); i++) {
+                  incNos[i] = md.getNode(incNosArray.get(i));
                 }
+
+                if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("PLANE42") && incNos.length == 3) {
+                  classeE = "ParametricElement.Triangular.T3";
+                } else if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("PLANE42") && incNos.length == 4) {
+                  classeE = "ParametricElement.Quadrilateral.Q4";
+                } else if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("PLANE182") && incNos.length == 4) {
+                  classeE = "ParametricElement.Quadrilateral.Q4";
+                }
+
+                String nome = "E" + qV[0].trim();
+                aux = new ElementTranscription(incNos, nome, classeE, s, md);
+
+                el.add(aux);
+
               }
+              break;
+            case 5:
+              if (nt == 14) {
 
-              NodeTranscription[] incA = new NodeTranscription[incNosArray.size()];
-              NodeTranscription[] incNos = new NodeTranscription[incNosArray.size()];
-              for (int i = 0; i < incNosArray.size(); i++) {
-                incA[i] = md.getNode(incNosArray.get(i));
-              }
+                for (int i = 0; i < qV.length; i++) {
+                  qV[i] = st.nextToken();
+                }
 
-              if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE183") && incA.length == 8) {
-                classeE = "ParametricElement.Quadrilateral.Q8";
-                NodeTranscription[] incC = { incA[0], incA[4], incA[1], incA[5], incA[2], incA[6], incA[3], incA[7] };
-                incNos = incC;
-              } else if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE183") && incA.length == 6) {
-                classeE = "ParametricElement.Triangular.T6";
-                NodeTranscription[] incC = { incA[0], incA[3], incA[1], incA[4], incA[2], incA[5] };
-                incNos = incC;
-              }
+                String[] qN = new String[8];
+                for (int i = 0; i < qN.length; i++) {
+                  qN[i] = st.nextToken();
+                }
 
-              String nome = "E" + qV[0].trim();
-              aux = new ElementTranscription(incNos, nome, classeE, s, md);
-
-              el.add(aux);
-            }
-            if (nt == 12) {
-
-              for (int i = 0; i < qV.length; i++) {
-                qV[i] = st.nextToken();
-              }
-
-              String[] qN = new String[6];
-              for (int i = 0; i < qN.length; i++) {
-                qN[i] = st.nextToken();
-              }
-
-              ArrayList<String> incNosArray = new ArrayList<String>();
-              incNosArray.add(qN[0]);
-              boolean verifique = false;
-              for (int i = 1; i < qN.length; i++) {
-                for (int j = 0; j < incNosArray.size(); j++) {
-                  if (!incNosArray.get(j).equalsIgnoreCase(qN[i])) {
-                    verifique = true;
-                  } else {
-                    verifique = false;
-                    j = incNosArray.size() - 1;
+                ArrayList<String> incNosArray = new ArrayList<String>();
+                incNosArray.add(qN[0]);
+                boolean check = false;
+                for (int i = 1; i < qN.length; i++) {
+                  for (int j = 0; j < incNosArray.size(); j++) {
+                    if (!incNosArray.get(j).equalsIgnoreCase(qN[i])) {
+                      check = true;
+                    } else {
+                      check = false;
+                      j = incNosArray.size() - 1;
+                    }
+                  }
+                  if (check) {
+                    incNosArray.add(qN[i]);
                   }
                 }
-                if (verifique) {
-                  incNosArray.add(qN[i]);
+
+                NodeTranscription[] incA = new NodeTranscription[incNosArray.size()];
+                NodeTranscription[] incNos = new NodeTranscription[incNosArray.size()];
+                for (int i = 0; i < incNosArray.size(); i++) {
+                  incA[i] = md.getNode(incNosArray.get(i));
                 }
+
+                if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("PLANE183") && incA.length == 8) {
+                  classeE = "ParametricElement.Quadrilateral.Q8";
+                  NodeTranscription[] incC = { incA[0], incA[4], incA[1], incA[5], incA[2], incA[6], incA[3], incA[7] };
+                  incNos = incC;
+                } else if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("PLANE183") && incA.length == 6) {
+                  classeE = "ParametricElement.Triangular.T6";
+                  NodeTranscription[] incC = { incA[0], incA[3], incA[1], incA[4], incA[2], incA[5] };
+                  incNos = incC;
+                }
+
+                String nome = "E" + qV[0].trim();
+                aux = new ElementTranscription(incNos, nome, classeE, s, md);
+
+                el.add(aux);
               }
+              if (nt == 12) {
 
-              NodeTranscription[] incA = new NodeTranscription[incNosArray.size()];
-              NodeTranscription[] incNos = new NodeTranscription[incNosArray.size()];
-              for (int i = 0; i < incNosArray.size(); i++) {
-                incA[i] = md.getNode(incNosArray.get(i));
+                for (int i = 0; i < qV.length; i++) {
+                  qV[i] = st.nextToken();
+                }
+
+                String[] qN = new String[6];
+                for (int i = 0; i < qN.length; i++) {
+                  qN[i] = st.nextToken();
+                }
+
+                ArrayList<String> incNosArray = new ArrayList<String>();
+                incNosArray.add(qN[0]);
+                boolean check = false;
+                for (int i = 1; i < qN.length; i++) {
+                  for (int j = 0; j < incNosArray.size(); j++) {
+                    if (!incNosArray.get(j).equalsIgnoreCase(qN[i])) {
+                      check = true;
+                    } else {
+                      check = false;
+                      j = incNosArray.size() - 1;
+                    }
+                  }
+                  if (check) {
+                    incNosArray.add(qN[i]);
+                  }
+                }
+
+                NodeTranscription[] incA = new NodeTranscription[incNosArray.size()];
+                NodeTranscription[] incNos = new NodeTranscription[incNosArray.size()];
+                for (int i = 0; i < incNosArray.size(); i++) {
+                  incA[i] = md.getNode(incNosArray.get(i));
+                }
+
+                if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("PLANE183") && incA.length == 8) {
+                  classeE = "ParametricElement.Quadrilateral.Q8";
+                  NodeTranscription[] incC = { incA[0], incA[4], incA[1], incA[5], incA[2], incA[6], incA[3], incA[7] };
+                  incNos = incC;
+                } else if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("PLANE183") && incA.length == 6) {
+                  classeE = "ParametricElement.Triangular.T6";
+                  NodeTranscription[] incC = { incA[0], incA[3], incA[1], incA[4], incA[2], incA[5] };
+                  incNos = incC;
+                }
+
+                String nome = "E" + qV[0].trim();
+                aux = new ElementTranscription(incNos, nome, classeE, s, md);
+
+                el.add(aux);
               }
-
-              if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE183") && incA.length == 8) {
-                classeE = "ParametricElement.Quadrilateral.Q8";
-                NodeTranscription[] incC = { incA[0], incA[4], incA[1], incA[5], incA[2], incA[6], incA[3], incA[7] };
-                incNos = incC;
-              } else if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE183") && incA.length == 6) {
-                classeE = "ParametricElement.Triangular.T6";
-                NodeTranscription[] incC = { incA[0], incA[3], incA[1], incA[4], incA[2], incA[5] };
-                incNos = incC;
-              }
-
-              String nome = "E" + qV[0].trim();
-              aux = new ElementTranscription(incNos, nome, classeE, s, md);
-
-              el.add(aux);
-            }
-            break;
-          default:
-            break;
+              break;
+            default:
+              break;
           }
         }
 
@@ -621,12 +627,12 @@ public class FillingModelDataFromAnsysFiles {
   }
 
   /**
+   * readElementType method.
    * @param fi file reader
    * @param md model
    * @return array.
    */
   public static int[] readElementType(FileReader fi, TranscriptionModel md) {
-    int[] val = new int[2];
 
     int gL = 0;
     int ref = 0;
@@ -723,7 +729,8 @@ public class FillingModelDataFromAnsysFiles {
     }
 
     md.setElementsTypes(elemTSet);
-
+    
+    int[] val = new int[2];
     val[0] = gL;
     val[1] = ref;
 

@@ -34,7 +34,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a line analysis model in 3D.
- * 
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Jamile Fuina
  * @since September 2004, last modified June 2008
  */
@@ -49,11 +48,11 @@ public class Line3D extends Line {
 
   @Override
   public String getLabel() {
-    return "Line_3D";
+    return this.getClass().getSimpleName();
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -63,9 +62,9 @@ public class Line3D extends Line {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -73,7 +72,7 @@ public class Line3D extends Line {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -86,7 +85,7 @@ public class Line3D extends Line {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Dz")) {
       b = true;
@@ -95,7 +94,7 @@ public class Line3D extends Line {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
@@ -114,7 +113,6 @@ public class Line3D extends Line {
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     // B = (1/J)^2 * X^T * N'^T * N'
-    IMatrix b = new IMatrix(1, 3 * d.getNumCol());
 
     IMatrix derivedN = new IMatrix(3, 3 * d.getNumCol());
     for (int i = 0; i < d.getNumCol(); i++) {
@@ -132,6 +130,7 @@ public class Line3D extends Line {
 
     IMatrix aux = new IMatrix(3 * d.getNumCol(), 3 * d.getNumCol());
     aux.mulTransposeLeft(derivedN, derivedN);
+    IMatrix b = new IMatrix(1, 3 * d.getNumCol());
     b.mul(xt, aux);
 
     double jacobian = this.getJacobianTransformation(d, c);
@@ -143,7 +142,6 @@ public class Line3D extends Line {
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     // B = (1/J)^2 * U^T * N'^T * N'
-    IMatrix b = new IMatrix(1, 3 * d.getNumCol());
 
     IMatrix derivedN = new IMatrix(3, 3 * d.getNumCol());
     derivedN.setZero();
@@ -162,6 +160,7 @@ public class Line3D extends Line {
 
     IMatrix aux = new IMatrix(3 * d.getNumCol(), 3 * d.getNumCol());
     aux.mulTransposeLeft(derivedN, derivedN);
+    IMatrix b = new IMatrix(1, 3 * d.getNumCol());
     b.mul(ut, aux);
 
     double jacobian = this.getJacobianTransformation(d, c);

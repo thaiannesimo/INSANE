@@ -60,6 +60,7 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 /**
+ * VectorResultsNodals Dialog.
  * @author Samuel Penna, Roque Pitangueira
  * @since 24/12/2006
  */

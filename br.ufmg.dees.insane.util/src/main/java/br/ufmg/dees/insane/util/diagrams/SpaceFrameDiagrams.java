@@ -40,14 +40,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * 
  * A class to evaluate force and displacement diagrams in a given space frame
  * bar.
  * 
  * @author Pitangueira, Roque
  * @since 15.05.2011
  * @version 1.0
- * @see IVector, PointValues, PointValueArray
  *
  */
 public class SpaceFrameDiagrams extends BarDiagrams {
@@ -104,12 +102,15 @@ public class SpaceFrameDiagrams extends BarDiagrams {
         double dfx = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
         double dfy = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
         double dfz = (pointForceB.getDoublePointValue(2) - pointForceA.getDoublePointValue(2)) * dX / (xB - xA);
-        double dmx = (pointForceB.getDoublePointValue(3) - pointForceA.getDoublePointValue(3)) * dX / (xB - xA);
-        double dmy = (pointForceB.getDoublePointValue(4) - pointForceA.getDoublePointValue(4)) * dX / (xB - xA);
-        double dmz = (pointForceB.getDoublePointValue(5) - pointForceA.getDoublePointValue(5)) * dX / (xB - xA);
+        
         fx += pointForceA.getDoublePointValue(0) * dX + dfx * dX / 2.0;
         fy += pointForceA.getDoublePointValue(1) * dX + dfy * dX / 2.0;
         fz += pointForceA.getDoublePointValue(2) * dX + dfz * dX / 2.0;
+        
+        double dmx = (pointForceB.getDoublePointValue(3) - pointForceA.getDoublePointValue(3)) * dX / (xB - xA);
+        double dmy = (pointForceB.getDoublePointValue(4) - pointForceA.getDoublePointValue(4)) * dX / (xB - xA);
+        double dmz = (pointForceB.getDoublePointValue(5) - pointForceA.getDoublePointValue(5)) * dX / (xB - xA);
+        
         mx += pointForceA.getDoublePointValue(3) * dX + dmx * dX / 2.0;
         my += pointForceA.getDoublePointValue(4) * dX + dmy * dX / 2.0;
         mz += pointForceA.getDoublePointValue(5) * dX + dmz * dX / 2.0;

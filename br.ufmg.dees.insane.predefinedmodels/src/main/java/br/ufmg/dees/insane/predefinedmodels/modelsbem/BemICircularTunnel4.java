@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCircle;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
@@ -46,21 +46,17 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemICircularTunnel4 class.
+ **/
 public class BemICircularTunnel4 extends BemModelInstance {
 
   private static double dE = 10000000.0;
   private static double dNu = 0.0;
 
-  // ----------------------------------------------
-
   private static Double radius = 1000.0;
 
-  // ----------------------------------------------
-
   private static int numberElementsRadius = 1;
-
-  // ----------------------------------------------
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -87,7 +83,7 @@ public class BemICircularTunnel4 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       return true;
@@ -98,8 +94,7 @@ public class BemICircularTunnel4 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 
@@ -118,8 +113,7 @@ public class BemICircularTunnel4 extends BemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-    edgesGeometryI.add(new GeometryCircle("NE", Mesh.BPV_FF, cn, ce, radius, centerI, +Math.PI / 2.0, 0.0,
-        numberElementsRadius, Shapes.QUADRATIC));
+    edgesGeometryI.add(new GeometryCircle("NE", Mesh.BPV_FF, cn, ce, radius, centerI, +Math.PI / 2.0, 0.0, numberElementsRadius, Shapes.QUADRATIC));
 
     BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
 
@@ -141,7 +135,7 @@ public class BemICircularTunnel4 extends BemModelInstance {
 
     dStress1.setElement(1, 1, 3.0);
 
-    BemLoadings.dTractionStress(dStress1, boundaryGeometry, model);
+    BemLoadings.dtractionStress(dStress1, boundaryGeometry, model);
 
     // ------------------------------------
 

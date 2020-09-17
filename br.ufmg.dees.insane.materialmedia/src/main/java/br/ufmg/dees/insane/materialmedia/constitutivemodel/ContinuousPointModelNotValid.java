@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 /**
  * Class representing ContinuousPointModelNotValid.
- * 
  * @author Flavio Fonseca
  * @since October 2006
  */
@@ -45,7 +44,6 @@ public class ContinuousPointModelNotValid extends Exception {
 
   /**
    * Constructs a new ContinuousPointModelNotValid.
-   * 
    * @param message message
    */
   public ContinuousPointModelNotValid(String message) {

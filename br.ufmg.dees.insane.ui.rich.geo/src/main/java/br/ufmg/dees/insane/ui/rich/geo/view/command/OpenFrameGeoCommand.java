@@ -77,7 +77,7 @@ public class OpenFrameGeoCommand implements Command {
    * @see gui.command.Command#execute()
    */
   public void execute() {
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", parent.getLocale());
+    bundle = ResourceBundle.getBundle("UiRichPrep", parent.getLocale());
     validFile = false;
     while (!validFile) {
       int retVal = fileChooser.showOpenDialog(parent);

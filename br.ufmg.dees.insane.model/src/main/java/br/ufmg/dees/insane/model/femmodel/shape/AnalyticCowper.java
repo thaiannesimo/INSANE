@@ -30,10 +30,8 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ThinPlateElementTriangular;
 
 /**
- * A class representing shape referring to the triangular plate-bending element
- * conforming of three nodes developed by Cowper, Kosko, Lindberg and Olson,
- * called Cowper triangle. Analytic version.
- * 
+ * A class representing shape referring to the triangular plate-bending element conforming of three nodes developed by
+ * Cowper, Kosko, Lindberg and Olson, called Cowper triangle. Analytic version.
  * @author Samir Silva
  * @since 08/11/2006
  */

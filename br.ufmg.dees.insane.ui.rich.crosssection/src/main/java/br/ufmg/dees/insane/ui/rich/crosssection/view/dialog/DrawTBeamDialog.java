@@ -84,6 +84,7 @@ public class DrawTBeamDialog extends JDialog {
   private GeoJoglViewState state;
 
   /**
+   * Returns the state.
    * @return the state
    */
   public GeoJoglViewState getState() {
@@ -91,6 +92,7 @@ public class DrawTBeamDialog extends JDialog {
   }
 
   /**
+   * Sets the state.
    * @param state the state to set
    */
   public void setState(GeoJoglViewState state) {
@@ -107,7 +109,7 @@ public class DrawTBeamDialog extends JDialog {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (GeoJoglViewState) ((IView) intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
+    this.bundle = ResourceBundle.getBundle("UiRichCrossSection",
         intFrame.getOwner().getLocale());
     initComponents();
   }

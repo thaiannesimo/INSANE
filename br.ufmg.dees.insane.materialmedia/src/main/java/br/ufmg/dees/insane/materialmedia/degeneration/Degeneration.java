@@ -42,7 +42,6 @@ import java.util.ListIterator;
 
 /**
  * Class representing Degeneration.
- * 
  * @author Roque Pitangueira, Marcos Fonseca, Anderson Renato Vobornik Wolenski
  * @since Aug 2, 2005
  * @version 25/09/2012, last modified September 2012
@@ -76,10 +75,33 @@ public abstract class Degeneration implements Serializable {
   public static final String J = "J";
 
   /* The keys for mesh free data */
+  /**
+   * A key for the identification of the label of the 
+   * face which this degeneration belongs to.
+   */
+  public static final String FACE_ID = "FACE_ID";
+  
+  /**
+   * A key for the identification of the support nodes searching strategy 
+   * of this degeneration. 
+   */
+  public static final String SUPPORT_NODES_STRATEGY = "SUPPORT_NODES_STRATEGY";
 
   public static final String SUPPORT_DOMAIN = "SUPPORT_DOMAIN";
+  
+  public static final String INTEGRATION_CELL = "INTEGRATION_CELL";
+  
+  public static final String DOMAIN_VALUE = "DOMAIN_VALUE";
 
   public static final String SHAPE_FUNCTIONS = "SHAPE_FUNCTIONS";
+  
+  public static final String MESHFREE_SHAPE_FUNCTIONS = "MESHFREE_SHAPE_FUNCTIONS";
+  
+  public static final String MESHFREE_SMOOTHED_INTVAR_OPERATOR = "MESHFREE_SMOOTHED_INTVAR_OPERATOR";
+  
+  public static final String MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE = "MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE";
+  
+  public static final String MESHFREE_SHAPE_FUNCTIONS_SECOND_DERIVATIVE = "MESHFREE_SHAPE_FUNCTIONS_SECOND_DERIVATIVE";
 
   public static final String INTERNAL_VAR_OPERATOR = "INTERNAL_VAR_OPERATOR";
 
@@ -111,6 +133,10 @@ public abstract class Degeneration implements Serializable {
   /** The form Factor in Y direction. */
   public static final String FORM_FACTOR_Z = "FORM_FACTOR_Z";
   
+  //BEGIN_CHANGE
+  public static final String DISCONTINUITY_SURFACE = "DiscontinuitySurface";
+  //END_CHANGE
+  
   /** The reinforcement rate for the smeared reinforcement model. */ 
   public static final String REINFOR_RATE = "REINFOR_RATE";
   
@@ -128,10 +154,18 @@ public abstract class Degeneration implements Serializable {
 
   /** The list of material points of this Degeneration. */
   private ArrayList<MaterialPoint> materialPoints = new ArrayList<MaterialPoint>();
+  
+  /** The mesh free values of this Degeneration. */
+  private HashMap<String, Object> meshFreeValues = new HashMap<>();
+  
+  /** 
+   * Constructs a Prescribed Degeneration.
+   */
+  public Degeneration() {
+  }
 
   /**
    * Returns the label of this Degeneration.
-   * 
    * @return The label of this Degeneration.
    */
   public String getLabel() {
@@ -140,7 +174,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Sets the label of this Degeneration.
-   * 
    * @param a The label of this Degeneration.
    */
   public void setLabel(String a) {
@@ -149,7 +182,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Returns the OriginalLabel of this Degeneration.
-   * 
    * @return The OriginalLabel of this Degeneration.
    */
   public String getOriginalLabel() {
@@ -158,7 +190,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Sets the OriginalLabel of this Degeneration.
-   * 
    * @param a The OriginalLabel of this Degeneration.
    */
   public void setOriginalLabel(String a) {
@@ -167,7 +198,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Returns the representation of this Degeneration.
-   * 
    * @return Returns the representation of this Degeneration.
    */
   public Representation getRepresentation() {
@@ -176,7 +206,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Sets the representation of this Degeneration.
-   * 
    * @param representation The representation to set.
    */
   public void setRepresentation(Representation representation) {
@@ -185,7 +214,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Adds a material point to the list of this Degeneration.
-   * 
    * @param mp The material point to be added to the list of this Degeneration.
    */
   public void add(MaterialPoint mp) {
@@ -194,9 +222,7 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Removes a material point from the list of this Degeneration.
-   * 
-   * @param i The index of the material point to be removed from the list of
-   *          this Degeneration.
+   * @param i The index of the material point to be removed from the list of this Degeneration.
    */
   public void remove(int i) {
     this.materialPoints.remove(i);
@@ -204,7 +230,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Returns the number of material points of this Degeneration.
-   * 
    * @return The number of material points of this Degeneration.
    */
   public int getNumberOfPoints() {
@@ -213,7 +238,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Returns the materialPoints list.
-   * 
    * @return Returns the materialPoints list.
    */
   public ArrayList<MaterialPoint> getMaterialPoints() {
@@ -222,7 +246,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Returns the material point with the specified label.
-   * 
    * @param label The specified label.
    * @return The material point with the specified label.
    */
@@ -239,7 +262,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Returns a material point of this Degeneration.
-   * 
    * @param i The index of the material point.
    * @return A material point of this Degeneration.
    */
@@ -249,16 +271,32 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Returns the material of first material point.
-   * 
    * @return the material of first material point
    */
   public Material getMaterial() {
     return this.getMaterialPoint(0).getMaterial();
   }
+  
+  
+  /**
+   * Returns the material list of the degeneration.
+   * @return the material list
+   */
+  public ArrayList<Material> getMaterialsList() {
+    ArrayList<Material> list = new ArrayList<Material>();
+    ListIterator<MaterialPoint> materialPoints = this.getMaterialPoints().listIterator();
+    while (materialPoints.hasNext()) {
+      MaterialPoint mp = materialPoints.next();
+      Material mat = mp.getMaterial();
+      if (!list.contains(mat)) {
+        list.add(mp.getMaterial());
+      }
+    }
+    return list;
+  }
 
   /**
    * Returns the GeometricPoint of all materialPoints.
-   * 
    * @return Returns the GeometricPoint of all materialPoints.
    */
   public ArrayList<IGeometricPoint> getGeometricPoints() {
@@ -273,7 +311,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Mounts the constitutive matrix.
-   * 
    * @return The constitutive matrix.
    * @throws Exception An Exception can be thrown
    */
@@ -281,7 +318,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Mounts the tangent constitutive matrix.
-   * 
    * @return The tangent constitutive matrix.
    * @throws Exception An Exception can be thrown
    */
@@ -289,7 +325,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Mounts the secant constitutive matrix.
-   * 
    * @return The secant constitutive matrix.
    * @throws Exception An Exception can be thrown
    */
@@ -299,7 +334,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Mounts the DualInternalVariable Vector.
-   * 
    * @param v The InternalVariable of this Degeneration.
    * @return The DualInternalVariable Vector of this Degeneration.
    * @throws Exception An Exception can be thrown
@@ -307,11 +341,8 @@ public abstract class Degeneration implements Serializable {
   public abstract IVector mountDualInternalVariableVector(IVector v) throws Exception;
 
   /**
-   * Modifies matrix of the Internal Variable Operator according to the material
-   * properties.
-   * 
-   * @param b The matrix representing the transformation between internal
-   *          variable and state variable (B).
+   * Modifies matrix of the Internal Variable Operator according to the material properties.
+   * @param b The matrix representing the transformation between internal variable and state variable (B).
    * @return The matrix B modified.
    */
   public IMatrix internalVariableOperatorModifier(IMatrix b) {
@@ -319,11 +350,8 @@ public abstract class Degeneration implements Serializable {
   }
 
   /**
-   * Modifies matrix of the Non-Linear Internal Variable Operator according to
-   * the material properties.
-   * 
-   * @param b The matrix representing the transformation between internal
-   *          variable and state variable (B).
+   * Modifies matrix of the Non-Linear Internal Variable Operator according to the material properties.
+   * @param b The matrix representing the transformation between internal variable and state variable (B).
    * @return The matrix B modified.
    */
   public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
@@ -332,27 +360,23 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Returns the Internal Variables in a provided material point.
-   * 
    * @param mplabel The material point.
    * @param dgintvar The degeneration internal variables vector.
-   * @return The IVector containing the InternalVariables in a provided material
-   *         point.
+   * @return The IVector containing the InternalVariables in a provided material point.
    */
-  public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
+  public IVector getMpInternalVariables(String mplabel, IVector dgintvar) {
     MaterialPoint mp = this.getMaterialPoint(mplabel);
-    return this.getMPInternalVariables(mplabel, dgintvar, mp);
+    return this.getMpInternalVariables(mplabel, dgintvar, mp);
   }
 
   /**
    * Returns the Internal Variables in a provided material point.
-   * 
    * @param mplabel The material point.
    * @param dgintvar The degeneration internal variables vector.
    * @param mp material point.
-   * @return The IVector containing the InternalVariables in a provided material
-   *         point.
+   * @return The IVector containing the InternalVariables in a provided material point.
    */
-  public IVector getMPInternalVariables(String mplabel, IVector dgintvar, MaterialPoint mp) {
+  public IVector getMpInternalVariables(String mplabel, IVector dgintvar, MaterialPoint mp) {
     IMatrix pointCoords = new IMatrix(3, 1);
     pointCoords.setElement(0, 0, mp.getPoint().getX());
     pointCoords.setElement(1, 0, mp.getPoint().getY());
@@ -363,15 +387,12 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Returns the Dual Internal Variables in a provided material point.
-   * 
    * @param mplabel The material point.
    * @param mpintvar The material point internal variables vector.
-   * @return The IVector containing the DualInternalVariables in a provided
-   *         material point.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service)
+   * @return The IVector containing the DualInternalVariables in a provided material point.
+   * @throws Exception exception
    */
-  public IVector getMPDualInternalVariables(String mplabel, IVector mpintvar) throws Exception {
+  public IVector getMpDualInternalVariables(String mplabel, IVector mpintvar) throws Exception {
     return this.getMaterialPoint(mplabel).getDualInternalVariables(mpintvar);
   }
 
@@ -387,13 +408,11 @@ public abstract class Degeneration implements Serializable {
   public void init() {
     Representation repr = this.getRepresentation();
     repr.init();
-    repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(),
-        this.getMaterial());
+    repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), this.getMaterial());
   }
 
   /**
    * Returns the GeometricProperties of this Degeneration.
-   * 
    * @return Returns the GeometricProperties of this Degeneration.
    */
   public GeometricProperties getGeometricProperties() {
@@ -402,6 +421,7 @@ public abstract class Degeneration implements Serializable {
   }
 
   /**
+   * Sets MaterialPoints.
    * @param materialPoints the materialPoints to set
    */
   public void setMaterialPoints(ArrayList<MaterialPoint> materialPoints) {
@@ -409,26 +429,21 @@ public abstract class Degeneration implements Serializable {
   }
 
   /**
-   * Tells the degeneration that the non-linear analysis iteration has ended.
-   * Then, the degeneration makes what it is supposed to do (default: does
-   * nothing).<br>
+   * Tells the degeneration that the non-linear analysis iteration has ended. Then, the degeneration makes what it is
+   * supposed to do (default: does nothing).<br>
    */
   public void setIterationEnd() {
   }
 
   /**
-   * Checks if an given analysisModel is combinable with this constitutive
-   * model.
-   * 
+   * Checks if an given analysisModel is combinable with this constitutive model.
    * @param a The analysis model to be checked.
-   * @return Returns true if the analysis model is combinable with this
-   *         constitutive model.
+   * @return Returns true if the analysis model is combinable with this constitutive model.
    */
   public abstract boolean isCombinable(AnalysisModel a);
 
   /**
    * Checks if the table of microplanes is symmetrical or not.
-   * 
    * @return Returns true if the table of microplanes is symmetrical.
    */
   public boolean isSymmetricMicroplanes() {
@@ -436,12 +451,9 @@ public abstract class Degeneration implements Serializable {
   }
 
   /**
-   * Generates a list of the constitutive models that combine with a given
-   * analysis model.
-   * 
+   * Generates a list of the constitutive models that combine with a given analysis model.
    * @param am The given analysis model
-   * @return An array with the constitutive models that combine with the given
-   *         analysis model
+   * @return An array with the constitutive models that combine with the given analysis model
    */
   public static ArrayList<Degeneration> getCombinables(AnalysisModel am) {
     ArrayList<Degeneration> degenerationModelList = new ArrayList<Degeneration>();
@@ -457,7 +469,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Returns a list with all instanciable constitutive models.
-   * 
    * @return The list with all instanciable constitutive models.
    */
   public static ArrayList<Degeneration> getInstanciables() {
@@ -477,7 +488,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Creates a instance of ConstitutiveModel according with its label.
-   * 
    * @param s The string label of the constitutive model to be created
    * @return A instance of ConstitutiveModel according with its label
    */
@@ -485,7 +495,7 @@ public abstract class Degeneration implements Serializable {
     ArrayList<Degeneration> all = Degeneration.getInstanciables();
     for (int i = 0; i < all.size(); i++) {
       Degeneration d = all.get(i);
-      if (d.getClass().getName().substring(47).equals(s.trim())) {
+      if (d.getLabel().equals(s.trim())) {
         return d;
       }
     }
@@ -494,7 +504,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Returns the degeneration values.
-   * 
    * @return The degeneration values.
    */
   public HashMap<String, Double> getDegenerationValues() {
@@ -503,9 +512,7 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Returns the degeneration values applicable to a given analysis model.
-   * 
    * @param am The analysis model.
-   * 
    * @return The degeneration values.
    */
   public HashMap<String, Double> getDegenerationValues(AnalysisModel am) {
@@ -514,7 +521,6 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Stores a value into the degeneration map.
-   * 
    * @param key The key of the map
    * @param d The value to be stored
    */
@@ -522,20 +528,8 @@ public abstract class Degeneration implements Serializable {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
-  /** The mesh free values of this Degeneration. */
-  private HashMap<String, Object> meshFreeValues;
-
-  /** Constructs a Prescribed Degeneration. */
-  public Degeneration() {
-    // this.meshFreeValues = new HashMap<String, Object>(3);
-    // this.setDegenerationValues(Degeneration.COUPLING_ELEMENT, 0.0);
-    // this.setDegenerationValues(Degeneration.SHAPE_FUNCTIONS, 0.0);
-    // this.setDegenerationValues(Degeneration.SUPPORT_DOMAIN, 0.0);
-  }
-
   /**
    * Returns the degeneration values.
-   * 
    * @return The degeneration values.
    */
   public HashMap<String, Object> getMeshFreeValues() {
@@ -544,26 +538,28 @@ public abstract class Degeneration implements Serializable {
 
   /**
    * Stores a value into the degeneration map.
-   * 
    * @param key The key of the map
-   * @param o The value to be stored
+   * @param obj The value to be stored
    */
-  public void setMeshFreeValues(String key, Object o) {
-    meshFreeValues.put(key, o);
+  public void addMeshFreeValue(String key, Object obj) {
+    meshFreeValues.put(key, obj);
   }
 
   /**
+   * setMeshFreeValues.
    * @param map the map.
    */
   public void setMeshFreeValues(HashMap<String, Object> map) {
     meshFreeValues = map;
   }
+  
+  public void findSupportDomain() {
+    //TODO
+  }
 
   /**
    * Get the name of instance of the degeneration.
-   * 
    * @param deg The degeneration whose instance is required.
-   * 
    * @return The name of instance of the degeneration
    */
   public static String getNameOfInstance(Degeneration deg) {
@@ -599,4 +595,14 @@ public abstract class Degeneration implements Serializable {
     }
     return null;
   }
+  
+  //BEGIN_CHANGE
+  public IVector getDiscontinuitySurface(String s) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  public void setDiscontinuitySurface(String s, IVector n) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  //END_CHANGE
 }

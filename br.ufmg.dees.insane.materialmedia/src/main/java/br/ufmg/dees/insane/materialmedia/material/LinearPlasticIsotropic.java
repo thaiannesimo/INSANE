@@ -32,10 +32,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing LinearPlasticIsotropic.
+ * A class representing linear-perfectlyplastic stress-strain law.
  * 
- * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
- * @since 13/06/2005, last modified June 2008
+ * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina, Samuel Silva Penna
+ * @since 13/06/2005, last modified may 2019
  */
 public class LinearPlasticIsotropic extends Steel implements Serializable {
 
@@ -45,45 +45,44 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
   private static final double ZERO = 0.0001;
 
   /**
-   * Constructs a Linear Plastic Isotropic Material and sets its type to
-   * "LinearPlasticIsotropic" and its shear factor to 1.
+   * Constructs a Linear Plastic Isotropic Material and sets its type to "LinearPlasticIsotropic" and its shear factor
+   * to 1.
    */
   public LinearPlasticIsotropic() {
-    this.setLabel("LinearPlasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
-    this.setMaterialValues(Material.ELASTICITY, 0.0);
-    this.setMaterialValues(Material.SHEAR_MODULUS, 0.0);
-    this.setMaterialValues(Material.POISSON, 0.0);
-    this.setMaterialValues(Steel.YIELDING, 0.0);
+    this.setMaterialValues(Material.ELASTICITY, 210000.0);
+    this.setMaterialValues(Material.SHEAR_MODULUS, 87500.0);
+    this.setMaterialValues(Material.POISSON, 0.2);
+    this.setMaterialValues(Steel.YIELDING, 500.0);
+    this.setMaterialValues(Steel.EPSILON_MAX, 0.01);
     this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
   }
 
   /**
-   * Constructs a Linear Plastic Isotropic Material and sets its type to
-   * "LinearPlasticIsotropic", its elasticity modulus to elast, its poisson
-   * ratio to ni and its shear modulus to shearmod and its shear factor to 1.
-   * 
+   * Constructs a Linear Plastic Isotropic Material and sets its type to "LinearPlasticIsotropic", its elasticity
+   * modulus to elast, its poisson ratio to ni and its shear modulus to shearmod and its shear factor to 1.
    * @param elast elast
    * @param shearmod shearmod
    * @param ni ni
    * @param fy fy
    */
   public LinearPlasticIsotropic(double elast, double shearmod, double ni, double fy) {
-    this.setLabel("LinearPlasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
     this.setMaterialValues(Material.POISSON, ni);
     this.setMaterialValues(Steel.YIELDING, fy);
+    this.setMaterialValues(Steel.EPSILON_MAX, 1.0);
     this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
   }
 
   /**
-   * Constructs a Linear Plastic Isotropic Material and sets its type to
-   * "LinearPlasticIsotropic", its elasticity modulus to elast, its poisson
-   * ratio to ni, its shear modulus to shearmod and its THERMAL_COEFF and
-   * SHEAR_FACTOR.
-   * 
+   * Constructs a Linear Plastic Isotropic Material and sets its type to "LinearPlasticIsotropic", its elasticity
+   * modulus to elast, its poisson ratio to ni, its shear modulus to shearmod and its THERMAL_COEFF and SHEAR_FACTOR.
    * @param elast elast
    * @param shearmod shearmod
    * @param ni ni
@@ -97,15 +96,13 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
     this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
     this.setMaterialValues(Material.POISSON, ni);
     this.setMaterialValues(Steel.YIELDING, fy);
+    this.setMaterialValues(Steel.EPSILON_MAX, 1.0);
     this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
   }
 
   /**
-   * Constructs a Linear Plastic Isotropic Material and sets its type to
-   * "LinearPlasticIsotropic", its elasticity modulus to elast, its poisson
-   * ratio to ni, its shear modulus to shearmod and its THERMAL_COEFF and
-   * SHEAR_FACTOR.
-   * 
+   * Constructs a Linear Plastic Isotropic Material and sets its type to "LinearPlasticIsotropic", its elasticity
+   * modulus to elast, its poisson ratio to ni, its shear modulus to shearmod and its THERMAL_COEFF and SHEAR_FACTOR.
    * @param elast elast
    * @param shearmod shearmod
    * @param ni ni
@@ -113,14 +110,14 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
    * @param thermalcoeff thermalcoeff
    * @param shearfactor shearfactor
    */
-  public LinearPlasticIsotropic(double elast, double shearmod, double ni, double fy, double thermalcoeff,
-      double shearfactor) {
+  public LinearPlasticIsotropic(double elast, double shearmod, double ni, double fy, double thermalcoeff, double shearfactor) {
     this.setLabel("LinearPlasticIsotropic");
     this.setMaterialValues(new HashMap<String, Double>(5));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
     this.setMaterialValues(Material.POISSON, ni);
     this.setMaterialValues(Steel.YIELDING, fy);
+    this.setMaterialValues(Steel.EPSILON_MAX, 1.0);
     this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
     this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
   }
@@ -174,25 +171,25 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
   }
 
   /**
-   * 
+   * getPt11.
    * @param e11 e11
    * @return pt11
    */
   private double getPt11(double e11) {
     double x = 0;
-    if (e11 > this.getMaterialValues(Steel.YIELDING).doubleValue()
-        / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = ZERO;
-    }
-    if (e11 >= -this.getMaterialValues(Steel.YIELDING).doubleValue()
-        / this.getMaterialValues(Material.ELASTICITY).doubleValue()
-        & e11 <= this.getMaterialValues(Steel.YIELDING).doubleValue()
-            / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-    }
-    if (e11 < -this.getMaterialValues(Steel.YIELDING).doubleValue()
-        / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = ZERO;
+    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();
+    if (Math.abs(e11) <= eMax) {
+      if (e11 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = ZERO;
+      }
+      if (e11 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+      }
+      if (e11 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = ZERO;
+      }
+    } else {
+      x = 0.0;
     }
     return x;
   }
@@ -222,26 +219,29 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
   }
 
   /**
-   * 
+   * getPs11.
    * @param e11 e11
    * @return ps11
    */
   private double getPs11(double e11) {
     double x = 0;
-    if (e11 > this.getMaterialValues(Steel.YIELDING).doubleValue()
-        / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Steel.YIELDING).doubleValue() / e11;
+    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();
+    if (Math.abs(e11) <= eMax) {
+      if (e11 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Steel.YIELDING).doubleValue() / e11;
+      }
+      if (e11 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()
+          & e11 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+      }
+      if (e11 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Steel.YIELDING).doubleValue() / -e11;
+      }
+    } else {
+      x = 0.0;
     }
-    if (e11 >= -this.getMaterialValues(Steel.YIELDING).doubleValue()
-        / this.getMaterialValues(Material.ELASTICITY).doubleValue()
-        & e11 <= this.getMaterialValues(Steel.YIELDING).doubleValue()
-            / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-    }
-    if (e11 < -this.getMaterialValues(Steel.YIELDING).doubleValue()
-        / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Steel.YIELDING).doubleValue() / -e11;
-    }
+    
+   
     return x;
   }
 
@@ -251,14 +251,20 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
     double fy = this.getMaterialValues(Steel.YIELDING).doubleValue();
     double ey = fy / e0;
     double x = 0;
-    if (eps > ey) {
-      x = 1.0 - fy / (e0 * eps);
-    }
-    if (eps >= -ey & eps <= ey) {
-      x = 0.0;
-    }
-    if (eps < -ey) {
-      x = 1.0 - fy / (e0 * (-eps));
+    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();    
+    
+    if (Math.abs(eps) <= eMax) {
+      if (eps > ey) {
+        x = 1.0 - fy / (e0 * eps);
+      }
+      if (eps >= -ey & eps <= ey) {
+        x = 0.0;
+      }
+      if (eps < -ey) {
+        x = 1.0 - fy / (e0 * (-eps));
+      }
+    } else {
+      x = 1.0;
     }
     return x;
   }
@@ -269,17 +275,24 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
     double fy = this.getMaterialValues(Steel.YIELDING).doubleValue();
     double ey = fy / e0;
     double x = 0;
-    if (eps > ey) {
-      x = fy / (e0 * eps * eps);
-    }
-    if (eps >= -ey & eps <= ey) {
-      x = 0.0;
-    }
-    if (eps < -ey) {
-      x = fy / (e0 * eps * eps);
-    }
-    if (Math.abs(x) < ZERO) {
-      x = ZERO;
+    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();
+    
+    if (Math.abs(eps) <= eMax) {
+      if (eps > ey) {
+        x = fy / (e0 * eps * eps);
+      }
+      if (eps >= -ey & eps <= ey) {
+        x = 0.0;
+      }
+      if (eps < -ey) {
+        x = fy / (e0 * eps * eps);
+      }
+      if (Math.abs(x) < ZERO) {
+        x = ZERO;
+      }
+
+    } else {
+      x = 1.0;
     }
     return x;
   }

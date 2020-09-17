@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.full;
 
-import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -34,47 +33,40 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import java.util.Iterator;
 
 /**
+ * InnerSolver class.
  * @author Samuel Silva Penna
  *
  */
 public class InnerSolver extends Thread {
 
-  private PersistenceAsXml pXML;
-  private FemAssembler a;
+  private PersistenceAsXml pXml;
   private InternalInterface intFrame;
 
   /**
    * The constructor of this class.
    * 
-   * @param pXML persistence
-   * @param a Assembler
+   * @param pXml persistence
    * @param intFrame interface.
    */
-  public InnerSolver(PersistenceAsXml pXML, FemAssembler a, InternalInterface intFrame) {
-    this.pXML = pXML;
-    this.a = a;
+  public InnerSolver(PersistenceAsXml pXml, InternalInterface intFrame) {
+    this.pXml = pXml;
     this.intFrame = intFrame;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see java.lang.Thread#run()
-   */
+  @Override
   public void run() {
 
     try {
-      pXML.init();
-      pXML.getModel().addObserver(pXML);
-      Iterator<LoadCombination> it = pXML.getModel().getLoadCombinationsList().iterator();
+      pXml.init();
+      pXml.getModel().addObserver(pXml);
+      Iterator<LoadCombination> it = pXml.getModel().getLoadCombinationsList().iterator();
       while (it.hasNext()) {
-        // a.assignInitialState();
         LoadCombination loadCombination = it.next();
-        pXML.getSolution().setLoadCombination(loadCombination);
+        pXml.getSolution().setLoadCombination(loadCombination);
         PersistenceAsXml.setData(intFrame.getCombinable().getDegenerationsDataStructureMap());
 
         try {
-          pXML.getSolution().execute();
+          pXml.getSolution().execute();
         } catch (Exception e) {
           e.printStackTrace();
         }

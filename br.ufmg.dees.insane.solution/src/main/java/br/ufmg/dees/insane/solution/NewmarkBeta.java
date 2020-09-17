@@ -37,7 +37,6 @@ import java.util.Iterator;
 
 /**
  * A class defining a Newmark-Beta Dynamic Solution.
- * 
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
  * @since January 2005, last modified April 2014
  */
@@ -66,26 +65,19 @@ public class NewmarkBeta extends DirectIntegration {
   private IVector rVector;
 
   /**
-   * A LinearEquationSystems instance to enable kinematicSolver() to use
-   * different methods.
+   * A LinearEquationSystems instance to enable kinematicSolver() to use different methods.
    */
-  private final LinearEquationSystems sel = new LinearEquationSystems();
+  private LinearEquationSystems sel;
 
   /**
    * Initializes the solution from a map.
-   * 
    * @param map map
    */
   public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.DynamicEquilibriumPath#getKeys()
-   * @return keys
-   */
+  @Override
   public String[] getKeys() {
 
     return null;
@@ -123,7 +115,6 @@ public class NewmarkBeta extends DirectIntegration {
       this.setChanged();
       this.notifyObservers(this);
 
-      IVector aux = new IVector(this.getAssembler().getSizeOfXu());
       this.setForces(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
       this.deltaX = new IVector(this.getAssembler().getSizeOfXu());
       this.setNumMaxSteps((int) (this.getEndTime() / this.getTimeStepLength()));
@@ -137,6 +128,8 @@ public class NewmarkBeta extends DirectIntegration {
 
       this.getAssembler().initLoading();
       this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
+      
+      IVector aux = new IVector(this.getAssembler().getSizeOfXu());
       aux = this.getAssembler().getNp();
       aux.add(this.getAssembler().getEp());
       aux.add(this.getPrescribedStateVarEqForces());
@@ -167,8 +160,7 @@ public class NewmarkBeta extends DirectIntegration {
       this.notifyObservers(this);
       // End of the first integration step
 
-      for (this.setCurrentStep(2); this.getCurrentStep() <= this.getNumMaxSteps(); this
-          .setCurrentStep(this.getCurrentStep() + 1)) {
+      for (this.setCurrentStep(2); this.getCurrentStep() <= this.getNumMaxSteps(); this.setCurrentStep(this.getCurrentStep() + 1)) {
         this.getTimeVector()[0] = this.getTimeVector()[1];
         this.getTimeVector()[1] = this.getCurrentStep() * this.getTimeStepLength();
 
@@ -208,52 +200,24 @@ public class NewmarkBeta extends DirectIntegration {
 
   /**
    * Solves the kinematic problems of the driver.
-   * 
    * @throws Exception An Exception can be thrown.
    */
   protected void kinematicSolver() throws Exception {
     IVector deltaF = new IVector(getForces().getColumn(1));
     deltaF.sub(getForces().getColumn(0));
     double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
-    this.qVector(deltaT); // initializes the Q vector
-    this.rVector(deltaT); // initializes the R vector
-
-    IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
+    this.qvector(deltaT); // initializes the Q vector
+    this.rvector(deltaT); // initializes the R vector
+    
+    
+    IMatrix kTilde = new IMatrix(this.ktilde(deltaT));
     IVector deltaFTilde = this.deltaFTilde(deltaF, deltaT);
+    sel = new LinearEquationSystems(this.getSolverType());
     sel.setAMatrix(kTilde);
     sel.setBVector(deltaFTilde);
-
-    // Calculating displacements
-    // Choice of the solver:
-    if (this.getSolverType() == 1) { // Cholesky method
-      sel.choleskySolver(kTilde, deltaFTilde);
-      deltaX = sel.getXVector();
-
-    } else if (this.getSolverType() == 2) { // Crout method
-      sel.croutSolver(kTilde, deltaFTilde);
-      deltaX = sel.getXVector();
-
-    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate
-                                            // Gradients method
-      sel.preconditionedConjugateGradientsSolver(kTilde, deltaFTilde);
-      deltaX = sel.getXVector();
-
-    } else if (this.getSolverType() == 4) { // Babuska Method
-      sel.babuskaSolverWithPCCGDiag(kTilde, deltaFTilde);
-      deltaX = sel.getXVector();
-
-    } else {
-      IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-      IVector p = new IVector(kTilde.getNumRow());
-      kTilde.lud(lu, p);
-      deltaX.ludBackSolve(lu, deltaFTilde, p);
-    }
-
-    // IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-    // IVector p = new IVector(kTilde.getNumRow());
-    // kTilde.lud(lu, p);
-    // deltaX.ludBackSolve(lu, deltaFTilde, p);
-
+    sel.solveEquations();
+    deltaX = sel.getXVector();
+ 
     IVector deltaVelocities = new IVector(deltaX);
     deltaVelocities.scale(numericalDampingFactor / newmarkFactor / deltaT);
     deltaVelocities.sub(rVector);
@@ -269,10 +233,9 @@ public class NewmarkBeta extends DirectIntegration {
 
   /**
    * Returns the Q vector of this solution.
-   * 
    * @param deltaT the time length of the current integration step.
    */
-  protected void qVector(double deltaT) {
+  protected void qvector(double deltaT) {
     qVector = new IVector(this.getDerivedX());
     qVector.scale(1 / newmarkFactor / deltaT);
     IVector aux = new IVector(this.getSecondDerivedX());
@@ -282,10 +245,9 @@ public class NewmarkBeta extends DirectIntegration {
 
   /**
    * Returns the R vector of this solution.
-   * 
    * @param deltaT the time length of the current integration step.
    */
-  protected void rVector(double deltaT) {
+  protected void rvector(double deltaT) {
     rVector = new IVector(this.getDerivedX());
     rVector.scale(numericalDampingFactor / newmarkFactor);
     IVector aux = new IVector(this.getSecondDerivedX());
@@ -295,7 +257,6 @@ public class NewmarkBeta extends DirectIntegration {
 
   /**
    * Returns the deltaF~ vector of this solution.
-   * 
    * @param deltaF the force variation within the current time step.
    * @param deltaT the time length of the current integration step.
    * @return The deltaFTilde vector
@@ -315,11 +276,10 @@ public class NewmarkBeta extends DirectIntegration {
 
   /**
    * Returns the K~ matrix of this solution.
-   * 
    * @param deltaT the time length of the current integration step.
    * @return The kTilde vector
    */
-  protected IMatrix kTilde(double deltaT) {
+  protected IMatrix ktilde(double deltaT) {
     IMatrix kTilde = new IMatrix(this.getCuu());
     kTilde.scale(1 + hilberFactor);
     IMatrix aux = new IMatrix(this.getAuu());
@@ -333,53 +293,24 @@ public class NewmarkBeta extends DirectIntegration {
 
   /**
    * Calculates the first acceleration of this solution.
-   * 
    * @throws Exception An Exception can be thrown
    */
   private void initialAcceleration() throws Exception {
-    IMatrix mm = new IMatrix(this.getAuu());
     IVector f = new IVector(getForces().getColumn(0));
     IVector aux = new IVector(f.getSize());
     aux.mul(this.getBuu(), this.getDerivedX());
     f.sub(aux);
     aux.mul(this.getAssembler().getCuu(), this.getX());
     f.sub(aux);
-
-    if (this.getSolverType() == 1) { // Cholesky method
-      sel.choleskySolver(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else if (this.getSolverType() == 2) { // Crout method
-      sel.croutSolver(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate
-                                            // Gradients method
-      sel.preconditionedConjugateGradientsSolver(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else if (this.getSolverType() == 4) { // Babuska Method
-      // sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
-      sel.babuskaSolverWithPCCGDiag(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else {
-      IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
-      IVector p = new IVector(this.getAuu().getNumRow());
-      this.getAuu().lud(lu, p);
-      aux.ludBackSolve(lu, f, p);
-      this.setSecondDerivedX(new IVector(aux));
-    }
-
-    // IMatrix lu = new IMatrix(this.getAuu().getNumRow(),
-    // this.getAuu().getNumCol());
-    // IVector p = new IVector(this.getAuu().getNumRow());
-    // this.getAuu().lud(lu, p);
-    // aux.ludBackSolve(lu, f, p);
-    // this.setSecondDerivedX(new IVector(aux));
+    sel = new LinearEquationSystems(this.getSolverType());
+    IMatrix mm = new IMatrix(this.getAuu());
+    sel.setSystem(mm , f);
+    sel.solveEquations();
+    this.setSecondDerivedX(sel.getXVector());
   }
 
   /**
+   * Returns the newmarkFactor.
    * @return the newmarkFactor
    */
   public double getNewmarkFactor() {
@@ -387,6 +318,7 @@ public class NewmarkBeta extends DirectIntegration {
   }
 
   /**
+   * Sets the newmarkFactor.
    * @param newmarkFactor the newmarkFactor to set
    */
   public void setNewmarkFactor(double newmarkFactor) {
@@ -394,6 +326,7 @@ public class NewmarkBeta extends DirectIntegration {
   }
 
   /**
+   * Returns the numericalDampingFactor.
    * @return the numericalDampingFactor
    */
   public double getNumericalDampingFactor() {
@@ -401,6 +334,7 @@ public class NewmarkBeta extends DirectIntegration {
   }
 
   /**
+   * Sets the numericalDampingFactor.
    * @param numericalDampingFactor the numericalDampingFactor to set
    */
   public void setNumericalDampingFactor(double numericalDampingFactor) {
@@ -408,6 +342,7 @@ public class NewmarkBeta extends DirectIntegration {
   }
 
   /**
+   * Returns the hilberFactor.
    * @return the hilberFactor
    */
   public double getHilberFactor() {
@@ -415,6 +350,7 @@ public class NewmarkBeta extends DirectIntegration {
   }
 
   /**
+   * Sets the hilberFactor.
    * @param hilberFactor the hilberFactor to set
    */
   public void setHilberFactor(double hilberFactor) {
@@ -422,6 +358,7 @@ public class NewmarkBeta extends DirectIntegration {
   }
 
   /**
+   * Returns the deltaX.
    * @return the deltaX
    */
   public IVector getDeltaX() {
@@ -429,6 +366,7 @@ public class NewmarkBeta extends DirectIntegration {
   }
 
   /**
+   * Sets the deltaX.
    * @param deltaX the deltaX to set
    */
   public void setDeltaX(IVector deltaX) {
@@ -436,6 +374,7 @@ public class NewmarkBeta extends DirectIntegration {
   }
 
   /**
+   * Adds to DeltaX.
    * @param dx the vector to add
    */
   public void addToDeltaX(IVector dx) {
@@ -443,6 +382,7 @@ public class NewmarkBeta extends DirectIntegration {
   }
 
   /**
+   * Returns the qVector.
    * @return the qVector
    */
   public IVector getQVector() {
@@ -450,6 +390,7 @@ public class NewmarkBeta extends DirectIntegration {
   }
 
   /**
+   * Sets the qVector.
    * @param vector the qVector to set
    */
   public void setQVector(IVector vector) {
@@ -457,6 +398,7 @@ public class NewmarkBeta extends DirectIntegration {
   }
 
   /**
+   * Returns the rVector.
    * @return the rVector
    */
   public IVector getRVector() {
@@ -464,6 +406,7 @@ public class NewmarkBeta extends DirectIntegration {
   }
 
   /**
+   * Sets the rVector.
    * @param vector the rVector to set
    */
   public void setRVector(IVector vector) {
@@ -479,14 +422,6 @@ public class NewmarkBeta extends DirectIntegration {
   @Override
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
-
-  }
-
-  /**
-   * @return the sel
-   */
-  public LinearEquationSystems getSel() {
-    return sel;
   }
 
 }

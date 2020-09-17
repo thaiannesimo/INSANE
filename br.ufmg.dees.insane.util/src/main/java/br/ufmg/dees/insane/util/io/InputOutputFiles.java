@@ -35,15 +35,13 @@ import java.io.PrintStream;
 
 /**
  * Class for manage i/o files.
- * 
  * @author Samuel
- *
  */
 public class InputOutputFiles {
 
   /**
-   * @param file
-   *          file to be read
+   * Returns the reader.
+   * @param file file to be read
    * @return reader
    */
   public static FileReader getReader(String file) {
@@ -51,17 +49,16 @@ public class InputOutputFiles {
     try {
       reader = new FileReader(file);
     } catch (Exception e) {
-
+      // does nothing
     }
     return reader;
   }
 
   /**
-   * @param fi
-   *          file reader
+   * Reads a line.
+   * @param fi file reader
    * @return line
-   * @throws Exception
-   *           e
+   * @throws Exception e
    */
   public static String readLine(FileReader fi) throws Exception {
     try {
@@ -88,10 +85,9 @@ public class InputOutputFiles {
   }
 
   /**
-   * @param fi
-   *          file reader
-   * @param s
-   *          tag ex: %BEGIN_DATA or %END_DATA ...
+   * findLineStartingWithString.
+   * @param fi file reader
+   * @param s tag ex: %BEGIN_DATA or %END_DATA ...
    * @return the line
    */
   public static String findLineStartingWithString(FileReader fi, String s) {
@@ -107,10 +103,9 @@ public class InputOutputFiles {
   }
 
   /**
-   * @param file
-   *          output file (parentPath + File.separator + fileName + extension)
-   * @param extension
-   *          extension
+   * getPrinter.
+   * @param file output file (parentPath + File.separator + fileName + extension)
+   * @param extension extension
    * @return printer
    */
   public static PrintStream getPrinter(String file, String extension) {

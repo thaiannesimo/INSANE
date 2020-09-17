@@ -31,8 +31,8 @@ import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
-import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -41,10 +41,8 @@ import java.util.HashMap;
 
 /**
  * A class to represents a scalar damage model.
- * 
  * @author Samuel Silva Penna
  * @since 13/07/2009
- * 
  */
 public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel implements Serializable {
 
@@ -107,23 +105,20 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
   }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     throw new UnsupportedOperationException("Constituive model not valid!");
   }
 
   /**
    * The method computes the unload law.
-   * 
    * @param eigenvalues strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLaw(IMatrix eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
-    IMatrix curValues = (IMatrix) cv.get(SORotationalDamage.STRAIN_EIGENVALUES);
+  protected void unLoadLaw(IMatrix eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    IMatrix curValues = (IMatrix) cv.get(SoRotationalDamage.STRAIN_EIGENVALUES);
 
     double evCur = 0.0;
     for (int i = 0; i < curValues.getNumCol(); i++) {
@@ -135,10 +130,10 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
       }
     }
 
-    double curEQVStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
-    double curSDAMAGE = 0.0;
+    double curEqvStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
+    double curSDamage = 0.0;
     double curTDamage = 0.0;
-    double prevSDAMAGE = (Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE);
+    double prevSDamage = (Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE);
 
     double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
     double kcur = (Double) cv.get(ScalarDamageConstitutiveModel.KAPPA);
@@ -150,30 +145,30 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 
     if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
-      cv.put("IS_LOADING", new Boolean(true));
-      curSDAMAGE = 0.0;
+      cv.put("IS_LOADING", true);
+      curSDamage = 0.0;
       curTDamage = 0.0;
     } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      cv.put("IS_LOADING", new Boolean(true));
-      curSDAMAGE = ((ExponentialDamage) mat).getDamage(curEQVStrain);
-      curTDamage = ((ExponentialDamage) mat).getInelasticModulus(curEQVStrain);
+      cv.put("IS_LOADING", true);
+      curSDamage = ((ExponentialDamage) mat).getDamage(curEqvStrain);
+      curTDamage = ((ExponentialDamage) mat).getInelasticModulus(curEqvStrain);
     } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
       // Unloading
-      cv.put("IS_LOADING", new Boolean(false));
-      curSDAMAGE = prevSDAMAGE;
+      cv.put("IS_LOADING", false);
+      curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
       // Reloading
-      cv.put("IS_LOADING", new Boolean(true));
-      curSDAMAGE = prevSDAMAGE;
+      cv.put("IS_LOADING", true);
+      curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else {
       System.out.println("Tilt");
     }
 
     cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, f);
-    cv.put(ScalarDamageConstitutiveModel.SDAMAGE, curSDAMAGE);
+    cv.put(ScalarDamageConstitutiveModel.SDAMAGE, curSDamage);
     cv.put(ScalarDamageConstitutiveModel.TDAMAGE, curTDamage);
   }
 
@@ -188,9 +183,7 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
   }
 
   /**
-   * Checks the AnalysisModel and Material of the constitutiveModel owner, and
-   * throws the exception, if necessary.
-   * 
+   * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
    * @param am The AnalysisModel to check.
    * @param mat The Material to check.
    * @throws Exception An Exception can be thrown

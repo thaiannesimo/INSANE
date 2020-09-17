@@ -40,6 +40,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
+ * PolygonDraw class.
  * @author Debora Cordeiro
  * @since 2008
  */
@@ -136,8 +137,6 @@ public class PolygonDraw extends CrossSectionDraw {
       gl.glEnd();
 
       gl.glBegin(GL2.GL_LINE_LOOP);
-      // gl.glLineStipple(3, );
-      // gl.glLineWidth(33f);
       float[] colorsL = new float[3];
       this.getColorL().getRGBColorComponents(colorsL);
       gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
@@ -200,6 +199,7 @@ public class PolygonDraw extends CrossSectionDraw {
   }
 
   /**
+   * Returns the shape.
    * @return the shape
    */
   public Polygon getShape() {
@@ -207,6 +207,7 @@ public class PolygonDraw extends CrossSectionDraw {
   }
 
   /**
+   * Sets the shape.
    * @param shape the shape to set
    */
   public void setShape(Polygon shape) {

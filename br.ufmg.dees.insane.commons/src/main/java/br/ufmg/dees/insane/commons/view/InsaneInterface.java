@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -67,8 +67,7 @@ import javax.swing.WindowConstants;
 /**
  * This class makes an Interface for INSANE.
  * 
- * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque
- *         & Penna, Samuel.
+ * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel.
  * @since April 2007
  */
 public class InsaneInterface extends Interface {
@@ -101,7 +100,7 @@ public class InsaneInterface extends Interface {
   private final CmdMenu itemOpenGeometry = new CmdMenu("Geometry");
   private final CmdMenu itemOpenMesh = new CmdMenu("Mesh");
   private final CmdMenu itemOpenAttributes = new CmdMenu("Attributes");
-  private final CmdMenu itemOpenJOGLResults = new CmdMenu("JOGL Results");
+  private final CmdMenu itemOpenJoglResults = new CmdMenu("JOGL Results");
   private final CmdMenu itemOpenLinearAnalysisResults = new CmdMenu("Linear Analysis");
   private final CmdMenu itemOpenNonLinearAnalysisResults = new CmdMenu("Non-Linear Analysis");
   private final CmdMenu itemOpenInfluenceLine = new CmdMenu("Influence Line");
@@ -117,6 +116,8 @@ public class InsaneInterface extends Interface {
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
   private static CmdMenu itemMeshlessnodes = new CmdMenu("Import nodes to meshless xml",
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+  private static CmdMenu itemGmshToInsane = new CmdMenu("Import Gmsh mesh file",
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
   private static CmdMenu itemLoadPostpXMLFile = new CmdMenu("...  Postp Model XML Files");
   private final CmdMenu itemClose = new CmdMenu("Close");
   private final CmdMenu itemExit = new CmdMenu("Exit");
@@ -127,7 +128,7 @@ public class InsaneInterface extends Interface {
   private final JMenu menuGeneralSettings = new JMenu();
   private final CmdMenu itemEnglish = new CmdMenu("English",
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/en.gif")));
-  private final CmdMenu itemPortuguese = new CmdMenu("Portugu\u00eas",
+  private final CmdMenu itemPortuguese = new CmdMenu("Portuguêas",
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pt.gif")));
   private static CmdCheckBoxMenu itemShowConsole = new CmdCheckBoxMenu("Console Log");
   private final CmdMenu itemHelpTopics = new CmdMenu(
@@ -143,7 +144,7 @@ public class InsaneInterface extends Interface {
   private final CmdMenu toolMesh = new CmdMenu("FEM Mesh");
   private final CmdMenu toolSolverFromFile = new CmdMenu("Solver");
   private final CmdMenu toolPosFromFile = new CmdMenu("View Results");
-  private final CmdMenu toolXYZPlot = new CmdMenu("XYZPlot");
+  private final CmdMenu toolXyzPlot = new CmdMenu("XYZPlot");
 
   // INSANE Models
   private final CmdMenu toolLinearFrameModels = new CmdMenu("Frames");
@@ -311,6 +312,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * getInternalFrame.
    * @param label the internal interface label's
    * @return the internal interface.
    */
@@ -489,7 +491,7 @@ public class InsaneInterface extends Interface {
       ic.setAllLabels(this.getCurrentLocale());
     }
 
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichFull",
         this.getCurrentLocale());
 
     // Menu itens
@@ -568,10 +570,10 @@ public class InsaneInterface extends Interface {
     itemOpenAttributes.addActionListener(this);
     itemOpenAttributes.setMnemonic(KeyEvent.VK_A);
 
-    menuOpen.add(itemOpenJOGLResults);
-    itemOpenJOGLResults.removeListeners();
-    itemOpenJOGLResults.addActionListener(this);
-    itemOpenJOGLResults.setMnemonic(KeyEvent.VK_R);
+    menuOpen.add(itemOpenJoglResults);
+    itemOpenJoglResults.removeListeners();
+    itemOpenJoglResults.addActionListener(this);
+    itemOpenJoglResults.setMnemonic(KeyEvent.VK_R);
 
     menuFile.add(menuOpen);
     menuOpen.addActionListener(this);
@@ -604,6 +606,10 @@ public class InsaneInterface extends Interface {
     menuImport.add(itemMeshlessnodes);
     itemMeshlessnodes.removeListeners();
     itemMeshlessnodes.addActionListener(this);
+    
+    menuImport.add(itemGmshToInsane);
+    itemGmshToInsane.removeListeners();
+    itemGmshToInsane.addActionListener(this);
 
     menuResults.add(itemLoadPostpXMLFile);
     itemLoadPostpXMLFile.removeListeners();
@@ -808,17 +814,17 @@ public class InsaneInterface extends Interface {
    * 
    * @return itemLoadPostpXMLFile
    */
-  public CmdMenu getItemLoadPostpXMLFile() {
+  public CmdMenu getItemLoadPostpXmlFile() {
     return itemLoadPostpXMLFile;
   }
 
   /**
    * Sets itemLoadPostpXMLFile.
    * 
-   * @param itemLoadPostpXMLFile itemLoadPostpXMLFile
+   * @param itemLoadPostpXmlFile itemLoadPostpXMLFile
    */
-  public void setItemLoadPostpXMLFile(CmdMenu itemLoadPostpXMLFile) {
-    InsaneInterface.itemLoadPostpXMLFile = itemLoadPostpXMLFile;
+  public void setItemLoadPostpXmlFile(CmdMenu itemLoadPostpXmlFile) {
+    InsaneInterface.itemLoadPostpXMLFile = itemLoadPostpXmlFile;
   }
 
   /**
@@ -858,6 +864,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the path.
    * @return the path
    */
   public String getPath() {
@@ -865,6 +872,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Sets the path.
    * @param path the path to set
    */
   public void setPath(String path) {
@@ -872,6 +880,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the meshName.
    * @return the meshName
    */
   public String getMeshName() {
@@ -879,6 +888,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Sets the meshName.
    * @param meshName the meshName to set
    */
   public void setMeshName(String meshName) {
@@ -886,6 +896,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the printStepIncr.
    * @return the printStepIncr
    */
   public int getPrintStepIncr() {
@@ -893,6 +904,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Sets the printStepIncr.
    * @param printStepIncr the printStepIncr to set
    */
   public void setPrintStepIncr(int printStepIncr) {
@@ -904,8 +916,8 @@ public class InsaneInterface extends Interface {
    * 
    * @return the itemOpenJOGLResults
    */
-  public CmdMenu getItemOpenJOGLResults() {
-    return itemOpenJOGLResults;
+  public CmdMenu getItemOpenJoglResults() {
+    return itemOpenJoglResults;
   }
 
   /**
@@ -954,6 +966,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolFrameModels.
    * @return the toolFrameModels
    */
   public CmdMenu getToolLinearFrameModels() {
@@ -961,6 +974,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolPlaneModels.
    * @return the toolPlaneModels
    */
   public CmdMenu getToolLinearPlaneModels() {
@@ -968,6 +982,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolSolverFromFile.
    * @return the toolSolverFromFile
    */
   public CmdMenu getToolSolverFromFile() {
@@ -975,6 +990,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolPosFromFile.
    * @return the toolPosFromFile
    */
   public CmdMenu getToolPosFromFile() {
@@ -982,6 +998,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolPlateModels.
    * @return the toolPlateModels
    */
   public CmdMenu getToolLinearPaneModels() {
@@ -989,6 +1006,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolShellModels.
    * @return the toolShellModels
    */
   public CmdMenu getToolLinearShellModels() {
@@ -996,6 +1014,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolSolidModels.
    * @return the toolSolidModels
    */
   public CmdMenu getToolLinearSolidModels() {
@@ -1003,6 +1022,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolCrossSection.
    * @return the toolCrossSection
    */
   public CmdMenu getToolCrossSection() {
@@ -1010,6 +1030,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolMesh.
    * @return the toolMesh
    */
   public CmdMenu getToolMesh() {
@@ -1017,13 +1038,15 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the XYZPlot.
    * @return the XYZPlot
    */
-  public CmdMenu getToolXYZPlot() {
-    return toolXYZPlot;
+  public CmdMenu getToolXyzPlot() {
+    return toolXyzPlot;
   }
 
   /**
+   * Returns the toolLinarPlaneModels.
    * @return the toolLinarPlaneModels
    */
   public CmdMenu getToolLinarPlaneModels() {
@@ -1031,6 +1054,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolPhyNonLinearFrameModels.
    * @return the toolPhyNonLinearFrameModels
    */
   public CmdMenu getToolPhyNonLinearFrameModels() {
@@ -1038,6 +1062,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolPhyNonLinarPlaneModels.
    * @return the toolPhyNonLinarPlaneModels
    */
   public CmdMenu getToolPhyNonLinarPlaneModels() {
@@ -1045,6 +1070,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolPhyNonLinearPlateModels.
    * @return the toolPhyNonLinearPlateModels
    */
   public CmdMenu getToolPhyNonLinearPlateModels() {
@@ -1052,6 +1078,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolPhyNonLinearShellModels.
    * @return the toolPhyNonLinearShellModels
    */
   public CmdMenu getToolPhyNonLinearShellModels() {
@@ -1059,6 +1086,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolPhyNonLinearSolidModels.
    * @return the toolPhyNonLinearSolidModels
    */
   public CmdMenu getToolPhyNonLinearSolidModels() {
@@ -1066,6 +1094,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolGeoNonLinearFrameModels.
    * @return the toolGeoNonLinearFrameModels
    */
   public CmdMenu getToolGeoNonLinearFrameModels() {
@@ -1073,6 +1102,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolGeoNonLinarPlaneModels.
    * @return the toolGeoNonLinarPlaneModels
    */
   public CmdMenu getToolGeoNonLinarPlaneModels() {
@@ -1080,6 +1110,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolGeoNonLinearPlateModels.
    * @return the toolGeoNonLinearPlateModels
    */
   public CmdMenu getToolGeoNonLinearPlateModels() {
@@ -1087,6 +1118,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolGeoNonLinearShellModels.
    * @return the toolGeoNonLinearShellModels
    */
   public CmdMenu getToolGeoNonLinearShellModels() {
@@ -1094,6 +1126,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolGeoNonLinearSolidModels.
    * @return the toolGeoNonLinearSolidModels
    */
   public CmdMenu getToolGeoNonLinearSolidModels() {
@@ -1101,6 +1134,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolDynamicLinearFrameModels.
    * @return the toolDynamicLinearFrameModels
    */
   public CmdMenu getToolDynamicLinearFrameModels() {
@@ -1108,6 +1142,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolDynamicLinarPlaneModels.
    * @return the toolDynamicLinarPlaneModels
    */
   public CmdMenu getToolDynamicLinearPlaneModels() {
@@ -1115,6 +1150,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolDynamicLinearPlateModels.
    * @return the toolDynamicLinearPlateModels
    */
   public CmdMenu getToolDynamicLinearPlateModels() {
@@ -1122,6 +1158,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolDynamicLinearShellModels.
    * @return the toolDynamicLinearShellModels
    */
   public CmdMenu getToolDynamicLinearShellModels() {
@@ -1129,6 +1166,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns the toolDynamicLinearSolidModels.
    * @return the toolDynamicLinearSolidModels
    */
   public CmdMenu getToolDynamicLinearSolidModels() {
@@ -1136,6 +1174,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns ItemAnsysToInsaneFiles.
    * @return CmdMenu.
    */
   public CmdMenu getItemAnsysToInsaneFiles() {
@@ -1143,13 +1182,19 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Returns ItemAbaqusToInsaneFiles.
    * @return CmdMenu.
    */
   public CmdMenu getItemAbaqusToInsaneFiles() {
     return itemAbaqusToInsaneFiles;
   }
+  
+  public CmdMenu getItemGmshToInsane() {
+    return itemGmshToInsane;
+  }
 
   /**
+   * Returns ItemMeshlessnodes.
    * @return cmdMenu
    */
   public CmdMenu getItemMeshlessnodes() {
@@ -1157,6 +1202,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Sets ItemMeshlessnodes.
    * @param itemMeshlessnodes CmdMenu
    */
   public void setItemMeshlessnodes(CmdMenu itemMeshlessnodes) {
@@ -1164,6 +1210,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Sets ItemAnsysToInsaneFiles.
    * @param itemAnsysToInsaneFiles CmdMenu
    */
   public void setItemAnsysToInsaneFiles(CmdMenu itemAnsysToInsaneFiles) {
@@ -1171,13 +1218,19 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Sets ItemAbaqusToInsaneFiles.
    * @param itemAbaqusToInsaneFiles CmdMenu
    */
   public void setItemAbaqusToInsaneFiles(CmdMenu itemAbaqusToInsaneFiles) {
     InsaneInterface.itemAbaqusToInsaneFiles = itemAbaqusToInsaneFiles;
   }
+  
+  public void setItemGmshToInsane(CmdMenu itemGmshToInsane) {
+    InsaneInterface.itemGmshToInsane = itemGmshToInsane;
+  }
 
   /**
+   * Returns itemShowConsoleCheckBox.
    * @return itemShowConsoleCheckBox
    */
   public static CmdCheckBoxMenu getItemShowConsole() {
@@ -1185,6 +1238,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * Sets ItemShowConsole.
    * @param itemShowConsole itemShowConsole
    */
   public static void setItemShowConsole(CmdCheckBoxMenu itemShowConsole) {

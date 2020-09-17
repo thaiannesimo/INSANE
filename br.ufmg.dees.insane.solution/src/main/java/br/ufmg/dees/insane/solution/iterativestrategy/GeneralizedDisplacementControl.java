@@ -33,12 +33,10 @@ import java.util.HashMap;
 
 /**
  * A class defining a Generalized Displacement Control.
- * 
- * @author Jamile Fuina, Roque Pitangueira, Samuel Penna, Ramon Silva (mesh
- *         free)
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna, Ramon Silva (mesh free)
  * @since July 2005, last modified July 2013
  */
-public class GeneralizedDisplacementControl implements IterativeStrategy {
+public class GeneralizedDisplacementControl  extends IterativeStrategyAdapter  implements IterativeStrategy {
   private static final long serialVersionUID = 1L;
   private Step step;
   private double loadFactor;
@@ -57,22 +55,12 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
   public GeneralizedDisplacementControl() {
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
-   * @param map map
-   */
+  @Override
   public void setIterativeStrategy(HashMap<String, Object> map) {
     this.loadFactor = (Double) map.get(GeneralizedDisplacementControl.LOAD_FACTOR);
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
-   * @return keys
-   */
+  @Override
   public String[] getKeys() {
     String[] keys = new String[1];
     keys[0] = GeneralizedDisplacementControl.LOAD_FACTOR;
@@ -80,15 +68,14 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
   }
 
   /**
-   * @param loadFactor the displacement adopted to the Displacement Control
-   *          Strategy
+   * Constructor.
+   * @param loadFactor the displacement adopted to the Displacement Control Strategy
    */
   public GeneralizedDisplacementControl(double loadFactor) {
     this.loadFactor = loadFactor;
   }
 
   @Override
-
   public double getPredictor() {
     IVector xp = this.step.getDxp();
     int n = xp.getSize();
@@ -115,7 +102,6 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
   }
 
   @Override
-
   public double getCorrector() throws Exception {
     IVector unbalancedX = this.step.getDxq();
     IVector xp = this.step.getDxp();
@@ -129,31 +115,26 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
   }
 
   @Override
-
   public double getLoadFactor() {
     return loadFactor;
   }
 
   @Override
-
   public void setLoadFactor(double lf) {
     this.loadFactor = lf;
   }
 
   @Override
-
   public double getLambda() {
     return lambda;
   }
 
   @Override
-
   public void setStep(Step sp) {
     this.step = sp;
   }
 
   @Override
-
   public Step getStep() {
     return step;
   }

@@ -52,19 +52,18 @@ import java.util.TreeSet;
 
 /**
  * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F
- * partitioned in the form. <br>
- * 
+ * partitioned in the form.<br>
  * | Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
  * |-------|-------| |---| + |-------|-------| |---| + |-------|-------| |--| =
  * |--| - |--| <br>
  * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
  * 
- * or, when using the Lagrange Multipliers Constraint Imposition Method:
- * 
+ * <p></p>
+ * or, when using the Lagrange Multipliers Constraint Imposition Method: <br>
  * | Cuu | G | | Xu | |Rp | |Fp| <br>
  * |-------|-------| |-------| = |---| - |--| <br>
  * | G^T | 0 | |Lambda | |Qlm| |0 | <br>
- *
+ * 
  * @author Ramon Silva, Roque Pitangueira
  * @since September 2009, last modified October 2009
  */
@@ -147,15 +146,14 @@ public class MfreeAssembler extends FemAssembler {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDOF(this.getModel().getNumberOfNodes());
+      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDof(this.getModel().getNumberOfNodes());
       IMatrix glm = this.getGlm();
       kr.add(glm, 0, kSize);
       kr.add(glm.transpose3(), kSize, 0);
@@ -187,22 +185,47 @@ public class MfreeAssembler extends FemAssembler {
     for (int k = 0; k < listNodes.size(); k++) {
       node = listNodes.get(k);
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-        if (!node.nodeValuesContainsKey(Node.RESTRAINTS)
-            || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
-          this.setSizeOfXu(this.getSizeOfXu() + 1);
-          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
+        if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
+          /*
+           * Check if the dof is slave. If so, it is not numbered. Its number is
+           * assigned outside the first loop over the nodes, when all the other
+           * dofs have already been defined.
+           */
+          // TODO slave dofs are assumed to be externally unconstrained
+          if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF) || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) {
+            // No master-slave
+            this.setSizeOfXu(this.getSizeOfXu() + 1);
+            node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
+            this.setSizeOfX(this.getSizeOfX() + 1);
+          }
+          // Constrained dof
         } else {
           this.setSizeOfXp(this.getSizeOfXp() + 1);
           node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
+          this.setSizeOfX(this.getSizeOfX() + 1);
         }
-        this.setSizeOfX(this.getSizeOfX() + 1);
+      }
+    }
+
+    /*
+     * Slave dofs numbering. To each slave dof, the number of the correspondent
+     * master dof is assigned
+     */
+    for (int k = 0; k < listNodes.size(); k++) {
+      node = listNodes.get(k);
+      // Loop over the dofs of the selected node
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) == 0 && node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
+          String masterLabel = node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i);
+          int masterEq = this.getModel().getNode(masterLabel).getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, masterEq);
+        }
       }
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       Node boundaryNode;
-      Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel())
-          .getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
       while (boundaryNodes.hasNext()) {
         boundaryNode = boundaryNodes.next();
         for (int i = 0; i < boundaryNode.getNumberOfDegreesOfFreedom(); i++) {
@@ -234,8 +257,7 @@ public class MfreeAssembler extends FemAssembler {
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       Node boundaryNode;
-      Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel())
-          .getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
       while (boundaryNodes.hasNext()) {
         IntPointValues ipv = new IntPointValues();
         boundaryNode = boundaryNodes.next();
@@ -252,21 +274,22 @@ public class MfreeAssembler extends FemAssembler {
     this.getModel().init();
     this.numberEquations();
     this.initLoading();
+
     // Init Nitsche setup
-    // if
-    // (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)
-    // ) {
-    this.lookupNodeWithRestraints();
-    this.setMfreeEquations();
-    this.resetNodeRestraints();
-    // }
+
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
+      this.lookupNodeWithRestraints();
+      this.setMfreeEquations();
+      this.resetNodeRestraints();
+    }
+
   }
 
   /**
    * Numbers the equations of an Element.
    * <p>
    * <b><i>Method numberEquations() must have been previously called.</i></b>
-   * <p>
+   * </p>
    * Positive numbers are related to possible displacements.<br>
    * Negative numbers are related to restraints to that displacement.<br>
    * Zero is related to invalid displacement to that type of AnalysisModel.
@@ -281,25 +304,23 @@ public class MfreeAssembler extends FemAssembler {
     int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
     // If Element is a cell, loop over element's support domain.
     // Otherwise, loop over element's incidence.
-    if (e instanceof QuadrilateralCell || e instanceof HexahedralCell || e instanceof BarCell
-        || e instanceof TriangularCell || e instanceof NodalIntegrationCell) {
+    if (e instanceof QuadrilateralCell || e instanceof HexahedralCell || e instanceof BarCell || e instanceof TriangularCell || e instanceof NodalIntegrationCell) {
       MfreeNode node;
       Iterator<MfreeNode> nodes = e.getSupportDomain().iterator();
       int i = 0;
       while (nodes.hasNext()) {
         node = nodes.next();
         // int nDOF = node.getDofLables().getSize();
-        int nDOF = node.getNumberOfDegreesOfFreedom();
-        for (int j = 0; j < nDOF; j++) {
-          if (nDOF == this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1)) {
-            equations[j + i] = node.getNodeValues(Node.EQUATIONS)
-                .getIntPointValue(node.getGlobalDOFIndexes().getIntPointValue(j));
+        int nDof = node.getNumberOfDegreesOfFreedom();
+        for (int j = 0; j < nDof; j++) {
+          if (nDof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
+            equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDofIndexes().getIntPointValue(j));
 
           } else {
             equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
           }
         }
-        i += nDOF;
+        i += nDof;
       }
     } else {
       equations = super.getElementEquations(e);
@@ -312,7 +333,7 @@ public class MfreeAssembler extends FemAssembler {
    * Multipliers.
    * <p>
    * <b><i>Method numberEquations() must have been previously called.</i></b>
-   * <p>
+   * </p>
    * Positive numbers are related to possible displacements.<br>
    * There is no negative numbers in Mesh Free Methods with Lagrange
    * Multipliers.<br>
@@ -321,8 +342,8 @@ public class MfreeAssembler extends FemAssembler {
    * @param e The Boundary Element
    * @return The Boundary Element equations
    */
-  protected int[] getFEMElementEquations(Element e) {
-    int[] equations = new int[e.getGlobalAnalysisModel().getNumberOfDOF(e.getShape().getNumberOfNodes())];
+  protected int[] getFemElementEquations(Element e) {
+    int[] equations = new int[e.getGlobalAnalysisModel().getNumberOfDof(e.getShape().getNumberOfNodes())];
     int i = 0;
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
@@ -330,16 +351,15 @@ public class MfreeAssembler extends FemAssembler {
       Iterator<ElementNode> boundaryNodes = e.getIncidence().iterator();
       while (boundaryNodes.hasNext()) {
         boundaryMfreeNode = boundaryNodes.next().getMfreeNode();
-        int dOF = boundaryMfreeNode.getNumberOfDegreesOfFreedom();
-        for (int j = 0; j < dOF; j++) {
-          if (dOF == this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1)) {
-            equations[j + i] = boundaryMfreeNode.getNodeValues(Node.EQUATIONS)
-                .getIntPointValue(boundaryMfreeNode.getGlobalDOFIndexes().getIntPointValue(j));
+        int dof = boundaryMfreeNode.getNumberOfDegreesOfFreedom();
+        for (int j = 0; j < dof; j++) {
+          if (dof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
+            equations[j + i] = boundaryMfreeNode.getNodeValues(Node.EQUATIONS).getIntPointValue(boundaryMfreeNode.getGlobalDofIndexes().getIntPointValue(j));
           } else {
             equations[j + i] = boundaryMfreeNode.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
           }
         }
-        i += dOF;
+        i += dof;
       }
     }
     return equations;
@@ -358,8 +378,7 @@ public class MfreeAssembler extends FemAssembler {
       node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
     }
 
-    Iterator<MfreeNode> boundaryNodes = ((MfreeModel) this.getModel())
-        .getMfreeBoundaryNodesList(MfreeModel.NATURAL_BOUNDARIES).iterator();
+    Iterator<MfreeNode> boundaryNodes = ((MfreeModel) this.getModel()).getMfreeBoundaryNodesList(MfreeModel.NATURAL_BOUNDARIES).iterator();
     while (boundaryNodes.hasNext()) {
       Node boundaryNode = boundaryNodes.next();
       DoublePointValues dualVar = new DoublePointValues();
@@ -368,8 +387,7 @@ public class MfreeAssembler extends FemAssembler {
       }
       boundaryNode.setNodeValues(Node.DUAL_VARIABLE, dualVar);
     }
-    boundaryNodes = ((MfreeModel) this.getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES)
-        .iterator();
+    boundaryNodes = ((MfreeModel) this.getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
     while (boundaryNodes.hasNext()) {
       Node boundaryNode = boundaryNodes.next();
       DoublePointValues dualVar = new DoublePointValues();
@@ -407,14 +425,12 @@ public class MfreeAssembler extends FemAssembler {
       node.assignInitialState();
     }
 
-    Iterator<MfreeNode> iteratorBoundaryNode = ((MfreeModel) getModel())
-        .getMfreeBoundaryNodesList(MfreeModel.NATURAL_BOUNDARIES).iterator();
+    Iterator<MfreeNode> iteratorBoundaryNode = ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.NATURAL_BOUNDARIES).iterator();
     while (iteratorBoundaryNode.hasNext()) {
       Node boundaryNode = iteratorBoundaryNode.next();
       boundaryNode.assignInitialState();
     }
-    iteratorBoundaryNode = ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES)
-        .iterator();
+    iteratorBoundaryNode = ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
     while (iteratorBoundaryNode.hasNext()) {
       Node boundaryNode = iteratorBoundaryNode.next();
       boundaryNode.assignInitialState();
@@ -426,14 +442,12 @@ public class MfreeAssembler extends FemAssembler {
       cell.assignInitialState();
     }
 
-    Iterator<Element> iteratorBoundaryCell = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.NATURAL_BOUNDARIES).iterator();
+    Iterator<Element> iteratorBoundaryCell = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.NATURAL_BOUNDARIES).iterator();
     while (iteratorBoundaryCell.hasNext()) {
       Element boundaryCell = iteratorBoundaryCell.next();
       boundaryCell.assignInitialState();
     }
-    iteratorBoundaryCell = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES)
-        .iterator();
+    iteratorBoundaryCell = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
     while (iteratorBoundaryCell.hasNext()) {
       Element boundaryCell = iteratorBoundaryCell.next();
       boundaryCell.assignInitialState();
@@ -470,15 +484,14 @@ public class MfreeAssembler extends FemAssembler {
     }
 
     if (!(this.getModel().getConstraintImpositionMethod().equals(""))) {
-      ListIterator<Element> boundaryElements = ((MfreeModel) getModel())
-          .getMfreeBoundaryElementsList(MfreeModel.NATURAL_BOUNDARIES).listIterator();
+      ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.NATURAL_BOUNDARIES).listIterator();
       while (boundaryElements.hasNext()) {
         Element boundaryElement = boundaryElements.next();
-        int nDOF = boundaryElement.getNumberOfDegreesOfFreedom();
+        int nDof = boundaryElement.getNumberOfDegreesOfFreedom();
         int[] redEquations = getElementEquations(boundaryElement);
         IVector e = boundaryElement.getE();
 
-        for (int i = 0; i < nDOF; i++) {
+        for (int i = 0; i < nDof; i++) {
           int a = redEquations[i];
           if (a > 0) {
             efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
@@ -594,8 +607,7 @@ public class MfreeAssembler extends FemAssembler {
         MfreeNode node = nodes.next();
         if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE) && node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
           for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-            double value = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i)
-                + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
+            double value = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
             ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).setPointValueAsDouble(i, value);
           }
         }
@@ -655,8 +667,7 @@ public class MfreeAssembler extends FemAssembler {
           // node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i,
           // xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)
           // - 1));
-          node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i,
-              node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
+          node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
         } else {
           // node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i,
           // 0.0);
@@ -669,13 +680,11 @@ public class MfreeAssembler extends FemAssembler {
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       MfreeNode restNode;
-      Iterator<MfreeNode> restNodes = ((MfreeModel) getModel())
-          .getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> restNodes = ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
       while (restNodes.hasNext()) {
         restNode = restNodes.next();
         for (int i = 0; i < restNode.getNumberOfDegreesOfFreedom(); i++) {
-          restNode.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i,
-              xu.getElement(restNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          restNode.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(restNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
         }
       }
     }
@@ -701,8 +710,7 @@ public class MfreeAssembler extends FemAssembler {
           // node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i,
           // xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)
           // - 1));
-          node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).setPointValueAsDouble(i,
-              xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
         } else {
           // node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i,
           // 0.0);
@@ -715,13 +723,11 @@ public class MfreeAssembler extends FemAssembler {
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       MfreeNode restNode;
-      Iterator<MfreeNode> restNodes = ((MfreeModel) getModel())
-          .getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> restNodes = ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
       while (restNodes.hasNext()) {
         restNode = restNodes.next();
         for (int i = 0; i < restNode.getNumberOfDegreesOfFreedom(); i++) {
-          restNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).setPointValueAsDouble(i,
-              xu.getElement(restNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          restNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(restNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
         }
       }
     }
@@ -795,17 +801,15 @@ public class MfreeAssembler extends FemAssembler {
 
   @Override
   public void setXu(IVector xu) {
-    IVector u = this.getXuFromMLS(xu);
+    IVector u = this.getXuFromMls(xu);
     MfreeNode node;
     Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
     while (nodes.hasNext()) {
       node = nodes.next();
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
         if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-          node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i,
-              u.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
-          node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i,
-              xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, u.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
           // node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i,
           // xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)
           // - 1));
@@ -829,8 +833,7 @@ public class MfreeAssembler extends FemAssembler {
         } catch (Exception e) {
           e.printStackTrace();
         }
-        for (int i = 0; i < ((NodalIntegrationCell) node.getNodalIntegrationCell()).getAnalysisModel()
-            .getNumberOfInternalVariables(); ++i) {
+        for (int i = 0; i < ((NodalIntegrationCell) node.getNodalIntegrationCell()).getAnalysisModel().getNumberOfInternalVariables(); ++i) {
           node.getNodeValues(MfreeNode.MFREE_NODAL_STRAINS).setPointValueAsDouble(i, strains.getElement(i, 0));
         }
         for (int i = 0; i < node.getNodalIntegrationCell().getAnalysisModel().getNumberOfDualInternalVariables(); ++i) {
@@ -841,24 +844,22 @@ public class MfreeAssembler extends FemAssembler {
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       MfreeNode boundaryNode;
-      Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel())
-          .getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
       while (boundaryNodes.hasNext()) {
         boundaryNode = boundaryNodes.next();
         for (int i = 0; i < boundaryNode.getNumberOfDegreesOfFreedom(); i++) {
-          boundaryNode.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i,
-              xu.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
-          boundaryNode.getNodeValues(MfreeNode.STATE_VARIABLE).setPointValueAsDouble(i,
-              u.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          boundaryNode.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, xu.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          boundaryNode.getNodeValues(MfreeNode.STATE_VARIABLE).setPointValueAsDouble(i, u.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
         }
       }
     }
   }
 
   /**
-   * Evaluates the specified State Variables according to the mesh free
-   * approach.
    * <p>
+   * <b><i>Evaluates the specified State Variables according to the mesh free
+   * approach.</i></b>
+   * </p>
    * The data in input vector must be stored in the same order of equations.<br>
    * Ex.: Xu[0] is related to equation 1.
    * 
@@ -866,7 +867,7 @@ public class MfreeAssembler extends FemAssembler {
    * @return u A IVector containing the state variables evaluated according to
    *         the mesh free approach.
    */
-  public IVector getXuFromMLS(IVector xu) {
+  public IVector getXuFromMls(IVector xu) {
     IVector mlsDisplacement = new IVector(xu.getSize());
     MfreeNode node;
     Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
@@ -875,8 +876,8 @@ public class MfreeAssembler extends FemAssembler {
     while (nodes.hasNext()) {
       node = nodes.next();
       if (node.getNumberOfDegreesOfFreedom() == 0) {
-        System.out.println(" *** Node: " + node.getLabel() + " " + node.getDofLables().getStringPointValue(0) + ", "
-            + node.getDofLables().getStringPointValue(1) + " [nDOF = " + node.getNumberOfDegreesOfFreedom() + "]");
+        System.out.println(" *** Node: " + node.getLabel() + " " + node.getDofLabels().getStringPointValue(0) + ", " + node.getDofLabels().getStringPointValue(1) + " [nDOF = "
+            + node.getNumberOfDegreesOfFreedom() + "]");
       }
       Element couplingElement = node.getConnectedElement();
       IMatrix aux = null;
@@ -888,9 +889,8 @@ public class MfreeAssembler extends FemAssembler {
       }
       IVector phi = new IVector(aux.getNumCol());
       aux.getRow(0, phi);
-      IMatrix xuDOF = new IMatrix(node.getNumberOfDegreesOfFreedom(), node.getSupportDomain().size());
-      IVector dFEM = new IVector(node.getNumberOfDegreesOfFreedom());
-      IVector x = new IVector(node.getNumberOfDegreesOfFreedom());
+      IMatrix xuDof = new IMatrix(node.getNumberOfDegreesOfFreedom(), node.getSupportDomain().size());
+      IVector dFem = new IVector(node.getNumberOfDegreesOfFreedom());
       Iterator<MfreeNode> sdNodes = node.getSupportDomain().iterator();
       int countNodes = 0;
       int numEq = 0;
@@ -899,23 +899,22 @@ public class MfreeAssembler extends FemAssembler {
         for (int i = 0; i < suppNode.getNumberOfDegreesOfFreedom(); i++) {
           numEq = suppNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (numEq > 0) {
-            xuDOF.setElement(i, countNodes, xu.getElement(numEq - 1));
+            xuDof.setElement(i, countNodes, xu.getElement(numEq - 1));
           } else {
-            xuDOF.setElement(i, countNodes, 0.0);
+            xuDof.setElement(i, countNodes, 0.0);
           }
         }
         countNodes++;
       }
 
       IVector d = new IVector(node.getNumberOfDegreesOfFreedom());
-      d.mul(xuDOF, phi);
+      d.mul(xuDof, phi);
 
       if (couplingElement != null) {
         double[] naturalCoords = couplingElement.getNaturalCoords(node.getPoint()).getCoords();
         IMatrix cartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
-        IVector femShapeFunction = couplingElement.getShape().getShapeFunction(naturalCoords,
-            cartesianNodalCoordsMatrix);
-        IMatrix femDOF = new IMatrix(node.getNumberOfDegreesOfFreedom(), femShapeFunction.getSize());
+        IVector femShapeFunction = couplingElement.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix femDof = new IMatrix(node.getNumberOfDegreesOfFreedom(), femShapeFunction.getSize());
 
         for (int j = 0; j < couplingElement.getIncidence().size(); j++) {
           Node incNode = couplingElement.getIncidence().get(j);
@@ -925,17 +924,18 @@ public class MfreeAssembler extends FemAssembler {
           for (int i = 0; i < incNode.getNumberOfDegreesOfFreedom(); i++) {
             numEq = incNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
             if (numEq > 0) {
-              femDOF.setElement(i, j, xu.getElement(numEq - 1));
+              femDof.setElement(i, j, xu.getElement(numEq - 1));
             } else {
-              femDOF.setElement(i, j, 0.0);
+              femDof.setElement(i, j, 0.0);
             }
           }
         }
-        dFEM.mul(femDOF, femShapeFunction);
+        dFem.mul(femDof, femShapeFunction);
 
       }
 
-      x.add(d, dFEM);
+      IVector x = new IVector(node.getNumberOfDegreesOfFreedom());
+      x.add(d, dFem);
 
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
         if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
@@ -945,9 +945,8 @@ public class MfreeAssembler extends FemAssembler {
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      int boundaryEquations = Math.abs(this.getSizeOfXu()
-          - ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size()
-              * this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1));
+      int boundaryEquations = Math
+          .abs(this.getSizeOfXu() - ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size() * this.getModel().getGlobalAnalysisModel().getNumberOfDof(1));
       for (int i = boundaryEquations; i < getSizeOfXu(); i++) {
         mlsDisplacement.setElement(i, xu.getElement(i));
       }
@@ -975,8 +974,7 @@ public class MfreeAssembler extends FemAssembler {
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel())
-          .getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
       MfreeNode boundaryNode;
       while (boundaryNodes.hasNext()) {
         boundaryNode = boundaryNodes.next();
@@ -1004,21 +1002,25 @@ public class MfreeAssembler extends FemAssembler {
     Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
     MfreeNode node;
     int j = 0;
+    int k = 0;
     while (nodes.hasNext()) {
       node = nodes.next();
       if (node.nodeValuesContainsKey(MfreeNode.MLS_PARAMETERS)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-            aux.setElement(j, node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
-            j++;
+          k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (k > 0) {
+            aux.setElement(k - 1, node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
           }
+          // if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+          // aux.setElement(j,
+          // node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
+          // j++;
         }
       }
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel())
-          .getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
       MfreeNode boundaryNode;
       while (boundaryNodes.hasNext()) {
         boundaryNode = boundaryNodes.next();
@@ -1046,23 +1048,20 @@ public class MfreeAssembler extends FemAssembler {
       if (node.nodeValuesContainsKey(MfreeNode.MLS_PARAMETERS)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-            node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i,
-                xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+            node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
           }
         }
       }
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel())
-          .getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
+      Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
       MfreeNode boundaryNode;
       while (boundaryNodes.hasNext()) {
         boundaryNode = boundaryNodes.next();
         if (boundaryNode.nodeValuesContainsKey(MfreeNode.MLS_PARAMETERS)) {
           for (int i = 0; i < boundaryNode.getNumberOfDegreesOfFreedom(); i++) {
-            boundaryNode.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i,
-                xu.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+            boundaryNode.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, xu.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
           }
         }
       }
@@ -1101,8 +1100,7 @@ public class MfreeAssembler extends FemAssembler {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
             pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
-                pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1)
-                    + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+                pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
           }
         }
       }
@@ -1233,15 +1231,14 @@ public class MfreeAssembler extends FemAssembler {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDOF(this.getModel().getNumberOfNodes());
+      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDof(this.getModel().getNumberOfNodes());
       IMatrix glm = this.getGlm();
       kr.add(glm, 0, kSize);
       kr.add(glm.transpose3(), kSize, 0);
@@ -1377,15 +1374,14 @@ public class MfreeAssembler extends FemAssembler {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDOF(this.getModel().getNumberOfNodes());
+      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDof(this.getModel().getNumberOfNodes());
       IMatrix glm = this.getGlm();
       kr.add(glm, 0, kSize);
       kr.add(glm.transpose3(), kSize, 0);
@@ -1429,17 +1425,16 @@ public class MfreeAssembler extends FemAssembler {
     double penaltyFactor = ((MfreeModel) this.getModel()).getPenaltyParameter();
 
     IMatrix kpm = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    ListIterator<Element> boundaryElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
 
     while (boundaryElements.hasNext()) {
       Element element = boundaryElements.next();
-      int nDOF = element.getNumberOfDegreesOfFreedom();
+      int nDof = element.getNumberOfDegreesOfFreedom();
       int[] redEquations = this.getElementEquations(element);
       IMatrix cpm = element.getCpm();
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
-        for (int j = 0; j < nDOF; j++) {
+        for (int j = 0; j < nDof; j++) {
           int b = redEquations[j];
           if (a > 0 && b > 0) {
             kpm.setElement(a - 1, b - 1, kpm.getElement(a - 1, b - 1) + cpm.getElement(i, j));
@@ -1465,18 +1460,17 @@ public class MfreeAssembler extends FemAssembler {
     double penaltyFactor = ((MfreeModel) this.getModel()).getPenaltyParameter();
 
     IMatrix kpn = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    ListIterator<Element> boundaryElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
     boolean[] freeDof = this.getMfreeDof();
 
     while (boundaryElements.hasNext()) {
       Element element = boundaryElements.next();
-      int nDOF = element.getNumberOfDegreesOfFreedom();
+      int nDof = element.getNumberOfDegreesOfFreedom();
       int[] redEquations = this.getElementEquations(element);
       IMatrix cpn = element.getCpn();
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
-        for (int j = 0; j < nDOF; j++) {
+        for (int j = 0; j < nDof; j++) {
           int b = redEquations[j];
           if (a > 0 && b > 0 && freeDof[a - 1] && freeDof[b - 1]) {
             kpn.setElement(a - 1, b - 1, kpn.getElement(a - 1, b - 1) + cpn.getElement(i, j));
@@ -1501,18 +1495,17 @@ public class MfreeAssembler extends FemAssembler {
    */
   protected IMatrix getCnm() throws Exception {
     IMatrix kcm = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    ListIterator<Element> boundaryElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
     boolean[] freeDof = this.getMfreeDof();
 
     while (boundaryElements.hasNext()) {
       Element element = boundaryElements.next();
-      int nDOF = element.getNumberOfDegreesOfFreedom();
+      int nDof = element.getNumberOfDegreesOfFreedom();
       int[] redEquations = this.getElementEquations(element);
       IMatrix cnm = element.getCnm();
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
-        for (int j = 0; j < nDOF; j++) {
+        for (int j = 0; j < nDof; j++) {
           int b = redEquations[j];
           if (a > 0 && b > 0 && freeDof[a - 1] && freeDof[b - 1]) {
             kcm.setElement(a - 1, b - 1, kcm.getElement(a - 1, b - 1) - cnm.getElement(i, j));
@@ -1536,18 +1529,17 @@ public class MfreeAssembler extends FemAssembler {
    */
   protected IMatrix getIncrementalCnm() throws Exception {
     IMatrix kcm = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    ListIterator<Element> boundaryElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
     boolean[] freeDof = this.getMfreeDof();
 
     while (boundaryElements.hasNext()) {
       Element element = boundaryElements.next();
-      int nDOF = element.getNumberOfDegreesOfFreedom();
+      int nDof = element.getNumberOfDegreesOfFreedom();
       int[] redEquations = this.getElementEquations(element);
       IMatrix cnm = element.getIncrementalCnm();
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
-        for (int j = 0; j < nDOF; j++) {
+        for (int j = 0; j < nDof; j++) {
           int b = redEquations[j];
           if (a > 0 && b > 0 && freeDof[a - 1] && freeDof[b - 1]) {
             kcm.setElement(a - 1, b - 1, kcm.getElement(a - 1, b - 1) - cnm.getElement(i, j));
@@ -1570,18 +1562,17 @@ public class MfreeAssembler extends FemAssembler {
    */
   protected IMatrix getTotalCnm() throws Exception {
     IMatrix kcm = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    ListIterator<Element> boundaryElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
     boolean[] freeDof = this.getMfreeDof();
 
     while (boundaryElements.hasNext()) {
       Element element = boundaryElements.next();
-      int nDOF = element.getNumberOfDegreesOfFreedom();
+      int nDof = element.getNumberOfDegreesOfFreedom();
       int[] redEquations = this.getElementEquations(element);
       IMatrix cnm = element.getTotalCnm();
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
-        for (int j = 0; j < nDOF; j++) {
+        for (int j = 0; j < nDof; j++) {
           int b = redEquations[j];
           if (a > 0 && b > 0 && freeDof[a - 1] && freeDof[b - 1]) {
             kcm.setElement(a - 1, b - 1, kcm.getElement(a - 1, b - 1) - cnm.getElement(i, j));
@@ -1603,27 +1594,23 @@ public class MfreeAssembler extends FemAssembler {
    * @throws Exception An exception can be thrown
    */
   protected IMatrix getGlm() throws Exception {
-    int femDOF = ((MfreeModel) this.getModel()).getGlobalAnalysisModel().getNumberOfDOF(
-        ((MfreeModel) this.getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size());
-    int mfDOF = ((MfreeModel) this.getModel()).getGlobalAnalysisModel()
-        .getNumberOfDOF(((MfreeModel) this.getModel()).getMfreeNodesList().size());
-    IMatrix glm = new IMatrix(mfDOF, femDOF);
-    ListIterator<Element> elements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    int femDof = ((MfreeModel) this.getModel()).getGlobalAnalysisModel().getNumberOfDof(((MfreeModel) this.getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size());
+    int mfDof = ((MfreeModel) this.getModel()).getGlobalAnalysisModel().getNumberOfDof(((MfreeModel) this.getModel()).getMfreeNodesList().size());
+    IMatrix glm = new IMatrix(mfDof, femDof);
+    ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
 
     while (elements.hasNext()) {
       Element boundaryElement = elements.next();
       int[] redEquations = this.getElementEquations(boundaryElement);
-      int[] boundaryElementEquations = this.getFEMElementEquations(boundaryElement);
-      int femElementDOF = boundaryElement.getAnalysisModel()
-          .getNumberOfDOF(boundaryElement.getShape().getNumberOfNodes());
-      int mFreeElementdOF = boundaryElement.getNumberOfDegreesOfFreedom();
+      int[] boundaryElementEquations = this.getFemElementEquations(boundaryElement);
+      int femElementDof = boundaryElement.getAnalysisModel().getNumberOfDof(boundaryElement.getShape().getNumberOfNodes());
+      int mFreeElementDof = boundaryElement.getNumberOfDegreesOfFreedom();
       IMatrix g = boundaryElement.getGlm();
 
-      for (int i = 0; i < mFreeElementdOF; i++) {
+      for (int i = 0; i < mFreeElementDof; i++) {
         int a = redEquations[i];
-        for (int j = 0; j < femElementDOF; j++) {
-          int b = boundaryElementEquations[j] - mfDOF;
+        for (int j = 0; j < femElementDof; j++) {
+          int b = boundaryElementEquations[j] - mfDof;
           if (a > 0 && b > 0) {
             glm.setElement(a - 1, b - 1, glm.getElement(a - 1, b - 1) - g.getElement(i, j));
           }
@@ -1645,16 +1632,15 @@ public class MfreeAssembler extends FemAssembler {
    */
   public IVector getQlm() throws Exception {
     IVector qlm = new IVector(this.getSizeOfXu());
-    ListIterator<Element> restElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> restElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
 
     while (restElements.hasNext()) {
       Element restElement = restElements.next();
-      int nDOF = restElement.getGlobalAnalysisModel().getNumberOfDOF(restElement.getShape().getNumberOfNodes());
-      int[] restElementEquations = getFEMElementEquations(restElement);
+      int nDof = restElement.getGlobalAnalysisModel().getNumberOfDof(restElement.getShape().getNumberOfNodes());
+      int[] restElementEquations = getFemElementEquations(restElement);
       IVector q = restElement.getQlm();
 
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = restElementEquations[i];
         if (a > 0) {
           qlm.setElement(a - 1, qlm.getElement(a - 1) + q.getElement(i));
@@ -1674,16 +1660,15 @@ public class MfreeAssembler extends FemAssembler {
    */
   public IVector getRpm() throws Exception {
     IVector rpm = new IVector(this.getSizeOfXu());
-    ListIterator<Element> restElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> restElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
 
     while (restElements.hasNext()) {
       Element restElement = restElements.next();
-      int nDOF = restElement.getNumberOfDegreesOfFreedom();
+      int nDof = restElement.getNumberOfDegreesOfFreedom();
       int[] redEquations = getElementEquations(restElement);
       IVector r = restElement.getRpm();
 
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
         if (a > 0) {
           rpm.setElement(a - 1, rpm.getElement(a - 1) + r.getElement(i));
@@ -1704,17 +1689,16 @@ public class MfreeAssembler extends FemAssembler {
    */
   public IVector getRNm() throws Exception {
     IVector rN = new IVector(this.getSizeOfXu());
-    ListIterator<Element> restElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> restElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
     boolean[] freeDof = this.getMfreeDof();
 
     while (restElements.hasNext()) {
       Element restElement = restElements.next();
-      int nDOF = restElement.getNumberOfDegreesOfFreedom();
+      int nDof = restElement.getNumberOfDegreesOfFreedom();
       int[] redEquations = getElementEquations(restElement);
       IVector r = restElement.getRNm();
 
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
         if (a > 0 && freeDof[a - 1]) {
           rN.setElement(a - 1, rN.getElement(a - 1) + r.getElement(i));
@@ -1736,17 +1720,16 @@ public class MfreeAssembler extends FemAssembler {
    */
   public IVector getRNmComplementary() throws Exception {
     IVector rN = new IVector(this.getSizeOfXu());
-    ListIterator<Element> restElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> restElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
     boolean[] freeDof = this.getMfreeDof();
 
     while (restElements.hasNext()) {
       Element restElement = restElements.next();
-      int nDOF = restElement.getNumberOfDegreesOfFreedom();
+      int nDof = restElement.getNumberOfDegreesOfFreedom();
       int[] redEquations = getElementEquations(restElement);
       IVector r = restElement.getRNmComplementary();
 
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
         if (a > 0 && freeDof[a - 1]) {
           rN.setElement(a - 1, rN.getElement(a - 1) - r.getElement(i));
@@ -1767,17 +1750,16 @@ public class MfreeAssembler extends FemAssembler {
    */
   public IVector getIncrementalRNmComplementary() throws Exception {
     IVector rN = new IVector(this.getSizeOfXu());
-    ListIterator<Element> restElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> restElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
     boolean[] freeDof = this.getMfreeDof();
 
     while (restElements.hasNext()) {
       Element restElement = restElements.next();
-      int nDOF = restElement.getNumberOfDegreesOfFreedom();
+      int nDof = restElement.getNumberOfDegreesOfFreedom();
       int[] redEquations = getElementEquations(restElement);
       IVector r = restElement.getIncrementalRNmComplementary();
 
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
         if (a > 0 && freeDof[a - 1]) {
           rN.setElement(a - 1, rN.getElement(a - 1) - r.getElement(i));
@@ -1797,17 +1779,16 @@ public class MfreeAssembler extends FemAssembler {
    */
   public IVector getTotalRNmComplementary() throws Exception {
     IVector rN = new IVector(this.getSizeOfXu());
-    ListIterator<Element> restElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> restElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
     boolean[] freeDof = this.getMfreeDof();
 
     while (restElements.hasNext()) {
       Element restElement = restElements.next();
-      int nDOF = restElement.getNumberOfDegreesOfFreedom();
+      int nDof = restElement.getNumberOfDegreesOfFreedom();
       int[] redEquations = getElementEquations(restElement);
       IVector r = restElement.getTotalRNmComplementary();
 
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
         if (a > 0 && freeDof[a - 1]) {
           rN.setElement(a - 1, rN.getElement(a - 1) - r.getElement(i));
@@ -1818,13 +1799,15 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * getSizeOfLambdaVector.
+   * 
    * @return The size of the Lagrange Multipliers Vector (Lambda).
    */
   public int getSizeOfLambdaVector() {
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(MfreeModel.LAGRANGE_MULTIPLIERS)) {
       MfreeModel m = (MfreeModel) this.getModel();
       int i = m.getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size();
-      int j = m.getGlobalAnalysisModel().getNumberOfDOF(i);
+      int j = m.getGlobalAnalysisModel().getNumberOfDof(i);
       return j;
     } else {
       return 0;
@@ -1832,6 +1815,8 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * getSizeOfXuMinusLambda.
+   * 
    * @return The size of Xu minus Lambda.
    */
   public int getSizeOfXuMinusLambda() {
@@ -1883,25 +1868,25 @@ public class MfreeAssembler extends FemAssembler {
    * When using the Lagrange Multiplier Constraint Imposition Method there are
    * two parts of each system's vectors: one part that refers only to physical
    * nodes and other part that refers to non-physical nodes. This method reduces
-   * the incoming complete vector (physical + non-physical terms) to a vetor
-   * that refers only to nom-physical nodes. Originally writed for the error
-   * estimative in physically non-linear problens.
+   * the incoming complete vector (physical + non-physical terms) to a vector
+   * that refers only to non-physical nodes. Originally written for the error
+   * estimative in physically non-linear problems.
    * 
    * @param v The incoming complete vector (physical + non-physical terms) to be
    *          reduced;
-   * @return The part of the vector that refers only to nom-physical nodes.
+   * @return The part of the vector that refers only to non-physical nodes.
    */
   public IVector getNonPhysicalVector(IVector v) {
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(MfreeModel.LAGRANGE_MULTIPLIERS)) {
       int j = 0;
       int s = this.getSizeOfLambdaVector();
       int p = this.getSizeOfXuMinusLambda();
-      IVector vNP = new IVector(s);
+      IVector vNp = new IVector(s);
       for (int i = p; i < p + s; ++i) {
-        vNP.setElement(j, v.getElement(i));
+        vNp.setElement(j, v.getElement(i));
         ++j;
       }
-      return vNP;
+      return vNp;
     } else {
       return v;
     }
@@ -1929,6 +1914,7 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * getCpenalty.
    * 
    * @return The discrete "stiffness" penalty matrix beta Mt.M.
    */
@@ -1946,6 +1932,7 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * getConstraintMatrix.
    * 
    * @param bn the list of restrained nodes.
    * @return M the constraint matrix.
@@ -1983,8 +1970,7 @@ public class MfreeAssembler extends FemAssembler {
    */
   protected void lookupNodeWithRestraints() {
 
-    ListIterator<Element> boundaryElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
 
     // A list with nodes attached to boundary line elements
     TreeSet<MfreeNode> bNodes = new TreeSet<MfreeNode>();
@@ -2090,6 +2076,8 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * Returns the matrix M.
+   * 
    * @return the matrix M
    */
   public IMatrix getMatrixM() {
@@ -2097,6 +2085,8 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * Sets the matrix M.
+   * 
    * @param matM the matrix M to set
    */
   public void setMatrixM(IMatrix matM) {
@@ -2104,6 +2094,8 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * Returns the restrainedNodes.
+   * 
    * @return the restrainedNodes
    */
   public ArrayList<MfreeNode> getRestrainedNodes() {
@@ -2111,6 +2103,8 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * Sets the restrainedNodes.
+   * 
    * @param restrainedNodes the restrainedNodes to set
    */
   public void setRestrainedNodes(ArrayList<MfreeNode> restrainedNodes) {
@@ -2118,6 +2112,8 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * Returns the mfreeDof.
+   * 
    * @return the mfreeDof
    */
   public boolean[] getMfreeDof() {
@@ -2125,6 +2121,8 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * Sets the mfreeDof.
+   * 
    * @param mfreeDof the mfreeDof to set
    */
   public void setMfreeDof(boolean[] mfreeDof) {
@@ -2132,6 +2130,8 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * Returns the numNitscheDof.
+   * 
    * @return the numNitscheDof
    */
   public int getNumNitscheDof() {
@@ -2139,9 +2139,12 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * Sets the numNitscheDof.
+   * 
    * @param numNitscheDof the numNitscheDof to set
    */
   public void setNumNitscheDof(int numNitscheDof) {
     this.numNitscheDof = numNitscheDof;
   }
+
 }

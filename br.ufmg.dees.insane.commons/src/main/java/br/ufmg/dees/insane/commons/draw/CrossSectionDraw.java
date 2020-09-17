@@ -40,7 +40,6 @@ import java.util.LinkedList;
 
 /**
  * This class is extended by every draw that represents a cross section.
- * 
  * @author Debora Cordeiro
  * @since 2008
  */
@@ -55,7 +54,6 @@ public class CrossSectionDraw extends Draw {
 
   /**
    * This method obtains a list of points from a vertices list.
-   * 
    * @param verticesList the vertices list.
    * @return pointsList the points list.
    */
@@ -108,6 +106,7 @@ public class CrossSectionDraw extends Draw {
   }
 
   /**
+   * Returns the colorL.
    * @return the colorL
    */
   public Color getColorL() {
@@ -115,6 +114,7 @@ public class CrossSectionDraw extends Draw {
   }
 
   /**
+   * Sets the colorL.
    * @param colorL the colorL to set
    */
   public void setColorL(Color colorL) {
@@ -122,6 +122,7 @@ public class CrossSectionDraw extends Draw {
   }
 
   /**
+   * Returns the colorB.
    * @return the colorB
    */
   public Color getColorB() {
@@ -129,6 +130,7 @@ public class CrossSectionDraw extends Draw {
   }
 
   /**
+   * Sets the colorB.
    * @param colorB the colorB to set
    */
   public void setColorB(Color colorB) {
@@ -136,6 +138,7 @@ public class CrossSectionDraw extends Draw {
   }
 
   /**
+   * Returns the pointsList.
    * @return the pointsList
    */
   public ArrayList<IPoint3d> getPointsList() {
@@ -143,6 +146,7 @@ public class CrossSectionDraw extends Draw {
   }
 
   /**
+   * Sets the pointsList.
    * @param pointsList the pointsList to set
    */
   public void setPointsList(ArrayList<IPoint3d> pointsList) {
@@ -150,6 +154,7 @@ public class CrossSectionDraw extends Draw {
   }
 
   /**
+   * Returns the verticesList.
    * @return the verticesList
    */
   public LinkedList<Vertex> getVerticesList() {
@@ -157,6 +162,7 @@ public class CrossSectionDraw extends Draw {
   }
 
   /**
+   * Sets the verticesList.
    * @param verticesList the verticesList to set
    */
   public void setVerticesList(LinkedList<Vertex> verticesList) {
@@ -164,6 +170,7 @@ public class CrossSectionDraw extends Draw {
   }
 
   /**
+   * Returns the colorSelected.
    * @return the colorSelected
    */
   public Color getColorSelected() {
@@ -171,6 +178,7 @@ public class CrossSectionDraw extends Draw {
   }
 
   /**
+   * Sets the colorSelected.
    * @param colorSelected the colorSelected to set
    */
   public void setColorSelected(Color colorSelected) {

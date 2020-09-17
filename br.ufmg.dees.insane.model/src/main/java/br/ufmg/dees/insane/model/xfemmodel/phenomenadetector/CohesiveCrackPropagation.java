@@ -37,8 +37,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.ListIterator;
 
 /**
+ * CohesiveCrackPropagation.
  * @author Kelson Wolff
- * 
  */
 public class CohesiveCrackPropagation extends PhenomenaDetector {
 
@@ -60,6 +60,7 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
   }
 
   /**
+   * getTensileStrength.
    * @return Returns the tensileStrength.
    */
   public double getTensileStrength() {
@@ -67,6 +68,7 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
   }
 
   /**
+   * setTensileStrength.
    * @param tensileStrength The tensileStrength to set.
    */
   public void setTensileStrength(double tensileStrength) {
@@ -74,14 +76,11 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
   }
 
   /**
-   * Verifies if the tensile strength limit is reached in any degeneration point
-   * that belongs to provided XFEMElement elm. If this limit is reached, the
-   * crack is allowed to carry its propagation out.
-   * 
+   * Verifies if the tensile strength limit is reached in any degeneration point that belongs to provided XFEMElement
+   * elm. If this limit is reached, the crack is allowed to carry its propagation out.
    * @param elm The provided XFEMElement.
-   * @return True if tensile strength limit is reached in any degeneration point
-   *         that belongs to provided XFEMElement elm and false if it isn't
-   *         reached.
+   * @return True if tensile strength limit is reached in any degeneration point that belongs to provided XFEMElement
+   *         elm and false if it isn't reached.
    * @throws Exception e
    */
   public boolean verifyPhenomenonOccurrence(XfemElement elm) throws Exception {

@@ -31,7 +31,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Damage Material of the type BiLinear.
- * 
  * @author Samuel Silva Penna
  * @since March 2013
  */
@@ -54,7 +53,6 @@ public class HardeningLawExponential extends InelasticLaw implements Serializabl
 
   /**
    * Constructs a DamageLaw Exponential.
-   * 
    * @param parameters The parameters of the Inelastic Law
    */
   public HardeningLawExponential(HashMap<String, Double> parameters) {
@@ -69,7 +67,6 @@ public class HardeningLawExponential extends InelasticLaw implements Serializabl
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -89,8 +86,7 @@ public class HardeningLawExponential extends InelasticLaw implements Serializabl
         dw = 0.0;
       }
       if (eps >= kappa) {
-        dw = (kappa / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - kappa))))
-            + (kappa / eps) * (alpha * betha * Math.exp((-betha * (eps - kappa))));
+        dw = (kappa / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - kappa)))) + (kappa / eps) * (alpha * betha * Math.exp((-betha * (eps - kappa))));
       }
     }
     return dw;
@@ -103,7 +99,6 @@ public class HardeningLawExponential extends InelasticLaw implements Serializabl
 
   /**
    * Return the double.
-   * 
    * @return the alpha the double.
    */
   public double getAlpha() {
@@ -112,7 +107,6 @@ public class HardeningLawExponential extends InelasticLaw implements Serializabl
 
   /**
    * Set the double to alpha.
-   * 
    * @param alpha the alpha to set
    */
   public void setAlpha(double alpha) {
@@ -121,7 +115,6 @@ public class HardeningLawExponential extends InelasticLaw implements Serializabl
 
   /**
    * Return the double.
-   * 
    * @return the betha the double.
    */
   public double getBetha() {
@@ -130,7 +123,6 @@ public class HardeningLawExponential extends InelasticLaw implements Serializabl
 
   /**
    * Set the double to betha.
-   * 
    * @param betha the betha to set
    */
   public void setBetha(double betha) {
@@ -139,7 +131,6 @@ public class HardeningLawExponential extends InelasticLaw implements Serializabl
 
   /**
    * Return the double.
-   * 
    * @return the kappa the double.
    */
   public double getKappa() {
@@ -148,7 +139,6 @@ public class HardeningLawExponential extends InelasticLaw implements Serializabl
 
   /**
    * Set the double to kappa.
-   * 
    * @param kappa the kappa to set
    */
   public void setKappa(double kappa) {

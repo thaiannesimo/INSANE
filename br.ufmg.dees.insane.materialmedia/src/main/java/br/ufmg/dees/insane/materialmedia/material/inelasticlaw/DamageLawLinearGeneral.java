@@ -30,9 +30,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing a damage obtained from a linear softening of a
- * stress-strain law.
- * 
+ * A class representing a damage obtained from a linear softening of a stress-strain law.
  * @author Samuel Silva Penna
  * @since May 2013 - 24/05/2013
  */
@@ -58,7 +56,6 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
 
   /**
    * Constructs a DamageLaw Linear General.
-   * 
    * @param parameters The parameters of the Inelastic Law
    */
   public DamageLawLinearGeneral(HashMap<String, Double> parameters) {
@@ -75,7 +72,6 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -94,8 +90,7 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
     double w = 0.0;
     if (eps > k0) {
       if (eps > 0.0) {
-        w = 1.0 - (1.0 / (elasticModulus * eps))
-            * (inelasticModulus * (eps - k0 * (1.0 - (elasticModulus / inelasticModulus))));
+        w = 1.0 - (1.0 / (elasticModulus * eps)) * (inelasticModulus * (eps - k0 * (1.0 - (elasticModulus / inelasticModulus))));
       }
       if (eps == 0.0) {
         w = 0.0;
@@ -122,8 +117,15 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
   }
 
   /**
+   * Returns the inelastic modulus.
+   * @return the inelastic modulus
+   */
+  public double getInelasticModulus() {
+    return inelasticModulus;
+  }
+
+  /**
    * Return the double.
-   * 
    * @return the kf the double.
    */
   public double getKf() {
@@ -132,7 +134,6 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
 
   /**
    * Set the double to kf.
-   * 
    * @param kf the kf to set
    */
   public void setKf(double kf) {
@@ -141,7 +142,6 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
 
   /**
    * Return the double.
-   * 
    * @return the k0 the double.
    */
   public double getK0() {
@@ -150,7 +150,6 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
 
   /**
    * Set the double to k0.
-   * 
    * @param k0 the k0 to set
    */
   public void setK0(double k0) {
@@ -158,13 +157,7 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
   }
 
   /**
-   * @return the inelastic modulus
-   */
-  public double getInelasticModulus() {
-    return inelasticModulus;
-  }
-
-  /**
+   * Sets the inelastic modulus.
    * @param inelasticModulus inelastic modulus
    */
   public void setInelasticModulus(double inelasticModulus) {
@@ -172,6 +165,7 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
   }
 
   /**
+   * Returns fl.
    * @return fl
    */
   public double getFl() {
@@ -179,6 +173,7 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
   }
 
   /**
+   * Sets fl.
    * @param fl fl
    */
   public void setFl(double fl) {
@@ -186,6 +181,7 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
   }
 
   /**
+   * Returns elastic modulus.
    * @return elastic modulus
    */
   public double getElasticModulus() {
@@ -193,9 +189,11 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
   }
 
   /**
+   * Sets elastic modulus.
    * @param elasticModulus elasticModulus
    */
   public void setElasticModulus(double elasticModulus) {
     this.elasticModulus = elasticModulus;
   }
+
 }

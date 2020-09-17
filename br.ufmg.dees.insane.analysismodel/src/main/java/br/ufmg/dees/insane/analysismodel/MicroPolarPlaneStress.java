@@ -31,9 +31,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
- * A class representing an analysis model for a micro-polar continuum in a state
- * of plane-stress.
- * 
+ * A class representing an analysis model for a micro-polar continuum in a state of plane-stress.
  * @author Lapo Gori
  * @since March 2016
  */
@@ -42,8 +40,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs an analysis model for a micro-polar continuum in a state of
-   * plane-stress.
+   * Constructs an analysis model for a micro-polar continuum in a state of plane-stress.
    */
   public MicroPolarPlaneStress() {
     super();
@@ -66,18 +63,14 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
   @Override
   public String[] getInternalVariablesLabels() {
-    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy",
-    // "\u03baxzLf",
-    // "\u03bayzLf"};
+    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03baxzLf", "\u03bayzLf"};
     String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gxzLf", "Strain_gyzLf" };
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy",
-    // "\u03bcxz/Lf",
-    // "\u03bcyz/Lf"};
+    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03bcxz/Lf", "\u03bcyz/Lf"};
     String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Sxz/Lf", "Stress_Syz/Lf" };
     return dLabels;
   }
@@ -135,8 +128,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
   //////////////////////////////////////////////////////////////////////////////////////
   /*
-   * Methods that guarantee the communication with the constitutive models
-   * framework
+   * Methods that guarantee the communication with the constitutive models framework
    */
   //////////////////////////////////////////////////////////////////////////////////////
 
@@ -146,17 +138,11 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
 
     /*
-     * Returns the fourth-order tensor with dimension 6 that performs the
-     * operation
-     * 
-     * | sxx sxy 0 0 0 0 | | exx exy 0 0 0 0 | | syx syy 0 0 0 0 | | eyx eyy 0 0
-     * 0 0 | | 0 0 0 0 0 0 | = E | 0 0 ezz 0 0 0 | | 0 0 0 0 0 mxz/Lf| | 0 0 0 0
-     * 0 kxz*Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 | | 0 0 0
-     * 0 0 0 |
-     * 
-     * The only non-zero components of this tensor are: E1111 = E/(1-v^2) E1122
-     * = Ev/(1-v^2) E2211 = Ev/(1-v^2) E2222 = E/(1-v^2) E1212 = G + a E1221 = G
-     * - a E2112 = G - a E2121 = G + a E4646 = 2G E5656 = 2G
+     * Returns the fourth-order tensor with dimension 6 that performs the operation | sxx sxy 0 0 0 0 | | exx exy 0 0 0
+     * 0 | | syx syy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 0 0 0 0 | = E | 0 0 ezz 0 0 0 | | 0 0 0 0 0 mxz/Lf| | 0 0 0 0 0
+     * kxz*Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 | | 0 0 0 0 0 0 | The only non-zero components of
+     * this tensor are: E1111 = E/(1-v^2) E1122 = Ev/(1-v^2) E2211 = Ev/(1-v^2) E2222 = E/(1-v^2) E1212 = G + a E1221 =
+     * G - a E2112 = G - a E2121 = G + a E4646 = 2G E5656 = 2G
      */
 
     Tensor s = new Tensor(4, 6);
@@ -186,26 +172,11 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e, int n) {
 
     /*
-     * For n = 1 returns the fourth-order tensor A with dimension 3 that
-     * performs the operation
-     * 
-     * | sxx sxy 0 | | exx exy 0 | | syx syy 0 | = A | eyx eyy 0 | | 0 0 0 | | 0
-     * 0 ezz |
-     * 
-     * with non-zero components
-     * 
-     * A1111 = E/(1-v^2) A1122 = Ev/(1-v^2) A2211 = Ev/(1-v^2) A2222 = E/(1-v^2)
-     * A1212 = G + a A1221 = G - a A2112 = G - a A2121 = G + a
-     * 
-     * For n = 2 returns the fourth-order tensor C with dimension 3 that
-     * performs the operation
-     * 
-     * | 0 0 mxz/Lf| | 0 0 kxz*Lf| | 0 0 myz/Lf| = C | 0 0 kyz*Lf| | 0 0 0 | | 0
-     * 0 0 |
-     * 
-     * with non-zero components
-     * 
-     * C1313 = 2G C2323 = 2G
+     * For n = 1 returns the fourth-order tensor A with dimension 3 that performs the operation | sxx sxy 0 | | exx exy
+     * 0 | | syx syy 0 | = A | eyx eyy 0 | | 0 0 0 | | 0 0 ezz | with non-zero components A1111 = E/(1-v^2) A1122 =
+     * Ev/(1-v^2) A2211 = Ev/(1-v^2) A2222 = E/(1-v^2) A1212 = G + a A1221 = G - a A2112 = G - a A2121 = G + a For n = 2
+     * returns the fourth-order tensor C with dimension 3 that performs the operation | 0 0 mxz/Lf| | 0 0 kxz*Lf| | 0 0
+     * myz/Lf| = C | 0 0 kyz*Lf| | 0 0 0 | | 0 0 0 | with non-zero components C1313 = 2G C2323 = 2G
      */
 
     Tensor tn = new Tensor(4, 3);
@@ -218,24 +189,24 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     double k = el / (1.0 - v * v);
 
     switch (n) {
-    case 1:
-      tn.setValue(1, 1, 1, 1, k);
-      tn.setValue(1, 1, 2, 2, k * v);
-      tn.setValue(2, 2, 1, 1, k * v);
-      tn.setValue(2, 2, 2, 2, k);
-      tn.setValue(1, 2, 1, 2, g + a);
-      tn.setValue(1, 2, 2, 1, g - a);
-      tn.setValue(2, 1, 1, 2, g - a);
-      tn.setValue(2, 1, 2, 1, g + a);
-      break;
+      case 1:
+        tn.setValue(1, 1, 1, 1, k);
+        tn.setValue(1, 1, 2, 2, k * v);
+        tn.setValue(2, 2, 1, 1, k * v);
+        tn.setValue(2, 2, 2, 2, k);
+        tn.setValue(1, 2, 1, 2, g + a);
+        tn.setValue(1, 2, 2, 1, g - a);
+        tn.setValue(2, 1, 1, 2, g - a);
+        tn.setValue(2, 1, 2, 1, g + a);
+        break;
 
-    case 2:
-      tn.setValue(1, 3, 1, 3, 2.0 * g);
-      tn.setValue(2, 3, 2, 3, 2.0 * g);
-      break;
+      case 2:
+        tn.setValue(1, 3, 1, 3, 2.0 * g);
+        tn.setValue(2, 3, 2, 3, 2.0 * g);
+        break;
 
-    default:
-      break;
+      default:
+        break;
     }
 
     return tn;
@@ -245,15 +216,9 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IMatrix getCompliance(IMatrix e) {
 
     /*
-     * Returns the compliance matrix
-     * 
-     * | exx |    | 1/E   0          0     -v/E  0  0 | | sxx | 
-     * | exy |    | 0 (G+a)/4Ga -(G-a)/4Ga   0   0  0 | | sxy | 
-     * | eyx | =  | 0 -(G-a)/4Ga (G+a)/4Ga   0   0  0 | | syx | 
-     * | eyy |    |-v/E   0          0      1/E  0  0 | | syy | 
-     * | kxz Lf | | 0     0          0       0 1/2G 0 | | mxz/Lf | 
-     * |kyz Lf |  | 0     0          0       0 0 1/2G | | myz/Lf |
-     * 
+     * Returns the compliance matrix | exx | | 1/E 0 0 -v/E 0 0 | | sxx | | exy | | 0 (G+a)/4Ga -(G-a)/4Ga 0 0 0 | | sxy
+     * | | eyx | = | 0 -(G-a)/4Ga (G+a)/4Ga 0 0 0 | | syx | | eyy | |-v/E 0 0 1/E 0 0 | | syy | | kxz Lf | | 0 0 0 0
+     * 1/2G 0 | | mxz/Lf | |kyz Lf | | 0 0 0 0 0 1/2G | | myz/Lf |
      */
     IMatrix c = new IMatrix(6, 6);
 
@@ -282,15 +247,9 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IMatrix getCompliance(IMatrix e, int n) {
 
     /*
-     * For n = 1, returns the compliance matrix
-     * 
-     * | exx | | 1/E 0 0 -v/E | | sxx | | exy | | 0 (G+a)/4Ga -(G-a)/4Ga 0 | |
-     * sxy | | eyx | = | 0 -(G-a)/4Ga (G+a)/4Ga 0 | | syx | | eyy | |-v/E 0 0
-     * 1/E | | syy |
-     * 
-     * For n = 2, returns the compliance matrix
-     * 
-     * | kxz Lf | | 1/2G 0 | | mxz/Lf | | kyz Lf | | 0 1/2G | | myz/Lf |
+     * For n = 1, returns the compliance matrix | exx | | 1/E 0 0 -v/E | | sxx | | exy | | 0 (G+a)/4Ga -(G-a)/4Ga 0 | |
+     * sxy | | eyx | = | 0 -(G-a)/4Ga (G+a)/4Ga 0 | | syx | | eyy | |-v/E 0 0 1/E | | syy | For n = 2, returns the
+     * compliance matrix | kxz Lf | | 1/2G 0 | | mxz/Lf | | kyz Lf | | 0 1/2G | | myz/Lf |
      */
 
     IMatrix c;
@@ -303,55 +262,40 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     double k = 1.0 / el;
 
     switch (n) {
-    case 1:
-      c = new IMatrix(4, 4);
-      c.setElement(0, 0, k);
-      c.setElement(0, 3, -v * k);
-      c.setElement(1, 1, (g + a) / (4.0 * g * a));
-      c.setElement(1, 2, -(g - a) / (4.0 * g * a));
-      c.setElement(2, 1, -(g - a) / (4.0 * g * a));
-      c.setElement(2, 2, (g + a) / (4.0 * g * a));
-      c.setElement(3, 0, -v * k);
-      c.setElement(3, 3, k);
-      break;
+      case 1:
+        c = new IMatrix(4, 4);
+        c.setElement(0, 0, k);
+        c.setElement(0, 3, -v * k);
+        c.setElement(1, 1, (g + a) / (4.0 * g * a));
+        c.setElement(1, 2, -(g - a) / (4.0 * g * a));
+        c.setElement(2, 1, -(g - a) / (4.0 * g * a));
+        c.setElement(2, 2, (g + a) / (4.0 * g * a));
+        c.setElement(3, 0, -v * k);
+        c.setElement(3, 3, k);
+        break;
 
-    case 2:
-      c = new IMatrix(2, 2);
-      c.setElement(0, 0, 1.0 / (2.0 * g));
-      c.setElement(1, 1, 1.0 / (2.0 * g));
-      break;
+      case 2:
+        c = new IMatrix(2, 2);
+        c.setElement(0, 0, 1.0 / (2.0 * g));
+        c.setElement(1, 1, 1.0 / (2.0 * g));
+        break;
 
-    default:
-      break;
+      default:
+        break;
     }
 
     return null;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see
-   * br.ufmg.dees.insane.analysismodel.AnalysisModel#getComplianceTensor(br.ufmg
-   * .dees.insane.util. linearAlgebra.IMatrix)
-   */
   @Override
   public Tensor getComplianceTensor(IMatrix e) {
     /*
-     * Returns the compliance tensor, e.i. the tensor that performs the
-     * operation
-     * 
-     * | exx exy 0 0 0 0 | | sxx sxy 0 0 0 0 | | eyx eyy 0 0 0 0 | | syx syy 0 0
-     * 0 0 | | 0 0 ezz 0 0 0 | = C | 0 0 0 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0
-     * 0 mxz/Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 0 | | 0 0 0
-     * 0 0 0 |
-     * 
-     * The only non-zero components of this tensor are C1111 = 1/E C1122 = -v/E
-     * C2211 = -v/E C2222 = 1/E C1212 = (G + a)/(4Ga) C1221 = - (G - a)/(4Ga)
-     * C2112 = - (G - a)/(4Ga) C2121 = (G + a)/(4Ga) C4646 = 1/(2G) C5656 =
-     * 1/(2G)
-     * 
-     * See if ezz must be considered C3311 = -v/E ??? C3322 = -v/E ???
+     * Returns the compliance tensor, e.i. the tensor that performs the operation | exx exy 0 0 0 0 | | sxx sxy 0 0 0 0
+     * | | eyx eyy 0 0 0 0 | | syx syy 0 0 0 0 | | 0 0 ezz 0 0 0 | = C | 0 0 0 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0 0
+     * mxz/Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 0 | | 0 0 0 0 0 0 | The only non-zero components of
+     * this tensor are C1111 = 1/E C1122 = -v/E C2211 = -v/E C2222 = 1/E C1212 = (G + a)/(4Ga) C1221 = - (G - a)/(4Ga)
+     * C2112 = - (G - a)/(4Ga) C2121 = (G + a)/(4Ga) C4646 = 1/(2G) C5656 = 1/(2G) See if ezz must be considered C3311 =
+     * -v/E ??? C3322 = -v/E ???
      */
 
     Tensor c = new Tensor(4, 6);
@@ -380,13 +324,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return c;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see
-   * br.ufmg.dees.insane.analysismodel.GeneralizedContinuum#getComplianceTensor(
-   * br.ufmg.dees.insane. util.linearAlgebra.IMatrix, int)
-   */
   @Override
   public IMatrix getComplianceTensor(IMatrix e, int n) {
     throw new UnsupportedOperationException("Operation not supported");
@@ -398,12 +335,8 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
 
     /*
-     * Returns the 6 x 6 matrix
-     * 
-     * | exx exy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0
-     * kxz*Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 |
-     * 
-     * taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf]
+     * Returns the 6 x 6 matrix | exx exy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0 0
+     * kyz*Lf| | 0 0 0 0 0 0 | taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf]
      */
 
     IMatrix tn = new IMatrix(6, 6);
@@ -424,17 +357,9 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IMatrix getActiveInternalVariablesTensor(IVector a, int n) {
 
     /*
-     * For n = 1, expands the vector [exx exy eyx eyy] to the 3x3 matrix
-     * 
-     * | exx exy 0 | | eyx eyy 0 | | 0 0 0 |
-     * 
-     * representing the strain tensor gamma.
-     * 
-     * For n = 2, expands the vector [kxz*Lf kyz*Lf] to the 3x3 matrix
-     * 
-     * | 0 0 kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 |
-     * 
-     * representing the micro-curvature tensor kappa.
+     * For n = 1, expands the vector [exx exy eyx eyy] to the 3x3 matrix | exx exy 0 | | eyx eyy 0 | | 0 0 0 |
+     * representing the strain tensor gamma. For n = 2, expands the vector [kxz*Lf kyz*Lf] to the 3x3 matrix | 0 0
+     * kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 | representing the micro-curvature tensor kappa.
      */
 
     IMatrix tn = new IMatrix(3, 3);
@@ -460,12 +385,8 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IVector getActiveInternalVariablesVector(IMatrix a) {
 
     /*
-     * Returns the vector [exx exy eyx eyy kxz*Lf kyz*Lf] taking the values from
-     * the 6 x 6 matrix
-     * 
-     * | exx exy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0
-     * kxz*Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 |
-     * 
+     * Returns the vector [exx exy eyx eyy kxz*Lf kyz*Lf] taking the values from the 6 x 6 matrix | exx exy 0 0 0 0 | |
+     * eyx eyy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 |
      */
 
     IVector vec = new IVector(6);
@@ -484,19 +405,9 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a, int n) {
     /*
-     * For n = 1, returns the vector [exx exy eyx eyy] associated to the 3x3
-     * matrix
-     * 
-     * | exx exy 0 | | eyx eyy 0 | | 0 0 0 |
-     * 
-     * representing the strain tensor gamma.
-     * 
-     * For n = 2, returns the vector [kxz*Lf kyz*Lf] associated to the 3x3
-     * matrix
-     * 
-     * | 0 0 kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 |
-     * 
-     * representing the micro-curvature tensor kappa.
+     * For n = 1, returns the vector [exx exy eyx eyy] associated to the 3x3 matrix | exx exy 0 | | eyx eyy 0 | | 0 0 0
+     * | representing the strain tensor gamma. For n = 2, returns the vector [kxz*Lf kyz*Lf] associated to the 3x3
+     * matrix | 0 0 kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 | representing the micro-curvature tensor kappa.
      */
 
     IVector vec = null;
@@ -525,13 +436,15 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 
     /*
-     * Returns the 6 x 6 matrix
-     * 
-     * | exx exy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 ezz 0 0 0 | | 0 0 0 0 0
-     * kxz*Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 |
-     * 
-     * taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf], where
-     * the term ezz is calculated as "v * (exx + eyy) / (v - 1)"
+     * Returns the 6 x 6 matrix 
+     * | exx exy 0 0 0 0 | 
+     * | eyx eyy 0 0 0 0 | 
+     * | 0 0 ezz 0 0 0 | 
+     * | 0 0 0 0 0 kxz*Lf| 
+     * | 0 0 0 0 0 kyz*Lf| 
+     * | 0 0 0 0 0 0 | 
+     * taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf], 
+     * where the term ezz is calculated as "v * (exx + eyy) / (v - 1)"
      */
 
     IMatrix tn = new IMatrix(6, 6);
@@ -556,41 +469,33 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b, int n) {
 
     /*
-     * For n = 1, returns the 3 x 3 matrix
-     * 
-     * | exx exy 0 | | eyx eyy 0 | | 0 0 ezz |
-     * 
-     * taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf], where
-     * the term ezz is calculated as "v * (exx + eyy) / (v - 1)"
-     * 
-     * For n = 2, returns the 3 x 3 matrix
-     * 
-     * | 0 0 kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 |
-     * 
-     * taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf].
+     * For n = 1, returns the 3 x 3 matrix | exx exy 0 | | eyx eyy 0 | | 0 0 ezz | taking he values from the vector [exx
+     * exy eyx eyy kxz*Lf kyz*Lf], where the term ezz is calculated as "v * (exx + eyy) / (v - 1)" For n = 2, returns
+     * the 3 x 3 matrix | 0 0 kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 | taking he values from the vector [exx exy eyx eyy kxz*Lf
+     * kyz*Lf].
      */
 
     IMatrix tn = new IMatrix(3, 3);
 
     switch (n) {
-    case 1:
-      tn.setElement(0, 0, a.getElement(0)); // exx
-      tn.setElement(0, 1, a.getElement(1)); // exy
-      tn.setElement(1, 0, a.getElement(2)); // eyx
-      tn.setElement(1, 1, a.getElement(3)); // eyy
+      case 1:
+        tn.setElement(0, 0, a.getElement(0)); // exx
+        tn.setElement(0, 1, a.getElement(1)); // exy
+        tn.setElement(1, 0, a.getElement(2)); // eyx
+        tn.setElement(1, 1, a.getElement(3)); // eyy
 
-      double poisson = b.getElement(0, 1);
-      double aux = poisson * (a.getElement(0) + a.getElement(3)) / (poisson - 1.0);
-      tn.setElement(2, 2, aux); // ezz
-      break;
+        double poisson = b.getElement(0, 1);
+        double aux = poisson * (a.getElement(0) + a.getElement(3)) / (poisson - 1.0);
+        tn.setElement(2, 2, aux); // ezz
+        break;
 
-    case 2:
-      tn.setElement(0, 2, a.getElement(4)); // kxz Lf
-      tn.setElement(1, 2, a.getElement(5)); // kyz Lf
-      break;
+      case 2:
+        tn.setElement(0, 2, a.getElement(4)); // kxz Lf
+        tn.setElement(1, 2, a.getElement(5)); // kyz Lf
+        break;
 
-    default:
-      break;
+      default:
+        break;
     }
     return null;
   }
@@ -599,12 +504,8 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
 
     /*
-     * Returns the vector [sxx sxy syx syy mxz/Lf myz/Lf] taking the values from
-     * the 6 x 6 matrix
-     * 
-     * | sxx sxy 0 0 0 0 | | syx syy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0
-     * mxz/Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 0 |
-     * 
+     * Returns the vector [sxx sxy syx syy mxz/Lf myz/Lf] taking the values from the 6 x 6 matrix | sxx sxy 0 0 0 0 | |
+     * syx syy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0 mxz/Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 0 |
      */
 
     IVector vec = new IVector(6);
@@ -623,11 +524,8 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   @Override
   public IMatrix reduceToMatrix(Tensor tn) {
     /*
-     * Reduce a fourth order tensor with dimension equal to 6 to a 6 x 6 matrix,
-     * compatible with the format
-     * 
-     * | sxx | | exx | | sxy | | exy | | syx | = Matrix | eyx | | syy | | eyy |
-     * | mxz/Lf | | kxz*Lf | | myz/Lf | | kxz*Lf |
+     * Reduce a fourth order tensor with dimension equal to 6 to a 6 x 6 matrix, compatible with the format | sxx | |
+     * exx | | sxy | | exy | | syx | = Matrix | eyx | | syy | | eyy | | mxz/Lf | | kxz*Lf | | myz/Lf | | kxz*Lf |
      */
 
     IMatrix s = new IMatrix(6, 6);
@@ -685,7 +583,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
   @Override
   public IMatrix reduceToMatrix(Tensor tn, int n) {
-
     // TODO
     throw new UnsupportedOperationException("Operation not supported");
   }
@@ -700,8 +597,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IMatrix getGeneralizedStressTransformationMatrix(IMatrix rotationVectors) {
 
     /*
-     * For a micro-polar continuum, the stress and strain transformation
-     * matrices coincides.
+     * For a micro-polar continuum, the stress and strain transformation matrices coincides.
      */
 
     IMatrix te = this.getGeneralizedStrainTransformationMatrix(rotationVectors);
@@ -712,8 +608,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IMatrix getGeneralizedStressTransformationMatrix(IMatrix rotationVectors, int n) {
 
     /*
-     * For a micro-polar continuum, the stress and strain transformation
-     * matrices coincides.
+     * For a micro-polar continuum, the stress and strain transformation matrices coincides.
      */
 
     IMatrix te = this.getGeneralizedStrainTransformationMatrix(rotationVectors, n);
@@ -724,50 +619,25 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IMatrix getGeneralizedStrainTransformationMatrix(IMatrix rotationVectors) {
 
     /*
-     * Returns the strain transformation matrix [Te], an orthogonal 6 x 6 matrix
-     * allowing the transformation of the generalized strain vector Gamma from a
-     * global system (x,y) to a local system (1,2)
-     * 
-     * {GL} = [Te] {GG} = {g11 g12 g21 g22 k13 k23}^T = [Te] {gxx gxy gyx gyy
-     * kxz xyz}^T
-     * 
-     * If there is a single local system, common to both the micro-deformation
-     * and micro-curvatures components, rotationVectors is a 3 x 3 matrix
-     * containing the three directors of the local system expressed in the
-     * global one (e.g., the three eigenvectors of the symmetric part of the
-     * micro-deformation tensor), ordered in lines
-     * 
-     * | ux uy uz | 1st director (axis 1) | vx vy vz | 2nd director (axis 2) | 0
-     * 0 1 | 3rd director (axis 3)
-     * 
-     * In case of multiple local system (i.e., one for the micro-deformation
-     * tensor and the other for the micro-curvature tensor), rotationVectors is
-     * a 6 x 6 diagonal block matrix; each block containing the three directors
-     * of the correspondent local system (this case should be only used in case
-     * of constitutive models with UNCOUPLED loading functions)
-     * 
-     * | u1x u1y u1z 0 0 0 | 1st director of the system 1 (axis 1) | v1x v1y v1z
-     * 0 0 0 | 2nd director of the system 1 (axis 2) | 0 0 1 0 0 0 | 3rd
-     * director of the system 1 (axis 3) | 0 0 0 u2x u2y u2z | 1st director of
-     * the system 2 (axis 1) | 0 0 0 v2x v2y v2z | 2nd director of the system 2
-     * (axis 2) | 0 0 0 0 0 1 | 3rd director of the system 2 (axis 3)
-     * 
-     * In the more general case of two local systems, the transformation matrix
-     * is represented in terms of directors components as
-     * 
-     * | u1x*u1x u1x*u1y u1y*u1x u1y*u1y 0 0 | | u1x*v1x u1x*v1y u1y*v1x u1y*v1y
-     * 0 0 | | u1x*v1x u1y*v1x u1x*v1y u1y*v1y 0 0 | | v1x*v1x v1x*v1y v1y*v1x
-     * v1y*v1y 0 0 | | 0 0 0 0 u2x u2y | | 0 0 0 0 v2x v2y |
-     * 
-     * or in terms of the rotation angle between the global and local systems as
-     * 
-     * | c1*c1 c1*s1 c1*s1 s1*s1 0 0 | |-c1*s1 c1*c1 -s1*s1 s1*c1 0 0 | |-c1*s1
-     * -s1*s1 c1*c1 c1*s1 0 0 | | s1*s1 -c1*s1 -c1*s1 c1*c1 0 0 | | 0 0 0 0 c2
-     * s2 | | 0 0 0 0 -s2 c2 |
-     * 
-     * where s and c represent, respectively, the sin and the cos of the
-     * rotation angle.
-     * 
+     * Returns the strain transformation matrix [Te], an orthogonal 6 x 6 matrix allowing the transformation of the
+     * generalized strain vector Gamma from a global system (x,y) to a local system (1,2) {GL} = [Te] {GG} = {g11 g12
+     * g21 g22 k13 k23}^T = [Te] {gxx gxy gyx gyy kxz xyz}^T If there is a single local system, common to both the
+     * micro-deformation and micro-curvatures components, rotationVectors is a 3 x 3 matrix containing the three
+     * directors of the local system expressed in the global one (e.g., the three eigenvectors of the symmetric part of
+     * the micro-deformation tensor), ordered in lines | ux uy uz | 1st director (axis 1) | vx vy vz | 2nd director
+     * (axis 2) | 0 0 1 | 3rd director (axis 3) In case of multiple local system (i.e., one for the micro-deformation
+     * tensor and the other for the micro-curvature tensor), rotationVectors is a 6 x 6 diagonal block matrix; each
+     * block containing the three directors of the correspondent local system (this case should be only used in case of
+     * constitutive models with UNCOUPLED loading functions) | u1x u1y u1z 0 0 0 | 1st director of the system 1 (axis 1)
+     * | v1x v1y v1z 0 0 0 | 2nd director of the system 1 (axis 2) | 0 0 1 0 0 0 | 3rd director of the system 1 (axis 3)
+     * | 0 0 0 u2x u2y u2z | 1st director of the system 2 (axis 1) | 0 0 0 v2x v2y v2z | 2nd director of the system 2
+     * (axis 2) | 0 0 0 0 0 1 | 3rd director of the system 2 (axis 3) In the more general case of two local systems, the
+     * transformation matrix is represented in terms of directors components as | u1x*u1x u1x*u1y u1y*u1x u1y*u1y 0 0 |
+     * | u1x*v1x u1x*v1y u1y*v1x u1y*v1y 0 0 | | u1x*v1x u1y*v1x u1x*v1y u1y*v1y 0 0 | | v1x*v1x v1x*v1y v1y*v1x v1y*v1y
+     * 0 0 | | 0 0 0 0 u2x u2y | | 0 0 0 0 v2x v2y | or in terms of the rotation angle between the global and local
+     * systems as | c1*c1 c1*s1 c1*s1 s1*s1 0 0 | |-c1*s1 c1*c1 -s1*s1 s1*c1 0 0 | |-c1*s1 -s1*s1 c1*c1 c1*s1 0 0 | |
+     * s1*s1 -c1*s1 -c1*s1 c1*c1 0 0 | | 0 0 0 0 c2 s2 | | 0 0 0 0 -s2 c2 | where s and c represent, respectively, the
+     * sin and the cos of the rotation angle.
      */
 
     IMatrix te = new IMatrix(6, 6);
@@ -775,76 +645,76 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     int n = rotationVectors.getNumCol();
 
     switch (n) {
-    case 3:
-      // First Row
-      te.setElement(0, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(0, 0));
-      te.setElement(0, 1, rotationVectors.getElement(0, 0) * rotationVectors.getElement(0, 1));
-      te.setElement(0, 2, rotationVectors.getElement(0, 1) * rotationVectors.getElement(0, 0));
-      te.setElement(0, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(0, 1));
+      case 3:
+        // First Row
+        te.setElement(0, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(0, 0));
+        te.setElement(0, 1, rotationVectors.getElement(0, 0) * rotationVectors.getElement(0, 1));
+        te.setElement(0, 2, rotationVectors.getElement(0, 1) * rotationVectors.getElement(0, 0));
+        te.setElement(0, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(0, 1));
 
-      // Second Row
-      te.setElement(1, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 0));
-      te.setElement(1, 1, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 1));
-      te.setElement(1, 2, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 0));
-      te.setElement(1, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 1));
+        // Second Row
+        te.setElement(1, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 0));
+        te.setElement(1, 1, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 1));
+        te.setElement(1, 2, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 0));
+        te.setElement(1, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 1));
 
-      // Third Row
-      te.setElement(2, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 0));
-      te.setElement(2, 1, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 0));
-      te.setElement(2, 2, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 1));
-      te.setElement(2, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 1));
+        // Third Row
+        te.setElement(2, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 0));
+        te.setElement(2, 1, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 0));
+        te.setElement(2, 2, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 1));
+        te.setElement(2, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 1));
 
-      // Fourth Row
-      te.setElement(3, 0, rotationVectors.getElement(1, 0) * rotationVectors.getElement(1, 0));
-      te.setElement(3, 1, rotationVectors.getElement(1, 0) * rotationVectors.getElement(1, 1));
-      te.setElement(3, 2, rotationVectors.getElement(1, 1) * rotationVectors.getElement(1, 0));
-      te.setElement(3, 3, rotationVectors.getElement(1, 1) * rotationVectors.getElement(1, 1));
+        // Fourth Row
+        te.setElement(3, 0, rotationVectors.getElement(1, 0) * rotationVectors.getElement(1, 0));
+        te.setElement(3, 1, rotationVectors.getElement(1, 0) * rotationVectors.getElement(1, 1));
+        te.setElement(3, 2, rotationVectors.getElement(1, 1) * rotationVectors.getElement(1, 0));
+        te.setElement(3, 3, rotationVectors.getElement(1, 1) * rotationVectors.getElement(1, 1));
 
-      // Fifth Row
-      te.setElement(4, 4, rotationVectors.getElement(0, 0));
-      te.setElement(4, 5, rotationVectors.getElement(0, 1));
+        // Fifth Row
+        te.setElement(4, 4, rotationVectors.getElement(0, 0));
+        te.setElement(4, 5, rotationVectors.getElement(0, 1));
 
-      // Sixth Row
-      te.setElement(5, 4, rotationVectors.getElement(1, 0));
-      te.setElement(5, 5, rotationVectors.getElement(1, 1));
-      break;
+        // Sixth Row
+        te.setElement(5, 4, rotationVectors.getElement(1, 0));
+        te.setElement(5, 5, rotationVectors.getElement(1, 1));
+        break;
 
-    case 6:
-      // First Row
-      te.setElement(0, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(0, 0));
-      te.setElement(0, 1, rotationVectors.getElement(0, 0) * rotationVectors.getElement(0, 1));
-      te.setElement(0, 2, rotationVectors.getElement(0, 1) * rotationVectors.getElement(0, 0));
-      te.setElement(0, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(0, 1));
+      case 6:
+        // First Row
+        te.setElement(0, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(0, 0));
+        te.setElement(0, 1, rotationVectors.getElement(0, 0) * rotationVectors.getElement(0, 1));
+        te.setElement(0, 2, rotationVectors.getElement(0, 1) * rotationVectors.getElement(0, 0));
+        te.setElement(0, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(0, 1));
 
-      // Second Row
-      te.setElement(1, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 0));
-      te.setElement(1, 1, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 1));
-      te.setElement(1, 2, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 0));
-      te.setElement(1, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 1));
+        // Second Row
+        te.setElement(1, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 0));
+        te.setElement(1, 1, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 1));
+        te.setElement(1, 2, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 0));
+        te.setElement(1, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 1));
 
-      // Third Row
-      te.setElement(2, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 0));
-      te.setElement(2, 1, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 0));
-      te.setElement(2, 2, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 1));
-      te.setElement(2, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 1));
+        // Third Row
+        te.setElement(2, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 0));
+        te.setElement(2, 1, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 0));
+        te.setElement(2, 2, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 1));
+        te.setElement(2, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 1));
 
-      // Fourth Row
-      te.setElement(3, 0, rotationVectors.getElement(1, 0) * rotationVectors.getElement(1, 0));
-      te.setElement(3, 1, rotationVectors.getElement(1, 0) * rotationVectors.getElement(1, 1));
-      te.setElement(3, 2, rotationVectors.getElement(1, 1) * rotationVectors.getElement(1, 0));
-      te.setElement(3, 3, rotationVectors.getElement(1, 1) * rotationVectors.getElement(1, 1));
+        // Fourth Row
+        te.setElement(3, 0, rotationVectors.getElement(1, 0) * rotationVectors.getElement(1, 0));
+        te.setElement(3, 1, rotationVectors.getElement(1, 0) * rotationVectors.getElement(1, 1));
+        te.setElement(3, 2, rotationVectors.getElement(1, 1) * rotationVectors.getElement(1, 0));
+        te.setElement(3, 3, rotationVectors.getElement(1, 1) * rotationVectors.getElement(1, 1));
 
-      // Fifth Row
-      te.setElement(4, 4, rotationVectors.getElement(3, 3));
-      te.setElement(4, 5, rotationVectors.getElement(3, 4));
+        // Fifth Row
+        te.setElement(4, 4, rotationVectors.getElement(3, 3));
+        te.setElement(4, 5, rotationVectors.getElement(3, 4));
 
-      // Sixth Row
-      te.setElement(5, 4, rotationVectors.getElement(4, 3));
-      te.setElement(5, 5, rotationVectors.getElement(4, 4));
-      break;
+        // Sixth Row
+        te.setElement(5, 4, rotationVectors.getElement(4, 3));
+        te.setElement(5, 5, rotationVectors.getElement(4, 4));
+        break;
 
-    default:
-      break;
+      default:
+        break;
     }
 
     return te;
@@ -854,82 +724,64 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IMatrix getGeneralizedStrainTransformationMatrix(IMatrix rotationVectors, int n) {
 
     /*
-     * Returns the transformation matrix of the micro-strain vector or the one
-     * of the micro-curvature vector, from a global system to a local one. The
-     * matrix rotationVectors is a 3 x 3 matrix, containing the three directors
-     * of the local system expressed in the global one, organized in lines
-     * 
-     * | ux uy uz | 1st director (axis 1) | vx vy vz | 2nd director (axis 2) | 0
-     * 0 1 | 3rd director (axis 3)
-     * 
-     * For n = 1, the transformation matrix of the micro-strain vector is
-     * returned, a 4 x 4 matrix
-     * 
-     * | ux*ux ux*uy uy*ux uy*uy | | ux*vx ux*vy uy*vx uy*vy | | ux*vx uy*vx
-     * ux*vy uy*vy | | vx*vx vx*vy vy*vx vy*vy |
-     * 
-     * For n = 2, the trnasformation matrix of the micro-curvature vector is
-     * returned, a 2 x 2 matrix
-     * 
-     * | u2x u2y | | v2x v2y |
-     * 
+     * Returns the transformation matrix of the micro-strain vector or the one of the micro-curvature vector, from a
+     * global system to a local one. The matrix rotationVectors is a 3 x 3 matrix, containing the three directors of the
+     * local system expressed in the global one, organized in lines | ux uy uz | 1st director (axis 1) | vx vy vz | 2nd
+     * director (axis 2) | 0 0 1 | 3rd director (axis 3) For n = 1, the transformation matrix of the micro-strain vector
+     * is returned, a 4 x 4 matrix | ux*ux ux*uy uy*ux uy*uy | | ux*vx ux*vy uy*vx uy*vy | | ux*vx uy*vx ux*vy uy*vy | |
+     * vx*vx vx*vy vy*vx vy*vy | For n = 2, the trnasformation matrix of the micro-curvature vector is returned, a 2 x 2
+     * matrix | u2x u2y | | v2x v2y |
      */
     IMatrix te = null;
 
     switch (n) {
-    case 1:
-      te = new IMatrix(4, 4);
+      case 1:
+        te = new IMatrix(4, 4);
 
-      // First Row
-      te.setElement(0, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(0, 0));
-      te.setElement(0, 1, rotationVectors.getElement(0, 0) * rotationVectors.getElement(0, 1));
-      te.setElement(0, 2, rotationVectors.getElement(0, 1) * rotationVectors.getElement(0, 0));
-      te.setElement(0, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(0, 1));
+        // First Row
+        te.setElement(0, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(0, 0));
+        te.setElement(0, 1, rotationVectors.getElement(0, 0) * rotationVectors.getElement(0, 1));
+        te.setElement(0, 2, rotationVectors.getElement(0, 1) * rotationVectors.getElement(0, 0));
+        te.setElement(0, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(0, 1));
 
-      // Second Row
-      te.setElement(1, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 0));
-      te.setElement(1, 1, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 1));
-      te.setElement(1, 2, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 0));
-      te.setElement(1, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 1));
+        // Second Row
+        te.setElement(1, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 0));
+        te.setElement(1, 1, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 1));
+        te.setElement(1, 2, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 0));
+        te.setElement(1, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 1));
 
-      // Third Row
-      te.setElement(2, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 0));
-      te.setElement(2, 1, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 0));
-      te.setElement(2, 2, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 1));
-      te.setElement(2, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 1));
+        // Third Row
+        te.setElement(2, 0, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 0));
+        te.setElement(2, 1, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 0));
+        te.setElement(2, 2, rotationVectors.getElement(0, 0) * rotationVectors.getElement(1, 1));
+        te.setElement(2, 3, rotationVectors.getElement(0, 1) * rotationVectors.getElement(1, 1));
 
-      // Fourth Row
-      te.setElement(3, 0, rotationVectors.getElement(1, 0) * rotationVectors.getElement(1, 0));
-      te.setElement(3, 1, rotationVectors.getElement(1, 0) * rotationVectors.getElement(1, 1));
-      te.setElement(3, 2, rotationVectors.getElement(1, 1) * rotationVectors.getElement(1, 0));
-      te.setElement(3, 3, rotationVectors.getElement(1, 1) * rotationVectors.getElement(1, 1));
-      break;
-    case 2:
-      te = new IMatrix(2, 2);
+        // Fourth Row
+        te.setElement(3, 0, rotationVectors.getElement(1, 0) * rotationVectors.getElement(1, 0));
+        te.setElement(3, 1, rotationVectors.getElement(1, 0) * rotationVectors.getElement(1, 1));
+        te.setElement(3, 2, rotationVectors.getElement(1, 1) * rotationVectors.getElement(1, 0));
+        te.setElement(3, 3, rotationVectors.getElement(1, 1) * rotationVectors.getElement(1, 1));
+        break;
+      case 2:
+        te = new IMatrix(2, 2);
 
-      // First Row
-      te.setElement(0, 0, rotationVectors.getElement(0, 0));
-      te.setElement(0, 1, rotationVectors.getElement(0, 1));
+        // First Row
+        te.setElement(0, 0, rotationVectors.getElement(0, 0));
+        te.setElement(0, 1, rotationVectors.getElement(0, 1));
 
-      // Second Row
-      te.setElement(1, 0, rotationVectors.getElement(1, 0));
-      te.setElement(1, 1, rotationVectors.getElement(1, 1));
-      break;
+        // Second Row
+        te.setElement(1, 0, rotationVectors.getElement(1, 0));
+        te.setElement(1, 1, rotationVectors.getElement(1, 1));
+        break;
 
-    default:
-      break;
+      default:
+        break;
 
     }
 
     return te;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.analysismodel.AnalysisModel#getBulkModulus(double,
-   * double)
-   */
   @Override
   public double getBulkModulus(double elasticity, double poisson) {
     double k = elasticity / 3.0 / (1.0 - poisson);
@@ -937,10 +789,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   }
 
   /**
-   * Returns the volumetric projector for the plane-stress case.
-   * 
-   * Pv_ijkl = 1/2 id_ij id_kl
-   * 
+   * Returns the volumetric projector for the plane-stress case. Pv_ijkl = 1/2 id_ij id_kl
    * @return The volumetric projector for the plane-stress case
    */
   public Tensor getVolumetricProjector() {
@@ -949,7 +798,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     id.setValue(1, 1, 1.0);
     id.setValue(2, 2, 1.0);
 
-    Tensor pV = id.ijVECkl(id);
+    Tensor pV = id.ijveckl(id);
 
     return pV.scale(1.0 / 2.0);
 
@@ -957,7 +806,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
   /**
    * Returns the deviatoric projector for the plane-stress case.
-   * 
    * @return The deviatoric projector for the plane-stress case
    */
   public Tensor getDeviatoricProjector() {
@@ -977,7 +825,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
   /**
    * Returns the skew-symmetric deviatoric projector for the plane-stress case.
-   * 
    * @return The skew-symmetric deviatoric projector for the plane-stress case
    */
   public Tensor getSkewDeviatoricProjector() {
@@ -994,8 +841,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
   //////////////////////////////////////////////////////////////////////////////////////
   /*
-   * Methods that guarantee the communication with micro-plane constitutive
-   * models
+   * Methods that guarantee the communication with micro-plane constitutive models
    */
   //////////////////////////////////////////////////////////////////////////////////////
   // TODO migrate the methods from the class PolarPlaneStress

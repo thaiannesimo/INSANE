@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A abstract class for BemSolid analysis models.
- * 
  * @author Filipe Emanuel.
  * @since December 2012.
  */
@@ -81,7 +80,7 @@ public abstract class BemSolid extends BemAnalysisModel {
       case 3:
 
         IMatrix jacobian3D = dl.mul2(cN);
-        double detJ = jacobian3D.determinantLU();
+        double detJ = jacobian3D.determinantLu();
         return detJ;
 
       default:

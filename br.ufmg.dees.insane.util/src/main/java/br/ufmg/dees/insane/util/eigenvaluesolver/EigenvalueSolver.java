@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.util.eigenvaluesolver;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.io.Serializable;
 
@@ -69,23 +69,14 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   /** The truncation value below which the matrix A will be assumed singular. */
   private final double truncationValue = 1e-06;
 
-  /** The standart spectral shift for symetric matrixes. */
+  /** The standard spectral shift for symetric matrixes. */
   private byte spectralShift = 0;
 
   /** The Rayleigh norm to eigenvectors normalization. */
   private double rayleighNorm;
-
-  /**
-   * The linear equations system solver type.<br>
-   * 1: Cholesky method<br>
-   * 2: Crout method<br>
-   * 3: Pre-Conditioned Conjugated Gradients method<br>
-   * 4: Babuska method
-   */
-  private int solverType;
-
-  /** A LinearEquationSystems instance. */
-  private final LinearEquationSystems sel = new LinearEquationSystems();
+  
+  /** The Linear Equation Systems' Solver Type. */
+  private SolverType solverType;
 
   /**
    * Obtains the solution of this modal problem.
@@ -115,14 +106,11 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   /**
    * Deflates this matrix from the vector aux.<br>
    * 
-   * @param v
-   *          is the eigenvector to be extracted from this.
-   * @param m
-   *          the matrix to be deflated.
+   * @param v is the eigenvector to be extracted from this.
+   * @param m the matrix to be deflated.
    * @return the matrix deflated from the given vector.
    */
   public static IMatrix matrixDeflator(IVector v, IMatrix m) {
-    IMatrix dm = new IMatrix(m);
     IMatrix s = new IMatrix(m.getNumRow(), m.getNumCol());
     s.setIdentity();
     IVector aux = new IVector(v.getSize());
@@ -130,6 +118,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
     m.mul(v, aux);
     m.scale(1 / v.dot(aux));
     s.sub(m);
+    IMatrix dm = new IMatrix(m);
     dm.mul(s);
     return dm;
   }
@@ -138,10 +127,8 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
    * Calculates the rayleigh ratio.<br>
    * A and M must have been previously set.
    * 
-   * @param v1
-   *          the non normalized updated eigenvector.
-   * @param v2
-   *          the last step normalized eigenvector.
+   * @param v1 the non normalized updated eigenvector.
+   * @param v2 the last step normalized eigenvector.
    * @return the updated normalized eigenvector.
    */
   public double rayleighRatio(IVector v1, IVector v2) {
@@ -173,15 +160,13 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   /**
    * Sets the modal problem.
    * 
-   * @param aux1
-   *          the matrix to be assigned to a.
-   * @param aux2
-   *          the matrix to be assigned to b.
+   * @param aux1 the matrix to be assigned to a.
+   * @param aux2 the matrix to be assigned to b.
    */
   public void setModalProblem(IMatrix aux1, IMatrix aux2) {
     a = new IMatrix(aux1);
     b = new IMatrix(aux2);
-    if (Math.abs(aux1.determinantLU()) < truncationValue) {
+    if (Math.abs(aux1.determinantLu()) < truncationValue) {
       a.add(b);
       spectralShift = -1;
     }
@@ -189,10 +174,9 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   }
 
   /**
-   * Sets the numer of eigenvalues.
+   * Sets the number of eigenvalues.
    * 
-   * @param aux
-   *          the number of eigenvalues.
+   * @param aux the number of eigenvalues.
    */
   public void setNumOfModes(int aux) {
     this.numOfModes = aux;
@@ -210,8 +194,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   /**
    * Sets the precision of this modal solution.
    * 
-   * @param aux
-   *          the precision of this modal solution..
+   * @param aux the precision of this modal solution..
    */
   public void setPrecision(double aux) {
     this.precision = aux;
@@ -227,7 +210,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   }
 
   /**
-   * Randomicaly generates the matrix phi.
+   * Randomically generates the matrix phi.
    */
   public void randomPhiGenerator() {
     phi = new IMatrix(a.getNumRow(), numOfModes);
@@ -239,6 +222,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   }
 
   /**
+   * Returns the lambda.
    * @return the lambda
    */
   public IVector getLambda() {
@@ -246,14 +230,15 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   }
 
   /**
-   * @param lambda
-   *          the lambda to set
+   * Sets the lambda.
+   * @param lambda the lambda to set
    */
   public void setLambda(IVector lambda) {
     this.lambda = lambda;
   }
 
   /**
+   * Returns the phi.
    * @return the phi
    */
   public IMatrix getPhi() {
@@ -261,14 +246,15 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   }
 
   /**
-   * @param phi
-   *          the phi to set
+   * Sets the phi.
+   * @param phi the phi to set
    */
   public void setPhi(IMatrix phi) {
     this.phi = phi;
   }
 
   /**
+   * Returns the a.
    * @return the a
    */
   public IMatrix getA() {
@@ -276,14 +262,15 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   }
 
   /**
-   * @param a
-   *          the a to set
+   * Sets the a.
+   * @param a the a to set
    */
   public void setA(IMatrix a) {
     this.a = a;
   }
 
   /**
+   * Returns the b.
    * @return the b
    */
   public IMatrix getB() {
@@ -291,14 +278,15 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   }
 
   /**
-   * @param b
-   *          the b to set
+   * Sets the b.
+   * @param b the b to set
    */
   public void setB(IMatrix b) {
     this.b = b;
   }
 
   /**
+   * Returns the dynamicMatrix.
    * @return the dynamicMatrix
    */
   public IMatrix getDynamicMatrix() {
@@ -306,14 +294,15 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   }
 
   /**
-   * @param dynamicMatrix
-   *          the dynamicMatrix to set
+   * Sets the dynamicMatrix.
+   * @param dynamicMatrix the dynamicMatrix to set
    */
   public void setDynamicMatrix(IMatrix dynamicMatrix) {
     this.dynamicMatrix = dynamicMatrix;
   }
 
   /**
+   * Returns the spectralShift.
    * @return the spectralShift
    */
   public byte getSpectralShift() {
@@ -321,14 +310,15 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   }
 
   /**
-   * @param spectralShift
-   *          the spectralShift to set
+   * Sets the spectralShift.
+   * @param spectralShift the spectralShift to set
    */
   public void setSpectralShift(byte spectralShift) {
     this.spectralShift = spectralShift;
   }
 
   /**
+   * Returns the rayleighNorm.
    * @return the rayleighNorm
    */
   public double getRayleighNorm() {
@@ -336,14 +326,15 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   }
 
   /**
-   * @param rayleighNorm
-   *          the rayleighNorm to set
+   * Sets the rayleighNorm.
+   * @param rayleighNorm the rayleighNorm to set
    */
   public void setRayleighNorm(double rayleighNorm) {
     this.rayleighNorm = rayleighNorm;
   }
 
   /**
+   * Returns the truncationValue.
    * @return the truncationValue
    */
   public double getTruncationValue() {
@@ -351,33 +342,27 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   }
 
   /**
-   * @param numOfNullEigenValues
-   *          the numOfNullEigenValues to set
+   * Sets the numOfNullEigenValues.
+   * @param numOfNullEigenValues the numOfNullEigenValues to set
    */
   public void setNumOfNullEigenValues(int numOfNullEigenValues) {
     this.numOfNullEigenValues = numOfNullEigenValues;
   }
 
   /**
-   * @return the solverType
+   * Returns the solverType.
+   * @return an instance of solver type
    */
-  public int getSolverType() {
+  public SolverType getSolverType() {
     return solverType;
   }
 
   /**
-   * @param solverType
-   *          the int related to the solver type
+   * Sets the solverType.
+   * @param solverType an instance of solver type
    */
-  public void setSolverType(int solverType) {
+  public void setSolverType(SolverType solverType) {
     this.solverType = solverType;
-  }
-
-  /**
-   * @return the sel
-   */
-  public LinearEquationSystems getSel() {
-    return sel;
   }
 
 }

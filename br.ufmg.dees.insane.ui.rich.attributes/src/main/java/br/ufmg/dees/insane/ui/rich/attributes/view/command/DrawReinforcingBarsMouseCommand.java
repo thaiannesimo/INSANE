@@ -359,7 +359,7 @@ public class DrawReinforcingBarsMouseCommand implements Command {
                     
                 initialPoint = vertexIntersectionBarEdge;
                 
-                lineShape = (NcsUnidimensional) intFrame.getCombinable().getNCSQuadrilateralShape().getLineShape();
+                lineShape = (NcsUnidimensional) intFrame.getCombinable().getNcsQuadrilateralShape().getLineShape();
                 
                 if (!(lineShape instanceof L2)) {   
                   double[] g = new double[2];
@@ -429,7 +429,7 @@ public class DrawReinforcingBarsMouseCommand implements Command {
       	      ConstructEdge opME = new ConstructEdge(dataStructureBars);
               opME.addEdge(initialPoint, finalPoint);
               
-              lineShape = (NcsUnidimensional) intFrame.getCombinable().getNCSQuadrilateralShape().getLineShape();
+              lineShape = (NcsUnidimensional) intFrame.getCombinable().getNcsQuadrilateralShape().getLineShape();
               
               if (!(lineShape instanceof L2)) {
             	    	

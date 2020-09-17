@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.persistence.HedsPersistence;
+import br.ufmg.dees.insane.persistence.heds.HedsPersistence;
 
 import java.io.File;
 import java.nio.file.FileSystems;
@@ -56,8 +56,7 @@ public class SaveMeshCommand implements Command {
   private String parentPath;
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor.
    * @param parent the internal interface
    */
   public SaveMeshCommand(InsaneInternalInterface parent) {
@@ -77,10 +76,10 @@ public class SaveMeshCommand implements Command {
         parentPath = chooser.getSelectedFile().getParent();
         fileName = chooser.getSelectedFile().getName();
 
-        boolean extentionDEG = fileName.endsWith("-DEG.xml");
+        boolean extentionDeg = fileName.endsWith("-DEG.xml");
         boolean extension = fileName.endsWith(".imesh");
 
-        if (extentionDEG) {
+        if (extentionDeg) {
           int i = fileName.lastIndexOf('-');
 
           if (i > 0 && i < fileName.length() - 1) {
@@ -103,9 +102,9 @@ public class SaveMeshCommand implements Command {
         p.setName(fileName);
         p.setExtension(".imesh");
 
-        boolean ifFileExistsDEG = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
+        boolean ifFileExistsDeg = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
 
-        if (!ifFileExistsDEG) {
+        if (!ifFileExistsDeg) {
           Path auxPath = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + ".imesh");
           boolean ifFileExists = Files.exists(auxPath, LinkOption.NOFOLLOW_LINKS);
 
@@ -147,6 +146,7 @@ public class SaveMeshCommand implements Command {
   }
 
   /**
+   * Returns parent.
    * @return parent
    */
   public InsaneInternalInterface getParent() {
@@ -154,6 +154,7 @@ public class SaveMeshCommand implements Command {
   }
 
   /**
+   * Returns chooser.
    * @return chooser
    */
   public JFileChooser getChooser() {
@@ -161,6 +162,7 @@ public class SaveMeshCommand implements Command {
   }
 
   /**
+   * Returns fileName.
    * @return fileName
    */
   public String getFileName() {
@@ -168,6 +170,7 @@ public class SaveMeshCommand implements Command {
   }
 
   /**
+   * Returns parentPath.
    * @return parentPath
    */
   public String getParentPath() {
@@ -185,4 +188,5 @@ public class SaveMeshCommand implements Command {
    */
   public void redo() {
   }
+  
 }

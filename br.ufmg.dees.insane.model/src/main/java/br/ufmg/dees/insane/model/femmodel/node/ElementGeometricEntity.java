@@ -31,9 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import java.util.ArrayList;
 
 /**
- * A class representing a element geometric entity (Ex.: an Line, an Area or a
- * Volume).
- * 
+ * A class representing a element geometric entity (Ex.: an Line, an Area or a Volume).
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007, last modified October 2007
  */
@@ -50,7 +48,6 @@ public abstract class ElementGeometricEntity implements java.io.Serializable {
 
   /**
    * Constructs a ElementGeometricEntity and sets its list of nodes.
-   * 
    * @param nodes The nodes of this ElementGeometricEntity.
    */
   public ElementGeometricEntity(ArrayList<ElementNode> nodes) {
@@ -59,7 +56,6 @@ public abstract class ElementGeometricEntity implements java.io.Serializable {
 
   /**
    * Constructs a ElementGeometricEntity and sets its attributes.
-   * 
    * @param nodes The nodes of this geometric entity
    * @param shape The shape function of this geometric entity
    */
@@ -75,6 +71,7 @@ public abstract class ElementGeometricEntity implements java.io.Serializable {
   }
 
   /**
+   * Returns the nodes.
    * @return the nodes
    */
   public ArrayList<ElementNode> getNodes() {
@@ -82,6 +79,7 @@ public abstract class ElementGeometricEntity implements java.io.Serializable {
   }
 
   /**
+   * Sets the nodes.
    * @param nodes the nodes to set
    */
   public void setNodes(ArrayList<ElementNode> nodes) {
@@ -89,6 +87,7 @@ public abstract class ElementGeometricEntity implements java.io.Serializable {
   }
 
   /**
+   * Returns the shape.
    * @return the shape
    */
   public Shape getShape() {
@@ -96,6 +95,7 @@ public abstract class ElementGeometricEntity implements java.io.Serializable {
   }
 
   /**
+   * Sets the shape.
    * @param shape the shape to set
    */
   public void setShape(Shape shape) {

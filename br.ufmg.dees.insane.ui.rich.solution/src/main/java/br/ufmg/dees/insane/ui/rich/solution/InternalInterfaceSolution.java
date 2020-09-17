@@ -52,7 +52,7 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 /**
- * .
+ * InternalInterfaceSolution.
  * @author Samuel Penna
  * @since 29/05/2007
  */
@@ -92,8 +92,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
    * It's called by the constructor. <br>
    * Sets Panels, components and provides a window listener.
    * 
-   * @throws Exception
-   *           An Exception can be thrown
+   * @throws Exception An Exception can be thrown
    */
   private void init() throws Exception {
     this.setFonts();
@@ -143,7 +142,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
     loadSolverButton.removeListeners();
     loadSolverButton.addActionListener(this);
 
-    //  Setting tools
+    // Setting tools
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(solverBar);
 
@@ -171,7 +170,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
   /**
    * Adds a Command to the undoList.
-   * 
    * @param cmd a the desired command
    */
   public void addToUndo(Command cmd) {
@@ -180,9 +178,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
   /**
    * Adds a Command to the redoList.
-   * 
-   * @param cmd
-   *          a the desired command
+   * @param cmd a the desired command
    */
   public void addToRedo(Command cmd) {
 
@@ -200,11 +196,8 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
   /**
    * Sets the Status Bar coord text.
-   * 
-   * @param x
-   *          The first "X" coordinate.
-   * @param y
-   *          The second "Y" coordinate.
+   * @param x The first "X" coordinate.
+   * @param y The second "Y" coordinate.
    */
   public void setCoord(String x, String y) {
     InsaneInterface owner = ((InsaneInterface) this.getOwner());
@@ -213,9 +206,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
   /**
    * Sets the Status Bar message.
-   * 
-   * @param str
-   *          The text to be shown
+   * @param str The text to be shown
    */
   public void setMessage(String str) {
   }
@@ -239,7 +230,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
   }
 
-
   @Override
   public IView getView() {
     return view;
@@ -258,8 +248,8 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
   @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.solution.langpack.UiRichSolution", currentLocale);
-
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", currentLocale);
+    
     menuSolution.setText(bundle.getString("uiMenuSolution"));
     itemOpenLearn.setText(bundle.getString("uiOpenLearn"));
     itemLoadSolver.setText(bundle.getString("uiLoadSolver"));
@@ -271,7 +261,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
   /**
    * The method return the getCurrentPath.
-   * 
    * @return the currentPath
    */
   public String getCurrentPath() {
@@ -280,9 +269,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
   /**
    * The method sets the String.
-   * 
-   * @param currentPath
-   *          the currentPath to set
+   * @param currentPath the currentPath to set
    */
   public void setCurrentPath(String currentPath) {
     this.currentPath = currentPath;
@@ -294,12 +281,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.view.InternalInterface#getModel()
-   * @return a HalfEdgeDataStructure
-   */
   @Override
   public HalfEdgeDataStructure getModel() {
     // TODO Auto-generated method stub

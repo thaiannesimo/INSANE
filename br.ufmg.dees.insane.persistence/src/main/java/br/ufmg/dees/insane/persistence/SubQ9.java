@@ -28,14 +28,13 @@ package br.ufmg.dees.insane.persistence;
 
 /**
  * A class that represents a sub-parametric element Q9.
- * 
  * @author Lapo Gori
  * @since december 2014
- *
  */
 public class SubQ9 extends SubParametricQuadrilateral {
 
   /**
+   * Constructor.
    * @param nNodes number of nodes
    */
   public SubQ9(int nNodes) {
@@ -88,4 +87,5 @@ public class SubQ9 extends SubParametricQuadrilateral {
     setInternalNode("9", 0.0, 0.0);
 
   }
+
 }

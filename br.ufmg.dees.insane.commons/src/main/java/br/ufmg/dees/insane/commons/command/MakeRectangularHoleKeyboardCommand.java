@@ -41,6 +41,7 @@ public class MakeRectangularHoleKeyboardCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public MakeRectangularHoleKeyboardCommand(InternalInterface parent) {
@@ -48,9 +49,7 @@ public class MakeRectangularHoleKeyboardCommand implements Command {
 
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
     MakeRectangularHoleDialog deg = new MakeRectangularHoleDialog(parent, false);
     deg.setVisible(true);

@@ -30,8 +30,8 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * LoftingProjector class.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since September, 2014.
  */
 public class LoftingProjector extends Projector {
@@ -41,10 +41,11 @@ public class LoftingProjector extends Projector {
   private int t;
 
   /**
-   * @param c1
-   * @param c2
-   * @param h
-   * @param t
+   * Constructor.
+   * @param c1 curve 1
+   * @param c2 curve 2
+   * @param h h
+   * @param t t
    */
   public LoftingProjector(Curve c1, Curve c2, int h, int t) {
     super();

@@ -41,6 +41,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
+ * TDraw class.
  * @author Debora Cordeiro
  * @since 2008
  */
@@ -50,7 +51,6 @@ public class TDraw extends CrossSectionDraw {
 
   /**
    * The constructor of this class.
-   * 
    * @param pointsList the list of points.
    * @param rep the object represented.
    */
@@ -60,9 +60,7 @@ public class TDraw extends CrossSectionDraw {
   }
 
   /**
-   * The constructor of this class. this constructor receives an vertices
-   * linkedList instead of a this.getPointsList().
-   * 
+   * The constructor of this class. this constructor receives an vertices linkedList instead of a this.getPointsList().
    * @param verticesList the vertices list.
    * @param rep the representation.
    */
@@ -82,26 +80,18 @@ public class TDraw extends CrossSectionDraw {
     gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 
     gl.glBegin(GL2.GL_POLYGON);
-    gl.glVertex3d(this.getPointsList().get(0).getX(), this.getPointsList().get(0).getY(),
-        this.getPointsList().get(0).getZ());
-    gl.glVertex3d(this.getPointsList().get(1).getX(), this.getPointsList().get(1).getY(),
-        this.getPointsList().get(1).getZ());
-    gl.glVertex3d(this.getPointsList().get(2).getX(), this.getPointsList().get(2).getY(),
-        this.getPointsList().get(2).getZ());
-    gl.glVertex3d(this.getPointsList().get(7).getX(), this.getPointsList().get(7).getY(),
-        this.getPointsList().get(7).getZ());
+    gl.glVertex3d(this.getPointsList().get(0).getX(), this.getPointsList().get(0).getY(), this.getPointsList().get(0).getZ());
+    gl.glVertex3d(this.getPointsList().get(1).getX(), this.getPointsList().get(1).getY(), this.getPointsList().get(1).getZ());
+    gl.glVertex3d(this.getPointsList().get(2).getX(), this.getPointsList().get(2).getY(), this.getPointsList().get(2).getZ());
+    gl.glVertex3d(this.getPointsList().get(7).getX(), this.getPointsList().get(7).getY(), this.getPointsList().get(7).getZ());
     gl.glEnd();
 
     gl.glBegin(GL2.GL_POLYGON);
 
-    gl.glVertex3d(this.getPointsList().get(6).getX(), this.getPointsList().get(6).getY(),
-        this.getPointsList().get(6).getZ());
-    gl.glVertex3d(this.getPointsList().get(3).getX(), this.getPointsList().get(3).getY(),
-        this.getPointsList().get(3).getZ());
-    gl.glVertex3d(this.getPointsList().get(4).getX(), this.getPointsList().get(4).getY(),
-        this.getPointsList().get(4).getZ());
-    gl.glVertex3d(this.getPointsList().get(5).getX(), this.getPointsList().get(5).getY(),
-        this.getPointsList().get(5).getZ());
+    gl.glVertex3d(this.getPointsList().get(6).getX(), this.getPointsList().get(6).getY(), this.getPointsList().get(6).getZ());
+    gl.glVertex3d(this.getPointsList().get(3).getX(), this.getPointsList().get(3).getY(), this.getPointsList().get(3).getZ());
+    gl.glVertex3d(this.getPointsList().get(4).getX(), this.getPointsList().get(4).getY(), this.getPointsList().get(4).getZ());
+    gl.glVertex3d(this.getPointsList().get(5).getX(), this.getPointsList().get(5).getY(), this.getPointsList().get(5).getZ());
 
     gl.glEnd();
 
@@ -113,8 +103,7 @@ public class TDraw extends CrossSectionDraw {
     gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
 
     for (int i = 0; i < this.getPointsList().size(); i++) {
-      gl.glVertex3d(this.getPointsList().get(i).getX(), this.getPointsList().get(i).getY(),
-          this.getPointsList().get(i).getZ());
+      gl.glVertex3d(this.getPointsList().get(i).getX(), this.getPointsList().get(i).getY(), this.getPointsList().get(i).getZ());
     }
     gl.glEnd();
 
@@ -126,7 +115,6 @@ public class TDraw extends CrossSectionDraw {
   @Override
   public boolean contains(Point p) {
     DrawingArea da = ((IView) this.getView()).getDrawingArea();
-    boolean isPointInPolygon = false;
 
     Point pv0 = da.getViewPoint(this.getPointsList().get(1));
     shape[0].addPoint(pv0.x, pv0.y);
@@ -136,6 +124,7 @@ public class TDraw extends CrossSectionDraw {
     shape[0].addPoint(pv2.x, pv2.y);
     Point pv7 = da.getViewPoint(this.getPointsList().get(3));
     shape[0].addPoint(pv7.x, pv7.y);
+    boolean isPointInPolygon = false;
     isPointInPolygon = shape[0].contains(p);
 
     if (isPointInPolygon) {

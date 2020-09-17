@@ -30,15 +30,15 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
+ * GaussFunctionDirection.
  * @author Kelson Wolff
- * 
  */
 public class GaussFunctionDirection extends NonLocalPrincipalStressDirection {
 
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public GaussFunctionDirection() {
     // TODO Auto-generated constructor stub
@@ -52,12 +52,9 @@ public class GaussFunctionDirection extends NonLocalPrincipalStressDirection {
     double z = 0.0;
     IPoint3d gPoint = new IPoint3d(x, y, z);
     double r = crackTipPoint.distance(gPoint);
-    // double w = (1.0 / (l * Math.sqrt(2.0*(Math.PI)))) *
-    // (Math.exp(-1.0*((Math.pow(r,2.0))/(2.0*(Math.pow(l,2.0))))));
-    // double w =
-    // (Math.exp(-1.0*((Math.pow(r,2.0))/(2.0*(Math.pow(this.getDeclineL(),2.0))))));
-    double w = (1.0 / (Math.pow((2.0 * Math.PI), (3.0 / 2.0)) * Math.pow(this.getDeclineL(), 3.0)))
-        * (Math.exp(-1.0 * ((Math.pow(r, 2.0)) / (2.0 * (Math.pow(this.getDeclineL(), 2.0))))));
+    // double w = (1.0 / (l * Math.sqrt(2.0*(Math.PI)))) * (Math.exp(-1.0*((Math.pow(r,2.0))/(2.0*(Math.pow(l,2.0))))));
+    // double w = (Math.exp(-1.0*((Math.pow(r,2.0))/(2.0*(Math.pow(this.getDeclineL(),2.0))))));
+    double w = (1.0 / (Math.pow((2.0 * Math.PI), (3.0 / 2.0)) * Math.pow(this.getDeclineL(), 3.0))) * (Math.exp(-1.0 * ((Math.pow(r, 2.0)) / (2.0 * (Math.pow(this.getDeclineL(), 2.0))))));
     return w;
   }
 

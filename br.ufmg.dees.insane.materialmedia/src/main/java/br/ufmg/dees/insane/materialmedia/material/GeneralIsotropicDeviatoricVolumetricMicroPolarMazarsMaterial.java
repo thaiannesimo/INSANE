@@ -28,8 +28,9 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFGICMDeviatoricVolumetricMicroPolarMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfgiCmDeviatoricVolumetricMicroPolarMazars;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -39,24 +40,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A class representing a damageable micro-polar material, to be used in
- * combination with the filter "SLFGICMDeviatoricVolumetricMicroPolarMazars",
- * with an equivalent deformation defined as the one of Mazars and Cabot 1989.
- * The reductive factors Bk, Bg, and Ba (with values from 1 to 0), are used to
- * obtain three different damage variable from a scalar function F(D), depending
- * on a single scalar damage variable one as
+ * A class representing a damageable micro-polar material, to be used in combination with the filter
+ * "SLFGICMDeviatoricVolumetricMicroPolarMazars", with an equivalent deformation defined as the one of Mazars and Cabot
+ * 1989. The reductive factors Bk, Bg, and Ba (with values from 1 to 0), are used to obtain three different damage
+ * variable from a scalar function F(D), depending on a single scalar damage variable one as
  * 
- * Dk = Bk * F(D); Dg = Bg * F(D); Da = Ba * F(D)
+ * <p>Dk = Bk * F(D); Dg = Bg * F(D); Da = Ba * F(D)
  * 
- * These damage variables are applied, respectively, to the volumetric, shear,
- * and Cosserat shear moduli.
- * 
+ * <p>These damage variables are applied, respectively, to the volumetric, shear, and Cosserat shear moduli.
  * @author Lapo Gori
  * @since May 2016
- *
  */
-public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extends
-    GeneralIsotropicDeviatoricVolumetricDamageableMaterial implements MicromorphicMaterial, Damageable, Serializable {
+public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extends GeneralIsotropicDeviatoricVolumetricDamageableMaterial implements MicromorphicMaterial, Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -66,25 +61,24 @@ public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extend
    * Default constructor.
    */
   public GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial() {
-    this.setLabel("GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
    * Constructor for plane-case.
-   * 
    * @param e0 The initial elasticity modulus
    * @param ni The Poisson's modulus
    * @param bendingLength The bending length
-   * @param alpha The proportionality coefficient among strain and stress
-   *          antisymmetric tensors
+   * @param alpha The proportionality coefficient among strain and stress antisymmetric tensors
    * @param bK The volumetric reductive factor
    * @param bG The shear reductive factor
    * @param bA The Cosserat shear reductive factor
    */
-  public GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial(double e0, double ni, double bendingLength,
-      double alpha, double bK, double bG, double bA) {
-    this.setLabel("GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial");
+  public GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial(double e0, double ni, double bendingLength, double alpha, double bK, double bG, double bA) {
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(9));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);
@@ -92,27 +86,23 @@ public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extend
     this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
     this.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_VOLUMETRIC_DAMAGE_FACTOR, bK);
     this.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_DEVIATORIC_DAMAGE_FACTOR, bG);
-    this.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR,
-        bA);
+    this.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, bA);
   }
 
   /**
    * General three-dimensional constructor.
-   * 
    * @param elasticity the elasticity coefficient
    * @param poisson the Poisson's modulus
    * @param bendingLength the bending length
    * @param torsionLength the torsion length
-   * @param alpha the proportionality coefficient among strain and stress
-   *          antisymmetric tensors
-   * @param eta the proportionality coefficient among strain and couple-stress
-   *          antisymmetric tensors
+   * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
+   * @param eta the proportionality coefficient among strain and couple-stress antisymmetric tensors
    * @param bK The volumetric reductive factor
    * @param bG The shear reductive factor
    * @param bA The Cosserat shear reductive factor
    */
-  public GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial(double elasticity, double poisson,
-      double bendingLength, double torsionLength, double alpha, double eta, double bK, double bG, double bA) {
+  public GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial(double elasticity, double poisson, double bendingLength, double torsionLength, double alpha, double eta, double bK, double bG,
+      double bA) {
 
     this.setLabel("GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial");
     this.setMaterialValues(new HashMap<String, Double>(6));
@@ -124,8 +114,7 @@ public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extend
     this.setMaterialValues(MicromorphicMaterial.ETA, eta);
     this.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_VOLUMETRIC_DAMAGE_FACTOR, bK);
     this.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_DEVIATORIC_DAMAGE_FACTOR, bG);
-    this.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR,
-        bA);
+    this.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, bA);
 
   }
 
@@ -133,10 +122,8 @@ public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extend
   public IMatrix getPs() {
 
     /*
-     * Returns the 6 x 6 matrix of material values
-     * 
-     * | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf alpha
-     * alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
+     * Returns the 6 x 6 matrix of material values | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf
+     * alpha alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
      */
 
     double elasticity = 0.0;
@@ -219,6 +206,16 @@ public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extend
   }
 
   @Override
+  public IMatrix getPs(IMatrix e) {
+    return this.getPs();
+  }
+
+  protected double getPs(double e11) {
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    return e0;
+  }
+
+  @Override
   public IMatrix getPt() {
     return this.getPs();
   }
@@ -228,23 +225,12 @@ public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extend
     return this.getPt();
   }
 
-  @Override
-  public IMatrix getPs(IMatrix e) {
-    return this.getPs();
-  }
-
   protected double getPt(double e11) {
     return 0.0;
   }
 
-  protected double getPs(double e11) {
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    return e0;
-  }
-
   /**
    * Return the Secant Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -254,7 +240,6 @@ public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extend
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -264,7 +249,6 @@ public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extend
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the damageLaw the DamageLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -273,37 +257,22 @@ public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extend
 
   /**
    * Set the DamageLaw to damageLaw.
-   * 
    * @param damageLaw the damageLaw to set
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
     this.damageLaw = damageLaw;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
+  @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
-   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   * @param constModel const model
-   * @param am am.
-   * @return true or false
-   */
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFGICMDeviatoricVolumetricMicroPolarMazars) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfgiCmDeviatoricVolumetricMicroPolarMazars) {
         return true;
       }
     }

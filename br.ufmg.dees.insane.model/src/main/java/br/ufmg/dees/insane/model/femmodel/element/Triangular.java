@@ -58,7 +58,6 @@ import java.util.List;
 
 /**
  * A class representing a triangular parametric element.
- * 
  * @author Marcelo Lucas, Roque Pitangueira, Anderson Renato Vobornik Wolenski
  * @since June 2004
  * @version 18/09/2012, last modified September 2012
@@ -188,6 +187,8 @@ public class Triangular extends ParametricElement {
       nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, (3 * i)));
       nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, (3 * i + 1)));
       representation.setNaturalcoords(nc);
+      //Setting the cartesian coordinates of the integration point
+      representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).getVector()));
       representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i));
       representation.setAnalysisModel(this.getAnalysisModel());
       representation.setCm(this.getConstitutiveModel());
@@ -216,8 +217,7 @@ public class Triangular extends ParametricElement {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate
-        || am instanceof ReissnerMindlinPlate) {
+    if (am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate || am instanceof ReissnerMindlinPlate) {
       return true;
     }
     return false;
@@ -226,7 +226,6 @@ public class Triangular extends ParametricElement {
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
     // TODO Auto-generated method stub
-
   }
 
 }

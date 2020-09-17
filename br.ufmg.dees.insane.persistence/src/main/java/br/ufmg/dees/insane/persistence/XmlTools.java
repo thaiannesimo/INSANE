@@ -28,17 +28,16 @@ package br.ufmg.dees.insane.persistence;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
  * A class to help handle xml file of the INSANE system.
- * 
  * @author Pitangueira, Roque Luiz
  * @since 21.05.2011
  */
@@ -46,19 +45,17 @@ public class XmlTools {
 
   /**
    * Gets all frame bars from a xml file.
-   * 
    * @param barsNode The list of bars
    * @return All frame bars from a xml file.
    */
   @SuppressWarnings("rawtypes")
-  public static ArrayList<OMElement> getAllBarsFromXML(OMElement barsNode) {
+  public static ArrayList<OMElement> getAllBarsFromXml(OMElement barsNode) {
     ArrayList<OMElement> barList = new ArrayList<OMElement>();
     if (!(barsNode == null)) {
       Iterator elementListIter = barsNode.getChildElements();
       while (elementListIter.hasNext()) {
         OMElement elementNode = (OMElement) elementListIter.next();
-        if (!(elementNode == null)
-            && elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement")) {
+        if (!(elementNode == null) && elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement")) {
           barList.add(elementNode);
         }
       }
@@ -68,7 +65,6 @@ public class XmlTools {
 
   /**
    * Get a IPoint3d from a string.
-   * 
    * @param s The string
    * @return A IPoint3d from a string
    */
@@ -85,19 +81,17 @@ public class XmlTools {
 
   /**
    * Gets all prescribed cross section from a xml file.
-   * 
    * @param sectionsNode The section list
    * @return All prescribed cross section from a xml file
    */
   @SuppressWarnings("rawtypes")
-  public static ArrayList<OMElement> getAllPrescribedSectionFromXML(OMElement sectionsNode) {
+  public static ArrayList<OMElement> getAllPrescribedSectionFromXml(OMElement sectionsNode) {
     ArrayList<OMElement> sectionList = new ArrayList<OMElement>();
     if (!(sectionsNode == null)) {
       Iterator secListIter = sectionsNode.getChildElements();
       while (secListIter.hasNext()) {
         OMElement secNode = (OMElement) secListIter.next();
-        if (!(secNode == null)
-            && secNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
+        if (!(secNode == null) && secNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
           sectionList.add(secNode);
         }
       }
@@ -107,19 +101,17 @@ public class XmlTools {
 
   /**
    * Gets all materials from a xml file.
-   * 
    * @param materialsNode The material list
    * @return All materials from a xml file.
    */
   @SuppressWarnings("rawtypes")
-  public static ArrayList<OMElement> getAllElasticMaterialFromXML(OMElement materialsNode) {
+  public static ArrayList<OMElement> getAllElasticMaterialFromXml(OMElement materialsNode) {
     ArrayList<OMElement> materialList = new ArrayList<OMElement>();
     if (!(materialsNode == null)) {
       Iterator materialListIter = materialsNode.getChildElements();
       while (materialListIter.hasNext()) {
         OMElement matNode = (OMElement) materialListIter.next();
-        if (!(matNode == null)
-            && matNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticIsotropic")) {
+        if (!(matNode == null) && matNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticIsotropic")) {
           materialList.add(matNode);
         }
       }
@@ -129,7 +121,6 @@ public class XmlTools {
 
   /**
    * Get all valid (not null) xml element from a header.
-   * 
    * @param node The header
    * @return All valid (not null) xml element from a header
    */

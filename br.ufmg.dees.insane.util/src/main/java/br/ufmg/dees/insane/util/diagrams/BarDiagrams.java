@@ -46,7 +46,6 @@ import java.util.Iterator;
  * @author Pitangueira, Roque
  * @since 15.05.2011
  * @version 1.0
- * @see IVector, PointValues, PointValueArray
  */
 public abstract class BarDiagrams {
 
@@ -68,6 +67,7 @@ public abstract class BarDiagrams {
   }
 
   /**
+   * Returns the initialForces.
    * @return the initialForces
    */
   public IVector getInitialForces() {
@@ -75,14 +75,15 @@ public abstract class BarDiagrams {
   }
 
   /**
-   * @param initialForces
-   *          the initialForces to set
+   * Sets the initialForces.
+   * @param initialForces the initialForces to set
    */
   public void setInitialForces(IVector initialForces) {
     this.initialForces = initialForces;
   }
 
   /**
+   * Returns the pointForces.
    * @return the pointForces
    */
   public ArrayList<PointValues> getPointForces() {
@@ -90,14 +91,15 @@ public abstract class BarDiagrams {
   }
 
   /**
-   * @param pointForces
-   *          the pointForces to set
+   * Sets the pointForces.
+   * @param pointForces the pointForces to set
    */
   public void setPointForces(ArrayList<PointValues> pointForces) {
     this.pointForces = pointForces;
   }
 
   /**
+   * Returns the lineForces.
    * @return the lineForces
    */
   public ArrayList<PointValueArray> getLineForces() {
@@ -105,14 +107,15 @@ public abstract class BarDiagrams {
   }
 
   /**
-   * @param lineForces
-   *          the lineForces to set
+   * Sets the lineForces.
+   * @param lineForces the lineForces to set
    */
   public void setLineForces(ArrayList<PointValueArray> lineForces) {
     this.lineForces = lineForces;
   }
 
   /**
+   * Returns the initialPoint.
    * @return the initialPoint
    */
   public IPoint3d getInitialPoint() {
@@ -120,14 +123,15 @@ public abstract class BarDiagrams {
   }
 
   /**
-   * @param initialPoint
-   *          the initialPoint to set
+   * Sets the initialPoint.
+   * @param initialPoint the initialPoint to set
    */
   public void setInitialPoint(IPoint3d initialPoint) {
     this.initialPoint = initialPoint;
   }
 
   /**
+   * Returns the finalPoint.
    * @return the finalPoint
    */
   public IPoint3d getFinalPoint() {
@@ -135,14 +139,15 @@ public abstract class BarDiagrams {
   }
 
   /**
-   * @param finalPoint
-   *          the finalPoint to set
+   * Sets the finalPoint.
+   * @param finalPoint the finalPoint to set
    */
   public void setFinalPoint(IPoint3d finalPoint) {
     this.finalPoint = finalPoint;
   }
 
   /**
+   * Returns the length.
    * @return the length
    */
   public double getLength() {
@@ -152,9 +157,7 @@ public abstract class BarDiagrams {
   /**
    * Returns a bar Force Diagrams.
    * 
-   * @param inc
-   *          The precision of the diagram related to the bar length (in
-   *          percent)
+   * @param inc The precision of the diagram related to the bar length (in percent)
    * @return the bar Force Diagrams.
    */
   public HashMap<String, ISequence> getForceDiagrams(double inc) {
@@ -223,12 +226,9 @@ public abstract class BarDiagrams {
   /**
    * Returns a bar displacement Diagrams.
    * 
-   * @param forceDiagrams
-   *          The force diagrams
-   * @param globalDisp
-   *          The bar nodal displacements in global coordinates
-   * @param crossSection
-   *          The properties of the bar cross section
+   * @param forceDiagrams The force diagrams
+   * @param globalDisp The bar nodal displacements in global coordinates
+   * @param crossSection The properties of the bar cross section
    * @return A bar displacement Diagrams.
    */
   public HashMap<String, ISequence> getDisplacementDiagrams(HashMap<String, ISequence> forceDiagrams,
@@ -297,21 +297,17 @@ public abstract class BarDiagrams {
   /**
    * Returns a bar deformed shape.
    * 
-   * @param displacementDiagrams
-   *          The displacement diagrams.
+   * @param displacementDiagrams The displacement diagrams.
    * @return A bar deformed shape.
    */
   public abstract Increment getDeformedShape(HashMap<String, ISequence> displacementDiagrams);
 
   /**
-   * @param x
-   *          The section position
-   * @param initialForces
-   *          The forces at the ends of the bar
-   * @param pointForces
-   *          The list of point forces in the bar body
-   * @param lineForces
-   *          The list of line forces (linear) in the bar body
+   * Returns The local forces at the section.
+   * @param x The section position
+   * @param initialForces The forces at the ends of the bar
+   * @param pointForces The list of point forces in the bar body
+   * @param lineForces The list of line forces (linear) in the bar body
    * @return The local forces at the section
    */
   protected abstract IVector getLocalSectionForces(double x, IVector initialForces, ArrayList<PointValues> pointForces,
@@ -320,27 +316,24 @@ public abstract class BarDiagrams {
   /**
    * Calculates the displacement at section B using Euler Theorem.
    * 
-   * @param dx
-   *          The increment from section A
-   * @param fa
-   *          The forces at section A
-   * @param fb
-   *          The Forces at section B
-   * @param da
-   *          The displacements at section A
-   * @param cs
-   *          The section properties
+   * @param dx The increment from section A
+   * @param fa The forces at section A
+   * @param fb The Forces at section B
+   * @param da The displacements at section A
+   * @param cs The section properties
    * @return The displacement at section B using Euler Theorem.
    */
   protected abstract PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, PointValues da,
       SectionProperties cs);
 
   /**
+   * Returns the Force labels.
    * @return the Force labels
    */
   protected abstract String[] getForceLabels();
 
   /**
+   * Returns the Force labels.
    * @return the Force labels
    */
   protected abstract StringPointValues getDisplacementLabels();
@@ -348,8 +341,7 @@ public abstract class BarDiagrams {
   /**
    * Returns the displacements related to the local axis of the bar.
    * 
-   * @param globalDisplacements
-   *          The bar displacements in glogal coordinates
+   * @param globalDisplacements The bar displacements in glogal coordinates
    * @return The displacements related to the local axis of the bar
    */
   protected abstract IVector getLocalDisplacements(IVector globalDisplacements);
@@ -357,9 +349,7 @@ public abstract class BarDiagrams {
   /**
    * Instance factory for BarDiagrams.
    * 
-   * @param type
-   *          The bar type: Beam, Grid, Plane Frame, Plane Truss, Space Frame or
-   *          Space Truss
+   * @param type The bar type: Beam, Grid, Plane Frame, Plane Truss, Space Frame or Space Truss
    * @return An instance of BarDiagrams
    */
   public static BarDiagrams createInstance(String type) {

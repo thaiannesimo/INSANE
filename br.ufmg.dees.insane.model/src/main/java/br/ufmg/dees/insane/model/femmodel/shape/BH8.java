@@ -34,7 +34,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing a shape function for the SEH8 element.
- * 
  * @since August 2012
  */
 public class BH8 extends H8 implements SubElementable, Serializable {
@@ -86,64 +85,64 @@ public class BH8 extends H8 implements SubElementable, Serializable {
     double[] n8 = natCoords.getColumn(7).toDoubleArray();
 
     switch (n) {
-    case 1:
+      case 1:
 
-      elmsNaturalCoords.add(new double[][] { n1, n1, n1, n1, n5, n6, n7, n8 });
-      elmsNaturalCoords.add(new double[][] { n1, n1, n1, n1, n2, n3, n7, n6 });
-      elmsNaturalCoords.add(new double[][] { n1, n1, n1, n1, n4, n8, n7, n3 });
+        elmsNaturalCoords.add(new double[][] { n1, n1, n1, n1, n5, n6, n7, n8 });
+        elmsNaturalCoords.add(new double[][] { n1, n1, n1, n1, n2, n3, n7, n6 });
+        elmsNaturalCoords.add(new double[][] { n1, n1, n1, n1, n4, n8, n7, n3 });
 
-      break;
-    case 2:
+        break;
+      case 2:
 
-      elmsNaturalCoords.add(new double[][] { n2, n2, n2, n2, n6, n7, n8, n5 });
-      elmsNaturalCoords.add(new double[][] { n2, n2, n2, n2, n1, n5, n8, n4 });
-      elmsNaturalCoords.add(new double[][] { n2, n2, n2, n2, n3, n4, n8, n7 });
+        elmsNaturalCoords.add(new double[][] { n2, n2, n2, n2, n6, n7, n8, n5 });
+        elmsNaturalCoords.add(new double[][] { n2, n2, n2, n2, n1, n5, n8, n4 });
+        elmsNaturalCoords.add(new double[][] { n2, n2, n2, n2, n3, n4, n8, n7 });
 
-      break;
-    case 3:
+        break;
+      case 3:
 
-      elmsNaturalCoords.add(new double[][] { n3, n3, n3, n3, n7, n8, n5, n6 });
-      elmsNaturalCoords.add(new double[][] { n3, n3, n3, n3, n4, n1, n5, n8 });
-      elmsNaturalCoords.add(new double[][] { n3, n3, n3, n3, n2, n6, n5, n1 });
+        elmsNaturalCoords.add(new double[][] { n3, n3, n3, n3, n7, n8, n5, n6 });
+        elmsNaturalCoords.add(new double[][] { n3, n3, n3, n3, n4, n1, n5, n8 });
+        elmsNaturalCoords.add(new double[][] { n3, n3, n3, n3, n2, n6, n5, n1 });
 
-      break;
-    case 4:
+        break;
+      case 4:
 
-      elmsNaturalCoords.add(new double[][] { n4, n4, n4, n4, n8, n5, n6, n7 });
-      elmsNaturalCoords.add(new double[][] { n4, n4, n4, n4, n1, n2, n6, n5 });
-      elmsNaturalCoords.add(new double[][] { n4, n4, n4, n4, n3, n7, n6, n2 });
+        elmsNaturalCoords.add(new double[][] { n4, n4, n4, n4, n8, n5, n6, n7 });
+        elmsNaturalCoords.add(new double[][] { n4, n4, n4, n4, n1, n2, n6, n5 });
+        elmsNaturalCoords.add(new double[][] { n4, n4, n4, n4, n3, n7, n6, n2 });
 
-      break;
-    case 5:
+        break;
+      case 5:
 
-      elmsNaturalCoords.add(new double[][] { n5, n5, n5, n5, n1, n4, n3, n2 });
-      elmsNaturalCoords.add(new double[][] { n5, n5, n5, n5, n8, n7, n3, n4 });
-      elmsNaturalCoords.add(new double[][] { n5, n5, n5, n5, n6, n2, n3, n7 });
+        elmsNaturalCoords.add(new double[][] { n5, n5, n5, n5, n1, n4, n3, n2 });
+        elmsNaturalCoords.add(new double[][] { n5, n5, n5, n5, n8, n7, n3, n4 });
+        elmsNaturalCoords.add(new double[][] { n5, n5, n5, n5, n6, n2, n3, n7 });
 
-      break;
-    case 6:
+        break;
+      case 6:
 
-      elmsNaturalCoords.add(new double[][] { n6, n6, n6, n6, n7, n3, n4, n8 });
-      elmsNaturalCoords.add(new double[][] { n6, n6, n6, n6, n5, n8, n4, n1 });
-      elmsNaturalCoords.add(new double[][] { n6, n6, n6, n6, n2, n1, n4, n3 });
+        elmsNaturalCoords.add(new double[][] { n6, n6, n6, n6, n7, n3, n4, n8 });
+        elmsNaturalCoords.add(new double[][] { n6, n6, n6, n6, n5, n8, n4, n1 });
+        elmsNaturalCoords.add(new double[][] { n6, n6, n6, n6, n2, n1, n4, n3 });
 
-      break;
-    case 7:
+        break;
+      case 7:
 
-      elmsNaturalCoords.add(new double[][] { n7, n7, n7, n7, n3, n2, n1, n4 });
-      elmsNaturalCoords.add(new double[][] { n7, n7, n7, n7, n8, n4, n1, n5 });
-      elmsNaturalCoords.add(new double[][] { n7, n7, n7, n7, n6, n5, n1, n2 });
+        elmsNaturalCoords.add(new double[][] { n7, n7, n7, n7, n3, n2, n1, n4 });
+        elmsNaturalCoords.add(new double[][] { n7, n7, n7, n7, n8, n4, n1, n5 });
+        elmsNaturalCoords.add(new double[][] { n7, n7, n7, n7, n6, n5, n1, n2 });
 
-      break;
-    case 8:
+        break;
+      case 8:
 
-      elmsNaturalCoords.add(new double[][] { n8, n8, n8, n8, n5, n1, n2, n6 });
-      elmsNaturalCoords.add(new double[][] { n8, n8, n8, n8, n7, n6, n2, n3 });
-      elmsNaturalCoords.add(new double[][] { n8, n8, n8, n8, n4, n3, n2, n1 });
+        elmsNaturalCoords.add(new double[][] { n8, n8, n8, n8, n5, n1, n2, n6 });
+        elmsNaturalCoords.add(new double[][] { n8, n8, n8, n8, n7, n6, n2, n3 });
+        elmsNaturalCoords.add(new double[][] { n8, n8, n8, n8, n4, n3, n2, n1 });
 
-      break;
-    default:
-      throw new UnsupportedOperationException("Operation not supported");
+        break;
+      default:
+        throw new UnsupportedOperationException("Operation not supported");
     }
 
     return elmsNaturalCoords;
@@ -163,8 +162,7 @@ public class BH8 extends H8 implements SubElementable, Serializable {
     ListIterator<double[][]> elIterator = getSubElementsNodesNaturalCoordinates(n, lb).listIterator();
     while (elIterator.hasNext()) {
       double[][] elmNaturalCoords = elIterator.next();
-      oBoundary
-          .add(new double[][] { elmNaturalCoords[4], elmNaturalCoords[5], elmNaturalCoords[6], elmNaturalCoords[7] });
+      oBoundary.add(new double[][] { elmNaturalCoords[4], elmNaturalCoords[5], elmNaturalCoords[6], elmNaturalCoords[7] });
     }
 
     return oBoundary;

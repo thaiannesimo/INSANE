@@ -64,7 +64,8 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private JButton btnOk, btnCancel;
+  private JButton btnOk;
+  private JButton btnCancel;
   private boolean existName;
   private int optionButton = CANCEL_OPTION;
   private JTextField txtfLoading;
@@ -102,8 +103,8 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
       this.loadCasesNames = new ArrayList<String>();
     }
 
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getLocale());
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", intFrame.getLocale());
+    this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
     this.setTitle(bundle2.getString("dlgCNLATitle"));
     initialize();
@@ -114,20 +115,13 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
     this.setVisible(true);
   }
 
-  // ****************************************************************************
-
   /** Initializes the components of the dialog. */
   public void initialize() {
-    Dimension dimPanel = new Dimension(290, 60);
-    Dimension dimButtons = new Dimension(85, 25);
-    Dimension dimTxtFields = new Dimension(155, 20);
     Dimension dimLabels = new Dimension(100, 20);
-
     Image ico = Toolkit.getDefaultToolkit()
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
-    // ----------------------------------------------------------------------
     // Labels
     JLabel lblName = new JLabel(bundle2.getString("newLoading"));
     this.setDimensionComponent(lblName, dimLabels);
@@ -135,19 +129,19 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
     JLabel lblName2 = new JLabel(bundle2.getString("dlgCNLANewLoadCase"));
     this.setDimensionComponent(lblName2, dimLabels);
 
-    // ----------------------------------------------------------------------
     // TextFields
     int next = (loadingNames.size() + 1);
     txtfLoading = new JTextField(bundle2.getString("loading") + " " + next);
+    Dimension dimTxtFields = new Dimension(155, 20);
     this.setDimensionComponent(txtfLoading, dimTxtFields);
 
     int next2 = (loadCasesNames.size() + 1);
     txtfLoadCase = new JTextField(bundle2.getString("loadCase") + " " + next2);
     this.setDimensionComponent(txtfLoadCase, dimTxtFields);
 
-    // ----------------------------------------------------------------------
     // Buttons
     btnOk = new JButton(bundle.getString("btnOk"));
+    Dimension dimButtons = new Dimension(85, 25);
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.addActionListener(new ActionListener() {
 
@@ -177,14 +171,11 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 
           ConstantFunction function = new ConstantFunction();
           function.setAmplitude(1.0);
-          function.setLabel("Function-" + function.getAmplitude()); // REVISÃO:
-                                                                    // "Function-"
-                                                                    // +
-                                                                    // function.getAmplitude()
+          function.setLabel("Function-" + function.getAmplitude()); 
 
           loadCase.setScalarFunction(function);
 
-          if (!combinable.getValidStepsFromINSANE()[0].equals("Not Supported")) {
+          if (!combinable.getValidStepsFromInsane()[0].equals("Not Supported")) {
             loadCase.setIsIncremental(true);
           }
 
@@ -226,9 +217,6 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 
           dialog.dispose();
 
-          // LoadCaseDialog dlg = new
-          // LoadCaseDialog((InternalInterfaceAttributes) intFrame);
-          // dlg.setVisible(true);
           intFrame.repaint();
 
           dispose();
@@ -246,10 +234,10 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
     });
     getRootPane().setDefaultButton(btnCancel);
 
-    // ----------------------------------------------------------------------
     // Panels
     JPanel panel1 = new JPanel();
     panel1.setLayout(null);
+    Dimension dimPanel = new Dimension(290, 60);
     this.setDimensionComponent(panel1, dimPanel);
     panel1.setLocation(5, 5);
 
@@ -272,15 +260,12 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
     panelButtons.add(btnCancel);
     panelButtons.setLocation(0, 70);
 
-    // ----------------------------------------------------------------------
     // The Container
     getContentPane().setLayout(null);
     this.setDimensionComponent(getContentPane(), new Dimension(200, 100));
     getContentPane().add(panel1);
     getContentPane().add(panelButtons);
   }
-
-  // ****************************************************************************
 
   /**
    * Sets the dimensions for the components.
@@ -295,14 +280,10 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
     comp.setMaximumSize(dim);
   }
 
-  // ****************************************************************************
-
   @Override
   public String getName() {
     return this.txtfLoading.getText();
   }
-
-  // ****************************************************************************
 
   /**
    * Returns the option_button.
@@ -312,8 +293,6 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
   public int getOptionButton() {
     return this.optionButton;
   }
-
-  // ****************************************************************************
 
   /**
    * Verify if the name of the model already exist.
@@ -339,17 +318,16 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 
   }
 
-  /**
-   * @param e the event
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
   }
 
   /**
+   * Returns the ThreePanelsTableLLR.
    * @return the ThreePanelsTableLLR
    */
   public ThreePanelsTableLlr getTable() {
     return table;
   }
 
-} // end
+}

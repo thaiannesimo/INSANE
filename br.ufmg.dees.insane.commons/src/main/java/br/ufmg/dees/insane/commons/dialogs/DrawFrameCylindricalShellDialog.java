@@ -103,8 +103,12 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
 
   private int subHor;
   private int subVer;
-  private double x, y, z;
-  private double size, angle, ray;
+  private double x;
+  private double y;
+  private double z;
+  private double size;
+  private double angle;
+  private double ray;
 
   /**
    * The Constructor method for this class.
@@ -119,7 +123,7 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
     ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -353,7 +357,7 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
     getContentPane().add(warning);
     warning.setBounds(5, 190, 300, 25);
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -381,32 +385,28 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
 
     dy = size / subHor;
 
-    ConstructEdge opME = new ConstructEdge(dataStructure);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
     for (int i = 1; i <= subHor; i++) {
       for (int j = 1; j <= subVer; j++) {
         LinkedList<Vertex> vList = new LinkedList<Vertex>();
-        IPoint3d p1 = new IPoint3d();
-        IPoint3d p2 = new IPoint3d();
-        IPoint3d p3 = new IPoint3d();
-        IPoint3d p4 = new IPoint3d();
 
         // create the vertices
-        p1 = new IPoint3d(x + dy * (i - 1), y + ray * Math.sin(dangle * (j - 1)), z + ray * Math.cos(dangle * (j - 1)));
-        p3 = new IPoint3d(x + dy * (i), y + ray * Math.sin(dangle * (j)), z + ray * Math.cos(dangle * (j)));
-        p2 = new IPoint3d(p1.getX(), p3.getY(), p3.getZ());
-        p4 = new IPoint3d(p3.getX(), p1.getY(), p1.getZ());
+        IPoint3d p1 = new IPoint3d(x + dy * (i - 1), y + ray * Math.sin(dangle * (j - 1)), z + ray * Math.cos(dangle * (j - 1)));
+        IPoint3d p3 = new IPoint3d(x + dy * (i), y + ray * Math.sin(dangle * (j)), z + ray * Math.cos(dangle * (j)));
+        IPoint3d p2 = new IPoint3d(p1.getX(), p3.getY(), p3.getZ());
+        IPoint3d p4 = new IPoint3d(p3.getX(), p1.getY(), p1.getZ());
 
         if (((angle == 360) || (angle == -360)) & (j == subVer)) {
           p2 = new IPoint3d(x + dy * (i - 1), y, z + ray);
           p3 = new IPoint3d(x + dy * (i), y, z + ray);
         }
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
 
         if ((j == 1) & (i == 1)) {
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(p1);
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(p1);
             vList.add(dataStructure.getVerticesList().getLast());
           } else {
             if (dataStructure.getFacesList().size() != 0) {
@@ -416,7 +416,7 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
             }
           }
           if (dataStructure.verifyVertex(p1)) {
-            opMV.addVertex(p1);
+            opMv.addVertex(p1);
             vList.add(dataStructure.getVerticesList().getLast());
           }
 
@@ -426,19 +426,19 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
             }
           }
 
-          opMV.addVertex(p2);
+          opMv.addVertex(p2);
           vList.add(dataStructure.getVerticesList().getLast());
 
-          opMV.addVertex(p3);
+          opMv.addVertex(p3);
           vList.add(dataStructure.getVerticesList().getLast());
 
-          opMV.addVertex(p4);
+          opMv.addVertex(p4);
           vList.add(dataStructure.getVerticesList().getLast());
 
-          opME.addEdge(vList.get(0), vList.get(1));
-          opME.addEdge(vList.get(1), vList.get(2));
-          opME.addEdge(vList.get(2), vList.get(3));
-          opME.addEdge(vList.get(3), vList.get(0));
+          opMe.addEdge(vList.get(0), vList.get(1));
+          opMe.addEdge(vList.get(1), vList.get(2));
+          opMe.addEdge(vList.get(2), vList.get(3));
+          opMe.addEdge(vList.get(3), vList.get(0));
 
         }
 
@@ -448,31 +448,31 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
           if ((j == subVer) & ((angle == 360) || (angle == -360))) {
             vList.add(dataStructure.getVertex(p2));
             vList.add(dataStructure.getVertex(p3));
-            opME.addEdge(vList.get(0), vList.get(1));
+            opMe.addEdge(vList.get(0), vList.get(1));
           } else {
-            opMV.addVertex(p2);
+            opMv.addVertex(p2);
             vList.add(dataStructure.getVerticesList().getLast());
-            opMV.addVertex(p3);
+            opMv.addVertex(p3);
             vList.add(dataStructure.getVerticesList().getLast());
-            opME.addEdge(vList.get(0), vList.get(1));
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(0), vList.get(1));
+            opMe.addEdge(vList.get(1), vList.get(2));
           }
 
           vList.add(dataStructure.getVertex(p4));
-          opME.addEdge(vList.get(2), vList.get(3));
+          opMe.addEdge(vList.get(2), vList.get(3));
         }
 
         if ((i > 1) & (j == 1)) {
           vList.add(dataStructure.getVertex(p1));
           vList.add(dataStructure.getVertex(p2));
-          opMV.addVertex(p3);
+          opMv.addVertex(p3);
           vList.add(dataStructure.getVerticesList().getLast());
-          opMV.addVertex(p4);
+          opMv.addVertex(p4);
           vList.add(dataStructure.getVerticesList().getLast());
 
-          opME.addEdge(vList.get(1), vList.get(2));
-          opME.addEdge(vList.get(2), vList.get(3));
-          opME.addEdge(vList.get(3), vList.get(0));
+          opMe.addEdge(vList.get(1), vList.get(2));
+          opMe.addEdge(vList.get(2), vList.get(3));
+          opMe.addEdge(vList.get(3), vList.get(0));
         }
 
         if ((i > 1) & (j > 1)) {
@@ -481,12 +481,12 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
           if ((j == subVer) & ((angle == 360) || (angle == -360))) {
             vList.add(dataStructure.getVertex(p3));
           } else {
-            opMV.addVertex(p3);
+            opMv.addVertex(p3);
             vList.add(dataStructure.getVerticesList().getLast());
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
           }
           vList.add(dataStructure.getVertex(p4));
-          opME.addEdge(vList.get(2), vList.get(3));
+          opMe.addEdge(vList.get(2), vList.get(3));
         }
 
       }
@@ -499,7 +499,6 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
   /**
@@ -535,8 +534,6 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
 
     fieldSubHor.repaint();
     fieldSubVer.repaint();
-
-    // da.recompose();
-    // da.display();
   }
+  
 }

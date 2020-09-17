@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -49,10 +49,13 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.util.HashMap;
 
-/** */
+/**
+ * FemLoadings class.
+ **/
 public class FemLoadings {
 
   /**
+   * applyConstantLoadOnEdge.
    * @param dT A double[].
    * @param g A GeometryElement.
    * @param model A Model.
@@ -129,6 +132,7 @@ public class FemLoadings {
   }
 
   /**
+   * applyConstantLoadOnEdgeLocalSystem.
    * @param dT A double[].
    * @param g A GeometryElement.
    * @param model A Model.
@@ -209,6 +213,7 @@ public class FemLoadings {
   }
 
   /**
+   * applyLinearVaryingLoadOnEdge.
    * @param dTi A double[].
    * @param dTf A double[].
    * @param g A GeometryElement.
@@ -258,12 +263,10 @@ public class FemLoadings {
         if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) {
           for (int j = 0; j < pv.getSize(); j++) {
             if (k == 0) {
-              pv.setPointValueAsDouble(j,
-                  pv.getDoublePointValue(j) + (eTf[j] + 2. * eTi[j]) * (1. / 6.) * elementsLentgh);
+              pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + (eTf[j] + 2. * eTi[j]) * (1. / 6.) * elementsLentgh);
             }
             if (k == 1) {
-              pv.setPointValueAsDouble(j,
-                  pv.getDoublePointValue(j) + (2. * eTf[j] + eTi[j]) * (1. / 6.) * elementsLentgh);
+              pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + (2. * eTf[j] + eTi[j]) * (1. / 6.) * elementsLentgh);
             }
           }
         }
@@ -293,22 +296,25 @@ public class FemLoadings {
   }
 
   /**
+   * consistencyTestForDefiningTractionLoad.
    * @param bpv A BooleanPointValues.
    */
   private static void consistencyTestForDefiningTractionLoad(BooleanPointValues bpv) {
 
     if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
 
-      System.out.print("\nCheck model's boundary conditions definitions. \n"
-          + "Currently trying to prescribe displacement values and tractions at the same \n"
-          + "geometric element at the same time. \n\n");
+      System.out
+          .print("\nCheck model's boundary conditions definitions. \n" + "Currently trying to prescribe displacement values and tractions at the same \n" + "geometric element at the same time. \n\n");
 
       throw new UnsupportedOperationException();
     }
 
   }
 
-  /** @param model A BemModel. */
+  /**
+   * setUpLoadingObjects.
+   * @param model A BemModel.
+   **/
   public static void setUpLoadingObjects(Model model) {
 
     ScalarFunction scalarFunction = new ConstantFunction();
@@ -333,12 +339,13 @@ public class FemLoadings {
   }
 
   /**
+   * addToModelLabel.
    * @param model A BemModel.
    * @param s A String.
    */
   private static void addToModelLabel(Model model, String s) {
 
-    if (Solver.getFolderWithLoadParameters()) {
+    if (SolverPreDefinedModel.getFolderWithLoadParameters()) {
       String l = model.getLabel();
       model.setLabel(l + "_" + s);
     }

@@ -87,9 +87,16 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
   private JButton btnClose;
-  private JButton btnAdd, btnRemove, btnModify, btnApply, btnAddMat, btnAddReinfMat;
+  private JButton btnAdd;
+  private JButton btnRemove;
+  private JButton btnModify;
+  private JButton btnApply;
+  private JButton btnAddMat;
+  private JButton btnAddReinfMat;
 
-  private JPanel propertiesPanel, panel1, panel2;
+  private JPanel propertiesPanel;
+  private JPanel panel1;
+  private JPanel panel2;
 
   private JList<String> listPanel;
   private TwoPanelsTable table;
@@ -106,7 +113,9 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
   private ArrayList<String> degenerationsList;
   private int matIndex;
   private String[] degenerationNames;
-  private JComboBox<String> cmbMatMedia, cmbDegMedia, cmbReinfMatMedia;
+  private JComboBox<String> cmbMatMedia;
+  private JComboBox<String> cmbDegMedia;
+  private JComboBox<String> cmbReinfMatMedia;
 
   /**
    * Default constructor.
@@ -118,9 +127,9 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
     this.frame = (InsaneInterface) intFrame.getOwner();
     this.combinable = intFrame.getCombinable();
     this.degenerationsList = combinable.getDegenerationsKeys();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
     this.w = 500;
     init();
@@ -141,8 +150,6 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
     nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
     nf.setMaximumFractionDigits(3);
     nf.setMinimumFractionDigits(3);
-
-    // ......................................................................
 
     container = getContentPane();
     container.add(BorderLayout.NORTH, getMaterialPanel());
@@ -165,16 +172,11 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
   }
 
   /**
+   * Returns materialPanel.
    * @return materialPanel
    */
   private JPanel getMaterialListPanel() {
-    Dimension dimMaterialPanel = new Dimension(200, 320);
     Dimension dimPanelCombo = new Dimension(200, 60);
-    Dimension dimComboBox = new Dimension(180, 25);
-    Dimension dimPanelList = new Dimension(200, 260);
-    Dimension dimScrollPanel = new Dimension(180, 225);
-
-    // ---------------------------------------------------------------------
 
     JPanel panel = new JPanel();
     panel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg1")));
@@ -188,15 +190,15 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
     for (int i = 0; i < idDegenerationList.size(); i++) {
       cmbDegMedia.addItem(idDegenerationList.get(i));
     }
+    Dimension dimComboBox = new Dimension(180, 25);
     cmbDegMedia.setPreferredSize(dimComboBox);
 
     panel.add(cmbDegMedia);
 
-    // ----------------------------------------------------------------------
-
     JPanel panel2 = new JPanel();
     panel2.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg2")));
     panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+    Dimension dimPanelList = new Dimension(200, 260);
     this.setDimensionComponent(panel2, dimPanelList);
 
     listPanel = new JList<String>(updatesDegenerationNames());
@@ -219,8 +221,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
           ArrayList<String> cssList = degenerationsList;
           String css = cssList.get(matIndex);
           setDegenerationTypeToShow(css);
-          updateCSSPropertiesPanelComponents(css);
-          updateCSSPropertiesPanel(css);
+          updateCssPropertiesPanelComponents(css);
+          updateCssPropertiesPanel(css);
         }
       }
     });
@@ -229,18 +231,16 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
     scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
     listPanel.setForeground(new Color(0, 255, 0));
     listPanel.setBackground(new Color(0, 0, 0));
+    Dimension dimScrollPanel = new Dimension(180, 225);
     this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
     panel2.add(scrollPanel);
 
-    // ----------------------------------------------------------------------
-
     setDegenerationTypeToShow(degenerationsList.get(listPanel.getSelectedIndex()));
-
-    // ----------------------------------------------------------------------
 
     JPanel materialPanel = new JPanel();
     materialPanel.setLayout(new BoxLayout(materialPanel, BoxLayout.Y_AXIS));
+    Dimension dimMaterialPanel = new Dimension(200, 320);
     this.setDimensionComponent(materialPanel, dimMaterialPanel);
 
     materialPanel.add(panel);
@@ -250,14 +250,15 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
   }
 
   /**
+   * Returns propertiesPanel.
    * @return propertiesPanel
    */
   private JPanel getPropertiesPanel() {
-    Dimension dimPanelC2 = new Dimension(290, 340);
 
     propertiesPanel = new JPanel();
     propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
     propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
+    Dimension dimPanelC2 = new Dimension(290, 340);
     this.setDimensionComponent(propertiesPanel, dimPanelC2);
 
     ArrayList<String> list = new ArrayList<String>();
@@ -342,8 +343,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 
       this.setDimensionComponent(panel1, dimPanelCombo);
 
-      // ComboBox
-      ArrayList<String> idMaterialList = combinable.getMaterialsKeys();
+    // ComboBox
+    ArrayList<String> idMaterialList = combinable.getMaterialsKeys();
 
       cmbMatMedia = new JComboBox<String>();
       for (int i = 0; i < idMaterialList.size(); i++) {
@@ -353,25 +354,26 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
       cmbMatMedia.setEnabled(false);
       panel1.add(cmbMatMedia);
 
-      // btn add new material
-      Dimension dimButtons = new Dimension(100, 25);
+    // btn add new material
+    Dimension dimButtons = new Dimension(100, 25);
 
-      btnAddMat = new JButton("New Mat");
-      this.setDimensionComponent(btnAddMat, dimButtons);
-      btnAddMat.addActionListener(this);
-      btnAddMat.setEnabled(false);
-      panel1.add(btnAddMat);
+    btnAddMat = new JButton("New Mat");
+    this.setDimensionComponent(btnAddMat, dimButtons);
+    btnAddMat.addActionListener(this);
+    btnAddMat.setEnabled(false);
+    panel1.add(btnAddMat);
 
-      propertiesPanel.add(panel1);
+    propertiesPanel.add(panel1);
 
     }
     
-    updateCSSPropertiesPanel(degenerationsList.get(listPanel.getSelectedIndex()));
-    
+    updateCssPropertiesPanel(degenerationsList.get(listPanel.getSelectedIndex()));
+
     return propertiesPanel;
   }
 
   /**
+   * Returns panelButtons.
    * @return panelButtons
    */
   private JPanel getButtonsPanel() {
@@ -379,7 +381,6 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
     panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
     this.setDimensionComponent(panelButtons, new Dimension(w, 100));
 
-    // ----------------------------------------------------------------------
     Dimension dimButtons = new Dimension(100, 25);
 
     btnAdd = new JButton(bundle.getString("btnAdd"));
@@ -438,10 +439,10 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
   private String[] updatesDegenerationNames() {
     degenerationsList = combinable.getDegenerationsKeys();
 
-    int nCSS = degenerationsList.size();
-    degenerationNames = new String[nCSS];
+    int nCss = degenerationsList.size();
+    degenerationNames = new String[nCss];
 
-    for (int i = 0; i < nCSS; i++) {
+    for (int i = 0; i < nCss; i++) {
       degenerationNames[i] = degenerationsList.get(i);
     }
 
@@ -454,7 +455,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
    * 
    * @param css the degeneration name
    */
-  private void updateCSSPropertiesPanel(String css) {
+  private void updateCssPropertiesPanel(String css) {
     HashMap<String, Double> matValues = combinable.getDegenerationValues(css);
 
     ArrayList<String> keys = new ArrayList<String>();
@@ -517,7 +518,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
    * 
    * @param css the degeneration name
    */
-  private void updateCSSPropertiesPanelComponents(String css) {
+  private void updateCssPropertiesPanelComponents(String css) {
     
     propertiesPanel.removeAll();
     
@@ -631,13 +632,13 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
    * Adds a new material.
    */
   private void addDegeneration() {
-    String currentCSSMedia = (String) (cmbDegMedia.getSelectedItem());
+    String currentCssMedia = (String) (cmbDegMedia.getSelectedItem());
     CrossSectionNameDialog dlg = new CrossSectionNameDialog(frame, this, degenerationsList);
 
     if (dlg.getOptionButton() == 0) {
 
       String newName = dlg.getName();
-      if (currentCSSMedia.equals("CrossSection")) {
+      if (currentCssMedia.equals("CrossSection")) {
 
         InternalInterfaceCrossSection newIntFrame = new InternalInterfaceCrossSection();
         newIntFrame.setCombinable(combinable);
@@ -647,7 +648,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
         dispose();
 
       } else {
-        combinable.addDegeneration(newName, currentCSSMedia, combinable.getValidDegenerationMap(currentCSSMedia));
+        combinable.addDegeneration(newName, currentCssMedia, combinable.getValidDegenerationMap(currentCssMedia));
       }
 
       listPanel.setListData(this.updatesDegenerationNames());

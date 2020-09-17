@@ -139,8 +139,6 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
   private GfemInternalInterfaceAttributes intFrame = this;
 
-  // private Command cmdInformation = new NotImplementedCommand(this);
-
   // File Commands
   private Command cmdOpenMesh = new OpenAttributesCommand(this);
   private Command cmdSaveFile = new SaveFileAttributesCommand(this);
@@ -168,14 +166,14 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
   private Command setSpinMouseCmd; // = new SetSpinMouseCommand(this);
 
-  private Command cmdSetPlanXY = new SetPlanXyCommand(this);
-  private Command cmdSetPlanXZ = new SetPlanXzCommand(this);
-  private Command cmdSetPlanYZ = new SetPlanYzCommand(this);
+  private Command cmdSetPlanXy = new SetPlanXyCommand(this);
+  private Command cmdSetPlanXz = new SetPlanXzCommand(this);
+  private Command cmdSetPlanYz = new SetPlanYzCommand(this);
   private Command cmdRotationX = new SetRotationXCommand(this);
   private Command cmdRotationY = new SetRotationYCommand(this);
   private Command cmdRotationZ = new SetRotationZCommand(this);
-  private Command cmdPerspectiveSE = new SetPerspectiveSeCommand(this);
-  private Command cmdPerspectiveSW = new SetPerspectiveSwCommand(this);
+  private Command cmdPerspectiveSe = new SetPerspectiveSeCommand(this);
+  private Command cmdPerspectiveSw = new SetPerspectiveSwCommand(this);
   private Command cmdHideSelected = new HideSelectionCommand(this);
   private Command cmdShowSelected = new ShowSelectionCommand(this);
   private Command cmdShowAll = new ShowAllCommand(this);
@@ -403,8 +401,6 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
   private static CmdMenu itemModelSecList = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
-  // private static CmdMenu itemNonLocalAnalysys = new CmdMenu(new
-  // ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/nonLocalAnalysis.gif")));
   private static CmdMenu itemElemEndReleases = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Liberation16.gif")));
   private static CmdMenu itemElemTempChanges = new CmdMenu(
@@ -615,7 +611,8 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
-   * @return the internal interface label's.
+   * Returns the internal interface label.
+   * @return the internal interface label
    */
   public String getLabel() {
     return "GFEMInternalInterfaceAttributes";
@@ -650,7 +647,6 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
     da.setGridColor(((IView) this.view).getViewState().getGridColor());
     da.removeAllCommands();
     da.setWheelCommand(cmdZoomWheel);
-    // da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
     da.setCursor();
     da.setClickedCommand(null);
 
@@ -687,7 +683,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
 
     ((IView) this.view).getViewState().getGeneralVisualizable().setDrawUnit(d / 100.0);
 
-    // Setting visible the defaut load combination
+    // Setting visible the default load combination
     if (!((AttributesViewState) ((IView) this.view).getViewState()).getVisibleLoads().containsKey("LoadCombination1")) {
       ((AttributesViewState) ((IView) this.view).getViewState()).getVisibleLoads().put("LoadCombination1",
           new ArrayList<String>());
@@ -731,22 +727,12 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
     ((AttributesView) this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
     ((AttributesView) this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
     ((AttributesView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-    // ((PostpJOGLView)this.view).getDrawingAreaJogl().setMouseWheelDraggedCmd(new
-    // SetWheelMoveMouseCommand(this));
 
-    // ((PostpJOGLView)
-    // this.view).getDrawingAreaJogl().setPrecision(((PostpJOGLViewState)
-    // ((PostpJOGLView) this.view).getViewStateJOGL()).getPrecision());
-
-    // this.view).getControllerJOGL().getBarycenter().getCoords());
     ((AttributesView) this.view).getDrawingArea().setSnapOn(false);
     ((AttributesView) this.view).getDrawingArea()
         .setGridColor(((AttributesView) this.view).getViewState().getGridColor());
     ((AttributesView) this.view).getDrawingArea().setGridOn(false);
-    // ((PostpJOGLView)
-    // this.view).getDrawingAreaJogl().setGridIncs(((PostpJOGLView)
-    // this.view).getViewStateJOGL().getGridXInc(), ((PostpJOGLView)
-    // this.view).getViewState().getGridYInc());
+
     ((AttributesView) this.view).getDrawingArea()
         .setBackground(((AttributesView) this.view).getViewState().getBgcolor());
     ((AttributesView) this.view).getController().compose();
@@ -818,7 +804,6 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   @Override
   public void update(Observable arg0, Object arg1) {
     ((IView) this.getView()).getDrawingArea().recompose();
-    // this.getModel().setIsModified(true);
     this.setTitle("<+>  " + ((IView) this.view).getController().getModel().getId() + " - " + this.getName());
 
   }
@@ -931,20 +916,20 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
     InsaneInterface frame = (InsaneInterface) this.getOwner();
     frame.getStatusBar().enableStateButtons();
     frame.getStatusBar().setStateButtons();
-    frame.getStatusBar().getKeyBoardButton().setEnabled(true);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(true);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
   }
 
   @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichPrep", currentLocale);
 
     // Menu File
     menuFile.setText(bundle.getString("uiMnuFile"));
     itemOpen.setText(bundle.getString("uiOpen"));
     itemSave.setText(bundle.getString("uiSave"));
-    itemSaveAs.setText(bundle.getString("uiSave As"));
+    itemSaveAs.setText(bundle.getString("uiSaveAs"));
     itemClose.setText(bundle.getString("uiClose"));
     itemPrint.setText(bundle.getString("uiPrint"));
     itemExit.setText(bundle.getString("uiExit"));
@@ -1319,27 +1304,27 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
 
     menuView.add(itemXYPlan);
     itemXYPlan.removeListeners();
-    itemXYPlan.setCommand(cmdSetPlanXY);
+    itemXYPlan.setCommand(cmdSetPlanXy);
     itemXYPlan.addActionListener(this);
 
     menuView.add(itemXZPlan);
     itemXZPlan.removeListeners();
-    itemXZPlan.setCommand(cmdSetPlanXZ);
+    itemXZPlan.setCommand(cmdSetPlanXz);
     itemXZPlan.addActionListener(this);
 
     menuView.add(itemYZPlan);
     itemYZPlan.removeListeners();
-    itemYZPlan.setCommand(cmdSetPlanYZ);
+    itemYZPlan.setCommand(cmdSetPlanYz);
     itemYZPlan.addActionListener(this);
 
     menuView.add(itemPerspectSE);
     itemPerspectSE.removeListeners();
-    itemPerspectSE.setCommand(cmdPerspectiveSE);
+    itemPerspectSE.setCommand(cmdPerspectiveSe);
     itemPerspectSE.addActionListener(this);
 
     menuView.add(itemPerspectSW);
     itemPerspectSW.removeListeners();
-    itemPerspectSW.setCommand(cmdPerspectiveSW);
+    itemPerspectSW.setCommand(cmdPerspectiveSw);
     itemPerspectSW.addActionListener(this);
 
     menuView.addSeparator();
@@ -2016,31 +2001,31 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
     viewToolBar.add(btnXY);
     setDimensionButtons(btnXY);
     btnXY.removeListeners();
-    btnXY.setCommand(cmdSetPlanXY);
+    btnXY.setCommand(cmdSetPlanXy);
     btnXY.addActionListener(this);
 
     viewToolBar.add(btnYZ);
     setDimensionButtons(btnYZ);
     btnYZ.removeListeners();
-    btnYZ.setCommand(cmdSetPlanYZ);
+    btnYZ.setCommand(cmdSetPlanYz);
     btnYZ.addActionListener(this);
 
     viewToolBar.add(btnXZ);
     setDimensionButtons(btnXZ);
     btnXZ.removeListeners();
-    btnXZ.setCommand(cmdSetPlanXZ);
+    btnXZ.setCommand(cmdSetPlanXz);
     btnXZ.addActionListener(this);
 
     viewToolBar.add(btnIsoSE);
     setDimensionButtons(btnIsoSE);
     btnIsoSE.removeListeners();
-    btnIsoSE.setCommand(cmdPerspectiveSE);
+    btnIsoSE.setCommand(cmdPerspectiveSe);
     btnIsoSE.addActionListener(this);
 
     viewToolBar.add(btnIsoSW);
     setDimensionButtons(btnIsoSW);
     btnIsoSW.removeListeners();
-    btnIsoSW.setCommand(cmdPerspectiveSW);
+    btnIsoSW.setCommand(cmdPerspectiveSw);
     btnIsoSW.addActionListener(this);
 
     NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
@@ -2277,6 +2262,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the view.
    * @return the view
    */
   public IView getView() {
@@ -2284,6 +2270,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Sets the view.
    * @param view the view to set
    */
   public void setView(IView view) {
@@ -2291,6 +2278,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the btnSelect.
    * @return the btnSelect
    */
   public static CmdButton getBtnSelect() {
@@ -2298,6 +2286,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the btnSelectEdge.
    * @return the btnSelectEdge
    */
   public static CmdButton getBtnSelectEdge() {
@@ -2305,6 +2294,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the btnSelectFace.
    * @return the btnSelectFace
    */
   public static CmdButton getBtnSelectFace() {
@@ -2312,6 +2302,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the btnSelectVertex.
    * @return the btnSelectVertex
    */
   public static CmdButton getBtnSelectVertex() {
@@ -2319,6 +2310,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the btnSelectBoundary.
    * @return the btnSelectBoundary
    */
   public static CmdButton getBtnSelectBoundary() {
@@ -2344,6 +2336,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the showNodesLabelButton.
    * @return the showNodesLabelButton
    */
   public static CmdButton getShowNodesLabelButton() {
@@ -2351,6 +2344,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the showNodesCoordsButton.
    * @return the showNodesCoordsButton
    */
   public static CmdButton getShowNodesCoordsButton() {
@@ -2358,6 +2352,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the showElementsLabelsButton.
    * @return the showElementsLabelsButton
    */
   public static CmdButton getShowElementsLabelsButton() {
@@ -2365,6 +2360,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the showElementsAxisButton.
    * @return the showElementsAxisButton
    */
   public static CmdButton getShowElementsAxisButton() {
@@ -2372,6 +2368,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the showElementsSectionButton.
    * @return the showElementsSectionButton
    */
   public static CmdButton getShowElementsSectionButton() {
@@ -2379,6 +2376,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the itemSelAllVertex.
    * @return the itemSelAllVertex
    */
   public static CmdMenu getItemSelAllVertex() {
@@ -2386,6 +2384,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the itemSelAllEdges.
    * @return the itemSelAllEdges
    */
   public static CmdMenu getItemSelAllEdges() {
@@ -2393,6 +2392,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the itemSelAllFaces.
    * @return the itemSelAllFaces
    */
   public static CmdMenu getItemSelAllFaces() {
@@ -2400,16 +2400,18 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
   }
 
   /**
+   * Returns the btnExportXMLFem.
    * @return the btnExportXMLFem
    */
-  public CmdButton getBtnExportXMLFem() {
+  public CmdButton getBtnExportXmlFem() {
     return btnExportXMLFem;
   }
 
   /**
+   * Returns the itemExportFEM.
    * @return the itemExportFEM
    */
-  public CmdMenu getItemExportFEM() {
+  public CmdMenu getItemExportFem() {
     return itemExportFEM;
   }
 
@@ -2498,4 +2500,4 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
 
   }
 
-} // end of this class
+}

@@ -90,7 +90,7 @@ public class CopyObjectsSelectedCommand implements Command {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     this.hasFaces = hasFaces;
     ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCOMsg1"));
@@ -193,9 +193,9 @@ public class CopyObjectsSelectedCommand implements Command {
 
     IPoint3d coords = new IPoint3d(x, y, z);
 
-    ConstructVertex opMV = new ConstructVertex(dataStructure);
-    opMV.addVertex(coords);
-    newV = opMV.getVertex();
+    ConstructVertex opMv = new ConstructVertex(dataStructure);
+    opMv.addVertex(coords);
+    newV = opMv.getVertex();
 
     if (v.isCtrlVertex()) {
       newV.setCtrlVertex(true);
@@ -216,6 +216,7 @@ public class CopyObjectsSelectedCommand implements Command {
    * @param id the id of the edge
    * @return the copied edge
    */
+  @SuppressWarnings("unlikely-arg-type")
   private Edge copyEdge(String id) {
     Edge e = dataStructure.getEdge(id);
     Curve curve = e.getShapeCurve();
@@ -237,8 +238,8 @@ public class CopyObjectsSelectedCommand implements Command {
         end = copyVertex(e.getVEnd().getId());
       }
       // make a new straight edge
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end);
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end);
       edge = dataStructure.getEdgesList().getLast();
     } else if (curve instanceof Circle) {
       // copy the center point
@@ -257,8 +258,8 @@ public class CopyObjectsSelectedCommand implements Command {
       }
       // make a new circle
       Circle circle = new Circle(center.getCoords(), start.getCoords());
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, start, center, circle);
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, start, center, circle);
       edge = dataStructure.getEdgesList().getLast();
     } else if (curve instanceof Arc) {
       // copy the center point
@@ -285,8 +286,8 @@ public class CopyObjectsSelectedCommand implements Command {
       // make a new arc
       IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
       Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end, center, arc);
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end, center, arc);
       edge = dataStructure.getEdgesList().getLast();
     } else if (curve instanceof QuadraticCurve) {
       // copy the control point
@@ -312,8 +313,8 @@ public class CopyObjectsSelectedCommand implements Command {
       }
       // make a new quadratic curve
       QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end, control, null, quad);
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end, control, null, quad);
       edge = dataStructure.getEdgesList().getLast();
     } else if (curve instanceof CubicCurve) {
       // copy the control point 1
@@ -346,8 +347,8 @@ public class CopyObjectsSelectedCommand implements Command {
       }
       // make a new quadratic curve
       CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end, control1, control2, cubic);
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end, control1, control2, cubic);
       edge = dataStructure.getEdgesList().getLast();
     }
     return edge;
@@ -358,16 +359,14 @@ public class CopyObjectsSelectedCommand implements Command {
    * 
    * @param f the face to copy
    */
+  @SuppressWarnings("unlikely-arg-type")
   private void copyFace(Face f) {
     for (int i = 0; i < f.getLoopList().size(); i++) {
       boolean isCircle = false;
       Edge e = new Edge();
       ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
       // coping the edges (and vertices) of the face
-      if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if
-                                                                                                         // it's
-                                                                                                         // a
-                                                                                                         // circle
+      if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) {
         isCircle = true;
         e = this.copyEdge(f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getId());
         this.edgesList.remove((Edge) f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
@@ -406,25 +405,15 @@ public class CopyObjectsSelectedCommand implements Command {
       // composing the face
       LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
       if (i == 0) { // if external loop, create new face
-        ConstructFace opMF = new ConstructFace(dataStructure);
-        opMF.addFace(heList);
+        ConstructFace opMf = new ConstructFace(dataStructure);
+        opMf.addFace(heList);
         if (isCircle) {
           dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
           dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
           dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
         }
         face = dataStructure.getFacesList().getLast();
-      } else { // if internal loop, add hole to the face
-        /*
-         * Loop loop = new Loop(); loop.setHalfEdgeList(heList);
-         * face.getLoopList().add(loop); if (isCircle) {
-         * dataStructure.getFacesList().getLast().getLoopList().get(i).
-         * getHalfEdgeList().get(0).setEdge(e);
-         * dataStructure.getFacesList().getLast().getLoopList().get(i).
-         * getHalfEdgeList().get(0).setVertex(e.getVStart());
-         * dataStructure.getFacesList().getLast().getLoopList().get(i).
-         * setHalfEdgeList(heList); }
-         */
+      } else {
         if (isCircle) {
           Loop loop = new Loop();
           loop.setHalfEdgeList(heList);
@@ -432,16 +421,12 @@ public class CopyObjectsSelectedCommand implements Command {
           dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
           dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
           dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
-
         } else {
-
-          ConstructFace opMF = new ConstructFace(dataStructure);
-          opMF.addFace(heList);
+          ConstructFace opMf = new ConstructFace(dataStructure);
+          opMf.addFace(heList);
           Face faceHole = dataStructure.getFacesList().getLast();
-
-          CreateHole opKFME = new CreateHole(dataStructure);
-          opKFME.makeHole(face, faceHole);
-
+          CreateHole opKfme = new CreateHole(dataStructure);
+          opKfme.makeHole(face, faceHole);
         }
       }
     }

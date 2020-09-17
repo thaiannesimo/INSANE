@@ -43,13 +43,13 @@ import br.ufmg.dees.insane.model.femmodel.shape.BL3;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import junit.framework.TestCase;
 
 import java.util.HashMap;
 
+import junit.framework.TestCase;
+
 /**
  * A test of the integrations for ReissnerMindlin solutions.
- * 
  * @author Adimar Fernandes Maia.
  * @since September 2012.
  */
@@ -67,7 +67,6 @@ public class BemReissnerMindlinTest2 extends TestCase {
   private BemNode cp2 = new BemNode(new IPoint3d(10.0, +9.6));
   private BemNode cp3 = new BemNode(new IPoint3d(1.50, +5.9));
 
-  /**  */
   @Override
   public void setUp() {
 
@@ -89,9 +88,6 @@ public class BemReissnerMindlinTest2 extends TestCase {
     mat.setMaterialValues(Material.POISSON, 0.25);
     mat.setMaterialValues("THICKNESS", 0.10);
 
-    Shape bl3 = new BL3();
-    Shape bl2 = new BL2();
-
     BemElement eq1 = new BemElement();
     eq1.setLabel("EQ1");
     eq1.addNode(n1);
@@ -104,6 +100,8 @@ public class BemReissnerMindlinTest2 extends TestCase {
     el1.addNode(n1);
     model.add(el1);
 
+    Shape bl3 = new BL3();
+    Shape bl2 = new BL2();
     eq1.setShape(bl3);
     el1.setShape(bl2);
 
@@ -128,30 +126,26 @@ public class BemReissnerMindlinTest2 extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testRegularIntegrationEL1.
+   **/
   public void testRegularIntegrationEL1() {
 
-    double diff = 1e-8;
-
-    HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-    IMatrix m;
     BemElement e;
 
     HashMap<String, int[]> integrations = new HashMap<String, int[]>();
     integrations.put("T", new int[] { FundamentalSolution.T, BemRegularIntegrator.SHAPE_KERNEL });
     integrations.put("U", new int[] { FundamentalSolution.U, BemRegularIntegrator.SHAPE_KERNEL });
 
-    // --------------------------------------------------------
-
     e = (BemElement) model.getElement("EL1");
 
-    // --------------------------------------------------------
-
+    HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 5, fs);
 
-    m = coefficients.get("U");
+    IMatrix m = coefficients.get("U");
 
+    double diff = 1e-8;
     assertEquals("error", 1.0, 0.102616189 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, 0.293550998 / m.getElement(0, 1), diff);
     assertEquals("error", 1.0, -0.3098466429 / m.getElement(0, 2), diff);
@@ -195,8 +189,6 @@ public class BemReissnerMindlinTest2 extends TestCase {
     assertEquals("error", 1.0, -0.9827019529 / m.getElement(2, 3), diff);
     assertEquals("error", 1.0, 0.01453377265 / m.getElement(2, 4), diff);
     assertEquals("error", 1.0, -0.02014286676 / m.getElement(2, 5), diff);
-
-    // --------------------------------------------------------
 
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp2, 8, fs);
@@ -247,8 +239,6 @@ public class BemReissnerMindlinTest2 extends TestCase {
     assertEquals("error", 1.0, 0.04558302317 / m.getElement(2, 4), diff);
     assertEquals("error", 1.0, 0.0414525468 / m.getElement(2, 5), diff);
 
-    // --------------------------------------------------------
-
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp3, 6, fs);
 
@@ -298,35 +288,28 @@ public class BemReissnerMindlinTest2 extends TestCase {
     assertEquals("error", 1.0, -0.03041385236 / m.getElement(2, 4), diff);
     assertEquals("error", 1.0, 0.01359658903 / m.getElement(2, 5), diff);
 
-    // --------------------------------------------------------
-
   }
 
-  /**  */
+  /**
+   * testRegularIntegrationEQ1.
+   **/
   public void testRegularIntegrationEQ1() {
 
-    double diff = 1e-8;
-    double diff0 = 1e-12;
-
     HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-    IMatrix m;
-    BemElement e;
-
+    
     HashMap<String, int[]> integrations = new HashMap<String, int[]>();
     integrations.put("T", new int[] { FundamentalSolution.T, BemRegularIntegrator.SHAPE_KERNEL });
     integrations.put("U", new int[] { FundamentalSolution.U, BemRegularIntegrator.SHAPE_KERNEL });
 
-    // --------------------------------------------------------
-
-    e = (BemElement) model.getElement("EQ1");
-
-    // --------------------------------------------------------
+    BemElement e = (BemElement) model.getElement("EQ1");
 
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
-    m = coefficients.get("U");
+    IMatrix m = coefficients.get("U");
 
+    final double diff = 1e-8;
+    final double diff0 = 1e-12;
     assertEquals("error", 1.0, -0.1400030189 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, -0.193858637 / m.getElement(0, 1), diff);
     assertEquals("error", 1.0, -0.6609650131 / m.getElement(0, 2), diff);
@@ -388,8 +371,6 @@ public class BemReissnerMindlinTest2 extends TestCase {
     assertEquals("error", 1.0, -2.602647169 / m.getElement(2, 6), diff);
     assertEquals("error", 0.0, 0 / m.getElement(2, 7), diff0);
     assertEquals("error", 1.0, 0.05157256788 / m.getElement(2, 8), diff);
-
-    // --------------------------------------------------------
 
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp2, 20, fs);
@@ -457,8 +438,6 @@ public class BemReissnerMindlinTest2 extends TestCase {
     assertEquals("error", 1.0, -2.012666131 / m.getElement(2, 6), diff);
     assertEquals("error", 0.0, 0 / m.getElement(2, 7), diff0);
     assertEquals("error", 1.0, -0.1524372319 / m.getElement(2, 8), diff);
-
-    // --------------------------------------------------------
 
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp3, 12, fs);
@@ -529,25 +508,19 @@ public class BemReissnerMindlinTest2 extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testSingularIntegrationEQ1.
+   **/
   public void testSingularIntegrationEQ1() {
 
-    double diff = 1e-3;
-    double diff0 = 1e-12;
+    final double diff = 1e-3;
+    final double diff0 = 1e-12;
 
-    IMatrix m;
-    BemNode cp;
-    BemElement e;
+    BemElement e = (BemElement) model.getElement("EQ1");
 
-    // --------------------------------------------------------
+    BemNode cp = (BemNode) model.getNode("N1");
 
-    e = (BemElement) model.getElement("EQ1");
-
-    // --------------------------------------------------------
-
-    cp = (BemNode) model.getNode("N1");
-
-    m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
+    IMatrix m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 
     assertEquals("error", 1.0, -0.06139592526 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, -0.1017364757 / m.getElement(0, 1), diff);
@@ -649,25 +622,19 @@ public class BemReissnerMindlinTest2 extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testSingularIntegrationEL1.
+   **/
   public void testSingularIntegrationEL1() {
 
-    double diff = 1e-5;
-    double diff0 = 1e-12;
+    final double diff = 1e-5;
+    final double diff0 = 1e-12;
 
-    IMatrix m;
-    BemNode cp;
-    BemElement e;
+    BemElement e = (BemElement) model.getElement("EL1");
 
-    // --------------------------------------------------------
+    BemNode cp = (BemNode) model.getNode("N3");
 
-    e = (BemElement) model.getElement("EL1");
-
-    // --------------------------------------------------------
-
-    cp = (BemNode) model.getNode("N3");
-
-    m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
+    IMatrix m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 
     assertEquals("error", 1.0, 0.04655965454 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, 0.1849654816 / m.getElement(0, 1), diff);

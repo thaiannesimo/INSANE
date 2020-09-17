@@ -62,7 +62,6 @@ public class ShowAllCommand implements Command {
 
   @Override
   public void execute() {
-    Color c = new Color(238, 238, 238);
     this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
 
     this.state.getVertexVisualizable().setIsOn(true);
@@ -86,6 +85,8 @@ public class ShowAllCommand implements Command {
     this.state.getElementLoadVisualizable().setIsOn(true);
     GeneralInternalInterfacePostp.getShowElementLoadsButton().setBackground(Color.CYAN);
 
+    Color c = new Color(238, 238, 238);
+    
     this.state.getVertexVisualizable().setLabelOn(false);
     GeneralInternalInterfacePostp.getShowNodesLabelButton().setBackground(c);
 
@@ -96,6 +97,7 @@ public class ShowAllCommand implements Command {
     GeneralInternalInterfacePostp.getShowElementsLabelsButton().setBackground(c);
 
     ((IView) this.parent.getView()).getDrawingArea().recompose();
+    ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
   @Override

@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a Bond analysis model in 2D.
- * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since September 2012,last modified August 2012
  */
@@ -51,6 +50,7 @@ public class ContactPointPlane extends ContactAnalysisModel {
   }
 
   /**
+   * Returns the orientation.
    * @return the orientation
    */
   public double getOrientation() {
@@ -58,6 +58,7 @@ public class ContactPointPlane extends ContactAnalysisModel {
   }
 
   /**
+   * Sets the orientation.
    * @param orientation the orientation to set
    */
   public void setOrientation(double orientation) {
@@ -65,7 +66,7 @@ public class ContactPointPlane extends ContactAnalysisModel {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     int dof = n * this.getNdf();
     return dof;
   }
@@ -76,7 +77,7 @@ public class ContactPointPlane extends ContactAnalysisModel {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -84,9 +85,9 @@ public class ContactPointPlane extends ContactAnalysisModel {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -94,7 +95,7 @@ public class ContactPointPlane extends ContactAnalysisModel {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy")) {
       b = true;
@@ -103,7 +104,7 @@ public class ContactPointPlane extends ContactAnalysisModel {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -118,6 +119,12 @@ public class ContactPointPlane extends ContactAnalysisModel {
     return 2;
   }
 
+  /**
+   * returns Transformation Matrix.
+   * @param orientation orientation
+   * @param cn cn
+   * @return Transformation Matrix
+   */
   public IMatrix getTransformationMatrix(double orientation, IMatrix cn) {
 
     IMatrix t = new IMatrix(2 * cn.getNumRow(), 2 * cn.getNumRow());
@@ -135,6 +142,13 @@ public class ContactPointPlane extends ContactAnalysisModel {
       r.copySubMatrix(0, 0, 2, 2, 2 * i, 2 * i, t);
     }
 
+    return t;
+  }
+
+  @Override
+  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+    IMatrix t = new IMatrix(2 * cN.getNumRow(), 2 * cN.getNumRow());
+    t.setIdentity();
     return t;
   }
 
@@ -201,10 +215,4 @@ public class ContactPointPlane extends ContactAnalysisModel {
     return d;
   }
 
-  @Override
-  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-    IMatrix t = new IMatrix(2 * cN.getNumRow(), 2 * cN.getNumRow());
-    t.setIdentity();
-    return t;
-  }
 }

@@ -40,13 +40,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * 
  * A class to evaluate force and displacement diagrams in a given grid bar.
  * 
  * @author Pitangueira, Roque
  * @since 15.05.2011
  * @version 1.0
- * @see IVector, PointValues, PointValueArray
  *
  */
 public class GridDiagrams extends BarDiagrams {

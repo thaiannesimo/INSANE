@@ -26,271 +26,251 @@
 
 package br.ufmg.dees.insane.materialmedia.material;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSIDamageMicropolarMazarsA;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSIDamageMicropolarMazarsB;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMicropolarMazarsA;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMicropolarMazarsB;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 /**
- * A class representing a Mazars-like material to be used 
- * in combination with the constitutive model SLFICMMicropolarSIDamageMazars, 
- * representing an extention to the micropolar theory of the 
- * simplified Mazars damage model of Rene de Borst and Miguel A. Gutierrez, 
- * in International Journal of Fracture, vol 95, pp
- * 261-277, 1999.
- * 
+ * A class representing a Mazars-like material to be used in combination with
+ * the constitutive model SLFICMMicropolarSIDamageMazars, representing an
+ * extention to the micropolar theory of the simplified Mazars damage model of
+ * Rene de Borst and Miguel A. Gutierrez, in International Journal of Fracture,
+ * vol 95, pp 261-277, 1999.
  * @author Lapo Gori
  * @since July 2016
- *
  */
 public class MazarsMicropolarMaterial extends Material implements MicromorphicMaterial, Damageable, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private InelasticLaw damageLaw;
+  private InelasticLaw damageLaw;
 
-	/**
-	 * Constructs a micropolar Mazars material, defines 
-	 * its label to <tt>MazarsMicropolarMaterial</tt> and
-	 * initializes an empty map of material values.
-	 */
-	public MazarsMicropolarMaterial() {
-		
-		this.setLabel("MazarsMicropolarMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(6));
-		
-	}
-	
-	/**
-	 * Constructs a micropolar Mazars material, defines
-	 * its label to <tt>MazarsMicropolarMaterial</tt> and
-	 * initializes the map of material values with the informed 
-	 * values.
-	 * @param elasticity the elasticity coefficient
-	 * @param poisson the Poisson's modulus
-	 * @param bendingLength the bending length
-	 * @param torsionLength the torsion length
-	 * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
-	 * @param eta the proportionality coefficient among strain and couple-stress antisymmetric tensors
-	 */
-	public MazarsMicropolarMaterial(double elasticity, double poisson, double bendingLength, 
-			double torsionLength, double alpha, double eta) {
-		
-		this.setLabel("MazarsMicropolarMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(6));
-		this.setMaterialValues(Material.ELASTICITY, elasticity);
-		this.setMaterialValues(Material.POISSON, poisson);
-		this.setMaterialValues(MicromorphicMaterial.LENGTH_BENDING, bendingLength);
-		this.setMaterialValues(MicromorphicMaterial.LENGTH_TORSION, torsionLength);
-		this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
-		this.setMaterialValues(MicromorphicMaterial.ETA, eta);
-		
-	}
-	
-	/**
-	 * Constructs a micropolar Mazars material, defines
-	 * its label to <tt>MazarsMicropolarMaterial</tt> and
-	 * initializes the map of material values with the informed 
-	 * values.
-	 * @param elasticity the elasticity coefficient
-	 * @param poisson the Poisson's modulus
-	 * @param bendingLength the bending length
-	 * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
-	 */
-	public MazarsMicropolarMaterial(double elasticity, double poisson, double bendingLength, double alpha) {
-		
-		this.setLabel("MazarsMicropolarMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(6));
-		this.setMaterialValues(Material.ELASTICITY, elasticity);
-		this.setMaterialValues(Material.POISSON, poisson);
-		this.setMaterialValues(MicromorphicMaterial.LENGTH_BENDING, bendingLength);
-		this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
-		
-	}
+  /**
+   * Constructs a micropolar Mazars material, defines its label to
+   * <tt>MazarsMicropolarMaterial</tt> and initializes an empty map of material
+   * values.
+   */
+  public MazarsMicropolarMaterial() {
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs() {
-		
-		/*
-		 * Returns the 6 x 6 matrix of material values
-		 * 
-		 * |  E       v      v   Lt   eta   eta |
-		 * |  v       E      v   eta   Lt   eta |
-		 * |  v       v      E   eta  eta    Lf |
-		 * |  Lf    alpha  alpha  G   0      0  |
-		 * | alpha    Lf   alpha  0   G      0  |
-		 * | alpha  alpha   Lf    0   0      G  |
-		 */
-		
-		double elasticity = 0.0;
-		double poisson = 0.0;
-		double shearModulus = 0.0;
-		double bendingLength = 0.0;
-		double alpha = 0.0;
-		double torsionLength = 0.0;
-		double eta = 0.0;
-		
-		if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
-			elasticity = this.getMaterialValues(Material.ELASTICITY);
-		}
-		
-		if (this.getMaterialValues().containsKey(Material.POISSON)) {
-			poisson = this.getMaterialValues(Material.POISSON);
-		}
-		
-		if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
-			shearModulus = this.getMaterialValues(Material.SHEAR_MODULUS);
-		} else {
-			shearModulus = elasticity / (2.0 * (1.0 + poisson));
-		}
-		
-		if (this.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_BENDING)) {
-			bendingLength = this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING);
-		}
-		
-		if (this.getMaterialValues().containsKey(MicromorphicMaterial.ALPHA)) {
-			alpha = this.getMaterialValues(MicromorphicMaterial.ALPHA);
-		}
-		
-		if (this.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_TORSION)) {
-			torsionLength = this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION);
-		}
-		
-		if (this.getMaterialValues().containsKey(MicromorphicMaterial.ETA)) {
-			eta = this.getMaterialValues(MicromorphicMaterial.ETA);
-		}
-		
-		IMatrix ps = new IMatrix(6, 6);
-		
-		ps.setElement(0, 0, elasticity);
-		ps.setElement(0, 1, poisson);
-		ps.setElement(0, 2, poisson);
-		ps.setElement(0, 3, torsionLength);
-		ps.setElement(0, 4, eta);
-		ps.setElement(0, 5, eta);
-		
-		ps.setElement(1, 0, poisson);
-		ps.setElement(1, 1, elasticity);
-		ps.setElement(1, 2, poisson);
-		ps.setElement(1, 3, eta);
-		ps.setElement(1, 4, torsionLength);
-		ps.setElement(1, 5, eta);
-		
-		ps.setElement(2, 0, poisson);
-		ps.setElement(2, 1, poisson);
-		ps.setElement(2, 2, elasticity);
-		ps.setElement(2, 3, eta);
-		ps.setElement(2, 4, eta);
-		ps.setElement(2, 5, torsionLength);
-		
-		ps.setElement(3, 0, bendingLength);
-		ps.setElement(3, 1, alpha);
-		ps.setElement(3, 2, alpha);
-		ps.setElement(3, 3, shearModulus);
-		
-		ps.setElement(4, 0, alpha);
-		ps.setElement(4, 1, bendingLength);
-		ps.setElement(4, 2, alpha);
-		ps.setElement(4, 4, shearModulus);
-		
-		ps.setElement(5, 0, alpha);
-		ps.setElement(5, 1, alpha);
-		ps.setElement(5, 2, bendingLength);
-		ps.setElement(5, 5, shearModulus);
-		
-		return ps;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPt() {
-		return this.getPs();
-	}
+    this.setLabel("MazarsMicropolarMaterial");
+    this.setMaterialValues(new HashMap<String, Double>(6));
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPt(IMatrix e) {
-		return this.getPt();
-	}	
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs(IMatrix e) {
-		return this.getPs();
-	}
-	
-	//????????????????????????????
-	/**{@inheritDoc} */
-	protected double getPt(double e11) {
-		return 0.0;
-	}
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-	 */
-	@Override
-	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  /**
+   * Constructs a micropolar Mazars material, defines its label to
+   * <tt>MazarsMicropolarMaterial</tt> and initializes the map of material
+   * values with the informed values.
+   * @param elasticity the elasticity coefficient
+   * @param poisson the Poisson's modulus
+   * @param bendingLength the bending length
+   * @param torsionLength the torsion length
+   * @param alpha the proportionality coefficient among strain and stress
+   *          antisymmetric tensors
+   * @param eta the proportionality coefficient among strain and couple-stress
+   *          antisymmetric tensors
+   */
+  public MazarsMicropolarMaterial(double elasticity, double poisson, double bendingLength, double torsionLength, double alpha, double eta) {
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
+    this.setMaterialValues(new HashMap<String, Double>(6));
+    this.setMaterialValues(Material.ELASTICITY, elasticity);
+    this.setMaterialValues(Material.POISSON, poisson);
+    this.setMaterialValues(MicromorphicMaterial.LENGTH_BENDING, bendingLength);
+    this.setMaterialValues(MicromorphicMaterial.LENGTH_TORSION, torsionLength);
+    this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
+    this.setMaterialValues(MicromorphicMaterial.ETA, eta);
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel, br.ufmg.dees.insane.analysisModel.AnalysisModel)
-	 */
-	@Override
-	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-		if (constModel instanceof UCMSingleLoadingFunction) {
-			if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMSIDamageMicropolarMazarsA) {
-				return true;				
-			}
-			if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMSIDamageMicropolarMazarsB) {
-				return true;				
-			}
-		}
-		return false;
-	}
+  }
 
-	/**
-	 * Return the Secant Damage.
-	 * @param eps strain.
-	 * @return damage
-	 */
-	public double getDamage(double eps) {
-		return damageLaw.getDamage(eps);
-	}
-	
-	/**
-	 * Return the Tangent Damage.
-	 * @param eps strain.
-	 * @return damage
-	 */
-	public double getInelasticModulus(double eps) {
-		return damageLaw.getInelasticModulus(eps);
-	}
-	
-	/**
-	 * Return the DamageLaw.
-	 * @return the damageLaw the DamageLaw.
-	 */
-	public InelasticLaw getDamageLaw() {
-		return damageLaw;
-	}
+  /**
+   * Constructs a micropolar Mazars material, defines its label to
+   * <tt>MazarsMicropolarMaterial</tt> and initializes the map of material
+   * values with the informed values.
+   * @param elasticity the elasticity coefficient
+   * @param poisson the Poisson's modulus
+   * @param bendingLength the bending length
+   * @param alpha the proportionality coefficient among strain and stress
+   *          antisymmetric tensors
+   */
+  public MazarsMicropolarMaterial(double elasticity, double poisson, double bendingLength, double alpha) {
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
+    this.setMaterialValues(new HashMap<String, Double>(6));
+    this.setMaterialValues(Material.ELASTICITY, elasticity);
+    this.setMaterialValues(Material.POISSON, poisson);
+    this.setMaterialValues(MicromorphicMaterial.LENGTH_BENDING, bendingLength);
+    this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
 
-	/**
-	 * Set the DamageLaw to damageLaw.
-	 * @param damageLaw the damageLaw to set
-	 */
-	public void setDamageLaw(InelasticLaw damageLaw) {
-		this.damageLaw = damageLaw;
-	}
+  }
+
+  @Override
+  public IMatrix getPs() {
+
+    /*
+     * Returns the 6 x 6 matrix of material values | E v v Lt eta eta | | v E v
+     * eta Lt eta | | v v E eta eta Lf | | Lf alpha alpha G 0 0 | | alpha Lf
+     * alpha 0 G 0 | | alpha alpha Lf 0 0 G |
+     */
+
+    double elasticity = 0.0;
+    double poisson = 0.0;
+    double shearModulus = 0.0;
+    double bendingLength = 0.0;
+    double alpha = 0.0;
+    double torsionLength = 0.0;
+    double eta = 0.0;
+
+    if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
+      elasticity = this.getMaterialValues(Material.ELASTICITY);
+    }
+
+    if (this.getMaterialValues().containsKey(Material.POISSON)) {
+      poisson = this.getMaterialValues(Material.POISSON);
+    }
+
+    if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
+      shearModulus = this.getMaterialValues(Material.SHEAR_MODULUS);
+    } else {
+      shearModulus = elasticity / (2.0 * (1.0 + poisson));
+    }
+
+    if (this.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_BENDING)) {
+      bendingLength = this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING);
+    }
+
+    if (this.getMaterialValues().containsKey(MicromorphicMaterial.ALPHA)) {
+      alpha = this.getMaterialValues(MicromorphicMaterial.ALPHA);
+    }
+
+    if (this.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_TORSION)) {
+      torsionLength = this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION);
+    }
+
+    if (this.getMaterialValues().containsKey(MicromorphicMaterial.ETA)) {
+      eta = this.getMaterialValues(MicromorphicMaterial.ETA);
+    }
+
+    IMatrix ps = new IMatrix(6, 6);
+
+    ps.setElement(0, 0, elasticity);
+    ps.setElement(0, 1, poisson);
+    ps.setElement(0, 2, poisson);
+    ps.setElement(0, 3, torsionLength);
+    ps.setElement(0, 4, eta);
+    ps.setElement(0, 5, eta);
+
+    ps.setElement(1, 0, poisson);
+    ps.setElement(1, 1, elasticity);
+    ps.setElement(1, 2, poisson);
+    ps.setElement(1, 3, eta);
+    ps.setElement(1, 4, torsionLength);
+    ps.setElement(1, 5, eta);
+
+    ps.setElement(2, 0, poisson);
+    ps.setElement(2, 1, poisson);
+    ps.setElement(2, 2, elasticity);
+    ps.setElement(2, 3, eta);
+    ps.setElement(2, 4, eta);
+    ps.setElement(2, 5, torsionLength);
+
+    ps.setElement(3, 0, bendingLength);
+    ps.setElement(3, 1, alpha);
+    ps.setElement(3, 2, alpha);
+    ps.setElement(3, 3, shearModulus);
+
+    ps.setElement(4, 0, alpha);
+    ps.setElement(4, 1, bendingLength);
+    ps.setElement(4, 2, alpha);
+    ps.setElement(4, 4, shearModulus);
+
+    ps.setElement(5, 0, alpha);
+    ps.setElement(5, 1, alpha);
+    ps.setElement(5, 2, bendingLength);
+    ps.setElement(5, 5, shearModulus);
+
+    return ps;
+  }
+
+  @Override
+  public IMatrix getPs(IMatrix e) {
+    return this.getPs();
+  }
+
+  @Override
+  public IMatrix getPt() {
+    return this.getPs();
+  }
+
+  @Override
+  public IMatrix getPt(IMatrix e) {
+    return this.getPt();
+  }
+
+  protected double getPt(double e11) {
+    return 0.0;
+  }
+
+  @Override
+  public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSiDamageMicropolarMazarsA) {
+        return true;
+      }
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSiDamageMicropolarMazarsB) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Return the Secant Damage.
+   * @param eps strain.
+   * @return damage
+   */
+  public double getDamage(double eps) {
+    return damageLaw.getDamage(eps);
+  }
+
+  /**
+   * Return the Tangent Damage.
+   * @param eps strain.
+   * @return damage
+   */
+  public double getInelasticModulus(double eps) {
+    return damageLaw.getInelasticModulus(eps);
+  }
+
+  /**
+   * Return the DamageLaw.
+   * @return the damageLaw the DamageLaw.
+   */
+  public InelasticLaw getDamageLaw() {
+    return damageLaw;
+  }
+
+  /**
+   * Set the DamageLaw to damageLaw.
+   * @param damageLaw the damageLaw to set
+   */
+  public void setDamageLaw(InelasticLaw damageLaw) {
+    this.damageLaw = damageLaw;
+  }
 
 }

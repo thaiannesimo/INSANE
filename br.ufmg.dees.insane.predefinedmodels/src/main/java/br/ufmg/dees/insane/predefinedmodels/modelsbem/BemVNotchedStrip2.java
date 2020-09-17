@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingLayer;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
@@ -53,7 +53,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/**  */
+/**
+ * BemVNotchedStrip2 class.
+ **/
 public class BemVNotchedStrip2 extends BemModelInstance {
 
   private static double dE = 210000.0;
@@ -80,8 +82,7 @@ public class BemVNotchedStrip2 extends BemModelInstance {
 
     model.setLabel(model.getLabel() + "_" + "b" + halfbase.intValue() + "h" + height.intValue() + "a" + da.intValue());
 
-    setFactorLessCode(
-        "" + numberElementsSemiHeight + numberElementsHalfBase + numberElementsHeight + numberElementsNotch);
+    setFactorLessCode("" + numberElementsSemiHeight + numberElementsHalfBase + numberElementsHeight + numberElementsNotch);
 
   }
 
@@ -99,7 +100,7 @@ public class BemVNotchedStrip2 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       return true;
@@ -110,8 +111,7 @@ public class BemVNotchedStrip2 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 
@@ -179,8 +179,7 @@ public class BemVNotchedStrip2 extends BemModelInstance {
     initialLayer.addNodesFromElements(AreaMeshingLayer.CUT_ONE_EIGHTH, rE.getElementsList(), AreaMeshingLayer.NONE);
     initialLayer.addNodesFromElements(AreaMeshingLayer.NONE, rA.getElementsList(), AreaMeshingLayer.CUT_ONE_EIGHTH);
 
-    GeometrySurface faceA = new GeometrySurface("sI", initialLayer, domainDiscretizationLength, lambdaFactor,
-        fixedNormalDirection, rE.getElementType());
+    GeometrySurface faceA = new GeometrySurface("sI", initialLayer, domainDiscretizationLength, lambdaFactor, fixedNormalDirection, rE.getElementType());
 
     surfacesGeometryI.add(faceA);
 

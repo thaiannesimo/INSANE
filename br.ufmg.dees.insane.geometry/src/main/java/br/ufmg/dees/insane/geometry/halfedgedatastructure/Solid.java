@@ -70,6 +70,7 @@ public class Solid implements Serializable {
   }
 
   /**
+   * getEdgesList.
    * @return Returns the edgeList.
    */
   public LinkedList<Edge> getEdgesList() {
@@ -77,6 +78,7 @@ public class Solid implements Serializable {
   }
 
   /**
+   * setEdgeList.
    * @param edgeList The edgeList to set.
    */
   public void setEdgeList(LinkedList<Edge> edgeList) {
@@ -84,6 +86,7 @@ public class Solid implements Serializable {
   }
 
   /**
+   * getId.
    * @return Returns the id.
    */
   public String getId() {
@@ -91,6 +94,7 @@ public class Solid implements Serializable {
   }
 
   /**
+   * setId.
    * @param id The id to set.
    */
   public void setId(String id) {
@@ -149,6 +153,7 @@ public class Solid implements Serializable {
   }
 
   /**
+   * setKeys.
    * @param keys The keys to set.
    */
   public void setKeys(ArrayList<String> keys) {
@@ -165,6 +170,7 @@ public class Solid implements Serializable {
   }
 
   /**
+   * getVerticesList.
    * @return Returns the vertexList.
    */
   public LinkedList<Vertex> getVerticesList() {
@@ -172,6 +178,7 @@ public class Solid implements Serializable {
   }
 
   /**
+   * setVertexList.
    * @param vertexList The vertexList to set.
    */
   public void setVertexList(LinkedList<Vertex> vertexList) {
@@ -188,6 +195,7 @@ public class Solid implements Serializable {
   }
 
   /**
+   * Sets CtrlPtsList.
    * @param ctrlPtsList the ctrlPtsList to set
    */
   public void setCtrlPtsList(LinkedList<Vertex> ctrlPtsList) {
@@ -195,6 +203,7 @@ public class Solid implements Serializable {
   }
 
   /**
+   * getFacesList.
    * @return Returns the faceList.
    */
   public LinkedList<Face> getFacesList() {
@@ -202,6 +211,7 @@ public class Solid implements Serializable {
   }
 
   /**
+   * setFacesList.
    * @param facesList The faceList to set.
    */
   public void setFacesList(LinkedList<Face> facesList) {

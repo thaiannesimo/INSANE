@@ -39,8 +39,8 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * Bilinear class.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since September, 2014.
  */
 public class Bilinear {
@@ -50,8 +50,7 @@ public class Bilinear {
 
   /**
    * The constructor.
-   * 
-   * @param transfiniteMeshConstructor
+   * @param transfiniteMeshConstructor transfiniteMeshConstructor
    */
   public Bilinear(TransfiniteMapping transfiniteMeshConstructor) {
     super();
@@ -60,6 +59,7 @@ public class Bilinear {
   }
 
   /**
+   * Returns dataStructure.
    * @return dataStructure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -67,13 +67,15 @@ public class Bilinear {
   }
 
   /**
-   * @param dataStructure
+   * Sets dataStructure.
+   * @param dataStructure dataStructure
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     this.dataStructure = dataStructure;
   }
 
   /**
+   * Returns outerEdges.
    * @return outerEdges
    */
   public LinkedList<Edge> getOuterEdges() {
@@ -81,7 +83,8 @@ public class Bilinear {
   }
 
   /**
-   * @param outerEdges
+   * Sets outerEdges.
+   * @param outerEdges outerEdges
    */
   public void setOuterEdges(LinkedList<Edge> outerEdges) {
     this.outerEdges = outerEdges;
@@ -148,16 +151,17 @@ public class Bilinear {
     for (int i = 1; i < t + 1; i++) {
       for (int j = 1; j < h + 1; j++) {
         int nElement = (i - 1) * h + j;
-        Loop loopAux = new Loop("%inElement");
 
         Vertex knot1 = new Vertex();
-        Vertex knot2 = new Vertex();
-        Vertex knot3 = new Vertex();
-        Vertex knot4 = new Vertex();
-
         knot1 = this.getDataStructure().getVerticesList().get(indexList[nElement + i - 2]);
+        
+        Vertex knot2 = new Vertex();
         knot2 = this.getDataStructure().getVerticesList().get(indexList[nElement + i - 1]);
+        
+        Vertex knot3 = new Vertex();
         knot3 = this.getDataStructure().getVerticesList().get(indexList[nElement + i + h]);
+        
+        Vertex knot4 = new Vertex();
         knot4 = this.getDataStructure().getVerticesList().get(indexList[nElement + i + h - 1]);
 
         Edge newEdge1 = new Edge(knot1, knot2);
@@ -244,6 +248,7 @@ public class Bilinear {
         LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
         heList = dataStructure.getHalfEdgesToFace(aux);
 
+        Loop loopAux = new Loop("%inElement");
         loopAux.setHalfEdgeList(heList);
 
         heList.get(0).setLoop(loopAux);

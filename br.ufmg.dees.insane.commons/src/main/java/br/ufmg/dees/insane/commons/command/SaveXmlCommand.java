@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.persistence.HedsPersistence;
+import br.ufmg.dees.insane.persistence.heds.HedsPersistence;
 
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
@@ -39,8 +39,7 @@ import java.nio.file.Path;
  * This class is an implementation of the interface Command. It's unabled to
  * undo or redo.
  * 
- * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus
- *         & Bernis, Anna.
+ * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus & Bernis, Anna.
  * @since 2015
  */
 
@@ -53,8 +52,7 @@ public class SaveXmlCommand implements Command, Runnable {
   private int returnVal;
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor.
    * @param parent the internal interface
    * @param extension the interface corresponding extension
    */
@@ -98,21 +96,22 @@ public class SaveXmlCommand implements Command, Runnable {
           saveFile();
           aux = true;
         } else {
-          SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
-          sAXC.execute();
-          this.returnVal = sAXC.getReturnVal();
+          SaveAsXmlCommand saxc = new SaveAsXmlCommand(parent, extension, p);
+          saxc.execute();
+          this.returnVal = saxc.getReturnVal();
           aux = true;
         }
       } catch (Exception e) {
-        SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
-        sAXC.execute();
-        this.returnVal = sAXC.getReturnVal();
+        SaveAsXmlCommand saxc = new SaveAsXmlCommand(parent, extension, p);
+        saxc.execute();
+        this.returnVal = saxc.getReturnVal();
         aux = true;
       }
     }
   }
 
   /**
+   * execute2 method.
    * @throws Exception e
    */
   public void execute2() throws Exception {
@@ -147,15 +146,15 @@ public class SaveXmlCommand implements Command, Runnable {
           saveFile();
           aux = true;
         } else {
-          SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
-          sAXC.execute();
-          this.returnVal = sAXC.getReturnVal();
+          SaveAsXmlCommand saxc = new SaveAsXmlCommand(parent, extension, p);
+          saxc.execute();
+          this.returnVal = saxc.getReturnVal();
           aux = true;
         }
       } catch (Exception e) {
-        SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
-        sAXC.execute();
-        this.returnVal = sAXC.getReturnVal();
+        SaveAsXmlCommand saxc = new SaveAsXmlCommand(parent, extension, p);
+        saxc.execute();
+        this.returnVal = saxc.getReturnVal();
         aux = true;
       }
     }
@@ -180,8 +179,8 @@ public class SaveXmlCommand implements Command, Runnable {
   }
 
   /**
-   * @return returnVal The value corresponding to the button chose by the user
-   *         on the FileChooser on the SaveAsCommand.
+   * Returns the value corresponding to the button chose by the user on the FileChooser on the SaveAsCommand.
+   * @return The value corresponding to the button chose by the user on the FileChooser on the SaveAsCommand.
    */
   public int getReturnVal() {
     return returnVal;

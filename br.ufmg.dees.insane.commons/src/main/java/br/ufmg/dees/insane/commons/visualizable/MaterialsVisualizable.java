@@ -42,9 +42,6 @@ public class MaterialsVisualizable extends FaceVisualizable implements Visualiza
 
   private HashMap<String, Color> materialsColorMap = new HashMap<String, Color>();
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /**
@@ -71,6 +68,7 @@ public class MaterialsVisualizable extends FaceVisualizable implements Visualiza
   }
 
   /**
+   * Returns color list.
    * @return color list
    */
   public ArrayList<Color> getColorsList() {
@@ -89,6 +87,7 @@ public class MaterialsVisualizable extends FaceVisualizable implements Visualiza
   }
 
   /**
+   * Adds color.
    * @param label label.
    */
   public void addColor(String label) {
@@ -99,6 +98,7 @@ public class MaterialsVisualizable extends FaceVisualizable implements Visualiza
   }
 
   /**
+   * Returns color.
    * @param label label.
    * @return color
    */
@@ -114,21 +114,19 @@ public class MaterialsVisualizable extends FaceVisualizable implements Visualiza
   }
 
   /**
-   * Return the HashMap<String,Color>.
-   * 
-   * @return the materialsColorMap the HashMap<String,Color>.
+   * Return the HashMap of String,Color.
+   * @return the materialsColorMap the HashMap of String,Color.
    */
   public HashMap<String, Color> getMaterialsColorMap() {
     return materialsColorMap;
   }
 
   /**
-   * Set the HashMap<String,Color> to materialsColorMap.
-   * 
+   * Sets the HashMap of String,Color to materialsColorMap.
    * @param materialsColorMap the materialsColorMap to set
    */
   public void setMaterialsColorMap(HashMap<String, Color> materialsColorMap) {
     this.materialsColorMap = materialsColorMap;
   }
 
-} // End Of This Class
+}

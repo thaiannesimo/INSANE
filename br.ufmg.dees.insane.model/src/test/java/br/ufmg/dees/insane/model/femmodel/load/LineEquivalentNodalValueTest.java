@@ -39,16 +39,14 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
-import junit.framework.TestCase;
-
 import java.util.ArrayList;
+
+import junit.framework.TestCase;
 
 /**
  * A test of class LineEquivalentNodalValue.
- * 
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007, last modified October 2007
- * @see Element, ElementLoad
  */
 public class LineEquivalentNodalValueTest extends TestCase {
 
@@ -73,7 +71,7 @@ public class LineEquivalentNodalValueTest extends TestCase {
     element = new Quadrilateral();
 
     am = new PlaneStress();
-    dl = am.getDOFLabels(4);
+    dl = am.getDofLabels(4);
 
     n1 = new Node(new IPoint3d(0, 0));
     n1.setLabel("1");
@@ -106,7 +104,7 @@ public class LineEquivalentNodalValueTest extends TestCase {
     element.setAnalysisModel(am);
     element.setShape(shp);
     element.setIncidence(inc);
-    element.setDOFLabels();
+    element.setDofLabels();
 
     DoublePointValues l1 = new DoublePointValues();
     l1.addDoublePointValue(0, 2.0);
@@ -154,4 +152,5 @@ public class LineEquivalentNodalValueTest extends TestCase {
     }
 
   }
+
 }

@@ -34,7 +34,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing a generic restraint.<br>
- * 
  * @author Guilherme Botelho, Roque Pitangueira,
  * @since November 2015
  */
@@ -43,8 +42,7 @@ public abstract class ElementRestraint implements java.io.Serializable {
   private static final long serialVersionUID = 1L;
 
   /**
-   * An ArrayList containing the multiple PointLoads which form this
-   * ElementRestraint.
+   * An ArrayList containing the multiple PointLoads which form this ElementRestraint.
    */
   private final ArrayList<PointRestraint> prescribedValues;
 
@@ -60,7 +58,6 @@ public abstract class ElementRestraint implements java.io.Serializable {
 
   /**
    * Constructs a new ElementRestraint as a copy of the given one.
-   * 
    * @param el the ElementRestraint to be copied
    */
   public ElementRestraint(ElementRestraint el) {
@@ -75,7 +72,6 @@ public abstract class ElementRestraint implements java.io.Serializable {
 
   /**
    * Returns the number of loads of this ElementLoad.
-   * 
    * @return The number of loads of this ElementLoad.
    */
   public int getNumberOfPrescribedValues() {
@@ -84,7 +80,6 @@ public abstract class ElementRestraint implements java.io.Serializable {
 
   /**
    * Returns the list of PointLoads of this ElementLoad.
-   * 
    * @return The list of PointLoads of this ElementLoad.
    */
   public ArrayList<PointRestraint> getPointRestraintsList() {
@@ -93,7 +88,6 @@ public abstract class ElementRestraint implements java.io.Serializable {
 
   /**
    * Adds a PointRestraint to this ElementLoad.
-   * 
    * @param a The PointRestraint to be added.
    */
   public void add(PointRestraint a) {
@@ -102,7 +96,6 @@ public abstract class ElementRestraint implements java.io.Serializable {
 
   /**
    * Scales the load value of this PointRestraint.
-   * 
    * @param factor The scaling factor.
    */
   public void scale(double factor) {
@@ -115,7 +108,6 @@ public abstract class ElementRestraint implements java.io.Serializable {
 
   /**
    * Returns the function that describes the variation of this ElementLoad.
-   * 
    * @return the function that describes the variation of this ElementLoad
    */
   public Shape getShape() {
@@ -124,7 +116,6 @@ public abstract class ElementRestraint implements java.io.Serializable {
 
   /**
    * Sets the function that describes the variation of this ElementLoad.
-   * 
    * @param shape the function to set
    */
   protected void setShape(Shape shape) {
@@ -135,4 +126,5 @@ public abstract class ElementRestraint implements java.io.Serializable {
    * Sets the function that describes the variation of this ElementLoad.
    */
   public abstract void initShape();
+
 }

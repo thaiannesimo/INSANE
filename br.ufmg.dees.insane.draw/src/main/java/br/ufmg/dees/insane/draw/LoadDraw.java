@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -39,6 +39,7 @@ import java.awt.Rectangle;
 import java.awt.Shape;
 
 /**
+ * LoadDraw class.
  * @author Debora Cordeiro, Fernanda Mello, Tulio Antunes
  * @since March 2010 Last Update: December 2012.
  */
@@ -52,7 +53,7 @@ public abstract class LoadDraw extends Draw {
   /**
    * Inner class DX.
    */
-  public static class DX extends LoadDraw {
+  public static class Dx extends LoadDraw {
 
     /**
      * Constructor.
@@ -62,7 +63,7 @@ public abstract class LoadDraw extends Draw {
      * @param represents represents
      * @param m the matrix
      */
-    public DX(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public Dx(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -179,7 +180,7 @@ public abstract class LoadDraw extends Draw {
   /**
    * Inner class DY.
    */
-  public static class DY extends LoadDraw {
+  public static class Dy extends LoadDraw {
 
     /**
      * Constructor.
@@ -189,7 +190,7 @@ public abstract class LoadDraw extends Draw {
      * @param m the Matrix m
      * @param represents represents
      */
-    public DY(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public Dy(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -305,7 +306,7 @@ public abstract class LoadDraw extends Draw {
   /**
    * Inner class DZ.
    */
-  public static class DZ extends LoadDraw {
+  public static class Dz extends LoadDraw {
 
     /**
      * Constructor.
@@ -315,7 +316,7 @@ public abstract class LoadDraw extends Draw {
      * @param m the Matrix m
      * @param represents represents
      */
-    public DZ(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public Dz(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -431,7 +432,7 @@ public abstract class LoadDraw extends Draw {
   /**
    * Inner class RX.
    */
-  public static class RX extends LoadDraw {
+  public static class Rx extends LoadDraw {
 
     /**
      * Constructor.
@@ -441,7 +442,7 @@ public abstract class LoadDraw extends Draw {
      * @param m the Matrix m
      * @param represents represents
      */
-    public RX(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public Rx(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -598,7 +599,7 @@ public abstract class LoadDraw extends Draw {
   /**
    * Inner class RXPlate.
    */
-  public static class RXPlate extends LoadDraw {
+  public static class RxPlate extends LoadDraw {
 
     /**
      * Constructor.
@@ -608,7 +609,7 @@ public abstract class LoadDraw extends Draw {
      * @param m the Matrix m
      * @param represents represents
      */
-    public RXPlate(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public RxPlate(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -767,7 +768,7 @@ public abstract class LoadDraw extends Draw {
   /**
    * Inner class RY.
    */
-  public static class RY extends LoadDraw {
+  public static class Ry extends LoadDraw {
 
     /**
      * Constructor.
@@ -777,7 +778,7 @@ public abstract class LoadDraw extends Draw {
      * @param m the Matrix m
      * @param represents represents
      */
-    public RY(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public Ry(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -936,7 +937,7 @@ public abstract class LoadDraw extends Draw {
   /**
    * Inner class RYPlate.
    */
-  public static class RYPlate extends LoadDraw {
+  public static class RyPlate extends LoadDraw {
 
     /**
      * Constructor.
@@ -946,7 +947,7 @@ public abstract class LoadDraw extends Draw {
      * @param m the Matrix m
      * @param represents represents
      */
-    public RYPlate(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public RyPlate(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -1103,7 +1104,7 @@ public abstract class LoadDraw extends Draw {
   /**
    * Inner class RZ.
    */
-  public static class RZ extends LoadDraw {
+  public static class Rz extends LoadDraw {
 
     /**
      * Constructor.
@@ -1113,7 +1114,7 @@ public abstract class LoadDraw extends Draw {
      * @param m the Matrix m
      * @param represents represents
      */
-    public RZ(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public Rz(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -1270,7 +1271,7 @@ public abstract class LoadDraw extends Draw {
   /**
    * Inner class DXA.
    */
-  public static class DXA extends LoadDraw {
+  public static class DxA extends LoadDraw {
 
     /**
      * Constructor.
@@ -1280,7 +1281,7 @@ public abstract class LoadDraw extends Draw {
      * @param represents represents
      * @param m the matrix
      */
-    public DXA(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public DxA(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -1292,7 +1293,6 @@ public abstract class LoadDraw extends Draw {
 
     @Override
     public void draw(GL2 gl) {
-      double delta = this.getDelta();
 
       if (isBlend()) {
         gl.glEnable(GL2.GL_BLEND);
@@ -1316,7 +1316,7 @@ public abstract class LoadDraw extends Draw {
       }
 
       // Draw Arrows
-
+      double delta = this.getDelta();
       IPoint3d p1 = new IPoint3d(this.getVo().getX() + delta, this.getVo().getY(), this.getVo().getZ());
       p1 = translate(p1);
       p1 = rotate(p1);
@@ -1363,7 +1363,7 @@ public abstract class LoadDraw extends Draw {
   /**
    * Inner class DYA.
    */
-  public static class DYA extends LoadDraw {
+  public static class DyA extends LoadDraw {
 
     /**
      * Constructor.
@@ -1373,7 +1373,7 @@ public abstract class LoadDraw extends Draw {
      * @param m the Matrix m
      * @param represents represents
      */
-    public DYA(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public DyA(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -1384,7 +1384,6 @@ public abstract class LoadDraw extends Draw {
 
     @Override
     public void draw(GL2 gl) {
-      double delta = this.getDelta();
 
       if (isBlend()) {
         gl.glEnable(GL2.GL_BLEND);
@@ -1408,7 +1407,7 @@ public abstract class LoadDraw extends Draw {
       }
 
       // Draw Arrows
-
+      double delta = this.getDelta();
       IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta, this.getVo().getZ());
       p1 = translate(p1);
       p1 = rotate(p1);
@@ -1455,7 +1454,7 @@ public abstract class LoadDraw extends Draw {
   /**
    * Inner class DZA.
    */
-  public static class DZA extends LoadDraw {
+  public static class DzA extends LoadDraw {
 
     /**
      * Constructor.
@@ -1465,7 +1464,7 @@ public abstract class LoadDraw extends Draw {
      * @param m the Matrix m
      * @param represents represents
      */
-    public DZA(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public DzA(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -1476,7 +1475,6 @@ public abstract class LoadDraw extends Draw {
 
     @Override
     public void draw(GL2 gl) {
-      double delta = this.getDelta();
 
       if (isBlend()) {
         gl.glEnable(GL2.GL_BLEND);
@@ -1500,7 +1498,7 @@ public abstract class LoadDraw extends Draw {
       }
 
       // Draw Arrows
-
+      double delta = this.getDelta();
       IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() + delta);
       p1 = translate(p1);
       p1 = rotate(p1);
@@ -1545,22 +1543,23 @@ public abstract class LoadDraw extends Draw {
   }
 
   /**
+   * Gets Intensity = 0.
    * @return 0
    */
   protected float getIntensity() {
-
     return 0;
   }
 
   /**
+   * Returns blend = false. 
    * @return false
    */
   private static boolean isBlend() {
-
     return false;
   }
 
   /**
+   * Returns the vo.
    * @return the vo
    */
   public IPoint3d getVo() {
@@ -1568,6 +1567,7 @@ public abstract class LoadDraw extends Draw {
   }
 
   /**
+   * Sets the vo.
    * @param vo the vo to set
    */
   public void setVo(IPoint3d vo) {
@@ -1597,6 +1597,7 @@ public abstract class LoadDraw extends Draw {
   }
 
   /**
+   * Returns width.
    * @return width
    */
   public float getWidth() {
@@ -1604,6 +1605,7 @@ public abstract class LoadDraw extends Draw {
   }
 
   /**
+   * Sets width.
    * @param width the width
    */
   public void setWidth(float width) {
@@ -1650,6 +1652,7 @@ public abstract class LoadDraw extends Draw {
   }
 
   /**
+   * Returns the m.
    * @return the m
    */
   public IMatrix getM() {
@@ -1657,6 +1660,7 @@ public abstract class LoadDraw extends Draw {
   }
 
   /**
+   * Sets the m.
    * @param m the m to set
    */
   public void setM(IMatrix m) {
@@ -1664,6 +1668,7 @@ public abstract class LoadDraw extends Draw {
   }
 
   /**
+   * Returns the delta.
    * @return the delta
    */
   public double getDelta() {
@@ -1671,9 +1676,11 @@ public abstract class LoadDraw extends Draw {
   }
 
   /**
+   * Sets the delta.
    * @param delta the delta to set
    */
   public void setDelta(double delta) {
     this.delta = delta;
   }
+  
 }

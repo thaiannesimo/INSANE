@@ -109,13 +109,13 @@ public class ModalAnalysisComposer implements Composable {
       Vertex vertex = this.vertices.get(i);
 
       if ((Double) vertex.getValue(keyX) == null) {
-        vertex.setValue(keyX, new Double(0));
+        vertex.setValue(keyX, 0.0);
       }
       if ((Double) vertex.getValue(keyY) == null) {
-        vertex.setValue(keyY, new Double(0));
+        vertex.setValue(keyY, 0.0);
       }
       if ((Double) vertex.getValue(keyZ) == null) {
-        vertex.setValue(keyZ, new Double(0));
+        vertex.setValue(keyZ, 0.0);
       }
 
       double x = vertex.getCoords().getX()
@@ -152,27 +152,27 @@ public class ModalAnalysisComposer implements Composable {
     edgesOnMeshStateDraw = new ArrayList<Draw>();
     for (int i = 0; i < this.edges.size(); i++) {
       Edge edge = this.edges.get(i);
+      
       Vertex v1 = edge.getVStart();
-      Vertex v2 = edge.getVEnd();
-
       if (v1.getValue(keyX) == null) {
-        v1.setValue(keyX, new Double(0));
+        v1.setValue(keyX, 0.0);
       }
       if (v1.getValue(keyY) == null) {
-        v1.setValue(keyY, new Double(0));
+        v1.setValue(keyY, 0.0);
       }
       if (v1.getValue(keyZ) == null) {
-        v1.setValue(keyZ, new Double(0));
+        v1.setValue(keyZ, 0.0);
       }
 
+      Vertex v2 = edge.getVEnd();
       if (v2.getValue(keyX) == null) {
-        v2.setValue(keyX, new Double(0));
+        v2.setValue(keyX, 0.0);
       }
       if (v2.getValue(keyY) == null) {
-        v2.setValue(keyY, new Double(0));
+        v2.setValue(keyY, 0.0);
       }
       if (v2.getValue(keyZ) == null) {
-        v2.setValue(keyZ, new Double(0));
+        v2.setValue(keyZ, 0.0);
       }
 
       // double x1 = v1.getCoords().getX() + ((Double)
@@ -273,110 +273,73 @@ public class ModalAnalysisComposer implements Composable {
   }
 
   @Override
-
   public void select(Point arg0) {
     // TODO Auto-generated method stub
   }
 
   @Override
-
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
   @Override
-
   public String getLabel() {
     return ModalAnalysisComposer.EDGES_COMPOSER;
   }
 
   @Override
-
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
   @Override
-
   public void deSelectAll() {
     // TODO Auto-generated method stub
   }
 
   @Override
-
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return meshVisualizable;
   }
 
   @Override
-
   public void setVisualizable(Visualizable visualizable) {
     this.meshVisualizable = (MeshVisualizable) visualizable;
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#getDataStructure()
-   * @return heds
-   */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
-   * @return true or false
-   */
+  @Override
   public boolean isOn() {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#removeAll()
-   */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#select(br.ufmg.dees.insane.util.geometry.IPoint3d)
-   * @param p ip3d
-   */
-  public void select(IPoint3d p) {
-    // TODO Auto-generated method stub
-
-  }
-
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#setDataStructure(br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure)
-   * @param dataStructure heds
-   */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
-   * @param isOn true or false
-   */
+  @Override
   public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
 

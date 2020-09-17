@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing Convergence.
- * 
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
@@ -42,7 +41,6 @@ public class Convergence {
 
   /**
    * Creates a new Convergence.
-   * 
    * @param tol the tolerance
    */
   public Convergence(double tol) {
@@ -51,7 +49,6 @@ public class Convergence {
 
   /**
    * Returns if convergence occurs.
-   * 
    * @return if convergence occurs
    */
   public boolean getConvergence() {
@@ -60,7 +57,6 @@ public class Convergence {
 
   /**
    * Sets the tolerance.
-   * 
    * @param tol the tolerance
    */
   public void setConvergence(double tol) {
@@ -68,6 +64,7 @@ public class Convergence {
   }
 
   /**
+   * getError.
    * @return Returns the error.
    */
   public double getError() {
@@ -76,7 +73,6 @@ public class Convergence {
 
   /**
    * Checks if the convergence occurs.
-   * 
    * @param v1 first vector
    * @param v2 second vector
    * @return if the convergence occurs

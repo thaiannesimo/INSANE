@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.material.inelasticlaw;
 
 /**
  * A class representing constitutiveModel for moment cuvature models.
- * 
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
@@ -41,7 +40,6 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
 
   /**
    * Returns the value of tangent modulus for a given slip.
-   * 
    * @param c curvature
    * @return Tangent modulus
    */
@@ -52,19 +50,16 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
 
   /**
    * Returns the value of secant modulus for a given slip.
-   * 
    * @param c curvature
    * @return Secant modulus
    */
   public double getSecantModulus(double c) {
 
     return ei;
-  };
+  }
 
   /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#getLabel()
+   * Returns label.
    * @return label
    */
   public String getLabel() {
@@ -72,9 +67,7 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
   }
 
   /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#setLabel(java.lang.String)
+   * Sets label.
    * @param label label
    */
   public void setLabel(String label) {
@@ -82,6 +75,7 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns ei parameter.
    * @return ei parameter
    */
   public double getEi() {
@@ -89,7 +83,8 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
   }
 
   /**
-   * @param ei parameter.
+   * Sets ei parameter.
+   * @param ei parameter
    */
   public void setEi(double ei) {
     this.ei = ei;
@@ -106,6 +101,7 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns kappa0t.
    * @return kappa0t
    */
   public double getKappa0t() {
@@ -113,6 +109,7 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets kappa0t.
    * @param kappa0t kappa0t
    */
   public void setKappa0t(double kappa0t) {
@@ -120,6 +117,7 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns kappa0c.
    * @return kappa0c
    */
   public double getKappa0c() {
@@ -127,6 +125,7 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets kappa0c.
    * @param kappa0c kappa0c
    */
   public void setKappa0c(double kappa0c) {

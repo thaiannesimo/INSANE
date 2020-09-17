@@ -35,7 +35,6 @@ import java.io.Serializable;
 
 /**
  * A class representing PlaneStrain.
- * 
  * @author Samuel Silva Penna
  * @since 15/10/2015
  */
@@ -146,8 +145,8 @@ public class PlaneStrain extends Plane implements Serializable {
     double gxy = e.getElement(3, 3);
 
     double a = 1.0 - vyz * vzy;
-    double b = vxy + vxz * vzy; // FBB - aqui era subtração e o correto é adição
-    double c = vyx + vyz * vzx; // FBB - aqui era subtração e o correto é adição
+    double b = vxy + vxz * vzy;
+    double c = vyx + vyz * vzx;
     double d = 1.0 - vxz * vzx;
 
     double k = 1.0 / (a * d - b * c);
@@ -165,8 +164,7 @@ public class PlaneStrain extends Plane implements Serializable {
     ds.setElement(2, 2, gxy / k);
     
     ds.setScale(k);
-    
-   
+
     return ds;
   }
 
@@ -263,8 +261,7 @@ public class PlaneStrain extends Plane implements Serializable {
 
     te.setElement(2, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
     te.setElement(2, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
-    te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1)
-        + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+    te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
 
     return te;
   }
@@ -498,7 +495,6 @@ public class PlaneStrain extends Plane implements Serializable {
 
   /**
    * Returns the Lame's First Parameter for EPD.
-   * 
    * @param e elastic modulus
    * @param v Poisson
    * @return Lame's First Parameter
@@ -511,13 +507,12 @@ public class PlaneStrain extends Plane implements Serializable {
   @Override
   public double getJ2(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
-    double j2 = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1)
-        + dev.getElement(3) * dev.getElement(3)) / 2.0 + dev.getElement(2) * dev.getElement(2);
+    double j2 = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1) + dev.getElement(3) * dev.getElement(3)) / 2.0 + dev.getElement(2) * dev.getElement(2);
     return j2;
   }
 
   @Override
-  public IVector getdJ2dSIG(IVector s) {
+  public IVector getdJ2dSig(IVector s) {
     IVector derivate = new IVector(3);
     derivate.setElement(0, (2.0 * s.getElement(0) - s.getElement(1)) / 3.0);
     derivate.setElement(1, (2.0 * s.getElement(1) - s.getElement(0)) / 3.0);
@@ -528,18 +523,17 @@ public class PlaneStrain extends Plane implements Serializable {
   @Override
   public double getJ3(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
-    double j3 = dev.getElement(0) * dev.getElement(1) * dev.getElement(2)
-        - dev.getElement(3) * dev.getElement(3) * dev.getElement(2);
+    double j3 = dev.getElement(0) * dev.getElement(1) * dev.getElement(2) - dev.getElement(3) * dev.getElement(3) * dev.getElement(2);
     return j3;
   }
 
   @Override
-  public IVector getdJ3dSIG(IVector s) {
+  public IVector getdJ3dSig(IVector s) {
     IVector derivate = new IVector(3);
-    double dJ3dsx = ((1.0 / 9.0) * (-2.0 * s.getElement(0) * s.getElement(1) - s.getElement(1) * s.getElement(1)
-        + 2.0 * s.getElement(0) * s.getElement(0))) + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
-    double dJ3dsy = ((1.0 / 9.0) * (-2.0 * s.getElement(0) * s.getElement(1) - s.getElement(0) * s.getElement(0)
-        + 2.0 * s.getElement(1) * s.getElement(1))) + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
+    double dJ3dsx = ((1.0 / 9.0) * (-2.0 * s.getElement(0) * s.getElement(1) - s.getElement(1) * s.getElement(1) + 2.0 * s.getElement(0) * s.getElement(0)))
+        + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
+    double dJ3dsy = ((1.0 / 9.0) * (-2.0 * s.getElement(0) * s.getElement(1) - s.getElement(0) * s.getElement(0) + 2.0 * s.getElement(1) * s.getElement(1)))
+        + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
     double dJ3dsxy = ((2.0 / 3.0) * s.getElement(2) * (s.getElement(0) + s.getElement(1)));
     derivate.setElement(0, dJ3dsx);
     derivate.setElement(1, dJ3dsy);
@@ -553,7 +547,7 @@ public class PlaneStrain extends Plane implements Serializable {
   }
 
   @Override
-  public IVector getdI1dSIG(IVector s) {
+  public IVector getdI1dSig(IVector s) {
     IVector derivate = new IVector(2);
     derivate.setElement(0, 1.0);
     derivate.setElement(1, 1.0);
@@ -566,7 +560,7 @@ public class PlaneStrain extends Plane implements Serializable {
   }
 
   @Override
-  public IVector getdI2dSIG(IVector s) {
+  public IVector getdI2dSig(IVector s) {
     IVector derivate = new IVector(3);
     derivate.setElement(0, s.getElement(1));
     derivate.setElement(1, s.getElement(0));
@@ -580,7 +574,7 @@ public class PlaneStrain extends Plane implements Serializable {
   }
 
   @Override
-  public IVector getdI3dSIG(IVector s) {
+  public IVector getdI3dSig(IVector s) {
     return null;
   }
 

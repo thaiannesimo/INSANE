@@ -46,8 +46,8 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
+ * BoundaryElementIncrement.
  * @author Kelson Wolff
- * 
  */
 public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 
@@ -57,7 +57,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public BoundaryElementIncrement() {
     // TODO Auto-generated constructor stub
@@ -70,13 +70,12 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
   }
 
   /**
-   * Gets the increment lenght of the crack that cross the provided XFEMElement
-   * tipElement in provided direction crackDirection.
-   * 
+   * Gets the increment lenght of the crack that cross the provided XFEMElement tipElement in provided direction
+   * crackDirection.
    * @param tipElement The element that contains the crack tip.
    * @param crackDirection direction The crack direction.
-   * @return The increment lenght of the crack that cross the provided
-   *         XFEMElement tipElement in provided direction crackDirection.
+   * @return The increment lenght of the crack that cross the provided XFEMElement tipElement in provided direction
+   *         crackDirection.
    */
   public double getIncrement(XfemElement tipElement, IVector crackDirection) {
     double xOrigin = 0.0;
@@ -133,15 +132,13 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
   }
 
   /**
-   * Gets the updated crack tip point computed from actual crack that exists in
-   * the provided XFEMElement tipElement. The new crack tip point is computed in
-   * provided direction crackDirection.
-   * 
+   * Gets the updated crack tip point computed from actual crack that exists in the provided XFEMElement tipElement. The
+   * new crack tip point is computed in provided direction crackDirection.
    * @param tipElement The element that contains the actual crack tip.
    * @param crackDirection direction The crack direction for new crack position.
    * @param cTip The actual crack tip.
-   * @return The new position (point) of the crack tip that cross the provided
-   *         XFEMElement tipElement in provided direction crackDirection.
+   * @return The new position (point) of the crack tip that cross the provided XFEMElement tipElement in provided
+   *         direction crackDirection.
    */
   public IPoint3d getCrackTip(XfemElement tipElement, IVector crackDirection, CrackTip cTip) {
 
@@ -149,11 +146,9 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 
     IPoint3d currentCrackTipPoint = null;
     if (cTip.getInteractedElements().size() == 1) {
-      currentCrackTipPoint = new IPoint3d(cTip.getTipSegment().getFirstPoint().getX(),
-          cTip.getTipSegment().getFirstPoint().getY());
+      currentCrackTipPoint = new IPoint3d(cTip.getTipSegment().getFirstPoint().getX(), cTip.getTipSegment().getFirstPoint().getY());
     } else {
-      currentCrackTipPoint = new IPoint3d(cTip.getTipSegment().getSecondPoint().getX(),
-          cTip.getTipSegment().getSecondPoint().getY());
+      currentCrackTipPoint = new IPoint3d(cTip.getTipSegment().getSecondPoint().getX(), cTip.getTipSegment().getSecondPoint().getY());
     }
     double xOrigin = cTip.getTipSegment().getSecondPoint().getX();
     double yOrigin = cTip.getTipSegment().getSecondPoint().getY();
@@ -179,10 +174,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
         IPoint3d p0 = elmEdgeSegment.getFirstPoint();
         IPoint3d p1 = elmEdgeSegment.getSecondPoint();
         if (elmEdgeSegment.on(auxTip) || elmEdgeSegment.isAligned(auxTip, p0, p1)) {
-          crackTipIsParallelToElementEdge = true; // The crack tip
-          // segment is
-          // parallel to
-          // element edge
+          crackTipIsParallelToElementEdge = true; // The crack tip segment is parallel to element edge
         }
       }
       if (crackTipIsParallelToElementEdge) {
@@ -193,8 +185,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
           IPoint3d p0 = elmEdgeSegment.getFirstPoint();
           IPoint3d p1 = elmEdgeSegment.getSecondPoint();
           if (elmEdgeSegment.on(auxTip) || elmEdgeSegment.isAligned(auxTip, p0, p1)) {
-            found = true; // the crack tip segment is parallel to
-            // element edge
+            found = true; // the crack tip segment is parallel to element edge
 
             double tx = crackDirection.getElement(0);
             double ty = crackDirection.getElement(1);
@@ -242,7 +233,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
       }
     } else {
       // Tests if crack tip intersects element edge or is on node
-      Vertice auxTip1 = cTip.getTip();
+      final Vertice auxTip1 = cTip.getTip();
       List<IPoint3d> pts = new ArrayList<IPoint3d>();
       List<ElementNode> nodesList = tipElement.getIncidence();
       ListIterator<ElementNode> nodes = nodesList.listIterator();
@@ -283,8 +274,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
       while (intersects.hasNext()) {
         IPoint3d intersecPoint = (IPoint3d) intersects.next();
         s2 = new Segment(actualTip, intersecPoint);
-        double dotProduct = s2.getVector().getX() * s1.getVector().getX()
-            + s2.getVector().getY() * s1.getVector().getY();
+        double dotProduct = s2.getVector().getX() * s1.getVector().getX() + s2.getVector().getY() * s1.getVector().getY();
         if (dotProduct < (-1.0 * tolerance)) {
           intersections2.add(intersecPoint);
         }
@@ -352,6 +342,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
   }
 
   /**
+   * getCrackTipFromNode.
    * @param tipElement tipElement
    * @param crackDirection crackDirection
    * @param cTip cTip
@@ -359,16 +350,13 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
    * @return point
    * @throws Exception e
    */
-  public IPoint3d getCrackTipFromNode(XfemElement tipElement, IVector crackDirection, CrackTip cTip, XFemModel model)
-      throws Exception {
+  public IPoint3d getCrackTipFromNode(XfemElement tipElement, IVector crackDirection, CrackTip cTip, XFemModel model) throws Exception {
     IPoint3d newCrackTip = null;
     IPoint3d currentCrackTipPoint = null;
     if (cTip.getInteractedElements().size() == 1) {
-      currentCrackTipPoint = new IPoint3d(cTip.getTipSegment().getFirstPoint().getX(),
-          cTip.getTipSegment().getFirstPoint().getY());
+      currentCrackTipPoint = new IPoint3d(cTip.getTipSegment().getFirstPoint().getX(), cTip.getTipSegment().getFirstPoint().getY());
     } else {
-      currentCrackTipPoint = new IPoint3d(cTip.getTipSegment().getSecondPoint().getX(),
-          cTip.getTipSegment().getSecondPoint().getY());
+      currentCrackTipPoint = new IPoint3d(cTip.getTipSegment().getSecondPoint().getX(), cTip.getTipSegment().getSecondPoint().getY());
     }
     // Finds the edge that crack tip belongs to
     List<XfemElementNode> tipEdgeNodes = tipElement.getTipEdgeIncidence(cTip);
@@ -402,10 +390,8 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
     double radius = Math.sqrt(tipElement.getMyArea());
     List<XfemElement> elements = pickedNode.getElementsThatIbelongTo();
     double tensileStrengthFactor = ((CohesiveCrackPropagation) model.getCrackPropagation()).getTensileStrength();
-    IVector newNormalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getDirection(elements,
-        currentCrackTipPoint, radius, tensileStrengthFactor, cTip);
-    double newNorm1 = Math
-        .sqrt(Math.pow(newNormalDirection.getElement(0), 2.0) + Math.pow(newNormalDirection.getElement(1), 2.0));
+    IVector newNormalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getDirection(elements, currentCrackTipPoint, radius, tensileStrengthFactor, cTip);
+    double newNorm1 = Math.sqrt(Math.pow(newNormalDirection.getElement(0), 2.0) + Math.pow(newNormalDirection.getElement(1), 2.0));
     double newXNorm1 = newNormalDirection.getElement(0) / newNorm1;
     double newYNorm1 = newNormalDirection.getElement(1) / newNorm1;
     IVector newNormalDirectionNorm = new IVector(3);

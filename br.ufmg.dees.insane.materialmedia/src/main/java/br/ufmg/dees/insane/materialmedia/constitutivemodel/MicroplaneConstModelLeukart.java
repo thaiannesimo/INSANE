@@ -40,7 +40,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a MicroplaneConstModel.
- * 
  * @author Jamile Fuina 30/01/2007
  */
 public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
@@ -66,8 +65,7 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
   public abstract String getLabel();
 
   @Override
-  public abstract Tensor mountCtTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv)
-      throws Exception;
+  public abstract Tensor mountCtTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
 
   @Override
   public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
@@ -84,8 +82,7 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
   }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat,
-      HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.check(am, mat);
     this.checkDamageLoading(mat, cv, previous);
     this.checkVolLoading(mat, cv, previous);
@@ -101,9 +98,8 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
     Tensor cs = new Tensor(4);
     Tensor v = ((MicroplanePointLeukart) am).getVolInternalVariableOperator();
     Tensor aux1 = (v.kroneckerProduct(v)).scale(((MicroplaneMaterial) mat).getEvo());
-    Tensor dev = ((MicroplanePointLeukart) am)
-        .getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
-    Tensor aux2 = (dev.ijkDOTimn(dev)).scale(((MicroplaneMaterial) mat).getEdo());
+    Tensor dev = ((MicroplanePointLeukart) am).getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
+    Tensor aux2 = (dev.ijkdotimn(dev)).scale(((MicroplaneMaterial) mat).getEdo());
     cs = (aux1.add2(aux2)).scale(1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC));
     return cs;
   }
@@ -115,8 +111,7 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
   }
 
   @Override
-  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am,
-      Material mat) {
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
     try {
       this.check(am);
       this.check(mat);
@@ -125,16 +120,17 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
     } catch (MaterialNotValid e) {
       e.printStackTrace();
     }
+    double k0 = mat.getMaterialValues(MicroplaneMaterial.KO);
     previous.put(MicroplaneConstModelLeukart.STRAINS, new IVector(4));
-    previous.put(MicroplaneConstModelLeukart.KMIC, new Double(mat.getMaterialValues(MicroplaneMaterial.KO)));
-    previous.put(MicroplaneConstModelLeukart.DMIC, new Double(0.0));
+    previous.put(MicroplaneConstModelLeukart.KMIC, k0);
+    previous.put(MicroplaneConstModelLeukart.DMIC, 0.0);
     cv.put(MicroplaneConstModelLeukart.STRAINS, new IVector(4));
     cv.put(MicroplaneConstModelLeukart.STRESS, new IVector(4));
     cv.put(MicroplaneConstModelLeukart.NORMAL, new IVector(3));
-    cv.put(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN, new Double(0.0));
-    cv.put(MicroplaneConstModelLeukart.KMIC, new Double(mat.getMaterialValues(MicroplaneMaterial.KO)));
-    cv.put(MicroplaneConstModelLeukart.DELTA_KMIC, new Double(0.0));
-    cv.put(MicroplaneConstModelLeukart.DMIC, new Double(0.0));
+    cv.put(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN, 0.0);
+    cv.put(MicroplaneConstModelLeukart.KMIC, k0);
+    cv.put(MicroplaneConstModelLeukart.DELTA_KMIC, 0.0);
+    cv.put(MicroplaneConstModelLeukart.DMIC, 0.0);
   }
 
   @Override
@@ -155,44 +151,35 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
   }
 
   /**
-   * Returns the partial derivative of the damage loading function w.r.t. their
-   * history parameters (equivalent strain).
-   * 
+   * Returns the partial derivative of the damage loading function w.r.t. their history parameters (equivalent strain).
    * @param mat The material.
    * @param cv The map with the constitutive variables
-   * @return the partial derivative of the damage loading function w.r.t. their
-   *         history parameters.
+   * @return the partial derivative of the damage loading function w.r.t. their history parameters.
    */
   public double derivedDamageFunction(Material mat, HashMap<Object, Object> cv) {
     double aux1 = mat.getMaterialValues(MicroplaneMaterial.KO) / ((Double) cv.get(MicroplaneConstModelLeukart.KMIC));
     double aux2 = (1.0 / ((Double) cv.get(MicroplaneConstModelLeukart.KMIC)));
-    double aux3 = (mat.getMaterialValues(MicroplaneMaterial.ALFA)
-        / ((Double) cv.get(MicroplaneConstModelLeukart.KMIC)));
-    double aux4 = (aux2 + mat.getMaterialValues(MicroplaneMaterial.BETA))
-        * mat.getMaterialValues(MicroplaneMaterial.ALFA) * Math.exp(mat.getMaterialValues(MicroplaneMaterial.BETA)
-            * (mat.getMaterialValues(MicroplaneMaterial.KO) - ((Double) cv.get(MicroplaneConstModelLeukart.KMIC))));
+    double aux3 = (mat.getMaterialValues(MicroplaneMaterial.ALFA) / ((Double) cv.get(MicroplaneConstModelLeukart.KMIC)));
+    double aux4 = (aux2 + mat.getMaterialValues(MicroplaneMaterial.BETA)) * mat.getMaterialValues(MicroplaneMaterial.ALFA)
+        * Math.exp(mat.getMaterialValues(MicroplaneMaterial.BETA) * (mat.getMaterialValues(MicroplaneMaterial.KO) - ((Double) cv.get(MicroplaneConstModelLeukart.KMIC))));
     return (aux1 * (aux2 - aux3 + aux4));
   }
 
   /**
-   * Returns the damage variable that bounds between the value zero, which
-   * corresponds to the undamaged state and the value one, which defines the
-   * complete rupture of the material.
-   * 
+   * Returns the damage variable that bounds between the value zero, which corresponds to the undamaged state and the
+   * value one, which defines the complete rupture of the material.
    * @param mat The material.
    * @param cv The map with the constitutive variables
    * @param previous The map with the previous constitutive variables
    */
   private void checkDamageLoading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    cv.put(MicroplaneConstModelLeukart.DELTA_KMIC, ((Double) cv.get(MicroplaneConstModelLeukart.KMIC))
-        - ((Double) previous.get(MicroplaneConstModelLeukart.KMIC)));
+    cv.put(MicroplaneConstModelLeukart.DELTA_KMIC, ((Double) cv.get(MicroplaneConstModelLeukart.KMIC)) - ((Double) previous.get(MicroplaneConstModelLeukart.KMIC)));
     if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
       cv.put(MicroplaneConstModelLeukart.DMIC, 0.0);
     } else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
       double aux1 = mat.getMaterialValues(MicroplaneMaterial.KO) / (Double) cv.get(MicroplaneConstModelLeukart.KMIC);
       double aux2 = mat.getMaterialValues(MicroplaneMaterial.ALFA)
-          * Math.exp(mat.getMaterialValues(MicroplaneMaterial.BETA)
-              * (mat.getMaterialValues(MicroplaneMaterial.KO) - (Double) cv.get(MicroplaneConstModelLeukart.KMIC)));
+          * Math.exp(mat.getMaterialValues(MicroplaneMaterial.BETA) * (mat.getMaterialValues(MicroplaneMaterial.KO) - (Double) cv.get(MicroplaneConstModelLeukart.KMIC)));
       double aux3 = 1.0 - aux1 * (1.0 - mat.getMaterialValues(MicroplaneMaterial.ALFA) + aux2);
       cv.put(MicroplaneConstModelLeukart.DMIC, aux3);
     } else if (Math.abs((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC)) <= this.zero) {
@@ -202,7 +189,6 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 
   /**
    * Returns the volumetric stress in the microplanes.
-   * 
    * @param mat The material.
    * @param cv The map with the constitutive variables
    * @param previous The map with the previous constitutive variables
@@ -222,7 +208,6 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 
   /**
    * Returns the first component deviatoric stress in the microplanes.
-   * 
    * @param mat The material.
    * @param cv The map with the constitutive variables
    * @param previous The map with the previous constitutive variables
@@ -233,18 +218,15 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
     if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
       devStress1 = ((MicroplaneMaterial) mat).getEdo() * ed1;
     } else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
-      devStress1 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneMaterial) mat).getEdo()
-          * ed1;
+      devStress1 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneMaterial) mat).getEdo() * ed1;
     } else if (Math.abs((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC)) <= this.zero) {
-      devStress1 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneMaterial) mat).getEdo()
-          * ed1;
+      devStress1 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneMaterial) mat).getEdo() * ed1;
     }
     ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(1, devStress1);
   }
 
   /**
    * Returns the second component deviatoric stress in the microplanes.
-   * 
    * @param mat The material.
    * @param cv The map with the constitutive variables
    * @param previous The map with the previous constitutive variables
@@ -255,18 +237,15 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
     if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
       devStress2 = ((MicroplaneMaterial) mat).getEdo() * ed2;
     } else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
-      devStress2 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneMaterial) mat).getEdo()
-          * ed2;
+      devStress2 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneMaterial) mat).getEdo() * ed2;
     } else if (Math.abs((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC)) <= this.zero) {
-      devStress2 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneMaterial) mat).getEdo()
-          * ed2;
+      devStress2 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneMaterial) mat).getEdo() * ed2;
     }
     ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(2, devStress2);
   }
 
   /**
    * Returns the third component deviatoric stress in the microplanes.
-   * 
    * @param mat The material.
    * @param cv The map with the constitutive variables
    * @param previous The map with the previous constitutive variables
@@ -277,12 +256,11 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
     if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
       devStress3 = ((MicroplaneMaterial) mat).getEdo() * ed3;
     } else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
-      devStress3 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneMaterial) mat).getEdo()
-          * ed3;
+      devStress3 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneMaterial) mat).getEdo() * ed3;
     } else if (Math.abs((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC)) <= this.zero) {
-      devStress3 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneMaterial) mat).getEdo()
-          * ed3;
+      devStress3 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneMaterial) mat).getEdo() * ed3;
     }
     ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(3, devStress3);
   }
+
 }

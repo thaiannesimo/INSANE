@@ -51,16 +51,14 @@ public class BreakEdgeUsingVertexCommand implements Command {
   private ResourceBundle bundle;
 
   /**
-   * 
    * Default constructor.
-   * 
    * @param parent The InternalInterfaceGeo
    */
   public BreakEdgeUsingVertexCommand(InternalInterface parent) {
     this.intFrame = parent;
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getLocale());
   }
 
@@ -75,13 +73,13 @@ public class BreakEdgeUsingVertexCommand implements Command {
 
     if (v && e) {
       // creating the new edges
-      ConstructEdge opME = new ConstructEdge(controller.getModel());
-      opME.addEdge(controller.getSelectedEdgesList().get(0).getVStart(), controller.getSelectedVerticesList().get(0));
-      opME.addEdge(controller.getSelectedVerticesList().get(0), controller.getSelectedEdgesList().get(0).getVEnd());
+      ConstructEdge opMe = new ConstructEdge(controller.getModel());
+      opMe.addEdge(controller.getSelectedEdgesList().get(0).getVStart(), controller.getSelectedVerticesList().get(0));
+      opMe.addEdge(controller.getSelectedVerticesList().get(0), controller.getSelectedEdgesList().get(0).getVEnd());
 
       // remove the old edge
-      RemoveEdge opKE = new RemoveEdge(controller.getModel());
-      opKE.removeEdge(controller.getSelectedEdgesList().get(0).getId());
+      RemoveEdge opKe = new RemoveEdge(controller.getModel());
+      opKe.removeEdge(controller.getSelectedEdgesList().get(0).getId());
 
       da.recompose();
       da.display();

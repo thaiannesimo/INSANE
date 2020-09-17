@@ -40,7 +40,6 @@ import java.util.HashMap;
 
 /**
  * Class representing LinearElasticConstModel.
- * 
  * @author Roque Pitangueira, Flavio Fonseca
  * @since November 2005, last modified September 2007
  */
@@ -78,8 +77,7 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
   }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> pr) throws Exception {
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) throws Exception {
     this.check(am, mat);
     IVector s = new IVector(e.getSize());
     s.mul(this.mountCs(am, mat, cv), e);
@@ -94,16 +92,35 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
   }
 
   @Override
-  public boolean isCombinable(AnalysisModel am) {
-    return true;
-  }
-
-  @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic
         || mat instanceof PolarLinearElasticIsotropic)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
+  }
+
+  /**
+   * check.
+   * @param am am
+   * @param mat mat
+   * @throws Exception Exception
+   */
+  private void check(AnalysisModel am, Material mat) throws Exception {
+    try {
+      this.check(am);
+      this.check(mat);
+    } catch (AnalysisModelNotValid e) {
+      e.printStackTrace();
+      throw new Exception("Error: Analysis Model not valid: " + e.getLocalizedMessage());
+    } catch (MaterialNotValid e) {
+      e.printStackTrace();
+      throw new Exception("Error: Material not valid: " + e.getLocalizedMessage());
+    }
+  }
+
+  @Override
+  public boolean isCombinable(AnalysisModel am) {
+    return true;
   }
 
   @Override
@@ -124,25 +141,6 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
   @Override
   public int getNumberOfPreviousVariables() {
     return 0;
-  }
-
-  /**
-   * 
-   * @param am am
-   * @param mat mat
-   * @throws Exception Exception
-   */
-  private void check(AnalysisModel am, Material mat) throws Exception {
-    try {
-      this.check(am);
-      this.check(mat);
-    } catch (AnalysisModelNotValid e) {
-      e.printStackTrace();
-      throw new Exception("Error: Analysis Model not valid: " + e.getLocalizedMessage());
-    } catch (MaterialNotValid e) {
-      e.printStackTrace();
-      throw new Exception("Error: Material not valid: " + e.getLocalizedMessage());
-    }
   }
 
 }

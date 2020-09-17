@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * Test class for PlaneTruss.
- * 
  * @author Flavio Fonseca
  * @since November 2007
  */
@@ -46,7 +45,6 @@ public class PlaneTrussTest extends TestCase {
 
   @Override
   protected void setUp() throws Exception {
-    // ptruss = new PlaneTruss();
 
     properties = new double[15];
     properties[0] = 5.0; // this.getLength();
@@ -81,8 +79,7 @@ public class PlaneTrussTest extends TestCase {
   }
 
   /**
-   * Class under test for IVector getLocalInternalForceVector(double[]
-   * properties, IVector u).
+   * Class under test for IVector getLocalInternalForceVector(double[] properties, IVector u).
    */
   public void testGetLocalInternalForceVector() {
     IVector f = new IVector(4);
@@ -94,8 +91,7 @@ public class PlaneTrussTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getLocalGeoNonLinearStiffnessMatrix(double[]
-   * properties, IVector u).
+   * Class under test for IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u).
    */
   public void testGetLocalGeoNonLinearStiffnessMatrix() {
     IMatrix k = new IMatrix(4, 4);
@@ -118,8 +114,7 @@ public class PlaneTrussTest extends TestCase {
     k.setElement(3, 1, -3.07e-1);
     k.setElement(3, 2, 1.33e-2);
     k.setElement(3, 3, 3.07e-1);
-    // assertEquals(k, ptruss.getLocalGeoNonLinearStiffnessMatrix(properties,
-    // u));
+    // assertEquals(k, ptruss.getLocalGeoNonLinearStiffnessMatrix(properties, u));
   }
 
 }

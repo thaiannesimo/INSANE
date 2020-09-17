@@ -34,7 +34,6 @@ import java.util.HashMap;
 
 /**
  * A interface representing a NonLocal approach.
- * 
  * @author Samuel Silva Penna
  * @since October 2010, (19/10/2010)
  **/
@@ -42,28 +41,22 @@ public interface NonLocalApproach {
 
   /**
    * Update the non local variables.
-   * 
    * @param e vector
    * @param am am
    * @param mat mat
    * @param cv cv
    * @param previous pr
-   * @return the non local variable.
    */
-  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception;
+  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
 
   /**
    * Update the local variables.
-   * 
    * @param e vector
    * @param am am
    * @param mat mat
    * @param cv cv
    * @param previous pr
-   * @return the non local variable.
    */
-  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception;
+  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
 
 }

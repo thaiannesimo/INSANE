@@ -33,13 +33,12 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.weightfunction.CubicSpline;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 
-import junit.framework.TestCase;
-
 import java.util.ArrayList;
+
+import junit.framework.TestCase;
 
 /**
  * Unit test for class MfreeNode.
- * 
  * @author Ramon Silva, Roque Pitangueira
  * @since April 2008, last modified September 2009
  **/
@@ -73,8 +72,6 @@ public class NodeTest extends TestCase {
     WeightFunction wf = new CubicSpline();
     double dx; // aux to length of inf. dom. x-axis
     double dy; // aux to length of inf. dom. y-axis
-
-    System.out.println("Test node with cubic spline weight function.");
 
     // Create the field nodes
     for (int i = 0; i <= nDivX; i++) {
@@ -114,4 +111,5 @@ public class NodeTest extends TestCase {
 
     assertEquals("*** Error: number of field nodes ***", 25, nNodes);
   }
+
 }

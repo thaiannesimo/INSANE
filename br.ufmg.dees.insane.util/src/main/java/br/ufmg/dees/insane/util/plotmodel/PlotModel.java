@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
+ * PlotModel.
  * @author Samuel Silva Penna.
  */
 public class PlotModel implements Serializable {
@@ -140,6 +141,15 @@ public class PlotModel implements Serializable {
   }
 
   /**
+   * Adds an axis in this graphic.
+   * 
+   * @param newAxis The axis which will be add in this graphic.
+   */
+  public void add(Axis newAxis) {
+    axisList.add(newAxis);
+  }
+  
+  /**
    * Removes a sequence of this graphic.
    * 
    * @param sequence
@@ -166,6 +176,22 @@ public class PlotModel implements Serializable {
     sequencesList.remove(index);
   }
 
+  /**
+   * Removes a axis of this graphic.
+   * 
+   * @param aAxis The Axis which will be removed.
+   */
+  public void remove(Axis aAxis) {
+    Axis xyz;
+    ListIterator<Axis> axs = axisList.listIterator();
+    while (axs.hasNext()) {
+      xyz = axs.next();
+      if (xyz.equals(aAxis)) {
+        axs.remove();
+      }
+    }
+  }
+  
   /**
    * Returns the sequence at the specified position in this sequencesList.
    * 
@@ -236,33 +262,6 @@ public class PlotModel implements Serializable {
   }
 
   /**
-   * Adds an axis in this graphic.
-   * 
-   * @param newAxis
-   *          The axis which will be add in this graphic.
-   */
-  public void add(Axis newAxis) {
-    axisList.add(newAxis);
-  }
-
-  /**
-   * Removes a axis of this graphic.
-   * 
-   * @param aAxis
-   *          The Axis which will be removed.
-   */
-  public void remove(Axis aAxis) {
-    Axis xyz;
-    ListIterator<Axis> axs = axisList.listIterator();
-    while (axs.hasNext()) {
-      xyz = axs.next();
-      if (xyz.equals(aAxis)) {
-        axs.remove();
-      }
-    }
-  }
-
-  /**
    * Returns the axis at the specified position in this axisList.
    * 
    * @param index
@@ -293,6 +292,7 @@ public class PlotModel implements Serializable {
   }
 
   /**
+   * Returns the parentModelTitle.
    * @return the parentModelTitle
    */
   public String getParentModelTitle() {
@@ -300,8 +300,8 @@ public class PlotModel implements Serializable {
   }
 
   /**
-   * @param parentModelTitle
-   *          the parentModelTitle to set
+   * Sets the parentModelTitle.
+   * @param parentModelTitle the parentModelTitle to set
    */
   public void setParentModelTitle(String parentModelTitle) {
     this.parentModelTitle = parentModelTitle;

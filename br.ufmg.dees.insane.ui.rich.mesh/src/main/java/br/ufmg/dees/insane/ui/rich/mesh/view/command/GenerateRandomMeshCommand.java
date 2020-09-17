@@ -35,18 +35,17 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.CavendishDialog;
 /**
  * A class to perform the transfinite meshing.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */
 public class GenerateRandomMeshCommand implements Command {
 
   private InternalInterface intFrame;
   private Controller controller;
-  // DrawingArea da;
 
   /**
-   * @param parent
+   * Constructor.
+   * @param parent parent InternalInterface
    */
   public GenerateRandomMeshCommand(InternalInterface parent) {
     this.intFrame = parent;

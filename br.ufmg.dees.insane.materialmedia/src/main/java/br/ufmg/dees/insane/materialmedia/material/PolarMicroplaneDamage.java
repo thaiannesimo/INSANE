@@ -37,9 +37,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A class representing a microplane damage material to the micropolar
- * continuum.
- * 
+ * A class representing a microplane damage material to the micropolar continuum.
  * @author Jamile Fuina
  * @since 04/08/2008
  */
@@ -49,78 +47,68 @@ public class PolarMicroplaneDamage extends Material implements MicromorphicMater
 
   /* The keys for the Map. */
   /**
-   * Parameter that represents the maximum possible degradation related with the
-   * deriving strain of the translatory motions.
+   * Parameter that represents the maximum possible degradation related with the deriving strain of the translatory
+   * motions.
    */
   public static final String ALFA_STRAIN = "ALFA_STRAIN";
 
   /**
-   * Parameter that represents the maximum possible degradation related with the
-   * micropolar rotations.
+   * Parameter that represents the maximum possible degradation related with the micropolar rotations.
    */
   public static final String ALFA_CURVATURE = "ALFA_CURVATURE";
 
   /**
-   * Parameter that governs the shape of the softening branch related with the
-   * deriving strain of the translatory motions.
+   * Parameter that governs the shape of the softening branch related with the deriving strain of the translatory
+   * motions.
    */
   public static final String BETA_STRAIN = "BETA_STRAIN";
 
   /**
-   * Parameter that governs the shape of the softening branch related with the
-   * micropolar rotations.
+   * Parameter that governs the shape of the softening branch related with the micropolar rotations.
    */
   public static final String BETA_CURVATURE = "BETA_CURVATURE";
 
   /**
-   * Parameter that represents the damage threshold related with the deriving
-   * strain of the translatory motions.
+   * Parameter that represents the damage threshold related with the deriving strain of the translatory motions.
    */
   public static final String KO_STRAIN = "KO_STRAIN";
 
   /**
-   * Parameter that represents the damage threshold related with the micropolar
-   * rotations.
+   * Parameter that represents the damage threshold related with the micropolar rotations.
    */
   public static final String KO_CURVATURE = "KO_CURVATURE";
 
   /**
-   * Constructs a material with the micropolar continuum used in the microplane
-   * damage constitutive model.
+   * Constructs a material with the micropolar continuum used in the microplane damage constitutive model.
    */
   public PolarMicroplaneDamage() {
-    this.setLabel("PolarMicroplaneDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(30));
   }
 
   /**
-   * Constructs a material with the microstretch continuum used in the
-   * microplane damage constitutive model.
-   * 
+   * Constructs a material with the microstretch continuum used in the microplane damage constitutive model.
    * @param elast The modulus of elasticity of this Material.
    * @param nu The modulus of Poisson of this Material.
-   * @param alpha The proportionality coefficient among strain and stress
-   *          skew-symmetric tensors.
-   * @param eta The proportionality coefficient among strain and couple-stress
-   *          skew-symmetric tensors.
+   * @param alpha The proportionality coefficient among strain and stress skew-symmetric tensors.
+   * @param eta The proportionality coefficient among strain and couple-stress skew-symmetric tensors.
    * @param lf The characteristic length of the Material to the bending.
    * @param lt The characteristic length of the Material to the torsion.
-   * @param alfaStrain Parameter that represents the maximum possible
-   *          degradation related with the deriving strain of the translatory
+   * @param alfaStrain Parameter that represents the maximum possible degradation related with the deriving strain of
+   *          the translatory motions.
+   * @param alfaCurvature Parameter that represents the maximum possible degradation elated with the micropolar
+   *          rotations.
+   * @param betaStrain Parameter that governs the shape of the softening branch related with the deriving strain of the
+   *          translatory motions.
+   * @param betaCurvature Parameter that governs the shape of the softening branch related with the micropolar
+   *          rotations.
+   * @param koStrain Parameter that represents the damage threshold related with the deriving strain of the translatory
    *          motions.
-   * @param alfaCurvature Parameter that represents the maximum possible
-   *          degradation elated with the micropolar rotations.
-   * @param betaStrain Parameter that governs the shape of the softening branch
-   *          related with the deriving strain of the translatory motions.
-   * @param betaCurvature Parameter that governs the shape of the softening
-   *          branch related with the micropolar rotations.
-   * @param koStrain Parameter that represents the damage threshold related with
-   *          the deriving strain of the translatory motions.
-   * @param koCurvature Parameter that represents the damage threshold related
-   *          with the micropolar rotations.
+   * @param koCurvature Parameter that represents the damage threshold related with the micropolar rotations.
    */
-  public PolarMicroplaneDamage(double elast, double nu, double alpha, double alfaStrain, double alfaCurvature,
-      double eta, double lf, double lt, double betaStrain, double betaCurvature, double koStrain, double koCurvature) {
+  public PolarMicroplaneDamage(double elast, double nu, double alpha, double alfaStrain, double alfaCurvature, double eta, double lf, double lt, double betaStrain, double betaCurvature,
+      double koStrain, double koCurvature) {
     this.setLabel("PolarMicroplaneDamage");
     this.setMaterialValues(new HashMap<String, Double>(30));
     this.setMaterialValues(Material.ELASTICITY, elast);
@@ -138,11 +126,10 @@ public class PolarMicroplaneDamage extends Material implements MicromorphicMater
   }
 
   /**
-   * Returns the volumetric elasticity modulus in the normal direction to the
-   * microplane related with the translatory motions .
-   * 
-   * @return the volumetric elasticity modulus in the normal direction to the
-   *         microplane related with the translatory motions .
+   * Returns the volumetric elasticity modulus in the normal direction to the microplane related with the translatory
+   * motions .
+   * @return the volumetric elasticity modulus in the normal direction to the microplane related with the translatory
+   *         motions .
    */
   public double getEvu() {
     double lambda = (this.getMaterialValues(Material.ELASTICITY) * this.getMaterialValues(Material.POISSON))
@@ -153,11 +140,10 @@ public class PolarMicroplaneDamage extends Material implements MicromorphicMater
   }
 
   /**
-   * Returns the deviatoric elasticity modulus in the normal direction to the
-   * microplane related with the translatory motions .
-   * 
-   * @return the deviatoric elasticity modulus in the normal direction to the
-   *         microplane related with the translatory motions .
+   * Returns the deviatoric elasticity modulus in the normal direction to the microplane related with the translatory
+   * motions .
+   * @return the deviatoric elasticity modulus in the normal direction to the microplane related with the translatory
+   *         motions .
    */
   public double getEdu() {
     double g = this.getShearModulus();
@@ -166,109 +152,77 @@ public class PolarMicroplaneDamage extends Material implements MicromorphicMater
   }
 
   /**
-   * Returns the skew-symmetric elasticity modulus in the tangential direction
-   * to the microplane related with the translatory motions .
-   * 
-   * @return the skew-symmetric elasticity modulus in the tangential direction
-   *         to the microplane related with the translatory motions .
+   * Returns the skew-symmetric elasticity modulus in the tangential direction to the microplane related with the
+   * translatory motions .
+   * @return the skew-symmetric elasticity modulus in the tangential direction to the microplane related with the
+   *         translatory motions .
    */
   public double getEtuSkw() {
     return (2.0 * this.getMaterialValues(MicromorphicMaterial.ALPHA));
   }
 
   /**
-   * Returns the elasticity modulus in the normal direction to the microplane
-   * related with the micropolar rotations.
-   * 
-   * @return the elasticity modulus in the normal direction to the microplane
-   *         related with the micropolar rotations.
+   * Returns the elasticity modulus in the normal direction to the microplane related with the micropolar rotations.
+   * @return the elasticity modulus in the normal direction to the microplane related with the micropolar rotations.
    */
   public double getEnphi() {
     double g = this.getShearModulus();
-    double num = (2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-        * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+    double num = (2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
         * this.getMaterialValues(MicromorphicMaterial.ETA))
         * (this.getMaterialValues(MicromorphicMaterial.ETA)
-            * (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                - 2.0 * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION)
-                    * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION))
-            + g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
-    double denom = (g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-        * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+            * (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+                - 2.0 * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION) * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION))
+            + g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+                * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION) * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
+    double denom = (g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
         - 2.0 * this.getMaterialValues(MicromorphicMaterial.ETA))
         * (this.getMaterialValues(MicromorphicMaterial.ETA)
-            * (3.0 * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                - 4.0 * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION)
-                    * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION))
-            + 2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
+            * (3.0 * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+                - 4.0 * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION) * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION))
+            + 2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+                * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION) * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
     double e1 = num / denom;
-    double enphi = (3.0 * e1) + (2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-        * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-        * this.getMaterialValues(MicromorphicMaterial.ETA))
-        / (2.0 * this.getMaterialValues(MicromorphicMaterial.ETA)
-            - g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
+    double enphi = (3.0 * e1)
+        + (2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.ETA))
+            / (2.0 * this.getMaterialValues(MicromorphicMaterial.ETA) - g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
     return enphi;
   }
 
   /**
-   * Returns the symmetric elasticity modulus in the tangential direction to the
-   * microplane related with the micropolar rotations.
-   * 
-   * @return the symmetric elasticity modulus in the tangential direction to the
-   *         microplane related with the micropolar rotations.
+   * Returns the symmetric elasticity modulus in the tangential direction to the microplane related with the micropolar
+   * rotations.
+   * @return the symmetric elasticity modulus in the tangential direction to the microplane related with the micropolar
+   *         rotations.
    */
   public double getEtphiSym() {
     double g = this.getShearModulus();
-    double num = (2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-        * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+    double num = (2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
         * this.getMaterialValues(MicromorphicMaterial.ETA))
         * (this.getMaterialValues(MicromorphicMaterial.ETA)
-            * (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                - 2.0 * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION)
-                    * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION))
-            + g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
-    double denom = (g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-        * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+            * (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+                - 2.0 * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION) * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION))
+            + g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+                * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION) * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
+    double denom = (g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
         - 2.0 * this.getMaterialValues(MicromorphicMaterial.ETA))
         * (this.getMaterialValues(MicromorphicMaterial.ETA)
-            * (3.0 * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                - 4.0 * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION)
-                    * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION))
-            + 2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
+            * (3.0 * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+                - 4.0 * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION) * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION))
+            + 2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+                * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION) * this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
     double e1 = num / denom;
-    double etphiSym = (2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-        * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
+    double etphiSym = (2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
         * this.getMaterialValues(MicromorphicMaterial.ETA))
-        / (2.0 * this.getMaterialValues(MicromorphicMaterial.ETA)
-            - g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING)
-                * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING))
+        / (2.0 * this.getMaterialValues(MicromorphicMaterial.ETA) - g * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING) * this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING))
         - (2.0 * e1);
     return etphiSym;
   }
 
   /**
-   * Returns the skew-symmetric elasticity modulus in the tangential direction
-   * to the microplane related with the micropolar rotations.
-   * 
-   * @return the skew-symmetric elasticity modulus in the tangential direction
-   *         to the microplane related with the micropolar rotations.
+   * Returns the skew-symmetric elasticity modulus in the tangential direction to the microplane related with the
+   * micropolar rotations.
+   * @return the skew-symmetric elasticity modulus in the tangential direction to the microplane related with the
+   *         micropolar rotations.
    */
   public double getEtphiSkw() {
     return (2.0 * this.getMaterialValues(MicromorphicMaterial.ETA));
@@ -317,28 +271,20 @@ public class PolarMicroplaneDamage extends Material implements MicromorphicMater
   }
 
   /**
-   * Returns one from the parameters that defines the equivalent strain
-   * described for modified von Mises.
-   * 
-   * @return One from the parameters that defines the equivalent strain
-   *         described for modified von Mises.
+   * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
+   * @return One from the parameters that defines the equivalent strain described for modified von Mises.
    */
   public double getK0K1() {
-    double k0 = (this.getMaterialValues(MicroplaneMaterial.RATIO) - 1.0) / (2.0
-        * this.getMaterialValues(MicroplaneMaterial.RATIO) * (1.0 - 2.0 * this.getMaterialValues(Material.POISSON)));
+    double k0 = (this.getMaterialValues(MicroplaneMaterial.RATIO) - 1.0) / (2.0 * this.getMaterialValues(MicroplaneMaterial.RATIO) * (1.0 - 2.0 * this.getMaterialValues(Material.POISSON)));
     return k0;
   }
 
   /**
-   * Returns one from the parameters that defines the equivalent strain
-   * described for modified von Mises.
-   * 
-   * @return One from the parameters that defines the equivalent strain
-   *         described for modified von Mises.
+   * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
+   * @return One from the parameters that defines the equivalent strain described for modified von Mises.
    */
   public double getK2() {
-    double k2 = (3.0) / (this.getMaterialValues(MicroplaneMaterial.RATIO)
-        * Math.pow(1.0 + this.getMaterialValues(Material.POISSON), 2));
+    double k2 = (3.0) / (this.getMaterialValues(MicroplaneMaterial.RATIO) * Math.pow(1.0 + this.getMaterialValues(Material.POISSON), 2));
     return k2;
   }
 

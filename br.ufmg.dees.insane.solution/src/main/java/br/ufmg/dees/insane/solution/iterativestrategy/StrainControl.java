@@ -36,12 +36,10 @@ import java.util.HashMap;
 
 /**
  * A class defining an iterative strategy which control strain components.
- * 
- * @author Rodrigo Peixoto, Filipe Emanuel, Jamile Fuina, Roque Pitangueira,
- *         Samuel Penna
+ * @author Rodrigo Peixoto, Filipe Emanuel, Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since June 2013
  */
-public class StrainControl implements IterativeStrategy, Serializable {
+public class StrainControl  extends IterativeStrategyAdapter  implements IterativeStrategy, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -59,9 +57,7 @@ public class StrainControl implements IterativeStrategy, Serializable {
 
   /**
    * Creates new Displacement Control with given attributes.
-   * 
-   * @param loadFactor the displacement adopted to the Displacement Control
-   *          Strategy
+   * @param loadFactor the displacement adopted to the Displacement Control Strategy
    * @param nodeControl node label
    * @param mC A vector which defines which components to consider.
    */
@@ -72,20 +68,14 @@ public class StrainControl implements IterativeStrategy, Serializable {
 
   }
 
-  /**
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
-   * @param map map
-   */
+  @Override
   public void setIterativeStrategy(HashMap<String, Object> map) {
     this.loadFactor = (Double) map.get(StrainControl.LOAD_FACTOR);
     this.nodeControl = (String) map.get(StrainControl.NODE_CONTROL);
     this.mC = (IVector) map.get(StrainControl.COMPONENTS_CONTROL);
   }
 
-  /**
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
-   * @return keys
-   */
+  @Override
   public String[] getKeys() {
     String[] keys = new String[3];
     keys[0] = StrainControl.LOAD_FACTOR;
@@ -99,8 +89,7 @@ public class StrainControl implements IterativeStrategy, Serializable {
 
     IVector ep = ((BemSolverAdapter) this.step.getSolverAdapter()).getEp();
 
-    int position = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS)
-        .getIntPointValue(0) - 1;
+    int position = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS).getIntPointValue(0) - 1;
     int size = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS).getSize();
 
     IVector strainCtrl = ep.getVector(position, size);
@@ -116,8 +105,7 @@ public class StrainControl implements IterativeStrategy, Serializable {
     IVector deq = ((BemSolverAdapter) this.step.getSolverAdapter()).getdEq();
     IVector ep = ((BemSolverAdapter) this.step.getSolverAdapter()).getEp();
 
-    int position = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS)
-        .getIntPointValue(0) - 1;
+    int position = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS).getIntPointValue(0) - 1;
     int size = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS).getSize();
 
     IVector strainCtrlQ = deq.getVector(position, size);
@@ -146,28 +134,32 @@ public class StrainControl implements IterativeStrategy, Serializable {
     this.lambda = lambda;
   }
 
-  /** @return Returns the nodeControl. */
+  /**
+   * Returns the nodeControl.
+   * @return the nodeControl
+   **/
   public String getNodeControl() {
     return nodeControl;
   }
 
   /**
    * Sets node control.
-   * 
    * @param no node label
    */
   public void setNodeControl(String no) {
     this.nodeControl = no;
   }
 
-  /** @return Returns the directionControl. */
+  /**
+   * Returns the directionControl.
+   * @return the directionControl
+   **/
   public IVector getComponentsControl() {
     return mC;
   }
 
   /**
    * Sets mC control vector.
-   * 
    * @param mC A IVector
    */
   public void setComponentsControl(IVector mC) {

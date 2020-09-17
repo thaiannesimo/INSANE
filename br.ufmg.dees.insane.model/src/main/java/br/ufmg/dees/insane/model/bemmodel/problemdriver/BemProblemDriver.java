@@ -47,13 +47,11 @@ import java.util.Iterator;
 
 /**
  * A class defining a BEM problem driver.
- * 
  * @author Filipe Emanuel, Rodrigo Peixoto
  * @since June 2011
  */
 public class BemProblemDriver extends ProblemDriver {
 
-  /** */
   private static final long serialVersionUID = 1L;
 
   private String label;
@@ -63,8 +61,6 @@ public class BemProblemDriver extends ProblemDriver {
   public static final String INDIRECTCPV = "ICPV";
   public static final String BOUNDARY_RECOVERY = "BR";
 
-  // ---------------------------------------------------------
-
   public static final String STATE_VARIABLE_BIE = "SBIE";
 
   public static final String INTERNAL_VARIABLE = "IVBIE";
@@ -72,113 +68,99 @@ public class BemProblemDriver extends ProblemDriver {
 
   public static final String NONE = "NONE";
 
-  // ---------------------------------------------------------
-
-  private String firstBIEKey;
-  private String firstBIEBoundaryFormulationKey;
-  private String firstBIEDomainFormulationKey;
+  private String firstBieKey;
+  private String firstBieBoundaryFormulationKey;
+  private String firstBieDomainFormulationKey;
 
   private int dispBieFirstFundSol;
   private int dispBieSecondFundSol;
 
-  // ---------------------------------------------------------
-
-  private String secondBIEKey;
-  private String secondBIEBoundaryFormulationKey;
-  private String secondBIEDomainFormulationKey;
+  private String secondBieKey;
+  private String secondBieBoundaryFormulationKey;
+  private String secondBieDomainFormulationKey;
 
   private int secondBieFirstFundSol;
   private int secondBieSecondFundSol;
 
-  private String secondBIEVariableLabel;
-
-  // ---------------------------------------------------------
+  private String secondBieVariableLabel;
 
   private String initialFieldLabel;
 
-  // ---------------------------------------------------------
-
   private FundamentalSolution fundamentalSolution;
   private BemIntegrationCriteria integrationCriteria;
-
-  // ---------------------------------------------------------
 
   @Override
   public String getLabel() {
     return label;
   }
 
-  /** @param label The label to be set. */
+  /**
+   * Sets label.
+   * @param label The label to be set
+   **/
   public void setLabel(String label) {
     this.label = label;
   }
 
   /**
-   * @param firstBIE A String which defines the first BIE to be used.
-   * @param boundaryFormulation A String which defines which formulation to use
-   *          for boundary nodes.
-   * @param domainFormulation A String which defines which formulation to use
-   *          for domain nodes.
+   * setFirstBie.
+   * @param firstBie A String which defines the first BIE to be used.
+   * @param boundaryFormulation A String which defines which formulation to use for boundary nodes.
+   * @param domainFormulation A String which defines which formulation to use for domain nodes.
    */
-  public void setFirstBIE(String firstBIE, String boundaryFormulation, String domainFormulation) {
+  public void setFirstBie(String firstBie, String boundaryFormulation, String domainFormulation) {
 
-    firstBIEKey = firstBIE;
+    firstBieKey = firstBie;
 
-    if (firstBIE.equals(BemProblemDriver.STATE_VARIABLE_BIE)) {
+    if (firstBie.equals(BemProblemDriver.STATE_VARIABLE_BIE)) {
 
       setDispBieFirstFundSol(FundamentalSolution.U);
       setDispBieSecondFundSol(FundamentalSolution.T);
 
     }
 
-    firstBIEBoundaryFormulationKey = boundaryFormulation;
-    firstBIEDomainFormulationKey = domainFormulation;
+    firstBieBoundaryFormulationKey = boundaryFormulation;
+    firstBieDomainFormulationKey = domainFormulation;
 
   }
 
   /**
-   * @param secondBIE An String which defines the second BIE to be used.
-   * @param boundaryFormulation A String which defines which formulation to use
-   *          for boundary nodes.
-   * @param domainFormulation A String which defines which formulation to use
-   *          for domain nodes.
+   * setSecondBie.
+   * @param secondBie An String which defines the second BIE to be used.
+   * @param boundaryFormulation A String which defines which formulation to use for boundary nodes.
+   * @param domainFormulation A String which defines which formulation to use for domain nodes.
    */
-  public void setSecondBIE(String secondBIE, String boundaryFormulation, String domainFormulation) {
+  public void setSecondBie(String secondBie, String boundaryFormulation, String domainFormulation) {
 
-    secondBIEKey = secondBIE;
+    secondBieKey = secondBie;
 
-    if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
+    if (secondBie.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
       setSecondBieFirstFundSol(FundamentalSolution.D);
       setSecondBieSecondFundSol(FundamentalSolution.S);
-      setSecondBIEVariableLabel(Degeneration.DIVAR);
+      setSecondBieVariableLabel(Degeneration.DIVAR);
     }
 
-    if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) {
+    if (secondBie.equals(BemProblemDriver.INTERNAL_VARIABLE)) {
       setSecondBieFirstFundSol(FundamentalSolution.DE);
       setSecondBieSecondFundSol(FundamentalSolution.SE);
-      setSecondBIEVariableLabel(Degeneration.IVAR);
+      setSecondBieVariableLabel(Degeneration.IVAR);
     }
 
-    secondBIEBoundaryFormulationKey = boundaryFormulation;
-    secondBIEDomainFormulationKey = domainFormulation;
+    secondBieBoundaryFormulationKey = boundaryFormulation;
+    secondBieDomainFormulationKey = domainFormulation;
 
   }
 
   /**
    * Integrates the coefficients of a element.
-   * 
    * @param e The internal element to be integrated.
    * @param cp The collocation node.
-   * @param coefficients A matrix to hold the coefficients with the collocation
-   *          point at cp.
-   * @param bieKernelsToIntegrate A HashMap<String, int[]> with the kernels to
-   *          be integrated.
-   * @param singularIntegrators A HashMap<String, BemSingularIntegrator> with
-   *          the singular integration techniques to use when the collocation
-   *          point belongs to the element.
+   * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
+   * @param bieKernelsToIntegrate A HashMap of String, int[] with the kernels to be integrated.
+   * @param singularIntegrators A HashMap of String, BemSingularIntegrator with the singular integration techniques to use
+   *          when the collocation point belongs to the element.
    */
-  public void getC(BemElement e, BemNode cp, HashMap<String, IMatrix> coefficients,
-      HashMap<String, int[]> bieKernelsToIntegrate, HashMap<String, BemIntegrator> singularIntegrators) {
+  public void getC(BemElement e, BemNode cp, HashMap<String, IMatrix> coefficients, HashMap<String, int[]> bieKernelsToIntegrate, HashMap<String, BemIntegrator> singularIntegrators) {
 
     // if (e.containNodeAsIncidence(cp)) {
     if (e.coincidesWithAnElementIncidenceOrBoundaryPoint(cp)) {
@@ -199,8 +181,7 @@ public class BemProblemDriver extends ProblemDriver {
 
       if (e.getShape() instanceof BT3) {
 
-        BemRegularTriangularElementsIntegrator.integrate(coefficients, bieKernelsToIntegrate, e, cp, io,
-            fundamentalSolution);
+        BemRegularTriangularElementsIntegrator.integrate(coefficients, bieKernelsToIntegrate, e, cp, io, fundamentalSolution);
 
       } else {
 
@@ -212,182 +193,260 @@ public class BemProblemDriver extends ProblemDriver {
 
   }
 
+  @Override
+  public IMatrix getC(Element e) throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
   /**
-   * Get the matrix which relates the displacement gradient to the reduced
-   * stress or strain vector for the second BIE.
-   * 
+   * Get the matrix which relates the displacement gradient to the reduced stress or strain vector for the second BIE.
    * @param n A BemNode.
    * @param am A BemAnalysisModel.
    * @return The correspondent matrix.
    */
-  public IMatrix getDisplacementGradientSecondBIETMatrix(BemNode n, BemAnalysisModel am) {
-    if (secondBIEVariableLabel.equals(Degeneration.DIVAR)) {
+  public IMatrix getDisplacementGradientSecondBieTMatrix(BemNode n, BemAnalysisModel am) {
+    if (secondBieVariableLabel.equals(Degeneration.DIVAR)) {
       return am.getDisplacementGradientTStressMatrix(n.getDgn().getMaterial().getMaterialValues());
-    } else if (secondBIEVariableLabel.equals(Degeneration.IVAR)) {
+    } else if (secondBieVariableLabel.equals(Degeneration.IVAR)) {
       return am.getDisplacementGradientTStrainMatrix();
     } else {
       throw new UnsupportedOperationException("Operation not supported");
     }
   }
 
-  /** @return The problemdriver's fundamental solution */
+  /**
+   * Returns the problemdriver's fundamental solution.
+   * @return The problemdriver's fundamental solution
+   **/
   public FundamentalSolution getFundamentalSolution() {
     return fundamentalSolution;
   }
 
   /**
-   * @param fundamentalSolution The FundamentalSolution to be set as the
-   *          problemdriver's
+   * Sets FundamentalSolution.
+   * @param fundamentalSolution The FundamentalSolution to be set as the problemdriver's
    */
   public void setFundamentalSolution(FundamentalSolution fundamentalSolution) {
     this.fundamentalSolution = fundamentalSolution;
   }
 
-  /** @return The problemdriver's integration criteria */
+  /**
+   * Returns the problemdriver's integration criteria.
+   * @return The problemdriver's integration criteria
+   **/
   public BemIntegrationCriteria getIntegrationCriteria() {
     return integrationCriteria;
   }
 
   /**
-   * @param integrationCriteria The integration criteria to be set as the
-   *          problemdriver's
+   * Sets the problemdriver's integration criteria.
+   * @param integrationCriteria The integration criteria to be set as the problemdriver's
    */
   public void setIntegrationCriteria(BemIntegrationCriteria integrationCriteria) {
     this.integrationCriteria = integrationCriteria;
   }
 
-  /** @return The problemdriver's firstBIEChoice */
+  /**
+   * Returns the problemdriver's firstBIEChoice.
+   * @return The problemdriver's firstBIEChoice
+   **/
   public String getFirstBieChoice() {
-    return firstBIEKey;
+    return firstBieKey;
   }
 
   /**
+   * getFirstBieFormulationKey.
    * @param n A BemNode.
    * @return The problemdriver's firstBIEFormulationKey
    */
-  public String getFirstBIEFormulationKey(BemNode n) {
+  public String getFirstBieFormulationKey(BemNode n) {
     if (!n.isInternal()) {
-      return firstBIEBoundaryFormulationKey;
+      return firstBieBoundaryFormulationKey;
     } else {
-      return firstBIEDomainFormulationKey;
+      return firstBieDomainFormulationKey;
     }
-  }
-
-  /** @return The problemdriver's firstBIEBoundaryFormulationKey */
-  public String getFirstBIEBoundaryFormulationKey() {
-    return firstBIEBoundaryFormulationKey;
-  }
-
-  /** @return The problemdriver's firstBIEDomainFormulationKey */
-  public String getFirstBIEDomainFormulationKey() {
-    return firstBIEDomainFormulationKey;
-  }
-
-  /** @param firstBIEBoundaryFormulationKey The key to be set */
-  public void setFirstBIEBoundaryFormulationKey(String firstBIEBoundaryFormulationKey) {
-    this.firstBIEBoundaryFormulationKey = firstBIEBoundaryFormulationKey;
-  }
-
-  /** @param firstBIEDomainFormulationKey The key to be set */
-  public void setFirstBIEDomainFormulationKey(String firstBIEDomainFormulationKey) {
-    this.firstBIEDomainFormulationKey = firstBIEDomainFormulationKey;
-  }
-
-  /** @return The problemdriver's secondBIEChoice */
-  public String getSecondBieKey() {
-    return secondBIEKey;
   }
 
   /**
+   * Returns the problemdriver's firstBIEBoundaryFormulationKey.
+   * @return The problemdriver's firstBIEBoundaryFormulationKey
+   **/
+  public String getFirstBieBoundaryFormulationKey() {
+    return firstBieBoundaryFormulationKey;
+  }
+
+  /**
+   * Returns the problemdriver's firstBIEDomainFormulationKey.
+   * @return The problemdriver's firstBIEDomainFormulationKey
+   **/
+  public String getFirstBieDomainFormulationKey() {
+    return firstBieDomainFormulationKey;
+  }
+
+  /**
+   * Sets FirstBieBoundaryFormulationKey.
+   * @param firstBieBoundaryFormulationKey The key to be set
+   **/
+  public void setFirstBieBoundaryFormulationKey(String firstBieBoundaryFormulationKey) {
+    this.firstBieBoundaryFormulationKey = firstBieBoundaryFormulationKey;
+  }
+
+  /**
+   * Sets FirstBieDomainFormulationKey.
+   * @param firstBieDomainFormulationKey The key to be set
+   **/
+  public void setFirstBieDomainFormulationKey(String firstBieDomainFormulationKey) {
+    this.firstBieDomainFormulationKey = firstBieDomainFormulationKey;
+  }
+
+  /**
+   * Returns the problemdriver's secondBIEChoice.
+   * @return The problemdriver's secondBIEChoice
+   **/
+  public String getSecondBieKey() {
+    return secondBieKey;
+  }
+
+  /**
+   * getSecondBieFormulationKey.
    * @param n A BemNode.
    * @return The problemdriver's secondBIEFormulationKey
    */
-  public String getSecondBIEFormulationKey(BemNode n) {
+  public String getSecondBieFormulationKey(BemNode n) {
     if (!n.isInternal()) {
-      return secondBIEBoundaryFormulationKey;
+      return secondBieBoundaryFormulationKey;
     } else {
-      return secondBIEDomainFormulationKey;
+      return secondBieDomainFormulationKey;
     }
   }
 
-  /** @return The problemdriver's secondBIEBoundaryFormulationKey */
-  public String getSecondBIEBoundaryFormulationKey() {
-    return secondBIEBoundaryFormulationKey;
+  /**
+   * Returns the problemdriver's secondBIEBoundaryFormulationKey.
+   * @return The problemdriver's secondBIEBoundaryFormulationKey
+   **/
+  public String getSecondBieBoundaryFormulationKey() {
+    return secondBieBoundaryFormulationKey;
   }
 
-  /** @return The problemdriver's secondBIEDomainFormulationKey */
-  public String getSecondBIEDomainFormulationKey() {
-    return secondBIEDomainFormulationKey;
+  /**
+   * Sets the problemdriver's secondBIEBoundaryFormulationKey.
+   * @return The problemdriver's secondBIEDomainFormulationKey
+   **/
+  public String getSecondBieDomainFormulationKey() {
+    return secondBieDomainFormulationKey;
   }
 
-  /** @param secondBIEBoundaryFormulationKey The key to be set */
-  public void setSecondBIEBoundaryFormulationKey(String secondBIEBoundaryFormulationKey) {
-    this.secondBIEBoundaryFormulationKey = secondBIEBoundaryFormulationKey;
+  /**
+   * Sets SecondBieBoundaryFormulationKey.
+   * @param secondBieBoundaryFormulationKey The key to be set
+   **/
+  public void setSecondBieBoundaryFormulationKey(String secondBieBoundaryFormulationKey) {
+    this.secondBieBoundaryFormulationKey = secondBieBoundaryFormulationKey;
   }
 
-  /** @param secondBIEDomainFormulationKey The key to be set */
-  public void setSecondBIEDomainFormulationKey(String secondBIEDomainFormulationKey) {
-    this.secondBIEDomainFormulationKey = secondBIEDomainFormulationKey;
+  /**
+   * Sets SecondBIEDomainFormulationKey.
+   * @param secondBieDomainFormulationKey The key to be set
+   **/
+  public void setSecondBieDomainFormulationKey(String secondBieDomainFormulationKey) {
+    this.secondBieDomainFormulationKey = secondBieDomainFormulationKey;
   }
 
-  /** @return The problemdriver's initialFieldLabel */
+  /**
+   * Returns the problemdriver's initialFieldLabel.
+   * @return The problemdriver's initialFieldLabel
+   **/
   public String getInitialFieldLabel() {
     return initialFieldLabel;
   }
 
-  /** @param initialFieldLabel The key to be set */
+  /**
+   * Sets the problemdriver's initialFieldLabel.
+   * @param initialFieldLabel The key to be set
+   **/
   public void setInitialFieldLabel(String initialFieldLabel) {
     this.initialFieldLabel = initialFieldLabel;
   }
 
-  /** @return The problemdriver's dispBieFirstFundSol */
+  /**
+   * Returns the problemdriver's dispBieFirstFundSol.
+   * @return The problemdriver's dispBieFirstFundSol
+   **/
   public int getFirstBieFirstFundSol() {
     return dispBieFirstFundSol;
   }
 
-  /** @param dispBieFirstFundSol The key to be set */
+  /**
+   * Sets the problemdriver's dispBieFirstFundSol.
+   * @param dispBieFirstFundSol The key to be set
+   **/
   public void setDispBieFirstFundSol(int dispBieFirstFundSol) {
     this.dispBieFirstFundSol = dispBieFirstFundSol;
   }
 
-  /** @return The problemdriver's dispBieSecondFundSol */
+  /**
+   * Returns the problemdriver's dispBieSecondFundSol.
+   * @return The problemdriver's dispBieSecondFundSol
+   **/
   public int getFirstBieSecondFundSol() {
     return dispBieSecondFundSol;
   }
 
-  /** @param dispBieSecondFundSol The key to be set */
+  /**
+   * Sets DispBieSecondFundSol.
+   * @param dispBieSecondFundSol The key to be set
+   **/
   public void setDispBieSecondFundSol(int dispBieSecondFundSol) {
     this.dispBieSecondFundSol = dispBieSecondFundSol;
   }
 
-  /** @return The problemdriver's secondBieFirstFundSol */
+  /**
+   * Returns the problemdriver's secondBieFirstFundSol.
+   * @return The problemdriver's secondBieFirstFundSol
+   **/
   public int getSecondBieFirstFundSol() {
     return secondBieFirstFundSol;
   }
 
-  /** @param secondBieFirstFundSol The key to be set */
+  /**
+   * Sets SecondBieFirstFundSol.
+   * @param secondBieFirstFundSol The key to be set
+   **/
   public void setSecondBieFirstFundSol(int secondBieFirstFundSol) {
     this.secondBieFirstFundSol = secondBieFirstFundSol;
   }
 
-  /** @return The problemdriver's secondBieSecondFundSol */
+  /**
+   * Returns the problemdriver's secondBieSecondFundSol.
+   * @return The problemdriver's secondBieSecondFundSol
+   **/
   public int getSecondBieSecondFundSol() {
     return secondBieSecondFundSol;
   }
 
-  /** @param secondBieSecondFundSol The key to be set */
+  /**
+   * Sets SecondBieSecondFundSol.
+   * @param secondBieSecondFundSol The key to be set
+   **/
   public void setSecondBieSecondFundSol(int secondBieSecondFundSol) {
     this.secondBieSecondFundSol = secondBieSecondFundSol;
   }
 
-  /** @return The problemdriver's secondBIEVariableLabel */
-  public String getSecondBIEVariableLabel() {
-    return secondBIEVariableLabel;
+  /**
+   * Returns SecondBieVariableLabel.
+   * @return The problemdriver's secondBIEVariableLabel
+   **/
+  public String getSecondBieVariableLabel() {
+    return secondBieVariableLabel;
   }
 
-  /** @param secondBIEVariableLabel The label to be set */
-  public void setSecondBIEVariableLabel(String secondBIEVariableLabel) {
-    this.secondBIEVariableLabel = secondBIEVariableLabel;
+  /**
+   * Sets SecondBieVariableLabel.
+   * @param secondBieVariableLabel The label to be set
+   **/
+  public void setSecondBieVariableLabel(String secondBieVariableLabel) {
+    this.secondBieVariableLabel = secondBieVariableLabel;
   }
 
   @Override
@@ -426,12 +485,12 @@ public class BemProblemDriver extends ProblemDriver {
   }
 
   @Override
-  public String getMPInternalVariableLabel() {
+  public String getMpInternalVariableLabel() {
     return "Strain";
   }
 
   @Override
-  public String getMPInternalDualVariableLabel() {
+  public String getMpInternalDualVariableLabel() {
     return "Stress";
   }
 
@@ -458,12 +517,6 @@ public class BemProblemDriver extends ProblemDriver {
 
   @Override
   public IMatrix getB(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getC(Element e) throws Exception {
     // TODO Auto-generated method stub
     return null;
   }

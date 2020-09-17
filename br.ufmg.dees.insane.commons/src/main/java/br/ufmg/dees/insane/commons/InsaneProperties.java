@@ -51,7 +51,7 @@ public final class InsaneProperties {
    */
   public static String getAboutText(Locale currentLocale) {
 
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("Commons", currentLocale);
 
     // "||" is the line separator which may be used by a StringTokenizer object
     String aboutText;
@@ -112,7 +112,7 @@ public final class InsaneProperties {
    * @return The date of INSANE.
    */
   public static String getDate(Locale currentLocale) {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("Commons", currentLocale);
     String date = bundle.getString("month5") + " 2008";
     return date;
   }

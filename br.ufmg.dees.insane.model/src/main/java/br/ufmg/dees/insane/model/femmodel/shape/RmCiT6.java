@@ -32,7 +32,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for the RMCIQ4 element.
- * 
  * @author Samir Silva
  * @since 06/11/06
  */
@@ -64,15 +63,15 @@ public class RmCiT6 extends T6 implements Colocation, Serializable {
 
   @Override
 
-  public IMatrix getAPT(double[] g, IMatrix cN) {
+  public IMatrix getApt(double[] g, IMatrix cN) {
     IMatrix apt = new IMatrix(2, 12);
 
     double e = g[0];
     double n = g[1];
 
-    IMatrix a = this.a(e, n);
-    IMatrix p = this.p();
-    IMatrix t = this.t();
+    IMatrix a = this.matrixA(e, n);
+    IMatrix p = this.matrixP();
+    IMatrix t = this.matrixT();
 
     IMatrix aux = new IMatrix(a.getNumRow(), p.getNumCol());
     aux.mul(a, p);
@@ -103,12 +102,12 @@ public class RmCiT6 extends T6 implements Colocation, Serializable {
   }
 
   /**
-   * 
+   * matrixA.
    * @param e e
    * @param n n
    * @return a
    */
-  private IMatrix a(double e, double n) {
+  private IMatrix matrixA(double e, double n) {
     IMatrix a = new IMatrix(2, 6);
 
     a.setElement(0, 0, 1);
@@ -123,12 +122,11 @@ public class RmCiT6 extends T6 implements Colocation, Serializable {
   }
 
   /**
-   * 
+   * matrixP.
    * @return p
    */
-  private IMatrix p() {
+  private IMatrix matrixP() {
     IMatrix p = new IMatrix(6, 6);
-    IMatrix invP = new IMatrix(6, 6);
     double a = Math.sqrt(2.0) / 2.0;
 
     p.setElement(0, 0, 1);
@@ -161,16 +159,17 @@ public class RmCiT6 extends T6 implements Colocation, Serializable {
     p.setElement(5, 4, e6);
     p.setElement(5, 5, n6);
 
+    IMatrix invP = new IMatrix(6, 6);
     invP = p.pseudoInverse();
 
     return invP;
   }
 
   /**
-   * 
+   * matrixT.
    * @return t
    */
-  private IMatrix t() {
+  private IMatrix matrixT() {
     IMatrix t = new IMatrix(6, 12);
     double a = Math.sqrt(2.0) / 2.0;
 

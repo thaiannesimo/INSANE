@@ -49,6 +49,7 @@ public class PostpViewState extends ViewState implements Serializable {
   private ContoursElementsResultsVisualizable elementsPlotContoursViewState;
   private ScaleColorsVisualizable scaleColorsViewState;
   private MeshVisualizable meshVisualizable;
+  private DirectionDiscontinuitySurfaceVisualizable directionDiscontinuitySurfaceVisualizable = new DirectionDiscontinuitySurfaceVisualizable();
   private boolean isBackgroundDefault = true;
   private boolean isElementsSelected = false;
   private boolean isNodesSelected = false;
@@ -418,6 +419,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the diagramViewState.
    * @return the diagramViewState
    */
   public DiagramVisualizable getDiagramViewState() {
@@ -425,6 +427,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the diagramViewState.
    * @param diagramViewState the diagramViewState to set
    */
   public void setDiagramViewState(DiagramVisualizable diagramViewState) {
@@ -471,6 +474,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * getInfluenceLineViewState.
    * @return influenceline vieew state.
    */
   public InfluenceLineVisualizable getInfluenceLineViewState() {
@@ -478,6 +482,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * setInfluenceLineViewState.
    * @param influenceLineViewState state.
    */
   public void setInfluenceLineViewState(InfluenceLineVisualizable influenceLineViewState) {
@@ -485,6 +490,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns if the background is default.
    * @return true or false
    */
   public boolean isBackgroundDefault() {
@@ -492,10 +498,19 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets if the background is default.
    * @param isBackgroundDefault true or false
    */
   public void setBackgroundDefault(boolean isBackgroundDefault) {
     this.isBackgroundDefault = isBackgroundDefault;
   }
 
+  public DirectionDiscontinuitySurfaceVisualizable getDirectionDiscontinuitySurfaceVisualizable() {
+    return directionDiscontinuitySurfaceVisualizable;
+  }
+
+  public void setDirectionDiscontinuitySurfaceVisualizable(DirectionDiscontinuitySurfaceVisualizable directionDiscontinuitySurfaceVisualizable) {
+    this.directionDiscontinuitySurfaceVisualizable = directionDiscontinuitySurfaceVisualizable;
+  }
+  
 }

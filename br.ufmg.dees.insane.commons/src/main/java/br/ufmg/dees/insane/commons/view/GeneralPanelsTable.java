@@ -44,8 +44,7 @@ import javax.swing.SwingConstants;
 /**
  * A class that represents a table composed by two panels.
  * 
- * @author Samuel Silva Penna & Carlos Henrique Belem Vilela & Leandro Lopes da
- *         Silva
+ * @author Samuel Silva Penna & Carlos Henrique Belem Vilela & Leandro Lopes da Silva
  * @since 1 September 2009
  */
 public class GeneralPanelsTable extends Container {
@@ -167,8 +166,6 @@ public class GeneralPanelsTable extends Container {
     // the "rights" side list
 
     for (int i = 0; i < numColumns; i++) {
-      ArrayList<JComponent> rightComp = new ArrayList<JComponent>();
-
       JTextField headerR = new JTextField(headers.get(i));
       headerR.setHorizontalAlignment(SwingConstants.CENTER);
       headerR.setBackground(headerColor);
@@ -179,6 +176,8 @@ public class GeneralPanelsTable extends Container {
       headerR.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
       headerR.setBounds(0, 1, dimHeader.width, dimHeader.height);
       headerR.setEditable(false);
+      
+      ArrayList<JComponent> rightComp = new ArrayList<JComponent>();
       rightComp.add(headerR);
 
       if (compType == COMPONENT_JCHECKBOX) {
@@ -274,8 +273,6 @@ public class GeneralPanelsTable extends Container {
     listsR.clear();
 
     for (int i = 0; i < numColumns; i++) {
-      ArrayList<JComponent> rightComp = new ArrayList<JComponent>();
-
       JTextField headerR = new JTextField(this.headers.get(i));
       headerR.setHorizontalAlignment(SwingConstants.CENTER);
       headerR.setBackground(headerColor);
@@ -286,6 +283,8 @@ public class GeneralPanelsTable extends Container {
       headerR.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
       headerR.setBounds(0, 1, dimHeader.width, dimHeader.height);
       headerR.setEditable(false);
+      
+      ArrayList<JComponent> rightComp = new ArrayList<JComponent>();
       rightComp.add(headerR);
 
       if (compType == COMPONENT_JCHECKBOX) {
@@ -408,4 +407,5 @@ public class GeneralPanelsTable extends Container {
   public int getNumRows() {
     return numRows;
   }
+  
 }

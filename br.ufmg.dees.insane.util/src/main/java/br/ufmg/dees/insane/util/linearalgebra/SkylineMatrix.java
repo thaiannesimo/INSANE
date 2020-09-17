@@ -252,12 +252,9 @@ public class SkylineMatrix extends IMatrix implements Serializable, Cloneable {
   }
 
   /**
-   * This method returns a full double[][] matrix corresponding to this matrix
-   * stored in skyline profile.
-   * 
+   * Returns a full double[][] matrix corresponding to this matrix stored in skyline profile.
    * @return a full squared matrix
    */
-  @Override
   public double[][] getMatrix() {
     int n = this.getNumRow();
     double[][] full = new double[n][n];

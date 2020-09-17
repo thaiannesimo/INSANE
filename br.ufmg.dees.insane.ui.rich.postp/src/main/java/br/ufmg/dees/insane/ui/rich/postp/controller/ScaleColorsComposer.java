@@ -145,6 +145,7 @@ public class ScaleColorsComposer implements Composable {
   }
 
   /**
+   * drawScaleLeft.
    * @param dr GLAutoDrawable.
    */
   private void drawScaleLeft(GLAutoDrawable dr) {
@@ -258,6 +259,10 @@ public class ScaleColorsComposer implements Composable {
     gl.glEnable(GL2.GL_DEPTH_TEST);
   }
 
+  /**
+   * Draws ScaleBotton.
+   * @param dr de
+   */
   public void drawScaleBotton(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
     gl.glDisable(GL2.GL_DEPTH_TEST);
@@ -387,6 +392,10 @@ public class ScaleColorsComposer implements Composable {
     gl.glEnable(GL2.GL_DEPTH_TEST);
   }
 
+  /**
+   * Draws ScaleTop.
+   * @param dr dr
+   */
   public void drawScaleTop(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
     gl.glDisable(GL2.GL_DEPTH_TEST);
@@ -501,12 +510,12 @@ public class ScaleColorsComposer implements Composable {
   }
 
   /**
+   * Draws Description.
    * @param dr GLAutoDrawable
    */
   public void drawDescription(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
-    LinkedList<Double> resLimits = ((PostpController) this.view.getController()).getResLimits();
-
+    
     NumberFormat f;
     f = NumberFormat.getNumberInstance(Locale.UK);
     f.setMaximumFractionDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
@@ -523,6 +532,7 @@ public class ScaleColorsComposer implements Composable {
 
     String max = "";
     String min = "";
+    LinkedList<Double> resLimits = ((PostpController) this.view.getController()).getResLimits();
     if (resLimits.get(resLimits.size() - 1) > 0) {
       max = "+" + f.format(resLimits.get(resLimits.size() - 1));
     } else {
@@ -582,38 +592,37 @@ public class ScaleColorsComposer implements Composable {
   }
 
   @Override
-
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
   @Override
-
   public String getLabel() {
     return ScaleColorsComposer.SCALE_COLORS_COMPOSER;
   }
 
   @Override
-
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
   @Override
-
   public void deSelectAll() {
 
   }
 
   @Override
-
   public Visualizable getVisualizable() {
     return this.scaleColorsVisualizable;
   }
 
   @Override
-
   public void setVisualizable(Visualizable visualizable) {
     this.scaleColorsVisualizable = (ScaleColorsVisualizable) visualizable;
   }
@@ -634,11 +643,6 @@ public class ScaleColorsComposer implements Composable {
   public void removeAll() {
     // TODO Auto-generated method stub
 
-  }
-
-  @Override
-  public void select(IPoint3d p) {
-    // TODO Auto-generated method stub
   }
 
   @Override

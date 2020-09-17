@@ -111,11 +111,16 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 
   private IPoint3d v1Coords;
   private IPoint3d v2Coords;
-  private double x1, y1, z1;
-  private double x2, y2, z2;
+  private double x1;
+  private double y1;
+  private double z1;
+  private double x2;
+  private double y2;
+  private double z2;
   private int subHor;
   private int subVer;
-  private Vertex v1, v2;
+  private Vertex v1;
+  private Vertex v2;
 
   /**
    * The Constructor method for this class.
@@ -130,12 +135,10 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
     ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -421,8 +424,8 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 
         if ((subHor >= 1) & (subVer >= 1) & (ac1) & (ac2)) {
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(v1Coords);
+            InitHeds opMvfs = new InitHeds(dataStructure);
+            opMvfs.addVertex(v1Coords);
           } else {
             if (dataStructure.getFacesList().size() != 0) {
               if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -431,8 +434,8 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
             }
           }
           if (dataStructure.verifyVertex(v1Coords)) {
-            ConstructVertex opMV = new ConstructVertex(dataStructure);
-            opMV.addVertex(v1Coords);
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            opMv.addVertex(v1Coords);
             v1 = dataStructure.getVerticesList().getLast();
           } else {
             v1 = dataStructure.getVertex(v1Coords);
@@ -445,8 +448,8 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
           }
 
           if (dataStructure.verifyVertex(v2Coords)) {
-            ConstructVertex opMV = new ConstructVertex(dataStructure);
-            opMV.addVertex(v2Coords);
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            opMv.addVertex(v2Coords);
             v2 = dataStructure.getVerticesList().getLast();
           } else {
             v2 = dataStructure.getVertex(v2Coords);
@@ -482,7 +485,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
       }
     });
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -531,13 +534,16 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 
         // Creates the vertices of the rectangles of the shell.
         LinkedList<Vertex> vList = new LinkedList<Vertex>();
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        ConstructEdge opME = new ConstructEdge(dataStructure);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
         IPoint3d p1 = new IPoint3d();
         IPoint3d p2 = new IPoint3d();
         IPoint3d p3 = new IPoint3d();
         IPoint3d p4 = new IPoint3d();
-        Vertex a1, a2, a3, a4;
+        Vertex a1;
+        Vertex a2;
+        Vertex a3;
+        Vertex a4;
 
         if (xyPlane.isSelected()) {
           p1 = new IPoint3d(x1 + (dx) * (j - 1), y1 + (dy) * (i - 1), z1);
@@ -561,7 +567,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
         }
 
         if (dataStructure.verifyVertex(p1)) {
-          opMV.addVertex(p1);
+          opMv.addVertex(p1);
           a1 = dataStructure.getVerticesList().getLast();
           vList.add(a1);
         } else {
@@ -569,7 +575,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
         }
 
         if (dataStructure.verifyVertex(p3)) {
-          opMV.addVertex(p3);
+          opMv.addVertex(p3);
           a3 = dataStructure.getVerticesList().getLast();
           vList.add(a3);
         } else {
@@ -577,7 +583,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
         }
 
         if (dataStructure.verifyVertex(p2)) {
-          opMV.addVertex(p2);
+          opMv.addVertex(p2);
           a2 = dataStructure.getVerticesList().getLast();
           vList.add(a2);
         } else {
@@ -585,7 +591,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
         }
 
         if (dataStructure.verifyVertex(p4)) {
-          opMV.addVertex(p4);
+          opMv.addVertex(p4);
           a4 = dataStructure.getVerticesList().getLast();
           vList.add(a4);
         } else {
@@ -594,19 +600,19 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 
         // Create the edges of the rectangles
         if (dataStructure.verifyEdge(vList.get(0), vList.get(1))) {
-          opME.addEdge(vList.get(0), vList.get(1));
+          opMe.addEdge(vList.get(0), vList.get(1));
         }
 
         if (dataStructure.verifyEdge(vList.get(1), vList.get(2))) {
-          opME.addEdge(vList.get(1), vList.get(2));
+          opMe.addEdge(vList.get(1), vList.get(2));
         }
 
         if (dataStructure.verifyEdge(vList.get(2), vList.get(3))) {
-          opME.addEdge(vList.get(2), vList.get(3));
+          opMe.addEdge(vList.get(2), vList.get(3));
         }
 
         if (dataStructure.verifyEdge(vList.get(3), vList.get(0))) {
-          opME.addEdge(vList.get(3), vList.get(0));
+          opMe.addEdge(vList.get(3), vList.get(0));
         }
 
       }
@@ -660,6 +666,6 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
+  
 }

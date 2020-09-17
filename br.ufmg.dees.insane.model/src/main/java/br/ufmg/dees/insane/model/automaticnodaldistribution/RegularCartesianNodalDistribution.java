@@ -35,7 +35,6 @@ import java.util.List;
 
 /**
  * A class to automatic cartesian (rectangular) regular nodal distribution.
- * 
  * @author Breno Faria & Pitangueira, Roque
  * @since 04/2014
  */
@@ -82,7 +81,6 @@ public class RegularCartesianNodalDistribution extends AutomaticNodalDistributio
     List<Node> nodes = new ArrayList<Node>();
 
     for (int i = 0; i < this.getDomainVertices().size(); ++i) {
-      int nPoints = this.getBorderNodesNumber().get(i);
       point1 = this.getDomainVertices().get(i);
       if (i == this.getDomainVertices().size() - 1) {
         point2 = this.getDomainVertices().get(0);
@@ -92,6 +90,7 @@ public class RegularCartesianNodalDistribution extends AutomaticNodalDistributio
 
       Node node = new Node(point1);
       nodes.add(node);
+      int nPoints = this.getBorderNodesNumber().get(i);
       for (int j = 1; j < nPoints + 1; ++j) {
         double dx = point1.getX() + (point2.getX() - point1.getX()) / (nPoints + 1.0) * j;
         double dy = point1.getY() + (point2.getY() - point1.getY()) / (nPoints + 1.0) * j;

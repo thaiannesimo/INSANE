@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * Class representing a FlatShell problem driver.
- * 
  * @author Samuel Penna, Roque Pitangueira, Flavio Ajeje
  * @since 23/03/2009
  */
@@ -67,8 +66,6 @@ public class FlatShell extends SolidMech {
   @Override
   public IMatrix getC(Element e) throws Exception {
     PlaneShell initialAnalysisModel = (PlaneShell) e.getAnalysisModel();
-    ProblemDriver initialProblemDriver = e.getProblemDriver();
-    Shape initialShape = e.getShape();
 
     e.setAnalysisModel(initialAnalysisModel.getPlaneAnalysisModel());
     e.setProblemDriver(this.getMembraneProblemDriver());
@@ -90,6 +87,9 @@ public class FlatShell extends SolidMech {
     }
 
     IMatrix kf = e.getProblemDriver().getC(e);
+
+    ProblemDriver initialProblemDriver = e.getProblemDriver();
+    Shape initialShape = e.getShape();
 
     e.setAnalysisModel(initialAnalysisModel);
     e.setProblemDriver(initialProblemDriver);
@@ -199,7 +199,6 @@ public class FlatShell extends SolidMech {
 
   /**
    * Return the bending problemdriver.
-   * 
    * @return the problemDrive
    */
   public ProblemDriver getBendingProblemDriver() {
@@ -207,6 +206,7 @@ public class FlatShell extends SolidMech {
   }
 
   /**
+   * Sets BendingProblemDriver.
    * @param bendingProblemDriver the problemdriver
    */
   public void setBendingProblemDriver(ProblemDriver bendingProblemDriver) {
@@ -215,7 +215,6 @@ public class FlatShell extends SolidMech {
 
   /**
    * Return the membrane problemdriver.
-   * 
    * @return the problemDrive
    */
   public ProblemDriver getMembraneProblemDriver() {
@@ -223,6 +222,7 @@ public class FlatShell extends SolidMech {
   }
 
   /**
+   * Sets MembraneProblemDriver.
    * @param membraneProblemDriver the problemdriver
    */
   public void setMembraneProblemDriver(ProblemDriver membraneProblemDriver) {

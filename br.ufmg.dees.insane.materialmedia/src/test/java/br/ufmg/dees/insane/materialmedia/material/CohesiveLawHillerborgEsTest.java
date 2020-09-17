@@ -26,19 +26,19 @@
 
 package br.ufmg.dees.insane.materialmedia.material;
 
+import br.ufmg.dees.insane.materialmedia.material.bondlaw.CohesiveLawHillerborgEs;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import junit.framework.TestCase;
 
 /**
- * 
- * @author Saulo Silvestre de castro
+ * CohesiveLawHillerborgEsTest.
+ * @author Saulo Silvestre de Castro
  * @since December 2012
- *
  */
 public class CohesiveLawHillerborgEsTest extends TestCase {
 
-  private CohesiveLawHillerborgES cohesiveLawHillerborgESTest;
+  private CohesiveLawHillerborgEs cohesiveLawHillerborgEsTest;
   private IVector w;
   private IVector stress;
   private IVector tagMod;
@@ -47,16 +47,16 @@ public class CohesiveLawHillerborgEsTest extends TestCase {
   @Override
   protected void setUp() {
 
-    cohesiveLawHillerborgESTest = new CohesiveLawHillerborgES();
+    cohesiveLawHillerborgEsTest = new CohesiveLawHillerborgEs();
     w = new IVector(4);
     stress = new IVector(4);
     tagMod = new IVector(4);
     secMod = new IVector(4);
 
-    cohesiveLawHillerborgESTest.setFt(2.7);
-    cohesiveLawHillerborgESTest.setGf(0.1);
-    cohesiveLawHillerborgESTest.setWc(0.2);
-    cohesiveLawHillerborgESTest.setWe(0.001);
+    cohesiveLawHillerborgEsTest.setFt(2.7);
+    cohesiveLawHillerborgEsTest.setGf(0.1);
+    cohesiveLawHillerborgEsTest.setWc(0.2);
+    cohesiveLawHillerborgEsTest.setWe(0.001);
 
     w.setElement(0, 0.0005);
     w.setElement(1, 0.015);
@@ -82,7 +82,6 @@ public class CohesiveLawHillerborgEsTest extends TestCase {
 
   /**
    * Class under test for double getStress(double w).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetStress() throws Exception {
@@ -102,7 +101,6 @@ public class CohesiveLawHillerborgEsTest extends TestCase {
 
   /**
    * Class under test for double getTangentModulus().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testgetTangentModulus() throws Exception {
@@ -122,7 +120,6 @@ public class CohesiveLawHillerborgEsTest extends TestCase {
 
   /**
    * Class under test for double getSecantModulus().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetSecantModulus() throws Exception {

@@ -63,6 +63,7 @@ public class EdegesComposer implements Composable {
   public static final String ELEMENTS_COMPOSER = "EDGES_COMPOSER";
 
   /**
+   * Constructor.
    * @param view the view
    * @param meshModel the data structure
    */
@@ -86,10 +87,8 @@ public class EdegesComposer implements Composable {
         LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
         edgesList.add(lD);
       } // end of "for i"
-
     } // end of "if Invisible"
-
-  } // end of "compose"
+  }
 
   @Override
   public boolean contains(IPoint3d arg0) {
@@ -113,7 +112,6 @@ public class EdegesComposer implements Composable {
           controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
         } // end of "if"
       } // end of "for"
-      da.recompose();
     } // end of "if"
   }
 
@@ -130,7 +128,6 @@ public class EdegesComposer implements Composable {
           controller.getSelectedEdgesList().remove((Edge) draw.getRepresents());
         }
       } // end of "for"
-      da.recompose();
     } // end of "if"
   }
 
@@ -144,7 +141,6 @@ public class EdegesComposer implements Composable {
           controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
         }
       } // end of "for"
-      da.recompose();
     } // end of "if"
   }
 
@@ -176,334 +172,8 @@ public class EdegesComposer implements Composable {
         gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - delta),
             (float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - delta),
             (float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2));
-        glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+        glut.glutBitmapString(edgeVisualizable.getFontOpenGl(), ((Edge) edgesList.get(i).getRepresents()).getId());
       }
-
-      // if (((EdgeVisualizable) this.getVisualizable()).isTemperatureOn()) {
-      // DoublePointValues values = null;
-      // for (int j = 0; j < combinable.getLoadings().size(); j++) {
-      // if
-      // (combinable.getLoadings().get(j).getTemperature().containsKey(edge.getId()))
-      // {
-      // values =
-      // combinable.getLoadings().get(j).getTemperature().get(edge.getId());
-      // }
-      // }
-      //
-      // if (values != null && values.getDoublePointValue() != null &&
-      // !values.getDoublePointValue().isEmpty()) {
-      // if (curve == null) {
-      // if (values.getDoublePointValue().get(0) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((edgesList.get(i).getPi().getX() +
-      // edgesList.get(i).getPf().getX()) / 2) -
-      // 0.25f),
-      // (float) (((edgesList.get(i).getPi().getY() +
-      // edgesList.get(i).getPf().getY()) / 2) +
-      // 0.15f),
-      // (float) (((edgesList.get(i).getPi().getZ() +
-      // edgesList.get(i).getPf().getZ()) / 2)));
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " +
-      // values.getDoublePointValue().get(0) + "°C");
-      // }
-      //
-      // if (values.getDoublePointValue().get(1) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((edgesList.get(i).getPi().getX() +
-      // edgesList.get(i).getPf().getX()) / 2) -
-      // 0.25f),
-      // (float) (((edgesList.get(i).getPi().getY() +
-      // edgesList.get(i).getPf().getY()) / 2) -
-      // 0.05f),
-      // (float) (((edgesList.get(i).getPi().getZ() +
-      // edgesList.get(i).getPf().getZ()) / 2)));
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " +
-      // values.getDoublePointValue().get(1) + "°C");
-      // }
-      //
-      // if (values.getDoublePointValue().get(2) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((edgesList.get(i).getPi().getX() +
-      // edgesList.get(i).getPf().getX()) / 2) -
-      // 0.25f),
-      // (float) (((edgesList.get(i).getPi().getY() +
-      // edgesList.get(i).getPf().getY()) / 2) -
-      // 0.25f),
-      // (float) (((edgesList.get(i).getPi().getZ() +
-      // edgesList.get(i).getPf().getZ()) / 2)));
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " +
-      // values.getDoublePointValue().get(2) + "°C");
-      // }
-      // } else if (curve instanceof Circle) {
-      // int pos = Math.abs(((Circle) curve).getAuxiliarPoints().length / 2);
-      //
-      // if (values.getDoublePointValue().get(0) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((Circle) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
-      // (float) (((Circle) curve).getAuxiliarPoints()[pos]).getY() + 0.15f,
-      // (float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " +
-      // values.getDoublePointValue().get(0) + "°C");
-      // }
-      //
-      // if (values.getDoublePointValue().get(1) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((Circle) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
-      // (float) (((Circle) curve).getAuxiliarPoints()[pos]).getY() - 0.05f,
-      // (float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " +
-      // values.getDoublePointValue().get(1) + "°C");
-      // }
-      //
-      // if (values.getDoublePointValue().get(2) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((Circle) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
-      // (float) (((Circle) curve).getAuxiliarPoints()[pos]).getY() - 0.25f,
-      // (float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " +
-      // values.getDoublePointValue().get(2) + "°C");
-      // }
-      // } else if (curve instanceof Arc) {
-      // int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
-      //
-      // if (values.getDoublePointValue().get(0) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((Arc) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
-      // (float) (((Arc) curve).getAuxiliarPoints()[pos]).getY() + 0.15f,
-      // (float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " +
-      // values.getDoublePointValue().get(0) + "°C");
-      // }
-      //
-      // if (values.getDoublePointValue().get(1) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((Arc) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
-      // (float) (((Arc) curve).getAuxiliarPoints()[pos]).getY() - 0.05f,
-      // (float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " +
-      // values.getDoublePointValue().get(1) + "°C");
-      // }
-      //
-      // if (values.getDoublePointValue().get(2) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((Arc) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
-      // (float) (((Arc) curve).getAuxiliarPoints()[pos]).getY() - 0.25f,
-      // (float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " +
-      // values.getDoublePointValue().get(2) + "°C");
-      // }
-      // } else if (curve instanceof QuadraticCurve) {
-      // curve.setNParts(100);
-      // int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
-      //
-      // if (values.getDoublePointValue().get(0) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
-      // (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY() + 0.15f,
-      // (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " +
-      // values.getDoublePointValue().get(0) + "°C");
-      // }
-      //
-      // if (values.getDoublePointValue().get(1) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
-      // (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY() - 0.05f,
-      // (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " +
-      // values.getDoublePointValue().get(1) + "°C");
-      // }
-      //
-      // if (values.getDoublePointValue().get(2) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
-      // (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY() - 0.25f,
-      // (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " +
-      // values.getDoublePointValue().get(2) + "°C");
-      // }
-      // } else if (curve instanceof CubicCurve) {
-      // curve.setNParts(100);
-      // int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
-      //
-      // if (values.getDoublePointValue().get(0) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((CubicCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
-      // (float) (((CubicCurve) curve).getDiscrete()[pos]).getY() + 0.15f,
-      // (float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " +
-      // values.getDoublePointValue().get(0) + "°C");
-      // }
-      //
-      // if (values.getDoublePointValue().get(1) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((CubicCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
-      // (float) (((CubicCurve) curve).getDiscrete()[pos]).getY() - 0.05f,
-      // (float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " +
-      // values.getDoublePointValue().get(1) + "°C");
-      // }
-      //
-      // if (values.getDoublePointValue().get(2) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((CubicCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
-      // (float) (((CubicCurve) curve).getDiscrete()[pos]).getY() - 0.25f,
-      // (float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " +
-      // values.getDoublePointValue().get(2) + "°C");
-      // }
-      // } else {
-      // if (values.getDoublePointValue().get(0) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((edgesList.get(i).getPi().getX() +
-      // edgesList.get(i).getPf().getX()) / 2) -
-      // 0.25f),
-      // (float) (((edgesList.get(i).getPi().getY() +
-      // edgesList.get(i).getPf().getY()) / 2) +
-      // 0.15f),
-      // (float) (((edgesList.get(i).getPi().getZ() +
-      // edgesList.get(i).getPf().getZ()) / 2)));
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " +
-      // values.getDoublePointValue().get(0) + "°C");
-      // }
-      //
-      // if (values.getDoublePointValue().get(1) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((edgesList.get(i).getPi().getX() +
-      // edgesList.get(i).getPf().getX()) / 2) -
-      // 0.25f),
-      // (float) (((edgesList.get(i).getPi().getY() +
-      // edgesList.get(i).getPf().getY()) / 2) -
-      // 0.05f),
-      // (float) (((edgesList.get(i).getPi().getZ() +
-      // edgesList.get(i).getPf().getZ()) / 2)));
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " +
-      // values.getDoublePointValue().get(1) + "°C");
-      // }
-      //
-      // if (values.getDoublePointValue().get(2) != 0.0) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((edgesList.get(i).getPi().getX() +
-      // edgesList.get(i).getPf().getX()) / 2) -
-      // 0.25f),
-      // (float) (((edgesList.get(i).getPi().getY() +
-      // edgesList.get(i).getPf().getY()) / 2) -
-      // 0.25f),
-      // (float) (((edgesList.get(i).getPi().getZ() +
-      // edgesList.get(i).getPf().getZ()) / 2)));
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " +
-      // values.getDoublePointValue().get(2) + "°C");
-      // }
-      // } // end of "else/if" block
-      // } // end of "if(map != null)"
-      //
-      // } // end of "if(isTemperatureOn)"
-
-      // if (((EdgeVisualizable) this.getVisualizable()).isCrossSectionOn()) {
-      // if (edge.getValues().keySet().toArray().length != 0) {
-      //
-      // String s = "";
-      //
-      // for (int j = edge.getValues().keySet().toArray().length - 1; j > -1;
-      // j--) {
-      // if (((String)
-      // edge.getValues().keySet().toArray()[j]).startsWith("DEGENERATION")) {
-      // s = (String) edge.getValues().keySet().toArray()[j];
-      // }
-      // }
-      //
-      // String crossSectionID = (String) edge.getValue(s);
-      //
-      // if (crossSectionID != null && !crossSectionID.equals("")) {
-      // if (curve == null) {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((edgesList.get(i).getPi().getX() +
-      // edgesList.get(i).getPf().getX()) / 2) -
-      // 0.50f),
-      // (float) (((edgesList.get(i).getPi().getY() +
-      // edgesList.get(i).getPf().getY()) / 2) -
-      // 0.05f),
-      // (float) (((edgesList.get(i).getPi().getZ() +
-      // edgesList.get(i).getPf().getZ()) / 2) +
-      // 0.15f));
-      // //glut.glutBitmapString(edgeVisualizable.getFontOpenGL(),
-      // crossSectionID);
-      // } else if (curve instanceof Circle) {
-      // int pos = Math.abs(((Circle) curve).getAuxiliarPoints().length / 2);
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((Circle) curve).getAuxiliarPoints()[pos]).getX() - 0.50f,
-      // (float) (((Circle) curve).getAuxiliarPoints()[pos]).getY() - 0.05f,
-      // (float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ() + 0.15f);
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(),
-      // crossSectionID);
-      // } else if (curve instanceof Arc) {
-      // int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((Arc) curve).getAuxiliarPoints()[pos]).getX() - 0.50f,
-      // (float) (((Arc) curve).getAuxiliarPoints()[pos]).getY() - 0.05f,
-      // (float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ() + 0.15f);
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(),
-      // crossSectionID);
-      // } else if (curve instanceof QuadraticCurve) {
-      // curve.setNParts(100);
-      // int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX() - 0.50f,
-      // (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY() - 0.05f,
-      // (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ() + 0.15f);
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(),
-      // crossSectionID);
-      // } else if (curve instanceof CubicCurve) {
-      // curve.setNParts(100);
-      // int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((CubicCurve) curve).getDiscrete()[pos]).getX() - 0.50f,
-      // (float) (((CubicCurve) curve).getDiscrete()[pos]).getY() - 0.05f,
-      // (float) (((CubicCurve) curve).getDiscrete()[pos]).getZ() + 0.15f);
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(),
-      // crossSectionID);
-      // } else {
-      // gl.glColor3f(1.0f, 1.0f, 0.0f);
-      // gl.glRasterPos3f(
-      // (float) (((edge.getVStart().getCoords().getX() +
-      // edge.getVEnd().getCoords().getX()) /
-      // 2) - 0.50f),
-      // (float) (((edge.getVStart().getCoords().getY() +
-      // edge.getVEnd().getCoords().getY()) /
-      // 2) - 0.05f),
-      // (float) (((edge.getVStart().getCoords().getZ() +
-      // edge.getVEnd().getCoords().getZ()) /
-      // 2) + 0.15f));
-      // glut.glutBitmapString(edgeVisualizable.getFontOpenGL(),
-      // crossSectionID);
-      // } // end of "else/if" block
-      // } // end of "if(map != null)"
-      // } // end of "if(array.length != 0)"
-      // } // end of "if(isCrossSectionOn)"
-
     }
   }
 
@@ -534,6 +204,7 @@ public class EdegesComposer implements Composable {
   }
 
   /**
+   * Returns the data structure.
    * @return the data structure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -541,6 +212,7 @@ public class EdegesComposer implements Composable {
   }
 
   /**
+   * Sets the data structure.
    * @param meshModel the data structure to set
    */
   public void setDataStructure(HalfEdgeDataStructure meshModel) {
@@ -550,18 +222,15 @@ public class EdegesComposer implements Composable {
   @Override
   public void deSelectAll() {
     controller.getSelectedEdgesList().clear();
-    da.recompose();
   }
 
   @Override
   public void removeAll() {
     // TODO Auto-generated method stub
-
   }
 
   /**
    * Return the edgesList.
-   * 
    * @return the edgesList
    */
   public ArrayList<LineDraw> getLineDrawList() {

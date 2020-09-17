@@ -56,7 +56,6 @@ import java.util.Set;
 
 /**
  * A abstract class representing an assembler for a BemModel.
- * 
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
  * @since October 2012
  */
@@ -86,12 +85,12 @@ public abstract class BemAssembler implements Assembler {
   /**
    * For the diagonal terms evaluation. It is defined and set in init() method.
    */
-  private DiagonalTerms firstBIEformulationBoundary;
+  private DiagonalTerms firstBieFormulationBoundary;
 
   /**
    * For the diagonal terms evaluation. It is defined and set in init() method.
    */
-  private DiagonalTerms firstBIEformulationDomain;
+  private DiagonalTerms firstBieFormulationDomain;
 
   /** Temporary. For timing tests. */
   private boolean print = false;
@@ -179,6 +178,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * getiSizeEqBoundaryDoF.
    * @return The matrix iSizeEqBoundaryDoF.
    */
   public int getiSizeEqBoundaryDoF() {
@@ -186,6 +186,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * getiSizeEqInternalDoF.
    * @return The matrix iSizeEqInternalDoF.
    */
   public int getiSizeEqInternalDoF() {
@@ -193,6 +194,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * getiSizeExpEqElementNodesDoF.
    * @return The matrix iSizeExpEqBoundaryElementNodesDoF.
    */
   public int getiSizeExpEqElementNodesDoF() {
@@ -200,6 +202,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * setiSizeEqBoundaryDoF.
    * @param iSizeEqBoundaryDoF The number of equations.
    */
   public void setiSizeEqBoundaryDoF(int iSizeEqBoundaryDoF) {
@@ -207,6 +210,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * setiSizeEqInternalDoF.
    * @param iSizeEqInternalDoF The number of equations.
    */
   public void setiSizeEqInternalDoF(int iSizeEqInternalDoF) {
@@ -214,6 +218,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * setiSizeExpEqElementNodesDoF.
    * @param iSizeExpEqBoundaryElementNodesDoF The number of equations.
    */
   public void setiSizeExpEqElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) {
@@ -229,6 +234,16 @@ public abstract class BemAssembler implements Assembler {
     setDiagonalTerms();
     assembleMatrices();
 
+  }
+
+  @Override
+  public void init(Node node) {
+    // TODO Auto-generated method stub
+  }
+
+  @Override
+  public void init(ArrayList<Node> nodesList) {
+    // TODO Auto-generated method stub
   }
 
   /** Assemble the matrix system. */
@@ -320,27 +335,32 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
-   * @return A HashMap<String, IMatrix>.
+   * Inits Matrices.
+   * @return A HashMap of String, IMatrix.
    */
   public abstract HashMap<String, IMatrix> initMatrices();
 
   /**
+   * prepareMatrices.
    * @param matrices A map with the system matrices.
    */
   public abstract void prepareMatrices(HashMap<String, IMatrix> matrices);
 
   /**
+   * getNumberOfCollocationNodes.
    * @return The number of collocation nodes.
    */
   public abstract int getNumberOfCollocationNodes();
 
   /**
+   * getCollocationPointCondition.
    * @param ccp A BemNode.
    * @return A boolean.
    */
   public abstract boolean getCollocationPointCondition(BemNode ccp);
 
   /**
+   * assembleMatricesRowsForGivenNode.
    * @param matrices A map with the system matrices.
    * @param ccp Current collocation point.
    */
@@ -348,21 +368,20 @@ public abstract class BemAssembler implements Assembler {
 
   /**
    * Assemble the matrix system of the first BIE for the boundary nodes.
-   * 
    * @param bieKey The current BIE key.
    * @param eqs The eqs key.
-   * @param mA A IMatrix.
-   * @param mB A IMatrix.
-   * @param mQ A IMatrix.
+   * @param matA A IMatrix.
+   * @param matB A IMatrix.
+   * @param matQ A IMatrix.
    * @param ccp Current collocation point.
    * @param element Current integration element.
    * @param ccpElements A list with all the boundary elements which share ccp.
-   * @param coefficients A matrix which holds the coefficients with the
-   *          collocation point at cp.
+   * @param coefficients A matrix which holds the coefficients with the collocation point at cp.
    * @param sign A double.
    */
-  public void assembleBIEClassicTerms(String bieKey, String eqs, IMatrix mA, IMatrix mB, IMatrix mQ, BemNode ccp,
-      BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients, double sign) {
+  public void assembleBieClassicTerms(String bieKey, String eqs,
+      IMatrix matA, IMatrix matB, IMatrix matQ, BemNode ccp, BemElement element,
+      ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients, double sign) {
 
     ArrayList<Integer> ccpEquations = ccp.getNodeValues(eqs).getIntPointValue();
 
@@ -374,52 +393,55 @@ public abstract class BemAssembler implements Assembler {
       // ---------------------------------------------------------
       // ---------------------------------------------------------
 
-      IMatrix mU = coefficients.get(bieKey + BemElement.FIRST_KERNEL);
-      IMatrix mT = coefficients.get(bieKey + BemElement.SECOND_KERNEL);
+      IMatrix matU = coefficients.get(bieKey + BemElement.FIRST_KERNEL);
+      IMatrix matT = coefficients.get(bieKey + BemElement.SECOND_KERNEL);
 
       for (int alpha = 0; alpha < element.getIncidence().size(); alpha++) {
 
         // (* 'cen' = current element node. *)
         ElementNode cen = element.getIncidence().get(alpha);
 
-        ArrayList<Integer> cenEquations = cen.getNode().getNodeValues(Node.EQUATIONS).getIntPointValue();
-        ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+        ArrayList<Integer> cenEquations = cen.getNode().getNodeValues(Node.EQUATIONS)
+            .getIntPointValue();
+        
+        ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS)
+            .getIntPointValue();
 
         for (int k = 0; k < ccpEquations.size(); k++) {
           for (int r = 0; r < cenExpEquations.size(); r++) {
 
-            // ----------------------------------------------------------------------------------------------
+            // --------------------------------------------------------------------------------
             // (* Checking if the element node "alpha"'s node is restrained in
-            // the "r" DOF direction. *)
+            //    the "r" DOF direction. *)
 
             // >> (* DISPLACEMENT PRESCRIBED. *)
             if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-              mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
-                  -mT.getElement(k, cenExpEquations.size() * alpha + r));
+              matB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
+                  -matT.getElement(k, cenExpEquations.size() * alpha + r));
             }
 
             // >> (* DISPLACEMENT NOT PRESCRIBED. *)
             if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-              mA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
-                  sign * mT.getElement(k, cenExpEquations.size() * alpha + r));
+              matA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
+                  sign * matT.getElement(k, cenExpEquations.size() * alpha + r));
             }
 
-            // --------------------------------------------------------------------------------------------------
+            // --------------------------------------------------------------------------------
             // (* Checking if the element node "alpha" has tractions prescribed
-            // in the "r" DOF direction. *)
+            //    in the "r" DOF direction. *)
 
             // >> (* TRACTION PRESCRIBED. *)
             if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
               if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-                mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
-                    mU.getElement(k, cenExpEquations.size() * alpha + r));
+                matB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
+                    matU.getElement(k, cenExpEquations.size() * alpha + r));
               }
             }
 
             // >> (* TRACTION NOT PRESCRIBED. *)
             if (!cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
-              mA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
-                  sign * -mU.getElement(k, cenExpEquations.size() * alpha + r));
+              matA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
+                  sign * -matU.getElement(k, cenExpEquations.size() * alpha + r));
             }
           }
         }
@@ -433,37 +455,36 @@ public abstract class BemAssembler implements Assembler {
       // ---------------------------------------------------------
       // ---------------------------------------------------------
 
-      IMatrix mRijk = coefficients.get(bieKey + BemElement.THIRD_KERNEL);
+      IMatrix matRijk = coefficients.get(bieKey + BemElement.THIRD_KERNEL);
 
       for (int i = 0; i < element.getIncidence().size(); i++) {
         for (int k = 0; k < ccpEquations.size(); k++) {
 
-          // ---------------------------------------------------------------------------------------------------------------
+          // --------------------------------------------------------------------------------
           // (* Adding contribution of internal elements which approximate
           // prescribed conditions on the B matrices. *)
 
           if (!element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
 
-            ArrayList<Integer> cenExpEquations = element.getIncidence().get(i)
-                .getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+            ArrayList<Integer> cenExpEquations = element.getIncidence().get(i).getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
             for (int r = 0; r < cenExpEquations.size(); r++) {
-              mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
-                  mRijk.getElement(k, cenExpEquations.size() * i + r));
+              matB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
+                  matRijk.getElement(k, cenExpEquations.size() * i + r));
             }
 
           }
 
-          // ---------------------------------------------------------------------------------------------------------------
+          // --------------------------------------------------------------------------------
           // (* Adding contribution of internal elements which approximate a
           // initial field on the Q matrices. *)
 
           if (element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
 
-            ArrayList<Integer> cenDIVEquations = element.getIncidence().get(i).getNode()
+            ArrayList<Integer> cenDivEquations = element.getIncidence().get(i).getNode()
                 .getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
-            for (int r = 0; r < cenDIVEquations.size(); r++) {
-              mQ.addElement(ccpEquations.get(k) - 1, cenDIVEquations.get(r) - 1,
-                  mRijk.getElement(k, cenDIVEquations.size() * i + r));
+            for (int r = 0; r < cenDivEquations.size(); r++) {
+              matQ.addElement(ccpEquations.get(k) - 1, cenDivEquations.get(r) - 1,
+                  matRijk.getElement(k, cenDivEquations.size() * i + r));
             }
 
           }
@@ -480,19 +501,17 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
-   * This method sets up the assembler Xp vector which holds all prescribed
-   * boundary and domain values.
-   * <p>
-   * Also sets up:
-   * <p>
-   * - the prescribed displacements values in the correspondent NODE'S map with
-   * the key "STATE VARIABLE".
-   * <p>
-   * - the prescribed boundary tractions and body forces values in the
-   * correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
-   * <p>
-   * OBS. this procedure is done for the model unknowns values in the sister
-   * method setXu(), after the solving of the system.
+   * This method sets up the assembler Xp vector which holds all prescribed boundary and domain values.
+   * 
+   * <p>Also sets up:
+   * 
+   * <p>- the prescribed displacements values in the correspondent NODE'S map with the key "STATE VARIABLE".
+   * 
+   * <p>- the prescribed boundary tractions and body forces values in the correspondent ELEMENTNODE'S map with the key
+   * "DUAL VARIABLE".
+   * 
+   * <p>OBS.: this procedure is done for the model unknowns values in the sister method setXu(), after the solving of the
+   * system.
    */
   public void mountXp() {
 
@@ -514,8 +533,7 @@ public abstract class BemAssembler implements Assembler {
             for (int j = 0; j < node.getNodeValues(Node.RESTRAINTS).getSize(); j++) {
 
               if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
-                double dt = ((DoublePointValues) elmnode.getElementNodeValues().get(ElementNode.DUAL_VARIABLE))
-                    .getDoublePointValue(j);
+                double dt = ((DoublePointValues) elmnode.getElementNodeValues().get(ElementNode.DUAL_VARIABLE)).getDoublePointValue(j);
                 int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
                 vXp.setElement(tempRow - 1, dt);
               }
@@ -557,34 +575,36 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * getFirstBieFormulation.
    * @param n A BemNode.
    * @return The firstBIEformulationBoundary attribute.
    */
-  public DiagonalTerms getFirstBIEFormulation(BemNode n) {
+  public DiagonalTerms getFirstBieFormulation(BemNode n) {
     if (!n.isInternal()) {
-      return firstBIEformulationBoundary;
+      return firstBieFormulationBoundary;
     } else {
-      return firstBIEformulationDomain;
+      return firstBieFormulationDomain;
     }
   }
 
   /**
-   * @param firstBIEformulationBoundary The firstBIEformulationBoundary to be
-   *          set as attribute.
+   * setFirstBieFormulationBoundary.
+   * @param firstBieFormulationBoundary The firstBIEformulationBoundary to be set as attribute.
    */
-  public void setFirstBIEFormulationBoundary(DiagonalTerms firstBIEformulationBoundary) {
-    this.firstBIEformulationBoundary = firstBIEformulationBoundary;
+  public void setFirstBieFormulationBoundary(DiagonalTerms firstBieFormulationBoundary) {
+    this.firstBieFormulationBoundary = firstBieFormulationBoundary;
   }
 
   /**
-   * @param firstBIEformulationDomain The firstBIEformulationDomain to be set as
-   *          attribute.
+   * setFirstBieFormulationDomain.
+   * @param firstBieFormulationDomain The firstBIEformulationDomain to be set as attribute.
    */
-  public void setFirstBIEFormulationDomain(DiagonalTerms firstBIEformulationDomain) {
-    this.firstBIEformulationDomain = firstBIEformulationDomain;
+  public void setFirstBieFormulationDomain(DiagonalTerms firstBieFormulationDomain) {
+    this.firstBieFormulationDomain = firstBieFormulationDomain;
   }
 
   /**
+   * getPrintStatus.
    * @return The print variable current value.
    */
   public boolean getPrintStatus() {
@@ -592,6 +612,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * getNumberOfThreads.
    * @return The numberOfThreads.
    */
   public int getNumberOfThreads() {
@@ -599,6 +620,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * setPrint.
    * @param print The boolean to be set as attribute.
    */
   public void setPrint(boolean print) {
@@ -606,6 +628,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * setNumberOfThreads.
    * @param numberOfThreads The int to be set as attribute.
    */
   public void setNumberOfThreads(int numberOfThreads) {
@@ -613,6 +636,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * evaluateVariables.
    * @param f1 A double.
    * @param f2 A double.
    */
@@ -623,28 +647,28 @@ public abstract class BemAssembler implements Assembler {
 
     BemProblemDriver pd = (BemProblemDriver) bemmodel.getProblemDriver();
 
-    if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
-      firstBIEformulationBoundary = new DiagonalTermsClassical();
+    if (pd.getFirstBieBoundaryFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
+      firstBieFormulationBoundary = new DiagonalTermsClassical();
     }
 
-    if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
-      firstBIEformulationBoundary = new DiagonalTermsSelfRegular();
+    if (pd.getFirstBieBoundaryFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
+      firstBieFormulationBoundary = new DiagonalTermsSelfRegular();
     }
 
-    if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.INDIRECTCPV)) {
+    if (pd.getFirstBieBoundaryFormulationKey().equals(BemProblemDriver.INDIRECTCPV)) {
       if (bemmodel.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
-        firstBIEformulationBoundary = new DiagonalTermsIndirectCpvPlates();
+        firstBieFormulationBoundary = new DiagonalTermsIndirectCpvPlates();
       } else {
-        firstBIEformulationBoundary = new DiagonalTermsIndirectCpvElasticity();
+        firstBieFormulationBoundary = new DiagonalTermsIndirectCpvElasticity();
       }
     }
 
-    if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
-      firstBIEformulationDomain = new DiagonalTermsClassical();
+    if (pd.getFirstBieDomainFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
+      firstBieFormulationDomain = new DiagonalTermsClassical();
     }
 
-    if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
-      firstBIEformulationDomain = new DiagonalTermsSelfRegular();
+    if (pd.getFirstBieDomainFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
+      firstBieFormulationDomain = new DiagonalTermsSelfRegular();
     }
 
   }
@@ -655,9 +679,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
-   * End timer (and print the time spent (difference) if variable print is
-   * true).
-   * 
+   * End timer (and print the time spent (difference) if variable print is true).
    * @param s A string containing the header to be printed.
    */
   public void endFirstTimer(String s) {
@@ -670,7 +692,6 @@ public abstract class BemAssembler implements Assembler {
 
   /**
    * Start timer (and print a heading if variable print is true).
-   * 
    * @param s A string containing the header to be printed.
    */
   public void startSecondTimer(String s) {
@@ -681,8 +702,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
-   * End timer (and print the time spent (difference) if variable print is
-   * true).
+   * End timer (and print the time spent (difference) if variable print is true).
    */
   public void endSecondTimer() {
     long end = System.currentTimeMillis();
@@ -694,7 +714,6 @@ public abstract class BemAssembler implements Assembler {
 
   /**
    * Just to organize printing while verifying code.
-   * 
    * @param s A string to be printed.
    */
   public void print(String s) {
@@ -1075,16 +1094,6 @@ public abstract class BemAssembler implements Assembler {
   }
 
   @Override
-  public void init(Node node) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void init(ArrayList<Node> nodesList) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
   public void numberEquations(Node node) {
     // TODO Auto-generated method stub
   }
@@ -1106,7 +1115,19 @@ public abstract class BemAssembler implements Assembler {
   }
 
   @Override
+  public IVector setProportionalLoad() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
   public IVector setConstantLoad(double time) throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IVector setConstantLoad() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
@@ -1119,18 +1140,6 @@ public abstract class BemAssembler implements Assembler {
   @Override
   public void setIterationEnd() {
     // TODO Auto-generated method stub
-  }
-
-  @Override
-  public IVector setProportionalLoad() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector setConstantLoad() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
   }
 
   @Override
@@ -1215,5 +1224,5 @@ public abstract class BemAssembler implements Assembler {
       elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
     }
   }
-
+  
 }

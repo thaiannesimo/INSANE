@@ -33,11 +33,10 @@ import java.util.HashMap;
 
 /**
  * A class defining a Work Control.
- * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
-public class WorkControl implements IterativeStrategy {
+public class WorkControl  extends IterativeStrategyAdapter  implements IterativeStrategy {
 
   private static final long serialVersionUID = 1L;
 
@@ -56,22 +55,12 @@ public class WorkControl implements IterativeStrategy {
   public WorkControl() {
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
-   * @param map map
-   */
+  @Override
   public void setIterativeStrategy(HashMap<String, Object> map) {
     this.loadFactor = (Double) map.get(WorkControl.LOAD_FACTOR);
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
-   * @return keys
-   */
+  @Override
   public String[] getKeys() {
     String[] keys = new String[1];
     keys[0] = WorkControl.LOAD_FACTOR;
@@ -79,15 +68,14 @@ public class WorkControl implements IterativeStrategy {
   }
 
   /**
-   * @param loadFactor the displacement adopted to the Displacement Control
-   *          Strategy
+   * Constructor.
+   * @param loadFactor the displacement adopted to the Displacement Control Strategy
    */
   public WorkControl(double loadFactor) {
     this.loadFactor = loadFactor;
   }
 
   @Override
-
   public double getPredictor() throws Exception {
     if (q == 1) {
       this.workValue = this.loadFactor * this.loadFactor * this.step.getDxp().dot(this.step.getProportionalLoad());
@@ -100,46 +88,38 @@ public class WorkControl implements IterativeStrategy {
   }
 
   @Override
-
   public double getCorrector() throws Exception {
-    lambda = -(this.step.getDxq().dot(this.step.getProportionalLoad())
-        / this.step.getDxp().dot(this.step.getProportionalLoad()));
+    lambda = -(this.step.getDxq().dot(this.step.getProportionalLoad()) / this.step.getDxp().dot(this.step.getProportionalLoad()));
     return lambda;
   }
 
   @Override
-
   public double getLoadFactor() {
     return loadFactor;
   }
 
   @Override
-
   public void setLoadFactor(double lf) {
     this.loadFactor = lf;
   }
 
   @Override
-
   public double getLambda() {
     return lambda;
   }
 
   @Override
-
   public void setStep(Step sp) {
     this.step = sp;
   }
 
   @Override
-
   public Step getStep() {
     return step;
   }
 
   /**
    * Returns the pivot.
-   * 
    * @param c the matrix
    * @return the pivot
    */

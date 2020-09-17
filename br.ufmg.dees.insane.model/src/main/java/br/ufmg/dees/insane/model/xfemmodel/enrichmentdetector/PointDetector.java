@@ -30,31 +30,20 @@ import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 
 /**
+ * PointDetector.
  * @author Kelson Wolff
- *
  */
 public abstract class PointDetector extends EnrichmentDetector {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /** 
-   * 
+   * Constructor.
    */
   public PointDetector() {
     // TODO Auto-generated constructor stub
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see
-   * br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector.EnrichmentDetector#
-   * setEnrichedNodes(br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.
-   * EnrichmentItem)
-   */
   @Override
   public abstract void setEnrichedNodes(EnrichmentItem enrItem, XFemModel model);
 

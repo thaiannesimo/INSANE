@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
@@ -46,13 +46,13 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemModel9 class.
+ **/
 public class BemModel9 extends BemModelInstance {
 
   private static double dE = 73000.0;
   private static double dNu = 0.33;
-
-  // ----------------------------------------------
 
   private static Double inc1 = 5.0;
 
@@ -61,8 +61,6 @@ public class BemModel9 extends BemModelInstance {
 
   private static Double ver1 = 40.0;
   private static Double ver3 = 150.0;
-
-  // ----------------------------------------------
 
   private static int numberElementsRound1 = 1;
   private static int numberElementsRound2 = 2;
@@ -73,16 +71,12 @@ public class BemModel9 extends BemModelInstance {
   private static int numberElementsVer2 = 3;
   private static int numberElementsVer3 = 4;
 
-  // ----------------------------------------------
-
   @Override
   public void setModelIdentification(BemModel model) {
 
-    model.setLabel(model.getLabel() + "_" + "i" + inc1.intValue() + "h" + hor1.intValue() + "h" + hor2.intValue() + "v"
-        + ver1.intValue() + "v" + ver3.intValue());
+    model.setLabel(model.getLabel() + "_" + "i" + inc1.intValue() + "h" + hor1.intValue() + "h" + hor2.intValue() + "v" + ver1.intValue() + "v" + ver3.intValue());
 
-    setFactorLessCode("" + numberElementsRound1 + numberElementsRound2 + numberElementsHor + numberElementsVer1
-        + numberElementsVer2 + numberElementsVer3);
+    setFactorLessCode("" + numberElementsRound1 + numberElementsRound2 + numberElementsHor + numberElementsVer1 + numberElementsVer2 + numberElementsVer3);
 
   }
 
@@ -100,7 +94,7 @@ public class BemModel9 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       return true;
@@ -111,8 +105,7 @@ public class BemModel9 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 

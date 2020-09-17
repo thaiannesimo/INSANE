@@ -38,7 +38,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a set of values.
- * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since May 2011
  */
@@ -77,6 +76,7 @@ public class FemValues implements Serializable {
   }
 
   /**
+   * getLabel.
    * @return Returns the label.
    */
   public String getLabel() {
@@ -84,6 +84,7 @@ public class FemValues implements Serializable {
   }
 
   /**
+   * setLabel.
    * @param label The label to set.
    */
   public void setLabel(String label) {
@@ -92,7 +93,6 @@ public class FemValues implements Serializable {
 
   /**
    * The method returns the nodalValues.
-   * 
    * @return Returns The nodalValues.
    */
   public HashMap<Node, PointValues> getNodalValues() {
@@ -100,17 +100,7 @@ public class FemValues implements Serializable {
   }
 
   /**
-   * The method set the field nodalValues from the parameter nodalValues.
-   * 
-   * @param nodalValues The nodalValues to set.
-   */
-  public void setNodalValues(HashMap<Node, PointValues> nodalValues) {
-    this.nodalValues = nodalValues;
-  }
-
-  /**
    * Returns the node point values.
-   * 
    * @param key A node.
    * @return The node point values.
    */
@@ -119,18 +109,15 @@ public class FemValues implements Serializable {
   }
 
   /**
-   * Returns true if the nodalValues has the node as key.
-   * 
-   * @param key A node.
-   * @return True if the map has the node as key.
+   * The method set the field nodalValues from the parameter nodalValues.
+   * @param nodalValues The nodalValues to set.
    */
-  public boolean nodalValuesContainsKey(Node key) {
-    return nodalValues.containsKey(key);
+  public void setNodalValues(HashMap<Node, PointValues> nodalValues) {
+    this.nodalValues = nodalValues;
   }
 
   /**
    * Sets a point value at a key of nodalValues.
-   * 
    * @param key A node.
    * @param pv The node point values to set.
    */
@@ -139,8 +126,16 @@ public class FemValues implements Serializable {
   }
 
   /**
+   * Returns true if the nodalValues has the node as key.
+   * @param key A node.
+   * @return True if the map has the node as key.
+   */
+  public boolean nodalValuesContainsKey(Node key) {
+    return nodalValues.containsKey(key);
+  }
+
+  /**
    * The method returns the iniEqNodalValues.
-   * 
    * @return Returns The iniEqNodalValues.
    */
   public ArrayList<InitialEquivalentNodalValue> getIniEqNodalValue() {
@@ -148,9 +143,7 @@ public class FemValues implements Serializable {
   }
 
   /**
-   * The method set the field iniEqNodalValues from the parameter
-   * iniEqNodalValues.
-   * 
+   * The method set the field iniEqNodalValues from the parameter iniEqNodalValues.
    * @param iniEqNodalValues The iniEqNodalValues to set.
    */
   public void setIniEqNodalValue(ArrayList<InitialEquivalentNodalValue> iniEqNodalValues) {
@@ -159,7 +152,6 @@ public class FemValues implements Serializable {
 
   /**
    * Adds an initial equivalent nodal load to list.
-   * 
    * @param pv The Initial Equivalent Nodal Value to set.
    */
   public void addInitialEquivalentNodalValue(InitialEquivalentNodalValue pv) {
@@ -168,7 +160,6 @@ public class FemValues implements Serializable {
 
   /**
    * The method returns the elmPointValues.
-   * 
    * @return Returns the elmPointValues.
    */
   public HashMap<Element, ArrayList<PointValue>> getElmPointValues() {
@@ -177,7 +168,6 @@ public class FemValues implements Serializable {
 
   /**
    * The method set the field elmPointValues from the parameter elmPointValues.
-   * 
    * @param elmPointValues The elmPointValues to set.
    */
   public void setElmPointValues(HashMap<Element, ArrayList<PointValue>> elmPointValues) {
@@ -186,7 +176,6 @@ public class FemValues implements Serializable {
 
   /**
    * Returns the element point loads list.
-   * 
    * @param key An element.
    * @return The corresponding point loads list.
    */
@@ -196,7 +185,6 @@ public class FemValues implements Serializable {
 
   /**
    * Returns true if the elmPointValues has the element as key.
-   * 
    * @param key An element.
    * @return True if the map has the element as key.
    */
@@ -206,7 +194,6 @@ public class FemValues implements Serializable {
 
   /**
    * Sets an ArrayList of PointValue at a key of elmValues.
-   * 
    * @param key An element.
    * @param obj The ArrayList of PointValue to set.
    */
@@ -215,9 +202,7 @@ public class FemValues implements Serializable {
   }
 
   /**
-   * This method adds an object to an ArrayList stored in the HashMap
-   * ElementValues.
-   * 
+   * This method adds an object to an ArrayList stored in the HashMap ElementValues.
    * @param key The key corresponding to the ArrayList in ElementValues.
    * @param value The object to be added to the ArrayList.
    */
@@ -234,7 +219,6 @@ public class FemValues implements Serializable {
 
   /**
    * The method returns the nodalValues.
-   * 
    * @return Returns the nodalValues.
    */
   public HashMap<Element, ArrayList<ElementValue>> getElmLineValues() {
@@ -243,7 +227,6 @@ public class FemValues implements Serializable {
 
   /**
    * The method returns the nodalValues.
-   * 
    * @return Returns the nodalValues.
    */
   public HashMap<Element, ArrayList<ElementValue>> getElmAreaValues() {
@@ -252,7 +235,6 @@ public class FemValues implements Serializable {
 
   /**
    * The method returns the nodalValues.
-   * 
    * @return Returns the nodalValues.
    */
   public HashMap<Element, ArrayList<ElementValue>> getElmVolumeValues() {
@@ -261,7 +243,6 @@ public class FemValues implements Serializable {
 
   /**
    * The method set the field elmLineValues from the parameter elmLineValues.
-   * 
    * @param elmLineValues The elmLineValues to set.
    */
   public void setElmLineValues(HashMap<Element, ArrayList<ElementValue>> elmLineValues) {
@@ -270,7 +251,6 @@ public class FemValues implements Serializable {
 
   /**
    * Returns the element line loads list.
-   * 
    * @param key An element.
    * @return The corresponding line loads list.
    */
@@ -280,7 +260,6 @@ public class FemValues implements Serializable {
 
   /**
    * Returns true if the elmLineValues has the element as key.
-   * 
    * @param key An element.
    * @return True if the map has the element as key.
    */
@@ -290,7 +269,6 @@ public class FemValues implements Serializable {
 
   /**
    * Sets an ArrayList of ElementValue at a key of elmValues.
-   * 
    * @param key An element.
    * @param obj The ArrayList of ElementValue to set.
    */
@@ -299,9 +277,7 @@ public class FemValues implements Serializable {
   }
 
   /**
-   * This method adds an object to an ArrayList stored in the HashMap
-   * ElementValues.
-   * 
+   * This method adds an object to an ArrayList stored in the HashMap ElementValues.
    * @param key The key corresponding to the ArrayList in ElementValues.
    * @param value The object to be added to the ArrayList.
    */
@@ -317,239 +293,7 @@ public class FemValues implements Serializable {
   }
 
   /**
-   * The method set the field elmAreaValues from the parameter elmLineValues.
-   * 
-   * @param elmAreaValues The elmAreaValues to set.
-   */
-  public void setElmAreaValues(HashMap<Element, ArrayList<ElementValue>> elmAreaValues) {
-    this.elmAreaValues = elmAreaValues;
-  }
-
-  /**
-   * Returns the element Area loads list.
-   * 
-   * @param key An element.
-   * @return The corresponding Area loads list.
-   */
-  public ArrayList<ElementValue> getElmAreaValue(Element key) {
-    return elmAreaValues.get(key);
-  }
-
-  /**
-   * Returns true if the elmAreaValues has the element as key.
-   * 
-   * @param key An element.
-   * @return True if the map has the element as key.
-   */
-  public boolean elmAreaValueContainsKey(Element key) {
-    return elmAreaValues.containsKey(key);
-  }
-
-  /**
-   * Sets an ArrayList of ElementValue at a key of elmValues.
-   * 
-   * @param key An element.
-   * @param obj The ArrayList of ElementValue to set.
-   */
-  public void setElmAreaValue(Element key, ArrayList<ElementValue> obj) {
-    this.elmAreaValues.put(key, obj);
-  }
-
-  /**
-   * This method adds an object to an ArrayList stored in the HashMap
-   * ElementValues.
-   * 
-   * @param key The key corresponding to the ArrayList in ElementValues.
-   * @param value The object to be added to the ArrayList.
-   */
-  public void addAreaValue(Element key, ElementValue value) {
-    ArrayList<ElementValue> list;
-    if (elmAreaValues.containsKey(key)) {
-      list = elmAreaValues.get(key);
-    } else {
-      list = new ArrayList<ElementValue>();
-    }
-    list.add(value);
-    elmAreaValues.put(key, list);
-  }
-
-  /**
-   * The method set the field elmVolumeValues from the parameter
-   * elmVolumeValues.
-   * 
-   * @param elmVolumeValues The elmVolumeValues to set.
-   */
-  public void setElmVolumeValues(HashMap<Element, ArrayList<ElementValue>> elmVolumeValues) {
-    this.elmVolumeValues = elmVolumeValues;
-  }
-
-  /**
-   * Returns the element Volume loads list.
-   * 
-   * @param key An element.
-   * @return The corresponding Volume loads list.
-   */
-  public ArrayList<ElementValue> getElmVolumeValue(Element key) {
-    return elmVolumeValues.get(key);
-  }
-
-  /**
-   * Returns true if the elmVolumeValues has the element as key.
-   * 
-   * @param key An element.
-   * @return True if the map has the element as key.
-   */
-  public boolean elmVolumeValueContainsKey(Element key) {
-    return elmVolumeValues.containsKey(key);
-  }
-
-  /**
-   * Sets an ArrayList of ElementValue at a key of elmValues.
-   * 
-   * @param key An element.
-   * @param obj The ArrayList of ElementValue to set.
-   */
-  public void setElmVolumeValue(Element key, ArrayList<ElementValue> obj) {
-    this.elmVolumeValues.put(key, obj);
-  }
-
-  /**
-   * This method adds an object to an ArrayList stored in the HashMap
-   * ElementValues.
-   * 
-   * @param key The key corresponding to the ArrayList in ElementValues.
-   * @param value The object to be added to the ArrayList.
-   */
-  public void addVolumeValue(Element key, ElementValue value) {
-    ArrayList<ElementValue> list;
-    if (elmVolumeValues.containsKey(key)) {
-      list = elmVolumeValues.get(key);
-    } else {
-      list = new ArrayList<ElementValue>();
-    }
-    list.add(value);
-    elmVolumeValues.put(key, list);
-  }
-
-  /**
-   * The method returns the elmThermalValue.
-   * 
-   * @return Returns the elmThermalValue.
-   */
-  public HashMap<Element, DoublePointValues> getThermalValues() {
-    return this.elmThermalValue;
-  }
-
-  /**
-   * The method set the field elmThermalValue from the parameter
-   * elmThermalValue.
-   * 
-   * @param elmThermalValue The elmThermalValue to set.
-   */
-  public void setElmThermalValue(HashMap<Element, DoublePointValues> elmThermalValue) {
-    this.elmThermalValue = elmThermalValue;
-  }
-
-  /**
-   * Returns the element thermal load.
-   * 
-   * @param key An element.
-   * @return The corresponding line loads list.
-   */
-  public DoublePointValues getElmThermalValue(Element key) {
-    return elmThermalValue.get(key);
-  }
-
-  /**
-   * Returns true if the elmThermalValue has the element as key.
-   * 
-   * @param key An element.
-   * @return True if the map has the element as key.
-   */
-  public boolean elmThermalValueContainsKey(Element key) {
-    return elmThermalValue.containsKey(key);
-  }
-
-  /**
-   * Sets an DoublePointValues at a key of elmThermalValue.
-   * 
-   * @param key An element.
-   * @param obj The DoublePointValues to set.
-   */
-  public void setElmThermalValue(Element key, DoublePointValues obj) {
-    this.elmThermalValue.put(key, obj);
-  }
-
-  /**
-   * The method returns the nodalValues.
-   * 
-   * @return Returns the nodalValues.
-   */
-  public HashMap<String, ArrayList<ElementValue>> getRestLineValues() {
-    return this.restLineValues;
-  }
-
-  /**
-   * The method returns the nodalValues.
-   * 
-   * @return Returns the nodalValues.
-   */
-  public HashMap<String, ArrayList<ElementValue>> getRestAreaValues() {
-    return this.restAreaValues;
-  }
-
-  /**
-   * The method returns the nodalValues.
-   * 
-   * @return Returns the nodalValues.
-   */
-  public HashMap<String, ArrayList<ElementValue>> getRestVolumeValues() {
-    return this.restVolumeValues;
-  }
-
-  /**
-   * The method set the field restLineValues from the parameter restLineValues.
-   * 
-   * @param restLineValues The restLineValues to set.
-   */
-  public void setRestLineValues(HashMap<String, ArrayList<ElementValue>> restLineValues) {
-    this.restLineValues = restLineValues;
-  }
-
-  /**
-   * Returns the restraint line loads list.
-   * 
-   * @param key A String.
-   * @return The corresponding line loads list.
-   */
-  public ArrayList<ElementValue> getRestLineValue(String key) {
-    return restLineValues.get(key);
-  }
-
-  /**
-   * Returns true if the restLineValues has the String as key.
-   * 
-   * @param key A String.
-   * @return True if the map has the String as key.
-   */
-  public boolean restLineValueContainsKey(String key) {
-    return restLineValues.containsKey(key);
-  }
-
-  /**
-   * Sets an ArrayList of ElementValue at a key of restValues.
-   * 
-   * @param key A String.
-   * @param obj The ArrayList of ElementValue to set.
-   */
-  public void setRestLineValue(String key, ArrayList<ElementValue> obj) {
-    this.restLineValues.put(key, obj);
-  }
-
-  /**
-   * This method adds an object to an ArrayList stored in the HashMap
-   * ElementValues.
-   * 
+   * This method adds an object to an ArrayList stored in the HashMap ElementValues.
    * @param key The key corresponding to the ArrayList in ElementValues.
    * @param value The object to be added to the ArrayList.
    */
@@ -565,48 +309,58 @@ public class FemValues implements Serializable {
   }
 
   /**
-   * The method set the field restAreaValues from the parameter restAreaValues.
-   * 
-   * @param restAreaValues The restAreaValues to set.
+   * The method set the field elmAreaValues from the parameter elmLineValues.
+   * @param elmAreaValues The elmAreaValues to set.
    */
-  public void setRestAreaValues(HashMap<String, ArrayList<ElementValue>> restAreaValues) {
-    this.restAreaValues = restAreaValues;
+  public void setElmAreaValues(HashMap<Element, ArrayList<ElementValue>> elmAreaValues) {
+    this.elmAreaValues = elmAreaValues;
   }
 
   /**
-   * Returns the restraint Area loads list.
-   * 
-   * @param key A String.
+   * Returns the element Area loads list.
+   * @param key An element.
    * @return The corresponding Area loads list.
    */
-  public ArrayList<ElementValue> getRestAreaValue(String key) {
-    return restAreaValues.get(key);
+  public ArrayList<ElementValue> getElmAreaValue(Element key) {
+    return elmAreaValues.get(key);
   }
 
   /**
-   * Returns true if the restAreaValues has the String as key.
-   * 
-   * @param key A String.
-   * @return True if the map has the String as key.
+   * Returns true if the elmAreaValues has the element as key.
+   * @param key An element.
+   * @return True if the map has the element as key.
    */
-  public boolean restAreaValueContainsKey(String key) {
-    return restAreaValues.containsKey(key);
+  public boolean elmAreaValueContainsKey(Element key) {
+    return elmAreaValues.containsKey(key);
   }
 
   /**
-   * Sets an ArrayList of ElementValue at a key of restValues.
-   * 
-   * @param key A String.
+   * Sets an ArrayList of ElementValue at a key of elmValues.
+   * @param key An element.
    * @param obj The ArrayList of ElementValue to set.
    */
-  public void setRestAreaValue(String key, ArrayList<ElementValue> obj) {
-    this.restAreaValues.put(key, obj);
+  public void setElmAreaValue(Element key, ArrayList<ElementValue> obj) {
+    this.elmAreaValues.put(key, obj);
   }
 
   /**
-   * This method adds an object to an ArrayList stored in the HashMap
-   * ElementValues.
-   * 
+   * This method adds an object to an ArrayList stored in the HashMap ElementValues.
+   * @param key The key corresponding to the ArrayList in ElementValues.
+   * @param value The object to be added to the ArrayList.
+   */
+  public void addAreaValue(Element key, ElementValue value) {
+    ArrayList<ElementValue> list;
+    if (elmAreaValues.containsKey(key)) {
+      list = elmAreaValues.get(key);
+    } else {
+      list = new ArrayList<ElementValue>();
+    }
+    list.add(value);
+    elmAreaValues.put(key, list);
+  }
+
+  /**
+   * This method adds an object to an ArrayList stored in the HashMap ElementValues.
    * @param key The key corresponding to the ArrayList in ElementValues.
    * @param value The object to be added to the ArrayList.
    */
@@ -622,49 +376,58 @@ public class FemValues implements Serializable {
   }
 
   /**
-   * The method set the field restVolumeValues from the parameter
-   * restVolumeValues.
-   * 
-   * @param restVolumeValues The restVolumeValues to set.
+   * The method set the field elmVolumeValues from the parameter elmVolumeValues.
+   * @param elmVolumeValues The elmVolumeValues to set.
    */
-  public void setRestVolumeValues(HashMap<String, ArrayList<ElementValue>> restVolumeValues) {
-    this.restVolumeValues = restVolumeValues;
+  public void setElmVolumeValues(HashMap<Element, ArrayList<ElementValue>> elmVolumeValues) {
+    this.elmVolumeValues = elmVolumeValues;
   }
 
   /**
-   * Returns the restraint Volume loads list.
-   * 
-   * @param key A String.
+   * Returns the element Volume loads list.
+   * @param key An element.
    * @return The corresponding Volume loads list.
    */
-  public ArrayList<ElementValue> getRestVolumeValue(String key) {
-    return restVolumeValues.get(key);
+  public ArrayList<ElementValue> getElmVolumeValue(Element key) {
+    return elmVolumeValues.get(key);
   }
 
   /**
-   * Returns true if the restVolumeValues has the String as key.
-   * 
-   * @param key A String.
-   * @return True if the map has the String as key.
+   * Returns true if the elmVolumeValues has the element as key.
+   * @param key An element.
+   * @return True if the map has the element as key.
    */
-  public boolean restVolumeValueContainsKey(String key) {
-    return restVolumeValues.containsKey(key);
+  public boolean elmVolumeValueContainsKey(Element key) {
+    return elmVolumeValues.containsKey(key);
   }
 
   /**
-   * Sets an ArrayList of ElementValue at a key of restValues.
-   * 
-   * @param key A String.
+   * Sets an ArrayList of ElementValue at a key of elmValues.
+   * @param key An element.
    * @param obj The ArrayList of ElementValue to set.
    */
-  public void setRestVolumeValue(String key, ArrayList<ElementValue> obj) {
-    this.restVolumeValues.put(key, obj);
+  public void setElmVolumeValue(Element key, ArrayList<ElementValue> obj) {
+    this.elmVolumeValues.put(key, obj);
   }
 
   /**
-   * This method adds an object to an ArrayList stored in the HashMap
-   * ElementValues.
-   * 
+   * This method adds an object to an ArrayList stored in the HashMap ElementValues.
+   * @param key The key corresponding to the ArrayList in ElementValues.
+   * @param value The object to be added to the ArrayList.
+   */
+  public void addVolumeValue(Element key, ElementValue value) {
+    ArrayList<ElementValue> list;
+    if (elmVolumeValues.containsKey(key)) {
+      list = elmVolumeValues.get(key);
+    } else {
+      list = new ArrayList<ElementValue>();
+    }
+    list.add(value);
+    elmVolumeValues.put(key, list);
+  }
+
+  /**
+   * This method adds an object to an ArrayList stored in the HashMap ElementValues.
    * @param key The key corresponding to the ArrayList in ElementValues.
    * @param value The object to be added to the ArrayList.
    */
@@ -677,6 +440,178 @@ public class FemValues implements Serializable {
     }
     list.add(value);
     restVolumeValues.put(key, list);
+  }
+
+  /**
+   * The method returns the elmThermalValue.
+   * @return Returns the elmThermalValue.
+   */
+  public HashMap<Element, DoublePointValues> getThermalValues() {
+    return this.elmThermalValue;
+  }
+
+  /**
+   * The method set the field elmThermalValue from the parameter elmThermalValue.
+   * @param elmThermalValue The elmThermalValue to set.
+   */
+  public void setElmThermalValue(HashMap<Element, DoublePointValues> elmThermalValue) {
+    this.elmThermalValue = elmThermalValue;
+  }
+
+  /**
+   * Sets an DoublePointValues at a key of elmThermalValue.
+   * @param key An element.
+   * @param obj The DoublePointValues to set.
+   */
+  public void setElmThermalValue(Element key, DoublePointValues obj) {
+    this.elmThermalValue.put(key, obj);
+  }
+
+  /**
+   * Returns the element thermal load.
+   * @param key An element.
+   * @return The corresponding line loads list.
+   */
+  public DoublePointValues getElmThermalValue(Element key) {
+    return elmThermalValue.get(key);
+  }
+
+  /**
+   * Returns true if the elmThermalValue has the element as key.
+   * @param key An element.
+   * @return True if the map has the element as key.
+   */
+  public boolean elmThermalValueContainsKey(Element key) {
+    return elmThermalValue.containsKey(key);
+  }
+
+  /**
+   * The method returns the nodalValues.
+   * @return Returns the nodalValues.
+   */
+  public HashMap<String, ArrayList<ElementValue>> getRestLineValues() {
+    return this.restLineValues;
+  }
+
+  /**
+   * The method returns the nodalValues.
+   * @return Returns the nodalValues.
+   */
+  public HashMap<String, ArrayList<ElementValue>> getRestAreaValues() {
+    return this.restAreaValues;
+  }
+
+  /**
+   * The method returns the nodalValues.
+   * @return Returns the nodalValues.
+   */
+  public HashMap<String, ArrayList<ElementValue>> getRestVolumeValues() {
+    return this.restVolumeValues;
+  }
+
+  /**
+   * The method set the field restLineValues from the parameter restLineValues.
+   * @param restLineValues The restLineValues to set.
+   */
+  public void setRestLineValues(HashMap<String, ArrayList<ElementValue>> restLineValues) {
+    this.restLineValues = restLineValues;
+  }
+
+  /**
+   * Returns the restraint line loads list.
+   * @param key A String.
+   * @return The corresponding line loads list.
+   */
+  public ArrayList<ElementValue> getRestLineValue(String key) {
+    return restLineValues.get(key);
+  }
+
+  /**
+   * Returns true if the restLineValues has the String as key.
+   * @param key A String.
+   * @return True if the map has the String as key.
+   */
+  public boolean restLineValueContainsKey(String key) {
+    return restLineValues.containsKey(key);
+  }
+
+  /**
+   * Sets an ArrayList of ElementValue at a key of restValues.
+   * @param key A String.
+   * @param obj The ArrayList of ElementValue to set.
+   */
+  public void setRestLineValue(String key, ArrayList<ElementValue> obj) {
+    this.restLineValues.put(key, obj);
+  }
+
+  /**
+   * The method set the field restAreaValues from the parameter restAreaValues.
+   * @param restAreaValues The restAreaValues to set.
+   */
+  public void setRestAreaValues(HashMap<String, ArrayList<ElementValue>> restAreaValues) {
+    this.restAreaValues = restAreaValues;
+  }
+
+  /**
+   * Returns the restraint Area loads list.
+   * @param key A String.
+   * @return The corresponding Area loads list.
+   */
+  public ArrayList<ElementValue> getRestAreaValue(String key) {
+    return restAreaValues.get(key);
+  }
+
+  /**
+   * Returns true if the restAreaValues has the String as key.
+   * @param key A String.
+   * @return True if the map has the String as key.
+   */
+  public boolean restAreaValueContainsKey(String key) {
+    return restAreaValues.containsKey(key);
+  }
+
+  /**
+   * Sets an ArrayList of ElementValue at a key of restValues.
+   * @param key A String.
+   * @param obj The ArrayList of ElementValue to set.
+   */
+  public void setRestAreaValue(String key, ArrayList<ElementValue> obj) {
+    this.restAreaValues.put(key, obj);
+  }
+
+  /**
+   * The method set the field restVolumeValues from the parameter restVolumeValues.
+   * @param restVolumeValues The restVolumeValues to set.
+   */
+  public void setRestVolumeValues(HashMap<String, ArrayList<ElementValue>> restVolumeValues) {
+    this.restVolumeValues = restVolumeValues;
+  }
+
+  /**
+   * Returns the restraint Volume loads list.
+   * @param key A String.
+   * @return The corresponding Volume loads list.
+   */
+  public ArrayList<ElementValue> getRestVolumeValue(String key) {
+    return restVolumeValues.get(key);
+  }
+
+  /**
+   * Returns true if the restVolumeValues has the String as key.
+   * @param key A String.
+   * @return True if the map has the String as key.
+   */
+  public boolean restVolumeValueContainsKey(String key) {
+    return restVolumeValues.containsKey(key);
+  }
+
+  /**
+   * Sets an ArrayList of ElementValue at a key of restValues.
+   * @param key A String.
+   * @param obj The ArrayList of ElementValue to set.
+   */
+  public void setRestVolumeValue(String key, ArrayList<ElementValue> obj) {
+    this.restVolumeValues.put(key, obj);
   }
 
 }

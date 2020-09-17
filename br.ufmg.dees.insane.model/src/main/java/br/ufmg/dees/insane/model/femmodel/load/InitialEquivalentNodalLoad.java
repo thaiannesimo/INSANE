@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 /**
  * A class representing an initial equivalent nodal load.
- * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since October 2007
  */
@@ -57,7 +56,6 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 
   /**
    * Constructs a new PointLoad as a copy of the given one.
-   * 
    * @param pl the PointLoad to be copied
    */
   public InitialEquivalentNodalLoad(InitialEquivalentNodalLoad pl) {
@@ -67,7 +65,6 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 
   /**
    * Returns the size of this PointLoad.
-   * 
    * @return The size for this PointLoad
    */
   public int getSize() {
@@ -76,7 +73,6 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 
   /**
    * Returns the force of this PointLoad at the specified position.
-   * 
    * @param a The position of the load.
    * @return The force at the specified position.
    */
@@ -86,7 +82,6 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 
   /**
    * Return the force of this PointLoad.
-   * 
    * @return The DoublePointValues with the all forces of this PointLoad.
    */
   public DoublePointValues getLoads() {
@@ -95,7 +90,6 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 
   /**
    * Sets the force of this PointLoad at the specified position.
-   * 
    * @param a The position of the force.
    * @param b The force at the specified position.
    */
@@ -105,7 +99,6 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 
   /**
    * Set the force of this PointLoad.
-   * 
    * @param a The DoublePointValues with all possible forces of this PointLoad.
    */
   public void setLoad(DoublePointValues a) {
@@ -114,7 +107,6 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 
   /**
    * Set the value of force to the sum of itself and a.
-   * 
    * @param a The IVector that will be added.
    */
   public void addLoad(DoublePointValues a) {
@@ -123,7 +115,6 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 
   /**
    * Scales the load value of this PointLoad.
-   * 
    * @param factor The scaling factor.
    */
   public void scale(double factor) {
@@ -131,6 +122,7 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
   }
 
   /**
+   * Returns the nodeLabel.
    * @return the nodeLabel
    */
   public String getNodeLabel() {
@@ -138,6 +130,7 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
   }
 
   /**
+   * Sets the nodeLabel.
    * @param nodeLabel the nodeLabel to set
    */
   public void setNodeLabel(String nodeLabel) {
@@ -145,6 +138,7 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
   }
 
   /**
+   * Returns the element.
    * @return the element
    */
   public Element getElement() {
@@ -152,6 +146,7 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
   }
 
   /**
+   * Sets the element.
    * @param elm the element to set
    */
   public void setElement(Element elm) {

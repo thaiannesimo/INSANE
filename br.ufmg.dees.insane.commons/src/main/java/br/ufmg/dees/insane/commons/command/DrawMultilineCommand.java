@@ -45,7 +45,6 @@ public class DrawMultilineCommand implements Command {
   }
 
   /**
-   * 
    * Default constructor.
    * 
    * @param parent The InternalInterfaceGeo

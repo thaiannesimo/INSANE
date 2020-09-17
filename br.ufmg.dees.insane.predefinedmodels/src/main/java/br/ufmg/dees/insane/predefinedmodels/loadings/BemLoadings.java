@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.BU1;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ShapeTypeSelector;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -60,10 +60,13 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.util.ArrayList;
 
-/** */
+/**
+ * BemLoadings class.
+ **/
 public class BemLoadings {
 
   /**
+   * applyConstantLoadOnDomain.
    * @param load A double [].
    * @param model A BemModel.
    * @param fieldLabel A String.
@@ -110,6 +113,7 @@ public class BemLoadings {
   }
 
   /**
+   * applyLinearVaryingLoadOnDomain.
    * @param xvc A double[], x coordinate varying coefficient.
    * @param yvc A double[], y coordinate varying coefficient. *
    * @param zvc A double[], z coordinate varying coefficient.
@@ -117,8 +121,7 @@ public class BemLoadings {
    * @param model A BemModel.
    * @param fieldLabel A String defining the field to be applied.
    */
-  public static void applyLinearVaryingLoadOnDomain(double[] xvc, double[] yvc, double[] zvc, double[] cc,
-      BemModel model, String fieldLabel) {
+  public static void applyLinearVaryingLoadOnDomain(double[] xvc, double[] yvc, double[] zvc, double[] cc, BemModel model, String fieldLabel) {
 
     boolean consitency = false;
 
@@ -152,6 +155,7 @@ public class BemLoadings {
   }
 
   /**
+   * intLoad.
    * @param loads A double [][].
    * @param coords A IPoint3d[].
    * @param model A BemModel.
@@ -161,8 +165,8 @@ public class BemLoadings {
   public static void intLoad(double[][] loads, IPoint3d[] coords, BemModel model, String fieldLabel, boolean active) {
 
     if (coords.length != loads.length) {
-      System.out.print("\nCheck model defined internal load. Size mismatch.\n"
-          + "Number of prescribed nodal loads is different from the defined number of nodes of the current internal element. \n\n");
+      System.out
+          .print("\nCheck model defined internal load. Size mismatch.\n" + "Number of prescribed nodal loads is different from the defined number of nodes of the current internal element. \n\n");
       throw new UnsupportedOperationException();
     }
 
@@ -194,6 +198,7 @@ public class BemLoadings {
   }
 
   /**
+   * intLoad.
    * @param loads A double [][].
    * @param c A BemElement.
    * @param model A BemModel.
@@ -228,6 +233,7 @@ public class BemLoadings {
   }
 
   /**
+   * getLoadCellShape.
    * @param model A BemModel.
    * @param i An int.
    * @return A shape.
@@ -236,53 +242,50 @@ public class BemLoadings {
 
     Shape shape = null;
     switch (i) {
-    case 1:
-      shape = model.getShape(BU1.class.getSimpleName());
-      if (shape == null) {
-        shape = new BU1();
-        model.add(shape);
-      }
-      return shape;
-    case 2:
-      shape = model.getShape(BL2.class.getSimpleName());
-      if (shape == null) {
-        shape = new BL2();
-        model.add(shape);
-      }
-      return shape;
-    case 3:
-      shape = model.getShape(BL3.class.getSimpleName());
-      if (shape == null) {
-        shape = new BL3();
-        model.add(shape);
-      }
-      return shape;
-    case 4:
-      shape = model.getShape(BQ4.class.getSimpleName());
-      if (shape == null) {
-        shape = new BQ4();
-        model.add(shape);
-      }
-      return shape;
-    case 8:
-      shape = model.getShape(BQ8.class.getSimpleName());
-      if (shape == null) {
-        shape = new BQ8();
-        model.add(shape);
-      }
-      return shape;
-    default:
-      System.out.print("\nUndefined load shape. \n\n");
-      throw new UnsupportedOperationException();
+      case 1:
+        shape = model.getShape(BU1.class.getSimpleName());
+        if (shape == null) {
+          shape = new BU1();
+          model.add(shape);
+        }
+        return shape;
+      case 2:
+        shape = model.getShape(BL2.class.getSimpleName());
+        if (shape == null) {
+          shape = new BL2();
+          model.add(shape);
+        }
+        return shape;
+      case 3:
+        shape = model.getShape(BL3.class.getSimpleName());
+        if (shape == null) {
+          shape = new BL3();
+          model.add(shape);
+        }
+        return shape;
+      case 4:
+        shape = model.getShape(BQ4.class.getSimpleName());
+        if (shape == null) {
+          shape = new BQ4();
+          model.add(shape);
+        }
+        return shape;
+      case 8:
+        shape = model.getShape(BQ8.class.getSimpleName());
+        if (shape == null) {
+          shape = new BQ8();
+          model.add(shape);
+        }
+        return shape;
+      default:
+        System.out.print("\nUndefined load shape. \n\n");
+        throw new UnsupportedOperationException();
     }
 
   }
 
-  // ------------------------------------------------------------------------------------------------------------
-  // ------------------------------------------------------------------------------------------------------------
-  // ------------------------------------------------------------------------------------------------------------
-
   /**
+   * applyConstantDisp.
    * @param dU A double[].
    * @param g A GeometryElement.
    * @param model A BemModel.
@@ -291,14 +294,14 @@ public class BemLoadings {
 
     for (Node n : g.getNodesList()) {
 
-      DoublePointValues nodalDPV = new DoublePointValues();
+      DoublePointValues nodalDpv = new DoublePointValues();
 
       for (int k = 0; k < n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().size(); k++) {
         consistencyTestForDefiningDisplacementLoad(n, k, dU[k]);
-        nodalDPV.addPointValue(dU[k]);
+        nodalDpv.addPointValue(dU[k]);
       }
 
-      n.setNodeValues(Node.PRE_STATE_VARIABLE, nodalDPV);
+      n.setNodeValues(Node.PRE_STATE_VARIABLE, nodalDpv);
 
     }
 
@@ -319,6 +322,7 @@ public class BemLoadings {
   }
 
   /**
+   * applyConstantLoad.
    * @param dT A double[].
    * @param g A GeometryElement.
    * @param model A BemModel.
@@ -365,6 +369,7 @@ public class BemLoadings {
   }
 
   /**
+   * applyConstantLoadOnEdgeLocalSystem.
    * @param dT A double[].
    * @param g A GeometryElement.
    * @param model A BemModel.
@@ -390,15 +395,14 @@ public class BemLoadings {
 
       for (int k = 0; k < e.getIncidence().size(); k++) {
 
-        PointLoad ptLoadn = new PointLoad();
-        DoublePointValues nodalDPV = new DoublePointValues();
+        DoublePointValues nodalDpv = new DoublePointValues();
 
         BemNode node = (BemNode) e.getIncidence().get(k).getNode();
         ArrayList<BemElement> nodeElements = model.getNodeBoundaryElements(node);
 
         IVector vNormal = new IVector(local.getSize());
 
-        if (!Solver.getShapeType1D().equals(ShapeTypeSelector.CONSTANT)) {
+        if (!SolverPreDefinedModel.getShapeType1D().equals(ShapeTypeSelector.CONSTANT)) {
 
           if (g.getElementsList().contains(nodeElements.get(0))) {
             vNormal = vNormal.add2(nodeElements.get(0).getNodeNormal(node));
@@ -417,10 +421,11 @@ public class BemLoadings {
         IVector global = mL.mul(local);
 
         for (int i = 0; i < global.getSize(); i++) {
-          nodalDPV.addPointValue(global.getElement(i));
+          nodalDpv.addPointValue(global.getElement(i));
         }
 
-        ptLoadn.setLoad(nodalDPV);
+        PointLoad ptLoadn = new PointLoad();
+        ptLoadn.setLoad(nodalDpv);
         elmLoad.add(ptLoadn);
 
       }
@@ -443,6 +448,7 @@ public class BemLoadings {
   }
 
   /**
+   * applyLinearVaryingLoadOnEdge.
    * @param dTi A double[].
    * @param dTf A double[].
    * @param g A GeometryElement.
@@ -481,6 +487,7 @@ public class BemLoadings {
   }
 
   /**
+   * applyLinearVaryingDisplacementOnEdge.
    * @param dUi A double[].
    * @param dUf A double[].
    * @param g A GeometryElement.
@@ -493,34 +500,30 @@ public class BemLoadings {
     for (Node n : g.getNodesList()) {
 
       double eta = g.getPointLocation(n.getPoint());
-      DoublePointValues nodalDPV = new DoublePointValues();
+      DoublePointValues nodalDpv = new DoublePointValues();
 
       for (int k = 0; k < n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().size(); k++) {
 
         double dU = dUi[k] + (dUf[k] - dUi[k]) * (eta / edgeLentgh);
         consistencyTestForDefiningDisplacementLoad(n, k, dU);
-        nodalDPV.addPointValue(dU);
+        nodalDpv.addPointValue(dU);
 
       }
 
-      n.setNodeValues(Node.PRE_STATE_VARIABLE, nodalDPV);
+      n.setNodeValues(Node.PRE_STATE_VARIABLE, nodalDpv);
 
     }
 
   }
-
-  // ------------------------------------------------------------------------------------------------------------
-  // ------------------------------------------------------------------------------------------------------------
-  // ------------------------------------------------------------------------------------------------------------
-
+  
   /**
+   * dtractionStress.
    * @param dS A IMatrix.
    * @param elmGeo A String.
    * @param boundaryGeometry A ArrayList of GeometryElements.
    * @param model A BemModel.
    */
-  public static void dTractionStress(IMatrix dS, String elmGeo, ArrayList<GeometryEdge> boundaryGeometry,
-      BemModel model) {
+  public static void dtractionStress(IMatrix dS, String elmGeo, ArrayList<GeometryEdge> boundaryGeometry, BemModel model) {
 
     Geometry g = GeometryEdge.getGeometryEdge(elmGeo, boundaryGeometry);
     consistencyTestForDefiningTractionLoad(g.displacementPrescribed());
@@ -536,8 +539,7 @@ public class BemLoadings {
 
       for (int k = 0; k < e.getIncidence().size(); k++) {
 
-        PointLoad ptLoadn = new PointLoad();
-        DoublePointValues nodalDPV = new DoublePointValues();
+        DoublePointValues nodalDpv = new DoublePointValues();
 
         BemNode node = (BemNode) e.getIncidence().get(k).getNode();
         ArrayList<BemElement> nodeElements = model.getNodeBoundaryElements(node);
@@ -558,10 +560,11 @@ public class BemLoadings {
         IVector traction = dS.mul(vNormal);
 
         for (int i = 0; i < traction.getSize(); i++) {
-          nodalDPV.addPointValue(traction.getElement(i));
+          nodalDpv.addPointValue(traction.getElement(i));
         }
 
-        ptLoadn.setLoad(nodalDPV);
+        PointLoad ptLoadn = new PointLoad();
+        ptLoadn.setLoad(nodalDpv);
         elmLoad.add(ptLoadn);
 
       }
@@ -587,14 +590,15 @@ public class BemLoadings {
   }
 
   /**
+   * dtractionStress.
    * @param dS A IMatrix.
    * @param boundaryGeometry A ArrayList of GeometryElements.
    * @param model A BemModel.
    */
-  public static void dTractionStress(IMatrix dS, ArrayList<GeometryEdge> boundaryGeometry, BemModel model) {
+  public static void dtractionStress(IMatrix dS, ArrayList<GeometryEdge> boundaryGeometry, BemModel model) {
 
     for (int i = 0; i < boundaryGeometry.size(); i++) {
-      BemLoadings.dTractionStress(dS, boundaryGeometry.get(i).getLabel(), boundaryGeometry, model);
+      BemLoadings.dtractionStress(dS, boundaryGeometry.get(i).getLabel(), boundaryGeometry, model);
     }
 
     // -----------------------
@@ -614,15 +618,15 @@ public class BemLoadings {
   }
 
   /**
+   * consistencyTestForDefiningTractionLoad.
    * @param bpv A BooleanPointValues.
    */
   private static void consistencyTestForDefiningTractionLoad(BooleanPointValues bpv) {
 
     if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
 
-      System.out.print("\nCheck model's boundary conditions definitions. \n"
-          + "Currently trying to prescribe displacement values and tractions at the same \n"
-          + "geometric element at the same time. \n\n");
+      System.out
+          .print("\nCheck model's boundary conditions definitions. \n" + "Currently trying to prescribe displacement values and tractions at the same \n" + "geometric element at the same time. \n\n");
 
       throw new UnsupportedOperationException();
     }
@@ -630,6 +634,7 @@ public class BemLoadings {
   }
 
   /**
+   * consistencyTestForDefiningDisplacementLoad.
    * @param n A Node.
    * @param k A int.
    * @param dU A double.
@@ -637,15 +642,17 @@ public class BemLoadings {
   private static void consistencyTestForDefiningDisplacementLoad(Node n, int k, double dU) {
 
     if (dU != 0. && !n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(k)) {
-      System.out.print("\nCheck model's boundary conditions definitions. \n"
-          + "Currently trying to prescribe displacement values and tractions at the same \n"
-          + "geometric element at the same time. \n\n");
+      System.out
+          .print("\nCheck model's boundary conditions definitions. \n" + "Currently trying to prescribe displacement values and tractions at the same \n" + "geometric element at the same time. \n\n");
       throw new UnsupportedOperationException();
     }
 
   }
 
-  /** @param model A BemModel. */
+  /**
+   * setUpLoadingObjects.
+   * @param model A BemModel.
+   **/
   public static void setUpLoadingObjects(BemModel model) {
 
     ScalarFunction scalarFunction = new ConstantFunction();
@@ -670,12 +677,13 @@ public class BemLoadings {
   }
 
   /**
+   * addToModelLabel.
    * @param model A BemModel.
    * @param s A String.
    */
   private static void addToModelLabel(BemModel model, String s) {
 
-    if (Solver.getFolderWithLoadParameters()) {
+    if (SolverPreDefinedModel.getFolderWithLoadParameters()) {
       String l = model.getLabel();
       model.setLabel(l + "_" + s);
     }

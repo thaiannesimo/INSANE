@@ -82,9 +82,9 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
   private DecimalField fieldVCoordX;
   private DecimalField fieldVCoordY;
   private DecimalField fieldVCoordZ;
-  private DecimalField fieldDX;
-  private DecimalField fieldDY;
-  private DecimalField fieldDZ;
+  private DecimalField fieldDx;
+  private DecimalField fieldDy;
+  private DecimalField fieldDz;
   private DecimalField fieldSubHorizontal;
   private DecimalField fieldSubVertical;
   private DecimalField fieldSubZ;
@@ -130,7 +130,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
     this.state = ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -226,11 +226,11 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
     labelDistX.setBounds(10, 15, 20, 25);
 
     // field distance x
-    fieldDX = new DecimalField();
-    fieldDX.setText("0.0");
-    fieldDX.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelDistances.add(fieldDX);
-    fieldDX.setBounds(30, 15, 50, 25);
+    fieldDx = new DecimalField();
+    fieldDx.setText("0.0");
+    fieldDx.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelDistances.add(fieldDx);
+    fieldDx.setBounds(30, 15, 50, 25);
 
     // label distance y
     labelDistY = new JLabel();
@@ -240,11 +240,11 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
     labelDistY.setBounds(85, 15, 20, 25);
 
     // field distance y
-    fieldDY = new DecimalField();
-    fieldDY.setText("0.0");
-    fieldDY.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelDistances.add(fieldDY);
-    fieldDY.setBounds(105, 15, 50, 25);
+    fieldDy = new DecimalField();
+    fieldDy.setText("0.0");
+    fieldDy.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelDistances.add(fieldDy);
+    fieldDy.setBounds(105, 15, 50, 25);
 
     // label distance z
     labelDistZ = new JLabel();
@@ -254,11 +254,11 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
     labelDistZ.setBounds(160, 15, 20, 25);
 
     // field distance z
-    fieldDZ = new DecimalField();
-    fieldDZ.setText("0.0");
-    fieldDZ.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelDistances.add(fieldDZ);
-    fieldDZ.setBounds(180, 15, 50, 25);
+    fieldDz = new DecimalField();
+    fieldDz.setText("0.0");
+    fieldDz.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelDistances.add(fieldDz);
+    fieldDz.setBounds(180, 15, 50, 25);
 
     // panel subdivisions
     panelSubdivisions = new JPanel();
@@ -337,9 +337,9 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
         }
 
         try {
-          dx = Double.parseDouble(fieldDX.getText());
-          dy = Double.parseDouble(fieldDY.getText());
-          dz = Double.parseDouble(fieldDZ.getText());
+          dx = Double.parseDouble(fieldDx.getText());
+          dy = Double.parseDouble(fieldDy.getText());
+          dz = Double.parseDouble(fieldDz.getText());
         } catch (NumberFormatException nfe) {
           dx = 0;
           dy = 0;
@@ -370,13 +370,13 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
               dataStructure.getFacesList().removeFirst();
             }
           } else {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(vCoords);
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(vCoords);
           }
 
           if (dataStructure.verifyVertex(vCoords)) {
-            ConstructVertex opMV = new ConstructVertex(dataStructure);
-            opMV.addVertex(vCoords);
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            opMv.addVertex(vCoords);
             v = dataStructure.getVerticesList().getLast();
           } else {
             v = dataStructure.getVertex(vCoords);
@@ -422,7 +422,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
     getContentPane().add(warning);
     warning.setBounds(5, 140, 300, 25);
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -434,7 +434,6 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
   /**
@@ -449,49 +448,55 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 
             // Creates the vertices of the rectangles
             LinkedList<Vertex> vList = new LinkedList<Vertex>();
-            ConstructVertex opMV = new ConstructVertex(dataStructure);
-            ConstructEdge opME = new ConstructEdge(dataStructure);
-            IPoint3d p1, p2, p3, p4, p5, p6, p7, p8;
-            Vertex a1, a2, a3, a4, a5, a6, a7, a8;
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            ConstructEdge opMe = new ConstructEdge(dataStructure);
+            Vertex a1;
+            Vertex a2;
+            Vertex a3;
+            Vertex a4;
+            Vertex a5;
+            Vertex a6;
+            Vertex a7;
+            Vertex a8;
 
-            p1 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z + (dz) * (k - 1));
-            p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z + (dz) * (k - 1));
-            p3 = new IPoint3d(p2.getX(), p1.getY(), z + (dz) * (k - 1));
-            p4 = new IPoint3d(p1.getX(), p2.getY(), z + (dz) * (k - 1));
+            IPoint3d p1 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z + (dz) * (k - 1));
+            IPoint3d p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z + (dz) * (k - 1));
+            IPoint3d p3 = new IPoint3d(p2.getX(), p1.getY(), z + (dz) * (k - 1));
+            IPoint3d p4 = new IPoint3d(p1.getX(), p2.getY(), z + (dz) * (k - 1));
 
-            p5 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z + (dz) * (k));
-            p6 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z + (dz) * (k));
-            p7 = new IPoint3d(p2.getX(), p1.getY(), z + (dz) * (k));
-            p8 = new IPoint3d(p1.getX(), p2.getY(), z + (dz) * (k));
+            IPoint3d p5 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z + (dz) * (k));
+            IPoint3d p6 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z + (dz) * (k));
+            IPoint3d p7 = new IPoint3d(p2.getX(), p1.getY(), z + (dz) * (k));
+            IPoint3d p8 = new IPoint3d(p1.getX(), p2.getY(), z + (dz) * (k));
 
             if ((j == 1) & (i == 1) & (k == 1)) {
               vList.add(v);
 
-              opMV.addVertex(p3);
+              opMv.addVertex(p3);
               a3 = dataStructure.getVerticesList().getLast();
               vList.add(a3);
 
-              opMV.addVertex(p2);
+              opMv.addVertex(p2);
               a2 = dataStructure.getVerticesList().getLast();
               vList.add(a2);
 
-              opMV.addVertex(p4);
+              opMv.addVertex(p4);
               a4 = dataStructure.getVerticesList().getLast();
               vList.add(a4);
 
-              opMV.addVertex(p5);
+              opMv.addVertex(p5);
               a5 = dataStructure.getVerticesList().getLast();
               vList.add(a5);
 
-              opMV.addVertex(p7);
+              opMv.addVertex(p7);
               a7 = dataStructure.getVerticesList().getLast();
               vList.add(a7);
 
-              opMV.addVertex(p6);
+              opMv.addVertex(p6);
               a6 = dataStructure.getVerticesList().getLast();
               vList.add(a6);
 
-              opMV.addVertex(p8);
+              opMv.addVertex(p8);
               a8 = dataStructure.getVerticesList().getLast();
               vList.add(a8);
             }
@@ -500,11 +505,11 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
               a1 = dataStructure.getVertex(p1);
               vList.add(a1);
 
-              opMV.addVertex(p3);
+              opMv.addVertex(p3);
               a3 = dataStructure.getVerticesList().getLast();
               vList.add(a3);
 
-              opMV.addVertex(p2);
+              opMv.addVertex(p2);
               a2 = dataStructure.getVerticesList().getLast();
               vList.add(a2);
 
@@ -514,11 +519,11 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
               a5 = dataStructure.getVertex(p5);
               vList.add(a5);
 
-              opMV.addVertex(p7);
+              opMv.addVertex(p7);
               a7 = dataStructure.getVerticesList().getLast();
               vList.add(a7);
 
-              opMV.addVertex(p6);
+              opMv.addVertex(p6);
               a6 = dataStructure.getVerticesList().getLast();
               vList.add(a6);
 
@@ -533,11 +538,11 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
               a3 = dataStructure.getVertex(p3);
               vList.add(a3);
 
-              opMV.addVertex(p2);
+              opMv.addVertex(p2);
               a2 = dataStructure.getVerticesList().getLast();
               vList.add(a2);
 
-              opMV.addVertex(p4);
+              opMv.addVertex(p4);
               a4 = dataStructure.getVerticesList().getLast();
               vList.add(a4);
 
@@ -547,11 +552,11 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
               a7 = dataStructure.getVertex(p7);
               vList.add(a7);
 
-              opMV.addVertex(p6);
+              opMv.addVertex(p6);
               a6 = dataStructure.getVerticesList().getLast();
               vList.add(a6);
 
-              opMV.addVertex(p8);
+              opMv.addVertex(p8);
               a8 = dataStructure.getVerticesList().getLast();
               vList.add(a8);
             }
@@ -563,7 +568,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
               a3 = dataStructure.getVertex(p3);
               vList.add(a3);
 
-              opMV.addVertex(p2);
+              opMv.addVertex(p2);
               a2 = dataStructure.getVerticesList().getLast();
               vList.add(a2);
 
@@ -576,7 +581,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
               a7 = dataStructure.getVertex(p7);
               vList.add(a7);
 
-              opMV.addVertex(p6);
+              opMv.addVertex(p6);
               a6 = dataStructure.getVerticesList().getLast();
               vList.add(a6);
 
@@ -597,19 +602,19 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
               a4 = dataStructure.getVertex(p4);
               vList.add(a4);
 
-              opMV.addVertex(p5);
+              opMv.addVertex(p5);
               a5 = dataStructure.getVerticesList().getLast();
               vList.add(a5);
 
-              opMV.addVertex(p7);
+              opMv.addVertex(p7);
               a7 = dataStructure.getVerticesList().getLast();
               vList.add(a7);
 
-              opMV.addVertex(p6);
+              opMv.addVertex(p6);
               a6 = dataStructure.getVerticesList().getLast();
               vList.add(a6);
 
-              opMV.addVertex(p8);
+              opMv.addVertex(p8);
               a8 = dataStructure.getVerticesList().getLast();
               vList.add(a8);
             }
@@ -630,11 +635,11 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
               a5 = dataStructure.getVertex(p5);
               vList.add(a5);
 
-              opMV.addVertex(p7);
+              opMv.addVertex(p7);
               a7 = dataStructure.getVerticesList().getLast();
               vList.add(a7);
 
-              opMV.addVertex(p6);
+              opMv.addVertex(p6);
               a6 = dataStructure.getVerticesList().getLast();
               vList.add(a6);
 
@@ -661,11 +666,11 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
               a7 = dataStructure.getVertex(p7);
               vList.add(a7);
 
-              opMV.addVertex(p6);
+              opMv.addVertex(p6);
               a6 = dataStructure.getVerticesList().getLast();
               vList.add(a6);
 
-              opMV.addVertex(p8);
+              opMv.addVertex(p8);
               a8 = dataStructure.getVerticesList().getLast();
               vList.add(a8);
             }
@@ -689,7 +694,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
               a7 = dataStructure.getVertex(p7);
               vList.add(a7);
 
-              opMV.addVertex(p6);
+              opMv.addVertex(p6);
               a6 = dataStructure.getVerticesList().getLast();
               vList.add(a6);
 
@@ -699,69 +704,69 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 
             // Create the edges of the rectangles
             if ((j == 1) & (i == 1) & (k == 1)) {
-              opME.addEdge(vList.get(0), vList.get(3));
-              opME.addEdge(vList.get(3), vList.get(2));
-              opME.addEdge(vList.get(2), vList.get(1));
-              opME.addEdge(vList.get(3), vList.get(7));
-              opME.addEdge(vList.get(2), vList.get(6));
-              opME.addEdge(vList.get(4), vList.get(7));
-              opME.addEdge(vList.get(7), vList.get(6));
-              opME.addEdge(vList.get(6), vList.get(5));
+              opMe.addEdge(vList.get(0), vList.get(3));
+              opMe.addEdge(vList.get(3), vList.get(2));
+              opMe.addEdge(vList.get(2), vList.get(1));
+              opMe.addEdge(vList.get(3), vList.get(7));
+              opMe.addEdge(vList.get(2), vList.get(6));
+              opMe.addEdge(vList.get(4), vList.get(7));
+              opMe.addEdge(vList.get(7), vList.get(6));
+              opMe.addEdge(vList.get(6), vList.get(5));
             }
 
             if ((j > 1) & (i == 1) & (k == 1)) {
-              opME.addEdge(vList.get(3), vList.get(2));
-              opME.addEdge(vList.get(2), vList.get(1));
-              opME.addEdge(vList.get(2), vList.get(6));
-              opME.addEdge(vList.get(7), vList.get(6));
-              opME.addEdge(vList.get(6), vList.get(5));
+              opMe.addEdge(vList.get(3), vList.get(2));
+              opMe.addEdge(vList.get(2), vList.get(1));
+              opMe.addEdge(vList.get(2), vList.get(6));
+              opMe.addEdge(vList.get(7), vList.get(6));
+              opMe.addEdge(vList.get(6), vList.get(5));
             }
 
             if ((j == 1) & (i > 1) & (k == 1)) {
-              opME.addEdge(vList.get(0), vList.get(3));
-              opME.addEdge(vList.get(3), vList.get(2));
-              opME.addEdge(vList.get(2), vList.get(1));
-              opME.addEdge(vList.get(3), vList.get(7));
-              opME.addEdge(vList.get(2), vList.get(6));
-              opME.addEdge(vList.get(4), vList.get(7));
-              opME.addEdge(vList.get(7), vList.get(6));
-              opME.addEdge(vList.get(6), vList.get(5));
+              opMe.addEdge(vList.get(0), vList.get(3));
+              opMe.addEdge(vList.get(3), vList.get(2));
+              opMe.addEdge(vList.get(2), vList.get(1));
+              opMe.addEdge(vList.get(3), vList.get(7));
+              opMe.addEdge(vList.get(2), vList.get(6));
+              opMe.addEdge(vList.get(4), vList.get(7));
+              opMe.addEdge(vList.get(7), vList.get(6));
+              opMe.addEdge(vList.get(6), vList.get(5));
             }
 
             if ((j > 1) & (i > 1) & (k == 1)) {
-              opME.addEdge(vList.get(3), vList.get(2));
-              opME.addEdge(vList.get(2), vList.get(1));
-              opME.addEdge(vList.get(2), vList.get(6));
-              opME.addEdge(vList.get(7), vList.get(6));
-              opME.addEdge(vList.get(6), vList.get(5));
+              opMe.addEdge(vList.get(3), vList.get(2));
+              opMe.addEdge(vList.get(2), vList.get(1));
+              opMe.addEdge(vList.get(2), vList.get(6));
+              opMe.addEdge(vList.get(7), vList.get(6));
+              opMe.addEdge(vList.get(6), vList.get(5));
             }
 
             if ((j == 1) & (i == 1) & (k > 1)) {
-              opME.addEdge(vList.get(3), vList.get(7));
-              opME.addEdge(vList.get(2), vList.get(6));
-              opME.addEdge(vList.get(4), vList.get(7));
-              opME.addEdge(vList.get(7), vList.get(6));
-              opME.addEdge(vList.get(6), vList.get(5));
+              opMe.addEdge(vList.get(3), vList.get(7));
+              opMe.addEdge(vList.get(2), vList.get(6));
+              opMe.addEdge(vList.get(4), vList.get(7));
+              opMe.addEdge(vList.get(7), vList.get(6));
+              opMe.addEdge(vList.get(6), vList.get(5));
             }
 
             if ((j > 1) & (i == 1) & (k > 1)) {
-              opME.addEdge(vList.get(2), vList.get(6));
-              opME.addEdge(vList.get(7), vList.get(6));
-              opME.addEdge(vList.get(6), vList.get(5));
+              opMe.addEdge(vList.get(2), vList.get(6));
+              opMe.addEdge(vList.get(7), vList.get(6));
+              opMe.addEdge(vList.get(6), vList.get(5));
             }
 
             if ((j == 1) & (i > 1) & (k > 1)) {
-              opME.addEdge(vList.get(3), vList.get(7));
-              opME.addEdge(vList.get(2), vList.get(6));
-              opME.addEdge(vList.get(4), vList.get(7));
-              opME.addEdge(vList.get(7), vList.get(6));
-              opME.addEdge(vList.get(6), vList.get(5));
+              opMe.addEdge(vList.get(3), vList.get(7));
+              opMe.addEdge(vList.get(2), vList.get(6));
+              opMe.addEdge(vList.get(4), vList.get(7));
+              opMe.addEdge(vList.get(7), vList.get(6));
+              opMe.addEdge(vList.get(6), vList.get(5));
             }
 
             if ((j > 1) & (i > 1) & (k > 1)) {
-              opME.addEdge(vList.get(2), vList.get(6));
-              opME.addEdge(vList.get(7), vList.get(6));
-              opME.addEdge(vList.get(6), vList.get(5));
+              opMe.addEdge(vList.get(2), vList.get(6));
+              opMe.addEdge(vList.get(7), vList.get(6));
+              opMe.addEdge(vList.get(6), vList.get(5));
             }
           }
 
@@ -793,13 +798,13 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
     fieldSubVertical.repaint();
     fieldSubZ.repaint();
 
-    fieldDX.setText("0.0");
-    fieldDY.setText("0.0");
-    fieldDZ.setText("0.0");
+    fieldDx.setText("0.0");
+    fieldDy.setText("0.0");
+    fieldDz.setText("0.0");
 
-    fieldDX.repaint();
-    fieldDY.repaint();
-    fieldDZ.repaint();
+    fieldDx.repaint();
+    fieldDy.repaint();
+    fieldDz.repaint();
 
     da.recompose();
     da.display();
@@ -813,4 +818,4 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
     v = null;
   }
 
-} // end of this class
+}

@@ -29,8 +29,7 @@ package br.ufmg.dees.insane.model.mesh.isoparametricmapping.coordinates;
 /**
  * A class to represent a point in the local coordinate system for triangles.
  * 
- * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz
- *         da Silva Pitangueira.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
  * @since March, 2014.
  */
 public class Csi3 {
@@ -41,6 +40,7 @@ public class Csi3 {
   private int id = 0;
 
   /**
+   * Returns csi1.
    * @return csi1
    */
   public double getCsi1() {
@@ -48,6 +48,7 @@ public class Csi3 {
   }
 
   /**
+   * Sets csi1.
    * @param csi1 The csi1 to be set.
    */
   public void setCsi1(double csi1) {
@@ -55,6 +56,7 @@ public class Csi3 {
   }
 
   /**
+   * Returns csi2.
    * @return csi2
    */
   public double getCsi2() {
@@ -62,6 +64,7 @@ public class Csi3 {
   }
 
   /**
+   * Sets csi2.
    * @param csi2 The csi2 to be set.
    */
   public void setCsi2(double csi2) {
@@ -69,6 +72,7 @@ public class Csi3 {
   }
 
   /**
+   * Returns csi3.
    * @return csi3
    */
   public double getCsi3() {
@@ -76,6 +80,7 @@ public class Csi3 {
   }
 
   /**
+   * Sets csi3.
    * @param csi3 The csi3 to be set.
    */
   public void setCsi3(double csi3) {
@@ -83,6 +88,7 @@ public class Csi3 {
   }
 
   /**
+   * Returns id.
    * @return id
    */
   public int getId() {
@@ -90,6 +96,7 @@ public class Csi3 {
   }
 
   /**
+   * Sets id.
    * @param id The id to be set.
    */
   public void setId(int id) {

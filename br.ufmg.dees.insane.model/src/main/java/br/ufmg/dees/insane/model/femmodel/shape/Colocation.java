@@ -30,26 +30,20 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * Class representing a colocation.
- * 
  * @author Samir Silva
- *
  */
 public interface Colocation {
 
   /**
-   * Returns the IVector containing the values of shape function evalueted in
-   * provided points.
-   * 
-   * @param g The array containing the coordinates which the shape function will
-   *          be evalueted.
+   * Returns the IVector containing the values of shape function evalueted in provided points.
+   * @param g The array containing the coordinates which the shape function will be evalueted.
    * @param cN The matrix containing nodal coordinates in cartesian system.
-   * @return The IVector containing the values of shape function evalueted in
-   *         provided points.
+   * @return The IVector containing the values of shape function evalueted in provided points.
    */
-  public abstract IMatrix getAPT(double[] g, IMatrix cN);
+  public abstract IMatrix getApt(double[] g, IMatrix cN);
 
   /**
-   * 
+   * Returns samplingPoints.
    * @return samplingPoints
    */
   public abstract IMatrix samplingPoints();

@@ -50,7 +50,6 @@ import java.util.HashMap;
 
 /**
  * A class representing OnePointConstModel.
- * 
  * @author Marcos Fonseca
  * @since 22/05/2005
  */
@@ -76,8 +75,7 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
   }
 
   @Override
-  public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.check(am, mat);
     IMatrix pointCoords = new IMatrix(3, 1);
     pointCoords.setElement(0, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).getX());
@@ -111,8 +109,7 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
   }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat,
-      HashMap<Object, Object> cv, HashMap<Object, Object> pr) throws Exception {
+  public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) throws Exception {
     this.check(am, mat);
     IMatrix aux = am.getDualInternalVariableOperator(mat.getPs(am.toTensor(e)));
     return aux.mul(e);
@@ -126,22 +123,39 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
   }
 
   @Override
+  public void check(Material mat) throws MaterialNotValid {
+    if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic || mat instanceof LinearPlasticIsotropic || mat instanceof BilinearPlasticIsotropic
+        || mat instanceof VonMises || mat instanceof ConcreteIzzudin2002 || mat instanceof ConcreteSun1993 || mat instanceof ConcreteCarreira || mat instanceof ConcreteEC2
+        || mat instanceof ConcreteNB1)) {
+      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
+    }
+  }
+
+  /**
+   * check.
+   * @param am am
+   * @param mat mat
+   * @throws Exception Exception
+   */
+  private void check(ContinuousPointModel am, Material mat) throws Exception {
+    try {
+      this.check(am);
+      this.check(mat);
+    } catch (ContinuousPointModelNotValid e) {
+      e.printStackTrace();
+      throw new Exception("Error ContinuousPointModelNotValid: " + e.getLocalizedMessage());
+    } catch (MaterialNotValid e) {
+      e.printStackTrace();
+      throw new Exception("Error MaterialNotValidd: " + e.getLocalizedMessage());
+    }
+  }
+
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame) {
       return true;
     }
     return false;
-  }
-
-  @Override
-  public void check(Material mat) throws MaterialNotValid {
-    if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic
-        || mat instanceof LinearPlasticIsotropic || mat instanceof BilinearPlasticIsotropic || mat instanceof VonMises
-        || mat instanceof ConcreteIzzudin2002 || mat instanceof ConcreteSun1993 || mat instanceof ConcreteCarreira
-        || mat instanceof ConcreteEC2 || mat instanceof ConcreteNB1)) {
-      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
-    }
-
   }
 
   @Override
@@ -167,8 +181,7 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
   }
 
   @Override
-  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am,
-      Material mat) {
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
     previous.put(OnePointConstModel.STRAINS, new IVector(am.getNumberOfInternalVariables()));
     cv.put(OnePointConstModel.STRAINS, new IVector(am.getNumberOfInternalVariables()));
     cv.put(OnePointConstModel.COORDS, new IPoint3d());
@@ -182,24 +195,6 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
   @Override
   public int getNumberOfPreviousVariables() {
     return 1;
-  }
-
-  /**
-   * @param am am
-   * @param mat mat
-   * @throws Exception Exception
-   */
-  private void check(ContinuousPointModel am, Material mat) throws Exception {
-    try {
-      this.check(am);
-      this.check(mat);
-    } catch (ContinuousPointModelNotValid e) {
-      e.printStackTrace();
-      throw new Exception("Error ContinuousPointModelNotValid: " + e.getLocalizedMessage());
-    } catch (MaterialNotValid e) {
-      e.printStackTrace();
-      throw new Exception("Error MaterialNotValidd: " + e.getLocalizedMessage());
-    }
   }
 
 }

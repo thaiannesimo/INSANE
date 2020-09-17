@@ -37,7 +37,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a VonMissesConstModel.
- * 
  * @author Jamile Fuina
  * @since 23/09/2005
  */
@@ -49,8 +48,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
   public static final String ALPHA = "ALPHA";
 
   /**
-   * The interactive internal variable in strain space used in associative
-   * plasticity.
+   * The interactive internal variable in strain space used in associative plasticity.
    */
   public static final String ITE_ALPHA = "ITE_ALPHA";
 
@@ -79,41 +77,24 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     double seq = Math.sqrt(3.0 * j2);
     double seq3 = seq * seq * seq;
     IMatrix a = new IMatrix(6, 6);
-    IMatrix b = new IMatrix(am.getNumberOfDualInternalVariables(), am.getNumberOfDualInternalVariables());
-    IMatrix h = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)),
-        ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
+    IMatrix h = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
     IMatrix t = new IMatrix(3, 3);
     t = am.getDualInternalVariablesTensor(s, mat.getPt());
-    a.setElement(0, 0,
-        -Math.pow(2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2), 2.0) / (4.0 * seq3) + 1.0 / seq);
-    a.setElement(1, 0, -(2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2))
-        * (2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2)) / (4.0 * seq3) - 1.0 / (2.0 * seq));
-    a.setElement(2, 0, -(2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2))
-        * (2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1)) / (4.0 * seq3) - 1.0 / (2.0 * seq));
-    a.setElement(3, 0, -3.0 * (2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2)) * t.getElement(0, 1)
-        / (2.0 * seq3));
-    a.setElement(4, 0, -3.0 * (2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2)) * t.getElement(0, 2)
-        / (2.0 * seq3));
-    a.setElement(5, 0, -3.0 * (2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2)) * t.getElement(1, 2)
-        / (2.0 * seq3));
-    a.setElement(1, 1,
-        -Math.pow(2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2), 2.0) / (4.0 * seq3) + 1.0 / seq);
-    a.setElement(2, 1, -(2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2))
-        * (2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1)) / (4.0 * seq3) - 1.0 / (2.0 * seq));
-    a.setElement(3, 1, -3.0 * (2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2)) * t.getElement(0, 1)
-        / (2.0 * seq3));
-    a.setElement(4, 1, -3.0 * (2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2)) * t.getElement(0, 2)
-        / (2.0 * seq3));
-    a.setElement(5, 1, -3.0 * (2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2)) * t.getElement(1, 2)
-        / (2.0 * seq3));
-    a.setElement(2, 2,
-        -Math.pow(2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1), 2.0) / (4.0 * seq3) + 1.0 / seq);
-    a.setElement(3, 2, -3.0 * (2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1)) * t.getElement(0, 1)
-        / (2.0 * seq3));
-    a.setElement(4, 2, -3.0 * (2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1)) * t.getElement(0, 2)
-        / (2.0 * seq3));
-    a.setElement(5, 2, -3.0 * (2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1)) * t.getElement(1, 2)
-        / (2.0 * seq3));
+    a.setElement(0, 0, -Math.pow(2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2), 2.0) / (4.0 * seq3) + 1.0 / seq);
+    a.setElement(1, 0, -(2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2)) * (2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2)) / (4.0 * seq3) - 1.0 / (2.0 * seq));
+    a.setElement(2, 0, -(2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2)) * (2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1)) / (4.0 * seq3) - 1.0 / (2.0 * seq));
+    a.setElement(3, 0, -3.0 * (2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2)) * t.getElement(0, 1) / (2.0 * seq3));
+    a.setElement(4, 0, -3.0 * (2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2)) * t.getElement(0, 2) / (2.0 * seq3));
+    a.setElement(5, 0, -3.0 * (2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2)) * t.getElement(1, 2) / (2.0 * seq3));
+    a.setElement(1, 1, -Math.pow(2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2), 2.0) / (4.0 * seq3) + 1.0 / seq);
+    a.setElement(2, 1, -(2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2)) * (2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1)) / (4.0 * seq3) - 1.0 / (2.0 * seq));
+    a.setElement(3, 1, -3.0 * (2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2)) * t.getElement(0, 1) / (2.0 * seq3));
+    a.setElement(4, 1, -3.0 * (2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2)) * t.getElement(0, 2) / (2.0 * seq3));
+    a.setElement(5, 1, -3.0 * (2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2)) * t.getElement(1, 2) / (2.0 * seq3));
+    a.setElement(2, 2, -Math.pow(2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1), 2.0) / (4.0 * seq3) + 1.0 / seq);
+    a.setElement(3, 2, -3.0 * (2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1)) * t.getElement(0, 1) / (2.0 * seq3));
+    a.setElement(4, 2, -3.0 * (2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1)) * t.getElement(0, 2) / (2.0 * seq3));
+    a.setElement(5, 2, -3.0 * (2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1)) * t.getElement(1, 2) / (2.0 * seq3));
     a.setElement(3, 3, -9.0 * t.getElement(0, 1) * t.getElement(0, 1) / (seq3) + 3.0 / seq);
     a.setElement(4, 3, -9.0 * t.getElement(0, 1) * t.getElement(0, 2) / (seq3));
     a.setElement(5, 3, -9.0 * t.getElement(0, 1) * t.getElement(1, 2) / (seq3));
@@ -125,6 +106,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
         a.setElement(i, j, a.getElement(j, i));
       }
     }
+    IMatrix b = new IMatrix(am.getNumberOfDualInternalVariables(), am.getNumberOfDualInternalVariables());
     b = am.reducedMatrix(a);
     for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
       for (int j = 0; j < am.getNumberOfDualInternalVariables(); j++) {
@@ -136,11 +118,11 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 
   @Override
   public void yieldGradStress(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm) {
-    IVector dJ2dSIG = am.getdJ2dSIG(s);
+    IVector dJ2dSig = am.getdJ2dSig(s);
     double j2 = am.getJ2(s);
     double dFdJ2 = 0.5 * Math.sqrt(3.0 / j2);
-    dJ2dSIG.scale(dFdJ2);
-    hm.put(ElastoPlasticConstModel.DFDSIG, dJ2dSIG);
+    dJ2dSig.scale(dFdJ2);
+    hm.put(ElastoPlasticConstModel.DFDSIG, dJ2dSig);
   }
 
   @Override
@@ -162,19 +144,17 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    cv.put(ElastoPlasticConstModel.DIMA,
-        new Integer(am.getNumberOfDualInternalVariables() + this.getNumInternalVar(mat)));
+    cv.put(ElastoPlasticConstModel.DIMA, (am.getNumberOfDualInternalVariables() + this.getNumInternalVar(mat)));
     previous.put(ElastoPlasticConstModel.PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
     previous.put(VonMisesConstModel.ALPHA, new IVector(((Integer) cv.get(ElastoPlasticConstModel.DIMA))));
     cv.put(ElastoPlasticConstModel.ITE_PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
     cv.put(VonMisesConstModel.ITE_ALPHA, new IVector(((Integer) cv.get(ElastoPlasticConstModel.DIMA))));
-    cv.put(ElastoPlasticConstModel.PLASTIC_MULTIPLIER, new Double(0.0));
-    cv.put(ElastoPlasticConstModel.ALGORIT_MOD,
-        new IMatrix(am.getNumberOfDualInternalVariables(), am.getNumberOfDualInternalVariables()));
+    cv.put(ElastoPlasticConstModel.PLASTIC_MULTIPLIER, 0.0);
+    cv.put(ElastoPlasticConstModel.ALGORIT_MOD, new IMatrix(am.getNumberOfDualInternalVariables(), am.getNumberOfDualInternalVariables()));
     ((IMatrix) cv.get(ElastoPlasticConstModel.ALGORIT_MOD)).setZero();
     cv.put(ElastoPlasticConstModel.DFDSIG, new IVector(am.getNumberOfDualInternalVariables()));
     cv.put(ElastoPlasticConstModel.DFDQ, new IVector(((Integer) cv.get(ElastoPlasticConstModel.DIMA))));
-    cv.put(ElastoPlasticConstModel.DENOM, new Double(0.0));
+    cv.put(ElastoPlasticConstModel.DENOM, 0.0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));
     cv.put(Degeneration.DIVAR, new IVector(am.getDualInternalVariablesLabels().length));
@@ -214,13 +194,11 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
   @Override
   public IMatrix plasticModuli(IVector alpha, Material mat, HashMap<Object, Object> hm) {
     if (this.getNumInternalVar(mat) == 0) {
-      IMatrix d = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)),
-          ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
+      IMatrix d = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
       return d;
     }
     double h = mat.getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue();
-    IMatrix d = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)),
-        ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
+    IMatrix d = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
     d.setElement(0, 0, h);
     return d;
   }

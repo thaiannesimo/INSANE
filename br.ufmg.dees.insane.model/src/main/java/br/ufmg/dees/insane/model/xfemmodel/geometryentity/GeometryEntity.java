@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 import java.util.List;
 
 /**
+ * GeometryEntity.
  * @author Kelson Wolff
- * 
  */
 public abstract class GeometryEntity implements java.io.Serializable {
 
@@ -48,13 +48,14 @@ public abstract class GeometryEntity implements java.io.Serializable {
   private String label;
 
   /**
-   * 
+   * Constructor.
    */
   public GeometryEntity() {
     // TODO Auto-generated constructor stub
   }
 
   /**
+   * getLabel.
    * @return Returns the label.
    */
   public String getLabel() {
@@ -62,6 +63,7 @@ public abstract class GeometryEntity implements java.io.Serializable {
   }
 
   /**
+   * setLabel.
    * @param label The label to set.
    */
   public void setLabel(String label) {
@@ -69,6 +71,7 @@ public abstract class GeometryEntity implements java.io.Serializable {
   }
 
   /**
+   * getMyGeoDescription.
    * @return Returns the myGeoDescription.
    */
   public GeometryDescription getMyGeoDescription() {
@@ -76,6 +79,7 @@ public abstract class GeometryEntity implements java.io.Serializable {
   }
 
   /**
+   * setMyGeoDescription.
    * @param myGeoDescription The myGeoDescription to set.
    */
   public void setMyGeoDescription(GeometryDescription myGeoDescription) {
@@ -83,14 +87,10 @@ public abstract class GeometryEntity implements java.io.Serializable {
   }
 
   /**
-   * Verifies the interaction between provided XFEMElement e and this
-   * GeometryEntity.
-   * 
-   * @param e The element that is tested for interaction with this
-   *          GeometryEntity.
-   * @return true if there is interaction between XFEMElement e and this
-   *         GeometryEntity or false if there isn't interaction between
-   *         XFEMElement e and this GeometryEntity.
+   * Verifies the interaction between provided XFEMElement e and this GeometryEntity.
+   * @param e The element that is tested for interaction with this GeometryEntity.
+   * @return true if there is interaction between XFEMElement e and this GeometryEntity or false if there isn't
+   *         interaction between XFEMElement e and this GeometryEntity.
    */
   public boolean interactsWith(XfemElement e) {
     return this.getMyGeoDescription().interactsWith(e, this);
@@ -98,20 +98,15 @@ public abstract class GeometryEntity implements java.io.Serializable {
 
   /**
    * Verifies if provided Segment s intersects this GeometryEntity.
-   * 
    * @param s The provided Segment s.
-   * @return True if the Segment s intersects this GeometryEntity or false if
-   *         there is no intersection between them.
+   * @return True if the Segment s intersects this GeometryEntity or false if there is no intersection between them.
    */
   public abstract boolean intersects(Segment s);
 
   /**
-   * Returns the intersection(s) point(s) between provided Segment s and this
-   * GeometryEntity.
-   * 
+   * Returns the intersection(s) point(s) between provided Segment s and this GeometryEntity.
    * @param s The provided Segment s.
-   * @return The intersection(s) point(s) between provided Segment s and this
-   *         GeometryEntity.
+   * @return The intersection(s) point(s) between provided Segment s and this GeometryEntity.
    */
   public abstract List<IPoint3d> intersection(Segment s);
 

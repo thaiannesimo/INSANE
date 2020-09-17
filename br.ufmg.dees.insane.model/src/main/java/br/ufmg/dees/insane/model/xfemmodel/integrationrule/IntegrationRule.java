@@ -33,8 +33,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * IntegrationRule.
  * @author Kelson Wolff
- * 
  */
 public abstract class IntegrationRule implements java.io.Serializable {
 
@@ -54,6 +54,7 @@ public abstract class IntegrationRule implements java.io.Serializable {
   }
 
   /**
+   * getIntegrationPointsList.
    * @return the integrationPointsList
    */
   public List<IPoint3d> getIntegrationPointsList() {
@@ -61,6 +62,7 @@ public abstract class IntegrationRule implements java.io.Serializable {
   }
 
   /**
+   * getNumberOfIntegrationPoints.
    * @return the numberOfIntegrationPoints
    */
   public int getNumberOfIntegrationPoints() {
@@ -68,6 +70,7 @@ public abstract class IntegrationRule implements java.io.Serializable {
   }
 
   /**
+   * getWeightList.
    * @return the weightList
    */
   public List<Double> getWeightList() {
@@ -75,15 +78,14 @@ public abstract class IntegrationRule implements java.io.Serializable {
   }
 
   /**
-   * Computes new integration points for provided XFEMElement e, splited by a
-   * crack.
-   * 
+   * Computes new integration points for provided XFEMElement e, splited by a crack.
    * @param e The provided XFEMElement.
    * @param nPoints The number of integration points for provided XFEMElement e.
    */
   public abstract void setUpIntegrationPoints(XfemElement e, int nPoints);
 
   /**
+   * setIntegrationPointsList.
    * @param integrationPointsList the integrationPointsList to set
    */
   public void setIntegrationPointsList(List<IPoint3d> integrationPointsList) {
@@ -91,6 +93,7 @@ public abstract class IntegrationRule implements java.io.Serializable {
   }
 
   /**
+   * setWeightList.
    * @param weightList the weightList to set
    */
   public void setWeightList(List<Double> weightList) {

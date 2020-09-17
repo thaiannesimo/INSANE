@@ -791,7 +791,7 @@ public class StressIntensityFactors {
     j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
     j1.setElement(1, 1, jacobian.getElement(0, 0));
     j1.transpose();
-    j1.setScale(1.0 / jacobian.determinantLU());
+    j1.setScale(1.0 / jacobian.determinantLu());
 
     // Global Derivatives - DG Matrix
     IMatrix puGlobalDerivedShapeFunc = new IMatrix(cN.getNumCol(), puLocalDerivedShapeFunction.getNumCol());

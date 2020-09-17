@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.model.femmodel.shape.L4;
 
 /**
  * A class representing a distributed value.<br>
- * 
  * @author Guilherme Botelho, Roque Pitangueira
  * @since July 2015
  */
@@ -50,7 +49,6 @@ public class ElementLineTemperatureVariationValue extends ElementValue implement
 
   /**
    * Constructs a new ElementValue as a copy of the given one.
-   * 
    * @param el the ElementValue to be copied
    */
   public ElementLineTemperatureVariationValue(ElementValue el) {
@@ -60,7 +58,6 @@ public class ElementLineTemperatureVariationValue extends ElementValue implement
 
   /**
    * Constructs a new ElementValue from an ElementLoad.
-   * 
    * @param el the ElementLoad to be copied.
    */
   public ElementLineTemperatureVariationValue(ElementLoad el) {
@@ -73,17 +70,17 @@ public class ElementLineTemperatureVariationValue extends ElementValue implement
    */
   public void initShape() {
     switch (this.getPointValuesList().size()) {
-    case 2:
-      this.setShape(new L2());
-      break;
-    case 3:
-      this.setShape(new L3());
-      break;
-    case 4:
-      this.setShape(new L4());
-      break;
-    default:
-      break;
+      case 2:
+        this.setShape(new L2());
+        break;
+      case 3:
+        this.setShape(new L3());
+        break;
+      case 4:
+        this.setShape(new L4());
+        break;
+      default:
+        break;
     }
   }
 
@@ -107,35 +104,36 @@ public class ElementLineTemperatureVariationValue extends ElementValue implement
 
     if (modelLabel.equalsIgnoreCase("HpCloudModel")) {
       switch (dominion) {
-      case 1:
-        elementRestAnalysisModelLabel = "Line_1D";
-        break;
-      case 2:
-        elementRestAnalysisModelLabel = "Line_2D";
-        break;
-      case 3:
-        elementRestAnalysisModelLabel = "Line_3D";
-        break;
-      default:
-        break;
+        case 1:
+          elementRestAnalysisModelLabel = "Line_1D";
+          break;
+        case 2:
+          elementRestAnalysisModelLabel = "Line_2D";
+          break;
+        case 3:
+          elementRestAnalysisModelLabel = "Line_3D";
+          break;
+        default:
+          break;
       }
 
     } else if (modelLabel.equalsIgnoreCase("MfreeModel")) {
       switch (dominion) {
-      case 1:
-        elementRestAnalysisModelLabel = "Line_1D";
-        break;
-      case 2:
-        elementRestAnalysisModelLabel = "Line_2D";
-        break;
-      case 3:
-        elementRestAnalysisModelLabel = "Line_3D";
-        break;
-      default:
-        break;
+        case 1:
+          elementRestAnalysisModelLabel = "Line_1D";
+          break;
+        case 2:
+          elementRestAnalysisModelLabel = "Line_2D";
+          break;
+        case 3:
+          elementRestAnalysisModelLabel = "Line_3D";
+          break;
+        default:
+          break;
       }
     }
 
     return elementRestAnalysisModelLabel;
   }
+
 }

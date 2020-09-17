@@ -133,7 +133,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalMul.add(multipliers);
@@ -208,7 +208,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalXDerivedMult.add(xDerivedMult);
@@ -282,7 +282,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalYDerivedMult.add(yDerivedMult);
@@ -304,7 +304,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalZDerivedMult.add(zDerivedMult);

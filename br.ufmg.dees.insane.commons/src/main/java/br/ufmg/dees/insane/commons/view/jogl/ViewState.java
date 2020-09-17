@@ -102,10 +102,6 @@ public class ViewState implements Serializable {
   private double translationZ = 0.0;
   private Vertex basePoint;
 
-  // // the model file path
-  // private String path = new String("");
-  // private String name = new String("untitled.isn");
-
   // The number view precision
   private int precision = 4;
 
@@ -152,23 +148,23 @@ public class ViewState implements Serializable {
   private Color bgcolor = Color.BLACK;
 
   // The grid and boundary color
-  private Color gridColor = new Color(60, 60, 60);
+  private Color gridColor = new Color(200, 200, 200);
   private Color boundaryColor = gridColor;
 
   // The position of Axis XYZ and its properties
-  private Boolean axisAtBaricenter;
+  private Boolean axisAtBarycenter;
   private double axisMarkSize;
   private double axisXPosition;
   private double axisYPosition;
   private double axisZPosition;
 
   // The perspectives and projections
-  private boolean isXY = false;
-  private boolean isYZ = false;
-  private boolean isXZ = false;
+  private boolean isXy = false;
+  private boolean isYz = false;
+  private boolean isXz = false;
   private boolean isPerspective = false;
-  private boolean isPerspSE = false;
-  private boolean isPerspSW = false;
+  private boolean isPerspSe = false;
+  private boolean isPerspSw = false;
 
   private boolean isInAction = false;
   private boolean isLighting = false;
@@ -183,6 +179,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns Path.
    * @return String
    */
   public String getPath() {
@@ -190,6 +187,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets Path.
    * @param path path.
    */
   public void setPath(String path) {
@@ -197,14 +195,16 @@ public class ViewState implements Serializable {
   }
 
   /**
-   * @param i the of decimal fields.
+   * Sets Precision.
+   * @param i the precision to set
    */
   public void setPrecision(int i) {
     precision = i;
   }
 
   /**
-   * @return the number of decimal fields.
+   * Returns Precision..
+   * @return Precision.
    */
   public int getPrecision() {
     return precision;
@@ -212,7 +212,6 @@ public class ViewState implements Serializable {
 
   /**
    * Set the limits of drawing area.
-   * 
    * @param oX origin x.
    * @param oY origin y
    * @param oZ origin z
@@ -237,7 +236,6 @@ public class ViewState implements Serializable {
 
   /**
    * Set the limits of drawing area.
-   * 
    * @param width drawing area length x
    * @param height drawing area length y
    * @param depth drawing area length x
@@ -259,7 +257,6 @@ public class ViewState implements Serializable {
 
   /**
    * Set Limits.
-   * 
    * @param limits the limits
    */
   public void setLimits(double[] limits) {
@@ -274,7 +271,6 @@ public class ViewState implements Serializable {
 
   /**
    * Return the limits.
-   * 
    * @return limits.
    */
   public double[] getLimits() {
@@ -282,19 +278,22 @@ public class ViewState implements Serializable {
   }
 
   /**
-   * @param lim lim.
+   * Sets CurrentZoom.
+   * @param lim CurrentZoom
    */
   public void setCurrentZoom(Rectangle2D lim) {
   }
 
   /**
-   * @return zoom.
+   * Returns CurrentZoom.
+   * @return zoom
    */
   public Rectangle2D.Double getCurrentZoom() {
     return null;
   }
 
   /**
+   * Sets Grid.
    * @param isOn isOn.
    */
   public void setGrid(boolean isOn) {
@@ -302,6 +301,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns Grid.
    * @return true or false
    */
   public boolean isGridOn() {
@@ -309,13 +309,15 @@ public class ViewState implements Serializable {
   }
 
   /**
-   * @param isOn The boundary to set.
+   * Sets Boundary.
+   * @param isOn The boundary to set
    */
   public void setBoundary(boolean isOn) {
     boundary = isOn;
   }
 
   /**
+   * Returns Boundary.
    * @return true or false
    */
   public boolean isBoundaryOn() {
@@ -323,7 +325,8 @@ public class ViewState implements Serializable {
   }
 
   /**
-   * @param limits lim.
+   * Sets the grid limits.
+   * @param limits lim
    */
   public void setGridLimits(double[] limits) {
     gx = limits[0];
@@ -337,7 +340,6 @@ public class ViewState implements Serializable {
 
   /**
    * Sets the grid limits.
-   * 
    * @param gx gx.
    * @param gy gy
    * @param gz gz
@@ -362,6 +364,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the grid limits.
    * @return the grid limits
    */
   public double[] getGridLimits() {
@@ -370,7 +373,6 @@ public class ViewState implements Serializable {
 
   /**
    * Sets the grid increments.
-   * 
    * @param x increment x.
    * @param y increment y.
    * @param z increment z.
@@ -382,13 +384,15 @@ public class ViewState implements Serializable {
   }
 
   /**
-   * @return x increment.
+   * Returns x increment.
+   * @return x increment
    */
   public double getGridXInc() {
     return gxInc;
   }
 
   /**
+   * Returns y increment.
    * @return y increment.
    */
   public double getGridYInc() {
@@ -396,6 +400,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns z increment.
    * @return z increment
    */
   public double getGridZInc() {
@@ -403,92 +408,87 @@ public class ViewState implements Serializable {
   }
 
   /**
-   * @return x increment.
+   * Returns x origin.
+   * @return x origin
    */
   public double getGridXOrigin() {
     return gx;
   }
 
   /**
-   * @return y increment.
+   * Returns y origin.
+   * @return y origin
    */
   public double getGridYOrigin() {
     return gy;
   }
 
   /**
-   * @return z increment
+   * Returns z origin.
+   * @return z origin
    */
   public double getGridZOrigin() {
     return gz;
   }
 
   /**
-   * @return x increment.
+   * Returns GridWidth.
+   * @return GridWidth
    */
   public double getGridWidth() {
     return gwidth;
   }
 
   /**
-   * @return y increment.
+   * Returns GridHeight.
+   * @return GridHeight
    */
   public double getGridHeight() {
     return gheight;
   }
 
   /**
-   * @return z increment
+   * Returns GridZDepth.
+   * @return GridZDepth
    */
   public double getGridZDepth() {
     return gdepth;
   }
 
   /**
-   * @param b is on/off.
+   * Sets Snap.
+   * @param b is on/off
    */
   public void setSnap(boolean b) {
     snap = b;
   }
 
   /**
+   * Returns Snap.
    * @return true or false.
    */
   public boolean isSnapOn() {
     return snap;
   }
 
-  // /**
-  // * The method return the name.
-  // * @return Returns The name.
-  // */
-  // public String getName() {
-  // return name;
-  // }
-  //
-  // /**
-  // * The method set the field name from the parameter name.
-  // * @param name The name to set.
-  // */
-  // public void setName(String name) {
-  // this.name = name;
-  // }
-
   /**
-   * @return true or false.
+   * Returns Distort.
+   * @return true or false
    */
   public boolean isDistort() {
     return distort;
   }
 
   /**
-   * @param distort is on/off.
+   * Sets Distort.
+   * @param distort is on/off
    */
   public void setDistort(boolean distort) {
     this.distort = distort;
   }
 
   /**
+   * Returns the limitsHasChanged.
    * @return the limitsHasChanged
    */
   public boolean isLimitsHasChanged() {
@@ -496,6 +496,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the limitsHasChanged.
    * @param limitsHasChanged the limitsHasChanged to set
    */
   public void setLimitsHasChanged(boolean limitsHasChanged) {
@@ -503,13 +504,15 @@ public class ViewState implements Serializable {
   }
 
   /**
-   * @return the vwidth
+   * Returns the width.
+   * @return the width
    */
   public double getWidth() {
     return vwidth;
   }
 
   /**
+   * Sets the width.
    * @param vwidth the vwidth to set
    */
   public void setWidth(double vwidth) {
@@ -517,34 +520,39 @@ public class ViewState implements Serializable {
   }
 
   /**
-   * @return the vheight
+   * Returns the height.
+   * @return the height
    */
   public double getHeight() {
     return vheight;
   }
 
   /**
-   * @param vheight the vheight to set
+   * Sets the height.
+   * @param vheight the height to set
    */
   public void setHeight(double vheight) {
     this.vheight = vheight;
   }
 
   /**
-   * @return the vdepth
+   * Returns the depth.
+   * @return the depth
    */
   public double getDepth() {
     return vdepth;
   }
 
   /**
-   * @param vdepth the vdepth to set
+   * Sets the depth.
+   * @param vdepth the depth to set
    */
   public void setDepth(double vdepth) {
     this.vdepth = vdepth;
   }
 
   /**
+   * Returns the generalVisualizable.
    * @return the generalVisualizable
    */
   public GeneralVisualizable getGeneralVisualizable() {
@@ -552,6 +560,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the generalVisualizable.
    * @param generalVisualizable the generalVisualizable to set
    */
   public void setGeneralVisualizable(GeneralVisualizable generalVisualizable) {
@@ -559,6 +568,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the vertexVisualizable.
    * @return the vertexVisualizable
    */
   public VertexVisualizable getVertexVisualizable() {
@@ -566,6 +576,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the vertexVisualizable.
    * @param vertexVisualizable the vertexVisualizable to set
    */
   public void setVertexVisualizable(VertexVisualizable vertexVisualizable) {
@@ -573,6 +584,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the vertexStateVisualizable.
    * @return the vertexStateVisualizable
    */
   public VertexStateVisualizable getVertexStateVisualizable() {
@@ -580,6 +592,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the vertexStateVisualizable.
    * @param vertexStateVisualizable the vertexStateVisualizable to set
    */
   public void setVertexStateVisualizable(VertexStateVisualizable vertexStateVisualizable) {
@@ -587,6 +600,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the edgeVisualizable.
    * @return the edgeVisualizable
    */
   public EdgeVisualizable getEdgeVisualizable() {
@@ -594,6 +608,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the edgeVisualizable.
    * @param edgeVisualizable the edgeVisualizable to set
    */
   public void setEdgeVisualizable(EdgeVisualizable edgeVisualizable) {
@@ -601,6 +616,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the edgeStateVisualizable.
    * @return the edgeStateVisualizable
    */
   public EdgeStateVisualizable getEdgeStateVisualizable() {
@@ -608,6 +624,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the edgeStateVisualizable.
    * @param edgeStateVisualizable the edgeStateVisualizable to set
    */
   public void setEdgeStateVisualizable(EdgeStateVisualizable edgeStateVisualizable) {
@@ -629,6 +646,7 @@ public class ViewState implements Serializable {
   }
   
   /**
+   * Returns the faceVisualizable.
    * @return the faceVisualizable
    */
   public FaceVisualizable getFaceVisualizable() {
@@ -636,6 +654,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the faceVisualizable.
    * @param faceVisualizable the faceVisualizable to set
    */
   public void setFaceVisualizable(FaceVisualizable faceVisualizable) {
@@ -643,6 +662,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the faceStateVisualizable.
    * @return the faceStateVisualizable
    */
   public FaceStateVisualizable getFaceStateVisualizable() {
@@ -650,6 +670,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the faceStateVisualizable.
    * @param faceStateVisualizable the faceStateVisualizable to set
    */
   public void setFaceStateVisualizable(FaceStateVisualizable faceStateVisualizable) {
@@ -657,6 +678,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the degenerationVisualizable.
    * @return the degenerationVisualizable
    */
   public DegenerationVisualizable getDegenerationVisualizable() {
@@ -664,6 +686,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the degenerationVisualizable.
    * @param degenerationVisualizable the degenerationVisualizable to set
    */
   public void setDegenerationVisualizable(DegenerationVisualizable degenerationVisualizable) {
@@ -671,6 +694,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the nodalLoadVisualizable.
    * @return the nodalLoadVisualizable
    */
   public NodalLoadVisualizable getNodalLoadVisualizable() {
@@ -678,6 +702,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the nodalLoadVisualizable.
    * @param nodalLoadVisualizable the nodalLoadVisualizable to set
    */
   public void setNodalLoadVisualizable(NodalLoadVisualizable nodalLoadVisualizable) {
@@ -685,6 +710,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the elementLoadVisualizable.
    * @return the elementLoadVisualizable
    */
   public ElementLoadVisualizable getElementLoadVisualizable() {
@@ -692,6 +718,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the elementLoadVisualizable.
    * @param elementLoadVisualizable the elementLoadVisualizable to set
    */
   public void setElementLoadVisualizable(ElementLoadVisualizable elementLoadVisualizable) {
@@ -699,6 +726,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the restraintsVisualizable.
    * @return the restraintsVisualizable
    */
   public RestraintsVisualizable getRestraintsVisualizable() {
@@ -706,6 +734,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the restraintsVisualizable.
    * @param restraintsVisualizable the restraintsVisualizable to set
    */
   public void setRestraintsVisualizable(RestraintsVisualizable restraintsVisualizable) {
@@ -713,6 +742,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the springsVisualizable.
    * @return the springsVisualizable
    */
   public SpringsVisualizable getSpringsVisualizable() {
@@ -720,6 +750,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the springsVisualizable.
    * @param springsVisualizable the springsVisualizable to set
    */
   public void setSpringsVisualizable(SpringsVisualizable springsVisualizable) {
@@ -727,6 +758,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the axisVisualizable.
    * @return the axisVisualizable
    */
   public AxisVisualizable getAxisVisualizable() {
@@ -734,6 +766,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the axisVisualizable.
    * @param axisVisualizable the axisVisualizable to set
    */
   public void setAxisVisualizable(AxisVisualizable axisVisualizable) {
@@ -741,6 +774,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the boundaryVisualizable.
    * @return the boundaryVisualizable
    */
   public BoundaryVisualizable getBoundaryVisualizable() {
@@ -748,6 +782,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the boundaryVisualizable.
    * @param boundaryVisualizable the boundaryVisualizable to set
    */
   public void setBoundaryVisualizable(BoundaryVisualizable boundaryVisualizable) {
@@ -755,6 +790,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the releasesVisualizable.
    * @return the releasesVisualizable
    */
   public ReleasesVisualizable getReleasesVisualizable() {
@@ -762,6 +798,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the releasesVisualizable.
    * @param releasesVisualizable the releasesVisualizable to set
    */
   public void setReleasesVisualizable(ReleasesVisualizable releasesVisualizable) {
@@ -769,6 +806,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the preDisplacementsVisualizable.
    * @return the preDisplacementsVisualizable
    */
   public PreDisplacementsVisualizable getPreDisplacementsVisualizable() {
@@ -776,6 +814,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the preDisplacementsVisualizable.
    * @param preDisplacementsVisualizable the preDisplacementsVisualizable to set
    */
   public void setPreDisplacementsVisualizable(PreDisplacementsVisualizable preDisplacementsVisualizable) {
@@ -783,6 +822,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Return the bgcolor.
    * @return the bgcolor
    */
   public Color getBgcolor() {
@@ -790,6 +830,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the bgcolor.
    * @param bgcolor the bgcolor to set
    */
   public void setBgcolor(Color bgcolor) {
@@ -797,6 +838,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the boundaryColor.
    * @return the boundaryColor
    */
   public Color getBoundaryColor() {
@@ -804,6 +846,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the boundaryColor.
    * @param boundaryColor the boundaryColor to set
    */
   public void setBoundaryColor(Color boundaryColor) {
@@ -811,6 +854,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the gridLineWidth.
    * @return the gridLineWidth
    */
   public double getGridLineWidth() {
@@ -818,6 +862,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the gridLineWidth.
    * @param gridLineWidth the gridLineWidth to set
    */
   public void setGridLineWidth(double gridLineWidth) {
@@ -825,6 +870,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the boundaryLineWidth.
    * @return the boundaryLineWidth
    */
   public double getBoundaryLineWidth() {
@@ -832,6 +878,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the boundaryLineWidth.
    * @param boundaryLineWidth the boundaryLineWidth to set
    */
   public void setBoundaryLineWidth(double boundaryLineWidth) {
@@ -839,6 +886,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the gridColor.
    * @return the gridColor
    */
   public Color getGridColor() {
@@ -846,6 +894,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the gridColor.
    * @param gridColor the gridColor to set
    */
   public void setGridColor(Color gridColor) {
@@ -853,6 +902,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Return the isTranslating.
    * @return the isTranslating
    */
   public boolean isTranslating() {
@@ -860,6 +910,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the isTranslating.
    * @param isTranslating the isTranslating to set
    */
   public void setTranslating(boolean isTranslating) {
@@ -867,6 +918,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the movX.
    * @return the movX
    */
   public double getMovX() {
@@ -874,6 +926,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the movX.
    * @param movX the movX to set
    */
   public void setMovX(double movX) {
@@ -881,6 +934,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the movY.
    * @return the movY
    */
   public double getMovY() {
@@ -888,6 +942,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the movY.
    * @param movY the movY to set
    */
   public void setMovY(double movY) {
@@ -895,6 +950,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the movZ.
    * @return the movZ
    */
   public double getMovZ() {
@@ -902,6 +958,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the movZ.
    * @param movZ the movZ to set
    */
   public void setMovZ(double movZ) {
@@ -910,7 +967,6 @@ public class ViewState implements Serializable {
 
   /**
    * Return the boolean.
-   * 
    * @return the isInAction the boolean.
    */
   public boolean isInAction() {
@@ -919,7 +975,6 @@ public class ViewState implements Serializable {
 
   /**
    * Set the boolean to isInAction.
-   * 
    * @param isInAction the isInAction to set
    */
   public void setInAction(boolean isInAction) {
@@ -928,7 +983,6 @@ public class ViewState implements Serializable {
 
   /**
    * Return the GeometricTransformation.
-   * 
    * @return the geoTransform the GeometricTransformation.
    */
   public GeometricTransformation getGeoTransform() {
@@ -937,7 +991,6 @@ public class ViewState implements Serializable {
 
   /**
    * Set the GeometricTransformation to geoTransform.
-   * 
    * @param geoTransform the geoTransform to set
    */
   public void setGeoTransform(GeometricTransformation geoTransform) {
@@ -946,7 +999,6 @@ public class ViewState implements Serializable {
 
   /**
    * Return the Projection.
-   * 
    * @return the projection the Projection.
    */
   public Projection getProjection() {
@@ -955,7 +1007,6 @@ public class ViewState implements Serializable {
 
   /**
    * Set the Projection to projection.
-   * 
    * @param projection the projection to set
    */
   public void setProjection(Projection projection) {
@@ -964,7 +1015,6 @@ public class ViewState implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the angleStep the double.
    */
   public double getAngleStep() {
@@ -973,7 +1023,6 @@ public class ViewState implements Serializable {
 
   /**
    * Set the double to angleStep.
-   * 
    * @param angleStep the angleStep to set
    */
   public void setAngleStep(double angleStep) {
@@ -982,7 +1031,6 @@ public class ViewState implements Serializable {
 
   /**
    * Return the boolean.
-   * 
    * @return the isLighting the boolean.
    */
   public boolean isLighting() {
@@ -991,7 +1039,6 @@ public class ViewState implements Serializable {
 
   /**
    * Set the boolean to isLighting.
-   * 
    * @param isLighting the isLighting to set
    */
   public void setLighting(boolean isLighting) {
@@ -999,14 +1046,16 @@ public class ViewState implements Serializable {
   }
 
   /**
-   * @return if perspective is on or off.
+   * Returns if perspective is on or off.
+   * @return if perspective is on or off
    */
   public boolean isPerspectiveOn() {
     return isPerspectiveOn;
   }
 
   /**
-   * @param isPerspectiveOn true or false.
+   * Sets if perspective is on or off.
+   * @param isPerspectiveOn true or false
    */
   public void setPerspectiveOn(boolean isPerspectiveOn) {
     this.isPerspectiveOn = isPerspectiveOn;
@@ -1014,7 +1063,6 @@ public class ViewState implements Serializable {
 
   /**
    * Return the SelectionVisualizable.
-   * 
    * @return the selectionVisualizable the SelectionVisualizable.
    */
   public SelectionVisualizable getSelectionVisualizable() {
@@ -1023,7 +1071,6 @@ public class ViewState implements Serializable {
 
   /**
    * Set the SelectionVisualizable to selectionVisualizable.
-   * 
    * @param selectionVisualizable the selectionVisualizable to set
    */
   public void setSelectionVisualizable(SelectionVisualizable selectionVisualizable) {
@@ -1031,6 +1078,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the previousLimits.
    * @return the previousLimits
    */
   public ArrayList<double[]> getPreviousLimits() {
@@ -1038,6 +1086,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the previousLimits.
    * @param previousLimits the previousLimits to set
    */
   public void setPreviousLimits(ArrayList<double[]> previousLimits) {
@@ -1045,6 +1094,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the lastZoom.
    * @return the lastZoom
    */
   public boolean isLastZoom() {
@@ -1052,6 +1102,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the lastZoom.
    * @param lastZoom the lastZoom to set
    */
   public void setLastZoom(boolean lastZoom) {
@@ -1059,13 +1110,15 @@ public class ViewState implements Serializable {
   }
 
   /**
-   * @return the auxBary
+   * Returns the BasePoint.
+   * @return the BasePoint
    */
   public Vertex getBasePoint() {
     return basePoint;
   }
 
   /**
+   * Sets the BasePoint.
    * @param basePoint the central point to set
    */
   public void setBasePoint(Vertex basePoint) {
@@ -1073,6 +1126,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the firstLimits.
    * @return the firstLimits
    */
   public double[] getFirstLimits() {
@@ -1080,6 +1134,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the firstLimits.
    * @param firstLimits the firstLimits to set
    */
   public void setFirstLimits(double[] firstLimits) {
@@ -1092,6 +1147,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the zLocked.
    * @return the zLocked
    */
   public boolean isZLocked() {
@@ -1099,6 +1155,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the zLocked.
    * @param locked the zLocked to set
    */
   public void setZLocked(boolean locked) {
@@ -1106,6 +1163,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the z.
    * @return the z
    */
   public double getZ() {
@@ -1113,6 +1171,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the z.
    * @param z the z to set
    */
   public void setZ(double z) {
@@ -1121,70 +1180,66 @@ public class ViewState implements Serializable {
 
   /**
    * Return the isXY.
-   * 
    * @return the isXY
    */
-  public boolean isXY() {
-    return isXY;
+  public boolean isXy() {
+    return isXy;
   }
 
   /**
    * Sets true.
    */
-  public void setXY() {
-    this.isXY = true;
-    this.isXZ = false;
-    this.isYZ = false;
+  public void setXy() {
+    this.isXy = true;
+    this.isXz = false;
+    this.isYz = false;
     this.isPerspective = false;
-    this.isPerspSE = false;
-    this.isPerspSW = false;
+    this.isPerspSe = false;
+    this.isPerspSw = false;
   }
 
   /**
    * Return the isYZ.
-   * 
    * @return the isYZ
    */
-  public boolean isYZ() {
-    return isYZ;
+  public boolean isYz() {
+    return isYz;
   }
 
   /**
    * Sets true.
    */
-  public void setYZ() {
-    this.isYZ = true;
-    this.isXY = false;
-    this.isXZ = false;
+  public void setYz() {
+    this.isYz = true;
+    this.isXy = false;
+    this.isXz = false;
     this.isPerspective = false;
-    this.isPerspSE = false;
-    this.isPerspSW = false;
+    this.isPerspSe = false;
+    this.isPerspSw = false;
   }
 
   /**
    * Return the isXZ.
-   * 
    * @return the isXZ
    */
-  public boolean isXZ() {
-    return isXZ;
+  public boolean isXz() {
+    return isXz;
   }
 
   /**
    * Sets true.
    */
-  public void setXZ() {
-    this.isXZ = true;
-    this.isXY = false;
-    this.isYZ = false;
+  public void setXz() {
+    this.isXz = true;
+    this.isXy = false;
+    this.isYz = false;
     this.isPerspective = false;
-    this.isPerspSE = false;
-    this.isPerspSW = false;
+    this.isPerspSe = false;
+    this.isPerspSw = false;
   }
 
   /**
    * Return the isPerspective.
-   * 
    * @return the isPerspective
    */
   public boolean isPerspective() {
@@ -1195,83 +1250,84 @@ public class ViewState implements Serializable {
    * Sets true.
    */
   public void setPerspective() {
-    this.isXY = false;
-    this.isXZ = false;
-    this.isYZ = false;
+    this.isXy = false;
+    this.isXz = false;
+    this.isYz = false;
     this.isPerspective = true;
-    this.isPerspSE = false;
-    this.isPerspSW = false;
+    this.isPerspSe = false;
+    this.isPerspSw = false;
   }
 
   /**
    * Return the isPerspSE.
-   * 
    * @return the isPerspSE
    */
-  public boolean isPerspSE() {
-    return isPerspSE;
+  public boolean isPerspSe() {
+    return isPerspSe;
   }
 
   /**
    * Sets true.
    */
-  public void setPerspSE() {
-    this.isXY = false;
-    this.isXZ = false;
-    this.isYZ = false;
+  public void setPerspSe() {
+    this.isXy = false;
+    this.isXz = false;
+    this.isYz = false;
     this.isPerspective = false;
-    this.isPerspSE = true;
-    this.isPerspSW = false;
+    this.isPerspSe = true;
+    this.isPerspSw = false;
   }
 
   /**
    * Return the isPerspSW.
-   * 
    * @return the isPerspSW
    */
-  public boolean isPerspSW() {
-    return isPerspSW;
+  public boolean isPerspSw() {
+    return isPerspSw;
   }
 
   /**
    * Sets true.
    */
-  public void setPerspSW() {
-    this.isXY = false;
-    this.isXZ = false;
-    this.isYZ = false;
+  public void setPerspSw() {
+    this.isXy = false;
+    this.isXz = false;
+    this.isYz = false;
     this.isPerspective = false;
-    this.isPerspSE = false;
-    this.isPerspSW = true;
+    this.isPerspSe = false;
+    this.isPerspSw = true;
   }
 
   /**
    * Sets isXY, isXY, isYZ, isPerspective, isPerspSE, and isPerspSW false.
    */
   public void setNormal() {
-    this.isXY = false;
-    this.isXZ = false;
-    this.isYZ = false;
+    this.isXy = false;
+    this.isXz = false;
+    this.isYz = false;
     this.isPerspective = false;
-    this.isPerspSE = false;
-    this.isPerspSW = false;
+    this.isPerspSe = false;
+    this.isPerspSw = false;
   }
 
   /**
-   * @return axisAtBaricenter
+   * Returns axisAtBarycenter.
+   * @return axisAtBarycenter
    */
-  public Boolean getAxisAtBaricenter() {
-    return axisAtBaricenter;
+  public Boolean getAxisAtBarycenter() {
+    return axisAtBarycenter;
   }
 
   /**
-   * @param axisAtBaricenter axisAtBaricenter
+   * Sets axisAtBarycenter.
+   * @param axisAtBarycenter axisAtBarycenter
    */
-  public void setAxisAtBaricenter(Boolean axisAtBaricenter) {
-    this.axisAtBaricenter = axisAtBaricenter;
+  public void setAxisAtBarycenter(Boolean axisAtBarycenter) {
+    this.axisAtBarycenter = axisAtBarycenter;
   }
 
   /**
+   * Returns axisXPosition.
    * @return axisXPosition
    */
   public double getAxisXPosition() {
@@ -1279,6 +1335,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets axisXPosition.
    * @param axisXPosition axisXPosition
    */
   public void setAxisXPosition(double axisXPosition) {
@@ -1286,6 +1343,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns axisYPosition.
    * @return axisYPosition
    */
   public double getAxisYPosition() {
@@ -1293,6 +1351,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets axisYPosition.
    * @param axisYPosition axisYPosition
    */
   public void setAxisYPosition(double axisYPosition) {
@@ -1300,6 +1359,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns axisZPosition.
    * @return axisZPosition
    */
   public double getAxisZPosition() {
@@ -1307,6 +1367,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets axisZPosition.
    * @param axisZPosition axisZPosition
    */
   public void setAxisZPosition(double axisZPosition) {
@@ -1314,6 +1375,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns axisMarkSize.
    * @return axisMarkSize
    */
   public double getAxisMarkSize() {
@@ -1321,6 +1383,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets axisMarkSize.
    * @param axisMarkSize axisMarkSize
    */
   public void setAxisMarkSize(double axisMarkSize) {
@@ -1328,6 +1391,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the restraintsStateVisualizable.
    * @return the restraintsStateVisualizable
    */
   public RestraintsStateVisualizable getRestraintsStateVisualizable() {
@@ -1335,6 +1399,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the restraintsStateVisualizable.
    * @param restraintsStateVisualizable the restraintsStateVisualizable to set
    */
   public void setRestraintsStateVisualizable(RestraintsStateVisualizable restraintsStateVisualizable) {
@@ -1342,6 +1407,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the translationX.
    * @return the translationX
    */
   public double getTranslationX() {
@@ -1349,6 +1415,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the translationX.
    * @param translationX the translationX to set
    */
   public void setTranslationX(double translationX) {
@@ -1356,6 +1423,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the translationY.
    * @return the translationY
    */
   public double getTranslationY() {
@@ -1363,6 +1431,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the translationY.
    * @param translationY the translationY to set
    */
   public void setTranslationY(double translationY) {
@@ -1370,6 +1439,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the translationZ.
    * @return the translationZ
    */
   public double getTranslationZ() {
@@ -1377,6 +1447,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the translationZ.
    * @param translationZ the translationZ to set
    */
   public void setTranslationZ(double translationZ) {
@@ -1385,7 +1456,6 @@ public class ViewState implements Serializable {
 
   /**
    * Return the MaterialsVisualizable.
-   * 
    * @return the materialsVisualizable the MaterialsVisualizable.
    */
   public MaterialsVisualizable getMaterialsVisualizable() {
@@ -1394,7 +1464,6 @@ public class ViewState implements Serializable {
 
   /**
    * Set the MaterialsVisualizable to materialsVisualizable.
-   * 
    * @param materialsVisualizable the materialsVisualizable to set
    */
   public void setMaterialsVisualizable(MaterialsVisualizable materialsVisualizable) {
@@ -1402,6 +1471,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * getLayerVisualizable.
    * @return layer visualizable.
    */
   public LayerVisualizable getLayerVisualizable() {
@@ -1409,6 +1479,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * setLayerVisualizable.
    * @param layerVisualizable the layer visualizable.
    */
   public void setLayerVisualizable(LayerVisualizable layerVisualizable) {
@@ -1416,6 +1487,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Returns the crackPathVisualizable.
    * @return the crackPathVisualizable
    */
   public CrackPathVisualizable getCrackPathVisualizable() {
@@ -1423,6 +1495,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * Sets the crackPathVisualizable.
    * @param crackPathVisualizable the crackPathVisualizable to set
    */
   public void setCrackPathVisualizable(CrackPathVisualizable crackPathVisualizable) {

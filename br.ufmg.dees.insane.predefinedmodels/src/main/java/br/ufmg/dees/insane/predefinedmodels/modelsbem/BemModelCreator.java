@@ -27,211 +27,204 @@
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.NonLocalBemModel;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ConstModelType;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ModelSelector;
 import br.ufmg.dees.insane.solution.Solution;
 
-/** */
+/**
+ * A class to create a BEM model.
+ */
 public class BemModelCreator {
 
   /**
+   * create.
    * @param solution A Solution.
-   * @param discretizationFactor An integer defining the overall discretization
-   *          factor.
-   * @param sFactor An integer defining an overall size factor.
+   * @param discretizationFactor An integer defining the overall discretization factor.
+   * @param sfactor An integer defining an overall size factor.
    * @return A Model.
    */
-  public static BemModel create(Solution solution, int discretizationFactor, int sFactor) {
+  public static BemModel create(Solution solution, int discretizationFactor, int sfactor) {
 
-    BemModel model = new BemModel();
-
-    long startTime = System.currentTimeMillis();
-    BemModelInstance mI = null;
+    BemModelInstance modI = null;
 
     // ----------------------------------------------------------------
 
-    if (Solver.getProblem().equals(ModelSelector.BEM_REISSNER_RECTANGULAR_PLATE)) {
-      mI = new BemReissnerRectangularPlate();
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_REISSNER_RECTANGULAR_PLATE)) {
+      modI = new BemReissnerRectangularPlate();
     }
-    if (Solver.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEI)) {
-      mI = new BemReissnerPseudoMushroomPlate1();
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEI)) {
+      modI = new BemReissnerPseudoMushroomPlate1();
     }
-    if (Solver.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEII)) {
-      mI = new BemReissnerPseudoMushroomPlate2();
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEII)) {
+      modI = new BemReissnerPseudoMushroomPlate2();
     }
-    if (Solver.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEIII)) {
-      mI = new BemReissnerPseudoMushroomPlate3();
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEIII)) {
+      modI = new BemReissnerPseudoMushroomPlate3();
     }
-    if (Solver.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEIV)) {
-      mI = new BemReissnerPseudoMushroomPlate4();
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEIV)) {
+      modI = new BemReissnerPseudoMushroomPlate4();
     }
 
     // ----------------------------------------------------------------
 
-    if (Solver.getProblem().equals(ModelSelector.BEM_POTENTIAL_RECTANGULAR_STRIP)) {
-      mI = new BemPotentialRectangularStrip();
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_POTENTIAL_RECTANGULAR_STRIP)) {
+      modI = new BemPotentialRectangularStrip();  
     }
-    if (Solver.getProblem().equals(ModelSelector.BEM_POTENTIAL_3D_BAR)) {
-      mI = new BemPotential3DBar();
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_POTENTIAL_CYLINDER)) {
+      modI = new BemPotentialCylinder();
     }
-
-    // ----------------------------------------------------------------
-
-    if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_1)) {
-      mI = new BemPerfuratedStrip1();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_I)) {
-      mI = new BemPerfuratedStrip2AreaMeshingType1();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II)) {
-      mI = new BemPerfuratedStrip2AreaMeshingType2();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_4)) {
-      mI = new BemPerfuratedStrip4();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_1)) {
-      mI = new BemRectangularStrip1();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_2)) {
-      mI = new BemRectangularStrip2();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_4)) {
-      mI = new BemRectangularStrip4();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_PRESSURIZED_CYLINDER_4)) {
-      mI = new BemPressurizedCylinder4();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_STRIP_MULTIPLE_HOLES_4)) {
-      mI = new BemStripMultipleHoles4();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_VNOTCHED_STRIP_2)) {
-      mI = new BemVNotchedStrip2();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_MODELVI)) {
-      mI = new BemModel6();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_MODELIX)) {
-      mI = new BemModel9();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_TENSION_TEST_SPECIMEN_4)) {
-      mI = new BemTensionTestSpecimen4();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_DAMAGED_BEAM)) {
-      mI = new BemDamagedBeam();
-    }
-    // if (Solver.getProblem().equals(ModelSelector.BEM_DIAMETRAL_COMPRESSION))
-    // { mI = new BEM_DiametralCompression(); }
-    if (Solver.getProblem().equals(ModelSelector.BEM_TWO_NOTCHED_STRIP)) {
-      mI = new BemTwoNotchedStrip();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_TWO_NOTCHED_STRIP_2)) {
-      mI = new BemTwoNotchedStrip2();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CRACK_OPENING_TYPE_I)) {
-      mI = new BemCrackOpeningType1();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_NOTCHED_STRIP)) {
-      mI = new BemRectangNotchedStrip();
-    }
-    // if
-    // (Solver.getProblem().equals(ModelSelector.BEM_STRAIN_LOC_BENDING_BEAM)) {
-    // mI = new BEM_StrainLoc_BendingBeam(); }
-    // if
-    // (Solver.getProblem().equals(ModelSelector.BEM_STRAIN_LOC_NOTCHED_3P_BENDING_BEAM))
-    // { mI = new BEM_StrainLoc_Notched3PointBendingBeam(); }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX00)) {
-      mI = new BemCsdaEx00();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX01)) {
-      mI = new BemCsdaEx01();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX02)) {
-      mI = new BemCsdaEx02();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX03)) {
-      mI = new BemCsdaEx03();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX04)) {
-      mI = new BemCsdaEx04();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX05)) {
-      mI = new BemCsdaEx05();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX06)) {
-      mI = new BemCsdaEx06();
-    }
-    // if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX06_b)) { mI = new
-    // BEM_CSDA_ex06_b(); }
-    // if (Solver.getProblem().equals(ModelSelector.BEM_L_PANEL)) { mI = new
-    // BEM_LPanel(); }
-    // if
-    // (Solver.getProblem().equals(ModelSelector.BEM_BENDING_WITH_PRE_STRESS)) {
-    // mI = new BEM_BendingWithPreStress(); }
-
-    // ----------------------------------------------------------------
-
-    if (Solver.getProblem().equals(ModelSelector.BEM_I_TUNNEL1)) {
-      mI = new BemITunnel1();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL)) {
-      mI = new Bem4ICircularTunnel();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL_4)) {
-      mI = new BemICircularTunnel4();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL_REGIONSWELLING)) {
-      mI = new BemICircularTunnelRegionSwelling();
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_POTENTIAL_3D_BAR)) {
+      modI = new BemPotential3DBar();
     }
 
     // ----------------------------------------------------------------
 
-    if (Solver.getProblem().equals(ModelSelector.BEM_3D_RECTANGULAR_STRIP_8)) {
-      mI = new Bem3DRectangularStrip8();
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_1)) {
+      modI = new BemPerfuratedStrip1();
     }
-    if (Solver.getProblem().equals(ModelSelector.BEM_3D_PERFORATED_STRIP_8)) {
-      mI = new Bem3DPerforatedStrip8();
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_I)) {
+      modI = new BemPerfuratedStrip2AreaMeshingType1();
     }
-    if (Solver.getProblem().equals(ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4)) {
-      mI = new Bem3DPressurizedCylinder4();
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II)) {
+      modI = new BemPerfuratedStrip2AreaMeshingType2();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_4)) {
+      modI = new BemPerfuratedStrip4();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_1)) {
+      modI = new BemRectangularStrip1();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_2)) {
+      modI = new BemRectangularStrip2();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_4)) {
+      modI = new BemRectangularStrip4();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_NOTCHED_RECTANGULAR_STRIP_4)) {
+      modI = new BemNotchedRectangularStrip4();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_PRESSURIZED_CYLINDER_4)) {
+      modI = new BemPressurizedCylinder4();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_STRIP_MULTIPLE_HOLES_4)) {
+      modI = new BemStripMultipleHoles4();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_VNOTCHED_STRIP_2)) {
+      modI = new BemVNotchedStrip2();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_MODELVI)) {
+      modI = new BemModel6();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_MODELIX)) {
+      modI = new BemModel9();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_TENSION_TEST_SPECIMEN_4)) {
+      modI = new BemTensionTestSpecimen4();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_DAMAGED_BEAM)) {
+      modI = new BemDamagedBeam();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_2D_BEAM1)) {
+      modI = new Bem2DBeam1();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_2D_BEAM2)) {
+      modI = new Bem2DBeam2();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3POINT_BENDING_BEAM)) {
+      modI = new BemThreePointBending();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_L_PANEL)) {
+      modI = new BemLPanel();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_SIMPLE_BEAM)) {
+      modI = new BemSimpleBeam();
     }
 
     // ----------------------------------------------------------------
 
-    if (mI == null) {
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_I_TUNNEL1)) {
+      modI = new BemITunnel1();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL)) {
+      modI = new Bem4ICircularTunnel();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL_4)) {
+      modI = new BemICircularTunnel4();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL_REGIONSWELLING)) {
+      modI = new BemICircularTunnelRegionSwelling();
+    }
+
+    // ----------------------------------------------------------------
+
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_RECTANGULAR_STRIP_8)) {
+      modI = new Bem3DRectangularStrip8();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_PERFORATED_STRIP_8)) {
+      modI = new Bem3DPerforatedStrip8();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4)) {
+      modI = new Bem3DPressurizedCylinder4();
+    }
+
+    // ----------------------------------------------------------------
+
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_PETERSSON1981)) {
+      modI = new BemCsdaPetersson1981();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982)) {
+      modI = new BemCsdaArreaIngraffea1982();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_SHI2000)) {
+      modI = new BemCsdaShi2000();
+    }
+
+    // ----------------------------------------------------------------
+
+    if (modI == null) {
       throw new UnsupportedOperationException("\n\nUndefined model for BEM analysis. \n\n");
     }
 
-    mI.create(model, solution, discretizationFactor, sFactor);
+    long startTime = System.currentTimeMillis();
+    
+    BemModel model = null;
+    
+    if (SolverPreDefinedModel.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+      model = new NonLocalBemModel();
+    } else if (SolverPreDefinedModel.getConstitutiveModelType().equals(ConstModelType.LOCAL)) {
+      model = new BemModel();
+    }
+
+    modI.create(model, solution, discretizationFactor, sfactor);
+
+    long endTime = System.currentTimeMillis();
+    float seconds = (endTime - startTime) / 1000F;
 
     // ----------------------------------------------------------------
 
     BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
 
-    pd.setFirstBIE(Solver.getFirstBie().toString(), Solver.getFirstBieBoundaryFormulation().toString(),
-        Solver.getFirstBieDomainFormulation().toString());
-    pd.setSecondBIE(Solver.getSecondBie().toString(), Solver.getSecondBieBoundaryFormulation().toString(),
-        Solver.getSecondBieDomainFormulation().toString());
-    pd.setInitialFieldLabel(Solver.getNonLinearInitialField());
+    pd.setFirstBie(SolverPreDefinedModel.getFirstBie().toString(), SolverPreDefinedModel.getFirstBieBoundaryFormulation().toString(), SolverPreDefinedModel.getFirstBieDomainFormulation().toString());
 
-    String pdLabel = BemProblemDriver.class.getSimpleName() + "."
-        + pd.getFundamentalSolution().getClass().getSimpleName() + "." + Solver.getFirstBie() + "."
-        + Solver.getFirstBieBoundaryFormulation() + "." + Solver.getFirstBieDomainFormulation();
+    pd.setSecondBie(SolverPreDefinedModel.getSecondBie().toString(), SolverPreDefinedModel.getSecondBieBoundaryFormulation().toString(), SolverPreDefinedModel.getSecondBieDomainFormulation().toString());
+    pd.setInitialFieldLabel(SolverPreDefinedModel.getNonLinearInitialField());
 
-    if (!Solver.getSecondBie().equals(BemProblemDriver.NONE)) {
-      pdLabel += "." + Solver.getSecondBie() + "." + Solver.getSecondBieBoundaryFormulation() + "."
-          + Solver.getSecondBieDomainFormulation() + "." + Solver.getNonLinearInitialField();
+    String pdLabel = BemProblemDriver.class.getSimpleName() + "." + pd.getFundamentalSolution().getClass().getSimpleName() + "." + SolverPreDefinedModel.getFirstBie() + "." + SolverPreDefinedModel.getFirstBieBoundaryFormulation()
+        + "." + SolverPreDefinedModel.getFirstBieDomainFormulation();
+
+    if (!SolverPreDefinedModel.getSecondBie().equals(BemProblemDriver.NONE)) {
+      pdLabel += "." + SolverPreDefinedModel.getSecondBie() + "." + SolverPreDefinedModel.getSecondBieBoundaryFormulation() + "." + SolverPreDefinedModel.getSecondBieDomainFormulation() + "." + SolverPreDefinedModel.getNonLinearInitialField();
     }
 
     pd.setLabel(pdLabel);
 
     // ----------------------------------------------------------------
 
-    long endTime = System.currentTimeMillis();
-    float seconds = (endTime - startTime) / 1000F;
-    if (Solver.getPrint()) {
-      System.out
-          .print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n");
+    if (SolverPreDefinedModel.getPrint()) {
+      System.out.print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n");
     }
 
     return model;

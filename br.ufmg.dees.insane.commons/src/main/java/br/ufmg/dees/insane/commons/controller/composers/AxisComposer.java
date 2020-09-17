@@ -49,12 +49,10 @@ public class AxisComposer implements Composable {
 
   private IView view;
   private AxisVisualizable axisVisualizable;
-  // private ArrayList<Draw> axis = new ArrayList<Draw>();
   public static final String AXIS_COMPOSER = "AXIS_COMPOSER";
 
   /**
-   * The Constructor method for this class.
-   * 
+   * The Constructor method for this class. 
    * @param view The view
    */
   public AxisComposer(IView view) {
@@ -64,33 +62,9 @@ public class AxisComposer implements Composable {
 
   @Override
   public void compose() {
-    // axis = new ArrayList<Draw>();
-    // double x, y, z;
-    //
-    // if (view.getViewStateJOGL().getAxisAtBaricenter()) {
-    // x = view.getControllerJOGL().getBarycenter().getCoords().getX();
-    // y = view.getControllerJOGL().getBarycenter().getCoords().getY();
-    // z = view.getControllerJOGL().getBarycenter().getCoords().getZ();
-    // } else {
-    // x = view.getViewStateJOGL().getAxisXPosition();
-    // y = view.getViewStateJOGL().getAxisYPosition();
-    // z = view.getViewStateJOGL().getAxisZPosition();
-    // }
-    //
-    // IPoint3d pt = new IPoint3d(x, y, z);
-    //
-    // AxisDrawLocal axisDraw = new AxisDrawLocal(pt, this.view, pt);
-    // axis.add(axisDraw);
   }
 
   public void draw(Graphics2D g) {
-    // ListIterator<Draw> pts = axis.listIterator();
-    // while (pts.hasNext()) {
-    // AxisDrawLocal ed = (AxisDrawLocal) pts.next();
-    // ed.setScale(view.getViewState().getAxisMarkSize());
-    // ed.draw(g);
-    // }
-
   }
 
   @Override
@@ -98,12 +72,16 @@ public class AxisComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+    
+  }
+  
+  @Override
   public void selectAll() {
   }
 
   /**
    * Verifies if any draw contains a given point.
-   * 
    * @param p2d The given point
    * @return true if contains and false if else
    */
@@ -112,13 +90,13 @@ public class AxisComposer implements Composable {
   }
 
   @Override
-  public String getLabel() {
-    return AxisComposer.AXIS_COMPOSER;
-  }
-
-  @Override
   public boolean contains(IPoint3d arg0) {
     return false;
+  }
+  
+  @Override
+  public String getLabel() {
+    return AxisComposer.AXIS_COMPOSER;
   }
 
   @Override
@@ -155,11 +133,6 @@ public class AxisComposer implements Composable {
   }
 
   @Override
-  public void select(IPoint3d p) {
-
-  }
-
-  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 
   }
@@ -171,7 +144,6 @@ public class AxisComposer implements Composable {
 
   /**
    * Return the IViewJOGL.
-   * 
    * @return the view the IViewJOGL.
    */
   public IView getView() {
@@ -180,10 +152,10 @@ public class AxisComposer implements Composable {
 
   /**
    * Set the IViewJOGL to view.
-   * 
    * @param view the view to set
    */
   public void setView(IView view) {
     this.view = view;
   }
+  
 }

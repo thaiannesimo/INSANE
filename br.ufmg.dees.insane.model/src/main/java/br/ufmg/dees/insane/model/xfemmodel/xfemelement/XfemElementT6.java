@@ -49,8 +49,8 @@ import java.util.ListIterator;
 import java.util.Map;
 
 /**
+ * XfemElementT6.
  * @author Kelson Wolff
- * 
  */
 public class XfemElementT6 extends XfemTriangular {
 
@@ -60,11 +60,10 @@ public class XfemElementT6 extends XfemTriangular {
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public XfemElementT6() {
     super();
-    // TODO Auto-generated constructor stub
   }
 
   @Override
@@ -78,13 +77,10 @@ public class XfemElementT6 extends XfemTriangular {
   }
 
   @Override
-  public ArrayList<ElementNode> getCCWIncidence() {
-    // setting aside initial node from XFEMElement incidence. Initial node
-    // is picked up
-    // like follows: the initial node is sorted if it has minor "x"
-    // coordinate between
-    // all nodes from incidence. If more than one node has equal minor "x"
-    // coordinate
+  public ArrayList<ElementNode> getCcwIncidence() {
+    // setting aside initial node from XFEMElement incidence. Initial node is picked up
+    // like follows: the initial node is sorted if it has minor "x" coordinate between
+    // all nodes from incidence. If more than one node has equal minor "x" coordinate
     // the selected initial node with minor "y" coordinate is taken.
 
     int nbNodes = this.getNbNodes();
@@ -126,14 +122,12 @@ public class XfemElementT6 extends XfemTriangular {
     }
 
     ccwIncidence.add(initialNode);
-    IVector iNodeVector = new IVector(initialNode.getCoords());
 
     double xCentroid = 0.0;
     double yCentroid = 0.0;
     double zCentroid = 0.0;
 
-    // create the centroid (elementCentroid) of the points/nodes of the
-    // element
+    // create the centroid (elementCentroid) of the points/nodes of the element
 
     auxNodes = auxIncidence.listIterator();
     while (auxNodes.hasNext()) {
@@ -142,11 +136,11 @@ public class XfemElementT6 extends XfemTriangular {
       yCentroid += auxNo.getY();
       zCentroid += auxNo.getZ();
     }
-    IPoint3d elementCentroid = new IPoint3d(xCentroid / (double) nbNodes, yCentroid / (double) nbNodes,
-        zCentroid / (double) nbNodes);
+    IPoint3d elementCentroid = new IPoint3d(xCentroid / (double) nbNodes, yCentroid / (double) nbNodes, zCentroid / (double) nbNodes);
     IVector centroidVector = new IVector(elementCentroid.getCoords());
     IVector auxCentroidVector = new IVector(3);
     auxCentroidVector.zero();
+    IVector iNodeVector = new IVector(initialNode.getCoords());
     auxCentroidVector.sub(iNodeVector, centroidVector);
     IVector refVector = new IVector(auxCentroidVector);
 
@@ -185,11 +179,11 @@ public class XfemElementT6 extends XfemTriangular {
   }
 
   @Override
-  public String[] getCCWIncidenceString() {
+  public String[] getCcwIncidenceString() {
 
     int i = 0;
     String[] ccwIncid = new String[this.getNbNodes()];
-    ArrayList<ElementNode> inciden = this.getCCWIncidence();
+    ArrayList<ElementNode> inciden = this.getCcwIncidence();
     ArrayList<ElementNode> incid = new ArrayList<ElementNode>();
     incid.addAll(inciden);
     ListIterator<ElementNode> nodes = incid.listIterator();
@@ -219,8 +213,8 @@ public class XfemElementT6 extends XfemTriangular {
   }
 
   @Override
-  public void setCCWIncidence() {
-    ArrayList<ElementNode> inciden = this.getCCWIncidence();
+  public void setCcwIncidence() {
+    ArrayList<ElementNode> inciden = this.getCcwIncidence();
     ArrayList<ElementNode> incid = new ArrayList<ElementNode>();
     incid.addAll(inciden);
     this.setIncidence(incid);
@@ -228,11 +222,9 @@ public class XfemElementT6 extends XfemTriangular {
 
   /**
    * Gets the area of this Element.
-   * 
    * @return Returns the area of this Element.
    */
   public double getMyArea() {
-    // TODO Auto-generated method stub
     // this.setCCWIncidence();
     IMatrix area = new IMatrix(3, 3);
     ListIterator<double[]> coordsList = this.getNodalCoords().listIterator();
@@ -252,12 +244,11 @@ public class XfemElementT6 extends XfemTriangular {
     area.setElement(0, 2, 1.0);
     area.setElement(1, 2, 1.0);
     area.setElement(2, 2, 1.0);
-    return (0.5 * area.determinantLU());
+    return (0.5 * area.determinantLu());
   }
 
   @Override
   public XfemElement cloneMyself() {
-    // TODO Auto-generated method stub
     XfemElement clone = new XfemElementT6();
 
     clone.setUpdated(this.isUpdated());
@@ -306,7 +297,6 @@ public class XfemElementT6 extends XfemTriangular {
 
   @Override
   public List<XfemElementNode> getMyCorners() {
-    // TODO Auto-generated method stub
     List<XfemElementNode> corners = new ArrayList<XfemElementNode>();
     List<ElementNode> nodes = this.getIncidence();
     corners.add(0, (XfemElementNode) nodes.get(0));
@@ -317,16 +307,13 @@ public class XfemElementT6 extends XfemTriangular {
 
   @Override
   public double computeAreaAboveEnrItem(EnrichmentItem enrItem) {
-    // TODO Auto-generated method stub
-    // The enrItem splits Tri_U into two portions : compute the area of the
-    // portion above the enrItem.
+    // The enrItem splits Tri_U into two portions : compute the area of the portion above the enrItem.
     double a = 0.0;
 
     Map<String, List<List<IPoint3d>>> triMap = this.partitionMySelfInGlobalCoords();
 
     if (!triMap.isEmpty()) {
-      List<List<IPoint3d>> triAboveCrack = ((HashMap<String, List<List<IPoint3d>>>) triMap)
-          .get("SubTrianglesCoordsAbove");
+      List<List<IPoint3d>> triAboveCrack = ((HashMap<String, List<List<IPoint3d>>>) triMap).get("SubTrianglesCoordsAbove");
 
       IMatrix areaTri = new IMatrix(3, 3);
 
@@ -345,19 +332,19 @@ public class XfemElementT6 extends XfemTriangular {
         areaTri.setElement(1, 2, 1.0);
         areaTri.setElement(2, 2, 1.0);
 
-        a += 0.5 * areaTri.determinantLU();
+        a += 0.5 * areaTri.determinantLu();
       }
     } else {
       CrackTip cTip = (CrackTip) enrItem;
       // Crack point and cracked surface normal vector
       double[] point = new double[3];
-      double[] normal = new double[3];
       CrackInterior cInt = (CrackInterior) cTip.getMyCrackInterior();
       IPoint3d oldTip = this.getMyCrackFirstPoint();
       point[0] = oldTip.getX();
       point[1] = oldTip.getY();
       point[2] = oldTip.getZ();
       IVector cartNormal = this.getMyCrackNormalVector();
+      double[] normal = new double[3];
       normal[0] = cartNormal.getElement(0);
       normal[1] = cartNormal.getElement(1);
       normal[2] = 0.0;
@@ -391,8 +378,7 @@ public class XfemElementT6 extends XfemTriangular {
 
   @Override
   public boolean isCombinable(AnalysisModel a) {
-    if (a instanceof Plane || a instanceof PolarPlane || a instanceof KirchhoffPlate
-        || a instanceof ReissnerMindlinPlate) {
+    if (a instanceof Plane || a instanceof PolarPlane || a instanceof KirchhoffPlate || a instanceof ReissnerMindlinPlate) {
       return true;
     }
     return false;
@@ -401,24 +387,6 @@ public class XfemElementT6 extends XfemTriangular {
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
     // TODO Auto-generated method stub
-
   }
 
-  @Override
-  public ArrayList<ElementNode> getCcwIncidence() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String[] getCcwIncidenceString() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void setCcwIncidence() {
-    // TODO Auto-generated method stub
-    
-  }
 }

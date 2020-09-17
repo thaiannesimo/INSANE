@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
+import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 import java.awt.geom.GeneralPath;
@@ -91,17 +92,21 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
-   * The method fill a face through their vertices and the face id and put it in
-   * the planar subdivision. Edges list of the face are filled, as well as the
-   * half-Edges list and Loops list. At last the face is added in the model.
-   * 
+   * The method fill a face through their vertices and the face id and put it in the planar subdivision. Edges list of the face are filled, as well as
+   * the half-Edges list and Loops list. At last the face is added in the model.
+   * @param this data structure.
    * @param vertices The List of vertices of this face.
    * @param faceId The identification of this face.
+   * @param solid heds.
    */
-  public void fillModelFromAFace(LinkedList<Vertex> vertices, String faceId) {
+  // Nao vai representar aramdura discreta na HEDS - isso deve ser corrigido diferenciando o elemento que deve ser inserido mesmo que replicando
+  // arestas
+  // por exemplo, pode ser feito via atributo do xml ou uma nova tag.
+  public void fillModelFromAFace(LinkedList<Vertex> vertices, String faceId, Solid solid) {
+    int edgesIDcounter = this.getEdgesList().size() + 1;
+
     int i;
     Edge edge;
-    HalfEdge he;
     // a loop is created
     Loop loop = new Loop(faceId);
     // this for creates the edges and halfeEdges and add them to the model.
@@ -110,112 +115,163 @@ public class HalfEdgeDataStructure implements Serializable {
       // vertex and put it
       // on the list.
       // If it doesn't just put it on the list.
-      if (this.checkVertex(vertices.get(i), this.getVerticesList())) {
-        Vertex v = (this.searchVertex(vertices.get(i), this.getVerticesList()));
+      if (checkVertexByIndex(vertices.get(i), this.getVerticesList())) {
+        Vertex v = (searchVertexByIndex(vertices.get(i), this.getVerticesList()));
         int cont = vertices.indexOf(vertices.get(i));
         vertices.remove(vertices.get(i));
         vertices.add(cont, v);
       } else {
         this.getVerticesList().add(vertices.get(i));
       }
-      // Starts creeating the data structure
+      // Starts creating the data structure
       if ((i + 1) == vertices.size()) {
-        // A edge is create.
-        edge = new Edge(vertices.get(i), vertices.getFirst());
+        Vertex vs = vertices.get(i);
+        Vertex ve = vertices.getFirst();
+
         // Check if the edge exist. If it does, search the respective
         // edge and put it on the
         // list.
         // If it doesn't create the edge and put it on the list.
-        if (this.checkEdge(edge, this.getEdgesList())) {
-          edge = this.searchEdge(edge, this.getEdgesList());
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          // The halfEdegs are created and add in the loop list of
+        if (checkEdge(vs, ve, this.getEdgesList())) {
+          // The halfEdegs are added in the loop list of
           // this face.
-          loop.getHalfEdgeList().add(he);
+          // if vs==edge.vs the edges are in the same direction,
+          // which is from vs to ve, so the half-edge left is the one
+          // that should be set in the face loop.
+          // else vs==edge.ve the edges are in the oposite direction,
+          // which is from ve to vs, so the half-edge right is the one
+          // that should be set in the face loop
+          edge = searchEdge(vs, ve, this.getEdgesList());
+          if (vs.getId().equals(edge.getVStart().getId())) {
+            edge.getLeftHalfEdge().setLoop(loop);
+            loop.getHalfEdgeList().add(edge.getLeftHalfEdge());
+          } else if (vs.getId().equals(edge.getVEnd().getId())) {
+            edge.getRightHalfEdge().setLoop(loop);
+            loop.getHalfEdgeList().add(edge.getRightHalfEdge());
+          }
         } else {
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          loop.getHalfEdgeList().add(he);
+          edge = new Edge(edgesIDcounter + "", vs, ve);
+          edgesIDcounter++;
+          edge.getLeftHalfEdge().setLoop(loop);
+          loop.getHalfEdgeList().add(edge.getLeftHalfEdge());
+          solid.getEdgesList().add(edge);
           this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
         }
       } else {
-        edge = new Edge(vertices.get(i), vertices.get(i + 1));
-        if (this.checkEdge(edge, this.getEdgesList())) {
-          edge = this.searchEdge(edge, this.getEdgesList());
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          loop.getHalfEdgeList().add(he);
+        Vertex vs = vertices.get(i);
+        Vertex ve = vertices.get(i + 1);
+        if (checkEdge(vs, ve, this.getEdgesList())) {
+          // The halfEdegs are added in the loop list of
+          // this face.
+          // if vs==edge.vs the edges are in the same direction,
+          // which is from vs to ve, so the half-edge left is the one
+          // that should be set in the face loop.
+          // else vs==edge.ve the edges are in the oposite direction,
+          // which is from ve to vs, so the half-edge right is the one
+          // that should be set in the face loop
+          edge = searchEdge(vs, ve, this.getEdgesList());
+          if (vs.getId().equals(edge.getVStart().getId())) {
+            edge.getLeftHalfEdge().setLoop(loop);
+            loop.getHalfEdgeList().add(edge.getLeftHalfEdge());
+          } else if (vs.getId().equals(edge.getVEnd().getId())) {
+            edge.getRightHalfEdge().setLoop(loop);
+            loop.getHalfEdgeList().add(edge.getRightHalfEdge());
+          }
         } else {
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          loop.getHalfEdgeList().add(he);
+          edge = new Edge(edgesIDcounter + "", vs, ve);
+          edgesIDcounter++;
+          edge.getLeftHalfEdge().setLoop(loop);
+          loop.getHalfEdgeList().add(edge.getLeftHalfEdge());
+          solid.getEdgesList().add(edge);
           this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
         }
       }
 
     }
     Face face = new Face(faceId, loop);
+    face.setSolid(solid);
     loop.setFace(face);
-    this.getFacesList().add(new Face(faceId, loop));
-    this.facesList.add(face);
+    solid.getFacesList().add(face);
+    this.getFacesList().add(face);
+//    System.out.println( this.getEdgesList().size());
   }
-
+  
   /**
-   * The method check if an edges exist in a linkedlist.
-   * 
-   * @param edge The edge.
-   * @param edgesList The linkedList.
-   * @return compare true or false.
+   * Returns the vertex.
+   * @param solid The heds.
+   * @param id The vertex identification.
+   * @return the specified vertex
    */
-  public boolean checkEdge(Edge edge, LinkedList<Edge> edgesList) {
-    boolean compare = false;
-    ListIterator<Edge> itr = edgesList.listIterator();
-    while (itr.hasNext()) {
-      Edge ed = itr.next();
-      if (ed.getVStart().getId().equals(edge.getVStart().getId())
-          && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
-        return true;
-      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId())
-          && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
-        return true;
-      } else {
-        continue;
+  public Vertex getVertexByIndex(String id, Solid solid) {
+    int index = Integer.parseInt(id) - 1;
+    return solid.getVerticesList().get(index);
+  }
+  
+  /**
+   * Returns the vertex.
+   * @param solid The heds.
+   * @param id The vertex identification.
+   * @return the specified vertex
+   */
+  public Vertex getVertexByLabel(String id, Solid solid) {
+    Vertex v = new Vertex();
+    for (int i = 0; i < solid.getVerticesList().size(); i++) {
+      if (id.equals((solid.getVerticesList().get(i)).getId())) {
+        v = (solid.getVerticesList().get(i));
       }
     }
-    return compare;
+    return v;
   }
 
   /**
-   * The method search in a linkedList an edge equals to the edge passed as
-   * parameter and return it.
-   * 
-   * @param edge The edge.
-   * @param edgesList The linkedList.
-   * @return The edge founded.
+   * Returns the vertex.
+   * @param vertices the vertices list.
+   * @param id The vertex identification.
+   * @return the specified vertex
    */
-  public Edge searchEdge(Edge edge, LinkedList<Edge> edgesList) {
-    Edge edgeReturn = edge;
-    ListIterator<Edge> itr = edgesList.listIterator();
-    while (itr.hasNext()) {
-      Edge ed = itr.next();
-      if (ed.getVStart().getId().equals(edge.getVStart().getId())
-          && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
-        edgeReturn = ed;
-      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId())
-          && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
-        edgeReturn = ed;
-      }
-    }
-    return edgeReturn;
+  public Vertex getVertexByIndex(LinkedList<Vertex> vertices, String id) {
+    int index = Integer.parseInt(id) - 1;
+    return vertices.get(index);
   }
+  
+  public Vertex getVertexByLabel(LinkedList<Vertex> vertices, String id) {
+  Vertex v = null;
+  for (int i = 0; i < vertices.size(); i++) {
+    if (id.equals(vertices.get(i).getId())) {
+      v = vertices.get(i);
+    }
+  }
+  return v;
+}
 
   /**
-   * The method check if a vertex exist in a linkedList.
-   * 
+   * The method check if a vertex exist in a linkedList. If they are equals return true if are not return false.
    * @param vertex The vertex.
    * @param verticesList The linkedList
    * @return compare true or false.
    */
-  public boolean checkVertex(Vertex vertex, LinkedList<Vertex> verticesList) {
+  public boolean checkVertexByIndex(Vertex vertex, LinkedList<Vertex> verticesList) {
+    boolean compare = false;
+    if (verticesList != null && verticesList.size()>0) {
+      int index = Integer.parseInt(vertex.getId())-1;
+      if(verticesList.size()>index) {
+        Vertex vl = verticesList.get(index);
+        if (vertex.getId().equals(vl.getId())) {
+          compare = true;
+        }
+      }
+    }
+    
+    return compare;
+  }
+  
+  /**
+   * The method check if a vertex exist in a linkedList. If they are equals return true if are not return false.
+   * @param vertex The vertex.
+   * @param verticesList The linkedList
+   * @return compare true or false.
+   */
+  public boolean checkVertexByLabel(Vertex vertex, LinkedList<Vertex> verticesList) {
     boolean compare = false;
     ListIterator<Vertex> itr = verticesList.listIterator();
     while (itr.hasNext()) {
@@ -230,14 +286,25 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
-   * The method search in a linkedList a vertex equals to the vertex passed as
-   * parameter and return it.
-   * 
+   * The method search in a linkedList a vertex equals to the vertex passed as parameter.
    * @param vertex The vertex
    * @param verticesList The linkedList
    * @return The vertex founded
    */
-  public Vertex searchVertex(Vertex vertex, LinkedList<Vertex> verticesList) {
+  public Vertex searchVertexByIndex(Vertex vertex, LinkedList<Vertex> verticesList) {
+    int index = Integer.parseInt(vertex.getId()) - 1;
+    Vertex v = verticesList.get(index);
+    return v;
+  }
+  
+  
+  /**
+   * The method search in a linkedList a vertex equals to the vertex passed as parameter.
+   * @param vertex The vertex
+   * @param verticesList The linkedList
+   * @return The vertex founded
+   */
+  public Vertex searchVertexByLabel(Vertex vertex, LinkedList<Vertex> verticesList) {
     Vertex v = new Vertex();
     ListIterator<Vertex> itr = verticesList.listIterator();
     while (itr.hasNext()) {
@@ -248,7 +315,191 @@ public class HalfEdgeDataStructure implements Serializable {
         continue;
       }
     }
-    return null;
+    return v;
+  }
+  
+  
+  /**
+   * The method check if an edges exist in a linkedlist. If they are equals return true if are not return false.
+   * @param edge The edge.
+   * @param edgesList The linkedList.
+   * @return compare true or false.
+   */
+  public boolean checkEdge(Vertex vs, Vertex ve, LinkedList<Edge> edgesList) {
+    boolean compare = false;
+    ListIterator<Edge> itr = edgesList.listIterator();
+    while (itr.hasNext()) {
+      Edge ed = itr.next();
+      if (ed.getVStart().getId().equals(vs.getId()) && ed.getVEnd().getId().equals(ve.getId())) {
+        return true;
+      } else if (ed.getVStart().getId().equals(ve.getId()) && ed.getVEnd().getId().equals(vs.getId())) {
+        return true;
+      } else {
+        continue;
+      }
+    }
+    return compare;
+    
+  }
+
+  /**
+   * The method check if an edges exist in a linkedlist. If they are equals return true if are not return false.
+   * @param edge The edge.
+   * @param edgesList The linkedList.
+   * @return compare true or false.
+   */
+  public boolean checkEdgeByIndex(Edge edge, LinkedList<Edge> edgesList) {
+    boolean compare = false;
+    if (edgesList != null && edgesList.size()>0) {
+      int index = Integer.parseInt(edge.getId())-1;
+      if(edgesList.size()>index) {
+        Edge el = edgesList.get(index);
+        if (edge.getId().equals(el.getId())) {
+          compare = true;
+        }
+      }
+    }
+    return compare;
+  }
+  
+  /**
+   * The method check if an edges exist in a linkedlist. If they are equals return true if are not return false.
+   * @param edge The edge.
+   * @param edgesList The linkedList.
+   * @return compare true or false.
+   */
+  public boolean checkEdgeByLabel(Edge edge, LinkedList<Edge> edgesList) {
+    boolean compare = false;
+    ListIterator<Edge> itr = edgesList.listIterator();
+    while (itr.hasNext()) {
+      Edge ed = itr.next();
+      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
+        return true;
+      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
+        return true;
+      } else {
+        continue;
+      }
+    }
+    return compare;
+  }
+
+  /**
+   * The method search in a linkedList an edge equals to the edge passed as parameter.
+   * @param edge The edge.
+   * @param edgesList The linkedList.
+   * @return The edge founded.
+   */
+  public Edge searchEdge(Vertex vs, Vertex ve, LinkedList<Edge> edgesList) {
+    Edge edgeReturn = null;
+    ListIterator<Edge> itr = edgesList.listIterator();
+    while (itr.hasNext()) {
+      Edge ed = itr.next();
+      if (ed.getVStart().getId().equals(vs.getId()) && ed.getVEnd().getId().equals(ve.getId())) {
+        edgeReturn = ed;
+      } else if (ed.getVStart().getId().equals(ve.getId()) && ed.getVEnd().getId().equals(vs.getId())) {
+        edgeReturn = ed;
+      }
+    }
+    return edgeReturn;
+  }
+  
+  /**
+   * The method search in a linkedList an edge equals to the edge passed as parameter.
+   * This method consider that the position in the array is the same of the edges label.
+   * This consideration is computational more efficient than search by the label ina general way 
+   * @param edge The edge.
+   * @param edgesList The linkedList.
+   * @return The edge founded.
+   */
+  public Edge searchEdgeByIndex(Edge edge, LinkedList<Edge> edgesList) {
+    int index = Integer.parseInt(edge.getId())-1;
+    Edge edgeReturn = edgesList.get(index);
+    return edgeReturn;
+  }
+  
+  /**
+   * The method search in a linkedList an edge equals to the edge passed as parameter.
+   * @param edge The edge.
+   * @param edgesList The linkedList.
+   * @return The edge founded.
+   */
+  public Edge searchEdgeByLabel(Edge edge, LinkedList<Edge> edgesList) {
+    Edge edgeReturn = edge;
+    ListIterator<Edge> itr = edgesList.listIterator();
+    while (itr.hasNext()) {
+      Edge ed = itr.next();
+      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
+        edgeReturn = ed;
+      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
+        edgeReturn = ed;
+      }
+    }
+    return edgeReturn;
+  }
+  
+  
+  /**
+   * fillModelFromAReplacedFace.
+   * @param vertices vertices
+   * @param faceId faceId
+   * @param conta conta
+   */
+  public void fillModelFromAReplacedFace2k(LinkedList<Vertex> vertices, String faceId, int conta) {
+    int i;
+    Edge edge;
+    HalfEdge he;
+    // a loop is created
+    Loop loop = new Loop(faceId);
+    // this for creates the edges and halfeEdges and add them to the model.
+    for (i = 0; i < vertices.size(); i++) {
+      // Check if the vertice was added. If it does, search the respective
+      // vertex and put it on the list.
+      // If it doesn't just put it on the list.
+      if (this.checkVertexByIndex(vertices.get(i), this.getVerticesList())) {
+        Vertex v = (this.searchVertexByIndex(vertices.get(i), this.getVerticesList()));
+        int cont = vertices.indexOf(vertices.get(i));
+        vertices.remove(vertices.get(i));
+        vertices.add(cont, v);
+      } else {
+        this.getVerticesList().add(vertices.get(i));
+      }
+      // Starts creeating the data structure
+      if ((i + 1) == vertices.size()) {
+        // A edge is create.
+        edge = new Edge(vertices.get(i), vertices.getFirst());
+        // Check if the edge exist. If it does, search the respective edge and
+        // put it on the list.
+        // If it doesn't create the edge and put it on the list.
+        if (this.checkEdgeByIndex(edge, this.getEdgesList())) {
+          edge = this.searchEdgeByIndex(edge, this.getEdgesList());
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          // The halfEdegs are created and add in the loop list of this face.
+          loop.getHalfEdgeList().add(he);
+        } else {
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          loop.getHalfEdgeList().add(he);
+          this.getEdgesList().add(edge);
+          this.edgesList.add(edge);
+        }
+      } else {
+        edge = new Edge(vertices.get(i), vertices.get(i + 1));
+        if (this.checkEdgeByIndex(edge, this.getEdgesList())) {
+          edge = this.searchEdgeByIndex(edge, this.getEdgesList());
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          loop.getHalfEdgeList().add(he);
+        } else {
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          loop.getHalfEdgeList().add(he);
+          this.getEdgesList().add(edge);
+          this.edgesList.add(edge);
+        }
+      }
+
+    }
+    Face face = new Face(faceId, loop);
+    loop.setFace(face);
+    this.facesList.set(conta, face);
   }
 
   /**
@@ -268,6 +519,23 @@ public class HalfEdgeDataStructure implements Serializable {
       }
     }
     return aux;
+  }
+
+  /**
+   * Return the face which the informed vertex belongs to.
+   * @param vertex a vertex
+   * @return a face
+   */
+  public Face getFace(Vertex vertex) {
+    Face face = null;
+    boolean isinside = false;
+    ListIterator<Face> faces = this.facesList.listIterator();
+    while (faces.hasNext() && !isinside) {
+      face = faces.next();
+      isinside = vertex.isInsideWn(face);
+    }
+
+    return face;
   }
 
   /**
@@ -305,14 +573,113 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
+   * Returns the half edges that will form the face.
+   * 
+   * @param edgeList a list of face's edges.
+   * @return heList
+   */
+  public LinkedList<HalfEdge> getHalfEdges(ArrayList<Edge> edgeList) {
+
+    // Step 1: put in order the edgeList.
+    ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
+    ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+
+    Vertex vLast = edgeList.get(0).getVStart();
+    vertexList.add(vLast);
+
+    int maxLoop = edgeList.size();
+    for (int i = 0; i < maxLoop; i++) {
+      for (int j = 0; j < edgeList.size(); j++) {
+        Edge ed = edgeList.get(j);
+
+        if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast))) {
+          if (ed.getVStart().equals(vLast)) {
+            vLast = ed.getVEnd();
+          } else {
+            vLast = ed.getVStart();
+          }
+          if (!edgeSortedList.contains(ed)) {
+            edgeSortedList.add(ed);
+          }
+          if (!vertexList.contains(vLast)) {
+            vertexList.add(vLast);
+          }
+        }
+      }
+
+      if (edgeSortedList.size() == edgeList.size()) {
+        maxLoop = i + 1;
+      }
+    }
+
+    if (vertexList.size() < edgeList.size() + 1) {
+      vertexList.add(vertexList.get(0));
+    }
+
+    // Step 2: make the half-edge list.
+    HalfEdge heL;
+    HalfEdge heR;
+    LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+    LinkedList<HalfEdge> heListTemp = new LinkedList<HalfEdge>();
+    Vertex vI;
+    Vertex vF;
+    Edge edge;
+
+    Vertex v1 = vertexList.get(0);
+    Vertex v2 = vertexList.get(1);
+    Vertex v3 = vertexList.get(2);
+
+    double deter = ComputationalGeometry.crossProductAtVectorPlane(v1, v2, v3);
+
+    int size = vertexList.size() - 1;
+
+    for (int i = 0; i < size; i++) {
+      vI = vertexList.get(i);
+      vF = vertexList.get(i + 1);
+
+      for (int j = 0; j < edgeSortedList.size(); j++) {
+        edge = edgeSortedList.get(j);
+        heL = edge.getLeftHalfEdge();
+        heR = edge.getRightHalfEdge();
+
+        if (edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI)) {
+          if (deter >= 0) {
+            if (heL.getVertex().equals(vI)) {
+              heListTemp.add(heL);
+            } else {
+              heListTemp.add(heR);
+            }
+          } else {
+            if (heL.getVertex().equals(vI)) {
+              heListTemp.add(heR);
+            } else {
+              heListTemp.add(heL);
+            }
+          }
+        }
+      } // end for j
+    } // end for i
+
+    if (deter >= 0) {
+      heList = heListTemp;
+    } else {
+      Iterator<HalfEdge> itr = heListTemp.descendingIterator();
+      while (itr.hasNext()) {
+        heList.add(itr.next());
+      }
+    }
+    return heList;
+  }
+
+  /**
    * This method removes one face from the face's list.
    * 
-   * @param faceID The face to be removed.
+   * @param faceId The face to be removed.
    */
-  public void removeFace(String faceID) {
+  public void removeFace(String faceId) {
     for (int i = 0; i < this.facesList.size(); i++) {
       Face face = this.facesList.get(i);
-      if (face.getId().equals(faceID)) {
+      if (face.getId().equals(faceId)) {
         for (int j = 0; j < face.getLoopList().size(); j++) {
           for (int k = 0; k < face.getLoopList().get(j).getHalfEdgeList().size(); k++) {
             face.getLoopList().get(j).getHalfEdgeList().get(k).setLoop(null);
@@ -376,15 +743,33 @@ public class HalfEdgeDataStructure implements Serializable {
    * @return The LinkedList of edges
    */
   public LinkedList<Edge> getEdges(Vertex v) {
-    LinkedList<Edge> edgesWithVertex = new LinkedList<Edge>();
+    LinkedList<Edge> edges = new LinkedList<Edge>();
     Iterator<Edge> it1 = this.getEdgesList().iterator();
     while (it1.hasNext()) {
       Edge edge = it1.next();
       if (edge.getVStart().getId().trim().equals(v.getId().trim()) || edge.getVEnd().getId().trim().equals(v.getId())) {
-        edgesWithVertex.add(edge);
+        edges.add(edge);
       }
     }
-    return edgesWithVertex;
+    return edges;
+  }
+  
+  /**
+   * Returns a LinkedList of edges that contains an specified vertex.
+   * 
+   * @param v The vertex
+   * @return The LinkedList of edges
+   */
+  public LinkedList<Edge> getOuterEdges() {
+    LinkedList<Edge> edges = new LinkedList<Edge>();
+    Iterator<Edge> it1 = this.getEdgesList().iterator();
+    while (it1.hasNext()) {
+      Edge edge = it1.next();
+      if (edge.isOuter()) {
+        edges.add(edge);
+      }
+    }
+    return edges;
   }
 
   /**
@@ -395,10 +780,10 @@ public class HalfEdgeDataStructure implements Serializable {
    */
   public LinkedList<Vertex> getVertices(Face f) {
     LinkedList<Vertex> verticesFace = new LinkedList<Vertex>();
-    Loop loop = new Loop();
+    //Loop loop = new Loop();
     Iterator<Loop> it1 = f.getLoopList().iterator();
     while (it1.hasNext()) {
-      loop = it1.next();
+      Loop loop = it1.next();
       Iterator<HalfEdge> it2 = (loop.getHalfEdgeList()).iterator();
       while (it2.hasNext()) {
         Vertex v = it2.next().getVertex();
@@ -408,6 +793,27 @@ public class HalfEdgeDataStructure implements Serializable {
       }
     }
     return verticesFace;
+  }
+
+  /**
+   * getVertices.
+   * 
+   * @param p3dn A point to be search.
+   * @return Returns the list of the vertex that have p3dn as coordinates.
+   */
+  public ArrayList<String> getVertices(IPoint3d p3dn) {
+    ArrayList<String> vList = new ArrayList<String>();
+    ListIterator<Vertex> itr = this.getVerticesList().listIterator();
+    while (itr.hasNext()) {
+      Vertex v = itr.next();
+      IPoint3d p3de = v.getCoords();
+      if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
+        vList.add(v.getId());
+      } else if (Math.abs(p3de.getX() - p3dn.getX()) <= tolerance && Math.abs(p3de.getY() - p3dn.getY()) <= tolerance && Math.abs(p3de.getZ() - p3dn.getZ()) <= tolerance) {
+        vList.add(v.getId());
+      }
+    }
+    return vList;
   }
 
   /**
@@ -439,12 +845,10 @@ public class HalfEdgeDataStructure implements Serializable {
    */
   public LinkedList<Face> getFaces(Vertex vertex) {
     LinkedList<Face> faces = new LinkedList<Face>();
-    LinkedList<Vertex> aux = new LinkedList<Vertex>();
-
     for (int k = 0; k < this.getSolidsList().size(); k++) {
       Solid ps = this.getSolidsList().get(k);
       for (int i = 0; i < ps.getFacesList().size(); i++) {
-        aux = this.getVertices(this.getFacesList().get(i));
+        LinkedList<Vertex> aux = this.getVertices(this.getFacesList().get(i));
         for (int j = 0; j < aux.size(); j++) {
           if (aux.get(j).getId().equals(vertex.getId())) {
             faces.add(ps.getFacesList().get(i));
@@ -462,9 +866,8 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param id The id of the vertex
    * @return faces A list of face
    */
-  public LinkedList<Face> getFacesWithTheVertex(String id) {
+  public LinkedList<Face> getFaces(String id) {
     LinkedList<Face> faces = new LinkedList<Face>();
-
     Iterator<Face> itr = this.getFacesList().iterator();
     while (itr.hasNext()) {
       Face face = itr.next();
@@ -490,7 +893,7 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
-   * Returns one edge by an idetification.
+   * Returns one edge by an identification.
    * 
    * @param id The identification.
    * @return The edge founded
@@ -544,12 +947,10 @@ public class HalfEdgeDataStructure implements Serializable {
    */
   public LinkedList<Edge> getEdgesFromLoop(Loop loop) {
     LinkedList<Edge> edgesLoop = new LinkedList<Edge>();
-
     Iterator<HalfEdge> itr = loop.getHalfEdgeList().iterator();
     while (itr.hasNext()) {
       edgesLoop.add(itr.next().getEdge());
     }
-
     return edgesLoop;
   }
 
@@ -559,34 +960,21 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param edge The edge.
    * @return the list of faces.
    */
-  public ArrayList<Face> getFacesWithTheEdge(Edge edge) {
+  public ArrayList<Face> getFaces(Edge edge) {
     HalfEdge heL = edge.getLeftHalfEdge();
     HalfEdge heR = edge.getRightHalfEdge();
-
     ArrayList<Face> faceList = new ArrayList<Face>();
     LinkedList<HalfEdge> halfEdgesFace;
-
     for (int i = 0; i < this.getFacesList().size(); i++) {
       Face face = this.getFacesList().get(i);
-
       halfEdgesFace = new LinkedList<HalfEdge>();
       halfEdgesFace = this.getHalfEdges(face);
-      // if ((halfEdgesFace.contains(heL)) ||
-      // (halfEdgesFace.contains(heR))) {
-      // faceList.add(face);
-      // }
-
       for (int j = 0; j < halfEdgesFace.size(); j++) {
-        if (((halfEdgesFace.get(j).getEdge().equals(heL.getEdge()))
-            && (halfEdgesFace.get(j).getVertex().equals(heL.getVertex())))
-            || ((halfEdgesFace.get(j).getEdge().equals(heR.getEdge()))
-                && (halfEdgesFace.get(j).getVertex().equals(heR.getVertex())))) {
+        if (((halfEdgesFace.get(j).getEdge().equals(heL.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heL.getVertex()))) || ((halfEdgesFace.get(j).getEdge().equals(heR.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heR.getVertex())))) {
           faceList.add(face);
         }
       }
-
     }
-
     return faceList;
   }
 
@@ -600,6 +988,8 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
+   * setFace.
+   * 
    * @param id The face identification.
    * @param face The face.
    */
@@ -664,7 +1054,9 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
-   * @param p3dn A point to be search.
+   * Return the vertex.
+   * 
+   * @param p3dn A point to be search
    * @return Returns the vertex.
    */
   public Vertex getVertex(IPoint3d p3dn) {
@@ -675,32 +1067,11 @@ public class HalfEdgeDataStructure implements Serializable {
       if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
         return v;
       }
-      if (Math.abs(p3de.getX() - p3dn.getX()) <= tolerance && Math.abs(p3de.getY() - p3dn.getY()) <= tolerance
-          && Math.abs(p3de.getZ() - p3dn.getZ()) <= tolerance) {
+      if (Math.abs(p3de.getX() - p3dn.getX()) <= tolerance && Math.abs(p3de.getY() - p3dn.getY()) <= tolerance && Math.abs(p3de.getZ() - p3dn.getZ()) <= tolerance) {
         return v;
       }
     }
     return null;
-  }
-
-  /**
-   * @param p3dn A point to be search.
-   * @return Returns the list of the vertex that have p3dn as coordinates.
-   */
-  public ArrayList<String> getVertices(IPoint3d p3dn) {
-    ArrayList<String> vList = new ArrayList<String>();
-    ListIterator<Vertex> itr = this.getVerticesList().listIterator();
-    while (itr.hasNext()) {
-      Vertex v = itr.next();
-      IPoint3d p3de = v.getCoords();
-      if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
-        vList.add(v.getId());
-      } else if (Math.abs(p3de.getX() - p3dn.getX()) <= tolerance && Math.abs(p3de.getY() - p3dn.getY()) <= tolerance
-          && Math.abs(p3de.getZ() - p3dn.getZ()) <= tolerance) {
-        vList.add(v.getId());
-      }
-    }
-    return vList;
   }
 
   /**
@@ -753,6 +1124,8 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
+   * Returns the identification.
+   * 
    * @return the identification
    */
   public String getId() {
@@ -760,7 +1133,9 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
-   * @param id The identification.
+   * Sets the identification.
+   * 
+   * @param id The identification
    */
   public void setId(String id) {
     this.id = id;
@@ -785,33 +1160,30 @@ public class HalfEdgeDataStructure implements Serializable {
     summary += "\n";
     summary += "\n The vertices: ";
 
-    // ----------------------------------------------------------------------
     // Summarize Vertices
     Vertex v;
     for (int i = 0; i < this.getVerticesList().size(); i++) {
       v = (this.getVerticesList().get(i));
-      summary += "\n Vertex" + v.getId() + " ( " + numberFormat.format(v.getCoords().getX()) + " , "
-          + numberFormat.format(v.getCoords().getY()) + " , " + numberFormat.format(v.getCoords().getZ()) + " )";
+      summary += "\n Vertex" + v.getId() + " ( " + numberFormat.format(v.getCoords().getX()) + " , " + numberFormat.format(v.getCoords().getY()) + " , " + numberFormat.format(v.getCoords().getZ())
+          + " )";
     }
 
-    // ----------------------------------------------------------------------
     // Summarize Edges
     summary += "\n";
     summary += "\n The edges: ";
 
     Edge ed;
-    Vertex vI, vF;
+    Vertex vI;
+    Vertex vF;
     for (int j = 0; j < this.getEdgesList().size(); j++) {
       ed = (this.getEdgesList().get(j));
       vI = ed.getVStart();
       vF = ed.getVEnd();
-      summary += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( " + numberFormat.format(vI.getCoords().getX())
-          + " , " + numberFormat.format(vI.getCoords().getY()) + " , " + numberFormat.format(vI.getCoords().getZ())
-          + " )" + "  v" + vF.getId() + " ( " + numberFormat.format(vF.getCoords().getX()) + " , "
-          + numberFormat.format(vF.getCoords().getY()) + " , " + numberFormat.format(vF.getCoords().getZ()) + " ) ] ";
+      summary += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( " + numberFormat.format(vI.getCoords().getX()) + " , " + numberFormat.format(vI.getCoords().getY()) + " , "
+          + numberFormat.format(vI.getCoords().getZ()) + " )" + "  v" + vF.getId() + " ( " + numberFormat.format(vF.getCoords().getX()) + " , " + numberFormat.format(vF.getCoords().getY()) + " , "
+          + numberFormat.format(vF.getCoords().getZ()) + " ) ] ";
     }
 
-    // ----------------------------------------------------------------------
     // Summarize Faces
     summary += "\n";
     summary += "\n The faces: ";
@@ -840,111 +1212,6 @@ public class HalfEdgeDataStructure implements Serializable {
     }
 
     return summary;
-  }
-
-  /**
-   * Returns the half edges that will form the face.
-   * 
-   * @param edgeList a list of face's edges.
-   * @return heList
-   */
-  public LinkedList<HalfEdge> getHalfEdges(ArrayList<Edge> edgeList) {
-
-    // Step 1: put in order the edgeList.
-    ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
-    ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
-
-    Vertex vLast = edgeList.get(0).getVStart();
-    vertexList.add(vLast);
-
-    int maxLoop = edgeList.size();
-    for (int i = 0; i < maxLoop; i++) {
-      for (int j = 0; j < edgeList.size(); j++) {
-        Edge ed = edgeList.get(j);
-
-        if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast))) {
-          if (ed.getVStart().equals(vLast)) {
-            vLast = ed.getVEnd();
-          } else {
-            vLast = ed.getVStart();
-          }
-          if (!edgeSortedList.contains(ed)) {
-            edgeSortedList.add(ed);
-          }
-          if (!vertexList.contains(vLast)) {
-            vertexList.add(vLast);
-          }
-        }
-      }
-
-      if (edgeSortedList.size() == edgeList.size()) {
-        maxLoop = i + 1;
-      }
-    }
-
-    if (vertexList.size() < edgeList.size() + 1) {
-      vertexList.add(vertexList.get(0));
-    }
-
-    // Step 2: make the half-edge list.
-    HalfEdge heL, heR;
-    LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-    LinkedList<HalfEdge> heListTemp = new LinkedList<HalfEdge>();
-    Vertex vI, vF;
-    Edge edge;
-    Vertex v1, v2, v3;
-    double deter;
-
-    v1 = vertexList.get(0);
-    v2 = vertexList.get(1);
-    v3 = vertexList.get(2);
-
-    deter = ComputationalGeometry.crossProductAtVectorPlane(v1, v2, v3);
-
-    int size;
-    // if (curve == 1) {
-    // size = vertexList.size() - 2;
-    // } else {
-    size = vertexList.size() - 1;
-    // }
-
-    for (int i = 0; i < size; i++) {
-      vI = vertexList.get(i);
-      vF = vertexList.get(i + 1);
-
-      for (int j = 0; j < edgeSortedList.size(); j++) {
-        edge = edgeSortedList.get(j);
-        heL = edge.getLeftHalfEdge();
-        heR = edge.getRightHalfEdge();
-
-        if (edge.getVStart().equals(vI) && edge.getVEnd().equals(vF)
-            || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI)) {
-          if (deter >= 0) {
-            if (heL.getVertex().equals(vI)) {
-              heListTemp.add(heL);
-            } else {
-              heListTemp.add(heR);
-            }
-          } else {
-            if (heL.getVertex().equals(vI)) {
-              heListTemp.add(heR);
-            } else {
-              heListTemp.add(heL);
-            }
-          }
-        }
-      } // end for j
-    } // end for i
-
-    if (deter >= 0) {
-      heList = heListTemp;
-    } else {
-      Iterator<HalfEdge> itr = heListTemp.descendingIterator();
-      while (itr.hasNext()) {
-        heList.add(itr.next());
-      }
-    }
-    return heList;
   }
 
   /**
@@ -992,28 +1259,21 @@ public class HalfEdgeDataStructure implements Serializable {
     }
 
     // Step 2: make the half-edge list.
-    HalfEdge heL, heR;
+    HalfEdge heL;
+    HalfEdge heR;
     LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
     LinkedList<HalfEdge> heListTemp = new LinkedList<HalfEdge>();
-    Vertex vI, vF;
+    Vertex vI;
+    Vertex vF;
     Edge edge;
-    Vertex v1, v2, v3;
-    double deter;
 
-    v1 = vertexList.get(0);
-    v2 = vertexList.get(1);
-    v3 = vertexList.get(2);
+    Vertex v1 = vertexList.get(0);
+    Vertex v2 = vertexList.get(1);
+    Vertex v3 = vertexList.get(2);
 
-    deter = ComputationalGeometry.crossProductAtVectorPlane(v1, v2, v3);
+    double deter = ComputationalGeometry.crossProductAtVectorPlane(v1, v2, v3);
 
-    int size;
-
-    // if (Math.abs(deter) < 0.000000001) {
-    // size = vertexList.size() - 2;
-    // } else {
-    // size = vertexList.size() - 1;
-    // }
-    size = vertexList.size() - 1;
+    int size = vertexList.size() - 1;
 
     for (int i = 0; i < size; i++) {
       vI = vertexList.get(i);
@@ -1024,8 +1284,7 @@ public class HalfEdgeDataStructure implements Serializable {
         heL = edge.getLeftHalfEdge();
         heR = edge.getRightHalfEdge();
 
-        if (edge.getVStart().isTheSame(vI) && edge.getVEnd().isTheSame(vF)
-            || edge.getVStart().isTheSame(vF) && edge.getVEnd().isTheSame(vI)) {
+        if (edge.getVStart().isTheSame(vI) && edge.getVEnd().isTheSame(vF) || edge.getVStart().isTheSame(vF) && edge.getVEnd().isTheSame(vI)) {
           if (Math.abs(deter) < 0.000000001) {
             deter = 0;
           }
@@ -1080,8 +1339,7 @@ public class HalfEdgeDataStructure implements Serializable {
       }
     }
 
-    double deter = ComputationalGeometry.crossProductAtVectorPlane(edgeList.get(0).getVStart(),
-        edgeList.get(0).getVEnd(), new Vertex("control", edgeList.get(0).getShapeCurve().getControl()));
+    double deter = ComputationalGeometry.crossProductAtVectorPlane(edgeList.get(0).getVStart(), edgeList.get(0).getVEnd(), new Vertex("control", edgeList.get(0).getShapeCurve().getControl()));
 
     if (edgeList.size() == 2) {
 
@@ -1148,7 +1406,6 @@ public class HalfEdgeDataStructure implements Serializable {
    * @return closedPolygon
    */
   public boolean putEdgesInOrder(ArrayList<Edge> edgeList) {
-    // ----------------------------------------------------------------------
     // Puts in order the edgeList.
 
     ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
@@ -1183,7 +1440,6 @@ public class HalfEdgeDataStructure implements Serializable {
       }
     }
 
-    // ----------------------------------------------------------------------
     closedPolygon = false;
 
     if (edgeSortedList.size() == 2) {
@@ -1196,8 +1452,7 @@ public class HalfEdgeDataStructure implements Serializable {
       Vertex edLastVi = edLast.getVStart();
       Vertex edLastVf = edLast.getVEnd();
 
-      if (((edLastVi.equals(edFirstVf)) && (edLastVf.equals(edFirstVi)))
-          || ((edLastVf.equals(edFirstVf)) && (edLastVi.equals(edFirstVi)))) {
+      if (((edLastVi.equals(edFirstVf)) && (edLastVf.equals(edFirstVi))) || ((edLastVf.equals(edFirstVf)) && (edLastVi.equals(edFirstVi)))) {
         closedPolygon = true;
       } else {
         closedPolygon = false;
@@ -1222,10 +1477,8 @@ public class HalfEdgeDataStructure implements Serializable {
       Vertex edLast2Vi = edLast2.getVStart();
       Vertex edLast2Vf = edLast2.getVEnd();
 
-      if ((edLastVi.equals(edFirstVi)) || (edLastVf.equals(edFirstVi)) || (edLastVi.equals(edFirstVf))
-          || (edLastVf.equals(edFirstVf))) {
-        if ((edLastVi.equals(edLast2Vi)) || (edLastVf.equals(edLast2Vi)) || (edLastVi.equals(edLast2Vf))
-            || (edLastVf.equals(edLast2Vf))) {
+      if ((edLastVi.equals(edFirstVi)) || (edLastVf.equals(edFirstVi)) || (edLastVi.equals(edFirstVf)) || (edLastVf.equals(edFirstVf))) {
+        if ((edLastVi.equals(edLast2Vi)) || (edLastVf.equals(edLast2Vi)) || (edLastVi.equals(edLast2Vf)) || (edLastVf.equals(edLast2Vf))) {
           closedPolygon = true;
         } else {
           closedPolygon = false;
@@ -1271,6 +1524,8 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
+   * Returns the tolerance.
+   * 
    * @return the tolerance
    */
   public double getTolerance() {
@@ -1288,7 +1543,7 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
-   * This method returns true if all vertices are aligned.
+   * Returns true if all vertices are aligned.
    * 
    * @param eList the edges list
    * @return aligned
@@ -1314,7 +1569,7 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
-   * This method returns the vertices inside an edges list.
+   * Returns the vertices inside an edges list.
    * 
    * @param eList the edges list
    * @return vList
@@ -1334,6 +1589,15 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
+   * Return the LinkedList of Vertex.
+   * 
+   * @return the vertices the LinkedList of Vertex.
+   */
+  public LinkedList<Vertex> getVerticesList() {
+    return verticesList;
+  }
+
+  /**
    * This method checks if the vertex already exist on the current data
    * structure with tolerance.
    * 
@@ -1349,8 +1613,7 @@ public class HalfEdgeDataStructure implements Serializable {
       LinkedList<Vertex> vertices = this.getVerticesList();
       for (int j = 0; j < vertices.size(); j++) {
         IPoint3d vertex = vertices.get(j).getCoords();
-        if (Math.abs((vertex.getX() - p.getX())) <= tolX && Math.abs((vertex.getY() - p.getY())) <= tolY
-            && Math.abs((vertex.getZ() - p.getZ())) <= tolZ) {
+        if (Math.abs((vertex.getX() - p.getX())) <= tolX && Math.abs((vertex.getY() - p.getY())) <= tolY && Math.abs((vertex.getZ() - p.getZ())) <= tolZ) {
           control = false;
           break;
         }
@@ -1361,8 +1624,7 @@ public class HalfEdgeDataStructure implements Serializable {
         LinkedList<Vertex> vertices = solid.getVerticesList();
         for (int j = 0; j < vertices.size(); j++) {
           IPoint3d vertex = vertices.get(j).getCoords();
-          if (Math.abs((vertex.getX() - p.getX())) <= tolX && Math.abs((vertex.getY() - p.getY())) <= tolY
-              && Math.abs((vertex.getZ() - p.getZ())) <= tolZ) {
+          if (Math.abs((vertex.getX() - p.getX())) <= tolX && Math.abs((vertex.getY() - p.getY())) <= tolY && Math.abs((vertex.getZ() - p.getZ())) <= tolZ) {
             control = false;
             break;
           }
@@ -1396,8 +1658,7 @@ public class HalfEdgeDataStructure implements Serializable {
     for (int i = 0; i < this.getEdgesList().size(); i++) {
       Edge auxE = this.getEdgesList().get(i);
       if (auxE.getShapeCurve() == null) {
-        if (((auxE.getVEnd() == v1) && (auxE.getVStart() == v2))
-            || ((auxE.getVEnd() == v2) && (auxE.getVStart() == v1))) {
+        if (((auxE.getVEnd() == v1) && (auxE.getVStart() == v2)) || ((auxE.getVEnd() == v2) && (auxE.getVStart() == v1))) {
           control = false;
         }
       }
@@ -1419,8 +1680,7 @@ public class HalfEdgeDataStructure implements Serializable {
 
     for (int i = 0; i < this.getEdgesList().size(); i++) {
       Edge auxE = this.getEdgesList().get(i);
-      if (((auxE.getVEnd() == v1) && (auxE.getVStart() == v2))
-          || ((auxE.getVEnd() == v2) && (auxE.getVStart() == v1))) {
+      if (((auxE.getVEnd() == v1) && (auxE.getVStart() == v2)) || ((auxE.getVEnd() == v2) && (auxE.getVStart() == v1))) {
         if (auxE.getShapeCurve() == curve) {
           control = false;
         }
@@ -1534,14 +1794,10 @@ public class HalfEdgeDataStructure implements Serializable {
       IPoint3d v1 = this.getEdgesList().get(i).getVStart().getCoords();
       IPoint3d v2 = this.getEdgesList().get(i).getVEnd().getCoords();
 
-      if (((Math.abs((v1.getX() - p1.getX())) <= tol && Math.abs((v1.getY() - p1.getY())) <= tol
-          && Math.abs((v1.getZ() - p1.getZ())) <= tol)
-          && (Math.abs((v2.getX() - p2.getX())) <= tol && Math.abs((v2.getY() - p2.getY())) <= tol
-              && Math.abs((v2.getZ() - p2.getZ())) <= tol))
-          || ((Math.abs((v1.getX() - p2.getX())) <= tol && Math.abs((v1.getY() - p2.getY())) <= tol
-              && Math.abs((v1.getZ() - p2.getZ())) <= tol)
-              && (Math.abs((v2.getX() - p1.getX())) <= tol && Math.abs((v2.getY() - p1.getY())) <= tol
-                  && Math.abs((v2.getZ() - p1.getZ())) <= tol))) {
+      if (((Math.abs((v1.getX() - p1.getX())) <= tol && Math.abs((v1.getY() - p1.getY())) <= tol && Math.abs((v1.getZ() - p1.getZ())) <= tol)
+          && (Math.abs((v2.getX() - p2.getX())) <= tol && Math.abs((v2.getY() - p2.getY())) <= tol && Math.abs((v2.getZ() - p2.getZ())) <= tol))
+          || ((Math.abs((v1.getX() - p2.getX())) <= tol && Math.abs((v1.getY() - p2.getY())) <= tol && Math.abs((v1.getZ() - p2.getZ())) <= tol)
+              && (Math.abs((v2.getX() - p1.getX())) <= tol && Math.abs((v2.getY() - p1.getY())) <= tol && Math.abs((v2.getZ() - p1.getZ())) <= tol))) {
         control = false;
         break;
       }
@@ -1722,29 +1978,21 @@ public class HalfEdgeDataStructure implements Serializable {
       Curve curve = auxE.getShapeCurve();
 
       if (curve instanceof Circle) {
-        if ((((Circle) curve).getCenter().getX() == x) && (((Circle) curve).getCenter().getY() == y)
-            && (((Circle) curve).getCenter().getZ() == z)) {
+        if ((((Circle) curve).getCenter().getX() == x) && (((Circle) curve).getCenter().getY() == y) && (((Circle) curve).getCenter().getZ() == z)) {
           control = true;
         }
       } else if (curve instanceof Arc) {
-        if ((((Arc) curve).getCenter().getX() == x) && (((Arc) curve).getCenter().getY() == y)
-            && (((Arc) curve).getCenter().getZ() == z)) {
+        if ((((Arc) curve).getCenter().getX() == x) && (((Arc) curve).getCenter().getY() == y) && (((Arc) curve).getCenter().getZ() == z)) {
           control = true;
         }
       } else if (curve instanceof QuadraticCurve) {
-        if ((((QuadraticCurve) curve).getControlPoint().getX() == x)
-            && (((QuadraticCurve) curve).getControlPoint().getY() == y)
-            && (((QuadraticCurve) curve).getControlPoint().getZ() == z)) {
+        if ((((QuadraticCurve) curve).getControlPoint().getX() == x) && (((QuadraticCurve) curve).getControlPoint().getY() == y) && (((QuadraticCurve) curve).getControlPoint().getZ() == z)) {
           control = true;
         }
       } else if (curve instanceof CubicCurve) {
-        if ((((CubicCurve) curve).getControlPoint1().getX() == x)
-            && (((CubicCurve) curve).getControlPoint1().getY() == y)
-            && (((CubicCurve) curve).getControlPoint1().getZ() == z)) {
+        if ((((CubicCurve) curve).getControlPoint1().getX() == x) && (((CubicCurve) curve).getControlPoint1().getY() == y) && (((CubicCurve) curve).getControlPoint1().getZ() == z)) {
           control = true;
-        } else if ((((CubicCurve) curve).getControlPoint2().getX() == x)
-            && (((CubicCurve) curve).getControlPoint2().getY() == y)
-            && (((CubicCurve) curve).getControlPoint2().getZ() == z)) {
+        } else if ((((CubicCurve) curve).getControlPoint2().getX() == x) && (((CubicCurve) curve).getControlPoint2().getY() == y) && (((CubicCurve) curve).getControlPoint2().getZ() == z)) {
           control = true;
         }
       }
@@ -1760,7 +2008,7 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param heList the list of half-edges of the face
    * @return true (should be implemented)
    */
-  public boolean verifyFaceHE(LinkedList<HalfEdge> heList) {
+  public boolean verifyFaceHe(LinkedList<HalfEdge> heList) {
     boolean control = true;
     return control;
   }
@@ -1801,22 +2049,21 @@ public class HalfEdgeDataStructure implements Serializable {
       if (aux.getId().equals(id)) {
         solid = aux;
       }
-
     }
     return solid;
   }
 
   /**
-   * Return the LinkedList<PlanarSubdivision>.
+   * Return the LinkedList of PlanarSubdivision.
    * 
-   * @return the solidList the LinkedList<PlanarSubdivision>.
+   * @return the solidList the LinkedList of PlanarSubdivision.
    */
   public LinkedList<Solid> getSolidsList() {
     return solidsList;
   }
 
   /**
-   * Set the LinkedList<PlanarSubdivision> to solidList.
+   * Set the LinkedList of PlanarSubdivision to solidList.
    * 
    * @param solidsList the solidList to set
    */
@@ -1876,6 +2123,8 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
+   * setKeys.
+   * 
    * @param keys The keys to set.
    */
   public void setKeys(ArrayList<String> keys) {
@@ -1892,16 +2141,7 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
-   * Return the LinkedList<Vertex>.
-   * 
-   * @return the vertices the LinkedList<Vertex>.
-   */
-  public LinkedList<Vertex> getVerticesList() {
-    return verticesList;
-  }
-
-  /**
-   * Set the LinkedList<Vertex> to vertices.
+   * Set the LinkedList of Vertex to vertices.
    * 
    * @param vertices the vertices to set
    */
@@ -1910,16 +2150,16 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
-   * Return the LinkedList<Edge>.
+   * Return the LinkedList of Edge.
    * 
-   * @return the edges the LinkedList<Edge>.
+   * @return the edges the LinkedList of Edge.
    */
   public LinkedList<Edge> getEdgesList() {
     return edgesList;
   }
 
   /**
-   * Set the LinkedList<Edge> to edges.
+   * Set the LinkedList of Edge to edges.
    * 
    * @param edges the edges to set
    */
@@ -1928,21 +2168,106 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
-   * Return the LinkedList<Face>.
+   * Return the LinkedList of Face.
    * 
-   * @return the faces the LinkedList<Face>.
+   * @return the faces the LinkedList of Face.
    */
   public LinkedList<Face> getFacesList() {
     return facesList;
   }
 
   /**
-   * Set the LinkedList<Face> to faces.
+   * Set the LinkedList of Face to faces.
    * 
    * @param faces the faces to set
    */
   public void setFacesList(LinkedList<Face> faces) {
     this.facesList = faces;
+  }
+
+  /**
+   * Divides an edge in "n" edges and returns the labels of the "n-1" new 
+   * vertices.
+   * @param edge the edge to be divided
+   * @param n the number of subdivisions
+   * @return the new "n-1" vertices labels
+   * @throws Exception exception
+   */
+  public String[] divideEdge(Edge edge, int n) throws Exception {
+
+    //Initialization of an array containing the labels of the new vertices
+    String[] labels = new String[n - 1];
+
+    //The original vertices of the edge
+    Vertex originalV1 = edge.getVStart();
+    Vertex originalV2 = edge.getVEnd();
+
+    /*
+     * Read the shape of this edge. If the shape is not defined, then 
+     * create a "linear curve". If a shape does exist and is different 
+     * from a linear curve, return an "Operation non supported" message.
+     */
+    Curve curve = edge.getShapeCurve();
+    if (curve == null) {
+      curve = new LinearCurve(originalV1.getCoords(), originalV2.getCoords());
+    } else if (curve != null && !(curve instanceof LinearCurve)) {
+      throw new Exception("Division of a non-linear edge non supported");
+    }
+
+    //Dividing the curve
+    curve.setNParts(n);
+    ((LinearCurve) curve).discrete();
+
+    //Creation of the new "n-1" vertices
+    IPoint3d[] points = curve.getDiscrete(); //This contains both the previous and the new vertices coordinates
+    Vertex[] vertices = new Vertex[n + 1]; //This contains just the new "n-1" vertices
+    String label;
+    Vertex vertex;
+    vertices[0] = originalV1;
+    for (int i = 1; i < n; i++) {
+      label = "" + (Integer.parseInt(this.getVerticesList().getLast().getId()) + 1);
+      vertex = new Vertex(label, points[i]);
+      labels[i - 1] = label;
+      vertices[i] = vertex;
+      this.addVertex(vertex);
+    }
+    vertices[n] = originalV2;
+
+    /*
+     * Reducing the original edge. The end vertex of the original edge is 
+     * changed to the first one of the newly created vertices. Before 
+     * operating the change, the original end vertex is stored in the 
+     * variable "originalV2", since it must be used to created the last 
+     * edge of the subdivision.
+     */
+    edge.setVEnd(vertices[1]);
+
+    /*
+     * Creation of the new edges. A number of "n-1" new edge is created. Once 
+     * an edge is created, its half-edges must be added to the loops of the 
+     * faces containing the original edge.
+     */
+    //The loops to with the half-edges of this edge belong to
+    Loop rightLoop = edge.getRightHalfEdge().getLoop();
+    Loop leftLoop = edge.getLeftHalfEdge().getLoop();
+    Edge newEdge;
+    String newEdgeLabel;
+    for (int i = 1; i < n; i++) {
+      //Creation of the new edge
+      newEdgeLabel = "" + (Integer.parseInt(this.getEdgesList().getLast().getId()) + 1);
+      newEdge = new Edge(newEdgeLabel, vertices[i], vertices[i + 1]);
+      this.addEdge(newEdge);
+      //Putting the new half-edges in the proper loops at the proper position
+      if (rightLoop != null) {
+        rightLoop.getHalfEdgeList().add((rightLoop.getHalfEdgeList().indexOf(edge.getRightHalfEdge())) + i, 
+            newEdge.getRightHalfEdge());
+      }
+      if (leftLoop != null) {
+        leftLoop.getHalfEdgeList().add((leftLoop.getHalfEdgeList().indexOf(edge.getLeftHalfEdge())) + i, 
+            newEdge.getLeftHalfEdge());
+      }
+    }
+    return labels;
   }
 
   /**
@@ -1987,9 +2312,9 @@ public class HalfEdgeDataStructure implements Serializable {
     IPoint3d coords = new IPoint3d(p.getX(), p.getY(), p.getZ());
 
     if (newDataStructure.verifyVertex(coords)) {
-      ConstructVertex opMV = new ConstructVertex(newDataStructure);
-      opMV.addVertex(coords);
-      newV = opMV.getVertex();
+      ConstructVertex opMv = new ConstructVertex(newDataStructure);
+      opMv.addVertex(coords);
+      newV = opMv.getVertex();
       newV.setId(v.getId());
       newV.getValues().putAll(v.getValues());
     } else {
@@ -2018,9 +2343,9 @@ public class HalfEdgeDataStructure implements Serializable {
         Vertex end = this.copyVertex(e.getVEnd());
         newVerticesList.remove((Vertex) e.getVEnd());
         // make a new straight edge
-        ConstructEdge opME = new ConstructEdge(newDataStructure);
-        opME.addEdge(start, end);
-        edge = opME.getEdge();
+        ConstructEdge opMe = new ConstructEdge(newDataStructure);
+        opMe.addEdge(start, end);
+        edge = opMe.getEdge();
       } else if (curve instanceof Circle) {
         // copy the center point
         Vertex center = this.copyVertex(this.getVertex(((Circle) e.getShapeCurve()).getCenter()));
@@ -2033,9 +2358,9 @@ public class HalfEdgeDataStructure implements Serializable {
         newVerticesList.remove(this.getVertex(((Circle) e.getShapeCurve()).getPStart()));
         // make a new circle
         Circle circle = new Circle(center.getCoords(), start.getCoords());
-        ConstructEdge opME = new ConstructEdge(newDataStructure);
-        opME.addEdge(start, start, circle);
-        edge = opME.getEdge();
+        ConstructEdge opMe = new ConstructEdge(newDataStructure);
+        opMe.addEdge(start, start, circle);
+        edge = opMe.getEdge();
       } else if (curve instanceof Arc) {
         // copy the center point
         Vertex center = this.copyVertex(this.getVertex(((Arc) e.getShapeCurve()).getCenter()));
@@ -2050,12 +2375,11 @@ public class HalfEdgeDataStructure implements Serializable {
         Vertex end = this.copyVertex(this.getVertex(((Arc) e.getShapeCurve()).getEnd()));
         newVerticesList.remove(this.getVertex(((Arc) e.getShapeCurve()).getEnd()));
         // make a new arc
-        IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(),
-            center.getCoords().getZ());
+        IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
         Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
-        ConstructEdge opME = new ConstructEdge(newDataStructure);
-        opME.addEdge(start, end, arc);
-        edge = opME.getEdge();
+        ConstructEdge opMe = new ConstructEdge(newDataStructure);
+        opMe.addEdge(start, end, arc);
+        edge = opMe.getEdge();
       } else if (curve instanceof QuadraticCurve) {
         // copy the control point
         Vertex control = this.copyVertex(this.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
@@ -2071,9 +2395,9 @@ public class HalfEdgeDataStructure implements Serializable {
         newVerticesList.remove(this.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
         // make a new quadratic curve
         QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
-        ConstructEdge opME = new ConstructEdge(newDataStructure);
-        opME.addEdge(start, end, quad);
-        edge = opME.getEdge();
+        ConstructEdge opMe = new ConstructEdge(newDataStructure);
+        opMe.addEdge(start, end, quad);
+        edge = opMe.getEdge();
       } else if (curve instanceof CubicCurve) {
         // copy the control point 1
         Vertex control1 = this.copyVertex(this.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
@@ -2094,11 +2418,10 @@ public class HalfEdgeDataStructure implements Serializable {
         Vertex end = this.copyVertex(this.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
         newVerticesList.remove(this.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
         // make a new quadratic curve
-        CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(),
-            end.getCoords());
-        ConstructEdge opME = new ConstructEdge(newDataStructure);
-        opME.addEdge(start, end, cubic);
-        edge = opME.getEdge();
+        CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
+        ConstructEdge opMe = new ConstructEdge(newDataStructure);
+        opMe.addEdge(start, end, cubic);
+        edge = opMe.getEdge();
       } else if (curve instanceof L3Curve) {
         // copies the point 1
         Vertex p1 = this.copyVertex(this.getVertex(((L3Curve) e.getShapeCurve()).getPIni()));
@@ -2108,9 +2431,9 @@ public class HalfEdgeDataStructure implements Serializable {
         newVerticesList.remove(this.getVertex(((L3Curve) e.getShapeCurve()).getPEnd()));
         // makes a new l3 curve
         L3Curve l3 = new L3Curve(p1.getCoords(), ((L3Curve) e.getShapeCurve()).getP2(), p3.getCoords());
-        ConstructEdge opME = new ConstructEdge(newDataStructure);
-        opME.addEdge(p1, p3, l3);
-        edge = opME.getEdge();
+        ConstructEdge opMe = new ConstructEdge(newDataStructure);
+        opMe.addEdge(p1, p3, l3);
+        edge = opMe.getEdge();
       } else if (curve instanceof L4Curve) {
         // copies the point 1
         Vertex p1 = this.copyVertex(this.getVertex(((L4Curve) e.getShapeCurve()).getPIni()));
@@ -2119,11 +2442,10 @@ public class HalfEdgeDataStructure implements Serializable {
         Vertex p4 = this.copyVertex(this.getVertex(((L4Curve) e.getShapeCurve()).getPEnd()));
         newVerticesList.remove(this.getVertex(((L4Curve) e.getShapeCurve()).getPEnd()));
         // makes a new l4 curve
-        L4Curve l4 = new L4Curve(p1.getCoords(), ((L4Curve) e.getShapeCurve()).getP2(),
-            ((L4Curve) e.getShapeCurve()).getP3(), p4.getCoords());
-        ConstructEdge opME = new ConstructEdge(newDataStructure);
-        opME.addEdge(p1, p4, l4);
-        edge = opME.getEdge();
+        L4Curve l4 = new L4Curve(p1.getCoords(), ((L4Curve) e.getShapeCurve()).getP2(), ((L4Curve) e.getShapeCurve()).getP3(), p4.getCoords());
+        ConstructEdge opMe = new ConstructEdge(newDataStructure);
+        opMe.addEdge(p1, p4, l4);
+        edge = opMe.getEdge();
       } else if (curve instanceof Group) {
         // copies the point 1
         Vertex p1 = this.copyVertex(this.getVertex(((Group) e.getShapeCurve()).getPIni()));
@@ -2131,13 +2453,9 @@ public class HalfEdgeDataStructure implements Serializable {
         // copies the point 4
         Vertex p4 = this.copyVertex(this.getVertex(((Group) e.getShapeCurve()).getPEnd()));
         newVerticesList.remove(this.getVertex(((Group) e.getShapeCurve()).getPEnd()));
-        // makes a new l4 curve
-        // L4Curve l4 = new L4Curve(p1.getCoords(), ((L4Curve)
-        // e.getShapeCurve()).getP2(), ((L4Curve) e.getShapeCurve()).getP3(),
-        // p4.getCoords());
-        ConstructEdge opME = new ConstructEdge(newDataStructure);
-        opME.addEdge(p1, p4, e.getShapeCurve());
-        edge = opME.getEdge();
+        ConstructEdge opMe = new ConstructEdge(newDataStructure);
+        opMe.addEdge(p1, p4, e.getShapeCurve());
+        edge = opMe.getEdge();
       }
       
       // copy internal vertices
@@ -2166,8 +2484,6 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param f the face to copy
    */
   private void copyFace(Face f) {
-    Face face = new Face();
-    
     for (int i = 0; i < f.getLoopList().size(); i++) {
       boolean isCircle = false;
       Edge e = new Edge();
@@ -2208,21 +2524,17 @@ public class HalfEdgeDataStructure implements Serializable {
           newEdgesList.remove((Edge) edgesOfFaceList.get(j));
         }
       }
-
+      Face face = new Face();
       // composing the face
       LinkedList<HalfEdge> heList = newDataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
       if (i == 0) { // if external loop, create new face
-        ConstructFace opMF = new ConstructFace(newDataStructure);
-        opMF.addFace(heList);
+        this.rebuildFace(newDataStructure, f, heList);
         if (isCircle) {
           newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
-          newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0)
-              .setVertex(e.getVStart());
+          newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
           newDataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
         }
-        
-        face = opMF.getFace();
-        
+        face = this.getFacesList().getLast();
         // copy internal vertices
         LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
         for (int j = 0; j < f.getInternalVertices().size(); j++) {
@@ -2231,7 +2543,7 @@ public class HalfEdgeDataStructure implements Serializable {
         }
         face.getInternalVertices().addAll(internalVertices);
         
-        face.setIndex(f.getId());
+        face.setId(f.getId());
         face.getValues().putAll(f.getValues());
       } else { // if internal loop, add hole to the face
         Loop loop = new Loop();
@@ -2240,11 +2552,187 @@ public class HalfEdgeDataStructure implements Serializable {
         loop.setFace(newDataStructure.getFacesList().getLast());
         if (isCircle) {
           newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
-          newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0)
-              .setVertex(e.getVStart());
+          newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
           newDataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
+        }
+      }
+
+    }
+  }
+
+  /**
+   * Creates and add a new face in heds coping the hashMap of the old face.
+   * @param heds heds
+   * @param oldFace oldFace
+   * @param heList heList
+   */
+  @SuppressWarnings("unchecked")
+  public void rebuildFace(HalfEdgeDataStructure heds, Face oldFace, LinkedList<HalfEdge> heList) {
+    Loop loop = new Loop();
+    loop.setHalfEdgeList(heList);
+    for (int i = 0; i < heList.size(); i++) {
+      heList.get(i).setLoop(loop);
+    }
+    Face face = new Face((heds.getFacesList().size() + 1) + "", loop);
+    face.setValues((HashMap<String, Object>) oldFace.getValues().clone());
+    loop.setFace(face);
+    heds.getFacesList().add(face);
+  }
+  
+  /**
+   * This method replaces the incidence of the face.
+   * @param face face
+   * @param newEdge newEdge
+   * @param vStart vStart
+   * @param vEnd vEnd
+   * @param edgesToReplace edgesToReplace
+   * @param verticesToReplace verticesToReplace
+   */
+  public void replaceEdge(Face face, Edge newEdge, Vertex vStart, Vertex vEnd, ArrayList<Edge> edgesToReplace, ArrayList<Vertex> verticesToReplace) {
+
+    for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
+
+      HalfEdge halfEdge = face.getLoopList().get(0).getHalfEdgeList().get(k);
+      Edge edge = halfEdge.getEdge();
+
+      if (edge.getVStart().getId().equals(vStart.getId()) && edge.getVEnd().getId().equals(vEnd.getId())) {
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          Edge edge1 = new Edge();
+          edge1 = newEdge;
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          edgesToReplace.add(edge);
+
+        } else {
+          Edge edge1 = new Edge();
+          edge1 = newEdge;
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
+          edgesToReplace.add(edge);
+
+        }
+
+      } else if (edge.getVStart().getId().equals(vEnd.getId()) && edge.getVEnd().getId().equals(vStart.getId())) {
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          Edge edge1 = new Edge(newEdge.getVStart(), newEdge.getVEnd());
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          edgesToReplace.add(edge);
+
+        } else {
+          Edge edge1 = new Edge(newEdge.getVStart(), newEdge.getVEnd());
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
+          edgesToReplace.add(edge);
+
+        }
+
+      } else if (edge.getVStart().getId().equals(vStart.getId())) {
+        Edge edge1 = new Edge(newEdge.getVStart(), edge.getVEnd());
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          this.addEdge(edge1);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          edgesToReplace.add(edge);
+
+        } else { // LeftHalfEdge
+          this.addEdge(edge1);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
+          edgesToReplace.add(edge);
+        }
+        verticesToReplace.add(edge.getVStart());
+
+        for (int i = 0; i < face.getOldEdgesVizinhas().size(); i++) {
+          Edge busca = face.getOldEdgesVizinhas().get(i);
+          if (busca.equals(edge)) {
+            face.getOldEdgesVizinhas().set(i, edge1);
+          }
+        }
+        for (int i = 0; i < face.getNewEdgesVizinhas().size(); i++) {
+          Edge busca = face.getNewEdgesVizinhas().get(i);
+          if (busca.equals(edge)) {
+            face.getNewEdgesVizinhas().set(i, edge1);
+          }
+        }
+
+      } else if (edge.getVStart().getId().equals(vEnd.getId())) {
+        Edge edge1 = new Edge(newEdge.getVEnd(), edge.getVEnd());
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          this.addEdge(edge1);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          edgesToReplace.add(edge);
+
+        } else { // LeftHalfEdge
+          this.addEdge(edge1);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
+          edgesToReplace.add(edge);
+
+        }
+        verticesToReplace.add(edge.getVStart());
+        for (int i = 0; i < face.getOldEdgesVizinhas().size(); i++) {
+          Edge busca = face.getOldEdgesVizinhas().get(i);
+          if (busca.equals(edge)) {
+            face.getOldEdgesVizinhas().set(i, edge1);
+          }
+        }
+        for (int i = 0; i < face.getNewEdgesVizinhas().size(); i++) {
+          Edge busca = face.getNewEdgesVizinhas().get(i);
+          if (busca.equals(edge)) {
+            face.getNewEdgesVizinhas().set(i, edge1);
+          }
+        }
+
+      } else if (edge.getVEnd().getId().equals(vEnd.getId())) {
+        Edge edge1 = new Edge(edge.getVStart(), newEdge.getVEnd());
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          this.addEdge(edge1);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          edgesToReplace.add(edge);
+
+        } else { // LeftHalfEdge
+          this.addEdge(edge1);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
+          edgesToReplace.add(edge);
+
+        }
+        verticesToReplace.add(edge.getVEnd());
+        for (int i = 0; i < face.getOldEdgesVizinhas().size(); i++) {
+          Edge busca = face.getOldEdgesVizinhas().get(i);
+          if (busca.equals(edge)) {
+            face.getOldEdgesVizinhas().set(i, edge1);
+          }
+        }
+        for (int i = 0; i < face.getNewEdgesVizinhas().size(); i++) {
+          Edge busca = face.getNewEdgesVizinhas().get(i);
+          if (busca.equals(edge)) {
+            face.getNewEdgesVizinhas().set(i, edge1);
+          }
+        }
+
+      } else if (edge.getVEnd().getId().equals(vStart.getId())) {
+        Edge edge1 = new Edge(edge.getVStart(), newEdge.getVStart());
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          this.addEdge(edge1);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          edgesToReplace.add(edge);
+
+        } else { // LeftHalfEdge
+          this.addEdge(edge1);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
+          edgesToReplace.add(edge);
+
+        }
+        verticesToReplace.add(edge.getVEnd());
+        for (int i = 0; i < face.getOldEdgesVizinhas().size(); i++) {
+          Edge busca = face.getOldEdgesVizinhas().get(i);
+          if (busca.equals(edge)) {
+            face.getOldEdgesVizinhas().set(i, edge1);
+
+          }
+        }
+        for (int i = 0; i < face.getNewEdgesVizinhas().size(); i++) {
+          Edge busca = face.getNewEdgesVizinhas().get(i);
+          if (busca.equals(edge)) {
+            face.getNewEdgesVizinhas().set(i, edge1);
+          }
         }
       }
     }
   }
+  
 }

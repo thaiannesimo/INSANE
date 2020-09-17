@@ -96,9 +96,9 @@ public class ChooseCombinableDialog extends JDialog {
   public ChooseCombinableDialog(InternalInterface parent, boolean modal) {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
+    this.bundle = ResourceBundle.getBundle("UiRichCrossSection",
         intFrame.getOwner().getLocale());
-    this.bundle3 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle3 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
 
     if (intFrame instanceof InternalInterfacePlaneMesh) {
@@ -169,82 +169,6 @@ public class ChooseCombinableDialog extends JDialog {
           JOptionPane.showMessageDialog(intFrame, bundle3.getString("dlgCombinableWarning"),
               bundle3.getString("warning"), JOptionPane.WARNING_MESSAGE);
         } else {
-          // Makes the Internal Interface Mesh
-          /*
-           * newIntFrame = InternalInterfaceMesh.createInstance(combinable);
-           * newIntFrame.setCombinable(combinable);
-           * 
-           * ((IView) newIntFrame.getView()).getViewState().setLimits(((IView)
-           * intFrame.getView()).getViewState().getLimits()); ((IView)
-           * newIntFrame.getView()).getViewState().setLimitsHasChanged(true);
-           * 
-           * String path = ((InsaneInternalInterface) intFrame).getPath();
-           * String modelName = ((InsaneInternalInterface)
-           * intFrame).getModelName(); newIntFrame.setPath(path);
-           * newIntFrame.setModelName(modelName);
-           * 
-           * // Getting the geoViewState and setting the mesh visualizables
-           * IView geoView = ((IView) intFrame.getView()); IView meshView =
-           * ((IView) newIntFrame.getView());
-           * 
-           * ViewState geoViewState = geoView.getViewState(); ViewState
-           * meshViewState = meshView.getViewState();
-           * 
-           * meshViewState.setBgcolor(geoViewState.getBgcolor());
-           * meshViewState.setGridColor(geoViewState.getGridColor());
-           * 
-           * ((IView)
-           * newIntFrame.getView()).getDrawingArea().setBackground(geoView.
-           * getDrawingArea().getBackground()); ((IView)
-           * newIntFrame.getView()).getDrawingArea().setGridColor(geoView.
-           * getDrawingArea().getGridColor());
-           * 
-           * // Copying the GeoDataStructure // ParserGeoJOGLToMeshJOGL parser =
-           * new ParserGeoJOGLToMeshJOGL(); // meshModel =
-           * parser.copyDataStructure(geoModel);
-           * 
-           * // Setting the copy of GeoDataStructure to the MeshModel //
-           * meshModel.setDataStructure(copyDataStructure);
-           * 
-           * // Setting another attributes // meshModel.setIsModified(false); //
-           * meshModel.setHasAttributes(false); // int nMdl =
-           * ModelList.getMeshModelList().size() + 1; //
-           * 
-           * // meshModel.setName(geoModel.getName().replace(".geo", "") + "@M"
-           * + nMdl); // meshModel.setPath(geoModel.getPath()); //
-           * meshModel.setFileParent(geoModel.getFileParent()); //
-           * meshModel.setId(geoModel.getId().replace(".igeo", "") + "@M");
-           * 
-           * // Setting the mesh name and path to the frame //
-           * ((InsaneInterface)
-           * intFrame.getOwner()).setMeshName(meshModel.getId()); //
-           * frame.setPath(geoModel.getFileParent());
-           * 
-           * newIntFrame.getView().getController().setModel(intFrame.getView().
-           * getController().getModel().clone());
-           * newIntFrame.getView().getController().compose();
-           * newIntFrame.setDefault(); //
-           * newIntFrame.setTitle(bundle2.getString("gIntFrameMesh") +
-           * meshModel.getId() + // " - v1"); newIntFrame.setName("v1");
-           * 
-           * // setting the IViewJOGL and the ViewStateJOGL
-           * newIntFrame.setView(meshView); ((IView)
-           * newIntFrame.getView()).setViewState(meshViewState);
-           * 
-           * ((InsaneInterface)
-           * intFrame.getOwner()).getStatusBar().setModuleButtons(
-           * InsaneConstants.MODULE_MESH); // ((InsaneInterface) //
-           * intFrame.getOwner()).getStatusBar().addText(bundle2.getString(
-           * "cmdNew_msg1") // + meshModel.getId() +
-           * bundle2.getString("cmdNew_msg2"));
-           * 
-           * // Clear the undo list. ((InsaneInterface)
-           * intFrame.getOwner()).getUndoCmd().getUndoList().clear(); ((IView)
-           * newIntFrame.getView()).getDrawingArea().display();
-           * 
-           * intFrame.getOwner().addInternalFrame(newIntFrame);
-           */
-
           close();
         }
 
@@ -265,9 +189,10 @@ public class ChooseCombinableDialog extends JDialog {
       }
     });
 
-  } // end of initComponents
+  }
 
   /**
+   * Returns the combinable.
    * @return the combinable
    */
   public Combinable getCombinable() {
@@ -275,6 +200,7 @@ public class ChooseCombinableDialog extends JDialog {
   }
 
   /**
+   * Sets the combinable.
    * @param combinable the combinable to set
    */
   public void setCombinable(Combinable combinable) {
@@ -297,121 +223,127 @@ public class ChooseCombinableDialog extends JDialog {
     this.newIntFrame = newIntFrame;
   }
 
-}
-
-/**
- * A class to specialize an abstract list.
- * 
- * @author Samuel Silva Penna
- */
-class InnerListModel extends AbstractListModel<String> {
-
-  private static final long serialVersionUID = 0L;
-
-  private String[] strings = {};
-
   /**
-   * The constructor of this class.
+   * A class to specialize an abstract list.
    * 
-   * @param strings strings.
+   * @author Samuel Silva Penna
    */
-  public InnerListModel(String[] strings) {
-    this.strings = strings;
-  }
-
-  /**
-   * The constructor of this class.
-   */
-  public InnerListModel() {
-
-  }
-
-  /**
-   * @param addList addList.
-   */
-  public void add(String[] addList) {
-    ArrayList<String> aux = toList(addList);
-    ArrayList<String> temp = toList(strings);
-    for (int i = 0; i < aux.size(); i++) {
-      if (!temp.contains(aux.get(i))) {
-        temp.add(aux.get(i));
-      }
+  class InnerListModel extends AbstractListModel<String> {
+  
+    private static final long serialVersionUID = 0L;
+  
+    private String[] strings = {};
+  
+    /**
+     * The constructor of this class.
+     * 
+     * @param strings strings.
+     */
+    public InnerListModel(String[] strings) {
+      this.strings = strings;
     }
-    this.strings = toArray(temp);
-  }
-
-  /**
-   * @param removeList removeList.
-   */
-  public void remove(String[] removeList) {
-    ArrayList<String> aux = toList(removeList);
-    ArrayList<String> temp = toList(strings);
-    for (int i = 0; i < aux.size(); i++) {
-      String s = aux.get(i);
-      for (int j = 0; j < temp.size(); j++) {
-        if (temp.get(j).equals(s)) {
-          temp.remove(j);
+  
+    /**
+     * The constructor of this class.
+     */
+    public InnerListModel() {
+  
+    }
+  
+    /**
+     * add.
+     * @param addList addList.
+     */
+    public void add(String[] addList) {
+      ArrayList<String> aux = toList(addList);
+      ArrayList<String> temp = toList(strings);
+      for (int i = 0; i < aux.size(); i++) {
+        if (!temp.contains(aux.get(i))) {
+          temp.add(aux.get(i));
         }
       }
+      this.strings = toArray(temp);
     }
-    this.strings = toArray(temp);
-  }
-
-  /**
-   * @param temp temp.
-   * @return a list.
-   */
-  public ArrayList<String> toList(String[] temp) {
-    ArrayList<String> strings = new ArrayList<String>();
-    for (int i = 0; i < temp.length; i++) {
-      strings.add(temp[i]);
+  
+    /**
+     * remove.
+     * @param removeList removeList.
+     */
+    public void remove(String[] removeList) {
+      ArrayList<String> aux = toList(removeList);
+      ArrayList<String> temp = toList(strings);
+      for (int i = 0; i < aux.size(); i++) {
+        String s = aux.get(i);
+        for (int j = 0; j < temp.size(); j++) {
+          if (temp.get(j).equals(s)) {
+            temp.remove(j);
+          }
+        }
+      }
+      this.strings = toArray(temp);
     }
-    return strings;
-  }
-
-  /**
-   * @param temp temp.
-   * @return an array.
-   */
-  public String[] toArray(ArrayList<String> temp) {
-    String[] strings = new String[temp.size()];
-    for (int i = 0; i < temp.size(); i++) {
-      strings[i] = temp.get(i);
+  
+    /**
+     * toList.
+     * @param temp temp.
+     * @return a list.
+     */
+    public ArrayList<String> toList(String[] temp) {
+      ArrayList<String> strings = new ArrayList<String>();
+      for (int i = 0; i < temp.length; i++) {
+        strings.add(temp[i]);
+      }
+      return strings;
     }
-    return strings;
-  }
-
-  /**
-   * @param index index.
-   * @return length.
-   */
-  public String getElementAt(int index) {
-    return strings[index];
-  }
-
-  /**
-   * @return length.
-   */
-  public int getSize() {
-    return strings.length;
-  }
-
-  /**
-   * The method return the strings.
-   * 
-   * @return the strings.
-   */
-  public String[] getStrings() {
-    return strings;
-  }
-
-  /**
-   * Set the strings to strings.
-   * 
-   * @param strings the strings to set
-   */
-  public void setStrings(String[] strings) {
-    this.strings = strings;
+  
+    /**
+     * toArray.
+     * @param temp temp.
+     * @return an array.
+     */
+    public String[] toArray(ArrayList<String> temp) {
+      String[] strings = new String[temp.size()];
+      for (int i = 0; i < temp.size(); i++) {
+        strings[i] = temp.get(i);
+      }
+      return strings;
+    }
+  
+    /**
+     * getElementAt.
+     * @param index index.
+     * @return length.
+     */
+    public String getElementAt(int index) {
+      return strings[index];
+    }
+  
+    /**
+     * getSize.
+     * @return length.
+     */
+    public int getSize() {
+      return strings.length;
+    }
+  
+    /**
+     * The method return the strings.
+     * 
+     * @return the strings.
+     */
+    public String[] getStrings() {
+      return strings;
+    }
+  
+    /**
+     * Set the strings to strings.
+     * 
+     * @param strings the strings to set
+     */
+    public void setStrings(String[] strings) {
+      this.strings = strings;
+    }
+  
   }
 
 }

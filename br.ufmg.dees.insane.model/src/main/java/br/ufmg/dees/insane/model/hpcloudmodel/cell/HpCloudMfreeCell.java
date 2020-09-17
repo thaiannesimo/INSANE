@@ -52,16 +52,13 @@ import java.util.TreeSet;
 
 /**
  * This class representing a H-p Cloud Meshfree cell.
- * 
  * @author Hudson C. R. Pereira, Fel�cio B. Barros
  * @since 2014
  */
 public class HpCloudMfreeCell extends ParametricElement {
 
   private ParametricElement parametricElement;
-  /**
-   * 
-   */
+
   private static final long serialVersionUID = 1L;
 
   /** A list of protected inner boundaries. */
@@ -104,10 +101,10 @@ public class HpCloudMfreeCell extends ParametricElement {
   // private Element e;
 
   /**
-   * Cell's support domain, which is a list of all field nodes whose influence
-   * domains touch the cell's interior or boundaries.
+   * Cell's support domain, which is a list of all field nodes whose influence domains touch the cell's interior or
+   * boundaries.
    */
-  private ArrayList<MfreeNode> sd;
+  //private ArrayList<MfreeNode> sd;
   // private TreeSet<MfreeNode> sd;
 
   // /**
@@ -125,6 +122,7 @@ public class HpCloudMfreeCell extends ParametricElement {
   // }
 
   /**
+   * Returns the mfShape.
    * @return the mfShape
    */
   public MfreeShape getMfreeShape() {
@@ -132,6 +130,7 @@ public class HpCloudMfreeCell extends ParametricElement {
   }
 
   /**
+   * Sets the mfShape.
    * @param mfShape the mfShape to set
    */
   public void setMfreeShape(MfreeShape mfShape) {
@@ -155,21 +154,19 @@ public class HpCloudMfreeCell extends ParametricElement {
   // }
 
   /**
-   * Sets cell's support domain, which is comprised of all field nodes whose
-   * influence domains touch the cell's interior or boundaries.
-   * 
+   * Sets cell's support domain, which is comprised of all field nodes whose influence domains touch the cell's interior
+   * or boundaries.
    * @param nodes The nodes.
    */
   // public void setSupportDomain(TreeSet<MfreeNode> nodes) {
   // this.sd = this.findCellSupportDomain(nodes);
   // }
   public void setSupportDomain(ArrayList<MfreeNode> nodes) {
-    this.sd = this.findCellSupportDomain(nodes);
+    //this.sd = this.findCellSupportDomain(nodes);
   }
 
   /**
    * Gets cell's support domain.
-   * 
    * @return This cell's support domain.
    */
   public ArrayList<MfreeNode> getSupportDomain() {
@@ -179,22 +176,16 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Finds this cell's support domain.
-   * 
    * @param domainNodes The ArrayList of MfreeNode of the problem domain.
    * @return This cell's support domain.
    */
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
-    // public TreeSet<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode>
-    // domainNodes) {
+    // public TreeSet<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
-    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
-                                                      // the cell's support
-                                                      // domain
-    ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
-                                                                // iterator
+    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
+    ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node iterator
 
-    // Asks each domain node whether it is inside the influence domain of cell's
-    // incidence nodes
+    // Asks each domain node whether it is inside the influence domain of cell's sincidence nodes
     while (nodes.hasNext()) {
       MfreeNode node = nodes.next();
       for (int i = 0; i < incidence.size(); i++) {
@@ -216,19 +207,15 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Finds this cell's support domain given a TreeSet of mesh free nodes.
-   * 
    * @param domainNodes The TreeSet of MfreeNode of the problem domain.
    * @return A TreeSet containing this cell's support domain.
    */
   public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
-    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
-                                                      // the cell's support
-                                                      // domain
+    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
     Iterator<MfreeNode> nodes = domainNodes.iterator(); // a node iterator
 
-    // Asks each domain node whether it is inside the influence domain of cell's
-    // incidence nodes
+    // Asks each domain node whether it is inside the influence domain of cell's incidence nodes
     while (nodes.hasNext()) {
       MfreeNode node = nodes.next();
       for (int i = 0; i < incidence.size(); i++) {
@@ -284,7 +271,7 @@ public class HpCloudMfreeCell extends ParametricElement {
     this.parametricElement.setIntegrationOrder(integrationOrder);
 
     this.parametricElement.setProblemDriver();
-    this.parametricElement.setDOFLabels();
+    this.parametricElement.setDofLabels();
     this.parametricElement.initDegenerations();
 
     // this.initDegenerations();
@@ -300,12 +287,10 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the nodal state variable of this mesh free cell.
-   * 
    * @return state variables array (e.g. displacements).
    */
   public double[] getStateVariables() {
-    // System.out.println("getStateVariables() called for cell # " +
-    // this.getLabel());
+    // System.out.println("getStateVariables() called for cell # " + this.getLabel());
     double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
     ListIterator<MfreeNode> nodes = getSupportDomain().listIterator();
     // ListIterator<ElementNode> nodes = getIncidence().listIterator();
@@ -315,180 +300,30 @@ public class HpCloudMfreeCell extends ParametricElement {
       MfreeNode node = nodes.next();
       // ElementNode node = nodes.next();
       // PointValues pv = node.getNodeValues(Node.DOF_LABELS);
-      StringPointValues dofLabels = node.getDofLables();
-      int nDOF = dofLabels.getSize();
-      for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
-          elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
-              .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
-          // elmNodeStateVariables[k + j] =
-          // node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+      StringPointValues dofLabels = node.getDofLabels();
+      int nDof = dofLabels.getSize();
+      for (int i = 0; i < nDof; i++) {
+        if (nDof == getGlobalAnalysisModel().getNumberOfDof(1)) {
+          elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
+          // elmNodeStateVariables[k + j] = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
         } else {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i);
-          // elmNodeStateVariables[k + j] =
-          // node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+          // elmNodeStateVariables[k + j] = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
         }
         k++;
       }
-      j = (j + nDOF);
+      j = (j + nDof);
     }
     return (elmNodeStateVariables);
   }
 
-  // /**
-  // * Return the Internal Variables in a provided point.
-  // *
-  // * @param a The array containing the tree natural coordinates of the point.
-  // * @return iv The IVector containing the internal variables in a provided
-  // * point
-  // */
-  // public IVector getPointInternalVariables(double[] a) {
-  // // System.out.println("getPointInternalVariables(double[" + a[0] + "," +
-  // // a[1] + "]) called for cell # " + this.getLabel());
-  // IMatrix c = this.getCartesianNodalCoordsMatrix();
-  // IPoint3d xq = new IPoint3d(a[0], a[1]);
-  // //ArrayList<MfreeNode> sd = this.findPointSupportDomain(xq,
-  // getSupportDomain());
-  // ArrayList<MfreeNode> sd = findPointSupportDomain(xq, getSupportDomain(),
-  // getListOfSegments());
-  // IVector displ = new IVector(this.getStateVariables(sd));
-  // // IVector displ = new IVector(this.getStateVariables());
-  // AnalysisModel am = getAnalysisModel();
-  // // Element couplingElement = ((QuadrilateralCell)
-  // // this).getCouplingElement();
-  // Element couplingElement = this.getElementContainingPoint(xq,
-  // this.getCouplingElementsList());
-  // IMatrix aux = getMfreeShape().getShapeFunction(xq, sd, couplingElement); //
-  // aux
-  // // to
-  // // phi,
-  // // dphi
-  // // IMatrix aux = getMfreeShape().getShapeFunction(xq,
-  // // getSupportDomain(), couplingElement); // aux to phi, dphi
-  // // IMatrix aux = getMfreeShape().getShapeFunction(xq,
-  // // getSupportDomain(), this.getCouplingElementsList()); // aux to phi,
-  // // dphi
-  // IVector phi = new IVector(aux.getNumCol()); // shape function in global
-  // // coordinates
-  // aux.getRow(0, phi);
-  // IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol()); // first
-  // // derivatives
-  // // of
-  // // phi
-  // aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
-  // // IMatrix t = am.getTransformationMatrix(sh.getDerivedShapeFunction(a,
-  // // c), c);
-  // IMatrix matrixB;
-  // if (am instanceof PlaneShell) {
-  // Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
-  // Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
-  // IMatrix cl = ((PlaneShell) am).getLocalCoords(am.getRotationMatrix(null,
-  // c), c);
-  // matrixB = ((PlaneShell)
-  // am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl),
-  // ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),
-  // bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl),
-  // bs.getShapeFunction(a, cl), c);
-  // } else {
-  // matrixB = am.getInternalVariablesOperator(dphi, null, phi, c);
-  // // matrixB =
-  // // am.getInternalVariablesOperator(sh.getDerivedShapeFunction(a, c),
-  // // sh.getSecondDerivedShapeFunction(a, c), sh.getShapeFunction(a,
-  // // c), c);
-  // }
-  // matrixB =
-  // getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-  // // IVector intVarFem = matrixB.mul(t.mul(displ));
-  // IVector intVarMls = matrixB.mul(displ);
-  // IVector intVarFem = new IVector(intVarMls.getSize());
-  //
-  // // Gathers element's contribution
-  // if (couplingElement != null) {
-  // // Since couplingElement coincides with the integration cell, there
-  // // is no
-  // // need to map global to natural space. Use the
-  // double[] elemNaturalCoords =
-  // couplingElement.getNaturalCoords(xq).getCoords();
-  // // double[] elemNaturalCoords = a;
-  //
-  // // Check whether node is inside this element
-  // // No need anymore, since if it is a coupled element and coincides
-  // // with the integration cell,
-  // // then xq is already inside it.
-  // boolean insideElement = true;
-  // for (int i = 0; i < elemNaturalCoords.length; i++) {
-  // insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 +
-  // 1.0e-8));
-  // // insideElement = insideElement &&
-  // // (Math.abs(elemNaturalCoords[i]) <= 1.0);
-  // // insideElement = insideElement &&
-  // // (Math.abs(Math.abs(elemNaturalCoords[i]) - 1.0) <= 1.0e-16);
-  // }
-  //
-  // if (insideElement) {
-  // Shape femShape = couplingElement.getShape();
-  // IMatrix elemCartesianNodalCoordsMatrix =
-  // couplingElement.getLocalCartesianNodalCoordsMatrix();
-  // IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords,
-  // elemCartesianNodalCoordsMatrix);
-  // IMatrix femDerivedShapeFunction =
-  // femShape.getDerivedShapeFunction(elemNaturalCoords,
-  // elemCartesianNodalCoordsMatrix);
-  // IMatrix femSecondDerivedShapeFunction =
-  // femShape.getSecondDerivedShapeFunction(elemNaturalCoords,
-  // elemCartesianNodalCoordsMatrix);
-  //
-  // // Evaluate matrix B for FEM
-  // AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
-  // IMatrix femB =
-  // femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction,
-  // femSecondDerivedShapeFunction, femShapeFunction,
-  // elemCartesianNodalCoordsMatrix);
-  // femB =
-  // couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
-  // // femB =
-  // //
-  // couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
-  // IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
-  // IVector femDispl = new IVector(couplingElement.getStateVariables());
-  //
-  // // Gather element's ACTIVE nodes displacements
-  // int nodeDOF;
-  // for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
-  // nodeDOF =
-  // couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
-  // if
-  // (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))
-  // {
-  // for (int n = 0; n < nodeDOF; n++) {
-  // for (int j = 0; j < femB.getNumRow(); j++) {
-  // femMatrixB.setElement(j, i * nodeDOF + n, femB.getElement(j, i * nodeDOF +
-  // n));
-  // }
-  // }
-  // }
-  // }
-  // intVarFem = femMatrixB.mul(femDispl);
-  // } // end inside
-  // } // end while
-  //
-  // intVarMls.add(intVarFem);
-  //
-  // return intVarMls;
-  // return (matrixB.mul(displ));
-  // return (matrixB.mul(t.mul(displ)));
-  // }
   @Override
   public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes) {
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
-    // making the cell's
-    // support domain
-    ListIterator<MfreeNode> nodes = cellSupportNodes.listIterator(); // a
-    // node
-    // iterator
+    // making the cell's support domain
+    ListIterator<MfreeNode> nodes = cellSupportNodes.listIterator(); // a node iterator
 
-    // Asks whether point x is inside the influence domain of each node
-    // given in domainNodes
+    // Asks whether point x is inside the influence domain of each node given in domainNodes
     String str = "";
 
     while (nodes.hasNext()) {
@@ -506,11 +341,8 @@ public class HpCloudMfreeCell extends ParametricElement {
 
     System.out.println("Point: " + x.getX() + " " + x.getY() + " Domain: " + str);
 
-    // Eventually, I should convert the TreeSet to an ArrayList since some
-    // methods
-    // expect such an object
-    // TODO Think about changing this decision by replacing these methods'
-    // signatures
+    // Eventually, I should convert the TreeSet to an ArrayList since some methods expect such an object
+    // TODO Think about changing this decision by replacing these methods' signatures
     ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
     Iterator<MfreeNode> nodeIterator = sn.iterator();
     while (nodeIterator.hasNext()) {
@@ -520,100 +352,8 @@ public class HpCloudMfreeCell extends ParametricElement {
     return dn;
   }
 
-  // /**
-  // * Return the number of degress of freedom of this MfreeCell.
-  // *
-  // * @return The number of degrees of freedom.
-  // */
-  // @Override
-  // public int getNumberOfDegreesOfFreedom() {
-  // return this.getAnalysisModel().getNumberOfDOF(this.sd.size());
-  // }
-  //
-  // /**
-  // * Cell's list of all coupling elements.
-  // */
-  // private ArrayList<Element> elemList;
-  //
-  // /**
-  // * Gets this cell's list of all coupling elements.
-  // * @return elemList This cell's list of all coupling elements.
-  // */
-  // public ArrayList<Element> getElemenList() {
-  // return this.elemList;
-  // }
-  //
-  // /**
-  // * Sets the list of coupling elements to this cell.
-  // * @param el This cell's list of all coupling elements.
-  // */
-  // public void setElementList(ArrayList<Element> el) {
-  // this.elemList = el;
-  // }
-  // public void setParametricElm(Element elm) {
-  // this.parametricElement = ((ParametricElement) elm);
-  // }
-  //
-  // public Element getParametricElm() {
-  // return this.parametricElement;
-  // }
-  //
-  // /**
-  // * Returns the label of this Element.
-  // *
-  // * @return The label of this Element.
-  // */
-  // public String getLabel() {
-  // return (this.parametricElement.getLabel());
-  // }
-  //
-  // /**
-  // * Sets the label of this Element.
-  // *
-  // * @param a The label of this Element.
-  // */
-  // public void setLabel(String a) {
-  // this.parametricElement.setLabel(a);
-  // }
-  //
-  // /**
-  // * Returns the AnalysisModel of this Element.
-  // *
-  // * @return The AnalysisModel of this Element.
-  // */
-  // public AnalysisModel getAnalysisModel() {
-  // return (this.parametricElement.getAnalysisModel());
-  // }
-  //
-  // /**
-  // * Sets the AnalysisModel of this Element.
-  // *
-  // * @param a The AnalysisModel of this Element.
-  // */
-  // public void setAnalysisModel(AnalysisModel a) {
-  // this.parametricElement.setAnalysisModel(a);
-  // }
-  //
-  // /**
-  // * Returns the constitutiveModel of this Element.
-  // *
-  // * @return Returns the constitutiveModel.
-  // */
-  // public ConstitutiveModel getConstitutiveModel() {
-  // return this.parametricElement.getConstitutiveModel();
-  // }
-  //
-  // /**
-  // * Sets the constitutiveModel of this Element.
-  // *
-  // * @param constitutiveModel The constitutiveModel to set.
-  // */
-  // public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
-  // this.parametricElement.setConstitutiveModel(constitutiveModel);
-  // }
   /**
    * Gets the problem driver of this element.
-   * 
    * @return Returns the problem driver of this element.
    */
   public ProblemDriver getMyProblemDriver() {
@@ -622,7 +362,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Sets the problem driver of this element.
-   * 
    * @param myProblemDriver The ProblemDriver to set.
    */
   public void setMyProblemDriver(ProblemDriver myProblemDriver) {
@@ -631,203 +370,14 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Return the number of degress of freedom of this Element.
-   * 
    * @return The number of degrees of freedom.
    */
   public int getNumberOfDegreesOfFreedom() {
-    // ListIterator<ElementNode> nds = this.getIncidence().listIterator();
-    // int ndf = 0;
-    // while (nds.hasNext()) {
-    // Node node = (Node) nds.next();
-    // ndf += node.getNumberOfDegreesOfFreedom();
-    // }
     return (this.parametricElement.getNumberOfDegreesOfFreedom());
   }
-  //
-  // /**
-  // * Return the number of enriched degrees of freedom of this Element.
-  // *
-  // * @return The number of degrees of freedom.
-  // */
-  // public int getNumberOfEnrichedDOF() {
-  // return this.parametricElement.getNumberOfEnrichedDOF();
-  // }
-  //
-  // /**
-  // * Returns the cartesian nodal coordinates matrix of this Element.
-  // *
-  // * @return The cartesian nodal coordinates matrix.
-  // */
-  // public IMatrix getCartesianNodalCoordsMatrix() {
-  // return this.parametricElement.getCartesianNodalCoordsMatrix();
-  // }
-  //
-  // /**
-  // * Returns the cartesian nodal coordinates matrix of this Element.
-  // *
-  // * @return The cartesian nodal coordinates matrix.
-  // */
-  // public IMatrix getLocalCartesianNodalCoordsMatrix() {
-  // return this.parametricElement.getLocalCartesianNodalCoordsMatrix();
-  // }
-  //
-  // /**
-  // * Returns the cartesian nodal coordinates matrix of this Element.
-  // *
-  // * @return The cartesian nodal coordinates matrix.
-  // */
-  // public IMatrix getGlobalCartesianNodalCoordsMatrix() {
-  // return this.parametricElement.getGlobalCartesianNodalCoordsMatrix();
-  // }
-  //
-  // /**
-  // * Returns the cartesian nodal coordinates vector of this Element.
-  // *
-  // * @return The cartesian nodal coordinates vector.
-  // */
-  // public IVector getCartesianNodalCoordsVector() {
-  // return this.parametricElement.getCartesianNodalCoordsVector();
-  // }
-  //
-  // /**
-  // * Returns the updated cartesian nodal coordinates matrix of this Element.
-  // *
-  // * @return The updated cartesian nodal coordinates matrix.
-  // */
-  // public IMatrix getUpdatedCartesianNodalCoordsMatrix() {
-  // return this.parametricElement.getUpdatedCartesianNodalCoordsMatrix();
-  // }
-  //
-  // /**
-  // * Returns the cartesian nodal coordinates vector of this Element.
-  // *
-  // * @return The cartesian nodal coordinates vector.
-  // */
-  // public IVector getUpdatedCartesianNodalCoordsVector() {
-  // return this.parametricElement.getUpdatedCartesianNodalCoordsVector();
-  // }
-  //
-  // /**
-  // * Returns the cartesian nodal displacements matrix of this Element.
-  // *
-  // * @return The cartesian nodal displacements matrix.
-  // */
-  // public IMatrix getCartesianNodalDisplacementsMatrix() {
-  // return this.getCartesianNodalDisplacementsMatrix();
-  // }
-  //
-  // /**
-  // * Returns the cartesian nodal displacements vector of this Element.
-  // *
-  // * @return The cartesian nodal displacements vector.
-  // */
-  // public IVector getCartesianNodalDisplacementsVector() {
-  // return this.parametricElement.getCartesianNodalDisplacementsVector();
-  // }
-  //
-  // /**
-  // * Sets DOF labels.
-  // */
-  // public void setDOFLabels() {
-  // ArrayList<StringPointValues> nodalDOFlabels =
-  // this.getAnalysisModel().getDOFLabels(this.parametricElement.getIncidence().size());
-  // ListIterator<ElementNode> nodes =
-  // this.parametricElement.getIncidence().listIterator();
-  // int i = 0;
-  // StringPointValues oldDOFs = new StringPointValues();
-  // StringPointValues newDOFs = new StringPointValues();
-  // while (nodes.hasNext()) {
-  // ElementNode node = nodes.next();
-  // newDOFs = nodalDOFlabels.get(i);
-  // node.setDofLables(newDOFs);
-  // if (node.getNodeValues(Node.DOF_LABELS) == null) {
-  // this.getNode(i).init(newDOFs);
-  // } else {
-  // oldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
-  // if (newDOFs.getSize() > oldDOFs.getSize()) {
-  // this.getNode(i).init(newDOFs);
-  // } else { // gfem
-  // this.getNode(i).init(oldDOFs); // gfem
-  // }
-  // }
-  // i++;
-  // }
-  // }
-  // /**
-  // * Returns the given point in natural coordinates.
-  // *
-  // * @param aPoint The XYZ coordinates of the point.
-  // * @return natCoord The natural coordinates of the point.
-  // */
-  // public IPoint3d getNaturalCoords(IPoint3d aPoint) {
-  // return this.parametricElement.getNaturalCoords(aPoint);
-  // }
-  //
-  // /**
-  // * @return the problemDriver
-  // */
-  // public ProblemDriver getProblemDriver() {
-  // return this.parametricElement.getProblemDriver();
-  // }
-  //
-  // /**
-  // * @param problemDriver the problemDriver to set
-  // */
-  // public void setProblemDriver(ProblemDriver problemDriver) {
-  // this.parametricElement.setProblemDriver(problemDriver);
-  // }
-  //
-  // /**
-  // * Sets the problem driver.
-  // */
-  // public void setProblemDriver() {
-  // this.parametricElement.setProblemDriver();
-  // // Shape oldShape = this.getShape(); //store the old shape
-  // // Shape newShape = new EnrichedShape(); //make the new shape (now the
-  // // shape is enriched)
-  // // newShape.setOriginalShape(oldShape); //store the old shape into the
-  // // enrichedShape (will be important to construct the shapeFuction)
-  // // this.elm.setShape(newShape); //now the shape is enriched too
-  // }
-  //
-  // /**
-  // * Tells the element that the non-linear analysis iteration has ended. Then,
-  // * the element makes what he is supposed to do (default: does nothing).<br>
-  // * Used in FrameElement non-linear analysis.
-  // */
-  // public void setIterationEnd() {
-  // }
-  //
-  // /**
-  // * @return the globalAnalysisModel
-  // */
-  // public AnalysisModel getGlobalAnalysisModel() {
-  // return this.parametricElement.getGlobalAnalysisModel();
-  // }
-  //
-  // /**
-  // * @param globalAnalysisModel the globalAnalysisModel to set
-  // */
-  // public void setGlobalAnalysisModel(AnalysisModel globalAnalysisModel) {
-  // this.parametricElement.setGlobalAnalysisModel(globalAnalysisModel);
-  // }
-  //
-  // /**
-  // * Sets the dof indexes in the element according with global analysis model.
-  // * <p>
-  // * Method must be called after the method init() of the element.
-  // *
-  // */
-  // public void setElementGlobalIndexes() {
-  // this.parametricElement.setElementGlobalIndexes();
-  // }
 
-  // public void initDegenerations() {
-  // this.parametricElement.initDegenerations();
-  // }
   /**
    * Gets this cell's list of all coupling elements.
-   * 
    * @return This cell's list of all coupling elements.
    */
   public ArrayList<Element> getCouplingElementsList() {
@@ -836,7 +386,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Sets the list of coupling elements to this cell.
-   * 
    * @param el This cell's list of all coupling elements.
    */
   public void setCouplingElementsList(ArrayList<Element> el) {
@@ -844,12 +393,7 @@ public class HpCloudMfreeCell extends ParametricElement {
   }
 
   /**
-   * Inits the integration order of this element with the default integration
-   * order informed by the shape. If another integration order was previously
-   * informed, as to reduce it, this method does nothing.
-   */
-  /**
-   * 
+   * getListOfSegments.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {
@@ -858,7 +402,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Sets the list of inner boundaries.
-   * 
    * @param listOfSegments segments
    */
   public void setListOfSegments(List<Segment> listOfSegments) {
@@ -874,16 +417,15 @@ public class HpCloudMfreeCell extends ParametricElement {
       integrationOrder = this.getShape().getDerivedIntegrationOrder();
     }
     if (integrationOrder[0] == 0) {
-      int[] defaultIO = this.getShape().getDerivedIntegrationOrder();
-      for (int i = 0; i < defaultIO.length; i++) {
-        integrationOrder[i] = defaultIO[i];
+      int[] defaultIo = this.getShape().getDerivedIntegrationOrder();
+      for (int i = 0; i < defaultIo.length; i++) {
+        integrationOrder[i] = defaultIo[i];
       }
     }
   }
 
   /**
    * Gets the integration order of this element.
-   * 
    * @return Returns the integration order of this element.
    */
   public int[] getIntegrationOrder() {
@@ -892,7 +434,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Sets the integration order of this element.
-   * 
    * @param io The IntegrationOrder to set.
    */
   public void setIntegrationOrder(int[] io) {
@@ -901,7 +442,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the AnalysisModel of this Element.
-   * 
    * @return The AnalysisModel of this Element.
    */
   public AnalysisModel getAnalysisModel() {
@@ -910,7 +450,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Sets the AnalysisModel of this Element.
-   * 
    * @param a The AnalysisModel of this Element.
    */
   public void setAnalysisModel(AnalysisModel a) {
@@ -919,7 +458,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the constitutiveModel of this Element.
-   * 
    * @return Returns the constitutiveModel.
    */
   public ConstitutiveModel getConstitutiveModel() {
@@ -928,7 +466,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Sets the constitutiveModel of this Element.
-   * 
    * @param constitutiveModel The constitutiveModel to set.
    */
   public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
@@ -936,12 +473,7 @@ public class HpCloudMfreeCell extends ParametricElement {
   }
 
   /**
-   * Geting penalty factor part from C Matrix.
-   * 
-   * @return penalty factor part from C Matrix
-   * @throws Exception An Exception can be thrown
-   */
-  /**
+   * getElm.
    * @return element.
    */
   public ParametricElement getElm() {
@@ -960,7 +492,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the label of this Element.
-   * 
    * @return The label of this Element.
    */
   public String getLabel() {
@@ -969,7 +500,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Sets the label of this Element.
-   * 
    * @param a The label of this Element.
    */
   public void setLabel(String a) {
@@ -978,7 +508,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Adds the specified Node to the incidence.
-   * 
    * @param a The Node to be added to the incidence.
    */
   public void addNode(Node a) {
@@ -987,7 +516,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the degeneration list of this Element.
-   * 
    * @return The degeneration list of this Element.
    */
   public ArrayList<Degeneration> getDegenerations() {
@@ -996,7 +524,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the degeneration with the specified label.
-   * 
    * @param label The specified label.
    * @return The degeneration with the specified label.
    */
@@ -1005,7 +532,7 @@ public class HpCloudMfreeCell extends ParametricElement {
   }
 
   /**
-   * 
+   * setElm.
    * @param parametricElement element.
    */
   public void setElm(ParametricElement parametricElement) {
@@ -1014,7 +541,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the matrix A of this Element in the global coords.
-   * 
    * @return The matrix A of this Element in the global coords.
    */
   public IMatrix getA() {
@@ -1023,7 +549,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the matrix B of this Element in the global coords.
-   * 
    * @return The matrix B of this Element in the global coords.
    */
   public IMatrix getB() {
@@ -1032,7 +557,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the matrix C of this Element in the global coords.
-   * 
    * @return The matrix C of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
@@ -1042,7 +566,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the vector E of this Element in the global coords.
-   * 
    * @return The vector E of this Element in the global coords.
    */
   public IVector getE() {
@@ -1051,7 +574,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the vector F of this Element in the global coords.
-   * 
    * @return The vector F of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
@@ -1060,33 +582,24 @@ public class HpCloudMfreeCell extends ParametricElement {
   }
 
   /**
-   * Returns the incremental form of matrix A of this Element in the global
-   * coords.
-   * 
-   * @return The incremental form of matrix A of this Element in the global
-   *         coords.
+   * Returns the incremental form of matrix A of this Element in the global coords.
+   * @return The incremental form of matrix A of this Element in the global coords.
    */
   public IMatrix getIncrementalA() {
     return this.getProblemDriver().getIncrementalA(this);
   }
 
   /**
-   * Returns the incremental form of matrix B of this Element in the global
-   * coords.
-   * 
-   * @return The incremental form of matrix B of this Element in the global
-   *         coords.
+   * Returns the incremental form of matrix B of this Element in the global coords.
+   * @return The incremental form of matrix B of this Element in the global coords.
    */
   public IMatrix getIncrementalB() {
     return this.parametricElement.getIncrementalB();
   }
 
   /**
-   * Returns the incremental form of matrix C of this Element in the global
-   * coords.
-   * 
-   * @return The incremental form of matrix C of this Element in the global
-   *         coords.
+   * Returns the incremental form of matrix C of this Element in the global coords.
+   * @return The incremental form of matrix C of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getIncrementalC() throws Exception {
@@ -1095,7 +608,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the total form of matrix A of this Element in the global coords.
-   * 
    * @return The total form of matrix A of this Element in the global coords.
    */
   public IMatrix getTotalA() {
@@ -1104,7 +616,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the total form of matrix B of this Element in the global coords.
-   * 
    * @return The total form of matrix B of this Element in the global coords.
    */
   public IMatrix getTotalB() {
@@ -1113,7 +624,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the total form of matrix C of this Element in the global coords.
-   * 
    * @return The total form of matrix C of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
@@ -1123,16 +633,14 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Return the number of enriched degrees of freedom of this Element.
-   * 
    * @return The number of degrees of freedom.
    */
-  public int getNumberOfEnrichedDOF() {
-    return this.parametricElement.getNumberOfEnrichedDOF();
+  public int getNumberOfEnrichedDof() {
+    return this.parametricElement.getNumberOfEnrichedDof();
   }
 
   /**
    * Returns the cartesian nodal coordinates matrix of this Element.
-   * 
    * @return The cartesian nodal coordinates matrix.
    */
   public IMatrix getCartesianNodalCoordsMatrix() {
@@ -1141,7 +649,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the cartesian nodal coordinates matrix of this Element.
-   * 
    * @return The cartesian nodal coordinates matrix.
    */
   public IMatrix getLocalCartesianNodalCoordsMatrix() {
@@ -1150,7 +657,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the cartesian nodal coordinates matrix of this Element.
-   * 
    * @return The cartesian nodal coordinates matrix.
    */
   public IMatrix getGlobalCartesianNodalCoordsMatrix() {
@@ -1159,7 +665,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the cartesian nodal coordinates vector of this Element.
-   * 
    * @return The cartesian nodal coordinates vector.
    */
   public IVector getCartesianNodalCoordsVector() {
@@ -1168,7 +673,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the updated cartesian nodal coordinates matrix of this Element.
-   * 
    * @return The updated cartesian nodal coordinates matrix.
    */
   public IMatrix getUpdatedCartesianNodalCoordsMatrix() {
@@ -1177,7 +681,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the cartesian nodal coordinates vector of this Element.
-   * 
    * @return The cartesian nodal coordinates vector.
    */
   public IVector getUpdatedCartesianNodalCoordsVector() {
@@ -1186,7 +689,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the cartesian nodal displacements matrix of this Element.
-   * 
    * @return The cartesian nodal displacements matrix.
    */
   public IMatrix getCartesianNodalDisplacementsMatrix() {
@@ -1195,7 +697,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the cartesian nodal displacements vector of this Element.
-   * 
    * @return The cartesian nodal displacements vector.
    */
   public IVector getCartesianNodalDisplacementsVector() {
@@ -1204,7 +705,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Returns the given point in natural coordinates.
-   * 
    * @param aPoint The XYZ coordinates of the point.
    * @return natCoord The natural coordinates of the point.
    */
@@ -1213,6 +713,7 @@ public class HpCloudMfreeCell extends ParametricElement {
   }
 
   /**
+   * Returns the problemDriver.
    * @return the problemDriver
    */
   public ProblemDriver getProblemDriver() {
@@ -1220,6 +721,7 @@ public class HpCloudMfreeCell extends ParametricElement {
   }
 
   /**
+   * Sets the problemDriver.
    * @param problemDriver the problemDriver to set
    */
   public void setProblemDriver(ProblemDriver problemDriver) {
@@ -1231,17 +733,10 @@ public class HpCloudMfreeCell extends ParametricElement {
    */
   public void setProblemDriver() {
     this.parametricElement.setProblemDriver();
-    // Shape oldShape = this.getShape(); //store the old shape
-    // Shape newShape = new EnrichedShape(); //make the new shape (now the
-    // shape is enriched)
-    // newShape.setOriginalShape(oldShape); //store the old shape into the
-    // enrichedShape (will be important to construct the shapeFuction)
-    // this.elm.setShape(newShape); //now the shape is enriched too
   }
 
   /**
    * Returns the Shape of this Element.
-   * 
    * @return The Shape of this Element.
    */
   public Shape getShape() {
@@ -1250,7 +745,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Sets the Shape of this Element.
-   * 
    * @param a The Shape of this Element.
    */
   public void setShape(Shape a) {
@@ -1259,7 +753,6 @@ public class HpCloudMfreeCell extends ParametricElement {
 
   /**
    * Return the Internal Variables in a provided point.
-   * 
    * @param dg The Degeneration located in the point.
    * @return The IVector containing the Internal Variables in a provided point
    */
@@ -1268,10 +761,8 @@ public class HpCloudMfreeCell extends ParametricElement {
   }
 
   /**
-   * Return the IMatrix containing the Internal Variables in all element nodes.
-   * This method places all Internal Variables at each node in one column of
-   * output matrix.
-   * 
+   * Return the IMatrix containing the Internal Variables in all element nodes. This method places all Internal
+   * Variables at each node in one column of output matrix.
    * @return nodalInternalVar The Internal Variables in all element nodes.
    */
   public IMatrix getNodalPointInternalVariables() {
@@ -1290,19 +781,15 @@ public class HpCloudMfreeCell extends ParametricElement {
         // aNodeNatCoord[j] = natCoords.getElement(j, i);
         aNodeNatCoord[j] = c.getElement(i, j);
       }
-      // nodalInternalVar.setColumn(i,
-      // this.getPointInternalVariables((MfreeNode)
-      // this.getIncidence().get(i).getNode()));
+      // nodalInternalVar.setColumn(i, this.getPointInternalVariables((MfreeNode) this.getIncidence().get(i).getNode()));
       nodalInternalVar.setColumn(i, this.parametricElement.getPointInternalVariables(aNodeNatCoord));
     }
     return nodalInternalVar;
   }
 
   /**
-   * Return the IMatrix containing the Internal Variables in all element nodes.
-   * This method places all Internal Variables at each node in one column of
-   * output matrix.
-   * 
+   * Return the IMatrix containing the Internal Variables in all element nodes. This method places all Internal
+   * Variables at each node in one column of output matrix.
    * @return nodalInternalVar The Internal Variables in all element nodes.
    * @throws Exception An Exception can be thrown
    */
@@ -1310,8 +797,7 @@ public class HpCloudMfreeCell extends ParametricElement {
     IMatrix c = this.parametricElement.getCartesianNodalCoordsMatrix();
     // TODO instead, passes the incidence node
     IMatrix natCoords = getShape().getNaturalNodalCoords();
-    IMatrix nodalDualInternalVar = new IMatrix(getAnalysisModel().getNumberOfDualInternalVariables(),
-        natCoords.getNumCol());
+    IMatrix nodalDualInternalVar = new IMatrix(getAnalysisModel().getNumberOfDualInternalVariables(), natCoords.getNumCol());
     double[] aNodeNatCoord = new double[natCoords.getNumRow()];
     // this for is to look for all nodal points
     for (int i = 0; i < natCoords.getNumCol(); i++) {
@@ -1324,4 +810,5 @@ public class HpCloudMfreeCell extends ParametricElement {
     }
     return nodalDualInternalVar;
   }
+
 }

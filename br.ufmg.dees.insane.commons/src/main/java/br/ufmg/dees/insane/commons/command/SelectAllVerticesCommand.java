@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 /**
+ * SelectAllVertices Command.
  * @author Vilela, Carlos Henrique Belem
  * @since 19 jan 2009
  */
@@ -45,7 +46,6 @@ public class SelectAllVerticesCommand implements Command {
   private ViewState viewState;
   private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
   private int clicks = 0;
-  // ****************************************************************************
 
   /**
    * Creates new SelectAllEdgesCommand.
@@ -59,8 +59,6 @@ public class SelectAllVerticesCommand implements Command {
     this.viewState = (ViewState) view.getViewState();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
   }
-
-  // ****************************************************************************
 
   /**
    * The execute method.
@@ -81,8 +79,6 @@ public class SelectAllVerticesCommand implements Command {
     }
   }
 
-  // ****************************************************************************
-
   /** The undo method. */
   public void undo() {
     controller.deSelectAll();
@@ -90,12 +86,9 @@ public class SelectAllVerticesCommand implements Command {
     da.display();
   }
 
-  // ****************************************************************************
-
   /** The redo method. */
   public void redo() {
     this.execute();
   }
 
-  // ****************************************************************************
-} // end of this class
+}

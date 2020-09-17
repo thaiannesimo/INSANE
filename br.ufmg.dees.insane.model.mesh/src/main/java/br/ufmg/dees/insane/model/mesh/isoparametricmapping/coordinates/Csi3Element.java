@@ -29,8 +29,7 @@ package br.ufmg.dees.insane.model.mesh.isoparametricmapping.coordinates;
 /**
  * A class to represent an element in the local coordinate system for triangles.
  * 
- * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz
- *         da Silva Pitangueira.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
  * @since March, 2014.
  */
 public class Csi3Element {
@@ -40,6 +39,7 @@ public class Csi3Element {
   private int nKnots = 0;
 
   /**
+   * Returns knotList.
    * @return knotList
    */
   public Csi3[] getKnotList() {
@@ -47,6 +47,7 @@ public class Csi3Element {
   }
 
   /**
+   * Sets knotList.
    * @param k The knotList to be set.
    */
   public void setKnotList(Csi3[] k) {
@@ -54,6 +55,7 @@ public class Csi3Element {
   }
 
   /**
+   * Returns id.
    * @return id
    */
   public int getId() {
@@ -61,6 +63,7 @@ public class Csi3Element {
   }
 
   /**
+   * Sets id.
    * @param id The id to be set.
    */
   public void setId(int id) {
@@ -68,6 +71,7 @@ public class Csi3Element {
   }
 
   /**
+   * Returns nKnots.
    * @return nKnots
    */
   public int getnKnots() {
@@ -75,6 +79,7 @@ public class Csi3Element {
   }
 
   /**
+   * Sets nKnots.
    * @param n The nKnots to be set.
    */
   public void setnKnots(int n) {

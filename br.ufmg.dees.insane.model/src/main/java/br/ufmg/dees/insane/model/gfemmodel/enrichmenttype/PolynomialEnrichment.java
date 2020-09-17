@@ -40,7 +40,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a polynomial enriched.
- * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
  * @since October 2010, last modified June 2016
  */
@@ -48,8 +47,7 @@ public class PolynomialEnrichment extends EnrichmentType {
 
   private LefmCrackGrowthByGfem crackgrowthByGFEM;
 
-  public void setDiscontinuity(LefmCrackGrowthByGfem crackgrowthByGFEM, ArrayList<Integer> parX, ArrayList<Integer> parY,
-      ArrayList<Integer> parZ) {
+  public void setDiscontinuity(LefmCrackGrowthByGfem crackgrowthByGFEM, ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
     this.crackgrowthByGFEM = crackgrowthByGFEM;
     this.setEnrichmentParameters(parX, parY, parZ);
   }
@@ -92,16 +90,13 @@ public class PolynomialEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
     double c = naturalCoordsInGlobalCoords.getElement(2);
 
-    ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal
-                                                             // Dof (in this
-                                                             // case all
+    ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
     // the nodal dofs have the same multiplier)
 
     double xi = currentNode.getX();
@@ -111,13 +106,8 @@ public class PolynomialEnrichment extends EnrichmentType {
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
 
-    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // percorre
-                                                                                                 // a
-                                                                                                 // coluna
-                                                                                                 // de
-                                                                                                 // enriquecimento
-      double mult = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter))
-          * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // percorre a coluna de enriquecimento
+      double mult = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
           * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
       multipliers.add(mult);
     }
@@ -125,7 +115,7 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalMul.add(multipliers);
@@ -135,58 +125,7 @@ public class PolynomialEnrichment extends EnrichmentType {
 
   }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    double a = naturalCoordsInGlobalCoords.getElement(0);
-    double b = naturalCoordsInGlobalCoords.getElement(1);
-    double c = naturalCoordsInGlobalCoords.getElement(2);
-
-    ArrayList<Double> xDerivedMult = new ArrayList<Double>();
-
-    double xi = currentNode.getX();
-    double yi = currentNode.getY();
-    double zi = currentNode.getZ();
-
-    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
-    double h = scf.getDoublePointValue(0);
-
-    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // percorre
-                                                                                                 // a
-                                                                                                 // coluna
-                                                                                                 // de
-                                                                                                 // enriquecimento
-      double xDev;
-      if (a == xi && enrichmentParametersX.get(contParameter) == 0) { // condition
-                                                                      // added
-                                                                      // in case
-        // of Q8 with a odd number of gp
-        xDev = 0;
-      } else {
-        xDev = ((enrichmentParametersX.get(contParameter))
-            * (Math.pow((1 / h), enrichmentParametersX.get(contParameter)))
-            * (Math.pow(((a - xi)), (enrichmentParametersX.get(contParameter) - 1))))
-            * (Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter)))
-            * (Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter)));
-      }
-      xDerivedMult.add(xDev);
-    }
-
-    // all nodal dofs have the same multiplier, then:
-    ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
-
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
-
-    for (int i = 0; i < originalDofs; i++) {
-      generalXDerivedMult.add(xDerivedMult);
-    }
-
-    return generalXDerivedMult;
-
-  }
-
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
     double c = naturalCoordsInGlobalCoords.getElement(2);
@@ -200,22 +139,13 @@ public class PolynomialEnrichment extends EnrichmentType {
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
 
-    for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) { // percorre
-                                                                                                 // a
-                                                                                                 // coluna
-                                                                                                 // de
-                                                                                                 // enriquecimento
+    for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) { // percorre a coluna de enriquecimento
       double yDev;
-      if (b == yi && enrichmentParametersY.get(contParameter) == 0) { // condition
-                                                                      // added
-                                                                      // in case
-        // of Q8 with a odd number of gp
+      if (b == yi && enrichmentParametersY.get(contParameter) == 0) { // condition added in case of Q8 with a odd number of gp
         yDev = 0;
       } else {
-        yDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter))
-            * enrichmentParametersY.get(contParameter) * (Math.pow((1 / h), enrichmentParametersY.get(contParameter)))
-            * Math.pow(((b - yi)), (enrichmentParametersY.get(contParameter) - 1))
-            * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        yDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * enrichmentParametersY.get(contParameter) * (Math.pow((1 / h), enrichmentParametersY.get(contParameter)))
+            * Math.pow(((b - yi)), (enrichmentParametersY.get(contParameter) - 1)) * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
       }
       yDerivedMult.add(yDev);
     }
@@ -223,7 +153,7 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalXDerivedMult.add(yDerivedMult);
@@ -233,181 +163,9 @@ public class PolynomialEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    double a = naturalCoordsInGlobalCoords.getElement(0);
-    double b = naturalCoordsInGlobalCoords.getElement(1);
-    double c = naturalCoordsInGlobalCoords.getElement(2);
-
-    ArrayList<Double> yDerivedMult = new ArrayList<Double>();
-
-    double xi = currentNode.getX();
-    double yi = currentNode.getY();
-    double zi = currentNode.getZ();
-
-    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
-    double h = scf.getDoublePointValue(0);
-
-    for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) { // percorre
-                                                                                                 // a
-                                                                                                 // coluna
-                                                                                                 // de
-                                                                                                 // enriquecimento
-      double yDev;
-      if (b == yi && enrichmentParametersY.get(contParameter) == 0) { // condition
-                                                                      // added
-                                                                      // in case
-        // of Q8 with a odd number of gp
-        yDev = 0;
-      } else {
-        yDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter))
-            * enrichmentParametersY.get(contParameter) * (Math.pow((1 / h), enrichmentParametersY.get(contParameter)))
-            * Math.pow(((b - yi)), (enrichmentParametersY.get(contParameter) - 1))
-            * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
-      }
-      yDerivedMult.add(yDev);
-    }
-
-    // all nodal dofs have the same multiplier, then:
-    ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
-
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
-
-    for (int i = 0; i < originalDofs; i++) {
-      generalYDerivedMult.add(yDerivedMult);
-    }
-
-    return generalYDerivedMult;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    double a = naturalCoordsInGlobalCoords.getElement(0);
-    double b = naturalCoordsInGlobalCoords.getElement(1);
-    double c = naturalCoordsInGlobalCoords.getElement(2);
-
-    ArrayList<Double> zDerivedMult = new ArrayList<Double>();
-
-    double xi = currentNode.getX();
-    double yi = currentNode.getY();
-    double zi = currentNode.getZ();
-
-    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
-    double h = scf.getDoublePointValue(0);
-
-    for (int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++) { // percorre
-                                                                                                 // a
-                                                                                                 // coluna
-                                                                                                 // de
-                                                                                                 // enriquecimento
-      double zDev;
-      if (c == zi && enrichmentParametersZ.get(contParameter) == 0) {
-        zDev = 0;
-      } else {
-        zDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter))
-            * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
-            * ((enrichmentParametersZ.get(contParameter))
-                * (Math.pow((1 / h), enrichmentParametersZ.get(contParameter)))
-                * (Math.pow(((c - zi)), (enrichmentParametersZ.get(contParameter) - 1))));
-      }
-      zDerivedMult.add(zDev);
-    }
-
-    // all nodal dofs have the same multiplier, then:
-    ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
-
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
-
-    for (int i = 0; i < originalDofs; i++) {
-      generalZDerivedMult.add(zDerivedMult);
-    }
-
-    return generalZDerivedMult;
-  }
-
-  @Override
-  public int getNumberOfParameters() {
-    return enrichmentParametersX.size();
-  }
-
-  /**
-   * @return enrichment
-   */
-  public ArrayList<Integer> getEnrichmentParametersX() {
-    return enrichmentParametersX;
-  }
-
-  /**
-   * @return enrichment
-   */
-  public ArrayList<Integer> getEnrichmentParametersY() {
-    return enrichmentParametersY;
-  }
-
-  /**
-   * @return enrichment
-   */
-  public ArrayList<Integer> getEnrichmentParametersZ() {
-    return enrichmentParametersZ;
-  }
-
-  @Override
-  public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
-  }
-
-  @Override
-  public ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public Shape getOriginalShape() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void setOriginalShape(Shape originalShape) {
-    // TODO Auto-generated method stub
-
   }
 
   @Override
@@ -429,29 +187,78 @@ public class PolynomialEnrichment extends EnrichmentType {
 
     for (int i = 0; i < enrichmentParametersX.size(); i++) {
 
-      double mult = Math.pow(((a - xi) / h), enrichmentParametersX.get(i))
-          * Math.pow(((b - yi) / h), enrichmentParametersY.get(i))
-          * Math.pow(((c - zi) / h), enrichmentParametersZ.get(i));
+      double mult = Math.pow(((a - xi) / h), enrichmentParametersX.get(i)) * Math.pow(((b - yi) / h), enrichmentParametersY.get(i)) * Math.pow(((c - zi) / h), enrichmentParametersZ.get(i));
       multipliers.add(mult);
 
     }
 
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
-    int originalDOFs = currentMfreeNode.getDofLables().getSize(); // n�mero de
-                                                                  // graus de
-                                                                  // liberdade
-                                                                  // n�o
-                                                                  // enriquecidos
-                                                                  // por n�.
-    // int enrichedDOFs = currentMfreeNode.getNumberOfEnrichedDOF(); // n�mero
-    // de graus de liberdade enriquecidos por n�.
+    int originalDofs = currentMfreeNode.getDofLabels().getSize(); // número de graus de liberdade não enriquecidos por nó.
+    // int enrichedDOFs = currentMfreeNode.getNumberOfEnrichedDOF(); // número de graus de liberdade enriquecidos por nó.
 
-    for (int j = 0; j < originalDOFs; j++) {
+    for (int j = 0; j < originalDofs; j++) {
       generalMul.add(multipliers);
 
     }
     return generalMul;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode, Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+    double a = naturalCoordsInGlobalCoords.getElement(0);
+    double b = naturalCoordsInGlobalCoords.getElement(1);
+    double c = naturalCoordsInGlobalCoords.getElement(2);
+
+    ArrayList<Double> xDerivedMult = new ArrayList<Double>();
+
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
+    double zi = currentNode.getZ();
+
+    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+    double h = scf.getDoublePointValue(0);
+
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // percorre a coluna de enriquecimento
+      double xDev;
+      if (a == xi && enrichmentParametersX.get(contParameter) == 0) { // condition added in case of Q8 with a odd number of gp
+        xDev = 0;
+      } else {
+        xDev = ((enrichmentParametersX.get(contParameter)) * (Math.pow((1 / h), enrichmentParametersX.get(contParameter))) * (Math.pow(((a - xi)), (enrichmentParametersX.get(contParameter) - 1))))
+            * (Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))) * (Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter)));
+      }
+      xDerivedMult.add(xDev);
+    }
+
+    // all nodal dofs have the same multiplier, then:
+    ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalXDerivedMult.add(xDerivedMult);
+    }
+
+    return generalXDerivedMult;
+
+  }
+
+  @Override
+  public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
   }
 
   @Override
@@ -469,23 +276,13 @@ public class PolynomialEnrichment extends EnrichmentType {
     PointValues scf = currentMfreeNode.getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
 
-    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // percorre
-                                                                                                 // a
-                                                                                                 // coluna
-                                                                                                 // de
-                                                                                                 // enriquecimento
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // percorre a coluna de enriquecimento
       double xDev;
-      if (a == xi && enrichmentParametersX.get(contParameter) == 0) { // condition
-                                                                      // added
-                                                                      // in case
-        // of Q8 with a odd number of gp
+      if (a == xi && enrichmentParametersX.get(contParameter) == 0) { // condition added in case of Q8 with a odd number of gp
         xDev = 0;
       } else {
-        xDev = ((enrichmentParametersX.get(contParameter))
-            * (Math.pow((1 / h), enrichmentParametersX.get(contParameter)))
-            * (Math.pow(((a - xi)), (enrichmentParametersX.get(contParameter) - 1))))
-            * (Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter)))
-            * (Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter)));
+        xDev = ((enrichmentParametersX.get(contParameter)) * (Math.pow((1 / h), enrichmentParametersX.get(contParameter))) * (Math.pow(((a - xi)), (enrichmentParametersX.get(contParameter) - 1))))
+            * (Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))) * (Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter)));
       }
       xDerivedMult.add(xDev);
     }
@@ -493,17 +290,69 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDOFs = currentMfreeNode.getDofLables().getSize(); // n�mero de
-                                                                  // graus de
-                                                                  // liberdade
-                                                                  // n�o
-                                                                  // enriquecidos
-                                                                  // por n�.
+    int originalDofs = currentMfreeNode.getDofLabels().getSize(); // número de graus de liberdade não enriquecidos por nó.
 
-    for (int i = 0; i < originalDOFs; i++) {
+    for (int i = 0; i < originalDofs; i++) {
       generalXDerivedMult.add(xDerivedMult);
     }
     return generalXDerivedMult;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+    double a = naturalCoordsInGlobalCoords.getElement(0);
+    double b = naturalCoordsInGlobalCoords.getElement(1);
+    double c = naturalCoordsInGlobalCoords.getElement(2);
+
+    ArrayList<Double> yDerivedMult = new ArrayList<Double>();
+
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
+    double zi = currentNode.getZ();
+
+    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+    double h = scf.getDoublePointValue(0);
+
+    for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) { // percorre a coluna de enriquecimento
+      double yDev;
+      if (b == yi && enrichmentParametersY.get(contParameter) == 0) { // condition added in case
+        // of Q8 with a odd number of gp
+        yDev = 0;
+      } else {
+        yDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * enrichmentParametersY.get(contParameter) * (Math.pow((1 / h), enrichmentParametersY.get(contParameter)))
+            * Math.pow(((b - yi)), (enrichmentParametersY.get(contParameter) - 1)) * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+      }
+      yDerivedMult.add(yDev);
+    }
+
+    // all nodal dofs have the same multiplier, then:
+    ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalYDerivedMult.add(yDerivedMult);
+    }
+
+    return generalYDerivedMult;
+  }
+
+  @Override
+  public ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
   }
 
   @Override
@@ -521,22 +370,13 @@ public class PolynomialEnrichment extends EnrichmentType {
     PointValues scf = currentMfreeNode.getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
 
-    for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) { // percorre
-                                                                                                 // a
-                                                                                                 // coluna
-                                                                                                 // de
-                                                                                                 // enriquecimento
+    for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) { // percorre a coluna de enriquecimento
       double yDev;
-      if (b == yi && enrichmentParametersY.get(contParameter) == 0) { // condition
-                                                                      // added
-                                                                      // in case
-        // of Q8 with a odd number of gp
+      if (b == yi && enrichmentParametersY.get(contParameter) == 0) { // condition added in case of Q8 with a odd number of gp
         yDev = 0;
       } else {
-        yDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter))
-            * enrichmentParametersY.get(contParameter) * (Math.pow((1 / h), enrichmentParametersY.get(contParameter)))
-            * Math.pow(((b - yi)), (enrichmentParametersY.get(contParameter) - 1))
-            * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        yDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * enrichmentParametersY.get(contParameter) * (Math.pow((1 / h), enrichmentParametersY.get(contParameter)))
+            * Math.pow(((b - yi)), (enrichmentParametersY.get(contParameter) - 1)) * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
       }
       yDerivedMult.add(yDev);
     }
@@ -544,18 +384,69 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDOFs = currentMfreeNode.getDofLables().getSize(); // n�mero de
-                                                                  // graus de
-                                                                  // liberdade
-                                                                  // n�o
-                                                                  // enriquecidos
-                                                                  // por n�.
+    int originalDofs = currentMfreeNode.getDofLabels().getSize(); // número de graus de liberdade não enriquecidos por nó.
 
-    for (int i = 0; i < originalDOFs; i++) {
+    for (int i = 0; i < originalDofs; i++) {
       generalYDerivedMult.add(yDerivedMult);
     }
 
     return generalYDerivedMult;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+    double a = naturalCoordsInGlobalCoords.getElement(0);
+    double b = naturalCoordsInGlobalCoords.getElement(1);
+    double c = naturalCoordsInGlobalCoords.getElement(2);
+
+    ArrayList<Double> zDerivedMult = new ArrayList<Double>();
+
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
+    double zi = currentNode.getZ();
+
+    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+    double h = scf.getDoublePointValue(0);
+
+    for (int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++) { // percorre a coluna de enriquecimento
+      double zDev;
+      if (c == zi && enrichmentParametersZ.get(contParameter) == 0) {
+        zDev = 0;
+      } else {
+        zDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * ((enrichmentParametersZ.get(contParameter)) * (Math.pow((1 / h), enrichmentParametersZ.get(contParameter))) * (Math.pow(((c - zi)), (enrichmentParametersZ.get(contParameter) - 1))));
+      }
+      zDerivedMult.add(zDev);
+    }
+
+    // all nodal dofs have the same multiplier, then:
+    ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalZDerivedMult.add(zDerivedMult);
+    }
+
+    return generalZDerivedMult;
+  }
+
+  @Override
+  public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
   }
 
   @Override
@@ -573,20 +464,13 @@ public class PolynomialEnrichment extends EnrichmentType {
     PointValues scf = currentMfreeNode.getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
 
-    for (int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++) { // percorre
-                                                                                                 // a
-                                                                                                 // coluna
-                                                                                                 // de
-                                                                                                 // enriquecimento
+    for (int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++) { // percorre a coluna de enriquecimento
       double zDev;
       if (c == zi && enrichmentParametersZ.get(contParameter) == 0) {
         zDev = 0;
       } else {
-        zDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter))
-            * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
-            * ((enrichmentParametersZ.get(contParameter))
-                * (Math.pow((1 / h), enrichmentParametersZ.get(contParameter)))
-                * (Math.pow(((c - zi)), (enrichmentParametersZ.get(contParameter) - 1))));
+        zDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * ((enrichmentParametersZ.get(contParameter)) * (Math.pow((1 / h), enrichmentParametersZ.get(contParameter))) * (Math.pow(((c - zi)), (enrichmentParametersZ.get(contParameter) - 1))));
       }
       zDerivedMult.add(zDev);
     }
@@ -594,14 +478,9 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDOFs = currentMfreeNode.getDofLables().getSize(); // n�mero de
-                                                                  // graus de
-                                                                  // liberdade
-                                                                  // n�o
-                                                                  // enriquecidos
-                                                                  // por n�.
+    int originalDofs = currentMfreeNode.getDofLabels().getSize(); // número de graus de liberdade não enriquecidos por nó.
 
-    for (int i = 0; i < originalDOFs; i++) {
+    for (int i = 0; i < originalDofs; i++) {
       generalZDerivedMult.add(zDerivedMult);
     }
 
@@ -609,31 +488,50 @@ public class PolynomialEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
-      Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
+  public int getNumberOfParameters() {
+    return enrichmentParametersX.size();
+  }
+
+  /**
+   * getEnrichmentParametersX.
+   * @return enrichment
+   */
+  public ArrayList<Integer> getEnrichmentParametersX() {
+    return enrichmentParametersX;
+  }
+
+  /**
+   * getEnrichmentParametersY.
+   * @return enrichment
+   */
+  public ArrayList<Integer> getEnrichmentParametersY() {
+    return enrichmentParametersY;
+  }
+
+  /**
+   * getEnrichmentParametersZ.
+   * @return enrichment
+   */
+  public ArrayList<Integer> getEnrichmentParametersZ() {
+    return enrichmentParametersZ;
+  }
+
+  @Override
+  public Shape getOriginalShape() {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
+  public void setOriginalShape(Shape originalShape) {
     // TODO Auto-generated method stub
-    return null;
-  }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
-    // TODO Auto-generated method stub
-    return null;
   }
 
   @Override

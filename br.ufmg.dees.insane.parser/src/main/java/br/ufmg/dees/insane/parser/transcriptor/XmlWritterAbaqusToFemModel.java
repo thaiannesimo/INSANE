@@ -39,9 +39,7 @@ import java.io.IOException;
 import java.io.PrintStream;
 
 /**
- * Class responsible for writing a file with information from the data model of
- * ABAQUS.
- * 
+ * Class responsible for writing a file with information from the data model of ABAQUS.
  * @author Mohammad Malekan
  * @since January 10th, 2015
  */
@@ -53,7 +51,6 @@ public class XmlWritterAbaqusToFemModel {
 
   /**
    * The constructor of this class.
-   * 
    * @param fileName file
    */
   public XmlWritterAbaqusToFemModel(String fileName) {
@@ -62,9 +59,10 @@ public class XmlWritterAbaqusToFemModel {
   }
 
   /**
+   * fillXmlFromModelData method.
    * @throws IOException e
    */
-  public void fillXMLFromModelData() throws IOException {
+  public void fillXmlFromModelData() throws IOException {
 
     String nomeArq = fileName;
     File arquivodesaida = new File(nomeArq);
@@ -72,8 +70,7 @@ public class XmlWritterAbaqusToFemModel {
     PrintStream text = new PrintStream(fo);
 
     text.println("<?xml version='1.0' encoding='utf-8'?>");
-    text.println(
-        "<Insane xmlns='http://www.dees.ufmg.br' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='http://www.dees.ufmg.br insane.xsd'>\n");
+    text.println("<Insane xmlns='http://www.dees.ufmg.br' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='http://www.dees.ufmg.br insane.xsd'>\n");
     text.println("<Solution class='SteadyState'>");
     text.println("</Solution>");
     text.println();
@@ -114,8 +111,8 @@ public class XmlWritterAbaqusToFemModel {
       text.println("\t  <Node label='" + nos[i].getId() + "'>");
       text.println("\t     <Coord>" + nos[i].printCoord() + "</Coord>");
       text.println("\t     <NodeValues>");
-      text.println("\t       <DOFLabels>" + nos[i].grauLibFEM() + "</DOFLabels>");
-      text.println("\t       <Restraints>" + nos[i].printRestricao() + "</Restraints>");
+      text.println("\t       <DOFLabels>" + nos[i].dofFem() + "</DOFLabels>");
+      text.println("\t       <Restraints>" + nos[i].printRestraint() + "</Restraints>");
       text.println("\t     </NodeValues>");
       text.println("\t  </Node>");
     }
@@ -137,7 +134,7 @@ public class XmlWritterAbaqusToFemModel {
       text.println("\t  <Element class='" + elementos[i].getClasse() + "' label='" + elementos[i].getId() + "'>");
       text.println("\t     <Incidence>" + elementos[i].printInc() + "</Incidence>");
       text.println("\t     <AnalysisModel>" + elementos[i].getMd().getAnalysis() + "</AnalysisModel>");
-      text.println("\t     <ConstitutiveModel>" + elementos[i].getModConst() + "</ConstitutiveModel>");
+      text.println("\t     <ConstitutiveModel>" + elementos[i].getConstitutiveModel() + "</ConstitutiveModel>");
       text.println("\t     <IntegrationOrder>" + integOrder + "</IntegrationOrder>");
       text.println("\t     <ElmDegenerations>" + elementos[i].getSec().getId() + "</ElmDegenerations>");
       text.println("\t  </Element>");
@@ -174,7 +171,6 @@ public class XmlWritterAbaqusToFemModel {
 
   /**
    * Return the TranscriptionModel.
-   * 
    * @return the model the TranscriptionModel.
    */
   public TranscriptionModel getModel() {
@@ -183,7 +179,6 @@ public class XmlWritterAbaqusToFemModel {
 
   /**
    * Set the TranscriptionModel to model.
-   * 
    * @param model the model to set
    */
   public void setModel(TranscriptionModel model) {
@@ -192,7 +187,6 @@ public class XmlWritterAbaqusToFemModel {
 
   /**
    * Return the String.
-   * 
    * @return the fileName the String.
    */
   public String getFileName() {
@@ -201,7 +195,6 @@ public class XmlWritterAbaqusToFemModel {
 
   /**
    * Set the String to fileName.
-   * 
    * @param fileName the fileName to set
    */
   public void setFileName(String fileName) {

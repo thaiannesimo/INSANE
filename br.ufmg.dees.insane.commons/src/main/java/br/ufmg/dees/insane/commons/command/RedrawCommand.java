@@ -63,7 +63,7 @@ public class RedrawCommand implements Command {
     ((IView) parent.getView()).getDrawingArea().setCursor();
     ((IView) parent.getView()).getDrawingArea().recompose();
     ((IView) parent.getView()).getDrawingArea().display();
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+    ResourceBundle bundle = ResourceBundle.getBundle("Commons",
         parent.getOwner().getLocale());
     ((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdRedraw"));
   }

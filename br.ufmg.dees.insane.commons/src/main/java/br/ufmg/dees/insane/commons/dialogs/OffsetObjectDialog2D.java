@@ -117,8 +117,6 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
   private Face face;
   private Face faceProv;
 
-  // *****************************************************************************************************************************************
-
   /**
    * The Constructor method for this class.
    * 
@@ -131,12 +129,10 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // *****************************************************************************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -159,8 +155,6 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
 
     getContentPane().setLayout(null);
 
-    // *****************************************************************************************************************************************
-
     // initializing all the variables
     labelDistance = new JLabel();
     labelNumber = new JLabel();
@@ -176,8 +170,6 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
     verticesList = controller.getSelectedVerticesList();
     edgesList = controller.getSelectedEdgesList();
     facesList = controller.getSelectedFacesList();
-
-    // *****************************************************************************************************************************************
 
     // panel axis
     panelAxis.setLayout(null);
@@ -224,8 +216,6 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
     panelAxis.add(radioButtonY);
     radioButtonY.setBounds(100, 20, 60, 20);
 
-    // *****************************************************************************************************************************************
-
     // panel details
     panelDetails.setLayout(null);
     panelDetails.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgMOPanelDetails"),
@@ -256,8 +246,6 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
     fieldDistance.setFont(new Font("Arial", Font.PLAIN, 11));
     panelDetails.add(fieldDistance);
     fieldDistance.setBounds(150, 45, 40, 25);
-
-    // *****************************************************************************************************************************************
 
     // button ok
     buttonOk = new JButton();
@@ -322,8 +310,6 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       }
     });
 
-    // *****************************************************************************************************************************************
-
     // initial selection
     radioButtonX.setSelected(false);
     radioButtonY.setSelected(false);
@@ -361,23 +347,23 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
         double z = coords.getZ();
 
         switch (axis) {
-        case (1): // axis X
-          x += (j + 1) * distance;
-          break;
-        case (2): // axis Y
-          y += (j + 1) * distance;
-          break;
-        case (3): // axis Z
-          z += (j + 1) * distance;
-          break;
-        default:
-          break;
+          case (1): // axis X
+            x += (j + 1) * distance;
+            break;
+          case (2): // axis Y
+            y += (j + 1) * distance;
+            break;
+          case (3): // axis Z
+            z += (j + 1) * distance;
+            break;
+          default:
+            break;
         }
 
         IPoint3d p = new IPoint3d(x, y, z);
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(p);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(p);
 
         if (v.isCtrlVertex()) {
           dataStructure.getVerticesList().getLast().setCtrlVertex(true);
@@ -414,9 +400,9 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       this.verticesList.remove(e.getVEnd());
       // make a new straight edge
       for (int k = 0; k < numberOfCopies; k++) {
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        // opME.addEdge(start, end);
-        opME.addEdge(vertexStart.get(k), vertexEnd.get(k));
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        // opMe.addEdge(start, end);
+        opMe.addEdge(vertexStart.get(k), vertexEnd.get(k));
       }
 
     } else if (curve instanceof Circle) {
@@ -429,8 +415,8 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       // make a new circle
       for (int k = 0; k < numberOfCopies; k++) {
         Circle circle = new Circle(vertexCenter.get(k).getCoords(), vertexStart.get(k).getCoords());
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        opME.addEdge(vertexStart.get(k), vertexStart.get(k), vertexCenter.get(k), circle);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        opMe.addEdge(vertexStart.get(k), vertexStart.get(k), vertexCenter.get(k), circle);
       }
 
     } else if (curve instanceof Arc) {
@@ -449,8 +435,8 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
             vertexCenter.get(k).getCoords().getZ());
         Arc arc = new Arc(vertexCenter.get(k).getCoords(), vertexStart.get(k).getCoords(), vertexEnd.get(k).getCoords(),
             aux);
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        opME.addEdge(vertexStart.get(k), vertexEnd.get(k), vertexCenter.get(k), arc);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        opMe.addEdge(vertexStart.get(k), vertexEnd.get(k), vertexCenter.get(k), arc);
       }
 
     } else if (curve instanceof QuadraticCurve) {
@@ -467,8 +453,8 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       for (int k = 0; k < numberOfCopies; k++) {
         QuadraticCurve quad = new QuadraticCurve(vertexStart.get(k).getCoords(), vertexControl.get(k).getCoords(),
             vertexEnd.get(k).getCoords());
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        opME.addEdge(vertexStart.get(k), vertexEnd.get(k), vertexControl.get(k), null, quad);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        opMe.addEdge(vertexStart.get(k), vertexEnd.get(k), vertexControl.get(k), null, quad);
       }
 
     } else if (curve instanceof CubicCurve) {
@@ -489,12 +475,10 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       for (int i = 0; i < numberOfCopies; i++) {
         CubicCurve cubic = new CubicCurve(vertexStart.get(i).getCoords(), vertexControl1.get(i).getCoords(),
             vertexControl2.get(i).getCoords(), vertexEnd.get(i).getCoords());
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        opME.addEdge(vertexStart.get(i), vertexEnd.get(i), vertexControl1.get(i), vertexControl2.get(i), cubic);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        opMe.addEdge(vertexStart.get(i), vertexEnd.get(i), vertexControl1.get(i), vertexControl2.get(i), cubic);
       }
     }
-    // }
-
   }
 
   /**
@@ -513,24 +497,24 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
     double z = coords.getZ();
 
     switch (axis) {
-    case (1): // axis X
-      x += (j + 1) * distance;
-      break;
-    case (2): // axis Y
-      y += (j + 1) * distance;
-      break;
-    case (3): // axis Z
-      z += (j + 1) * distance;
-      break;
-    default:
-      break;
+      case (1): // axis X
+        x += (j + 1) * distance;
+        break;
+      case (2): // axis Y
+        y += (j + 1) * distance;
+        break;
+      case (3): // axis Z
+        z += (j + 1) * distance;
+        break;
+      default:
+        break;
     }
 
     IPoint3d p = new IPoint3d(x, y, z);
 
     if (dataStructure.getVertex(p) == null) {
-      ConstructVertex opMV = new ConstructVertex(dataStructure);
-      opMV.addVertex(p);
+      ConstructVertex opMv = new ConstructVertex(dataStructure);
+      opMv.addVertex(p);
 
       if (v.isCtrlVertex()) {
         dataStructure.getVertex(p).setCtrlVertex(true);
@@ -545,7 +529,7 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       vertex = dataStructure.getVertex(p);
     }
 
-    return /* dataStructure.getVertex(p); */vertex;
+    return vertex;
   }
 
   /**
@@ -566,9 +550,9 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       Vertex end = this.offsetVertex2(e.getVEnd());
       this.verticesList.remove((Vertex) e.getVEnd());
       // make a new straight edge
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end);
+      edge = opMe.getEdge();
     } else if (curve instanceof Circle) {
       // copy the center point
       Vertex center = this.offsetVertex2(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
@@ -581,9 +565,9 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
       // make a new circle
       Circle circle = new Circle(center.getCoords(), start.getCoords());
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, start, circle);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, start, circle);
+      edge = opMe.getEdge();
     } else if (curve instanceof Arc) {
       // copy the center point
       Vertex center = this.offsetVertex2(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
@@ -600,9 +584,9 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       // make a new arc
       IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
       Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end, arc);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end, arc);
+      edge = opMe.getEdge();
     } else if (curve instanceof QuadraticCurve) {
       // copy the control point
       Vertex control = this
@@ -619,9 +603,9 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
       // make a new quadratic curve
       QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end, quad);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end, quad);
+      edge = opMe.getEdge();
     } else if (curve instanceof CubicCurve) {
       // copy the control point 1
       Vertex control1 = this
@@ -645,9 +629,9 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
       // make a new quadratic curve
       CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end, cubic);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end, cubic);
+      edge = opMe.getEdge();
     }
 
     return edge;
@@ -667,10 +651,7 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
 
       // coping the edges (and vertices) of the face
-      if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if
-        // it's
-        // a
-        // circle
+      if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) {
         isCircle = true;
         e = this.offsetEdge2(f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
         this.edgesList.remove((Edge) f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
@@ -711,8 +692,8 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
       // composing the face
       LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
       if (i == 0) { // if external loop, create new face
-        ConstructFace opMF = new ConstructFace(dataStructure);
-        opMF.addFace(heList);
+        ConstructFace opMf = new ConstructFace(dataStructure);
+        opMf.addFace(heList);
         if (isCircle) {
           dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
           dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
@@ -731,12 +712,12 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
 
         } else {
 
-          ConstructFace opMF = new ConstructFace(dataStructure);
-          opMF.addFace(heList);
+          ConstructFace opMf = new ConstructFace(dataStructure);
+          opMf.addFace(heList);
           Face faceHole = dataStructure.getFacesList().getLast();
 
-          CreateHole opKFME = new CreateHole(dataStructure);
-          opKFME.makeHole(face, faceHole);
+          CreateHole opKfMe = new CreateHole(dataStructure);
+          opKfMe.makeHole(face, faceHole);
 
         }
 
@@ -746,4 +727,4 @@ public class OffsetObjectDialog2D extends JDialog implements ActionListener {
     return face;
   }
 
-} // end
+}

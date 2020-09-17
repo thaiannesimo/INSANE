@@ -40,9 +40,6 @@ import java.util.HashMap;
  */
 public class Loading implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   private String id;
@@ -63,8 +60,7 @@ public class Loading implements Serializable {
   /**
    * The constructor.
    * 
-   * @param id
-   *          the loading name
+   * @param id the loading name
    */
   public Loading(String id) {
     this.id = id;
@@ -76,6 +72,7 @@ public class Loading implements Serializable {
   }
 
   /**
+   * Returns the temperature.
    * @return the temperature
    */
   public HashMap<String, DoublePointValues> getTemperature() {
@@ -83,8 +80,8 @@ public class Loading implements Serializable {
   }
 
   /**
-   * @param temperature
-   *          the temperature to set
+   * Sets temperature.
+   * @param temperature the temperature to set
    */
   public void setTemperature(HashMap<String, DoublePointValues> temperature) {
     this.temperature = temperature;
@@ -93,12 +90,9 @@ public class Loading implements Serializable {
   /**
    * The constructor.
    * 
-   * @param id
-   *          the loading name
-   * @param nodalLoads
-   *          the nodal loads
-   * @param elementLoads
-   *          the elements loads
+   * @param id the loading name
+   * @param nodalLoads the nodal loads
+   * @param elementLoads the elements loads
    */
   public Loading(String id, HashMap<String, DoublePointValues> nodalLoads,
       HashMap<String, ArrayList<DomainLoad>> elementLoads) {
@@ -108,10 +102,9 @@ public class Loading implements Serializable {
   }
 
   /**
-   * @param edgeLabel
-   *          label
-   * @param loadLabel
-   *          label.
+   * getDomainLoad.
+   * @param edgeLabel label
+   * @param loadLabel label.
    * @return domain load.
    */
   public DomainLoad getDomainLoad(String edgeLabel, String loadLabel) {
@@ -128,6 +121,7 @@ public class Loading implements Serializable {
   }
 
   /**
+   * Returns the nodalLoads.
    * @return the nodalLoads
    */
   public HashMap<String, DoublePointValues> getNodalLoads() {
@@ -135,14 +129,15 @@ public class Loading implements Serializable {
   }
 
   /**
-   * @param nodalLoads
-   *          the nodalLoads to set
+   * Sets NodalLoads.
+   * @param nodalLoads the nodalLoads to set
    */
   public void setNodalLoads(HashMap<String, DoublePointValues> nodalLoads) {
     this.nodalLoads = nodalLoads;
   }
 
   /**
+   * Returns the elementLoads.
    * @return the elementLoads
    */
   public HashMap<String, ArrayList<DomainLoad>> getElementLoads() {
@@ -150,14 +145,15 @@ public class Loading implements Serializable {
   }
 
   /**
-   * @param elementLoads
-   *          the elementLoads to set
+   * Sets ElementLoads.
+   * @param elementLoads the elementLoads to set
    */
   public void setElementLoads(HashMap<String, ArrayList<DomainLoad>> elementLoads) {
     this.elementLoads = elementLoads;
   }
 
   /**
+   * Returns the id.
    * @return the id
    */
   public String getId() {
@@ -165,14 +161,15 @@ public class Loading implements Serializable {
   }
 
   /**
-   * @param id
-   *          the id to set
+   * Sets the id.
+   * @param id the id to set
    */
   public void setId(String id) {
     this.id = id;
   }
 
   /**
+   * Returns the initialEquivalentNodalLoads.
    * @return the initialEquivalentNodalLoads
    */
   public HashMap<String, DoublePointValues> getInitialEquivalentNodalLoads() {
@@ -180,14 +177,15 @@ public class Loading implements Serializable {
   }
 
   /**
-   * @param initialEquivalentNodalLoads
-   *          the initialEquivalentNodalLoads to set
+   * Sets the initialEquivalentNodalLoads.
+   * @param initialEquivalentNodalLoads the initialEquivalentNodalLoads to set
    */
   public void setInitialEquivalentNodalLoads(HashMap<String, DoublePointValues> initialEquivalentNodalLoads) {
     this.initialEquivalentNodalLoads = initialEquivalentNodalLoads;
   }
 
   /**
+   * Returns the preStrains.
    * @return the preStrains
    */
   public HashMap<String, DoublePointValues> getPreStrains() {
@@ -195,8 +193,8 @@ public class Loading implements Serializable {
   }
 
   /**
-   * @param preStrains
-   *          the preStrains to set
+   * Sets the preStrains.
+   * @param preStrains the preStrains to set
    */
   public void setPreStrains(HashMap<String, DoublePointValues> preStrains) {
     this.preStrains = preStrains;

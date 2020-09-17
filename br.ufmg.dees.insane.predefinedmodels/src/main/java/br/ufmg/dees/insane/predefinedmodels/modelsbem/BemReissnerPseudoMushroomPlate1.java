@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
@@ -48,36 +48,29 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemReissnerPseudoMushroomPlate1 class.
+ **/
 public class BemReissnerPseudoMushroomPlate1 extends BemModelInstance {
 
   private static double a = 1000.0;
 
-  // ----------------------------------------------
-
   private static double dE = 70000.0;
   private static double dNu = 0.2;
-
-  // ----------------------------------------------
 
   private static Double halfbase = 10.0 * a;
   private static Double halfheight = 18.0 * a;
   private static Double radius = 0.05 * a;
   private static double thickness = 0.1 * a;
 
-  // ----------------------------------------------
-
   private static int numberElementsFourthCircle = 1;
   private static int numberElementsBase = 2;
   private static int numberElementsHeight = 3;
 
-  // ----------------------------------------------
-
   @Override
   public void setModelIdentification(BemModel model) {
 
-    model.setLabel(
-        model.getLabel() + "_" + "b" + halfbase.intValue() + "h" + halfheight.intValue() + "r" + radius.intValue());
+    model.setLabel(model.getLabel() + "_" + "b" + halfbase.intValue() + "h" + halfheight.intValue() + "r" + radius.intValue());
 
     setFactorLessCode("" + numberElementsFourthCircle + numberElementsBase + numberElementsHeight);
 
@@ -97,7 +90,7 @@ public class BemReissnerPseudoMushroomPlate1 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       model.getMaterialsList().get(0).setMaterialValues("THICKNESS", thickness);
@@ -109,12 +102,7 @@ public class BemReissnerPseudoMushroomPlate1 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
-
-    Integer sizeFactor = getSizeFactor();
-
-    // ------------------------------------
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
@@ -143,17 +131,16 @@ public class BemReissnerPseudoMushroomPlate1 extends BemModelInstance {
 
     // ------------------------------------
 
+    Integer sizeFactor = getSizeFactor();
+
     IPoint3d center1 = new IPoint3d(0.0, 0.0);
-    BemMesh2D.createSquareBoundary(model, bemMesh, center1, radius / sizeFactor.doubleValue(),
-        numberElementsFourthCircle, Mesh.BPV_TTT, 2);
+    BemMesh2D.createSquareBoundary(model, bemMesh, center1, radius / sizeFactor.doubleValue(), numberElementsFourthCircle, Mesh.BPV_TTT, 2);
 
     IPoint3d center2 = new IPoint3d(0.0, 0.8 * +halfheight);
-    BemMesh2D.createSquareBoundary(model, bemMesh, center2, radius / sizeFactor.doubleValue(),
-        numberElementsFourthCircle, Mesh.BPV_TTT, 2);
+    BemMesh2D.createSquareBoundary(model, bemMesh, center2, radius / sizeFactor.doubleValue(), numberElementsFourthCircle, Mesh.BPV_TTT, 2);
 
     IPoint3d center3 = new IPoint3d(0.0, 0.8 * -halfheight);
-    BemMesh2D.createSquareBoundary(model, bemMesh, center3, radius / sizeFactor.doubleValue(),
-        numberElementsFourthCircle, Mesh.BPV_TTT, 2);
+    BemMesh2D.createSquareBoundary(model, bemMesh, center3, radius / sizeFactor.doubleValue(), numberElementsFourthCircle, Mesh.BPV_TTT, 2);
 
     // ------------------------------------
 
@@ -167,11 +154,9 @@ public class BemReissnerPseudoMushroomPlate1 extends BemModelInstance {
     double[] pLoad = new double[] { 0.0, 0.0, -1E2 };
     double[][] pLoads = new double[][] { pLoad, pLoad, pLoad };
 
-    IPoint3d[] pCoords1 = new IPoint3d[] { new IPoint3d(+0.7 * halfbase, +0.8 * halfheight),
-        new IPoint3d(+0.7 * halfbase, -0.8 * halfheight), new IPoint3d(+0.7 * halfbase, 0.0) };
+    IPoint3d[] pCoords1 = new IPoint3d[] { new IPoint3d(+0.7 * halfbase, +0.8 * halfheight), new IPoint3d(+0.7 * halfbase, -0.8 * halfheight), new IPoint3d(+0.7 * halfbase, 0.0) };
 
-    IPoint3d[] pCoords2 = new IPoint3d[] { new IPoint3d(-0.7 * halfbase, +0.8 * halfheight),
-        new IPoint3d(-0.7 * halfbase, -0.8 * halfheight), new IPoint3d(-0.7 * halfbase, 0.0) };
+    IPoint3d[] pCoords2 = new IPoint3d[] { new IPoint3d(-0.7 * halfbase, +0.8 * halfheight), new IPoint3d(-0.7 * halfbase, -0.8 * halfheight), new IPoint3d(-0.7 * halfbase, 0.0) };
 
     BemLoadings.intLoad(pLoads, pCoords1, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD, false);
     BemLoadings.intLoad(pLoads, pCoords2, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD, false);
@@ -205,7 +190,7 @@ public class BemReissnerPseudoMushroomPlate1 extends BemModelInstance {
   public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
 
     ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
-    LineMeshing.setEdgeElementsLambdas(edgesGeometryI, Solver.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(edgesGeometryI, SolverPreDefinedModel.getBoundaryLambda());
 
   }
 

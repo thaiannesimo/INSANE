@@ -112,8 +112,8 @@ public class IConsole extends JFrame {
   }
 
   /**
-   * @param text
-   *          text to be printed
+   * Prints the text.
+   * @param text text to be printed
    */
   public static void println(String text) {
     initIConsole();
@@ -121,8 +121,8 @@ public class IConsole extends JFrame {
   }
 
   /**
-   * @param text
-   *          text to be printed
+   * Prints the text.
+   * @param text text to be printed
    */
   public static void print(String text) {
     initIConsole();
@@ -149,6 +149,7 @@ public class IConsole extends JFrame {
   }
 
   /**
+   * Returns if the console is shown.
    * @return true or false
    */
   public static boolean isShow() {
@@ -156,14 +157,15 @@ public class IConsole extends JFrame {
   }
 
   /**
-   * @param isShow
-   *          true or false
+   * Sets if the console is shown.
+   * @param isShow true or false
    */
   public static void setShow(boolean isShow) {
     IConsole.isShow = isShow;
   }
 
   /**
+   * Returns the console.
    * @return current console
    */
   public static IConsole getConsole() {

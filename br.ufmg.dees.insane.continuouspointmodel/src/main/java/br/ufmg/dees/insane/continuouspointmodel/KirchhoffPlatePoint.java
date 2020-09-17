@@ -166,14 +166,14 @@ public class KirchhoffPlatePoint extends ContinuousPointModel implements Seriali
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONxx, EPSILONyy, GAMAxy
-    String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy" };
+    String[] dLabels = { "εxx", "εyy", "γxy" };
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, SIGMAyy, TAUxy
-    String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy" };
+    String[] dLabels = { "σxx", "σyy", "τxy" };
     return dLabels;
   }
 

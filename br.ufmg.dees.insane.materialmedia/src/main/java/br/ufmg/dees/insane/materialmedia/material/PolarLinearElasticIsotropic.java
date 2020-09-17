@@ -37,7 +37,6 @@ import java.util.HashMap;
 
 /**
  * A class representing PolarLinearElasticIsotropic.
- * 
  * @author Jamile Fuina, Flavio Fonseca
  * @since 15/11/2005, last modified april 2015
  */
@@ -46,31 +45,28 @@ public class PolarLinearElasticIsotropic extends Material implements Micromorphi
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs a Polar Linear Elastic Isotropic Material and sets its label to
-   * "PolarLinearElasticIsotropic".
+   * Constructs a Polar Linear Elastic Isotropic Material and sets its label to "PolarLinearElasticIsotropic".
    */
   public PolarLinearElasticIsotropic() {
     super();
-    this.setLabel("PolarLinearElasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(11));
   }
 
   /**
-   * Constructs a Polar Linear Elastic Isotropic Material and sets its label to
-   * "PolarLinearElasticIsotropic".
-   * 
+   * Constructs a Polar Linear Elastic Isotropic Material and sets its label to "PolarLinearElasticIsotropic".
    * @param elast The modulus of elasticity.
    * @param ni The Poisson's ratio.
-   * @param alpha The proportionality coefficient among strain and stress
-   *          antisymmetric tensors.
-   * @param eta The proportionality coefficient among strain and couple-stress
-   *          antisymmetric tensors.
+   * @param alpha The proportionality coefficient among strain and stress antisymmetric tensors.
+   * @param eta The proportionality coefficient among strain and couple-stress antisymmetric tensors.
    * @param lf The characteristic length of the Material to the bending.
    * @param lt The characteristic length of the Material to the torsion.
    */
   public PolarLinearElasticIsotropic(double elast, double ni, double alpha, double eta, double lf, double lt) {
     super();
-    this.setLabel("PolarLinearElasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(11));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(Material.POISSON, ni);
@@ -82,21 +78,16 @@ public class PolarLinearElasticIsotropic extends Material implements Micromorphi
   }
 
   /**
-   * Constructs a Polar Linear Elastic Isotropic Material and sets its label to
-   * "PolarLinearElasticIsotropic".
-   * 
+   * Constructs a Polar Linear Elastic Isotropic Material and sets its label to "PolarLinearElasticIsotropic".
    * @param elast The modulus of elasticity.
    * @param shearmod The shear modulus.
    * @param ni The Poisson's ratio.
-   * @param alpha The proportionality coefficient among strain and stress
-   *          antisymmetric tensors.
-   * @param eta The proportionality coefficient among strain and couple-stress
-   *          antisymmetric tensors.
+   * @param alpha The proportionality coefficient among strain and stress antisymmetric tensors.
+   * @param eta The proportionality coefficient among strain and couple-stress antisymmetric tensors.
    * @param lf The characteristic length of the Material to the bending.
    * @param lt The characteristic length of the Material to the torsion.
    */
-  public PolarLinearElasticIsotropic(double elast, double shearmod, double ni, double alpha, double eta, double lf,
-      double lt) {
+  public PolarLinearElasticIsotropic(double elast, double shearmod, double ni, double alpha, double eta, double lf, double lt) {
     this.setLabel("PolarLinearElasticIsotropic");
     this.setMaterialValues(new HashMap<String, Double>(11));
     this.setMaterialValues(Material.ELASTICITY, elast);
@@ -109,22 +100,17 @@ public class PolarLinearElasticIsotropic extends Material implements Micromorphi
   }
 
   /**
-   * Constructs a Polar Linear Elastic Isotropic Material and sets its label to
-   * "PolarLinearElasticIsotropic".
-   * 
+   * Constructs a Polar Linear Elastic Isotropic Material and sets its label to "PolarLinearElasticIsotropic".
    * @param elast The modulus of elasticity.
    * @param shearmod The shear modulus.
    * @param ni The Poisson's ratio.
    * @param thermalcoeff The coefficient of thermal expansion.
-   * @param alpha The proportionality coefficient among strain and stress
-   *          antisymmetric tensors.
-   * @param eta The proportionality coefficient among strain and couple-stress
-   *          antisymmetric tensors.
+   * @param alpha The proportionality coefficient among strain and stress antisymmetric tensors.
+   * @param eta The proportionality coefficient among strain and couple-stress antisymmetric tensors.
    * @param lf The characteristic length of the Material to the bending.
    * @param lt The characteristic length of the Material to the torsion.
    */
-  public PolarLinearElasticIsotropic(double elast, double shearmod, double ni, double thermalcoeff, double alpha,
-      double eta, double lf, double lt) {
+  public PolarLinearElasticIsotropic(double elast, double shearmod, double ni, double thermalcoeff, double alpha, double eta, double lf, double lt) {
     this.setLabel("PolarLinearElasticIsotropic");
     this.setMaterialValues(new HashMap<String, Double>(11));
     this.setMaterialValues(Material.ELASTICITY, elast);
@@ -141,10 +127,8 @@ public class PolarLinearElasticIsotropic extends Material implements Micromorphi
   public IMatrix getPt() {
 
     /*
-     * Returns the 6 x 6 matrix of material values
-     * 
-     * | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf alpha
-     * alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
+     * Returns the 6 x 6 matrix of material values | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf
+     * alpha alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
      */
 
     double elasticity = 0.0;

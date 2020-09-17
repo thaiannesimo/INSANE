@@ -40,20 +40,17 @@ import java.util.Iterator;
 import java.util.ListIterator;
 
 /**
- * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F
- * partitioned in the form. <br>
+ * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
  * 
- * | Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
- * |-------|-------| |---| + |-------|-------| |---| + |-------|-------| |--| =
- * |--| - |--| <br>
+ * <p>| Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
+ * |-------|-------| |---| + |-------|-------| |---| + |-------|-------| |--| = |--| - |--| <br>
  * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
  * 
- * or, when using the Lagrange Multipliers Constraint Imposition Method:
+ * <p>or, when using the Lagrange Multipliers Constraint Imposition Method:
  * 
- * | Cuu | G | | Xu | |Rp | |Fp| <br>
+ * <p>| Cuu | G | | Xu | |Rp | |Fp| <br>
  * |-------|-------| |-------| = |---| - |--| <br>
  * | G^T | 0 | |Lambda | |Qlm| |0 | <br>
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since September 2009, last modified October 2009
  */
@@ -120,15 +117,14 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDOF(this.getModel().getNumberOfNodes());
+      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDof(this.getModel().getNumberOfNodes());
       IMatrix glm = this.getGlm();
       kr.add(glm, 0, kSize);
       kr.add(glm.transpose3(), kSize, 0);
@@ -179,15 +175,14 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDOF(this.getModel().getNumberOfNodes());
+      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDof(this.getModel().getNumberOfNodes());
       IMatrix glm = this.getGlm();
       kr.add(glm, 0, kSize);
       kr.add(glm.transpose3(), kSize, 0);
@@ -230,15 +225,14 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDOF(this.getModel().getNumberOfNodes());
+      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDof(this.getModel().getNumberOfNodes());
       IMatrix glm = this.getGlm();
       kr.add(glm, 0, kSize);
       kr.add(glm.transpose3(), kSize, 0);
@@ -254,29 +248,26 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
   }
 
   /**
-   * Returns the incremental form of the C matrix (Nt.(n.C.B)) from Nitsche's
-   * method. This matrix is not reduced because the length of Xu is the same
-   * length of X for Mesh Free Models with Nitsche Penalty Factor. This method
-   * loops over the list of Essential Boundary Elements.
-   * 
+   * Returns the incremental form of the C matrix (Nt.(n.C.B)) from Nitsche's method. This matrix is not reduced because
+   * the length of Xu is the same length of X for Mesh Free Models with Nitsche Penalty Factor. This method loops over
+   * the list of Essential Boundary Elements.
    * @return The C matrix (Nt.(n.C.B)) from Nitsche's method.
    * @throws Exception An exception can be thrown
    */
   @Override
   protected IMatrix getIncrementalCnm() throws Exception {
     IMatrix kcm = new FlameMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    ListIterator<Element> boundaryElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
     boolean[] freeDof = this.getMfreeDof();
 
     while (boundaryElements.hasNext()) {
       Element element = boundaryElements.next();
-      int nDOF = element.getNumberOfDegreesOfFreedom();
+      int nDof = element.getNumberOfDegreesOfFreedom();
       int[] redEquations = this.getElementEquations(element);
       IMatrix cnm = element.getIncrementalCnm();
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
-        for (int j = 0; j < nDOF; j++) {
+        for (int j = 0; j < nDof; j++) {
           int b = redEquations[j];
           if (a > 0 && b > 0 && freeDof[a - 1] && freeDof[b - 1]) {
             kcm.setElement(a - 1, b - 1, kcm.getElement(a - 1, b - 1) - cnm.getElement(i, j));
@@ -289,29 +280,26 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
   }
 
   /**
-   * Returns the total form of the C matrix (Nt.(n.C.B)) from Nitsche's method.
-   * This matrix is not reduced because the length of Xu is the same length of X
-   * for Mesh Free Models with Nitsche Penalty Factor. This method loops over
-   * the list of Essential Boundary Elements.
-   * 
+   * Returns the total form of the C matrix (Nt.(n.C.B)) from Nitsche's method. This matrix is not reduced because the
+   * length of Xu is the same length of X for Mesh Free Models with Nitsche Penalty Factor. This method loops over the
+   * list of Essential Boundary Elements.
    * @return The C matrix (Nt.(n.C.B)) from Nitsche's method.
    * @throws Exception An exception can be thrown
    */
   @Override
   protected IMatrix getTotalCnm() throws Exception {
     IMatrix kcm = new FlameMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    ListIterator<Element> boundaryElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
     boolean[] freeDof = this.getMfreeDof();
 
     while (boundaryElements.hasNext()) {
       Element element = boundaryElements.next();
-      int nDOF = element.getNumberOfDegreesOfFreedom();
+      int nDof = element.getNumberOfDegreesOfFreedom();
       int[] redEquations = this.getElementEquations(element);
       IMatrix cnm = element.getTotalCnm();
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
-        for (int j = 0; j < nDOF; j++) {
+        for (int j = 0; j < nDof; j++) {
           int b = redEquations[j];
           if (a > 0 && b > 0 && freeDof[a - 1] && freeDof[b - 1]) {
             kcm.setElement(a - 1, b - 1, kcm.getElement(a - 1, b - 1) - cnm.getElement(i, j));
@@ -324,11 +312,9 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
   }
 
   /**
-   * Returns the C matrix (beta Nt.N) from Nitsche's method. This matrix is not
-   * reduced because the length of Xu is the same length of X for Mesh Free
-   * Models with Nitsche Penalty Factor. This method loops over the list of
-   * Essential Boundary Elements.
-   * 
+   * Returns the C matrix (beta Nt.N) from Nitsche's method. This matrix is not reduced because the length of Xu is the
+   * same length of X for Mesh Free Models with Nitsche Penalty Factor. This method loops over the list of Essential
+   * Boundary Elements.
    * @return The C matrix (beta Nt.N) from Nitsche's method.
    * @throws Exception An exception can be thrown
    */
@@ -337,18 +323,17 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
     double penaltyFactor = ((MfreeModel) this.getModel()).getPenaltyParameter();
 
     IMatrix kpn = new FlameMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    ListIterator<Element> boundaryElements = ((MfreeModel) getModel())
-        .getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
     boolean[] freeDof = this.getMfreeDof();
 
     while (boundaryElements.hasNext()) {
       Element element = boundaryElements.next();
-      int nDOF = element.getNumberOfDegreesOfFreedom();
+      int nDof = element.getNumberOfDegreesOfFreedom();
       int[] redEquations = this.getElementEquations(element);
       IMatrix cpn = element.getCpn();
-      for (int i = 0; i < nDOF; i++) {
+      for (int i = 0; i < nDof; i++) {
         int a = redEquations[i];
-        for (int j = 0; j < nDOF; j++) {
+        for (int j = 0; j < nDof; j++) {
           int b = redEquations[j];
           if (a > 0 && b > 0 && freeDof[a - 1] && freeDof[b - 1]) {
             kpn.setElement(a - 1, b - 1, kpn.getElement(a - 1, b - 1) + cpn.getElement(i, j));

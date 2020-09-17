@@ -28,16 +28,13 @@ package br.ufmg.dees.insane.persistence.pdfreport.framed;
 
 /**
  * A class to create a pdf report file from a INSANE xml file for a grid model.
- * 
  * @author Pitangueira, Roque Luiz.
  * @since 21.05.2011
  */
 public class GridPdfReport extends FramedModelPdfReport {
 
   /**
-   * Constructs an instance of PDFReport for a grid model and initializes the
-   * xml root and name space.
-   * 
+   * Constructs an instance of PDFReport for a grid model and initializes the xml root and name space.
    * @param xmlFile The xml file name
    * @param pdfFile The report pdf file
    */
@@ -46,9 +43,7 @@ public class GridPdfReport extends FramedModelPdfReport {
   }
 
   /**
-   * Constructs an instance of PDFReport for grid model and initializes the xml
-   * root and name space.
-   * 
+   * Constructs an instance of PDFReport for grid model and initializes the xml root and name space.
    * @param xmlFile The xml file name
    */
   public GridPdfReport(String xmlFile) {

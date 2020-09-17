@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.SmearedCrackingConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -44,7 +44,6 @@ import java.util.HashMap;
 
 /**
  * This class represents a seared constitutive model.
- * 
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
@@ -61,7 +60,7 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
   public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     if (am instanceof PlaneStress) {
-      return getEPTSecantMatrix(am, mat, cv);
+      return getEptSecantMatrix(am, mat, cv);
     }
     if (am instanceof PlaneStrain) {
       return null;
@@ -80,7 +79,7 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
   public IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     if (am instanceof PlaneStress) {
-      return getEPTTangetOperator(am, mat, cv);
+      return getEptTangetOperator(am, mat, cv);
     }
     if (am instanceof PlaneStrain) {
       return null;
@@ -95,13 +94,20 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
     return null;
   }
 
+  /**
+   * rotationalParcel.
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @return IMatrix
+   */
   public IMatrix rotationalParcel(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     if (am instanceof PlaneStress) {
-      return rotationalParcelEPT(am, mat, cv);
+      return rotationalParcelEpt(am, mat, cv);
     }
     if (am instanceof PlaneStrain) {
-      return rotationalParcelEPT(am, mat, cv);
+      return rotationalParcelEpt(am, mat, cv);
     }
     if (am instanceof Axisymmetric) {
       return null;
@@ -115,13 +121,12 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
 
   /**
    * The constitutive matrix.
-   * 
    * @param am Analysis model.
    * @param mat material.
    * @param cv constitutive variables.
    * @return the constitutive matrix.
    */
-  public IMatrix getEPTSecantMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  public IMatrix getEptSecantMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IMatrix d = new IMatrix(3, 3);
 
     IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
@@ -151,13 +156,12 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
 
   /**
    * The constitutive matrix.
-   * 
    * @param am Analysis model.
    * @param mat material.
    * @param cv constitutive variables.
    * @return the constitutive matrix.
    */
-  public IMatrix getEPTTangetOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  public IMatrix getEptTangetOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IVector strainsEigenvalues = (IVector) cv.get(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES);
 
     // matrix containing the tangent material's properties
@@ -194,14 +198,10 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
     double d22de1 = (Math.pow(v, 2) * Math.pow(e0, 2) * Math.pow(e2, 2) * e1l) / coef;
     double d22de2 = (Math.pow(e0, 4) * e2l) / coef;
 
-    derivedMatrix.setElement(0, 0,
-        d11de1 * strainsEigenvalues.getElement(0) + d12de1 * strainsEigenvalues.getElement(1));
-    derivedMatrix.setElement(0, 1,
-        d11de2 * strainsEigenvalues.getElement(0) + d12de2 * strainsEigenvalues.getElement(1));
-    derivedMatrix.setElement(1, 0,
-        d12de1 * strainsEigenvalues.getElement(0) + d22de1 * strainsEigenvalues.getElement(1));
-    derivedMatrix.setElement(1, 1,
-        d12de2 * strainsEigenvalues.getElement(0) + d22de2 * strainsEigenvalues.getElement(1));
+    derivedMatrix.setElement(0, 0, d11de1 * strainsEigenvalues.getElement(0) + d12de1 * strainsEigenvalues.getElement(1));
+    derivedMatrix.setElement(0, 1, d11de2 * strainsEigenvalues.getElement(0) + d12de2 * strainsEigenvalues.getElement(1));
+    derivedMatrix.setElement(1, 0, d12de1 * strainsEigenvalues.getElement(0) + d22de1 * strainsEigenvalues.getElement(1));
+    derivedMatrix.setElement(1, 1, d12de2 * strainsEigenvalues.getElement(0) + d22de2 * strainsEigenvalues.getElement(1));
 
     // making the matrix symmetric
     IMatrix temp = new IMatrix(derivedMatrix);
@@ -214,13 +214,12 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
 
   /**
    * Return the rotational parcel of tangent constitutive tensor.
-   * 
    * @param am am
    * @param mat mat
    * @param cv cv
    * @return the rotational matrix
    */
-  public IMatrix rotationalParcelEPT(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  public IMatrix rotationalParcelEpt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IMatrix r = new IMatrix(3, 3);
 
     IVector strains = (IVector) cv.get(SmearedCrackingConstitutiveModel.STRAINS);

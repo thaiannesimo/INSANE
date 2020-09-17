@@ -275,7 +275,7 @@ public class BemElement extends ParametricElement {
 
         // (* Boundary Element *)
 
-        int nSize = getAnalysisModel().getDOFLabels().getSize();
+        int nSize = getAnalysisModel().getDofLabels().getSize();
         for (int n = 0; n < getIncidence().size(); n++) {
           IntPointValues equations = new IntPointValues();
           DoublePointValues dualVar = new DoublePointValues();
@@ -379,7 +379,7 @@ public class BemElement extends ParametricElement {
 
       bieKernelsSingularIntegrators.put(BemElement.FIRST_BIE + BemElement.FIRST_KERNEL, BemIntegrator.createInstance(pd.getFirstBieFirstFundSol(), this));
 
-      String formulation = pd.getFirstBIEFormulationKey(cp);
+      String formulation = pd.getFirstBieFormulationKey(cp);
 
       if (formulation.equals(BemProblemDriver.CLASSICAL)) {
 
@@ -417,7 +417,7 @@ public class BemElement extends ParametricElement {
   private void getSecondBieKernelsForIntegration(BemNode cp, HashMap<String, int[]> bieKernels, HashMap<String, BemIntegrator> bieKernelsSingularIntegrators) {
 
     BemProblemDriver pd = (BemProblemDriver) getProblemDriver();
-    String formulation = pd.getSecondBIEFormulationKey(cp);
+    String formulation = pd.getSecondBieFormulationKey(cp);
 
     String secondBie = pd.getSecondBieKey();
     if (secondBie != null && !secondBie.equals(BemProblemDriver.NONE)) {
@@ -610,7 +610,7 @@ public class BemElement extends ParametricElement {
   public int getNumberOfEquationsForInternalElementNodes() {
 
     if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) {
-      return getAnalysisModel().getDOFLabels().getSize();
+      return getAnalysisModel().getDofLabels().getSize();
     }
 
     if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {

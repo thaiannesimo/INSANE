@@ -34,10 +34,10 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 /**
  * A BemImplicitAdapter.
- * 
  * @since January 2014
  */
 public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
@@ -45,29 +45,34 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
   @Override
   public IVector evaluateStrainSolutionVectorDueToP(BemImplicit assembler, IMatrix c, IVector p) {
 
-    int[] eqNumE = getElasticDIVEqNum(assembler);
-    int[] eqNumI = getInelasticDIVEqNum(assembler);
-
+    int[] eqNumE = getElasticDivEqNum(assembler);
+    int[] eqNumI = getInelasticDivEqNum(assembler);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout); //crout solver
+    
     if (eqNumE.length == 0 || eqNumI.length == 0) {
-
-      return (new LinearEquationSystems()).croutSolver(c, p);
-
+      
+      sel.setSystem(c, p);
+      sel.solveEquations();
+      return sel.getXVector();
     } else {
-
+      
       IMatrix mDii = getD(c, eqNumI);
       IMatrix mDei = getDei(c, eqNumE, eqNumI);
-      IVector[] decomposedP = getInelasticAndElasticVectorsOfDIV(p, eqNumE, eqNumI);
-      IVector epi = (new LinearEquationSystems()).croutSolver(mDii, decomposedP[0]);
+      IVector[] decomposedP = getInelasticAndElasticVectorsOfDiv(p, eqNumE, eqNumI);
+      sel.setSystem(mDii, decomposedP[0]);
+      sel.solveEquations();
+      IVector epi = sel.getXVector();
       IVector vDeiEpi = mDei.mul(epi);
       IVector epe = decomposedP[1].sub2(vDeiEpi);
-      if (((BemProblemDriver) assembler.getModel().getProblemDriver()).getSecondBieKey()
-          .equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
+      if (((BemProblemDriver) assembler.getModel().getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
         IMatrix mDee = getD(c, eqNumE);
-        IVector aux = (new LinearEquationSystems()).croutSolver(mDee, epe);
+        sel.setSystem(mDee, epe);
+        sel.solveEquations();
+        IVector aux = sel.getXVector();
         epe.set(aux);
       }
 
-      return getDIVFromElasticAndInelasticParts(assembler, epi, epe, eqNumE, eqNumI);
+      return getDivFromElasticAndInelasticParts(assembler, epi, epe, eqNumE, eqNumI);
     }
 
   }
@@ -75,28 +80,33 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
   @Override
   public IVector evaluateStrainSolutionVectorDueToQ(BemImplicit assembler, IMatrix c, IVector q) {
 
-    int[] eqNumE = getElasticDIVEqNum(assembler);
-    int[] eqNumI = getInelasticDIVEqNum(assembler);
-
+    int[] eqNumE = getElasticDivEqNum(assembler);
+    int[] eqNumI = getInelasticDivEqNum(assembler);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
+    
     if (eqNumE.length == 0 || eqNumI.length == 0) {
-
-      return (new LinearEquationSystems()).croutSolver(c, q);
-
+      sel.setAMatrix(c);
+      sel.setBVector(q);
+      sel.solveEquations();
+      return sel.getXVector();
     } else {
 
       IMatrix mDii = getD(c, eqNumI);
       IMatrix mDei = getDei(c, eqNumE, eqNumI);
-      IVector[] decomposedQ = getInelasticAndElasticVectorsOfDIV(q, eqNumE, eqNumI);
-      IVector deqi = (new LinearEquationSystems()).croutSolver(mDii, decomposedQ[0]);
+      IVector[] decomposedQ = getInelasticAndElasticVectorsOfDiv(q, eqNumE, eqNumI);
+      sel.setSystem(mDii, decomposedQ[0]);
+      sel.solveEquations();
+      IVector deqi = sel.getXVector();
       IVector vDeidEqi = mDei.mul(deqi);
       IVector deqe = decomposedQ[1].sub2(vDeidEqi);
-      if (((BemProblemDriver) assembler.getModel().getProblemDriver()).getSecondBieKey()
-          .equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
+      if (((BemProblemDriver) assembler.getModel().getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
         IMatrix mDee = getD(c, eqNumE);
-        IVector aux = (new LinearEquationSystems()).croutSolver(mDee, deqe);
+        sel.setSystem(mDee, deqe);
+        sel.solveEquations();
+        IVector aux = sel.getXVector();
         deqe.set(aux);
       }
-      return getDIVFromElasticAndInelasticParts(assembler, deqi, deqe, eqNumE, eqNumI);
+      return getDivFromElasticAndInelasticParts(assembler, deqi, deqe, eqNumE, eqNumI);
     }
 
   }
@@ -116,8 +126,8 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
     } else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 
       // print(" - IVAR Evaluating [c] matrix. \n");
-      int[] eqNumE = getElasticDIVEqNum(assembler);
-      int[] eqNumI = getInelasticDIVEqNum(assembler);
+      int[] eqNumE = getElasticDivEqNum(assembler);
+      int[] eqNumI = getInelasticDivEqNum(assembler);
 
       if (eqNumE.length == 0 || eqNumI.length == 0) {
 
@@ -127,9 +137,8 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
 
       } else {
 
-        IVector[] decomposedEp = this.getInelasticAndElasticVectorsOfDIV(ep, eqNumE, eqNumI);
+        IVector[] decomposedEp = this.getInelasticAndElasticVectorsOfDiv(ep, eqNumE, eqNumI);
         IMatrix mDii = this.getD(iCuu, eqNumI);
-        IMatrix mDei = this.getDei(iCuu, eqNumE, eqNumI);
         IMatrix ci = this.getD(c, eqNumI);
         IMatrix ce = this.getD(c, eqNumE);
         IMatrix mI = new IMatrix(eqNumI.length, eqNumI.length);
@@ -137,9 +146,11 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
         ci.mulInMultipleThreads(mI.sub2(mDii));
         IVector spi = ci.mul(decomposedEp[0]);
         ce.scale(-1.0);
+
+        IMatrix mDei = this.getDei(iCuu, eqNumE, eqNumI);
         ce.mul(mDei);
         IVector spe = ce.mul(decomposedEp[0]);
-        return getDIVFromElasticAndInelasticParts(assembler, spi, spe, eqNumE, eqNumI);
+        return getDivFromElasticAndInelasticParts(assembler, spi, spe, eqNumE, eqNumI);
 
       }
 
@@ -155,13 +166,11 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
   /**
-   * This method returns an array of integers containing the DIVEQUATIONS
-   * numbers corresponding to elastic nodes.
-   * 
+   * Returns an array of integers containing the DIVEQUATIONS numbers corresponding to elastic nodes.
    * @param assembler A BemImplicit.
    * @return eqNumE An array with DIVEQUATIONS numbers of elastic nodes.
    */
-  public int[] getElasticDIVEqNum(BemImplicit assembler) {
+  public int[] getElasticDivEqNum(BemImplicit assembler) {
 
     BemModel model = ((BemModel) assembler.getModel());
 
@@ -175,8 +184,7 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
         BemNode bn = (BemNode) n;
         if (model.nodeActiveInitialField(bn)) {
 
-          IMatrix initialElastic = model.getGlobalAnalysisModel()
-              .getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
+          IMatrix initialElastic = model.getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
           IMatrix nodaldSde = bn.getDgn().mountCt();
           int divSize = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().size();
           if (initialElastic.equals(nodaldSde)) {
@@ -205,13 +213,11 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
   }
 
   /**
-   * This method returns an array of integers containing the DIVEQUATIONS
-   * numbers corresponding to non-elastic nodes.
-   * 
+   * Returns an array of integers containing the DIVEQUATIONS numbers corresponding to non-elastic nodes.
    * @param assembler A BemImplicit.
    * @return eqNumI An array with DIVEQUATIONS numbers of elastic nodes.
    */
-  public int[] getInelasticDIVEqNum(BemImplicit assembler) {
+  public int[] getInelasticDivEqNum(BemImplicit assembler) {
 
     BemModel model = ((BemModel) assembler.getModel());
 
@@ -225,8 +231,7 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
         BemNode bn = (BemNode) n;
         if (model.nodeActiveInitialField(bn)) {
 
-          IMatrix initialElastic = model.getGlobalAnalysisModel()
-              .getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
+          IMatrix initialElastic = model.getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
           IMatrix nodaldSde = bn.getDgn().mountCt();
           int divSize = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().size();
           if (!initialElastic.equals(nodaldSde)) {
@@ -256,12 +261,11 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
   }
 
   /**
-   * This method returns a square sub-matrix of an DIV-based square matrix,
-   * which rows and columns corresponds to the same set nodes.
-   * 
+   * Returns a square sub-matrix of an DIV-based square matrix, which rows and columns corresponds to the
+   * same set nodes.
    * @param iCuu The DIV-based square matrix, e.g., IncrementalCuu.
-   * @param eqNum An array of integers with DIV-equation numbers of the set of
-   *          nodes, e.g., elastic nodes or non-elastic nodes.
+   * @param eqNum An array of integers with DIV-equation numbers of the set of nodes, e.g., elastic nodes or non-elastic
+   *          nodes.
    * @return mDxx The sub-matrix.
    */
   public IMatrix getD(IMatrix iCuu, int[] eqNum) {
@@ -279,14 +283,11 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
   }
 
   /**
-   * This method returns a square sub-matrix of an DIV-based square matrix,
-   * which rows and columns corresponds to different set nodes.
-   * 
+   * Returns a square sub-matrix of an DIV-based square matrix, which rows and columns corresponds to
+   * different set nodes.
    * @param iCuu The DIV-based square matrix, e.g., IncrementalCuu.
-   * @param eqNumE An array of integers with DIV-equation numbers of the row's
-   *          set of nodes.
-   * @param eqNumI An array of integers with DIV-equation numbers of the
-   *          columns's set of nodes.
+   * @param eqNumE An array of integers with DIV-equation numbers of the row's set of nodes.
+   * @param eqNumI An array of integers with DIV-equation numbers of the columns's set of nodes.
    * @return mDei The sub-matrix.
    */
   public IMatrix getDei(IMatrix iCuu, int[] eqNumE, int[] eqNumI) {
@@ -304,18 +305,14 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
   }
 
   /**
-   * This method returns an array of two vectors which represents the elastic
-   * and the non-elastic parts of a DIV-based vector.
-   * 
+   * Returns an array of two vectors which represents the elastic and the non-elastic parts of a DIV-based
+   * vector.
    * @param div An IVector with complete set of Dual Internal Variables.
-   * @param eqNumE An array of integers with DIV-equation numbers of elastic
-   *          nodes.
-   * @param eqNumI An array of integers with DIV-equation numbers of non-elastic
-   *          nodes.
-   * @return p An IVector[] with the non-elastic, p[0], and the elastic, p[1],
-   *         parts of div.
+   * @param eqNumE An array of integers with DIV-equation numbers of elastic nodes.
+   * @param eqNumI An array of integers with DIV-equation numbers of non-elastic nodes.
+   * @return p An IVector[] with the non-elastic, p[0], and the elastic, p[1], parts of div.
    */
-  public IVector[] getInelasticAndElasticVectorsOfDIV(IVector div, int[] eqNumE, int[] eqNumI) {
+  public IVector[] getInelasticAndElasticVectorsOfDiv(IVector div, int[] eqNumE, int[] eqNumI) {
 
     IVector[] p = new IVector[2];
 
@@ -335,20 +332,15 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
   }
 
   /**
-   * This method returns a complete DIV vector from its elastic and non-elastic
-   * parts.
-   * 
+   * Returns a complete DIV vector from its elastic and non-elastic parts.
    * @param assembler A BemImplicit.
    * @param pi An IVector with the non-elastic part of DIV vector.
    * @param pe An IVector with the elastic part of DIV vector.
-   * @param eqNumE An array of integers with DIV-equation numbers of elastic
-   *          nodes.
-   * @param eqNumI An array of integers with DIV-equation numbers of non-elastic
-   *          nodes.
+   * @param eqNumE An array of integers with DIV-equation numbers of elastic nodes.
+   * @param eqNumI An array of integers with DIV-equation numbers of non-elastic nodes.
    * @return div The complete DIV vector.
    */
-  public IVector getDIVFromElasticAndInelasticParts(BemImplicit assembler, IVector pi, IVector pe, int[] eqNumE,
-      int[] eqNumI) {
+  public IVector getDivFromElasticAndInelasticParts(BemImplicit assembler, IVector pi, IVector pe, int[] eqNumE, int[] eqNumI) {
 
     IVector div = new IVector(assembler.getSizeOfS());
 
