@@ -64,7 +64,13 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public static final String ALPHA = "ALPHA"; // strain associated with the hardening/softening
   public static final String J_ACT = "J_ACT";
   public static final String DUAL_INTERNAL_VARIABLES = "DUAL_INTERNAL_VARIABLES";
+  public static final String EQUIVALENT_PLASTIC_STRAIN = "EQUIVALENT_PLASTIC_STRAIN";
   //Phase Field hash maps
+  public static final String ZETA = "ZETA";
+  public static final String A_ZETA = "A_ZETA";
+  public static final String B_ZETA = "B_ZETA";
+  public static final String CRITICAL_ZETA = "CRITICAL_ZETA";
+  public static final String F_ZETA = "F_ZETA";  
   public static final String PHI = "PHI";  
   public static final String PHI_X = "PHI_X";  
   public static final String PHI_Y = "PHI_Y";  
