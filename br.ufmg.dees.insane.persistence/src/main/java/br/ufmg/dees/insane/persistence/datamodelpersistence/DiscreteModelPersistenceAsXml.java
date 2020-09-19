@@ -5534,9 +5534,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         header += "step" + this.COMMA_DELIMITER;
         header += "load-factor" + this.COMMA_DELIMITER;
         header += "node" + this.COMMA_DELIMITER;
-        header += "x" + this.COMMA_DELIMITER;
-        header += "y" + this.COMMA_DELIMITER;
-        header += "z" + this.COMMA_DELIMITER;
+//        header += "x" + this.COMMA_DELIMITER;
+//        header += "y" + this.COMMA_DELIMITER;
+//        header += "z" + this.COMMA_DELIMITER;
 
         StringPointValues spv = this.getDiscreteModel().getGlobalAnalysisModel().getDofLabels();
         ListIterator<String> dofsLabelsList = spv.getStringPointValue().listIterator();
@@ -5602,12 +5602,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         fileWriter.append(this.COMMA_DELIMITER);
 
         //Reading the coordinates
-        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getX())));
-        fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getY())));
-        fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getZ())));
-        fileWriter.append(this.COMMA_DELIMITER);
+//        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getX())));
+//        fileWriter.append(this.COMMA_DELIMITER);
+//        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getY())));
+//        fileWriter.append(this.COMMA_DELIMITER);
+//        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getZ())));
+//        fileWriter.append(this.COMMA_DELIMITER);
 
         //Reading the state variables
         ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();

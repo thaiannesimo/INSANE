@@ -110,6 +110,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   
   private String path = "";
   
+  private File csvLocalizationInfoFile;
+  
   /**
    * Fills the insane coupled meshfree-fem model from the informed file.
    * @param path the path to the file defining the discrete model
@@ -703,33 +705,33 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.setCsvPath(resultsFolder.getAbsolutePath().toString());
     
     //Fill csv files from output data
-    this.fillCsvNodesListFromOutputData();
-    this.fillCsvIntegrationPointsListFromOutputData();
-    this.fillCsvElementsListFromOutputData();
-    this.fillCsvForLocalizationAnalysis();
+//    this.fillCsvNodesListFromOutputData();
     this.fillCsvStepsInfo();
     
-    DecimalFormat fmt = new DecimalFormat();
-    fmt.applyPattern("000");
-
     if (this.getSolution() instanceof StaticEquilibriumPath) {
-      File models = new File(resultsFolder.getAbsolutePath() + File.separator + "MODELS");
+      File models = new File(resultsFolder.getAbsolutePath() + File.separator + "STEPS");
       if (!models.exists()) {
         models.mkdir();
       }
       
-      String localization = "";
       if (((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).isDetectedLocalization()) {
-        localization = "-CM";
+        this.fillCsvLocalizationInfo();
       }
       
-      File currentModel = new File(models.getAbsolutePath() + File.separator + "STEP-" + fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()) + localization);
+      File currentModel = new File(models.getAbsolutePath() + File.separator + "STEP-" + ((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
       if (!currentModel.exists()) {
         currentModel.mkdir();
       }
       
       this.setCsvPath(currentModel.getAbsolutePath().toString());
+      this.csvIntPointsOutputFile = null;
+      this.csvElementsOutputFile = null;
+      this.csvNodesOutputFile = null;
       this.fillCsvFilesFromInputData();
+      this.fillCsvIntegrationPointsListFromOutputData();
+      this.fillCsvElementsListFromOutputData();
+      this.fillCsvForLocalizationAnalysis();
+      this.fillCsvNodesListFromOutputData();
     } // end of else
   }
   
@@ -774,9 +776,9 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       IPoint3d vertex;
 
       //Loop over the faces of the triangulation
-      Set<String> domainTopologiesKey = this.getDiscreteModel().getDomainTopologies().keySet();
+      Set<String> domainTopologiesKey = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).getMeshfreeHE().keySet();
       for (String key : domainTopologiesKey) {
-        ListIterator<Face> faces = this.getDiscreteModel().getDomainTopologies().get(key).getFacesList().listIterator();
+        ListIterator<Face> faces = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).getMeshfreeHE().get(key).getFacesList().listIterator();
         while (faces.hasNext()) {
           //This face
           face = faces.next();
@@ -828,7 +830,57 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     } catch (Exception e) {
       // TODO: handle exception
     }
+  }
+  
+  public void fillCsvLocalizationInfo() {
+    FileWriter fileWriter;
 
+    if (this.csvLocalizationInfoFile == null) {
+      //If it doesn't exist, ceate a new file
+      this.csvLocalizationInfoFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-localizationinfo.csv");
+
+      try {
+
+        //Initialization of the file writer
+        fileWriter = new FileWriter(this.csvLocalizationInfoFile);
+
+        //Setting the header of the file
+        String header = "";
+        header += "step" + this.COMMA_DELIMITER;
+        header += "number of elements" + this.NEW_LINE_SEPARATOR;
+
+        //Append the header
+        fileWriter.append(header);
+
+        fileWriter.flush();
+        fileWriter.close();
+
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+
+    } //End of existence check
+
+    try {
+
+      //Setting the file writer 
+      fileWriter = new FileWriter(this.csvLocalizationInfoFile, true);
+
+      int step = ((StaticEquilibriumPath) this.getSolution()).getCurrentStep();
+      int numberOfElements = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).getNumberOfElementsChanged();
+
+      fileWriter.append(String.valueOf(step));
+      fileWriter.append(this.COMMA_DELIMITER);
+
+      fileWriter.append(String.valueOf(numberOfElements));
+      fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+      fileWriter.flush();
+      fileWriter.close();
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
   }
   
 }

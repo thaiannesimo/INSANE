@@ -52,6 +52,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private HashMap<String, HalfEdgeDataStructure> meshfreeHE;
   private CoupledMeshfreeFemDataManager coupledMeshfreeFemDataManager;
   private boolean detectedLocalization = false;
+  private int numberOfElementsChanged = 0;
   
   
   public CoupledSmoothedPimMeshfreeFemModel() {
@@ -160,6 +161,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
       this.getLocalizationDataManager().compute();
       if (this.getLocalizationDataManager().getElementList().size() != 0) {
+        this.numberOfElementsChanged = this.getLocalizationDataManager().getElementList().size();
         this.detectedLocalization = true;
         this.coupledMeshfreeFemDataManager.modifyCoupledMeshfreeFemModel(this.getLocalizationDataManager().getElementList());
         this.getLocalizationDataManager().getElementList().clear();
@@ -183,4 +185,10 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   public void setDetectedLocalization(boolean detectedLocalization) {
     this.detectedLocalization = detectedLocalization;
   }
+
+
+  public int getNumberOfElementsChanged() {
+    return numberOfElementsChanged;
+  }
+
 }

@@ -44,6 +44,8 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmoothingDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
@@ -524,16 +526,28 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    * This method set the internal variables to meshfree domains.
    */
   private void setInternalVariablesToMeshfreeDomains() {
-    for (IntegrationDomain intDomain : ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomains()) {
-      if (intDomain instanceof NodeBasedSmoothingDomain) {
-        Node nodeModel = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode((((NodeBasedSmoothingDomain) intDomain).getNode()).getLabel());
-        ((NodeBasedSmoothingDomain) intDomain).setNode((MeshfreeNode) nodeModel);
-        ((NodeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables((HashMap<Object, Object>) (((NodeBasedSmoothingDomain) intDomain).getNode()).getNodeValues().get(Node.PREVIOUS_VARIABLE));
-      }
-    }
+//    for (IntegrationDomain intDomain : ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomains()) {
+//      if (intDomain instanceof NodeBasedSmoothingDomain) {
+//        Node nodeModel = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode((((NodeBasedSmoothingDomain) intDomain).getNode()).getLabel());
+//        ((NodeBasedSmoothingDomain) intDomain).setNode((MeshfreeNode) nodeModel);
+//        ((NodeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables((HashMap<Object, Object>) (((NodeBasedSmoothingDomain) intDomain).getNode()).getNodeValues().get(Node.PREVIOUS_VARIABLE));
+//      } else if (intDomain instanceof EdgeBasedSmoothingDomain) {
+//        
+//        
+////        Iterator<String> hedsKeysIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().keySet().iterator();
+////        Edge edgeModel = null;
+////        while (hedsKeysIterator.hasNext() && edgeModel == null) {
+////          String hedsKey = (String) hedsKeysIterator.next();
+////          edgeModel = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().get(hedsKey).getEdge((((EdgeBasedSmoothingDomain) intDomain).getEdge()).getId());
+////        }
+////        ((EdgeBasedSmoothingDomain) intDomain).setEdge(edgeModel);
+//        
+//        
+//      } else if (intDomain instanceof CellBasedSmoothingDomain) {
+//        
+//      }
+//    }
   }
-  
-  
   
   /**
    * Find the edges located in the boundary of the meshfree region and fill the edge boundary list.  
