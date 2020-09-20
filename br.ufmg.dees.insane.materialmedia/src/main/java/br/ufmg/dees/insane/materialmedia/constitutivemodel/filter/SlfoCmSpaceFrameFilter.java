@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfNonLocalUnidimensionalElastoplasticConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
@@ -315,76 +314,11 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
       }
 //steel      
     } else {
-      double ex = (Double) cv.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
-      double elasticity =  mat.getMaterialValues().get(Material.ELASTICITY);
-      double sy0 =  mat.getMaterialValues(YIELDING);
-      double ey0 = sy0 / elasticity;
-      double h = mat.getMaterialValues().get(VonMises.HARDENING_MODULUS);
-      double sy = ((Double) cv.get(SlfoCmSpaceFrameFilter.YIELDING));
-      double alpha = ((Double) cv.get(SlfoCmSpaceFrameFilter.ALPHA_EP));
-      double plasticStrain = 0.0;
-      double elasticStrain = 0.0;
-      double ey = ey0;
-      
-      double k0 = ey0;
-      double kcur = (Double) cv.get(SlfoCmSpaceFrameFilter.KAPPA_STEEL);
-      double kprev = (Double) previous.get(SlfoCmSpaceFrameFilter.KAPPA_STEEL);
-
-      double f = ex - kcur;
-      double kp = kcur - kprev;
-      double fprev = ((Double) previous.get(SlfoCmSpaceFrameFilter.LOADING_FUNCTION));
-      double fp = f - fprev;
-      
-      double curStress = 0.0;
-      double prevStress = ((Tensor) previous.get(SlfoCmSpaceFrameFilter.STRESS)).getValue();
-      double prevStrain = (Double) previous.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
-
-
-      if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
-        // Elastic behavior
-        elasticStrain = ex;
-        plasticStrain = 0.0;
-        alpha = 0.0;
-        curStress = elasticity * elasticStrain;
-      } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
-        // Elastoplastic loading
-        alpha = ex - ey;
-        elasticStrain = (sy0 + h * alpha) / elasticity;
-        plasticStrain = ex - elasticStrain;
-        curStress = elasticity * elasticStrain;
-      } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
-        // Unloading
-        curStress = prevStress - elasticity * (prevStrain - ex);
-        sy = (Double) cv.get(SlfoCmSpaceFrameFilter.YIELDING);
-        ey = (Double) cv.get(SlfoCmSpaceFrameFilter.KAPPA_STEEL);
-        alpha = ey - ex;
-      } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
-        //Reloading
-        curStress = prevStress + elasticity * (ex - prevStrain);
-        sy = (Double) cv.get(SlfoCmSpaceFrameFilter.YIELDING);
-        ey = (Double) cv.get(SlfoCmSpaceFrameFilter.KAPPA_STEEL);
-        alpha = ey - ex;
-      } else {
-        elasticStrain = ex;
-        plasticStrain = 0.0;
-        alpha = 0.0;
-        curStress = elasticity * elasticStrain;
-      }
-      
-      Tensor stressTensor = new Tensor(0);
-      stressTensor.setValue(curStress);
-      cv.put(SlfoCmSpaceFrameFilter.STRESS, stressTensor);
-      cv.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, f);
-      cv.put(SlfoCmSpaceFrameFilter.ALPHA_EP, alpha);
-      cv.put(SlfoCmSpaceFrameFilter.PLASTIC_STRAIN, plasticStrain);
-      
-      // Computing the historical variable.
-      double preMaxStress = (Double) previous.get(SlfoCmSpaceFrameFilter.YIELDING);
-      if (preMaxStress <= curStress) {
-        cv.put(SlfoCmSpaceFrameFilter.YIELDING, curStress);
-      } else {
-        cv.put(SlfoCmSpaceFrameFilter.YIELDING, preMaxStress);
-      }
+      double eqvs = (Double) cv.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
+      double cW1 = ((Damageable) mat).getDamage(eqvs);
+      double cDW1 = ((Damageable) mat).getInelasticModulus(eqvs);
+      cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, cW1);
+      cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, cDW1);
     }
     
   }
@@ -410,18 +344,6 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
     previous.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, 0.0);
 
 
-    if (mat instanceof Concrete) {
-      cv.put(SlfoCmSpaceFrameFilter.KAPPA_C, 0.0);
-      cv.put(SlfoCmSpaceFrameFilter.KAPPA_T, 0.0);
-      previous.put(SlfoCmSpaceFrameFilter.KAPPA_C, 0.0);
-      previous.put(SlfoCmSpaceFrameFilter.KAPPA_T, 0.0);
-    } else {
-      double elasticity =  mat.getMaterialValues().get(Material.ELASTICITY);
-      double sy0 =  mat.getMaterialValues(YIELDING);
-      double ey0 = sy0 / elasticity;
-      cv.put(SlfoCmSpaceFrameFilter.KAPPA_STEEL, ey0);
-    }
-    
     cv.put(SlfoCmSpaceFrameFilter.IS_FIRST, true);
     
     cv.put(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN, 0.0);
@@ -445,9 +367,9 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
     previous.put(SlfoCmSpaceFrameFilter.IS_FIRST, cv.get(SlfoCmSpaceFrameFilter.IS_FIRST));
 
 
+
   }
   
-  //teste
   
 
 }
