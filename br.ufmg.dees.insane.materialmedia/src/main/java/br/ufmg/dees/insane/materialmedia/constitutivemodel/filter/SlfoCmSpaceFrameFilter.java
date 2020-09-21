@@ -214,7 +214,7 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
             
       double preMaxStrain = (Double) previous.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
       double curEqvS = (Double) cv.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
-      if (curEqvS >= 0.0) { //compression
+      if (curEqvS > 0.0) { //compression
         if (preMaxStrain < curEqvS) { 
           cv.put(SlfoCmSpaceFrameFilter.KAPPA_C, curEqvS);
         } else {
@@ -222,10 +222,12 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
         }
 
       } else { //tension
-        if (Math.abs(preMaxStrain) < Math.abs(curEqvS)) {
-          cv.put(SlfoCmSpaceFrameFilter.KAPPA_T, curEqvS);
-        } else {
-          cv.put(SlfoCmSpaceFrameFilter.KAPPA_T, preMaxStrain);
+        if (curEqvS != 0) {
+          if (Math.abs(preMaxStrain) < Math.abs(curEqvS)) {
+            cv.put(SlfoCmSpaceFrameFilter.KAPPA_T, curEqvS);
+          } else {
+            cv.put(SlfoCmSpaceFrameFilter.KAPPA_T, preMaxStrain);
+          }
         }
       }
       
