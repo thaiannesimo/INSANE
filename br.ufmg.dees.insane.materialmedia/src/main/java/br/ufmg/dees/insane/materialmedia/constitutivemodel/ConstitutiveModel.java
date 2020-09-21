@@ -31,6 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.compositefilter.UnifiedConstitutiveModelCompositeFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensor;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorDarwinPecknoldAlternative;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPitangueiraAlternative;
@@ -128,6 +129,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiC
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSimoJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfoCmNonLocalSoDamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.phasefield.IsotropicConstitutiveModelPhaseFieldFilter;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.EquivalentStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.JuVdEquivStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.LemaitreVdEquivStrain;
@@ -533,15 +535,28 @@ public abstract class ConstitutiveModel {
       cm = new MomentCurvatureConstitutiveModel();
     }
     
-    //Damage with Phase-Field Constitutive Model
-    /*if (UcmDamagePhaseField.class.getSimpleName().equals(constModel)) {
-      cm = new UcmDamagePhaseField();
-      ((UnifiedConstitutiveModel) cm).setLabel(UcmDamagePhaseField.class.getSimpleName());
-      SlfiCmSiDamageMazars filter = new SlfiCmSiDamageMazars();
+    //Damage with Phase-Field Constitutive Model --> this must be more general (for any damage model)
+    if (UcmSlfDamageStggPhaseField.class.getSimpleName().equals(constModel)) {
+    	//creating the constitutive model
+      cm = new UcmSlfDamageStggPhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel(UcmSlfDamageStggPhaseField.class.getSimpleName());
+      //creating the composite filter
+      UnifiedConstitutiveModelCompositeFilter compositeFilter = new UnifiedConstitutiveModelCompositeFilter();
+      //setting the composite filter inside the constitutive model
+      ((UnifiedConstitutiveModel) cm).setCompositeFilter(compositeFilter);
+      //creating the traditional filter
+      SlfiCmSiDamageMazars filter = new SlfiCmSiDamageMazars();//how this can be more general?
+      //setting the traditional filter inside the constitutive model
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      //creating the phase field filter
       IsotropicConstitutiveModelPhaseFieldFilter filterPhaseField = new IsotropicConstitutiveModelPhaseFieldFilter();
-      ((UcmDamagePhaseField) cm).setFilterPf(filterPhaseField);
-    }*/
+      //setting the phase field filter inside the constitutive model
+      ((UnifiedConstitutiveModel) cm).setFilterPf(filterPhaseField);
+      //setting the traditional filter inside the composite filter
+      compositeFilter.setFilter(filter);      
+      //setting the phase field filter inside the composite filter
+      compositeFilter.setFilterPf(filterPhaseField);
+    }
 
     // SLFICM: Single Loading Function Isotropic Constitutive Model
     // SLFGICM: Single Loading Function Generali Isotropic Constitutive Model

@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
+import java.io.Serializable;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
@@ -33,21 +36,20 @@ import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePoint;
 import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.compositefilter.UnifiedConstitutiveModelCompositeFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfmmLeukartRamm;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSpaceFrameFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMaterialPointVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.phasefield.PhaseFieldConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.io.Serializable;
-import java.util.HashMap;
 
 /**
  * This class represents a unified constitutive model.
@@ -60,6 +62,8 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
   private static final long serialVersionUID = 1L;
   public static final double ZERO = 0.000000001;
   private UnifiedConstitutiveModelFilter filter;
+  private PhaseFieldConstitutiveModelFilter filterPf;
+  private UnifiedConstitutiveModelCompositeFilter compositeFilter;
   private String label;
 
   /** Constructs this Constitutive Model. */
@@ -209,11 +213,17 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     this.getFilter().update(previous, cv);
+    if (this.getFilterPf() != null) {
+    	this.getFilterPf().update(previous, cv);
+    }
   }
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     this.getFilter().init(previous, cv, am, mat);
+    if (this.getFilterPf() != null) {
+    	this.getFilterPf().init(previous, cv, am, mat);
+    }
   }
 
   @Override
@@ -252,7 +262,25 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
     this.filter = filter;
   }
 
-  /**
+  public PhaseFieldConstitutiveModelFilter getFilterPf() {
+		return filterPf;
+	}
+
+	public void setFilterPf(PhaseFieldConstitutiveModelFilter filterPf) {
+		this.filterPf = filterPf;
+	}
+	
+	
+	
+  public UnifiedConstitutiveModelCompositeFilter getCompositeFilter() {
+		return compositeFilter;
+	}
+
+	public void setCompositeFilter(UnifiedConstitutiveModelCompositeFilter compositeFilter) {
+		this.compositeFilter = compositeFilter;
+	}
+
+/**
    * Returns the constitutive variables labels.
    * @return Returns the constitutive variables labels.
    */
