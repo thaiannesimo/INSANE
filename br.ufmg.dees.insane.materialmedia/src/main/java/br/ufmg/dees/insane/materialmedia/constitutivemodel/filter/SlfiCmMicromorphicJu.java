@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicromorphicMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -160,7 +160,7 @@ public class SlfiCmMicromorphicJu extends IsotropicConstitutiveModelFilter imple
     double curTDamage = (Double) cv.get(SlfiCmMicromorphicJu.TDAMAGE);
     double prevSDamage = (Double) previous.get(SlfiCmMicromorphicJu.SDAMAGE);
 
-    double k0 = ((JuMaterial) mat).getDamageLaw().getKappa0();
+    double k0 = ((DamageableMaterial) mat).getDamageLaw().getKappa0();
     double kcur = (Double) cv.get(SlfiCmMicromorphicJu.KAPPA);
     double kprev = (Double) previous.get(SlfiCmMicromorphicJu.KAPPA);
 
@@ -170,12 +170,12 @@ public class SlfiCmMicromorphicJu extends IsotropicConstitutiveModelFilter imple
 
     if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
-      curSDamagew = ((JuMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((JuMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamagew = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
     } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      curSDamagew = ((JuMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((JuMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamagew = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
     } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
       // Unloading
       curSDamagew = prevSDamage;
@@ -185,8 +185,8 @@ public class SlfiCmMicromorphicJu extends IsotropicConstitutiveModelFilter imple
       curSDamagew = prevSDamage;
       curTDamage = prevSDamage;
     } else {
-      curSDamagew = ((JuMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((JuMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamagew = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
     }
 
     cv.put(SlfiCmMicromorphicJu.LOADING_FUNCTION, f);
@@ -216,11 +216,10 @@ public class SlfiCmMicromorphicJu extends IsotropicConstitutiveModelFilter imple
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
-    String[] labels = new String[4];
+    String[] labels = new String[3];
     labels[0] = "EquivalentStrain";
     labels[1] = "Damage";
     labels[2] = "HardeningSofteningPotential";
-    labels[3] = "GeneralizedElasticTensor";
     return labels;
   }
 
@@ -235,7 +234,7 @@ public class SlfiCmMicromorphicJu extends IsotropicConstitutiveModelFilter imple
     previous.put(SlfiCmMicromorphicJu.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
     previous.put(SlfiCmMicromorphicJu.LOADING_FUNCTION, 0.0);
-    double k0 = ((JuMaterial) mat).getDamageLaw().getKappa0();
+    double k0 = ((DamageableMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmMicromorphicJu.KAPPA, k0);
 
     cv.put(SlfiCmMicromorphicJu.EQUIVALENT_STRAIN, 0.0);

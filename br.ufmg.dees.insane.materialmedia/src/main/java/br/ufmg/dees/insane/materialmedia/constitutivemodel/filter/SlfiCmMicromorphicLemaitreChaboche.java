@@ -33,9 +33,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMicromorphicMaterial;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -78,7 +76,7 @@ public class SlfiCmMicromorphicLemaitreChaboche extends IsotropicConstitutiveMod
     Tensor generalizedStrainTensor = ((Tensor) cv.get(SlfiCmMicromorphicLemaitreChaboche.GENERALIZED_STRAIN_TENSOR));
     Tensor generalizedStressTensor = generalizedElasticTensor.ijkldotkl(generalizedStrainTensor);
     double eqvs = (Double) cv.get(SlfiCmMicromorphicLemaitreChaboche.EQUIVALENT_STRAIN);
-    double e0 = ((LemaitreChabocheMaterial) mat).getMaterialValues(Material.ELASTICITY); //esse ponto precisará ser tratado mais a frente para utilizar com 18 parâmetros
+    double e0 = ((DamageableMaterial) mat).getMaterialValues(Material.ELASTICITY); //esse ponto precisará ser tratado mais a frente para utilizar com 18 parâmetros
     Tensor n;
     if (eqvs > 0) {
       n = new Tensor(generalizedStressTensor);
@@ -107,7 +105,7 @@ public class SlfiCmMicromorphicLemaitreChaboche extends IsotropicConstitutiveMod
    */
   protected double getEquivalentStrain(Tensor generalizedStrainTensor, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor generalizedElasticTensor = this.getElasticTensor(am, mat, cv);
-    double e0 = ((LemaitreChabocheMaterial) mat).getMaterialValues(Material.ELASTICITY);
+    double e0 = ((DamageableMaterial) mat).getMaterialValues(Material.ELASTICITY);
     Tensor aux = generalizedStrainTensor.ijdotij(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor));
     double value = Math.sqrt(aux.getTensor().getElement(0, 0) / e0);
     return value;
@@ -177,12 +175,12 @@ public class SlfiCmMicromorphicLemaitreChaboche extends IsotropicConstitutiveMod
 
     if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
-      curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
-      curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
     } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
-      curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
     } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
       // Unloading
       curSDamage = prevSDamage;
@@ -192,8 +190,8 @@ public class SlfiCmMicromorphicLemaitreChaboche extends IsotropicConstitutiveMod
       curSDamage = prevSDamage;
       curTDamage = prevSDamage;
     } else {
-      curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
-      curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
     }
 
     cv.put(SlfiCmMicromorphicLemaitreChaboche.LOADING_FUNCTION, f);

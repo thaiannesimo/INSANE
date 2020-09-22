@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMicromorphicMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -168,7 +168,7 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
     double curTDamage = (Double) cv.get(SlfiCmMicromorphicSimoJu.TDAMAGE);
     double prevSDamage = (Double) previous.get(SlfiCmMicromorphicSimoJu.SDAMAGE);
 
-    double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();
+    double k0 = ((DamageableMaterial) mat).getDamageLaw().getKappa0();
     double kcur = (Double) cv.get(SlfiCmMicromorphicSimoJu.KAPPA);
     double kprev = (Double) previous.get(SlfiCmMicromorphicSimoJu.KAPPA);
 
@@ -178,12 +178,12 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
 
     if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
-      curSDamage = ((SimoJuMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((SimoJuMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
     } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      curSDamage = ((SimoJuMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((SimoJuMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
     } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
       // Unloading
       curSDamage = prevSDamage;
@@ -193,8 +193,8 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
       curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else {
-      curSDamage = ((SimoJuMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((SimoJuMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
     }
 
     cv.put(SlfiCmMicromorphicSimoJu.LOADING_FUNCTION, f);
@@ -224,11 +224,10 @@ public class SlfiCmMicromorphicSimoJu extends IsotropicConstitutiveModelFilter i
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
-    String[] labels = new String[4];
+    String[] labels = new String[3];
     labels[0] = "EquivalentStrain";
     labels[1] = "Damage";
     labels[2] = "HardeningSofteningPotential";
-    labels[3] = "GeneralizedElasticTensor";
     return labels;
   }
 

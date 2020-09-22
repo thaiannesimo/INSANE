@@ -45,7 +45,7 @@ import java.util.HashMap;
  * @author Pamela Nogueira
  * @since July 2020
  */
-public class MazarsLemaitreMicromorphicMaterial extends MazarsLemaitreMaterial implements MicromorphicMaterial, Damageable, Serializable {
+public class MazarsLemaitreMicromorphicMaterial extends DamageableMaterial implements MicromorphicMaterial, Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -219,10 +219,6 @@ public class MazarsLemaitreMicromorphicMaterial extends MazarsLemaitreMaterial i
     return this.getPs();
   }
 
-  //  protected double getPs(double e11) {
-  //    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-  //    return e0;
-  //  }
 
   @Override
   public IMatrix getPt() {
@@ -234,9 +230,6 @@ public class MazarsLemaitreMicromorphicMaterial extends MazarsLemaitreMaterial i
     return this.getPt();
   }
 
-  //  protected double getPt(double e11) {
-  //    return 0.0;
-  //  }
 
   /**
    * Return the Secant Damage.
