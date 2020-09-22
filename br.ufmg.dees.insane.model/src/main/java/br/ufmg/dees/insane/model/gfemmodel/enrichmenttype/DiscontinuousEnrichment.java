@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.OldDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -55,6 +56,10 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 	/** The discontinuity represented by this discontinuous enrichment. */
 	private DiscontinuityByGfem discontinuity;
 	private String discontinuityType;
+	
+	//Provisory
+	
+	private OldDiscontinuityByGfem discontinuityOld;
 
 	/**
 	 * String that identifies the discontinuity that belongs to
@@ -209,6 +214,16 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 	 */
 	public void setDiscontinuity(DiscontinuityByGfem discontinuity) {
 		this.discontinuity = discontinuity;
+		this.discontinuityType = "DiscontinuityByGfem";
+	}
+	
+	//Provisory
+	
+	/**
+	 * @param discontinuity the discontinuity to set
+	 */
+	public void setDiscontinuity(OldDiscontinuityByGfem discontinuity) {
+		this.discontinuityOld = discontinuity;
 		this.discontinuityType = "DiscontinuityByGfem";
 	}
 
