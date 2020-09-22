@@ -332,7 +332,7 @@ public class Insane {
         System.setProperty("java.library.path",
             System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
         System.setProperty("java.class.path",
-            new File("").getAbsolutePath() + File.separator + "jre11" + File.separator + "bin");
+            new File("").getAbsolutePath() + File.separator + "jre8" + File.separator + "bin");
         System.setProperty("java.home", new File("").getAbsolutePath() + File.separator + "jre11");
 
         System.out.println(System.getProperty("java.library.path"));
