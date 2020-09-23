@@ -36,6 +36,7 @@ public class VolumeMeshing {
    * createVolumeMesh: create cells that discretize a given volume, and insert in the BemModel.
    * @param model A BemModel
    * @param vol A GeometryVolume
+   * @param numBoundElems An int
    */
   public void createVolumeMesh(BemModel model, GeometryVolume vol, int numBoundElems) {
 
@@ -164,16 +165,16 @@ public class VolumeMeshing {
             }
           }
  
-          //@ cria o nó se não houver nenhum nó existente nesse ponto
+          //@ create a new node, if thera is not a node in this point
           if (nodeBem == null) {
             nodeBem = new BemNode(point);
             nodeBem.setLabel("" + nodesCount);
             nodesCount++;
             nodeBem.setInternal(true);
-            model.add(nodeBem);                           //@ insere o novo nó no modelo
+            model.add(nodeBem);                           //@ insert the new node in the model
           } // -- end if
 
-          // coloca o nó da vez na matriz de nós do volume
+          // insert the current node in the matrix of nodes of the volume
           bemNodesOfVolume[i][j][k] = nodeBem;
           
         } //--  enf for (i) : cada camanda entre init e finalFace (direção de size1)
@@ -204,7 +205,7 @@ public class VolumeMeshing {
 
     
           cellCount++;
-          newCell.setLabel(".    /Cell" + cellCount);            // nome para a célula
+          newCell.setLabel(".     /Cell" + cellCount);            // a label for each new cell
           newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
           newCell.setAnalysisModel(model.getGlobalAnalysisModel());
           newCell.setProblemDriver(model.getProblemDriver());
@@ -232,7 +233,7 @@ public class VolumeMeshing {
     ArrayList<Node> rightBoard = theSurface.getSurfaceBoundaries().get(1).getNodesList();
     ArrayList<Node> leftBoard = theSurface.getSurfaceBoundaries().get(3).getNodesList();
     
-    // garante ordem dos nós nas direções de back -> front e de left -> right nas listas
+    // makes the order of nodes in directions back -> front and left -> right, inside the lists
     if (backBoard.get(0) != leftBoard.get(0)) {
       Collections.reverse(leftBoard);
     }
@@ -253,17 +254,17 @@ public class VolumeMeshing {
 
         double incr = j.doubleValue() / (numNodesLtoR.doubleValue() - 1);
 
-        double x = lineAux.getXCoordAt(incr);     //@ Põe coords x,y,z de novo nó, somando xi
-        double y = lineAux.getYCoordAt(incr);     //@   anterior à coordenada do ponto inicial.
+        double x = lineAux.getXCoordAt(incr);     //@ Put coords x,y,z of new node, adding xi to coords of initial point
+        double y = lineAux.getYCoordAt(incr);    
         double z = lineAux.getZCoordAt(incr);
 
         BemNode n = new BemNode(new IPoint3d(x, y, z));
         n.setLabel("" + nodesCount);
         nodesCount++;
-        model.add(n);                   //@ insere o novo nó no modelo
+        model.add(n);                   //@ insert the new node to the model
         n.setInternal(true);
-      } //-- for j (cada no da linha, de L to R)
-    } //-- for i (cada linha, de B to F)
+      } //-- for j (each node of line, de L to R)
+    } //-- for i (each line, de B to F)
 
   } //--- end of:   createInternalNodesAtSuface  -------------------------------------------------
   

@@ -69,10 +69,10 @@ public class Bem3DBar extends BemModelInstance {
   // ----------------------------------------------
 
   private static boolean tensionLoad = true;
-  private static Double f1 = 25000.0 / (lengthx * lengthz);
+  private static Double f1 = 5000.0 / (lengthy * lengthz);
 
   private static boolean shearLoad = false;
-  private static Double f2 = -300.0 / (lengthx * lengthz);
+  private static Double f2 = -300.0 / (lengthy * lengthz);
 
   // ----------------------------------------------
 
@@ -255,7 +255,7 @@ public class Bem3DBar extends BemModelInstance {
     GeometrySurface faceT2 = new GeometrySurface("faceT2", Mesh.BPV_FFF, rtedge23, tedge3, ltedge23, tedge2, +1, -1, -1, +1);
     GeometrySurface faceT3 = new GeometrySurface("faceT3", Mesh.BPV_FFF, rtedge34, tedge4, ltedge34, tedge3, +1, -1, -1, +1);
 
-    // ------------------------- internal surfaces that delimits a volume
+    // ------------------------- internal surfaces that delimit a volume
     String internal = new String();
     GeometrySurface faceInternal1 = new GeometrySurface("faceInternal1", bedge2, ledge2, tedge2, redge2, 1, 1, 1, 1, internal);
     GeometrySurface faceInternal2 = new GeometrySurface("faceInternal2", bedge3, ledge3, tedge3, redge3, 1, 1, 1, 1, internal);
@@ -292,8 +292,7 @@ public class Bem3DBar extends BemModelInstance {
     // ------------------------- 
 
     
-    BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, 
-        edgesGeometry, surfaceGeometry, volumeGeometry);
+    BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry, volumeGeometry);
     bemMesh.add(boundaryI);
 
   } // ------------------------- end of:  setUpGeometryAndDiscretizationParameters

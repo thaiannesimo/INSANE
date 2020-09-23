@@ -172,6 +172,12 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_BAR)) {
       modI = new Bem3DBar();
     }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_SIMPLE_BEAM_1)) {
+      modI = new Bem3DSimpleBeam1();
+    }
+    
+    
+    
 
     // ----------------------------------------------------------------
 

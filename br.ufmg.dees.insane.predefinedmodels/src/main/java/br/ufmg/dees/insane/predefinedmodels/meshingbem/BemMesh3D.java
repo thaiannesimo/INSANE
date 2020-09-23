@@ -36,6 +36,8 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType3;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
+import br.ufmg.dees.insane.predefinedmodels.meshing.VolumeMeshing;
+
 import java.util.ArrayList;
 
 /**
@@ -117,16 +119,18 @@ public class BemMesh3D extends BemMesh {
     LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor, Geometry.DOMAIN);
     LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor, Geometry.DOMAIN);
 
-    setAllNodesOnSurfacesNodeLists();   // -- associates created nodes to correspondent surfaces
+    setAllNodesOnSurfacesNodeLists();   // -- associate created nodes to correspondent surfaces
     
     ArrayList<GeometryVolume> volumeGeometry = getVolumeGeometry();
 
     for (int i = 0; i < volumeGeometry.size(); i++) {    //@ --- for each volume of geometry
       GeometryVolume vol = volumeGeometry.get(i);
-      vol.getVolumeMeshing().createVolumeMesh(model, vol, numBoundElems);
+      VolumeMeshing volumeMesh = new VolumeMeshing();
+      volumeMesh.createVolumeMesh(model, vol, numBoundElems);
+      vol.setVolumeMeshing(volumeMesh);
     } 
     
-  } // end of :    createDomainNodesAndElements   ------------------------------------------------
+  } // end of :  createDomainNodesAndElements   ----------------------------------
 
 
   @Override

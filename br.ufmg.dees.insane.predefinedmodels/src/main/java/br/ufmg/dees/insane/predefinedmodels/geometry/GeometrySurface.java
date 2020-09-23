@@ -327,8 +327,8 @@ public class GeometrySurface extends Geometry {
 //     return verticeComum;
 //   }  // --- end of :   getCornerIntersec3Sufaces --------------------------------------------------
    
-  /**.
-   * Returns an edge corespondent to the intersection of the current surface and some other
+  /**
+   * Returns an edge corespondent to the intersection of the current surface and some other.
    * @param face3 A GeometrySurface whose intersect the current one
    * @return A String (label of common edge)
    */

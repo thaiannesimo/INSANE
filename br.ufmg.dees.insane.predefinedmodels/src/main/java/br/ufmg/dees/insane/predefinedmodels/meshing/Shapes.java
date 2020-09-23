@@ -27,6 +27,9 @@
 package br.ufmg.dees.insane.predefinedmodels.meshing;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.shape.BH1;
+import br.ufmg.dees.insane.model.femmodel.shape.BH20;
+import br.ufmg.dees.insane.model.femmodel.shape.BH8;
 import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
@@ -149,6 +152,36 @@ public class Shapes {
       }
 
     }
+    
+    if (loc.equals(Shapes.VOLUME)) {
+
+      if (elemType.equals(Shapes.CONSTANT) || elemType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+        shape = model.getShape(BH1.class.getSimpleName());
+        if (shape == null) {
+          shape = new BH1();
+          model.add(shape);
+        }
+        return shape;
+      }
+      if (elemType.equals(Shapes.LINEAR)) {
+        shape = model.getShape(BH8.class.getSimpleName());
+        if (shape == null) {
+          shape = new BH8();
+          model.add(shape);
+        }
+        return shape;
+      }
+
+      if (elemType.equals(Shapes.QUADRATIC)) {
+        shape = model.getShape(BH20.class.getSimpleName());
+        if (shape == null) {
+          shape = new BH20();
+          model.add(shape);
+        }
+        return shape;
+      }
+
+    }
 
     System.out.print("\nError defining shape function while generating mesh.\n\n");
 
@@ -254,7 +287,7 @@ public class Shapes {
   }
 
   /**
-   * get3DElementGeometry
+   * get3DElementGeometry.
    * @param elemGeometry A String
    * @return A Sring
    */

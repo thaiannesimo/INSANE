@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.DomainCon
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ElementsGeometry2DSelector;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh2D;
+import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh3D;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
@@ -107,6 +108,18 @@ public abstract class BemModelInstance {
         bemMesh.get(i).createDomainNodesAndElements();
       }
     }
+    
+    // Remove internal surface elements from a 3D BemModel (keep internal 3d cells)
+    if (bemMesh.get(0) instanceof BemMesh3D) {
+      for (int i = 0; i < model.getElementsList().size(); i++) {
+        BemElement anElement = (BemElement) model.getElementsList().get(i);
+        if (anElement.isInternal() && !anElement.isActive()) {
+          model.getElementsList().remove(i);
+          i--;
+        }
+      } //-- end for (each elemen)
+    } //-- end if (3D)
+    
 
     AnalysisSelector.changeModelDueToChosenSolution(model, SolverPreDefinedModel.getProgressiveCellActivation());
 
@@ -136,7 +149,7 @@ public abstract class BemModelInstance {
       setModelParticularBoundaryDiscontinuity(bemMesh);
     } else {
       for (int i = 0; i < bemMesh.size(); i++) {
-        bemMesh.get(i).setImposedElementDiscontinuities();
+        bemMesh.get(i).setImposedElementDiscontinuities();      //@------------------------- verificar: sem ação no BemMesh3D
       }
     }
 
@@ -144,7 +157,7 @@ public abstract class BemModelInstance {
       setModelParticularDomainDiscontinuity(bemMesh);
     } else {
       for (int i = 0; i < bemMesh.size(); i++) {
-        bemMesh.get(i).setImposedElementDiscontinuities();
+        bemMesh.get(i).setImposedElementDiscontinuities();    //@------------------------- verificar: sem ação no BemMesh3D
       }
     }
 
