@@ -68,14 +68,17 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   
   private HalfEdgeDataStructure boundaryHE;
   private HashMap<Integer, List<Face>> regions;
+  private HashMap<String, Node> newNodesList;
 
   public CoupledMeshfreeFemDataManager() {
     this.regions  = new HashMap<Integer, List<Face>>();
+    this.newNodesList = new HashMap<String, Node>();
   }
   
   public CoupledMeshfreeFemDataManager(Model model) {
     this.setModel(model);
     this.regions  = new HashMap<Integer, List<Face>>();
+    this.newNodesList = new HashMap<String, Node>();
   }
   
   @Override
@@ -118,6 +121,9 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
         node.incrementRecurrenceNumber();
         pList.add(node.getPoint());
       }
+      
+      // tranform the integration point in a node
+      this.transformIntegrationPointToNode(element);
       
       // extrapolate the previous variable to nodes
       this.extrapolateInternalVariablesToNodes(element);
@@ -255,9 +261,12 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       Face f = (Face) faceListIterator.next();
       
       for (Vertex vertex : f.getVertices()) {
-        vertex.setValue(MeshfreeModel.NODE, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode(((Node) vertex.getValue(MeshfreeModel.NODE)).getLabel()));
+//        vertex.setValue(MeshfreeModel.NODE, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode(((Node) vertex.getValue(MeshfreeModel.NODE)).getLabel()));
+        vertex.setValue(MeshfreeModel.NODE, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode(vertex.getId()));
         vertexList.add(vertex);
       }
+      
+      this.addNewVertex(vertexList, f.getId());
       
       this.findEdgeBoundaryMeshfreeRegion(f, edgeBoundaryList);
       replacedFaceList.add(f);
@@ -291,6 +300,25 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     
     this.setInternalVariablesToMeshfreeDomains();
   }
+  
+  
+  /**
+   * This method transform the integration point in a meshfree node.
+   * @param element element of the model that will be translate to meshfree region
+   * @param pList list of points
+   */
+  private void transformIntegrationPointToNode(Element element) {
+    Node node = new MeshfreeNode();
+    node.setPoint(element.getDegenerations().get(0).getRepresentation().getCartesianCoords());
+    node.init(this.getModel().getGlobalAnalysisModel().getDofLabels());
+    int label = this.getModel().getNodesList().size() + 1;
+    node.setLabel(String.valueOf(label));
+    node.setNodeValues(Node.PREVIOUS_VARIABLE, element.getDegenerations().get(0).getRepresentation().getPreviousVariables());
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).add(node);
+    node.incrementRecurrenceNumber();
+    this.newNodesList.put(element.getLabel(), node);
+  }
+  
   
   /**
    * This method extrapolates the previous variables to nodes of elements. Currently, it is implemented only triangular element with one degeneration.
@@ -474,6 +502,19 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
   
   /**
+   * This method add the new node into the vertex list to create the new half-edge data structure.
+   * @param vertexList list of vertex that will be used to create the meshfree half-edge data structure
+   * @param faceID id of face that contain the new node
+   */
+  private void addNewVertex(HashSet<Vertex> vertexList, String faceID) {
+    Node node = this.newNodesList.get(faceID);
+    Vertex vertex = new Vertex(node.getLabel(), node.getPoint());
+    vertex.setValue(MeshfreeModel.NODE, node); 
+    vertexList.add(vertex);
+  }
+  
+  
+  /**
    * This method creates the meshfree half-edge data structure.
    */
   private void createMeshfreeHalfedgeDataStructure(Integer key, HashSet<Vertex> vertexList, LinkedList<Edge> edgeBoundaryList, int numFaces) {
@@ -526,27 +567,27 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    * This method set the internal variables to meshfree domains.
    */
   private void setInternalVariablesToMeshfreeDomains() {
-//    for (IntegrationDomain intDomain : ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomains()) {
-//      if (intDomain instanceof NodeBasedSmoothingDomain) {
-//        Node nodeModel = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode((((NodeBasedSmoothingDomain) intDomain).getNode()).getLabel());
-//        ((NodeBasedSmoothingDomain) intDomain).setNode((MeshfreeNode) nodeModel);
-//        ((NodeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables((HashMap<Object, Object>) (((NodeBasedSmoothingDomain) intDomain).getNode()).getNodeValues().get(Node.PREVIOUS_VARIABLE));
+    for (IntegrationDomain intDomain : ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomains()) {
+      if (intDomain instanceof NodeBasedSmoothingDomain) {
+        Node nodeModel = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode((((NodeBasedSmoothingDomain) intDomain).getNode()).getLabel());
+        ((NodeBasedSmoothingDomain) intDomain).setNode((MeshfreeNode) nodeModel);
+        ((NodeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables((HashMap<Object, Object>) (((NodeBasedSmoothingDomain) intDomain).getNode()).getNodeValues().get(Node.PREVIOUS_VARIABLE));
 //      } else if (intDomain instanceof EdgeBasedSmoothingDomain) {
 //        
 //        
-////        Iterator<String> hedsKeysIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().keySet().iterator();
-////        Edge edgeModel = null;
-////        while (hedsKeysIterator.hasNext() && edgeModel == null) {
-////          String hedsKey = (String) hedsKeysIterator.next();
-////          edgeModel = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().get(hedsKey).getEdge((((EdgeBasedSmoothingDomain) intDomain).getEdge()).getId());
-////        }
-////        ((EdgeBasedSmoothingDomain) intDomain).setEdge(edgeModel);
+//        Iterator<String> hedsKeysIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().keySet().iterator();
+//        Edge edgeModel = null;
+//        while (hedsKeysIterator.hasNext() && edgeModel == null) {
+//          String hedsKey = (String) hedsKeysIterator.next();
+//          edgeModel = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().get(hedsKey).getEdge((((EdgeBasedSmoothingDomain) intDomain).getEdge()).getId());
+//        }
+//        ((EdgeBasedSmoothingDomain) intDomain).setEdge(edgeModel);
 //        
 //        
 //      } else if (intDomain instanceof CellBasedSmoothingDomain) {
 //        
-//      }
-//    }
+      }
+    }
   }
   
   /**

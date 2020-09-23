@@ -52,6 +52,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
@@ -185,8 +186,9 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
 //          HashMap<String, HalfEdgeDataStructure> heds = new HashMap<String, HalfEdgeDataStructure>();
 //          heds.put("1", this.domainTopologies.get("1"));
 //          this.getDiscreteModel().setDomainTopologies(heds);
-          this.createMeshfreeModel(omElement, ns);
-          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy());
+//          this.createMeshfreeModel(omElement, ns);
+//        ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy());
+        ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(new NsPim2dStrategy());
         }
 
         //Fill the discrete model parameters
