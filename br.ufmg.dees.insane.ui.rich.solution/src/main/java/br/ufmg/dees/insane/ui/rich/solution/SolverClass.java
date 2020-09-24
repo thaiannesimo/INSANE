@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.assembler.GFemAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.HpCloudAssembler;
+import br.ufmg.dees.insane.assembler.IgaAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
@@ -51,6 +52,7 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.igamodel.model.IgaModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
@@ -152,7 +154,15 @@ public class SolverClass implements Runnable {
           a = new BemImplicit();
         }
         // added || mesomodel check HM
-      } else if (p.getModel() instanceof FemModel 
+      } 
+      
+      //Karla doutorado inicio
+      	else if (p.getModel()instanceof IgaModel) {
+        a = new IgaAssembler();
+      }
+      // Karla doutorado final    
+      
+      else if (p.getModel() instanceof FemModel 
           || ((RandomParticleDistributionModel) p.getModel()).getNumericalModel() instanceof FemModel) {
         if (p.getSolution().getSolverType() == 9) {
           a = new FemAssemblerSkyline();

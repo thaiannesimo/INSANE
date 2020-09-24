@@ -177,6 +177,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Layer;
 import br.ufmg.dees.insane.model.femmodel.element.NodalIntegrationCell;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralCell;
+import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralIga;
 import br.ufmg.dees.insane.model.femmodel.element.ReinforcedElement;
 import br.ufmg.dees.insane.model.femmodel.element.ReinforcedLayer;
 import br.ufmg.dees.insane.model.femmodel.element.TriangularCell;
@@ -232,6 +233,10 @@ import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudNodalIntegrationCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpQuadrilateralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
+import br.ufmg.dees.insane.model.igamodel.load.ElementLineLoadIga;
+import br.ufmg.dees.insane.model.igamodel.model.IgaModel;
+import br.ufmg.dees.insane.model.igamodel.node.IgaControlPoint;
+import br.ufmg.dees.insane.model.igamodel.shape.IgaShape;
 import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelTags;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
@@ -538,11 +543,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fillConstraintImpositionMethodFromFile(fileName);
     fillNodalDistributionType(fileName);
 
+    //Karla doutorado inicio
+    
     if (model instanceof BemModel) {
       fillBemNodesListFromFile(fileName);
+    } else if (model instanceof IgaModel) {
+      fillIgaControlPointsListFromFile(fileName);
     } else {
       fillNodesListFromFile(fileName);
     }
+    
+    //Karla doutorado fim
 
     if (model instanceof MfreeModel) {
       fillInfluenceDomainListFromFile(fileName);
@@ -1567,6 +1578,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   @SuppressWarnings("unchecked")
   public void fillModelFromFile(String fileName) throws Exception {
     MfreeShape mfs;
+    //Inicio karla doutorado
+    
+    IgaShape igas;
+    
+    //Fim karla doutorado
     try {
       OMElement root = readXmlFile(fileName);
       String ns = root.getNamespace().getNamespaceURI();
@@ -1578,6 +1594,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
       if (!(modelElement == null)) {
         mfs = null;
+        //Karla doutorado inicio
+        igas = null;
+        //Karla doutorado final
         if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModel")) {
           model = new FemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModel")) {
@@ -1672,7 +1691,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 } else {
                   ((MfreeModel) model).setMfreeShape(mfs);
                   ((MfreeModel) model).setMfCrack(crack);
-                }
+                }         
               }
             }
           }
@@ -1688,6 +1707,72 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim()
             .equals(MesoModelTags.RANDOM_DEGENERATION_MODEL)) {
           model = new RandomDegenerationModel();
+        } 
+          //Karla doutorado inicio   
+        	  
+          else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("IgaModel")){
+            model = new IgaModel();
+            int degree = 1;
+            
+            // Read "<Iga...>"
+	        OMElement igaList = modelElement.getFirstChildWithName(new QName(ns, "Iga"));
+	        if(!(igaList==null)) {
+	        	Iterator<OMElement> igaIter = igaList.getChildElements();
+	            while (igaIter.hasNext()) {
+	                OMElement igaElement = igaIter.next();
+	                
+	                if(!(igaElement==null)&&(igaElement.getLocalName().trim().equals("KnotVectorX")))
+	                {
+	                	 String knotVectorIter = igaElement.getText().trim();
+	                	                 	 
+	                	 StringTokenizer strings = new StringTokenizer(knotVectorIter, " ");
+	                	 int i = 0;
+	                	 ArrayList<Double> io = new ArrayList<Double>();
+	                	 while(strings.hasMoreTokens())
+	                	 {
+	                	    String stk = strings.nextToken();
+	                	     
+	                    	io.add( Double.parseDouble(stk));
+	                    	i++;
+	                           
+	                	 }
+	                     ((IgaModel) model).createKnotVectorX(io);
+			        }
+	                
+	                if(!(igaElement==null)&&(igaElement.getLocalName().trim().equals("KnotVectorY")))
+	                {
+	                	 String knotVectorIter = igaElement.getText().trim();
+	                	                 	 
+	                	 StringTokenizer strings = new StringTokenizer(knotVectorIter, " ");
+	                	 int i = 0;
+	                	 ArrayList<Double> io = new ArrayList<Double>();
+	                	 while(strings.hasMoreTokens())
+	                	 {
+	                	    String stk = strings.nextToken();
+	                	     
+	                    	io.add( Double.parseDouble(stk));
+	                    	i++;
+	                           
+	                	 }
+	
+	                     ((IgaModel) model).createKnotVectorY(io);
+				
+	                }
+	                
+	                if(!(igaElement==null)&&(igaElement.getLocalName().trim().equals("Degree")))
+	        		{
+	                   text = igaElement.getText().trim();
+	                   degree = Integer.parseInt(text);
+	                }
+			
+	            }
+	   
+	        }
+	
+	        ((IgaModel)model).setPoly(degree);
+	        ((IgaModel)model).getExtractionOperatorBivariate();
+
+         //Karla doutorado final
 
         } else {
           Exception e = new Exception("Invalid Model Class");
@@ -5156,6 +5241,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             if (model.getShape(shapeId) == null) {
               shp = Shape.createInstance(shapeId);
+              
+              //Inicio Karla doutorado
+              
+              if(this.getModel() instanceof IgaModel)
+              {
+            	  ((IgaShape)shp).setPoly(((IgaModel)this.getModel()).getPoly());
+              }
+              
+              //Fim Karla Doutorado 
+              
               model.add(shp);
             }
 
@@ -5262,7 +5357,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               }
             } // end a Read "<Incidence ...>"
+            
+            //Karla doutorado inicio
+            
+            if(this.getModel() instanceof IgaModel && elm instanceof QuadrilateralIga)
+            {
+            	((QuadrilateralIga) elm).createWeightElementVector();            	
+            }
 
+            //Karla doutorado fim
+            
             // Read "<IntegrationOrder>"
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
             if (!(xmlElement == null)) {
@@ -5590,6 +5694,30 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           } // end of each Element
         } // end of while (ElementListIter.hasNext())
       } // end of ElementListElement
+      
+      //Karla doutorado inicio
+      
+      if(model instanceof IgaModel)
+      {
+         	  
+	      for(int i=0; i<model.getElementsList().size();i++)
+	    	  
+	      {
+	    	  if(model.getElementsList().get(i) instanceof QuadrilateralIga)
+	    	  {
+	    		  IMatrix cE = new IMatrix();
+		    	  cE = ((IgaModel)model).getcEs().get(i);
+		    	  
+		    	  ((QuadrilateralIga) ((IgaModel)model).getElementsList().get(i)).setcE(cE);
+		    	  
+	    	  }
+  
+	      }
+      }
+      
+      //Karla doutorado final
+      
+      
     } catch (Exception e) {
       System.out.println("Error fill Elements list.");
     }
@@ -5717,7 +5845,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 } else {
                   elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
                 }
+                
+                //Karla doutorado
+                
+                if(model instanceof IgaModel) {
+                	elmLoad = new ElementLineLoadIga();
+                	                
+                } else {
+                                
                 elmLoad = new ElementLineLoad();
+                }
+                
+                //Kala doutorado final
+                
                 Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
                 while (elmLoadIter.hasNext()) {
                   OMElement xmlElement2 = elmLoadIter.next();
@@ -5748,6 +5888,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   }
                 }
                 elmLoad.initShape();
+                
+                //Karla doutorado
+                
+                if(model instanceof IgaModel) {
+
+                	if (!(xmlElement.getAttributeValue(new QName(null, "poly")) == null)) {
+                        io = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "poly")).trim());
+                    	((IgaShape) elmLoad.getShape()).setPoly(io);  
+
+                	}          
+                }
+                //Karla doutorado final
+                
                 if (model instanceof HpCloudModel && !(model.getConstraintImpositionMethod().equals(""))) {
                   elm = ((HpCloudModel) this.model).addMfreeBoundaryElement(elmLoad.toElementValue(), boundaryElem,
                       false, io);
@@ -17093,5 +17246,299 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void setDiscontinuityType(String discontinuityType) {
     DiscontinuityType = discontinuityType;
   }
+  
+  //Inicio Karla Doutorado
+  
+  /**
+   * This method fill the Iga Control Points list.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  @SuppressWarnings("unchecked")
+  public void fillIgaControlPointsListFromFile(String fileName) throws Exception {
+    IgaControlPoint node;
+    IPoint3d coord;
+
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      String text;
+
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement xmlElement;
+
+      // ***TAGS FOR NODES DATA INPUT***
+      // Read "<NodeList ...>"
+      OMElement nodeListElement = modelElement.getFirstChildWithName(new QName(ns, "ControlPointList"));
+      if (!(nodeListElement == null)) {
+        Iterator<Node> nodeListIter = nodeListElement.getChildElements();
+        while (nodeListIter.hasNext()) {
+          OMElement isNode = (OMElement) nodeListIter.next();
+          // read each node
+          if (!(isNode == null) && (isNode.getLocalName().trim().equals("ControlPoint"))) {
+            node = new IgaControlPoint();
+            node.setLabel((isNode.getAttributeValue(new QName(null, "label"))).trim());
+            // Each node has "Coord" and "NodeValues" elements
+            // Read "<Coord ...>"
+            xmlElement = isNode.getFirstChildWithName(new QName(ns, "Coord"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              coord = new IPoint3d();
+              StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+              coord.setX(Double.parseDouble(stk.nextToken()));
+              coord.setY(Double.parseDouble(stk.nextToken()));
+              if (stk.hasMoreTokens()) {
+                coord.setZ(Double.parseDouble(stk.nextToken()));
+              }
+              node.setPoint(coord);
+            } // end of Read "<Coord ...>"
+            // Read all the Node children
+            Iterator<OMElement> nodeValuesIter = isNode.getChildElements();
+            while (nodeValuesIter.hasNext()) {
+              OMElement nodeValuesElement = nodeValuesIter.next();
+              // read each NodeValues
+              if (!(nodeValuesElement == null) && (nodeValuesElement.getLocalName().trim().equals("ControlPointValues"))) {
+                // read the nodevalues: DOFLabels Restraints
+                // PreDisplacements Coefficients
+
+                // Read "<Angle ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Angle"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  node.setAngle(Double.parseDouble(text));
+                } // end of Read "<Angle ...>"
+
+                // Read "<DOFLabels ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "DOFLabels"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringPointValues spv = new StringPointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    String s = stk.nextToken();
+                    spv.addPointValue(s);
+                  }
+                  node.setNodeValues(Node.DOF_LABELS, spv);
+                } // end of Read "<DOFLabels ...>"
+
+                // Read "<Restraints ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Restraints"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  BooleanPointValues bpv = new BooleanPointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    if (stk.nextToken().toLowerCase().equals("true")) {
+                      bpv.addPointValue(true);
+                    } else {
+                      bpv.addPointValue(false);
+                    }
+                  }
+                  node.setNodeValues(Node.RESTRAINTS, bpv);
+                } // end of Read "<Restraints ...>"
+
+                // Read "<MasterDOFs ...>"
+                /*
+                 * String for the assignment of master-slave relation between degrees of freedom.
+                 * The number of input values is the same of the restraints. A false value means
+                 * that no master-slave relation exists for the considered DOF. Otherwise, the name
+                 * of the master node related to this one must be informed. Ex: <MasterDOFs>false
+                 * 3</MasterDOFs> indicates that the first dof has no master-slave relation, while
+                 * the second dof is related to the same of the node "3". Works only for linear and
+                 * omogeneous relations, with no multiple slave relations.
+                 */
+                // TODO eventually generalize the approach
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "MasterDOFs"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringPointValues spv = new StringPointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  String tokenValue;
+                  for (int i = 0; i < cont; i++) {
+                    tokenValue = stk.nextToken();
+                    spv.addPointValue(tokenValue);
+                  }
+                  node.setNodeValues(Node.MASTER_SLAVE_DOF, spv);
+                } // end of Read "<MasterDOFs ...>"
+
+                // Read "<Stiffness ...>"
+                xmlElement = nodeValuesElement
+                    .getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getCoefficientCLabel()));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  DoublePointValues dpv = new DoublePointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                  }
+                  node.setNodeValues(Node.COEFFICIENTS_C, dpv);
+                } // end of Read "<Stiffness ...>"
+
+                // Read "<Mass ...>"
+                xmlElement = nodeValuesElement
+                    .getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getCoefficientALabel()));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  DoublePointValues dpv = new DoublePointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                  }
+                  node.setNodeValues(Node.COEFFICIENTS_A, dpv);
+                } // end of Read "<Mass ...>"
+
+                // Read "<Damping ...>"
+                xmlElement = nodeValuesElement
+                    .getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getCoefficientBLabel()));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  DoublePointValues dpv = new DoublePointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                  }
+                  node.setNodeValues(Node.COEFFICIENTS_B, dpv);
+                } // end of Read "<Damping ...>"
+
+                // Read "<PreDisplacements ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(
+                    new QName(ns, "Pre" + this.getModel().getProblemDriver().getStateVariableLabel()));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  DoublePointValues dpv = new DoublePointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                  }
+                  node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+                } // end of Read "<PreDisplacements ...>"
+
+                // Read "<PreVelocities ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(
+                    new QName(ns, "Pre" + this.getModel().getProblemDriver().getDerivedStateVariableLabel()));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  DoublePointValues dpv = new DoublePointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                  }
+                  node.setNodeValues(Node.PRE_DERIVED_STATE_VARIABLE, dpv);
+                } // end of Read "<PreVelocities ...>"
+                
+                //Karla doutorado inicio
+                
+                // Read "<Weight ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Weight"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  node.setControlPointWeight(Double.parseDouble(text));
+                } // end of Read "<Weight ...>"
+     
+                //Karla doutorado final
+                
+                if (model instanceof GFemModel) {
+                  // Read "<EnrichmentType ...>"
+                  xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "EnrichmentType"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+                    StringTokenizer stk = new StringTokenizer(text, " ");
+                    int cont = stk.countTokens();
+                    for (int i = 0; i < cont; i++) {
+                      enrich.add(((GFemModel) model).getEnrichmentType(stk.nextToken()));
+                    }
+                    node.setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+                  } // end of Read "<EnrichmentType ...>"
+
+                  // Read "<Scaling factor "h" ...>"
+                  xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "ScalingFactor"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    DoublePointValues dpv = new DoublePointValues();
+                    StringTokenizer stk = new StringTokenizer(text, " ");
+                    int cont = stk.countTokens();
+                    for (int i = 0; i < cont; i++) {
+                      dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                    }
+                    node.setNodeValues(Node.SCALING_FACTOR, dpv);
+                  } // end of Read "<Scaling factor "h" ...>"
+
+                  // Initializing LOCAL_ENRICHER
+                  StringPointValues spv = new StringPointValues();
+                  node.setNodeValues(Node.LOCAL_ENRICHER, spv);
+                  // end of ini LOCENRI
+
+                }
+                // enrichment for H-p cloud method
+                if (model instanceof HpCloudModel) {
+                  // Read "<EnrichmentType ...>"
+                  xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "EnrichmentType"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+                    StringTokenizer stk = new StringTokenizer(text, " ");
+                    int cont = stk.countTokens();
+                    for (int i = 0; i < cont; i++) {
+                      enrich.add(((HpCloudModel) model).getEnrichmentType(stk.nextToken()));
+                    }
+                    node.setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+                  } // end of Read "<EnrichmentType ...>"
+
+                  // Read "<Scaling factor "h" ...>"
+                  xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "ScalingFactor"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    DoublePointValues dpv = new DoublePointValues();
+                    StringTokenizer stk = new StringTokenizer(text, " ");
+                    int cont = stk.countTokens();
+                    for (int i = 0; i < cont; i++) {
+                      dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                    }
+                    node.setNodeValues(Node.SCALING_FACTOR, dpv);
+                  } // end of Read "<Scaling factor "h" ...>"
+
+                  // Initializing LOCAL_ENRICHER
+                  StringPointValues spv = new StringPointValues();
+                  node.setNodeValues(Node.LOCAL_ENRICHER, spv);
+                  // end of ini LOCENRI
+                }
+
+              } // end of Read "<NodeValues ...>
+            } // end of while (nodeValuesIter.hasNext())
+            if (model instanceof XFemModel) {
+              HashMap<String, Object> xfemNodeValues = new HashMap<String, Object>();
+              List<XfemElement> elementsThatIBelongTo = new ArrayList<XfemElement>();
+              List<EnrichmentItem> enrichmentItemListOfNode = new ArrayList<EnrichmentItem>();
+              xfemNodeValues.put(XfemElementNode.ELEMENTS_THAT_I_BELONG_TO, elementsThatIBelongTo);
+              xfemNodeValues.put(XfemElementNode.ENRICHMENT_ITEM_LIST_OF_NODE, enrichmentItemListOfNode);
+              xfemNodeValues.put(XfemElementNode.IS_ENRICHED, new Boolean(false));
+              xfemNodeValues.put(XfemElementNode.IS_UPDATED, new Boolean(false));
+              xfemNodeValues.put(XfemElementNode.POSITION, new Integer(2));
+              xfemNodeValues.put(XfemElementNode.IS_ENRICHABLE, new Boolean(false));
+              node.setNodeValues(XfemElementNode.XFEM_NODE_VALUES, xfemNodeValues);
+            }
+            
+            model.add(node);
+        //    ((IgaModel) model).add(node);
+          } // end of each node
+        } // end of node list
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill node list");
+    }
+  }
+  
+  
+  //Fim Karla Doutorado
 
 }

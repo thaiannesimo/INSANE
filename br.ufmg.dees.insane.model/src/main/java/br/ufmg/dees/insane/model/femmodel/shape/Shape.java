@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementVolume;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.igamodel.shape.NurbsBasis2D;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -498,7 +499,26 @@ public abstract class Shape {
     if (s.equals(FlatShellQ4.class.getSimpleName())) {
       return new FlatShellT10();
     }
+    
+    //Karla doutorado inicio
+    if (s.equals(NurbsBasis2D.class.getSimpleName())) {
+        return new NurbsBasis2D();
+    }
+    //Karla doutorado final
+    
     return null;
   }
+  
+  //Karla doutorado
+  
+  public IVector getShapeFunction(double[] g, IMatrix cN, IMatrix cE, IVector wE) {
+	  return null;
+  }
+  
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, IMatrix cE, IVector wE) {
+		return null;
+  }
+  
+  // Karla doutorado final
 
 }

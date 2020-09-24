@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemPhysica
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.igamodel.problemdriver.IgaParametric;
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -493,6 +494,12 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("GFemParametric")) {
       return new GFemParametric();
     }
+        
+    // Karla doutorado inicio
+    if (s.equals("IgaParametric")) {
+        return new IgaParametric();
+    }
+    // Karla doutorado final
 
     if (s.equals(BemProblemDriver.class.getSimpleName())) {
       BemProblemDriver pd = new BemProblemDriver();

@@ -2320,4 +2320,27 @@ public class IMatrix implements Serializable, Cloneable {
     
   }
   
+  //Inicio Karla doutorado
+  
+  /**
+   * Sets a Vector as this IMatrix's principal Diagonal.
+   */
+  public final void setVectorAsPrincipalDiagonal(IVector diagonal) {
+    
+	  int count = 0;
+	  
+	  for (int i = 0; i < this.numRow; i++) {
+	      for (int j = 0; j < this.numCol; j++) {
+	        if (i == j) {
+	          this.matrix[i][j] = diagonal.getElement(count);
+	          count++;
+	        } else {
+	          this.matrix[i][j] = 0.0;
+	        }
+	      }
+	  }
+  }
+  
+  //Final Karla doutorado
+  
 }

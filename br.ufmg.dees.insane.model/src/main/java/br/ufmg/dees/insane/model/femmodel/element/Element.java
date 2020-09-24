@@ -1724,6 +1724,14 @@ public abstract class Element implements Serializable, Comparable<Element> {
     if (s.equals("ParametricElement.Quadrilateral")) {
       return new Quadrilateral();
     }
+    
+    //Inicio Karla doutorado
+    
+    if (s.equals("ParametricElement.QuadrilateralIga")) {
+    	return new QuadrilateralIga();
+    }
+    
+    //Fim Karla doutorado
 
     if (s.equals("SubParametricElement.Quadrilateral")) {
       return new Quadrilateral();
@@ -2315,4 +2323,24 @@ public abstract class Element implements Serializable, Comparable<Element> {
     return naturalCoords;
   }
 
+  //Karla doutorado início
+  
+	public IVector getWeightElement() {
+		return null;
+	}
+	
+	public void setWeightElement(IVector weightElement) {
+		
+	}
+	
+	public IMatrix getcE() {
+		return null;
+	}
+	
+	public void setcE(IMatrix cE) {
+	
+	}
+  
+  //Karla doutorado fim
+  
 }
