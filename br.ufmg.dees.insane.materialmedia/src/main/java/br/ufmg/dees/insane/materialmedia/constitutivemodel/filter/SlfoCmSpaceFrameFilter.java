@@ -29,13 +29,9 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
-import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.Steel;
-import br.ufmg.dees.insane.materialmedia.material.VonMises;
-import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -44,6 +40,7 @@ import java.util.HashMap;
 
 /**
  * This class represents a cross section decomposed framed constitutive model. '
+ * 
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
@@ -55,29 +52,25 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
 
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
-
   /** The strain of this owner used in physically nonlinear analysis. */
   public static final String STRAINS = "STRAINS";
 
   /** The stress of this owner used in physically nonlinear analysis. */
   public static final String STRESS = "STRESS";
-  
+
   public static final String KAPPA_C = "KAPPA_C";
-  
+
   public static final String KAPPA_T = "KAPPA_T";
-  
+
   public static final String KAPPA_STEEL = "KAPPA_STEEL";
 
-  
   public static final String IS_FIRST = "IS_FIRST";
-  
+
   public static final String YIELDING = "YIELDING";
-  
+
   public static final String ALPHA_EP = "ALPHA_EP";
 
   public static final String PLASTIC_STRAIN = "PLASTIC_STRAIN";
-
-
 
   /** Constructs this Constitutive Model. */
   public SlfoCmSpaceFrameFilter() {
@@ -86,6 +79,7 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
 
   /**
    * getElasticTensor.
+   * 
    * @param cpm The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -166,6 +160,7 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
 
   /**
    * getActiveInternalVariablesTensor.
+   * 
    * @param e vector
    * @return tensor
    */
@@ -198,7 +193,6 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
   
   protected void unLoadLaw(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     if (mat instanceof Concrete) {
-      
       // Getting the KAPPA values for concrete
       double eC = ((Concrete) mat).getMaterialValues(Concrete.E_C);
       double eT = ((Concrete) mat).getMaterialValues(Concrete.E_T);
@@ -212,116 +206,118 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
         cv.put(SlfoCmSpaceFrameFilter.IS_FIRST, false);
       }
             
-      double preMaxStrain = (Double) previous.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
       double curEqvS = (Double) cv.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
-      if (curEqvS > 0.0) { //compression
+      if (curEqvS >= eT) {
+        //System.out.println("Fim do ramo elástico");
+      }
+      if (curEqvS > 0.0) { //tension
+        double preMaxStrain = (Double) previous.get(SlfoCmSpaceFrameFilter.KAPPA_T);
         if (preMaxStrain < curEqvS) { 
-          cv.put(SlfoCmSpaceFrameFilter.KAPPA_C, curEqvS);
-        } else {
-          cv.put(SlfoCmSpaceFrameFilter.KAPPA_C, preMaxStrain);
+          cv.put(SlfoCmSpaceFrameFilter.KAPPA_T, curEqvS);
         }
-
-      } else { //tension
+      } else { //compression
+        double preMaxStrain = (Double) previous.get(SlfoCmSpaceFrameFilter.KAPPA_C);
         if (curEqvS != 0) {
           if (Math.abs(preMaxStrain) < Math.abs(curEqvS)) {
-            cv.put(SlfoCmSpaceFrameFilter.KAPPA_T, curEqvS);
-          } else {
-            cv.put(SlfoCmSpaceFrameFilter.KAPPA_T, preMaxStrain);
+            cv.put(SlfoCmSpaceFrameFilter.KAPPA_C, Math.abs(curEqvS));
           }
         }
-      }
       
+        double k0C = ((Concrete) mat).getMaterialValues(Concrete.E_C);
+        double k0T = ((Concrete) mat).getMaterialValues(Concrete.E_T);
       
-      
-      double k0C = ((Concrete) mat).getMaterialValues(Concrete.E_C);
-      double k0T = ((Concrete) mat).getMaterialValues(Concrete.E_T);
-      
-      double kcurC = (Double) cv.get(SlfoCmSpaceFrameFilter.KAPPA_C);
-      double kprevC = (Double) previous.get(SlfoCmSpaceFrameFilter.KAPPA_C);
-      double kcurT = (Double) cv.get(SlfoCmSpaceFrameFilter.KAPPA_T);
-      double kprevT = (Double) previous.get(SlfoCmSpaceFrameFilter.KAPPA_T);
+        double kcurC = (Double) cv.get(SlfoCmSpaceFrameFilter.KAPPA_C);
+        double kprevC = (Double) previous.get(SlfoCmSpaceFrameFilter.KAPPA_C);
+        double kcurT = (Double) cv.get(SlfoCmSpaceFrameFilter.KAPPA_T);
+        double kprevT = (Double) previous.get(SlfoCmSpaceFrameFilter.KAPPA_T);
 
-      double curStrain = (Double) cv.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
-      double curSDamage = (Double) cv.get(SlfoCmSpaceFrameFilter.SDAMAGE);
-      double curTDamage = (Double) cv.get(SlfoCmSpaceFrameFilter.TDAMAGE);
-      double prevSDamage = (Double) previous.get(SlfoCmSpaceFrameFilter.SDAMAGE);
-      //compression
-      if (curEqvS >= 0.0) {
-        double f = curStrain - kcurC;
-        double kp = kcurC - kprevC;
-        double fp = f - ((Double) previous.get(SlfoCmSpaceFrameFilter.LOADING_FUNCTION));
-        if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcurC == k0C) {
-          // Elastic behavior
-          curSDamage = ((Concrete) mat).getDamage(curStrain);
-          curTDamage = ((Concrete) mat).getInelasticModulus(curStrain);
-        } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
-          // Loading with damage
-          curSDamage = ((Concrete) mat).getDamage(curStrain);
-          curTDamage = ((Concrete) mat).getInelasticModulus(curStrain);
-        } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
-          // Unloading
-          curSDamage = prevSDamage;
-          curTDamage = 0.0;
-        } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcurC != k0C) {
-          // Reloading
-          curSDamage = prevSDamage;
-          curTDamage = 0.0;
+        double curSDamage = (Double) cv.get(SlfoCmSpaceFrameFilter.SDAMAGE);
+        double curTDamage = (Double) cv.get(SlfoCmSpaceFrameFilter.TDAMAGE);
+        double prevSDamage = (Double) previous.get(SlfoCmSpaceFrameFilter.SDAMAGE);
+        double prevTDamage = (Double) previous.get(SlfoCmSpaceFrameFilter.TDAMAGE);
+
+        //tension
+        if (curEqvS >= 0.0) {
+          double f = curEqvS - kcurT;
+          double kp = kcurT - kprevT;
+          double prevf = ((Double) previous.get(SlfoCmSpaceFrameFilter.LOADING_FUNCTION));
+          double fp = f - prevf;
+          if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcurT == k0T) {
+            // Elastic behavior
+            curSDamage = 0.0;
+            curTDamage = 0.0;
+          } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
+            // Loading with damage
+            curSDamage = ((Concrete) mat).getDamage(curEqvS);
+            curTDamage = ((Concrete) mat).getInelasticModulus(curEqvS);
+          } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
+            // Unloading
+            curSDamage = prevSDamage;
+            curTDamage = 0.0;
+          } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcurT != k0T) {
+            // Reloading
+            curSDamage = prevSDamage;
+            curTDamage = 0.0;
+          } else {
+            curSDamage = ((Concrete) mat).getDamage(curEqvS);
+            curTDamage = ((Concrete) mat).getInelasticModulus(curEqvS);
+          }       
+          cv.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, f);
+          cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, curSDamage);
+          cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, curTDamage);
+
+          double[] consVar = new double[2];
+          consVar[0] = curEqvS;
+          consVar[1] = curSDamage;
+          IVector aux = new IVector(consVar);
+          cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
         } else {
-          curSDamage = ((Concrete) mat).getDamage(curStrain);
-          curTDamage = ((Concrete) mat).getInelasticModulus(curStrain);
-        }       
-        cv.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, f);
-        cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, curSDamage);
-        cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, curTDamage);
+          //compression
+          double f = curEqvS - kcurC;
+          double kp = kcurC - kprevC;
+          double prevf = ((Double) previous.get(SlfoCmSpaceFrameFilter.LOADING_FUNCTION));
+          double fp = f - prevf;
+          if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcurC == k0C) {
+            // Elastic behavior
+            curSDamage = 0.0;
+            curTDamage = 0.0;
+          } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
+            // Loading with damage
+            curSDamage = ((Concrete) mat).getDamage(curEqvS);
+            curTDamage = ((Concrete) mat).getInelasticModulus(curEqvS);
+          } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
+            // Unloading
+            curSDamage = prevSDamage;
+            curTDamage = 0.0;
+          } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcurC != k0C) {
+            // Reloading
+            curSDamage = prevSDamage;
+            curTDamage = 0.0;
+          } else {
+            curSDamage = ((Concrete) mat).getDamage(curEqvS);
+            curTDamage = ((Concrete) mat).getInelasticModulus(curEqvS);
+          }       
+          cv.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, f);
+          cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, curSDamage);
+          cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, curTDamage);
 
-        double[] consVar = new double[2];
-        consVar[0] = curStrain;
-        consVar[1] = curSDamage;
-        IVector aux = new IVector(consVar);
-        cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
-  //tension
-      } else {
-        double f = curStrain - kcurT;
-        double kp = kcurT - kprevT;
-        double fp = f - ((Double) previous.get(SlfoCmSpaceFrameFilter.LOADING_FUNCTION));
-        if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcurC == k0T) {
-          // Elastic behavior
-          curSDamage = ((Concrete) mat).getDamage(curStrain);
-          curTDamage = ((Concrete) mat).getInelasticModulus(curStrain);
-        } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
-          // Loading with damage
-          curSDamage = ((Concrete) mat).getDamage(curStrain);
-          curTDamage = ((Concrete) mat).getInelasticModulus(curStrain);
-        } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
-          // Unloading
-          curSDamage = prevSDamage;
-          curTDamage = 0.0;
-        } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcurC != k0T) {
-          // Reloading
-          curSDamage = prevSDamage;
-          curTDamage = 0.0;
-        } else {
-          curSDamage = ((Concrete) mat).getDamage(curStrain);
-          curTDamage = ((Concrete) mat).getInelasticModulus(curStrain);
-        }       
-        cv.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, f);
-        cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, curSDamage);
-        cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, curTDamage);
-
-        double[] consVar = new double[2];
-        consVar[0] = curStrain;
-        consVar[1] = curSDamage;
-        IVector aux = new IVector(consVar);
-        cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
-      }
-//steel      
-    } else {
-      double eqvs = (Double) cv.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
-      double cW1 = ((Damageable) mat).getDamage(eqvs);
-      double cDW1 = ((Damageable) mat).getInelasticModulus(eqvs);
-      cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, cW1);
-      cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, cDW1);
+          double[] consVar = new double[2];
+          consVar[0] = curEqvS;
+          consVar[1] = curSDamage;
+          IVector aux = new IVector(consVar);
+          cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+        }
+      } 
     }
+      
+//      else {
+//steel      
+//      double eqvs = (Double) cv.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
+//      double cW1 = ((Damageable) mat).getDamage(eqvs);
+//      double cDW1 = ((Damageable) mat).getInelasticModulus(eqvs);
+//      cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, cW1);
+//      cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, cDW1);
+//    }
     
   }
 
@@ -345,9 +341,8 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
 
     previous.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, 0.0);
 
-
     cv.put(SlfoCmSpaceFrameFilter.IS_FIRST, true);
-    
+
     cv.put(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN, 0.0);
     cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, 0.0);
     cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, 0.0);
@@ -368,10 +363,6 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
     previous.put(SlfoCmSpaceFrameFilter.KAPPA_T, cv.get(SlfoCmSpaceFrameFilter.KAPPA_T));
     previous.put(SlfoCmSpaceFrameFilter.IS_FIRST, cv.get(SlfoCmSpaceFrameFilter.IS_FIRST));
 
-
-
   }
-  
-  
 
 }
