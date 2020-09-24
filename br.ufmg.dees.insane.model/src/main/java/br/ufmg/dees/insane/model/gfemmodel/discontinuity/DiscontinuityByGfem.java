@@ -267,11 +267,20 @@ public class DiscontinuityByGfem {
 
 	}
 
+	/**
+	 * This method fills the variable elemDiscontinuity, a list of elements
+	 * associated with a "linear" discontinuity or notch.
+	 * 
+	 * @return informativeBooleans ArrayList of booleans which define some
+	 *         properties (onlyOneElement, isCrackOnEdgeOfOnlyOneElement,
+	 *         isCrackOnEdgeOfFirstElement, isCrackOnEdgeOfLastElement) that will be
+	 *         important to enrichment node selection and to set crack points as
+	 *         elements keys in the sequence of buildNotch
+	 */
+
 	public ArrayList<Boolean> fillElemDiscontinuityList() {
 
 		ArrayList<Boolean> informativeBooleans = new ArrayList<Boolean>();
-		IPoint3d pIni;
-		IPoint3d pFin;
 		boolean isCrackOnEdgeOfLastElement;
 
 		informativeBooleans = this.setElementWithFirstPoint();
@@ -285,6 +294,17 @@ public class DiscontinuityByGfem {
 		}
 		return informativeBooleans;
 	}
+
+	/**
+	 * This method adds to the elemDiscontinuity list the element that contains the
+	 * first point of a notch
+	 * 
+	 * @return informativeBooleans ArrayList of booleans which define some
+	 *         properties (onlyOneElement, isCrackOnEdgeOfOnlyOneElement,
+	 *         isCrackOnEdgeOfFirstElement) that will be important to enrichment
+	 *         node selection and to set crack points as elements keys in the
+	 *         sequence of buildNotch
+	 */
 
 	public ArrayList<Boolean> setElementWithFirstPoint() {
 
@@ -342,6 +362,15 @@ public class DiscontinuityByGfem {
 		return informativeBooleans;
 	}
 
+	/**
+	 * This method adds to the elemDiscontinuity list the element that contains the
+	 * last point of a notch (in the position 1)
+	 * 
+	 * @return isCrackOnEdgeOfLastElement boolean that identifies if a crack is on
+	 *         edge of the last element, important to enrichment node selection and
+	 *         to set crack points as elements keys in the sequence of buildNotch
+	 */
+
 	public boolean setElementWithLastPoint() {
 
 		boolean isCrackOnEdgeOfLastElement = false;
@@ -365,6 +394,16 @@ public class DiscontinuityByGfem {
 
 		return isCrackOnEdgeOfLastElement;
 	}
+
+	/**
+	 * Adds to the elemDiscontinuity list the other elements crossed by a "linear"
+	 * discontinuity or notch
+	 * 
+	 * @param isCrackOnEdgeOfFirstElement boolean that identifies if the notch is on
+	 *                                    the edge of the firstElement
+	 * @param isCrackOnEdgeOfLastElement  boolean that identifies if the notch is on
+	 *                                    the edge of the lastElement
+	 */
 
 	public void setTheOtherElements(boolean isCrackOnEdgeOfFirstElement, boolean isCrackOnEdgeOfLastElement) {
 		IPoint3d pIni;
@@ -417,6 +456,20 @@ public class DiscontinuityByGfem {
 		}
 	}
 
+	/**
+	 * Identifies the extremity finite element (first or last) and adds it to
+	 * elmDiscontinuity list when the notable point (first or lastPoint) is not in
+	 * the polygon of the aforementioned element
+	 * 
+	 * @param point crack point to search (firstPoint if we search for the
+	 *              firstElement, lastPoint if we search for the lastElement)
+	 * @param i     external loop counter
+	 * @return neededBooleans ArrayList of Booleans that contains an information to
+	 *         the external loop proceed or stop (boolean stop) and an information
+	 *         about the relative position between the crack and the element (is it
+	 *         on its edge or not, isCrackOnEdgeOfThisElement)
+	 */
+
 	public ArrayList<Boolean> searchForExtremityElementsWithoutPointInPolygon(IPoint3d point, int i) {
 
 		IPoint3d pIni;
@@ -453,6 +506,15 @@ public class DiscontinuityByGfem {
 		return neededBooleans;
 	}
 
+	/**
+	 * This method sets the first and the second crack (notch) points in an element,
+	 * for all elements contained in elemDiscontinuity as elements keys
+	 * (ELM_FIRST_POINT and ELM_SECOND_POINT)
+	 * 
+	 * @param onlyOneElement boolean that identifies if only one element is
+	 *                       associated with a discontinuity
+	 */
+
 	public void setCrackPointsKeysOnElm(boolean onlyOneElement) {
 
 		this.setCrackPointsKeysOnFirstElement(onlyOneElement);
@@ -462,6 +524,14 @@ public class DiscontinuityByGfem {
 		}
 
 	}
+
+	/**
+	 * This method sets the first and the second crack (notch) points in the
+	 * firstElement as elements keys (ELM_FIRST_POINT and ELM_SECOND_POINT)
+	 * 
+	 * @param onlyOneElement boolean that identifies if only one element is
+	 *                       associated with a discontinuity
+	 */
 
 	public void setCrackPointsKeysOnFirstElement(boolean onlyOneElement) {
 		IPoint3d pIni;
@@ -508,6 +578,12 @@ public class DiscontinuityByGfem {
 		}
 	}
 
+	/**
+	 * This method sets the first and the second crack (notch) points in the
+	 * lastElement as elements keys (ELM_FIRST_POINT and ELM_SECOND_POINT)
+	 * 
+	 */
+
 	public void setCrackPointsKeysOnLastElement() {
 		IPoint3d pIni;
 		IPoint3d pFin;
@@ -545,6 +621,12 @@ public class DiscontinuityByGfem {
 		elemDiscontinuity.get(1).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT, lastPoint);
 
 	}
+
+	/**
+	 * This method sets the first and the second crack (notch) points in the other
+	 * elements of elemDiscontinuity, except for the firstElement and the
+	 * lastElement, as elements keys (ELM_FIRST_POINT and ELM_SECOND_POINT)
+	 */
 
 	public void setCrackPointsKeysOnOtherElements() {
 
@@ -603,6 +685,23 @@ public class DiscontinuityByGfem {
 			}
 		}
 	}
+
+	/**
+	 * This method selects the nodes that should not be enriched with Heaviside
+	 * functions for the representation of a notch
+	 * 
+	 * @param onlyOneElement                boolean that identifies if only one
+	 *                                      element is associated with a "linear"
+	 *                                      discontinuity (notch)
+	 * @param isCrackOnEdgeOfOnlyOneElement boolean that identifies if the notch is
+	 *                                      on the edge of the only element
+	 * @param isCrackOnEdgeOfFirstElement   boolean that identifies if the notch is
+	 *                                      on the edge of the fisrtElement
+	 * @param isCrackOnEdgeOfLastElement    boolean that identifies if the notch is
+	 *                                      on the edge of the lastElement
+	 * @return selectNodesThatShouldNotBeEnriched list of nodes that should not be
+	 *         enriched
+	 */
 
 	public ArrayList<Node> selectNodesThatShouldNotBeEnriched(boolean onlyOneElement,
 			boolean isCrackOnEdgeOfOnlyOneElement, boolean isCrackOnEdgeOfFirstElement,
