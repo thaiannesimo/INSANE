@@ -56,23 +56,32 @@ public class UcmSingleLoadingFunctionStaggeredPhaseFieldYin2020 extends UcmSingl
   
   @Override
   public IMatrix mountPfCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {//
-    IMatrix c = new IMatrix(3,3);
+	//calculating zeta
+	this.getZeta(cv);
+	IMatrix c = new IMatrix(3,3);
     double zeta = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.ZETA); 
     double fZeta = this.hardeningDegradationFunction(cv, zeta);
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-    //GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
+    GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
     double phi = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.PHI); 
     double ymax = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.Y_MAX); 
     double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
     double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
-    c.setElement(0, 0, g.getSecondDerivative(phi) * ymax + (fZeta * gc) / (l0));
-    c.setElement(1, 1, fZeta * gc * l0);
-    c.setElement(2, 2, fZeta * gc * l0);
+    double d2gdphi2 = g.getSecondDerivative(phi);
+    double aux1 = d2gdphi2 * ymax;
+    double d2alphadphi2 = alpha.getSecondDerivative(phi);
+    double c0 = alpha.getC0();
+    double aux2 = ((fZeta * gc) / (l0)) * (d2alphadphi2 / c0);
+    c.setElement(0, 0, aux1 + aux2);
+    c.setElement(1, 1, fZeta * gc * l0 * (2.0 / alpha.getC0()));
+    c.setElement(2, 2, fZeta * gc * l0 * (2.0 / alpha.getC0()));
     return c;
   }
 
   @Override
   public IMatrix mountPfCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	//calculating zeta
+	this.getZeta(cv);
     IMatrix c = new IMatrix(3,3);
     double zeta = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.ZETA); 
     double fZeta = this.hardeningDegradationFunction(cv, zeta);
@@ -80,18 +89,18 @@ public class UcmSingleLoadingFunctionStaggeredPhaseFieldYin2020 extends UcmSingl
     double ymax = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.Y_MAX); 
     double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
     double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
-    //GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
+    GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-    c.setElement(0, 0, g.getFirstDerivative(phi) * ymax + (fZeta * gc * phi) / (l0));
-    c.setElement(1, 1, fZeta * gc * l0);
-    c.setElement(2, 2, fZeta * gc * l0);
+    c.setElement(0, 0, g.getFirstDerivative(phi) * ymax + ((fZeta * gc * phi) / (l0)) * (alpha.getFirstDerivative(phi) / alpha.getC0()));
+    c.setElement(1, 1, fZeta * gc * l0 * (2.0 / alpha.getC0()));
+    c.setElement(2, 2, fZeta * gc * l0 * (2.0 / alpha.getC0()));
     
     return c;
   }
     
-  public double getZeta(HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  public double getZeta(HashMap<Object, Object> cv) {
 	  SlfepCmVonMisesStggPhaseFieldYin2020 filter = (SlfepCmVonMisesStggPhaseFieldYin2020) this.getFilter();
-	  double zeta = filter.equivalentPlasticStrain(cv, previous);
+	  double zeta = filter.equivalentPlasticStrain(cv);
 	  cv.put(ElastoPlasticConstitutiveModelFilter.ZETA, zeta);
 	  return zeta; 
   }
@@ -108,16 +117,13 @@ public class UcmSingleLoadingFunctionStaggeredPhaseFieldYin2020 extends UcmSingl
 		  fZeta = (1.0 - bZeta) / (aZeta * aZeta);
 		  fZeta = fZeta * (zeta - criticalZeta - aZeta) * (zeta - criticalZeta - aZeta);
 		  fZeta = fZeta + bZeta;
-	  } else {
+	  } else if(zeta >= aZeta + criticalZeta){
 		  fZeta = bZeta;
 	  } 
 	  return fZeta;
   }
  
-  public void historicalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-	//calculating zeta
-	  this.getZeta(cv, previous);
-	  
+  public void historicalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {  
     //Calculating psi0
     double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
     double v = (Double) mat.getMaterialValues(Material.POISSON);

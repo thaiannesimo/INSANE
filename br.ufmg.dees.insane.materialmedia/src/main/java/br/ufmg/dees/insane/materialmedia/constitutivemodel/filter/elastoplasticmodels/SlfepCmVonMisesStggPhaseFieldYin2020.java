@@ -52,8 +52,7 @@ public class SlfepCmVonMisesStggPhaseFieldYin2020 extends ElastoPlasticConstitut
 
   public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
   private int numHardeningInternalVar = 1;
-  private Tensor plasticStrainsIncrement = new Tensor(2);
-
+ 
   /** Constructs this Constitutive Model. */
   public SlfepCmVonMisesStggPhaseFieldYin2020() {
 
@@ -559,15 +558,12 @@ public class SlfepCmVonMisesStggPhaseFieldYin2020 extends ElastoPlasticConstitut
   public Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) { //need to edit
     Tensor dep = new Tensor(2);
     dep.setTensor(am.getActiveInternalVariablesTensor(vector));
-    Tensor depPrevious = this.getPlasticStrainsIncrement();//new
-    this.setPlasticStrainsIncrement(depPrevious.add2(dep));//new
     return dep;
   }
   
-  public double equivalentPlasticStrain(HashMap<Object, Object> cv, HashMap<Object, Object> previous) {//new
-	  Tensor plasticStrainsIncrements = this.getPlasticStrainsIncrement();
-	  double barEp = Math.sqrt(2.0 / 3.0) *  Math.sqrt(plasticStrainsIncrements.ijdotij(plasticStrainsIncrements).getElement(0, 0));
-	  cv.put(SlfepCmVonMisesStggPhaseFieldYin2020.EQUIVALENT_PLASTIC_STRAIN, barEp);
+  public double equivalentPlasticStrain(HashMap<Object, Object> cv) {//new
+	  Tensor plasticStrain = (Tensor) cv.get(SlfepCmVonMises.PLASTIC_STRAIN);
+	  double barEp = Math.sqrt(2.0 / 3.0) *  Math.sqrt(plasticStrain.ijdotij(plasticStrain).getElement(0, 0));
 	  return barEp;
   }
 
@@ -603,14 +599,6 @@ public class SlfepCmVonMisesStggPhaseFieldYin2020 extends ElastoPlasticConstitut
   public int getNumberOfVariables() {
     return 6;
   }
-  
-   public Tensor getPlasticStrainsIncrement() {
-	   return plasticStrainsIncrement;
-   }
-
-   public void setPlasticStrainsIncrement(Tensor plasticStrainsIncrement) {
-	   this.plasticStrainsIncrement = plasticStrainsIncrement;
-   }
 
 /**
    * getNumHardeningInternalVariables.
@@ -651,8 +639,8 @@ public class SlfepCmVonMisesStggPhaseFieldYin2020 extends ElastoPlasticConstitut
     previous.put(SlfepCmVonMisesStggPhaseFieldYin2020.EQUIVALENT_PLASTIC_STRAIN, 0.0);
     previous.put(SlfepCmVonMisesStggPhaseFieldYin2020.ZETA, 0.0);
     previous.put(SlfepCmVonMisesStggPhaseFieldYin2020.F_ZETA, 0.0);
-    previous.put(SlfepCmVonMisesStggPhaseFieldYin2020.A_ZETA, 1.0);
-    previous.put(SlfepCmVonMisesStggPhaseFieldYin2020.B_ZETA, 0.00000000001);
+    previous.put(SlfepCmVonMisesStggPhaseFieldYin2020.A_ZETA, 1000000.0);
+    previous.put(SlfepCmVonMisesStggPhaseFieldYin2020.B_ZETA, 0.00000001);
     previous.put(SlfepCmVonMisesStggPhaseFieldYin2020.CRITICAL_ZETA, 0.0);
     
     previous.put(SlfepCmVonMisesStggPhaseFieldYin2020.PHI, 0.0);
@@ -678,8 +666,8 @@ public class SlfepCmVonMisesStggPhaseFieldYin2020 extends ElastoPlasticConstitut
     cv.put(SlfepCmVonMisesStggPhaseFieldYin2020.EQUIVALENT_PLASTIC_STRAIN, 0.0);
     cv.put(SlfepCmVonMisesStggPhaseFieldYin2020.ZETA, 0.0);
     cv.put(SlfepCmVonMisesStggPhaseFieldYin2020.F_ZETA, 0.0);
-    cv.put(SlfepCmVonMisesStggPhaseFieldYin2020.A_ZETA, 1.0);
-    cv.put(SlfepCmVonMisesStggPhaseFieldYin2020.B_ZETA,  0.00000000001);
+    cv.put(SlfepCmVonMisesStggPhaseFieldYin2020.A_ZETA, 1000000.0);
+    cv.put(SlfepCmVonMisesStggPhaseFieldYin2020.B_ZETA,  0.00000001);
     cv.put(SlfepCmVonMisesStggPhaseFieldYin2020.CRITICAL_ZETA, 0.0);
     
     cv.put(SlfepCmVonMisesStggPhaseFieldYin2020.PHI_X, 0.0);
