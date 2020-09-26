@@ -30,7 +30,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.compositefilter.UnifiedConstitutiveModelCompositeFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -43,11 +42,10 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
  * @author Livia Ramos
  * @since 13/09/2020
  */
-public class UcmSlfDamageStggPhaseField extends UnifiedConstitutiveModel implements Serializable, PhaseFieldConstitutiveModel {
+public class UcmSlfDamageStggPhaseField extends UnifiedCompositeConstitutiveModel implements Serializable, PhaseFieldConstitutiveModel {
 
   private static final long serialVersionUID = 1L;
-  //private UnifiedConstitutiveModelCompositeFilter compositeFilter; //intead of creating this variable, I could do casts in my filter to call a composite filter?
-
+  
   /** Constructs this Constitutive Model. */
   public UcmSlfDamageStggPhaseField() {
   }

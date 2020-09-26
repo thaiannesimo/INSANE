@@ -543,7 +543,7 @@ public abstract class ConstitutiveModel {
       //creating the composite filter
       UnifiedConstitutiveModelCompositeFilter compositeFilter = new UnifiedConstitutiveModelCompositeFilter();
       //setting the composite filter inside the constitutive model
-      ((UnifiedConstitutiveModel) cm).setCompositeFilter(compositeFilter);
+      ((UnifiedCompositeConstitutiveModel) cm).setCompositeFilter(compositeFilter);
       //creating the traditional filter
       SlfiCmSiDamageMazars filter = new SlfiCmSiDamageMazars();//how this can be more general?
       //setting the traditional filter inside the constitutive model
@@ -551,7 +551,7 @@ public abstract class ConstitutiveModel {
       //creating the phase field filter
       IsotropicConstitutiveModelPhaseFieldFilter filterPhaseField = new IsotropicConstitutiveModelPhaseFieldFilter();
       //setting the phase field filter inside the constitutive model
-      ((UnifiedConstitutiveModel) cm).setFilterPf(filterPhaseField);
+      ((UnifiedCompositeConstitutiveModel) cm).setFilterPf(filterPhaseField);
       //setting the traditional filter inside the composite filter
       compositeFilter.setFilter(filter);      
       //setting the phase field filter inside the composite filter
