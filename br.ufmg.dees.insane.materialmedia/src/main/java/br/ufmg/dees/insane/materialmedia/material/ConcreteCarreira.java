@@ -156,6 +156,11 @@ public class ConcreteCarreira extends Concrete implements Serializable {
         x = ZERO;
       }
     }
+    
+    if (Math.abs(x) < ZERO) {
+      x = ZERO;
+    }
+    
     return x;
   }
 

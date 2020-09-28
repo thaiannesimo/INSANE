@@ -270,9 +270,9 @@ public class ConcreteCarreiraTest extends TestCase {
    */
   public void testGetPt2() {
     IMatrix resp1 = new IMatrix(6, 6);
-    resp1.setElement(0, 0, 0.0001);
-    resp1.setElement(1, 1, 0.0001);
-    resp1.setElement(2, 2, 0.0001);
+    resp1.setElement(0, 0, 0.000000001);
+    resp1.setElement(1, 1, 0.000000001);
+    resp1.setElement(2, 2, 0.000000001);
     resp1.setElement(3, 3, 8333.3333333333333);
     resp1.setElement(4, 4, 8333.3333333333333);
     resp1.setElement(5, 5, 8333.3333333333333);
@@ -288,7 +288,15 @@ public class ConcreteCarreiraTest extends TestCase {
     resp1.setElement(4, 5, 6);
     resp1.setElement(5, 3, 6);
     resp1.setElement(5, 4, 6);
-    assertEquals(resp1, mat.getPt(ep2));
+    
+    IMatrix pt = mat.getPt(ep2);
+    for(int i=0;i<resp1.getNumRow();i++) {
+      for(int j=0;j<resp1.getNumCol();j++) {
+        assertEquals(resp1.getElement(i,j),pt.getElement(i, j) );
+      }
+    }
+    
+    
   }
 
   /**
