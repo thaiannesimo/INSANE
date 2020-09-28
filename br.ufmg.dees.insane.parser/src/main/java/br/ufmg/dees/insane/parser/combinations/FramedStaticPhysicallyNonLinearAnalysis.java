@@ -127,10 +127,10 @@ public class FramedStaticPhysicallyNonLinearAnalysis extends Combinable implemen
     this.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
     super.setMaterialsMap(new HashMap<String, Material>());
     super.setDegenerationsMap(new HashMap<String, Degeneration>());
-//    this.setConstitutiveModel(new OnePointConstModel());
-    UcmSingleLoadingFunction ucm = new UcmSingleLoadingFunction();
-    ucm.setFilter(new SlfoCmSpaceFrameFilter());
-    this.setConstitutiveModel(ucm);
+    this.setConstitutiveModel(new OnePointConstModel());
+//    UcmSingleLoadingFunction ucm = new UcmSingleLoadingFunction();
+//    ucm.setFilter(new SlfoCmSpaceFrameFilter());
+//    this.setConstitutiveModel(ucm);
 
     this.addMaterial("Material", "ConcreteEC2", this.getValidMaterialMap("ConcreteEC2"));
     Vertex v1 = new Vertex("v1", new IPoint3d(-1.0, -1.0, 0.0));
