@@ -189,13 +189,13 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
    * @param previous constitutive variables.
    * @throws Exception exception
    */
-//  protected void unLoadLaw(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-//    double eqvs = (Double) cv.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
-//    double cW1 = ((Damageable) mat).getDamage(eqvs);
-//    double cDW1 = ((Damageable) mat).getInelasticModulus(eqvs);
-//    cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, cW1);
-//    cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, cDW1);
-//  }
+  protected void unLoadLaw1(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    double eqvs = (Double) cv.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
+    double cW1 = ((Damageable) mat).getDamage(eqvs);
+    double cDW1 = ((Damageable) mat).getInelasticModulus(eqvs);
+    cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, cW1);
+    cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, cDW1);
+  }
   
   protected void unLoadLaw(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     if (mat instanceof Concrete) {
@@ -252,8 +252,12 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
         double fp = f - prevf;
         if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcurT == k0T) {
           // Elastic behavior
-          curSDamage = 0.0;
-          curTDamage = 0.0;
+//          curSDamage = 0.0;
+//          curTDamage = 0.0;
+          
+          curSDamage = ((Concrete) mat).getDamage(curEqvS);
+          curTDamage = ((Concrete) mat).getInelasticModulus(curEqvS);
+          
         } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
           // Loading with damage
           curSDamage = ((Concrete) mat).getDamage(curEqvS);
@@ -288,8 +292,10 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
         double fp = f - prevf;
         if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcurC == k0C) {
           // Elastic behavior
-          curSDamage = 0.0;
-          curTDamage = 0.0;
+//          curSDamage = 0.0;
+//          curTDamage = 0.0;
+          curSDamage = ((Concrete) mat).getDamage(curEqvS);
+          curTDamage = ((Concrete) mat).getInelasticModulus(curEqvS);
         } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
           // Loading with damage
           curSDamage = ((Concrete) mat).getDamage(curEqvS);

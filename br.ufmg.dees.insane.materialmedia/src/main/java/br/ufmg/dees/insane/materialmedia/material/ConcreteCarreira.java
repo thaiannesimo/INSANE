@@ -41,7 +41,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
   private static final long serialVersionUID = 1L;
 
   /** The zero value of this Material. */
-  private static final double ZERO = 0.0001;
+  private static final double ZERO = 0.000000001;
 
   /**
    * Constructs a Concrete Carreira Material and sets its poisson to 0.2 and its shear factor to 1.
@@ -261,13 +261,13 @@ public class ConcreteCarreira extends Concrete implements Serializable {
     double x = 0;
 
     // Tension
-    if (e11 > 0) {
+    if (e11 >= 0) {
       x = 1.0 - (1.0 / (e0 * (e11))) * ((ft * kt * (e11 / et)) / (kt - 1.0 + Math.pow(e11 / et, kt)));
     }
 
-    if (e11 == 0) {
-      x = 0.0;
-    }
+//    if (e11 == 0) {
+//      x = 0.0;
+//    }
 
     // Compression
     if (e11 < 0.0) {
