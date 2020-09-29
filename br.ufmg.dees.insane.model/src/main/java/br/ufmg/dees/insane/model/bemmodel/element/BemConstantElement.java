@@ -33,6 +33,8 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.shape.BH1;
+import br.ufmg.dees.insane.model.femmodel.shape.BH8;
 import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
@@ -248,6 +250,11 @@ public class BemConstantElement extends BemElement {
       setGeometricShape(new BQ4());
     }
 
+    if (getShape() instanceof BH1) {
+      setGeometricShape(new BH8());     //@ ----------- included for the contemplation of 3d cells
+    }
+
+    
   }
 
   @Override

@@ -1,7 +1,9 @@
 package br.ufmg.dees.insane.predefinedmodels.meshing;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -50,38 +52,6 @@ public class VolumeMeshing {
     GeometrySurface rightFace = vol.getVolumeBoundaries().get(3);
     GeometrySurface topFace = vol.getVolumeBoundaries().get(4);
     GeometrySurface bottonFace = vol.getVolumeBoundaries().get(5);
-   
-    //@ temporário, para linhas divididas em um elemento apenas, para teste: ---------------------
-    
-//    ArrayList<BemNode> incid = new ArrayList<BemNode>();
-//    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(initFace, leftFace, bottonFace)));
-//    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(initFace, rightFace, bottonFace))); 
-//    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(initFace, leftFace, topFace)));
-//    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(initFace, rightFace, topFace)));
-//    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(finalFace, leftFace, bottonFace)));
-//    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(finalFace, rightFace, bottonFace)));
-//    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(finalFace, leftFace, topFace)));
-//    incid.add((BemNode) model.getNode(getNodeIntersec3Sufaces(finalFace, rightFace, topFace)));
-//
-//    BemElement newCell = new BemElement();
-//    int elementsCount = model.getElementsList().size() + 1;
-//    newCell.setLabel("E" + elementsCount + "-Cell");
-//    elementsCount++;
-//    
-//    newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
-//    newCell.setAnalysisModel(model.getGlobalAnalysisModel());
-//    newCell.setProblemDriver(model.getProblemDriver());
-//    newCell.setShape(shape);
-//    newCell.setInternal(true);
-//    
-//    model.add(newCell);                           //@ insere o novo nó no modelo
-//    
-//    if (initFace.getNodesList().size() == 4 && leftFace.getNodesList().size() == 4) {
-//      return;
-//    }
-
-    //@ fim do temporário ------------------------------------------------------------------------
-
          
     //@ coloca os nós da face em ordem, começando pelo da interseção de faces, nas direções
     //@   positivas (esquerda p/ direita ; baixo para cima). Atualiza NodeList no objeto
@@ -194,6 +164,13 @@ public class VolumeMeshing {
         for (int i = 0; i < size1 - 1; i++) {
     
           BemElement newCell = new BemElement();
+          if (elementType.equals(Shapes.CONSTANT)) {
+            newCell = new BemConstantElement();
+          }
+          if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {    //@ --- para quando for implementada célula com descontinuidade
+            newCell = new BemElementWithEmbeddedDiscont();
+          }
+          
           newCell.addNode(bemNodesOfVolume[i][j][k]);                 // 1st node
           newCell.addNode(bemNodesOfVolume[i + 1][j][k]);             // 2nd node
           newCell.addNode(bemNodesOfVolume[i + 1][j][k + 1]);         // 3rd node
@@ -203,7 +180,6 @@ public class VolumeMeshing {
           newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k + 1]);     // 7th node
           newCell.addNode(bemNodesOfVolume[i][j + 1][k + 1]);         // 8th node
 
-    
           cellCount++;
           newCell.setLabel(".     /Cell" + cellCount);            // a label for each new cell
           newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
