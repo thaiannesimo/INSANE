@@ -101,6 +101,7 @@ import br.ufmg.dees.insane.materialmedia.material.ExponentialSoftening;
 import br.ufmg.dees.insane.materialmedia.material.GeneralIsotropicDeviatoricVolumetricDamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.HawkinsBondLaw;
+import br.ufmg.dees.insane.materialmedia.material.HomogenizedMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -3928,7 +3929,224 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(ThermalIsotropicMaterial.EMISSIVITY, Double.parseDouble(text));
             }
-
+            //Reading Homogenized Micropolar Material Parameters
+            // Read "<C11 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C11"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C11, Double.parseDouble(text));
+            }
+            // Read "<C12 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C12"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C12, Double.parseDouble(text));
+            }
+            // Read "<C13 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C13"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C13, Double.parseDouble(text));
+            }
+            // Read "<C14 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C14"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C14, Double.parseDouble(text));
+            }
+            // Read "<C15 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C15"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C15, Double.parseDouble(text));
+            }
+            // Read "<C16 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C16"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C16, Double.parseDouble(text));
+            }
+            // Read "<C21 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C21"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C21, Double.parseDouble(text));
+            }
+            // Read "<C22 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C22"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C22, Double.parseDouble(text));
+            }
+            // Read "<C23 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C23"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C23, Double.parseDouble(text));
+            }
+            // Read "<C24 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C24"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C24, Double.parseDouble(text));
+            }
+            // Read "<C25 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C25"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C25, Double.parseDouble(text));
+            }
+            // Read "<C26 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C26"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C26, Double.parseDouble(text));
+            }
+            // Read "<C31 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C31"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C31, Double.parseDouble(text));
+            }
+            // Read "<C32 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C32"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C32, Double.parseDouble(text));
+            }
+            // Read "<C33 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C33"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C33, Double.parseDouble(text));
+            }
+            // Read "<C34 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C34"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C34, Double.parseDouble(text));
+            }
+            // Read "<C35 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C35"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C35, Double.parseDouble(text));
+            }
+            // Read "<C36 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C36"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C36, Double.parseDouble(text));
+            }
+            // Read "<C41 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C41"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C41, Double.parseDouble(text));
+            }
+            // Read "<C42 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C42"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C42, Double.parseDouble(text));
+            }
+            // Read "<C43 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C43"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C43, Double.parseDouble(text));
+            }
+            // Read "<C44 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C44"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C44, Double.parseDouble(text));
+            }
+            // Read "<C45 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C45"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C45, Double.parseDouble(text));
+            }
+            // Read "<C46 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C46"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C46, Double.parseDouble(text));
+            }
+            // Read "<C51 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C51"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C51, Double.parseDouble(text));
+            }
+            // Read "<C52 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C52"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C52, Double.parseDouble(text));
+            }
+            // Read "<C53 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C53"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C53, Double.parseDouble(text));
+            }
+            // Read "<C54 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C54"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C54, Double.parseDouble(text));
+            }
+            // Read "<C55 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C55"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C55, Double.parseDouble(text));
+            }
+            // Read "<C56 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C56"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C56, Double.parseDouble(text));
+            }
+            // Read "<C61 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C61"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C61, Double.parseDouble(text));
+            }
+            // Read "<C62 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C62"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C62, Double.parseDouble(text));
+            }
+            // Read "<C63 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C63"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C63, Double.parseDouble(text));
+            }
+            // Read "<C64 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C64"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C64, Double.parseDouble(text));
+            }
+            // Read "<C65 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C65"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C65, Double.parseDouble(text));
+            }
+            // Read "<C66 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C66"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(HomogenizedMicropolarMaterial.C66, Double.parseDouble(text));
+            } 
+            
             // Read "<MomentCurvatureList ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MomentCurvatureList"));
             if (!(xmlElement == null)) {
