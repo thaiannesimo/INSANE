@@ -189,6 +189,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * The key used to set additional state variable in the nodes, in models that need it.
    */
   public static final String ADDITIONAL_STATE_VARIABLE = "ADDITIONAL_STATE_VARIABLE";
+  
+  /** Approach. */
+  public static final String APPROACH = "APPROACH";
 
   /**
    * The angle between the local X axis and the global X axis.

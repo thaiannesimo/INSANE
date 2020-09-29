@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import java.util.ArrayList;
 
 /**
@@ -104,18 +103,27 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
     IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
     IMatrix shapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
+    
+    // Storing functionDisplacement in two Arrays (one array for each dimension)
+    ArrayList<Double> functionDisplacementX = new ArrayList<Double>();
+    ArrayList<Double> functionDisplacementY = new ArrayList<Double>();
+    ArrayList<Double> functionDisplacementZ = new ArrayList<Double>();
+    
+    IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+    // Function displacement on prescribed naturalCoordinate
+    IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+    
     if (problemDimension == 2) {
       if (father.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-        IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+        /* IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
         // Function displacement on prescribed naturalCoordinate
         IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-        //
 
         // Storing functionDisplacement in two Arrays (one array for each
         // dimension)
         ArrayList<Double> functionDisplacementX = new ArrayList<Double>();
         ArrayList<Double> functionDisplacementY = new ArrayList<Double>();
-        ArrayList<Double> functionDisplacementZ = new ArrayList<Double>();
+        ArrayList<Double> functionDisplacementZ = new ArrayList<Double>(); */
         functionDisplacementX.add(functionDisplacement.getElement(0));
         functionDisplacementY.add(functionDisplacement.getElement(1));
         functionDisplacementZ.add(functionDisplacement.getElement(2));
@@ -125,22 +133,17 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         multipliers.add(functionDisplacementZ);
         //
       } else {
-        // IMatrix nodalDisplacement = new
-        // IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-        // for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
-        // nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
-        // nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i +
-        // 1]);
-        // }
-        IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+        IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+        for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
+          nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
+          nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i + 1]);
+        }
+        functionDisplacement = shapeFunction.mulDiagonal(nodalDisplacement);
+        
+        // IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
         // Function displacement on prescribed naturalCoordinate
-        IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-        //
-
-        // Storing functionDisplacement in two Arrays (one array for each
-        // dimension)
-        ArrayList<Double> functionDisplacementX = new ArrayList<Double>();
-        ArrayList<Double> functionDisplacementY = new ArrayList<Double>();
+        // IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+        
         functionDisplacementX.add(functionDisplacement.getElement(0));
         functionDisplacementY.add(functionDisplacement.getElement(1));
         //
@@ -150,32 +153,30 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       }
 
     } else if (problemDimension == 3) {
-      // IMatrix nodalDisplacement = new
-      // IMatrix(nodalDisplacementOnDouble.length / 3, 3);
-      // for (int i = 0; i < nodalDisplacement.getNumCol(); i++) {
-      // nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
-      // nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i +
-      // 1]);
-      // nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i +
-      // 2]);
-      // }
+      /* IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
+      for (int i = 0; i < nodalDisplacement.getNumCol(); i++) {
+      nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
+      nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
+      nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
+      }
       IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
-      // Function displacement on prescribed naturalCoordinate
-      IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+      Function displacement on prescribed naturalCoordinate
+      IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec); */
 
-      // Storing functionDisplacement in two Arrays (one array for each
-      // dimension)
-      ArrayList<Double> functionDisplacementX = new ArrayList<Double>();
-      ArrayList<Double> functionDisplacementY = new ArrayList<Double>();
-      ArrayList<Double> functionDisplacementZ = new ArrayList<Double>();
+      IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
+      for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
+        nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
+        nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
+        nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
+      }
+      functionDisplacement = shapeFunction.mulDiagonal(nodalDisplacement);
+      
       functionDisplacementX.add(functionDisplacement.getElement(0));
       functionDisplacementY.add(functionDisplacement.getElement(1));
       functionDisplacementZ.add(functionDisplacement.getElement(2));
-      //
       multipliers.add(functionDisplacementX);
       multipliers.add(functionDisplacementY);
       multipliers.add(functionDisplacementZ);
-      //
     }
     return multipliers;
   }
@@ -242,8 +243,13 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     int problemDimension = cN.getNumCol();
     double[] nodalDisplacementOnDouble = localElement.getStateVariables();
     IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+    
+    // Storing functionDisplacement in two Arrays (one array for each dimension)
+    ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
+    ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
+    ArrayList<Double> xDerivedMult3 = new ArrayList<Double>();
 
-    IMatrix derivShapeFun = localElement.getAnalysisModel().getInternalVariablesOperator(derivedShapeFunction, localDerivates, origShapeFunc, cN);
+    // IMatrix derivShapeFun = localElement.getAnalysisModel().getInternalVariablesOperator(derivedShapeFunction, localDerivates, origShapeFunc, cN);
 
     // if (father.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
     // IVector nodalDisplacementOnDoubleVec = new
@@ -254,43 +260,35 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     //
     if (problemDimension == 2) {
       if (father.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+        IMatrix derivShapeFun = ((GFemAnalysisModel) localElement.getAnalysisModel()).getStateVariablesOperator(derivedShapeFunction, localDerivates);
         IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
-
         IVector devFunctionDisplacement = derivShapeFun.mul(nodalDisplacementOnDoubleVec);
-
-        // Storing functionDisplacement in two Arrays (one array for each
-        // dimension)
-        ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
-        ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
+        
+        devFunctionDisplacement = derivShapeFun.mul(nodalDisplacementOnDoubleVec);
+        
         xDerivedMult1.add(devFunctionDisplacement.getElement(0));
-        xDerivedMult2.add(devFunctionDisplacement.getElement(1));
+        xDerivedMult2.add(devFunctionDisplacement.getElement(2));
+        xDerivedMult3.add(devFunctionDisplacement.getElement(4));
         xDerivedMult.add(xDerivedMult1);
         xDerivedMult.add(xDerivedMult2);
+        xDerivedMult.add(xDerivedMult3);
       } else {
-        // IMatrix nodalDisplacement = new
-        // IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-        // for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
-        // nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
-        // nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i +
-        // 1]);
-        // }
+        IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+        for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
+          nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
+          nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i + 1]);
+        }
+    
+        IVector xdev1 = derivedShapeFunction.getRow2(0).mul(nodalDisplacement.getColumn(0));
+        IVector xdev2 = derivedShapeFunction.getRow2(1).mul(nodalDisplacement.getColumn(1));
+        IVector devFunctionDisplacement = new IVector(2);
+        devFunctionDisplacement.setElement(0, xdev1.getElement(0));
+        devFunctionDisplacement.setElement(1, xdev2.getElement(0));
         //
-        // IVector xdev1 =
-        // derivedShapeFunction.getRow2(0).mul(nodalDisplacement.getColumn(0));
-        // IVector xdev2 =
-        // derivedShapeFunction.getRow2(1).mul(nodalDisplacement.getColumn(1));
-        // IVector devFunctionDisplacement = new IVector(2);
-        // devFunctionDisplacement.setElement(0, xdev1.getElement(0));
-        // devFunctionDisplacement.setElement(1, xdev2.getElement(0));
-        //
-        IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+        // IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+      
+        // IVector devFunctionDisplacement = derivShapeFun.mul(nodalDisplacementOnDoubleVec);
 
-        IVector devFunctionDisplacement = derivShapeFun.mul(nodalDisplacementOnDoubleVec);
-
-        // Storing functionDisplacement in two Arrays (one array for each
-        // dimension)
-        ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
-        ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
         xDerivedMult1.add(devFunctionDisplacement.getElement(0));
         xDerivedMult2.add(devFunctionDisplacement.getElement(1));
         xDerivedMult.add(xDerivedMult1);
@@ -298,27 +296,35 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       }
 
     } else if (problemDimension == 3) {
+      // IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
+      // for (int i = 0; i < nodalDisplacement.getNumCol(); i++) {
+      // nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
+      // nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
+      // nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
+      // }
+      // IVector xdev1 = derivedShapeFunction.getRow2(0).mul(nodalDisplacement.getColumn(0));
+      // IVector xdev2 = derivedShapeFunction.getRow2(1).mul(nodalDisplacement.getColumn(1));
+      // IVector xdev3 = derivedShapeFunction.getRow2(2).mul(nodalDisplacement.getColumn(2));
+      IVector devFunctionDisplacement = new IVector(3);
+      // devFunctionDisplacement.setElement(0, xdev1.getElement(0));
+      // devFunctionDisplacement.setElement(1, xdev2.getElement(0));
+      // devFunctionDisplacement.setElement(2, xdev3.getElement(0));
+    
       IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
-      for (int i = 0; i < nodalDisplacement.getNumCol(); i++) {
+      for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
         nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
         nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
         nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
       }
-
+  
       IVector xdev1 = derivedShapeFunction.getRow2(0).mul(nodalDisplacement.getColumn(0));
       IVector xdev2 = derivedShapeFunction.getRow2(1).mul(nodalDisplacement.getColumn(1));
       IVector xdev3 = derivedShapeFunction.getRow2(2).mul(nodalDisplacement.getColumn(2));
-      IVector devFunctionDisplacement = new IVector(3);
+    
       devFunctionDisplacement.setElement(0, xdev1.getElement(0));
       devFunctionDisplacement.setElement(1, xdev2.getElement(0));
       devFunctionDisplacement.setElement(2, xdev3.getElement(0));
-      //
-
-      // Storing functionDisplacement in two Arrays (one array for each
-      // dimension)
-      ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
-      ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
-      ArrayList<Double> xDerivedMult3 = new ArrayList<Double>();
+  
       xDerivedMult1.add(devFunctionDisplacement.getElement(0));
       xDerivedMult2.add(devFunctionDisplacement.getElement(1));
       xDerivedMult3.add(devFunctionDisplacement.getElement(2));
