@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldG
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.HashMap;
 
@@ -46,13 +47,15 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
     double v = (Double) mat.getMaterialValues(Material.POISSON);
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
-    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
-    IMatrix values = r3.getD();
-    double tr = values.getElement(0, 0) + values.getElement(1, 1) + values.getElement(2, 2);
-    double psi0 = 0.5 * lambda * tr * tr;
-    double ei2 = values.getElement(0, 0) * values.getElement(0, 0) + values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2);
+    IMatrix compDefMatrix = am.getInternalVariablesTensor(e, mat.getPs());
+    Tensor defTensor = new Tensor(2);
+    defTensor.setTensor(compDefMatrix);
+    double tr = defTensor.trace();
+    defTensor.setValue(3, 3, 0);
+    double actTr = defTensor.trace();
     double mi = (Double) mat.getShearModulus();
-    psi0 = psi0 + mi * ei2;
+    double psi0 = mi * defTensor.ijdotij(defTensor).getValue();
+    psi0 = psi0 + 0.5 * lambda * tr * actTr;
     cv.put(StgPfIsotropicConstModel.PSI_0, psi0);
     
     //Computing historical variable
