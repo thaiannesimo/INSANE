@@ -32,51 +32,41 @@ public class StableEnrichmentType extends EnrichmentType {
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
       ElementNode currentNode, Element element) {
-    
-    
-    //Karla Doutorado
     Element elementSon = element;
     
-    //Karla Doutorado
-    
-   // ArrayList<ArrayList<Double>> originalMultipliers = this.enrich.getEnrichmentMultipliers(naturalCoordsInGlobalCoords,
- //       currentNode, element);
-    
-     ArrayList<ArrayList<Double>> originalMultipliers = this.enrich.getEnrichmentMultipliers(naturalCoordsInGlobalCoords,
-           currentNode, elementSon);
+    // ArrayList<ArrayList<Double>> originalMultipliers = this.enrich.getEnrichmentMultipliers(naturalCoordsInGlobalCoords,
+    //       currentNode, element);
+  
+    ArrayList<ArrayList<Double>> originalMultipliers = this.enrich.getEnrichmentMultipliers(naturalCoordsInGlobalCoords,
+         currentNode, elementSon);
+  
+    GFemElement elementFather = new GFemElement();
+    if (((GFemElement) elementSon).isStep3()) {
+      elementFather = ((GFemElement) element.getElementValues("GLOBAL_ELEMENT"));
+    //  e = elementFather;
+    //       globalLocalType = "GlobalLocal";
+    } else {
+      elementFather = (GFemElement) elementSon;
+    }
    
-     
-     
-   //Karla Doutorado
-     
-     GFemElement elementFather = new GFemElement();
-     if (((GFemElement) elementSon).isStep3()) {
-       elementFather = ((GFemElement) element.getElementValues("GLOBAL_ELEMENT"));
-     //  e = elementFather;
-//       globalLocalType = "GlobalLocal";
-     }else {
-       elementFather=(GFemElement) elementSon;
-     }
-     
-     IMatrix cN = elementFather.getLocalCartesianNodalCoordsMatrix(); 
-     IVector originalShapeFunction = new IVector(0);
-     
-     if (((GFemElement) elementSon).isStep3() || ((GFemElement) elementSon).isStep3SubLocal()) {
-             // transform global coordinate in local coordinate from father
-       // element --> to get the partition of unity
-       double[] natCoordInGlobalElement = elementFather.getNaturalCoords(new IPoint3d(naturalCoordsInGlobalCoords.getElement(0), naturalCoordsInGlobalCoords.getElement(1),naturalCoordsInGlobalCoords.getElement(2))).getCoords();
-     originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
-     }else {
-       originalShapeFunction = originalShape.getShapeFunction(integPoint, cN);
-     }
-     //Karla Doutorado
-     
- //   IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-    
+    IMatrix cN = elementFather.getLocalCartesianNodalCoordsMatrix(); 
+    IVector originalShapeFunction = new IVector(0);
    
-    
-   // IVector originalShapeFunction = originalShape.getShapeFunction(integPoint, cN);
-    
+    if (((GFemElement) elementSon).isStep3() || ((GFemElement) elementSon).isStep3SubLocal()) {
+      // transform global coordinate in local coordinate from father
+      // element --> to get the partition of unity
+      double[] natCoordInGlobalElement = elementFather.getNaturalCoords(new IPoint3d(naturalCoordsInGlobalCoords.getElement(0), naturalCoordsInGlobalCoords.getElement(1),naturalCoordsInGlobalCoords.getElement(2))).getCoords();
+      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
+    } else {
+      originalShapeFunction = originalShape.getShapeFunction(integPoint, cN);
+    }
+        
+    //   IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+      
+     
+      
+    // IVector originalShapeFunction = originalShape.getShapeFunction(integPoint, cN);
+  
     
     
     //ArrayList<ElementNode> incidence = element.getIncidence();
@@ -134,15 +124,13 @@ public class StableEnrichmentType extends EnrichmentType {
         ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) elementSon.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS"));
        
         Element auxLocalElement = new GFemElement();
-        
-        
 
-        for (int i=0; i<tempLocalElements.size();i++) {
+        for (int i = 0; i < tempLocalElements.size();i++) {
           
           Element aux = tempLocalElements.get(i);
 
           ArrayList<ElementNode> incidence2 = aux.getIncidence();
-          for (int j=0; j< incidence2.size(); j++) {
+          for (int j = 0; j < incidence2.size(); j++) {
             Node auxLocalNode = incidence2.get(j).getNode();
             if (auxLocalNode.getPoint().isTheSame(currentNodeNew.getNode().getPoint())) {
               auxLocalElement = aux;
@@ -151,7 +139,7 @@ public class StableEnrichmentType extends EnrichmentType {
           }
         }
         
-   //     Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+        //     Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
         multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
 
       } else {
@@ -161,7 +149,7 @@ public class StableEnrichmentType extends EnrichmentType {
       }
       
       //ArrayList<ArrayList<Double>> multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode,
-     //     elementSon);
+      //     elementSon);
 
       // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
 
@@ -261,45 +249,33 @@ public class StableEnrichmentType extends EnrichmentType {
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       double[] integPoint, ElementNode currentNode, Element localElement) {
 
-    //Karla Doutorado
     Element elementSon = localElement;
-    
-    //Karla Doutorado
-    
-    
+
     //ArrayList<ArrayList<Double>> originalXDerived = this.enrich
-      //  .getXDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, localElement);
+    //  .getXDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, localElement);
     ArrayList<ArrayList<Double>> originalXDerived = this.enrich
-      .getXDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, elementSon);
-    
-    
-  //Karla Doutorado
+        .getXDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, elementSon);
     
     GFemElement elementFather = new GFemElement();
     if (((GFemElement) elementSon).isStep3()) {
       elementFather = ((GFemElement) localElement.getElementValues("GLOBAL_ELEMENT"));
     //  e = elementFather;
-//      globalLocalType = "GlobalLocal";
-    }else {
-      elementFather=(GFemElement) elementSon;
+    //      globalLocalType = "GlobalLocal";
+    } else {
+      elementFather = (GFemElement) elementSon;
     }
-    
-    //Karla Doutorado
-    
-    
-  //  IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+
+    //  IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
     IMatrix cN = elementFather.getLocalCartesianNodalCoordsMatrix();
     
     IMatrix derivedOrigShapeFunction = new IMatrix();
-    
-    //Karla Doutorado
     
     if (((GFemElement) elementSon).isStep3() || ((GFemElement) elementSon).isStep3SubLocal()) {
       // transform global coordinate in local coordinate from father
       // element --> to get the partition of unity
       double[] natCoordInGlobalElement = elementFather.getNaturalCoords(new IPoint3d(naturalCoordsInGlobalCoords.getElement(0), naturalCoordsInGlobalCoords.getElement(1),naturalCoordsInGlobalCoords.getElement(2))).getCoords();
       derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
-    }else {
+    } else {
       derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
     }
     
@@ -812,50 +788,39 @@ public class StableEnrichmentType extends EnrichmentType {
   public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       double[] integPoint, ElementNode currentNode, Element localElement) {
 
-    //Karla Doutorado
     Element elementSon = localElement;
-    
-    //Karla Doutorado
-    
-  //  ArrayList<ArrayList<Double>> originalZDerived = this.enrich
+
+    //  ArrayList<ArrayList<Double>> originalZDerived = this.enrich
     //    .getZDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, localElement);
 
     ArrayList<ArrayList<Double>> originalZDerived = this.enrich
            .getZDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, elementSon);
     
-//Karla Doutorado
-    
     GFemElement elementFather = new GFemElement();
     if (((GFemElement) elementSon).isStep3()) {
       elementFather = ((GFemElement) localElement.getElementValues("GLOBAL_ELEMENT"));
     //  e = elementFather;
-//      globalLocalType = "GlobalLocal";
-    }else {
+    //      globalLocalType = "GlobalLocal";
+    } else {
       elementFather=(GFemElement) elementSon;
     }
     
-    //Karla Doutorado
-    
- //   IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    //   IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
     IMatrix cN = elementFather.getLocalCartesianNodalCoordsMatrix();
     
-   IMatrix derivedOrigShapeFunction = new IMatrix();
-    
-    //Karla Doutorado
+    IMatrix derivedOrigShapeFunction = new IMatrix();
     
     if (((GFemElement) elementSon).isStep3() || ((GFemElement) elementSon).isStep3SubLocal()) {
       // transform global coordinate in local coordinate from father
       // element --> to get the partition of unity
       double[] natCoordInGlobalElement = elementFather.getNaturalCoords(new IPoint3d(naturalCoordsInGlobalCoords.getElement(0), naturalCoordsInGlobalCoords.getElement(1),naturalCoordsInGlobalCoords.getElement(2))).getCoords();
       derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
-    }else {
+    }  else {
       derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
     }
     
-    //karla Doutorado
-    
- //   IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
- //   ArrayList<ElementNode> incidence = localElement.getIncidence();
+    //   IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
+    //   ArrayList<ElementNode> incidence = localElement.getIncidence();
     
     ArrayList<ElementNode> incidence = elementFather.getIncidence();
     int problemDimension = cN.getNumCol();
@@ -958,12 +923,12 @@ public class StableEnrichmentType extends EnrichmentType {
         
         
 
-        for (int i=0; i<tempLocalElements.size();i++) {
+        for (int i = 0; i < tempLocalElements.size(); i++) {
           
           Element aux = tempLocalElements.get(i);
 
           ArrayList<ElementNode> incidence2 = aux.getIncidence();
-          for (int j=0; j< incidence2.size(); j++) {
+          for (int j = 0; j < incidence2.size(); j++) {
             Node auxLocalNode = incidence2.get(j).getNode();
             if (auxLocalNode.getPoint().isTheSame(currentNodeNew.getNode().getPoint())) {
               auxLocalElement = aux;
@@ -972,7 +937,7 @@ public class StableEnrichmentType extends EnrichmentType {
           }
         }
         
-   //     Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+        //     Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
         multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
 
       } else {
@@ -1042,6 +1007,7 @@ public class StableEnrichmentType extends EnrichmentType {
   }
 
   /**
+   * Returns the original shape function.
    * @return the original shape
    */
   public Shape getOriginalShape() {
@@ -1203,7 +1169,7 @@ public class StableEnrichmentType extends EnrichmentType {
   }
 
   /**
-   * @return the enrichment passed as a paremeter
+   * @return the enrichment passed as a parameter
    */
 
   public EnrichmentType getEnrich() {

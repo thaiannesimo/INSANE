@@ -2344,4 +2344,72 @@ public class IMatrix implements Serializable, Cloneable {
     return cofactor;
   }
   
+  /**
+   * Calculates the determinant of this matrix using LU decomposition.
+   * 
+   * @return the determinant of this matrix.
+   */
+  public double determinantLU() {
+
+    if (this.numRow != this.numCol) {
+      throw (new MismatchedSizeException("IMatrix.determinant() demands a square matrix."));
+    }
+
+    IMatrix lu = new IMatrix(this);
+    IVector permutation = new IVector(this.numCol);
+
+    for (int i = 0; i < this.numRow; i++) {
+      for (int j = 0; j < this.numCol; j++) {
+        lu.setElement(i, j, this.matrix[i][j]);
+      }
+    }
+
+    double det;
+    int n = lu.getNumRow() - 1;
+
+    for (int i = 0; i <= n; i++) {
+      permutation.setElement(i, i);
+    }
+    det = 1.0;
+
+    for (int j = 0; j <= (n - 1); j++) {
+      int p = 0;
+      p = j;
+      double amax = Math.abs(lu.getElement(j, j));
+      for (int k = j + 1; k <= n; k++) {
+        if (Math.abs(lu.getElement(k, j)) > amax) {
+          amax = Math.abs(lu.getElement(k, j));
+          p = k;
+        }
+      }
+      if (p != j) {
+        double t = 0.0;
+        for (int k = 0; k <= n; k++) {
+          t = lu.getElement(j, k);
+          lu.setElement(j, k, lu.getElement(p, k));
+          lu.setElement(p, k, t);
+        }
+        t = permutation.getElement(j);
+        permutation.setElement(j, permutation.getElement(p));
+        permutation.setElement(p, t);
+        det = -det;
+      }
+      det = det * lu.getElement(j, j);
+      if (Math.abs(lu.getElement(j, j)) != 0.0) {
+        double r = 1.0 / lu.getElement(j, j);
+        for (int i = j + 1; i <= n; i++) {
+          double m = lu.getElement(i, j) * r;
+          lu.setElement(i, j, m);
+          for (int k = j + 1; k <= n; k++) {
+            lu.setElement(i, k, lu.getElement(i, k) - m * lu.getElement(j, k));
+          }
+        }
+      } else {
+        det = 0.0;
+      }
+    }
+    det = det * lu.getElement(n, n);
+    return det;
+  }
+  
 }
