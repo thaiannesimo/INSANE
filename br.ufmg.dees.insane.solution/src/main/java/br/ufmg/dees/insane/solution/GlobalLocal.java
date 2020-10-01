@@ -107,6 +107,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   private ArrayList<String> globalEnrichedNodes;
   // if information "0" local comes from global element
   private ArrayList<String> localEnricherList;
+  
+  private String approach;
 
   @Override
   public Assembler getAssembler() {
@@ -152,6 +154,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     if (globalAssembler.getSizeOfXu() != 0) {
 
       System.out.println("\nSolving Global, 1st step");
+      
+      globalAssembler.numberEquations(globalAssembler.getModel().getNodesList());
 
       // begin - init global elements in GFemElement
       for (int i = 0; i < globalAssembler.getModel().getNumberOfElements(); i++) {
@@ -1065,6 +1069,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           StringPointValues localEnricher = ((StringPointValues) currentNode.getNodeValues("LOCAL_ENRICHER"));
           localEnricher.addPointValue(this.localEnricherList.get(m));
+          
+          StringPointValues approach = ((StringPointValues) currentNode.getNodeValues("APPROACH"));
+          approach.addPointValue(this.getApproach());
 
           enrichmentArray = ((ArrayList<EnrichmentType>) this.globalAssembler.getModel().getNode(this.globalEnrichedNodes.get(m)).getArrayNodeValues("ENRICHMENT_TYPE"));
         }
@@ -1739,6 +1746,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     IMatrix shapeF = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
     IVector desloca = shapeF.mulDiagonal(nodalDisplacement);
     return desloca;
+  }
+
+  public String getApproach() {
+    return approach;
+  }
+
+  public void setApproach(String approach) {
+    this.approach = approach;
   }
 
 }

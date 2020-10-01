@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
@@ -87,7 +87,7 @@ public class CrackGrowthByGfem {
   private DiscontinuousEnrichment enrichmentDiscontinuous = new DiscontinuousEnrichment();
 
   /** The near tip enrichment for mode I SIF. */
-  private CrackEnrichmentMode1 enrichmentNearTipI = new CrackEnrichmentMode1();
+  private CrackEnrichmentModeI enrichmentNearTipI = new CrackEnrichmentModeI();
 
   private PolynomialEnrichment enrichmentPoly = new PolynomialEnrichment();
 

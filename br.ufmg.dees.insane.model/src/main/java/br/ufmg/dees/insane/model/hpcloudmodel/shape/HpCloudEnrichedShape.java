@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.hpcloudmodel.shape;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
@@ -150,7 +150,7 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
           yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
           zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
 
-        } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode1) {
+        } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeI) {
           nodalPartialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode), elem, parametric, analysisModel);
           xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode), elem, parametric);
           yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode), elem, parametric);
@@ -707,7 +707,7 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
           yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
           zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
 
-        } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode1) {
+        } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeI) {
           nodalPartialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
           xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
           yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
