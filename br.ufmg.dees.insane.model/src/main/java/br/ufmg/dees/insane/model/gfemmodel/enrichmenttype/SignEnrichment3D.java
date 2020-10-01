@@ -1,24 +1,35 @@
 package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.PlaneSurfaceDiscontinuityOnCentroid;
+import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import java.util.ArrayList;
+import java.util.ListIterator;
+import java.util.Vector;
+
 /**
- * A class representing a sign enrichment.
- * @author Kelson Wolff & Roque Pitangueira
- * @since May 2017
+ * A class representing a sign enrichment 3D.
+ * @author Karla
+ * @since October 2020
  * @see Insane GitLab GFEM_3D branch
  */
 public class SignEnrichment3D extends EnrichmentType {
-  
-  //Karla doutorado
+
   private String label;
   private PlaneSurfaceDiscontinuityOnCentroid discontinuityPlane;
-  
-  //Karla doutorado
+
   
   /**
    * The default constructor of the class SignEnrichment3D.
    */
   public SignEnrichment3D() {
-    // TODO Auto-generated constructor stub
+    
   }
 
   /* (non-Javadoc)
@@ -72,21 +83,20 @@ public class SignEnrichment3D extends EnrichmentType {
    */
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element element) {
-  
-      // TODO Auto-generated method stub
-      ArrayList<Double> multipliers = new ArrayList<Double>();
-      
-      IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
-      
-   //   Point_3 xCgal = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
-      
-      IPoint3d centroide = discontinuityPlane.getCentroid();
-      
-      int pointIsAbove = discontinuityPlane.pointAbove(centroide, analysisPoint);
-      
-      double currentFctValue = (double) (pointIsAbove);
-      
+        ElementNode currentNode, Element element) {
+
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    // Point_3 xCgal = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    IPoint3d centroide = discontinuityPlane.getCentroid();
+    
+    int pointIsAbove = discontinuityPlane.pointAbove(centroide, analysisPoint);
+    
+    double currentFctValue = (double) (pointIsAbove);
+    
     /*  ListIterator<Integer> iter = ((Vector<Integer>) element.getElementValues("mSignEnrichedVertexIds")).listIterator();
       while (iter.hasNext()) {
         int currentNodeId = iter.next();
@@ -96,16 +106,16 @@ public class SignEnrichment3D extends EnrichmentType {
         }
       }*/
 
-      multipliers.add(currentFctValue);
+    multipliers.add(currentFctValue);
 
-      ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
-      int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
-      for (int i = 0; i < originalDofs; i++) {
-        generalMul.add(multipliers);
-      }
-      return generalMul;
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+    return generalMul;
   }
   
   /* (non-Javadoc)
@@ -136,9 +146,7 @@ public class SignEnrichment3D extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
-  
-  
-  //Karla doutorado
+
   /**
    * Returns the enrichment multipliers for a provided point located on the surface discontinuity.
    * @param naturalCoordsInGlobalCoords The natural coordinates of provided point in global coordinates
@@ -150,12 +158,12 @@ public class SignEnrichment3D extends EnrichmentType {
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element, int elmLocalNumber) {
-    // TODO Auto-generated method stub
+
     ArrayList<Double> multipliers = new ArrayList<Double>();
     
     IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
     
- //   Point_3 xCgal = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    // Point_3 xCgal = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
     
     IPoint3d centroide = discontinuityPlane.getCentroid();
     
@@ -163,28 +171,26 @@ public class SignEnrichment3D extends EnrichmentType {
     
     double currentFctValue = (double) (pointIsAbove);
     
-  /*  ListIterator<Integer> iter = ((Vector<Integer>) element.getElementValues("mSignEnrichedVertexIds")).listIterator();
-    while (iter.hasNext()) {
-      int currentNodeId = iter.next();
-      if (currentNodeId == elmLocalNumber) {
-        currentFctValue = (double) (pointIsAbove);
-        break;
-      }
-    }*/
+    /*  ListIterator<Integer> iter = ((Vector<Integer>) element.getElementValues("mSignEnrichedVertexIds")).listIterator();
+      while (iter.hasNext()) {
+        int currentNodeId = iter.next();
+        if (currentNodeId == elmLocalNumber) {
+          currentFctValue = (double) (pointIsAbove);
+          break;
+        }
+      }*/
 
     multipliers.add(currentFctValue);
 
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalMul.add(multipliers);
     }
     return generalMul;
   }
-  
-  //Karla doutorado
   
   /**
    * Returns the enrichment multipliers shifted for a provided point located on the surface discontinuity.
@@ -197,8 +203,7 @@ public class SignEnrichment3D extends EnrichmentType {
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliersShifted(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element, int elmLocalNumber) {
-    // TODO Auto-generated method stub
-   /* ArrayList<Double> multipliers = new ArrayList<Double>();
+    /* ArrayList<Double> multipliers = new ArrayList<Double>();
     
     IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
     
@@ -254,7 +259,7 @@ public class SignEnrichment3D extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalXDerivedMult.add(xDerivedMult);
@@ -306,7 +311,7 @@ public class SignEnrichment3D extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalXDerivedMult.add(xDerivedMult);
@@ -339,7 +344,7 @@ public class SignEnrichment3D extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalYDerivedMult.add(yDerivedMult);
@@ -391,7 +396,7 @@ public class SignEnrichment3D extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalYDerivedMult.add(yDerivedMult);
@@ -414,7 +419,7 @@ public class SignEnrichment3D extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalZDerivedMult.add(zDerivedMult);
@@ -438,7 +443,7 @@ public class SignEnrichment3D extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalZDerivedMult.add(zDerivedMult);
@@ -530,8 +535,6 @@ public class SignEnrichment3D extends EnrichmentType {
 
   }
 
-
-  
   public PlaneSurfaceDiscontinuityOnCentroid getDiscontinuityPlane() {
     return discontinuityPlane;
   }
@@ -571,7 +574,7 @@ public class SignEnrichment3D extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalMul.add(multipliers);
@@ -610,7 +613,7 @@ public class SignEnrichment3D extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalMul.add(multipliers);
