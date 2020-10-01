@@ -352,4 +352,9 @@ public abstract class EnrichmentType {
    */
   public abstract void setOriginalShape(Shape originalShape);
 
+  /**
+   * Return the new added Dofs.
+   * @return the number of dofs added by the enrichment multipliers
+   */
+  public abstract int getAddedDofs();
 }

@@ -553,4 +553,10 @@ public class PolynomialEnrichment extends EnrichmentType {
 
   }
 
+  @Override
+  public int getAddedDofs() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
 }

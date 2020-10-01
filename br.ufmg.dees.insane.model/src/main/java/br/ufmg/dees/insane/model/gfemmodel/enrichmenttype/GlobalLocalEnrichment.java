@@ -1196,4 +1196,8 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
   }
 
+  @Override
+  public int getAddedDofs() {
+    return 3;
+  }
 }

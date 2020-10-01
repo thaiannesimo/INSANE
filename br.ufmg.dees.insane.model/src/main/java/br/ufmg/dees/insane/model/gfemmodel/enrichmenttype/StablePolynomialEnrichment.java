@@ -767,4 +767,10 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     this.originalShape = originalShape;
   }
 
+  @Override
+  public int getAddedDofs() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
 }
