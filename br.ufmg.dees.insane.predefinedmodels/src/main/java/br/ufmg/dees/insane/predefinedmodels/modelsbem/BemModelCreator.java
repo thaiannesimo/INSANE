@@ -176,9 +176,6 @@ public class BemModelCreator {
       modI = new Bem3DSimpleBeam1();
     }
     
-    
-    
-
     // ----------------------------------------------------------------
 
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_PETERSSON1981)) {

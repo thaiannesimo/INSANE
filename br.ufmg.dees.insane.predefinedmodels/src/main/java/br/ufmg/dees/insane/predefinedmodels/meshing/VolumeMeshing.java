@@ -18,14 +18,6 @@ import java.util.Collections;
 
 public class VolumeMeshing {
   
-  //@ superficies locais que delimitam o volume geometrico em estudo
-  //  private GeometrySurface initFace;
-  //  private GeometrySurface finalFace;
-  //  private GeometrySurface rightFace;
-  //  private GeometrySurface leftFace;
-  //  private GeometrySurface topFace;
-  //  private GeometrySurface bottonFace;
-  
   public ArrayList<BemNode> nodesAtVolume = new ArrayList<BemNode>();
 
   public BemNode[][][] bemNodesOfVolume;

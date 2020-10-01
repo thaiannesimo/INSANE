@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
@@ -45,7 +46,6 @@ import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh3D;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import java.util.ArrayList;
 
 /**
@@ -53,7 +53,7 @@ import java.util.ArrayList;
  **/
 public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
-  private static double w = 1000.0;
+  private static double w = 1.0;
 
   private static double dE = 70000.0;
   private static double dNu = 0.2;
@@ -63,12 +63,12 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
   private static Double halfbase = 2.5 * w;
   private static Double halfheight = 9.0 * w;
 
-  private static Double q = 10.0;
+  private static Double q = 0.47 * 243.0;
 
   private static int numberElementsHalfSemiCircle = 3;
   private static int numberElementsBases = 3;
   private static int numberElementsHalfHeights = 3;
-  private static int numberElementsThickness = 1;
+  private static int numberElementsThickness = 2;
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -227,7 +227,14 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     GeometrySurface bfaceB = new GeometrySurface("bfaceB", Mesh.BPV_FFT, bedge78, bedge67, bedge63, bedge83, -1, -1, +1, -1);
     GeometrySurface bfaceC = new GeometrySurface("bfaceC", Mesh.BPV_FFT, bedge63, bedge56, bedge45, bedge34, -1, -1, -1, -1);
 
+    // ------------------------- internal surfaces that delimit a volume
+    String internal = new String();
+    GeometrySurface faceInternal1 = new GeometrySurface("faceInternal1", sedge8, fedge83, sedge3, bedge83, 1, 1, -1, -1, internal);
+    GeometrySurface faceInternal2 = new GeometrySurface("faceInternal1", sedge6, fedge63, sedge3, bedge63, 1, 1, -1, -1, internal);
+    
+    
     ArrayList<GeometrySurface> surfaceGeometry = new ArrayList<GeometrySurface>();
+    
     surfaceGeometry.add(faceA);
     surfaceGeometry.add(faceB);
     surfaceGeometry.add(faceC);
@@ -244,7 +251,25 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     surfaceGeometry.add(ffaceC);
     surfaceGeometry.add(bfaceC);
 
-    BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry);
+    surfaceGeometry.add(faceInternal1);
+    surfaceGeometry.add(faceInternal2);
+    
+    // ------------------------- volumes (to be discretized in cells) : in order: a surface and its opposite surfface
+    
+    ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
+    
+    GeometryVolume volumA = new GeometryVolume("volumA", faceH, faceB, ffaceA, bfaceA, faceA, faceInternal1);
+    GeometryVolume volumB = new GeometryVolume("volumB", faceG, faceInternal2, ffaceB, bfaceB, faceInternal1, faceF);
+    
+    volumeGeometry.add(volumA);
+    volumeGeometry.add(volumB);
+    
+    //  ----------------------
+    
+    BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry, volumeGeometry);
+
+    // -- This can be used instead, if no domain discretization is wanted
+    //BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry);
 
     // ------------------------------------
 

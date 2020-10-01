@@ -57,13 +57,13 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;
+  private static ModelSelector problem = ModelSelector.BEM_3D_RECTANGULAR_STRIP_8;
   private static MethodSelector method = MethodSelector.AUTO;
 
-  private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
+  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
   private static int threadsToAssembly = 8;
 
-  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
+  private static String material = MaterialSelector.M_MAZARS;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -89,21 +89,21 @@ public class SolverPreDefinedModel {
   private static boolean jumpStartLoad = false;
 
   private static FirstBieSelector firstBie = FirstBieSelector.SBIE;
-  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.C;
+  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.ICPV;
   private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
 
   private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;
-  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;
+  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.NONE;
   private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
-  private static Integer discretizationFactorInitial = 2;
-  private static Integer discretizationFactorFinal = 2;
+  private static Integer discretizationFactorInitial = 0;
+  private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 160;
-  private static Integer numberOfStepsFinal = 160;
+  private static Integer numberOfStepsInitial = 59;
+  private static Integer numberOfStepsFinal = 59;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -117,13 +117,13 @@ public class SolverPreDefinedModel {
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
   private static String shapeType2D = ShapeTypeSelector.LINEAR;
-  private static String shapeType3D = ShapeTypeSelector.NONE;
+  private static String shapeType3D = ShapeTypeSelector.CONSTANT;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 
-  private static ElementsGeometry3DSelector elementsGeometry3D = ElementsGeometry3DSelector.NONE;
+  private static ElementsGeometry3DSelector elementsGeometry3D = ElementsGeometry3DSelector.HEXAHEDRAL;
 
-  private static boolean domainDiscretization = false;
+  private static boolean domainDiscretization = true;
 
   private static boolean progressiveCellActivation = false;
 
@@ -1187,7 +1187,7 @@ public class SolverPreDefinedModel {
    * Options for 3D elements geometry.
    */
   public enum ElementsGeometry3DSelector {
-    NONE;
+    HEXAHEDRAL, NONE;
   }
 
   /**
@@ -1316,7 +1316,7 @@ public class SolverPreDefinedModel {
 
     // - 3D Elasticity
 
-    BEM_3D_RECTANGULAR_STRIP_8, BEM_3D_PERFORATED_STRIP_8, BEM_3D_PRESSURIZED_CYLINDER_4,
+    BEM_3D_RECTANGULAR_STRIP_8, BEM_3D_PERFORATED_STRIP_8, BEM_3D_PRESSURIZED_CYLINDER_4, BEM_3D_BAR, BEM_3D_SIMPLE_BEAM_1,
 
     // - Strong Discontinuity analysis
 
