@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.analysismodel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * This interface implements the methods necessary in a phase-field analysis model for staggered solver.
@@ -73,6 +74,8 @@ public interface PhaseFieldStaggeredAnalysisModel {
    * @return The complete strain tensor.
    */
   public IMatrix getInternalVariablesTensor(IVector a, Tensor b);
+  
+  public StringPointValues getAdditionalDofLabels();
   
 
 }
