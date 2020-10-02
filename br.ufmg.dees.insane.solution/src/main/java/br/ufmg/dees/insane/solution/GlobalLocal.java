@@ -109,7 +109,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   private ArrayList<String> localEnricherList;
   
   private String approach;
-
+  //private final LinearEquationSystems sel = new LinearEquationSystems();
+  private int iterNumber;
+  
   @Override
   public Assembler getAssembler() {
     return this.globalAssembler;
@@ -230,15 +232,19 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     // end solve global problem
 
     for (int glIter = 0; glIter < this.getGlobalLocalIterations(); glIter++) {
-      int iterNumber = glIter + 1;
+      this.iterNumber = glIter + 1;
       System.out.println("\n---------------------------------------------");
       System.out.println("----   Global-Local iteration number " + iterNumber + "   ----");
       System.out.println("---------------------------------------------");
 
-      if (iterNumber > 1) {
-        ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
-        fatherInfo = this.getFatherInfo();
-        this.removeLocalInGlobal(fatherInfo);
+      if (this.iterNumber > 1) {
+        /*
+         * ArrayList<ArrayList<String>> fatherInfo = new
+         * ArrayList<ArrayList<String>>(); fatherInfo = this.getFatherInfo();
+         * this.removeLocalInGlobal(fatherInfo);
+         */
+        
+        this.eraseGFemGlobalDofs();
       }
 
       for (int j = 0; j < localAssemblerList.size(); j++) {
@@ -277,12 +283,26 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             localElements.get(i).setElementValues("GLOBAL_ELEMENT", e);
             localElements.get(i).setElementValues("GLOBAL_ELEMENT_LABEL", e.getLabel());
           }
+          
+          if (this.iterNumber > 1) {
+            for (int i = 0; i < localAssembler.getModel().getElementsList().size(); i++) {
+              GFemElement fatherElem = (GFemElement)
+              localAssembler.getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
+              fatherElem.setElementValues(fatherElem.STEP_GL, 2);
+            }
+          }
+          
+          
+          
           LinearEquationSystems sel = new LinearEquationSystems(this.LocalSolverType);
           sel.setBVector(new IVector(localAssembler.getSizeOfXu()));
 
           IVector v = localAssembler.getNp();
           sel.addToBVector(v);
           sel.addToBVector(localAssembler.getEp());
+          
+          sel.addToBVector(this.getLocalCupXp());
+          
           IMatrix cuu = localAssembler.getCuu();
           sel.setAMatrix(cuu);
           sel.solveEquations();
@@ -1755,5 +1775,36 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   public void setApproach(String approach) {
     this.approach = approach;
   }
+
+  /*
+   * public LinearEquationSystems getSel() { return sel; }
+   */
+
+  public int getIterNumber() {
+    return iterNumber;
+  }
+
+  public void setIterNumber(int iterNumber) {
+    this.iterNumber = iterNumber;
+  }
+  
+  /**
+   * Returns the Cup*Xp of local Assembler FemModel.
+   * <p>The data is stored in the same order of equations.<br>
+   * Ex.: CupXp[0] is related to equation -1.
+   * @return The Cup*Xp of this Assembler FemModel.
+   * @throws Exception
+   *           (Added by Luciana, 08/07/07, in order to not break the execution
+   *           when runned by web Service - substitution of system.exit)
+   */
+  
+  private IVector getLocalCupXp() throws Exception {
+    IMatrix cup = localAssembler.getCup();
+    IVector fed = new IVector(cup.getNumRow());
+    fed.mul(cup, localAssembler.getXp());
+    fed.negate();
+    return (fed);
+  }
+  
 
 }

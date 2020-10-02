@@ -1078,7 +1078,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
-        solution.setSolverType(solverType);
+        solution.setLocalSolverType(solverType);
       }
 
       // Read "<GlobalLocalSolverType ...>"

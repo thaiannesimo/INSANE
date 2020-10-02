@@ -82,7 +82,14 @@ public class SolverClass implements Runnable {
   public void run() {
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {
-      Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
+      
+      Assembler a = null;
+      
+      if(p.getSolution().getClass().getSimpleName().equals("GlobalLocal")) {
+        a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getGlobalSolverType(), p.getSolution().getClass().getSimpleName());
+      } else {
+        a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
+      }
       
       ArrayList<Assembler> al = new ArrayList<Assembler>();
 
