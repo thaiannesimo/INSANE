@@ -97,7 +97,8 @@ public class MeshJoglController extends Controller {
     facesComposer = new FacesComposer(this.view, this.getModel());
     facesComposer.getVisualizable().setIsOn(true);
     this.addComposer(facesComposer);
-
+    this.getView().getViewState().getFaceStateVisualizable().setRequiredTesselator(false);
+    
     edgesComposer = new EdgesComposer(this.view, this.getModel());
     edgesComposer.getVisualizable().setIsOn(true);
     this.addComposer(edgesComposer);
@@ -172,7 +173,7 @@ public class MeshJoglController extends Controller {
     ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
     while (itrF.hasNext()) {
       face = itrF.next();
-      face.setIndex("E" + cont);
+      face.setId("" + cont);
       for (int i = 0; i < face.getLoopList().size(); i++) {
         Loop loop = face.getLoopList().get(i);
         loop.setId("L" + i + "-E" + cont);
@@ -223,7 +224,7 @@ public class MeshJoglController extends Controller {
       ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
       while (itrF.hasNext()) {
         face = itrF.next();
-        face.setIndex("E" + cont);
+        face.setId("" + cont);
         for (int i = 0; i < face.getLoopList().size(); i++) {
           Loop loop = face.getLoopList().get(i);
           loop.setId("L" + i + "-E" + cont);

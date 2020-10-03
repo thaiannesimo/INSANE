@@ -73,8 +73,14 @@ public abstract class SupportNodesStrategy {
     if (st.equals(T3Scheme.class.getSimpleName())) {
       return new T3Scheme();
     }
+    if (st.equals(T4Scheme.class.getSimpleName())) {
+      return new T4Scheme();
+    }
     if (st.equals(T6_3Scheme.class.getSimpleName())) {
       return new T6_3Scheme();
+    }
+    if (st.equals(T2LScheme.class.getSimpleName())) {
+      return new T2LScheme();
     }
     if (st.equals(InfluenceDomainsStrategy.class.getSimpleName())) {
       return new InfluenceDomainsStrategy();

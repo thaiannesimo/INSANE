@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.ui.rich.postp.controller;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.ConstrainedDelaunay;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -129,6 +130,14 @@ public class ContoursNodalResultsComposer implements Composable {
       // faces = ((PostpJOGLController)
       // view.getControllerJOGL()).getVisibleFacesList();
     }
+    
+    if(this.postpViewState.getNodalsPlotContoursViewState().isInterpolatedOnOff()) {
+      ConstrainedDelaunay triangulation = new ConstrainedDelaunay(modelFemMesh.getVerticesList());
+      triangulation.compute();
+      triangulation.applyBoundaryRestrictions(modelFemMesh.getOuterVertices());
+      triangulation.fillHalfEdge();
+      faces = triangulation.getHalfEdge().getFacesList();
+    }
 
     double min;
     double max;
@@ -162,8 +171,10 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = faces.get(k);
 
       boolean isLine = false;
-      String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-      String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+      
+      if(  t.getSolid()!=null && t.getSolid().getValues()!=null &&t.getSolid().getValues().containsKey("AnalysisModel") && t.getSolid().getValues().containsKey("Shape")) {
+      String aux = (String) t.getSolid().getValue("AnalysisModel");
+      String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
@@ -206,6 +217,7 @@ public class ContoursNodalResultsComposer implements Composable {
         isLine = true;
       } else if (aux1.trim().equals("BL3") && aux.trim().equals("BemHeatTransfer2D")) {
         isLine = true;
+      }
       }
 
       if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
@@ -284,8 +296,8 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = modelFemMesh.getFace(faces.get(k).getId());
 
       boolean isLine = false;
-      String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-      String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+      String aux = (String) t.getSolid().getValue("AnalysisModel");
+      String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
@@ -396,8 +408,8 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = faces.get(k);
 
       boolean isLine = false;
-      String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-      String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+      String aux = (String) t.getSolid().getValue("AnalysisModel");
+      String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
@@ -534,8 +546,8 @@ public class ContoursNodalResultsComposer implements Composable {
       Face t = modelFemMesh.getFace(faces.get(k).getId());
 
       boolean isLine = false;
-      String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
-      String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+      String aux = (String) t.getSolid().getValue("AnalysisModel");
+      String aux1 = (String) t.getSolid().getValue("Shape");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("GFemTimoSpaceFrame")) {

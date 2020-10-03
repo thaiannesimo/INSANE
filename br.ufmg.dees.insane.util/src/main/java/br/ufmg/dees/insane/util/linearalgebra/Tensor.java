@@ -372,6 +372,20 @@ public class Tensor implements Serializable {
     t.setValue(c);
     return t;
   }
+  
+  /**
+   * Get the second order trace.
+   * 
+   * @return the second order trace
+   */
+  public double getSecondOrderTrace() {
+    int dimI = this.getDimension()[0];
+    double trace = 0;
+    for (int i = 1; i < dimI + 1; i++) {
+      trace += this.getValue(i,i);
+    }
+    return trace;
+  }
 
   /**
    * Performs the tensor contraction Cj = Ai Bij, where A is this tensor. The Unit Testing was performed in this method.
@@ -3137,6 +3151,42 @@ public class Tensor implements Serializable {
     t.setTensor(mat);
 
     return t;
+  }
+
+  /**
+   * Returns the kronecker delta.
+   * 
+   * @param i The index "i" of the Kronecker delta.
+   * @param j The index "j" of the Kronecker delta.
+   * 
+   * @return The kronecker delta: delta_ij.
+   */
+  public static int kroneckerDelta(int i, int j) {
+    
+    if (i == j) {
+      return 1;
+    }
+    
+    return 0;
+  }
+  
+  /**
+   * Returns the kronecker delta.
+   * 
+   * @param i The index "i" of the Kronecker delta.
+   * @param j The index "j" of the Kronecker delta.
+   * @param k The index "k" of the Kronecker delta.
+   * @param l The index "l" of the Kronecker delta.
+   * 
+   * @return The kronecker delta: delta_ijkl.
+   */
+  public static int kroneckerDelta(int i, int j, int k, int l) {
+    
+    if (i == j && j == k && k == l) {
+      return 1;
+    }
+    
+    return 0;
   }
 
 }

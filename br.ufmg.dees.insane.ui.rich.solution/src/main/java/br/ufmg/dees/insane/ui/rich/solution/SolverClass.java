@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
+import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
@@ -82,7 +83,7 @@ public class SolverClass implements Runnable {
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {
       Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
-   
+      
       ArrayList<Assembler> al = new ArrayList<Assembler>();
 
       p.setId("Main");

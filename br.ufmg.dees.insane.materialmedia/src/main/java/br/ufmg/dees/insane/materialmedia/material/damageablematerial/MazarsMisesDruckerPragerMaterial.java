@@ -48,7 +48,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class MazarsMisesDruckerPragerMaterial extends Material implements Damageable, Serializable {
+public class MazarsMisesDruckerPragerMaterial extends DamageableMaterial implements Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 

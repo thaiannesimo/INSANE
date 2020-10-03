@@ -5,7 +5,7 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import java.util.HashMap;
 
 /** A class representing a Damage Effect Tensor.
- * @author Lívia Ramos Santos Pereira.
+ * @author LÃ­via Ramos Santos Pereira.
  * @since 01/04/2019
  */
 public abstract class DamageEffectTensor {

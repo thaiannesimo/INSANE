@@ -105,6 +105,8 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawSouza
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteAreaValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
@@ -112,6 +114,9 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscretePointValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteVolumeValue;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -122,8 +127,10 @@ import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.Radial;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
@@ -160,6 +167,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Observable;
 import java.util.StringTokenizer;
@@ -185,45 +193,49 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   /**
    * A list of loadings.
    */
-  private ArrayList<DiscreteValues> loadingsList = new ArrayList<>();
+  protected ArrayList<DiscreteValues> loadingsList = new ArrayList<>();
 
   /**
    * A list of restraints.
    */
-  private ArrayList<DiscreteValues> restraintsList = new ArrayList<>();
+  protected ArrayList<DiscreteValues> restraintsList = new ArrayList<>();
 
   /**
    * The child for discrete model.
    */
-  private OMElement elmDiscreteModel;
+  protected OMElement elmDiscreteModel;
 
   /**
    * The child for the discrete model parameters.
    */
-  private OMElement elmDiscreteModelParameters;
+  protected OMElement elmDiscreteModelParameters;
 
   /**
    * Integer used in the update method.
    */
-  private int q = 0;
+  protected int q = 0;
 
   /**
    * A counter used in the update method.
    */
-  private int cont = 0;
+  protected int cont = 0;
 
-  private static int printSteps = 1;
+  protected static int printSteps = 1;
 
   /**
    * The path pointing to the directory where the csv files will be saved to.
    */
-  private String csvPath;
+  protected String csvPath;
 
-  private String csvBaseFileName;
+  protected String csvBaseFileName;
 
-  private File csvNodesOutputFile;
+  protected File csvNodesOutputFile;
 
-  private File csvIntPointsOutputFile;
+  protected File csvIntPointsOutputFile;
+  
+  protected File csvElementsOutputFile;
+  
+  protected File csvStepsInfoFile;
 
   final String NEW_LINE_SEPARATOR = "\n";
 
@@ -287,7 +299,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
     if (!(elmDiscreteModel == null)) {
       //Read the model type
-      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "model")).trim();
+      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
 
       //Model instance
       this.discreteModel = (MeshfreeModel) Model.createInstance(discreteModelType);
@@ -301,6 +313,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       //Fill the nodes list
       this.fillNodesListFromFile(elmDiscreteModel, ns);
 
+      this.fillIntegrationCellsVerticesListFromFile(elmDiscreteModel, ns);
+      
       //Fill the integration domains list
       this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
 
@@ -340,145 +354,246 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     if (!(elmDiscreteModelParameters == null)) {
 
       //Read the <ShapeFunction>
-      OMElement elmShapeFunction = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ShapeFunction"));
-      if (!(elmShapeFunction == null)) {
+      /*
+       * Maintained for backward compatibility; the <ShapeFunctionsList> should be preferred
+       */
+    	if (elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ShapeFunctionsList")) == null) {
+    		OMElement elmShapeFunction = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ShapeFunction"));
+    		if (!(elmShapeFunction == null)) {
 
-        //The shape type
-        text = elmShapeFunction.getAttributeValue(new QName(null, "type")).trim();
-        //Creating a shape function 
-        MeshfreeShape mfreeShape = MeshfreeShape.createInstance(text);
+    			//The shape type
+    			text = elmShapeFunction.getAttributeValue(new QName(null, "type")).trim();
+    			//Creating a shape function 
+    			MeshfreeShape mfreeShape = MeshfreeShape.createInstance(text);
+    			mfreeShape.setLabel("default");
 
-        //Reading the <BasisFunctions>
-        OMElement elmBasisFunctions = elmShapeFunction.getFirstChildWithName(new QName(ns, "BasisFunctions"));
-        if (!(elmBasisFunctions == null)) {
-          //Creating the basis function
-          bf = BasisFunctions.createInstance(elmBasisFunctions.getAttributeValue(new QName(null, "type")));
+    			//Reading the <BasisFunctions>
+    			OMElement elmBasisFunctions = elmShapeFunction.getFirstChildWithName(new QName(ns, "BasisFunctions"));
+    			if (!(elmBasisFunctions == null)) {
+    				//Creating the basis function
+    				bf = BasisFunctions.createInstance(elmBasisFunctions.getAttributeValue(new QName(null, "type")));
 
-          //Reading the <RadialFunction>
-          OMElement elmRadialFunction = elmBasisFunctions.getFirstChildWithName(new QName(ns, "RadialFunction"));
-          if (!(elmRadialFunction == null)) {
-            rf = RadialFunction.createInstance(elmRadialFunction.getAttributeValue(new QName(null, "type")));
+    				//Reading the <RadialFunction>
+    				OMElement elmRadialFunction = elmBasisFunctions.getFirstChildWithName(new QName(ns, "RadialFunction"));
+    				if (!(elmRadialFunction == null)) {
+    					rf = RadialFunction.createInstance(elmRadialFunction.getAttributeValue(new QName(null, "type")));
 
-            if (rf instanceof MultiquadricRf) {
-              //Reading the <Sharpness>
-              if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Sharpness")) == null)) {
-                ((MultiquadricRf) rf).setSharpness(Double.parseDouble(elmRadialFunction
-                    .getFirstChildWithName(new QName(ns, "Sharpness")).getText().trim()));
-              }
-              //Reading the <Exponent>
-              if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Exponent")) == null)) {
-                ((MultiquadricRf) rf).setExp(Double.parseDouble(elmRadialFunction
-                    .getFirstChildWithName(new QName(ns, "Exponent")).getText().trim()));
-              }
-            } //End of MultiquadricRf
+    					if (rf instanceof MultiquadricRf) {
+    						//Reading the <Sharpness>
+    						if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Sharpness")) == null)) {
+    							((MultiquadricRf) rf).setSharpness(Double.parseDouble(elmRadialFunction
+    									.getFirstChildWithName(new QName(ns, "Sharpness")).getText().trim()));
+    						}
+    						//Reading the <Exponent>
+    						if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Exponent")) == null)) {
+    							((MultiquadricRf) rf).setExp(Double.parseDouble(elmRadialFunction
+    									.getFirstChildWithName(new QName(ns, "Exponent")).getText().trim()));
+    						}
+    					} //End of MultiquadricRf
 
-            if (rf instanceof ExponentialRf) {
-              //Reading the <ShapeParameter>
-              if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "ShapeParameter")) == null)) {
-                ((ExponentialRf) rf).setcParameter(Double.parseDouble(elmRadialFunction
-                    .getFirstChildWithName(new QName(ns, "ShapeParameter")).getText().trim()));
-              }
-            } //End of ExponentialRf
+    					if (rf instanceof ExponentialRf) {
+    						//Reading the <ShapeParameter>
+    						if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "ShapeParameter")) == null)) {
+    							((ExponentialRf) rf).setcParameter(Double.parseDouble(elmRadialFunction
+    									.getFirstChildWithName(new QName(ns, "ShapeParameter")).getText().trim()));
+    						}
+    					} //End of ExponentialRf
 
-            if (rf instanceof UnitaryRadius) {
-              //Reading the <SupportSize>
-              if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "SupportSize")) == null)) {
-                ((UnitaryRadius) rf).setSupportSize(Double.parseDouble(elmRadialFunction
-                    .getFirstChildWithName(new QName(ns, "SupportSize")).getText().trim()));
-              }
-            }
+    					if (rf instanceof UnitaryRadius) {
+    						//Reading the <SupportSize>
+    						if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "SupportSize")) == null)) {
+    							((UnitaryRadius) rf).setSupportSize(Double.parseDouble(elmRadialFunction
+    									.getFirstChildWithName(new QName(ns, "SupportSize")).getText().trim()));
+    						}
+    					}
 
-            //Adding the radial function to the basis functions
-            ((RadialBasisFunctions) bf).setRf(rf);
+    					//Adding the radial function to the basis functions
+    					((RadialBasisFunctions) bf).setRf(rf);
 
-          } //End of <RadialFunction>
+    				} //End of <RadialFunction>
 
-          //Adding the basis functions to the shape functions
-          mfreeShape.setBasisFunction(bf);
+    				//Adding the basis functions to the shape functions
+    				mfreeShape.setBasisFunction(bf);
 
-        } //End of <BasisFunctions>
+    			} //End of <BasisFunctions>
 
-        if (mfreeShape instanceof RPimPolyReproductionShape) {
-          //Read the <PolynomialReproduction>
-          OMElement elmPolyRep = elmShapeFunction.getFirstChildWithName(new QName(ns, "PolynomialReproduction"));
-          if (!(elmPolyRep == null)) {
-            //Read the <PolynomialBasisFunction>
-            OMElement elmPolynomialBasis = elmPolyRep.getFirstChildWithName(new QName(ns, "PolynomialBasisFunction"));
-            if (!(elmPolynomialBasis == null)) {
-              BasisFunctions polyBasis = BasisFunctions.createInstance(elmPolynomialBasis.getText().trim());
-              ((RPimPolyReproductionShape) mfreeShape).setPolynomialBasis(polyBasis);
-            }
-            //Read the <NumberPolynomialTerms>
-            OMElement elmNumberPolyTerms = elmPolyRep.getFirstChildWithName(new QName(ns, "NumberPolynomialTerms"));
-            if (!(elmNumberPolyTerms == null)) {
-              ((RPimPolyReproductionShape) mfreeShape).setNumPolynomialTerms(Integer.parseInt(elmNumberPolyTerms.getText().trim()));
-            }
-          }
-        } //End <PolynomialReproduction>
+    			if (mfreeShape instanceof RPimPolyReproductionShape) {
+    				//Read the <PolynomialReproduction>
+    				OMElement elmPolyRep = elmShapeFunction.getFirstChildWithName(new QName(ns, "PolynomialReproduction"));
+    				if (!(elmPolyRep == null)) {
+    					//Read the <PolynomialBasisFunction>
+    					OMElement elmPolynomialBasis = elmPolyRep.getFirstChildWithName(new QName(ns, "PolynomialBasisFunction"));
+    					if (!(elmPolynomialBasis == null)) {
+    						BasisFunctions polyBasis = BasisFunctions.createInstance(elmPolynomialBasis.getText().trim());
+    						((RPimPolyReproductionShape) mfreeShape).setPolynomialBasis(polyBasis);
+    					}
+    					//Read the <NumberPolynomialTerms>
+    					OMElement elmNumberPolyTerms = elmPolyRep.getFirstChildWithName(new QName(ns, "NumberPolynomialTerms"));
+    					if (!(elmNumberPolyTerms == null)) {
+    						((RPimPolyReproductionShape) mfreeShape).setNumPolynomialTerms(Integer.parseInt(elmNumberPolyTerms.getText().trim()));
+    					}
+    				}
+    			} //End <PolynomialReproduction>
 
-        //Adding the shape function to the discrete model
-        this.discreteModel.setShape(mfreeShape);
+    			//Adding the shape function to the discrete model
+    			//        this.discreteModel.setShape(mfreeShape);
+    			this.discreteModel.addShapeFunction(mfreeShape);
 
-      } //End of <ShapeFunction>
+    		} //End of <ShapeFunction>
+    	}
+      
+      //Read the <ShapeFunctionsList>
+      OMElement elmShapeFunctionsList = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ShapeFunctionsList"));
+      if (!(elmShapeFunctionsList == null)) {
+    	  Iterator<OMElement> elmShapeFunctions = elmShapeFunctionsList.getChildElements();
+    	  while (elmShapeFunctions.hasNext()) {
+    		  OMElement elmShapeFunction = elmShapeFunctions.next();
+    		  //The shape label
+    		  String label = elmShapeFunction.getAttributeValue(new QName(null, "label")).trim();
+    		  //The shape type
+    		  text = elmShapeFunction.getAttributeValue(new QName(null, "type")).trim();
+    		  //Creating a shape function 
+    		  MeshfreeShape mfreeShape = MeshfreeShape.createInstance(text);
+    		  mfreeShape.setLabel(label);
+
+    		  //Reading the <BasisFunctions>
+    		  OMElement elmBasisFunctions = elmShapeFunction.getFirstChildWithName(new QName(ns, "BasisFunctions"));
+    		  if (!(elmBasisFunctions == null)) {
+    			  //Creating the basis function
+    			  bf = BasisFunctions.createInstance(elmBasisFunctions.getAttributeValue(new QName(null, "type")));
+
+    			  //Reading the <RadialFunction>
+    			  OMElement elmRadialFunction = elmBasisFunctions.getFirstChildWithName(new QName(ns, "RadialFunction"));
+    			  if (!(elmRadialFunction == null)) {
+    				  rf = RadialFunction.createInstance(elmRadialFunction.getAttributeValue(new QName(null, "type")));
+
+    				  if (rf instanceof MultiquadricRf) {
+    					  //Reading the <Sharpness>
+    					  if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Sharpness")) == null)) {
+    						  ((MultiquadricRf) rf).setSharpness(Double.parseDouble(elmRadialFunction
+    								  .getFirstChildWithName(new QName(ns, "Sharpness")).getText().trim()));
+    					  }
+    					  //Reading the <Exponent>
+    					  if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Exponent")) == null)) {
+    						  ((MultiquadricRf) rf).setExp(Double.parseDouble(elmRadialFunction
+    								  .getFirstChildWithName(new QName(ns, "Exponent")).getText().trim()));
+    					  }
+    				  } //End of MultiquadricRf
+
+    				  if (rf instanceof ExponentialRf) {
+    					  //Reading the <ShapeParameter>
+    					  if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "ShapeParameter")) == null)) {
+    						  ((ExponentialRf) rf).setcParameter(Double.parseDouble(elmRadialFunction
+    								  .getFirstChildWithName(new QName(ns, "ShapeParameter")).getText().trim()));
+    					  }
+    				  } //End of ExponentialRf
+
+    				  if (rf instanceof UnitaryRadius) {
+    					  //Reading the <SupportSize>
+    					  if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "SupportSize")) == null)) {
+    						  ((UnitaryRadius) rf).setSupportSize(Double.parseDouble(elmRadialFunction
+    								  .getFirstChildWithName(new QName(ns, "SupportSize")).getText().trim()));
+    					  }
+    				  }
+
+    				  //Adding the radial function to the basis functions
+    				  ((RadialBasisFunctions) bf).setRf(rf);
+
+    			  } //End of <RadialFunction>
+
+    			  //Adding the basis functions to the shape functions
+    			  mfreeShape.setBasisFunction(bf);
+
+    		  } //End of <BasisFunctions>
+
+    		  if (mfreeShape instanceof RPimPolyReproductionShape) {
+    			  //Read the <PolynomialReproduction>
+    			  OMElement elmPolyRep = elmShapeFunction.getFirstChildWithName(new QName(ns, "PolynomialReproduction"));
+    			  if (!(elmPolyRep == null)) {
+    				  //Read the <PolynomialBasisFunction>
+    				  OMElement elmPolynomialBasis = elmPolyRep.getFirstChildWithName(new QName(ns, "PolynomialBasisFunction"));
+    				  if (!(elmPolynomialBasis == null)) {
+    					  BasisFunctions polyBasis = BasisFunctions.createInstance(elmPolynomialBasis.getText().trim());
+    					  ((RPimPolyReproductionShape) mfreeShape).setPolynomialBasis(polyBasis);
+    				  }
+    				  //Read the <NumberPolynomialTerms>
+    				  OMElement elmNumberPolyTerms = elmPolyRep.getFirstChildWithName(new QName(ns, "NumberPolynomialTerms"));
+    				  if (!(elmNumberPolyTerms == null)) {
+    					  ((RPimPolyReproductionShape) mfreeShape).setNumPolynomialTerms(Integer.parseInt(elmNumberPolyTerms.getText().trim()));
+    				  }
+    			  }
+    		  } //End <PolynomialReproduction>
+
+    		  //Adding the shape function to the discrete model
+//    		  this.discreteModel.setShape(mfreeShape);
+    		  this.discreteModel.addShapeFunction(mfreeShape);
+
+    	  } //End of <ShapeFunction>
+      }//End of <ShapeFunctionsList>
 
       //Read the <SupportNodesSelection>
-      OMElement elmSuppNodes = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
-      if (!(elmSuppNodes == null)) {
-        text = elmSuppNodes.getAttributeValue(new QName(null, "type")).trim();
-        //Instance of the selection strategy
-        SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
-        supportNodesStrategy.setLabel("default");
+      /*
+       * Maintained for backward compatibility; the <SupportNodesStrategiesList> should be preferred
+       */
+      if (elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesStrategiesList")) == null) {
+    	  OMElement elmSuppNodes = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
+    	  if (!(elmSuppNodes == null)) {
+    		  text = elmSuppNodes.getAttributeValue(new QName(null, "type")).trim();
+    		  //Instance of the selection strategy
+    		  SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
+    		  supportNodesStrategy.setLabel("default");
 
-        //Adding the selection strategy to the discrete model
-        this.discreteModel.addSupportNodesStrategy(supportNodesStrategy);
-//        this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
+    		  //Adding the selection strategy to the discrete model
+    		  this.discreteModel.addSupportNodesStrategy(supportNodesStrategy);
+    		  //        this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
 
-        if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
+    		  if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
 
-          //Read <InfluenceDomainsList>
-          OMElement elmInfluenceDomainsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
-          Iterator<OMElement> influenceDomainsIterator = elmInfluenceDomainsList.getChildElements();
-          while (influenceDomainsIterator.hasNext()) {
-            OMElement elmInfluenceDomain = influenceDomainsIterator.next();
-            InfluenceDomain influenceDomain = InfluenceDomain.createInstance(elmInfluenceDomain.getAttributeValue(new QName(null, "type")));
-            influenceDomain.setLabel(elmInfluenceDomain.getAttributeValue(new QName(null, "label")));
-            if (influenceDomain instanceof Radial) {
-              double radius = Double.parseDouble(elmInfluenceDomain.getFirstChildWithName(new QName(ns, "Radius")).getText().trim());
-              ((Radial) influenceDomain).setRadius(radius);
-            }
-            this.discreteModel.getInfluenceDomainsList().put(influenceDomain.getLabel(), influenceDomain);
-          } //End <InfluenceDomainsList>
+    			  //Read <InfluenceDomainsList>
+    			  OMElement elmInfluenceDomainsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
+    			  Iterator<OMElement> influenceDomainsIterator = elmInfluenceDomainsList.getChildElements();
+    			  while (influenceDomainsIterator.hasNext()) {
+    				  OMElement elmInfluenceDomain = influenceDomainsIterator.next();
+    				  InfluenceDomain influenceDomain = InfluenceDomain.createInstance(elmInfluenceDomain.getAttributeValue(new QName(null, "type")));
+    				  influenceDomain.setLabel(elmInfluenceDomain.getAttributeValue(new QName(null, "label")));
+    				  if (influenceDomain instanceof Radial) {
+    					  double radius = Double.parseDouble(elmInfluenceDomain.getFirstChildWithName(new QName(ns, "Radius")).getText().trim());
+    					  ((Radial) influenceDomain).setRadius(radius);
+    				  }
+    				  this.discreteModel.getInfluenceDomainsList().put(influenceDomain.getLabel(), influenceDomain);
+    			  } //End <InfluenceDomainsList>
 
-          if (elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList")) != null) {
-            OMElement elmProtectedSegmentsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList"));
-            Iterator<OMElement> protectedSegmentsIterator = elmProtectedSegmentsList.getChildElements();
-            while (protectedSegmentsIterator.hasNext()) {
-              OMElement elmProtectedSegment = protectedSegmentsIterator.next();
-              text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "FirstPoint")).getText().trim();
-              StringTokenizer stk = new StringTokenizer(text);
-              IPoint3d point = new IPoint3d();
-              point.setX(Double.parseDouble(stk.nextToken().trim()));
-              point.setY(Double.parseDouble(stk.nextToken().trim()));
-              point.setZ(Double.parseDouble(stk.nextToken().trim()));
-              Segment segment = new Segment();
-              segment.setFirstPoint(point);
+    			  if (elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList")) != null) {
+    				  OMElement elmProtectedSegmentsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList"));
+    				  Iterator<OMElement> protectedSegmentsIterator = elmProtectedSegmentsList.getChildElements();
+    				  while (protectedSegmentsIterator.hasNext()) {
+    					  OMElement elmProtectedSegment = protectedSegmentsIterator.next();
+    					  text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "FirstPoint")).getText().trim();
+    					  StringTokenizer stk = new StringTokenizer(text);
+    					  IPoint3d point = new IPoint3d();
+    					  point.setX(Double.parseDouble(stk.nextToken().trim()));
+    					  point.setY(Double.parseDouble(stk.nextToken().trim()));
+    					  point.setZ(Double.parseDouble(stk.nextToken().trim()));
+    					  Segment segment = new Segment();
+    					  segment.setFirstPoint(point);
 
-              text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "SecondPoint")).getText().trim();
-              stk = new StringTokenizer(text);
-              point = new IPoint3d();
-              point.setX(Double.parseDouble(stk.nextToken().trim()));
-              point.setY(Double.parseDouble(stk.nextToken().trim()));
-              point.setZ(Double.parseDouble(stk.nextToken().trim()));
-              segment = new Segment();
-              segment.setSecondPoint(point);
+    					  text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "SecondPoint")).getText().trim();
+    					  stk = new StringTokenizer(text);
+    					  point = new IPoint3d();
+    					  point.setX(Double.parseDouble(stk.nextToken().trim()));
+    					  point.setY(Double.parseDouble(stk.nextToken().trim()));
+    					  point.setZ(Double.parseDouble(stk.nextToken().trim()));
+    					  segment = new Segment();
+    					  segment.setSecondPoint(point);
 
-              ((InfluenceDomainsStrategy) supportNodesStrategy).addProtectedSegment(segment);
-            }
+    					  ((InfluenceDomainsStrategy) supportNodesStrategy).addProtectedSegment(segment);
+    				  }
 
-          }
-        }
+    			  }
+    		  }
 
-      } //End <SupportNodesSelection>
+    	  } //End <SupportNodesSelection>
+      }
       
       //Read <SupportNodesStrategiesList>
       OMElement elmSuppNodesStrategiesList = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesStrategiesList"));
@@ -549,7 +664,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       if (!(elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
         text = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")).getText().trim();
         ProblemDriver pbd = ProblemDriver.createInstance(text);
-
+        if (pbd == null) {
+          throw new Exception("Invalid ProblemDriver");
+        }
         //Adding the problem driver to the discrete model
         this.discreteModel.setProblemDriver(pbd);
 
@@ -580,6 +697,72 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     } //End of <DiscreteModelParameters>
 
+  }
+  
+  /**
+   * Fill the supporte node selection.
+   * @param omElement the child of the XML input file defining the attributes on the geometry
+   * @param ns the namespace
+   */
+  public void fillSupportNodeSelection(OMElement omElement, String ns) {
+    String text;
+    //Read the <SupportNodesSelection>
+    OMElement elmSuppNodes = omElement.getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
+    if (!(elmSuppNodes == null)) {
+      text = elmSuppNodes.getAttributeValue(new QName(null, "type")).trim();
+      //Instance of the selection strategy
+      SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
+      supportNodesStrategy.setLabel("default");
+
+      //Adding the selection strategy to the discrete model
+      this.discreteModel.addSupportNodesStrategy(supportNodesStrategy);
+//      this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
+
+      if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
+
+        //Read <InfluenceDomainsList>
+        OMElement elmInfluenceDomainsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
+        Iterator<OMElement> influenceDomainsIterator = elmInfluenceDomainsList.getChildElements();
+        while (influenceDomainsIterator.hasNext()) {
+          OMElement elmInfluenceDomain = influenceDomainsIterator.next();
+          InfluenceDomain influenceDomain = InfluenceDomain.createInstance(elmInfluenceDomain.getAttributeValue(new QName(null, "type")));
+          influenceDomain.setLabel(elmInfluenceDomain.getAttributeValue(new QName(null, "label")));
+          if (influenceDomain instanceof Radial) {
+            double radius = Double.parseDouble(elmInfluenceDomain.getFirstChildWithName(new QName(ns, "Radius")).getText().trim());
+            ((Radial) influenceDomain).setRadius(radius);
+          }
+          this.discreteModel.getInfluenceDomainsList().put(influenceDomain.getLabel(), influenceDomain);
+        } //End <InfluenceDomainsList>
+
+        if (elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList")) != null) {
+          OMElement elmProtectedSegmentsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList"));
+          Iterator<OMElement> protectedSegmentsIterator = elmProtectedSegmentsList.getChildElements();
+          while (protectedSegmentsIterator.hasNext()) {
+            OMElement elmProtectedSegment = protectedSegmentsIterator.next();
+            text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "FirstPoint")).getText().trim();
+            StringTokenizer stk = new StringTokenizer(text);
+            IPoint3d point = new IPoint3d();
+            point.setX(Double.parseDouble(stk.nextToken().trim()));
+            point.setY(Double.parseDouble(stk.nextToken().trim()));
+            point.setZ(Double.parseDouble(stk.nextToken().trim()));
+            Segment segment = new Segment();
+            segment.setFirstPoint(point);
+
+            text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "SecondPoint")).getText().trim();
+            stk = new StringTokenizer(text);
+            point = new IPoint3d();
+            point.setX(Double.parseDouble(stk.nextToken().trim()));
+            point.setY(Double.parseDouble(stk.nextToken().trim()));
+            point.setZ(Double.parseDouble(stk.nextToken().trim()));
+            segment = new Segment();
+            segment.setSecondPoint(point);
+
+            ((InfluenceDomainsStrategy) supportNodesStrategy).addProtectedSegment(segment);
+          }
+
+        }
+      }
+    } //End <SupportNodesSelection>    
   }
 
   /**
@@ -710,6 +893,16 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               ((MeshfreeNode) node).setVertex(vertex);
               //Set the node into the vertex
               vertex.setValue(MeshfreeModel.NODE, node);
+            } else {
+              if (this.discreteModel instanceof CoupledSmoothedPimMeshfreeFemModel || this.discreteModel instanceof CoupledMeshfreeFemModel) {
+                if (this.discreteModel.getDomainTopology() != null) {
+                  Vertex vertex = this.discreteModel.getDomainTopology().getVertex(label);
+                  //Set the vertex into the node
+                  ((MeshfreeNode) node).setVertex(vertex);
+                  //Set the node into the vertex
+                  vertex.setValue(MeshfreeModel.NODE, node);
+                }
+              }
             }
 
             //The <InfluenceDomain>
@@ -863,6 +1056,73 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
   }
 
+  public void fillIntegrationCellsVerticesListFromFile(OMElement omElement, String ns) {
+	  try {
+
+		  OMElement xmlElement;
+		  String text;
+		  
+	      //Read the <IntegrationDomainsList>
+	      OMElement elmVerticesList = omElement.getFirstChildWithName(
+	    		  new QName(ns, "IntegrationCellsVerticesList"));
+	      if (!(elmVerticesList == null)) {
+
+	        //Iterator for the <Vertex>
+	        @SuppressWarnings("unchecked")
+			Iterator<OMElement> verticesIterator = elmVerticesList.getChildElements();
+	        while (verticesIterator.hasNext()) {
+	        	//This <IntegrationDomain>
+	            OMElement elmVertex = verticesIterator.next();
+	            if (!(elmVertex == null) && elmVertex.getLocalName().trim().equals("Vertex")) {
+
+	            	//The label
+	                String label = elmVertex.getAttributeValue(new QName(null, "label")).trim();
+	                //The <Coord>
+	                xmlElement = elmVertex.getFirstChildWithName(new QName(ns, "Coord"));
+	                IPoint3d coord = null;
+	                if (!(xmlElement == null)) {
+	                  text = xmlElement.getText().trim();
+	                  coord = new IPoint3d();
+	                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+	                  coord.setX(Double.parseDouble(stk.nextToken()));
+	                  coord.setY(Double.parseDouble(stk.nextToken()));
+	                  if (stk.hasMoreTokens()) {
+	                    coord.setZ(Double.parseDouble(stk.nextToken()));
+	                  }
+	                } //End of <Coord>	
+	                IntegrationCellVertex vertex = new IntegrationCellVertex(label, coord); 	
+	                
+	                xmlElement = elmVertex.getFirstChildWithName(new QName(ns, "ContainingVertex"));
+	                if (!(xmlElement == null)) {
+	                	String vertexId = xmlElement.getText().trim();
+	                	Vertex containingVertex = this.discreteModel.getDomainTopology().getVertex(vertexId);
+	                	vertex.setContainingVertex(containingVertex);
+	                }
+	                xmlElement = elmVertex.getFirstChildWithName(new QName(ns, "ContainingFace"));
+	                if (!(xmlElement == null)) {
+	                	String faceId = xmlElement.getText().trim();
+	                	Face containingFace = this.discreteModel.getDomainTopology().getFace(faceId);
+	                	vertex.setContainingFace(containingFace);
+	                }
+	                xmlElement = elmVertex.getFirstChildWithName(new QName(ns, "ContainingEdge"));
+	                if (!(xmlElement == null)) {
+	                	String edgeId = xmlElement.getText().trim();
+	                	Edge containingEdge = this.discreteModel.getDomainTopology().getEdge(edgeId);
+	                	vertex.setContainingEdge(containingEdge);
+	                }
+	                
+	                this.discreteModel.addIntegrationCellsVertex(vertex);
+	            }
+	            
+	        }//End while over vertices
+	      }
+	      
+	            
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+  }
+  
   /**
    * Fills the list of integration domains from the input file.
    * @param omElement the child of the XML containing the integration domains list
@@ -881,6 +1141,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     double[] outwardNormal;
     ConstitutiveModel cm;
     AnalysisModel am;
+    String integrationDomainConstitutiveModel = "";
 
     try {
 
@@ -920,6 +1181,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                   text = xmlElement.getText().trim();
                   ((EdgeBasedSmoothingDomain) intDom).setEdge(this.discreteModel.getDomainTopology().getEdge(text));
                 }
+              } else if (intDom instanceof CellBasedSmoothingDomain) {
+                //The <Face>
+                xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Face"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  ((CellBasedSmoothingDomain) intDom).setFace(this.discreteModel.getDomainTopology().getFace(text));
+                }
               }
 
               //The <Degeneration>
@@ -933,15 +1201,19 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "AnalysisModel"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
-                am = AnalysisModel.createInstance(text);
-                ((SmoothingDomain) intDom).setAnalysisModel(am);
+                if (this.discreteModel.getAnalysisModel(text) == null) {
+                	this.discreteModel.add(AnalysisModel.createInstance(text));
+                }
+                ((SmoothingDomain) intDom).setAnalysisModel(
+                		this.discreteModel.getAnalysisModel(text));
               }
 
               //The <ConstitutiveModel>
               xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
               if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                cm = ConstitutiveModel.createInstance(text, this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName());
+            	  integrationDomainConstitutiveModel = xmlElement.getText().trim();
+                cm = ConstitutiveModel.createInstance(integrationDomainConstitutiveModel, 
+                		((SmoothingDomain) intDom).getAnalysisModel().getClass().getSimpleName());
                 ((SmoothingDomain) intDom).setConstitutiveModel(cm);
               }
 
@@ -964,10 +1236,20 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "SupportNodesStrategy"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              intDom.setSupportNodesStrategy(text);
+              intDom.setSupportNodesStrategy(this.discreteModel.getSupportNodesStrategy(text));
+//              intDom.setSupportNodesStrategy(text);
             } else {
-              intDom.setSupportNodesStrategy("default");
+              intDom.setSupportNodesStrategy(this.discreteModel.getSupportNodesStrategy("default"));
             } //End of <IntegrationOrder>
+            
+            //The <ShapeFunction>
+            xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "ShapeFunction"));
+            if (!(xmlElement == null)) {
+            	text = xmlElement.getText().trim();
+            	intDom.setShapeFunction(this.discreteModel.getShapeFunction(text));
+            } else {
+            	intDom.setShapeFunction(this.discreteModel.getShapeFunction("default"));
+            }//End of <ShapeFunction>
 
             //The <Values>
             xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Values"));
@@ -1010,17 +1292,23 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                     am = AnalysisModel.createInstance(text);
                     intCell.setAnalysisModel(am);
                     this.discreteModel.add(am);
-                  } //End of <AnalysisModel>
+                  } else if (intDom instanceof SmoothingDomain) {
+                	intCell.setAnalysisModel(((SmoothingDomain) intDom).getAnalysisModel());  
+                  }//End of <AnalysisModel>
 
                   //The <ConstitutiveModel>
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
                   if (!(xmlElement == null)) {
                     text = xmlElement.getText().trim();
                     cm = ConstitutiveModel.createInstance(text, 
-                        this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName());
+                        intCell.getAnalysisModel().getClass().getSimpleName());
                     intCell.setConstitutiveModel(cm);
                     this.discreteModel.add(cm);
-                  } //End of <ConstitutiveModel>
+                  } else if (intDom instanceof SmoothingDomain) {
+                	  cm = ConstitutiveModel.createInstance(integrationDomainConstitutiveModel, 
+                              intCell.getAnalysisModel().getClass().getSimpleName());
+                	  intCell.setConstitutiveModel(cm);
+                  }//End of <ConstitutiveModel>
 
                   //The <Degeneration>
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Degeneration"));
@@ -1038,29 +1326,57 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Face"));
                   if (!(xmlElement == null)) {
                     text = xmlElement.getText().trim();
-                    intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE_ID, text);
+                    Face face = this.getDiscreteModel().getDomainTopology().getFace(text);
+                    intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE, face);
+                  } //End of the <Face>
+                  //The <Edge>
+                  xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Edge"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    Edge edge = this.getDiscreteModel().getDomainTopology().getEdge(text);
+                    intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.EDGE, edge);
                   } //End of the <Face>
 
                   //The <Incidence>
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Incidence"));
                   if (!(xmlElement == null)) {
-                    //Iterator over the points of the incidence
-                    Iterator<OMElement> incidenceIterator = xmlElement.getChildElements();
-                    while (incidenceIterator.hasNext()) {
-                      OMElement elmPoint = incidenceIterator.next();
-                      if (!(elmPoint == null) && elmPoint.getLocalName().trim().equals("Point")) {
-                        point = new IPoint3d();
-                        text = elmPoint.getText().trim();
-                        StringTokenizer stk = new StringTokenizer(text, " ");
-                        point.setX(Double.parseDouble(stk.nextToken()));
-                        point.setY(Double.parseDouble(stk.nextToken()));
-                        if (stk.hasMoreTokens()) {
-                          point.setZ(Double.parseDouble(stk.nextToken()));
-                        }
-                        intCell.addVertex(point);
-                      }
-                    }
-
+                	  
+                	  if (!(xmlElement.getFirstChildWithName(new QName(ns, "Point")) == null)) {
+                		  /*
+                		   * Previous xml format, where the incidence of the integration cells 
+                		   * was entered directly as coordinates. Maintained for backwards 
+                		   * compatibility with existent input files.
+                		   */
+                		  int vertexLabelCounter = 0;
+                		  Iterator<OMElement> incidenceIterator = xmlElement.getChildElements();
+                          while (incidenceIterator.hasNext()) {
+                            OMElement elmPoint = incidenceIterator.next();
+                            if (!(elmPoint == null) && elmPoint.getLocalName().trim().equals("Point")) {
+                              point = new IPoint3d();
+                              text = elmPoint.getText().trim();
+                              StringTokenizer stk = new StringTokenizer(text, " ");
+                              point.setX(Double.parseDouble(stk.nextToken()));
+                              point.setY(Double.parseDouble(stk.nextToken()));
+                              if (stk.hasMoreTokens()) {
+                                point.setZ(Double.parseDouble(stk.nextToken()));
+                              }
+                              vertexLabelCounter++;
+                              IntegrationCellVertex vertex = new IntegrationCellVertex(
+                            		  String.valueOf(vertexLabelCounter), point);
+                              intCell.addVertex(vertex);
+                            }
+                          }  
+                	  } else {
+                		  text = xmlElement.getText().trim();
+                		  StringTokenizer stk = new StringTokenizer(text, " ");
+                		  while (stk.hasMoreTokens()) {
+                			  IntegrationCellVertex vertex = this.discreteModel.
+                					  getIntegrationCellsVertex(stk.nextToken());
+                			  intCell.addVertex(vertex);
+                		  }
+                	  }
+                	  
+                	  
                   } //End of the <Incidence>
 
                   //The <CellValues>
@@ -1172,6 +1488,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                   DiscretePointValue discretePointValue = new DiscretePointValue();
                   discretePointValue.setNature(DiscreteDomainValue.POINT_DUAL_VARIABLE);
                   pv = new PointValue();
+                  
+                  //The <ShapeFunction>
+                  if (!(xmlElement.getFirstChildWithName(new QName(ns, "ShapeFunction")) == null)) {
+                	  text = xmlElement.getFirstChildWithName(new QName(ns, "ShapeFunction")).getText().trim();
+                	  discretePointValue.setShapeFunction(this.discreteModel.getShapeFunction(text));
+                  } else {
+                	  discretePointValue.setShapeFunction(this.discreteModel.getShapeFunction("default"));
+                  }
 
                   //The <Point>
                   if (!(xmlElement.getFirstChildWithName(new QName(ns, "Point")) == null)) {
@@ -1223,6 +1547,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                   //Initialization of the DiscreteLineValue
                   DiscreteLineValue discreteLineValue = new DiscreteLineValue();
                   discreteLineValue.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
+                  
 
                   //The integration order
                   text = xmlElement.getAttributeValue(new QName(null, "intOrd")).trim();
@@ -1233,6 +1558,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                     intOrder[i] = Integer.parseInt(stk.nextToken());
                   }
                   discreteLineValue.setIntegrationOrder(intOrder);
+                  
+                  //The <ShapeFunction>
+                  if (!(xmlElement.getFirstChildWithName(new QName(ns, "ShapeFunction")) == null)) {
+                	  text = xmlElement.getFirstChildWithName(new QName(ns, "ShapeFunction")).getText().trim();
+                	  discreteLineValue.setShapeFunction(this.discreteModel.getShapeFunction(text));
+                  } else {
+                	  discreteLineValue.setShapeFunction(this.discreteModel.getShapeFunction("default"));
+                  }
 
                   //The iterator over the <PointLoad> elements
                   Iterator<OMElement> pointValueIterator = xmlElement.getChildElements();
@@ -1373,7 +1706,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     //Initialization of the child for the discrete model
     this.elmDiscreteModel = fac.createOMElement("DiscreteModel", Persistence.getOmNs());
-    elmDiscreteModel.addAttribute("model", this.discreteModel.getClass().getSimpleName(), null);
+    elmDiscreteModel.addAttribute("class", this.discreteModel.getClass().getSimpleName(), null);
     Persistence.getRoot().addChild(elmDiscreteModel);
 
     //Fill the <DiscreteModelParameters>
@@ -1396,9 +1729,16 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     //Fill the <NodesList>
     this.fillFileFromNodesInputData();
+    
+  //Fill the <IntegrationCellsVerticesList>
+    this.fillFileFromIntegrationCellsVerticesInputData();
 
     //Fill the <IntegrationDomainsList>
     this.fillFileFromIntegrationDomainsInputData();
+    
+    if (this.discreteModel instanceof CoupledSmoothedPimMeshfreeFemModel || this.discreteModel instanceof CoupledMeshfreeFemModel) {
+      this.fillFileFromElementsInputData();
+    }
 
     //Fill the <RestraintList>
     this.fillFileFromRestraints();
@@ -1431,19 +1771,23 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     this.elmDiscreteModelParameters = Persistence.getFac().createOMElement("DiscreteModelParameters", Persistence.getOmNs());
 
-    //Fill the <ShapeFunction>
+    //Fill the <ShapeFunctionsList>
+    OMElement elmShapeFunctionsList = Persistence.getFac().createOMElement("ShapeFunctionsList", Persistence.getOmNs());
+    
+    for (MeshfreeShape shape : this.getDiscreteModel().getShapeFunctions()) {
     OMElement elmShape = Persistence.getFac().createOMElement("ShapeFunction", Persistence.getOmNs());
-    elmShape.addAttribute("type", this.getDiscreteModel().getShape().getClass().getSimpleName(), null);
+    elmShape.addAttribute("type", shape.getClass().getSimpleName(), null);
+    elmShape.addAttribute("label", shape.getLabel(), null);
 
     //Fill the <BasisFunctions>
     OMElement elmBasisFunc = Persistence.getFac().createOMElement("BasisFunctions", Persistence.getOmNs());
-    elmBasisFunc.addAttribute("type", this.getDiscreteModel().getShape().getBasisFunction().getClass().getSimpleName(), null);
+    elmBasisFunc.addAttribute("type", shape.getBasisFunction().getClass().getSimpleName(), null);
     elmShape.addChild(elmBasisFunc);
 
     //Fill the <RadialFunction>
-    if (this.getDiscreteModel().getShape().getBasisFunction() instanceof RadialBasisFunctions) {
+    if (shape.getBasisFunction() instanceof RadialBasisFunctions) {
       OMElement elmRadialFunction = Persistence.getFac().createOMElement("RadialFunction", Persistence.getOmNs());
-      RadialFunction rf = ((RadialBasisFunctions) this.getDiscreteModel().getShape().getBasisFunction()).getRf();
+      RadialFunction rf = ((RadialBasisFunctions) shape.getBasisFunction()).getRf();
       elmRadialFunction.addAttribute("type", rf.getClass().getSimpleName(), null);
 
       //Fill the parameters of the MultiquadricRf
@@ -1475,47 +1819,55 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     elmShape.addChild(elmBasisFunc);
 
     //Fill the <PolynomialReproduction>
-    if (this.getDiscreteModel().getShape() instanceof RPimPolyReproductionShape) {
+    if (shape instanceof RPimPolyReproductionShape) {
       OMElement elmPolynomialRep = Persistence.getFac().createOMElement("PolynomialReproduction", Persistence.getOmNs());
       //Fill the <PolynomialBasisFunction>
       OMElement elmPolynomialBasis = Persistence.getFac().createOMElement("PolynomialBasisFunction", Persistence.getOmNs());
-      elmPolynomialBasis.addChild(Persistence.getFac().createOMText(((RPimPolyReproductionShape) this.getDiscreteModel().getShape()).getPolynomialBasis().getClass().getSimpleName()));
+      elmPolynomialBasis.addChild(Persistence.getFac().createOMText(((RPimPolyReproductionShape) shape).getPolynomialBasis().getClass().getSimpleName()));
       elmPolynomialRep.addChild(elmPolynomialBasis);
       //Fill the <NumberPolynomialTerms> 
       OMElement elmNumberPolyTerms = Persistence.getFac().createOMElement("NumberPolynomialTerms", Persistence.getOmNs());
-      elmNumberPolyTerms.addChild(Persistence.getFac().createOMText(String.valueOf(((RPimPolyReproductionShape) this.getDiscreteModel().getShape()).getNumPolynomialTerms())));
+      elmNumberPolyTerms.addChild(Persistence.getFac().createOMText(String.valueOf(((RPimPolyReproductionShape) shape).getNumPolynomialTerms())));
       elmPolynomialRep.addChild(elmNumberPolyTerms);
 
       elmShape.addChild(elmPolynomialRep);
     }
 
-    this.elmDiscreteModelParameters.addChild(elmShape);
-
-    //Fill the <SupportNodesSelection>
-    OMElement elmSuppNodes = Persistence.getFac().createOMElement("SupportNodesSelection", Persistence.getOmNs());
-    elmSuppNodes.addAttribute("type", this.discreteModel.getSupportNodesStrategy().getClass().getSimpleName(), null);
-    this.elmDiscreteModelParameters.addChild(elmSuppNodes);
-
-    if (this.discreteModel.getSupportNodesStrategy() instanceof InfluenceDomainsStrategy) {
-      OMElement elmInfluenceDomainsList = Persistence.getFac().createOMElement("InfluenceDomainsList", Persistence.getOmNs());
-      Iterator<String> influenceDomainsKeys = this.discreteModel.getInfluenceDomainsList().keySet().iterator();
-      while (influenceDomainsKeys.hasNext()) {
-        String label = influenceDomainsKeys.next();
-        InfluenceDomain influenceDomain = this.getDiscreteModel().getInfluenceDomainsList().get(label);
-
-        OMElement elmInfluenceDomain = Persistence.getFac().createOMElement("InfluenceDomain", Persistence.getOmNs());
-        elmInfluenceDomain.addAttribute("type", influenceDomain.getClass().getSimpleName(), null);
-        elmInfluenceDomain.addAttribute("label", label, null);
-
-        if (influenceDomain instanceof Radial) {
-          OMElement elmRadius = Persistence.getFac().createOMElement("Radius", Persistence.getOmNs());
-          elmRadius.addChild(Persistence.getFac().createOMText(String.valueOf(fmt.format(((Radial) influenceDomain).getRadius()))));
-          elmInfluenceDomain.addChild(elmRadius);
-        }
-        elmInfluenceDomainsList.addChild(elmInfluenceDomain);
-      }
-      elmSuppNodes.addChild(elmInfluenceDomainsList);
+    elmShapeFunctionsList.addChild(elmShape);
     }
+    this.elmDiscreteModelParameters.addChild(elmShapeFunctionsList);
+
+    //Fill the <SupportNodesStrategiesList>
+    OMElement elmSuppNodesStrategies = Persistence.getFac().createOMElement("SupportNodesStrategiesList", Persistence.getOmNs());
+    for (Map.Entry<String, SupportNodesStrategy> entry : this.discreteModel.getSupportNodesStrategiesList().entrySet()) {
+    	OMElement elmSuppNodes = Persistence.getFac().createOMElement("SupportNodesSelection", Persistence.getOmNs());
+    	//TODO FINIRE
+    	elmSuppNodes.addAttribute("type", entry.getValue().getClass().getSimpleName(), null);
+    	elmSuppNodes.addAttribute("label", entry.getKey(), null);
+    	elmSuppNodesStrategies.addChild(elmSuppNodes);
+
+    	if (this.discreteModel.getSupportNodesStrategy() instanceof InfluenceDomainsStrategy) {
+    		OMElement elmInfluenceDomainsList = Persistence.getFac().createOMElement("InfluenceDomainsList", Persistence.getOmNs());
+    		Iterator<String> influenceDomainsKeys = this.discreteModel.getInfluenceDomainsList().keySet().iterator();
+    		while (influenceDomainsKeys.hasNext()) {
+    			String label = influenceDomainsKeys.next();
+    			InfluenceDomain influenceDomain = this.getDiscreteModel().getInfluenceDomainsList().get(label);
+
+    			OMElement elmInfluenceDomain = Persistence.getFac().createOMElement("InfluenceDomain", Persistence.getOmNs());
+    			elmInfluenceDomain.addAttribute("type", influenceDomain.getClass().getSimpleName(), null);
+    			elmInfluenceDomain.addAttribute("label", label, null);
+
+    			if (influenceDomain instanceof Radial) {
+    				OMElement elmRadius = Persistence.getFac().createOMElement("Radius", Persistence.getOmNs());
+    				elmRadius.addChild(Persistence.getFac().createOMText(String.valueOf(fmt.format(((Radial) influenceDomain).getRadius()))));
+    				elmInfluenceDomain.addChild(elmRadius);
+    			}
+    			elmInfluenceDomainsList.addChild(elmInfluenceDomain);
+    		}
+    		elmSuppNodes.addChild(elmInfluenceDomainsList);
+    	}
+    }
+    this.elmDiscreteModelParameters.addChild(elmSuppNodesStrategies);
 
     this.elmDiscreteModel.addChild(this.elmDiscreteModelParameters);
 
@@ -3402,7 +3754,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
         //Constitutive model
         OMElement elmConstMod = fac.createOMElement("ConstitutiveModel", Persistence.getOmNs());
-        elmConstMod.addChild(fac.createOMText(((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL)).getClass().getSimpleName()));
+        elmConstMod.addChild(fac.createOMText(((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL)).getLabel()));
+//        elmConstMod.addChild(fac.createOMText(((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL)).getClass().getSimpleName()));
         elmFace.addChild(elmConstMod);
 
         //Degeneration
@@ -3618,6 +3971,60 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
   }
 
+  public void fillFileFromIntegrationCellsVerticesInputData() {
+	  try {
+	      // Creating formator
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+	      fmt.applyPattern("0.000000000000000000E00");
+
+	      // All the objects which will be serializes are referenced here
+	      OMFactory fac = Persistence.getFac();
+
+	      //Creating the child <IntegrationCellsVerticesList>
+	      OMElement elmIntegrationCellsVerticesList = fac.createOMElement("IntegrationCellsVerticesList", Persistence.getOmNs());
+	      this.elmDiscreteModel.addChild(elmIntegrationCellsVerticesList);
+
+	      //Create each <Vertex>
+	      for (IntegrationCellVertex vertex : this.discreteModel.getIntegrationCellsVertices()) {
+	    	  OMElement elmVertex = fac.createOMElement("Vertex", Persistence.getOmNs());
+	    	  elmVertex.addAttribute("label", vertex.getLabel(), null);
+	    	  
+	    	  // Creating <Coord>
+	          OMElement elmCoord = fac.createOMElement("Coord", Persistence.getOmNs());
+	          elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(vertex.getPoint().getX()))));
+	          elmCoord.addChild(fac.createOMText(" "));
+	          elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(vertex.getPoint().getY()))));
+	          elmCoord.addChild(fac.createOMText(" "));
+	          elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(vertex.getPoint().getZ()))));
+	          elmVertex.addChild(elmCoord);
+	          
+	          //Adding the object where the vertex lies on
+	          if (vertex.getContainingVertex() != null) {
+	        	  OMElement elmContainingVertex = fac.createOMElement("ContainingVertex", Persistence.getOmNs());
+	        	  elmContainingVertex.addChild(fac.createOMText(vertex.getContainingVertex().getId()));
+	        	  elmVertex.addChild(elmContainingVertex);
+	          }
+	          if (vertex.getContainingFace() != null) {
+	        	  OMElement elmContainingFace = fac.createOMElement("ContainingFace", Persistence.getOmNs());
+	        	  elmContainingFace.addChild(fac.createOMText(vertex.getContainingFace().getId()));
+	        	  elmVertex.addChild(elmContainingFace);
+	          }
+	          if (vertex.getContainingEdge() != null) {
+	        	  OMElement elmContainingEdge = fac.createOMElement("ContainingEdge", Persistence.getOmNs());
+	        	  elmContainingEdge.addChild(fac.createOMText(vertex.getContainingEdge().getId()));
+	        	  elmVertex.addChild(elmContainingEdge);
+	          }
+	    	  
+	    	  elmIntegrationCellsVerticesList.addChild(elmVertex);
+	      }
+	    } catch (Exception e) {
+	      System.out.println("Error fill file from integration domains input data!");
+	    }
+  }
+  
   /**
    * Fill the list of integration domains.
    */
@@ -3665,6 +4072,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             elmIntDom.addChild(elmNode);
           } 
 
+          if (intDom instanceof CellBasedSmoothingDomain) {
+            //Create the <Fece>
+            OMElement elmNode = fac.createOMElement("Face", Persistence.getOmNs());
+            elmNode.addChild(fac.createOMText(((CellBasedSmoothingDomain) intDom).getFace().getId()));
+            elmIntDom.addChild(elmNode);
+          } 
+
           //Create the <Degeneration>
           OMElement elmDegeneration = fac.createOMElement("Degeneration", Persistence.getOmNs());
           elmDegeneration.addChild(fac.createOMText(((SmoothingDomain) intDom).getDg().getOriginalLabel()));
@@ -3689,6 +4103,16 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           elmIntOrd.addChild(fac.createOMText(" "));
         }
         elmIntDom.addChild(elmIntOrd);
+        
+        //Set the shape function
+        OMElement elmShapeFunction = fac.createOMElement("ShapeFunction", Persistence.getOmNs());
+        elmShapeFunction.addChild(fac.createOMText(intDom.getShapeFunction().getLabel()));
+        elmIntDom.addChild(elmShapeFunction);
+        
+        //Set the support nodes selection scheme
+        OMElement elmSupportNodesScheme = fac.createOMElement("SupportNodesStrategy", Persistence.getOmNs());
+        elmSupportNodesScheme.addChild(fac.createOMText(intDom.getSupportNodesStrategy().getLabel()));
+        elmIntDom.addChild(elmSupportNodesScheme);
 
         //Set the values
         if (!intDom.getValues().isEmpty()) {
@@ -3722,38 +4146,36 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           elmCellType.addChild(fac.createOMText(intCell.getClass().getSimpleName()));
           elmIntCell.addChild(elmCellType);
 
-          //Set the <AnalysisModel>
-          OMElement elmAnMod = fac.createOMElement("AnalysisModel", Persistence.getOmNs());
-          elmAnMod.addChild(fac.createOMText(intCell.getAnalysisModel().getClass().getSimpleName()));
-          elmIntCell.addChild(elmAnMod);
+          if (!(intDom instanceof SmoothingDomain)) {
 
-          //Set the <ConstitutiveModel>
-          OMElement elmConstMod = fac.createOMElement("ConstitutiveModel", Persistence.getOmNs());
-          elmConstMod.addChild(fac.createOMText(intCell.getConstitutiveModel().getClass().getSimpleName()));
-          elmIntCell.addChild(elmConstMod);
+        	  //Set the <AnalysisModel>
+        	  OMElement elmAnMod = fac.createOMElement("AnalysisModel", Persistence.getOmNs());
+        	  elmAnMod.addChild(fac.createOMText(intCell.getAnalysisModel().getClass().getSimpleName()));
+        	  elmIntCell.addChild(elmAnMod);
 
-          //Set the <Degeneration>
-          OMElement elmDeg = fac.createOMElement("Degeneration", Persistence.getOmNs());
-          elmDeg.addChild(fac.createOMText(intCell.getDegenerations().get(0).getOriginalLabel()));
-          elmIntCell.addChild(elmDeg);
+        	  //Set the <ConstitutiveModel>
+        	  OMElement elmConstMod = fac.createOMElement("ConstitutiveModel", Persistence.getOmNs());
+        	  elmConstMod.addChild(fac.createOMText(intCell.getConstitutiveModel().getLabel()));
+        	  //          elmConstMod.addChild(fac.createOMText(intCell.getConstitutiveModel().getClass().getSimpleName()));
+        	  elmIntCell.addChild(elmConstMod);
+
+        	  //Set the <Degeneration>
+        	  OMElement elmDeg = fac.createOMElement("Degeneration", Persistence.getOmNs());
+        	  elmDeg.addChild(fac.createOMText(intCell.getDegenerations().get(0).getOriginalLabel()));
+        	  elmIntCell.addChild(elmDeg);
+          }
 
           //Set the <Incidence>
           OMElement elmIncidence = fac.createOMElement("Incidence", Persistence.getOmNs());
           elmIntCell.addChild(elmIncidence);
           //Loop over the points defining the incidence
-          ListIterator<IPoint3d> incidencePoints = intCell.getIncidence().listIterator();
-          IPoint3d point;
-          while (incidencePoints.hasNext()) {
-            point = incidencePoints.next();
-            //Create each <Point>
-            OMElement elmPoint = fac.createOMElement("Point", Persistence.getOmNs());
-            elmIncidence.addChild(elmPoint);
-            fmt.applyPattern("0.000000000000000000E00");
-            elmPoint.addChild(fac.createOMText(String.valueOf(fmt.format(point.getX()))));
-            elmPoint.addChild(fac.createOMText(" "));
-            elmPoint.addChild(fac.createOMText(String.valueOf(fmt.format(point.getY()))));
-            elmPoint.addChild(fac.createOMText(" "));
-            elmPoint.addChild(fac.createOMText(String.valueOf(fmt.format(point.getZ()))));    
+          ListIterator<IntegrationCellVertex> vertices = intCell.getIncidence().listIterator();
+          while (vertices.hasNext() ) {
+        	  IntegrationCellVertex vertex = vertices.next();
+        	  elmIncidence.addChild(fac.createOMText(vertex.getLabel()));
+        	  if (vertices.hasNext()) {
+        		  elmIncidence.addChild(fac.createOMText(" "));
+        	  }
           }
 
           //Set the <CellValues>
@@ -3773,11 +4195,19 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             }
           } //End of <CellValues>
 
-          //Set the <Face>
-          if (intCell.getDegenerations().get(0).getMeshFreeValues().containsKey(Degeneration.FACE_ID)) {
+          //Set the <Face> where the integration cell lies in
+          if (intCell.getDegenerations().get(0).getMeshFreeValues().containsKey(Degeneration.FACE)) {
             OMElement elmFace = fac.createOMElement("Face", Persistence.getOmNs());
             elmIntCell.addChild(elmFace);
-            elmFace.addChild(fac.createOMText((String) intCell.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.FACE_ID)));
+            elmFace.addChild(fac.createOMText(((Face) intCell.getDegenerations().get(0).getMeshFreeValues()
+            		.get(Degeneration.FACE)).getId()));
+          } //End of the <Face>
+          //Set the <Edge> where the integration cell lies on
+          if (intCell.getDegenerations().get(0).getMeshFreeValues().containsKey(Degeneration.EDGE)) {
+            OMElement elmFace = fac.createOMElement("Edge", Persistence.getOmNs());
+            elmIntCell.addChild(elmFace);
+            elmFace.addChild(fac.createOMText(((Edge) intCell.getDegenerations().get(0).getMeshFreeValues()
+            		.get(Degeneration.EDGE)).getId()));
           } //End of the <Face>
 
         } //End loop over integration cells
@@ -4071,6 +4501,191 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
   }
 
+  /**
+   * This Method fill a xml file with nodes output data.
+   */
+  public void fillFileFromElementsInputData() {
+    try {
+      // Creating formator
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+
+      // All the objects which will be serializes are referenced here
+      OMFactory fac = Persistence.getFac();
+
+      Element elm;
+
+      // ***ELEMENTS TREE***
+
+      // Creating element "ElementList"
+      OMElement elmElementList = fac.createOMElement("ElementList", Persistence.getOmNs());
+      elmDiscreteModel.addChild(elmElementList);
+
+      // Creating elements "Element"
+      ListIterator<Element> elms = this.discreteModel.getElementsList().listIterator();
+      while (elms.hasNext()) {
+        // elm = elms.next();
+        // OMElement elmElement = fac.createOMElement("Element",
+        // omNs);
+        // if (elm instanceof FrameElement) {
+        // String auxShape = elm.getShape().getClass().getSimpleName();
+        // //INCLUSAO!
+        // elmElement.addAttribute("class", "" + elm.getClass().getSimpleName()
+        // + "." + auxShape, null); //INCLUSAO!
+        // //elmElement.addAttribute("class", "" +
+        // elm.getClass().getSimpleName(), null); //EXCLUSAO!
+        // } else {
+        // if (model instanceof BemModel && ((BemElement) elm).isInternal()) {
+        // elmElement.addAttribute("class", "" +
+        // elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" +
+        // "." + elm.getShape().getClass().getSimpleName(), null);
+        // } else {
+        // elmElement.addAttribute("class", "" +
+        // elm.getClass().getSuperclass().getSimpleName() + "." +
+        // elm.getClass().getSimpleName() + "." +
+        // elm.getShape().getClass().getSimpleName(), null);
+        // }
+        // }
+
+        elm = elms.next();
+        OMElement elmElement = fac.createOMElement("Element", Persistence.getOmNs());
+        String auxShape = elm.getShape().getClass().getSimpleName(); // T3
+        String auxClass = elm.getClass().getSimpleName(); //Triangular
+        String auxSuperClass = elm.getClass().getSuperclass().getSimpleName(); //ParametricElement
+        elmElement.addAttribute("class", "" + auxSuperClass + "." + auxClass + "." + auxShape , null);
+        elmElement.addAttribute("label", "" + elm.getLabel(), null);
+        if (elm.getInfo() != null) {
+          elmElement.addAttribute("info", "" + elm.getInfo(), null);
+        }
+        elmElementList.addChild(elmElement);
+
+        // Creating element "Incidence"
+        OMElement elmIncidence = fac.createOMElement("Incidence", Persistence.getOmNs());
+        ListIterator<ElementNode> elementNodes = elm.getIncidence().listIterator();
+        while (elementNodes.hasNext()) {
+          ElementNode en = elementNodes.next();
+          elmIncidence.addChild(fac.createOMText(String.valueOf(en.getNode().getLabel())));
+          if (elementNodes.hasNext()) {
+            elmIncidence.addChild(fac.createOMText(" "));
+          }
+          elmElement.addChild(elmIncidence);
+        }
+
+        // Creating element "AnalysisModel"
+        OMElement elmElementAnalysisModel = fac.createOMElement("AnalysisModel", Persistence.getOmNs());
+        elmElementAnalysisModel.addChild(fac.createOMText(elm.getAnalysisModel().getLabel()));
+        elmElement.addChild(elmElementAnalysisModel);
+
+        // Creating element "ProblemDriver"
+        OMElement elmElementProblemDriver = fac.createOMElement("ProblemDriver", Persistence.getOmNs());
+        elmElementProblemDriver.addChild(fac.createOMText(elm.getProblemDriver().getLabel()));
+        elmElement.addChild(elmElementProblemDriver);
+
+        // Creating DOM element "IntegrationOrder"
+        if (elm instanceof ParametricElement) {
+          int[] io = ((ParametricElement) elm).getIntegrationOrder();
+          if (io[0] != 0) {
+            OMElement elmIntegOrder = fac.createOMElement("IntegrationOrder", Persistence.getOmNs());
+            for (int i = 0; i < io.length; i++) {
+              elmIntegOrder.addChild(fac.createOMText(String.valueOf(io[i])));
+              if (i != io.length - 1) {
+                elmIntegOrder.addChild(fac.createOMText(" "));
+              }
+            }
+            elmElement.addChild(elmIntegOrder);
+          }
+        }
+
+        if (!(elm.getConstitutiveModel() == null)) {
+          // Creating element "ConstitutiveModel"
+          OMElement elmElementConstitutiveModel = fac.createOMElement("ConstitutiveModel", Persistence.getOmNs());
+          elmElementConstitutiveModel.addChild(fac.createOMText(elm.getConstitutiveModel().getLabel()));
+          elmElement.addChild(elmElementConstitutiveModel);
+        }
+
+        // Creating element "ElementNodeValues"
+        OMElement elmNodeValues = fac.createOMElement("ElementNodeValues", Persistence.getOmNs());
+        boolean existsElementNodeValues = false;
+        Iterator<ElementNode> enIter = elm.getIncidence().iterator();
+        while (enIter.hasNext()) {
+          ElementNode en = enIter.next();
+
+          // Creating element "Liberations"
+          if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
+            existsElementNodeValues = true;
+            OMElement elmLiberations = fac.createOMElement("Liberations", Persistence.getOmNs());
+            elmLiberations.addAttribute("node", "" + en.getLabel(), null);
+            PointValues pv = en.getElementNodeValues(ElementNode.LIBERATIONS);
+            for (int i = 0; i < pv.getSize(); i++) {
+              elmLiberations.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
+              if (i != pv.getSize() - 1) {
+                elmLiberations.addChild(fac.createOMText(" "));
+              }
+            }
+            elmNodeValues.addChild(elmLiberations);
+          }
+
+          // Creating element "ElmPreDisplacements"
+          if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+            existsElementNodeValues = true;
+            OMElement elmElmPreDispl = fac.createOMElement("ElmPreDisplacements", Persistence.getOmNs());
+            elmElmPreDispl.addAttribute("node", "" + en.getLabel(), null);
+            PointValues pv = en.getElementNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE);
+            for (int i = 0; i < pv.getSize(); i++) {
+              elmElmPreDispl.addChild(fac.createOMText(String.valueOf(pv.getDoublePointValue(i))));
+              if (i != pv.getSize() - 1) {
+                elmElmPreDispl.addChild(fac.createOMText(" "));
+              }
+            }
+            elmNodeValues.addChild(elmElmPreDispl);
+          }
+
+        }
+        if (existsElementNodeValues) {
+          elmElement.addChild(elmNodeValues);
+        }
+
+        // Creating element "TractionPrescribed"
+        OMElement elmTractionPrescribed = fac.createOMElement("TractionPrescribed", Persistence.getOmNs());
+        boolean existsTractionPrescribed = false;
+        Iterator<ElementNode> enTpIter = elm.getIncidence().iterator();
+        while (enTpIter.hasNext()) {
+          ElementNode en = enTpIter.next();
+
+          // Creating element "ElmBemNode"
+          if (en.elementNodeValuesContainsKey(ElementNode.TRACTION_PRESCRIBED)) {
+            existsTractionPrescribed = true;
+            OMElement elmBemNodeTractionPrescribed = fac.createOMElement("ElmBemNode", Persistence.getOmNs());
+            elmBemNodeTractionPrescribed.addAttribute("BemNode", "" + en.getLabel(), null);
+            PointValues pv = en.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED);
+            for (int i = 0; i < pv.getSize(); i++) {
+              elmBemNodeTractionPrescribed.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
+              if (i != pv.getSize() - 1) {
+                elmBemNodeTractionPrescribed.addChild(fac.createOMText(" "));
+              }
+            }
+            elmTractionPrescribed.addChild(elmBemNodeTractionPrescribed);
+          }
+        }
+        if (existsTractionPrescribed) {
+          elmElement.addChild(elmTractionPrescribed);
+        }
+
+        // Creating element "ElmDegenerations"
+        OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", Persistence.getOmNs());
+        elmElmDegenerations.addChild(fac.createOMText(elm.getDegenerations().get(0).getOriginalLabel()));
+        elmElement.addChild(elmElmDegenerations);
+      }
+      // End of creating elements "Element"
+
+    } catch (Exception e) {
+      System.out.println("Error fill file from elements input data!");
+    }
+  }
+  
+  
   /**
    * Fill the XML file using the analysis output data.
    */
@@ -4376,8 +4991,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     //Fill the elements (background mesh) list
     this.fillCsvTriangulationFromInputData();
 
+    //Fill the integration cells vertices list
+    this.fillCsvIntegrationCellsVerticesListFromInputData();
+    
     //Fill the integration domains list
     this.fillCsvIntegrationDomainsListFromInputData();
+    
+    //Fill the finite elements list
+    this.fillCsvFiniteElementsListFromInputData();
 
     //Fill the geometric boundary
     this.fillCsvBoundary();
@@ -4488,71 +5109,86 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       //Setting the header of the file
       String header = "";
       header += "label" + this.COMMA_DELIMITER;
-      header += "x1" + this.COMMA_DELIMITER;
-      header += "y1" + this.COMMA_DELIMITER;
-      header += "z1" + this.COMMA_DELIMITER;
-      header += "x2" + this.COMMA_DELIMITER;
-      header += "y2" + this.COMMA_DELIMITER;
-      header += "z2" + this.COMMA_DELIMITER;
-      header += "x3" + this.COMMA_DELIMITER;
-      header += "y3" + this.COMMA_DELIMITER;
-      header += "z3" + this.NEW_LINE_SEPARATOR;
+      header += "n1" + this.COMMA_DELIMITER;
+      header += "n1" + this.COMMA_DELIMITER;
+      header += "n3" + this.NEW_LINE_SEPARATOR;
 
       //Appending the header
       fileWriter.append(header);
-
-      //Auxiliary variables
-      Loop loop;
-      Face face;
-      HalfEdge hed;
-      IPoint3d vertex;
-
+      
       //Loop over the faces of the triangulation
-      ListIterator<Face> faces = this.discreteModel.getDomainTopology().getFacesList().listIterator();
-      while (faces.hasNext()) {
-        //This face
-        face = faces.next();
-
-        //The label of the face
-        fileWriter.append(face.getId());
-        fileWriter.append(this.COMMA_DELIMITER);
-
-        //The first loop of this face
-        loop = face.getLoopList().getFirst();
-
-        //Cycle over the half-edges of this loop
-        List<HalfEdge> heds = loop.getHalfEdgeList();
-        for (int i = 0; i < heds.size() - 1; i++) {
-          hed = heds.get(i);
-
-          //Reading the vertex of this half-edge
-          vertex = (IPoint3d) hed.getVertex().getValues().get(MeshfreeModel.NODE);
-
-          //Persisting the vertex coordinates
-          fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
+      for (Face face : this.discreteModel.getDomainTopology().getFacesList()) {
+    	  //The label of the face
+          fileWriter.append(face.getId());
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
-          fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
-          fileWriter.append(this.COMMA_DELIMITER);
-
-        } //End loop over the half-edges/vertices
-
-        //Reading the last vertex
-        hed = heds.get(heds.size() - 1);
-
-        //Reading the vertex of this half-edge
-        vertex = hed.getVertex().getCoords();
-
-        //Persisting the vertex coordinates
-        fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
-        fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
-        fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
-        fileWriter.append(this.NEW_LINE_SEPARATOR);
-
-      } //End loop over the faces
+          
+          ListIterator<Vertex> vertices = face.getVertices().listIterator();
+          while (vertices.hasNext()) {
+        	  Vertex vertex = vertices.next();
+        	  Node node = (Node) vertex.getValues().get(MeshfreeModel.NODE);
+        	  fileWriter.append(node.getLabel());
+        	  if (vertices.hasNext()) {
+        		  fileWriter.append(this.COMMA_DELIMITER);
+        	  } else {
+        		  fileWriter.append(this.NEW_LINE_SEPARATOR);
+        	  }
+          }
+          
+      }
+//      
+//
+//      //Auxiliary variables
+//      Loop loop;
+//      Face face;
+//      HalfEdge hed;
+//      IPoint3d vertex;
+//
+//      //Loop over the faces of the triangulation
+//      ListIterator<Face> faces = this.discreteModel.getDomainTopology().getFacesList().listIterator();
+//      while (faces.hasNext()) {
+//        //This face
+//        face = faces.next();
+//
+//        //The label of the face
+//        fileWriter.append(face.getId());
+//        fileWriter.append(this.COMMA_DELIMITER);
+//
+//        //The first loop of this face
+//        loop = face.getLoopList().getFirst();
+//
+//        //Cycle over the half-edges of this loop
+//        List<HalfEdge> heds = loop.getHalfEdgeList();
+//        for (int i = 0; i < heds.size() - 1; i++) {
+//          hed = heds.get(i);
+//
+//          //Reading the vertex of this half-edge
+//          vertex = (IPoint3d) hed.getVertex().getValues().get(MeshfreeModel.NODE);
+//
+//          //Persisting the vertex coordinates
+//          fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
+//          fileWriter.append(this.COMMA_DELIMITER);
+//          fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
+//          fileWriter.append(this.COMMA_DELIMITER);
+//          fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
+//          fileWriter.append(this.COMMA_DELIMITER);
+//
+//        } //End loop over the half-edges/vertices
+//
+//        //Reading the last vertex
+//        hed = heds.get(heds.size() - 1);
+//
+//        //Reading the vertex of this half-edge
+//        vertex = hed.getVertex().getCoords();
+//
+//        //Persisting the vertex coordinates
+//        fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
+//        fileWriter.append(this.COMMA_DELIMITER);
+//        fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
+//        fileWriter.append(this.COMMA_DELIMITER);
+//        fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
+//        fileWriter.append(this.NEW_LINE_SEPARATOR);
+//
+//      } //End loop over the faces
 
       fileWriter.flush();
       fileWriter.close();
@@ -4563,6 +5199,51 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
   }
 
+  public void fillCsvIntegrationCellsVerticesListFromInputData() {
+	  try {
+
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+	      fmt.applyPattern("0.00000000000000E00");
+
+	      //Creates the background cells list file
+	      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationcellsvertices.csv");
+
+	      //Setting the file writer 
+	      FileWriter fileWriter = new FileWriter(file, false);
+
+	      //Setting the header of the file
+	      String header = "";
+	      header += "Vertex" + this.COMMA_DELIMITER;
+	      header += "x" + this.COMMA_DELIMITER;
+	      header += "y" + this.COMMA_DELIMITER;
+	      header += "z" + this.NEW_LINE_SEPARATOR;
+
+	      //Append the header
+	      fileWriter.append(header);
+
+	      for (IntegrationCellVertex vertex : this.getDiscreteModel().getIntegrationCellsVertices()) {
+	    	  fileWriter.append(vertex.getLabel());
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          
+	          fileWriter.append(String.valueOf(fmt.format(vertex.getPoint().getX())));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          fileWriter.append(String.valueOf(fmt.format(vertex.getPoint().getY())));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          fileWriter.append(String.valueOf(fmt.format(vertex.getPoint().getZ())));
+	          fileWriter.append(this.NEW_LINE_SEPARATOR);
+	      }
+
+	      fileWriter.flush();
+	      fileWriter.close();
+
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+  }
+  
   /**
    * Fill a csv file containing the list of integration domains.
    */
@@ -4596,29 +5277,17 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
         if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2) {
           //Set two points for each cell
-          header += "x1" + this.COMMA_DELIMITER;
-          header += "y1" + this.COMMA_DELIMITER;
-          header += "z1" + this.COMMA_DELIMITER;
-          header += "x2" + this.COMMA_DELIMITER;
-          header += "y2" + this.COMMA_DELIMITER;
-          header += "z2" + this.COMMA_DELIMITER;
+          header += "v1" + this.COMMA_DELIMITER;
+          header += "v2" + this.COMMA_DELIMITER;
           header += "nx" + this.COMMA_DELIMITER;
-          header += "ny" + this.COMMA_DELIMITER;
-          header += "Supp Nodes" + this.NEW_LINE_SEPARATOR;
+          header += "ny" + this.NEW_LINE_SEPARATOR;
         }
       } else {
         if (this.getDiscreteModel().getIntegrationDomains().get(0).getIntegrationCells().get(0).getIncidence().size() == 3) {
           //Set three points for each cell
-          header += "x1" + this.COMMA_DELIMITER;
-          header += "y1" + this.COMMA_DELIMITER;
-          header += "z1" + this.COMMA_DELIMITER;
-          header += "x2" + this.COMMA_DELIMITER;
-          header += "y2" + this.COMMA_DELIMITER;
-          header += "z2" + this.COMMA_DELIMITER;
-          header += "x3" + this.COMMA_DELIMITER;
-          header += "y3" + this.COMMA_DELIMITER;
-          header += "z3" + this.COMMA_DELIMITER;
-          header += "Supp Nodes" + this.NEW_LINE_SEPARATOR;
+          header += "v1" + this.COMMA_DELIMITER;
+          header += "v2" + this.COMMA_DELIMITER;
+          header += "v3" + this.NEW_LINE_SEPARATOR;
         }
       }
 
@@ -4674,38 +5343,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           fileWriter.append(String.valueOf(pointsNumber));
           fileWriter.append(this.COMMA_DELIMITER);
 
-          //Loop over the points of this integration cell
-          ArrayList<IPoint3d> incidence = intCell.getIncidence();
-          for (int i = 0; i < pointsNumber - 1; i++) {
-
-            //The current point
-            point = incidence.get(i);
-
-            //Appending the coordinates of the current point
-            fileWriter.append(String.valueOf(fmt.format(point.getX())));
-            fileWriter.append(this.COMMA_DELIMITER);
-            fileWriter.append(String.valueOf(fmt.format(point.getY())));
-            fileWriter.append(this.COMMA_DELIMITER);
-            fileWriter.append(String.valueOf(fmt.format(point.getZ())));
-            fileWriter.append(this.COMMA_DELIMITER);
-
+          //Loop over the vertices of this integration cell
+          for (IntegrationCellVertex vertex : intCell.getIncidence()) {
+        	  fileWriter.append(vertex.getLabel());
+        	  fileWriter.append(this.COMMA_DELIMITER);
           }
-
-          //Appending the last point of the incidence
-          point = incidence.get(pointsNumber - 1);
-
-          //Appending the coordinates of the current point
-          fileWriter.append(String.valueOf(fmt.format(point.getX())));
-          fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(fmt.format(point.getY())));
-          fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(fmt.format(point.getZ())));
-
 
           //Appending the outward normal
           if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
             if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2) {
-              fileWriter.append(this.COMMA_DELIMITER);
               double[] outwardNormal = (double[]) intCell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
               fileWriter.append(String.valueOf(fmt.format(outwardNormal[0])));
               fileWriter.append(this.COMMA_DELIMITER);
@@ -4726,6 +5372,54 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       // TODO: handle exception
     }
 
+  }
+  
+  public void fillCsvFiniteElementsListFromInputData() {
+	  
+	  try {
+
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+	      fmt.applyPattern("0.00000000000000E00");
+
+	      //Creates the file
+	      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-finiteelements.csv");
+
+	      //Setting the file writer 
+	      FileWriter fileWriter = new FileWriter(file, false);
+
+	      //Setting the header of the file
+	      String header = "";
+	      header += "element" + this.COMMA_DELIMITER;
+	      header += "number_of_nodes" + this.COMMA_DELIMITER;
+	      header += "incidence" + this.NEW_LINE_SEPARATOR;
+	      
+	      //Append the header
+	      fileWriter.append(header);
+	      
+	      //Loop over the elements
+	      for (Element element : this.discreteModel.getElementsList()) {
+	    	  fileWriter.append(element.getLabel());
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          fileWriter.append(String.valueOf(element.getIncidence().size()));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          String incidence = "";
+	          for (Node node : element.getIncidence()) {
+	        	  incidence += node.getLabel() + " ";
+	          }
+	          fileWriter.append(incidence);
+	          fileWriter.append(this.NEW_LINE_SEPARATOR);
+	      }
+
+	      fileWriter.flush();
+	      fileWriter.close();
+
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+	  
   }
 
   /**
@@ -4918,6 +5612,76 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       // TODO: handle exception
     }
 
+  }
+  
+  public void fillCsvStepsInfo() {
+	  FileWriter fileWriter;
+
+	    if (this.csvStepsInfoFile == null) {
+	      //If it doesn't exist, ceate a new file
+	      this.csvStepsInfoFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-stepsinfo.csv");
+
+	      try {
+
+	        //Initialization of the file writer
+	        fileWriter = new FileWriter(this.csvStepsInfoFile);
+
+	        //Setting the header of the file
+	        String header = "";
+	        header += "step" + this.COMMA_DELIMITER;
+	        header += "iterations" + this.COMMA_DELIMITER;
+	        header += "load-factor" + this.COMMA_DELIMITER;
+	        header += "error" + this.NEW_LINE_SEPARATOR;
+
+	        //Append the header
+	        fileWriter.append(header);
+
+	        fileWriter.flush();
+	        fileWriter.close();
+
+	      } catch (Exception e) {
+	        // TODO: handle exception
+	      }
+
+	    } //End of existence check
+
+	    try {
+	    	
+	    	DecimalFormat fmt = new DecimalFormat();
+	        DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	        fsym.setDecimalSeparator('.');
+	        fmt.setDecimalFormatSymbols(fsym);
+	        fmt.applyPattern("0.00000000000000E00");
+
+	      //Setting the file writer 
+	      fileWriter = new FileWriter(this.csvStepsInfoFile, true);
+
+	      int step = ((StaticEquilibriumPath) this.getSolution()).getCurrentStep();
+	      int iteration = ((StaticEquilibriumPath) this.getSolution()).getStep().
+	    		  getCurrentIteration();
+	      double loadFactor = ((StaticEquilibriumPath) this.getSolution()).getStep().
+	    		  getLoadFactorTotal();
+	      double error = ((StaticEquilibriumPath) this.getSolution()).getStep().
+	    		  getCurrentError();
+	      
+	      fileWriter.append(String.valueOf(step));
+	      fileWriter.append(this.COMMA_DELIMITER);
+
+	      fileWriter.append(String.valueOf(iteration));
+	      fileWriter.append(this.COMMA_DELIMITER);
+	      
+	      fileWriter.append(String.valueOf(fmt.format(loadFactor)));
+	      fileWriter.append(this.COMMA_DELIMITER);
+	      
+	      fileWriter.append(String.valueOf(fmt.format(error)));
+	      fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+	      fileWriter.flush();
+	      fileWriter.close();
+
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
   }
 
   public void fillCsvIntegrationPointsListFromOutputData() {
@@ -5243,6 +6007,181 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
 
   }
+  
+  public void fillCsvElementsListFromOutputData() {
+    
+    FileWriter fileWriter;
+
+    if (this.csvElementsOutputFile == null) {
+      //If it doesn't exist, create a new file and set its header
+      this.csvElementsOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-elementsresults.csv");
+
+      try {
+
+        //Initialization of the file writer
+        fileWriter = new FileWriter(this.csvElementsOutputFile);
+
+        //Setting the header
+        String header = "";
+        header += "step" + this.COMMA_DELIMITER;
+        header += "load-factor" + this.COMMA_DELIMITER;
+        header += "element" + this.COMMA_DELIMITER;
+        header += "number of i.p." + this.COMMA_DELIMITER;
+        header += "i.p." + this.COMMA_DELIMITER;
+        header += "x" + this.COMMA_DELIMITER;
+        header += "y" + this.COMMA_DELIMITER;
+        header += "z" + this.COMMA_DELIMITER;
+
+        String[] spv;
+        spv = this.discreteModel.getGlobalAnalysisModel().getInternalVariablesLabels();
+        for (int i = 0; i < spv.length; i++) {
+          header += spv[i] + this.COMMA_DELIMITER;
+        }
+
+        spv = this.discreteModel.getGlobalAnalysisModel().getDualInternalVariablesLabels();
+        for (int i = 0; i < spv.length; i++) {
+          header += spv[i] + this.COMMA_DELIMITER;
+        }
+
+        header += "Constitutive variables labels" + this.COMMA_DELIMITER;
+        header += "Constitutive variables values" + this.NEW_LINE_SEPARATOR;
+
+        //Appending the header
+        fileWriter.append(header);
+
+        fileWriter.flush();
+        fileWriter.close();
+
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+    } //End of existence check
+
+    try {
+
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      fmt.applyPattern("0.00000000000000E00");
+
+      //Setting the file writer 
+      fileWriter = new FileWriter(this.csvElementsOutputFile, true);
+
+      //Auxiliary variables
+      Element element;
+      Degeneration dg;
+      String step = "0";
+      String constVarLabels = "";
+      String constVarValues = "";
+      String loadFactor = "";
+      
+
+      //Setting the step
+      if (this.getSolution() instanceof SteadyState) {
+        step = "0";
+        loadFactor = "1";
+      } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+        step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+        loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
+      }
+
+      //Loop over the elements
+      ListIterator<Element> elements = this.discreteModel.getElementsList().listIterator();
+      while (elements.hasNext()) {
+        //This integration domain
+        element = elements.next();
+        
+        //Loop over the integration points
+        ListIterator<Degeneration> dgs = element.getDegenerations().listIterator();
+        while (dgs.hasNext()) {
+          dg = dgs.next();
+          
+          //Appending the step
+          fileWriter.append(step);
+          fileWriter.append(COMMA_DELIMITER);
+
+          //Appending the load factor
+          fileWriter.append(loadFactor);
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the element name
+          fileWriter.append(element.getLabel());
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the number of integration points
+          fileWriter.append(String.valueOf(element.getDegenerations().size()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the integration point name
+          fileWriter.append(dg.getLabel());
+          fileWriter.append(this.COMMA_DELIMITER);
+
+          //Appending the coordinates
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getX())));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getY())));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getZ())));
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the internal variables
+          IVector intVar = element.getPointInternalVariables(dg);
+          for (int i = 0; i < intVar.getSize(); i++) {
+            fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
+            fileWriter.append(COMMA_DELIMITER);
+          }
+
+          //Appending the dual internal variables
+          IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+          for (int i = 0; i < dualIntVar.getSize(); i++) {
+            fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
+            fileWriter.append(COMMA_DELIMITER);
+          }
+
+          //Appending the constitutive variables
+          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+
+            //The constitutive variables labels
+            String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
+            //Setting the field "Constitutive variables labels"
+            constVarLabels = "";
+            for (int i = 0; i < cvLabels.length; i++) {
+              constVarLabels += cvLabels[i] + " ";
+            }
+            constVarLabels = constVarLabels.trim();
+
+            //Appending the labels
+            fileWriter.append(constVarLabels);
+            fileWriter.append(this.COMMA_DELIMITER);
+
+            //The constitutive variables
+            constVarValues = "";
+            for (int i = 0; i < cvLabels.length; i++) {
+              double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+              constVarValues += fmt.format(value) + " ";
+            }
+            fileWriter.append(constVarValues);
+            fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+          } else {
+            fileWriter.append("none");
+            fileWriter.append(this.COMMA_DELIMITER);
+            fileWriter.append("none");
+            fileWriter.append(this.NEW_LINE_SEPARATOR);
+          }
+          
+        }
+      }
+
+      fileWriter.flush();
+      fileWriter.close();
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+    
+  }
 
   public void fillCsvLinearSystem() {
 
@@ -5350,7 +6289,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     //Fill csv files from output data
     this.fillCsvNodesListFromOutputData();
     this.fillCsvIntegrationPointsListFromOutputData();
+    this.fillCsvElementsListFromOutputData();
     this.fillCsvForLocalizationAnalysis();
+    
+    this.fillCsvStepsInfo();
     //this.fillCsvLinearSystem();
 
     if (this.getPath().equals("")) {

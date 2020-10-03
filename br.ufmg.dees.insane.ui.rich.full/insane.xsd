@@ -534,11 +534,13 @@
         <xs:element minOccurs="0" ref="IFIDamageLaw" />
         <xs:element minOccurs="0" ref="SimoJuDamageLaw" />
         <xs:element minOccurs="0" ref="SimoJuMicropolarDamageLaw" />
+        <xs:element minOccurs="0" ref="SimoJuMicromorphicDamageLaw" />
         <xs:element minOccurs="0" ref="JuDamageLaw" />
         <xs:element minOccurs="0" ref="JuMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsLemaitreDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsMisesDruckerPragerDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsLemaitreMicropolarDamageLaw" />
+        <xs:element minOccurs="0" ref="MazarsLemaitreMicromorphicDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="DeVreeDamageLaw" />
@@ -562,7 +564,13 @@
         <xs:element minOccurs="0" ref="Emissivity" />
         <xs:element minOccurs="0" ref="BETHA_REF" />
         <xs:element minOccurs="0" ref="K_REF" />
+        <xs:element minOccurs="0" ref="KAPPA_INCREMENT" />
+        <xs:element minOccurs="0" ref="ALPHA_DAMAGE" />
         <xs:element minOccurs="0" ref="R" />
+        <xs:element minOccurs="0" ref="R_FACTOR_RELOAD" />
+        <xs:element minOccurs="0" ref="R_FACTOR_UNLOAD" />
+        <xs:element minOccurs="0" ref="EPS_MAX1" />
+        <xs:element minOccurs="0" ref="EPS_MAX2" />
         <xs:element minOccurs="0" ref="S_FOCAL_1" />
         <xs:element minOccurs="0" ref="EPS_FOCAL_1" />
         <xs:element minOccurs="0" ref="S_FOCAL_2" />
@@ -572,6 +580,28 @@
         <xs:element minOccurs="0" ref="S_FOCAL_T" />
         <xs:element minOccurs="0" ref="EPS_FOCAL_T" />
         <xs:element minOccurs="0" ref="ED" />
+        <xs:element minOccurs="0" ref="LENGTH_SCALE" />
+        <xs:element minOccurs="0" ref="EnergeticDegradationFunction" />
+        <xs:element minOccurs="0" ref="GeometricCrackFunction" />
+        <xs:element minOccurs="0" ref="Lambda" />
+        <xs:element minOccurs="0" ref="Mu" />
+        <xs:element minOccurs="0" ref="Kappa" />
+        <xs:element minOccurs="0" ref="Nu" />
+        <xs:element minOccurs="0" ref="Sigma" />
+        <xs:element minOccurs="0" ref="Tau" />
+        <xs:element minOccurs="0" ref="Tau_1" />
+        <xs:element minOccurs="0" ref="Tau_2" />
+        <xs:element minOccurs="0" ref="Tau_3" />
+        <xs:element minOccurs="0" ref="Tau_4" />
+        <xs:element minOccurs="0" ref="Tau_5" />
+        <xs:element minOccurs="0" ref="Tau_6" />
+        <xs:element minOccurs="0" ref="Tau_7" />
+        <xs:element minOccurs="0" ref="Tau_8" />
+        <xs:element minOccurs="0" ref="Tau_9" />
+        <xs:element minOccurs="0" ref="Tau_10" />
+        <xs:element minOccurs="0" ref="Tau_11" />
+        <xs:element minOccurs="0" ref="l_ch" />
+        <xs:element minOccurs="0" ref="Microcontinuum" />
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -712,8 +742,17 @@
   <xs:element name="SpecificHeat" type="xs:double" />
   <xs:element name="Emissivity" type="xs:double" />
   <xs:element name="BETHA_REF" type="xs:double" />
+  <xs:element name="LENGTH_SCALE" type="xs:double" />
+  <xs:element name="EnergeticDegradationFunction" type="xs:string" />
+  <xs:element name="GeometricCrackFunction" type="xs:string" />
   <xs:element name="K_REF" type="xs:double" />
+  <xs:element name="KAPPA_INCREMENT" type="xs:double" />
+  <xs:element name="ALPHA_DAMAGE" type="xs:double" />
   <xs:element name="R" type="xs:double" />
+  <xs:element name="R_FACTOR_UNLOAD" type="xs:double" />
+  <xs:element name="R_FACTOR_RELOAD" type="xs:double" />
+  <xs:element name="EPS_MAX1" type="xs:double" />
+  <xs:element name="EPS_MAX2" type="xs:double" />
   <xs:element name="S_FOCAL_1" type="xs:double" />
   <xs:element name="EPS_FOCAL_1" type="xs:double" />
   <xs:element name="S_FOCAL_2" type="xs:double" />
@@ -723,7 +762,25 @@
   <xs:element name="S_FOCAL_T" type="xs:double" />
   <xs:element name="EPS_FOCAL_T" type="xs:double" />
   <xs:element name="ED" type="xs:double" />
-  
+  <xs:element name="Mu" type="xs:double" />
+  <xs:element name="Kappa" type="xs:double" />
+  <xs:element name="Nu" type="xs:double" />
+  <xs:element name="Sigma" type="xs:double" />
+  <xs:element name="Tau" type="xs:double" />
+  <xs:element name="Tau_1" type="xs:double" />
+  <xs:element name="Tau_2" type="xs:double" />
+  <xs:element name="Tau_3" type="xs:double" />
+  <xs:element name="Tau_4" type="xs:double" />
+  <xs:element name="Tau_5" type="xs:double" />
+  <xs:element name="Tau_6" type="xs:double" />
+  <xs:element name="Tau_7" type="xs:double" />
+  <xs:element name="Tau_8" type="xs:double" />
+  <xs:element name="Tau_9" type="xs:double" />
+  <xs:element name="Tau_10" type="xs:double" />
+  <xs:element name="Tau_11" type="xs:double" />
+  <xs:element name="l_ch" type="xs:double" />
+  <xs:element name="Microcontinuum" type="xs:string" />
+
   <xs:element name="ShearProperties">
     <xs:complexType>
       <xs:all>
@@ -807,6 +864,15 @@
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
+  
+  <xs:element name="SimoJuMicromorphicDamageLaw">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="0" ref="DamageLawVariables" />
+      </xs:all>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
 
   <xs:element name="JuDamageLaw">
     <xs:complexType>
@@ -854,6 +920,15 @@
         <xs:element minOccurs="0" ref="DamageLawVariables" />
         <xs:element minOccurs="0" ref="HardeningVariables" />
       </xs:choice>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="MazarsLemaitreMicromorphicDamageLaw">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="0" ref="DamageLawVariables" />
+      </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
@@ -2549,9 +2624,24 @@
         <xs:element minOccurs="0" ref="ThermalFlux" />
         <xs:element minOccurs="0" ref="EnrichmentType" />
         <xs:element minOccurs="0" ref="ScalingFactor" />
+        <xs:element minOccurs="0" ref="Displ" />
+        <xs:element minOccurs="0" ref="Tract" />
+        <xs:element minOccurs="0" ref="StrainStressLabels" />
+        <xs:element minOccurs="0" ref="Strain" />
+        <xs:element minOccurs="0" ref="Stress" />
+        <xs:element minOccurs="0" ref="PrStrainStressLabels" />
+        <xs:element minOccurs="0" ref="PrStrain" />
+        <xs:element minOccurs="0" ref="PrStress" />
       </xs:all>
     </xs:complexType>
   </xs:element>
+  
+  <xs:element name="Displ" type="xs:string" />
+  <xs:element name="Tract" type="xs:string" />
+  <xs:element name="StrainStressLabels" type="xs:string" />
+  <xs:element name="PrStrainStressLabels" type="xs:string" />
+  <xs:element name="PrStrain" type="xs:string" />
+  <xs:element name="PrStress" type="xs:string" />
 
   <xs:element name="Internal" type="xs:boolean" />
   <!-- Bem Model end -->

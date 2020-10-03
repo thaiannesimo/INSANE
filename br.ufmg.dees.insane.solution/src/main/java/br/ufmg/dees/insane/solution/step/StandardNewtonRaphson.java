@@ -26,11 +26,7 @@
 
 package br.ufmg.dees.insane.solution.step;
 
-import java.io.Serializable;
-import java.util.Observable;
-
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategyAdapter;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
@@ -40,6 +36,9 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
+
+import java.io.Serializable;
+import java.util.Observable;
 
 /**
  * A class defining a Standard Newton-Raphson.
@@ -80,8 +79,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   protected byte equilibriumType = 1;
   protected int label;
   protected SolverType solverType;
-
-  protected ToleranceControl toleranceControl = new ToleranceControl();
+  protected ToleranceControl toleranceControl = new ToleranceControl(false);
   protected SolverAdapter solverAdapter;
   protected double loadFactorMultiplier;
 
@@ -120,8 +118,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
   @Override
   public void execute() throws Exception {
-    int tempCount = 1;
-
     x = assembler.getXu();
     initialX = x;
     dx = new IVector(x.getSize());

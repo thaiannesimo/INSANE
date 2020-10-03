@@ -781,7 +781,78 @@ public final class ComputationalGeometry {
   }
 
   /**
+<<<<<<< HEAD
    * Return true if the given point is contained inside the boundary of the given polygon.
+=======
+   * Return true if the given point is contained inside the boundary. See:
+   * http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html
+   * 
+   * @param vertices
+   *          The polygon to check.
+   * @return true if the point is inside the boundary, false otherwise.
+   */
+  public static boolean isPointInPolygon(List<IPoint3d> vertices, IPoint3d point) {
+    int verticesNum = vertices.size();
+    if (verticesNum < 3) {
+      return false;
+    }
+    double px = point.getX();
+    double py = point.getY();
+    boolean oddNodes = false;
+    double x2 = vertices.get(verticesNum - 1).getX();
+    double y2 = vertices.get(verticesNum - 1).getY();
+    double x1;
+    double y1;
+    for (int i = 0; i < verticesNum; x2 = x1, y2 = y1, ++i) {
+      x1 = vertices.get(i).getX();
+      y1 = vertices.get(i).getY();
+      if (((y1 < py) && (y2 >= py)) || (y1 >= py) && (y2 < py)) {
+        if ((py - y1) / (y2 - y1) * (x2 - x1) < (px - x1)) {
+          oddNodes = !oddNodes;
+        }
+      }
+    }
+    return oddNodes;
+  }
+  
+  /**
+   * Return true if the given point is contained inside the boundary. See:
+   * http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html
+   * 
+   * @param vertices
+   *          The polygon to check.
+   * @return true if the point is inside the boundary, false otherwise.
+   */
+  public static boolean isPointInPolygon(List<Vertex> vertices, Vertex vertex) {
+    int verticesNum = vertices.size();
+    if (verticesNum < 3) {
+      return false;
+    }
+    double px = vertex.getCoords().getX();
+    double py = vertex.getCoords().getY();
+    boolean oddNodes = false;
+    double x2 = vertices.get(verticesNum - 1).getCoords().getX();
+    double y2 = vertices.get(verticesNum - 1).getCoords().getY();
+    double x1;
+    double y1;
+    for (int i = 0; i < verticesNum; x2 = x1, y2 = y1, ++i) {
+      x1 = vertices.get(i).getCoords().getX();
+      y1 = vertices.get(i).getCoords().getY();
+      if (((y1 < py) && (y2 >= py)) || (y1 >= py) && (y2 < py)) {
+        if ((py - y1) / (y2 - y1) * (x2 - x1) < (px - x1)) {
+          oddNodes = !oddNodes;
+        }
+      }
+    }
+    return oddNodes;
+  }
+  
+  
+  
+  /**
+   * Return true if the given point is contained inside the boundary of the
+   * given polygon.
+>>>>>>> refs/heads/master
    * 
    * @param point The point to check.
    * @param vertices The polygon to check.

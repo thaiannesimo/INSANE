@@ -41,7 +41,7 @@ public class GaussLobattoPoint extends IntegrationPoint {
   private static final double[][] POINT_GAUSS_LOBATTO_COORDS = {
 
       // 2 points
-      { 1.00000000000000, -1.00000000000000, },
+      { -1.00000000000000, 1.00000000000000 },
 
       // 3 points
       { -1.00000000000000, 0.00000000000000, 1.00000000000000 },

@@ -118,6 +118,7 @@ public class SlfoCmNonLocalSoDamageDeBorstFilter extends SlfoCmSoDamageDeBorstFi
 
       double[] vec = new double[1];
       vec[0] = this.getEquivalentStrain(eigenvalues);
+      cv.put(SlfoCmNonLocalSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL,vec[0]);
       IVector localValues = new IVector(vec);
       values.add(i, localValues);
 

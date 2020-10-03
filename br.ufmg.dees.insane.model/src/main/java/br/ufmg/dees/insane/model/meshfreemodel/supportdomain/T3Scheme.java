@@ -39,140 +39,36 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import java.util.ListIterator;
 
 /**
- * A class representing a T3-scheme for support node selection. This 
- * class should be used in combination with plane PIM models. 
+ * A class representing a T3-scheme for support nodes selection, that should 
+ * be used in combination with plane PIM models based on triangular 
+ * background cells. The support domain is build using the nodes lying on 
+ * the vertices of the background cell where the integration point is 
+ * contained in. 
+ * <p>
+ * This scheme should be used only for integration points that are inside 
+ * a background cell. In case of integration points lying on the boundary 
+ * between two background cells, the T4-scheme should be used. 
  * @author Lapo Gori
  * @since june 2017
+ * @version june 2020
  */
 public class T3Scheme extends SupportNodesStrategy {
 
-  @Override
-  public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
-    /*
-     * The method first verifies if there is a face of the topological 
-     * structure associated to this integration point. If the point 
-     * knows the face label, the support domain is created using the 
-     * vertices of that face. If not, the method search in the topological 
-     * structure the face where the point lies on.
-     */
+	@Override
+	public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
 
-    //The degeneration of this support domain
-    Degeneration dg = sd.getDegeneration();
+		Face face = (Face) sd.getDegeneration().getMeshFreeValues().get(Degeneration.FACE);
 
-    //Initialization of the face
-    Face face = null;
+		if (face == null) {
+			throw new UnsupportedOperationException("The support domain doesn't have an associated face");
+		}
 
-    //Boolean for the condition of point inside the face
-    boolean isInsideFace = false;
+		//Adding the vertices of the current face to the support domain
+		for (Vertex faceVertex : face.getVertices() ) {
+			sd.addNode((MeshfreeNode) faceVertex.getValue(MeshfreeModel.NODE));
+		}
 
-    //Search for the face associated to this integration point
-    if (dg.getMeshFreeValues().containsKey(Degeneration.FACE_ID)) {
-      face = domainTopology.getFace((String) dg.getMeshFreeValues().get(Degeneration.FACE_ID));
-      isInsideFace = true;
-    } else {
-      Vertex aux = new Vertex();
-      aux.setCoords(dg.getRepresentation().getCartesianCoords());
-
-      //Loop over the faces of the topological structure
-      ListIterator<Face> faces = domainTopology.getFacesList().listIterator();
-      while (faces.hasNext() && !isInsideFace) {
-        face = faces.next();
-        isInsideFace = aux.isInsideWn(face);
-      }
-    }
-    /*
-     * If a face is found use its vertices as support nodes of the degeneration, otherwise 
-     * check if the degeneration lies on an edge.
-     */
-    if (isInsideFace) {
-
-      //Cycle over the loops
-      ListIterator<Loop> loops = face.getLoopList().listIterator();
-      while (loops.hasNext()) {
-        //Cycle over the half-edges of each loop
-        ListIterator<HalfEdge> halfEdges = loops.next().getHalfEdgeList().listIterator();
-        while (halfEdges.hasNext()) {
-          sd.addNode((MeshfreeNode) halfEdges.next().getVertex().getValue(MeshfreeModel.NODE));
-        }
-      }
-
-    } else {
-
-      boolean isInsideEdge = false;
-      //Loop over the edges of the topological structure
-      ListIterator<Edge> edges = domainTopology.getEdgesList().listIterator();
-      Edge edge = null;
-      while (edges.hasNext() && !isInsideEdge) {
-        edge = edges.next();
-        //Check if the degeneration lies on the edge
-        isInsideEdge = edge.isPointOnEdge(dg.getRepresentation().getCartesianCoords());
-      } //End if condition on face ID
-
-      /*
-       * If an edge is found use the vertices belonging to the faces that contain such 
-       * edge to form the support domain, otherwise check if the degeneration lies on a 
-       * vertex.
-       */
-      if (isInsideEdge) {
-        //Iteration over the list of faces containing this edge
-        ListIterator<Face> edgeFaces = domainTopology.getFacesWithTheEdge(edge).listIterator();
-        Face edgeFace;
-        while (edgeFaces.hasNext()) {
-          edgeFace = edgeFaces.next();
-          //Cycle over the loops of this face
-          ListIterator<Loop> loops = edgeFace.getLoopList().listIterator();
-          while (loops.hasNext()) {
-            //Cycle over the half-edges of each loop
-            ListIterator<HalfEdge> halfEdges = loops.next().getHalfEdgeList().listIterator();
-            while (halfEdges.hasNext()) {
-              sd.addNode((MeshfreeNode) halfEdges.next().getVertex().getValue(MeshfreeModel.NODE));
-            }
-          }
-        }
-      } else {
-
-        boolean isOnVertex = false;
-        //Loop over the vertices of the topological structure
-        ListIterator<Vertex> vertices = domainTopology.getVerticesList().listIterator();
-        Vertex vertex = null;
-        while (vertices.hasNext() && !isOnVertex) {
-          vertex = vertices.next();
-          //Check if the degeneration and this vertex coincide
-          isOnVertex = dg.getRepresentation().getCartesianCoords().isTheSame(vertex.getCoords());
-        }
-
-        /*
-         * If a vertex is found use that vertex and the vertices belonging to the faces 
-         * that share the vertex to form the support domain.
-         */
-        if (isOnVertex) {
-          //Adding this vertex to the support domain
-          sd.addNode((MeshfreeNode) vertex.getValue(MeshfreeModel.NODE));
-          //Read the edges that contain this vertex
-          ListIterator<Edge> vertexEdges = domainTopology.getEdges(vertex).listIterator();
-          Edge vertexEdge;
-          while (vertexEdges.hasNext()) {
-            vertexEdge = vertexEdges.next();
-            //Reading the vertices of this edge
-            Vertex v1 = vertexEdge.getVStart();
-            Vertex v2 = vertexEdge.getVEnd();
-            //Adding the proper edge to the support domain
-            if (v1.isTheSame(vertex)) {
-              sd.addNode((MeshfreeNode) v2.getValue(MeshfreeModel.NODE));
-            } else {
-              sd.addNode((MeshfreeNode) v1.getValue(MeshfreeModel.NODE));
-            }
-          } 
-        } else {
-          System.out.println("The degeneration doesn't belong to the geometrical model");
-          throw new UnsupportedOperationException("The degeneration doesn't belong to the geometrical model");
-        }
-
-      }
-
-    } //End if condition on boolean isInsideFace
-
-  } //End of method findSupportDomain
+	} //End of method findSupportDomain
 
 
 }

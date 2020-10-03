@@ -31,7 +31,9 @@ import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.femmodel.load.AreaInitialStrainEquivalentNodalValue;
@@ -50,6 +52,8 @@ import br.ufmg.dees.insane.model.femmodel.load.VolumeTemperatureVariationEquival
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.MicromorphicMediaParametric;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.MicromorphicMediaPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -1514,7 +1518,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * Method must be called after the method init() of the element.
    */
   public void setProblemDriver() {
-    if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) {
+    if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear")) {
       // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
       Shape newShape = new EnrichedShape(); // make the new shape (now the shape is enriched)
@@ -1527,6 +1531,36 @@ public abstract class Element implements Serializable, Comparable<Element> {
       MfreeShape newShape = new HpCloudEnrichedShape(); // make the new shape (now the shape is enriched)
       newShape.setOriginalShape(oldShape); // store the old shape into the enrichedShape (will be important to construct the shapeFuction)
       this.mfShape = newShape; // now the shape is enriched too
+    } else if ((this.problemDriver.getLabel().equals(MicromorphicMediaParametric.class.getSimpleName()) || this.problemDriver.getLabel().equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName())) 
+        && !(this.degenerations.get(0).getMaterial() instanceof MicromorphicMaterial)) {
+      if (!(this.getConstitutiveModel().getLabel().contains("_Micromorphic_"))) {
+        // changing simple degeneration to microcontinuum
+        String description = this.degenerations.get(0).getMaterial().getMicrocontinuumGeometry();
+        ArrayList<Degeneration> oldDegenerations = new ArrayList<Degeneration>();
+        oldDegenerations.addAll(this.degenerations);
+        this.degenerations.clear();
+        for (int i = 0; i < oldDegenerations.size(); i++) {
+          this.degenerations.add(Microcontinuum.createInstance(description, oldDegenerations.get(i)));
+        }  
+      } else {
+        // setting elastic tensor by homogenization in the degeneration
+        String description = this.degenerations.get(0).getMaterial().getMicrocontinuumGeometry();
+        String microConstModelLabel = this.getConstitutiveModel().getLabel().replace("_Micromorphic_", "_");
+        ConstitutiveModel microConstModel = ConstitutiveModel.createInstance(microConstModelLabel, this.getAnalysisModel().getLabel());
+        Degeneration dgn;
+        Microcontinuum microcontinuum;
+        for (int i = 0; i < this.degenerations.size(); i++) {
+          dgn = this.degenerations.get(i);
+          dgn.getRepresentation().setCm(microConstModel);
+          microcontinuum = Microcontinuum.createInstance(description, dgn);
+          dgn.getRepresentation().setCm(this.getConstitutiveModel());
+          try {
+            dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR, dgn.getRepresentation().getAnalysisModel().getDualInternalVariablesOperatorTensor(microcontinuum.mountC()));
+          } catch (Exception e) {
+            e.printStackTrace();
+          }      
+        }        
+      }
     }
   }
 

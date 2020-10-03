@@ -296,7 +296,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
-   * Returns the isOuterEdge.
+   * Returns the get.
    * 
    * @return the isOuterEdge
    */
@@ -413,6 +413,10 @@ public class Edge implements Serializable, Comparable<Edge> {
       return true;
     }
     
+    if(this.getLeftHalfEdge().getLoop().getFace().equals(this.getRightHalfEdge().getLoop().getFace())) {
+      return true;
+    }
+    
     return isOuter;
   }
   
@@ -473,5 +477,4 @@ public class Edge implements Serializable, Comparable<Edge> {
     heList.add(this.rightHalfEdge);
     return heList;
   }
-
 }

@@ -223,13 +223,13 @@ public class FmbmCarreiraIngraffeaLinearFocus extends FractureMechanicsBasedMate
    */
   public double getAuxPsUnloadReload(double eps, double kappa) {
     
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    //double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double es = 0.0;
     es = this.getSigmaUnloadReload(eps, kappa) / eps;
    
-    if (Math.abs(es) > e0) {
-      es = e0;
-    }
+    /*if (Math.abs(es) > e0) { //commenting this to permit the unload to go through the 4th quadrant
+    es = e0;
+  }*/
     
     if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // lets es close but different to zero
       es = FractureMechanicsBasedMaterials.getZero();
@@ -246,7 +246,6 @@ public class FmbmCarreiraIngraffeaLinearFocus extends FractureMechanicsBasedMate
   public double getAuxDamageUnload(double eps, double kappa) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double auxD = 0.0;
-    
     auxD = 1 - (this.getAuxPsUnloadReload(eps, kappa) / e0);
     return auxD;
   }  
@@ -259,7 +258,6 @@ public class FmbmCarreiraIngraffeaLinearFocus extends FractureMechanicsBasedMate
   public double getAuxDamageReload(double eps, double kappa) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double auxD = 0.0;
-    
     auxD = 1 - (this.getAuxPsUnloadReload(eps, kappa) / e0);
     return auxD;
   } 

@@ -45,7 +45,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class DeVreeMaterial extends Material implements Serializable, Damageable {
+public class DeVreeMaterial extends DamageableMaterial implements Serializable, Damageable {
 
   private static final long serialVersionUID = 1L;
 

@@ -81,6 +81,10 @@ public abstract class Degeneration implements Serializable {
    */
   public static final String FACE_ID = "FACE_ID";
   
+  public static final String FACE = "FACE";
+  
+  public static final String EDGE = "EDGE";
+  
   /**
    * A key for the identification of the support nodes searching strategy 
    * of this degeneration. 

@@ -125,8 +125,8 @@ public class ListDataAllFacesCommand implements Command {
 //    heads.add(key);
     
 
-    for (int j = 0; j < lastFace.getPlanarSubdivision().getKeys().size(); j++) {
-      key = lastFace.getPlanarSubdivision().getKeys().get(j);
+    for (int j = 0; j < lastFace.getSolid().getKeys().size(); j++) {
+      key = lastFace.getSolid().getKeys().get(j);
 
       // if (lastFace.getValue(key) instanceof ArrayList<?>) {
       heads.add(key);
@@ -182,10 +182,10 @@ public class ListDataAllFacesCommand implements Command {
       text += alignmentLeft(face.getId(), cols.get(0));
       for (int k = 4; k < heads.size(); k++) {
         String value = "";
-        if (face.getPlanarSubdivision().getValue(heads.get(k)) instanceof Double) {
-          value = fmt.format(face.getPlanarSubdivision().getValue(heads.get(k))) + "";
+        if (face.getSolid().getValue(heads.get(k)) instanceof Double) {
+          value = fmt.format(face.getSolid().getValue(heads.get(k))) + "";
         } else {
-          value = face.getPlanarSubdivision().getValue(heads.get(k)) + "";
+          value = face.getSolid().getValue(heads.get(k)) + "";
         }
         text += alignmentLeft(value, cols.get(k));
       }

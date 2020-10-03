@@ -26,10 +26,7 @@
 
 package br.ufmg.dees.insane.assembler;
 
-import static org.junit.Assert.*;
-
-import org.junit.Before;
-import org.junit.Test;
+import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
@@ -45,6 +42,7 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.QuadrilateralIntCell;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
@@ -55,6 +53,9 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
+
+import org.junit.Before;
+import org.junit.Test;
 
 /**
  * A class for testing the MeshfreeAssembler class.
@@ -131,10 +132,10 @@ public class MeshfreeAssemblerTest {
      * Setting the integration cells
      */
     QuadrilateralIntCell ic1 = new QuadrilateralIntCell();
-    ic1.addVertex(v1);
-    ic1.addVertex(v2);
-    ic1.addVertex(v5);
-    ic1.addVertex(v6);
+    ic1.addVertex(new IntegrationCellVertex("1", v1));
+    ic1.addVertex(new IntegrationCellVertex("2", v2));
+    ic1.addVertex(new IntegrationCellVertex("3", v5));
+    ic1.addVertex(new IntegrationCellVertex("4", v6));
     ic1.addDegeneration(dg);
     ic1.setAnalysisModel(am);
     ic1.setConstitutiveModel(cm);
@@ -142,10 +143,10 @@ public class MeshfreeAssemblerTest {
     ic1.setShape(new Q4());
     
     QuadrilateralIntCell ic2 = new QuadrilateralIntCell();
-    ic2.addVertex(v2);
-    ic2.addVertex(v3);
-    ic2.addVertex(v4);
-    ic2.addVertex(v5);
+    ic2.addVertex(new IntegrationCellVertex("1", v2));
+    ic2.addVertex(new IntegrationCellVertex("2", v3));
+    ic2.addVertex(new IntegrationCellVertex("3", v4));
+    ic2.addVertex(new IntegrationCellVertex("4", v5));
     ic2.addDegeneration(dg);
     ic2.setAnalysisModel(am);
     ic2.setConstitutiveModel(cm);
@@ -392,12 +393,6 @@ public class MeshfreeAssemblerTest {
     
     IMatrix kuu = this.assembler.getCuu();
     
-    
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method getCuu() of the class MeshfreeAssembler");
-    System.out.println(kuu.toString());
-    System.out.println("----------------------------------------");
-    
     //First row
     assertEquals(929.60, kuu.getElement(0, 0), 0.0);
     assertEquals(280.0, kuu.getElement(0, 1), 0.0);
@@ -633,11 +628,6 @@ public class MeshfreeAssemblerTest {
     this.model.addCurrentMeshfreeLoading(this.model.getMeshfreeLoadings().get(0));
 
     IVector feq = this.assembler.getEp();
-    
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method getEp() of the class MeshfreeAssembler");
-    System.out.println(feq.toString());
-    System.out.println("----------------------------------------");
     
     assertEquals(0.0, feq.getElement(0), 0.0);
     assertEquals(0.5, feq.getElement(1), 0.0);
