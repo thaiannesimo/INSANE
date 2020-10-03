@@ -14986,6 +14986,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	  File csvFilesDirectory = new File(this.csvPath);
 	  csvFilesDirectory.mkdir();
 	  
+	  this.fillCsvNodesListFromInputData();
+	  this.fillCsvFiniteElementsListFromInputData();
 	  this.fillCsvNodesListFromOutputData();
 
   }
@@ -15293,7 +15295,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     this.fillCsvNodesListFromInputData();
 
     // Fill the integration domains list
-    this.fillCsvElementsListFromInputData();
+    this.fillCsvFiniteElementsListFromInputData();
 
     final long endTimeTot = System.currentTimeMillis();
     System.out.println("OPERATION SUCCEEDED");
@@ -15381,47 +15383,52 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * Fill a csv file containing the list of integration domains.
    */
-  public void fillCsvElementsListFromInputData() {
+public void fillCsvFiniteElementsListFromInputData() {
+	  
+	  try {
 
-    try {
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+	      fmt.applyPattern("0.00000000000000E00");
 
-      // Creates the background cells list file
-      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationdomains.csv");
+	      //Creates the file
+	      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-finiteelements.csv");
 
-      // Setting the file writer
-      FileWriter fileWriter = new FileWriter(file, false);
+	      //Setting the file writer 
+	      FileWriter fileWriter = new FileWriter(file, false);
 
-      // Setting the header of the file
-      String header = "";
-      header += "element" + this.COMMA_DELIMITER;
-      header += "incidence" + this.COMMA_DELIMITER;
+	      //Setting the header of the file
+	      String header = "";
+	      header += "element" + this.COMMA_DELIMITER;
+	      header += "number_of_nodes" + this.COMMA_DELIMITER;
+	      header += "incidence" + this.NEW_LINE_SEPARATOR;
+	      
+	      //Append the header
+	      fileWriter.append(header);
+	      
+	      //Loop over the elements
+	      for (Element element : this.model.getElementsList()) {
+	    	  fileWriter.append(element.getLabel());
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          fileWriter.append(String.valueOf(element.getIncidence().size()));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          String incidence = "";
+	          for (Node node : element.getIncidence()) {
+	        	  incidence += node.getLabel() + " ";
+	          }
+	          fileWriter.append(incidence);
+	          fileWriter.append(this.NEW_LINE_SEPARATOR);
+	      }
 
-      // Append the header
-      fileWriter.append(header);
-      fileWriter.append(this.NEW_LINE_SEPARATOR);
+	      fileWriter.flush();
+	      fileWriter.close();
 
-      ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        String label = element.getLabel();
-        fileWriter.append(label);
-        fileWriter.append(this.COMMA_DELIMITER);
-
-        ListIterator<ElementNode> nodes = element.getIncidence().listIterator();
-        while (nodes.hasNext()) {
-          ElementNode node = nodes.next();
-          fileWriter.append(node.getLabel() + " ");
-        }
-        fileWriter.append(this.NEW_LINE_SEPARATOR);
-      }
-
-      fileWriter.flush();
-      fileWriter.close();
-
-    } catch (Exception e) {
-      // TODO: handle exception
-    }
-
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+	  
   }
 
   /**
