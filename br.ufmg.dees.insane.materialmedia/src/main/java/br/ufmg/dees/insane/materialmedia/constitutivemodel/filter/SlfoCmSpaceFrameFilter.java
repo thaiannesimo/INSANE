@@ -322,18 +322,52 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
         IVector aux = new IVector(consVar);
         cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
       }
-    } 
+    } else {
+      double curEqvS = (Double) cv.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
+      
+        double f = curEqvS - kcurT;
+        double kp = kcurT - kprevT;
+        double prevf = ((Double) previous.get(SlfoCmSpaceFrameFilter.LOADING_FUNCTION_T));
+        double fp = f - prevf;
+        if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcurT == k0T) {
+          // Elastic behavior
+//          curSDamage = 0.0;
+//          curTDamage = 0.0;
+          
+          curSDamage = ((Concrete) mat).getDamage(curEqvS);
+          curTDamage = ((Concrete) mat).getInelasticModulus(curEqvS);
+          
+        } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
+          // Loading with damage
+          curSDamage = ((Concrete) mat).getDamage(curEqvS);
+          curTDamage = ((Concrete) mat).getInelasticModulus(curEqvS);
+        } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
+          // Unloading
+          curSDamage = prevSDamage;
+          curTDamage = 0.0;
+        } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcurT != k0T) {
+          // Reloading
+          curSDamage = prevSDamage;
+          curTDamage = 0.0;
+        } else {
+          curSDamage = ((Concrete) mat).getDamage(curEqvS);
+          curTDamage = ((Concrete) mat).getInelasticModulus(curEqvS);
+        }
+        cv.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION_T, f);
+        cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, curSDamage);
+        cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, curTDamage);
+
+        double[] consVar = new double[2];
+        consVar[0] = curEqvS;
+        consVar[1] = curSDamage;
+        IVector aux = new IVector(consVar);
+        cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+
+    }
+      
   }
       
-//      else {
-//steel      
-//      double eqvs = (Double) cv.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
-//      double cW1 = ((Damageable) mat).getDamage(eqvs);
-//      double cDW1 = ((Damageable) mat).getInelasticModulus(eqvs);
-//      cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, cW1);
-//      cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, cDW1);
-//    }
-    
+
 
   @Override
   public int getNumberOfPreviousVariables() {
