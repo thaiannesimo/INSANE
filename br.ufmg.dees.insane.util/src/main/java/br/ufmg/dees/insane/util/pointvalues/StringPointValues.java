@@ -178,5 +178,9 @@ public class StringPointValues extends PointValues implements Serializable {
   public int getSize() {
     return this.stringPointValue.size();
   }
+  
+  public void clearPointValue() {
+    this.stringPointValue.clear();
+  }
 
 }

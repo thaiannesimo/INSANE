@@ -65,6 +65,8 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
 
   public static final String MATERIAL = "MATERIAL";
   
+  public static final String LOCAL_COHESIVE_FORCES = "LOCAL_COHESIVE_FORCES";
+  
   /**
    * The initial crack shear stiffness used in this constitutive model. Usually a multiple/fraction of shear modulus (G)
    */
@@ -107,6 +109,7 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
     previous.put(CohesiveCrackConstitutiveModel3D.ISUNLOADING, Boolean.valueOf(false));
     previous.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(false));
     previous.put(CohesiveCrackConstitutiveModel3D.HAVECHANGED, Integer.valueOf(0));
+    previous.put(CohesiveCrackConstitutiveModel3D.LOCAL_COHESIVE_FORCES, new IVector(2));
     cv.put(CohesiveCrackConstitutiveModel3D.COHESIVE_CRACK_DISPLACEMENTS, new IVector(3));
     cv.put(CohesiveCrackConstitutiveModel3D.KAPPA, Double.valueOf(0));
     cv.put(CohesiveCrackConstitutiveModel3D.PROVIDED_KAPA, Double.valueOf(0));
@@ -116,6 +119,7 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
     cv.put(CohesiveCrackConstitutiveModel3D.ISUNLOADING, Boolean.valueOf(false));
     cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(false));
     cv.put(CohesiveCrackConstitutiveModel3D.HAVECHANGED, Integer.valueOf(0));
+    cv.put(CohesiveCrackConstitutiveModel3D.LOCAL_COHESIVE_FORCES, new IVector(2));
   }
   
   /**
@@ -433,8 +437,18 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
 
     t.setElement(0, t11);
     t.setElement(1, t22);
+    
+    this.setLocalCohesiveForces(t, cv);
 
     return t;
+  }
+  
+  public IVector getLocalCohesiveForces(HashMap<Object, Object> cv) {
+    return (IVector) cv.get(CohesiveCrackConstitutiveModel3D.LOCAL_COHESIVE_FORCES);
+  }
+  
+  public void setLocalCohesiveForces(IVector localCohesiveForces, HashMap<Object, Object> cv) {
+    cv.put(CohesiveCrackConstitutiveModel3D.LOCAL_COHESIVE_FORCES, localCohesiveForces);
   }
 
   @Override

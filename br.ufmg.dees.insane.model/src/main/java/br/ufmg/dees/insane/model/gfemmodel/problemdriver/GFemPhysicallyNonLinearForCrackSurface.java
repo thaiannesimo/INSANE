@@ -42,18 +42,28 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3D;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3DforCohesiveCracks;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichmentForTetrahedron3D;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
+
+import CGAL.Kernel.Point_3;
 
 /**
  * A class defining a parametric physically non-linear solid mech problem driver for crack surfaces.
@@ -76,6 +86,12 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
   @Override
   public String getLabel() {
     return GFemPhysicallyNonLinearForCrackSurface.class.getSimpleName();
+  }
+  
+  @Override
+  public IMatrix getC(Element e) throws Exception {
+    // TODO Auto-generated method stub
+    return this.getIncrementalC(e);
   }
 
   @Override
@@ -121,10 +137,21 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
         Degeneration degeneration = gns.next();
         Representation representation = degeneration.getRepresentation();
         double[] naturalCoords = representation.getNaturalcoords().toDouble();
+        IPoint3d pLocal = new IPoint3d(representation.getNaturalcoords().getCsi1(), representation.getNaturalcoords().getCsi2(), representation.getNaturalcoords().getCsi3());
         Facet triangle = ((Facet) degeneration.getMeshFreeValues().get("DG_TRIANGULAR_FACET"));
-        IPoint3d centroidOfTriangle = triangle.getMyCentroid();
         IVector triangleNormalVector = triangle.getNormalVector();
-        IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnSurfaceDiscontinuity(centroidOfTriangle.getCoords());
+        
+        double iPglobalX = representation.getCartesianCoords().getX();
+        double iPglobalY = representation.getCartesianCoords().getY();
+        double iPglobalZ = representation.getCartesianCoords().getZ();
+        SurfaceDiscontinuityByGfem  sD = (SurfaceDiscontinuityByGfem) e.getElementValues("mSurfaceDiscontinuity");
+        double r = sD.getGeometryHandler().getROfPoint(new Point_3(iPglobalX, iPglobalY, iPglobalZ));
+        
+        IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnSurfaceDiscontinuity(pLocal, r);
+        if (globalDisplacementJump.dot(triangleNormalVector) < 0) {
+          //System.out.println("PAY ATTENTION! The GLOBAL triangle normal vector was multiplied by -1");
+          triangleNormalVector.scale(-1.0);
+        }
         IMatrix cLocal = ((CohesiveCrackConstitutiveModel3D) representation.getCm()).mountC(e.getAnalysisModel(), degeneration.getMaterial(), representation.getConstitutiveVariables());
         IMatrix cGlobal = this.getGlobalTangentConstitutiveMatrixForCohesiveLaw(globalDisplacementJump, triangleNormalVector, cLocal, degeneration);
         IMatrix localDerivates = ((EnrichedShape3D) e.getShape()).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -132,8 +159,10 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
         IMatrix n = e.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cartesianNodalCoordsMatrix);
 
         IMatrix nCrack = new IMatrix(n.getNumRow(), numberOfDegreesOfFreedom);
+        
+        
 
-        PointValues dofLabels;
+        /*PointValues dofLabels;
         int column_Index = 0;
         for (int j = 0; j < e.getIncidence().size(); j++) {
           dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
@@ -193,7 +222,182 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
               p_Blend++;
             }
           }
+        }*/
+        
+        //////////
+        /*PointValues dofLabels;
+        int nCrack_Index = 0;
+        for (int j = 0; j < e.getIncidence().size(); j++) {
+          dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
+          int n_Index = 0;
+          for (int k = 0; k < dofLabels.getSize(); k++) {
+            if (dofLabels.getStringPointValue(k).startsWith("Sign")
+                || dofLabels.getStringPointValue(k).startsWith("Branch")
+                || dofLabels.getStringPointValue(k).startsWith("Blend")) {
+              nCrack.setColumn(nCrack_Index, n.getColumn(n_Index + (3 * j)));
+              n_Index++;
+              if (n_Index == 3) {
+                n_Index = 0;
+              }
+            }
+            nCrack_Index++;
+          }
+        }*/
+        //////////
+        
+        //////////
+        PointValues dofLabels;
+        int nCrack_Index = 0;
+        for (int j = 0; j < e.getIncidence().size(); j++) {
+          Node node = e.getIncidence().get(j).getNode();
+          dofLabels = node.getNodeValues(Node.DOF_LABELS);
+          boolean nodeIsEnriched = false;
+          @SuppressWarnings("unchecked")
+          ListIterator<EnrichmentType> enrichmentTypes = ((ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE)).listIterator();
+          while (enrichmentTypes.hasNext()) {
+            EnrichmentType enrichmentType = enrichmentTypes.next();
+            if (enrichmentType instanceof SignEnrichment3D 
+                || enrichmentType instanceof BranchEnrichment3D
+                || enrichmentType instanceof BranchEnrichment3DforCohesiveCracks) {
+              nodeIsEnriched = true;
+            }
+          }
+          for (int k = 0; k < dofLabels.getSize(); k++) {
+            if (nodeIsEnriched 
+                && (dofLabels.getStringPointValue(k).startsWith("Sign"))) {
+              if (dofLabels.getStringPointValue(k).contains("-Dx")) {
+                nCrack.setColumn(nCrack_Index, n.getColumn(0 + (3 * j)));
+              }
+              if (dofLabels.getStringPointValue(k).contains("-Dy")) {
+                nCrack.setColumn(nCrack_Index, n.getColumn(1 + (3 * j)));
+              }
+              if (dofLabels.getStringPointValue(k).contains("-Dz")) {
+                nCrack.setColumn(nCrack_Index, n.getColumn(2 + (3 * j)));
+              }
+            }
+            if (nodeIsEnriched &&
+                (dofLabels.getStringPointValue(k).startsWith("Branch")
+                || dofLabels.getStringPointValue(k).startsWith("Blend"))) {
+              if (dofLabels.getStringPointValue(k).contains("-Dx")) {
+                nCrack.setColumn(nCrack_Index, n.getColumn(0 + (3 * j)).scale2(r));
+              }
+              if (dofLabels.getStringPointValue(k).contains("-Dy")) {
+                nCrack.setColumn(nCrack_Index, n.getColumn(1 + (3 * j)).scale2(r));
+              }
+              if (dofLabels.getStringPointValue(k).contains("-Dz")) {
+                nCrack.setColumn(nCrack_Index, n.getColumn(2 + (3 * j)).scale2(r));
+              }
+            }
+            nCrack_Index++;
+          }
         }
+        //////////
+        
+        /*if ((dofLabelsReordered.getStringPointValue(k).startsWith("Sign")
+            || dofLabelsReordered.getStringPointValue(k).startsWith("Branch")
+            || dofLabelsReordered.getStringPointValue(k).startsWith("Blend"))
+            && dofLabelsReordered.getStringPointValue(k).contains("-Dx")) {
+          nCrack.setColumn(nCrack_Index, n.getColumn((3 * j))); 
+        }*/
+        
+        //////////
+        /*PointValues dofLabels;
+        int nCrack_Index = 0;
+        PointValues dofLabelsReordered = new StringPointValues();
+        PointValues dofLabelsDx = new StringPointValues();
+        PointValues dofLabelsDy = new StringPointValues();
+        PointValues dofLabelsDz = new StringPointValues();
+        for (int j = 0; j < e.getIncidence().size(); j++) {
+          dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
+          for (int k = 0; k < dofLabels.getSize(); k++) {
+            if (dofLabels.getStringPointValue(k).contains("Dx")) {
+              String dx = dofLabels.getStringPointValue(k);
+              dofLabelsDx.addPointValue(dx);
+            }
+            if (dofLabels.getStringPointValue(k).contains("Dy")) {
+              String dy = dofLabels.getStringPointValue(k);
+              dofLabelsDy.addPointValue(dy);
+            }
+            if (dofLabels.getStringPointValue(k).contains("Dz")) {
+              String dz = dofLabels.getStringPointValue(k);
+              dofLabelsDz.addPointValue(dz);
+            }
+          }
+          for (int k = 0; k < dofLabelsDx.getSize(); k++) {
+            dofLabelsReordered.addPointValue(dofLabelsDx.getStringPointValue(k));
+          }
+          for (int k = 0; k < dofLabelsDy.getSize(); k++) {
+            dofLabelsReordered.addPointValue(dofLabelsDy.getStringPointValue(k));
+          }
+          for (int k = 0; k < dofLabelsDz.getSize(); k++) {
+            dofLabelsReordered.addPointValue(dofLabelsDz.getStringPointValue(k));
+          }
+          ((StringPointValues) dofLabelsDx).clearPointValue();
+          ((StringPointValues) dofLabelsDy).clearPointValue();
+          ((StringPointValues) dofLabelsDz).clearPointValue();
+          
+          for (int k = 0; k < dofLabelsReordered.getSize(); k++) {
+            if ((dofLabelsReordered.getStringPointValue(k).startsWith("Sign")
+                || dofLabelsReordered.getStringPointValue(k).startsWith("Branch")
+                || dofLabelsReordered.getStringPointValue(k).startsWith("Blend"))
+                && dofLabelsReordered.getStringPointValue(k).contains("-Dx")) {
+              nCrack.setColumn(nCrack_Index, n.getColumn((3 * j))); 
+            }
+            if ((dofLabelsReordered.getStringPointValue(k).startsWith("Sign")
+                || dofLabelsReordered.getStringPointValue(k).startsWith("Branch")
+                || dofLabelsReordered.getStringPointValue(k).startsWith("Blend"))
+                && dofLabelsReordered.getStringPointValue(k).contains("-Dy")) {
+              nCrack.setColumn(nCrack_Index, n.getColumn((3 * j) + 1)); 
+            }
+            if ((dofLabelsReordered.getStringPointValue(k).startsWith("Sign")
+                || dofLabelsReordered.getStringPointValue(k).startsWith("Branch")
+                || dofLabelsReordered.getStringPointValue(k).startsWith("Blend"))
+                && dofLabelsReordered.getStringPointValue(k).contains("-Dz")) {
+              nCrack.setColumn(nCrack_Index, n.getColumn((3 * j) + 2)); 
+            }
+            nCrack_Index++;
+          }
+          ((StringPointValues) dofLabelsReordered).clearPointValue();
+        }*/
+        //////////
+        
+        //////////
+        /*PointValues dofLabels;
+        PointValues reorderedDofLabels = new StringPointValues();
+        int nCrack_Index = 0;
+        for (int j = 0; j < e.getIncidence().size(); j++) {
+          dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
+          for (int k = 0; k < dofLabels.getSize(); k++) {
+            if (dofLabels.getStringPointValue(k).contains("Dx")) {
+              reorderedDofLabels.addPointValue(dofLabels.getStringPointValue(k));
+            }
+          }
+          for (int k = 0; k < dofLabels.getSize(); k++) {
+            if (dofLabels.getStringPointValue(k).contains("Dy")) {
+              reorderedDofLabels.addPointValue(dofLabels.getStringPointValue(k));
+            }
+          }
+          for (int k = 0; k < dofLabels.getSize(); k++) {
+            if (dofLabels.getStringPointValue(k).contains("Dz")) {
+              reorderedDofLabels.addPointValue(dofLabels.getStringPointValue(k));
+            }
+          }
+          
+          for (int k = 0; k < reorderedDofLabels.getSize(); k++) {
+            if (reorderedDofLabels.getStringPointValue(k).startsWith("Dx")) {
+              nCrack.setColumn(nCrack_Index, n.getColumn((3 * j))); 
+            }
+            if (reorderedDofLabels.getStringPointValue(k).startsWith("Dy")) {
+              nCrack.setColumn(nCrack_Index, n.getColumn((3 * j) + 1)); 
+            }
+            if (reorderedDofLabels.getStringPointValue(k).startsWith("Dz")) {
+              nCrack.setColumn(nCrack_Index, n.getColumn((3 * j) + 2)); 
+            }
+            nCrack_Index++;
+          }
+          ((StringPointValues) reorderedDofLabels).clearPointValue();
+        }*/
+        //////////
 
         IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
         IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, cGlobal.getNumCol());
@@ -281,30 +485,44 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
 
     ArrayList<String> keys = new ArrayList<String>();
     keys.addAll(((GFemElement) e).getCracksIntegrationPoints().keySet());
-    for (int i = 0; i < keys.size(); i++) {
+    ListIterator<String> keysIt = keys.listIterator();
+    while (keysIt.hasNext()) {
+      String key = keysIt.next();
       // ///////////////////////////////////////////////////////////////////////////////
-      System.out.print(" " + e.getLabel());
+      System.out.print(" " + e.getLabel() + "===> ");
       // ///////////////////////////////////////////////////////////////////////////////
-      gns = ((GFemElement) e).getCracksIntegrationPoints().get(keys.get(i)).listIterator();
+      gns = ((GFemElement) e).getCracksIntegrationPoints().get(key).listIterator();
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         Representation representation = degeneration.getRepresentation();
         double[] naturalCoords = representation.getNaturalcoords().toDouble();
+        IPoint3d pLocal = new IPoint3d(representation.getNaturalcoords().getCsi1(), representation.getNaturalcoords().getCsi2(), representation.getNaturalcoords().getCsi3());
         Facet triangle = ((Facet) degeneration.getMeshFreeValues().get("DG_TRIANGULAR_FACET"));
-        IPoint3d centroidOfTriangle = triangle.getMyCentroid();
+        //IPoint3d centroidOfTriangle = triangle.getMyCentroid();
         IVector triangleNormalVector = triangle.getNormalVector();
-        IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnSurfaceDiscontinuity(centroidOfTriangle.getCoords());
-        IVector tGlobal = this.getGlobalCohesiveForcesVector(globalDisplacementJump, triangleNormalVector, degeneration);
         // ////////////////////////////////////////////////////////////////////////////////////////
-        System.out.print(" " + degeneration.getLabel() + "=");
-        // ////////////////////////////////////////////////////////////////////////////////////////  
+        System.out.print(" " + degeneration.getLabel() + "=" + "  ");
+        // //////////////////////////////////////////////////////////////////////////////////////// 
+        
+        double iPglobalX = representation.getCartesianCoords().getX();
+        double iPglobalY = representation.getCartesianCoords().getY();
+        double iPglobalZ = representation.getCartesianCoords().getZ();
+        SurfaceDiscontinuityByGfem  sD = (SurfaceDiscontinuityByGfem) e.getElementValues("mSurfaceDiscontinuity");
+        double r = sD.getGeometryHandler().getROfPoint(new Point_3(iPglobalX, iPglobalY, iPglobalZ));
+        
+        IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnSurfaceDiscontinuity(pLocal, r);
+        if (globalDisplacementJump.dot(triangleNormalVector) < 0) {
+          triangleNormalVector.scale(-1.0);
+        }
+        IVector tGlobal = this.getGlobalCohesiveForcesVector(globalDisplacementJump, triangleNormalVector, degeneration);
+        
         IMatrix localDerivates = ((EnrichedShape3D) e.getShape()).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IVector shapeFunction = ((EnrichedShape3D) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix n = e.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cartesianNodalCoordsMatrix);
 
         IMatrix nCrack = new IMatrix(n.getNumRow(), numberOfDegreesOfFreedom);
-
-        PointValues dofLabels;
+        
+        /*PointValues dofLabels;
         int column_Index = 0;
         for (int j = 0; j < e.getIncidence().size(); j++) {
           dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
@@ -364,8 +582,169 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
               p_Blend++;
             }
           }
+        }*/
+        
+        
+        
+        //////////
+        PointValues dofLabels;
+        int nCrack_Index = 0;
+        for (int j = 0; j < e.getIncidence().size(); j++) {
+          Node node = e.getIncidence().get(j).getNode();
+          dofLabels = node.getNodeValues(Node.DOF_LABELS);
+          boolean nodeIsEnriched = false;
+          @SuppressWarnings("unchecked")
+          ListIterator<EnrichmentType> enrichmentTypes = ((ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE)).listIterator();
+          while (enrichmentTypes.hasNext()) {
+            EnrichmentType enrichmentType = enrichmentTypes.next();
+            if (enrichmentType instanceof SignEnrichment3D 
+                || enrichmentType instanceof BranchEnrichment3D
+                || enrichmentType instanceof BranchEnrichment3DforCohesiveCracks) {
+              nodeIsEnriched = true;
+            }
+          }
+          for (int k = 0; k < dofLabels.getSize(); k++) {
+            if (nodeIsEnriched 
+                && (dofLabels.getStringPointValue(k).startsWith("Sign"))) {
+              if (dofLabels.getStringPointValue(k).contains("-Dx")) {
+                nCrack.setColumn(nCrack_Index, n.getColumn(0 + (3 * j)));
+              }
+              if (dofLabels.getStringPointValue(k).contains("-Dy")) {
+                nCrack.setColumn(nCrack_Index, n.getColumn(1 + (3 * j)));
+              }
+              if (dofLabels.getStringPointValue(k).contains("-Dz")) {
+                nCrack.setColumn(nCrack_Index, n.getColumn(2 + (3 * j)));
+              }
+            }
+            if (nodeIsEnriched &&
+                (dofLabels.getStringPointValue(k).startsWith("Branch")
+                || dofLabels.getStringPointValue(k).startsWith("Blend"))) {
+              if (dofLabels.getStringPointValue(k).contains("-Dx")) {
+                nCrack.setColumn(nCrack_Index, n.getColumn(0 + (3 * j)).scale2(r));
+              }
+              if (dofLabels.getStringPointValue(k).contains("-Dy")) {
+                nCrack.setColumn(nCrack_Index, n.getColumn(1 + (3 * j)).scale2(r));
+              }
+              if (dofLabels.getStringPointValue(k).contains("-Dz")) {
+                nCrack.setColumn(nCrack_Index, n.getColumn(2 + (3 * j)).scale2(r));
+              }
+            }
+            nCrack_Index++;
+          }
         }
-
+        //////////
+        
+        //////////
+        /*PointValues dofLabels;
+        int nCrack_Index = 0;
+        PointValues dofLabelsReordered = new StringPointValues();
+        PointValues dofLabelsDx = new StringPointValues();
+        PointValues dofLabelsDy = new StringPointValues();
+        PointValues dofLabelsDz = new StringPointValues();
+        for (int j = 0; j < e.getIncidence().size(); j++) {
+          dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
+          for (int k = 0; k < dofLabels.getSize(); k++) {
+            if (dofLabels.getStringPointValue(k).contains("Dx")) {
+              String dx = dofLabels.getStringPointValue(k);
+              dofLabelsDx.addPointValue(dx);
+            }
+            if (dofLabels.getStringPointValue(k).contains("Dy")) {
+              String dy = dofLabels.getStringPointValue(k);
+              dofLabelsDy.addPointValue(dy);
+            }
+            if (dofLabels.getStringPointValue(k).contains("Dz")) {
+              String dz = dofLabels.getStringPointValue(k);
+              dofLabelsDz.addPointValue(dz);
+            }
+          }
+          for (int k = 0; k < dofLabelsDx.getSize(); k++) {
+            dofLabelsReordered.addPointValue(dofLabelsDx.getStringPointValue(k));
+          }
+          for (int k = 0; k < dofLabelsDy.getSize(); k++) {
+            dofLabelsReordered.addPointValue(dofLabelsDy.getStringPointValue(k));
+          }
+          for (int k = 0; k < dofLabelsDz.getSize(); k++) {
+            dofLabelsReordered.addPointValue(dofLabelsDz.getStringPointValue(k));
+          }
+          ((StringPointValues) dofLabelsDx).clearPointValue();
+          ((StringPointValues) dofLabelsDy).clearPointValue();
+          ((StringPointValues) dofLabelsDz).clearPointValue();
+          
+          for (int k = 0; k < dofLabelsReordered.getSize(); k++) {
+            if ((dofLabelsReordered.getStringPointValue(k).startsWith("Poly")
+                ||dofLabelsReordered.getStringPointValue(k).startsWith("Sign")
+                || dofLabelsReordered.getStringPointValue(k).startsWith("Branch")
+                || dofLabelsReordered.getStringPointValue(k).startsWith("Blend"))
+                && dofLabelsReordered.getStringPointValue(k).contains("-Dx")) {
+              //nCrack.setColumn(nCrack_Index, n.getColumn((3 * j))); 
+              nCrack.setElement(0, nCrack_Index, shapeFunction.getElement(j));
+              nCrack.setElement(1, nCrack_Index, shapeFunction.getElement(j));
+              nCrack.setElement(2, nCrack_Index, shapeFunction.getElement(j));
+            }
+            if ((dofLabelsReordered.getStringPointValue(k).startsWith("Poly")
+                ||dofLabelsReordered.getStringPointValue(k).startsWith("Sign")
+                || dofLabelsReordered.getStringPointValue(k).startsWith("Branch")
+                || dofLabelsReordered.getStringPointValue(k).startsWith("Blend"))
+                && dofLabelsReordered.getStringPointValue(k).contains("-Dy")) {
+              //nCrack.setColumn(nCrack_Index, n.getColumn((3 * j) + 1));
+              nCrack.setElement(0, nCrack_Index, shapeFunction.getElement(j));
+              nCrack.setElement(1, nCrack_Index, shapeFunction.getElement(j));
+              nCrack.setElement(2, nCrack_Index, shapeFunction.getElement(j));
+            }
+            if ((dofLabelsReordered.getStringPointValue(k).startsWith("Poly")
+                ||dofLabelsReordered.getStringPointValue(k).startsWith("Sign")
+                || dofLabelsReordered.getStringPointValue(k).startsWith("Branch")
+                || dofLabelsReordered.getStringPointValue(k).startsWith("Blend"))
+                && dofLabelsReordered.getStringPointValue(k).contains("-Dz")) {
+              //nCrack.setColumn(nCrack_Index, n.getColumn((3 * j) + 2)); 
+              nCrack.setElement(0, nCrack_Index, shapeFunction.getElement(j));
+              nCrack.setElement(1, nCrack_Index, shapeFunction.getElement(j));
+              nCrack.setElement(2, nCrack_Index, shapeFunction.getElement(j));
+            }
+            nCrack_Index++;
+          }
+          ((StringPointValues) dofLabelsReordered).clearPointValue();
+        }*/
+        //////////
+        
+        //////////
+        /*PointValues dofLabels;
+        PointValues reorderedDofLabels = new StringPointValues();
+        int nCrack_Index = 0;
+        for (int j = 0; j < e.getIncidence().size(); j++) {
+          dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
+          for (int k = 0; k < dofLabels.getSize(); k++) {
+            if (dofLabels.getStringPointValue(k).contains("Dx")) {
+              reorderedDofLabels.addPointValue(dofLabels.getStringPointValue(k));
+            }
+          }
+          for (int k = 0; k < dofLabels.getSize(); k++) {
+            if (dofLabels.getStringPointValue(k).contains("Dy")) {
+              reorderedDofLabels.addPointValue(dofLabels.getStringPointValue(k));
+            }
+          }
+          for (int k = 0; k < dofLabels.getSize(); k++) {
+            if (dofLabels.getStringPointValue(k).contains("Dz")) {
+              reorderedDofLabels.addPointValue(dofLabels.getStringPointValue(k));
+            }
+          }
+          
+          for (int k = 0; k < reorderedDofLabels.getSize(); k++) {
+            if (reorderedDofLabels.getStringPointValue(k).startsWith("Dx")) {
+              nCrack.setColumn(nCrack_Index, n.getColumn((3 * j))); 
+            }
+            if (reorderedDofLabels.getStringPointValue(k).startsWith("Dy")) {
+              nCrack.setColumn(nCrack_Index, n.getColumn((3 * j) + 1)); 
+            }
+            if (reorderedDofLabels.getStringPointValue(k).startsWith("Dz")) {
+              nCrack.setColumn(nCrack_Index, n.getColumn((3 * j) + 2)); 
+            }
+            nCrack_Index++;
+          }
+          ((StringPointValues) reorderedDofLabels).clearPointValue();
+        }*/
+        //////////
+        
         IVector f = new IVector(numberOfDegreesOfFreedom);
         nCrack.transpose();
         f.mul(nCrack, tGlobal);
@@ -376,6 +755,7 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
       }
       // ////////////////////////////////////////////////////////////////////////////////////////
       System.out.print("\n");
+      System.out.println();
       // ////////////////////////////////////////////////////////////////////////////////////////
     }
 
@@ -411,8 +791,13 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
   private IMatrix getGlobalTangentConstitutiveMatrixForCohesiveLaw(IVector vector_u, IVector vector_n_d, IMatrix matrix_C_ns, Degeneration dg) {
     IMatrix matrix_C = null;
     
+    Representation repr = dg.getRepresentation();
+    
     // magnitude of the normal part of the crack opening vector_u
     double w_n = vector_n_d.dot(vector_u);
+    if (w_n < 0) {
+      System.out.println("PROBLEM!!! ==> w_n < 0 !!!");
+    }
     
     boolean isWithCrackSliding = false;
     double tolerance = 1.0e-8;
@@ -443,14 +828,14 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
       // vector r_d
       IVector vector_r_d = vector_n_d.cross(vector_s_d);
       
-      Representation repr = dg.getRepresentation();
       // normal and sliding parts of the crack opening vector
-      IVector vector_wn_ws = new IVector(2);
+      /*IVector vector_wn_ws = new IVector(2);
       vector_wn_ws.setElement(0, w_n);
-      vector_wn_ws.setElement(0, w_s);
+      vector_wn_ws.setElement(1, w_s);*/
       // normal and shear cohesive forces vector in local coordinate system: vector_t_ns
-      IVector vector_t_ns = ((CohesiveCrackConstitutiveModel3D) repr.getCm()).mountDualInternalVariableVector(vector_wn_ws, dg.getRepresentation().getAnalysisModel(), 
-          dg.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
+      /*IVector vector_t_ns = ((CohesiveCrackConstitutiveModel3D) repr.getCm()).mountDualInternalVariableVector(vector_wn_ws, dg.getRepresentation().getAnalysisModel(), 
+          dg.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());*/
+      IVector vector_t_ns = ((CohesiveCrackConstitutiveModel3D) repr.getCm()).getLocalCohesiveForces(repr.getConstitutiveVariables());
       // matrix S
       IMatrix matrix_S = new IMatrix(3, 3);
       for (int i = 0; i < 3; i++) {
@@ -495,6 +880,9 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
     
     // magnitude of the normal part of the crack opening vector_u
     double w_n = vector_n_d.dot(vector_u);
+    if (w_n < 0) {
+      System.out.println("PROBLEM!!! ==> w_n < 0 !!!");
+    }
     // normal crack opening vector
     IVector vector_w_n = vector_n_d.scale2(w_n);
     // sliding crack opening vector
@@ -509,7 +897,7 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
     // normal and sliding parts of the crack opening vector
     IVector vector_wn_ws = new IVector(2);
     vector_wn_ws.setElement(0, w_n);
-    vector_wn_ws.setElement(0, w_s);
+    vector_wn_ws.setElement(1, w_s);
     // normal and shear cohesive forces vector in local coordinate system: vector_t_ns
     IVector vector_t_ns = ((CohesiveCrackConstitutiveModel3D) repr.getCm()).mountDualInternalVariableVector(vector_wn_ws, dg.getRepresentation().getAnalysisModel(), 
         dg.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());

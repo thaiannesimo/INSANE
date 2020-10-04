@@ -28,22 +28,6 @@ package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import static jeigen.Shortcuts.eye;
 
-import CGAL.Kernel.Bounded_side;
-import CGAL.Kernel.CGAL_Kernel;
-import CGAL.Kernel.Line_3;
-import CGAL.Kernel.Object;
-import CGAL.Kernel.Point_3;
-import CGAL.Kernel.Segment_3;
-import CGAL.Kernel.Triangle_3;
-import CGAL.Kernel.Vector_3;
-import CGAL.Polygon_mesh_processing.Side_of_triangle_mesh;
-import CGAL.Polyhedron_3.Polyhedron_3;
-import CGAL.Polyhedron_3.Polyhedron_3_Facet_handle;
-import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_around_facet_circulator;
-import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle;
-import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_iterator;
-import CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
@@ -52,11 +36,9 @@ import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
 import br.ufmg.dees.insane.geometry.surface3d.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstitutiveModel3D;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
@@ -65,6 +47,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
+import br.ufmg.dees.insane.model.femmodel.shape.Tetra4;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.DisplacementCorrelationMethod;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.DisplacementCorrelationMethodLinearLeastSquare;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3D;
@@ -74,10 +57,6 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichmentFo
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
-import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.GaussFunctionDirection;
-import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.NonLocalPrincipalStressDirection;
-import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.CrackTip;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.util.analyticalstressintensityfactor.CompactTensionSpecimen;
 import br.ufmg.dees.insane.util.analyticalstressintensityfactor.SingleEdgeNotchedTension;
 import br.ufmg.dees.insane.util.analyticalstressintensityfactor.ThreePointBending;
@@ -93,7 +72,6 @@ import br.ufmg.dees.insane.util.movingleastsquaresmethod.CubicSplineWeightingFun
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.MovingLeastSquaresApproximation;
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.PolynomialsBasisFunction1D;
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.WeightingFunction;
-import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.TriangularAreaGaussPoint;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -121,7 +99,6 @@ import java.util.ListIterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.Vector;
-import jeigen.DenseMatrix;
 
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.analysis.differentiation.DerivativeStructure;
@@ -129,6 +106,18 @@ import org.apache.commons.math3.analysis.differentiation.UnivariateDifferentiabl
 import org.apache.commons.math3.analysis.solvers.BrentSolver;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 
+import CGAL.Kernel.CGAL_Kernel;
+import CGAL.Kernel.Line_3;
+import CGAL.Kernel.Object;
+import CGAL.Kernel.Point_3;
+import CGAL.Kernel.Segment_3;
+import CGAL.Kernel.Triangle_3;
+import CGAL.Kernel.Vector_3;
+import CGAL.Polyhedron_3.Polyhedron_3;
+import CGAL.Polyhedron_3.Polyhedron_3_Facet_handle;
+import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_around_facet_circulator;
+import CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle;
+import jeigen.DenseMatrix;
 import vtk.vtkActor;
 import vtk.vtkAppendPolyData;
 import vtk.vtkArrowSource;
@@ -434,13 +423,16 @@ public class SurfaceDiscontinuityByGfem {
     }
     this.polyEnrichment = new PolynomialEnrichmentForTetrahedron3D();
     this.signEnrichment = new SignEnrichment3D();
-    if (isCohesiveCrack) {
+    if (numberOfStepsUsingAveragedStressesForCrackDirectionComputation > 0) {
       this.branchEnrichment = new BranchEnrichment3DforCohesiveCracks();
       ((BranchEnrichment3DforCohesiveCracks) this.branchEnrichment).setDiscontinuity(this);
+      this.computeCrackDirectionUsingSiFs = false;
     } else {
       this.branchEnrichment = new BranchEnrichment3D();
       ((BranchEnrichment3D) this.branchEnrichment).setDiscontinuity(this);
+      this.computeCrackDirectionUsingSiFs = true;
     }
+    this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation = numberOfStepsUsingAveragedStressesForCrackDirectionComputation;
     this.elemDiscontinuity = new ArrayList<Element>();
     this.signFunctionEnrichedNodes = new ArrayList<Node>();
     this.branchFunctionEnrichedNodes = new ArrayList<Node>();
@@ -464,14 +456,8 @@ public class SurfaceDiscontinuityByGfem {
     this.displacedMeshScaleFactor = displacedMeshScaleFactor;
     this.polynomialEnrichmentDegree = polynomialEnrichmentDegree;
     this.globalCrackFrontTangentVector = globalCrackFrontTangentVector;
-    this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation = numberOfStepsUsingAveragedStressesForCrackDirectionComputation;
     this.isCohesiveCrack = isCohesiveCrack;
     this.solidShape = new EnrichedShape3D();
-    if (this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation > 0) {
-      this.computeCrackDirectionUsingSiFs = false;
-    } else {
-      this.computeCrackDirectionUsingSiFs = true;
-    }
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(crackTipVertices);
@@ -479,11 +465,9 @@ public class SurfaceDiscontinuityByGfem {
       cohesiveCrackAnalysisModel = new PlaneStress();
       cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
       cohesiveCrackShape = new T3();
-      cohesiveCrackGaussPoint = new AreaGaussPoint();
-      cohesiveCrackIntegrationOrder = 3;
+      cohesiveCrackGaussPoint = new TriangularAreaGaussPoint();
+      cohesiveCrackIntegrationOrder = 4;
       cohesiveCrackMaterial = this.elements.get(0).getParametricElm().getDegenerations().get(0).getMaterial();
-      //Polyhedron_3 crackSurface = this.geometryHandler.advancingFrontSurfaceReconstruction2(this.surfaceGeometry.getMyVertices());
-      //buildCohesiveCrack(crackSurface);
     }
   }
   
@@ -526,13 +510,16 @@ public class SurfaceDiscontinuityByGfem {
     }
     this.polyEnrichment = new PolynomialEnrichmentForTetrahedron3D();
     this.signEnrichment = new SignEnrichment3D();
-    if (isCohesiveCrack) {
+    if (numberOfStepsUsingAveragedStressesForCrackDirectionComputation > 0) {
       this.branchEnrichment = new BranchEnrichment3DforCohesiveCracks();
       ((BranchEnrichment3DforCohesiveCracks) this.branchEnrichment).setDiscontinuity(this);
+      this.computeCrackDirectionUsingSiFs = false;
     } else {
       this.branchEnrichment = new BranchEnrichment3D();
       ((BranchEnrichment3D) this.branchEnrichment).setDiscontinuity(this);
+      this.computeCrackDirectionUsingSiFs = true;
     }
+    this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation = numberOfStepsUsingAveragedStressesForCrackDirectionComputation;
     this.elemDiscontinuity = new ArrayList<Element>();
     this.signFunctionEnrichedNodes = new ArrayList<Node>();
     this.branchFunctionEnrichedNodes = new ArrayList<Node>();
@@ -556,14 +543,8 @@ public class SurfaceDiscontinuityByGfem {
     this.displacedMeshScaleFactor = displacedMeshScaleFactor;
     this.polynomialEnrichmentDegree = polynomialEnrichmentDegree;
     this.globalCrackFrontTangentVector = globalCrackFrontTangentVector;
-    this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation = numberOfStepsUsingAveragedStressesForCrackDirectionComputation;
     this.isCohesiveCrack = isCohesiveCrack;
     this.solidShape = new EnrichedShape3D();
-    if (this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation > 0) {
-      this.computeCrackDirectionUsingSiFs = false;
-    } else {
-      this.computeCrackDirectionUsingSiFs = true;
-    }
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(null);
@@ -571,11 +552,9 @@ public class SurfaceDiscontinuityByGfem {
       cohesiveCrackAnalysisModel = new PlaneStress();
       cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
       cohesiveCrackShape = new T3();
-      cohesiveCrackGaussPoint = new AreaGaussPoint();
-      cohesiveCrackIntegrationOrder = 3;
+      cohesiveCrackGaussPoint = new TriangularAreaGaussPoint();
+      cohesiveCrackIntegrationOrder = 4;
       cohesiveCrackMaterial = this.elements.get(0).getParametricElm().getDegenerations().get(0).getMaterial();
-      //Polyhedron_3 crackSurface = this.geometryHandler.advancingFrontSurfaceReconstruction2(this.surfaceGeometry.getMyVertices());
-      //buildCohesiveCrack(crackSurface);
     }
   }
   
@@ -1996,11 +1975,19 @@ public class SurfaceDiscontinuityByGfem {
   }
 
   private void getAsymptoticCrackTipFunctions(double r, double phi, Vector<Double> actfs) {
-    actfs.setSize(4);
-    actfs.set(0, Math.sqrt(r) * Math.sin(phi / 2));
-    actfs.set(1, Math.sqrt(r) * Math.cos(phi / 2));
-    actfs.set(2, Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2));
-    actfs.set(3, Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2));
+    if (this.computeCrackDirectionUsingSiFs == true) {
+      actfs.setSize(4);
+      actfs.set(0, Math.sqrt(r) * Math.sin(phi / 2));
+      actfs.set(1, Math.sqrt(r) * Math.cos(phi / 2));
+      actfs.set(2, Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2));
+      actfs.set(3, Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2));
+    } else {
+      actfs.setSize(4);
+      actfs.set(0, r * Math.sin(phi / 2));
+      actfs.set(1, r * Math.cos(phi / 2));
+      actfs.set(2, r * Math.sin(phi) * Math.sin(phi / 2));
+      actfs.set(3, r * Math.sin(phi) * Math.cos(phi / 2));
+    } 
   }
   
   /**
@@ -3015,9 +3002,16 @@ public class SurfaceDiscontinuityByGfem {
    */
   public void update() throws Exception {
     if (this.nStep != 0) {
+      /*if (this.nStep == 1 && this.isCohesiveCrack) {
+        Polyhedron_3 crackSurface = this.geometryHandler.advancingFrontSurfaceReconstruction2(this.surfaceGeometry.getMyVertices());
+        buildCohesiveCrack(crackSurface);
+      }*/
+
       if (this.computeCrackDirectionUsingSiFs == false) {
         if (this.nStep > this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation) {
           this.computeCrackDirectionUsingSiFs = true;
+          this.branchEnrichment = new BranchEnrichment3D();
+          ((BranchEnrichment3D) this.branchEnrichment).setDiscontinuity(this);
         }
       }
       boolean propagation = true;
@@ -3196,7 +3190,7 @@ public class SurfaceDiscontinuityByGfem {
           writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontOutsideBoundaries);
           
           if (this.isCohesiveCrack) {
-            //buildTrianglesInElementsForCrackSurfaceIntegration(newCrackFrontOutside);
+            //buildTrianglesInElementsForCrackSurfaceIntegration(newCrackFrontOutside); // used only for testing
             buildCohesiveCrack(newCrackFrontOutside);
           }
           
@@ -7038,85 +7032,127 @@ public class SurfaceDiscontinuityByGfem {
    * @param crackSurface the provided crack surface mesh
    */
   private void buildCohesiveCrack(Polyhedron_3 crackSurface) {
-    String mapLabel = "Cohesive_Crack_IPs_Step-" + this.getnStep();
+    double areaRef = this.surfaceGeometry.getMyFacets().get(0).getMyArea();
     ListIterator<Element> elements = this.elemDiscontinuity.listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
       int k = 1;
+      String crackSurfaceIPsKey = "CRACK_SURFACE_IPs_OF_ELEMENT-" + element.getLabel();
       HashMap<String, ArrayList<Degeneration>> crackIntegrationPointsMap = ((GFemElement) element).getCracksIntegrationPoints();
+      List<Degeneration> previousCrackIntegrationPoints = null;
       if (!crackIntegrationPointsMap.isEmpty()) {
-        for (Map.Entry<String, ArrayList<Degeneration>> me: crackIntegrationPointsMap.entrySet()) {
-          ArrayList<Degeneration> dgs = me.getValue();
-          k = k + dgs.size();
-        }
+        previousCrackIntegrationPoints = crackIntegrationPointsMap.get(crackSurfaceIPsKey);
+        k = k + previousCrackIntegrationPoints.size();
       }
-      buildTrianglesInElementForCrackSurfaceIntegration(crackSurface, element, this.surfaceAuxiliary); 
+      buildTrianglesInElementForCrackSurfaceIntegration(crackSurface, element, this.surfaceAuxiliary);
+      List<Degeneration> crackIntegrationPoints = new ArrayList<Degeneration>();
       ListIterator<Facet> triangles = this.surfaceAuxiliary.getMyFacets().listIterator();
       while(triangles.hasNext()) {
-        ArrayList<Degeneration> crackIntegrationPoints = new ArrayList<Degeneration>();
         Facet triangle = triangles.next();
-        List<Vertex> triangleVertices = triangle.getMyVertices();
-        for (int i = 0; i < cohesiveCrackIntegrationOrder; i++) {
-          Representation representation = new Representation();
-          INaturalCoords nc = new INaturalCoords();
-          nc.setCsi1(cohesiveCrackGaussPoint.getCoord(cohesiveCrackIntegrationOrder - 1, (3 * i)));
-          nc.setCsi2(cohesiveCrackGaussPoint.getCoord(cohesiveCrackIntegrationOrder - 1, (3 * i + 1)));
-          representation.setNaturalcoords(nc);
-          //Setting the cartesian coordinates of the integration point
-          representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble(), cohesiveCrackAnalysisModel, cohesiveCrackShape, triangleVertices).getVector()));
-          representation.setWeight(cohesiveCrackGaussPoint.getWeight(cohesiveCrackIntegrationOrder - 1, i));
-          representation.setAnalysisModel(cohesiveCrackAnalysisModel);
-          representation.setCm(cohesiveCrackConstitutiveModel);
-          PrescribedDegeneration cohesiveCrackIntegrationPoint = new PrescribedDegeneration();
-          cohesiveCrackIntegrationPoint.setRepresentation(representation);
-          cohesiveCrackIntegrationPoint.setLabel("COHESIVE_CRACK_SURFACE_IP-" + k);
-          cohesiveCrackIntegrationPoint.setMaterial(cohesiveCrackMaterial);
-          cohesiveCrackIntegrationPoint.init();
-          // Setting of the triangular facet into the mesh free map of this integration point
-          cohesiveCrackIntegrationPoint.getMeshFreeValues().put("DG_TRIANGULAR_FACET", triangle);
-          
-          crackIntegrationPoints.add(cohesiveCrackIntegrationPoint);
-          k++;
+        double areaTriangle = triangle.getMyArea();
+        if (areaTriangle >= (0.1 / 100.0) * areaRef) {
+          for (int i = 0; i < cohesiveCrackIntegrationOrder; i++) {
+            Representation representation = new Representation();
+            set2dIntegrationPointIn3dDomain(triangle, element, i, representation);
+            representation.setAnalysisModel(cohesiveCrackAnalysisModel);
+            representation.setCm(cohesiveCrackConstitutiveModel);
+            PrescribedDegeneration cohesiveCrackIntegrationPoint = new PrescribedDegeneration();
+            cohesiveCrackIntegrationPoint.setRepresentation(representation);
+            cohesiveCrackIntegrationPoint.setLabel("Element-" + element.getLabel() + "-Crack_IP-" + k);
+            cohesiveCrackIntegrationPoint.setMaterial(cohesiveCrackMaterial);
+            cohesiveCrackIntegrationPoint.init();
+            // Setting of the triangular facet into the mesh free map of this integration point
+            cohesiveCrackIntegrationPoint.getMeshFreeValues().put("DG_TRIANGULAR_FACET", triangle);
+            crackIntegrationPoints.add(cohesiveCrackIntegrationPoint);
+            k++;
+          }
+        } else {
+          System.out.println("Triangle area is very small!!! The cohesive crack triangle was discarded");
+          System.out.println("Area of discarded triangle = " + areaTriangle);
         }
-        ((GFemElement) element).getCracksIntegrationPoints().put(mapLabel, crackIntegrationPoints);
-      } 
+      }
+      if (!crackIntegrationPoints.isEmpty()) {
+        ((GFemElement) element).addCohesiveCrackSurfaceIntegrationPoints(crackSurfaceIPsKey, crackIntegrationPoints);
+      }
     }
   }
   
-  private IVector getCartesianPointCoords(double[] point, AnalysisModel am, Shape shape, List<Vertex> vertices) {
-    IMatrix matrixN = am.getGeometricOperator(shape.getShapeFunction(point, this.getCartesianNodalCoordsMatrix(vertices, am)));
-    IVector pointCoords = new IVector(matrixN.getNumRow());
+  private void set2dIntegrationPointIn3dDomain(Facet triangle, Element e, int gpIndex, Representation representation) {
+    IMatrix crackCoords = new IMatrix(3, 3);
+    crackCoords.setElement(0, 0, triangle.getMyVertices().get(0).getCoords().getX()); // coordinates of first triangle's vertex
+    crackCoords.setElement(0, 1, triangle.getMyVertices().get(0).getCoords().getY());
+    crackCoords.setElement(0, 2, triangle.getMyVertices().get(0).getCoords().getZ());
+    crackCoords.setElement(1, 0, triangle.getMyVertices().get(1).getCoords().getX()); // coordinates of second triangle's vertex
+    crackCoords.setElement(1, 1, triangle.getMyVertices().get(1).getCoords().getY());
+    crackCoords.setElement(1, 2, triangle.getMyVertices().get(1).getCoords().getZ());
+    crackCoords.setElement(2, 0, triangle.getMyVertices().get(2).getCoords().getX()); // coordinates of third triangle's vertex
+    crackCoords.setElement(2, 1, triangle.getMyVertices().get(2).getCoords().getY());
+    crackCoords.setElement(2, 2, triangle.getMyVertices().get(2).getCoords().getZ());
 
-    pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector(vertices));
-    return pointCoords;
-  }
-  
-  private IVector getCartesianNodalCoordsVector(List<Vertex> vertices) {
-    IVector elmNodeCoords = new IVector(3 * vertices.size());
-    ListIterator<Vertex> nodes = vertices.listIterator();
-    int j = 0;
-    while (nodes.hasNext()) {
-      Vertex node = nodes.next();
-      for (int i = 0; i < 3; i++) {
-        elmNodeCoords.setElement(i + j, (node.getCoords().getCoords())[i]);
-      }
-      j = j + 3;
+    // get the gauss point coordinates for a Triangular Area Gauss Point defined in global coordinate system
+    IntegrationPoint standardQuad = this.cohesiveCrackGaussPoint;
+    int nPoints = this.cohesiveCrackIntegrationOrder;
+
+    List<Double> gpCoordsList = new ArrayList<Double>();
+    for (int j = 0; j < 2; j++) {
+      double gpCoord = standardQuad.getCoord(nPoints - 1, ((2 * gpIndex) + j));
+      gpCoordsList.add(gpCoord);
     }
-    return (elmNodeCoords);
-  }
-  
-  private IMatrix getCartesianNodalCoordsMatrix(List<Vertex> vertices, AnalysisModel am) {
-    IMatrix cN = new IMatrix(vertices.size(), am.getDominion());
-    ListIterator<Vertex> nds = vertices.listIterator();
-    int position = 0;
-    while (nds.hasNext()) {
-      Vertex node = nds.next();
-      for (int i = 0; i < am.getDominion(); i++) {
-        cN.setElement((position), i, (node.getCoords().getCoords())[i]);
-      }
-      position++;
+    double gpWeight = standardQuad.getWeight(nPoints - 1, gpIndex);
+   
+    Shape feInterpol = this.cohesiveCrackShape;
+
+    // transform this Gauss point to the global coord : \sum{N_i*x_i}
+    double[] gpCoords = new double[2];
+    for (int j = 0; j < 2; j++) {
+      gpCoords[j] = gpCoordsList.get(j);
     }
-    return (cN);
+
+    IVector ni = feInterpol.getShapeFunction(gpCoords, null);
+
+    double xAux = 0.0;
+    double yAux = 0.0;
+    double zAux = 0.0;
+
+    for (int k = 0; k < 3; k++) {
+      double xCrackCoord = crackCoords.getElement(k, 0);
+      double yCrackCoord = crackCoords.getElement(k, 1);
+      double zCrackCoord = crackCoords.getElement(k, 2);
+      xAux += ni.getElement(k) * xCrackCoord;
+      yAux += ni.getElement(k) * yCrackCoord;
+      zAux += ni.getElement(k) * zCrackCoord;
+    }
+    //Setting the cartesian coordinates of the integration point
+    representation.setCartesianCoords(new IPoint3d(xAux, yAux, zAux));
+    
+    // transform the GP in global coords to local coords of parent plane (2D) element
+    double[] newGlobalIntegrationPoint = new double[3];
+    newGlobalIntegrationPoint[0] = xAux;
+    newGlobalIntegrationPoint[1] = yAux;
+    newGlobalIntegrationPoint[2] = zAux;
+    
+    IMatrix nodesCoords = new IMatrix(4, 3);
+    nodesCoords.setRow(0, e.getNode(0).getCoords());
+    nodesCoords.setRow(1, e.getNode(1).getCoords());
+    nodesCoords.setRow(2, e.getNode(2).getCoords());
+    nodesCoords.setRow(3, e.getNode(3).getCoords());
+    double[] newLocalIntegrationPoint = ((Tetra4) e.getShape().getOriginalShape()).cartesianCoordsToNaturalCoords(newGlobalIntegrationPoint, nodesCoords);
+    
+    INaturalCoords nc = new INaturalCoords();
+    double csi1 = newLocalIntegrationPoint[0];
+    double csi2 = newLocalIntegrationPoint[1];
+    double csi3 = newLocalIntegrationPoint[2];
+    double csi4 = newLocalIntegrationPoint[3];
+    nc.setCsi1(csi1);
+    nc.setCsi2(csi2);
+    nc.setCsi3(csi3);
+    nc.setCsi4(csi4);
+    representation.setNaturalcoords(nc);
+    
+    double area = triangle.getMyArea();
+    double jac = 2.0 * area;
+    double newWeight = jac * gpWeight;
+    representation.setWeight(newWeight);
   }
   
 }

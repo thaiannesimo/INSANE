@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
@@ -1338,18 +1339,38 @@ public class GFemElement extends ParametricElement {
   }
   
   /**
+   * Adds the provided list of new crack integration points to the existing key into the map of 
+   * crack integration points. If the key doesn't exist, creates the key and put the provided
+   * list of integration points into the map.
+   * @param key the existing key into the map of crack integration points
+   * @param newCrackIPs the provided list of new crack integration points
+   */
+  public void addCohesiveCrackSurfaceIntegrationPoints(String key, List<Degeneration> newCrackIPs) {
+    if (this.cracksIntegrationPoints.containsKey(key)) {
+      List<Degeneration> currentCrackIPs = this.cracksIntegrationPoints.get(key);
+      List<Degeneration> updatedCrackIPs = new ArrayList<Degeneration>();
+      updatedCrackIPs.addAll(currentCrackIPs);
+      updatedCrackIPs.addAll(newCrackIPs);
+      this.cracksIntegrationPoints.replace(key, (ArrayList<Degeneration>) updatedCrackIPs);
+    } else {
+      this.cracksIntegrationPoints.put(key, (ArrayList<Degeneration>) newCrackIPs);
+    }
+    
+  }
+  
+  /**
    * Computes the global displacement jump vector at provided point on surface discontinuity using the GXFEM approximation.
    * The displacement jump is computed as the enriched part of displacement approximation. This method works only for discontinuities
    * pertaining to the class SurfaceDiscontinuityByGfem.
-   * @param point The provided point on surface discontinuity.
+   * @param pointInLocalCoord The provided point on surface discontinuity (provided in local coordinates of this element).
+   * @param r the radius, in local system of the crack tip, measured from the provided point to the crack tip.
    * @return The displacement jump vector at provided point.
    */
-  public IVector getGlobalDisplacementJumpOnSurfaceDiscontinuity(double[] point) {
+  public IVector getGlobalDisplacementJumpOnSurfaceDiscontinuity(IPoint3d pointInLocalCoord, double r) {
     IVector globalDisplacementJump = null;
     if (this.getDiscontinuityType().equals("SurfaceDiscontinuityByGfem")) {
-      double[] naturalCoords = this.getNaturalCoords(new IPoint3d(point)).getCoords();
       int pointIsAbove = 1;
-      IMatrix shape = ((EnrichedShape3D) this.getShape()).getShapeFunction(naturalCoords, this, pointIsAbove);
+      IMatrix shape = ((EnrichedShape3D) this.getShape()).getShapeFunction(pointInLocalCoord.getCoords(), this, pointIsAbove);
       IMatrix n = this.getAnalysisModel().getStateVariablesOperator(null, shape, null);
       IVector variables = new IVector(n.getNumCol());
       IVector continuousVariables = new IVector(variables.getSize());
@@ -1357,6 +1378,7 @@ public class GFemElement extends ParametricElement {
       continuousVariables.zero();
       discontinuousVariables.zero();
       int cont = 0;
+      int branchCounter = 0;
       for (int i = 0; i < this.getIncidence().size(); i++) {
         for (int j = 0; j < this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
           variables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
@@ -1365,9 +1387,16 @@ public class GFemElement extends ParametricElement {
             continuousVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
           } else if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
             discontinuousVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
-          }
+            if (dofLabel.startsWith("Branch")) {
+              branchCounter++;
+            }
+          } 
           cont++;
         }
+      }
+      if (branchCounter == 48) {
+        n.scale(r);
+        //System.out.println("Teste r");
       }
       globalDisplacementJump = n.mul(discontinuousVariables);
     }
