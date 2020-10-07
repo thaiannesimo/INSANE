@@ -144,7 +144,7 @@ public class VolumeMeshing {
     } //-- end for (k): cada camanda no plano de leftFace (direção de size3)
     
     
-    // cria as células a partir dos nós da matriz de nós do volume:
+    // create cells from the nodes at the array of nodes of current volume:
     
     int cellCount = model.getElementsList().size() - numBoundElems;
 
@@ -173,7 +173,7 @@ public class VolumeMeshing {
           newCell.addNode(bemNodesOfVolume[i][j + 1][k + 1]);         // 8th node
 
           cellCount++;
-          newCell.setLabel(".     /Cell" + cellCount);            // a label for each new cell
+          newCell.setLabel("Cell" + cellCount);            // a label for each new cell
           newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
           newCell.setAnalysisModel(model.getGlobalAnalysisModel());
           newCell.setProblemDriver(model.getProblemDriver());
