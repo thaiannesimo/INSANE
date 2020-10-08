@@ -916,6 +916,31 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IVector res = (matrixB.mul(t.mul(displ)));
     return res;
   }
+  
+  /**
+   * Return the Internal Variables in a provided point.
+   * 
+   * @param dg The Degeneration located in the point.
+   * @return The IVector containing the Internal Variables in a provided point
+   */
+  public IVector getGradFInternalVariables(Degeneration dg) {
+    double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+    IMatrix b = this.getCartesianNodalCoordsMatrix();
+    IVector displ = new IVector(this.getStateVariables());
+    IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
+    IMatrix matrixB;
+    if (analysisModel instanceof PlaneShell) {
+      Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
+      Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
+      matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, b), ms.getSecondDerivedShapeFunction(a, b), ms.getShapeFunction(a, b),
+          bs.getDerivedShapeFunction(a, b), bs.getSecondDerivedShapeFunction(a, b), bs.getShapeFunction(a, b), b);
+    } else {
+      matrixB = ((NonLinearAnalysisModel) analysisModel).getNonLinearInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
+    }
+    matrixB = dg.nonLinearInternalVariableOperatorModifier(matrixB);
+    IVector res = (matrixB.mul(t.mul(displ)));
+    return res;
+  }
 
   /**
    * Return the Internal Variables in a provided point.

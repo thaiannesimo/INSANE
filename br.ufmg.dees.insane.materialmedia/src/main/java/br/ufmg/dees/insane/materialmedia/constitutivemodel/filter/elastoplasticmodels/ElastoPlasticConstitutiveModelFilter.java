@@ -56,12 +56,15 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public static final String PLASTIC_STRAIN = "PLASTIC_STRAIN";
   public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
   public static final String STRESS_TENSOR = "STRESS_TENSOR";
+  public static final String KIRCHHOFF_STRESS_TENSOR = "KIRCHHOFF_STRESS_TENSOR";
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+  public static final String CAUCHY_GREEN = "CAUCHY_GREEN";
   public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES";
   public static final String KAPPA = "KAPPA";
   public static final String ALPHA = "ALPHA"; // strain associated with the hardening/softening
   public static final String J_ACT = "J_ACT";
   public static final String DUAL_INTERNAL_VARIABLES = "DUAL_INTERNAL_VARIABLES";
+  public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 
   /** Constructs this Constitutive Model. */
   public ElastoPlasticConstitutiveModelFilter() {
@@ -320,6 +323,14 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public IVector getInternalVariblesIncrements(IVector vector, ContinuousPointModel cpm) {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
+  
+  public IMatrix getDeformationGradient(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+
+  public IMatrix getLeftCauchyGreen(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
 
   /**
    * Returns the return mapping algorithm.
@@ -353,5 +364,18 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
     }
 
   }
+
+  public Tensor getlogStrain(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+
+  public Tensor getPlasticGradDeform(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+
+  public IMatrix getRotate(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+
 
 }

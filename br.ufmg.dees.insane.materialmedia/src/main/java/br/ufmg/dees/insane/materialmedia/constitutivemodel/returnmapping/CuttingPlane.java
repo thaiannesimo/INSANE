@@ -61,7 +61,7 @@ public class CuttingPlane extends ReturnMappingAlgorithm {
     // Simo and Hughes "Cutting Plane" Algorithm p�g. 149.
     Tensor totalStrain = new Tensor(2);
     totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
-
+    
     // 1. - Initializing the variables
     int k = 0;
     Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
@@ -106,9 +106,8 @@ public class CuttingPlane extends ReturnMappingAlgorithm {
       double aux2 = yieldGradInternalVar.dot(d.mul(yieldGradInternalVar));
       double d2Gamma = f / (aux1 + aux2);
       IVector aux3 = yieldGradStress.scale2(d2Gamma);
-      IVector aux4 = new IVector(1);
-      aux4.setElement(0, d2Gamma);
-
+      IVector aux4 = yieldGradInternalVar.scale2(d2Gamma);
+      
       // 4. Update state variables and consistency parameter
       Tensor plasticStrainsInc = filter.getPlasticStrainsIncrements(aux3, am);
       plasticStrain = plasticStrain.add2(plasticStrainsInc);

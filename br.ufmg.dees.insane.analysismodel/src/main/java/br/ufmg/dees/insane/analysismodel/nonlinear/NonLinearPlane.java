@@ -10,7 +10,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Flavio Fonseca, Roque Pitangueira, Danilo B Oliveira, Samuel Silva Penna
  * @since July 2020
  */
-public abstract class GNlPlaneStress extends Plane implements NonLinearAnalysisModel {
+public abstract class NonLinearPlane extends Plane implements NonLinearAnalysisModel {
   
   private static final long serialVersionUID = 1L;
   
@@ -129,4 +129,5 @@ public abstract class GNlPlaneStress extends Plane implements NonLinearAnalysisM
     mat.setElement(3, 2, a.getElement(2));
     return mat;
   }
+    
 }

@@ -83,8 +83,19 @@ public abstract class ParametricElement extends Element {
    * @throws Exception An Exception can be thrown
    */
   public IVector getDegenerationDualInternalVariables(Degeneration dg) throws Exception {
+    return dg.mountDualInternalVariableVector(this.getPointInternalVariables(dg));
+  }
+  
+  /**
+   * Returns the Dual Internal Variables in a degeneration.
+   * @param dg The degeneration.
+   * @return The IVector containing the Dual Internal Variables in a material point
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector getDegenerationFsDualInternalVariables(Degeneration dg) throws Exception {
+    IVector aux1 = this.getGradFInternalVariables(dg);
     IVector aux = this.getPointInternalVariables(dg);
-    return dg.mountDualInternalVariableVector(aux);
+    return dg.mountDualInternalVariableVector(aux1);
   }
 
   /**

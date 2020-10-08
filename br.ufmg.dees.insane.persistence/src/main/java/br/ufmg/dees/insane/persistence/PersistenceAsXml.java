@@ -13481,7 +13481,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         OMElement elmSectionStrain = fac.createOMElement(this.getModel().getProblemDriver().getInternalVariableLabel(), omNs);
                         fmt.applyPattern("0.000000000E00");
                         IVector intvar = elm.getPointInternalVariables(dg);
-
+                       // IVector fsintvar = elm.getGradFInternalVariables(dg);
                         if (elm instanceof CompositeElement) {
                           for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
                             elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format(intvar.getElement(i)))));
@@ -13504,7 +13504,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         // "GeneralizedStresses"
                         OMElement elmSectionStress = fac.createOMElement(this.getModel().getProblemDriver().getInternalDualVariableLabel(), omNs);
                         fmt.applyPattern("0.000000000E00");
-                        IVector dualIntVar = dg.mountDualInternalVariableVector(intvar);
+                        IVector dualIntVar =(IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
                         if (elm instanceof CompositeElement) {
 
                           for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables(); i++) {
@@ -13591,7 +13591,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         // "GeneralizedStresses"
                         OMElement elmSectionStress = fac.createOMElement(this.getModel().getProblemDriver().getInternalDualVariableLabel(), omNs);
                         fmt.applyPattern("0.000000000E00"); // rps
-                        IVector dualintvar = dg.mountDualInternalVariableVector(intvar);
+                        IVector dualintvar = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);;
                         if (elm instanceof CompositeElement) {
                           for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables(); i++) {
                             elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualintvar.getElement(i)))));
@@ -15658,7 +15658,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
 
             // Appending the dual internal variables
-            IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+            IVector dualIntVar = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);;
             for (int i = 0; i < dualIntVar.getSize(); i++) {
               fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);

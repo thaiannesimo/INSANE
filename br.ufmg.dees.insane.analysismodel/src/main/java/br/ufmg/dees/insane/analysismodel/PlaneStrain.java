@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
+import br.ufmg.dees.insane.analysismodel.nonlinear.NonLinearPlane;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -38,7 +39,7 @@ import java.io.Serializable;
  * @author Samuel Silva Penna
  * @since 15/10/2015
  */
-public class PlaneStrain extends Plane implements Serializable {
+public class PlaneStrain extends NonLinearPlane implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -351,7 +352,18 @@ public class PlaneStrain extends Plane implements Serializable {
     tensor.setElement(1, 0, a.getElement(2) / 2.0);
     return tensor;
   }
-
+  
+  @Override
+  public IMatrix getActiveGradDeformationTensor(IVector a) {
+    IMatrix tensor = new IMatrix(3, 3);
+    tensor.setElement(0, 0, 1.0 + a.getElement(0));
+    tensor.setElement(0, 1, a.getElement(1));
+    tensor.setElement(1, 0, a.getElement(2));
+    tensor.setElement(1, 1, 1.0 + a.getElement(3));
+    tensor.setElement(2, 2, 1.0);
+    return tensor;
+  }
+  
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(3);

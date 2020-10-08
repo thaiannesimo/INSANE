@@ -1416,5 +1416,15 @@ public abstract class AnalysisModel implements Serializable {
   public Tensor getSkewDeviatoricProjector() {
     throw new UnsupportedOperationException("Operation not supported");
   }
+
+  public IMatrix getFsInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  public IMatrix getActiveGradDeformationTensor(IVector a) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 }
 
