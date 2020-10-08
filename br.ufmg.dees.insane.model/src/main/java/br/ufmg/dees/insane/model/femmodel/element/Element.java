@@ -1548,7 +1548,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
         || this.problemDriver.getLabel().equals("GFemFlatShellNonLinearTl")
         || this.problemDriver.getLabel().equals("GFemGeometricallyNonLinearTl")
         || this.problemDriver.getLabel().equals("GFemGeometricallyNonLinearUl")) {
-      // changing simple shape to enriched shape
+        // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
       Shape newShape = new EnrichedShape(); // make the new shape (now the shape is enriched)
       newShape.setOriginalShape(oldShape); // store the old shape into the enrichedShape (will be important to construct the shapeFuction)

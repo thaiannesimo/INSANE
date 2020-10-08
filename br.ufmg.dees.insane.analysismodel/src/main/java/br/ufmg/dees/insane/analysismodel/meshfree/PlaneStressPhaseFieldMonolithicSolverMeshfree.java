@@ -1,6 +1,6 @@
 package br.ufmg.dees.insane.analysismodel.meshfree;
 
-import br.ufmg.dees.insane.analysismodel.MonPFPlaneStress;
+import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldMonolithicSolver;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -11,13 +11,13 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
  *
  */
 
-public class MonPFPlaneStressMeshfree extends MonPFPlaneStress {
+public class PlaneStressPhaseFieldMonolithicSolverMeshfree extends PlaneStressPhaseFieldMonolithicSolver {
 
   private static final long serialVersionUID = 1L;
   
   @Override
   public String getLabel() {
-    return MonPFPlaneStressMeshfree.class.getSimpleName();
+    return PlaneStressPhaseFieldMonolithicSolverMeshfree.class.getSimpleName();
   }
 
   @Override

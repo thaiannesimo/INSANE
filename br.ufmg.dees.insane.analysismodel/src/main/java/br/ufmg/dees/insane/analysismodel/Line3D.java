@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
-import br.ufmg.dees.insane.analysismodel.nonlinear.GNlLine3D;
+import br.ufmg.dees.insane.analysismodel.nonlinear.NonLinearLine3D;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
@@ -37,7 +37,7 @@ import java.util.ArrayList;
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Jamile Fuina
  * @since September 2004, last modified June 2008
  */
-public class Line3D extends GNlLine3D {
+public class Line3D extends NonLinearLine3D {
 
   private static final long serialVersionUID = 1L;
 

@@ -11,7 +11,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @since July 2020
  */
 
-public abstract class GNlAxisymmetric extends Plane implements NonLinearAnalysisModel {
+public abstract class NonLinearAxisymmetric extends Plane implements NonLinearAnalysisModel {
   
   private static final long serialVersionUID = 1L;
   private static final double ZERO = 1.0e-10;

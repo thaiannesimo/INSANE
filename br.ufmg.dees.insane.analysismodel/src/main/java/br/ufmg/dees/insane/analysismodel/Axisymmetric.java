@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
-import br.ufmg.dees.insane.analysismodel.nonlinear.GNlAxisymmetric;
+import br.ufmg.dees.insane.analysismodel.nonlinear.NonLinearAxisymmetric;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -44,7 +44,7 @@ import java.util.ArrayList;
  *         Ramon Silva, Jamile Fuina, Tatiana Ribeiro, Samuel Penna
  * @since September 2004, last modified June 2008
  */
-public class Axisymmetric extends GNlAxisymmetric implements Serializable {
+public class Axisymmetric extends NonLinearAxisymmetric implements Serializable {
 
   private static final long serialVersionUID = 1L;
   private static final double ZERO = 1.0e-10;

@@ -10,7 +10,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Flavio Fonseca, Roque Pitangueira, Danilo B Oliveira, Samuel Silva Penna
  * @since July 2020
  */
-public abstract class GNlSolid extends AnalysisModel implements NonLinearAnalysisModel {
+public abstract class NonLinearSolid extends AnalysisModel implements NonLinearAnalysisModel {
 
   private static final long serialVersionUID = 1L;
 

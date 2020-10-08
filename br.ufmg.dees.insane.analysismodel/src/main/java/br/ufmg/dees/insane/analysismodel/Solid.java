@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
-import br.ufmg.dees.insane.analysismodel.nonlinear.GNlSolid;
+import br.ufmg.dees.insane.analysismodel.nonlinear.NonLinearSolid;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -42,7 +42,7 @@ import java.util.ArrayList;
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Ramon Silva, Jamile Fuina, Samuel Penna
  * @since September 2004, last modified June 2008
  */
-public class Solid extends GNlSolid implements Serializable {
+public class Solid extends NonLinearSolid implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

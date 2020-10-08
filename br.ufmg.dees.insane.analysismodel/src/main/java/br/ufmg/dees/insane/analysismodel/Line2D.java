@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
-import br.ufmg.dees.insane.analysismodel.nonlinear.GNlLine2D;
+import br.ufmg.dees.insane.analysismodel.nonlinear.NonLinearLine2D;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -38,7 +38,7 @@ import java.util.ArrayList;
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Jamile Fuina
  * @since September 2004, last modified June 2008
  */
-public class Line2D extends GNlLine2D {
+public class Line2D extends NonLinearLine2D {
 
   private static final long serialVersionUID = 1L;
 

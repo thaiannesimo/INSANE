@@ -5,7 +5,7 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  * Article: K. Pham, H. Amor, J.-J. Marigo, and C. Maurini.
  * Gradient damage models and their use to approximate brittle fracture.
  * International Journal of Damage Mechanics, 20(4):618 to 652, 2011.
- * @author Hugo Mouro Leao
+ * @author Hugo Mouro Leão
  * @since May, 2020
  *
  */
