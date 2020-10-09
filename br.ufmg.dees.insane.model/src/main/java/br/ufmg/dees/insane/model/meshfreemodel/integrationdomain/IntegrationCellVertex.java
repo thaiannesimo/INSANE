@@ -3,11 +3,15 @@
  */
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Random;
+import java.util.Stack;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -118,7 +122,87 @@ public class IntegrationCellVertex {
 		return vertices;
 	}
 
+  /**
+  * Sort the vertices in a counterclockwise order.
+  * This method was adopted by https://leetcode.com/problems/erect-the-fence/discuss/103302/Java-Graham-scan-with-adapted-sorting-to-deal-with-collinear-points/138612/
+  * @param points unsorted list of IntegrationCellVertex
+  * @return sorted list of IntegrationCellVertex
+  */
+	public static ArrayList<IntegrationCellVertex> sortVertices(ArrayList<IntegrationCellVertex> points, IntegrationCellVertex r) {
+	  //    public List<Point2D.Double> outerTrees(Point2D.Double[] points) {
+	  if (points.size() <= 1) {
+	    return points;
+	  }
+	  sortByPolar(points, r);
+	  return points;
+	}                               
 
+	/**
+	 * Verify the direction of the angle between three IntegrationCellVertex.
+	 * @return positive if counter-clockwise, negative if clockwise, 0 if collinear
+	 */
+	private static double ccw(IntegrationCellVertex a, IntegrationCellVertex b, IntegrationCellVertex c) {
+	  double ang = (a.getPoint().getX() * b.getPoint().getY() - a.getPoint().getY() * b.getPoint().getX() 
+	      + b.getPoint().getX() * c.getPoint().getY() - b.getPoint().getY() 
+	      * c.getPoint().getX() + c.getPoint().getX() * a.getPoint().getY() 
+	      - c.getPoint().getY() * a.getPoint().getX());
+	  return ang;       
+	}
+
+	/**
+	 * Calculate the distance between two IntegrationCellVertex.
+	 * @return distance square of |p - q|.
+	 */
+	private static double dist(IntegrationCellVertex p, IntegrationCellVertex q) {
+	  double d = ((p.getPoint().getX() - q.getPoint().getX()) * (p.getPoint().getX() - q.getPoint().getX())
+	      + (p.getPoint().getY() - q.getPoint().getY()) * (p.getPoint().getY() - q.getPoint().getY()));
+	  return d;
+	}
+
+	/**
+	 * Sort a list of IntegrationCellVertex by angle and distance.
+	 * @param points list of IntegrationCellVertex
+	 * @param r reference point
+	 */
+	private static void sortByPolar(ArrayList<IntegrationCellVertex> points, IntegrationCellVertex r) {
+	  Collections.sort(points, (p, q) -> {
+	    double compPolar = ccw(p, r, q);
+	    double compDist = dist(p, r) - dist(q, r); 
+	    return compPolar == 0 ? valor(compDist) : valor(compPolar);
+	  });     
+	  // find collinear points in the end positions
+	  IntegrationCellVertex p = points.get(0);
+	  IntegrationCellVertex q = points.get(points.size() - 1);
+	  int i = points.size() - 2;
+	  while (i >= 0 && ccw(p, q, points.get(i)) == 0) {
+	    i--;
+	  }
+	  // reverse sort order of collinear points in the end positions
+	  for (int l = i + 1, h = points.size() - 1; l < h; l++, h--) {
+	    IntegrationCellVertex tmp = points.get(l);
+	    points.set(l, points.get(h));
+	    points.set(h, tmp);
+	  }
+	}
+
+	/**
+	 * Convert a double value to int to use in the sort method.
+	 * @param val double value
+	 * @return
+	 */
+	private static int valor(double val) {
+	  if (val > 0.0) {
+	    return 1;
+	  } else {
+	    if (val < 0.0) {
+	      return -1;
+	    } else {
+	      return 0;
+	    }
+	  }
+	}
+
+	
 	/**
 	 * Creates a comparator that compares points by the angle that the line
 	 * between the given center and the point has to the x-axis.
@@ -126,7 +210,7 @@ public class IntegrationCellVertex {
 	 * @param center The center
 	 * @return The comparator
 	 */
-	private static Comparator<IntegrationCellVertex> byAngleComparator(IntegrationCellVertex center)
+	public static Comparator<IntegrationCellVertex> byAngleComparator(IntegrationCellVertex center)
 	{
 		final double centerX = center.getPoint().getX();
 		final double centerY = center.getPoint().getY();

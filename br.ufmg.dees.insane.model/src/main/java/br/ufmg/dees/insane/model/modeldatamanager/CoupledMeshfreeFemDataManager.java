@@ -36,26 +36,20 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmoothingDomain;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
-import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -133,6 +127,8 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       if (f == null) {
         f = this.findFaceByPoints(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds(), pList);
       }
+      
+      this.setFaceAttributes(f, element);
       
 //      // incluído 01/08/2020
 //      HashMap<String, Object> fAttributes = new HashMap<String, Object>();
@@ -266,7 +262,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
         vertexList.add(vertex);
       }
       
-      this.addNewVertex(vertexList, f.getId());
+     this.addNewVertex(vertexList, f.getId());
       
       this.findEdgeBoundaryMeshfreeRegion(f, edgeBoundaryList);
       replacedFaceList.add(f);
@@ -280,7 +276,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     this.createMeshfreeHalfedgeDataStructure(key, vertexList, edgeBoundaryList, numFaces);
 
     // face attibutes
-    this.faceAttributes(key, replacedFaceList);
+    this.setNewFaceAttributes(key, replacedFaceList);
     
     // create the meshfree integration domains
     this.createIntegrationDomains(key);
@@ -376,99 +372,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       System.out.println("Needed to implement for other configurations!");
     }
   }
-//  private void extrapolateInternalVariablesToNodes(Element element) {
-//    HashMap<String, Object> nodeValues = new HashMap<String, Object>();
-//    ArrayList<INaturalCoords> ncList = new ArrayList<INaturalCoords>(); 
-//    ArrayList<Representation> representationList = new ArrayList<Representation>();
-//    
-//    // fill the auxiliary lists with representations and its natural coordinates
-//    int i = 0;
-//    for (Degeneration dg : element.getDegenerations()) {
-//      ncList.add(i, dg.getRepresentation().getNaturalcoords());
-//      representationList.add(i, dg.getRepresentation());
-//      i++;
-//    }
-//
-//    // fill the map of nodal values
-//    ArrayList<Double> values;
-//    if (representationList.get(0) != null) {
-//      HashMap<Object, Object> pvs = representationList.get(0).getPreviousVariables();
-//      Set<Object> pvsList = pvs.keySet();
-//      for (Object pvKey : pvsList) {
-//        Object pv = pvs.get(pvKey);
-//        int j = 0;
-//        if (pv instanceof Double) {
-//          values = new ArrayList<Double>();
-//          values.add(j, ((Double) pv).doubleValue());
-//          for (int k = 1; k < representationList.size(); k++) {
-//            j++;
-//            values.add(j, ((Double) representationList.get(k).getPreviousVariables(pvKey.toString())).doubleValue());
-//          }
-//          nodeValues.put(pvKey.toString(), element.extrapolatesToNodes(ncList, values));
-//        } else if (pv instanceof IVector) {
-//          ArrayList<IVector> matrixValues = new ArrayList<IVector>();
-//          for (int k = 0; k < ((IVector) pv).getSize(); k++) {
-//            values = new ArrayList<Double>();
-//            values.add(j, ((IVector) pv).getElement(k));
-//            for (int r = 1; r < representationList.size(); r++) {
-//              j++;
-//              values.add(j, ((IVector) representationList.get(r).getPreviousVariables(pvKey.toString())).getElement(k));
-//            }
-//            matrixValues.add(k, element.extrapolatesToNodes(ncList, values));
-//          }
-//          nodeValues.put(pvKey.toString(), matrixValues);
-//        } else if (pv instanceof IMatrix) {
-//          int count = 0;
-//          ArrayList<IVector> matrixValues = new ArrayList<IVector>();
-//          for (int k = 0; k < ((IMatrix) pv).getNumCol(); k++) {
-//            for (int l = 0; l < ((IMatrix) pv).getNumRow(); l++) {
-//              values = new ArrayList<Double>();
-//              values.add(j, ((IMatrix) pv).getElement(k, l));
-//              for (int r = 1; r < representationList.size(); r++) {
-//                j++;
-//                values.add(j, ((IMatrix) representationList.get(r).getPreviousVariables(pvKey.toString())).getElement(k, l));
-//              }
-//              matrixValues.add(count, element.extrapolatesToNodes(ncList, values));
-//              count ++;
-//            }
-//          }
-//          nodeValues.put(pvKey.toString(), matrixValues);
-//        } else if (pv instanceof Tensor) {
-//          
-//        } else {
-//          nodeValues.put(pvKey.toString(), pv);
-//        }
-//      }
-//    }
-//    
-//    // set previous variables to node
-//    HashMap<Object, Object> previousVariables;
-//    for (int k = 0; k < element.getIncidence().size(); k++) {
-//      Node node = element.getIncidence().get(k).getNode();
-//      previousVariables = new HashMap<Object, Object>();
-//      Set<String> nvList = nodeValues.keySet();
-//      for (String nvKey : nvList) {
-//        Object nv = nodeValues.get(nvKey);
-//        HashMap<String, Object> nvs = node.getNodeValues();
-//        HashMap<Object, Object> aux = (HashMap<Object, Object>) nvs.get(Node.PREVIOUS_VARIABLE);
-//        if (nv instanceof IVector) {
-//          Double value = ((IVector) nv).getElement(k);
-//          if (aux != null) {
-//            int recNumber = node.getRecurrenceNumber();
-//            double aux1 = ((Double) aux.get(nvKey)).doubleValue();
-//            double aux2 = value.doubleValue();
-//            Double newValue = (aux1 * (recNumber - 1) + aux2) / recNumber;
-//            previousVariables.put(nvKey, newValue);
-//          } else {
-//            previousVariables.put(nvKey, value);
-//          }
-//        } else {
-//          previousVariables.put(nvKey, nv);
-//        }
-//      }
-//      node.setNodeValues(Node.PREVIOUS_VARIABLE, previousVariables);
-//    }
-//  }
   
 
   /**
@@ -538,7 +441,15 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().put(String.valueOf(key), delaunay.fillHalfEdge());
   }
   
-  private void faceAttributes(Integer key, List<Face> fList) {
+  
+  private void setFaceAttributes(Face face, Element element) {
+    HashMap<String, Object> values = new HashMap<>();
+    values.put("ConstituiveModel", element.getConstitutiveModel());
+    values.put("Degeneration", element.getDegenerations().get(0));
+    face.setValues(values);
+  }
+  
+  private void setNewFaceAttributes(Integer key, List<Face> fList) {
     //Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology().getFacesList().iterator();
     Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getMeshfreeHE().get(String.valueOf(key)).getFacesList().iterator(); 
     while (faceIterator.hasNext()) {
@@ -548,7 +459,12 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
         Face replacedFace = fList.get(i);
         if (ComputationalGeometry.isPointInOrOnPolygon(centroid.getCoords(), replacedFace.faceToPolygon().getPointsList())) {
           face.setValues(replacedFace.getValues());
-          break;
+          face.setValue("AnalysisModel", ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getGlobalAnalysisModel());
+          face.setValue("ShapeFunction", (MeshfreeShape) ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getShapeFunctions().get(0));
+          Set<String> sfKey = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getSupportNodesStrategiesList().keySet();
+          face.setValue("SupportNodesScheme", (SupportNodesStrategy) ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getSupportNodesStrategy(sfKey.iterator().next()));
+//          face.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, null);
+          //break;
         }
       }
     }
@@ -642,5 +558,4 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     }
     return lbl;
   }
-  
 }

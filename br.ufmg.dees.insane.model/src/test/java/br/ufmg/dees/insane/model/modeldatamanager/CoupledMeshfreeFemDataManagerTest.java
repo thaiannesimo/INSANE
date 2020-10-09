@@ -256,7 +256,7 @@ public class CoupledMeshfreeFemDataManagerTest {
     coupledModel.add(cm);
     coupledModel.add(dg);
     coupledModel.setFemHeds(femHeds);
-    coupledModel.setIntegrationDomainStragtegy(intDomStrategy);
+    coupledModel.setIntegrationDomainStrategy(intDomStrategy);
     
     MeshfreeShape shape = new PimShape();
     ArrayList<MeshfreeShape> shapeList = new ArrayList<MeshfreeShape>();

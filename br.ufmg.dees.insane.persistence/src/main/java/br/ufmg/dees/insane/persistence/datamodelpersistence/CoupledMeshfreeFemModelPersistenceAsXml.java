@@ -31,9 +31,7 @@ import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -52,31 +50,22 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CsPimTriangular2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
-import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
-import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromElementsData;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
-import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
-import br.ufmg.dees.insane.solution.GlobalLocal;
-import br.ufmg.dees.insane.solution.ModalVibration;
-import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
-import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.File;
-import java.io.FileWriter;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
 import java.util.Set;
 import java.util.StringTokenizer;
 
@@ -106,6 +95,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   private HashMap<String, HalfEdgeDataStructure> domainTopologies;
   
   private DataModelPersistenceAsXml dataModelPersistence;
+  
+  private boolean isLocalization;
 
   private String saveName;  
   
@@ -167,72 +158,17 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     OMElement elmElementListForReplacement = omElement.getFirstChildWithName(new QName(ns, "ElementListForReplacement"));
     OMElement regionForReplacement = omElement.getFirstChildWithName(new QName(ns, "RegionForReplacement"));
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
-    if (regionForReplacement == null && elmElementListForReplacement == null) {
-      if (!(elmDiscreteModel == null)) {
-        System.out.println("Loading the discrete model");
-        //Read the model type
-        String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
-  
-        //Model instance
-        this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
-  
-        //Setting the geometric model into the discrete model
-        this.getDiscreteModel().setDomainTopologies(this.getGeometricModels());
-
-        if (this.getGeometricModels() == null && this.getDiscreteModel() instanceof CoupledSmoothedPimMeshfreeFemModel) {
-          //Create the half edge data structure
-          this.createHalfEdgeDataStructure(omElement, ns);
-          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFemHeds(this.domainTopologies.get("1"));
-//          HashMap<String, HalfEdgeDataStructure> heds = new HashMap<String, HalfEdgeDataStructure>();
-//          heds.put("1", this.domainTopologies.get("1"));
-//          this.getDiscreteModel().setDomainTopologies(heds);
-//          this.createMeshfreeModel(omElement, ns);
-//        ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy());
-        ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(new NsPim2dStrategy());
-        }
-
-        //Fill the discrete model parameters
-        this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
-  
-        //Fill the nodes list
-        this.fillNodesListFromFile(elmDiscreteModel, ns);
-
-        this.fillIntegrationCellsVerticesListFromFile(elmDiscreteModel, ns);
-        
-        //Fill the integration domains list
-        this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
-      }
-    } else {
-      aux = true;
-      //Create the half edge data structure
-      this.createHalfEdgeDataStructure(omElement, ns);
-      
-      //Instance of DataModelPersistence for store the informations about the meshfree region
-      this.createMeshfreeModel(omElement, ns);
-      
-      //Set the meshfree model in discrete model
-      this.setDiscreteModel(this.dataModelPersistence.getDataManager().getDiscreteModel());
-      
-      //Setting the geometric model into the discrete model
-      this.getDiscreteModel().setDomainTopologies(domainTopologies);
-      
-      System.out.println("Loading the discrete model");
-      //Fill the supporte node selection
-      OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
-      this.fillSupportNodeSelection(elmDiscreteModelParameters, ns);
-      
-      //Clear the node list created in data model persistence
-      this.getDiscreteModel().getNodesList().clear();
-      
-      //Fill the replacement information (element list or region)
-      this.fillReplacementInformationFromFile(omElement, ns);
-
-      //Fill the nodes list
-      this.fillNodesListFromFile(elmDiscreteModel, ns);
-    }
-
     //Fill the localization analysis
     this.fillLocalizationAnalysisFromFile(elmDiscreteModel, ns);
+
+    if (this.isLocalization) {
+      this.fillLocalizationDiscreteModelFromFile(omElement, ns);
+    } else if (regionForReplacement == null && elmElementListForReplacement == null) {
+      this.fillCombinedDiscreteModelFromFile(omElement, ns);
+    } else {
+      aux = true;
+      this.fillSubstituteDiscreteModelFromFile(omElement, ns);
+    }
 
     //Fill the elements list
     this.fillElementsListFromFile(elmDiscreteModel, ns);
@@ -259,6 +195,142 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       this.writeXmlFile();
     }
   }
+  
+  
+  private void fillCombinedDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
+    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
+    if (!(elmDiscreteModel == null)) {
+      System.out.println("Loading the discrete model");
+      //Read the model type
+      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
+
+      //Model instance
+      this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
+
+      //Setting the geometric model into the discrete model
+      this.getDiscreteModel().setDomainTopologies(this.getGeometricModels());
+
+      //Fill the discrete model parameters
+      this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
+
+      //Fill the nodes list
+      this.fillNodesListFromFile(elmDiscreteModel, ns);
+
+      this.fillIntegrationCellsVerticesListFromFile(elmDiscreteModel, ns);
+      
+      //Fill the integration domains list
+      this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
+    }
+  }
+  
+  private void fillSubstituteDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
+    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
+    //Create the half edge data structure
+    this.createHalfEdgeDataStructure(omElement, ns);
+    
+    //Instance of DataModelPersistence for store the informations about the meshfree region
+    this.createMeshfreeModel(omElement, ns);
+    
+    //Set the meshfree model in discrete model
+    this.setDiscreteModel(this.dataModelPersistence.getDataManager().getDiscreteModel());
+    
+    //Setting the geometric model into the discrete model
+    this.getDiscreteModel().setDomainTopologies(domainTopologies);
+    
+    System.out.println("Loading the discrete model");
+    //Fill the supporte node selection
+    OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
+    this.fillSupportNodeSelection(elmDiscreteModelParameters, ns);
+    
+    //Clear the node list created in data model persistence
+    this.getDiscreteModel().getNodesList().clear();
+    
+    //Fill the replacement information (element list or region)
+    this.fillReplacementInformationFromFile(omElement, ns);
+
+    //Fill the nodes list
+    this.fillNodesListFromFile(elmDiscreteModel, ns);
+  }
+  
+  private void fillLocalizationDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
+    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
+    System.out.println("Loading the discrete model");
+    //Read the model type
+    String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
+  
+    //Model instance
+    this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
+
+    //Create the half edge data structure
+    this.createHalfEdgeDataStructure(omElement, ns);
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFemHeds(this.domainTopologies.get("1"));
+      //this.createMeshfreeModel(omElement, ns);
+//      ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy());
+  //  ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(new NsPim2dStrategy());
+  
+    //Fill the discrete model parameters
+    this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
+
+    //Fill the meshfree model parameters
+    this.fillMeshfreeModelParametersFromFile(elmDiscreteModel, ns);
+    
+    //Fill the nodes list
+    this.fillNodesListFromFile(elmDiscreteModel, ns);
+  
+    // setting the localization analysis in the model
+    LocalizationAnalysisDataManager localizationDm = null;
+    localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
+    localizationDm.setActive(isLocalization);
+    this.getDiscreteModel().setLocalizationDataManager(localizationDm);
+  }
+  
+  /**
+   * Fill the meshfree model parameters.
+   * @param omElement the child of the XML input file containing the nodes list
+   * @param ns the namespace
+   */
+  public void fillMeshfreeModelParametersFromFile(OMElement omElement, String ns) {
+
+    try {
+      OMElement elmDiscreteModelParameters = omElement.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
+      if (!(elmDiscreteModelParameters == null)) {
+        OMElement discretizationStrategy = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "DiscretizationStrategy"));
+        if (discretizationStrategy != null) {
+          //Set nodal distribution strategy
+          OMElement nodalDistributionStrategy = discretizationStrategy.getFirstChildWithName(new QName(ns, "NodalDistributionStrategy"));
+          String nodalDistributionStrategyType = nodalDistributionStrategy.getAttributeValue(new QName(null, "type")).trim();
+          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setValues("NodalDistributionStrategy", nodalDistributionStrategyType);
+          
+          //Set integration domain strategy
+          OMElement integrationDomainsStrategy = discretizationStrategy.getFirstChildWithName(new QName(ns, "IntegrationDomainsStrategy"));
+          String integrationDomainsStrategyType = integrationDomainsStrategy.getAttributeValue(new QName(null, "type")).trim();
+          int[] integrationOrder = {0, 0, 0};
+          if (!(integrationDomainsStrategy.getAttributeValue(new QName(null, "intOrd")) == null)) {
+            integrationOrder[0] = Integer.parseInt(integrationDomainsStrategy.getAttributeValue(new QName(null, "intOrd")).trim());
+          }          
+          IntegrationDomainStrategy ids;
+          if (integrationDomainsStrategyType.equals(NsPim2dStrategy.class.getSimpleName())) {
+            ids = new NsPim2dStrategy();
+            ids.setIntegrationOrder(integrationOrder);
+            ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStrategy(ids);
+          } else if (integrationDomainsStrategyType.equals(EsPim2dStrategy.class.getSimpleName())) {
+            ids = new EsPim2dStrategy();
+            ids.setIntegrationOrder(integrationOrder);
+            ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStrategy(ids);
+          } else if (integrationDomainsStrategyType.equals(CsPimTriangular2dStrategy.class.getSimpleName())) {
+            ids = new CsPimTriangular2dStrategy();
+            ids.setIntegrationOrder(integrationOrder);
+            String cells = integrationDomainsStrategy.getAttributeValue(new QName(null, "cells")).trim();
+            ((CsPimTriangular2dStrategy) ids).setNumberOfCells(Integer.valueOf(cells));
+            ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStrategy(ids);
+          }
+        }
+      }
+      
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+  }  
   
   /**
    * This method fill the elements list.
@@ -554,7 +626,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
 
     //Set the PhysicalModel with halfedge data structure
     this.dataModelPersistence.getDataModel().setPhysicalModel(new PhysicalModel());
-    this.dataModelPersistence.getDataModel().getPhysicalModel().setDomainTopology(this.domainTopologies.get("1"));
+    this.dataModelPersistence.getDataModel().getPhysicalModel().setDomainTopologies(this.domainTopologies);
 
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
     OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
@@ -666,7 +738,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
    * @throws Exception exception treatment
    */
   public void fillLocalizationAnalysisFromFile(OMElement omElement, String ns) throws Exception {
-    LocalizationAnalysisDataManager localizationDm = null;
+//    LocalizationAnalysisDataManager localizationDm = null;
     String text;
 
     try {
@@ -674,10 +746,10 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       OMElement xmlElement = omElement.getFirstChildWithName(new QName(ns, "LocalizationAnalysis"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        boolean isLocalization = Boolean.parseBoolean(text);
-        localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
-        localizationDm.setActive(isLocalization);
-        this.getDiscreteModel().setLocalizationDataManager(localizationDm);
+        isLocalization = Boolean.parseBoolean(text);
+//        localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
+//        localizationDm.setActive(isLocalization);
+//        this.getDiscreteModel().setLocalizationDataManager(localizationDm);
 
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
@@ -687,202 +759,202 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     }
   }
   
-  @Override
-  public void update(Observable o, Object arg) {
-    this.init();
-    
-    File coupledFolder = new File(this.getPath() + File.separator + "COUPLED_RESULTS");
-    if (!coupledFolder.exists()) {
-      coupledFolder.mkdir();
-    }
-  
-    File xmlPath = new File(saveName);
-    String modelName = xmlPath.getName().replace(".xml", "");
-    
-    File resultsFolder = new File(coupledFolder.getAbsolutePath() + File.separator + modelName);
-    if (!resultsFolder.exists()) {
-      resultsFolder.mkdir();
-    }
-    
-    this.setCsvPath(resultsFolder.getAbsolutePath().toString());
-    
-    //Fill csv files from output data
-//    this.fillCsvNodesListFromOutputData();
-    this.fillCsvStepsInfo();
-    
-    if (this.getSolution() instanceof StaticEquilibriumPath) {
-      File models = new File(resultsFolder.getAbsolutePath() + File.separator + "STEPS");
-      if (!models.exists()) {
-        models.mkdir();
-      }
-      
-      if (((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).isDetectedLocalization()) {
-        this.fillCsvLocalizationInfo();
-      }
-      
-      File currentModel = new File(models.getAbsolutePath() + File.separator + "STEP-" + ((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
-      if (!currentModel.exists()) {
-        currentModel.mkdir();
-      }
-      
-      this.setCsvPath(currentModel.getAbsolutePath().toString());
-      this.csvIntPointsOutputFile = null;
-      this.csvElementsOutputFile = null;
-      this.csvNodesOutputFile = null;
-      this.fillCsvFilesFromInputData();
-      this.fillCsvIntegrationPointsListFromOutputData();
-      this.fillCsvElementsListFromOutputData();
-      this.fillCsvForLocalizationAnalysis();
-      this.fillCsvNodesListFromOutputData();
-    } // end of else
-  }
-  
-  
-  @Override
-  public void fillCsvTriangulationFromInputData() {
-
-    try {
-
-      DecimalFormat fmt = new DecimalFormat();
-      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-      fsym.setDecimalSeparator('.');
-      fmt.setDecimalFormatSymbols(fsym);
-      fmt.applyPattern("0.00000000000000E00");
-
-      //Creates the background cells list file
-      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-triangulation.csv");
-
-      //Setting the file writer 
-      FileWriter fileWriter = new FileWriter(file, false);
-
-      //Setting the header of the file
-      String header = "";
-      header += "label" + this.COMMA_DELIMITER;
-      header += "x1" + this.COMMA_DELIMITER;
-      header += "y1" + this.COMMA_DELIMITER;
-      header += "z1" + this.COMMA_DELIMITER;
-      header += "x2" + this.COMMA_DELIMITER;
-      header += "y2" + this.COMMA_DELIMITER;
-      header += "z2" + this.COMMA_DELIMITER;
-      header += "x3" + this.COMMA_DELIMITER;
-      header += "y3" + this.COMMA_DELIMITER;
-      header += "z3" + this.NEW_LINE_SEPARATOR;
-
-      //Appending the header
-      fileWriter.append(header);
-
-      //Auxiliary variables
-      Loop loop;
-      Face face;
-      HalfEdge hed;
-      IPoint3d vertex;
-
-      //Loop over the faces of the triangulation
-      Set<String> domainTopologiesKey = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).getMeshfreeHE().keySet();
-      for (String key : domainTopologiesKey) {
-        ListIterator<Face> faces = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).getMeshfreeHE().get(key).getFacesList().listIterator();
-        while (faces.hasNext()) {
-          //This face
-          face = faces.next();
-  
-          //The label of the face
-          fileWriter.append(face.getId());
-          fileWriter.append(this.COMMA_DELIMITER);
-  
-          //The first loop of this face
-          loop = face.getLoopList().getFirst();
-  
-          //Cycle over the half-edges of this loop
-          List<HalfEdge> heds = loop.getHalfEdgeList();
-          for (int i = 0; i < heds.size() - 1; i++) {
-            hed = heds.get(i);
-  
-            //Reading the vertex of this half-edge
-            vertex = (IPoint3d) hed.getVertex().getValues().get(MeshfreeModel.NODE);
-  
-            //Persisting the vertex coordinates
-            fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
-            fileWriter.append(this.COMMA_DELIMITER);
-            fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
-            fileWriter.append(this.COMMA_DELIMITER);
-            fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
-            fileWriter.append(this.COMMA_DELIMITER);
-  
-          } //End loop over the half-edges/vertices
-  
-          //Reading the last vertex
-          hed = heds.get(heds.size() - 1);
-  
-          //Reading the vertex of this half-edge
-          vertex = hed.getVertex().getCoords();
-  
-          //Persisting the vertex coordinates
-          fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
-          fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
-          fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
-          fileWriter.append(this.NEW_LINE_SEPARATOR);
-  
-        } //End loop over the faces
-  
-        fileWriter.flush();
-        fileWriter.close();
-      }
-    } catch (Exception e) {
-      // TODO: handle exception
-    }
-  }
-  
-  public void fillCsvLocalizationInfo() {
-    FileWriter fileWriter;
-
-    if (this.csvLocalizationInfoFile == null) {
-      //If it doesn't exist, ceate a new file
-      this.csvLocalizationInfoFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-localizationinfo.csv");
-
-      try {
-
-        //Initialization of the file writer
-        fileWriter = new FileWriter(this.csvLocalizationInfoFile);
-
-        //Setting the header of the file
-        String header = "";
-        header += "step" + this.COMMA_DELIMITER;
-        header += "number of elements" + this.NEW_LINE_SEPARATOR;
-
-        //Append the header
-        fileWriter.append(header);
-
-        fileWriter.flush();
-        fileWriter.close();
-
-      } catch (Exception e) {
-        // TODO: handle exception
-      }
-
-    } //End of existence check
-
-    try {
-
-      //Setting the file writer 
-      fileWriter = new FileWriter(this.csvLocalizationInfoFile, true);
-
-      int step = ((StaticEquilibriumPath) this.getSolution()).getCurrentStep();
-      int numberOfElements = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).getNumberOfElementsChanged();
-
-      fileWriter.append(String.valueOf(step));
-      fileWriter.append(this.COMMA_DELIMITER);
-
-      fileWriter.append(String.valueOf(numberOfElements));
-      fileWriter.append(this.NEW_LINE_SEPARATOR);
-
-      fileWriter.flush();
-      fileWriter.close();
-
-    } catch (Exception e) {
-      // TODO: handle exception
-    }
-  }
+//  @Override
+//  public void update(Observable o, Object arg) {
+//    this.init();
+//    
+//    File coupledFolder = new File(this.getPath() + File.separator + "COUPLED_RESULTS");
+//    if (!coupledFolder.exists()) {
+//      coupledFolder.mkdir();
+//    }
+//  
+//    File xmlPath = new File(saveName);
+//    String modelName = xmlPath.getName().replace(".xml", "");
+//    
+//    File resultsFolder = new File(coupledFolder.getAbsolutePath() + File.separator + modelName);
+//    if (!resultsFolder.exists()) {
+//      resultsFolder.mkdir();
+//    }
+//    
+//    this.setCsvPath(resultsFolder.getAbsolutePath().toString());
+//    
+//    //Fill csv files from output data
+////    this.fillCsvNodesListFromOutputData();
+//    this.fillCsvStepsInfo();
+//    
+//    if (this.getSolution() instanceof StaticEquilibriumPath) {
+//      File models = new File(resultsFolder.getAbsolutePath() + File.separator + "STEPS");
+//      if (!models.exists()) {
+//        models.mkdir();
+//      }
+//      
+//      if (((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).isDetectedLocalization()) {
+//        this.fillCsvLocalizationInfo();
+//      }
+//      
+//      File currentModel = new File(models.getAbsolutePath() + File.separator + "STEP-" + ((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+//      if (!currentModel.exists()) {
+//        currentModel.mkdir();
+//      }
+//      
+//      this.setCsvPath(currentModel.getAbsolutePath().toString());
+//      this.csvIntPointsOutputFile = null;
+//      this.csvElementsOutputFile = null;
+//      this.csvNodesOutputFile = null;
+//      this.fillCsvFilesFromInputData();
+//      this.fillCsvIntegrationPointsListFromOutputData();
+//      this.fillCsvElementsListFromOutputData();
+//      this.fillCsvForLocalizationAnalysis();
+//      this.fillCsvNodesListFromOutputData();
+//    } // end of else
+//  }
+//  
+//  
+//  @Override
+//  public void fillCsvTriangulationFromInputData() {
+//
+//    try {
+//
+//      DecimalFormat fmt = new DecimalFormat();
+//      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+//      fsym.setDecimalSeparator('.');
+//      fmt.setDecimalFormatSymbols(fsym);
+//      fmt.applyPattern("0.00000000000000E00");
+//
+//      //Creates the background cells list file
+//      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-triangulation.csv");
+//
+//      //Setting the file writer 
+//      FileWriter fileWriter = new FileWriter(file, false);
+//
+//      //Setting the header of the file
+//      String header = "";
+//      header += "label" + this.COMMA_DELIMITER;
+//      header += "x1" + this.COMMA_DELIMITER;
+//      header += "y1" + this.COMMA_DELIMITER;
+//      header += "z1" + this.COMMA_DELIMITER;
+//      header += "x2" + this.COMMA_DELIMITER;
+//      header += "y2" + this.COMMA_DELIMITER;
+//      header += "z2" + this.COMMA_DELIMITER;
+//      header += "x3" + this.COMMA_DELIMITER;
+//      header += "y3" + this.COMMA_DELIMITER;
+//      header += "z3" + this.NEW_LINE_SEPARATOR;
+//
+//      //Appending the header
+//      fileWriter.append(header);
+//
+//      //Auxiliary variables
+//      Loop loop;
+//      Face face;
+//      HalfEdge hed;
+//      IPoint3d vertex;
+//
+//      //Loop over the faces of the triangulation
+//      Set<String> domainTopologiesKey = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).getMeshfreeHE().keySet();
+//      for (String key : domainTopologiesKey) {
+//        ListIterator<Face> faces = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).getMeshfreeHE().get(key).getFacesList().listIterator();
+//        while (faces.hasNext()) {
+//          //This face
+//          face = faces.next();
+//  
+//          //The label of the face
+//          fileWriter.append(face.getId());
+//          fileWriter.append(this.COMMA_DELIMITER);
+//  
+//          //The first loop of this face
+//          loop = face.getLoopList().getFirst();
+//  
+//          //Cycle over the half-edges of this loop
+//          List<HalfEdge> heds = loop.getHalfEdgeList();
+//          for (int i = 0; i < heds.size() - 1; i++) {
+//            hed = heds.get(i);
+//  
+//            //Reading the vertex of this half-edge
+//            vertex = (IPoint3d) hed.getVertex().getValues().get(MeshfreeModel.NODE);
+//  
+//            //Persisting the vertex coordinates
+//            fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
+//            fileWriter.append(this.COMMA_DELIMITER);
+//            fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
+//            fileWriter.append(this.COMMA_DELIMITER);
+//            fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
+//            fileWriter.append(this.COMMA_DELIMITER);
+//  
+//          } //End loop over the half-edges/vertices
+//  
+//          //Reading the last vertex
+//          hed = heds.get(heds.size() - 1);
+//  
+//          //Reading the vertex of this half-edge
+//          vertex = hed.getVertex().getCoords();
+//  
+//          //Persisting the vertex coordinates
+//          fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
+//          fileWriter.append(this.COMMA_DELIMITER);
+//          fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
+//          fileWriter.append(this.COMMA_DELIMITER);
+//          fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
+//          fileWriter.append(this.NEW_LINE_SEPARATOR);
+//  
+//        } //End loop over the faces
+//  
+//        fileWriter.flush();
+//        fileWriter.close();
+//      }
+//    } catch (Exception e) {
+//      // TODO: handle exception
+//    }
+//  }
+//  
+//  public void fillCsvLocalizationInfo() {
+//    FileWriter fileWriter;
+//
+//    if (this.csvLocalizationInfoFile == null) {
+//      //If it doesn't exist, ceate a new file
+//      this.csvLocalizationInfoFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-localizationinfo.csv");
+//
+//      try {
+//
+//        //Initialization of the file writer
+//        fileWriter = new FileWriter(this.csvLocalizationInfoFile);
+//
+//        //Setting the header of the file
+//        String header = "";
+//        header += "step" + this.COMMA_DELIMITER;
+//        header += "number of elements" + this.NEW_LINE_SEPARATOR;
+//
+//        //Append the header
+//        fileWriter.append(header);
+//
+//        fileWriter.flush();
+//        fileWriter.close();
+//
+//      } catch (Exception e) {
+//        // TODO: handle exception
+//      }
+//
+//    } //End of existence check
+//
+//    try {
+//
+//      //Setting the file writer 
+//      fileWriter = new FileWriter(this.csvLocalizationInfoFile, true);
+//
+//      int step = ((StaticEquilibriumPath) this.getSolution()).getCurrentStep();
+//      int numberOfElements = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).getNumberOfElementsChanged();
+//
+//      fileWriter.append(String.valueOf(step));
+//      fileWriter.append(this.COMMA_DELIMITER);
+//
+//      fileWriter.append(String.valueOf(numberOfElements));
+//      fileWriter.append(this.NEW_LINE_SEPARATOR);
+//
+//      fileWriter.flush();
+//      fileWriter.close();
+//
+//    } catch (Exception e) {
+//      // TODO: handle exception
+//    }
+//  }
   
 }

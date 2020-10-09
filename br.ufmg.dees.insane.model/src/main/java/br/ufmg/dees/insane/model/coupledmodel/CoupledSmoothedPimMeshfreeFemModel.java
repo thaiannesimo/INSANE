@@ -53,12 +53,14 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private CoupledMeshfreeFemDataManager coupledMeshfreeFemDataManager;
   private boolean detectedLocalization = false;
   private int numberOfElementsChanged = 0;
+  private HashMap<String, Object> values;
   
-  
+ 
   public CoupledSmoothedPimMeshfreeFemModel() {
     super();
     this.meshfreeHE = new HashMap<String, HalfEdgeDataStructure>();
     this.coupledMeshfreeFemDataManager = new CoupledMeshfreeFemDataManager(this);
+    this.values = new HashMap<String, Object>();
   }
   
   
@@ -104,7 +106,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   /**
    * Set the integration domain strategy of the FEM domain.
    */
-  public void setIntegrationDomainStragtegy(IntegrationDomainStrategy intDomainStrategy) {
+  public void setIntegrationDomainStrategy(IntegrationDomainStrategy intDomainStrategy) {
     this.intDomainStrategy = intDomainStrategy;
   }
   
@@ -176,7 +178,21 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     }
   }
 
+  public HashMap<String, Object> getValues() {
+    return values;
+  }
 
+
+  public void setValues(HashMap<String, Object> values) {
+    this.values = values;
+  }
+
+  
+  public void setValues(String key, Object object) {
+    this.values.put(key, object);
+  }
+
+  
   public boolean isDetectedLocalization() {
     return detectedLocalization;
   }

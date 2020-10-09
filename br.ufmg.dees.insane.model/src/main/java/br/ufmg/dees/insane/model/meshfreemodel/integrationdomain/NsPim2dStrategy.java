@@ -35,6 +35,10 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Set;
 
 /**
  * A class representing the strategy for generation of node-based smoothing 
@@ -96,18 +100,15 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
     for (Face face : this.getDomainDataStructure().getFacesList()) {
       IPolygon polygon = face.faceToPolygon();
       IPoint3d centroid = polygon.getCentroid();
-      //			ArrayList<Vertex> vertices = face.getVertices();
-      //			double x = (vertices.get(0).getCoords().getX() + vertices.get(1).getCoords().getX() 
-      //					+ vertices.get(2).getCoords().getX()) / 3.0;
-      //			double y = (vertices.get(0).getCoords().getY() + vertices.get(1).getCoords().getY() 
-      //					+ vertices.get(2).getCoords().getY()) / 3.0;
-      //			IPoint3d centroid = new IPoint3d(x, y);
       IntegrationCellVertex integrationCellVertex = new IntegrationCellVertex();
       integrationCellVertex.setPoint(centroid);
       vertexCounter += 1;
       integrationCellVertex.setLabel(String.valueOf(vertexCounter));
       integrationCellVertex.setContainingFace(face);
-      face.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+//      face.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+      HashMap<String, Object> map = this.insertIntegrationCellVertex(face);
+      map.put(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+      face.setValues(map);
       this.getModel().addIntegrationCellsVertex(integrationCellVertex);
     }
 
@@ -186,6 +187,11 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
           isOuter = true;
         }
       }
+      
+      
+      //Sorting the vertices in a counterclockwise manner
+      ArrayList<IntegrationCellVertex> sortedVertices;
+      
       /*
        * If the node is on the boundary, an instance of the class IntegrationCellVertex must 
        * be created for that node, and added to the list of vertices of the current 
@@ -199,10 +205,10 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
         nodalVertex.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
         vertices.add(integrationCellVertex);
         this.getModel().addIntegrationCellsVertex(integrationCellVertex);
+        sortedVertices = IntegrationCellVertex.sortVertices(vertices, integrationCellVertex);
+      } else {
+        sortedVertices = IntegrationCellVertex.sortVertices(vertices);
       }
-
-      //Sorting the vertices in a counterclockwise manner
-      ArrayList<IntegrationCellVertex> sortedVertices = IntegrationCellVertex.sortVertices(vertices);
 
       //Creating the integration cells
       if (isOuter) {
@@ -414,5 +420,16 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
    * 
    * } //End of the loop on the edges }
    */
-
+  
+  private HashMap<String, Object> insertIntegrationCellVertex(Face face) {
+    HashMap<String, Object> map = new HashMap<String, Object>();
+    Set keySet = face.getValues().keySet();
+    Iterator<String> keyIterator = keySet.iterator();
+    while (keyIterator.hasNext()) {
+      String key = (String) keyIterator.next();
+      map.put(key, face.getValue(key));
+    }
+    return map;
+  }
+  
 }

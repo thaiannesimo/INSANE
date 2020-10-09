@@ -196,7 +196,7 @@ public abstract class MeshfreeModelGenerator {
         //A face of the new data structure
         face = faces.next();
         //List iterator for the faces of the original data structure
-        originalFaces = this.getDataModel().getPhysicalModel().getDomainTopology().getFacesList().listIterator();
+        originalFaces = this.getDataModel().getPhysicalModel().getDomainTopologies().get("1").getFacesList().listIterator();
 
         while (originalFaces.hasNext() & !isInside) { //Cycle over the original faces
           //A face of the original data structure

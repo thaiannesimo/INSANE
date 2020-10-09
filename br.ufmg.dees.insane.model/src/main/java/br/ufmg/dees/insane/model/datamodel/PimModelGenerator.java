@@ -84,7 +84,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     long startTime = System.currentTimeMillis();
 
     //The original half-edge data structure
-    HalfEdgeDataStructure originalHeds = this.getDataModel().getPhysicalModel().getDomainTopology();
+    HalfEdgeDataStructure originalHeds = this.getDataModel().getPhysicalModel().getDomainTopologies().get("1");
 
     //Generation of the vertices associated to the restraints
     ListIterator<ValuesSet> restraintsList = this.getDataModel().getPhysicalModel().getRestraints().listIterator();
@@ -185,7 +185,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
             //The edge label
             label = (String) pair.getValue().get("EdgeLabel");
             //The edge and the curve
-            edge = this.getDataModel().getPhysicalModel().getDomainTopology().getEdge(label);
+            edge = this.getDataModel().getPhysicalModel().getDomainTopologies().get("1").getEdge(label);
             curve = edge.getShapeCurve();
 
             if (curve instanceof LinearCurve) {
@@ -368,7 +368,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         //Setting the nature of this point value
         discretePointValue.setNature(DiscreteDomainValue.POINT_DUAL_VARIABLE);
         //Setting the degeneration and base analysis model
-        face = this.getDataModel().getPhysicalModel().getDomainTopology().getFace(new Vertex("", pointValue.getCoord()));
+        face = this.getDataModel().getPhysicalModel().getDomainTopologies().get("1").getFace(new Vertex("", pointValue.getCoord()));
         attributesMap = (HashMap<String, Object>) this.getDataModel().getFacesAttributes().get(face.getId());
         dg = (Degeneration) attributesMap.get(DataModel.DEGENERATION);
         am = (AnalysisModel) attributesMap.get(DataModel.ANALYSIS_MODEL);
@@ -400,7 +400,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
          * TODO It is assumed that the line lies on a uniform region (i.e., with the same 
          * analysis model and degeneration along the line)
          */
-        face = this.getDataModel().getPhysicalModel().getDomainTopology().getFace(new Vertex("", domainLineValue.getList().get(0).getCoord()));
+        face = this.getDataModel().getPhysicalModel().getDomainTopologies().get("1").getFace(new Vertex("", domainLineValue.getList().get(0).getCoord()));
         attributesMap = (HashMap<String, Object>) this.getDataModel().getFacesAttributes().get(face.getId());
         dg = (Degeneration) attributesMap.get(DataModel.DEGENERATION);
         am = (AnalysisModel) attributesMap.get(DataModel.ANALYSIS_MODEL);

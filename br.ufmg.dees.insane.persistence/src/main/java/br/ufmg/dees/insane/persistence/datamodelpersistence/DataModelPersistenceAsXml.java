@@ -561,7 +561,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 							throw new Exception("A support nodes strategy with the informed label has not been found");
 						}
 
-						ListIterator<Face> faces = this.dataModel.getPhysicalModel().getDomainTopology().getFacesList().listIterator();
+						ListIterator<Face> faces = this.dataModel.getPhysicalModel().getDomainTopologies().get("1").getFacesList().listIterator();
 						while (faces.hasNext()) {
 							String label = faces.next().getId();
 							AnalysisModel am = AnalysisModel.createInstance(amLabel);
@@ -603,7 +603,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
 	  //Fill the geometric model
 	  this.fillGeometricModelFromFile(physicalModelElement, ns);
-	  this.dataModel.getPhysicalModel().setDomainTopology(this.getGeometricModels().get(1));
+	  this.dataModel.getPhysicalModel().setDomainTopologies(this.getGeometricModels());
 
 	  //Fill the attributes
 	  OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, Persistence.ATTRIBUTES));
@@ -973,7 +973,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 								//The vertex label
 								String label = restraint.getAttributeValue(new QName(null, "vertex")).trim();
 								//The vertex
-								Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopology().getVertex(label);
+								Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopologies().get("1").getVertex(label);
 								//Setting the point value coordinates as the ones of the vertex
 								pointValue.setCoord(new IPoint3d(vertex.getCoords()));
 
@@ -1082,7 +1082,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 										pointValue = new PointValue();
 										//Read the vertex
 										String vertexLabel = aux.getAttributeValue(new QName(null, "vertex"));
-										Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopology().getVertex(vertexLabel);
+										Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopologies().get("1").getVertex(vertexLabel);
 										pointValue.setCoord(vertex.getCoords());
 										verticesLabels = verticesLabels + vertexLabel + " ";
 

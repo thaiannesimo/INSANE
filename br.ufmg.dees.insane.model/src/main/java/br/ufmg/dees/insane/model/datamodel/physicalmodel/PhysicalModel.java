@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.ValuesSet;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 
 /**
@@ -51,7 +52,7 @@ public class PhysicalModel {
    * The half-edge data structure representing the geometry 
    * of this physical model.
    */
-  private HalfEdgeDataStructure domainTopology;
+  private HashMap<String, HalfEdgeDataStructure> domainTopologies;
   
 //  /**
 //   * The half-edge data structure representing the geometry 
@@ -112,16 +113,16 @@ public class PhysicalModel {
    * geometry of this physical model.
    * @return the half-edge data structure representing the geometry of this physical model
    */
-  public HalfEdgeDataStructure getDomainTopology() {
-    return domainTopology;
+  public HashMap<String, HalfEdgeDataStructure> getDomainTopologies() {
+    return domainTopologies;
   }
 
   /**
    * Set the half-edge data structure representing the geometry of this physical model
    * @param heds the half-edge data structure to set
    */
-  public void setDomainTopology(HalfEdgeDataStructure heds) {
-    this.domainTopology = heds;
+  public void setDomainTopologies(HashMap<String, HalfEdgeDataStructure> domainTopologies) {
+    this.domainTopologies = domainTopologies;
   }
 
   /**
