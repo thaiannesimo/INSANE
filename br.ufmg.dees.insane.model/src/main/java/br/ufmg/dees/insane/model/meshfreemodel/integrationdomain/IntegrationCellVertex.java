@@ -165,11 +165,13 @@ public class IntegrationCellVertex {
 	 * @param r reference point
 	 */
 	private static void sortByPolar(ArrayList<IntegrationCellVertex> points, IntegrationCellVertex r) {
+	  points.remove(r);
 	  Collections.sort(points, (p, q) -> {
 	    double compPolar = ccw(p, r, q);
 	    double compDist = dist(p, r) - dist(q, r); 
 	    return compPolar == 0 ? valor(compDist) : valor(compPolar);
-	  });     
+	  });
+	  points.add(0, r);
 	  // find collinear points in the end positions
 	  IntegrationCellVertex p = points.get(0);
 	  IntegrationCellVertex q = points.get(points.size() - 1);
