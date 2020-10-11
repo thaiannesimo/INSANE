@@ -403,6 +403,7 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
       IVector aux = new IVector(consVar);
       cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
       
+      
     }
   }
       
