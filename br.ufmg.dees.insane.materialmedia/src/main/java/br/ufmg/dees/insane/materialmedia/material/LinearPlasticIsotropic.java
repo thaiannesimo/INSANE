@@ -271,30 +271,7 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
 
   @Override
   public double getInelasticModulus(double eps) {
-    double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-    double fy = this.getMaterialValues(Steel.YIELDING).doubleValue();
-    double ey = fy / e0;
-    double x = 0;
-    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();
-    
-    if (Math.abs(eps) <= eMax) {
-      if (eps > ey) {
-        x = fy / (e0 * eps * eps);
-      }
-      if (eps >= -ey & eps <= ey) {
-        x = 0.0;
-      }
-      if (eps < -ey) {
-        x = fy / (e0 * eps * eps);
-      }
-      if (Math.abs(x) < ZERO) {
-        x = ZERO;
-      }
-
-    } else {
-      x = 1.0;
-    }
-    return x;
+    return this.ZERO;
   }
 
 }

@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstit
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMaterialPointVonMises;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -199,9 +200,14 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
       cv.put(SlfepCmUnidimensionalPlasticity.STRESS, stress);
     } else {
       this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
-      IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
-      stress = secantTensor.mul(e);
-      cv.put(SlfoCmSpaceFrameFilter.STRESS, stress);
+      if (mat instanceof LinearPlasticIsotropic) {
+        Tensor s = (Tensor) cv.get(SlfoCmSpaceFrameFilter.STRESS_TENSOR);
+        stress = cpm.getActiveDualInternalVariablesVector(s.getTensor());
+      } else {
+        IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
+        stress = secantTensor.mul(e);
+      }
+//    cv.put(SlfoCmSpaceFrameFilter.STRESS, stress);
     }
     return stress;
   }
