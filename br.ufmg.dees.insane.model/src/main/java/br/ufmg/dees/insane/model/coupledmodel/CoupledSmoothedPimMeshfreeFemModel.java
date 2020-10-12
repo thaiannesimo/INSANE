@@ -49,7 +49,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    */
   private HalfEdgeDataStructure femHeds;
   private IntegrationDomainStrategy intDomainStrategy;
-  private HashMap<String, HalfEdgeDataStructure> meshfreeHE;
+//  private HashMap<String, HalfEdgeDataStructure> meshfreeHE;
   private CoupledMeshfreeFemDataManager coupledMeshfreeFemDataManager;
   private boolean detectedLocalization = false;
   private int numberOfElementsChanged = 0;
@@ -58,7 +58,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
  
   public CoupledSmoothedPimMeshfreeFemModel() {
     super();
-    this.meshfreeHE = new HashMap<String, HalfEdgeDataStructure>();
+//    this.meshfreeHE = new HashMap<String, HalfEdgeDataStructure>();
     this.coupledMeshfreeFemDataManager = new CoupledMeshfreeFemDataManager(this);
     this.values = new HashMap<String, Object>();
   }
@@ -87,21 +87,21 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     return intDomainStrategy;
   }
   
-  /**
-   * Return the map with halfedge data structures.
-   * @return HashMap of halfedge
-   */
-  public HashMap<String, HalfEdgeDataStructure> getMeshfreeHE() {
-    return meshfreeHE;
-  }
-
-  /**
-   * Set the map with halfedge data structure.
-   * @param meshfreeHE half-edge data structure
-   */
-  public void setMeshfreeHE(HashMap<String, HalfEdgeDataStructure> meshfreeHE) {
-    this.meshfreeHE = meshfreeHE;
-  }
+//  /**
+//   * Return the map with halfedge data structures.
+//   * @return HashMap of halfedge
+//   */
+//  public HashMap<String, HalfEdgeDataStructure> getMeshfreeHE() {
+//    return meshfreeHE;
+//  }
+//
+//  /**
+//   * Set the map with halfedge data structure.
+//   * @param meshfreeHE half-edge data structure
+//   */
+//  public void setMeshfreeHE(HashMap<String, HalfEdgeDataStructure> meshfreeHE) {
+//    this.meshfreeHE = meshfreeHE;
+//  }
   
   /**
    * Set the integration domain strategy of the FEM domain.

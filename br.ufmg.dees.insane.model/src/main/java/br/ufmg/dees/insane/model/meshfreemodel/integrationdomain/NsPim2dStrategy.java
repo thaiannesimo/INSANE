@@ -46,7 +46,7 @@ import java.util.Set;
  * 
  * @author Lapo Gori
  * @since march 2017
- * @version june 2020, last modification august 2020 (Samir Silva Saliba)
+ * @version june 2020, last modification september 2020 (Samir Silva Saliba)
  *
  */
 public class NsPim2dStrategy extends Smoothed2dStrategy {
@@ -91,6 +91,22 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
     //    this.generateBoundaryDomains();
   }
 
+  /**
+   * This method generate the vertices in the faces and on the vertices.
+   * 
+   * When include the integration cell vertex in the map using the line:
+   *  face.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+   * the map of the several faces presented a strange behaviour, where more than one
+   * map were modified in the same time (is possible that this problem happens because 
+   * the map is been modified in processing time together threads). For overcome this
+   * issue was necessary to changed the simple line by:
+   *  HashMap<String, Object> map = this.insertIntegrationCellVertex(face);
+   *  map.put(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+   *  face.setValues(map);
+   * where the map was cloned and completely set.
+   * Modificated by: Samir Silva Saliba (september 2020)
+   * 
+   */
   private void generateVertices() {
     /*
      * Generating the vertices associated to the centroids of 
@@ -105,7 +121,7 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
       vertexCounter += 1;
       integrationCellVertex.setLabel(String.valueOf(vertexCounter));
       integrationCellVertex.setContainingFace(face);
-//      face.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+      //face.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
       HashMap<String, Object> map = this.insertIntegrationCellVertex(face);
       map.put(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
       face.setValues(map);
@@ -421,6 +437,11 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
    * } //End of the loop on the edges }
    */
   
+  /**
+   * Clone the map to overcome the issue conform informed above.
+   * @param face face that the map will be cloned
+   * @return new map just like the old one
+   */
   private HashMap<String, Object> insertIntegrationCellVertex(Face face) {
     HashMap<String, Object> map = new HashMap<String, Object>();
     Set keySet = face.getValues().keySet();

@@ -277,6 +277,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     //Fill the nodes list
     this.fillNodesListFromFile(elmDiscreteModel, ns);
   
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setDomainTopologies(new HashMap<String, HalfEdgeDataStructure>());
+
     // setting the localization analysis in the model
     LocalizationAnalysisDataManager localizationDm = null;
     localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
@@ -588,7 +590,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       //Read the model type
       String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
       //Model instance
-      this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
+//      this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
       OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
       //Read the <ProblemDriver>
       if (!(elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
