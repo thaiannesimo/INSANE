@@ -198,16 +198,15 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
    * @param previous constitutive variables.
    * @throws Exception exception
    */
-  protected void unLoadLaw(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  protected void unLoadLaw1(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     double eqvs = (Double) cv.get(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN);
     double cW1 = ((Damageable) mat).getDamage(eqvs);
     double cDW1 = ((Damageable) mat).getInelasticModulus(eqvs);
-
     cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, cW1);
     cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, cDW1);
   }
   
-  protected void unLoadLaw1(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  protected void unLoadLaw(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     if (mat instanceof Concrete) {
       // Getting the KAPPA values for concrete
       double eC = ((Concrete) mat).getMaterialValues(Concrete.E_C);

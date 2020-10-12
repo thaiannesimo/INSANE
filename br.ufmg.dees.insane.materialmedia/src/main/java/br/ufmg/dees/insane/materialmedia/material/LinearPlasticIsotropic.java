@@ -56,7 +56,7 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
     this.setMaterialValues(Material.SHEAR_MODULUS, 87500.0);
     this.setMaterialValues(Material.POISSON, 0.2);
     this.setMaterialValues(Steel.YIELDING, 500.0);
-    this.setMaterialValues(Steel.EPSILON_MAX, 0.01);
+    this.setMaterialValues(Steel.EPSILON_MAX, 1.0);
     this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
   }
 
