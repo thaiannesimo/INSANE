@@ -11,7 +11,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.HashMap;
-
+ 
 /**
  * This class represents a phase-field constitutive model used in monolithic solver.
  * @author Hugo Mouro Leao

@@ -1,9 +1,10 @@
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldNonLinear;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -15,12 +16,12 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * This class represents an staggered assembler for a phase-field model.
- * @author Hugo Mouro Leao
+ * This class represents an staggered assembler for a phase-field fem model.
+ * @author Hugo Mouro Leão
  * @since July, 2020
  *
  */
-public class PhaseFieldFemAssembler extends FemAssembler {
+public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAssembler {
 
 
   private static final long serialVersionUID = 1L;
@@ -64,18 +65,14 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     super();
   }
   
-  /**
-   * Mounts the incremental phase field stiffness matrix for a staggered solver.
-   * @return Phase-field incremental Cuu.
-   * @throws Exception
-   */
-  public IMatrix getPFIncrementalCuu() throws Exception {
+  @Override
+  public IMatrix getPfIncrementalCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXufi(), this.getSizeOfXufi());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
-      int[] redEquations = this.getPFElementEquations(element);
-      IMatrix c = element.getIncrementalC();
+      int[] redEquations = this.getPfElementEquations(element);
+      IMatrix c = ((PhaseFieldPhysicallyNonLinear) element.getProblemDriver()).getPfIncrementalC(element);
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < redEquations.length; i++) {
         int a = redEquations[i];
@@ -143,7 +140,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
    * @param e Element
    * @return int array with phase-field element equations.
    */
-  protected int[] getPFElementEquations(Element e) {
+  protected int[] getPfElementEquations(Element e) {
     int numberOfNodes = e.getIncidence().size();
     int[] equations = new int[numberOfNodes];
     ElementNode node;
@@ -158,10 +155,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
   }
   
   
-  /**
-   * Method to get the unknown nodal phase-field vector.
-   * @return Vector Xufi
-   */
+  @Override
   public IVector getXufi() {
     IVector aux = new IVector(this.getSizeOfXufi());
     aux.zero();
@@ -202,6 +196,39 @@ public class PhaseFieldFemAssembler extends FemAssembler {
   }
   
   @Override
+  public IVector getPfFp() throws Exception {
+    IVector efv = new IVector(this.getSizeOfXufi());
+    efv.zero();
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int[] redEquations = this.getPfElementEquations(element);
+      IVector elemResidual = ((PhaseFieldPhysicallyNonLinear) this.getModel().getProblemDriver()).getPfF(element);
+      for (int i = 0; i < elemResidual.getSize(); i++) {
+        int a = redEquations[i];
+        if (a > 0) {
+          efv.setElement(a - 1, efv.getElement(a - 1) + elemResidual.getElement(i));
+        }
+      }
+    }
+    return (efv);
+  }
+  
+  @Override
+  public void setXufi(IVector xufi) {
+    Node node;
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      int i = 0;
+        if (node.getNodeValues(Node.ADDITIONAL_EQUATIONS).getIntPointValue(i) > 0) {
+          node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).setPointValueAsDouble(i, xufi.getElement(node.getNodeValues(Node.ADDITIONAL_EQUATIONS).getIntPointValue(i) - 1));
+        }
+    }
+  }
+
+  
+  @Override
   public void initEquations() {
     this.setSizeOfXufi(0);
     this.setSizeOfXpfi(0);
@@ -234,6 +261,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
       node.setNodeValues(Node.DOF_LABELS, dofLabels);
       node.setNodeValues(Node.RESTRAINTS, restraints);
       node.setNodeValues(Node.ADDITIONAL_RESTRAINTS, addRestraints);
+      node.setNodeValues(Node.PRE_STATE_VARIABLE, preState);
       node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, addPreState);
       
       DoublePointValues dpv = new DoublePointValues();
@@ -247,7 +275,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
       node.setNodeValues(Node.ADDITIONAL_EQUATIONS, additionalEquations); 
     }
     
-    Node.setNodeLabels(Node.ADDITIONAL_STATE_VARIABLE, ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).getAdditionalStateVariableLabel());
+    Node.setNodeLabels(Node.ADDITIONAL_STATE_VARIABLE, ((PhaseFieldPhysicallyNonLinear) this.getModel().getProblemDriver()).getAdditionalStateVariableLabel());
     
     
   }
@@ -255,20 +283,10 @@ public class PhaseFieldFemAssembler extends FemAssembler {
   @Override
   public void init() {
     this.initAditionalKeys();
-    //this.getModel().init();
-    this.numberEquations();
-    //this.initLoading();
+    super.init();
   }
   
-  public boolean isDisplacement() {
-    return ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).isDisplacement();
-  }
-  
-  public void setIsDisplacement(boolean disp) {
-    ((PhaseFieldNonLinear) this.getModel().getProblemDriver()).setDisplacement(disp);
-  }
 
-  
 
   
 

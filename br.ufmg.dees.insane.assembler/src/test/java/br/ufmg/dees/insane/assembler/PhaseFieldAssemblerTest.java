@@ -11,7 +11,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldNonLinear;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -24,7 +24,8 @@ import org.junit.Test;
 
 /**
  * This class is a test of the PhaseFieldFemAssembler.
- * @author Hugo Mouro Leao.
+ * @author Hugo Mouro Leão
+ * @since June, 2020
  *
  */
 public class PhaseFieldAssemblerTest {
@@ -58,11 +59,11 @@ public class PhaseFieldAssemblerTest {
     dpv.addPointValue(0.0);
     dpv.addPointValue(0.05);
     node.setNodeValues(Node.STATE_VARIABLE, dpv);
+    dpv = new DoublePointValues();
+    dpv.addPointValue(0.0);
+    dpv.addPointValue(0.05);
     dpv.addPointValue(-0.03);
     node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
-    dpv = new DoublePointValues();
-    dpv.addPointValue(-0.03);
-    node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
     model.add(node);
     
     //Node 2
@@ -78,11 +79,11 @@ public class PhaseFieldAssemblerTest {
     dpv.addPointValue(-0.2);
     dpv.addPointValue(-0.25);
     node.setNodeValues(Node.STATE_VARIABLE, dpv);
+    dpv = new DoublePointValues();
+    dpv.addPointValue(-0.2);
+    dpv.addPointValue(-0.25);
     dpv.addPointValue(0.42);
     node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
-    dpv = new DoublePointValues();
-    dpv.addPointValue(0.42);
-    node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
     model.add(node);
     
     //Node 3
@@ -98,11 +99,11 @@ public class PhaseFieldAssemblerTest {
     dpv.addPointValue(0.56);
     dpv.addPointValue(0.98);
     node.setNodeValues(Node.STATE_VARIABLE, dpv);
+    dpv = new DoublePointValues();
+    dpv.addPointValue(0.56);
+    dpv.addPointValue(0.98);
     dpv.addPointValue(-0.2);
     node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
-    dpv = new DoublePointValues();
-    dpv.addPointValue(-0.2);
-    node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
     model.add(node);
     
     //Node 4
@@ -118,18 +119,21 @@ public class PhaseFieldAssemblerTest {
     dpv.addPointValue(0.7);
     dpv.addPointValue(0.86);
     node.setNodeValues(Node.STATE_VARIABLE, dpv);
+    dpv = new DoublePointValues();
+    dpv.addPointValue(0.7);
+    dpv.addPointValue(0.86);
     dpv.addPointValue(0.45);
     node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
-    dpv = new DoublePointValues();
-    dpv.addPointValue(0.45);
-    node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
     model.add(node);
     assembler.setModel(model);
-    PhaseFieldNonLinear pd = new PhaseFieldNonLinear();
+    PhaseFieldPhysicallyNonLinear pd = new PhaseFieldPhysicallyNonLinear();
     model.setProblemDriver(pd);
-    assembler.init();
+    assembler.initAditionalKeys();
+    assembler.numberEquations();;
+    
     
     //Add state variables for tests
+    //This has to be done because method initAditionalKeys set it as zero
     //Node 1
     node = model.getNode("1");
     dpv = new DoublePointValues();
@@ -243,7 +247,7 @@ public class PhaseFieldAssemblerTest {
    */
   @Test
   public void testGetPFElementEquations() {
-    int[] equation = assembler.getPFElementEquations(model.getElement("element"));
+    int[] equation = assembler.getPfElementEquations(model.getElement("element"));
     
     assertEquals(-1, equation[0], 0.0);
     assertEquals(1, equation[1], 0.0);

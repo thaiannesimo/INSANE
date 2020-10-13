@@ -13,7 +13,7 @@ import java.util.HashMap;
  * @since July, 2020
  *
  */
-public interface PhaseFieldStaggeredConstitutiveModel {
+public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveModel implements PhaseFieldConstitutiveModel{
   
   public static final String STRAINS = "STRAINS";
   
@@ -23,46 +23,16 @@ public interface PhaseFieldStaggeredConstitutiveModel {
   
   public static final String Y = "Y";
   
-  public static final String PSI_0 = "PSI_0";
-  
   public static final String PHI_X = "PHI_X";
   
   public static final String PHI_Y = "PHI_Y";
+    
+  @Override
+  public abstract IMatrix mountPfCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
   
-  /**
-   * The phase-field constitutive tangent matrix for staggered solver, used in phase-field.
-   * @param am AnalysisModel.
-   * @param mat PhaseFieldGeneralMaterial.
-   * @param cv A hashmap with constitutive model values.
-   * @return Tangent phase-field constitutive matrix.
-   * @throws Exception
-   */
-  public IMatrix mountPFCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
+  @Override
+  public abstract IMatrix mountPfCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
   
-  /**
-   * The phase-field constitutive secant matrix for staggered solver, used in phase-field.
-   * @param am AnalysisModel.
-   * @param mat PhaseFieldGeneralMaterial.
-   * @param cv A hashmap with constitutive model values.
-   * @return Secant phase-field constitutive matrix.
-   * @throws Exception
-   */
-  public IMatrix mountPFCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
-  
-  /**
-   * Mounts the matrix of the dual internal variable for the phase-field internal variable.
-   * 
-   * @param e A vector representing the material point internal variable.
-   * @param am The analysis model of the constitutiveModel owner.
-   * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel
-   *          owner.
-   * @param previous A HashMap with constitutive variables that must be stored.
-   * @return The matrix of the dual internal variable for the informed internal
-   *         variable.
-   * @throws Exception
-   */
-  public IVector mountPFDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
   
   
   

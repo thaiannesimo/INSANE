@@ -29,6 +29,8 @@ package br.ufmg.dees.insane.analysismodel;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStressMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldMonolithicSolverMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverSmoothedMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
@@ -1138,6 +1140,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(PlaneStressPhaseFieldStaggeredSolver.class.getSimpleName())) {
       return new PlaneStressPhaseFieldStaggeredSolver();
     }
+    if (s.equals(PlaneStrainPhaseFieldStaggeredSolver.class.getSimpleName())) {
+      return new PlaneStrainPhaseFieldStaggeredSolver();
+    }
     if (s.equals(PlaneStressPhaseFieldMonolithicSolver.class.getSimpleName())) {
       return new PlaneStressPhaseFieldMonolithicSolver();
     }
@@ -1296,6 +1301,12 @@ public abstract class AnalysisModel implements Serializable {
     }
     if (s.equals(PlaneStressPhaseFieldMonolithicSolverMeshfree.class.getSimpleName())) {
       return new PlaneStressPhaseFieldMonolithicSolverMeshfree();
+    }
+    if (s.equals(PlaneStressPhaseFieldStaggeredSolverMeshfree.class.getSimpleName())) {
+      return new PlaneStressPhaseFieldStaggeredSolverMeshfree();
+    }
+    if (s.equals(PlaneStressPhaseFieldStaggeredSolverSmoothedMeshfree.class.getSimpleName())) {
+      return new PlaneStressPhaseFieldStaggeredSolverSmoothedMeshfree();
     }
     if (s.equals(PlaneFrame.class.getSimpleName())) {
       return new PlaneFrame();

@@ -26,8 +26,12 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.compositefilter.UnifiedConstitutiveModelCompositeFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensor;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorDarwinPecknoldAlternative;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPitangueiraAlternative;
@@ -111,6 +115,9 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticm
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVMisesMixHardening;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMises;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesPhaseField;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesStaggeredMiehePhaseField;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesStaggeredPhaseField;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesStggPhaseFieldYin2020;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfiCmNonLocalVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfoCmNonLocalRotationalScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalDeVree;
@@ -122,6 +129,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiC
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSimoJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfoCmNonLocalSoDamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.phasefield.IsotropicConstitutiveModelPhaseFieldFilter;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.EquivalentStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.JuVdEquivStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.LemaitreVdEquivStrain;
@@ -133,9 +141,6 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * A class representing a Constitutive Model.
@@ -511,11 +516,46 @@ public abstract class ConstitutiveModel {
     if (MonPFIsotropicConstModel.class.getSimpleName().equals(constModel)) {
       cm = new MonPFIsotropicConstModel();
     }
-    if (StgPFIsotropicConstModel.class.getSimpleName().equals(constModel)) {
-      cm = new StgPFIsotropicConstModel();
+    if (StgPfIsotropicConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfIsotropicConstModel();
+    }
+    if (StgPfIsotropicConstModelKappa0.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfIsotropicConstModelKappa0();
+    }
+    if (StgPfMieheConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfMieheConstModel();
+    }
+    if (StgPfLancioniConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfLancioniConstModel();
+    }
+    if (StgPfAmorConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfAmorConstModel();
     }
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
+    }
+    
+    //Damage with Phase-Field Constitutive Model --> this must be more general (for any damage model)
+    if (UcmSlfDamageStggPhaseField.class.getSimpleName().equals(constModel)) {
+    	//creating the constitutive model
+      cm = new UcmSlfDamageStggPhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel(UcmSlfDamageStggPhaseField.class.getSimpleName());
+      //creating the composite filter
+      UnifiedConstitutiveModelCompositeFilter compositeFilter = new UnifiedConstitutiveModelCompositeFilter();
+      //setting the composite filter inside the constitutive model
+      ((UnifiedCompositeConstitutiveModel) cm).setCompositeFilter(compositeFilter);
+      //creating the traditional filter
+      SlfiCmSiDamageMazars filter = new SlfiCmSiDamageMazars();//how this can be more general?
+      //setting the traditional filter inside the constitutive model
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      //creating the phase field filter
+      IsotropicConstitutiveModelPhaseFieldFilter filterPhaseField = new IsotropicConstitutiveModelPhaseFieldFilter();
+      //setting the phase field filter inside the constitutive model
+      ((UnifiedCompositeConstitutiveModel) cm).setFilterPf(filterPhaseField);
+      //setting the traditional filter inside the composite filter
+      compositeFilter.setFilter(filter);      
+      //setting the phase field filter inside the composite filter
+      compositeFilter.setFilterPf(filterPhaseField);
     }
 
     // SLFICM: Single Loading Function Isotropic Constitutive Model
@@ -808,6 +848,24 @@ public abstract class ConstitutiveModel {
       SlfepCmVonMisesPhaseField filter = new SlfepCmVonMisesPhaseField();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (SlfepCmVonMisesStaggeredPhaseField.class.getSimpleName().equals(constModel)) {
+      cm = new UcmSingleLoadingFunctionStaggeredPhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfepCmVonMisesStaggeredPhaseField");
+      SlfepCmVonMisesStaggeredPhaseField filter = new SlfepCmVonMisesStaggeredPhaseField();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }    
+    if (SlfepCmVonMisesStaggeredMiehePhaseField.class.getSimpleName().equals(constModel)) {
+      cm = new UcmSingleLoadingFunctionStaggeredMiehePhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfepCmVonMisesStaggeredMiehePhaseField");
+      SlfepCmVonMisesStaggeredMiehePhaseField filter = new SlfepCmVonMisesStaggeredMiehePhaseField();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (SlfepCmVonMisesStggPhaseFieldYin2020.class.getSimpleName().equals(constModel)) {
+        cm = new UcmSingleLoadingFunctionStaggeredPhaseFieldYin2020();
+        ((UnifiedConstitutiveModel) cm).setLabel("SlfepCmVonMisesStggPhaseFieldYin2020");
+        SlfepCmVonMisesStggPhaseFieldYin2020 filter = new SlfepCmVonMisesStggPhaseFieldYin2020();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      }
     //test Livia end
     if (constModel.equals("SLFEPCM_Tresca")) {
       cm = new UcmSingleLoadingFunction();

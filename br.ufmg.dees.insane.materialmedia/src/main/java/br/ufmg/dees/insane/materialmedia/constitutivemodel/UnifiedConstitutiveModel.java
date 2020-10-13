@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
+import java.io.Serializable;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
@@ -46,9 +49,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.io.Serializable;
-import java.util.HashMap;
 
 /**
  * This class represents a unified constitutive model.
@@ -258,7 +258,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
     this.filter = filter;
   }
 
-  /**
+/**
    * Returns the constitutive variables labels.
    * @return Returns the constitutive variables labels.
    */

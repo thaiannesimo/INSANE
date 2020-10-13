@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysismodel.Grid;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
@@ -61,6 +62,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicrostretchSimo;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicrostretchVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelOzbolt;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
@@ -79,6 +81,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretchVree;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialmedia.degeneration.NonLinearPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
@@ -117,6 +120,7 @@ import br.ufmg.dees.insane.materialmedia.material.Steel;
 import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
+import br.ufmg.dees.insane.materialmedia.material.VonMisesPhaseField;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
@@ -326,6 +330,7 @@ import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
@@ -1220,6 +1225,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step = new MfreeStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
           step = new StandardNewtonRaphsonMls();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldStandardNewtonRaphsonStaggeredSolver")) {
+          step = new PhaseFieldStandardNewtonRaphsonStaggeredSolver();
         } else {
           throw new Exception("Invalid Step Class");
         }
@@ -3820,6 +3827,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_MAX2, Double.parseDouble(text));
             }
+            // Read "<BETHA_E ...>" used in elastoplastic materials with phase-field
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_E"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.BETHA_E, Double.parseDouble(text));
+            }
+            // Read "<BETHA_P ...>" used in elastoplastic materials with phase-field
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_P"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.BETHA_P, Double.parseDouble(text));
+            }
+            // Read "<W_0 ...>" used in elastoplastic materials with phase-field
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "W_0"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.W_0, Double.parseDouble(text));
+            }
             
             //livia end
             
@@ -4136,6 +4161,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               EnergeticDegradationFunction g = EnergeticDegradationFunction.createInstance(text);
               ((PhaseFieldGeneralMaterial) mat).setG(g);
+            }
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "PlasticEnergeticDegradationFunction"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              EnergeticDegradationFunction gp = EnergeticDegradationFunction.createInstance(text);
+              ((VonMisesPhaseField) mat).setGp(gp);
             }
             
             //Read "<GeometricCrackFunction ...>" used in Phase Field materials
@@ -5449,6 +5480,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
               PrescribedDegeneration xFemPdg = new XfemPrescribedDegeneration();
               dg = xFemPdg;
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PhaseFieldPrescribedDegeneration")) {
+              PrescribedDegeneration pfPdg = new PhaseFieldPrescribedDegeneration();
+              dg = pfPdg;
             } else {
               throw new Exception("Invalid Degeneration Class");
             }
@@ -9981,15 +10015,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmMatPar);
         }
         
-        if (material instanceof PhaseFieldGeneralMaterial) {
+        if (material instanceof PhaseFieldGeneralMaterial && ((PhaseFieldGeneralMaterial) material).getAlpha() != null) {
           OMElement elmMatPar = fac.createOMElement("GeometricCrackFunction", omNs);
           elmMatPar.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getAlpha().getClass().getSimpleName()));
           elmMaterial.addChild(elmMatPar);
         }
         
-        if (material instanceof PhaseFieldGeneralMaterial) {
+        if (material instanceof PhaseFieldGeneralMaterial && ((PhaseFieldGeneralMaterial) material).getG() != null) {
           OMElement elmMatPar = fac.createOMElement("EnergeticDegradationFunction", omNs);
           elmMatPar.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getG().getClass().getSimpleName()));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material instanceof VonMisesPhaseField) {
+          OMElement elmMatPar = fac.createOMElement("PlasticEnergeticDegradationFunction", omNs);
+          elmMatPar.addChild(fac.createOMText(((VonMisesPhaseField) material).getGp().getClass().getSimpleName()));
           elmMaterial.addChild(elmMatPar);
         }
         
@@ -12188,9 +12227,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmLabels.addChild(fac.createOMText(" "));
             }
           }
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_DOF_LABELS)) { //test
+            elmLabels.addChild(fac.createOMText(" "));
+            elmLabels.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_DOF_LABELS).getStringPointValue(0))));
+          } //test
           elmNodeValues.addChild(elmLabels);
         }
-
+        
         // Creating elements "Restraints"
         if (node.nodeValuesContainsKey(Node.RESTRAINTS) && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
           OMElement elmRestraints = fac.createOMElement("Restraints", omNs);
@@ -12199,6 +12242,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (i != node.getNumberOfDegreesOfFreedom() - 1) {
               elmRestraints.addChild(fac.createOMText(" "));
             }
+          }
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_RESTRAINTS)) {
+            elmRestraints.addChild(fac.createOMText(" "));
+            elmRestraints.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_RESTRAINTS).getBooleanPointValue(0))));
           }
           elmNodeValues.addChild(elmRestraints);
         }
@@ -12252,6 +12299,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmPreDisplacements.addChild(fac.createOMText(" "));
             }
           }
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_PRE_STATE_VARIABLE)) {
+            elmPreDisplacements.addChild(fac.createOMText(" "));
+            elmPreDisplacements.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE).getDoublePointValue(0))));
+          }
           elmNodeValues.addChild(elmPreDisplacements);
         }
 
@@ -12279,6 +12330,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               if (i != node.getNumberOfDegreesOfFreedom() - 1) {
                 elmDisplacements.addChild(fac.createOMText(" "));
               }
+            }
+            if (node.nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
+              elmDisplacements.addChild(fac.createOMText(" "));
+              elmDisplacements.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0))));
             }
 
           } else if (node.getArrayNodeValues(Node.ENRICHMENT_TYPE).size() == 0) {
@@ -13257,6 +13312,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 elmIntVarLabels.addChild(fac.createOMText(" "));
               }
             }
+            if (elm.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+              PhaseFieldStaggeredAnalysisModel am = (PhaseFieldStaggeredAnalysisModel) elm.getAnalysisModel();
+              labels = am.getAdditionalInternalVariablesLabels();
+              for (int i = 0; i< labels.length; i++) {
+                elmIntVarLabels.addChild(fac.createOMText(" "));
+                elmIntVarLabels.addChild(fac.createOMText(labels[i]));
+              }
+            }
           }
 
           elmInternalValues.addChild(elmIntVarLabels);
@@ -13281,7 +13344,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 dualIntVarLabels.addChild(fac.createOMText(" "));
               }
             }
+            
+            if (elm.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+              PhaseFieldStaggeredAnalysisModel am = (PhaseFieldStaggeredAnalysisModel) elm.getAnalysisModel();
+              labels = am.getAdditionalDualInternalVariablesLabels();
+              for (int i = 0; i < labels.length; i++) {
+                dualIntVarLabels.addChild(fac.createOMText(" "));
+                dualIntVarLabels.addChild(fac.createOMText(labels[i]));
+              }
+            }
+
           }
+          
           elmInternalValues.addChild(dualIntVarLabels);
 
           // - Pegar, em cada T3, a degenera��o de cada um de seus 3 n�s
@@ -13519,6 +13593,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                               elmSectionStrain.addChild(fac.createOMText(" "));
                             }
                           }
+                          if (dg instanceof PhaseFieldPrescribedDegeneration) {
+                            elmSectionStrain.addChild(fac.createOMText(" "));
+                            HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
+                            double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+                            elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((phi)))));
+                          }
                         }
 
                         elmElmDegeneration.addChild(elmSectionStrain);
@@ -13545,6 +13625,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                             }
                           }
                         }
+                        
                         elmElmDegeneration.addChild(elmSectionStress);
 
                         // BEGIN_CHANGE
@@ -13813,6 +13894,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
                 intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
               }
+
               if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
                 int nRows = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
                 if (model instanceof BemModel && (elm instanceof BemConstantElement)) {
@@ -13893,6 +13975,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
                         elmNodalStrain.addChild(fac.createOMText(" "));
                       }
+                    }
+                    if (elm.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+                      double nodalPhi = (Double) en.getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+                      elmNodalStrain.addChild(fac.createOMText(" "));
+                      elmNodalStrain.addChild(fac.createOMText(String.valueOf(fmt.format(nodalPhi))));
                     }
                   }
                   elmNode.addChild(elmNodalStrain);

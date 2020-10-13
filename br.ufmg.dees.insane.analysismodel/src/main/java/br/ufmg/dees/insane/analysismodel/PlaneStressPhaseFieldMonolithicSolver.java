@@ -10,7 +10,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
  * @since May, 2020
  *
  */
-public class PlaneStressPhaseFieldMonolithicSolver extends Plane {
+public class PlaneStressPhaseFieldMonolithicSolver extends PlaneStress {
 
   
   private static final long serialVersionUID = 1L;
@@ -163,4 +163,31 @@ public class PlaneStressPhaseFieldMonolithicSolver extends Plane {
     return this.getClass().getSimpleName();
   }
 
+  /** This method returns the number of standard internal variables (strains).
+   * @return number of standard internal variables.
+   */
+  public int getNumberOfStandardInternalVariables() {
+    return 3;
+  }
+
+  /** This method returns the number of standard dual internal variables (stresses).
+   * @return number of standard dual internal variables.
+   */
+  public int getNumberOfStandardDualInternalVariables() {
+    return 3;
+  }
+  
+  /** This method returns the number of phase field internal variables (phi and its derivatives).
+   * @return number of phase field internal variables.
+   */
+  public int getNumberOfPhaseFieldInternalVariables() {
+    return 3;
+  }
+
+  /** This method returns the number of phase field dual internal variables (?).
+   * @return number of phase field dual internal variables.
+   */
+  public int getNumberOfPhaseFieldDualInternalVariables() {
+    return 3;
+  }
 }
