@@ -2,18 +2,22 @@ package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
-import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.HashMap;
 import java.util.ListIterator;
@@ -24,11 +28,8 @@ import java.util.ListIterator;
  * @since July, 2020
  *
  */
-public class PhaseFieldNonLinear extends PhysicallyNonLinear {
+public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
   
-  /** A boolean used to verify in which part of phase-field solver the process is   */
-  private boolean isDisplacement;
-
   /**
    * A method to obtain a descritive text for the additional state variable.
    * @return a String with the Additional State Variable
@@ -41,8 +42,9 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
    * Get the residual values of phase-field.
    * @param e Element.
    * @return A Vector with the residual phase-field.
+   * @throws Exception 
    */
-  public IVector residualPhaseField(Element e) {
+  public IVector getPfF(Element e) throws Exception {
     int sizeOfResidualVector = e.getIncidence().size();
     IVector res = new IVector (sizeOfResidualVector);
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
@@ -51,15 +53,22 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
+      
+      //Update Values
+      IVector def = this.calculatesPfDeformations(e, degeneration, analysisModel);
+      Representation repr = degeneration.getRepresentation();
+      Material mat = degeneration.getMaterial();
+      HashMap<Object, Object> cv = degeneration.getRepresentation().getConstitutiveVariables();
+      HashMap<Object, Object> previous = degeneration.getRepresentation().getPreviousVariables();
+      ((PhaseFieldConstitutiveModel) repr.getCm()).updatePfDualInternalVariable(def, analysisModel, mat, cv, previous);
+      
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix matrixB = ((PlaneStressPhaseFieldStaggeredSolver) analysisModel).getAdditionalInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-      Material mat = degeneration.getMaterial();
+      IMatrix matrixBred = ((PhaseFieldStaggeredAnalysisModel) analysisModel).getReduccedAdditionalInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
       GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
-      HashMap<Object, Object> cv = degeneration.getRepresentation().getConstitutiveVariables();
       double y = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.Y);
       double l0 = (Double) mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
       double gc = (Double) mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
@@ -72,8 +81,8 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
       IVector aux = new IVector(res.getSize());
       aux.set(shapeFunction);
       aux.scale(g.getFirstDerivative(phi) * y + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
-      IVector aux2 = new IVector(matrixB.getNumCol());
-      aux2.mul(matrixB.transpose3(), nablaPhi);
+      IVector aux2 = new IVector(matrixBred.getNumCol());
+      aux2.mul(matrixBred.transpose3(), nablaPhi);
       aux2.scale(2 * l0 * gc / alpha.getC0());
       aux.add(aux2);
       aux.scale(-1.0);
@@ -87,22 +96,13 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
     return res;
   }
   
-  @Override
-  public IMatrix getIncrementalC(Element e) throws Exception {
-    if (this.isDisplacement) {
-      return super.getIncrementalC(e);
-    } else {
-      return this.getPFIncrementalC(e);
-    }
-  }
-  
   /**
    * This method mounts the element incremental phase-field stifness matrix for a staggered solver. 
    * @param e Element.
    * @return Stifness matrix c
    * @throws Exception
    */
-  public IMatrix getPFIncrementalC(Element e) throws Exception {
+  public IMatrix getPfIncrementalC(Element e) throws Exception {
     int matrixSize = e.getIncidence().size();
     IMatrix stiffnessMatrix = new IMatrix(matrixSize, matrixSize);
     IMatrix finalStiffnessMatrix = new IMatrix(matrixSize, matrixSize);
@@ -116,14 +116,11 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix matrixT = ((PhaseFieldStaggeredAnalysisModel) analysisModel).getAdditionalTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       IMatrix matrixB = ((PhaseFieldStaggeredAnalysisModel) analysisModel).getAdditionalInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.mul(matrixT);
-      ConstitutiveModel cm = degeneration.getRepresentation().getCm();
-      HashMap<Object, Object> cv = degeneration.getRepresentation().getConstitutiveVariables();
-      Material mat = degeneration.getMaterial();
-      IMatrix matrixC = ((PhaseFieldStaggeredConstitutiveModel) cm).mountPFCt(analysisModel, mat, cv);
+      IMatrix matrixC = ((PhaseFieldPrescribedDegeneration) degeneration).mountPfCt();
       IMatrix k1 = new IMatrix(matrixSize, matrixC.getNumCol());
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
@@ -137,12 +134,43 @@ public class PhaseFieldNonLinear extends PhysicallyNonLinear {
     return (finalStiffnessMatrix);
   }
   
-  public boolean isDisplacement() {
-    return isDisplacement;
+  /**
+   * Calculates the Phase Field deformation vector.
+   * @param e Element.
+   * @param dgn Phase field degeneration.
+   * @param am Analysis Model
+   * @return
+   * @throws Exception
+   */
+  private IVector calculatesPfDeformations(Element e, Degeneration dgn, AnalysisModel am) throws Exception {
+    Representation repr = dgn.getRepresentation();
+    Shape shp = e.getShape();
+    IMatrix c = e.getCartesianNodalCoordsMatrix();
+    double[] natCoords = repr.getNaturalcoords().toDouble();
+    IMatrix d = shp.getDerivedShapeFunction(natCoords, c);
+    IMatrix d2 = shp.getSecondDerivedShapeFunction(natCoords, c);
+    IVector n = shp.getShapeFunction(natCoords, c);
+    IMatrix matrixB = ((PhaseFieldStaggeredAnalysisModel) am).getAdditionalInternalVariablesOperator(d, d2, n, c);
+    IVector disp = new IVector(this.getAdditionalStateVariables(e));
+    IVector def = matrixB.mul(disp);
+    return def;
   }
-
-  public void setDisplacement(boolean isDisplacement) {
-    this.isDisplacement = isDisplacement;
+  
+  /**
+   * Return the nodal additional state variable of this Element.
+   * 
+   * @return state variables array
+   */
+  private double[] getAdditionalStateVariables(Element e) {
+    double[] elmNodeStateVariables = new double[e.getIncidence().size()];
+    ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
+    int k = 0;
+    while (nodes.hasNext()) {
+      ElementNode node = nodes.next();
+      elmNodeStateVariables[k] = node.getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+      k++;
+    }
+    return (elmNodeStateVariables);
   }
-
+  
 }

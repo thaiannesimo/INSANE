@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
@@ -9,69 +10,89 @@ import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldG
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.HashMap;
 
 /**
- * This class represents an isotropic phase-field constitutive model for staggered solver.
+ * This class represents an anisotropic constitutive model of Lancioni and Royer-Carfagni (2009)
+ * Article: The variational approach to fracture mechanics. A practical application to the
+ * French Panthéon in Paris. Journal of Elasticity, 95(1):1–30, 2009. 
  * @author Hugo Mouro Leão
- * @since July, 2020
- *
+ * @since September, 2020
  */
-public class StgPFIsotropicConstModel extends ConstitutiveModel implements PhaseFieldStaggeredConstitutiveModel {
+public class StgPfLancioniConstModel extends PhaseFieldStaggeredConstitutiveModel {
+  
+  public static final String PSI0_POSITIVE = "PSI0_POSITIVE";
   
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
-    IMatrix c = am.getDualInternalVariablesOperator(mat.getPs());
-    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-    double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
-    c.scale(g.getFunctionValue(phi));
-    return c;
-  }
-  
-  @Override
-  public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    IMatrix c = this.mountCt(am, mat, cv);
-    return c;
+    Tensor c = this.mountTensorCt(am, mat, cv);
+    IMatrix resp = ((PhaseFieldStaggeredAnalysisModel) am).reduceSolidToMatrix(c);
+    return resp;
   }
   
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    //Setting the deformation in map
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, e);
     
-    //Calculating psi0 = ycur
+    //Calculating the strain tensor
+    Tensor c = this.mountTensorCt(am, mat, cv);
+    IMatrix compDefMatrix = ((PhaseFieldStaggeredAnalysisModel) am).getInternalVariablesTensor(e, c);
+    Tensor compDefTensor = new Tensor(2);
+    compDefTensor.setTensor(compDefMatrix);
+    double tr = compDefTensor.trace();
+    
+    //Calculating the strain energies
     double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
     double v = (Double) mat.getMaterialValues(Material.POISSON);
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
-    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
-    IMatrix values = r3.getD();
-    double tr = values.getElement(0, 0) + values.getElement(1, 1) + values.getElement(2, 2);
-    double psi0 = 0.5 * lambda * tr * tr;
-    double ei2 = values.getElement(0, 0) * values.getElement(0, 0) + values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2);
     double mi = (Double) mat.getShearModulus();
-    psi0 = psi0 + mi * ei2;
-    cv.put(PhaseFieldStaggeredConstitutiveModel.PSI_0, psi0);
+    IMatrix identity = new IMatrix(3,3);
+    identity.setIdentity();
+    Tensor idTensor = new Tensor(2);
+    idTensor.setTensor(identity);
     
-    //Computing historical variable
-    double ycur = psi0;
-    double ymax = (Double)previous.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
+    Tensor deviatoricTensor = new Tensor(2);
+    deviatoricTensor.setTensor(compDefMatrix);
+    deviatoricTensor.add(idTensor.scale2(-1 * tr / 3));
+    deviatoricTensor.setValue(3, 3, 0.0);
+    double psi0Pos = mi * deviatoricTensor.ijdotij(deviatoricTensor).getValue();
+    cv.put(StgPfLancioniConstModel.PSI0_POSITIVE, psi0Pos);
+    
+    //Updating effective crack driving force
+    double ycur = psi0Pos;
+    double ymax = (Double) previous.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
     if (ycur > ymax) {
-      cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, ycur);
-    } else {
+      ymax = ycur;
       cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, ymax);
     }
     
     //For a historical based solver
-    cv.put(PhaseFieldStaggeredConstitutiveModel.Y, PhaseFieldStaggeredConstitutiveModel.Y_MAX);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.Y, ymax);
     
-    IMatrix cs = this.mountCs(am, mat, cv);
-    IVector s = cs.mul(e);
+    //Calculating stress
+    Tensor sigma = new Tensor(2);
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+    double k = lambda + 2 * mi / 3;
+    
+    sigma = idTensor.scale2(-1 * tr / 3);
+    sigma.add(compDefTensor);
+    sigma.scale(2 * mi * g.getFunctionValue(phi));
+    sigma.add(idTensor.scale2(k * tr));
+    
+    IVector s = new IVector(3);
+    s.setElement(0, sigma.getValue(1, 1));
+    s.setElement(1, sigma.getValue(2, 2));
+    s.setElement(2, sigma.getValue(1, 2));
     return s;
   }
-  
 
-  public IMatrix mountPFCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+  @Override
+  public IMatrix mountPfCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix c = new IMatrix(3,3);
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
     GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
@@ -84,11 +105,12 @@ public class StgPFIsotropicConstModel extends ConstitutiveModel implements Phase
     c.setElement(2, 2, 2 * l0 * gc /alpha.getC0());
     return c;
   }
-  
-  public IMatrix mountPFCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+
+  @Override
+  public IMatrix mountPfCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix c = new IMatrix(3,3);
     double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
-    double ymax = (Double) cv.get(MonPFIsotropicConstModel.Y_MAX);
+    double ymax = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX); 
     double c0 = ((PhaseFieldGeneralMaterial) mat).getAlpha().getC0();
     double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
     double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
@@ -97,27 +119,37 @@ public class StgPFIsotropicConstModel extends ConstitutiveModel implements Phase
     c.setElement(0, 0, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
     c.setElement(1, 1, 2 * l0 * gc / c0);
     c.setElement(2, 2, 2 * l0 * gc / c0);
-    
     return c;
   }
-
-  public IVector mountPFDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  
+  @Override
+  public void updatePfDualInternalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     double phi = e.getElement(0);
     double phix = e.getElement(1);
     double phiy = e.getElement(2);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, phi);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, phix);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, phiy);
-    IVector s = new IVector(3);
-    double ymax = (Double) cv.get(MonPFIsotropicConstModel.Y_MAX);
-    double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
-    double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
-    GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
-    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-    s.setElement(0, g.getFirstDerivative(phi) * ymax + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
-    s.setElement(1, 2 * gc * l0 * phix / alpha.getC0());
-    s.setElement(1, 2 * gc * l0 * phiy / alpha.getC0());
-    return s;
+
+  }
+  
+  /**
+   * Mounts the fourth-order tensor resulting from the Kronecker product between two identity matrices.
+   * @return The fourth-order tensor.
+   */
+  private Tensor identityProductKronecker() {
+    IMatrix k = new IMatrix(3,3);
+    k.setIdentity();
+    Tensor i = new Tensor(2);
+    i.setTensor(k);
+    Tensor tensor = new Tensor(4);
+    tensor = i.ijveckl(i);
+    return tensor;
+  }
+
+  @Override
+  public String getLabel() {
+    return this.getClass().getSimpleName();
   }
   
   @Override
@@ -128,7 +160,7 @@ public class StgPFIsotropicConstModel extends ConstitutiveModel implements Phase
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
-    previous.put(PhaseFieldStaggeredConstitutiveModel.PSI_0, 0.0);
+    previous.put(StgPfLancioniConstModel.PSI0_POSITIVE, 0.0);
     
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, new IVector(3));
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, 0.0);
@@ -136,21 +168,7 @@ public class StgPFIsotropicConstModel extends ConstitutiveModel implements Phase
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
-    cv.put(PhaseFieldStaggeredConstitutiveModel.PSI_0, 0.0);
-
-  }
-  
-  
-  @Override
-  public void check(Material mat) throws MaterialNotValid {
-    if (!(mat instanceof PhaseFieldGeneralMaterial)) {
-      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
-    }
-  }
-
-  @Override
-  public String getLabel() {
-    return this.getClass().getSimpleName();
+    cv.put(StgPfLancioniConstModel.PSI0_POSITIVE, 0.0);
   }
 
   @Override
@@ -160,8 +178,37 @@ public class StgPFIsotropicConstModel extends ConstitutiveModel implements Phase
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI, cv.get(PhaseFieldStaggeredConstitutiveModel.PHI));
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_X));
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_Y));
-    previous.put(PhaseFieldStaggeredConstitutiveModel.PSI_0, cv.get(PhaseFieldStaggeredConstitutiveModel.PSI_0));
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, cv.get(PhaseFieldStaggeredConstitutiveModel.Y));
+    previous.put(StgPfLancioniConstModel.PSI0_POSITIVE, cv.get(StgPfLancioniConstModel.PSI0_POSITIVE));
+  }
+  
+  /**
+   * This method mounts fourth-order constitutive tangent tensor.
+   * @param am Analysis Model.
+   * @param mat Material.
+   * @param cv A hashmap with constitutive model values.
+   * @return The fourth-order constitutive tensor.
+   * @throws Exception
+   */
+  private Tensor mountTensorCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    this.check(am, mat);
+    double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
+    double v = (Double) mat.getMaterialValues(Material.POISSON);
+    double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
+    double mi = (Double) mat.getShearModulus();
+    double k = lambda + 2 * mi / 3;
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+    Tensor symmetric = new Tensor(4);
+    symmetric = symmetric.symmetricIdentity();
+    Tensor c = new Tensor(4);
+    c = this.identityProductKronecker();
+    c.scale(-1/3);
+    c.add(symmetric);
+    c.scale(g.getFunctionValue(phi) * 2 * mi);
+    c.add(this.identityProductKronecker().scale2(k));
+        
+    return c;
   }
 
   @Override
@@ -181,16 +228,25 @@ public class StgPFIsotropicConstModel extends ConstitutiveModel implements Phase
     }
     return true;
   }
-  
+
+  @Override
+  public void check(Material mat) throws MaterialNotValid {
+    if (!(mat instanceof PhaseFieldGeneralMaterial)) {
+      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
+    }
+  }
+
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     if (!(this.isCombinable(am))) {
       throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
     }
   }
-  
+
   /**
-   * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
+   * Checks the AnalysisModel and Material of the constitutiveModel owner, and
+   * throws the exception, if necessary.
+   * 
    * @param am The AnalysisModel to check.
    * @param mat The Material to check.
    * @throws Exception An Exception can be thrown

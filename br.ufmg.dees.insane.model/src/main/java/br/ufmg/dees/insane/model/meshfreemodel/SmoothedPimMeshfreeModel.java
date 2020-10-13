@@ -82,55 +82,57 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 
 
 	@Override
-	public void computeShapeFunctions() {
+  public void computeShapeFunctions() {
 
-		//Loop over the integration points in the smoothing domains
-		ListIterator<IntegrationDomain> integrationDomains = this.getIntegrationDomains().listIterator();
-		Degeneration dg;
-		while (integrationDomains.hasNext()) {
-			IntegrationDomain intDom = integrationDomains.next();
-			MeshfreeShape shapeFunction = intDom.getShapeFunction();
-			ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
-			while (intCells.hasNext()) {
-				ListIterator<Degeneration> dgs = intCells.next().getDegenerations().listIterator();
-				while (dgs.hasNext()) {
-					dg = dgs.next();
-					//Evaluates the shape functions at this integration point
-					//          IMatrix shapes = this.getShape().getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
-					//              ((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
-					IMatrix shapes = shapeFunction.getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
-							((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
-					//Storing the shape functions values into the integration point
-					dg.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
-				}
-			}
-		} //End of loop over the integration points in the smoothing domains
+    //Loop over the integration points in the smoothing domains
+    ListIterator<IntegrationDomain> integrationDomains = this.getIntegrationDomains().listIterator();
+    Degeneration dg;
+    while (integrationDomains.hasNext()) {
+      IntegrationDomain intDom = integrationDomains.next();
+      MeshfreeShape shapeFunction = intDom.getShapeFunction();
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      while (intCells.hasNext()) {
+        ListIterator<Degeneration> dgs = intCells.next().getDegenerations().listIterator();
+        while (dgs.hasNext()) {
+          dg = dgs.next();
+          //Evaluates the shape functions at this integration point
+          //          IMatrix shapes = this.getShape().getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
+          //              ((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
+          IMatrix shapes = shapeFunction.getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
+              ((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
+          //Storing the shape functions values into the integration point
+          dg.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
+        }
+      }
+    } //End of loop over the integration points in the smoothing domains
 
-		//Loop over the integration points in the integration domains defining the loadings
-		ListIterator<DiscreteValues> loadings = this.getMeshfreeLoadings().listIterator();
-		while (loadings.hasNext()) {
-			//Loop over the domain values
-			ListIterator<DiscreteDomainValue> values = loadings.next().getDomainValues();
-			while (values.hasNext()) {
-				DiscreteDomainValue domainValue = values.next();
-				MeshfreeShape domainValueShapeFunction = domainValue.getShapeFunction();
-				ListIterator<Degeneration> dgs = domainValue.getIntegrationPoints().listIterator();
-				while (dgs.hasNext()) {
-					dg = dgs.next();
-					//Evaluates the shape functions at this integration point
-					//          IMatrix shapes = this.getShape().getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
-					//              ((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
-					IMatrix shapes = domainValueShapeFunction.getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
-							((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
-					//Storing the shape functions values into the integration point
-					dg.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
-				}
-			}
-		} //End loop over the loadings
+    //Loop over the integration points in the integration domains defining the loadings
+    ListIterator<DiscreteValues> loadings = this.getMeshfreeLoadings().listIterator();
+    while (loadings.hasNext()) {
+      //Loop over the domain values
+      ListIterator<DiscreteDomainValue> values = loadings.next().getDomainValues();
+      while (values.hasNext()) {
+        DiscreteDomainValue domainValue = values.next();
+        MeshfreeShape domainValueShapeFunction = domainValue.getShapeFunction();
+        ListIterator<Degeneration> dgs = domainValue.getIntegrationPoints().listIterator();
+        while (dgs.hasNext()) {
+          dg = dgs.next();
+          //Evaluates the shape functions at this integration point
+          //          IMatrix shapes = this.getShape().getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
+          //              ((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
+          IMatrix shapes = domainValueShapeFunction.getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
+              ((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
+          //Storing the shape functions values into the integration point
+          dg.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
+        }
+      }
+    } //End loop over the loadings
 
-		this.computeSmoothedInternalVariablesOperators();
+    this.computeSmoothedInternalVariablesOperators();
 
-	}
+  }
+
+
 
 	/**
 	 * Compute the smoothed internal variables operators.
@@ -138,109 +140,110 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 	 */
 	private void computeSmoothedInternalVariablesOperators() {
 
-		ListIterator<IntegrationDomain> smoothingDomains = this.getIntegrationDomains().listIterator();
-		while (smoothingDomains.hasNext()) {
+    ListIterator<IntegrationDomain> smoothingDomains = this.getIntegrationDomains().listIterator();
+    while (smoothingDomains.hasNext()) {
 
-			SmoothingDomain smoothDom = (SmoothingDomain) smoothingDomains.next();
+      SmoothingDomain smoothDom = (SmoothingDomain) smoothingDomains.next();
 
-			//The general support domain of the smoothing domain
-			SupportDomain generalSd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+      //The general support domain of the smoothing domain
+      SupportDomain generalSd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
 
-			//The number of DOFs of the support domain, defining the size of the stiffness matrix
-			int dofs = generalSd.getAnalysisModel().getDofLabels().getSize();
+      //The number of DOFs of the support domain, defining the size of the stiffness matrix
+      int dofs = generalSd.getAnalysisModel().getDofLabels().getSize();
 
-			//Initialization of the general matrices of shape functions and smoothed shape functions
-			IMatrix generalShapes = new IMatrix(1, generalSd.getNodesList().size());
-			IMatrix generalSmoothedShapes = new IMatrix(generalSd.getAnalysisModel().getDominion(), generalSd.getNodesList().size());
-			IMatrix generalCoords = new IMatrix(generalSd.getNodesList().size(), generalSd.getAnalysisModel().getDominion());
+      //Initialization of the general matrices of shape functions and smoothed shape functions
+      IMatrix generalShapes = new IMatrix(1, generalSd.getNodesList().size());
+      IMatrix generalSmoothedShapes = new IMatrix(generalSd.getAnalysisModel().getDominion(), generalSd.getNodesList().size());
+      IMatrix generalCoords = new IMatrix(generalSd.getNodesList().size(), generalSd.getAnalysisModel().getDominion());
 
-			//Loop over the cells of the smoothing domain
-			ListIterator<IntegrationCell> cells = smoothDom.getIntegrationCells().listIterator();
-			IntegrationCell cell;
-			while (cells.hasNext()) {
-				//The current cell
-				cell = cells.next();
+      //Loop over the cells of the smoothing domain
+      ListIterator<IntegrationCell> cells = smoothDom.getIntegrationCells().listIterator();
+      IntegrationCell cell;
+      while (cells.hasNext()) {
+        //The current cell
+        cell = cells.next();
 
-				//Loop over the integration points of this cell
-				ListIterator<Degeneration> dgs = cell.getDegenerations().listIterator();
-				Degeneration dg;
-				while (dgs.hasNext()) {
-					//The current degeneration
-					dg = dgs.next();
+        //Loop over the integration points of this cell
+        ListIterator<Degeneration> dgs = cell.getDegenerations().listIterator();
+        Degeneration dg;
+        while (dgs.hasNext()) {
+          //The current degeneration
+          dg = dgs.next();
 
-					//The current support domain
-					SupportDomain cellSd = (SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+          //The current support domain
+          SupportDomain cellSd = (SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
 
-					//The shape functions
-					IMatrix shape = (IMatrix) cellSd.getDegeneration().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
+          //The shape functions
+          IMatrix shape = (IMatrix) cellSd.getDegeneration().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
 
-					// The cartesian coordinates of the nodes of this support domain 
-					IMatrix coords = cellSd.getLocalCartesianNodalCoordsMatrix();
+          // The cartesian coordinates of the nodes of this support domain 
+          IMatrix coords = cellSd.getLocalCartesianNodalCoordsMatrix();
 
-					//The components of the outward normal of this integration cell for the smoothing operation.
-					double[] outwardNormal = (double[]) cell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
+          //The components of the outward normal of this integration cell for the smoothing operation.
+          double[] outwardNormal = (double[]) cell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
 
-					//The integration weight of the degeneration associated to the support domain
-					double weight = cellSd.getDegeneration().getRepresentation().getWeight();
+          //The integration weight of the degeneration associated to the support domain
+          double weight = cellSd.getDegeneration().getRepresentation().getWeight();
 
-					//The Jacobian of transformation of the integration cell
-					double jac = cell.getJacobianTransformation(cellSd.getDegeneration());
+          //The Jacobian of transformation of the integration cell
+          double jac = cell.getJacobianTransformation(cellSd.getDegeneration());
 
-					/*
-					 * The integration factor associated to the kind of integration cell. 
-					 * Is different from one only for triangular (1/2) and tetrahedral (1/6)
-					 * cells (i.e., the ones that use area or volume coordinates)?
-					 */
-					double coeff = cell.getCoordIntegrationFactor();
+          /*
+           * The integration factor associated to the kind of integration cell. 
+           * Is different from one only for triangular (1/2) and tetrahedral (1/6)
+           * cells (i.e., the ones that use area or volume coordinates)?
+           */
+          double coeff = cell.getCoordIntegrationFactor();
 
-					//Evaluation of the matrix of smoothed shape functions
-					IMatrix smoothedShapes = new IMatrix(outwardNormal.length, shape.getNumCol());
-					for (int i = 0; i < outwardNormal.length; i++) {
-						for (int j = 0; j < smoothedShapes.getNumCol(); j++) {
-							smoothedShapes.setElement(i, j, outwardNormal[i] * shape.getElement(0, j));
-						}
-					}
-					smoothedShapes.scale(weight * jac * coeff);
+          //Evaluation of the matrix of smoothed shape functions
+          IMatrix smoothedShapes = new IMatrix(outwardNormal.length, shape.getNumCol());
+          for (int i = 0; i < outwardNormal.length; i++) {
+            for (int j = 0; j < smoothedShapes.getNumCol(); j++) {
+              smoothedShapes.setElement(i, j, outwardNormal[i] * shape.getElement(0, j));
+            }
+          }
+          smoothedShapes.scale(weight * jac * coeff);
 
-					/*
-					 * Expanding the matrix containing the smoothed functions to a matrix 
-					 * with a number of columns equal to the number of support nodes of the 
-					 * whole smoothing domain. 
-					 */
-					IMatrix aux = new IMatrix(smoothedShapes.getNumRow(), generalSd.getNodesList().size());
-					IMatrix aux2 = new IMatrix(1, generalSd.getNodesList().size());
-					IMatrix aux3 = new IMatrix(generalSd.getNodesList().size(), generalSd.getAnalysisModel().getDominion());
-					//Loop over the nodes of the support domain
-					ListIterator<MeshfreeNode> nodes = cellSd.getNodesList().listIterator();
-					int counter = 0;
-					while (nodes.hasNext()) {
-						//The current node
-						MeshfreeNode node = nodes.next();
-						//The position of this node in the general support domain
-						int pos = generalSd.getNodesList().indexOf(node);
-						//Mapping the submatrices associated to the current node
-						shape.copySubMatrix(0, counter, 1, 1, 0, pos, aux2);
-						smoothedShapes.copySubMatrix(0, counter, smoothedShapes.getNumRow(), 1, 0, pos, aux);
-						coords.copySubMatrix(counter, 0, 1, coords.getNumCol(), pos, 0, aux3);
-						counter++;
-					}
-					//Add the auxiliary matrix to the smoothed shapes matrix
-					generalShapes.add(aux2);
-					generalSmoothedShapes.add(aux);
-					generalCoords.add(aux3);
-				} //End loop over the degenerations 
-			} //End loop over the cells
+          /*
+           * Expanding the matrix containing the smoothed functions to a matrix 
+           * with a number of columns equal to the number of support nodes of the 
+           * whole smoothing domain. 
+           */
+          IMatrix aux = new IMatrix(smoothedShapes.getNumRow(), generalSd.getNodesList().size());
+          IMatrix aux2 = new IMatrix(1, generalSd.getNodesList().size());
+          IMatrix aux3 = new IMatrix(generalSd.getNodesList().size(), generalSd.getAnalysisModel().getDominion());
+          //Loop over the nodes of the support domain
+          ListIterator<MeshfreeNode> nodes = cellSd.getNodesList().listIterator();
+          int counter = 0;
+          while (nodes.hasNext()) {
+            //The current node
+            MeshfreeNode node = nodes.next();
+            //The position of this node in the general support domain
+            int pos = generalSd.getNodesList().indexOf(node);
+            //Mapping the submatrices associated to the current node
+            shape.copySubMatrix(0, counter, 1, 1, 0, pos, aux2);
+            smoothedShapes.copySubMatrix(0, counter, smoothedShapes.getNumRow(), 1, 0, pos, aux);
+            coords.copySubMatrix(counter, 0, 1, coords.getNumCol(), pos, 0, aux3);
+            counter++;
+          }
+          //Add the auxiliary matrix to the smoothed shapes matrix
+          generalShapes.add(aux2);
+          generalSmoothedShapes.add(aux);
+          generalCoords.add(aux3);
+        } //End loop over the degenerations 
+      } //End loop over the cells
 
-			double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
-			generalSmoothedShapes.scale(1.0 / smoothingArea);
+      double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+      generalSmoothedShapes.scale(1.0 / smoothingArea);
 
-			IMatrix smoothedB = generalSd.getAnalysisModel().getSmoothedInternalVariablesOperator(generalShapes, generalSmoothedShapes, generalCoords);
-			generalSd.getDegeneration().internalVariableOperatorModifier(smoothedB);
+      IMatrix smoothedB = generalSd.getAnalysisModel().getSmoothedInternalVariablesOperator(generalShapes, generalSmoothedShapes, generalCoords);
+      generalSd.getDegeneration().internalVariableOperatorModifier(smoothedB);
 
-			//Persisting the smoothed internal variables operator in the degeneration
-			smoothDom.getDg().addMeshFreeValue(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR, smoothedB);
-		}
-	}
+      //Persisting the smoothed internal variables operator in the degeneration
+      smoothDom.getDg().addMeshFreeValue(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR, smoothedB);
+    }
+  }
+
 
 	@Override
 	public void initSupportDomains() {

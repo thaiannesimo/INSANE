@@ -26,29 +26,86 @@
 
 package br.ufmg.dees.insane.materialmedia.material.damageablematerial;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * This class represents a maerial applied to damage models.
  * @author Samuel Silva Penna
  * @since november 2015
  */
-public class DamageableMaterial extends Material implements Damageable, Serializable {
+public class DamageableMaterial extends Material implements Damageable, PhaseFieldGeneralMaterial, Serializable {
 
   private static final long serialVersionUID = 1L;
 
   private InelasticLaw damageLaw;
+  
+  //new Livia - start
+  /**
+   * The length scale parameter.
+   */
+  public static final String LENGTH_SCALE = "LENGTH_SCALE";
+  
+  /**
+   * The energy fracture.
+   */
+  public static final String FRACTURE_ENERGY = "FRACTURE_ENERGY";
 
+  /**
+   * Energetic degradation function.
+   */
+  private EnergeticDegradationFunction g;
+  
+  /**
+   * Geometric crack function.
+   */
+  private GeometricCrackFunction alpha;
+  
+  /**
+   * Get Energetic Degradation Function of this phase-field material.
+   * @return The Energetic Degradation Function.
+   */
+  public EnergeticDegradationFunction getG() {
+    return g;
+  }
+
+  /**
+   * Modify Energetic Degradation Function of this phase-field material.
+   * @param g The new energetic degradation function.
+   */
+  public void setG(EnergeticDegradationFunction g) {
+    this.g = g;
+  }
+
+  /**
+   * Get Geometric Crack Function of this phase-field material.
+   * @return The geometric crack function.
+   */
+  public GeometricCrackFunction getAlpha() {
+    return alpha;
+  }
+
+  /**
+   * Modify geometric crack function of this phase-field material.
+   * @param alpha The new geometric crack function.
+   */
+  public void setAlpha(GeometricCrackFunction alpha) {
+    this.alpha = alpha;
+  }
+  //new Livia - end
+  
   /**
    * Constructs a Concrete bilinear Material.
    */
