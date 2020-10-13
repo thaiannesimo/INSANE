@@ -142,6 +142,9 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 /**
  * A class representing a Constitutive Model.
  * 
