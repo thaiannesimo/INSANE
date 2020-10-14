@@ -55,6 +55,9 @@ public class ElementNode extends Node implements java.io.Serializable {
 
   /** The DOF Labels. */
   private StringPointValues dofLables;
+  
+  /** The DOF Labels for error calculation // GMF. */
+  private StringPointValues dofLabelsError;
 
   /** The DOF indexes of this node according with global analysis model. */
   private IntPointValues globalDofIndexes;
@@ -266,6 +269,14 @@ public class ElementNode extends Node implements java.io.Serializable {
    */
   public int getNumberOfOnlyFemDofs() {
     return this.getDofLables().getSize();
+  }
+
+  public StringPointValues getDofLabelsError() {
+    return dofLabelsError;
+  }
+
+  public void setDofLabelsError(StringPointValues dofLabelsError) {
+    this.dofLabelsError = dofLabelsError;
   }
 
 }

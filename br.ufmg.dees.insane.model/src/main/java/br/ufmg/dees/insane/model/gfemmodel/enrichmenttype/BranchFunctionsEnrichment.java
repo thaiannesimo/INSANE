@@ -1,0 +1,417 @@
+package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
+
+/**
+ * A class representing branch functions (functions with a singularity at r=0).
+ * See "Error estimation for crack simulations using the XFEM" by Prange et al
+ * (2012).
+ * 
+ * @author Gabriela Fonseca
+ * @since October 2020
+ */
+public class BranchFunctionsEnrichment extends EnrichmentType {
+
+  // BEGIN ATTRIBUTES
+
+  /**
+   * The label of this enrichment function
+   */
+  private String label;
+
+  /**
+   * The initial point of the crack
+   */
+  private ArrayList<Double> initialPoint = new ArrayList<Double>();
+
+  /**
+   * Angle between the direction of the crack and cartesian coordinate x (see
+   * "Finite Element Analysis" by B. Szabo and I. Babuska (1991)
+   */
+  private double theta0;
+
+  // END ATTRIBUTES
+
+  // BEGIN METHODS
+
+  public double getG1(int d, IVector cartesianCoords) {
+
+    double g1 = 0.0;
+
+    // calculando duas vezes. corrigir
+
+    ArrayList<Double> geometricCoords = this.geometricProperties(cartesianCoords);
+
+    double r = geometricCoords.get(0);
+
+    double theta = geometricCoords.get(1);
+
+    // Correcting the value of theta:
+
+    theta = theta - this.theta0;
+    if (theta > Math.PI) {
+      theta = theta - 2 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2 * Math.PI;
+    }
+
+    // ---------------- Sigma_11 ---------------------------------
+    if (d == 1) {
+
+      double g1_1 = (Math.pow(r, -0.5)) * Math.cos(0.5 * theta) * (1 - Math.sin(0.5 * theta) * Math.sin(1.5 * theta));
+      g1 = g1_1;
+
+    }
+
+    // ---------------- Sigma_22 ---------------------------------
+    else if (d == 2) {
+
+      double g2_1 = (Math.pow(r, -0.5)) * Math.cos(0.5 * theta) * (1 + Math.sin(0.5 * theta) * Math.sin(1.5 * theta));
+      g1 = g2_1;
+
+    }
+    // ---------------- Sigma_12 ---------------------------------
+    else if (d == 3) {
+
+      double g3_1 = (Math.pow(r, -0.5)) * Math.cos(0.5 * theta) * Math.cos(0.5 * theta) * Math.cos(1.5 * theta);
+      g1 = g3_1;
+
+    }
+
+    return g1;
+  }
+
+  public double getG2(int d, IVector naturalCoordsInGlobalCoords) {
+
+    double g2 = 0.0;
+
+    double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
+
+    double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
+
+    // Correcting the value of theta:
+
+    theta = theta - this.theta0;
+    if (theta > Math.PI) {
+      theta = theta - 2 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2 * Math.PI;
+    }
+
+    // ---------------- Sigma_11 ---------------------------------
+    if (d == 1) {
+
+      double g1_2 = -(Math.pow(r, -0.5)) * Math.sin(0.5 * theta) * (2 + Math.cos(0.5 * theta) * Math.cos(1.5 * theta));
+      g2 = g1_2;
+
+    }
+
+    // ---------------- Sigma_22 ---------------------------------
+    else if (d == 2) {
+
+      double g2_2 = (Math.pow(r, -0.5)) * Math.sin(0.5 * theta) * Math.cos(0.5 * theta) * Math.cos(1.5 * theta);
+      g2 = g2_2;
+
+    }
+    // ---------------- Sigma_12 ---------------------------------
+    else if (d == 3) {
+
+      double g3_2 = (Math.pow(r, -0.5)) * Math.cos(0.5 * theta) * (1 - Math.sin(0.5 * theta) * Math.sin(1.5 * theta));
+
+      g2 = g3_2;
+
+    }
+
+    return g2;
+  }
+
+  /**
+   * Sets the crack informations. Method from CrackEnrichmentMode1 class.
+   * 
+   * @param crackGrowthByGFEM
+   * @param initialPoint
+   * @param theta
+   */
+  public void setDiscontinuity(NewLefmCrackGrowthByGfem crackGrowthByGFEM, IPoint3d initialPoint, double theta) {
+    for (int i = 0; i < initialPoint.getCoords().length; i++) {
+      this.initialPoint.add(i, initialPoint.getCoords()[i]);
+    }
+    this.setTheta0(theta);
+  }
+
+  /**
+   * Returns the polar coordinates of the vector. Method from
+   * CrackEnrichmentMode1 class.
+   * 
+   * @param coordinates vector in global cartesian coordinates
+   */
+  public ArrayList<Double> geometricProperties(IVector coordinates) {
+
+    double r;
+    double theta;
+
+    double a = coordinates.getElement(0);
+    double b = coordinates.getElement(1);
+
+    double lx, ly;
+
+    double x0 = initialPoint.get(0);
+    double y0 = initialPoint.get(1);
+
+    lx = a - x0;
+    ly = b - y0;
+
+    double temp = Math.pow(lx, 2) + Math.pow(ly, 2);
+    r = Math.sqrt(temp);
+
+    if (r == 0) {
+      theta = 0;
+    } else {
+      lx = lx / r;
+      ly = ly / r;
+
+      theta = Math.acos(lx);
+
+      if (lx > 0) {
+        if (ly * lx < 0) {
+          theta = 2 * Math.PI - theta; // quarto quadrante
+        }
+      } else if (lx < 0) {
+        if (ly * lx > 0) {
+          theta = 2 * Math.PI - theta; // terceiro quadrante
+        }
+      } else if (lx == 0) {
+        if (ly < 0) {
+          theta = 3 * Math.PI / 2; // terceiro quadrante
+        }
+      }
+    }
+
+    // storing r and theta at ArrayList
+    ArrayList<Double> geoProp = new ArrayList<Double>();
+    geoProp.add(r);
+    geoProp.add(theta);
+
+    return geoProp;
+  }
+
+  // BEGIN GETTERS AND SETTERS
+
+  public String getLabel() {
+    return label;
+  }
+
+  public void setLabel(String label) {
+    this.label = label;
+  }
+
+  public ArrayList<Double> getInitialPoint() {
+    return initialPoint;
+  }
+
+  public void setInitialPoint(ArrayList<Double> initialPoint) {
+    this.initialPoint = initialPoint;
+  }
+
+  public double getTheta0() {
+    return theta0;
+  }
+
+  public void setTheta0(double theta0) {
+    this.theta0 = theta0;
+  }
+
+  // END GETTERS AND SETTERS
+
+  // BEGIN METHODS FROM THE SUPERCLASS
+  @Override
+  public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setEnrichmentParameterX(ArrayList<Integer> parX) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setEnrichmentParameterY(ArrayList<Integer> parY) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode, Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public int getNumberOfParameters() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public Shape getOriginalShape() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public void setOriginalShape(Shape originalShape) {
+    // TODO Auto-generated method stub
+
+  }
+
+} // end class

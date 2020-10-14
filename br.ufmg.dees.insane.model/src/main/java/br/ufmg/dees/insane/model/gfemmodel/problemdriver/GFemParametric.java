@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.AreaEquivalentNodalGeneralValue;
@@ -52,10 +53,15 @@ import br.ufmg.dees.insane.model.femmodel.load.EquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.LineEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.PointEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.VolumeEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -116,7 +122,7 @@ public class GFemParametric extends SolidMech {
         double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
         double weight = degeneration.getRepresentation().getWeight();
         double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
-        if(aux.isRedefined()) {
+        if (aux.isRedefined()) {
           jac = 1.0;
         }
         double coeff = aux.getElmCoefficient();
@@ -983,52 +989,153 @@ public class GFemParametric extends SolidMech {
     return (finalDampingMatrix);
   }
 
-  // @Override
-  // public IMatrix getB(Element e) {
-  // int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-  // IMatrix finalDampMatrix = new IMatrix(numberOfDegreesOfFreedom,
-  // numberOfDegreesOfFreedom);
-  // AnalysisModel analysisModel = e.getAnalysisModel();
-  // NaturalCoordsShape shape = (NaturalCoordsShape) e.getShape();
-  // IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-  // IMatrix points = shape.getIntegrationPointsNaturalCoords();
-  // IVector weights = shape.getIntegrationPointsWeights();
-  //
-  // for (int i = 0; i < weights.getSize(); i++) {
-  // double weight = weights.getElement(i);
-  // double[] naturalCoords = new double[points.getNumRow()];
-  // points.getColumn(i, naturalCoords);
-  // IVector shapeFunction = shape.getShapeFunction(naturalCoords,
-  // cartesianNodalCoordsMatrix);
-  // IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-  // cartesianNodalCoordsMatrix);
-  // IMatrix matrixN =
-  // analysisModel.getStateVariablesOperator(derivedShapeFunction,
-  // shapeFunction, cartesianNodalCoordsMatrix);
-  // //calculating the {N.transpose() * N} product
-  // IMatrix dampMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
-  // dampMatrix.mulTransposeLeft(matrixN, matrixN);
-  // //rotating from local axis to global axis
-  // IMatrix matrixT =
-  // analysisModel.getTransformationMatrix(derivedShapeFunction,
-  // cartesianNodalCoordsMatrix);
-  // dampMatrix.mul(matrixT);
-  // matrixT.transpose();
-  // matrixT.mul(dampMatrix);
-  // //scaling by integration factor, jacobian, damping factor and weight
-  // double intFactor = analysisModel.getIntegrationFactor(shapeFunction,
-  // cartesianNodalCoordsMatrix,
-  // e.getDegenerations().get(0).getGeometricProperties());
-  // double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-  // cartesianNodalCoordsMatrix);
-  // double dampFactor =
-  // e.getDegenerations().get(0).getMaterial().getMaterialValues(Material.DAMPING_FACTOR);
-  // matrixT.scale(intFactor * jac * dampFactor * weight);
-  // //adding to element's matrix
-  // finalDampMatrix.add(matrixT);
-  // }
-  // return finalDampMatrix;
-  // }
+  /**
+   * Returns the matrix Ãd of the ZZ-BD error estimator. See "Efficient and
+   * Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the
+   * Stable Generalized/Extended Finite Element Method", by Lins et al. (2019)
+   * 
+   * @author Gabriela Fonseca
+   *  
+   * @param d
+   * @param element
+   * @param model
+   * @return matrix Ãd
+   */
+  public IMatrix getAd(int d, GFemElement element, Model model) {
+
+    // Size of Ad: no separation in x and y
+    IMatrix finalMatrixAd = new IMatrix(element.getNumberOfDegreesOfFreedomError(), element.getNumberOfDegreesOfFreedomError() );
+
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    int numberOfNodes = element.getIncidence().size();
+
+    // Auxiliary variables for the block-diagonal matrix
+    int nodePosition = 0;
+    int aux = 0;
+
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) {
+
+      Node node = element.getIncidence().get(contNode).getNode(); // current
+                                                                  // node
+
+      ArrayList<Element> cloud = this.getNodeCloud(node, model);
+
+      for (Element cloudElement : cloud) { // integration over the cloud
+
+        // Getting the local elements (for the 3rd step of global-local analysis)
+
+        ListIterator<GFemElement> le = ((ArrayList<GFemElement>) cloudElement.getElementValues("LOCAL_ELEMENTS")).listIterator();
+        while (le.hasNext()) {
+
+          GFemElement localCloudElement = le.next();
+          
+          ListIterator<Degeneration> gns = localCloudElement.getDegenerations().listIterator();
+
+          while (gns.hasNext()) { // Loop over the integration points
+            
+
+            IMatrix auxAd = new IMatrix(element.getNumberOfDegreesOfFreedomError() , element.getNumberOfDegreesOfFreedomError() );
+            
+            Degeneration degeneration = gns.next();
+
+            // Natural coordinates in localCloudElement (son):
+            double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble(); 
+
+            // Cartesian coordinates:
+            IVector cartesianCoords = localCloudElement.getCartesianPointCoords(naturalCoordsSon); 
+            
+            //Natural coordinates in cloudElement (father):
+            double[] naturalCoordsFather = cloudElement.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+
+            // PU of the current node in the current gauss point:
+            double pU = cloudElement.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cN).getElement(contNode); 
+
+            // Getting the branch functions:
+            
+            ArrayList<EnrichmentType> enrichmentArray = node.getArrayNodeValues("ENRICHMENT_TYPE");
+
+            ArrayList<Double> g = new ArrayList<Double>();
+            double g0 = 1.0;
+            g.add(g0);
+
+            double g1;
+            double g2;
+
+            for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
+              
+              if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
+
+                g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d,cartesianCoords);
+                g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2( d, cartesianCoords);
+
+                g.add(g1);
+                g.add(g2);
+              }
+            }
+
+            
+            // Positioning in Ad:
+            for (int n = 0; n < g.size(); n++) {
+              for (int m = 0; m < g.size(); m++) {
+
+                double a = pU * g.get(n) * g.get(m);
+
+                double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+                double weight = degeneration.getRepresentation().getWeight();
+                double jac = analysisModel.getJacobianTransformation(element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, cN), cN);
+                if (element.isRedefined()) {
+                  jac = 1.0;
+                }
+                double coeff = element.getElmCoefficient();
+                
+                a = a * weight * jac * integrationFactor * coeff;
+
+                auxAd.setElement(nodePosition + n, nodePosition + m, a);
+
+              }
+
+              aux = n;
+            }
+
+            finalMatrixAd.add(auxAd);
+          }
+        }
+      }
+
+      nodePosition += (1 + aux); // Moving to the next block 
+
+    }
+
+    return (finalMatrixAd);
+  }
+
+  /**
+   * Given a model and a node, returns the node cloud (all the elements that
+   * contain this node).
+   * 
+   * @author Humberto Monteiro
+   * @param node Some node.
+   * @param model A model.
+   * @return A list with the cloud elements.
+   */
+  public ArrayList<Element> getNodeCloud(Node node, Model model) {
+    ArrayList<Element> cloud = new ArrayList<Element>();
+
+    for (Element element : model.getElementsList()) {
+      for (ElementNode elementNode : element.getIncidence()) {
+        // Comparing the node coordinates instead of the labels
+        IPoint3d nodeCoords = elementNode.getNode().getPoint();
+        if (node.getPoint().equals(nodeCoords)) {
+          cloud.add(element);
+
+        }
+      }
+    }
+    return cloud;
+  }
 
   @Override
   public IMatrix getIncrementalA(Element e) {

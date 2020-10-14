@@ -67,24 +67,24 @@ public class GFemModel extends FemModel {
   GFemElement element;
 
   /**
-   * Variable that sets if nucleation phenomena, introduction and propagation of cracks must be
-   * evaluated during the analysis.
+   * Variable that sets if nucleation phenomena, introduction and propagation of
+   * cracks must be evaluated during the analysis.
    */
   private boolean withCrackPropagation = false;
 
   /**
-   * Variable that sets, in the case of nucleation and crack propagation, if only one crack will be
-   * nucleated.
+   * Variable that sets, in the case of nucleation and crack propagation, if
+   * only one crack will be nucleated.
    */
   private boolean onlyOneCrack = false;
 
   private boolean enrichingNodes;
-  
+
   /**
-   * Kappa calculation for global-local analysis 
+   * Kappa calculation for global-local analysis
    */
   private boolean kappaCalculation = false;
-  
+
   /**
    * Necessary for Kappa calculation (global-local analysis)
    */
@@ -167,9 +167,30 @@ public class GFemModel extends FemModel {
       elem.init();
     }
     // initializing data manager for numerical integration
-    if(this.getNumericalIntegrationDataManager() != null){
-    	this.getNumericalIntegrationDataManager().init();
-    }    
+    if (this.getNumericalIntegrationDataManager() != null) {
+      this.getNumericalIntegrationDataManager().init();
+    }
+  }
+
+  /**
+   * Inits the model for the error estimation.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void initError() {
+
+    ListIterator<Element> j = this.getElementsList().listIterator();
+    while (j.hasNext()) {
+      GFemElement elem = (GFemElement) j.next();
+      elem.initError();
+    }
+
+    // Verificar se é necessário na integração da Bruna para o erro:
+
+    // // initializing data manager for numerical integration
+    // if(this.getNumericalIntegrationDataManager() != null){
+    // this.getNumericalIntegrationDataManager().init();
+    // }
   }
 
   @Override
@@ -178,28 +199,28 @@ public class GFemModel extends FemModel {
     if (withCrackPropagation) {
       if (this.getDiscontinuityType().equals(DiscontinuityByGfem.class.getSimpleName())) {
         this.evaluateCracksPropagation();
-        if(this.getNumericalIntegrationDataManager() != null) {
-          this.getNumericalIntegrationDataManager().compute();          
-        }       
+        if (this.getNumericalIntegrationDataManager() != null) {
+          this.getNumericalIntegrationDataManager().compute();
+        }
         if (!onlyOneCrack) {
           this.evaluateCracksNucleation();
-          if(this.getNumericalIntegrationDataManager() != null) {
-            this.getNumericalIntegrationDataManager().compute();          
-          }       
+          if (this.getNumericalIntegrationDataManager() != null) {
+            this.getNumericalIntegrationDataManager().compute();
+          }
         } else if (this.discontinuities.size() == 0) {
           this.evaluateCracksNucleation();
-          if(this.getNumericalIntegrationDataManager() != null) {
-            this.getNumericalIntegrationDataManager().compute();          
-          }       
+          if (this.getNumericalIntegrationDataManager() != null) {
+            this.getNumericalIntegrationDataManager().compute();
+          }
         }
 
       }
 
       else if (this.getDiscontinuityType().equals(NewLefmCrackGrowthByGfem.class.getSimpleName())) {
         this.evaluateCracksPropagationNewLefm();
-        if(this.getNumericalIntegrationDataManager() != null) {
-          this.getNumericalIntegrationDataManager().compute();          
-        }       
+        if (this.getNumericalIntegrationDataManager() != null) {
+          this.getNumericalIntegrationDataManager().compute();
+        }
       }
     }
   }
@@ -430,7 +451,8 @@ public class GFemModel extends FemModel {
   }
 
   /**
-   * Method responsible for evaluating the cracks propagation for NewLefmCrackGrowthByGfem.
+   * Method responsible for evaluating the cracks propagation for
+   * NewLefmCrackGrowthByGfem.
    * 
    * @author Gabriela Fonseca
    */

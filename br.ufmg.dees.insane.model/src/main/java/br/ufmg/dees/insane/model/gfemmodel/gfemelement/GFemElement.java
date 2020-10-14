@@ -27,6 +27,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -129,6 +130,11 @@ public class GFemElement extends ParametricElement {
   private ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = new ArrayList<NewLefmCrackGrowthByGfem>();
 
   /**
+   * Identifies the stress component for the ZZ-BD error estimator
+   */
+  private int d;
+
+  /**
    * Return the Internal Variables in a provided point.
    * 
    * @param dg The Degeneration located in the point.
@@ -158,7 +164,7 @@ public class GFemElement extends ParametricElement {
   public IVector getPointInternalVariables(double[] a) {
 
     // Quem chama aqui é o filho! this = filho
-    
+
     GFemElement e;
     if (((GFemElement) this).isStep3()) {
       GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
@@ -169,7 +175,14 @@ public class GFemElement extends ParametricElement {
 
     IMatrix c = e.getCartesianNodalCoordsMatrix();
 
-    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom()); // do pai, para a multiplicação bxdispl ser correta.
+    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom()); // do
+                                                                                               // pai,
+                                                                                               // para
+                                                                                               // a
+                                                                                               // multiplicação
+                                                                                               // bxdispl
+                                                                                               // ser
+                                                                                               // correta.
     t.setIdentity();
 
     // Aqui o filho tem que chamar os métodos, para calcular B do pai
@@ -238,9 +251,8 @@ public class GFemElement extends ParametricElement {
    * @return nodalInternalVar The Extrapolated Internal Variables in all element
    *         nodes.
    */
-  
-  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue,
-      double infValue, ArrayList<Degeneration> dgs) {
+
+  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue, ArrayList<Degeneration> dgs) {
     ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
     IMatrix allValues = new IMatrix(nRow, nCols);
     for (int i = 0; i < nCols; i++) {
@@ -652,10 +664,19 @@ public class GFemElement extends ParametricElement {
     this.setProblemDriver();
 
     // setting local elements - //GMF
-//     ArrayList<Element> localElements = new ArrayList<Element>();
-//     localElements.add(this);
-//     this.setElementValues("LOCAL_ELEMENTS", localElements);
+    // ArrayList<Element> localElements = new ArrayList<Element>();
+    // localElements.add(this);
+    // this.setElementValues("LOCAL_ELEMENTS", localElements);
 
+  }
+
+  /**
+   * Init the element for error calculation.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void initError() {
+    this.setDofLabelsError();
   }
 
   /**
@@ -788,6 +809,21 @@ public class GFemElement extends ParametricElement {
     }
     return ndf;
   }
+  
+  /**
+   * Return the number of degrees of freedom of this Element, considering the error calculation.
+   * @author Gabriela Fonseca
+   * 
+   */
+  public int getNumberOfDegreesOfFreedomError() {
+    ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+    int ndf = 0;
+    while (nds.hasNext()) {
+      Node node = (Node) nds.next();
+      ndf += node.getNumberOfDegreesOfFreedomError();
+    }
+    return ndf;
+  }
 
   /**
    * Return the number of enriched degrees of freedom of this Element.
@@ -882,7 +918,7 @@ public class GFemElement extends ParametricElement {
     while (nodes.hasNext()) {
       ElementNode node = nodes.next();
       newDofs = nodalDoflabels.get(i);
-      node.setDofLables(newDofs);
+      node.setDofLables(newDofs); // diferente de setar na chave
       if (node.getNodeValues(Node.DOF_LABELS) == null) {
         this.getNode(i).init(newDofs);
       } else {
@@ -891,6 +927,58 @@ public class GFemElement extends ParametricElement {
           this.getNode(i).init(newDofs);
         } else { // gfem
           this.getNode(i).init(oldDofs); // gfem
+        }
+      }
+      i++;
+    }
+  }
+
+  /**
+   * Sets the DOF labels for error calculation.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setDofLabelsError() {
+
+    // Creating the standard DOF label
+    StringPointValues spv = new StringPointValues();
+    spv.addPointValue("D0");
+
+    // Adding the DOF label over the incidence
+    ArrayList<StringPointValues> nodalDoflabels = new ArrayList<StringPointValues>();
+    for (int i = 0; i < this.elm.getIncidence().size(); i++) {
+      nodalDoflabels.add(i, spv);
+    }
+
+    
+    ListIterator<ElementNode> nodes = this.elm.getIncidence().listIterator();
+
+    int i = 0;
+
+    StringPointValues oldDofs = new StringPointValues();
+    StringPointValues newDofs = new StringPointValues();
+
+    while (nodes.hasNext()) {
+
+      ElementNode node = nodes.next();
+
+      newDofs = nodalDoflabels.get(i); // spv: "D0"
+
+      node.setDofLabelsError(newDofs); // Sets the spv "DO" as dof label for the
+                                       // error
+
+      if (node.getNodeValues(Node.DOF_LABELS_ERROR) == null) {
+
+        this.getNode(i).initError(newDofs); // Adds zeros to Equations_Erros
+      } else {
+        oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS_ERROR);
+        
+        
+        if (newDofs.getSize() > oldDofs.getSize()) {
+          this.getNode(i).initError(newDofs);
+        } else { 
+          //DOF labels previously defined (when Branch Function Enrichment was activated)
+          this.getNode(i).initError(oldDofs); // gfem
         }
       }
       i++;
@@ -1484,9 +1572,10 @@ public class GFemElement extends ParametricElement {
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     return (matrixB.mul(t.mul(displ)));
   }
-  
+
   /**
    * Getting penalty factor part from E (related with restraint, so Rpm) Matrix.
+   * 
    * @author Lais Benevides
    * @return penalty factor part from E matrix
    */
@@ -1495,6 +1584,17 @@ public class GFemElement extends ParametricElement {
     return pd.getRpmCauchyKappaCalculation(this);
   }
 
+  /**
+   * Returns the Ad matrix of the ZZ-BD error estimator.
+   * 
+   * @param model
+   * @param d
+   * @return
+   * @throws Exception
+   */
+  public IMatrix getAd(int d, Model model) throws Exception {
+    return ((GFemParametric) this.getProblemDriver()).getAd(d, this, model);
+  }
 
   public String getDiscontTypeLabel() {
     return discontTypeLabel;
@@ -1525,6 +1625,14 @@ public class GFemElement extends ParametricElement {
 
   public void setListOfCracks(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
     this.listOfCracks = listOfCracks;
+  }
+
+  public int getD() {
+    return d;
+  }
+
+  public void setD(int d) {
+    this.d = d;
   }
 
 }

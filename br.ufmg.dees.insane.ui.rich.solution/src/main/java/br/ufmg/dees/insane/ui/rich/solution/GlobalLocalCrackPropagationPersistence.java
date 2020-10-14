@@ -81,8 +81,8 @@ public class GlobalLocalCrackPropagationPersistence {
      
     
    // SOLVER
-    simulationManager.setLocalSolverType(201);
-    simulationManager.setGlobalSolverType(201);
+    simulationManager.setLocalSolverType(1);
+    simulationManager.setGlobalSolverType(1);
     
     // BOUNDARY CONDITIONS
     

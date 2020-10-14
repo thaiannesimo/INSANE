@@ -46,6 +46,7 @@ import java.util.ListIterator;
 
 /**
  * A class representing a node.
+ * 
  * @author Flavio Fonseca, Roque Pitangueira, Marcos Fonseca
  * @since September 2003, last modified September 2007
  */
@@ -79,26 +80,27 @@ public class Node extends IPoint3d implements java.io.Serializable {
   /**
    * The key for six possible dualVariables on this Node.<br>
    * They are stored in this order: <i>Fx, Fy, Fz, Mx, My, Mz</i>
-   * 
-   * <p><i><b>It must be informed in this node's local axis.</b></i>
+   * <p>
+   * <i><b>It must be informed in this node's local axis.</b></i>
    */
   public static final String DUAL_VARIABLE = "DUAL_VARIABLE";
 
   /**
    * Variables related with Penalty Method.<br>
    * They are stored in this order: <i>u, v, w, fi(x), fi(y), fi(z)</i>
-   * 
-   * <p><i><b>It must be informed in this node's local axis.</b></i>
+   * <p>
+   * <i><b>It must be informed in this node's local axis.</b></i>
    */
   public static final String DUAL_VARIABLE_RESTRAINT = "DUAL_VARIABLE_RESTRAINT";
 
   /**
    * The key for six possible restraints of this Node.
-   * 
-   * <p><i>true</i> = There is a restriction.<br>
+   * <p>
+   * <i>true</i> = There is a restriction.<br>
    * <i>false</i> = There is no restriction.
-   * 
-   * <p>The restrictions in each position are related to these stateVariables: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>
+   * <p>
+   * The restrictions in each position are related to these stateVariables:
+   * <i>Dx, Dy, Dz, Rx, Ry, Rz</i>
    */
   public static final String RESTRAINTS = "RESTRAINTS";
 
@@ -109,7 +111,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public static final String EQUATIONS = "EQUATIONS";
 
   /**
-   * The prescribed stateVariables of this Node. They are stored in this order: <i>Dx, Dy, Dz, Rx, Ry, Rz</i>
+   * The prescribed stateVariables of this Node. They are stored in this order:
+   * <i>Dx, Dy, Dz, Rx, Ry, Rz</i>
    */
   public static final String PRE_STATE_VARIABLE = "PRE_STATE_VARIABLE";
 
@@ -122,8 +125,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
   /**
    * The key for six possible unknow dualVariables on this Node.<br>
    * They are stored in this order: <i>Fx, Fy, Fz, Mx, My, Mz</i>
-   * 
-   * <p><i><b>It is informed in this node's local axis.</b></i>
+   * <p>
+   * <i><b>It is informed in this node's local axis.</b></i>
    */
   public static final String UNKNOWN_DUAL_VARIABLE = "UNKNOWN_DUAL_VARIABLE";
 
@@ -158,25 +161,37 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /** The nodal cloud. */
   public static final String CLOUD = "CLOUD";
-  
-  /** The local problem of this node (Global-Local Analysis) - HM.*/
+
+  /** The local problem of this node (Global-Local Analysis) - HM. */
   public static final String MY_LOCAL_MODEL = "MY_LOCAL_MODEL";
 
   /**
-   * The key for possible master-slave restraints of this Node. False indicates the there is no master-slave relation
-   * for the considered dof. Otherwise, a string indicates which node is the master for the dof of the present node.
+   * The key for possible master-slave restraints of this Node. False indicates
+   * the there is no master-slave relation for the considered dof. Otherwise, a
+   * string indicates which node is the master for the dof of the present node.
    */
   public static final String MASTER_SLAVE_DOF = "MASTER_SLAVE_DOF";
 
   /**
+   * The key for numbering the equations of this Node, used in the ZZ-BD error
+   * estimator.<br>
+   * There is no separation in x and y directions. //GMF
+   */
+  public static final String EQUATIONS_ERROR = "EQUATIONS_ERROR";
+
+  /** The possible DOF Labels of this Node, for error calculation. //GMF */
+  public static final String DOF_LABELS_ERROR = "DOF_LABELS_ERROR";
+
+  /**
    * The angle between the local X axis and the global X axis.
-   * 
-   * <p>It is positive in the counter-clockwise way.
+   * <p>
+   * It is positive in the counter-clockwise way.
    */
   private double angle;
 
   /**
    * Constructs a Node and sets its Point and initalize the map.
+   * 
    * @param p The point of this Node.
    */
   public Node(IPoint3d p) {
@@ -193,6 +208,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Returns the label of this Node.
+   * 
    * @return The label of this Node.
    */
   public String getLabel() {
@@ -201,6 +217,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Sets the label of this Node.
+   * 
    * @param a The label of this Node.
    */
   public void setLabel(String a) {
@@ -209,6 +226,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Returns the point of this Node.
+   * 
    * @return The point of this Node.
    */
   public IPoint3d getPoint() {
@@ -217,6 +235,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Sets the point of this Node.
+   * 
    * @param a The point of this Node.
    */
   public void setPoint(IPoint3d a) {
@@ -225,6 +244,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Returns this Node's angle.
+   * 
    * @return This Node's angle.
    */
   public double getAngle() {
@@ -233,6 +253,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Sets this Node's angle.
+   * 
    * @param a This Node's angle.
    */
   public void setAngle(double a) {
@@ -247,6 +268,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Returns the node point values.
+   * 
    * @param key The key of the point values.
    * @return The node point values.
    */
@@ -256,6 +278,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * The method return the nodeValues.
+   * 
    * @return Returns The nodeValues.
    */
   public HashMap<String, Object> getNodeValues() {
@@ -264,6 +287,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Returns true if the node has the point values for the key.
+   * 
    * @param key The key of the point values.
    * @return True if the node has the point values for the key.
    */
@@ -273,6 +297,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Sets a point value at a key of Node Values.
+   * 
    * @param key The key to set the point values.
    * @param pv The node point values to set.
    */
@@ -282,6 +307,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Sets an object value at a key of Node Values.
+   * 
    * @param key The key to set the point values.
    * @param o The object to set.
    */
@@ -291,6 +317,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Sets a point value at a key of Node Values.
+   * 
    * @param key The key to set the point values.
    * @param enrichmentType The node point values to set.
    */
@@ -300,6 +327,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Sets a hashMap at a key of Node Values.
+   * 
    * @param key The key to set the point values.
    * @param hm The node hashMap to set.
    */
@@ -309,6 +337,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * The method set the field nodeValues from the parameter nodeValues.
+   * 
    * @param nodeValues The nodeValues to set.
    */
   public void setNodeValues(HashMap<String, Object> nodeValues) {
@@ -317,6 +346,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Sets a point value at a key of Node Values.
+   * 
    * @param key The key to set the point values.
    * @return ArrayNodeValues
    */
@@ -327,6 +357,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Adds a point value at a key of Node Values.
+   * 
    * @param key The key to set the point values.
    * @param dpv The node point values to set.
    */
@@ -338,6 +369,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Adds a point value at a key of Node Values.
+   * 
    * @param key The key to set the point values.
    * @param dpv The node point values to set.
    */
@@ -349,6 +381,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Returns the node label.
+   * 
    * @param key The key of the label.
    * @return The node label.
    */
@@ -358,6 +391,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Returns the nodeLabels.
+   * 
    * @return the nodeLabels
    */
   public static HashMap<String, String> getNodeLabels() {
@@ -366,6 +400,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Returns true if the node has the label for the key.
+   * 
    * @param key The key of the label.
    * @return True if the node has the label for the key.
    */
@@ -375,6 +410,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Sets a label at a key of Node Labels.
+   * 
    * @param key The key to set the label.
    * @param label The node label to set.
    */
@@ -384,6 +420,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Sets the nodeLabels.
+   * 
    * @param nodeLabels the nodeLabels to set
    */
   public static void setNodeLabels(HashMap<String, String> nodeLabels) {
@@ -427,15 +464,28 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Return the number of degrees of freedom of this Node.
+   * 
    * @return The number of degrees of freedom.
    */
   public int getNumberOfDegreesOfFreedom() {
     PointValues pv = this.getNodeValues(DOF_LABELS);
     return pv.getSize();
   }
+  
+  /**
+   * Return the number of degrees of freedom of this Node, considering the error calculation
+   * @author Gabriela Fonseca
+   * 
+   * @return The number of degrees of freedom.
+   */
+  public int getNumberOfDegreesOfFreedomError() {
+    PointValues pv = this.getNodeValues(DOF_LABELS_ERROR);
+    return pv.getSize();
+  }
 
   /**
    * Return the number of enriched degrees of freedom of this Node.
+   * 
    * @return The number of degrees of freedom.
    */
   public int getNumberOfEnrichedDof() {
@@ -459,6 +509,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * The method initializes the unknown variables of the node.
+   * 
    * @param dofLabels The labels of the degrees of freedom of this Node.
    */
   public void init(PointValues dofLabels) {
@@ -486,6 +537,38 @@ public class Node extends IPoint3d implements java.io.Serializable {
   }
 
   /**
+   * The method initializes the unknown variables of the node for error
+   * calculation
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void initError(PointValues dofLabelsError) {
+
+    this.setNodeValues(DOF_LABELS_ERROR, dofLabelsError);
+
+    IntPointValues equations = new IntPointValues();
+    for (int i = 0; i < dofLabelsError.getSize(); i++) {
+      equations.addPointValue(0);
+    }
+    this.setNodeValues(Node.EQUATIONS_ERROR, equations);
+  }
+
+  /**
+   * The method initializes the unknown variables of the node, considering the
+   * ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void initError() {
+    int dofsError = this.getNodeValues(DOF_LABELS_ERROR).getSize();
+    IntPointValues equations = new IntPointValues();
+    for (int i = 0; i < dofsError; i++) {
+      equations.addPointValue(0);
+    }
+    this.setNodeValues(Node.EQUATIONS_ERROR, equations);
+  }
+
+  /**
    * Assigns initial state.
    */
   public void assignInitialState() {
@@ -507,6 +590,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * Writes Object.
+   * 
    * @param stream stream
    * @throws IOException IOException
    */
@@ -552,6 +636,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * readObject.
+   * 
    * @param stream stream.
    * @throws IOException exception
    * @throws ClassNotFoundException exception
