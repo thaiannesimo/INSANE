@@ -1,7 +1,9 @@
 package br.ufmg.dees.insane.analysismodel.meshfree;
 
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
@@ -10,9 +12,8 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
  * @since August, 2020
  *
  */
-public class PlaneStressPhaseFieldStaggeredSolverMeshfree extends PlaneStressMeshfree implements PhaseFieldStaggeredAnalysisModelMeshfree {
-  
-  
+public class PlaneStressPhaseFieldStaggeredSolverMeshfree extends PlaneStressMeshfree implements PhaseFieldStaggeredAnalysisModelMeshfree, PhaseFieldStaggeredAnalysisModel {
+    
   private static final long serialVersionUID = 1L;
   
   /**
@@ -122,6 +123,94 @@ public class PlaneStressPhaseFieldStaggeredSolverMeshfree extends PlaneStressMes
     return b;
   }
   
+  @Override
+  public IVector getSmoothedMeshfreeShapeFunctions(IMatrix shape, IMatrix coords) {
+    
+    // Size
+    int columns = shape.getNumCol();
+    
+    // Shape functions 
+    IMatrix n = shape;
+
+    // Initialization of the internal variables operator
+    IVector b = new IVector(columns);
+    
+    // [ ni ]
+    for (int i = 0; i < columns; i++) {
+      b.setElement(i, n.getElement(0, i));
+    }
+    
+    return b;
+  }
+  
+  @Override
+  public IMatrix getSmoothedMeshfreeAdditionalInternalVariablesOperator(IMatrix shape, IMatrix dg, IMatrix coords) {
+    
+    // Size
+    int columns = shape.getNumCol();
+
+    // Initialization of the internal variables operator
+    IMatrix b = new IMatrix(3, columns);
+    
+    // [ ni  ]
+    // [ ni,x]
+    // [ ni,y]
+    for (int i = 0; i < columns; i++) {
+      b.setElement(0, i, shape.getElement(0, i));
+      b.setElement(1, i, dg.getElement(0, 2 * i));
+      b.setElement(2, i, dg.getElement(1, 2 * i + 1));
+    }
+    
+    return b;
+  }
+  
+  @Override
+  public IMatrix getSmoothedMeshfreeReduccedAdditionalInternalVariablesOperator(IMatrix dg, IMatrix coords) {
+    
+    // Size
+    int columns = dg.getNumCol() / 2;
+
+    // Initialization of the internal variables operator
+    IMatrix b = new IMatrix(2, columns);
+    
+    // [ ni,x]
+    // [ ni,y]
+    for (int i = 0; i < columns; i++) {
+      b.setElement(0, i, dg.getElement(0, 2 * i));
+      b.setElement(1, i, dg.getElement(1, 2 * i + 1));
+    }
+    
+    return b;
+  }
+  
+  @Override
+  public IMatrix reduceSolidToMatrix(Tensor tensor) {
+    IMatrix c = new IMatrix(3,3);
+    double c11 = tensor.getValue(1, 1, 1, 1) - (tensor.getValue(1, 1, 3, 3) * tensor.getValue(3, 3, 1, 1)) / tensor.getValue(3, 3, 3, 3);
+    double c12 = tensor.getValue(1, 1, 2, 2) - (tensor.getValue(1, 1, 3, 3) * tensor.getValue(3, 3, 2, 2)) / tensor.getValue(3, 3, 3, 3);
+    double c21 = tensor.getValue(2, 2, 1, 1) - (tensor.getValue(2, 2, 3, 3) * tensor.getValue(3, 3, 1, 1)) / tensor.getValue(3, 3, 3, 3);
+    double c22 = tensor.getValue(2, 2, 2, 2) - (tensor.getValue(2, 2, 3, 3) * tensor.getValue(3, 3, 2, 2)) / tensor.getValue(3, 3, 3, 3);
+    double c33 = 0.5 * (tensor.getValue(1, 2, 1, 2) + tensor.getValue(1, 2, 2, 1));
+    
+    c.setElement(0, 0, c11);
+    c.setElement(0, 1, c12);
+    c.setElement(1, 0, c21);
+    c.setElement(1, 1, c22);
+    c.setElement(2, 2, c33);
+    
+    return c;
+  }
+  
+  @Override
+  public IMatrix getInternalVariablesTensor(IVector a, Tensor b) {
+    IMatrix tensor = new IMatrix(3, 3);
+    tensor.setElement(0, 0, a.getElement(0));
+    tensor.setElement(0, 1, a.getElement(2) / 2.0);
+    tensor.setElement(1, 1, a.getElement(1));
+    tensor.setElement(1, 0, a.getElement(2) / 2.0);
+    tensor.setElement(2, 2, -1 * (b.getValue(3, 3, 1, 1) * a.getElement(0) + b.getValue(3, 3, 2, 2) * a.getElement(1)) / b.getValue(3, 3, 3, 3));
+    return tensor;
+  }
   
   public String getLabel() {
     return this.getClass().getSimpleName();
@@ -133,10 +222,22 @@ public class PlaneStressPhaseFieldStaggeredSolverMeshfree extends PlaneStressMes
   }
 
   @Override
-  public IMatrix getMeshfreeAdditionalInternalVariablesOperator(IMatrix shape, IMatrix dg, IMatrix coords) {
+  public IMatrix getAdditionalInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     // TODO Auto-generated method stub
     return null;
   }
-   
+
+  @Override
+  public IMatrix getReduccedAdditionalInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IMatrix getAdditionalTransformationMatrix(IMatrix d, IMatrix c) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+  
 
 }
