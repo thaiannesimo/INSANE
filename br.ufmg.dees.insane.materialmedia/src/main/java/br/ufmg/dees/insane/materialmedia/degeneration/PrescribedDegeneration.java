@@ -275,6 +275,21 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     return stress;
   }
 
+  
+  /**Mounts the recovered stresses vector.
+   * @author Gabriela Fonseca
+   * 
+   */
+  public IVector mountRecoveredStressesVector(IVector v) throws Exception {
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    IVector stress = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
+    stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
+    this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+    this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
+    return stress;
+  }
+
   @Override
   public IMatrix mountC() throws Exception {
     Representation repr = this.getRepresentation();

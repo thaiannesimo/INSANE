@@ -163,7 +163,7 @@ public class GFemElement extends ParametricElement {
    */
   public IVector getPointInternalVariables(double[] a) {
 
-    // Quem chama aqui √© o filho! this = filho
+    // The local element (son) must call this method //GMF
 
     GFemElement e;
     if (((GFemElement) this).isStep3()) {
@@ -175,17 +175,11 @@ public class GFemElement extends ParametricElement {
 
     IMatrix c = e.getCartesianNodalCoordsMatrix();
 
-    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom()); // do
-                                                                                               // pai,
-                                                                                               // para
-                                                                                               // a
-                                                                                               // multiplica√ß√£o
-                                                                                               // bxdispl
-                                                                                               // ser
-                                                                                               // correta.
+    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
     t.setIdentity();
 
-    // Aqui o filho tem que chamar os m√©todos, para calcular B do pai
+    // The local element (son) call this methods for calculating the B matrix of
+    // the global (father) element // GMF
     IMatrix matrixB;
     IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
     IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
@@ -193,7 +187,6 @@ public class GFemElement extends ParametricElement {
     matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
     matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 
-    // Aqui s√£o os deslocamentos do elemento pai
     IVector displ = new IVector(e.getStateVariables());
     return (matrixB.mul(t.mul(displ)));
   }
@@ -311,6 +304,49 @@ public class GFemElement extends ParametricElement {
           elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
         }
         k++;
+      }
+      j = (j + nDof);
+    }
+    return (elmNodeStateVariables);
+  }
+
+  /**
+   * Returns the nodal parameters of the recovered stresses computed by the
+   * ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   * @return state variables array
+   */
+  public double[] getNodalParametersErrorZZBD(int d) {
+
+    double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedomError())];
+
+    ListIterator<ElementNode> nodes = elm.getIncidence().listIterator();
+    int j = 0;
+
+    while (nodes.hasNext()) {
+
+      int k = 0;
+
+      ElementNode node = nodes.next();
+
+      PointValues dofLabels = node.getNode().getNodeValues(Node.DOF_LABELS_ERROR);
+
+      int nDof = dofLabels.getSize();
+
+      for (int i = 0; i < nDof; i++) {
+
+        if (d == 1) {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.NODAL_PARAM_ZZBD_1).getDoublePointValue(i);
+          k++;
+        } else if (d == 2) {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.NODAL_PARAM_ZZBD_2).getDoublePointValue(i);
+          k++;
+        } else if (d == 3) {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.NODAL_PARAM_ZZBD_3).getDoublePointValue(i);
+          k++;
+        }
+
       }
       j = (j + nDof);
     }
@@ -671,12 +707,12 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Init the element for error calculation.
+   * Init the element for error calculation by the ZZ-BD error estimator.
    * 
    * @author Gabriela Fonseca
    */
-  public void initError() {
-    this.setDofLabelsError();
+  public void initErrorZZBD() {
+    this.setDofLabelsErrorZZBD();
   }
 
   /**
@@ -809,18 +845,19 @@ public class GFemElement extends ParametricElement {
     }
     return ndf;
   }
-  
+
   /**
-   * Return the number of degrees of freedom of this Element, considering the error calculation.
-   * @author Gabriela Fonseca
+   * Return the number of degrees of freedom of this Element, considering the
+   * error calculation.
    * 
+   * @author Gabriela Fonseca
    */
   public int getNumberOfDegreesOfFreedomError() {
     ListIterator<ElementNode> nds = this.getIncidence().listIterator();
     int ndf = 0;
     while (nds.hasNext()) {
       Node node = (Node) nds.next();
-      ndf += node.getNumberOfDegreesOfFreedomError();
+      ndf += node.getNumberOfDegreesOfFreedomErrorZZBD();
     }
     return ndf;
   }
@@ -934,11 +971,11 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Sets the DOF labels for error calculation.
+   * Sets the DOF labels for error calculation by the ZZ-BD error estimator.
    * 
    * @author Gabriela Fonseca
    */
-  public void setDofLabelsError() {
+  public void setDofLabelsErrorZZBD() {
 
     // Creating the standard DOF label
     StringPointValues spv = new StringPointValues();
@@ -950,7 +987,6 @@ public class GFemElement extends ParametricElement {
       nodalDoflabels.add(i, spv);
     }
 
-    
     ListIterator<ElementNode> nodes = this.elm.getIncidence().listIterator();
 
     int i = 0;
@@ -965,20 +1001,26 @@ public class GFemElement extends ParametricElement {
       newDofs = nodalDoflabels.get(i); // spv: "D0"
 
       node.setDofLabelsError(newDofs); // Sets the spv "DO" as dof label for the
-                                       // error
+                                       // error. Acho que È desnecess·rio /GMF
 
       if (node.getNodeValues(Node.DOF_LABELS_ERROR) == null) {
 
-        this.getNode(i).initError(newDofs); // Adds zeros to Equations_Erros
+        this.getNode(i).initErrorZZBD(newDofs); // Adds zeros to Equations_Erros
       } else {
         oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS_ERROR);
-        
-        
+
         if (newDofs.getSize() > oldDofs.getSize()) {
-          this.getNode(i).initError(newDofs);
-        } else { 
-          //DOF labels previously defined (when Branch Function Enrichment was activated)
-          this.getNode(i).initError(oldDofs); // gfem
+          this.getNode(i).initErrorZZBD(newDofs);
+        } else {
+          // DOF labels previously defined (when Branch Function Enrichment was
+          // activated)
+
+          // AtÈ esta linha, este mÈtodo È desnecess·rio. Isso ocorre porque eu
+          // j· defini os dofLabels do erro ao chamar
+          // enrichNodesWithBranchFunctions, antes do init no assembler.
+          // Provavelmente, poderei excluir todas as linhas anteriores. 15/10/20
+
+          this.getNode(i).initErrorZZBD(oldDofs); // gfem
         }
       }
       i++;
@@ -1587,6 +1629,7 @@ public class GFemElement extends ParametricElement {
   /**
    * Returns the Ad matrix of the ZZ-BD error estimator.
    * 
+   * @author Gabriela Fonseca
    * @param model
    * @param d
    * @return
@@ -1594,6 +1637,18 @@ public class GFemElement extends ParametricElement {
    */
   public IMatrix getAd(int d, Model model) throws Exception {
     return ((GFemParametric) this.getProblemDriver()).getAd(d, this, model);
+  }
+
+  /**
+   * Returns the Ad matrix of the ZZ-BD error estimator.
+   * 
+   * @param model
+   * @param d
+   * @return
+   * @throws Exception
+   */
+  public IVector getFd(int d, Model model) throws Exception {
+    return ((GFemParametric) this.getProblemDriver()).getFd(d, this, model);
   }
 
   public String getDiscontTypeLabel() {

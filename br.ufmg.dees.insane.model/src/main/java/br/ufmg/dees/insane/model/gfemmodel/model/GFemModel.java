@@ -173,16 +173,16 @@ public class GFemModel extends FemModel {
   }
 
   /**
-   * Inits the model for the error estimation.
+   * Inits the model for the error estimation bt the ZZ-BD error estimator.
    * 
    * @author Gabriela Fonseca
    */
-  public void initError() {
+  public void initErrorZZBD() {
 
     ListIterator<Element> j = this.getElementsList().listIterator();
     while (j.hasNext()) {
       GFemElement elem = (GFemElement) j.next();
-      elem.initError();
+      elem.initErrorZZBD();
     }
 
     // Verificar se é necessário na integração da Bruna para o erro:

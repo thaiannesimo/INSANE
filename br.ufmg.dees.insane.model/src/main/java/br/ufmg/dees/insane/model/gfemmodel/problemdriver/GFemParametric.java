@@ -995,7 +995,6 @@ public class GFemParametric extends SolidMech {
    * Stable Generalized/Extended Finite Element Method", by Lins et al. (2019)
    * 
    * @author Gabriela Fonseca
-   *  
    * @param d
    * @param element
    * @param model
@@ -1004,7 +1003,7 @@ public class GFemParametric extends SolidMech {
   public IMatrix getAd(int d, GFemElement element, Model model) {
 
     // Size of Ad: no separation in x and y
-    IMatrix finalMatrixAd = new IMatrix(element.getNumberOfDegreesOfFreedomError(), element.getNumberOfDegreesOfFreedomError() );
+    IMatrix finalMatrixAd = new IMatrix(element.getNumberOfDegreesOfFreedomError(), element.getNumberOfDegreesOfFreedomError());
 
     GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
 
@@ -1025,37 +1024,37 @@ public class GFemParametric extends SolidMech {
 
       for (Element cloudElement : cloud) { // integration over the cloud
 
-        // Getting the local elements (for the 3rd step of global-local analysis)
+        // Getting the local elements (for the 3rd step of global-local
+        // analysis)
 
         ListIterator<GFemElement> le = ((ArrayList<GFemElement>) cloudElement.getElementValues("LOCAL_ELEMENTS")).listIterator();
         while (le.hasNext()) {
 
           GFemElement localCloudElement = le.next();
-          
+
           ListIterator<Degeneration> gns = localCloudElement.getDegenerations().listIterator();
 
           while (gns.hasNext()) { // Loop over the integration points
-            
 
-            IMatrix auxAd = new IMatrix(element.getNumberOfDegreesOfFreedomError() , element.getNumberOfDegreesOfFreedomError() );
-            
+            IMatrix auxAd = new IMatrix(element.getNumberOfDegreesOfFreedomError(), element.getNumberOfDegreesOfFreedomError());
+
             Degeneration degeneration = gns.next();
 
             // Natural coordinates in localCloudElement (son):
-            double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble(); 
+            double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
 
             // Cartesian coordinates:
-            IVector cartesianCoords = localCloudElement.getCartesianPointCoords(naturalCoordsSon); 
-            
-            //Natural coordinates in cloudElement (father):
+            IVector cartesianCoords = localCloudElement.getCartesianPointCoords(naturalCoordsSon);
+
+            // Natural coordinates in cloudElement (father):
             double[] naturalCoordsFather = cloudElement.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
 
             // PU of the current node in the current gauss point:
-            double pU = cloudElement.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cN).getElement(contNode); 
+            double pU = cloudElement.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cN).getElement(contNode);
 
             // Getting the branch functions:
-            
-            ArrayList<EnrichmentType> enrichmentArray = node.getArrayNodeValues("ENRICHMENT_TYPE");
+
+            ArrayList<EnrichmentType> enrichmentArray = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
 
             ArrayList<Double> g = new ArrayList<Double>();
             double g0 = 1.0;
@@ -1064,19 +1063,20 @@ public class GFemParametric extends SolidMech {
             double g1;
             double g2;
 
-            for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
-              
-              if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
+            if (enrichmentArray != null) {
+              for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
 
-                g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d,cartesianCoords);
-                g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2( d, cartesianCoords);
+                if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
 
-                g.add(g1);
-                g.add(g2);
+                  g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d, cartesianCoords);
+                  g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(d, cartesianCoords);
+
+                  g.add(g1);
+                  g.add(g2);
+                }
               }
             }
 
-            
             // Positioning in Ad:
             for (int n = 0; n < g.size(); n++) {
               for (int m = 0; m < g.size(); m++) {
@@ -1090,7 +1090,7 @@ public class GFemParametric extends SolidMech {
                   jac = 1.0;
                 }
                 double coeff = element.getElmCoefficient();
-                
+
                 a = a * weight * jac * integrationFactor * coeff;
 
                 auxAd.setElement(nodePosition + n, nodePosition + m, a);
@@ -1105,11 +1105,132 @@ public class GFemParametric extends SolidMech {
         }
       }
 
-      nodePosition += (1 + aux); // Moving to the next block 
+      nodePosition += (1 + aux); // Moving to the next block
 
     }
 
     return (finalMatrixAd);
+  }
+
+  /**
+   * Returns the matrix fd of the ZZ-BD error estimator. See "Efficient and
+   * Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the
+   * Stable Generalized/Extended Finite Element Method", by Lins et al. (2019)
+   * 
+   * @author Gabriela Fonseca
+   * @throws Exception
+   */
+  public IVector getFd(int d, GFemElement element, Model model) throws Exception {
+
+    // Size of Ad: no separation in x and y
+    IVector finalFdVector = new IVector(element.getNumberOfDegreesOfFreedomError());
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    int numberOfNodes = element.getIncidence().size();
+
+    // Auxiliary variables for the block-diagonal matrix
+    int nodePosition = 0;
+    int aux = 0;
+
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) {
+
+      Node node = element.getIncidence().get(contNode).getNode(); // current
+                                                                  // node
+
+      ArrayList<Element> cloud = this.getNodeCloud(node, model);
+
+      for (Element cloudElement : cloud) { // integration over the cloud
+
+        // Getting the local elements (for the 3rd step of global-local
+        // analysis)
+
+        ListIterator<GFemElement> le = ((ArrayList<GFemElement>) cloudElement.getElementValues("LOCAL_ELEMENTS")).listIterator();
+        while (le.hasNext()) {
+
+          GFemElement localCloudElement = le.next();
+
+          ListIterator<Degeneration> gns = localCloudElement.getDegenerations().listIterator();
+
+          while (gns.hasNext()) { // Loop over the integration points
+
+            IVector auxFd = new IVector(element.getNumberOfDegreesOfFreedomError());
+
+            Degeneration degeneration = gns.next();
+
+            // Natural coordinates in localCloudElement (son):
+            double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+            // Cartesian coordinates:
+            IVector cartesianCoords = localCloudElement.getCartesianPointCoords(naturalCoordsSon);
+
+            // Natural coordinates in cloudElement (father):
+            double[] naturalCoordsFather = cloudElement.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+
+            // PU of the current node in the current gauss point:
+            double pU = cloudElement.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cN).getElement(contNode);
+
+            // Stress component at the current gauss point: obtained in
+            // localCloudElement (the son)
+            IVector stresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
+
+            double sigma_d = stresses.getElement(d-1);
+
+            // Getting the branch functions:
+
+            ArrayList<EnrichmentType> enrichmentArray = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
+
+            ArrayList<Double> g = new ArrayList<Double>();
+            double g0 = 1.0;
+            g.add(g0);
+
+            double g1;
+            double g2;
+
+            if (enrichmentArray != null) {
+              for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
+
+                if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
+
+                  g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d, cartesianCoords);
+                  g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(d, cartesianCoords);
+
+                  g.add(g1);
+                  g.add(g2);
+                }
+              }
+            }
+            // Positioning in Fd:
+            for (int m = 0; m < g.size(); m++) {
+
+              double f = pU * sigma_d * g.get(m);
+
+              double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+              double weight = degeneration.getRepresentation().getWeight();
+              double jac = analysisModel.getJacobianTransformation(element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, cN), cN);
+              if (element.isRedefined()) {
+                jac = 1.0;
+              }
+              double coeff = element.getElmCoefficient();
+
+              f = f * weight * jac * integrationFactor * coeff;
+
+              auxFd.setElement(nodePosition + m, f);
+
+              aux = m;
+            }
+
+            finalFdVector.add(auxFd);
+          }
+        }
+      }
+
+      nodePosition += (1 + aux); // Moving to the next block
+
+    }
+
+    return (finalFdVector);
   }
 
   /**

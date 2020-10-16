@@ -7306,7 +7306,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichmentMode1) enrich).setInitialPoint(initialPointCoordinates);
+                ((CrackEnrichmentMode1) enrich).setCrackTip(initialPointCoordinates);
               }
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
               if (!(xmlElement == null)) {
@@ -7357,7 +7357,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < cont; i++) {
                   initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
                 }
-                ((CrackEnrichmentMode2) enrich).setInitialPoint(initialPointCoordinates);
+                ((CrackEnrichmentMode2) enrich).setCrackTip(initialPointCoordinates);
               }
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
               if (!(xmlElement == null)) {
@@ -10774,13 +10774,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (enr instanceof CrackEnrichmentMode1) {
 
           // Creating element "initialPoint"
-          if (((CrackEnrichmentMode1) enr).getInitialPoint() != null) {
+          if (((CrackEnrichmentMode1) enr).getCrackTip() != null) {
             OMElement elmInitialPoint = fac.createOMElement("InitialPoint", omNs);
             fmt.applyPattern("###0.000000");
-            for (int i = 0; i < ((CrackEnrichmentMode1) enr).getInitialPoint().size(); i++) {
+            for (int i = 0; i < ((CrackEnrichmentMode1) enr).getCrackTip().size(); i++) {
               elmInitialPoint.addChild(
-                  fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentMode1) enr).getInitialPoint().get(i)))));
-              if (i != ((CrackEnrichmentMode1) enr).getInitialPoint().size() - 1) {
+                  fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentMode1) enr).getCrackTip().get(i)))));
+              if (i != ((CrackEnrichmentMode1) enr).getCrackTip().size() - 1) {
                 elmInitialPoint.addChild(fac.createOMText(" "));
               }
             }
@@ -10811,13 +10811,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } else if (enr instanceof CrackEnrichmentMode2) {
 
           // Creating element "initialPoint"
-          if (((CrackEnrichmentMode2) enr).getInitialPoint() != null) {
+          if (((CrackEnrichmentMode2) enr).getCrackTip() != null) {
             OMElement elmInitialPoint = fac.createOMElement("InitialPoint", omNs);
             fmt.applyPattern("###0.000000");
-            for (int i = 0; i < ((CrackEnrichmentMode2) enr).getInitialPoint().size(); i++) {
+            for (int i = 0; i < ((CrackEnrichmentMode2) enr).getCrackTip().size(); i++) {
               elmInitialPoint.addChild(
-                  fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentMode2) enr).getInitialPoint().get(i)))));
-              if (i != ((CrackEnrichmentMode2) enr).getInitialPoint().size() - 1) {
+                  fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentMode2) enr).getCrackTip().get(i)))));
+              if (i != ((CrackEnrichmentMode2) enr).getCrackTip().size() - 1) {
                 elmInitialPoint.addChild(fac.createOMText(" "));
               }
             }

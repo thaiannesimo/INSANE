@@ -461,7 +461,7 @@ public class NewStressIntensityFactors {
         }
       } else if (lx < 0) {
         if (ly * lx > 0) {
-          theta = 2 * Math.PI - theta; // third quadrant
+          theta = 2 * Math.PI - theta; // third quadrant pi +theta? GMF 15/10/2020
         }
       } else if (lx == 0) {
         if (ly < 0) {

@@ -30,9 +30,9 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
   private String label;
 
   /**
-   * The initial point of the crack
+   * The crack tip coordinates
    */
-  private ArrayList<Double> initialPoint = new ArrayList<Double>();
+  private IPoint3d crackTip = new IPoint3d();
 
   /**
    * Angle between the direction of the crack and cartesian coordinate x (see
@@ -41,6 +41,26 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
   private double theta0;
 
   // END ATTRIBUTES
+
+  // BEGIN CONSTRUCTORS
+
+  /**
+   * The default constructor
+   */
+  public BranchFunctionsEnrichment() {
+
+  }
+
+  /**
+   * The constructor
+   */
+  public BranchFunctionsEnrichment(IPoint3d crackTip, double theta0) {
+    this.crackTip = crackTip;
+    this.theta0 = theta0;
+
+  }
+
+  // END CONSTRUCTORS
 
   // BEGIN METHODS
 
@@ -68,7 +88,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // ---------------- Sigma_11 ---------------------------------
     if (d == 1) {
 
-      double g1_1 = (Math.pow(r, -0.5)) * Math.cos(0.5 * theta) * (1 - Math.sin(0.5 * theta) * Math.sin(1.5 * theta));
+      double g1_1 = (Math.pow(2*r, -0.5)) * Math.cos(0.5 * theta) * (1 - Math.sin(0.5 * theta) * Math.sin(1.5 * theta));
       g1 = g1_1;
 
     }
@@ -76,14 +96,14 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // ---------------- Sigma_22 ---------------------------------
     else if (d == 2) {
 
-      double g2_1 = (Math.pow(r, -0.5)) * Math.cos(0.5 * theta) * (1 + Math.sin(0.5 * theta) * Math.sin(1.5 * theta));
+      double g2_1 = (Math.pow(2*r, -0.5)) * Math.cos(0.5 * theta) * (1 + Math.sin(0.5 * theta) * Math.sin(1.5 * theta));
       g1 = g2_1;
 
     }
     // ---------------- Sigma_12 ---------------------------------
     else if (d == 3) {
 
-      double g3_1 = (Math.pow(r, -0.5)) * Math.cos(0.5 * theta) * Math.cos(0.5 * theta) * Math.cos(1.5 * theta);
+      double g3_1 = (Math.pow(2*r, -0.5)) * Math.cos(0.5 * theta) * Math.sin(0.5 * theta) * Math.cos(1.5 * theta); //Rodenas ou Prange?
       g1 = g3_1;
 
     }
@@ -111,7 +131,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // ---------------- Sigma_11 ---------------------------------
     if (d == 1) {
 
-      double g1_2 = -(Math.pow(r, -0.5)) * Math.sin(0.5 * theta) * (2 + Math.cos(0.5 * theta) * Math.cos(1.5 * theta));
+      double g1_2 = -(Math.pow(2*r, -0.5)) * Math.sin(0.5 * theta) * (2 + Math.cos(0.5 * theta) * Math.cos(1.5 * theta));
       g2 = g1_2;
 
     }
@@ -119,14 +139,14 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // ---------------- Sigma_22 ---------------------------------
     else if (d == 2) {
 
-      double g2_2 = (Math.pow(r, -0.5)) * Math.sin(0.5 * theta) * Math.cos(0.5 * theta) * Math.cos(1.5 * theta);
+      double g2_2 = (Math.pow(2*r, -0.5)) * Math.sin(0.5 * theta) * Math.cos(0.5 * theta) * Math.cos(1.5 * theta);
       g2 = g2_2;
 
     }
     // ---------------- Sigma_12 ---------------------------------
     else if (d == 3) {
 
-      double g3_2 = (Math.pow(r, -0.5)) * Math.cos(0.5 * theta) * (1 - Math.sin(0.5 * theta) * Math.sin(1.5 * theta));
+      double g3_2 = (Math.pow(2*r, -0.5)) * Math.cos(0.5 * theta) * (1 - Math.sin(0.5 * theta) * Math.sin(1.5 * theta));
 
       g2 = g3_2;
 
@@ -137,15 +157,9 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
   /**
    * Sets the crack informations. Method from CrackEnrichmentMode1 class.
-   * 
-   * @param crackGrowthByGFEM
-   * @param initialPoint
-   * @param theta
    */
-  public void setDiscontinuity(NewLefmCrackGrowthByGfem crackGrowthByGFEM, IPoint3d initialPoint, double theta) {
-    for (int i = 0; i < initialPoint.getCoords().length; i++) {
-      this.initialPoint.add(i, initialPoint.getCoords()[i]);
-    }
+  public void setDiscontinuity(NewLefmCrackGrowthByGfem crackGrowthByGFEM, IPoint3d crackTip, double theta) {
+    this.setCrackTip(crackTip);
     this.setTheta0(theta);
   }
 
@@ -165,8 +179,8 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     double lx, ly;
 
-    double x0 = initialPoint.get(0);
-    double y0 = initialPoint.get(1);
+    double x0 = crackTip.getX();
+    double y0 = crackTip.getY();
 
     lx = a - x0;
     ly = b - y0;
@@ -188,7 +202,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
         }
       } else if (lx < 0) {
         if (ly * lx > 0) {
-          theta = 2 * Math.PI - theta; // terceiro quadrante
+          theta =  Math.PI + theta; // terceiro quadrante
         }
       } else if (lx == 0) {
         if (ly < 0) {
@@ -215,14 +229,6 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     this.label = label;
   }
 
-  public ArrayList<Double> getInitialPoint() {
-    return initialPoint;
-  }
-
-  public void setInitialPoint(ArrayList<Double> initialPoint) {
-    this.initialPoint = initialPoint;
-  }
-
   public double getTheta0() {
     return theta0;
   }
@@ -230,7 +236,16 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
   public void setTheta0(double theta0) {
     this.theta0 = theta0;
   }
+  
+  public IPoint3d getCrackTip() {
+    return crackTip;
+  }
 
+  public void setCrackTip(IPoint3d crackTip) {
+    this.crackTip = crackTip;
+  }
+
+  
   // END GETTERS AND SETTERS
 
   // BEGIN METHODS FROM THE SUPERCLASS
@@ -413,5 +428,9 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // TODO Auto-generated method stub
 
   }
+
+ 
+
+  
 
 } // end class

@@ -145,6 +145,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
   /** The type of enrichment. */
   public static final String ENRICHMENT_TYPE = "ENRICHMENT_TYPE";
 
+  /** Enrichment for the ZZ-BD error estimador //GMF. */
+  public static final String ENRICHMENT_ERROR = "ENRICHMENT_ERROR";
+
   /** The scaling factor "h". */
   public static final String SCALING_FACTOR = "SCALING_FACTOR";
 
@@ -181,6 +184,15 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /** The possible DOF Labels of this Node, for error calculation. //GMF */
   public static final String DOF_LABELS_ERROR = "DOF_LABELS_ERROR";
+
+  /** The nodal parameters of the ZZ-BD error estimador (stress component sigma_xx) //GMF */
+  public static final String NODAL_PARAM_ZZBD_1 = "NODAL_PARAM_ZZBD_1";
+  
+  /** The nodal parameters of the ZZ-BD error estimador (stress component sigma_yy//GMF */
+  public static final String NODAL_PARAM_ZZBD_2 = "NODAL_PARAM_ZZBD_2";
+  
+  /** The nodal parameters of the ZZ-BD error estimador (stress component sigma_xy)//GMF */
+  public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -471,14 +483,15 @@ public class Node extends IPoint3d implements java.io.Serializable {
     PointValues pv = this.getNodeValues(DOF_LABELS);
     return pv.getSize();
   }
-  
+
   /**
-   * Return the number of degrees of freedom of this Node, considering the error calculation
-   * @author Gabriela Fonseca
+   * Return the number of degrees of freedom of this Node, considering the error
+   * calculation
    * 
+   * @author Gabriela Fonseca
    * @return The number of degrees of freedom.
    */
-  public int getNumberOfDegreesOfFreedomError() {
+  public int getNumberOfDegreesOfFreedomErrorZZBD() {
     PointValues pv = this.getNodeValues(DOF_LABELS_ERROR);
     return pv.getSize();
   }
@@ -538,19 +551,25 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /**
    * The method initializes the unknown variables of the node for error
-   * calculation
+   * calculation by the ZZ-BD error estimator.
    * 
    * @author Gabriela Fonseca
    */
-  public void initError(PointValues dofLabelsError) {
+  public void initErrorZZBD(PointValues dofLabelsError) {
 
     this.setNodeValues(DOF_LABELS_ERROR, dofLabelsError);
+
+    DoublePointValues nodalParam = new DoublePointValues();
 
     IntPointValues equations = new IntPointValues();
     for (int i = 0; i < dofLabelsError.getSize(); i++) {
       equations.addPointValue(0);
+      nodalParam.addPointValue(0.0);
     }
     this.setNodeValues(Node.EQUATIONS_ERROR, equations);
+    this.setNodeValues(Node.NODAL_PARAM_ZZBD_1, nodalParam);
+    this.setNodeValues(Node.NODAL_PARAM_ZZBD_2, nodalParam);
+    this.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam);
   }
 
   /**

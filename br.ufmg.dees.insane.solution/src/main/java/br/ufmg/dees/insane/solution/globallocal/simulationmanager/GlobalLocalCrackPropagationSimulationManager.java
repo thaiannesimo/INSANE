@@ -2,22 +2,17 @@ package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
-import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
+
+import errorEstimation.ZZBDErrorEstimator;
 
 /**
  * This class runs a Global-Local analysis with a LEFM crack propagation .
@@ -83,64 +78,67 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   @Override
   public void execute() {
+    
+    this.solveGlobalProblem();
+    sendMessage();
 
-    long startTime = System.currentTimeMillis();
-
-    // Solution considering a fixed local problem:
-    if (!this.isAdaptiveLocalModel()) {
-      this.execute2();
-
-      // Solution considering an adaptive local problem:
-    } else {
-
-      // Defines the initial crack tip(s) used to build the first local problem:
-
-      this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
-      this.listOfLastPoints.add(this.getInitialSecondPoint());
-
-      this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
-      this.listOfFirstPoints.add(this.getInitialFirstPoint());
-
-      // LOOP OVER CRACK PROPAGATION STEPS
-
-      for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
-
-        this.allkI.clear();
-        this.allkII.clear();
-
-        long parcialStartTime = System.currentTimeMillis();
-
-        this.stepNumber = stepNumber;
-        this.cycleNumber = 0;
-
-        System.out.println("\n---------------------------------------------");
-        System.out.println("----  Crack Propagation Step Number " + (stepNumber + 1) + "   ----");
-        System.out.println("---------------------------------------------");
-
-        // The initial global problem is solved only in the first step of crack
-        // propagation.
-        if (stepNumber == 0) {
-
-          this.solveGlobalProblem();
-          sendMessage();
-
-        }
-
-        // Solves the Global-Local Cycles (until kI convergence):
-        this.solveGlobalLocalCycles();
-
-        // Prepares the solution for the next propagation step:
-        this.afterLastCycle();
-
-        long parcialEndTime = System.currentTimeMillis();
-        System.out.println("\n Time of Step " + (this.stepNumber + 1) + " (s) = " + (parcialEndTime - parcialStartTime) / 1000);
-
-      }
-
-      long endTime = System.currentTimeMillis();
-
-      System.out.println("\nTotal time (s) = " + (endTime - startTime) / 1000);
-    }
+//    long startTime = System.currentTimeMillis();
+//
+//    // Solution considering a fixed local problem:
+//    if (!this.isAdaptiveLocalModel()) {
+//      this.execute2();
+//
+//      // Solution considering an adaptive local problem:
+//    } else {
+//
+//      // Defines the initial crack tip(s) used to build the first local problem:
+//
+//      this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
+//      this.listOfLastPoints.add(this.getInitialSecondPoint());
+//
+//      this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
+//      this.listOfFirstPoints.add(this.getInitialFirstPoint());
+//
+//      // LOOP OVER CRACK PROPAGATION STEPS
+//
+//      for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
+//
+//        this.allkI.clear();
+//        this.allkII.clear();
+//
+//        long parcialStartTime = System.currentTimeMillis();
+//
+//        this.stepNumber = stepNumber;
+//        this.cycleNumber = 0;
+//
+//        System.out.println("\n---------------------------------------------");
+//        System.out.println("----  Crack Propagation Step Number " + (stepNumber + 1) + "   ----");
+//        System.out.println("---------------------------------------------");
+//
+//        // The initial global problem is solved only in the first step of crack
+//        // propagation.
+//        if (stepNumber == 0) {
+//
+//          this.solveGlobalProblem();
+//          sendMessage();
+//
+//        }
+//
+//        // Solves the Global-Local Cycles (until kI convergence):
+//        this.solveGlobalLocalCycles();
+//
+//        // Prepares the solution for the next propagation step:
+//        this.afterLastCycle();
+//
+//        long parcialEndTime = System.currentTimeMillis();
+//        System.out.println("\n Time of Step " + (this.stepNumber + 1) + " (s) = " + (parcialEndTime - parcialStartTime) / 1000);
+//
+//      }
+//
+//      long endTime = System.currentTimeMillis();
+//
+//      System.out.println("\nTotal time (s) = " + (endTime - startTime) / 1000);
+//    }
   }
 
   /**
@@ -296,20 +294,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       globalSolution.execute();
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
-      this.enrichWithBranchFunctions();
-
-      // Outra classe, específica do erro, irá chamar este método:
-      ((GFemAssembler) globalAssembler).initError();
-
-      try {
-        IMatrix a = ((GFemAssembler) globalAssembler).getAd(1);
-      } catch (Exception e1) {
-        // TODO Auto-generated catch block
-        e1.printStackTrace();
-      }
-
-      // IVector displacements = globalAssembler.getXu();
-      // System.out.println("\nDisplacements: \n" + displacements);
+      ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemAssembler) globalAssembler, 1, 1);
+      zz.calculateError();
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -928,100 +914,107 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     crack.update();
   }
 
-  public void enrichWithBranchFunctions() {
-
-    Model globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
-
-    // Parâmetros da trinca
-    BranchFunctionsEnrichment bf = new BranchFunctionsEnrichment();
-    bf.setLabel("BB");
-
-    ArrayList<Double> initialPoint = new ArrayList<Double>();
-    initialPoint.add(0.0);
-    initialPoint.add(7.50);
-    initialPoint.add(0.0);
-    bf.setInitialPoint(initialPoint);
-
-    bf.setTheta0(0.0);
-
-    //
-
-    Node n1 = globalModel.getNodesList().get(0);
-    Node n2 = globalModel.getNodesList().get(2);
-
-    // ArrayList<String> dofLabels =
-    // globalModel.getElementsList().get(0).getAnalysisModel().getDofLabels().getPointValue();
-
-    // PARA N1
-
-    if (n1.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-
-      ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
-
-      ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) n1.getNodeValues().get(Node.ENRICHMENT_TYPE);
-
-      for (EnrichmentType enrichmentType : previousEnrichment) {
-        newEnrichment.add(enrichmentType);
-
-      }
-      newEnrichment.add(bf);
-
-      n1.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
-
-    } else {
-      ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-      enrich.add(bf);
-      n1.setNodeValues(Node.ENRICHMENT_TYPE, enrich);
-    }
-
-    // Includes DOFLabels relating to Crack Enrichment Mode I
-    if (n1.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
-      ((StringPointValues) n1.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
-      ((StringPointValues) n1.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
-    } else {
-      StringPointValues spv = new StringPointValues();
-      spv.addPointValue("D0");
-      spv.addPointValue("D1");
-      spv.addPointValue("D2");
-
-      n1.setNodeValues(Node.DOF_LABELS_ERROR, spv);
-    }
-
-    // --------------------------- PARA N2
-
-    if (n2.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-
-      ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
-
-      ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) n2.getNodeValues().get(Node.ENRICHMENT_TYPE);
-
-      for (EnrichmentType enrichmentType : previousEnrichment) {
-        newEnrichment.add(enrichmentType);
-
-      }
-      newEnrichment.add(bf);
-
-      n2.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
-
-    } else {
-      ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-      enrich.add(bf);
-      n2.setNodeValues(Node.ENRICHMENT_TYPE, enrich);
-    }
-
-    // Includes DOFLabels relating to Crack Enrichment Mode I
-    if (n2.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
-      ((StringPointValues) n2.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
-      ((StringPointValues) n2.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
-    } else {
-      StringPointValues spv = new StringPointValues();
-      spv.addPointValue("D0");
-      spv.addPointValue("D1");
-      spv.addPointValue("D2");
-
-      n2.setNodeValues(Node.DOF_LABELS_ERROR, spv);
-    }
-  }
+  // public void enrichWithBranchFunctions() {
+  //
+  // Model globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
+  //
+  // // Parâmetros da trinca
+  // BranchFunctionsEnrichment bf = new BranchFunctionsEnrichment();
+  // bf.setLabel("BB");
+  //
+  // ArrayList<Double> initialPoint = new ArrayList<Double>();
+  // initialPoint.add(0.0);
+  // initialPoint.add(7.50);
+  // initialPoint.add(0.0);
+  // bf.setInitialPoint(initialPoint);
+  //
+  // bf.setTheta0(0.0);
+  //
+  // //
+  //
+  // Node n1 = globalModel.getNodesList().get(0);
+  // Node n2 = globalModel.getNodesList().get(2);
+  //
+  // // ArrayList<String> dofLabels =
+  // //
+  // globalModel.getElementsList().get(0).getAnalysisModel().getDofLabels().getPointValue();
+  //
+  // // PARA N1
+  //
+  // if (n1.nodeValuesContainsKey(Node.ENRICHMENT_ERROR)) {
+  //
+  // ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+  //
+  //// ArrayList<EnrichmentType> previousEnrichment =
+  // (ArrayList<EnrichmentType>) n1.getNodeValues().get(Node.ENRICHMENT_TYPE);
+  ////
+  //// for (EnrichmentType enrichmentType : previousEnrichment) {
+  //// newEnrichment.add(enrichmentType);
+  ////
+  //// }
+  // newEnrichment.add(bf);
+  //
+  // n1.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
+  //
+  // } else {
+  // ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+  // enrich.add(bf);
+  // n1.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+  // }
+  //
+  // // Includes DOFLabels relating to Crack Enrichment Mode I
+  // if (n1.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
+  // ((StringPointValues)
+  // n1.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
+  // ((StringPointValues)
+  // n1.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
+  // } else {
+  // StringPointValues spv = new StringPointValues();
+  // spv.addPointValue("D0");
+  // spv.addPointValue("D1");
+  // spv.addPointValue("D2");
+  //
+  // n1.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+  // }
+  //
+  // // --------------------------- PARA N2
+  //
+  // if (n2.nodeValuesContainsKey(Node.ENRICHMENT_ERROR)) {
+  //
+  // ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+  //
+  //// ArrayList<EnrichmentType> previousEnrichment =
+  // (ArrayList<EnrichmentType>) n2.getNodeValues().get(Node.ENRICHMENT_ERROR);
+  ////
+  //// for (EnrichmentType enrichmentType : previousEnrichment) {
+  //// newEnrichment.add(enrichmentType);
+  ////
+  //// }
+  // newEnrichment.add(bf);
+  //
+  // n2.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
+  //
+  // } else {
+  // ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+  // enrich.add(bf);
+  // n2.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+  // }
+  //
+  // // Includes DOFLabels relating to Crack Enrichment Mode I
+  // if (n2.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
+  // ((StringPointValues)
+  // n2.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
+  // ((StringPointValues)
+  // n2.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
+  // } else {
+  // StringPointValues spv = new StringPointValues();
+  // spv.addPointValue("D0");
+  // spv.addPointValue("D1");
+  // spv.addPointValue("D2");
+  //
+  // n2.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+  // }
+  // }
 
   @Override
   public void setUpGlobalProblem() {

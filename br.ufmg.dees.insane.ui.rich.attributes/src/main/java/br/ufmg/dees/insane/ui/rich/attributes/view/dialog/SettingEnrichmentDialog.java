@@ -289,7 +289,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
       table.setZero();
 
-      ArrayList<Double> initialPoint = ((CrackEnrichmentMode1) enrichment).getInitialPoint();
+      ArrayList<Double> initialPoint = ((CrackEnrichmentMode1) enrichment).getCrackTip();
       if (initialPoint.size() == 3) {
         for (int i = 0; i < dominion; i++) {
           table.setComponentValue(0, i, initialPoint.get(i));
@@ -609,7 +609,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
       table.setZero();
 
-      ArrayList<Double> initialPoint = ((CrackEnrichmentMode1) enrichment).getInitialPoint();
+      ArrayList<Double> initialPoint = ((CrackEnrichmentMode1) enrichment).getCrackTip();
       if (initialPoint.size() == 3) {
         for (int i = 0; i < dominion; i++) {
           table.setComponentValue(0, i, initialPoint.get(i));
@@ -871,7 +871,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
           double q = (Double) table.getComponentValue(0, (dominion + 1));
           double theta0 = (Double) table.getComponentValue(0, (dominion + 2));
 
-          ((CrackEnrichmentMode1) enrichment).setInitialPoint(initialPoint);
+          ((CrackEnrichmentMode1) enrichment).setCrackTip(initialPoint);
           ((CrackEnrichmentMode1) enrichment).setLambda(lambda);
           ((CrackEnrichmentMode1) enrichment).setQ(q);
           ((CrackEnrichmentMode1) enrichment).setTheta0(theta0);

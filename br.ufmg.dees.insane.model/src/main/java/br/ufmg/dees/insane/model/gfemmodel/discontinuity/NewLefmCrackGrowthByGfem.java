@@ -283,6 +283,8 @@ public class NewLefmCrackGrowthByGfem {
     //Integration by Bruna Caroline
     
     this.subdivisionIntegration = subdivisionIntegration;
+    
+    this.buildNotch(); //Comentar para rodar global-local
 
   }
 
@@ -1404,8 +1406,8 @@ public class NewLefmCrackGrowthByGfem {
                     firstPointCoords.add(yFirstPoint);
                     firstPointCoords.add(zFirstPoint);
 
-                    this.enrichmentCrack1FirstPoint.setInitialPoint(firstPointCoords);
-                    this.enrichmentCrack2FirstPoint.setInitialPoint(firstPointCoords);
+                    this.enrichmentCrack1FirstPoint.setCrackTip(firstPointCoords); //
+                    this.enrichmentCrack2FirstPoint.setCrackTip(firstPointCoords);// Checar! GMF 15/10/20
 
                     this.enrichmentCrack1FirstPoint.setTheta0(this.firstTheta0);
                     this.enrichmentCrack1FirstPoint.setTheta0(this.firstTheta0);
@@ -1797,8 +1799,8 @@ public class NewLefmCrackGrowthByGfem {
                   lastPointCoords.add(yLastPoint);
                   lastPointCoords.add(zLastPoint);
 
-                  this.enrichmentCrack1LastPoint.setInitialPoint(lastPointCoords);
-                  this.enrichmentCrack2LastPoint.setInitialPoint(lastPointCoords);
+                  this.enrichmentCrack1LastPoint.setCrackTip(lastPointCoords);
+                  this.enrichmentCrack2LastPoint.setCrackTip(lastPointCoords);
 
                   this.enrichmentCrack1LastPoint.setTheta0(this.lastTheta0);
                   this.enrichmentCrack2LastPoint.setTheta0(this.lastTheta0);
