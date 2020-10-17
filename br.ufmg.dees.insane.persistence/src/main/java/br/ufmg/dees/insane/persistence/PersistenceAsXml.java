@@ -26,6 +26,40 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -65,6 +99,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelO
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.phasefield.PhaseFieldConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnMappingAlgorithm;
 import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
@@ -380,41 +415,6 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.OMXMLBuilderFactory;
-import org.apache.axiom.om.OMXMLParserWrapper;
-
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
@@ -4175,6 +4175,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               GeometricCrackFunction alpha = GeometricCrackFunction.createInstance(text);
               ((PhaseFieldGeneralMaterial) mat).setAlpha(alpha);
+            }
+            //This key defines with the model degradation is associated only with damage (null, false)
+            //or with damage and phase-field (true)
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CoupledDegradation"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((DamageableMaterial) mat).setCoupledDegradationKey(Boolean.parseBoolean(text));
             }
             //LIVIA PHASE-FIELD END
             
@@ -10031,6 +10038,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMatPar.addChild(fac.createOMText(((VonMisesPhaseField) material).getGp().getClass().getSimpleName()));
           elmMaterial.addChild(elmMatPar);
         }
+        if (material instanceof DamageableMaterial) {
+            OMElement elmMatPar = fac.createOMElement("CoupledDegradation", omNs);
+            elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageableMaterial) material).isCoupledDegradationKey())));
+            elmMaterial.addChild(elmMatPar);
+          }
         
         //Phase-field end
 
@@ -13315,9 +13327,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (elm.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
               PhaseFieldStaggeredAnalysisModel am = (PhaseFieldStaggeredAnalysisModel) elm.getAnalysisModel();
               labels = am.getAdditionalInternalVariablesLabels();
-              for (int i = 0; i< labels.length; i++) {
+              /*for (int i = 0; i< labels.length; i++) {
                 elmIntVarLabels.addChild(fac.createOMText(" "));
                 elmIntVarLabels.addChild(fac.createOMText(labels[i]));
+              }*/
+              elmIntVarLabels.addChild(fac.createOMText(" "));
+              elmIntVarLabels.addChild(fac.createOMText(labels[0]));
+              if (elm.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial & ((DamageableMaterial) elm.getDegenerations().get(0).getMaterial()).isCoupledDegradationKey() == true ) {
+                  elmIntVarLabels.addChild(fac.createOMText(" "));
+                  elmIntVarLabels.addChild(fac.createOMText("COUPLED_INTEGRITY")); 
               }
             }
           }
@@ -13599,6 +13617,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                             double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
                             elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((phi)))));
                           }
+                          if (dg.getMaterial() instanceof DamageableMaterial & ((DamageableMaterial) dg.getMaterial()).isCoupledDegradationKey() == true ) {
+                              elmSectionStrain.addChild(fac.createOMText(" "));
+                              HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
+                              double coupledIntegrity = (Double) cv.get(PhaseFieldConstitutiveModelFilter.COUPLED_INTEGRITY);
+                              elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((coupledIntegrity)))));
+                            }
                         }
 
                         elmElmDegeneration.addChild(elmSectionStrain);

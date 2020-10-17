@@ -53,7 +53,18 @@ public class DamageableMaterial extends Material implements Damageable, PhaseFie
   private InelasticLaw damageLaw;
   
   //new Livia - start
-  /**
+  
+  private boolean coupledDegradationKey = false;
+  
+  public boolean isCoupledDegradationKey() {
+	return coupledDegradationKey;
+}
+
+  public void setCoupledDegradationKey(boolean coupledDegradationKey) {
+	this.coupledDegradationKey = coupledDegradationKey;
+  }
+
+/**
    * The length scale parameter.
    */
   public static final String LENGTH_SCALE = "LENGTH_SCALE";

@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialmedia.constitutivemodel.compositefilter;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel.compoundfilter;
 
 import java.io.Serializable;
 
@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.phasefield.Pha
  * @author Livia Ramos
  * @since 18/09/2020
  */
-public class UnifiedConstitutiveModelCompositeFilter implements Serializable {
+public class UnifiedConstitutiveModelCompoundFilter implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -44,7 +44,7 @@ public class UnifiedConstitutiveModelCompositeFilter implements Serializable {
   private UnifiedConstitutiveModelFilter filter;
 
   /** Constructs this Constitutive Model Composite Filter. */
-  public UnifiedConstitutiveModelCompositeFilter() {
+  public UnifiedConstitutiveModelCompoundFilter() {
   }
 
 public PhaseFieldConstitutiveModelFilter getFilterPf() {

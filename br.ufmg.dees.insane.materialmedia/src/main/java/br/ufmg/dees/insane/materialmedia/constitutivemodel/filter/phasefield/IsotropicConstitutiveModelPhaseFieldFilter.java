@@ -61,6 +61,7 @@ public class IsotropicConstitutiveModelPhaseFieldFilter extends PhaseFieldConsti
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(IsotropicConstitutiveModelPhaseFieldFilter.STRAINS, new IVector(3));
     previous.put(IsotropicConstitutiveModelPhaseFieldFilter.PHI, 0.0);
+    previous.put(IsotropicConstitutiveModelPhaseFieldFilter.COUPLED_INTEGRITY, 1.0);
     previous.put(IsotropicConstitutiveModelPhaseFieldFilter.PHI_X, 0.0);
     previous.put(IsotropicConstitutiveModelPhaseFieldFilter.PHI_Y, 0.0);
     previous.put(IsotropicConstitutiveModelPhaseFieldFilter.Y, 0.0);
@@ -69,6 +70,7 @@ public class IsotropicConstitutiveModelPhaseFieldFilter extends PhaseFieldConsti
     
     cv.put(IsotropicConstitutiveModelPhaseFieldFilter.STRAINS, new IVector(3));
     cv.put(IsotropicConstitutiveModelPhaseFieldFilter.PHI, 0.0);
+    cv.put(IsotropicConstitutiveModelPhaseFieldFilter.COUPLED_INTEGRITY, 1.0);
     cv.put(IsotropicConstitutiveModelPhaseFieldFilter.PHI_X, 0.0);
     cv.put(IsotropicConstitutiveModelPhaseFieldFilter.PHI_Y, 0.0);
     cv.put(IsotropicConstitutiveModelPhaseFieldFilter.Y, 0.0);
@@ -85,6 +87,7 @@ public class IsotropicConstitutiveModelPhaseFieldFilter extends PhaseFieldConsti
     previous.put(IsotropicConstitutiveModelPhaseFieldFilter.STRAINS, cv.get(IsotropicConstitutiveModelPhaseFieldFilter.STRAINS));
     previous.put(IsotropicConstitutiveModelPhaseFieldFilter.Y_MAX, cv.get(IsotropicConstitutiveModelPhaseFieldFilter.Y_MAX));
     previous.put(IsotropicConstitutiveModelPhaseFieldFilter.PHI, cv.get(IsotropicConstitutiveModelPhaseFieldFilter.PHI));
+    previous.put(IsotropicConstitutiveModelPhaseFieldFilter.COUPLED_INTEGRITY, cv.get(IsotropicConstitutiveModelPhaseFieldFilter.COUPLED_INTEGRITY));
     previous.put(IsotropicConstitutiveModelPhaseFieldFilter.PHI_X, cv.get(IsotropicConstitutiveModelPhaseFieldFilter.PHI_X));
     previous.put(IsotropicConstitutiveModelPhaseFieldFilter.PHI_Y, cv.get(IsotropicConstitutiveModelPhaseFieldFilter.PHI_Y));
     previous.put(IsotropicConstitutiveModelPhaseFieldFilter.PSI_0, cv.get(IsotropicConstitutiveModelPhaseFieldFilter.PSI_0));

@@ -24,6 +24,8 @@ public abstract class PhaseFieldConstitutiveModelFilter implements Serializable{
 	  
 	  public static final String STRAINS = "STRAINS";
 	  
+	  public static final String COUPLED_INTEGRITY = "COUPLED_INTEGRITY";
+	  
 	  public static final String PHI = "PHI";
 	    
 	  public static final String Y_MAX = "Y_MAX";

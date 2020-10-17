@@ -30,7 +30,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.compositefilter.UnifiedConstitutiveModelCompositeFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.compoundfilter.UnifiedConstitutiveModelCompoundFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.phasefield.PhaseFieldConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 
@@ -40,15 +40,15 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
  * @since 12/05/2010
  * @version 14/12/2012, last modified December 2012
  */
-public class UnifiedCompositeConstitutiveModel extends UnifiedConstitutiveModel implements Serializable {
+public class UnifiedCompoundConstitutiveModel extends UnifiedConstitutiveModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
   private PhaseFieldConstitutiveModelFilter filterPf;
-  private UnifiedConstitutiveModelCompositeFilter compositeFilter;
+  private UnifiedConstitutiveModelCompoundFilter compositeFilter;
   private String label;
 
   /** Constructs this Constitutive Model. */
-  public UnifiedCompositeConstitutiveModel() {
+  public UnifiedCompoundConstitutiveModel() {
   }
 
   @Override
@@ -84,11 +84,11 @@ public class UnifiedCompositeConstitutiveModel extends UnifiedConstitutiveModel 
 		this.filterPf = filterPf;
 	}	
 	
-  public UnifiedConstitutiveModelCompositeFilter getCompositeFilter() {
+  public UnifiedConstitutiveModelCompoundFilter getCompositeFilter() {
 		return compositeFilter;
 	}
 
-	public void setCompositeFilter(UnifiedConstitutiveModelCompositeFilter compositeFilter) {
+	public void setCompositeFilter(UnifiedConstitutiveModelCompoundFilter compositeFilter) {
 		this.compositeFilter = compositeFilter;
 	}
 

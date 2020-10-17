@@ -31,7 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.compositefilter.UnifiedConstitutiveModelCompositeFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.compoundfilter.UnifiedConstitutiveModelCompoundFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensor;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorDarwinPecknoldAlternative;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPitangueiraAlternative;
@@ -117,6 +117,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticm
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesPhaseField;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesStaggeredMiehePhaseField;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesStaggeredPhaseField;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesStggAmorPhaseFieldYin2020;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesStggPhaseFieldYin2020;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfiCmNonLocalVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfoCmNonLocalRotationalScPlaneStressFilter;
@@ -541,9 +542,9 @@ public abstract class ConstitutiveModel {
       cm = new UcmSlfDamageStggPhaseField();
       ((UnifiedConstitutiveModel) cm).setLabel(UcmSlfDamageStggPhaseField.class.getSimpleName());
       //creating the composite filter
-      UnifiedConstitutiveModelCompositeFilter compositeFilter = new UnifiedConstitutiveModelCompositeFilter();
+      UnifiedConstitutiveModelCompoundFilter compositeFilter = new UnifiedConstitutiveModelCompoundFilter();
       //setting the composite filter inside the constitutive model
-      ((UnifiedCompositeConstitutiveModel) cm).setCompositeFilter(compositeFilter);
+      ((UnifiedCompoundConstitutiveModel) cm).setCompositeFilter(compositeFilter);
       //creating the traditional filter
       SlfiCmSiDamageMazars filter = new SlfiCmSiDamageMazars();//how this can be more general?
       //setting the traditional filter inside the constitutive model
@@ -551,13 +552,42 @@ public abstract class ConstitutiveModel {
       //creating the phase field filter
       IsotropicConstitutiveModelPhaseFieldFilter filterPhaseField = new IsotropicConstitutiveModelPhaseFieldFilter();
       //setting the phase field filter inside the constitutive model
-      ((UnifiedCompositeConstitutiveModel) cm).setFilterPf(filterPhaseField);
+      ((UnifiedCompoundConstitutiveModel) cm).setFilterPf(filterPhaseField);
+      //setting the traditional filter inside the composite filter
+      compositeFilter.setFilter(filter);      
+      //setting the phase field filter inside the composite filter
+      compositeFilter.setFilterPf(filterPhaseField);
+    }
+    
+    if (constModel.equals("UcmSlfDamageStggPhaseFieldDeBorstNonLocalPfIsotropic")) {
+    	//creating the constitutive model
+      cm = new UcmSlfDamageStggPhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("UcmSlfDamageStggPhaseFieldDeBorstNonLocalPfIsotropic");
+      //creating the composite filter
+      UnifiedConstitutiveModelCompoundFilter compositeFilter = new UnifiedConstitutiveModelCompoundFilter();
+      //setting the composite filter inside the constitutive model
+      ((UnifiedCompoundConstitutiveModel) cm).setCompositeFilter(compositeFilter);
+      //creating the traditional filter
+      SlfoCmNonLocalSoDamageDeBorstFilter filter = new SlfoCmNonLocalSoDamageDeBorstFilter();//how this can be more general?
+      //setting the traditional filter inside the constitutive model
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      //creating the phase field filter
+      IsotropicConstitutiveModelPhaseFieldFilter filterPhaseField = new IsotropicConstitutiveModelPhaseFieldFilter();
+      //setting the phase field filter inside the constitutive model
+      ((UnifiedCompoundConstitutiveModel) cm).setFilterPf(filterPhaseField);
       //setting the traditional filter inside the composite filter
       compositeFilter.setFilter(filter);      
       //setting the phase field filter inside the composite filter
       compositeFilter.setFilterPf(filterPhaseField);
     }
 
+    if (constModel.equals("SLFOCM_NonLocal_SODamage_DeBorst")) {
+        cm = new UcmSingleLoadingFunction();
+        ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_NonLocal_SODamage_DeBorst");
+        SlfoCmNonLocalSoDamageDeBorstFilter filter = new SlfoCmNonLocalSoDamageDeBorstFilter();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      }
+    
     // SLFICM: Single Loading Function Isotropic Constitutive Model
     // SLFGICM: Single Loading Function Generali Isotropic Constitutive Model
     // MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
@@ -864,6 +894,12 @@ public abstract class ConstitutiveModel {
         cm = new UcmSingleLoadingFunctionStaggeredPhaseFieldYin2020();
         ((UnifiedConstitutiveModel) cm).setLabel("SlfepCmVonMisesStggPhaseFieldYin2020");
         SlfepCmVonMisesStggPhaseFieldYin2020 filter = new SlfepCmVonMisesStggPhaseFieldYin2020();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      }
+    if (SlfepCmVonMisesStggAmorPhaseFieldYin2020.class.getSimpleName().equals(constModel)) {
+        cm = new UcmSingleLoadingFunctionStaggeredAmorPhaseFieldYin2020();
+        ((UnifiedConstitutiveModel) cm).setLabel("SlfepCmVonMisesStggAmorPhaseFieldYin2020");
+        SlfepCmVonMisesStggAmorPhaseFieldYin2020 filter = new SlfepCmVonMisesStggAmorPhaseFieldYin2020();
         ((UnifiedConstitutiveModel) cm).setFilter(filter);
       }
     //test Livia end

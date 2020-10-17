@@ -42,12 +42,35 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
  * @author Livia Ramos
  * @since 13/09/2020
  */
-public class UcmSlfDamageStggPhaseField extends UnifiedCompositeConstitutiveModel implements Serializable, PhaseFieldConstitutiveModel {
+public class UcmSlfDamageStggPhaseField extends UnifiedCompoundConstitutiveModel implements Serializable, PhaseFieldConstitutiveModel {
 
   private static final long serialVersionUID = 1L;
   
   /** Constructs this Constitutive Model. */
   public UcmSlfDamageStggPhaseField() {
+  }
+  
+  @Override
+  public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    Tensor secantOperator = this.getFilter().getSecantTensor(am, mat, cv);
+    IMatrix c = am.reduceToMatrix(secantOperator);
+    if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
+      IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
+      IMatrix tt = new IMatrix(t);
+      tt.transpose();
+      tt.mul(c);
+      tt.mul(t);
+      c = tt;
+    }
+    if (cv.containsKey("ELEMENT_TRANSFORMATION_MATRIX")) {
+      IMatrix t = new IMatrix((IMatrix) cv.get("ELEMENT_TRANSFORMATION_MATRIX"));
+      IMatrix tt = new IMatrix(t);
+      tt.transpose();
+      tt.mul(c);
+      tt.mul(t);
+      c = tt;
+    }
+    return c;
   }
 
 @Override
@@ -105,7 +128,7 @@ public class UcmSlfDamageStggPhaseField extends UnifiedCompositeConstitutiveMode
   
   @Override
   public Tensor mountCtTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    Tensor secantOperator = this.getFilter().getSecantTensor(am, mat, cv);
+	Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv));
     secantOperator = am.getDualInternalVariablesOperatorTensorExpanded(secantOperator);
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
@@ -131,32 +154,24 @@ public class UcmSlfDamageStggPhaseField extends UnifiedCompositeConstitutiveMode
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     IVector stress = super.mountDualInternalVariableVector(e, am, mat, cv, previous);
-    /*UnifiedConstitutiveModelCompositeFilter compositeFilter = (UnifiedConstitutiveModelCompositeFilter) this.getFilter();
-    compositeFilter.getFilterPf().historicalPfVariable(e, am, mat, cv, previous);*/
     this.getFilterPf().historicalPfVariable(e, am, mat, cv, previous);
     return stress; 
   }
 
   @Override
   public IMatrix mountPfCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-	/*UnifiedConstitutiveModelCompositeFilter compositeFilter = (UnifiedConstitutiveModelCompositeFilter) this.getFilter();
-	IMatrix cTpF = compositeFilter.getFilterPf().mountPfCt(am, mat, cv);*/
 	IMatrix cTpF = this.getFilterPf().mountPfCt(am, mat, cv);
     return cTpF;
   }
 
   @Override
   public IMatrix mountPfCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    /*UnifiedConstitutiveModelCompositeFilter compositeFilter = (UnifiedConstitutiveModelCompositeFilter) this.getFilter();
-    IMatrix cSpF = compositeFilter.getFilterPf().mountPfCs(am, mat, cv);*/
 	IMatrix cSpF = this.getFilterPf().mountPfCs(am, mat, cv);
     return cSpF;
   }
 
   @Override
   public void updatePfDualInternalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-	  //UnifiedConstitutiveModelCompositeFilter compositeFilter = (UnifiedConstitutiveModelCompositeFilter) this.getFilter();
-	  //compositeFilter.getFilterPf().updatePfDualInternalVariable(e, am, mat, cv, previous);
 	  this.getFilterPf().updatePfDualInternalVariable(e, am, mat, cv, previous);
     
   }

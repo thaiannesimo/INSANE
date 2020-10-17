@@ -606,6 +606,7 @@
         <xs:element minOccurs="0" ref="Tau_11" />
         <xs:element minOccurs="0" ref="l_ch" />
         <xs:element minOccurs="0" ref="Microcontinuum" />
+        <xs:element minOccurs="0" ref="CoupledDegradation" />
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -788,6 +789,7 @@
   <xs:element name="Tau_11" type="xs:double" />
   <xs:element name="l_ch" type="xs:double" />
   <xs:element name="Microcontinuum" type="xs:string" />
+  <xs:element name="CoupledDegradation" type="xs:boolean" />
 
   <xs:element name="ShearProperties">
     <xs:complexType>
