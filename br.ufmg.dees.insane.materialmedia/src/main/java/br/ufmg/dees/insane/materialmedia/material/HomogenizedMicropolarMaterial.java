@@ -5,59 +5,20 @@ import br.ufmg.dees.insane.analysismodel.MicroPolarPlane;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class HomogenizedMicropolarMaterial extends Material {
 
   private static final long serialVersionUID = 1L;
   
-  public static final String C11 = "C11";
-  public static final String C12 = "C12";
-  public static final String C13 = "C13";
-  public static final String C14 = "C14";
-  public static final String C15 = "C15";
-  public static final String C16 = "C16";
-  
-  public static final String C21 = "C21";
-  public static final String C22 = "C22";
-  public static final String C23 = "C23";
-  public static final String C24 = "C24";
-  public static final String C25 = "C25";
-  public static final String C26 = "C26";
-  
-  public static final String C31 = "C31";
-  public static final String C32 = "C32";
-  public static final String C33 = "C33";
-  public static final String C34 = "C34";
-  public static final String C35 = "C35";
-  public static final String C36 = "C36";
-  
-  public static final String C41 = "C41";
-  public static final String C42 = "C42";
-  public static final String C43 = "C43";
-  public static final String C44 = "C44";
-  public static final String C45 = "C45";
-  public static final String C46 = "C46";
-  
-  public static final String C51 = "C51";
-  public static final String C52 = "C52";
-  public static final String C53 = "C53";
-  public static final String C54 = "C54";
-  public static final String C55 = "C55";
-  public static final String C56 = "C56";
-  
-  public static final String C61 = "C61";
-  public static final String C62 = "C62";
-  public static final String C63 = "C63";
-  public static final String C64 = "C64";
-  public static final String C65 = "C65";
-  public static final String C66 = "C66";
-  
-  
- private IMatrix constitutiveMatrix;
-  
+  private IMatrix constitutiveMatrix;  
 
+  
+  public HomogenizedMicropolarMaterial() {
+    
+  }
+  
   public HomogenizedMicropolarMaterial(double c11, double c12, double c13, double c14, double c15, double c16, 
       double c21, double c22, double c23, double c24, double c25, double c26, 
       double c31, double c32, double c33, double c34, double c35, double c36,
@@ -67,50 +28,51 @@ public class HomogenizedMicropolarMaterial extends Material {
     
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
+    this.setMaterialValues(new HashMap<String, Double>(36));
+
+    this.setMaterialValues(MaterialKeys.C11, c11);
+    this.setMaterialValues(MaterialKeys.C12, c12);
+    this.setMaterialValues(MaterialKeys.C13, c13);
+    this.setMaterialValues(MaterialKeys.C14, c14);
+    this.setMaterialValues(MaterialKeys.C15, c15);
+    this.setMaterialValues(MaterialKeys.C16, c16);
     
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C11, c11);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C12, c12);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C13, c13);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C14, c14);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C15, c15);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C16, c16);
+    this.setMaterialValues(MaterialKeys.C21, c21);
+    this.setMaterialValues(MaterialKeys.C22, c22);
+    this.setMaterialValues(MaterialKeys.C23, c23);
+    this.setMaterialValues(MaterialKeys.C24, c24);
+    this.setMaterialValues(MaterialKeys.C25, c25);
+    this.setMaterialValues(MaterialKeys.C26, c26);
     
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C21, c21);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C22, c22);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C23, c23);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C24, c24);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C25, c25);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C26, c26);
+    this.setMaterialValues(MaterialKeys.C31, c31);
+    this.setMaterialValues(MaterialKeys.C32, c32);
+    this.setMaterialValues(MaterialKeys.C33, c33);
+    this.setMaterialValues(MaterialKeys.C34, c34);
+    this.setMaterialValues(MaterialKeys.C35, c35);
+    this.setMaterialValues(MaterialKeys.C36, c36);
     
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C31, c31);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C32, c32);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C33, c33);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C34, c34);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C35, c35);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C36, c36);
+    this.setMaterialValues(MaterialKeys.C41, c41);
+    this.setMaterialValues(MaterialKeys.C42, c42);
+    this.setMaterialValues(MaterialKeys.C43, c43);
+    this.setMaterialValues(MaterialKeys.C44, c44);
+    this.setMaterialValues(MaterialKeys.C45, c45);
+    this.setMaterialValues(MaterialKeys.C46, c46);
     
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C41, c41);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C42, c42);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C43, c43);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C44, c44);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C45, c45);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C46, c46);
+    this.setMaterialValues(MaterialKeys.C51, c51);
+    this.setMaterialValues(MaterialKeys.C52, c52);
+    this.setMaterialValues(MaterialKeys.C53, c53);
+    this.setMaterialValues(MaterialKeys.C54, c54);
+    this.setMaterialValues(MaterialKeys.C55, c55);
+    this.setMaterialValues(MaterialKeys.C56, c56);
     
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C51, c51);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C52, c52);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C53, c53);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C54, c54);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C55, c55);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C56, c56);
+    this.setMaterialValues(MaterialKeys.C61, c61);
+    this.setMaterialValues(MaterialKeys.C62, c62);
+    this.setMaterialValues(MaterialKeys.C63, c63);
+    this.setMaterialValues(MaterialKeys.C64, c64);
+    this.setMaterialValues(MaterialKeys.C65, c65);
+    this.setMaterialValues(MaterialKeys.C66, c66);
     
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C61, c61);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C62, c62);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C63, c63);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C64, c64);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C65, c65);
-    this.setMaterialValues(HomogenizedMicropolarMaterial.C66, c66);
-    
-    this.constitutiveMatrix = new IMatrix (6 , 6);
+    this.constitutiveMatrix = new IMatrix(6 , 6);
     
     constitutiveMatrix.setElement(0, 0, c11);
     constitutiveMatrix.setElement(0, 1, c12);
