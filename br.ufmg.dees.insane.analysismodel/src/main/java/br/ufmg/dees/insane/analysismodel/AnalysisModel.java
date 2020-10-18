@@ -1060,6 +1060,7 @@ public abstract class AnalysisModel implements Serializable {
     amModelList.add(new PolarPlaneStrain());
     amModelList.add(new PolarPlaneStress());
     amModelList.add(new ReissnerMindlinPlate());
+    amModelList.add(new HomogenizedMicroPolarPlaneStress());
     return amModelList;
   }
 
@@ -1126,6 +1127,7 @@ public abstract class AnalysisModel implements Serializable {
     iams.add(new SpaceFrame());
     iams.add(new SpaceTruss());
     iams.add(new TimoshenkoSpaceFrame());
+    iams.add(new HomogenizedMicroPolarPlaneStress());
     return iams;
   }
 
@@ -1403,6 +1405,9 @@ public abstract class AnalysisModel implements Serializable {
       am.setParentAnalysisModel(new Solid());
       am.setLabel(s);
       return am;
+    }
+    if (s.equals(HomogenizedMicroPolarPlaneStress.class.getSimpleName())) {
+      return new HomogenizedMicroPolarPlaneStress();
     }
 
     return null;
