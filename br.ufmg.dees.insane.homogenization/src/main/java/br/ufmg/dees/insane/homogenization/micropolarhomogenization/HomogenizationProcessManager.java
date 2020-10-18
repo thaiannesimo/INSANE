@@ -50,15 +50,14 @@ public class HomogenizationProcessManager {
 
     long startTime = System.currentTimeMillis();
 
-    double[] rveSize = {120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 
-        120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0};
+    double[] rveSize = {60};
 
     String distributionType = MesoModelTags.CONTINUOUS;
 
     String mappingType = "Transfinite2"; //Transfinite or Random
     //		String mappingType = "Random";
 
-    double[] elementSize = {0.5};
+    double[] elementSize = {1};
 
     /*
      * Complete ABNT sieve series:
