@@ -13333,9 +13333,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }*/
               elmIntVarLabels.addChild(fac.createOMText(" "));
               elmIntVarLabels.addChild(fac.createOMText(labels[0]));
-              if (elm.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial & ((DamageableMaterial) elm.getDegenerations().get(0).getMaterial()).isCoupledDegradationKey() == true ) {
+              if (elm.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial) {
+                if (((DamageableMaterial) elm.getDegenerations().get(0).getMaterial()).isCoupledDegradationKey() == true ) {
                   elmIntVarLabels.addChild(fac.createOMText(" "));
                   elmIntVarLabels.addChild(fac.createOMText("COUPLED_INTEGRITY")); 
+              }
               }
             }
           }
@@ -13617,12 +13619,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                             double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
                             elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((phi)))));
                           }
-                          if (dg.getMaterial() instanceof DamageableMaterial & ((DamageableMaterial) dg.getMaterial()).isCoupledDegradationKey() == true ) {
+                          if (dg.getMaterial() instanceof DamageableMaterial) {
+                            if (((DamageableMaterial) dg.getMaterial()).isCoupledDegradationKey() == true ) {
                               elmSectionStrain.addChild(fac.createOMText(" "));
                               HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
                               double coupledIntegrity = (Double) cv.get(PhaseFieldConstitutiveModelFilter.COUPLED_INTEGRITY);
-                              elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((coupledIntegrity)))));
+                              elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((coupledIntegrity))))); 
                             }
+                          }
                         }
 
                         elmElmDegeneration.addChild(elmSectionStrain);
