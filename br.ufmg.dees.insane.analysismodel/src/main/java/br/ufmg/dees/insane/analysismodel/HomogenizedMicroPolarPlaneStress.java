@@ -29,8 +29,13 @@ package br.ufmg.dees.insane.analysismodel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+/**
+ * A class representing an analysis model for a homogenized micro-polar continuum in a state of plane-stress.
+ * @author Raphael Medeiros
+ * @since September 2020
+ */
 public class HomogenizedMicroPolarPlaneStress extends MicroPolarPlane {
-  
+
   private static final long serialVersionUID = 1L;
 
   /**
@@ -42,9 +47,9 @@ public class HomogenizedMicroPolarPlaneStress extends MicroPolarPlane {
 
   @Override
   public String getLabel() {
-   return "HomogenizedMicroPolarPlaneStress";
+    return "HomogenizedMicroPolarPlaneStress";
   }
-  
+
   @Override
   public int getNumberOfInternalVariables() {
     return 6;
@@ -67,10 +72,10 @@ public class HomogenizedMicroPolarPlaneStress extends MicroPolarPlane {
     String[] dLabels = { "Stress_S11", "Stress_S22", "Stress_S12_symm", "Stress_M13", "Stress_M23", "Stress_S12_antisymm" };
     return dLabels;
   }
-  
+
   //*****************************************************************************************  
   // Matriz B
-  
+
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -79,33 +84,33 @@ public class HomogenizedMicroPolarPlaneStress extends MicroPolarPlane {
     IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
     dG.mul(j1, d);
     for (int i = 0; i < nNos; i++) {
-      
+
       b.setElement(0, (3 * i), dG.getElement(0, i));
-      
+
       b.setElement(1, ((3 * i) + 1), dG.getElement(1, i));
-      
+
       b.setElement(2, (3 * i), ((1.0 / 2.0) * dG.getElement(1, i)));      
       b.setElement(2, ((3 * i) + 1), ((1.0 / 2.0) * dG.getElement(0, i)));
-      
+
       b.setElement(3, ((3 * i) + 2), dG.getElement(0, i));
-      
+
       b.setElement(4, ((3 * i) + 2), dG.getElement(1, i));
-      
+
       b.setElement(5, (3 * i), ((-1.0 / 2.0) * dG.getElement(1, i))); 
       b.setElement(5, ((3 * i) + 1), ((-1.0 / 2.0) * dG.getElement(0, i)));
       b.setElement(5, ((3 * i) + 2), n.getElement(i));
-          
+
     }
     return b;
   }  
   //*****************************************************************************************
-  
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
+
 
   @Override
   public IMatrix getGeneralizedStressTransformationMatrix(IMatrix rotationVectors) {
@@ -137,7 +142,7 @@ public class HomogenizedMicroPolarPlaneStress extends MicroPolarPlane {
     return null;
   }
 
-  
+
 
 
 
