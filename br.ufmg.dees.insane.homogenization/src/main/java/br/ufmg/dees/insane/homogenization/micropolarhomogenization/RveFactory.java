@@ -137,8 +137,6 @@ public class RveFactory {
     HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
     boundary.fillHalfEdgeDataStructureFromFace(verticesList, "boundary");
 
-
-
     Combinable comb = new PlaneStaticAnalysis("PlaneStress");
     //2 - Filling the RVE half-edge data structure
 
