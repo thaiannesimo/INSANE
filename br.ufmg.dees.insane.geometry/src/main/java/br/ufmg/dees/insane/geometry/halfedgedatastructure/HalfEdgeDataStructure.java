@@ -2789,13 +2789,13 @@ public class HalfEdgeDataStructure implements Serializable {
          * its rightHalfEdge (which is the internal HE or the HE associated to the face loop), has
          * already been set.
          */
-        if (checkEdge(edge, this.getEdgesList())) {
+        if (checkEdge(edge.getVStart(), edge.getVEnd(), this.getEdgesList())) {
 
           /*
            * Getting the already created edge which is inside the edgeList and setting its
            * leftHalfEdge.
            */
-          edge = searchEdge(edge, this.getEdgesList());
+          edge = searchEdge(edge.getVStart(), edge.getVEnd(), this.getEdgesList());
           he = new HalfEdge(vertices.get(i), loop, edge);
           edge.setLeftHalfEdge(he);
 
@@ -2820,8 +2820,8 @@ public class HalfEdgeDataStructure implements Serializable {
         // Same processes from above.
         edge = new Edge(vertices.get(i), vertices.get(i + 1));
 
-        if (checkEdge(edge, this.getEdgesList())) {
-          edge = searchEdge(edge, this.getEdgesList());
+        if (checkEdge(edge.getVStart(), edge.getVEnd(), this.getEdgesList())) {
+          edge = searchEdge(edge.getVStart(), edge.getVEnd(), this.getEdgesList());
           he = new HalfEdge(vertices.get(i), loop, edge);
           edge.setLeftHalfEdge(he);
           loop.getHalfEdgeList().add(he);
