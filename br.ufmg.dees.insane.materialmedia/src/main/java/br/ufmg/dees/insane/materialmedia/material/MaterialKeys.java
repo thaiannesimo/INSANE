@@ -374,5 +374,53 @@ public interface MaterialKeys {
   
   /** The characteristic length of this Material. */
   public static final String L_CH = "l_ch";
+  
+  // ********************************************************************
+  // HomogenizedMicropolarMaterial
+  
+  public static final String C11 = "C11";
+  public static final String C12 = "C12";
+  public static final String C13 = "C13";
+  public static final String C14 = "C14";
+  public static final String C15 = "C15";
+  public static final String C16 = "C16";
+  
+  public static final String C21 = "C21";
+  public static final String C22 = "C22";
+  public static final String C23 = "C23";
+  public static final String C24 = "C24";
+  public static final String C25 = "C25";
+  public static final String C26 = "C26";  
+  
+  public static final String C31 = "C31";
+  public static final String C32 = "C32";
+  public static final String C33 = "C33";
+  public static final String C34 = "C34";
+  public static final String C35 = "C35";
+  public static final String C36 = "C36";
+  
+  public static final String C41 = "C41";
+  public static final String C42 = "C42";
+  public static final String C43 = "C43";
+  public static final String C44 = "C44";
+  public static final String C45 = "C45";
+  public static final String C46 = "C46";
+  
+  public static final String C51 = "C51";
+  public static final String C52 = "C52";
+  public static final String C53 = "C53";
+  public static final String C54 = "C54";
+  public static final String C55 = "C55";
+  public static final String C56 = "C56";
+  
+  public static final String C61 = "C61";
+  public static final String C62 = "C62";
+  public static final String C63 = "C63";
+  public static final String C64 = "C64";
+  public static final String C65 = "C65";
+  public static final String C66 = "C66";  
+  
+  
+  
    
 }
