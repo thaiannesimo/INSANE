@@ -320,8 +320,11 @@ public class GFemElement extends ParametricElement {
   public double[] getNodalParametersErrorZZBD(int d) {
 
     double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedomError())];
+    
+    // Reorganizing the incidence:
+    ArrayList<ElementNode> incidence = this.getIncidence();
 
-    ListIterator<ElementNode> nodes = elm.getIncidence().listIterator();
+    ListIterator<ElementNode> nodes = incidence.listIterator();
     int j = 0;
 
     while (nodes.hasNext()) {
@@ -1649,6 +1652,66 @@ public class GFemElement extends ParametricElement {
    */
   public IVector getFd(int d, Model model) throws Exception {
     return ((GFemParametric) this.getProblemDriver()).getFd(d, this, model);
+  }
+
+//  /**
+//   * Changes the order of the incidence, according to the order of
+//   * getShapeFunction() from class Q4. The first node is always the one in the
+//   * lower right corner. Used in the ZZ-BD error estimator.
+//   * 
+//   * @author Gabriela Fonseca * @return
+//   */
+//  public ArrayList<ElementNode> reorganizeIncidence() {
+//
+//    ArrayList<ElementNode> oldIncidence = this.getIncidence();
+//
+//    ArrayList<ElementNode> newIncidence = new ArrayList<ElementNode>();
+//
+//    Node firstNode = oldIncidence.get(0);
+//    double yFirstNode = firstNode.getY();
+//
+//    Node secondNode = oldIncidence.get(1);
+//    double ySecondNode = secondNode.getY();
+//
+//    if (yFirstNode > ySecondNode) { // Trocar a ordem
+//
+//      newIncidence.add(oldIncidence.get(1));
+//      newIncidence.add(oldIncidence.get(2));
+//      newIncidence.add(oldIncidence.get(3));
+//      newIncidence.add(oldIncidence.get(0));
+//
+//    } else {
+//      newIncidence = oldIncidence;
+//    }
+//
+//    return newIncidence;
+//
+//  }
+
+  /**
+   * Returns the position of a node in the incidence of this element. Used in
+   * the ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   * @param node
+   * @return
+   */
+  public int getIncidencePosition(Node node) {
+
+    ArrayList<ElementNode> newIncidence = this.getIncidence();
+
+    int position = 0;
+
+    for (int i = 0; i < newIncidence.size(); i++) {
+      Node aux = newIncidence.get(i).getNode();
+      String label = aux.getLabel();
+      if (label == node.getLabel()) {
+        position = i;
+      }
+
+    }
+
+    return position;
   }
 
   public String getDiscontTypeLabel() {

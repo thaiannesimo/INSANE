@@ -1009,16 +1009,19 @@ public class GFemParametric extends SolidMech {
 
     IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
 
-    int numberOfNodes = element.getIncidence().size();
+    // Reorganizing the incidence:
+    ArrayList<ElementNode> incidence = element.getIncidence();
+
+    int numberOfNodes = incidence.size();
 
     // Auxiliary variables for the block-diagonal matrix
-    int nodePosition = 0;
+    int nodePositionInAd = 0;
     int aux = 0;
 
     for (int contNode = 0; contNode < numberOfNodes; contNode++) {
 
-      Node node = element.getIncidence().get(contNode).getNode(); // current
-                                                                  // node
+      Node node = incidence.get(contNode).getNode(); // current
+                                                        // node
 
       ArrayList<Element> cloud = this.getNodeCloud(node, model);
 
@@ -1049,8 +1052,14 @@ public class GFemParametric extends SolidMech {
             // Natural coordinates in cloudElement (father):
             double[] naturalCoordsFather = cloudElement.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
 
+            // Shape Functions (PU) of cloudElement
+            IVector shapePU = cloudElement.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cN);
+
+            // Position of Node "node" in the incidence of "cloudElement":
+            int positionInCloudElement = ((GFemElement) cloudElement).getIncidencePosition(node);
+
             // PU of the current node in the current gauss point:
-            double pU = cloudElement.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cN).getElement(contNode);
+            double pU = shapePU.getElement(positionInCloudElement);
 
             // Getting the branch functions:
 
@@ -1093,7 +1102,7 @@ public class GFemParametric extends SolidMech {
 
                 a = a * weight * jac * integrationFactor * coeff;
 
-                auxAd.setElement(nodePosition + n, nodePosition + m, a);
+                auxAd.setElement(nodePositionInAd + n, nodePositionInAd + m, a);
 
               }
 
@@ -1105,7 +1114,7 @@ public class GFemParametric extends SolidMech {
         }
       }
 
-      nodePosition += (1 + aux); // Moving to the next block
+      nodePositionInAd += (1 + aux); // Moving to the next block
 
     }
 
@@ -1124,20 +1133,23 @@ public class GFemParametric extends SolidMech {
 
     // Size of Ad: no separation in x and y
     IVector finalFdVector = new IVector(element.getNumberOfDegreesOfFreedomError());
+
     GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
 
     IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
 
-    int numberOfNodes = element.getIncidence().size();
+    // Reorganizing the incidence:
+    ArrayList<ElementNode> incidence = element.getIncidence();
+
+    int numberOfNodes = incidence.size();
 
     // Auxiliary variables for the block-diagonal matrix
-    int nodePosition = 0;
+    int nodePositionInAd = 0;
     int aux = 0;
 
     for (int contNode = 0; contNode < numberOfNodes; contNode++) {
 
-      Node node = element.getIncidence().get(contNode).getNode(); // current
-                                                                  // node
+      Node node = incidence.get(contNode).getNode(); // current node
 
       ArrayList<Element> cloud = this.getNodeCloud(node, model);
 
@@ -1168,14 +1180,20 @@ public class GFemParametric extends SolidMech {
             // Natural coordinates in cloudElement (father):
             double[] naturalCoordsFather = cloudElement.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
 
+            // Shape Functions (PU) of cloudElement
+            IVector shapePU = cloudElement.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cN);
+
+            // Position of Node "node" in the incidence of "cloudElement":
+            int positionInCloudElement = ((GFemElement) cloudElement).getIncidencePosition(node);
+
             // PU of the current node in the current gauss point:
-            double pU = cloudElement.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cN).getElement(contNode);
+            double pU = shapePU.getElement(positionInCloudElement);
 
             // Stress component at the current gauss point: obtained in
             // localCloudElement (the son)
             IVector stresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
 
-            double sigma_d = stresses.getElement(d-1);
+            double sigma_d = stresses.getElement(d - 1);
 
             // Getting the branch functions:
 
@@ -1216,7 +1234,7 @@ public class GFemParametric extends SolidMech {
 
               f = f * weight * jac * integrationFactor * coeff;
 
-              auxFd.setElement(nodePosition + m, f);
+              auxFd.setElement(nodePositionInAd + m, f);
 
               aux = m;
             }
@@ -1226,7 +1244,7 @@ public class GFemParametric extends SolidMech {
         }
       }
 
-      nodePosition += (1 + aux); // Moving to the next block
+      nodePositionInAd += (1 + aux); // Moving to the next block
 
     }
 

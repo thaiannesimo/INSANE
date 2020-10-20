@@ -78,67 +78,71 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   @Override
   public void execute() {
-    
+
     this.solveGlobalProblem();
     sendMessage();
 
-//    long startTime = System.currentTimeMillis();
-//
-//    // Solution considering a fixed local problem:
-//    if (!this.isAdaptiveLocalModel()) {
-//      this.execute2();
-//
-//      // Solution considering an adaptive local problem:
-//    } else {
-//
-//      // Defines the initial crack tip(s) used to build the first local problem:
-//
-//      this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
-//      this.listOfLastPoints.add(this.getInitialSecondPoint());
-//
-//      this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
-//      this.listOfFirstPoints.add(this.getInitialFirstPoint());
-//
-//      // LOOP OVER CRACK PROPAGATION STEPS
-//
-//      for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
-//
-//        this.allkI.clear();
-//        this.allkII.clear();
-//
-//        long parcialStartTime = System.currentTimeMillis();
-//
-//        this.stepNumber = stepNumber;
-//        this.cycleNumber = 0;
-//
-//        System.out.println("\n---------------------------------------------");
-//        System.out.println("----  Crack Propagation Step Number " + (stepNumber + 1) + "   ----");
-//        System.out.println("---------------------------------------------");
-//
-//        // The initial global problem is solved only in the first step of crack
-//        // propagation.
-//        if (stepNumber == 0) {
-//
-//          this.solveGlobalProblem();
-//          sendMessage();
-//
-//        }
-//
-//        // Solves the Global-Local Cycles (until kI convergence):
-//        this.solveGlobalLocalCycles();
-//
-//        // Prepares the solution for the next propagation step:
-//        this.afterLastCycle();
-//
-//        long parcialEndTime = System.currentTimeMillis();
-//        System.out.println("\n Time of Step " + (this.stepNumber + 1) + " (s) = " + (parcialEndTime - parcialStartTime) / 1000);
-//
-//      }
-//
-//      long endTime = System.currentTimeMillis();
-//
-//      System.out.println("\nTotal time (s) = " + (endTime - startTime) / 1000);
-//    }
+    // long startTime = System.currentTimeMillis();
+    //
+    // // Solution considering a fixed local problem:
+    // if (!this.isAdaptiveLocalModel()) {
+    // this.execute2();
+    //
+    // // Solution considering an adaptive local problem:
+    // } else {
+    //
+    // // Defines the initial crack tip(s) used to build the first local
+    // problem:
+    //
+    // this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
+    // this.listOfLastPoints.add(this.getInitialSecondPoint());
+    //
+    // this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
+    // this.listOfFirstPoints.add(this.getInitialFirstPoint());
+    //
+    // // LOOP OVER CRACK PROPAGATION STEPS
+    //
+    // for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps();
+    // stepNumber++) {
+    //
+    // this.allkI.clear();
+    // this.allkII.clear();
+    //
+    // long parcialStartTime = System.currentTimeMillis();
+    //
+    // this.stepNumber = stepNumber;
+    // this.cycleNumber = 0;
+    //
+    // System.out.println("\n---------------------------------------------");
+    // System.out.println("---- Crack Propagation Step Number " + (stepNumber +
+    // 1) + " ----");
+    // System.out.println("---------------------------------------------");
+    //
+    // // The initial global problem is solved only in the first step of crack
+    // // propagation.
+    // if (stepNumber == 0) {
+    //
+    // this.solveGlobalProblem();
+    // sendMessage();
+    //
+    // }
+    //
+    // // Solves the Global-Local Cycles (until kI convergence):
+    // this.solveGlobalLocalCycles();
+    //
+    // // Prepares the solution for the next propagation step:
+    // this.afterLastCycle();
+    //
+    // long parcialEndTime = System.currentTimeMillis();
+    // System.out.println("\n Time of Step " + (this.stepNumber + 1) + " (s) = "
+    // + (parcialEndTime - parcialStartTime) / 1000);
+    //
+    // }
+    //
+    // long endTime = System.currentTimeMillis();
+    //
+    // System.out.println("\nTotal time (s) = " + (endTime - startTime) / 1000);
+    // }
   }
 
   /**

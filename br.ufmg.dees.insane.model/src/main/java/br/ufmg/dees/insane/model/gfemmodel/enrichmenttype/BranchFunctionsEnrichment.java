@@ -76,9 +76,13 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     double theta = geometricCoords.get(1);
 
+    double lambda1 = 0.5;
+    double Q1 = 1 / 3;
+
     // Correcting the value of theta:
 
     theta = theta - this.theta0;
+    
     if (theta > Math.PI) {
       theta = theta - 2 * Math.PI;
     } else if (theta < -Math.PI) {
@@ -88,7 +92,8 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // ---------------- Sigma_11 ---------------------------------
     if (d == 1) {
 
-      double g1_1 = (Math.pow(2*r, -0.5)) * Math.cos(0.5 * theta) * (1 - Math.sin(0.5 * theta) * Math.sin(1.5 * theta));
+
+      double g1_1 = lambda1 * Math.pow(r, lambda1 - 1) * ((2 - Q1 * (lambda1 + 1)) * Math.cos((lambda1 - 1) * theta) - (lambda1 - 1) * Math.cos((lambda1 - 3) * theta));
       g1 = g1_1;
 
     }
@@ -96,14 +101,16 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // ---------------- Sigma_22 ---------------------------------
     else if (d == 2) {
 
-      double g2_1 = (Math.pow(2*r, -0.5)) * Math.cos(0.5 * theta) * (1 + Math.sin(0.5 * theta) * Math.sin(1.5 * theta));
+      double g2_1 = lambda1 * Math.pow(r, lambda1 - 1) * ((2 + Q1 * (lambda1 + 1)) * Math.cos((lambda1 - 1) * theta) + (lambda1 - 1) * Math.cos((lambda1 - 3) * theta));
       g1 = g2_1;
 
     }
     // ---------------- Sigma_12 ---------------------------------
     else if (d == 3) {
 
-      double g3_1 = (Math.pow(2*r, -0.5)) * Math.cos(0.5 * theta) * Math.sin(0.5 * theta) * Math.cos(1.5 * theta); //Rodenas ou Prange?
+      double g3_1 = lambda1 * Math.pow(r, lambda1 - 1) * ( (lambda1 - 1) * Math.sin((lambda1 - 3) * theta) + Q1*(lambda1 + 1) * Math.sin((lambda1 - 1) * theta)); // Rodenas
+                                                                                                                 // ou
+                                                                                                                 // Prange?
       g1 = g3_1;
 
     }
@@ -114,6 +121,9 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
   public double getG2(int d, IVector naturalCoordsInGlobalCoords) {
 
     double g2 = 0.0;
+    
+    double lambda2 = 0.5;
+    double Q2 = -1.0;
 
     double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
 
@@ -122,6 +132,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // Correcting the value of theta:
 
     theta = theta - this.theta0;
+    
     if (theta > Math.PI) {
       theta = theta - 2 * Math.PI;
     } else if (theta < -Math.PI) {
@@ -131,7 +142,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // ---------------- Sigma_11 ---------------------------------
     if (d == 1) {
 
-      double g1_2 = -(Math.pow(2*r, -0.5)) * Math.sin(0.5 * theta) * (2 + Math.cos(0.5 * theta) * Math.cos(1.5 * theta));
+      double g1_2 = lambda2 * Math.pow(r, lambda2 - 1) * ((2 - Q2 * (lambda2 + 1)) * Math.sin((lambda2 - 1) * theta) - (lambda2 - 1) * Math.sin((lambda2 - 3) * theta));
       g2 = g1_2;
 
     }
@@ -139,14 +150,14 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // ---------------- Sigma_22 ---------------------------------
     else if (d == 2) {
 
-      double g2_2 = (Math.pow(2*r, -0.5)) * Math.sin(0.5 * theta) * Math.cos(0.5 * theta) * Math.cos(1.5 * theta);
+      double g2_2 = lambda2 * Math.pow(r, lambda2 - 1) * ((2 + Q2 * (lambda2 + 1)) * Math.sin((lambda2 - 1) * theta) + (lambda2 - 1) * Math.sin((lambda2 - 3) * theta));
       g2 = g2_2;
 
     }
     // ---------------- Sigma_12 ---------------------------------
     else if (d == 3) {
 
-      double g3_2 = (Math.pow(2*r, -0.5)) * Math.cos(0.5 * theta) * (1 - Math.sin(0.5 * theta) * Math.sin(1.5 * theta));
+      double g3_2 = -1.0 * lambda2 * Math.pow(r, lambda2 - 1) * ( (lambda2 - 1) * Math.cos((lambda2 - 3) * theta) + Q2*(lambda2 + 1) * Math.cos((lambda2 - 1) * theta));
 
       g2 = g3_2;
 
@@ -202,7 +213,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
         }
       } else if (lx < 0) {
         if (ly * lx > 0) {
-          theta =  Math.PI + theta; // terceiro quadrante
+          theta = 2 * Math.PI - theta; // terceiro quadrante // GMF
         }
       } else if (lx == 0) {
         if (ly < 0) {
@@ -236,7 +247,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
   public void setTheta0(double theta0) {
     this.theta0 = theta0;
   }
-  
+
   public IPoint3d getCrackTip() {
     return crackTip;
   }
@@ -245,7 +256,6 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     this.crackTip = crackTip;
   }
 
-  
   // END GETTERS AND SETTERS
 
   // BEGIN METHODS FROM THE SUPERCLASS
@@ -428,9 +438,5 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // TODO Auto-generated method stub
 
   }
-
- 
-
-  
 
 } // end class

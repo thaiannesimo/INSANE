@@ -101,6 +101,29 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Init the assembler
     this.initError();
 
+    // for (int i = 0; i < this.getAssembler().getModel().getNodesList().size();
+    // i++) {
+    // Node n = this.getAssembler().getModel().getNodesList().get(i);
+    // System.out.println("\n NÓ: " + n.getLabel());
+    //
+    // ArrayList<EnrichmentType> enrich =
+    // n.getArrayNodeValues(Node.ENRICHMENT_ERROR);
+    //
+    // if (enrich != null) {
+    // for (int a = 0; a < enrich.size(); a++) {
+    // System.out.println(enrich.get(a).getLabel());
+    // }
+    // }
+    //
+    // // StringPointValues spv = (StringPointValues)
+    // // n.getNodeValues(Node.DOF_LABELS_ERROR);
+    // //
+    // // for(int j = 0; j < spv.getSize(); j++) {
+    // // System.out.println(spv.getPointValue(j));
+    // // }
+    //
+    // }
+
     // Calculating the nodal parameters:
 
     System.out.println("\n Calculating nodal parameters for d=1 \n");
@@ -118,17 +141,19 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     for (Element element : this.getAssembler().getModel().getElementsList()) {
 
       double e = this.getEnergyNormError((GFemElement) element);
-//      System.out.println("\n Error in element " + element.getLabel() + " = " + e);
-      System.out.println( e);
+      System.out.println("\n Error in element " + element.getLabel() + " = " + e);
 
+      double e2 = e * e;
 
       // Adding the contribution of each element
-      globalError += e;
+      globalError += e2;
 
     }
 
+    double globalErrorNorm = Math.sqrt(globalError);
+
     // Prints the global error
-    System.out.println("\n GLOBAL ERROR = " + globalError);
+    System.out.println("\n GLOBAL ERROR = " + globalErrorNorm);
   }
 
   /**
@@ -193,7 +218,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   @Override
   public double getEnergyNormError(GFemElement element) throws Exception {
 
-    double energyNormError = 0.0;
+    double energyError = 0.0;
 
     GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
 
@@ -222,7 +247,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         // 1) Getting the GFEM stresses:
 
         IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon); // filho
-
         // 2) Getting the recovered stresses:
 
         double recoveredSigma11 = this.getRecoveredStressComponentAtGaussPoint(element, naturalCoordsFather, cartesianCoords, 1);
@@ -276,11 +300,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
         tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
 
-        energyNormError += tempEnergyNormError;
+        energyError += tempEnergyNormError;
 
       }
 
     }
+
+    double energyNormError = Math.sqrt(energyError);
 
     return energyNormError;
   }
@@ -307,7 +333,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   /**
    * Returns the shape function for the recovered stresses, evaluated at the
-   * gauss point.
+   * gauss point. Follows the incidence of the element.
    * 
    * @author Gabriela Fonseca
    */
@@ -317,13 +343,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
 
+    // Reorganizing the incidence:
     ArrayList<ElementNode> incidence = element.getIncidence();
+
     int numberOfNodes = incidence.size();
 
     double pU = 0.0;
 
     int aux = 0;
-
     for (int contNode = 0; contNode < numberOfNodes; contNode++) {
 
       Node node = incidence.get(contNode).getNode();
@@ -360,9 +387,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       for (int m = 0; m < g.size(); m++) {
         double auxShape = pU * g.get(m);
 
-        shapeFunctionVector.setElement(aux + m, auxShape);
+        shapeFunctionVector.setElement(aux, auxShape);
 
-        aux = 1 + m;
+        aux++;
       }
 
     }
@@ -386,76 +413,79 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // All the crack segments:
     ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = model.getDiscontinuitiesNewLefmCrack();
 
-    // The last crack segment (contains the tip) // GMF: CONSIDERANDO TRINCA QUE
-    // CRESCE EM UMA PONTA APENAS!
-    NewLefmCrackGrowthByGfem tipSegment = listOfCracks.get(listOfCracks.size() - 1);
+    if (!listOfCracks.isEmpty()) {
 
-    BranchFunctionsEnrichment branchFunctions = new BranchFunctionsEnrichment();
+      // The last crack segment (contains the tip) // GMF: CONSIDERANDO TRINCA
+      // QUE
+      // CRESCE EM UMA PONTA APENAS!
+      NewLefmCrackGrowthByGfem tipSegment = listOfCracks.get(listOfCracks.size() - 1);
 
-    branchFunctions.setCrackTip(tipSegment.getLastPoint());
-    branchFunctions.setTheta0(tipSegment.getLastTheta0());
-    branchFunctions.setLabel("BranchFunction");
+      BranchFunctionsEnrichment branchFunctions = new BranchFunctionsEnrichment();
 
-    for (NewLefmCrackGrowthByGfem crack : listOfCracks) {
+      branchFunctions.setCrackTip(tipSegment.getLastPoint());
+      branchFunctions.setTheta0(tipSegment.getLastTheta0());
+      branchFunctions.setLabel("BranchFunction");
 
-      // The nodes to be enriched with branch functions:
-      ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+      for (NewLefmCrackGrowthByGfem crack : listOfCracks) {
 
-      // The nodes previously enriched with the Heaviside function:
-      ArrayList<Node> nodesEnrichedWithHeaviside = crack.getEnrichedNodesByHeaviside();
-      if (nodesEnrichedWithHeaviside.size() != 0) {
-        for (Node aux1 : nodesEnrichedWithHeaviside) {
+        // The nodes to be enriched with branch functions:
+        ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
 
-          if (!nodesToBeEnriched.contains(aux1)) {
-            nodesToBeEnriched.add(aux1);
+        // The nodes previously enriched with the Heaviside function:
+        ArrayList<Node> nodesEnrichedWithHeaviside = crack.getEnrichedNodesByHeaviside();
+        if (nodesEnrichedWithHeaviside.size() != 0) {
+          for (Node aux1 : nodesEnrichedWithHeaviside) {
+
+            if (!nodesToBeEnriched.contains(aux1)) {
+              nodesToBeEnriched.add(aux1);
+            }
           }
         }
-      }
 
-      // The nodes previously enriched with crack enrichment functions:
-      ArrayList<Node> nodesEnrichedWithCrackEnr = crack.getEnrichedNodesByCrackEnrLastPoint();
+        // The nodes previously enriched with crack enrichment functions:
+        ArrayList<Node> nodesEnrichedWithCrackEnr = crack.getEnrichedNodesByCrackEnrLastPoint();
 
-      if (nodesEnrichedWithCrackEnr.size() != 0) {
+        if (nodesEnrichedWithCrackEnr.size() != 0) {
 
-        for (Node aux2 : nodesEnrichedWithCrackEnr) {
-          if (!nodesToBeEnriched.contains(aux2)) {
-            nodesToBeEnriched.add(aux2);
+          for (Node aux2 : nodesEnrichedWithCrackEnr) {
+            if (!nodesToBeEnriched.contains(aux2)) {
+              nodesToBeEnriched.add(aux2);
+            }
           }
         }
-      }
 
-      for (Node node : nodesToBeEnriched) {
+        for (Node node : nodesToBeEnriched) {
 
-        // Adds the branch functions:
+          // Adds the branch functions:
 
-        if (node.nodeValuesContainsKey(Node.ENRICHMENT_ERROR)) {
+          if (node.nodeValuesContainsKey(Node.ENRICHMENT_ERROR)) {
 
-          ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
-          newEnrichment.add(branchFunctions);
-          node.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
+            ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+            newEnrichment.add(branchFunctions);
+            node.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
 
-        } else {
-          ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-          enrich.add(branchFunctions);
-          node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+          } else {
+            ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+            enrich.add(branchFunctions);
+            node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+          }
+
+          // Includes DOFLabels
+          if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
+            ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
+            ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
+          } else {
+            StringPointValues spv = new StringPointValues();
+            spv.addPointValue("D0");
+            spv.addPointValue("D1");
+            spv.addPointValue("D2");
+
+            node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+          }
+
         }
-
-        // Includes DOFLabels
-        if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
-          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
-          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
-        } else {
-          StringPointValues spv = new StringPointValues();
-          spv.addPointValue("D0");
-          spv.addPointValue("D1");
-          spv.addPointValue("D2");
-
-          node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
-        }
-
       }
     }
-
   }
 
   // END METHODS

@@ -559,17 +559,21 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
     this.setNodeValues(DOF_LABELS_ERROR, dofLabelsError);
 
-    DoublePointValues nodalParam = new DoublePointValues();
+    DoublePointValues nodalParam1 = new DoublePointValues(); 
+    DoublePointValues nodalParam2 = new DoublePointValues();
+    DoublePointValues nodalParam3 = new DoublePointValues();
 
     IntPointValues equations = new IntPointValues();
     for (int i = 0; i < dofLabelsError.getSize(); i++) {
       equations.addPointValue(0);
-      nodalParam.addPointValue(0.0);
+      nodalParam1.addPointValue(0.0);
+      nodalParam2.addPointValue(0.0);
+      nodalParam3.addPointValue(0.0);
     }
     this.setNodeValues(Node.EQUATIONS_ERROR, equations);
-    this.setNodeValues(Node.NODAL_PARAM_ZZBD_1, nodalParam);
-    this.setNodeValues(Node.NODAL_PARAM_ZZBD_2, nodalParam);
-    this.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam);
+    this.setNodeValues(Node.NODAL_PARAM_ZZBD_1, nodalParam1);
+    this.setNodeValues(Node.NODAL_PARAM_ZZBD_2, nodalParam2);
+    this.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam3);
   }
 
   /**

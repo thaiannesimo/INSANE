@@ -1173,15 +1173,15 @@ public class GFemAssembler extends FemAssembler {
         tempStateVariable.add(x.getElement(node.getNodeValues(Node.EQUATIONS_ERROR).getIntPointValue(i) - 1));
 
       }
-      
-      if(d ==1) {
+
+      if (d == 1) {
         node.getNodeValues(Node.NODAL_PARAM_ZZBD_1).setPointValueAsDouble(tempStateVariable);
-      } else if(d ==2) {
+      } else if (d == 2) {
         node.getNodeValues(Node.NODAL_PARAM_ZZBD_2).setPointValueAsDouble(tempStateVariable);
-      } else if(d==3) {
+      } else if (d == 3) {
         node.getNodeValues(Node.NODAL_PARAM_ZZBD_3).setPointValueAsDouble(tempStateVariable);
       }
-      
+
     }
   }
 

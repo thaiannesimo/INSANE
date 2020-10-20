@@ -88,10 +88,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
   private Assembler assembler;
   private LoadCombination loadCombination;
   private ValueCombination restraintCombination;
-  //BRUNA BEGIN
+  // BRUNA BEGIN
   private double strainEnergy;
-  //BRUNA END
-  
+  // BRUNA END
+
   @Override
   public Assembler getAssembler() {
     return this.assembler;
@@ -248,46 +248,33 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("\nStrain Energy = " + strainEnergy);
         System.out.println("Degrees of freedom = " + ngl);
 
-        // double strainEnergy2 = 0.0;
-        // IMatrix originalDerivedShapeFunction = new IMatrix();
-        // for (int i = 0; i <
-        // this.getAssembler().getModel().getElementsList().size(); i++) {
-        // Element aux =
-        // this.getAssembler().getModel().getElementsList().get(i);
-        // ListIterator<Degeneration> gns =
-        // aux.getDegenerations().listIterator();
-        // GFemAnalysisModel analysisModel = (GFemAnalysisModel)
-        // aux.getAnalysisModel();
-        // IMatrix cartesianNodalCoordsMatrix =
-        // aux.getLocalCartesianNodalCoordsMatrix();
-        // EnrichedShape shape = (EnrichedShape) aux.getShape();
-        // double strainEnergyElement = 0;
-        // while (gns.hasNext()) {
-        // Degeneration degeneration = gns.next();
-        // double[] naturalCoords =
-        // degeneration.getRepresentation().getNaturalcoords().toDouble();
-        // originalDerivedShapeFunction =
-        // shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
-        // cartesianNodalCoordsMatrix);
-        // double integrationFactor = analysisModel.getIntegrationFactor(null,
-        // cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-        // double weight = degeneration.getRepresentation().getWeight();
-        // double jac =
-        // analysisModel.getJacobianTransformation(originalDerivedShapeFunction,
-        // cartesianNodalCoordsMatrix);
-        // double coeff = aux.getElmCoefficient();
-        // IVector stresses = aux.getPointDualInternalVariables(naturalCoords);
-        // IVector strains = aux.getPointInternalVariables(naturalCoords);
-        // double u = stresses.getElement(0) * strains.getElement(0) +
-        // stresses.getElement(1) * strains.getElement(1) +
-        // stresses.getElement(2) * strains.getElement(2);
-        // u = u * 0.5 * jac * weight * coeff * integrationFactor;
-        // strainEnergy2 += u;
-        // strainEnergyElement += u;
-        // }
-        // System.out.println( strainEnergyElement);
-        // }
-        //// System.out.println("Strain Energy new = " + strainEnergy2);
+//        double strainEnergy2 = 0.0;
+//        IMatrix originalDerivedShapeFunction = new IMatrix();
+//        for (int i = 0; i < this.getAssembler().getModel().getElementsList().size(); i++) {
+//          Element aux = this.getAssembler().getModel().getElementsList().get(i);
+//          ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+//          GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
+//          IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
+//          EnrichedShape shape = (EnrichedShape) aux.getShape();
+//          double strainEnergyElement = 0;
+//          while (gns.hasNext()) {
+//            Degeneration degeneration = gns.next();
+//            double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+//            originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+//            double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+//            double weight = degeneration.getRepresentation().getWeight();
+//            double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+//            double coeff = aux.getElmCoefficient();
+//            IVector stresses = aux.getPointDualInternalVariables(naturalCoords);
+//            IVector strains = aux.getPointInternalVariables(naturalCoords);
+//            double u = stresses.getElement(0) * strains.getElement(0) + stresses.getElement(1) * strains.getElement(1) + stresses.getElement(2) * strains.getElement(2);
+//            u = u * 0.5 * jac * weight * coeff * integrationFactor;
+//            strainEnergy2 += u;
+//            strainEnergyElement += u;
+//          }
+//          System.out.println(strainEnergyElement);
+//        }
+//        System.out.println("Strain Energy new = " + strainEnergy2);
       }
 
     } else {
@@ -428,12 +415,14 @@ public class SteadyState extends Solution implements Observer, Serializable {
     }
     return despilacement;
   }
-  //BRUNA BEGIN
+
+  // BRUNA BEGIN
   public void setStrainEnergy(double strainEnergy) {
     this.strainEnergy = strainEnergy;
   }
+
   public double getStrainEnergy() {
     return this.strainEnergy;
   }
-  //BRUNA END
+  // BRUNA END
 }
