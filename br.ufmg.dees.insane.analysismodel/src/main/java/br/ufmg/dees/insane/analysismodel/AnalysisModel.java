@@ -131,6 +131,23 @@ public abstract class AnalysisModel implements Serializable {
       IMatrix coords) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  /**
+   * Returns the matrix representing the smoothed internal variables operator of 
+   * a smoothing domain. This method receives as input four matrices, containing 
+   * the shape functions, the smoothed shape functions, the coordinates 
+   * associated to the support nodes of the smoothing domain, and the nodal values 
+   * of the field variables.
+   * @param shapes an instance of the class {@link IMatrix} containing the shape functions of the nodes of the smoothing domain
+   * @param smoothedShapes an instance of the class {@link IMatrix} containing the smoothed shape functions of the nodes of the smoothing domain
+   * @param coords an instance of the class {@link IMatrix} containing the coordinates of the support nodes of the smoothing domain
+   * @param nodalDisplacements an instance of the class {@link IMatrix} containing the nodal values of the field variables
+   * @return an instance of the class {@link IMatrix}
+   */
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, 
+		  IMatrix coords, IMatrix nodalDisplacements) {
+	  throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the matrix of the material properties for the analysis model type.
