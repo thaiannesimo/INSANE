@@ -2749,4 +2749,232 @@ public class HalfEdgeDataStructure implements Serializable {
     }
   }
   
+  /**
+   * This method fills the data structure of a HEDS, based on a list of vertices.
+   * 
+   * @param vertices List of vertices of this face.
+   * @param id Label
+   */
+  public void fillHalfEdgeDataStructureFromFace(LinkedList<Vertex> vertices, String id) {
+    // Declaring and instatianting some variables
+    LinkedList<Edge> edges = this.getEdgesList();
+    LinkedList<Face> faces = this.getFacesList();
+    int i;
+    Edge edge;
+    HalfEdge he;
+    Loop loop = new Loop(id); // the face loop
+
+    // This for creates the edges and half edges and add them to the model.
+    for (i = 0; i < vertices.size(); i++) {
+
+      // Checking if the current vertex is already inside the verticeList.
+      // if (checkVertex(vertices.get(i), this.getVerticesList())) {
+      // Vertex v = (searchVertex(vertices.get(i), this.getVerticesList()));
+      // int cont = vertices.indexOf(vertices.get(i));
+      // vertices.remove(vertices.get(i));
+      // vertices.add(cont, v);
+      // } else {
+      // this.getVerticesList().add(vertices.get(i));
+      // }
+      //
+      // Creating the data structure.
+      if ((i + 1) == vertices.size()) { // last vertex
+
+        // Creating an edge.
+        edge = new Edge(vertices.get(i), vertices.getFirst());
+
+        /*
+         * Checking if the current edge is already inside the edgeList. If the edge already exists,
+         * its rightHalfEdge (which is the internal HE or the HE associated to the face loop), has
+         * already been set.
+         */
+        if (checkEdge(edge.getVStart(), edge.getVEnd(), this.getEdgesList())) {
+
+          /*
+           * Getting the already created edge which is inside the edgeList and setting its
+           * leftHalfEdge.
+           */
+          edge = searchEdge(edge.getVStart(), edge.getVEnd(), this.getEdgesList());
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          edge.setLeftHalfEdge(he);
+
+          // Adding the halfEdge to the loop.
+          loop.getHalfEdgeList().add(he);
+
+        } else { // completely new edge
+
+          /*
+           * If the edge is a new one, create the edge and set it in the edgeList. As we are
+           * creating the current face, the internal half edge (rightHalfEdge) is the HE associated
+           * to the face loop.
+           */
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          edge.setRightHalfEdge(he);
+          loop.getHalfEdgeList().add(he);
+          edges.add(edge);
+        }
+
+      } else { // other vertices
+
+        // Same processes from above.
+        edge = new Edge(vertices.get(i), vertices.get(i + 1));
+
+        if (checkEdge(edge.getVStart(), edge.getVEnd(), this.getEdgesList())) {
+          edge = searchEdge(edge.getVStart(), edge.getVEnd(), this.getEdgesList());
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          edge.setLeftHalfEdge(he);
+          loop.getHalfEdgeList().add(he);
+        } else {
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          edge.setRightHalfEdge(he);
+          loop.getHalfEdgeList().add(he);
+          edges.add(edge);
+        }
+      }
+    }
+    // Creating a face
+    Face face = new Face(id, loop);
+    loop.setFace(face);
+    faces.add(face);
+
+  }
+  
+  /**
+   * Returns the boundary edges within this HalfEdgeDataStructure.
+   * 
+   * @return boundaryEdges List containing the boundary edges.
+   */
+  public ArrayList<Edge> getBoundaryEdges() {
+    // Picking the boundary edges
+    ArrayList<Edge> boundaryEdges = new ArrayList<Edge>();
+    for (int i = 0; i < this.getEdgesList().size(); i++) {
+      Edge edge = this.getEdgesList().get(i);
+      for (int j = 0; j < edge.getHalfEdgesList().size(); j++) {
+        HalfEdge halfEdge = edge.getHalfEdgesList().get(j);
+        Loop loop = halfEdge.getLoop();
+        if (loop == null) {
+          boundaryEdges.add(edge);
+          break;
+        }
+      }
+    }
+    // Ordering the edges
+    ArrayList<Edge> boundaryEdgesInOrder = putEdgesInOrder2(boundaryEdges);
+
+    return boundaryEdgesInOrder;
+  }
+
+  /**
+   * Puts the selected edges in order (clockwise or counter-clockwise). This method is equal to
+   * putEdgesInOrder, but returns the sorted list.
+   * 
+   * @author Humberto Monteiro
+   * @param edgeList A list of edges.
+   * @return The sorted list, if <code>closedPolygon</code> is <code>true</code>; Null object, if
+   *         <code>closedPolygon</code> is <code>false</code>
+   */
+  public ArrayList<Edge> putEdgesInOrder2(ArrayList<Edge> edgeList) {
+    // ----------------------------------------------------------------------
+    // Puts 'edgeList' in order .
+
+    ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+    ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
+    boolean closedPolygon = false;
+
+    Vertex vLast = edgeList.get(0).getVStart();
+    vertexList.add(vLast);
+
+    int maxLoop = edgeList.size();
+
+    for (int i = 0; i < maxLoop; i++) {
+      for (int j = 0; j < edgeList.size(); j++) {
+        Edge ed = edgeList.get(j);
+
+        if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast))) {
+          if (ed.getVStart().equals(vLast)) {
+            vLast = ed.getVEnd();
+          } else {
+            vLast = ed.getVStart();
+          }
+          if (!edgeSortedList.contains(ed)) {
+            edgeSortedList.add(ed);
+          }
+          if (!vertexList.contains(vLast)) {
+            vertexList.add(vLast);
+          }
+        }
+      }
+      if (edgeSortedList.size() == edgeList.size()) {
+        maxLoop = i + 1;
+      }
+    }
+
+    // ----------------------------------------------------------------------
+    closedPolygon = false;
+
+    if (edgeSortedList.size() == 2) {
+      // Verifies if the edges form a closed polygon.
+      Edge edFirst = edgeSortedList.get(0);
+      Edge edLast = edgeSortedList.get(1);
+
+      Vertex edFirstVi = edFirst.getVStart();
+      Vertex edFirstVf = edFirst.getVEnd();
+      Vertex edLastVi = edLast.getVStart();
+      Vertex edLastVf = edLast.getVEnd();
+
+      if (((edLastVi.equals(edFirstVf)) && (edLastVf.equals(edFirstVi)))
+          || ((edLastVf.equals(edFirstVf)) && (edLastVi.equals(edFirstVi)))) {
+        closedPolygon = true;
+      } else {
+        closedPolygon = false;
+      }
+
+      // Makes the list of vertex
+      if (vertexList.size() < edgeList.size() + 1) {
+        vertexList.add(vertexList.get(0));
+      }
+    }
+
+    if (edgeSortedList.size() >= 3) {
+      // Verifies if the edges form a closed polygon.
+      Edge edFirst = edgeSortedList.get(0);
+      Edge edLast = edgeSortedList.get(edgeSortedList.size() - 1);
+      Edge edLast2 = edgeSortedList.get(edgeSortedList.size() - 2);
+
+      Vertex edFirstVi = edFirst.getVStart();
+      Vertex edFirstVf = edFirst.getVEnd();
+      Vertex edLastVi = edLast.getVStart();
+      Vertex edLastVf = edLast.getVEnd();
+      Vertex edLast2Vi = edLast2.getVStart();
+      Vertex edLast2Vf = edLast2.getVEnd();
+
+      if ((edLastVi.equals(edFirstVi)) || (edLastVf.equals(edFirstVi)) || (edLastVi.equals(edFirstVf))
+          || (edLastVf.equals(edFirstVf))) {
+        if ((edLastVi.equals(edLast2Vi)) || (edLastVf.equals(edLast2Vi)) || (edLastVi.equals(edLast2Vf))
+            || (edLastVf.equals(edLast2Vf))) {
+          closedPolygon = true;
+        } else {
+          closedPolygon = false;
+        }
+      } else {
+        closedPolygon = false;
+      }
+
+      // makes the list of vertex
+      if (vertexList.size() < edgeList.size() + 1) {
+        vertexList.add(vertexList.get(0));
+      }
+    }
+
+    if (closedPolygon) {
+      return edgeSortedList;
+    } else {
+      return null;
+    }
+
+  }
+  
+
+
+  
 }
