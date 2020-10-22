@@ -749,7 +749,7 @@ public class NewStressIntensityFactors {
   }
 
   /**
-   * Returns a IVector containing the values of the stress field computed in the
+   * Returns a vector containing the values of the stress field computed in the
    * Gauss point.
    * 
    * @author Gabriela Fonseca

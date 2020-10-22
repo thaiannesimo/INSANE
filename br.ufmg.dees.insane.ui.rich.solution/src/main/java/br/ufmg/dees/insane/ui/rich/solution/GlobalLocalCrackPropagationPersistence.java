@@ -173,7 +173,7 @@ public class GlobalLocalCrackPropagationPersistence {
     IPoint3d firstPoint = new IPoint3d(0.0, 3.5, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 2.356194;
+    double firstTheta = 5.497787;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 

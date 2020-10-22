@@ -78,7 +78,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   @Override
   public void execute() {
-
     this.solveGlobalProblem();
     sendMessage();
 
@@ -296,6 +295,21 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     try {
 
       globalSolution.execute();
+      ArrayList<NewLefmCrackGrowthByGfem> allCracks = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack();
+
+      if (!allCracks.isEmpty()) {
+        NewLefmCrackGrowthByGfem crack = allCracks.get(0);
+
+        crack.calculateStressIntensityFactors();
+
+        // For simplicity, the sifs of the second crack tip will be used for the
+        // convergence analysis
+        // (even for double crack tip):
+        ArrayList<Double> sifs = crack.getSifsSecondCrackTip();
+        System.out.println("KI= " + sifs.get(0));
+        System.out.println("KII= " + sifs.get(1));
+
+      }
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemAssembler) globalAssembler, 1, 1);

@@ -279,12 +279,12 @@ public class NewLefmCrackGrowthByGfem {
       this.stableEnrichmentCrack2LastPoint = new StableEnrichmentType(this.enrichmentCrack2LastPoint);
 
     }
-    
-    //Integration by Bruna Caroline
-    
+
+    // Integration by Bruna Caroline
+
     this.subdivisionIntegration = subdivisionIntegration;
-    
-    this.buildNotch(); //Comentar para rodar global-local
+
+    this.buildNotch(); // Comentar para rodar global-local
 
   }
 
@@ -358,14 +358,12 @@ public class NewLefmCrackGrowthByGfem {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
                 // BRUNA BEGIN
-                if(this.isSubdivisionIntegration()) {
-                 if(ComputationalGeometry.isPointOnPolygon(firstPoint,
-                 elements.get(i).getVertices())){
-                 elements.get(i).setFullyDivided(true);
-                 System.out.println("Set FULLY DIVIDED on element " +
-                 elements.get(i).getLabel());
-                 }
-                // BRUNA END
+                if (this.isSubdivisionIntegration()) {
+                  if (ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())) {
+                    elements.get(i).setFullyDivided(true);
+                    System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+                  }
+                  // BRUNA END
                 }
                 break;
               }
@@ -388,11 +386,10 @@ public class NewLefmCrackGrowthByGfem {
             isLastPointInsideElem = true;
             elemDiscontinuity.add(elements.get(i));
             // BRUNA BEGIN
-            if(this.isSubdivisionIntegration()) {
-             elements.get(i).setCrackTipInside(true);
-             System.out.println("Set CRACK TIP INSIDE on element " +
-             elements.get(i).getLabel());
-            // BRUNA END
+            if (this.isSubdivisionIntegration()) {
+              elements.get(i).setCrackTipInside(true);
+              System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+              // BRUNA END
             }
             break;
           } else {
@@ -408,14 +405,12 @@ public class NewLefmCrackGrowthByGfem {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
                 // BRUNA BEGIN
-                if(this.isSubdivisionIntegration()) {
-                 if(ComputationalGeometry.isPointOnPolygon(lastPoint,
-                 elements.get(i).getVertices())){
-                 elements.get(i).setFullyDivided(true);
-                 System.out.println("Set FULLY DIVIDED on element " +
-                 elements.get(i).getLabel());
-                 }
-                // BRUNA END
+                if (this.isSubdivisionIntegration()) {
+                  if (ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())) {
+                    elements.get(i).setFullyDivided(true);
+                    System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+                  }
+                  // BRUNA END
                 }
                 break;
               }
@@ -440,11 +435,10 @@ public class NewLefmCrackGrowthByGfem {
             if (!elemDiscontinuity.contains(elements.get(i))) {
               elemDiscontinuity.add(elements.get(i));
               // BRUNA BEGIN
-              if(this.isSubdivisionIntegration()) {
-               elements.get(i).setFullyDivided(true);
-               System.out.println("Set FULLY DIVIDED on element " +
-               elements.get(i).getLabel());
-              // BRUNA END
+              if (this.isSubdivisionIntegration()) {
+                elements.get(i).setFullyDivided(true);
+                System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+                // BRUNA END
               }
               break;
             }
@@ -931,31 +925,66 @@ public class NewLefmCrackGrowthByGfem {
 
     for (Element element : this.elemDiscontinuity) {
       if (element.getIncidence().size() == 4) {
-        
-        if(!this.isSubdivisionIntegration()) {
+
+        if (!this.isSubdivisionIntegration()) {
           int[] integrationOrder = { 8, 8, 0 };
           ((ParametricElement) element).setIntegrationOrder(integrationOrder);
-        
+
         } else {
           int[] integrationOrder = { 4, 4, 0 };
-        
-        if (element.isFullyDivided()) {
-          integrationOrder[0] = 12;
-          integrationOrder[1] = 12;
-        }
-        if (element.isCrackTipInside()) {
-          integrationOrder[0] = 24;
-          integrationOrder[1] = 24;
-        }
-        ((ParametricElement) element).setIntegrationOrder(integrationOrder);
-        
+
+          if (element.isFullyDivided()) {
+            integrationOrder[0] = 12;
+            integrationOrder[1] = 12;
+          }
+          if (element.isCrackTipInside()) {
+            integrationOrder[0] = 24;
+            integrationOrder[1] = 24;
+          }
+          ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+
         }
       } else if (element.getIncidence().size() == 3) {
-        
+
         int[] integrationOrder = { 7, 0, 0 };
         ((ParametricElement) element).setIntegrationOrder(integrationOrder);
       }
 
+    }
+
+    // Increasing the enrichment radius to 2*diameter of the crack tip element
+    ArrayList<Element> radiusElements = new ArrayList<Element>();
+    double diameter = this.getDiameter(this.model.getElementsList().get(0)); // For
+                                                                             // an
+                                                                             // uniform
+                                                                             // mesh
+    double radius = 2 * diameter;
+
+    for (Element element : this.model.getElementsList()) {
+
+      for (int i = 0; i < element.getIncidence().size(); i++) {
+
+        double xp = element.getIncidence().get(i).getX();
+        double yp = element.getIncidence().get(i).getY();
+
+        double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) + Math.pow((this.lastPoint.getY() - yp), 2));
+
+        if (rad <= radius) {
+          radiusElements.add(element);
+          break;
+        }
+      }
+    }
+
+    for (Element element : radiusElements) {
+      ArrayList<ElementNode> inc = element.getIncidence();
+      for (int k = 0; k < inc.size(); k++) {
+        Node n = inc.get(k).getNode();
+        if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)) {
+          nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
+        }
+
+      }
     }
 
     // Enriching the nodes.
@@ -1407,7 +1436,9 @@ public class NewLefmCrackGrowthByGfem {
                     firstPointCoords.add(zFirstPoint);
 
                     this.enrichmentCrack1FirstPoint.setCrackTip(firstPointCoords); //
-                    this.enrichmentCrack2FirstPoint.setCrackTip(firstPointCoords);// Checar! GMF 15/10/20
+                    this.enrichmentCrack2FirstPoint.setCrackTip(firstPointCoords);// Checar!
+                                                                                  // GMF
+                                                                                  // 15/10/20
 
                     this.enrichmentCrack1FirstPoint.setTheta0(this.firstTheta0);
                     this.enrichmentCrack1FirstPoint.setTheta0(this.firstTheta0);
@@ -3149,6 +3180,37 @@ public class NewLefmCrackGrowthByGfem {
 
     }
 
+  }
+
+  public double getDiameter(Element e) {
+
+    ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
+
+    IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
+
+    for (int i = 0; i < elemEdges.size(); i++) {
+      coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
+      coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
+    }
+
+    coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
+
+    coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
+
+    double principalDiagonal = 0.0;
+
+    double secondaryDiagonal = 0.0;
+
+    for (int i = 0; i < elemEdges.size(); i++) {
+      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
+      secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
+    }
+
+    double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
+
+    double diameter = Math.sqrt(area);
+
+    return diameter;
   }
 
   // ## BEGIN GETTERS AND SETTERS #

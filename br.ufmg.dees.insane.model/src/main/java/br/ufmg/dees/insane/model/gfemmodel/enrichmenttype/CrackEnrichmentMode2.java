@@ -134,15 +134,15 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
       if (lx > 0) {
         if (ly * lx < 0) {
-          theta = 2 * Math.PI - theta; // quarto quadrante
+          theta = 2 * Math.PI - theta; // 4th quadrant
         }
       } else if (lx < 0) {
         if (ly * lx > 0) {
-          theta =  Math.PI + theta; // terceiro quadrante //pi +theta? GMF 15/10/2020
+          theta =  2 * Math.PI - theta; // 3rd quadrant
         }
       } else if (lx == 0) {
         if (ly < 0) {
-          theta = 3 * Math.PI / 2; // terceiro quadrante
+          theta = 3 * Math.PI / 2; 
         }
       }
     }

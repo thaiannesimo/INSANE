@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
@@ -64,102 +65,217 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
   // BEGIN METHODS
 
-  public double getG1(int d, IVector cartesianCoords) {
+  /**
+   * Returns the function g for mode I.
+   * 
+   * @see "Efficient and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the Stable Generalized/Extended Finite Element Method",
+   *      by Lins et al. 2019
+   * @param d Indentifies the stress component: 1 for sigma_xx, 2 for sigma_yy
+   *          and 3 for sigma_xy
+   * @param cartesianCoords the cartesian coordinates of the gauss point.
+   */
+  public double getG1(int d, IVector cartesianCoords, Node node) {
 
     double g1 = 0.0;
 
-    // calculando duas vezes. corrigir
+    // ArrayList<Double> polarCoordinates =
+    // this.getPolarCoordinates(cartesianCoords);
+    ArrayList<Double> polarCoordinates = this.geometricProperties(cartesianCoords);
 
-    ArrayList<Double> geometricCoords = this.geometricProperties(cartesianCoords);
+    double r = polarCoordinates.get(0);
 
-    double r = geometricCoords.get(0);
-
-    double theta = geometricCoords.get(1);
-
-    double lambda1 = 0.5;
-    double Q1 = 1 / 3;
-
-    // Correcting the value of theta:
+    double theta = polarCoordinates.get(1);
 
     theta = theta - this.theta0;
-    
     if (theta > Math.PI) {
       theta = theta - 2 * Math.PI;
     } else if (theta < -Math.PI) {
       theta = theta + 2 * Math.PI;
     }
 
-    // ---------------- Sigma_11 ---------------------------------
-    if (d == 1) {
+    // Getting the coordinates of the current node:
+    IVector coordinatesNode = new IVector(2);
+    coordinatesNode.setElement(0, node.getX());
+    coordinatesNode.setElement(1, node.getY());
 
+    // ArrayList<Double> polarCoordinatesNode =
+    // this.getPolarCoordinates(coordinatesNode);
+    ArrayList<Double> polarCoordinatesNode = this.geometricProperties(coordinatesNode);
 
-      double g1_1 = lambda1 * Math.pow(r, lambda1 - 1) * ((2 - Q1 * (lambda1 + 1)) * Math.cos((lambda1 - 1) * theta) - (lambda1 - 1) * Math.cos((lambda1 - 3) * theta));
-      g1 = g1_1;
+    double rNode = polarCoordinatesNode.get(0);
+    double thetaNode = polarCoordinatesNode.get(1);
 
+    thetaNode = thetaNode - this.theta0;
+    if (thetaNode > Math.PI) {
+      thetaNode = thetaNode - 2 * Math.PI;
+    } else if (thetaNode < (-Math.PI)) {
+      thetaNode = thetaNode + 2 * Math.PI;
     }
+
+    double lambda1 = 0.5;
+    double Q1 = 1 / 3;
+
+    // ---------------- Sigma_11 ---------------------------------
+
+    double g1_1 = lambda1 * Math.pow(r, lambda1 - 1) * ((2 - Q1 * (lambda1 + 1)) * Math.cos((lambda1 - 1) * theta) - (lambda1 - 1) * Math.cos((lambda1 - 3) * theta));
+    double g1_1_Node = lambda1 * Math.pow(rNode, lambda1 - 1) * ((2 - Q1 * (lambda1 + 1)) * Math.cos((lambda1 - 1) * thetaNode) - (lambda1 - 1) * Math.cos((lambda1 - 3) * thetaNode));
 
     // ---------------- Sigma_22 ---------------------------------
-    else if (d == 2) {
 
-      double g2_1 = lambda1 * Math.pow(r, lambda1 - 1) * ((2 + Q1 * (lambda1 + 1)) * Math.cos((lambda1 - 1) * theta) + (lambda1 - 1) * Math.cos((lambda1 - 3) * theta));
-      g1 = g2_1;
+    double g2_1 = lambda1 * Math.pow(r, lambda1 - 1) * ((2 + Q1 * (lambda1 + 1)) * Math.cos((lambda1 - 1) * theta) + (lambda1 - 1) * Math.cos((lambda1 - 3) * theta));
+    double g2_1_Node = lambda1 * Math.pow(rNode, lambda1 - 1) * ((2 + Q1 * (lambda1 + 1)) * Math.cos((lambda1 - 1) * thetaNode) + (lambda1 - 1) * Math.cos((lambda1 - 3) * thetaNode));
 
-    }
     // ---------------- Sigma_12 ---------------------------------
-    else if (d == 3) {
 
-      double g3_1 = lambda1 * Math.pow(r, lambda1 - 1) * ( (lambda1 - 1) * Math.sin((lambda1 - 3) * theta) + Q1*(lambda1 + 1) * Math.sin((lambda1 - 1) * theta)); // Rodenas
-                                                                                                                 // ou
-                                                                                                                 // Prange?
-      g1 = g3_1;
+    double g3_1 = lambda1 * Math.pow(r, lambda1 - 1) * ((lambda1 - 1) * Math.sin((lambda1 - 3) * theta) + Q1 * (lambda1 + 1) * Math.sin((lambda1 - 1) * theta)); // Rodenas
+    double g3_1_Node = lambda1 * Math.pow(rNode, lambda1 - 1) * ((lambda1 - 1) * Math.sin((lambda1 - 3) * thetaNode) + Q1 * (lambda1 + 1) * Math.sin((lambda1 - 1) * thetaNode)); // Rodenas
+
+    // Stress rotation: from local to global
+    double auxTheta = 2 * Math.PI - theta0;
+
+    double cos2T = Math.cos(2 * auxTheta);
+    double sin2T = Math.sin(2 * auxTheta);
+
+    double sigma_xx = 0.5 * (g1_1 + g2_1) + 0.5 * (g1_1 - g2_1) * cos2T + g3_1 * sin2T;
+    double sigma_xx_Node = 0.5 * (g1_1_Node + g2_1_Node) + 0.5 * (g1_1_Node - g2_1_Node) * cos2T + g3_1_Node * sin2T;
+
+    double sigma_yy = 0.5 * (g1_1 + g2_1) - 0.5 * (g1_1 - g2_1) * cos2T - g3_1 * sin2T;
+    double sigma_yy_Node = 0.5 * (g1_1_Node + g2_1_Node) - 0.5 * (g1_1_Node - g2_1_Node) * cos2T - g3_1_Node * sin2T;
+
+    double sigma_xy = -1.0 * 0.5 * (g1_1 - g2_1) * sin2T + g3_1 * cos2T;
+    double sigma_xy_Node = -1.0 * 0.5 * (g1_1_Node - g2_1_Node) * sin2T + g3_1_Node * cos2T;
+
+    if (d == 1) {
+
+      g1 = sigma_xx;
+
+      if (sigma_xx_Node != 0) {
+        g1 = (g1 / sigma_xx_Node) - 1; // !Normalizing ad make zero on the point
+      }
+
+    } else if (d == 2) {
+
+      g1 = sigma_yy;
+
+      if (sigma_yy_Node != 0) {
+        g1 = (g1 / sigma_yy_Node) - 1; // !Normalizing and making zero in the
+                                       // point
+      }
+    } else if (d == 3) {
+
+      g1 = sigma_xy;
+
+      if (sigma_xy_Node != 0) {
+        g1 = (g1 / sigma_xy_Node) - 1; // !Normalizing ad make zero on the point
+      }
 
     }
 
     return g1;
   }
 
-  public double getG2(int d, IVector naturalCoordsInGlobalCoords) {
+  /**
+   * Returns the function g for mode II.
+   * 
+   * @see "Efficient and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the Stable Generalized/Extended Finite Element Method",
+   *      by Lins et al. 2019
+   * @param d Indentifies the stress component: 1 for sigma_xx, 2 for sigma_yy
+   *          and 3 for sigma_xy
+   * @param cartesianCoords the cartesian coordinates of the gauss point.
+   */
+  public double getG2(int d, IVector cartesianCoords, Node node) {
 
     double g2 = 0.0;
-    
+
     double lambda2 = 0.5;
     double Q2 = -1.0;
 
-    double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
+    // ArrayList<Double> polarCoordinates =
+    // this.getPolarCoordinates(cartesianCoords);
+    ArrayList<Double> polarCoordinates = this.geometricProperties(cartesianCoords);
 
-    double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
+    double r = polarCoordinates.get(0);
 
-    // Correcting the value of theta:
+    double theta = polarCoordinates.get(1);
 
     theta = theta - this.theta0;
-    
     if (theta > Math.PI) {
       theta = theta - 2 * Math.PI;
     } else if (theta < -Math.PI) {
       theta = theta + 2 * Math.PI;
     }
 
-    // ---------------- Sigma_11 ---------------------------------
-    if (d == 1) {
+    // Getting the coordinates of the current node:
+    IVector coordinatesNode = new IVector(2);
+    coordinatesNode.setElement(0, node.getX());
+    coordinatesNode.setElement(1, node.getY());
 
-      double g1_2 = lambda2 * Math.pow(r, lambda2 - 1) * ((2 - Q2 * (lambda2 + 1)) * Math.sin((lambda2 - 1) * theta) - (lambda2 - 1) * Math.sin((lambda2 - 3) * theta));
-      g2 = g1_2;
+    // ArrayList<Double> polarCoordinatesNode =
+    // this.getPolarCoordinates(coordinatesNode);
+    ArrayList<Double> polarCoordinatesNode = this.geometricProperties(coordinatesNode);
 
+    double rNode = polarCoordinatesNode.get(0);
+    double thetaNode = polarCoordinatesNode.get(1);
+
+    thetaNode = thetaNode - this.theta0;
+    if (thetaNode > Math.PI) {
+      thetaNode = thetaNode - 2 * Math.PI;
+    } else if (thetaNode < (-Math.PI)) {
+      thetaNode = thetaNode + 2 * Math.PI;
     }
+
+    // ---------------- Sigma_11 ---------------------------------
+
+    double g1_2 = lambda2 * Math.pow(r, lambda2 - 1) * ((2 - Q2 * (lambda2 + 1)) * Math.sin((lambda2 - 1) * theta) - (lambda2 - 1) * Math.sin((lambda2 - 3) * theta));
+    double g1_2_Node = lambda2 * Math.pow(rNode, lambda2 - 1) * ((2 - Q2 * (lambda2 + 1)) * Math.sin((lambda2 - 1) * thetaNode) - (lambda2 - 1) * Math.sin((lambda2 - 3) * thetaNode));
 
     // ---------------- Sigma_22 ---------------------------------
-    else if (d == 2) {
 
-      double g2_2 = lambda2 * Math.pow(r, lambda2 - 1) * ((2 + Q2 * (lambda2 + 1)) * Math.sin((lambda2 - 1) * theta) + (lambda2 - 1) * Math.sin((lambda2 - 3) * theta));
-      g2 = g2_2;
-
-    }
+    double g2_2 = lambda2 * Math.pow(r, lambda2 - 1) * ((2 + Q2 * (lambda2 + 1)) * Math.sin((lambda2 - 1) * theta) + (lambda2 - 1) * Math.sin((lambda2 - 3) * theta));
+    double g2_2_Node = lambda2 * Math.pow(rNode, lambda2 - 1) * ((2 + Q2 * (lambda2 + 1)) * Math.sin((lambda2 - 1) * thetaNode) + (lambda2 - 1) * Math.sin((lambda2 - 3) * thetaNode));
     // ---------------- Sigma_12 ---------------------------------
-    else if (d == 3) {
 
-      double g3_2 = -1.0 * lambda2 * Math.pow(r, lambda2 - 1) * ( (lambda2 - 1) * Math.cos((lambda2 - 3) * theta) + Q2*(lambda2 + 1) * Math.cos((lambda2 - 1) * theta));
+    double g3_2 = -1.0 * lambda2 * Math.pow(r, lambda2 - 1) * ((lambda2 - 1) * Math.cos((lambda2 - 3) * theta) + Q2 * (lambda2 + 1) * Math.cos((lambda2 - 1) * theta));
+    double g3_2_Node = -1.0 * lambda2 * Math.pow(rNode, lambda2 - 1) * ((lambda2 - 1) * Math.cos((lambda2 - 3) * thetaNode) + Q2 * (lambda2 + 1) * Math.cos((lambda2 - 1) * thetaNode));
 
-      g2 = g3_2;
+    // Stress rotation: from local to global
+    double auxTheta = 2 * Math.PI - theta0;
+
+    double cos2T = Math.cos(2 * auxTheta);
+    double sin2T = Math.sin(2 * auxTheta);
+
+    double sigma_xx = 0.5 * (g1_2 + g2_2) + 0.5 * (g1_2 - g2_2) * cos2T + g3_2 * sin2T;
+    double sigma_xx_Node = 0.5 * (g1_2_Node + g2_2_Node) + 0.5 * (g1_2_Node - g2_2_Node) * cos2T + g3_2_Node * sin2T;
+
+    double sigma_yy = 0.5 * (g1_2 + g2_2) - 0.5 * (g1_2 - g2_2) * cos2T - g3_2 * sin2T;
+    double sigma_yy_Node = 0.5 * (g1_2_Node + g2_2_Node) - 0.5 * (g1_2_Node - g2_2_Node) * cos2T - g3_2_Node * sin2T;
+
+    double sigma_xy = -1.0 * 0.5 * (g1_2 - g2_2) * sin2T + g3_2 * cos2T;
+    double sigma_xy_Node = -1.0 * 0.5 * (g1_2_Node - g2_2_Node) * sin2T + g3_2_Node * cos2T;
+
+    if (d == 1) {
+
+      g2 = sigma_xx;
+
+      if (sigma_xx_Node != 0) {
+        g2 = (g2 / sigma_xx_Node) - 1; // !Normalizing ad make zero on the point
+      }
+
+    } else if (d == 2) {
+
+      g2 = sigma_yy;
+
+      if (sigma_yy_Node != 0) {
+        g2 = (g2 / sigma_yy_Node) - 1; // !Normalizing and making zero in the
+                                       // point
+      }
+    } else if (d == 3) {
+
+      g2 = sigma_xy;
+
+      if (sigma_xy_Node != 0) {
+        g2 = (g2 / sigma_xy_Node) - 1; // !Normalizing ad make zero on the point
+      }
 
     }
 
@@ -175,10 +291,59 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
   }
 
   /**
-   * Returns the polar coordinates of the vector. Method from
-   * CrackEnrichmentMode1 class.
+   * Returns the polar coordinates of the vector. See Appendix A of the phd
+   * thesis of Rafael Marques Lins.
    * 
-   * @param coordinates vector in global cartesian coordinates
+   * @author Gabriela Fonseca
+   * @param cartesianCoordinates vector in global cartesian coordinates
+   */
+  public ArrayList<Double> getPolarCoordinates(IVector cartesianCoordinates) {
+
+    double Xp = cartesianCoordinates.getElement(0);
+    double Yp = cartesianCoordinates.getElement(1);
+
+    double cosTheta0 = Math.cos(this.getTheta0());
+    double sinTheta0 = Math.sin(this.getTheta0());
+
+    double XcrackTip = crackTip.getX();
+    double YcrackTip = crackTip.getY();
+
+    // 1) Local coordinates x and y from global coordinates X and Y:
+
+    double xp = (Xp - XcrackTip) * cosTheta0 + (Yp - YcrackTip) * sinTheta0;
+    double yp = -(Xp - XcrackTip) * sinTheta0 + (Yp - YcrackTip) * cosTheta0;
+
+    // 2) Polar coordinates r and theta from local coordinates x and y:
+
+    double r = Math.sqrt(Math.pow(xp, 2) + Math.pow(yp, 2));
+
+    double theta = Math.acos(xp / r);
+
+    // Correcting theta in the 3rd and 4th quadrants:
+
+    if (xp < 0 & yp < 0) { // 3rd quadrant
+
+      theta = 2 * Math.PI - theta;
+
+    } else if (xp > 0 & yp < 0) { // 4th quadrant
+
+      theta = 2 * Math.PI - theta;
+
+    } else if (Math.abs(xp) < 1E-9 & yp < 0) {
+
+      theta = 3 * Math.PI / 2;
+    }
+
+    // Storing r and theta
+    ArrayList<Double> polarCoords = new ArrayList<Double>();
+    polarCoords.add(r);
+    polarCoords.add(theta);
+
+    return polarCoords;
+  }
+
+  /**
+   * Returns the polar coordinates (with origin at the crack tip) of the point.
    */
   public ArrayList<Double> geometricProperties(IVector coordinates) {
 
@@ -196,6 +361,15 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     lx = a - x0;
     ly = b - y0;
 
+    // if (Math.abs(Math.abs(lx) - Math.abs(ly)) < 1E-10) {
+    // if (ly >= 0) {
+    // lx = Math.abs(lx);
+    // } else {
+    // lx = -Math.abs(lx);
+    // }
+    // //ly = lx;
+    // }
+
     double temp = Math.pow(lx, 2) + Math.pow(ly, 2);
     r = Math.sqrt(temp);
 
@@ -209,15 +383,15 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
       if (lx > 0) {
         if (ly * lx < 0) {
-          theta = 2 * Math.PI - theta; // quarto quadrante
+          theta = 2 * Math.PI - theta; // 4th quadrant
         }
       } else if (lx < 0) {
         if (ly * lx > 0) {
-          theta = 2 * Math.PI - theta; // terceiro quadrante // GMF
+          theta = 2 * Math.PI - theta; // 3rd quadrant
         }
       } else if (lx == 0) {
         if (ly < 0) {
-          theta = 3 * Math.PI / 2; // terceiro quadrante
+          theta = 3 * Math.PI / 2;
         }
       }
     }

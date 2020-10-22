@@ -992,41 +992,73 @@ public class GFemAssembler extends FemAssembler {
     }
   }
 
-  /**
-   * Returns the global Ãd matrix of the ZZ-BD error estimator. See "Efficient
-   * and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for
-   * the Stable Generalized/Extended Finite Element Method", by Lins et al.
-   * (2019)
-   * 
-   * @author Gabriela Fonseca
-   * @param d 1 for Sigma_xx, 2 for Sigma_yy, 3 for Sigma_xy
-   * @return global matrix Ãd
-   * @throws Exception
-   */
+//  /**
+//   * Returns the global Ãd matrix of the ZZ-BD error estimator. See "Efficient
+//   * and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for
+//   * the Stable Generalized/Extended Finite Element Method", by Lins et al.
+//   * (2019)
+//   * 
+//   * @author Gabriela Fonseca
+//   * @param d 1 for Sigma_xx, 2 for Sigma_yy, 3 for Sigma_xy
+//   * @return global matrix Ãd
+//   * @throws Exception
+//   */
+//  public IMatrix getAdElement(int d) throws Exception {
+//
+//    IMatrix aD = new IMatrix(this.getSizeOfXerror(), this.getSizeOfXerror());
+//
+//    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+//
+//    while (elements.hasNext()) {
+//
+//      GFemElement element = (GFemElement) elements.next();
+//
+//      int dofsError = element.getNumberOfDegreesOfFreedomError();
+//
+//      IMatrix elmAd = element.getAd(d, this.getModel());
+//
+//      int[] equations = this.getElementEquationsError(element);
+//
+//      // Adding elements' Ad matrix to model's Ad matrix
+//      for (int i = 0; i < dofsError; i++) {
+//        for (int j = 0; j < dofsError; j++) {
+//
+//          int a = equations[i];
+//          int b = equations[j];
+//
+//          aD.setElement(a - 1, b - 1, aD.getElement(a - 1, b - 1) + elmAd.getElement(i, j));
+//
+//        }
+//      }
+//    }
+//
+//    return (aD);
+//  }
+
   public IMatrix getAd(int d) throws Exception {
 
     IMatrix aD = new IMatrix(this.getSizeOfXerror(), this.getSizeOfXerror());
 
-    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 
-    while (elements.hasNext()) {
+    while (nodes.hasNext()) { // Loop over the nodes
 
-      GFemElement element = (GFemElement) elements.next();
+      Node node = nodes.next();
 
-      int dofsError = element.getNumberOfDegreesOfFreedomError();
+      int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
 
-      IMatrix elmAd = element.getAd(d, this.getModel());
+      IMatrix nodeAd = node.getAd(d, this.getModel());
 
-      int[] equations = this.getElementEquationsError(element);
+      PointValues equations = node.getNodeValues(Node.EQUATIONS_ERROR);
 
       // Adding elements' Ad matrix to model's Ad matrix
       for (int i = 0; i < dofsError; i++) {
         for (int j = 0; j < dofsError; j++) {
 
-          int a = equations[i];
-          int b = equations[j];
+          int a = equations.getIntPointValue(i);
+          int b = equations.getIntPointValue(j);
 
-          aD.setElement(a - 1, b - 1, aD.getElement(a - 1, b - 1) + elmAd.getElement(i, j));
+          aD.setElement(a - 1, b - 1, aD.getElement(a - 1, b - 1) + nodeAd.getElement(i, j));
 
         }
       }
@@ -1034,7 +1066,7 @@ public class GFemAssembler extends FemAssembler {
 
     return (aD);
   }
-
+  
   /**
    * Returns the global Fd vector of the ZZ-BD error estimator. See "Efficient
    * and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for
@@ -1052,28 +1084,71 @@ public class GFemAssembler extends FemAssembler {
 
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 
-    while (elements.hasNext()) {
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 
-      GFemElement element = (GFemElement) elements.next();
+    while (nodes.hasNext()) { // Loop over the nodes
 
-      int dofsError = element.getNumberOfDegreesOfFreedomError();
+      Node node = nodes.next();
 
-      IVector elmFd = element.getFd(d, this.getModel());
+      int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
 
-      int[] equations = this.getElementEquationsError(element);
+      IVector nodeFd = node.getFd(d, this.getModel());
+
+      PointValues equations = node.getNodeValues(Node.EQUATIONS_ERROR);
 
       // Adding elements' Fd matrix to model's Fd matrix
       for (int j = 0; j < dofsError; j++) {
 
-        int a = equations[j];
+        int a = equations.getIntPointValue(j);
 
-        fD.setElement(a - 1, fD.getElement(a - 1) + elmFd.getElement(j));
+        fD.setElement(a - 1, fD.getElement(a - 1) + nodeFd.getElement(j));
 
       }
     }
 
     return (fD);
   }
+
+
+//  /**
+//   * Returns the global Fd vector of the ZZ-BD error estimator. See "Efficient
+//   * and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for
+//   * the Stable Generalized/Extended Finite Element Method", by Lins et al.
+//   * (2019)
+//   * 
+//   * @author Gabriela Fonseca
+//   * @param d 1 for Sigma_xx, 2 for Sigma_yy, 3 for Sigma_xy
+//   * @return global vector Fd
+//   * @throws Exception
+//   */
+//  public IVector getFdElement(int d) throws Exception {
+//
+//    IVector fD = new IVector(this.getSizeOfXerror());
+//
+//    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+//
+//    while (elements.hasNext()) {
+//
+//      GFemElement element = (GFemElement) elements.next();
+//
+//      int dofsError = element.getNumberOfDegreesOfFreedomError();
+//
+//      IVector elmFd = element.getFd(d, this.getModel());
+//
+//      int[] equations = this.getElementEquationsError(element);
+//
+//      // Adding elements' Fd matrix to model's Fd matrix
+//      for (int j = 0; j < dofsError; j++) {
+//
+//        int a = equations[j];
+//
+//        fD.setElement(a - 1, fD.getElement(a - 1) + elmFd.getElement(j));
+//
+//      }
+//    }
+//
+//    return (fD);
+//  }
 
   /**
    * Numbers the nodes's equations of the model, considering only one degree of
@@ -1090,12 +1165,12 @@ public class GFemAssembler extends FemAssembler {
       Node node = nodesModel.next();
       int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
 
-      node.initError(); // coloca zeros em EQUATIONS_ERROR
       if (node.getNodeValues(Node.EQUATIONS_ERROR).getIntPointValue(0) == 0) {
 
         for (int i = 0; i < dofsError; i++) {
 
           this.setSizeOfXerror(1 + this.getSizeOfXerror());
+
           node.getNodeValues(Node.EQUATIONS_ERROR).setPointValueAsInt(i, this.getSizeOfXerror());
 
         }

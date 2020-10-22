@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
@@ -75,18 +76,34 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     this.d = d;
     this.solverType = solverType;
 
-    // Inits the assembler:
-    // this.initError();
   }
 
   // END CONSTRUCTORS
 
   // BEGIN METHODS
 
+  /**
+   * Init the error calculation.
+   * 
+   * @author Gabriela Fonseca
+   */
   @Override
   public void initError() {
 
     this.enrichWithBranchFunctions();
+
+    // for (Node node : this.getAssembler().getModel().getNodesList()) {
+    // ArrayList<EnrichmentType> enrich =
+    // node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
+    //
+    // if (enrich != null) {
+    // for (int a = 0; a < enrich.size(); a++) {
+    // System.out.println("Node " + node.getLabel() + " " +
+    // enrich.get(a).getLabel());
+    // }
+    // }
+    // }
+
     this.getAssembler().initErrorZZBD();
   }
 
@@ -101,29 +118,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Init the assembler
     this.initError();
 
-    // for (int i = 0; i < this.getAssembler().getModel().getNodesList().size();
-    // i++) {
-    // Node n = this.getAssembler().getModel().getNodesList().get(i);
-    // System.out.println("\n NÓ: " + n.getLabel());
-    //
-    // ArrayList<EnrichmentType> enrich =
-    // n.getArrayNodeValues(Node.ENRICHMENT_ERROR);
-    //
-    // if (enrich != null) {
-    // for (int a = 0; a < enrich.size(); a++) {
-    // System.out.println(enrich.get(a).getLabel());
-    // }
-    // }
-    //
-    // // StringPointValues spv = (StringPointValues)
-    // // n.getNodeValues(Node.DOF_LABELS_ERROR);
-    // //
-    // // for(int j = 0; j < spv.getSize(); j++) {
-    // // System.out.println(spv.getPointValue(j));
-    // // }
-    //
-    // }
-
     // Calculating the nodal parameters:
 
     System.out.println("\n Calculating nodal parameters for d=1 \n");
@@ -135,25 +129,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     System.out.println("\n Calculating nodal parameters for d=3 \n");
     this.getNodalParameters(3);
 
-    double globalError = 0.0;
+    // Calculating the global error in energy norm:
 
-    // Calculating the error in each element:
-    for (Element element : this.getAssembler().getModel().getElementsList()) {
-
-      double e = this.getEnergyNormError((GFemElement) element);
-      System.out.println("\n Error in element " + element.getLabel() + " = " + e);
-
-      double e2 = e * e;
-
-      // Adding the contribution of each element
-      globalError += e2;
-
-    }
-
-    double globalErrorNorm = Math.sqrt(globalError);
-
-    // Prints the global error
-    System.out.println("\n GLOBAL ERROR = " + globalErrorNorm);
+    this.getGlobalEnergyNormError();
   }
 
   /**
@@ -215,6 +193,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   }
 
+  /**
+   * Returns the estimated error in energy norm of the element.
+   * 
+   * @author Gabriela Fonseca
+   */
   @Override
   public double getEnergyNormError(GFemElement element) throws Exception {
 
@@ -248,6 +231,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
         IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon); // filho
         // 2) Getting the recovered stresses:
+        
+        //Corrigir aqui para os elementos filhos no GL 20/10/20
 
         double recoveredSigma11 = this.getRecoveredStressComponentAtGaussPoint(element, naturalCoordsFather, cartesianCoords, 1);
         double recoveredSigma22 = this.getRecoveredStressComponentAtGaussPoint(element, naturalCoordsFather, cartesianCoords, 2);
@@ -281,8 +266,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         // 4) Multiplying by C
 
         IVector diffxD = new IVector(diff.getSize());
-        diffxD.mul(diff, C); // Stores the multiplication in diffxD (Checar o
-                             // método mult de IVector também!)
+        diffxD.mul(diff, C); // Stores the multiplication in diffxD
 
         // Computing the error in energy norm:
 
@@ -292,7 +276,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
         double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
         double weight = degeneration.getRepresentation().getWeight();
-        double jac = analysisModel.getJacobianTransformation(element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, cN), cN);
+        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+            sonElement.getLocalCartesianNodalCoordsMatrix());
         if (element.isRedefined()) {
           jac = 1.0;
         }
@@ -312,7 +297,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   }
 
   /**
-   * Returns the recovered stress component at the gauus point.
+   * Returns the recovered stress component at the gauss point.
    * 
    * @author Gabriela Fonseca
    */
@@ -343,7 +328,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
 
-    // Reorganizing the incidence:
+    // Getting the incidence:
     ArrayList<ElementNode> incidence = element.getIncidence();
 
     int numberOfNodes = incidence.size();
@@ -351,12 +336,16 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double pU = 0.0;
 
     int aux = 0;
+    
+    IVector shapeFunctionAtGaussPoint = element.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cN);
+    
     for (int contNode = 0; contNode < numberOfNodes; contNode++) {
 
+      // Current node
       Node node = incidence.get(contNode).getNode();
 
       // PU of the current node in the current gauss point:
-      pU = element.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cN).getElement(contNode);
+      pU = shapeFunctionAtGaussPoint.getElement(contNode);
 
       // Getting the branch functions:
       ArrayList<EnrichmentType> enrichmentArray = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
@@ -373,8 +362,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
           if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
 
-            g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d, cartesianCoords);
-            g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(d, cartesianCoords);
+            g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d, cartesianCoords, node);
+            g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(d, cartesianCoords, node);
 
             g.add(g1);
             g.add(g2);
@@ -397,10 +386,37 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     return shapeFunctionVector;
   }
 
+  /**
+   * Returns the estimated global error in energy norm.
+   * 
+   * @author Gabriela Fonseca
+   */
   @Override
-  public double getEnergyNormError(Model model) {
-    // TODO Auto-generated method stub
-    return 0;
+  public double getGlobalEnergyNormError() throws Exception {
+
+    double globalError = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : this.getAssembler().getModel().getElementsList()) {
+
+      double e = this.getEnergyNormError((GFemElement) element);
+
+      // Printing the error in each element:
+      System.out.println("\n Error in element " + element.getLabel() + " = " + e);
+
+      double e2 = Math.pow(e, 2);
+
+      // Adding the contribution of each element
+      globalError += e2;
+
+    }
+
+    double globalErrorNorm = Math.sqrt(globalError);
+
+    // Printing the global error
+    System.out.println("\n GLOBAL ERROR = " + globalErrorNorm);
+
+    return globalErrorNorm;
   }
 
   /**
@@ -454,6 +470,50 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           }
         }
 
+//         // Raio de enriquecimento = 2 h:
+//        
+//         ArrayList<Element> radiusElements = new ArrayList<Element>();
+//         double diameter =
+//         this.getDiameter(this.getAssembler().getModel().getElementsList().get(0));
+//         // Diametro
+//         // de
+//         // 1
+//         // elemento
+//         // qualquer
+//         double radius = 2 * diameter;
+//        
+//         for (Element element :
+//         this.getAssembler().getModel().getElementsList()) {
+//        
+//         for (int i = 0; i < element.getIncidence().size(); i++) {
+//        
+//         double xp = element.getIncidence().get(i).getX();
+//         double yp = element.getIncidence().get(i).getY();
+//        
+//         double rad = Math.sqrt(Math.pow((tipSegment.getLastPoint().getX() -
+//         xp), 2) + Math.pow((tipSegment.getLastPoint().getY() - yp), 2));
+//        
+//         if (rad <= radius) {
+//         radiusElements.add(element);
+//         break;
+//         }
+//         }
+//         }
+//        
+//         // Percorre radiusElements:
+//        
+//         for (Element element : radiusElements) {
+//         ArrayList<ElementNode> inc = element.getIncidence();
+//        
+//         for (int k = 0; k < inc.size(); k++) {
+//         Node n = inc.get(k).getNode();
+//         if (!nodesToBeEnriched.contains(n)) {
+//         nodesToBeEnriched.add(n);
+//         }
+//        
+//         }
+//         }
+
         for (Node node : nodesToBeEnriched) {
 
           // Adds the branch functions:
@@ -486,6 +546,43 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         }
       }
     }
+  }
+
+  /**
+   * Returns the diameter of the element
+   * 
+   * @param e
+   * @return
+   */
+  public double getDiameter(Element e) {
+
+    ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
+
+    IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
+
+    for (int i = 0; i < elemEdges.size(); i++) {
+      coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
+      coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
+    }
+
+    coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
+
+    coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
+
+    double principalDiagonal = 0.0;
+
+    double secondaryDiagonal = 0.0;
+
+    for (int i = 0; i < elemEdges.size(); i++) {
+      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
+      secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
+    }
+
+    double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
+
+    double diameter = Math.sqrt(area);
+
+    return diameter;
   }
 
   // END METHODS

@@ -47,6 +47,6 @@ public interface RecoveryBasedErrorEstimator {
   /**
    * Returns the estimated error in the energy norm of the model
    */
-  public abstract double getEnergyNormError(Model model) throws Exception;
+  public abstract double getGlobalEnergyNormError() throws Exception;
 
 }

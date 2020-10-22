@@ -26,11 +26,20 @@
 
 package br.ufmg.dees.insane.model.femmodel.node;
 
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -185,13 +194,22 @@ public class Node extends IPoint3d implements java.io.Serializable {
   /** The possible DOF Labels of this Node, for error calculation. //GMF */
   public static final String DOF_LABELS_ERROR = "DOF_LABELS_ERROR";
 
-  /** The nodal parameters of the ZZ-BD error estimador (stress component sigma_xx) //GMF */
+  /**
+   * The nodal parameters of the ZZ-BD error estimador (stress component
+   * sigma_xx) //GMF
+   */
   public static final String NODAL_PARAM_ZZBD_1 = "NODAL_PARAM_ZZBD_1";
-  
-  /** The nodal parameters of the ZZ-BD error estimador (stress component sigma_yy//GMF */
+
+  /**
+   * The nodal parameters of the ZZ-BD error estimador (stress component
+   * sigma_yy//GMF
+   */
   public static final String NODAL_PARAM_ZZBD_2 = "NODAL_PARAM_ZZBD_2";
-  
-  /** The nodal parameters of the ZZ-BD error estimador (stress component sigma_xy)//GMF */
+
+  /**
+   * The nodal parameters of the ZZ-BD error estimador (stress component
+   * sigma_xy)//GMF
+   */
   public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
 
   /**
@@ -559,7 +577,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
     this.setNodeValues(DOF_LABELS_ERROR, dofLabelsError);
 
-    DoublePointValues nodalParam1 = new DoublePointValues(); 
+    DoublePointValues nodalParam1 = new DoublePointValues();
     DoublePointValues nodalParam2 = new DoublePointValues();
     DoublePointValues nodalParam3 = new DoublePointValues();
 
@@ -574,21 +592,6 @@ public class Node extends IPoint3d implements java.io.Serializable {
     this.setNodeValues(Node.NODAL_PARAM_ZZBD_1, nodalParam1);
     this.setNodeValues(Node.NODAL_PARAM_ZZBD_2, nodalParam2);
     this.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam3);
-  }
-
-  /**
-   * The method initializes the unknown variables of the node, considering the
-   * ZZ-BD error estimator.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public void initError() {
-    int dofsError = this.getNodeValues(DOF_LABELS_ERROR).getSize();
-    IntPointValues equations = new IntPointValues();
-    for (int i = 0; i < dofsError; i++) {
-      equations.addPointValue(0);
-    }
-    this.setNodeValues(Node.EQUATIONS_ERROR, equations);
   }
 
   /**
@@ -667,4 +670,269 @@ public class Node extends IPoint3d implements java.io.Serializable {
   private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
     stream.defaultReadObject();
   }
+
+  /**
+   * Returns the matrix Ãd of the ZZ-BD error estimator. See "Efficient and
+   * Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the
+   * Stable Generalized/Extended Finite Element Method", by Lins et al. (2019)
+   * 
+   * @author Gabriela Fonseca
+   * @param d
+   * @param element
+   * @param model
+   * @return matrix Ãd
+   */
+  public IMatrix getAd(int d, Model model) {
+
+    int numberOfDOFsError = this.getNumberOfDegreesOfFreedomErrorZZBD();
+
+    // Size of Ad: no separation in x and y
+    IMatrix finalBlockAd = new IMatrix(numberOfDOFsError, numberOfDOFsError);
+
+    // Auxiliary variables for the block-diagonal matrix
+    int nodePositionInAd = 0;
+    int aux = 0;
+
+    // The cloud of the current node
+    ArrayList<Element> cloud = this.getNodeCloud(model);
+
+    for (Element cloudElement : cloud) { // integration over the cloud
+
+      // Getting the local elements (for the 3rd step of global-local
+      // analysis)
+
+      ListIterator<GFemElement> le = ((ArrayList<GFemElement>) cloudElement.getElementValues("LOCAL_ELEMENTS")).listIterator();
+      while (le.hasNext()) {
+
+        GFemElement localCloudElement = le.next();
+
+        ListIterator<Degeneration> gns = localCloudElement.getDegenerations().listIterator();
+
+        while (gns.hasNext()) { // Loop over the integration points
+
+          IMatrix auxAd = new IMatrix(numberOfDOFsError, numberOfDOFsError);
+
+          Degeneration degeneration = gns.next();
+
+          // Natural coordinates in localCloudElement (son):
+          double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+          // Cartesian coordinates:
+          IVector cartesianCoords = localCloudElement.getCartesianPointCoords(naturalCoordsSon);
+
+          // Natural coordinates in cloudElement (father):
+          double[] naturalCoordsFather = cloudElement.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+
+          // Shape Functions (PU) of cloudElement
+          IVector shapePU = cloudElement.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cloudElement.getCartesianNodalCoordsMatrix()); // cN
+          // is
+          // not
+          // used
+
+          // Position of Node "node" in the incidence of "cloudElement":
+          int positionInCloudElement = ((GFemElement) cloudElement).getIncidencePosition(this);
+
+          // PU of the current node in the current gauss point:
+          double pU = shapePU.getElement(positionInCloudElement);
+
+          // Getting the branch functions:
+
+          ArrayList<EnrichmentType> enrichmentArray = this.getArrayNodeValues(Node.ENRICHMENT_ERROR);
+
+          ArrayList<Double> g = new ArrayList<Double>();
+          double g0 = 1.0;
+          g.add(g0);
+
+          double g1;
+          double g2;
+
+          if (enrichmentArray != null) {
+            for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
+
+              if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
+
+                g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d, cartesianCoords, this);
+                g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(d, cartesianCoords, this);
+
+                g.add(g1);
+                g.add(g2);
+              }
+            }
+          }
+
+          // Positioning in Ad:
+          for (int n = 0; n < g.size(); n++) {
+            for (int m = 0; m < g.size(); m++) {
+
+              double a = pU * g.get(n) * g.get(m);
+
+              // integration considering the localCloudElement:
+
+              double integrationFactor = localCloudElement.getAnalysisModel().getIntegrationFactor(null, localCloudElement.getCartesianNodalCoordsMatrix(), degeneration.getGeometricProperties());
+              double weight = degeneration.getRepresentation().getWeight();
+              double jac = localCloudElement.getAnalysisModel().getJacobianTransformation(
+                  localCloudElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, localCloudElement.getLocalCartesianNodalCoordsMatrix()),
+                  localCloudElement.getLocalCartesianNodalCoordsMatrix());
+              if (localCloudElement.isRedefined()) {
+                jac = 1.0;
+              }
+              double coeff = localCloudElement.getElmCoefficient();
+
+              a = a * weight * jac * integrationFactor * coeff;
+
+              auxAd.setElement(n, m, a);
+
+            }
+
+          }
+
+          finalBlockAd.add(auxAd);
+        }
+      }
+    }
+
+    return (finalBlockAd);
+  }
+
+  /**
+   * Returns the matrix fd of the ZZ-BD error estimator. See "Efficient and
+   * Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the
+   * Stable Generalized/Extended Finite Element Method", by Lins et al. (2019)
+   * 
+   * @author Gabriela Fonseca
+   * @throws Exception
+   */
+  public IVector getFd(int d, Model model) throws Exception {
+
+    int numberOfDOFsError = this.getNumberOfDegreesOfFreedomErrorZZBD();
+
+    IVector finalFdVector = new IVector(numberOfDOFsError);
+
+    // Auxiliary variables for the block-diagonal matrix
+
+    ArrayList<Element> cloud = this.getNodeCloud(model);
+
+    for (Element cloudElement : cloud) { // integration over the cloud
+
+      // Getting the local elements (for the 3rd step of global-local
+      // analysis)
+
+      ListIterator<GFemElement> le = ((ArrayList<GFemElement>) cloudElement.getElementValues("LOCAL_ELEMENTS")).listIterator();
+      while (le.hasNext()) {
+
+        GFemElement localCloudElement = le.next();
+
+        ListIterator<Degeneration> gns = localCloudElement.getDegenerations().listIterator();
+
+        while (gns.hasNext()) { // Loop over the integration points
+
+          IVector auxFd = new IVector(numberOfDOFsError);
+
+          Degeneration degeneration = gns.next();
+
+          // Natural coordinates in localCloudElement (son):
+          double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+          // Cartesian coordinates:
+          IVector cartesianCoords = localCloudElement.getCartesianPointCoords(naturalCoordsSon);
+
+          // Natural coordinates in cloudElement (father):
+          double[] naturalCoordsFather = cloudElement.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+
+          // Shape Functions (PU) of cloudElement
+          IVector shapePU = cloudElement.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cloudElement.getCartesianNodalCoordsMatrix()); // cN
+          // is
+          // not
+          // used
+
+          // Position of Node "node" in the incidence of "cloudElement":
+          int positionInCloudElement = ((GFemElement) cloudElement).getIncidencePosition(this);
+
+          // PU of the current node in the current gauss point:
+          double pU = shapePU.getElement(positionInCloudElement);
+
+          // Stress component at the current gauss point: obtained in
+          // localCloudElement (the son)
+          IVector stresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
+
+          double sigma_d = stresses.getElement(d - 1);
+
+          // Getting the branch functions:
+
+          ArrayList<EnrichmentType> enrichmentArray = this.getArrayNodeValues(Node.ENRICHMENT_ERROR);
+
+          ArrayList<Double> g = new ArrayList<Double>();
+          double g0 = 1.0;
+          g.add(g0);
+
+          double g1;
+          double g2;
+
+          if (enrichmentArray != null) {
+            for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
+
+              if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
+
+                g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d, cartesianCoords, this);
+                g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(d, cartesianCoords, this);
+
+                g.add(g1);
+                g.add(g2);
+              }
+            }
+          }
+          // Positioning in Fd:
+          for (int m = 0; m < g.size(); m++) {
+
+            double f = pU * sigma_d * g.get(m);
+
+            double integrationFactor = localCloudElement.getAnalysisModel().getIntegrationFactor(null, localCloudElement.getCartesianNodalCoordsMatrix(), degeneration.getGeometricProperties());
+            double weight = degeneration.getRepresentation().getWeight();
+            double jac = localCloudElement.getAnalysisModel().getJacobianTransformation(
+                localCloudElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, localCloudElement.getLocalCartesianNodalCoordsMatrix()),
+                localCloudElement.getLocalCartesianNodalCoordsMatrix());
+            if (localCloudElement.isRedefined()) {
+              jac = 1.0;
+            }
+            double coeff = localCloudElement.getElmCoefficient();
+
+            f = f * weight * jac * integrationFactor * coeff;
+
+            auxFd.setElement(m, f);
+
+          }
+
+          finalFdVector.add(auxFd);
+        }
+      }
+    }
+
+    return (finalFdVector);
+  }
+
+  /**
+   * Given a model and a node, returns the node cloud (all the elements that
+   * contain this node).
+   * 
+   * @author Humberto Monteiro
+   * @param node Some node.
+   * @param model A model.
+   * @return A list with the cloud elements.
+   */
+  public ArrayList<Element> getNodeCloud(Model model) {
+    ArrayList<Element> cloud = new ArrayList<Element>();
+
+    for (Element element : model.getElementsList()) {
+      for (ElementNode elementNode : element.getIncidence()) {
+        // Comparing the node coordinates instead of the labels
+        IPoint3d nodeCoords = elementNode.getNode().getPoint();
+        if (this.getPoint().equals(nodeCoords)) {
+          cloud.add(element);
+
+        }
+      }
+    }
+    return cloud;
+  }
+
 }
