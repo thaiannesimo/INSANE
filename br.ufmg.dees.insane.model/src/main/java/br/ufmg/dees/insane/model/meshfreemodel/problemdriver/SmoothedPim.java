@@ -32,12 +32,13 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
+ * <p>
  * A class representing a solid mechanics problem driver 
  * for smoothed point interpolation methods in a plane 
- * problem.
+ * problem. 
  * 
- * <p>At the moment it works only for plane problems. 
- * //TODO
+ * <p>
+ * //TODO This class should be generalized, since it currently works only for plane problems
  * 
  * @author Lapo Gori
  * @since june 2017

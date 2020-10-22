@@ -33,7 +33,11 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A problem drive for a physically non-linear smoothed PIM model.
+ * A problem driver for a physically nonlinear smoothed PIM model.
+ * 
+ * <p>
+ * //TODO This class should be generalized, since it currently works only for plane problems
+ * 
  * @author Lapo Gori
  * @since october 2017
  *
