@@ -147,24 +147,27 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 					 * Compute the shape functions at the central degeneration of each smoothing domain. 
 					 */
 					Degeneration degeneration = ((SmoothingDomain) currentIntegrationDomain).getDg();
-					IMatrix shapes = shapeFunction.getShapeFunction(degeneration.getRepresentation().getCartesianCoords(), 
-							((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.LOCAL_SUPPORT_DOMAIN)).getNodesList());
+					if (degeneration.getMeshFreeValues().containsKey(Degeneration.LOCAL_SUPPORT_DOMAIN)) {
+						IMatrix shapes = shapeFunction.getShapeFunction(degeneration.getRepresentation().getCartesianCoords(), 
+								((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.LOCAL_SUPPORT_DOMAIN)).getNodesList());
+						System.out.println("shapes");
 
-					/*
-					 * Expanding the matrix containing the shape functions to a matrix 
-					 * with a number of columns equal to the number nodes in the general 
-					 * support domain associated to the smoothing domain.
-					 */
-					SupportDomain generalSupportDomain = (SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
-					SupportDomain localSupportDomain = (SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.LOCAL_SUPPORT_DOMAIN);
-					IMatrix expandedShapes = new IMatrix(1, generalSupportDomain.getNodesList().size());
-					int nodesCounter = 0;
-					for (MeshfreeNode node : localSupportDomain.getNodesList()) {
-						int pos = generalSupportDomain.getNodesList().indexOf(node);
-						shapes.copySubMatrix(0, nodesCounter, shapes.getNumRow(), 1, 0, pos, expandedShapes);
-						nodesCounter++;
-					}					
-					degeneration.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, expandedShapes);
+						/*
+						 * Expanding the matrix containing the shape functions to a matrix 
+						 * with a number of columns equal to the number nodes in the general 
+						 * support domain associated to the smoothing domain.
+						 */
+						SupportDomain generalSupportDomain = (SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+						SupportDomain localSupportDomain = (SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.LOCAL_SUPPORT_DOMAIN);
+						IMatrix expandedShapes = new IMatrix(1, generalSupportDomain.getNodesList().size());
+						int nodesCounter = 0;
+						for (MeshfreeNode node : localSupportDomain.getNodesList()) {
+							int pos = generalSupportDomain.getNodesList().indexOf(node);
+							shapes.copySubMatrix(0, nodesCounter, shapes.getNumRow(), 1, 0, pos, expandedShapes);
+							nodesCounter++;
+						}					
+						degeneration.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, expandedShapes);
+					}
 
 				}//End "run" method
 
@@ -212,7 +215,7 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 		System.out.println("OPERATION SUCCEEDED");
 		System.out.println("Time: " + (endTime - startTime) + " ms"); 
 		System.out.println("----------------------------------------------------");
-		
+
 	}
 
 	/**
@@ -447,11 +450,22 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 					generalSupportDomain.setDegeneration(currentSmoothingDomain.getDg());
 					currentSmoothingDomain.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, generalSupportDomain); 
 					generalSupportDomain.init();
-					
+
+					/////////////////////////////////////////////
 					//Computes the nodes in the local support domain
-					//TODO
-					
-					
+					//TODO 
+					/*
+					 * Create the local support domain with a proper node selection strategy. See how to 
+					 * evaluate the shape functions at this local nodes. The init() method should be called?
+					 */
+//					SupportDomain localSupportDomain = new SupportDomain();
+//					localSupportDomain.setNodesList(generalSupportDomain.getNodesList());
+//					localSupportDomain.setDegeneration(currentSmoothingDomain.getDg());
+//					currentSmoothingDomain.getDg().addMeshFreeValue(Degeneration.LOCAL_SUPPORT_DOMAIN, localSupportDomain);
+					///////////////////////////////////////////
+
+
+
 				}//End run method
 
 				private Runnable setAttributes(SmoothingDomain sd, MeshfreeModel model) {
