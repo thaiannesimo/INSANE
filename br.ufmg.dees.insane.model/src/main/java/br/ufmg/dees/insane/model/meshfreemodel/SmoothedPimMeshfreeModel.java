@@ -131,8 +131,8 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 			}
 		} //End loop over the loadings
 
-		//		this.computeSmoothedInternalVariablesOperators();
-		this.computeSmoothedShapeFunctionsDerivatives();
+				this.computeSmoothedInternalVariablesOperators();
+//		this.computeSmoothedShapeFunctionsDerivatives();
 
 	}
 
@@ -340,6 +340,10 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 		super.initSupportDomains();
 
 		//Init the support domains of the smoothing domains
+		System.out.println("----------------------------------------------------");
+		System.out.println("Selection of the support nodes of the smoothing domains");
+		final long startTime = System.currentTimeMillis();
+		
 		ExecutorService executor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
 		ListIterator<IntegrationDomain> smoothDoms = this.getIntegrationDomains().listIterator();
 		while (smoothDoms.hasNext()) {
@@ -398,6 +402,11 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
+		
+		long endTime = System.currentTimeMillis();
+		System.out.println("OPERATION SUCCEEDED");
+		System.out.println("Time: " + (endTime - startTime) + " ms"); 
+		System.out.println("----------------------------------------------------");
 	}
 
 	//	@Override
