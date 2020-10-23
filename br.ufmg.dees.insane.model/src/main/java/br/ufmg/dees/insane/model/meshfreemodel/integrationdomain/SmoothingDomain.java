@@ -44,162 +44,174 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public abstract class SmoothingDomain extends IntegrationDomain {
 
-  /**
-   * The degeneration associated to this smoothing domain.
-   */
-  private Degeneration dg;
-  /**
-   * The analysis model associated to this smoothing domain.
-   */
-  private AnalysisModel analysisModel;
-  /**
-   * The constitutive model associated to this smoothing domain.
-   */
-  private ConstitutiveModel constitutiveModel;
-  /**
-   * The string for the map values associated to the area of the 
-   * integration cell.
-   */
-  public static final String SMOOTHING_AREA = "SMOOTHING_AREA";
-  /**
-   * The string for the map values associated to the volume of the 
-   * integration cell.
-   */
-  public static final String SMOOTHING_VOLUME = "SMOOTHING_VOLUME";
+	/**
+	 * The degeneration associated to this smoothing domain.
+	 */
+	private Degeneration dg;
+	/**
+	 * The analysis model associated to this smoothing domain.
+	 */
+	private AnalysisModel analysisModel;
+	/**
+	 * The constitutive model associated to this smoothing domain.
+	 */
+	private ConstitutiveModel constitutiveModel;
+	/**
+	 * The string for the map values associated to the area of the 
+	 * integration cell.
+	 */
+	public static final String SMOOTHING_AREA = "SMOOTHING_AREA";
+	/**
+	 * The string for the map values associated to the volume of the 
+	 * integration cell.
+	 */
+	public static final String SMOOTHING_VOLUME = "SMOOTHING_VOLUME";
 
-  public SmoothingDomain() {
-    super();
-  }
+	public SmoothingDomain() {
+		super();
+	}
 
-  public SmoothingDomain(String id) {
-    super(id);
-  }
+	public SmoothingDomain(String id) {
+		super(id);
+	}
 
-  /**
-   * Mount the stiffness matrix of this smoothing domain.
-   * @return the stiffness matrix of this smoothing domain
-   * @throws Exception exception
-   */
-  public IMatrix getC() throws Exception {
-    return ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getC(this);
-  }
+	/**
+	 * Mount the stiffness matrix of this smoothing domain.
+	 * @return the stiffness matrix of this smoothing domain
+	 * @throws Exception exception
+	 */
+	public IMatrix getC() throws Exception {
+		return ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getC(this);
+	}
 
-  /**
-   * Mount the incremental stiffness matrix of this smoothing domain.
-   * @return the stiffness matrix of this smoothing domain
-   * @throws Exception exception
-   */
-  public IMatrix getIncrementalC() throws Exception {
-    return ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getIncrementalC(this);
-  }
+	/**
+	 * Mount the incremental stiffness matrix of this smoothing domain.
+	 * @return the stiffness matrix of this smoothing domain
+	 * @throws Exception exception
+	 */
+	public IMatrix getIncrementalC() throws Exception {
+		return ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getIncrementalC(this);
+	}
 
-  /**
-   * Mount the secant stiffness matrix of this smoothing domain.
-   * @return the stiffness matrix of this smoothing domain
-   * @throws Exception exception
-   */
-  public IMatrix getTotalC() throws Exception {
-    return ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getTotalC(this);
-  }
+	/**
+	 * Mount the secant stiffness matrix of this smoothing domain.
+	 * @return the stiffness matrix of this smoothing domain
+	 * @throws Exception exception
+	 */
+	public IMatrix getTotalC() throws Exception {
+		return ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getTotalC(this);
+	}
 
-  /**
-   * Returns the vector of internal force of this smoothing domain.
-   * @return vector of internal forces
-   * @throws Exception exception
-   */
-  public IVector getF() throws Exception {
-    IVector f = ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getF(this);
-    return f;
-  }
+	/**
+	 * Returns the vector of internal force of this smoothing domain.
+	 * @return vector of internal forces
+	 * @throws Exception exception
+	 */
+	public IVector getF() throws Exception {
+		IVector f = ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getF(this);
+		return f;
+	}
 
-  @Override
-  public void init() {
-    super.init();
-    this.initDegeneration();
-  }
-  
-  /**
-   * Initializes the degeneration of this smoothing domain. 
-   */
-  protected abstract void initDegeneration();
+	@Override
+	public void init() {
+		super.init();
+		this.initDegeneration();
+	}
 
-  /**
-   * Returns the vector of internal variables at the smoothing domain degeneration.
-   * @return the vector of internal variables of the smoothing domain
-   */
-  public IVector getPointInternalVariables() {
-  
-    SupportDomain sd = (SupportDomain) this.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
-    IMatrix smoothedIntVarMatrix = (IMatrix) this.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
-    IVector stateVar = sd.getStateVariables();
-    IVector intVar = smoothedIntVarMatrix.mul(stateVar);
-    return intVar;
-  
-  }
+	/**
+	 * Initializes the degeneration of this smoothing domain. 
+	 */
+	protected abstract void initDegeneration();
 
-  /**
-   * Returns a vector containing the dual internal variables evaluated at the 
-   * degeneration associated to this smoothing domain.
-   * @return a vector of dual internal variables
-   * @throws Exception exception
-   */
-  public IVector getPointDualInternalVariables() throws Exception {
-    return this.dg.mountDualInternalVariableVector(this.getPointInternalVariables());
-  }
+	/**
+	 * Returns the vector of internal variables at the smoothing domain degeneration.
+	 * @return the vector of internal variables of the smoothing domain
+	 */
+	public IVector getPointInternalVariables() {
 
-  /**
-   * Return the degeneration.
-   * @return the degeneration
-   */
-  public Degeneration getDg() {
-    return dg;
-  }
+		SupportDomain generalSupportDomain = (SupportDomain) this.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+		//The shape functions associated to the central degeneration (evaluated for the local support domain)
+		IMatrix shapeFunctions = (IMatrix) this.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
 
-  /**
-   * Set the degeneration.
-   * @param dg the degeneration to set
-   */
-  public void setDg(Degeneration dg) {
-    if (dg instanceof PrescribedDegeneration) {
-      try {
-        this.dg = (Degeneration) ((PrescribedDegeneration) dg).clone();
-      } catch (CloneNotSupportedException exception) {
-        // TODO Auto-generated catch block
-        exception.printStackTrace();
-      }
-    }
-  }
+		//The smoothed shape functions associated to the central degeneration (evaluated for the general support domain)
+		IMatrix smoothedShapeFunctions = (IMatrix) this.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES);
 
-  /**
-   * Returns the analysis model.
-   * @return the analysis model
-   */
-  public AnalysisModel getAnalysisModel() {
-    return analysisModel;
-  }
+		//The coordinates of the nodes of the general support domain
+		IMatrix nodalCoordinates = generalSupportDomain.getLocalCartesianNodalCoordsMatrix();
 
-  /**
-   * Set the analysis model.
-   * @param analysisModel the analysis model to set
-   */
-  public void setAnalysisModel(AnalysisModel analysisModel) {
-    this.analysisModel = analysisModel;
-  }
+		//The smoothed internal variables operator
+		IMatrix smoothedIntVarMatrix = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(
+				shapeFunctions, smoothedShapeFunctions, nodalCoordinates);
 
-  /**
-   * Returns the constitutive model.
-   * @return the constitutive model
-   */
-  public ConstitutiveModel getConstitutiveModel() {
-    return constitutiveModel;
-  }
+		IVector stateVar = generalSupportDomain.getStateVariables();
+		IVector intVar = smoothedIntVarMatrix.mul(stateVar);
+		return intVar;
 
-  /**
-   * Set the constitutive model.
-   * @param constitutiveModel the constitutive model to set
-   */
-  public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
-    this.constitutiveModel = constitutiveModel;
-  }
+	}
+
+	/**
+	 * Returns a vector containing the dual internal variables evaluated at the 
+	 * degeneration associated to this smoothing domain.
+	 * @return a vector of dual internal variables
+	 * @throws Exception exception
+	 */
+	public IVector getPointDualInternalVariables() throws Exception {
+		return this.dg.mountDualInternalVariableVector(this.getPointInternalVariables());
+	}
+
+	/**
+	 * Return the degeneration.
+	 * @return the degeneration
+	 */
+	public Degeneration getDg() {
+		return dg;
+	}
+
+	/**
+	 * Set the degeneration.
+	 * @param dg the degeneration to set
+	 */
+	public void setDg(Degeneration dg) {
+		if (dg instanceof PrescribedDegeneration) {
+			try {
+				this.dg = (Degeneration) ((PrescribedDegeneration) dg).clone();
+			} catch (CloneNotSupportedException exception) {
+				// TODO Auto-generated catch block
+				exception.printStackTrace();
+			}
+		}
+	}
+
+	/**
+	 * Returns the analysis model.
+	 * @return the analysis model
+	 */
+	public AnalysisModel getAnalysisModel() {
+		return analysisModel;
+	}
+
+	/**
+	 * Set the analysis model.
+	 * @param analysisModel the analysis model to set
+	 */
+	public void setAnalysisModel(AnalysisModel analysisModel) {
+		this.analysisModel = analysisModel;
+	}
+
+	/**
+	 * Returns the constitutive model.
+	 * @return the constitutive model
+	 */
+	public ConstitutiveModel getConstitutiveModel() {
+		return constitutiveModel;
+	}
+
+	/**
+	 * Set the constitutive model.
+	 * @param constitutiveModel the constitutive model to set
+	 */
+	public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
+		this.constitutiveModel = constitutiveModel;
+	}
 
 }
