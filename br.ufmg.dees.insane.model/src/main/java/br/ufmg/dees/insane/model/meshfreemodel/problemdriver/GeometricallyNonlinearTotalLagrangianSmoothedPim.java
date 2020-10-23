@@ -76,7 +76,7 @@ public class GeometricallyNonlinearTotalLagrangianSmoothedPim extends SmoothedPi
 		 * internal variables operator must be recalculated each time, since it depend on the current value 
 		 * of the field variables, through the gradient of deformation tensor. 
 		 */
-		IMatrix smoothedB = smoothDom.getAnalysisModel().getSmoothedInternalVariablesOperator(shapes, smoothedShapes, coords, nodalDisplacements);
+//		IMatrix smoothedB = smoothDom.getAnalysisModel().getSmoothedInternalVariablesOperator(shapes, smoothedShapes, coords, nodalDisplacements);
 
 		// TODO Auto-generated method stub
 		return null;
