@@ -150,7 +150,6 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 					if (degeneration.getMeshFreeValues().containsKey(Degeneration.LOCAL_SUPPORT_DOMAIN)) {
 						IMatrix shapes = shapeFunction.getShapeFunction(degeneration.getRepresentation().getCartesianCoords(), 
 								((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.LOCAL_SUPPORT_DOMAIN)).getNodesList());
-						System.out.println("shapes");
 
 						/*
 						 * Expanding the matrix containing the shape functions to a matrix 
@@ -216,6 +215,16 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 		System.out.println("Time: " + (endTime - startTime) + " ms"); 
 		System.out.println("----------------------------------------------------");
 
+	}
+	
+	private class ComputeShapeFunctionsRunnable implements Runnable {
+
+		@Override
+		public void run() {
+			// TODO Auto-generated method stub
+			
+		}
+		
 	}
 
 	/**
