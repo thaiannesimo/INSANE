@@ -133,6 +133,92 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 	}
 
 	/**
+	 * Computes the smoothed derivatives of the shape functions, for each smoothing domain. These smoothed derivatives 
+	 * are stored in the degeneration of the smoothing domain which they are associated to, under the 
+	 * tag "Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES". They are represented in a 
+	 * matrix, with a number of rows equal to the size of the problem, and a number of columns 
+	 * equal to the number of nodes in the general support domain associated to the smoothing domain. The 
+	 * first line contains the smoothed derivatives in the X direction, and so on. 
+	 * 
+	 * During the evaluation of the smoothed derivatives, a matrix of shape functions is also mounted and 
+	 * stored in the degeneration of the smoothing domain, under the tag "Degeneration.MESHFREE_SHAPE_FUNCTIONS". 
+	 * This is a "1 x N" matrix, where N is the number of nodes in the general support domain associated 
+	 * to the smoothing domain. However, not all the N position are filled with shape functions values. The 
+	 * shape functions stored in this matrix are are evaluated for a reduced number of nodes, which are stored in 
+	 * the degeneration of the smoothing domain, under the tag "Degeneration.LOCAL_SUPPORT_DOMAIN". This matrix is 
+	 * used only in problems characterized by internal variables which also are field variables, like axisymmetric, 
+	 * micropolar, and phase-field problems. 
+	 */
+	private void computeSmoothedShapeFunctionsDerivatives() {
+
+		ListIterator<IntegrationDomain> smoothingDomains = this.getIntegrationDomains().listIterator();
+		while (smoothingDomains.hasNext()) {
+
+			SmoothingDomain smoothingDomain = (SmoothingDomain) smoothingDomains.next();
+
+			//The general support domain of the smoothing domain
+			SupportDomain generalSd = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+
+			//Initialization of the general matrices of shape functions and smoothed shape functions
+			IMatrix generalShapeFunctions = new IMatrix(1, generalSd.getNodesList().size());
+			IMatrix generalSmoothedShapeFunctions = new IMatrix(generalSd.getAnalysisModel().getDominion(), generalSd.getNodesList().size());
+
+			for (IntegrationCell integrationCell : smoothingDomain.getIntegrationCells()) {
+				for (Degeneration degeneration : integrationCell.getDegenerations()) {
+
+					SupportDomain supportDomain = (SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+
+					//The shape functions
+					IMatrix shapeFunctions = (IMatrix) supportDomain.getDegeneration().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
+
+					//The components of the outward normal of this integration cell for the smoothing operation.
+					double[] outwardNormal = (double[]) integrationCell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
+
+					//The integration weight of the degeneration associated to the support domain
+					double weight = supportDomain.getDegeneration().getRepresentation().getWeight();
+
+					//The Jacobian of transformation of the integration cell
+					double jac = integrationCell.getJacobianTransformation(supportDomain.getDegeneration());
+
+					/*
+					 * The integration factor associated to the kind of integration cell. 
+					 * Is different from one only for triangular (1/2) and tetrahedral (1/6)
+					 * cells (i.e., the ones that use area or volume coordinates)?
+					 */
+					double coeff = integrationCell.getCoordIntegrationFactor();
+
+					//Evaluation of the matrix of smoothed shape functions
+					IMatrix smoothedShapes = new IMatrix(outwardNormal.length, shapeFunctions.getNumCol());
+					for (int i = 0; i < outwardNormal.length; i++) {
+						for (int j = 0; j < smoothedShapes.getNumCol(); j++) {
+							smoothedShapes.setElement(i, j, outwardNormal[i] * shapeFunctions.getElement(0, j));
+						}
+					}
+					smoothedShapes.scale(weight * jac * coeff);
+
+					/*
+					 * Expanding the matrix containing the smoothed functions to a matrix 
+					 * with a number of columns equal to the number nodes in the general 
+					 * support domain associated to the smoothing domain
+					 */
+					IMatrix aux = new IMatrix(smoothedShapes.getNumRow(), generalSd.getNodesList().size());
+					int nodesCounter = 0;
+					for (MeshfreeNode node : supportDomain.getNodesList()) {
+						int pos = generalSd.getNodesList().indexOf(node);
+						smoothedShapes.copySubMatrix(0, nodesCounter, smoothedShapes.getNumRow(), 1, 0, pos, aux);
+						nodesCounter++;
+					}
+					generalSmoothedShapeFunctions.add(aux);
+				}
+			}
+			double smoothingArea = (double) smoothingDomain.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+			generalSmoothedShapeFunctions.scale(1.0 / smoothingArea);
+			smoothingDomain.getDg().addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES, generalSmoothedShapeFunctions);
+		}//End while loop over the smoothing domains
+
+	}
+
+	/**
 	 * Compute the smoothed internal variables operators.
 	 * smoothing domain.
 	 */
