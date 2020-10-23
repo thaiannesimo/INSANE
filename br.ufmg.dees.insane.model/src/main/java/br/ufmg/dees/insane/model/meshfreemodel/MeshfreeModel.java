@@ -864,13 +864,13 @@ public class MeshfreeModel extends Model {
 
 			Runnable runnable = new Runnable() {
 
-				private IntegrationDomain integrationDomain;
+				private IntegrationDomain currentIntegrationDomain;
 				private MeshfreeModel model;
 
 				@Override
 				public void run() {
 					//Loop over the integration cells of each integration domain
-					ListIterator<IntegrationCell> intCells = integrationDomain.getIntegrationCells().listIterator();
+					ListIterator<IntegrationCell> intCells = currentIntegrationDomain.getIntegrationCells().listIterator();
 //					ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
 					while (intCells.hasNext()) {
 						IntegrationCell intCell = intCells.next();
@@ -891,7 +891,7 @@ public class MeshfreeModel extends Model {
 							//Set the support node inside the degeneration
 							dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
 							//Find the support nodes
-							integrationDomain.getSupportNodesStrategy().findSupportDomain(sd, this.model.getDomainTopology());
+							currentIntegrationDomain.getSupportNodesStrategy().findSupportDomain(sd, this.model.getDomainTopology());
 //							intDom.getSupportNodesStrategy().findSupportDomain(sd, this.model.getDomainTopology());
 							//							this.model.getSupportNodesStrategy(intDom.getSupportNodesStrategy()).findSupportDomain(sd, this.model.domainTopology);
 							//              this.model.supportNodesStrategy.findSupportDomain(sd, this.model.domainTopology);
@@ -903,7 +903,7 @@ public class MeshfreeModel extends Model {
 				}
 
 				private Runnable setAttributes(IntegrationDomain integrationDomain, MeshfreeModel model) {
-					this.integrationDomain = integrationDomain;
+					this.currentIntegrationDomain = integrationDomain;
 					this.model = model;
 					return this;
 				}

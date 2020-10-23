@@ -449,7 +449,7 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 					} //End loop integration cells
 					generalSupportDomain.setDegeneration(currentSmoothingDomain.getDg());
 					currentSmoothingDomain.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, generalSupportDomain); 
-					generalSupportDomain.init();
+//					generalSupportDomain.init();//The init method is already called in the super class
 
 					/////////////////////////////////////////////
 					//Computes the nodes in the local support domain
