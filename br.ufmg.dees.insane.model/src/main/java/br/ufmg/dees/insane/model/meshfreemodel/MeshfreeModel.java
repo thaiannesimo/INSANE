@@ -872,7 +872,8 @@ public class MeshfreeModel extends Model {
 				@Override
 				public void run() {
 					//Loop over the integration cells of each integration domain
-					ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+					ListIterator<IntegrationCell> intCells = integrationDomain.getIntegrationCells().listIterator();
+//					ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
 					while (intCells.hasNext()) {
 						IntegrationCell intCell = intCells.next();
 						//Loop over the integration points of each integration cell
@@ -892,7 +893,8 @@ public class MeshfreeModel extends Model {
 							//Set the support node inside the degeneration
 							dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
 							//Find the support nodes
-							intDom.getSupportNodesStrategy().findSupportDomain(sd, this.model.getDomainTopology());
+							integrationDomain.getSupportNodesStrategy().findSupportDomain(sd, this.model.getDomainTopology());
+//							intDom.getSupportNodesStrategy().findSupportDomain(sd, this.model.getDomainTopology());
 							//							this.model.getSupportNodesStrategy(intDom.getSupportNodesStrategy()).findSupportDomain(sd, this.model.domainTopology);
 							//              this.model.supportNodesStrategy.findSupportDomain(sd, this.model.domainTopology);
 							//Initialization of the support domain
@@ -913,7 +915,7 @@ public class MeshfreeModel extends Model {
 		}
 		executor.shutdown();
 		try {
-			executor.awaitTermination(20, TimeUnit.MINUTES);
+			executor.awaitTermination(Long.MAX_VALUE, TimeUnit.NANOSECONDS);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
