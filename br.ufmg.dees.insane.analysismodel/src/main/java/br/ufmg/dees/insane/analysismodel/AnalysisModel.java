@@ -113,6 +113,7 @@ public abstract class AnalysisModel implements Serializable {
    * @return the matrix representing the transformation between internal
    *         variable and state variable (usually indicated as B)
    */
+  @Deprecated
   public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix coords, double[] outwardNormal, double smoothingArea) {
     throw new UnsupportedOperationException("Operation not supported");
   }
