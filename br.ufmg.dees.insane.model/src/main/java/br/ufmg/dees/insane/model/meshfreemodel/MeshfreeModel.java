@@ -853,8 +853,8 @@ public class MeshfreeModel extends Model {
 	public void initSupportDomains() {
 
 		System.out.println("----------------------------------------------------");
-		System.out.println("Support domains creation and support nodes selection");
-		//    System.out.println("Selection strategy: " + this.supportNodesStrategy.getClass().getSimpleName());
+		System.out.println("Selection of the support nodes of the integration cells");
+//		System.out.println("Support domains creation and support nodes selection");
 		final long startTime = System.currentTimeMillis();
 
 		//Loop over the integration domains

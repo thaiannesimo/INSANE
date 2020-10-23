@@ -39,6 +39,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * A class representing a NS-PIM/NS-RPIM meshfree model.
@@ -128,7 +130,8 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 			}
 		} //End loop over the loadings
 
-		this.computeSmoothedInternalVariablesOperators();
+//		this.computeSmoothedInternalVariablesOperators();
+		this.computeSmoothedShapeFunctionsDerivatives();
 
 	}
 
@@ -222,6 +225,7 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 	 * Compute the smoothed internal variables operators.
 	 * smoothing domain.
 	 */
+	@Deprecated
 	private void computeSmoothedInternalVariablesOperators() {
 
 		ListIterator<IntegrationDomain> smoothingDomains = this.getIntegrationDomains().listIterator();
@@ -331,29 +335,27 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 	@Override
 	public void initSupportDomains() {
 
-		//TODO this method could be embedded in the one of the superclass
-
 		//Init the support domains of the degenerations in the integration cells
 		super.initSupportDomains();
-
+		
 		//Init the support domains of the smoothing domains
+		ExecutorService executor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
 		ListIterator<IntegrationDomain> smoothDoms = this.getIntegrationDomains().listIterator();
-		SmoothingDomain smoothDom;
 		while (smoothDoms.hasNext()) {
 			//The current smoothing domain
-			smoothDom = (SmoothingDomain) smoothDoms.next();
+			SmoothingDomain smoothingDomain = (SmoothingDomain) smoothDoms.next();
 
 			//Initialization of a new support domain
 			SupportDomain sd = new SupportDomain();
 
 			//Set the analysis model, problem driver and constitutive model
-			sd.setAnalysisModel(smoothDom.getAnalysisModel());
+			sd.setAnalysisModel(smoothingDomain.getAnalysisModel());
 			sd.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
 			sd.setProblemDriver(this.getProblemDriver());
-			sd.setConstitutiveModel(smoothDom.getConstitutiveModel());
+			sd.setConstitutiveModel(smoothingDomain.getConstitutiveModel());
 
 			//Fill the nodes list using the support domains of the cells integration points
-			ListIterator<IntegrationCell> integratinCells = smoothDom.getIntegrationCells().listIterator();
+			ListIterator<IntegrationCell> integratinCells = smoothingDomain.getIntegrationCells().listIterator();
 			while (integratinCells.hasNext()) {
 				IntegrationCell integrationCell = integratinCells.next();
 				ListIterator<Degeneration> degenerations = integrationCell.getDegenerations().listIterator();
@@ -370,15 +372,65 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 			} //End loop integration cells
 
 			//Set the degeneration
-			sd.setDegeneration(smoothDom.getDg());
+			sd.setDegeneration(smoothingDomain.getDg());
 			//Set the support node inside the degeneration
-			smoothDom.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd); 
+			smoothingDomain.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd); 
 
 			sd.init();
 
 		} //End loop over the smoothing domains
 
 	}
+	
+//	@Override
+//	public void initSupportDomains() {
+//
+//		//Init the support domains of the degenerations in the integration cells
+//		super.initSupportDomains();
+//
+//		//Init the support domains of the smoothing domains
+//		ListIterator<IntegrationDomain> smoothDoms = this.getIntegrationDomains().listIterator();
+//		SmoothingDomain smoothingDomain;
+//		while (smoothDoms.hasNext()) {
+//			//The current smoothing domain
+//			smoothingDomain = (SmoothingDomain) smoothDoms.next();
+//
+//			//Initialization of a new support domain
+//			SupportDomain sd = new SupportDomain();
+//
+//			//Set the analysis model, problem driver and constitutive model
+//			sd.setAnalysisModel(smoothingDomain.getAnalysisModel());
+//			sd.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
+//			sd.setProblemDriver(this.getProblemDriver());
+//			sd.setConstitutiveModel(smoothingDomain.getConstitutiveModel());
+//
+//			//Fill the nodes list using the support domains of the cells integration points
+//			ListIterator<IntegrationCell> integratinCells = smoothingDomain.getIntegrationCells().listIterator();
+//			while (integratinCells.hasNext()) {
+//				IntegrationCell integrationCell = integratinCells.next();
+//				ListIterator<Degeneration> degenerations = integrationCell.getDegenerations().listIterator();
+//				while (degenerations.hasNext()) {
+//					Degeneration degeneration = degenerations.next();
+//					ListIterator<MeshfreeNode> nodes = ((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList().listIterator();
+//					while (nodes.hasNext()) {
+//						MeshfreeNode node = nodes.next();
+//						if (!(sd.getNodesList().contains(node))) {
+//							sd.addNode(node);
+//						}
+//					} //End loop nodes of support domain 
+//				} //End loop degenerations
+//			} //End loop integration cells
+//
+//			//Set the degeneration
+//			sd.setDegeneration(smoothingDomain.getDg());
+//			//Set the support node inside the degeneration
+//			smoothingDomain.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd); 
+//
+//			sd.init();
+//
+//		} //End loop over the smoothing domains
+//
+//	}
 
 
 
