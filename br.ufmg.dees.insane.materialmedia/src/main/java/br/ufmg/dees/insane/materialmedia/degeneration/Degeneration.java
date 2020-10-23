@@ -93,6 +93,8 @@ public abstract class Degeneration implements Serializable {
 
   public static final String SUPPORT_DOMAIN = "SUPPORT_DOMAIN";
   
+  public static final String LOCAL_SUPPORT_DOMAIN = "LOCAL_SUPPORT_DOMAIN";
+  
   public static final String INTEGRATION_CELL = "INTEGRATION_CELL";
   
   public static final String DOMAIN_VALUE = "DOMAIN_VALUE";
