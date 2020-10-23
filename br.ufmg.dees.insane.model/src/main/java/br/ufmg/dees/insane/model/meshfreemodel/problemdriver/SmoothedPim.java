@@ -57,16 +57,16 @@ public class SmoothedPim extends MeshfreeSolidMech {
 
 		//The general support domain of the smoothing domain
 		SupportDomain generalSupportDomain = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
-		
+
 		//The shape functions associated to the central degeneration (evaluated for the local support domain)
 		IMatrix shapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
-		
+
 		//The smoothed shape functions associated to the central degeneration (evaluated for the general support domain)
 		IMatrix smoothedShapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES);
 
 		//The coordinates of the nodes of the general support domain
 		IMatrix nodalCoordinates = generalSupportDomain.getLocalCartesianNodalCoordsMatrix();
-		
+
 		//The smoothed internal variables operator
 		IMatrix smoothedBMatrix = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(
 				shapeFunctions, smoothedShapeFunctions, nodalCoordinates);
@@ -80,7 +80,7 @@ public class SmoothedPim extends MeshfreeSolidMech {
 
 		//The constitutive matrix
 		IMatrix matrixC = generalSupportDomain.getDegeneration().mountC();
-		
+
 		//The stiffness matrix
 		IMatrix stiffnessMatrix = new IMatrix(generalSupportDomain.getNumberOfDegreesOfFreedom(), generalSupportDomain.getNumberOfDegreesOfFreedom());
 		IMatrix k1 = new IMatrix(generalSupportDomain.getNumberOfDegreesOfFreedom(), matrixC.getNumCol());
