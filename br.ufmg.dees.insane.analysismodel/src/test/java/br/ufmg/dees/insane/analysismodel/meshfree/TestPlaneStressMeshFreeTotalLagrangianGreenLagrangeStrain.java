@@ -9,6 +9,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * @author lapo
@@ -20,7 +21,7 @@ public class TestPlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain {
 	private IMatrix shapes;
 	private IMatrix smoothedShapes;
 	private IMatrix coords;
-	private IMatrix nodalDisplacements;
+	private IVector nodalDisplacements;
 	private final double tolerance = 1E-6;
 	
 	/**
@@ -40,13 +41,13 @@ public class TestPlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain {
 		
 		this.coords = null;
 		
-		this.nodalDisplacements = new IMatrix(3, 2);
-		nodalDisplacements.setElement(0, 0, 3.46490826);
-		nodalDisplacements.setElement(0, 1, 3.08783454);
-		nodalDisplacements.setElement(1, 0, 0.27293688);
-		nodalDisplacements.setElement(1, 1, 3.79097723);
-		nodalDisplacements.setElement(2, 0, 2.74135535);
-		nodalDisplacements.setElement(2, 1, 3.87746540);
+		this.nodalDisplacements = new IVector(6);
+		nodalDisplacements.setElement(0, 3.46490826);
+		nodalDisplacements.setElement(1, 3.08783454);
+		nodalDisplacements.setElement(2, 0.27293688);
+		nodalDisplacements.setElement(3, 3.79097723);
+		nodalDisplacements.setElement(4, 2.74135535);
+		nodalDisplacements.setElement(5, 3.87746540);
 		
 		this.am = new PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain();
 	}
@@ -77,6 +78,43 @@ public class TestPlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain {
 		assertEquals(68.1845384321344, b.getElement(1, 5), this.tolerance);
 		assertEquals(77.0136157664149, b.getElement(2, 4), this.tolerance);
 		assertEquals(158.448231146275, b.getElement(2, 5), this.tolerance);
+		
+	}
+	
+	@Test
+	public void testGetSmoothedInternalVariablesOperator2() {
+		
+		IMatrix phi = am.getSmoothedInternalVariablesOperator(this.shapes, this.smoothedShapes, this.coords);
+		
+		assertEquals(1.85799426947248000, phi.getElement(0, 0), this.tolerance);
+		assertEquals(4.26921280511998000, phi.getElement(1, 0), this.tolerance);
+		assertEquals(0, phi.getElement(2, 0), this.tolerance);
+		assertEquals(0, phi.getElement(3, 0), this.tolerance);
+		
+		assertEquals(0, phi.getElement(0, 1), this.tolerance);
+		assertEquals(0, phi.getElement(1, 1), this.tolerance);
+		assertEquals(1.85799426947248000, phi.getElement(2, 1), this.tolerance);
+		assertEquals(4.26921280511998000, phi.getElement(3, 1), this.tolerance);
+		
+		assertEquals(4.33668461460549000, phi.getElement(0, 2), this.tolerance);
+		assertEquals(5.83470807999800000, phi.getElement(1, 2), this.tolerance);
+		assertEquals(0, phi.getElement(2, 2), this.tolerance);
+		assertEquals(0, phi.getElement(3, 2), this.tolerance);
+		
+		assertEquals(0, phi.getElement(0, 3), this.tolerance);
+		assertEquals(0, phi.getElement(1, 3), this.tolerance);
+		assertEquals(4.33668461460549000, phi.getElement(2, 3), this.tolerance);
+		assertEquals(5.83470807999800000, phi.getElement(3, 3), this.tolerance);
+		
+		assertEquals(2.54475186801193000, phi.getElement(0, 4), this.tolerance);
+		assertEquals(1.63709726827838000, phi.getElement(1, 4), this.tolerance);
+		assertEquals(0, phi.getElement(2, 4), this.tolerance);
+		assertEquals(0, phi.getElement(3, 4), this.tolerance);
+		
+		assertEquals(0, phi.getElement(0, 5), this.tolerance);
+		assertEquals(0, phi.getElement(1, 5), this.tolerance);
+		assertEquals(2.54475186801193000, phi.getElement(2, 5), this.tolerance);
+		assertEquals(1.63709726827838000, phi.getElement(3, 5), this.tolerance);
 		
 	}
 

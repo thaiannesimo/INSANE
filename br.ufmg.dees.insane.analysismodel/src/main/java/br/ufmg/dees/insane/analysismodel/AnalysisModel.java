@@ -142,11 +142,11 @@ public abstract class AnalysisModel implements Serializable {
    * @param shapes an instance of the class {@link IMatrix} containing the shape functions of the nodes of the smoothing domain
    * @param smoothedShapes an instance of the class {@link IMatrix} containing the smoothed shape functions of the nodes of the smoothing domain
    * @param coords an instance of the class {@link IMatrix} containing the coordinates of the support nodes of the smoothing domain
-   * @param nodalDisplacements an instance of the class {@link IMatrix} containing the nodal values of the field variables
+   * @param nodalFieldVariables an instance of the class {@link IVector} containing the nodal values of the field variables
    * @return an instance of the class {@link IMatrix}
    */
   public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, 
-		  IMatrix coords, IMatrix nodalDisplacements) {
+		  IMatrix coords, IVector nodalFieldVariables) {
 	  throw new UnsupportedOperationException("Operation not supported");
   }
 

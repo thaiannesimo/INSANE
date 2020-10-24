@@ -54,32 +54,59 @@ public class GeometricallyNonlinearTotalLagrangianSmoothedPim extends SmoothedPi
 	}
 
 	@Override
-	public IMatrix getIncrementalC(SmoothingDomain sd) throws Exception {
-		IMatrix materialTangentStiffness = this.getMaterialTangentStiffness(sd);
-		IMatrix geometricTangentStiffness = this.getGeometricTangentStiffness(sd);
+	public IMatrix getIncrementalC(SmoothingDomain smoothingDomain) throws Exception {
+		IMatrix materialTangentStiffness = this.getMaterialTangentStiffness(smoothingDomain);
+		IMatrix geometricTangentStiffness = this.getGeometricTangentStiffness(smoothingDomain);
 		materialTangentStiffness.add(geometricTangentStiffness);
 		return materialTangentStiffness;
 	}
 
-	private IMatrix getMaterialTangentStiffness(SmoothingDomain smoothDom) {
+	/**
+	 * 
+	 * @param smoothingDomain
+	 * @return
+	 * @throws Exception
+	 */
+	private IMatrix getMaterialTangentStiffness(SmoothingDomain smoothingDomain) throws Exception {
 		//The general support domain of the smoothing domain
-		SupportDomain generalSd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+		SupportDomain generalSupportDomain = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
 
-		//The shape functions
-		IMatrix shape = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
-		
-		//The smoothed shape functions
-		
-		
-		/*
-		 * The smoothed internal variables operator. Differently from geometrically linear problems, here the smoothed 
-		 * internal variables operator must be recalculated each time, since it depend on the current value 
-		 * of the field variables, through the gradient of deformation tensor. 
-		 */
-//		IMatrix smoothedB = smoothDom.getAnalysisModel().getSmoothedInternalVariablesOperator(shapes, smoothedShapes, coords, nodalDisplacements);
+		//The shape functions associated to the central degeneration (evaluated for the local support domain)
+		IMatrix shapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
 
-		// TODO Auto-generated method stub
-		return null;
+		//The smoothed shape functions associated to the central degeneration (evaluated for the general support domain)
+		IMatrix smoothedShapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(
+				Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES);
+
+		//The coordinates of the nodes of the general support domain
+		IMatrix nodalCoordinates = generalSupportDomain.getLocalCartesianNodalCoordsMatrix();
+
+		//The nodal values of the field variables
+		IVector nodalFieldVariables = generalSupportDomain.getStateVariables();
+
+		//The smoothed internal variables operator
+		IMatrix smoothedBMatrix = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(shapeFunctions, smoothedShapeFunctions, 
+				nodalCoordinates, nodalFieldVariables);
+
+		//The smoothing area
+		double smoothingArea = (double) smoothingDomain.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+
+		//The integration factor
+		double intFactor = generalSupportDomain.getAnalysisModel().getMeshfreeIntegrationFactor(null, 
+				null, generalSupportDomain.getDegeneration().getGeometricProperties());
+
+		//The constitutive matrix
+		IMatrix matrixC = generalSupportDomain.getDegeneration().mountCt();
+
+		//The stiffness matrix
+		IMatrix materialTangentStiffnessMatrix = new IMatrix(generalSupportDomain.getNumberOfDegreesOfFreedom(), 
+				generalSupportDomain.getNumberOfDegreesOfFreedom());
+		IMatrix k1 = new IMatrix(generalSupportDomain.getNumberOfDegreesOfFreedom(), matrixC.getNumCol());
+		k1.mulTransposeLeft(smoothedBMatrix, matrixC);
+		materialTangentStiffnessMatrix.mul(k1, smoothedBMatrix);
+		materialTangentStiffnessMatrix.scale(smoothingArea * intFactor);
+
+		return materialTangentStiffnessMatrix;
 	}
 
 	private IMatrix getGeometricTangentStiffness(SmoothingDomain sd) {

@@ -50,19 +50,19 @@ public class PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain extends Plane
 
 	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = { "E_exx", "E_eyy", "2_E_exy" };
+		String[] dLabels = { "E_xx", "E_yy", "2_E_xy" };
 		return dLabels;
 	}
 
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = { "S_Sxx", "S_Syy", "S_Sxy" };
+		String[] dLabels = { "S_xx", "S_yy", "S_xy" };
 		return dLabels;
 	}
 
 	@Override
 	public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, 
-			IMatrix coords, IMatrix nodalDisplacements) {
+			IMatrix coords, IVector nodalDisplacements) {
 
 		IMatrix b = new IMatrix(3, 2 * smoothedShapes.getNumCol());
 		//defGrad = (F11 F12 F21 F22)
@@ -94,6 +94,76 @@ public class PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain extends Plane
 
 		return b;
 	}
+	
+	/**
+	 * Returns a "4 x (2N)" matrix containing the smoothed derivatives of the shape functions, where 
+	 * "N" is the number of nodes in the current support domain:
+	 * <table>
+	 * <tr>
+	 * <td>PHI<sup>(1)</sup>,1</td>
+	 * <td>0</td>
+	 * <td>PHI<sup>(2)</sup>,1</td>
+	 * <td>0</td>
+	 * <td>...</td>
+	 * <td>...</td>
+	 * </tr>
+	 * <tr>
+	 * <td>PHI<sup>(1)</sup>,2</td>
+	 * <td>0</td>
+	 * <td>PHI<sup>(2)</sup>,2</td>
+	 * <td>0</td>
+	 * <td>...</td>
+	 * <td>...</td>
+	 * </tr>
+	 * <tr>
+	 * <td>0</td>
+	 * <td>PHI<sup>(1)</sup>,1</td>
+	 * <td>0</td>
+	 * <td>PHI<sup>(2)</sup>,1</td>
+	 * <td>0</td>
+	 * <td>...</td>
+	 * </tr>
+	 * <tr>
+	 * <td>0</td>
+	 * <td>PHI<sup>(1)</sup>,2</td>
+	 * <td>0</td>
+	 * <td>PHI<sup>(2)</sup>,2</td>
+	 * <td>0</td>
+	 * <td>...</td>
+	 * </tr> 
+	 * </table> 
+	 * <p>
+	 * Once multiplied with the vector of 
+	 * nodal field variables, this matrix returns a vector containing the smoothed derivatives of 
+	 * the field variables:
+	 * <table>
+	 * <tr>
+	 * <td>u1,1</td>
+	 * </tr>
+	 * <tr>
+	 * <td>u1,2</td>
+	 * </tr>
+	 * <tr>
+	 * <td>u2,1</td>
+	 * </tr>
+	 * <tr>
+	 * <td>u2,2</td>
+	 * </tr> 
+	 * </table> 
+	 */
+	@Override
+	public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, IMatrix coords) {
+		IMatrix smoothedMatrix = new IMatrix(4, 2 * smoothedShapes.getNumCol());
+		
+		for (int nodesCounter = 0; nodesCounter < smoothedShapes.getNumCol(); nodesCounter++) {
+			smoothedMatrix.setElement(0, 2 * nodesCounter, smoothedShapes.getElement(0, nodesCounter));
+			smoothedMatrix.setElement(1, 2 * nodesCounter, smoothedShapes.getElement(1, nodesCounter));
+			smoothedMatrix.setElement(2, 2 * nodesCounter + 1, smoothedShapes.getElement(0, nodesCounter));
+			smoothedMatrix.setElement(3, 2 * nodesCounter + 1, smoothedShapes.getElement(1, nodesCounter));
+		}
+		
+		return smoothedMatrix;
+	}
 
 	/**
 	 * Returns an instance of the class {@link IVector} containing the elements 
@@ -103,23 +173,23 @@ public class PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain extends Plane
 	 * F = (F11 F12 F21 F22)
 	 * 
 	 * @param smoothedShapes an instance of the class {@link IMatrix} containing the smoothed shape functions of the nodes of the smoothing domain
-	 * @param nodalDisplacements an instance of the class {@link IMatrix} containing the nodal values of the field variables
+	 * @param nodalFieldVariables an instance of the class {@link IVector} containing the nodal values of the field variables
 	 * @return
 	 */
 	private IVector getSmoothedDeformationGradient(IMatrix smoothedShapes, 
-			IMatrix nodalDisplacements) {
+			IVector nodalFieldVariables) {
 
 		IVector defGrad = new IVector(4);
 
 		for (int nodesCounter = 0; nodesCounter < smoothedShapes.getNumCol(); nodesCounter++) {
 			defGrad.setElement(0, defGrad.getElement(0) + smoothedShapes.getElement(0, nodesCounter) * 
-					nodalDisplacements.getElement(nodesCounter, 0)); //F11
+					nodalFieldVariables.getElement(2 * nodesCounter)); //F11
 			defGrad.setElement(1, defGrad.getElement(1) + smoothedShapes.getElement(1, nodesCounter) * 
-					nodalDisplacements.getElement(nodesCounter, 0)); //F12
+					nodalFieldVariables.getElement(2 * nodesCounter)); //F12
 			defGrad.setElement(2, defGrad.getElement(2) + smoothedShapes.getElement(0, nodesCounter) * 
-					nodalDisplacements.getElement(nodesCounter, 1)); //F21
+					nodalFieldVariables.getElement(2 * nodesCounter + 1)); //F21
 			defGrad.setElement(3, defGrad.getElement(3) + smoothedShapes.getElement(1, nodesCounter) * 
-					nodalDisplacements.getElement(nodesCounter, 1)); //F22
+					nodalFieldVariables.getElement(2 * nodesCounter + 1)); //F22
 		}
 
 		return defGrad;
