@@ -125,7 +125,8 @@ public class GeometricallyNonlinearTotalLagrangianSmoothedPim extends SmoothedPi
 		IMatrix smoothedDerivativesMatrix = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(shapeFunctions, 
 				smoothedShapeFunctions, nodalCoordinates);
 
-		IVector dualInternalVariablesVector = generalSupportDomain.getDegenerationDualInternalVariables();
+		IVector dualInternalVariablesVector = smoothingDomain.getPointDualInternalVariables();
+//		IVector dualInternalVariablesVector = generalSupportDomain.getDegenerationDualInternalVariables();
 		IMatrix dualInternalVariablesMatrix = generalSupportDomain.getAnalysisModel().getNonLinearDualInternalVariablesMatrix(dualInternalVariablesVector);
 
 		double smoothingArea = (double) smoothingDomain.getValues().get(SmoothingDomain.SMOOTHING_AREA);
