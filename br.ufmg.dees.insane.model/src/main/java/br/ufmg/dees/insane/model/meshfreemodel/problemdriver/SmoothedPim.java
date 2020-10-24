@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * <p>
@@ -89,6 +90,44 @@ public class SmoothedPim extends MeshfreeSolidMech {
 		stiffnessMatrix.scale(smoothingArea * intFactor);
 
 		return stiffnessMatrix;
+	}
+
+	@Override
+	public IVector getF(SmoothingDomain smoothingDomain) throws Exception {
+	
+		//The general support domain of the smoothing domain
+		SupportDomain generalSupportDomain = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+	
+		//The shape functions associated to the central degeneration (evaluated for the local support domain)
+		IMatrix shapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
+	
+		//The smoothed shape functions associated to the central degeneration (evaluated for the general support domain)
+		IMatrix smoothedShapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES);
+	
+		//The coordinates of the nodes of the general support domain
+		IMatrix nodalCoordinates = generalSupportDomain.getLocalCartesianNodalCoordsMatrix();
+	
+		//The smoothed internal variables operator
+		IMatrix smoothedBMatrix = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(
+				shapeFunctions, smoothedShapeFunctions, nodalCoordinates);
+		IMatrix transposedSmoothedB = smoothedBMatrix.transpose3();
+	
+		//The smoothing area
+		double smoothingArea = (double) smoothingDomain.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+	
+		//The integration factor
+		double intFactor = generalSupportDomain.getAnalysisModel().getMeshfreeIntegrationFactor(null, 
+				null, generalSupportDomain.getDegeneration().getGeometricProperties());
+	
+		//Initialization of the vector 
+		IVector internalForces = new IVector(generalSupportDomain.getNumberOfDegreesOfFreedom());
+	
+		//Filling the vector f with the product between the transpose of the matrix B and the stress vector
+		internalForces.mul(transposedSmoothedB, smoothingDomain.getPointDualInternalVariables());
+	
+		internalForces.scale(smoothingArea * intFactor);
+	
+		return internalForces;
 	}
 
 

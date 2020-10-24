@@ -147,12 +147,6 @@ public class GeometricallyNonlinearTotalLagrangianSmoothedPim extends SmoothedPi
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
-	@Override
-	public IVector getF(SmoothingDomain smoothingDomain) throws Exception {
-		// TODO Auto-generated method stub
-		return super.getF(smoothingDomain);
-	}
-
 
 
 
