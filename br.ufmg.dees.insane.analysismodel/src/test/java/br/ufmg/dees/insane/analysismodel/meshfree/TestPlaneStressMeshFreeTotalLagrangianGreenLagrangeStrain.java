@@ -22,6 +22,7 @@ public class TestPlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain {
 	private IMatrix smoothedShapes;
 	private IMatrix coords;
 	private IVector nodalDisplacements;
+	private IVector dualInternalVariablesVector;
 	private final double tolerance = 1E-6;
 	
 	/**
@@ -48,6 +49,11 @@ public class TestPlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain {
 		nodalDisplacements.setElement(3, 3.79097723);
 		nodalDisplacements.setElement(4, 2.74135535);
 		nodalDisplacements.setElement(5, 3.87746540);
+		
+		this.dualInternalVariablesVector = new IVector(3);
+		this.dualInternalVariablesVector.setElement(0, 5);
+		this.dualInternalVariablesVector.setElement(1, 6);
+		this.dualInternalVariablesVector.setElement(2, 7);
 		
 		this.am = new PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain();
 	}
@@ -116,6 +122,29 @@ public class TestPlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain {
 		assertEquals(2.54475186801193000, phi.getElement(2, 5), this.tolerance);
 		assertEquals(1.63709726827838000, phi.getElement(3, 5), this.tolerance);
 		
+	}
+	
+	@Test
+	public void testGetNonLinearDualInternalVariablesMatrix() {
+		IMatrix dualInternalVariablesMatrix = am.getNonLinearDualInternalVariablesMatrix(
+				this.dualInternalVariablesVector);
+		
+		assertEquals(5, dualInternalVariablesMatrix.getElement(0, 0), this.tolerance);
+		assertEquals(7, dualInternalVariablesMatrix.getElement(0, 1), this.tolerance);
+		assertEquals(0, dualInternalVariablesMatrix.getElement(0, 2), this.tolerance);
+		assertEquals(0, dualInternalVariablesMatrix.getElement(0, 3), this.tolerance);
+		assertEquals(7, dualInternalVariablesMatrix.getElement(1, 0), this.tolerance);
+		assertEquals(6, dualInternalVariablesMatrix.getElement(1, 1), this.tolerance);
+		assertEquals(0, dualInternalVariablesMatrix.getElement(1, 2), this.tolerance);
+		assertEquals(0, dualInternalVariablesMatrix.getElement(1, 3), this.tolerance);
+		assertEquals(0, dualInternalVariablesMatrix.getElement(2, 0), this.tolerance);
+		assertEquals(0, dualInternalVariablesMatrix.getElement(2, 1), this.tolerance);
+		assertEquals(5, dualInternalVariablesMatrix.getElement(2, 2), this.tolerance);
+		assertEquals(7, dualInternalVariablesMatrix.getElement(2, 3), this.tolerance);
+		assertEquals(0, dualInternalVariablesMatrix.getElement(3, 0), this.tolerance);
+		assertEquals(0, dualInternalVariablesMatrix.getElement(3, 1), this.tolerance);
+		assertEquals(7, dualInternalVariablesMatrix.getElement(3, 2), this.tolerance);
+		assertEquals(6, dualInternalVariablesMatrix.getElement(3, 3), this.tolerance);
 	}
 
 }

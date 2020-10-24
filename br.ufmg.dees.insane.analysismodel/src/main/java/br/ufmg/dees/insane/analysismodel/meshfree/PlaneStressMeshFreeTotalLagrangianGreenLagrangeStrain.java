@@ -164,6 +164,53 @@ public class PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain extends Plane
 		
 		return smoothedMatrix;
 	}
+	
+	/**
+	 * Transforms the column vector of dual internal variables (S11 S22 S12) into 
+	 * a "4 x 4" matrix organized as:
+	 * <table>
+	 * <tr>
+	 * <td>S11</td>
+	 * <td>S12</td>
+	 * <td>0</td>
+	 * <td>0</td>
+	 * </tr>
+	 * <tr>
+	 * <td>S21</td>
+	 * <td>S22</td>
+	 * <td>0</td>
+	 * <td>0</td>
+	 * </tr>
+	 * <tr>
+	 * <td>0</td>
+	 * <td>0</td>
+	 * <td>S11</td>
+	 * <td>S12</td>
+	 * </tr>
+	 * <tr>
+	 * <td>0</td>
+	 * <td>0</td>
+	 * <td>S21</td>
+	 * <td>S22</td>
+	 * </tr> 
+	 * </table> 
+	 */
+	@Override
+	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector dualVariablesVector) {
+		IMatrix dualVariablesMatrix = new IMatrix(4, 4);
+		
+		dualVariablesMatrix.setElement(0, 0, dualVariablesVector.getElement(0));
+		dualVariablesMatrix.setElement(0, 1, dualVariablesVector.getElement(2));
+		dualVariablesMatrix.setElement(1, 0, dualVariablesVector.getElement(2));
+		dualVariablesMatrix.setElement(1, 1, dualVariablesVector.getElement(1));
+		
+		dualVariablesMatrix.setElement(2, 2, dualVariablesVector.getElement(0));
+		dualVariablesMatrix.setElement(2, 3, dualVariablesVector.getElement(2));
+		dualVariablesMatrix.setElement(3, 2, dualVariablesVector.getElement(2));
+		dualVariablesMatrix.setElement(3, 3, dualVariablesVector.getElement(1));
+		
+		return dualVariablesMatrix;
+	}
 
 	/**
 	 * Returns an instance of the class {@link IVector} containing the elements 

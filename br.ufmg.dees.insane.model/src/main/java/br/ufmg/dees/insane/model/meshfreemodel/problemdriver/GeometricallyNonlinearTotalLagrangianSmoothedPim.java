@@ -109,9 +109,37 @@ public class GeometricallyNonlinearTotalLagrangianSmoothedPim extends SmoothedPi
 		return materialTangentStiffnessMatrix;
 	}
 
-	private IMatrix getGeometricTangentStiffness(SmoothingDomain sd) {
-		// TODO Auto-generated method stub
-		return null;
+	/**
+	 * 
+	 * @param smoothingDomain
+	 * @return
+	 * @throws Exception
+	 */
+	private IMatrix getGeometricTangentStiffness(SmoothingDomain smoothingDomain) throws Exception {
+
+		SupportDomain generalSupportDomain =  (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+		IMatrix shapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
+		IMatrix smoothedShapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(
+				Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES);
+		IMatrix nodalCoordinates = generalSupportDomain.getLocalCartesianNodalCoordsMatrix();
+		IMatrix smoothedDerivativesMatrix = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(shapeFunctions, 
+				smoothedShapeFunctions, nodalCoordinates);
+
+		IVector dualInternalVariablesVector = generalSupportDomain.getDegenerationDualInternalVariables();
+		IMatrix dualInternalVariablesMatrix = generalSupportDomain.getAnalysisModel().getNonLinearDualInternalVariablesMatrix(dualInternalVariablesVector);
+
+		double smoothingArea = (double) smoothingDomain.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+		double intFactor = generalSupportDomain.getAnalysisModel().getMeshfreeIntegrationFactor(null, 
+				null, generalSupportDomain.getDegeneration().getGeometricProperties());
+
+		IMatrix geometricStiffnessMatrix = new IMatrix(generalSupportDomain.getNumberOfDegreesOfFreedom(), 
+				generalSupportDomain.getNumberOfDegreesOfFreedom());
+		IMatrix k1 = new IMatrix(generalSupportDomain.getNumberOfDegreesOfFreedom(), dualInternalVariablesMatrix.getNumCol());
+		k1.mulTransposeLeft(smoothedDerivativesMatrix, dualInternalVariablesMatrix);
+		geometricStiffnessMatrix.mul(k1, smoothedDerivativesMatrix);
+		geometricStiffnessMatrix.scale(smoothingArea * intFactor);
+
+		return geometricStiffnessMatrix;
 	}
 
 	@Override
