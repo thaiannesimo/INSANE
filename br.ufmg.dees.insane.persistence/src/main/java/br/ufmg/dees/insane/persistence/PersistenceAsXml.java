@@ -1822,8 +1822,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     // Read "<SplitStrategy>"
     OMElement sstElement = xmlElement.getFirstChildWithName(new QName(ns, "SplitStrategy"));
     if(!(sstElement == null)) {
-    	
-    	// Read "<Type>"
+      
+      // Read "<Type>"
         OMElement splitType = sstElement.getFirstChildWithName(new QName(ns, "Type"));
         if(!(splitType == null)){
           text = splitType.getText().trim();
@@ -7578,8 +7578,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
               double firstTheta0 = 0, lastTheta0 = 0, integRadiusMult = 0, crackIncrement = 0;
               int fracModes = 0, singleOrDoubleCrackTip = 0;
-              
-              boolean subdivisionIntegration = false;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -7651,17 +7649,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 text = xmlElement.getText().trim();
                 crackIncrement = Double.parseDouble(text);
               }
-              
-           // Read "<subdivisionIntegration ...>"
-              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "subdivisionIntegration"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                subdivisionIntegration = Boolean.parseBoolean(text);
-              }
 
               ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
                   .add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0,
-                      fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement, subdivisionIntegration));
+                      fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement, false)); //sem Integração da Bruna /GMF
               ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
             }
           }
@@ -16285,9 +16276,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             ArrayList<Degeneration> dgs = null;
             if(elm.isFullyDivided() || elm.isCrackTipInside()){
-            	dgs = this.getModel().getNumericalIntegrationDataManager().getSelectedDegenerations(elm);
+              dgs = this.getModel().getNumericalIntegrationDataManager().getSelectedDegenerations(elm);
             } else{
-            	dgs = elm.getDegenerations();
+              dgs = elm.getDegenerations();
             }
             
             if (this.getSolution() instanceof StaticEquilibriumPath

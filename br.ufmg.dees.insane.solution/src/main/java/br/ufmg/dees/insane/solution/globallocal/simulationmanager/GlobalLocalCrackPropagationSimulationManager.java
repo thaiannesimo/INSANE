@@ -391,7 +391,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // if (this.stepNumber == 0) {
     //
-    // System.out.println("\nEnergia de Deformação por elemento: \n");
+    // System.out.println("\nEnergia de Deformaï¿½ï¿½o por elemento: \n");
     //
     // ArrayList<Element> blendingElements = new ArrayList<Element>();
     // blendingElements =
@@ -508,12 +508,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // double[] naturalCoords =
     // degeneration.getRepresentation().getNaturalcoords().toDouble(); // ver
     // // se
-    // // está
+    // // estï¿½
     // // correto:
     // // PG
     // // do
     // // filho.
-    // // Creio que está correto, pois EnrichedShape recebe PG em coord.
+    // // Creio que estï¿½ correto, pois EnrichedShape recebe PG em coord.
     // // naturais do filho e faz a troca para o sistema do pai
     //
     // originalDerivedShapeFunction =
@@ -936,7 +936,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   //
   // Model globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
   //
-  // // Parâmetros da trinca
+  // // Parï¿½metros da trinca
   // BranchFunctionsEnrichment bf = new BranchFunctionsEnrichment();
   // bf.setLabel("BB");
   //
