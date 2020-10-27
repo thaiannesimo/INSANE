@@ -54,7 +54,7 @@ public class DamageableMaterial extends Material implements Damageable, PhaseFie
   
   //new Livia - start
   
-  private boolean coupledDegradationKey = false;
+  private boolean coupledDegradationKey = false; //this key must be inside the constitutive model
   
   public boolean isCoupledDegradationKey() {
 	return coupledDegradationKey;
