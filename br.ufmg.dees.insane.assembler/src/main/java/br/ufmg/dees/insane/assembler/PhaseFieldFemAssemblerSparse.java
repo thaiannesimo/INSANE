@@ -19,6 +19,8 @@ import java.util.TreeSet;
  *
  */
 public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
+	 private static final long serialVersionUID = 1L;
+
 
   /**
    * Row pointers of the sparse data structure.

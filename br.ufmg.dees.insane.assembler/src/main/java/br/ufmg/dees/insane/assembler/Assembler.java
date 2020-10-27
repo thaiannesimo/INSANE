@@ -767,7 +767,17 @@ public interface Assembler {
      */
     public static Assembler createInstance(Model m, SolverType solverType, String solutionName) {
       
-      if ((m instanceof FemModel) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
+        if ((m instanceof NonLocalFemModel) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
+            switch (solverType) {
+              case SuiteSparse:
+                return new NonLocalPhaseFieldFemAssemblerSparse();
+              default:
+                return new PhaseFieldFemAssembler(); //need to change
+            }
+                    
+          }
+        
+    	if ((m instanceof FemModel) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
         switch (solverType) {
           case SuiteSparse:
             return new PhaseFieldFemAssemblerSparse();
@@ -776,7 +786,7 @@ public interface Assembler {
         }
                 
       }
-
+      
       if (m instanceof XFemModel) {
         return new XFemAssembler();
       } else if (m instanceof NonLocalFemModel) {
