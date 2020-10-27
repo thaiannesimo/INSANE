@@ -952,40 +952,40 @@ public class NewLefmCrackGrowthByGfem {
 
     }
 
-    // Increasing the enrichment radius to 2*diameter of the crack tip element
-    ArrayList<Element> radiusElements = new ArrayList<Element>();
-    double diameter = this.getDiameter(this.model.getElementsList().get(0)); // For
-                                                                             // an
-                                                                             // uniform
-                                                                             // mesh
-    double radius = 2 * diameter;
-
-    for (Element element : this.model.getElementsList()) {
-
-      for (int i = 0; i < element.getIncidence().size(); i++) {
-
-        double xp = element.getIncidence().get(i).getX();
-        double yp = element.getIncidence().get(i).getY();
-
-        double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) + Math.pow((this.lastPoint.getY() - yp), 2));
-
-        if (rad <= radius) {
-          radiusElements.add(element);
-          break;
-        }
-      }
-    }
-
-    for (Element element : radiusElements) {
-      ArrayList<ElementNode> inc = element.getIncidence();
-      for (int k = 0; k < inc.size(); k++) {
-        Node n = inc.get(k).getNode();
-        if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)) {
-          nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
-        }
-
-      }
-    }
+//    // Increasing the enrichment radius to 2*diameter of the crack tip element
+//    ArrayList<Element> radiusElements = new ArrayList<Element>();
+//    double diameter = this.getDiameter(this.model.getElementsList().get(0)); // For
+//                                                                             // an
+//                                                                             // uniform
+//                                                                             // mesh
+//    double radius = 2 * diameter;
+//
+//    for (Element element : this.model.getElementsList()) {
+//
+//      for (int i = 0; i < element.getIncidence().size(); i++) {
+//
+//        double xp = element.getIncidence().get(i).getX();
+//        double yp = element.getIncidence().get(i).getY();
+//
+//        double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) + Math.pow((this.lastPoint.getY() - yp), 2));
+//
+//        if (rad <= radius) {
+//          radiusElements.add(element);
+//          break;
+//        }
+//      }
+//    }
+//
+//    for (Element element : radiusElements) {
+//      ArrayList<ElementNode> inc = element.getIncidence();
+//      for (int k = 0; k < inc.size(); k++) {
+//        Node n = inc.get(k).getNode();
+//        if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)) {
+//          nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
+//        }
+//
+//      }
+//    }
 
     // Enriching the nodes.
     this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);

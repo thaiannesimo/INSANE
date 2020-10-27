@@ -26,14 +26,12 @@
 
 package br.ufmg.dees.insane.model.femmodel.node;
 
-import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
@@ -672,7 +670,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
   }
 
   /**
-   * Returns the matrix Ãd of the ZZ-BD error estimator. See "Efficient and
+   * Returns the matrix ï¿½d of the ZZ-BD error estimator. See "Efficient and
    * Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the
    * Stable Generalized/Extended Finite Element Method", by Lins et al. (2019)
    * 
@@ -680,18 +678,18 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * @param d
    * @param element
    * @param model
-   * @return matrix Ãd
+   * @return matrix ï¿½d
    */
-  public IMatrix getAd(int d, Model model) {
+  public ArrayList<IMatrix> getAd( Model model) {
+
+    ArrayList<IMatrix> aDList = new ArrayList<IMatrix>(3);
 
     int numberOfDOFsError = this.getNumberOfDegreesOfFreedomErrorZZBD();
 
-    // Size of Ad: no separation in x and y
-    IMatrix finalBlockAd = new IMatrix(numberOfDOFsError, numberOfDOFsError);
-
-    // Auxiliary variables for the block-diagonal matrix
-    int nodePositionInAd = 0;
-    int aux = 0;
+    // 3 matrices will be defined:
+    IMatrix finalBlockAd_xx = new IMatrix(numberOfDOFsError, numberOfDOFsError);
+    IMatrix finalBlockAd_yy = new IMatrix(numberOfDOFsError, numberOfDOFsError);
+    IMatrix finalBlockAd_xy = new IMatrix(numberOfDOFsError, numberOfDOFsError);
 
     // The cloud of the current node
     ArrayList<Element> cloud = this.getNodeCloud(model);
@@ -710,7 +708,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
         while (gns.hasNext()) { // Loop over the integration points
 
-          IMatrix auxAd = new IMatrix(numberOfDOFsError, numberOfDOFsError);
+          IMatrix auxAd_xx = new IMatrix(numberOfDOFsError, numberOfDOFsError);
+          IMatrix auxAd_yy = new IMatrix(numberOfDOFsError, numberOfDOFsError);
+          IMatrix auxAd_xy = new IMatrix(numberOfDOFsError, numberOfDOFsError);
 
           Degeneration degeneration = gns.next();
 
@@ -739,9 +739,14 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
           ArrayList<EnrichmentType> enrichmentArray = this.getArrayNodeValues(Node.ENRICHMENT_ERROR);
 
-          ArrayList<Double> g = new ArrayList<Double>();
+          ArrayList<Double> g_xx = new ArrayList<Double>();
+          ArrayList<Double> g_yy = new ArrayList<Double>();
+          ArrayList<Double> g_xy = new ArrayList<Double>();
+
           double g0 = 1.0;
-          g.add(g0);
+          g_xx.add(g0);
+          g_yy.add(g0);
+          g_xy.add(g0);
 
           double g1;
           double g2;
@@ -751,20 +756,29 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
               if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
 
-                g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d, cartesianCoords, this);
-                g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(d, cartesianCoords, this);
+                IVector gModeI = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(cartesianCoords, this);
+                IVector gModeII = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(cartesianCoords, this);
 
-                g.add(g1);
-                g.add(g2);
+                g_xx.add(gModeI.getElement(0));
+                g_xx.add(gModeII.getElement(0));
+
+                g_yy.add(gModeI.getElement(1));
+                g_yy.add(gModeII.getElement(1));
+
+                g_xy.add(gModeI.getElement(2));
+                g_xy.add(gModeII.getElement(2));
+
               }
             }
           }
 
           // Positioning in Ad:
-          for (int n = 0; n < g.size(); n++) {
-            for (int m = 0; m < g.size(); m++) {
+          for (int n = 0; n < g_xx.size(); n++) {
+            for (int m = 0; m < g_xx.size(); m++) {
 
-              double a = pU * g.get(n) * g.get(m);
+              double a_xx = pU * g_xx.get(n) * g_xx.get(m);
+              double a_yy = pU * g_yy.get(n) * g_yy.get(m);
+              double a_xy = pU * g_xy.get(n) * g_xy.get(m);
 
               // integration considering the localCloudElement:
 
@@ -778,20 +792,30 @@ public class Node extends IPoint3d implements java.io.Serializable {
               }
               double coeff = localCloudElement.getElmCoefficient();
 
-              a = a * weight * jac * integrationFactor * coeff;
+              a_xx = a_xx * weight * jac * integrationFactor * coeff;
+              a_yy = a_yy * weight * jac * integrationFactor * coeff;
+              a_xy = a_xy * weight * jac * integrationFactor * coeff;
 
-              auxAd.setElement(n, m, a);
+              auxAd_xx.setElement(n, m, a_xx);
+              auxAd_yy.setElement(n, m, a_yy);
+              auxAd_xy.setElement(n, m, a_xy);
 
             }
 
           }
 
-          finalBlockAd.add(auxAd);
+          finalBlockAd_xx.add(auxAd_xx);
+          finalBlockAd_yy.add(auxAd_yy);
+          finalBlockAd_xy.add(auxAd_xy);
         }
       }
     }
 
-    return (finalBlockAd);
+    aDList.add(finalBlockAd_xx);
+    aDList.add(finalBlockAd_yy);
+    aDList.add(finalBlockAd_xy);
+
+    return (aDList);
   }
 
   /**
@@ -802,11 +826,15 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * @author Gabriela Fonseca
    * @throws Exception
    */
-  public IVector getFd(int d, Model model) throws Exception {
+  public ArrayList<IVector> getFd( Model model) throws Exception {
+
+    ArrayList<IVector> fDList = new ArrayList<IVector>(3);
 
     int numberOfDOFsError = this.getNumberOfDegreesOfFreedomErrorZZBD();
 
-    IVector finalFdVector = new IVector(numberOfDOFsError);
+    IVector finalFdVector_xx = new IVector(numberOfDOFsError);
+    IVector finalFdVector_yy = new IVector(numberOfDOFsError);
+    IVector finalFdVector_xy = new IVector(numberOfDOFsError);
 
     // Auxiliary variables for the block-diagonal matrix
 
@@ -826,7 +854,10 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
         while (gns.hasNext()) { // Loop over the integration points
 
-          IVector auxFd = new IVector(numberOfDOFsError);
+          IVector auxFd_xx = new IVector(numberOfDOFsError);
+          IVector auxFd_yy = new IVector(numberOfDOFsError);
+          IVector auxFd_xy = new IVector(numberOfDOFsError);
+
 
           Degeneration degeneration = gns.next();
 
@@ -855,15 +886,19 @@ public class Node extends IPoint3d implements java.io.Serializable {
           // localCloudElement (the son)
           IVector stresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
 
-          double sigma_d = stresses.getElement(d - 1);
 
-          // Getting the branch functions:
+       // Getting the branch functions:
 
           ArrayList<EnrichmentType> enrichmentArray = this.getArrayNodeValues(Node.ENRICHMENT_ERROR);
 
-          ArrayList<Double> g = new ArrayList<Double>();
+          ArrayList<Double> g_xx = new ArrayList<Double>();
+          ArrayList<Double> g_yy = new ArrayList<Double>();
+          ArrayList<Double> g_xy = new ArrayList<Double>();
+
           double g0 = 1.0;
-          g.add(g0);
+          g_xx.add(g0);
+          g_yy.add(g0);
+          g_xy.add(g0);
 
           double g1;
           double g2;
@@ -873,18 +908,29 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
               if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
 
-                g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d, cartesianCoords, this);
-                g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(d, cartesianCoords, this);
+                IVector gModeI = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(cartesianCoords, this);
+                IVector gModeII = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(cartesianCoords, this);
 
-                g.add(g1);
-                g.add(g2);
+                g_xx.add(gModeI.getElement(0));
+                g_xx.add(gModeII.getElement(0));
+
+                g_yy.add(gModeI.getElement(1));
+                g_yy.add(gModeII.getElement(1));
+
+                g_xy.add(gModeI.getElement(2));
+                g_xy.add(gModeII.getElement(2));
+
               }
             }
           }
+          
+          
           // Positioning in Fd:
-          for (int m = 0; m < g.size(); m++) {
+          for (int m = 0; m < g_xx.size(); m++) {
 
-            double f = pU * sigma_d * g.get(m);
+            double f_xx = pU * stresses.getElement(0) * g_xx.get(m);
+            double f_yy = pU * stresses.getElement(1) * g_yy.get(m);
+            double f_xy = pU * stresses.getElement(2) * g_xy.get(m);
 
             double integrationFactor = localCloudElement.getAnalysisModel().getIntegrationFactor(null, localCloudElement.getCartesianNodalCoordsMatrix(), degeneration.getGeometricProperties());
             double weight = degeneration.getRepresentation().getWeight();
@@ -896,18 +942,29 @@ public class Node extends IPoint3d implements java.io.Serializable {
             }
             double coeff = localCloudElement.getElmCoefficient();
 
-            f = f * weight * jac * integrationFactor * coeff;
+            f_xx= f_xx * weight * jac * integrationFactor * coeff;
+            f_yy= f_yy * weight * jac * integrationFactor * coeff;
+            f_xy= f_xy * weight * jac * integrationFactor * coeff;
 
-            auxFd.setElement(m, f);
+            auxFd_xx.setElement(m, f_xx);
+            auxFd_yy.setElement(m, f_yy);
+            auxFd_xy.setElement(m, f_xy);
 
           }
 
-          finalFdVector.add(auxFd);
+          finalFdVector_xx.add(auxFd_xx);
+          finalFdVector_yy.add(auxFd_yy);
+          finalFdVector_xy.add(auxFd_xy);
         }
       }
     }
+    
+    fDList.add(finalFdVector_xx);
+    fDList.add(finalFdVector_yy);
+    fDList.add(finalFdVector_xy);
+    
 
-    return (finalFdVector);
+    return (fDList);
   }
 
   /**

@@ -989,7 +989,7 @@ public class GFemParametric extends SolidMech {
     return (finalDampingMatrix);
   }
 
-//  /** Returns the matrix Ãd of the ZZ-BD error estimator. See "Efficient and
+//  /** Returns the matrix ï¿½d of the ZZ-BD error estimator. See "Efficient and
 //  * Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the
 //  * Stable Generalized/Extended Finite Element Method", by Lins et al. (2019)
 //  * 
@@ -997,7 +997,7 @@ public class GFemParametric extends SolidMech {
 //  * @param d
 //  * @param element
 //  * @param model
-//  * @return matrix Ãd
+//  * @return matrix ï¿½d
 //  */
 // public IMatrix getAd(int d, GFemElement element, Model model) {
 //
@@ -1128,7 +1128,7 @@ public class GFemParametric extends SolidMech {
 // }
   
   /**
-   * Returns the matrix Ãd of the ZZ-BD error estimator. See "Efficient and
+   * Returns the matrix ï¿½d of the ZZ-BD error estimator. See "Efficient and
    * Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the
    * Stable Generalized/Extended Finite Element Method", by Lins et al. (2019)
    * 
@@ -1136,7 +1136,7 @@ public class GFemParametric extends SolidMech {
    * @param d
    * @param element
    * @param model
-   * @return matrix Ãd
+   * @return matrix ï¿½d
    */
   public IMatrix getAd(int d, Node node, Model model) {
 
@@ -1207,11 +1207,12 @@ public class GFemParametric extends SolidMech {
 
               if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
 
-                g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d, cartesianCoords, node);
-                g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(d, cartesianCoords, node);
+                // corrigir para o novo g que retorna vetor
+//                g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d, cartesianCoords, node);
+//                g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(d, cartesianCoords, node);
 
-                g.add(g1);
-                g.add(g2);
+//                g.add(g1);
+//                g.add(g2);
               }
             }
           }

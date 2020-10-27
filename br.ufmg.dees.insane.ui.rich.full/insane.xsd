@@ -373,6 +373,7 @@
         <xs:element minOccurs="0" ref="ShearModulus23" />
         <xs:element minOccurs="0" ref="ShearFactor" />
         <xs:element minOccurs="0" ref="ThermalCoeff" />
+        <xs:element minOccurs="0" ref="FractureToughness" />
         <xs:element minOccurs="0" ref="Density" />
         <xs:element minOccurs="0" ref="DampingFactor" />
         <xs:element minOccurs="0" ref="Yielding" />
@@ -543,6 +544,7 @@
   <xs:element name="ShearModulus23" type="xs:double" />
   <xs:element name="ShearFactor" type="xs:double" />
   <xs:element name="ThermalCoeff" type="xs:double" />
+   <xs:element name="FractureToughness" type="xs:double" />
   <xs:element name="Density" type="xs:double" />
   <xs:element name="DampingFactor" type="xs:double" />
   <xs:element name="Yielding" type="xs:double" />

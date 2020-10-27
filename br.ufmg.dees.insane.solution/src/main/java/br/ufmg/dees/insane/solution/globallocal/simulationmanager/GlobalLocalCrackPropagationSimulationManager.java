@@ -1,6 +1,5 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
-import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -312,7 +311,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       }
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
-      ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemAssembler) globalAssembler, 1, 1);
+      ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 1, 1);
       zz.calculateError();
 
     } catch (Exception e) {

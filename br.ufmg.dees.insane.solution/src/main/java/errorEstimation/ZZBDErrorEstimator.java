@@ -7,7 +7,6 @@ import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -22,6 +21,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
@@ -41,11 +41,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   /**
    * The assembler for error calculation.
    */
-  private GFemAssembler assembler;
+  private GFemModel model;
 
   /**
    * Identifies the stress component: 1 for sigma_xx, 2 for sigma_yy and 3 for
-   * sigma_xy.
+   * 3.
    */
   private int d;
 
@@ -59,6 +59,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   private int solverType;
 
+  /**
+   * The size of the vector X for error estimation. //GMF
+   */
+  private int sizeOfXerror;
+
   // BEGIN CONSTRUCTORS
 
   /**
@@ -71,8 +76,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   /**
    * The constructor
    */
-  public ZZBDErrorEstimator(GFemAssembler assembler, int d, int solverType) {
-    this.assembler = assembler;
+  public ZZBDErrorEstimator(GFemModel model, int d, int solverType) {
+    this.model = model;
     this.d = d;
     this.solverType = solverType;
 
@@ -92,7 +97,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     this.enrichWithBranchFunctions();
 
-    // for (Node node : this.getAssembler().getModel().getNodesList()) {
+    // for (Node node : this.getModel().getNodesList()) {
     // ArrayList<EnrichmentType> enrich =
     // node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
     //
@@ -104,7 +109,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // }
     // }
 
-    this.getAssembler().initErrorZZBD();
+    ((GFemModel) this.getModel()).initErrorZZBD();
+    this.numberEquationsErrorZZBD();
   }
 
   /**
@@ -132,26 +138,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Calculating the global error in energy norm:
 
     this.getGlobalEnergyNormError();
-  }
-
-  /**
-   * Returns the coefficient matrix for error calculation. Integer d identifies
-   * the stress component.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public IMatrix getCoefficientsMatrix(int d) throws Exception {
-    return this.getAssembler().getAd(d);
-  }
-
-  /**
-   * Returns the independent vector for error calculation. Integer d identifies
-   * the stress component.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public IVector getIndependentVector(int d) throws Exception {
-    return this.getAssembler().getFd(d);
+    this.getExactGlobalEnergyNormErrorCantileverBeam();
+    this.getGlobalRecoveredStressesErrorCantileverBeam();
   }
 
   /**
@@ -162,8 +150,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   public void getNodalParameters(int d) throws Exception {
 
-    IMatrix ad = this.getCoefficientsMatrix(d);
-    IVector fd = this.getIndependentVector(d);
+    IMatrix ad = this.getAd(d);
+    IVector fd = this.getFd(d);
 
     sel.setBVector(fd);
     sel.setAMatrix(ad);
@@ -189,7 +177,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
 
     // Stores the nodal parameters in the model:
-    this.getAssembler().setXErrorZZBD(sel.getXVector(), d);
+    this.setXErrorZZBD(sel.getXVector(), d);
 
   }
 
@@ -230,18 +218,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         // 1) Getting the GFEM stresses:
 
         IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon); // filho
+
         // 2) Getting the recovered stresses:
-        
-        //Corrigir aqui para os elementos filhos no GL 20/10/20
 
-        double recoveredSigma11 = this.getRecoveredStressComponentAtGaussPoint(element, naturalCoordsFather, cartesianCoords, 1);
-        double recoveredSigma22 = this.getRecoveredStressComponentAtGaussPoint(element, naturalCoordsFather, cartesianCoords, 2);
-        double recoveredSigma12 = this.getRecoveredStressComponentAtGaussPoint(element, naturalCoordsFather, cartesianCoords, 3);
-
-        IVector recoveredStresses = new IVector(3);
-        recoveredStresses.setElement(0, recoveredSigma11);
-        recoveredStresses.setElement(1, recoveredSigma22);
-        recoveredStresses.setElement(2, recoveredSigma12);
+        // Corrigir aqui para os elementos filhos no GL 20/10/20
+        IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(element, naturalCoordsFather, cartesianCoords);
 
         // 3) Subtracting Sigma* - Sigma
 
@@ -301,19 +282,31 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    * 
    * @author Gabriela Fonseca
    */
-  public double getRecoveredStressComponentAtGaussPoint(GFemElement element, double[] naturalCoordsFather, IVector cartesianCoords, int d) {
+  public IVector getRecoveredStressesAtGaussPoint(GFemElement element, double[] naturalCoordsFather, IVector cartesianCoords) {
 
-    double recoveredStressComponent = 0.0;
+    IVector recoveredStresses = new IVector(3);
 
-    // The shape function of the recovered stress field:
-    IVector shapeRecov = this.getShapeFunctionRecoveredStresses(element, naturalCoordsFather, cartesianCoords, d);
+    // The shape functions of the recovered stress field:
+    IVector shapeRecov_xx = this.getShapeFunctionRecoveredStresses(element, naturalCoordsFather, cartesianCoords).get(0);
+    IVector shapeRecov_yy = this.getShapeFunctionRecoveredStresses(element, naturalCoordsFather, cartesianCoords).get(1);
+    IVector shapeRecov_xy = this.getShapeFunctionRecoveredStresses(element, naturalCoordsFather, cartesianCoords).get(2);
 
     // The nodal parameters of the recovered solution:
-    IVector nodalParameters = new IVector(element.getNodalParametersErrorZZBD(d));
+    IVector nodalParameters_xx = new IVector(element.getNodalParametersErrorZZBD(1));
+    IVector nodalParameters_yy = new IVector(element.getNodalParametersErrorZZBD(2));
+    IVector nodalParameters_xy = new IVector(element.getNodalParametersErrorZZBD(3));
 
-    recoveredStressComponent = IVector.mul(shapeRecov, nodalParameters);
+    // Shape functions x nodal parameters for each stress component:
+    double recoveredStress_xx = IVector.mul(shapeRecov_xx, nodalParameters_xx);
+    double recoveredStress_yy = IVector.mul(shapeRecov_yy, nodalParameters_yy);
+    double recoveredStress_xy = IVector.mul(shapeRecov_xy, nodalParameters_xy);
 
-    return recoveredStressComponent;
+    // Setting the recovered stresses vector
+    recoveredStresses.setElement(0, recoveredStress_xx);
+    recoveredStresses.setElement(1, recoveredStress_yy);
+    recoveredStresses.setElement(2, recoveredStress_xy);
+
+    return recoveredStresses;
   }
 
   /**
@@ -322,9 +315,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    * 
    * @author Gabriela Fonseca
    */
-  public IVector getShapeFunctionRecoveredStresses(GFemElement element, double[] naturalCoordsFather, IVector cartesianCoords, int d) {
+  public ArrayList<IVector> getShapeFunctionRecoveredStresses(GFemElement element, double[] naturalCoordsFather, IVector cartesianCoords) {
 
-    IVector shapeFunctionVector = new IVector(element.getNumberOfDegreesOfFreedomError());
+    ArrayList<IVector> shapeFunctionsList = new ArrayList<IVector>(3);
+
+    IVector shapeFunctionVector_xx = new IVector(element.getNumberOfDegreesOfFreedomError());
+    IVector shapeFunctionVector_yy = new IVector(element.getNumberOfDegreesOfFreedomError());
+    IVector shapeFunctionVector_xy = new IVector(element.getNumberOfDegreesOfFreedomError());
 
     IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
 
@@ -336,9 +333,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double pU = 0.0;
 
     int aux = 0;
-    
+
     IVector shapeFunctionAtGaussPoint = element.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cN);
-    
+
     for (int contNode = 0; contNode < numberOfNodes; contNode++) {
 
       // Current node
@@ -348,42 +345,60 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       pU = shapeFunctionAtGaussPoint.getElement(contNode);
 
       // Getting the branch functions:
+
       ArrayList<EnrichmentType> enrichmentArray = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
 
-      ArrayList<Double> g = new ArrayList<Double>();
-      double g0 = 1.0;
-      g.add(g0);
+      ArrayList<Double> g_xx = new ArrayList<Double>();
+      ArrayList<Double> g_yy = new ArrayList<Double>();
+      ArrayList<Double> g_xy = new ArrayList<Double>();
 
-      double g1;
-      double g2;
+      double g0 = 1.0;
+      g_xx.add(g0);
+      g_yy.add(g0);
+      g_xy.add(g0);
 
       if (enrichmentArray != null) {
         for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
 
           if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
 
-            g1 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(d, cartesianCoords, node);
-            g2 = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(d, cartesianCoords, node);
+            IVector gModeI = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(cartesianCoords, node);
+            IVector gModeII = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(cartesianCoords, node);
 
-            g.add(g1);
-            g.add(g2);
+            g_xx.add(gModeI.getElement(0));
+            g_xx.add(gModeII.getElement(0));
+
+            g_yy.add(gModeI.getElement(1));
+            g_yy.add(gModeII.getElement(1));
+
+            g_xy.add(gModeI.getElement(2));
+            g_xy.add(gModeII.getElement(2));
+
           }
         }
       }
 
       // Storing pU*g in shapeFunctionVector:
 
-      for (int m = 0; m < g.size(); m++) {
-        double auxShape = pU * g.get(m);
+      for (int m = 0; m < g_xx.size(); m++) {
+        double auxShape_xx = pU * g_xx.get(m);
+        double auxShape_yy = pU * g_yy.get(m);
+        double auxShape_xy = pU * g_xy.get(m);
 
-        shapeFunctionVector.setElement(aux, auxShape);
+        shapeFunctionVector_xx.setElement(aux, auxShape_xx);
+        shapeFunctionVector_yy.setElement(aux, auxShape_yy);
+        shapeFunctionVector_xy.setElement(aux, auxShape_xy);
 
         aux++;
       }
 
     }
 
-    return shapeFunctionVector;
+    shapeFunctionsList.add(shapeFunctionVector_xx);
+    shapeFunctionsList.add(shapeFunctionVector_yy);
+    shapeFunctionsList.add(shapeFunctionVector_xy);
+
+    return shapeFunctionsList;
   }
 
   /**
@@ -397,12 +412,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double globalError = 0.0;
 
     // Calculating the error in each element:
-    for (Element element : this.getAssembler().getModel().getElementsList()) {
+    for (Element element : this.getModel().getElementsList()) {
 
       double e = this.getEnergyNormError((GFemElement) element);
 
       // Printing the error in each element:
-      System.out.println("\n Error in element " + element.getLabel() + " = " + e);
+      // System.out.println("\n Error in element " + element.getLabel() + " = "
+      // + e);
 
       double e2 = Math.pow(e, 2);
 
@@ -420,11 +436,96 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   }
 
   /**
+   * Returns the global Ad matrix of the ZZ-BD error estimator. See "Efficient
+   * and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for
+   * the Stable Generalized/Extended Finite Element Method", by Lins et al.
+   * (2019)
+   * 
+   * @author Gabriela Fonseca
+   * @param d 1 for Sigma_xx, 2 for Sigma_yy, 3 for Sigma_xy
+   * @return global matrix �d
+   * @throws Exception
+   */
+  public IMatrix getAd(int d) throws Exception {
+
+    IMatrix aD = new IMatrix(this.getSizeOfXerror(), this.getSizeOfXerror());
+
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+
+    while (nodes.hasNext()) { // Loop over the nodes
+
+      Node node = nodes.next();
+
+      int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
+
+      // Getting Ad for the stress component "d":
+      IMatrix nodeAd = node.getAd(this.getModel()).get(d - 1);
+
+      PointValues equations = node.getNodeValues(Node.EQUATIONS_ERROR);
+
+      // Adding node's Ad matrix to model's Ad matrix
+      for (int i = 0; i < dofsError; i++) {
+        for (int j = 0; j < dofsError; j++) {
+
+          int a = equations.getIntPointValue(i);
+          int b = equations.getIntPointValue(j);
+
+          aD.setElement(a - 1, b - 1, aD.getElement(a - 1, b - 1) + nodeAd.getElement(i, j));
+
+        }
+      }
+    }
+
+    return (aD);
+  }
+
+  /**
+   * Returns the global Fd vector of the ZZ-BD error estimator. See "Efficient
+   * and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for
+   * the Stable Generalized/Extended Finite Element Method", by Lins et al.
+   * (2019)
+   * 
+   * @author Gabriela Fonseca
+   * @param d 1 for Sigma_xx, 2 for Sigma_yy, 3 for Sigma_xy
+   * @return global vector Fd
+   * @throws Exception
+   */
+  public IVector getFd(int d) throws Exception {
+
+    IVector fD = new IVector(this.getSizeOfXerror());
+
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+
+    while (nodes.hasNext()) { // Loop over the nodes
+
+      Node node = nodes.next();
+
+      int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
+
+      // Getting Fd for the stress component "d":
+      IVector nodeFd = node.getFd(this.getModel()).get(d - 1);
+
+      PointValues equations = node.getNodeValues(Node.EQUATIONS_ERROR);
+
+      // Adding node' Fd matrix to model's Fd matrix
+      for (int j = 0; j < dofsError; j++) {
+
+        int a = equations.getIntPointValue(j);
+
+        fD.setElement(a - 1, fD.getElement(a - 1) + nodeFd.getElement(j));
+
+      }
+    }
+
+    return (fD);
+  }
+
+  /**
    * Adds the branch functions for the recovered stresses.
    */
   public void enrichWithBranchFunctions() {
 
-    GFemModel model = (GFemModel) this.getAssembler().getModel();
+    GFemModel model = (GFemModel) this.getModel();
 
     // All the crack segments:
     ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = model.getDiscontinuitiesNewLefmCrack();
@@ -470,49 +571,49 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           }
         }
 
-//         // Raio de enriquecimento = 2 h:
-//        
-//         ArrayList<Element> radiusElements = new ArrayList<Element>();
-//         double diameter =
-//         this.getDiameter(this.getAssembler().getModel().getElementsList().get(0));
-//         // Diametro
-//         // de
-//         // 1
-//         // elemento
-//         // qualquer
-//         double radius = 2 * diameter;
-//        
-//         for (Element element :
-//         this.getAssembler().getModel().getElementsList()) {
-//        
-//         for (int i = 0; i < element.getIncidence().size(); i++) {
-//        
-//         double xp = element.getIncidence().get(i).getX();
-//         double yp = element.getIncidence().get(i).getY();
-//        
-//         double rad = Math.sqrt(Math.pow((tipSegment.getLastPoint().getX() -
-//         xp), 2) + Math.pow((tipSegment.getLastPoint().getY() - yp), 2));
-//        
-//         if (rad <= radius) {
-//         radiusElements.add(element);
-//         break;
-//         }
-//         }
-//         }
-//        
-//         // Percorre radiusElements:
-//        
-//         for (Element element : radiusElements) {
-//         ArrayList<ElementNode> inc = element.getIncidence();
-//        
-//         for (int k = 0; k < inc.size(); k++) {
-//         Node n = inc.get(k).getNode();
-//         if (!nodesToBeEnriched.contains(n)) {
-//         nodesToBeEnriched.add(n);
-//         }
-//        
-//         }
-//         }
+        // // Raio de enriquecimento = 2 h:
+        //
+        // ArrayList<Element> radiusElements = new ArrayList<Element>();
+        // double diameter =
+        // this.getDiameter(this.getModel().getElementsList().get(0));
+        // // Diametro
+        // // de
+        // // 1
+        // // elemento
+        // // qualquer
+        // double radius = 2 * diameter;
+        //
+        // for (Element element :
+        // this.getModel().getElementsList()) {
+        //
+        // for (int i = 0; i < element.getIncidence().size(); i++) {
+        //
+        // double xp = element.getIncidence().get(i).getX();
+        // double yp = element.getIncidence().get(i).getY();
+        //
+        // double rad = Math.sqrt(Math.pow((tipSegment.getLastPoint().getX() -
+        // xp), 2) + Math.pow((tipSegment.getLastPoint().getY() - yp), 2));
+        //
+        // if (rad <= radius) {
+        // radiusElements.add(element);
+        // break;
+        // }
+        // }
+        // }
+        //
+        // // Percorre radiusElements:
+        //
+        // for (Element element : radiusElements) {
+        // ArrayList<ElementNode> inc = element.getIncidence();
+        //
+        // for (int k = 0; k < inc.size(); k++) {
+        // Node n = inc.get(k).getNode();
+        // if (!nodesToBeEnriched.contains(n)) {
+        // nodesToBeEnriched.add(n);
+        // }
+        //
+        // }
+        // }
 
         for (Node node : nodesToBeEnriched) {
 
@@ -585,17 +686,72 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     return diameter;
   }
 
+  /**
+   * Numbers the nodes's equations of the model, considering only one degree of
+   * freedom for 2D models (no separation in x and y directions). Used in the
+   * ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void numberEquationsErrorZZBD() {
+
+    ListIterator<Node> nodesModel = this.getModel().getNodesList().listIterator();
+    this.setSizeOfXerror(0);
+    while (nodesModel.hasNext()) {
+      Node node = nodesModel.next();
+      int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
+
+      if (node.getNodeValues(Node.EQUATIONS_ERROR).getIntPointValue(0) == 0) {
+
+        for (int i = 0; i < dofsError; i++) {
+
+          this.setSizeOfXerror(1 + this.getSizeOfXerror());
+
+          node.getNodeValues(Node.EQUATIONS_ERROR).setPointValueAsInt(i, this.getSizeOfXerror());
+
+        }
+      }
+    }
+  }
+
+  /**
+   * Sets the nodal parameters of the recovered solution by the ZZ-BD error
+   * estimator.
+   * 
+   * @author Gabriela Fonseca
+   * @param x the nodal parameters of the recovered stresses.
+   */
+  public void setXErrorZZBD(IVector x, int d) {
+
+    Node node;
+
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+
+    while (nodes.hasNext()) {
+
+      node = nodes.next();
+
+      ArrayList<Double> tempStateVariable = new ArrayList<Double>();
+
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedomErrorZZBD(); i++) {
+
+        tempStateVariable.add(x.getElement(node.getNodeValues(Node.EQUATIONS_ERROR).getIntPointValue(i) - 1));
+
+      }
+
+      if (d == 1) {
+        node.getNodeValues(Node.NODAL_PARAM_ZZBD_1).setPointValueAsDouble(tempStateVariable);
+      } else if (d == 2) {
+        node.getNodeValues(Node.NODAL_PARAM_ZZBD_2).setPointValueAsDouble(tempStateVariable);
+      } else if (d == 3) {
+        node.getNodeValues(Node.NODAL_PARAM_ZZBD_3).setPointValueAsDouble(tempStateVariable);
+      }
+
+    }
+  }
   // END METHODS
 
   // BEGIN GETTERS AND SETTERS
-
-  public GFemAssembler getAssembler() {
-    return assembler;
-  }
-
-  public void setAssembler(GFemAssembler assembler) {
-    this.assembler = assembler;
-  }
 
   public int getD() {
     return d;
@@ -635,4 +791,291 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     return null;
   }
 
-}
+  /**
+   * Returns the exact error in energy norm of the element. Cantilever beam:
+   * Lins et al. 2019
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getExactEnergyNormErrorCantileverBeam(GFemElement element) throws Exception {
+
+    double energyError = 0.0;
+
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+
+      GFemElement sonElement = le.next();
+
+      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+
+      while (gns.hasNext()) { // Loop over the integration points
+
+        Degeneration degeneration = gns.next();
+
+        // Natural coordinates in localCloudElement (son):
+        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // Cartesian coordinates:
+        IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
+
+        // 1) Getting the GFEM stresses:
+
+        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon); // filho
+
+        // 2) Getting the exact stresses:
+
+        // Corrigindo o eixo y para a equação das tensões:
+        double x = cartesianCoords.getElement(0);
+        double y = cartesianCoords.getElement(1) - 0.5;
+
+        double sigma_xx = 12.0 * x * y;
+        double sigma_yy = 0.0;
+        double sigma_xy = 1.5 - 6 * y * y;
+
+        IVector exactStresses = new IVector(3);
+        exactStresses.setElement(0, sigma_xx);
+        exactStresses.setElement(1, sigma_yy);
+        exactStresses.setElement(2, sigma_xy);
+
+        // 3) Subtracting Sigma* - Sigma
+
+        IVector diff = exactStresses.sub2(stresses);
+
+        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
+        IMatrix C = null;
+
+        if (analysisModel instanceof GFemPlaneStress) {
+          PlaneStress auxAnalysisModel = new PlaneStress();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        } else if (analysisModel instanceof GFemPlaneStrain) {
+
+          PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        }
+
+        // 4) Multiplying by C
+
+        IVector diffxD = new IVector(diff.getSize());
+        diffxD.mul(diff, C); // Stores the multiplication in diffxD
+
+        // Computing the error in energy norm:
+
+        double tempEnergyNormError = IVector.mul(diffxD, diff);
+
+        // Getting the integration factors
+
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+            sonElement.getLocalCartesianNodalCoordsMatrix());
+        if (element.isRedefined()) {
+          jac = 1.0;
+        }
+        double coeff = element.getElmCoefficient();
+
+        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
+
+        energyError += tempEnergyNormError;
+
+      }
+
+    }
+
+    double energyNormError = Math.sqrt(energyError);
+
+    return energyNormError;
+  }
+
+  /**
+   * Exact global error for the cantilever beam.
+   * 
+   * @throws Exception
+   */
+  public double getExactGlobalEnergyNormErrorCantileverBeam() throws Exception {
+
+    double globalError = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : this.getModel().getElementsList()) {
+
+      double e = this.getExactEnergyNormErrorCantileverBeam((GFemElement) element);
+
+      // Printing the error in each element:
+      // System.out.println("\n Exact Error in element " + element.getLabel() +
+      // " = " + e);
+
+      double e2 = Math.pow(e, 2);
+
+      // Adding the contribution of each element
+      globalError += e2;
+
+    }
+
+    double globalErrorNorm = Math.sqrt(globalError);
+
+    // Printing the global error
+    System.out.println("\n EXACT GLOBAL ERROR = " + globalErrorNorm);
+
+    return globalErrorNorm;
+  }
+
+  /**
+   * Returns the exact error of the recovered stresses.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getRecoveredStressesErrorCantileverBeam(GFemElement element) throws Exception {
+
+    double energyError = 0.0;
+
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+
+      GFemElement sonElement = le.next();
+
+      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+
+      while (gns.hasNext()) { // Loop over the integration points
+
+        Degeneration degeneration = gns.next();
+
+        // Natural coordinates in localCloudElement (son):
+        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // Cartesian coordinates:
+        IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
+
+        // Natural coordinates in cloudElement (father):
+        double[] naturalCoordsFather = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+
+        // 2) Getting the recovered stresses:
+
+        IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(element, naturalCoordsFather, cartesianCoords);
+
+        // 2) Getting the exact stresses:
+
+        // Corrigindo o eixo y para a equação das tensões:
+        double x = cartesianCoords.getElement(0);
+        double y = cartesianCoords.getElement(1) - 0.5;
+
+        double sigma_xx = 12.0 * x * y;
+        double sigma_yy = 0.0;
+        double sigma_xy = 1.5 - 6 * y * y;
+
+        IVector exactStresses = new IVector(3);
+        exactStresses.setElement(0, sigma_xx);
+        exactStresses.setElement(1, sigma_yy);
+        exactStresses.setElement(2, sigma_xy);
+
+        // 3) Subtracting Sigma* - Sigma
+
+        IVector diff = exactStresses.sub2(recoveredStresses);
+
+        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
+        IMatrix C = null;
+
+        if (analysisModel instanceof GFemPlaneStress) {
+          PlaneStress auxAnalysisModel = new PlaneStress();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        } else if (analysisModel instanceof GFemPlaneStrain) {
+
+          PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        }
+
+        // 4) Multiplying by C
+
+        IVector diffxD = new IVector(diff.getSize());
+        diffxD.mul(diff, C); // Stores the multiplication in diffxD
+
+        // Computing the error in energy norm:
+
+        double tempEnergyNormError = IVector.mul(diffxD, diff);
+
+        // Getting the integration factors
+
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+            sonElement.getLocalCartesianNodalCoordsMatrix());
+        if (element.isRedefined()) {
+          jac = 1.0;
+        }
+        double coeff = element.getElmCoefficient();
+
+        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
+
+        energyError += tempEnergyNormError;
+
+      }
+
+    }
+
+    double energyNormError = Math.sqrt(energyError);
+
+    return energyNormError;
+  }
+
+  /**
+   * Global error of the recovered stresses. See Lins et al (2019).
+   */
+  public double getGlobalRecoveredStressesErrorCantileverBeam() throws Exception {
+
+    double globalError = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : this.getModel().getElementsList()) {
+
+      double e = this.getRecoveredStressesErrorCantileverBeam((GFemElement) element);
+
+      // Printing the error in each element:
+      // System.out.println("\n Exact Error in element " + element.getLabel() +
+      // " = " + e);
+
+      double e2 = Math.pow(e, 2);
+
+      // Adding the contribution of each element
+      globalError += e2;
+
+    }
+
+    double globalErrorNorm = Math.sqrt(globalError);
+
+    // Printing the global error
+    System.out.println("\n GLOBAL ERROR OF THE RECOVERED STRESSES  = " + globalErrorNorm);
+
+    return globalErrorNorm;
+  }
+
+  public int getSizeOfXerror() {
+    return sizeOfXerror;
+  }
+
+  public void setSizeOfXerror(int sizeOfXerror) {
+    this.sizeOfXerror = sizeOfXerror;
+  }
+
+  public GFemModel getModel() {
+    return model;
+  }
+
+  public void setModel(GFemModel model) {
+    this.model = model;
+  }
+} // end class
