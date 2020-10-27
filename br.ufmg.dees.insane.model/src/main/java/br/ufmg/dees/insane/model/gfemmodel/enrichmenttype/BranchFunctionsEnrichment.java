@@ -66,7 +66,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
   // BEGIN METHODS
 
   /**
-   * Returns the function g for mode I.
+   * Returns the functions g for mode I: g1_1, g2_1 and g3_1.
    * 
    * @see "Efficient and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the Stable Generalized/Extended Finite Element Method",
    *      by Lins et al. 2019
@@ -74,9 +74,9 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
    *          and 3 for sigma_xy
    * @param cartesianCoords the cartesian coordinates of the gauss point.
    */
-  public double getG1(int d, IVector cartesianCoords, Node node) {
+  public IVector getG1(IVector cartesianCoords, Node node) {
 
-    double g1 = 0.0;
+    IVector g1 = new IVector(3);
 
     // ArrayList<Double> polarCoordinates =
     // this.getPolarCoordinates(cartesianCoords);
@@ -145,37 +145,33 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     double sigma_xy = -1.0 * 0.5 * (g1_1 - g2_1) * sin2T + g3_1 * cos2T;
     double sigma_xy_Node = -1.0 * 0.5 * (g1_1_Node - g2_1_Node) * sin2T + g3_1_Node * cos2T;
 
-    if (d == 1) {
+    // Normalizing and making zero at the node:
 
-      g1 = sigma_xx;
-
-      if (sigma_xx_Node != 0) {
-        g1 = (g1 / sigma_xx_Node) - 1; // !Normalizing ad make zero on the point
-      }
-
-    } else if (d == 2) {
-
-      g1 = sigma_yy;
-
-      if (sigma_yy_Node != 0) {
-        g1 = (g1 / sigma_yy_Node) - 1; // !Normalizing and making zero in the
-                                       // point
-      }
-    } else if (d == 3) {
-
-      g1 = sigma_xy;
-
-      if (sigma_xy_Node != 0) {
-        g1 = (g1 / sigma_xy_Node) - 1; // !Normalizing ad make zero on the point
-      }
-
+    double aux_xx = sigma_xx;
+    if (sigma_xx_Node != 0) {
+      aux_xx = (aux_xx / sigma_xx_Node) - 1;
     }
+
+    double aux_yy = sigma_yy;
+    if (sigma_yy_Node != 0) {
+      aux_yy = (aux_yy / sigma_yy_Node) - 1;
+    }
+
+    double aux_xy = sigma_xy;
+    if (sigma_xy_Node != 0) {
+      aux_xy = (aux_xy / sigma_xy_Node) - 1;
+    }
+
+    // Setting the vector with the g functions:
+    g1.setElement(0, aux_xx);
+    g1.setElement(1, aux_yy);
+    g1.setElement(2, aux_xy);
 
     return g1;
   }
 
   /**
-   * Returns the function g for mode II.
+   * Returns the functions g for mode II: g1_2, g2_2 and g3_2.
    * 
    * @see "Efficient and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the Stable Generalized/Extended Finite Element Method",
    *      by Lins et al. 2019
@@ -183,9 +179,9 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
    *          and 3 for sigma_xy
    * @param cartesianCoords the cartesian coordinates of the gauss point.
    */
-  public double getG2(int d, IVector cartesianCoords, Node node) {
+  public IVector getG2(IVector cartesianCoords, Node node) {
 
-    double g2 = 0.0;
+    IVector g2 = new IVector(3);
 
     double lambda2 = 0.5;
     double Q2 = -1.0;
@@ -253,31 +249,27 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     double sigma_xy = -1.0 * 0.5 * (g1_2 - g2_2) * sin2T + g3_2 * cos2T;
     double sigma_xy_Node = -1.0 * 0.5 * (g1_2_Node - g2_2_Node) * sin2T + g3_2_Node * cos2T;
 
-    if (d == 1) {
+    // Normalizing and making zero at the node:
 
-      g2 = sigma_xx;
-
-      if (sigma_xx_Node != 0) {
-        g2 = (g2 / sigma_xx_Node) - 1; // !Normalizing ad make zero on the point
-      }
-
-    } else if (d == 2) {
-
-      g2 = sigma_yy;
-
-      if (sigma_yy_Node != 0) {
-        g2 = (g2 / sigma_yy_Node) - 1; // !Normalizing and making zero in the
-                                       // point
-      }
-    } else if (d == 3) {
-
-      g2 = sigma_xy;
-
-      if (sigma_xy_Node != 0) {
-        g2 = (g2 / sigma_xy_Node) - 1; // !Normalizing ad make zero on the point
-      }
-
+    double aux_xx = sigma_xx;
+    if (sigma_xx_Node != 0) {
+      aux_xx = (aux_xx / sigma_xx_Node) - 1;
     }
+
+    double aux_yy = sigma_yy;
+    if (sigma_yy_Node != 0) {
+      aux_yy = (aux_yy / sigma_yy_Node) - 1;
+    }
+
+    double aux_xy = sigma_xy;
+    if (sigma_xy_Node != 0) {
+      aux_xy = (aux_xy / sigma_xy_Node) - 1;
+    }
+
+    // Setting the vector with the g functions:
+    g2.setElement(0, aux_xx);
+    g2.setElement(1, aux_yy);
+    g2.setElement(2, aux_xy);
 
     return g2;
   }
