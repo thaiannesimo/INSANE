@@ -537,6 +537,7 @@ public abstract class ConstitutiveModel {
     }
     
     //Damage with Phase-Field Constitutive Model --> this must be more general (for any damage model)
+    //Should I put the Mazars in the constitutive model name? As I did with De Borst Model?
     if (UcmSlfDamageStggPhaseField.class.getSimpleName().equals(constModel)) {
     	//creating the constitutive model
       cm = new UcmSlfDamageStggPhaseField();
@@ -580,13 +581,48 @@ public abstract class ConstitutiveModel {
       //setting the phase field filter inside the composite filter
       compositeFilter.setFilterPf(filterPhaseField);
     }
-
-    if (constModel.equals("SLFOCM_NonLocal_SODamage_DeBorst")) {
-        cm = new UcmSingleLoadingFunction();
-        ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_NonLocal_SODamage_DeBorst");
-        SlfoCmNonLocalSoDamageDeBorstFilter filter = new SlfoCmNonLocalSoDamageDeBorstFilter();
-        ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      }
+    if (constModel.equals("UcmSlfDamageStggPhaseFieldDeBorstPfIsotropic")) {
+    	//creating the constitutive model
+      cm = new UcmSlfDamageStggPhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("UcmSlfDamageStggPhaseFieldDeBorstPfIsotropic");
+      //creating the composite filter
+      UnifiedConstitutiveModelCompoundFilter compositeFilter = new UnifiedConstitutiveModelCompoundFilter();
+      //setting the composite filter inside the constitutive model
+      ((UnifiedCompoundConstitutiveModel) cm).setCompositeFilter(compositeFilter);
+      //creating the traditional filter
+      SlfoCmSoDamageDeBorstFilter filter = new SlfoCmSoDamageDeBorstFilter();//how this can be more general?
+      //setting the traditional filter inside the constitutive model
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      //creating the phase field filter
+      IsotropicConstitutiveModelPhaseFieldFilter filterPhaseField = new IsotropicConstitutiveModelPhaseFieldFilter();
+      //setting the phase field filter inside the constitutive model
+      ((UnifiedCompoundConstitutiveModel) cm).setFilterPf(filterPhaseField);
+      //setting the traditional filter inside the composite filter
+      compositeFilter.setFilter(filter);      
+      //setting the phase field filter inside the composite filter
+      compositeFilter.setFilterPf(filterPhaseField);
+    }
+    if (constModel.equals("UcmSlfDamageStggPhaseFieldSiMazarsNonLocalPfIsotropic")) {
+    	//creating the constitutive model
+      cm = new UcmSlfDamageStggPhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("UcmSlfDamageStggPhaseFieldSiMazarsNonLocalPfIsotropic");
+      //creating the composite filter
+      UnifiedConstitutiveModelCompoundFilter compositeFilter = new UnifiedConstitutiveModelCompoundFilter();
+      //setting the composite filter inside the constitutive model
+      ((UnifiedCompoundConstitutiveModel) cm).setCompositeFilter(compositeFilter);
+      //creating the traditional filter
+      SlfiCmNonLocalSiDamageMazars filter = new SlfiCmNonLocalSiDamageMazars();
+      //setting the traditional filter inside the constitutive model
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      //creating the phase field filter
+      IsotropicConstitutiveModelPhaseFieldFilter filterPhaseField = new IsotropicConstitutiveModelPhaseFieldFilter();
+      //setting the phase field filter inside the constitutive model
+      ((UnifiedCompoundConstitutiveModel) cm).setFilterPf(filterPhaseField);
+      //setting the traditional filter inside the composite filter
+      compositeFilter.setFilter(filter);      
+      //setting the phase field filter inside the composite filter
+      compositeFilter.setFilterPf(filterPhaseField);
+    }
     
     // SLFICM: Single Loading Function Isotropic Constitutive Model
     // SLFGICM: Single Loading Function Generali Isotropic Constitutive Model
