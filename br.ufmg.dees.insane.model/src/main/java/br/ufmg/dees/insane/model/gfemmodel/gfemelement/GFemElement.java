@@ -710,7 +710,7 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Init the element for error calculation by the ZZ-BD error estimator.
+   * Initializes the element for the ZZ-BD error estimator.
    * 
    * @author Gabriela Fonseca
    */
@@ -974,7 +974,7 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Sets the DOF labels for error calculation by the ZZ-BD error estimator.
+   * Sets the DOF labels for the ZZ-BD error estimator.
    * 
    * @author Gabriela Fonseca
    */
@@ -1003,14 +1003,12 @@ public class GFemElement extends ParametricElement {
 
       newDofs = nodalDoflabels.get(i); // spv: "D0"
 
-//      node.setDofLabelsError(newDofs); // Sets the spv "DO" as dof label for the
-//                                       // error
-
       if (node.getNodeValues(Node.DOF_LABELS_ERROR) == null) {
 
         this.getNode(i).initErrorZZBD(newDofs); // Adds zeros to Equations_Erros
 
-      } else { // DOF labels previously defined (enrichWithBranchFunctions method).
+      } else { // DOF labels previously defined (enrichWithBranchFunctions
+               // method).
 
         oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS_ERROR);
 
@@ -1634,9 +1632,9 @@ public class GFemElement extends ParametricElement {
    * @return
    * @throws Exception
    */
-//  public IMatrix getAd(int d, Model model) throws Exception {
-//    return ((GFemParametric) this.getProblemDriver()).getAd(d, this, model);
-//  }
+  // public IMatrix getAd(int d, Model model) throws Exception {
+  // return ((GFemParametric) this.getProblemDriver()).getAd(d, this, model);
+  // }
 
   /**
    * Returns the Ad matrix of the ZZ-BD error estimator.
@@ -1646,9 +1644,9 @@ public class GFemElement extends ParametricElement {
    * @return
    * @throws Exception
    */
-//  public IVector getFd(int d, Model model) throws Exception {
-//    return ((GFemParametric) this.getProblemDriver()).getFd(d, this, model);
-//  }
+  // public IVector getFd(int d, Model model) throws Exception {
+  // return ((GFemParametric) this.getProblemDriver()).getFd(d, this, model);
+  // }
 
   // /**
   // * Changes the order of the incidence, according to the order of

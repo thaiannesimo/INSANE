@@ -173,7 +173,7 @@ public class GFemModel extends FemModel {
   }
 
   /**
-   * Inits the model for the error estimation bt the ZZ-BD error estimator.
+   * Initializes the model for the ZZ-BD error estimator.
    * 
    * @author Gabriela Fonseca
    */
@@ -185,7 +185,7 @@ public class GFemModel extends FemModel {
       elem.initErrorZZBD();
     }
 
-    // Verificar se é necessário na integração da Bruna para o erro:
+    // Verificar se ï¿½ necessï¿½rio na integraï¿½ï¿½o da Bruna para o erro:
 
     // // initializing data manager for numerical integration
     // if(this.getNumericalIntegrationDataManager() != null){

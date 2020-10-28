@@ -670,17 +670,16 @@ public class Node extends IPoint3d implements java.io.Serializable {
   }
 
   /**
-   * Returns the matrix �d of the ZZ-BD error estimator. See "Efficient and
-   * Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the
-   * Stable Generalized/Extended Finite Element Method", by Lins et al. (2019)
+   * Returns the contributions of this node to the Ad matrices of the ZZ-BD
+   * error estimator. See "Efficient and Accurate Stress Recovery Procedure and
+   * A-Posteriori Error Estimator for the Stable Generalized/Extended Finite
+   * Element Method", by Lins et al. (2019)
    * 
    * @author Gabriela Fonseca
-   * @param d
-   * @param element
-   * @param model
-   * @return matrix �d
+   * @return ArrayList<IMatrix> that contains the contributions of this node to
+   *         the Ad matrices considering d=1, d=2 and d=3, respectively.
    */
-  public ArrayList<IMatrix> getAd( Model model) {
+  public ArrayList<IMatrix> getAd(Model model) {
 
     ArrayList<IMatrix> aDList = new ArrayList<IMatrix>(3);
 
@@ -747,9 +746,6 @@ public class Node extends IPoint3d implements java.io.Serializable {
           g_xx.add(g0);
           g_yy.add(g0);
           g_xy.add(g0);
-
-          double g1;
-          double g2;
 
           if (enrichmentArray != null) {
             for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
@@ -826,7 +822,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * @author Gabriela Fonseca
    * @throws Exception
    */
-  public ArrayList<IVector> getFd( Model model) throws Exception {
+  public ArrayList<IVector> getFd(Model model) throws Exception {
 
     ArrayList<IVector> fDList = new ArrayList<IVector>(3);
 
@@ -858,7 +854,6 @@ public class Node extends IPoint3d implements java.io.Serializable {
           IVector auxFd_yy = new IVector(numberOfDOFsError);
           IVector auxFd_xy = new IVector(numberOfDOFsError);
 
-
           Degeneration degeneration = gns.next();
 
           // Natural coordinates in localCloudElement (son):
@@ -886,8 +881,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
           // localCloudElement (the son)
           IVector stresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
 
-
-       // Getting the branch functions:
+          // Getting the branch functions:
 
           ArrayList<EnrichmentType> enrichmentArray = this.getArrayNodeValues(Node.ENRICHMENT_ERROR);
 
@@ -923,8 +917,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
               }
             }
           }
-          
-          
+
           // Positioning in Fd:
           for (int m = 0; m < g_xx.size(); m++) {
 
@@ -942,9 +935,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
             }
             double coeff = localCloudElement.getElmCoefficient();
 
-            f_xx= f_xx * weight * jac * integrationFactor * coeff;
-            f_yy= f_yy * weight * jac * integrationFactor * coeff;
-            f_xy= f_xy * weight * jac * integrationFactor * coeff;
+            f_xx = f_xx * weight * jac * integrationFactor * coeff;
+            f_yy = f_yy * weight * jac * integrationFactor * coeff;
+            f_xy = f_xy * weight * jac * integrationFactor * coeff;
 
             auxFd_xx.setElement(m, f_xx);
             auxFd_yy.setElement(m, f_yy);
@@ -958,11 +951,10 @@ public class Node extends IPoint3d implements java.io.Serializable {
         }
       }
     }
-    
+
     fDList.add(finalFdVector_xx);
     fDList.add(finalFdVector_yy);
     fDList.add(finalFdVector_xy);
-    
 
     return (fDList);
   }
