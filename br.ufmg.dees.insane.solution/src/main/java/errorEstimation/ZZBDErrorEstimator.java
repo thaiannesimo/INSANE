@@ -5,7 +5,6 @@ import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
-import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
@@ -25,7 +24,9 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.ListIterator;
+import java.util.TreeSet;
 
 /**
  * A class representing the ZZ-BD error estimator. Used for 2D GFEM models
@@ -38,10 +39,11 @@ import java.util.ListIterator;
  */
 public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
+  // BEGIN ATTRIBUTES
   /**
    * The assembler for error calculation.
    */
-  private GFemAssemblerSparse assembler;
+  private GFemModel model;
 
   /**
    * The linear system of equations to be solved.
@@ -52,6 +54,53 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    * Identifies the solver for error calculation.
    */
   private int solverType;
+
+  /**
+   * The Ad matrix for the stress component sigma_xx
+   */
+  private IMatrix aD_xx;
+
+  /**
+   * The Ad matrix for the stress component sigma_yy
+   */
+  private IMatrix aD_yy;
+
+  /**
+   * The Ad matrix for the stress component sigma_xxy
+   */
+  private IMatrix aD_xy;
+
+  /**
+   * The Fd vector for the stress component sigma_xx
+   */
+  private IVector fd_xx;
+
+  /**
+   * The Fd vector for the stress component sigma_xx
+   */
+  private IVector fd_yy;
+
+  /**
+   * The Fd vector for the stress component sigma_xx
+   */
+  private IVector fd_xy;
+
+  /**
+   * The size of the vector X for error estimation.
+   */
+  private int sizeOfXerror;
+
+  /**
+   * Row pointers of the sparse data structure for error calculation.
+   */
+  private int[] aiError;
+
+  /**
+   * Columns pointers of the sparse data structure for error calculation.
+   */
+  private int[] apError;
+
+  // END ATTRIBUTES
 
   // BEGIN CONSTRUCTORS
 
@@ -65,8 +114,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   /**
    * The constructor
    */
-  public ZZBDErrorEstimator(GFemAssemblerSparse assembler, int solverType) {
-    this.assembler = assembler;
+  public ZZBDErrorEstimator(GFemModel model, int solverType) {
+    this.model = model;
     this.solverType = solverType;
 
   }
@@ -82,23 +131,10 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   @Override
   public void initError() {
-
     this.enrichWithBranchFunctions();
-
-    // for (Node node : this.getAssembler().getModel().getNodesList()) {
-    // ArrayList<EnrichmentType> enrich =
-    // node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
-    //
-    // if (enrich != null) {
-    // for (int a = 0; a < enrich.size(); a++) {
-    // System.out.println("Node " + node.getLabel() + " " +
-    // enrich.get(a).getLabel());
-    // }
-    // }
-    // }
-
-    this.getAssembler().initError();
-
+    ((GFemModel) this.getModel()).initErrorZZBD();
+    this.numberEquationsErrorZZBD();
+    this.setSparseDsError();
   }
 
   /**
@@ -110,34 +146,39 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void calculateError() throws Exception {
 
     // Measuring the time:
-    System.out.println("\n #### Starting the error calculation... #### \n");
+    System.out.println("\n\n *** Starting the error calculation... *** \n");
     long startTime = System.currentTimeMillis();
 
-    // Initializing the assembler:
+    // Initializing the equations:
 
     this.initError();
 
     // Assembling Ad and Fd for the 3 stress components:
 
-    ArrayList<IMatrix> adList = this.getAssembler().getAd();
-    ArrayList<IVector> fdList = this.getFd();
+    this.assembleAd();
+    this.assembleFd();
 
     // Calculating the nodal parameters:
 
     System.out.println("Calculating nodal parameters for d=1");
-    this.getNodalParameters(adList.get(0), fdList.get(0), 1);
+    this.calculateNodalParameters(this.aD_xx, this.fd_xx, 1);
 
     System.out.println("Calculating nodal parameters for d=2");
-    this.getNodalParameters(adList.get(1), fdList.get(1), 2);
+    this.calculateNodalParameters(this.aD_yy, this.fd_yy, 2);
 
     System.out.println("Calculating nodal parameters for d=3");
-    this.getNodalParameters(adList.get(2), fdList.get(2), 3);
+    this.calculateNodalParameters(this.aD_xy, this.fd_xy, 3);
 
     // Calculating the global error in energy norm:
 
-    this.getGlobalEnergyNormError();
-    this.getExactGlobalEnergyNormErrorCantileverBeam();
-    this.getGlobalRecoveredStressesErrorCantileverBeam();
+    double globalError = this.getGlobalEnergyNormError();
+    System.out.println("\n GLOBAL ERROR = " + globalError);
+
+    double exactGlobalError = this.getExactGlobalEnergyNormErrorCantileverBeam();
+    System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
+
+    double recovStressError = this.getGlobalRecoveredStressesErrorCantileverBeam();
+    System.out.println("\n RECOVERED STRESSES GLOBAL ERROR = " + recovStressError);
 
     // Printing the time spent in error calculation:
     long endTime = System.currentTimeMillis();
@@ -150,7 +191,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    * 
    * @author Gabriela Fonseca
    */
-  public void getNodalParameters(IMatrix ad, IVector fd, int d) throws Exception {
+  public void calculateNodalParameters(IMatrix ad, IVector fd, int d) throws Exception {
 
     // Setting Ad and Fd:
     sel.setBVector(fd);
@@ -177,6 +218,37 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Storing the nodal parameters of the recovered solution:
     this.setXErrorZZBD(sel.getXVector(), d);
 
+  }
+
+  /**
+   * Returns the estimated global error in energy norm.
+   * 
+   * @author Gabriela Fonseca
+   */
+  @Override
+  public double getGlobalEnergyNormError() throws Exception {
+
+    double globalError = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : this.getModel().getElementsList()) {
+
+      double e = this.getEnergyNormError((GFemElement) element);
+
+      // Printing the error in each element:
+      // System.out.println("\n Error in element " + element.getLabel() + " = "
+      // + e);
+
+      double e2 = Math.pow(e, 2);
+
+      // Adding the contribution of each element
+      globalError += e2;
+
+    }
+
+    double globalErrorNorm = Math.sqrt(globalError);
+
+    return globalErrorNorm;
   }
 
   /**
@@ -273,6 +345,111 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double energyNormError = Math.sqrt(energyError);
 
     return energyNormError;
+  }
+
+  /**
+   * Assembles the global Ad matrices of the ZZ-BD error estimator. The .See
+   * "Efficient and Accurate Stress Recovery Procedure and A-Posteriori Error
+   * Estimator for the Stable Generalized/Extended Finite Element Method", by
+   * Lins et al. (2019)
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void assembleAd() throws Exception {
+
+    // One Ad matrix for each stress component:
+    IMatrix aD_xx = new SparseMatrix(this.getApError(), this.getAiError());
+    IMatrix aD_yy = new SparseMatrix(this.getApError(), this.getAiError());
+    IMatrix aD_xy = new SparseMatrix(this.getApError(), this.getAiError());
+
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+
+    while (nodes.hasNext()) { // Loop over the nodes
+
+      Node node = nodes.next();
+
+      int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
+
+      // The blocks of Ad, computed for the current node, for the 3 stress
+      // components:
+      ArrayList<IMatrix> nodeAdList = node.getAd(this.getModel());
+
+      // Getting Ad for each stress component:
+      IMatrix nodeAd_xx = nodeAdList.get(0);
+      IMatrix nodeAd_yy = nodeAdList.get(1);
+      IMatrix nodeAd_xy = nodeAdList.get(2);
+
+      PointValues equations = node.getNodeValues(Node.EQUATIONS_ERROR);
+
+      // Adding node's Ad matrix to model's Ad matrix
+      for (int i = 0; i < dofsError; i++) {
+        for (int j = 0; j < dofsError; j++) {
+
+          int a = equations.getIntPointValue(i);
+          int b = equations.getIntPointValue(j);
+
+          aD_xx.setElement(a - 1, b - 1, aD_xx.getElement(a - 1, b - 1) + nodeAd_xx.getElement(i, j));
+          aD_yy.setElement(a - 1, b - 1, aD_yy.getElement(a - 1, b - 1) + nodeAd_yy.getElement(i, j));
+          aD_xy.setElement(a - 1, b - 1, aD_xy.getElement(a - 1, b - 1) + nodeAd_xy.getElement(i, j));
+
+        }
+      }
+    }
+    this.setaD_xx(aD_xx);
+    this.setaD_yy(aD_yy);
+    this.setaD_xy(aD_xy);
+
+  }
+
+  /**
+   * Assembles the global Fd vector of the ZZ-BD error estimator. See "Efficient
+   * and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for
+   * the Stable Generalized/Extended Finite Element Method", by Lins et al.
+   * (2019)
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void assembleFd() throws Exception {
+
+    // One Fd vector for each stress component:
+    IVector fD_xx = new IVector(this.getSizeOfXerror());
+    IVector fD_yy = new IVector(this.getSizeOfXerror());
+    IVector fD_xy = new IVector(this.getSizeOfXerror());
+
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+
+    while (nodes.hasNext()) { // Loop over the nodes
+
+      Node node = nodes.next();
+
+      int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
+
+      // The blocks of Fd, computed for the current node, for the 3 stress
+      // components:
+      ArrayList<IVector> nodeFdList = node.getFd(this.getModel());
+
+      // Getting Fd for each stress component:
+      IVector nodeFd_xx = nodeFdList.get(0);
+      IVector nodeFd_yy = nodeFdList.get(1);
+      IVector nodeFd_xy = nodeFdList.get(2);
+
+      PointValues equations = node.getNodeValues(Node.EQUATIONS_ERROR);
+
+      // Adding node' Fd matrix to model's Fd matrix
+      for (int j = 0; j < dofsError; j++) {
+
+        int a = equations.getIntPointValue(j);
+
+        fD_xx.setElement(a - 1, fD_xx.getElement(a - 1) + nodeFd_xx.getElement(j));
+        fD_yy.setElement(a - 1, fD_yy.getElement(a - 1) + nodeFd_yy.getElement(j));
+        fD_xy.setElement(a - 1, fD_xy.getElement(a - 1) + nodeFd_xy.getElement(j));
+
+      }
+    }
+    this.setFd_xx(fD_xx);
+    this.setFd_yy(fD_yy);
+    this.setFd_xy(fD_xy);
+
   }
 
   /**
@@ -405,144 +582,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   }
 
   /**
-   * Returns the estimated global error in energy norm.
-   * 
-   * @author Gabriela Fonseca
-   */
-  @Override
-  public double getGlobalEnergyNormError() throws Exception {
-
-    double globalError = 0.0;
-
-    // Calculating the error in each element:
-    for (Element element : this.getAssembler().getModel().getElementsList()) {
-
-      double e = this.getEnergyNormError((GFemElement) element);
-
-      // Printing the error in each element:
-      // System.out.println("\n Error in element " + element.getLabel() + " = "
-      // + e);
-
-      double e2 = Math.pow(e, 2);
-
-      // Adding the contribution of each element
-      globalError += e2;
-
-    }
-
-    double globalErrorNorm = Math.sqrt(globalError);
-
-    // Printing the global error
-    System.out.println("\n GLOBAL ERROR = " + globalErrorNorm);
-
-    return globalErrorNorm;
-  }
-
-  // /** MOVED TO GfemAssemblerSparse 28/10
-  // * Returns the global Ad matrix of the ZZ-BD error estimator. See "Efficient
-  // * and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator
-  // for
-  // * the Stable Generalized/Extended Finite Element Method", by Lins et al.
-  // * (2019)
-  // *
-  // * @author Gabriela Fonseca
-  // * @param d 1 for Sigma_xx, 2 for Sigma_yy, 3 for Sigma_xy
-  // * @return global matrix �d
-  // * @throws Exception
-  // */
-  // public IMatrix getAd(int d) throws Exception {
-  //
-  // IMatrix aD = new IMatrix(this.getSizeOfXerror(), this.getSizeOfXerror());
-  //
-  // ListIterator<Node> nodes =
-  // this.getAssembler().getModel().getNodesList().listIterator();
-  //
-  // while (nodes.hasNext()) { // Loop over the nodes
-  //
-  // Node node = nodes.next();
-  //
-  // int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
-  //
-  // // Getting Ad for the stress component "d":
-  // IMatrix nodeAd = node.getAd(this.getAssembler().getModel()).get(d - 1);
-  //
-  // PointValues equations = node.getNodeValues(Node.EQUATIONS_ERROR);
-  //
-  // // Adding node's Ad matrix to model's Ad matrix
-  // for (int i = 0; i < dofsError; i++) {
-  // for (int j = 0; j < dofsError; j++) {
-  //
-  // int a = equations.getIntPointValue(i);
-  // int b = equations.getIntPointValue(j);
-  //
-  // aD.setElement(a - 1, b - 1, aD.getElement(a - 1, b - 1) +
-  // nodeAd.getElement(i, j));
-  //
-  // }
-  // }
-  // }
-  //
-  // return (aD);
-  // }
-
-  /**
-   * Returns the global Fd vector of the ZZ-BD error estimator. See "Efficient
-   * and Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for
-   * the Stable Generalized/Extended Finite Element Method", by Lins et al.
-   * (2019)
-   * 
-   * @author Gabriela Fonseca
-   * @return ArrayList<IVector> that contains the Fd vectors for d=1, d=2 and
-   *         d=3, respectively.
-   */
-  public ArrayList<IVector> getFd() throws Exception {
-
-    // An ArrayList of 3 vectors:
-    ArrayList<IVector> fdList = new ArrayList<IVector>(3);
-
-    // One Fd vector for each stress component:
-    IVector fD_xx = new IVector(this.getAssembler().getSizeOfXerror());
-    IVector fD_yy = new IVector(this.getAssembler().getSizeOfXerror());
-    IVector fD_xy = new IVector(this.getAssembler().getSizeOfXerror());
-
-    ListIterator<Node> nodes = this.getAssembler().getModel().getNodesList().listIterator();
-
-    while (nodes.hasNext()) { // Loop over the nodes
-
-      Node node = nodes.next();
-
-      int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
-
-      // The blocks of Fd, computed for the current node, for the 3 stress
-      // components:
-      ArrayList<IVector> nodeFdList = node.getFd(this.getAssembler().getModel());
-
-      // Getting Fd for each stress component:
-      IVector nodeFd_xx = nodeFdList.get(0);
-      IVector nodeFd_yy = nodeFdList.get(1);
-      IVector nodeFd_xy = nodeFdList.get(2);
-
-      PointValues equations = node.getNodeValues(Node.EQUATIONS_ERROR);
-
-      // Adding node' Fd matrix to model's Fd matrix
-      for (int j = 0; j < dofsError; j++) {
-
-        int a = equations.getIntPointValue(j);
-
-        fD_xx.setElement(a - 1, fD_xx.getElement(a - 1) + nodeFd_xx.getElement(j));
-        fD_yy.setElement(a - 1, fD_yy.getElement(a - 1) + nodeFd_yy.getElement(j));
-        fD_xy.setElement(a - 1, fD_xy.getElement(a - 1) + nodeFd_xy.getElement(j));
-
-      }
-    }
-    fdList.add(fD_xx);
-    fdList.add(fD_yy);
-    fdList.add(fD_xy);
-
-    return (fdList);
-  }
-
-  /**
    * Enriches the recovered solution space with branch functions. The nodes to
    * be enriched are the ones previously enriched with Heaviside and
    * CrackEnrichment functions, according to the class NewLefmCrackGrowthByGfem.
@@ -551,7 +590,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   public void enrichWithBranchFunctions() {
 
-    GFemModel model = (GFemModel) this.getAssembler().getModel();
+    GFemModel model = (GFemModel) this.getModel();
 
     // All the crack segments:
     ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = model.getDiscontinuitiesNewLefmCrack();
@@ -601,7 +640,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         //
         // ArrayList<Element> radiusElements = new ArrayList<Element>();
         // double diameter =
-        // this.getDiameter(this.getAssembler().getModel().getElementsList().get(0));
+        // this.getDiameter(this.getModel().getElementsList().get(0));
         // // Diametro
         // // de
         // // 1
@@ -610,7 +649,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         // double radius = 2 * diameter;
         //
         // for (Element element :
-        // this.getAssembler().getModel().getElementsList()) {
+        // this.getModel().getElementsList()) {
         //
         // for (int i = 0; i < element.getIncidence().size(); i++) {
         //
@@ -712,37 +751,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     return diameter;
   }
 
-  // /** MOVED TO GFemAssemblerSparse 28/10
-  // * Numbers the nodes's equations of the model, considering only one degree
-  // of
-  // * freedom for 2D models (no separation in x and y directions). Used in the
-  // * ZZ-BD error estimator.
-  // *
-  // * @author Gabriela Fonseca
-  // */
-  // public void numberEquationsErrorZZBD() {
-  //
-  // ListIterator<Node> nodesModel =
-  // this.getAssembler().getModel().getNodesList().listIterator();
-  // this.setSizeOfXerror(0);
-  // while (nodesModel.hasNext()) {
-  // Node node = nodesModel.next();
-  // int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
-  //
-  // if (node.getNodeValues(Node.EQUATIONS_ERROR).getIntPointValue(0) == 0) {
-  //
-  // for (int i = 0; i < dofsError; i++) {
-  //
-  // this.setSizeOfXerror(1 + this.getSizeOfXerror());
-  //
-  // node.getNodeValues(Node.EQUATIONS_ERROR).setPointValueAsInt(i,
-  // this.getSizeOfXerror());
-  //
-  // }
-  // }
-  // }
-  // }
-
   /**
    * Sets the nodal parameters of the recovered solution in the nodes.
    * 
@@ -753,7 +761,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     Node node;
 
-    ListIterator<Node> nodes = this.getAssembler().getModel().getNodesList().listIterator();
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 
     while (nodes.hasNext()) {
 
@@ -777,29 +785,112 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     }
   }
+
+  /**
+   * Numbers the nodes's equations of the model, considering only one degree of
+   * freedom for 2D models (no separation in x and y directions). Used in the
+   * ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void numberEquationsErrorZZBD() {
+
+    ListIterator<Node> nodesModel = this.getModel().getNodesList().listIterator();
+    this.setSizeOfXerror(0);
+    while (nodesModel.hasNext()) {
+      Node node = nodesModel.next();
+      int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
+
+      if (node.getNodeValues(Node.EQUATIONS_ERROR).getIntPointValue(0) == 0) {
+
+        for (int i = 0; i < dofsError; i++) {
+
+          this.setSizeOfXerror(1 + this.getSizeOfXerror());
+
+          node.getNodeValues(Node.EQUATIONS_ERROR).setPointValueAsInt(i, this.getSizeOfXerror());
+
+        }
+      }
+    }
+  }
+
+  /**
+   * Sets the Sparse Data Structure (SDS) for eror calculation. Method adapted
+   * from setSparseDs() in GFemAssemblerSparse.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setSparseDsError() {
+
+    // Auxiliary variables
+    Iterator<Node> nodes = this.getModel().getNodesList().iterator();
+    int n = this.getSizeOfXerror(); // number of equations
+    Node node; // auxiliary
+    // Node's equation numbers
+    int nd; // Number of equations
+    int a;
+    int b; // auxiliary variables holding equations numbers
+    int nnz = 0; // Number of non zeros
+
+    // An entry in this array list refers to a column, which stores the number
+    // all equations related to it.
+    ArrayList<TreeSet<Integer>> graph = new ArrayList<TreeSet<Integer>>(n);
+
+    // Init each row with a new Tree Set. A tree is a dynamic data structure
+    // which avoids inserting repeated elements.
+    for (int i = 0; i < n; i++) {
+      graph.add(i, new TreeSet<Integer>());
+    }
+
+    // Loop over elements' DOF's
+    while (nodes.hasNext()) {
+
+      node = nodes.next();
+
+      int nDof = node.getNodeValues(Node.DOF_LABELS_ERROR).getSize();
+
+      int[] nodeEqs = new int[nDof];
+
+      for (int k = 0; k < nDof; k++) {
+
+        nodeEqs[k] = node.getNodeValues(Node.EQUATIONS_ERROR).getIntPointValue(k);
+
+      }
+
+      nd = nodeEqs.length;
+      // Loop over element's equations
+      for (int i = 0; i < nd; i++) {
+        a = nodeEqs[i];
+        for (int j = 0; j < nd; j++) {
+          b = nodeEqs[j];
+          if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown
+                                             // b (or vice-versa)
+            nnz++; // counts only if it's a new coupling
+          }
+        } // end for j
+      } // end for i
+    } // end while
+
+    aiError = new int[nnz]; // Row pointers of the sparse data structure
+    apError = new int[n + 1]; // Column pointers of the sparse data structure
+
+    int count = 0; // counter
+    // Loop over equations to build vectors Ap and Ai of the SDS
+    for (int i = 0; i < n; i++) {
+      // Copy the list of unknowns coupled to equation i
+      while (!graph.get(i).isEmpty()) {
+        aiError[count] = graph.get(i).pollFirst();
+        count++;
+      }
+      apError[i + 1] = count;
+    }
+
+    double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
+    ratio = ratio / (n * n * 8.0) * 100.0;
+
+  }
+
   // END METHODS
-
-  // BEGIN GETTERS AND SETTERS
-
-  public LinearEquationSystems getSel() {
-    return sel;
-  }
-
-  public int getSolverType() {
-    return solverType;
-  }
-
-  public void setSolverType(int solverType) {
-    this.solverType = solverType;
-  }
-
-  public GFemAssemblerSparse getAssembler() {
-    return assembler;
-  }
-
-  public void setAssembler(GFemAssemblerSparse assembler) {
-    this.assembler = assembler;
-  }
 
   // BEGIN METHODS FROM SUPERCLASS
 
@@ -820,6 +911,101 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // TODO Auto-generated method stub
     return null;
   }
+
+  // BEGIN GETTERS AND SETTERS
+
+  public LinearEquationSystems getSel() {
+    return sel;
+  }
+
+  public int getSolverType() {
+    return solverType;
+  }
+
+  public void setSolverType(int solverType) {
+    this.solverType = solverType;
+  }
+
+  public int[] getAiError() {
+    return aiError;
+  }
+
+  public void setAiError(int[] aiError) {
+    this.aiError = aiError;
+  }
+
+  public int[] getApError() {
+    return apError;
+  }
+
+  public void setApError(int[] apError) {
+    this.apError = apError;
+  }
+
+  public int getSizeOfXerror() {
+    return sizeOfXerror;
+  }
+
+  public void setSizeOfXerror(int sizeOfXerror) {
+    this.sizeOfXerror = sizeOfXerror;
+  }
+
+  public GFemModel getModel() {
+    return model;
+  }
+
+  public void setModel(GFemModel model) {
+    this.model = model;
+  }
+
+  public IMatrix getaD_xx() {
+    return aD_xx;
+  }
+
+  public void setaD_xx(IMatrix aD_xx) {
+    this.aD_xx = aD_xx;
+  }
+
+  public IMatrix getaD_yy() {
+    return aD_yy;
+  }
+
+  public void setaD_yy(IMatrix aD_yy) {
+    this.aD_yy = aD_yy;
+  }
+
+  public IMatrix getaD_xy() {
+    return aD_xy;
+  }
+
+  public void setaD_xy(IMatrix aD_xy) {
+    this.aD_xy = aD_xy;
+  }
+
+  public IVector getFd_yy() {
+    return fd_yy;
+  }
+
+  public void setFd_yy(IVector fd_yy) {
+    this.fd_yy = fd_yy;
+  }
+
+  public IVector getFd_xy() {
+    return fd_xy;
+  }
+
+  public void setFd_xy(IVector fd_xy) {
+    this.fd_xy = fd_xy;
+  }
+
+  public IVector getFd_xx() {
+    return fd_xx;
+  }
+
+  public void setFd_xx(IVector fd_xx) {
+    this.fd_xx = fd_xx;
+  }
+  // END GETTERS AND SETTERS
 
   /**
    * Returns the exact error in energy norm of the element. Cantilever beam:
@@ -934,7 +1120,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double globalError = 0.0;
 
     // Calculating the error in each element:
-    for (Element element : this.getAssembler().getModel().getElementsList()) {
+    for (Element element : this.getModel().getElementsList()) {
 
       double e = this.getExactEnergyNormErrorCantileverBeam((GFemElement) element);
 
@@ -950,9 +1136,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
 
     double globalErrorNorm = Math.sqrt(globalError);
-
-    // Printing the global error
-    System.out.println("\n EXACT GLOBAL ERROR = " + globalErrorNorm);
 
     return globalErrorNorm;
   }
@@ -1070,7 +1253,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double globalError = 0.0;
 
     // Calculating the error in each element:
-    for (Element element : this.getAssembler().getModel().getElementsList()) {
+    for (Element element : this.getModel().getElementsList()) {
 
       double e = this.getRecoveredStressesErrorCantileverBeam((GFemElement) element);
 

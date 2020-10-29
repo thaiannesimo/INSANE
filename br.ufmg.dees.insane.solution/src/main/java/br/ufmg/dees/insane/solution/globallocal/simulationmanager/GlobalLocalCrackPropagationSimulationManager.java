@@ -313,10 +313,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       
-      GFemAssemblerSparse ass = new GFemAssemblerSparse();
-      ass.setModel(globalModel);
+//      GFemAssemblerSparse ass = new GFemAssemblerSparse();
+//      ass.setModel(globalModel);
       
-      ZZBDErrorEstimator zz = new ZZBDErrorEstimator(ass, 201);
+ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel)globalModel, 201);
       zz.calculateError();
 
     } catch (Exception e) {
