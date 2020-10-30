@@ -8,7 +8,7 @@ import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
 
-import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
@@ -29,7 +29,7 @@ public class TestGeometricallyNonlinearTotalLagrangianSmoothedPim {
 	private MeshfreeNode node1;
 	private MeshfreeNode node2;
 	private MeshfreeNode node3;
-	private PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain analysisModel;
+	private PlaneMeshFreeTotalLagrangianGreenLagrangeStrain analysisModel;
 	private TestSmoothingDomain smoothingDomain;
 	private TestDegeneration degeneration;
 	private IMatrix smoothedDerivatives;
@@ -42,7 +42,7 @@ public class TestGeometricallyNonlinearTotalLagrangianSmoothedPim {
 	@Before
 	public void setUp() throws Exception {
 
-		this.analysisModel = new PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain();
+		this.analysisModel = new PlaneMeshFreeTotalLagrangianGreenLagrangeStrain();
 
 		degeneration = new TestDegeneration();
 		((PrescribedDegeneration) degeneration).setThickness(2.0);

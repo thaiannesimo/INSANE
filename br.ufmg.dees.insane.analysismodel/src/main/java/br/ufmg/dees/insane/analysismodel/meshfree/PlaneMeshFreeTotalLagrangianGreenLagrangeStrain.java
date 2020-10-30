@@ -37,15 +37,15 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @since october 2020
  *
  */
-public class PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain extends PlaneStressMeshfree {
+public class PlaneMeshFreeTotalLagrangianGreenLagrangeStrain extends PlaneStressMeshfree {
 
 	private static final long serialVersionUID = 1L;
 
-	public PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain() {}
+	public PlaneMeshFreeTotalLagrangianGreenLagrangeStrain() {}
 
 	@Override
 	public String getLabel() {
-		return "PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain";
+		return "PlaneMeshFreeTotalLagrangianGreenLagrangeStrain";
 	}
 
 	@Override

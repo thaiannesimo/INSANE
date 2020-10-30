@@ -17,7 +17,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  */
 public class TestPlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain {
 
-	private PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain am;
+	private PlaneMeshFreeTotalLagrangianGreenLagrangeStrain am;
 	private IMatrix shapes;
 	private IMatrix smoothedShapes;
 	private IMatrix coords;
@@ -55,7 +55,7 @@ public class TestPlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain {
 		this.dualInternalVariablesVector.setElement(1, 6);
 		this.dualInternalVariablesVector.setElement(2, 7);
 		
-		this.am = new PlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain();
+		this.am = new PlaneMeshFreeTotalLagrangianGreenLagrangeStrain();
 	}
 
 	@Test
