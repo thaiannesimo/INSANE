@@ -72,6 +72,10 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 	 */
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		//Getting the shear modulus and bulk modulus
+		IMatrix materialParameters = mat.getPt();
+				
+		
 		// TODO Auto-generated method stub
 		return super.mountCt(am, mat, cv);
 	}
