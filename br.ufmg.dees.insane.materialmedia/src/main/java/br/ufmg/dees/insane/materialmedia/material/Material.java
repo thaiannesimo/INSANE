@@ -176,6 +176,10 @@ public abstract class Material implements Serializable, Documentable {
 
   /** The emissivity of this Material. */
   public static final String EMISSIVITY = "EMISSIVITY";
+  
+  /** The bulk modulus of this Material. */
+  public static final String BULK_MODULUS = "BULK_MODULUS";
+
 
   /**
    * Returns a matrix with the tangent material properties at zero internal
