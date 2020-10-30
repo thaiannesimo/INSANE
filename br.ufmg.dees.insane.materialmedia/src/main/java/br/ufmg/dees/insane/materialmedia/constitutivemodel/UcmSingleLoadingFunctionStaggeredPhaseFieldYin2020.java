@@ -99,7 +99,7 @@ public class UcmSingleLoadingFunctionStaggeredPhaseFieldYin2020 extends UcmSingl
   }
     
   public double getZeta(HashMap<Object, Object> cv) {
-	  SlfepCmVonMisesStggPhaseFieldYin2020 filter = (SlfepCmVonMisesStggPhaseFieldYin2020) this.getFilter();
+    ElastoPlasticConstitutiveModelFilter filter = (ElastoPlasticConstitutiveModelFilter) this.getFilter();
 	  double zeta = filter.equivalentPlasticStrain(cv);
 	  cv.put(ElastoPlasticConstitutiveModelFilter.ZETA, zeta);
 	  return zeta; 

@@ -561,6 +561,7 @@ public class SlfepCmVonMisesStggPhaseFieldYin2020 extends ElastoPlasticConstitut
     return dep;
   }
   
+  @Override
   public double equivalentPlasticStrain(HashMap<Object, Object> cv) {//new
 	  Tensor plasticStrain = (Tensor) cv.get(SlfepCmVonMises.PLASTIC_STRAIN);
 	  double barEp = Math.sqrt(2.0 / 3.0) *  Math.sqrt(plasticStrain.ijdotij(plasticStrain).getElement(0, 0));

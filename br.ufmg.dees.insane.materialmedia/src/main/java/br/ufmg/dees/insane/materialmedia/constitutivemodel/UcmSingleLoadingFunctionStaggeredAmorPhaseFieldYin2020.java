@@ -30,11 +30,16 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
  * This class represents a unified constitutive model with a single loading function and phase-field using the staggered solver.
@@ -50,33 +55,99 @@ public class UcmSingleLoadingFunctionStaggeredAmorPhaseFieldYin2020 extends UcmS
   public UcmSingleLoadingFunctionStaggeredAmorPhaseFieldYin2020() {
   }
   
- //this method needs to be adapted for deviatoric-volumetric split
-  public void historicalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {  
-    //Calculating psi0
+  @Override 
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    this.setCtTensor(am, mat, cv);
+    IVector stress = super.mountDualInternalVariableVector(e, am, mat, cv, previous);
+    this.historicalVariable(e, am, mat, cv, previous);
+    return stress;
+  }  
+  
+  @Override
+  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    Tensor c = this.mountCtTensor(am, mat, cv);
+    IMatrix resp = ((PhaseFieldStaggeredAnalysisModel) am).reduceSolidToMatrix(c);
+    return resp;
+  }
+  
+  @Override
+  public Tensor mountCtTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
     double v = (Double) mat.getMaterialValues(Material.POISSON);
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
-    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
-    IMatrix values = r3.getD();
-    double tr = values.getElement(0, 0) + values.getElement(1, 1) + values.getElement(2, 2);
-    double psi0 = 0.5 * lambda * tr * tr;
-    double ei2 = values.getElement(0, 0) * values.getElement(0, 0) + values.getElement(1, 1) * values.getElement(1, 1) + values.getElement(2, 2) * values.getElement(2, 2);
     double mi = (Double) mat.getShearModulus();
-    psi0 = psi0 + mi * ei2;
-    cv.put(ElastoPlasticConstitutiveModelFilter.PSI_0, psi0);
-    
-    //Computing historical variable (elastic portion)
-    double ycur = psi0;
-    double yElasticMax = (Double)previous.get(ElastoPlasticConstitutiveModelFilter.Y_MAX);
-    if (ycur > yElasticMax) {
-      cv.put(ElastoPlasticConstitutiveModelFilter.Y_MAX, ycur);
-    } else {
-      cv.put(ElastoPlasticConstitutiveModelFilter.Y_MAX, yElasticMax);
-    }
-    yElasticMax = (Double)cv.get(ElastoPlasticConstitutiveModelFilter.Y_MAX);
+    double k = lambda + 2 * mi / 3;
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    double phi = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.PHI);
+    Tensor symmetric = new Tensor(4);
+    symmetric = symmetric.symmetricIdentity();
+    double tr = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.TR_STRAINS);
+    Tensor c = new Tensor(4);
+    c = this.identityProductKronecker();
+    c.scale(-1/3);
+    c.add(symmetric);
+    c.scale(2 * mi);
+    c.add(this.identityProductKronecker().scale2(k * this.heaviside(tr)));
+    c.scale(g.getFunctionValue(phi));
+    c.add(this.identityProductKronecker().scale2(k * this.heaviside(-1 * tr)));
         
-    //For a historical based solver - Computing historical variable 
-    cv.put(ElastoPlasticConstitutiveModelFilter.Y, yElasticMax);
+    return c;
+  }
+  
+  /**
+   * The Heaviside function.
+   * @param x Double.
+   * @return 0, if x < 0; 0.5, if x = 0; 1.0, if x >0.
+   */
+  private double heaviside(double x) {
+    if (x < 0) {
+      return 0;
+    } else if (x == 0) {
+      return 0.5;
+    } else {
+      return 1.0;
+    }
+  }
+  
+  /**
+   * Mounts the fourth-order tensor resulting from the Kronecker product between two identity matrices.
+   * @return The fourth-order tensor.
+   */
+  private Tensor identityProductKronecker() {
+    IMatrix k = new IMatrix(3,3);
+    k.setIdentity();
+    Tensor i = new Tensor(2);
+    i.setTensor(k);
+    Tensor tensor = new Tensor(4);
+    tensor = i.ijveckl(i);
+    return tensor;
+  }
+
+  
+  public void setCtTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor tangentOperator = this.mountCtTensor(am, mat, cv);
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    double phi = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.PHI); 
+    tangentOperator.scale(g.getFunctionValue(phi));   
+    cv.put(ElastoPlasticConstitutiveModelFilter.TANGENT_CONSTITUTIVE_TENSOR, tangentOperator);
+   // return tangentOperator;
+  }
+  
+ //this method needs to be adapted for deviatoric-volumetric split
+  public void historicalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {  
+    
+    double psi0Pos = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.PSI0_POSITIVE);
+      
+    //Updating effective crack driving force
+    double ycur = psi0Pos;
+    double ymax = (Double) previous.get(ElastoPlasticConstitutiveModelFilter.Y_MAX);
+    if (ycur > ymax) {
+      ymax = ycur;
+      cv.put(ElastoPlasticConstitutiveModelFilter.Y_MAX, ymax);
+    }
+    
+    //For a historical based solver
+    cv.put(ElastoPlasticConstitutiveModelFilter.Y, ymax);
   }
 
 }

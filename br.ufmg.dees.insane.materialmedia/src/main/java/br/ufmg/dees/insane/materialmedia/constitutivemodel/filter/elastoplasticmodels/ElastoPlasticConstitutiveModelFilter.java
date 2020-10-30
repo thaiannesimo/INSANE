@@ -87,6 +87,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public static final String PSI0_POSITIVE = "PSI0_POSITIVE";  
   public static final String PSI0_NEGATIVE = "PSI0_NEGATIVE";  
   public static final String TR_STRAINS = "TR_STRAINS";
+  public static final String SIGMA_DEVIATORIC = "SIGMA_DEVIATORIC";
   public static final String ACTIVE_TR_STRAINS = "ACTIVE_TR_STRAINS";
   public static final String TR_ELASTIC_STRAINS = "TR_ELASTIC_STRAINS";
   public static final String ACTIVE_TR_ELASTIC_STRAINS = "ACTIVE_TR_ELASTIC_STRAINS";
@@ -133,6 +134,10 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
     Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
     return sigma;
+  }
+  
+  public double equivalentPlasticStrain(HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("Equivalent plastic strain not valid!"); 
   }
 
   /**
