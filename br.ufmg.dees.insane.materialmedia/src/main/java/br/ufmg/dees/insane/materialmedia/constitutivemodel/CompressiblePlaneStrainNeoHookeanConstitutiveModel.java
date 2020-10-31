@@ -74,18 +74,18 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 		IMatrix materialParameters = mat.getPt();
 		double shearModulus = materialParameters.getElement(0, 0);
 		double bulkModulus = materialParameters.getElement(1, 0);
-		
+
 		//Getting the internal variables vector (i.e. the components of the right Cauchy-Green tensor)
 		IVector internalVariables = (IVector) cv.get(Degeneration.IVAR);
-		
+
 		//The first and third invariants of the right Cauchy-Green tensor
 		double I1 = 1.0 + internalVariables.getElement(0) + internalVariables.getElement(1);
 		double I3 = internalVariables.getElement(0) * internalVariables.getElement(1) 
 				- internalVariables.getElement(2) * internalVariables.getElement(2);
-		
+
 		//Getting the J (i.e. the square root of the determinant of the right C-G tensor)
 		double j = Math.pow(I3, 0.5);
-		
+
 		//Evaluating the three auxiliary elastic parameters
 		double a1 = - shearModulus * Math.pow(j, -2.0/3.0) / 3.0;
 		double a2 = shearModulus * I1 * Math.pow(j, -2.0/3.0) / 9.0 
@@ -93,21 +93,21 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 				+ 0.5 * bulkModulus * j * j;
 		double a3 = 0.5 * bulkModulus * j * (j - 1.0) 
 				- shearModulus * I1 * Math.pow(j, -2.0/3.0) / 6.0;
-		
+
 		//Getting the inverse of the right Cauchy-Green tensor
 		IMatrix inverseRightCauchyGreen = this.getInverseRightCauchyGreen(internalVariables);
-		
+
 		//Mounting the tangent constitutive operator
 		IMatrix tangentC = new IMatrix(3, 3);
-		
+
 		tangentC.setElement(0, 0, 2.0 * this.getdSdC(0, 0, 0, 0, a1, a2, a3, inverseRightCauchyGreen));
 		tangentC.setElement(0, 1, 2.0 * this.getdSdC(0, 0, 1, 1, a1, a2, a3, inverseRightCauchyGreen));
 		tangentC.setElement(0, 2, 4.0 * this.getdSdC(0, 0, 0, 1, a1, a2, a3, inverseRightCauchyGreen));
-		
+
 		tangentC.setElement(1, 0, tangentC.getElement(0, 1));
 		tangentC.setElement(1, 1, 2.0 * this.getdSdC(1, 1, 1, 1, a1, a2, a3, inverseRightCauchyGreen));
 		tangentC.setElement(1, 2, 4.0 * this.getdSdC(1, 1, 0, 1, a1, a2, a3, inverseRightCauchyGreen));
-		
+
 		tangentC.setElement(2, 0, tangentC.getElement(0, 2));
 		tangentC.setElement(2, 1, tangentC.getElement(1, 2));
 		tangentC.setElement(2, 2, 4.0 * this.getdSdC(0, 1, 0, 1, a1, a2, a3, inverseRightCauchyGreen));
@@ -142,13 +142,13 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 		if (c != d) {
 			deltaCD = 0.0;
 		}
-		
+
 		double derivative = a1 * (deltaAB * inverseRightCG.getElement(c, d) 
 				+ inverseRightCG.getElement(a, b) * deltaCD) 
 				+ a2 * inverseRightCG.getElement(a, b) * inverseRightCG.getElement(c, d)
 				+ a3 * (inverseRightCG.getElement(a, c) * inverseRightCG.getElement(b, d)
 						+ inverseRightCG.getElement(a, d) * inverseRightCG.getElement(b, c));
-				
+
 		return derivative;
 	}
 
@@ -163,17 +163,17 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 		double c11 = internalVariables.getElement(0);
 		double c22 = internalVariables.getElement(1);
 		double c12 = internalVariables.getElement(2);
-		
+
 		//The third invariant
 		double I3 = c11 * c22 - c12 * c12;
-		
+
 		//The inverse of the right Cauchy-Green tensor, represented as a 2x2 matrix
 		IMatrix inverseCG = new IMatrix(2, 2);
 		inverseCG.setElement(0, 0, c22 / I3);
 		inverseCG.setElement(0, 1, -c12 / I3);
 		inverseCG.setElement(1, 0, -c12 / I3);
 		inverseCG.setElement(1, 1, c11 / I3);
-		
+
 		return inverseCG;
 	}
 
@@ -184,10 +184,36 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 	}
 
 	@Override
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat,
+	public IVector mountDualInternalVariableVector(IVector internalVariables, AnalysisModel am, Material mat,
 			HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		// TODO Auto-generated method stub
-		return super.mountDualInternalVariableVector(e, am, mat, cv, previous);
+		//Getting the shear modulus and bulk modulus
+		IMatrix materialParameters = mat.getPt();
+		double shearModulus = materialParameters.getElement(0, 0);
+		double bulkModulus = materialParameters.getElement(1, 0);
+
+		//The plane strain internal variables (the components of the right Cauchy-Green tensor)
+		double c11 = internalVariables.getElement(0);
+		double c22 = internalVariables.getElement(1);
+		double c12 = internalVariables.getElement(2);
+
+		//The first and third invariants of the right Cauchy-Green tensor
+		double I1 = 1.0 + internalVariables.getElement(0) + internalVariables.getElement(1);
+		double I3 = internalVariables.getElement(0) * internalVariables.getElement(1) 
+				- internalVariables.getElement(2) * internalVariables.getElement(2);
+
+		//Getting the J (i.e. the square root of the determinant of the right C-G tensor)
+		double j = Math.pow(I3, 0.5);
+
+		//The components of the second Piola-Kirchhoff tensor
+		IVector secondPK = new IVector(3);
+		secondPK.setElement(0, shearModulus * Math.pow(j, -2.0 / 3.0) * (1.0 - I1 * c22 / 3.0 / I3) 
+				+ bulkModulus * j * (j - 1.0) * c22 / I3);//S11
+		secondPK.setElement(1, shearModulus * Math.pow(j, -2.0 / 3.0) * (1.0 - I1 * c11 / 3.0 / I3) 
+				+ bulkModulus * j * (j - 1.0) * c11 / I3);//S22
+		secondPK.setElement(2, shearModulus * Math.pow(j, -2.0 / 3.0) * I1 * c12 / 3.0 / I3 
+				- bulkModulus * j * (j - 1.0) * c12 / I3);//S12		
+		
+		return secondPK;
 	}
 
 	@Override
