@@ -7,6 +7,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneMeshFreeTotalLagrangianGreenLagrangeStrain;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -223,7 +224,7 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 
 	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
+		previous.put(Degeneration.IVAR, cv.get(Degeneration.IVAR));
 	}
 
 	@Override

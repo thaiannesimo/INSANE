@@ -747,6 +747,9 @@ public abstract class Material implements Serializable, Documentable {
     if (ExponentialDamage.class.getSimpleName().equals(mat)) {
     	material = new ExponentialDamage();
     }
+    if (CompressibleIsotropicNeoHookeanMaterial.class.getSimpleName().equals(mat)) {
+    	material = new CompressibleIsotropicNeoHookeanMaterial();
+    }
     return material;
   }
 
