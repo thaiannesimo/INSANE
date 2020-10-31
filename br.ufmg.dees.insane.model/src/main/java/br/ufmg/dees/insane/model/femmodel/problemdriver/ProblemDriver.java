@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScn
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.GeometricallyNonlinearTotalLagrangianSmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearMeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearSmoothedPim;
@@ -641,6 +642,9 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals(PhysicallyNonlinearMeshfreeSolidMech.class.getSimpleName())) {
       return new PhysicallyNonlinearMeshfreeSolidMech();
+    }
+    if (s.equals(GeometricallyNonlinearTotalLagrangianSmoothedPim.class.getSimpleName())) {
+        return new GeometricallyNonlinearTotalLagrangianSmoothedPim();
     }
     if (s.equals("FlatShell")) {
       FlatShell probDriver = new FlatShell();
