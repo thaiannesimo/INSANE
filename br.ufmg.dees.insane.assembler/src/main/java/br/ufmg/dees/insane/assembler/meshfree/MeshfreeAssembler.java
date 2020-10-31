@@ -1959,7 +1959,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
         this.setLoading(lcase, time);
         efv = this.getEp();
         IVector aux = new IVector(this.getSizeOfXu());
-        aux.sub(this.getNp(), this.getCupXp());
+//        aux.sub(this.getNp(), this.getCupXp());//TODO need to be fixed for nonlinear analyses
         efv.add(aux);
       }
     }
