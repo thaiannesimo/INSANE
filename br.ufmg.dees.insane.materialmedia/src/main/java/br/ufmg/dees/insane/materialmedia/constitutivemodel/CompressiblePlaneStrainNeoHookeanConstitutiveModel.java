@@ -38,8 +38,7 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		// TODO Auto-generated method stub
-		return super.mountC(am, mat, cv);
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -180,8 +179,7 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 
 	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		// TODO Auto-generated method stub
-		return super.mountCs(am, mat, cv);
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	@Override
