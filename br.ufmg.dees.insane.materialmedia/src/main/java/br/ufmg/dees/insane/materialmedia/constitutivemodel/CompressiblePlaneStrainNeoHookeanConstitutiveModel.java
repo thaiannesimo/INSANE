@@ -97,8 +97,9 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 				- shearModulus * I1 * Math.pow(j, -2.0/3.0) / 6.0;
 
 		//Getting the inverse of the right Cauchy-Green tensor
-		double[] cauchyGreenVector = {c11, c22, c12};
-		IMatrix inverseRightCauchyGreen = this.getInverseRightCauchyGreen(new IVector(cauchyGreenVector));
+//		double[] cauchyGreenVector = {c11, c22, c12};
+//		IMatrix inverseRightCauchyGreen = this.getInverseRightCauchyGreen(new IVector(cauchyGreenVector));
+		IMatrix inverseRightCauchyGreen = this.getInverseRightCauchyGreen(internalVariables);
 
 		//Mounting the tangent constitutive operator
 		IMatrix tangentC = new IMatrix(3, 3);

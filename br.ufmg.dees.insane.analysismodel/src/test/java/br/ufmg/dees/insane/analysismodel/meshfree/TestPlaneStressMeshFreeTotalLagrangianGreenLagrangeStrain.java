@@ -64,26 +64,26 @@ public class TestPlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain {
 		IMatrix b = am.getSmoothedInternalVariablesOperator(this.shapes, this.smoothedShapes, 
 				this.coords, this.nodalDisplacements);
 		
-		assertEquals(27.1220528283152, b.getElement(0, 0), this.tolerance);
-		assertEquals(59.5387552814872, b.getElement(0, 1), this.tolerance);
+		assertEquals(28.9800470977878, b.getElement(0, 0), this.tolerance);
+		assertEquals(59.5387552814873, b.getElement(0, 1), this.tolerance);
 		assertEquals(89.110438326584, b.getElement(1, 0), this.tolerance);
-		assertEquals(177.811245688405, b.getElement(1, 1), this.tolerance);
-		assertEquals(101.101339938465, b.getElement(2, 0), this.tolerance);
-		assertEquals(214.190204948224, b.getElement(2, 1), this.tolerance);
+		assertEquals(182.080458493525, b.getElement(1, 1), this.tolerance);
+		assertEquals(105.370552743585, b.getElement(2, 0), this.tolerance);
+		assertEquals(216.048199217697, b.getElement(2, 1), this.tolerance);
 		
-		assertEquals(63.3047104340459, b.getElement(0, 2), this.tolerance);
+		assertEquals(67.6413950486515, b.getElement(0, 2), this.tolerance);
 		assertEquals(138.967492120035, b.getElement(0, 3), this.tolerance);
 		assertEquals(121.786712972644, b.getElement(1, 2), this.tolerance);
-		assertEquals(243.013585710326, b.getElement(1, 3), this.tolerance);
-		assertEquals(175.690857159577, b.getElement(2, 2), this.tolerance);
-		assertEquals(367.592536360043, b.getElement(2, 3), this.tolerance);
+		assertEquals(248.848293790324, b.getElement(1, 3), this.tolerance);
+		assertEquals(181.525565239575, b.getElement(2, 2), this.tolerance);
+		assertEquals(371.929220974649, b.getElement(2, 3), this.tolerance);
 		
-		assertEquals(37.1469900274608, b.getElement(0, 4), this.tolerance);
+		assertEquals(39.6917418954728, b.getElement(0, 4), this.tolerance);
 		assertEquals(81.545654478626, b.getElement(0, 5), this.tolerance);
-		assertEquals(34.1708089567674, b.getElement(1, 4), this.tolerance);
-		assertEquals(68.1845384321344, b.getElement(1, 5), this.tolerance);
-		assertEquals(77.0136157664149, b.getElement(2, 4), this.tolerance);
-		assertEquals(158.448231146275, b.getElement(2, 5), this.tolerance);
+		assertEquals(34.1708089567673, b.getElement(1, 4), this.tolerance);
+		assertEquals(69.8216357004128, b.getElement(1, 5), this.tolerance);
+		assertEquals(78.6507130346932, b.getElement(2, 4), this.tolerance);
+		assertEquals(160.992983014287, b.getElement(2, 5), this.tolerance);
 		
 	}
 	

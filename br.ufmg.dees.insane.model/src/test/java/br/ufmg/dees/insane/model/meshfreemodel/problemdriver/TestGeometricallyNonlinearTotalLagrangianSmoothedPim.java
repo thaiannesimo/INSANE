@@ -96,47 +96,47 @@ public class TestGeometricallyNonlinearTotalLagrangianSmoothedPim {
 		
 		System.out.println(k.toString());
 		
-		assertEquals(7416.20100872807, k.getElement(0, 0), toll);
-		assertEquals(5631.64650695395, k.getElement(0, 1), toll);
-		assertEquals(14523.8802371949, k.getElement(0, 2), toll);
-		assertEquals(10984.7340194689, k.getElement(0, 3), toll);
-		assertEquals(18362.8883257691, k.getElement(0, 4), toll);
-		assertEquals(13940.6913975118, k.getElement(0, 5), toll);
+		assertEquals(15713.0152098982, k.getElement(0, 0), toll);
+		assertEquals(13846.3434346953, k.getElement(0, 1), toll);
+		assertEquals(29976.9817183576, k.getElement(0, 2), toll);
+		assertEquals(27772.0946595862, k.getElement(0, 3), toll);
+		assertEquals(38842.4512370068, k.getElement(0, 4), toll);
+		assertEquals(34336.7943493329, k.getElement(0, 5), toll);
 
-		assertEquals(5631.64650695395, k.getElement(1, 0), toll);
-		assertEquals(4499.13299031782, k.getElement(1, 1), toll);
-		assertEquals(11026.183947037, k.getElement(1, 2), toll);
-		assertEquals(8782.3672397389, k.getElement(1, 3), toll);
-		assertEquals(13944.0146098541, k.getElement(1, 4), toll);
-		assertEquals(11137.7771486602, k.getElement(1, 5), toll);
+		assertEquals(13846.3434346953, k.getElement(1, 0), toll);
+		assertEquals(12483.7801857979, k.getElement(1, 1), toll);
+		assertEquals(26377.259644794, k.getElement(1, 2), toll);
+		assertEquals(25005.8272251602, k.getElement(1, 3), toll);
+		assertEquals(34224.9646500155, k.getElement(1, 4), toll);
+		assertEquals(30955.1758797133, k.getElement(1, 5), toll);
 
-		assertEquals(14523.8802371949, k.getElement(2, 0), toll);
-		assertEquals(11026.183947037, k.getElement(2, 1), toll);
-		assertEquals(28443.9147436666, k.getElement(2, 2), toll);
-		assertEquals(21516.021344789, k.getElement(2, 3), toll);
-		assertEquals(35961.8902417772, k.getElement(2, 4), toll);
-		assertEquals(27295.1632635579, k.getElement(2, 5), toll);
+		assertEquals(29976.9817183576, k.getElement(2, 0), toll);
+		assertEquals(26377.259644794, k.getElement(2, 1), toll);
+		assertEquals(57151.714936524, k.getElement(2, 2), toll);
+		assertEquals(52953.2805320594, k.getElement(2, 3), toll);
+		assertEquals(74099.8362403933, k.getElement(2, 4), toll);
+		assertEquals(65415.3396688305, k.getElement(2, 5), toll);
 
-		assertEquals(10984.7340194689, k.getElement(3, 0), toll);
-		assertEquals(8782.3672397389, k.getElement(3, 1), toll);
-		assertEquals(21516.021344789, k.getElement(3, 2), toll);
-		assertEquals(17137.5547346624, k.getElement(3, 3), toll);
-		assertEquals(27199.0393246108, k.getElement(3, 4), toll);
-		assertEquals(21740.6282385807, k.getElement(3, 5), toll);
+		assertEquals(27772.0946595862, k.getElement(3, 0), toll);
+		assertEquals(25005.8272251602, k.getElement(3, 1), toll);
+		assertEquals(52953.2805320594, k.getElement(3, 2), toll);
+		assertEquals(50098.5114737038, k.getElement(3, 3), toll);
+		assertEquals(68650.0144600642, k.getElement(3, 4), toll);
+		assertEquals(62006.0577174485, k.getElement(3, 5), toll);
 
-		assertEquals(18362.8883257691, k.getElement(4, 0), toll);
-		assertEquals(13944.0146098541, k.getElement(4, 1), toll);
-		assertEquals(35961.8902417772, k.getElement(4, 2), toll);
-		assertEquals(27199.0393246108, k.getElement(4, 3), toll);
-		assertEquals(45467.4414261643, k.getElement(4, 4), toll);
-		assertEquals(34517.3532538935, k.getElement(4, 5), toll);
+		assertEquals(38842.4512370068, k.getElement(4, 0), toll);
+		assertEquals(34224.9646500155, k.getElement(4, 1), toll);
+		assertEquals(74099.8362403933, k.getElement(4, 2), toll);
+		assertEquals(68650.0144600642, k.getElement(4, 3), toll);
+		assertEquals(96017.9941225899, k.getElement(4, 4), toll);
+		assertEquals(84872.9345076762, k.getElement(4, 5), toll);
 
-		assertEquals(13940.6913975118, k.getElement(5, 0), toll);
-		assertEquals(11137.7771486602, k.getElement(5, 1), toll);
-		assertEquals(27295.1632635579, k.getElement(5, 2), toll);
-		assertEquals(21740.6282385807, k.getElement(5, 3), toll);
-		assertEquals(34517.3532538935, k.getElement(5, 4), toll);
-		assertEquals(27571.9597545167, k.getElement(5, 5), toll);
+		assertEquals(34336.7943493329, k.getElement(5, 0), toll);
+		assertEquals(30955.1758797133, k.getElement(5, 1), toll);
+		assertEquals(65415.3396688305, k.getElement(5, 2), toll);
+		assertEquals(62006.0577174485, k.getElement(5, 3), toll);
+		assertEquals(84872.9345076762, k.getElement(5, 4), toll);
+		assertEquals(76757.4980060723, k.getElement(5, 5), toll);
 		
 //		assertEquals(, k.getElement(0, 0), toll);
 //		assertEquals(, k.getElement(0, 1), toll);
