@@ -182,7 +182,8 @@ public class GeometricallyNonlinearTotalLagrangianSmoothedPim extends SmoothedPi
 		IVector internalForces = new IVector(generalSupportDomain.getNumberOfDegreesOfFreedom());
 
 		//Filling the vector f with the product between the transpose of the matrix B and the stress vector
-		internalForces.mul(transposedSmoothedB, smoothingDomain.getPointDualInternalVariables());
+//		internalForces.mul(transposedSmoothedB, smoothingDomain.getPointDualInternalVariables());
+		internalForces.mul(transposedSmoothedB, smoothingDomain.getSecondPiolaKirchhoffDualInternalVariables());
 
 		internalForces.scale(smoothingArea * intFactor);
 

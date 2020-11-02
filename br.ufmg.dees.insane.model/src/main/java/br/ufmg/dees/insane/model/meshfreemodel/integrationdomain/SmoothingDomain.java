@@ -160,6 +160,36 @@ public abstract class SmoothingDomain extends IntegrationDomain {
 	}
 
 	/**
+	 * 
+	 * @return
+	 * @throws Exception 
+	 */
+	public IVector getSecondPiolaKirchhoffDualInternalVariables() throws Exception {
+		return this.dg.mountDualInternalVariableVector(this.getGreenLagrangeStrainTensor());
+	}
+
+	public IVector getGreenLagrangeStrainTensor() {
+		//The general support domain
+		SupportDomain generalSupportDomain = (SupportDomain) this.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+		//The shape functions associated to the central degeneration (evaluated for the local support domain)
+		IMatrix shapeFunctions = (IMatrix) this.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
+		//The smoothed shape functions associated to the central degeneration (evaluated for the general support domain)
+		IMatrix smoothedShapeFunctions = (IMatrix) this.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES);
+		//The coordinates of the nodes of the general support domain
+		IMatrix nodalCoordinates = generalSupportDomain.getLocalCartesianNodalCoordsMatrix();
+		//The nodal values of the field variables
+		IVector nodalFieldVariables = generalSupportDomain.getStateVariables();
+
+		//The smoothed internal variables operator
+		IMatrix smoothedIntVarMatrix = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(
+				shapeFunctions, smoothedShapeFunctions, nodalCoordinates);
+
+		IVector stateVar = generalSupportDomain.getStateVariables();
+		IVector intVar = smoothedIntVarMatrix.mul(stateVar);
+		return this.getAnalysisModel().getSmoothedGreenLagrangeStrainTensor(shapeFunctions, smoothedShapeFunctions, nodalCoordinates, nodalFieldVariables);
+	}
+
+	/**
 	 * Return the degeneration.
 	 * @return the degeneration
 	 */
@@ -213,5 +243,7 @@ public abstract class SmoothingDomain extends IntegrationDomain {
 	public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
 		this.constitutiveModel = constitutiveModel;
 	}
+
+
 
 }

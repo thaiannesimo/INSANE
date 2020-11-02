@@ -238,9 +238,34 @@ public class PlaneMeshFreeTotalLagrangianGreenLagrangeStrain extends PlaneStress
 			defGrad.setElement(3, defGrad.getElement(3) + smoothedShapes.getElement(1, nodesCounter) * 
 					nodalFieldVariables.getElement(2 * nodesCounter + 1)); //F22
 		}
+		
+		defGrad.setElement(0, defGrad.getElement(0) + 1.0);
+		defGrad.setElement(3, defGrad.getElement(3) + 1.0);
 
 		return defGrad;
 
 	}
+
+	/**
+	 * It returns am instance of the class {@link IVector}, containing the components 
+	 * of the Green-Lagrange strain tensor for a plane problem: (E11, E22, 2*E12)
+	 */
+	@Override
+	public IVector getSmoothedGreenLagrangeStrainTensor(IMatrix shapeFunctions, IMatrix smoothedShapeFunctions,
+			IMatrix nodalCoordinates, IVector nodalFieldVariables) {
+		
+		//Getting the smoothed deformation gradient (F11, F12, F21, F22)
+		IVector f = this.getSmoothedDeformationGradient(smoothedShapeFunctions, nodalFieldVariables);
+		
+		//Mounting the Green-Lagrange strain vector
+		IVector greenLagrange = new IVector(3);
+		greenLagrange.setElement(0, 0.5 * (f.getElement(0) * f.getElement(0) + f.getElement(2) * f.getElement(2) - 1.0));
+		greenLagrange.setElement(1, 0.5 * (f.getElement(1) * f.getElement(1) + f.getElement(3) * f.getElement(3) - 1.0));
+		greenLagrange.setElement(2, f.getElement(0) * f.getElement(1) + f.getElement(2) * f.getElement(3));
+		
+		return greenLagrange;
+	}
+	
+	
 
 }

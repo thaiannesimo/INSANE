@@ -150,6 +150,11 @@ public abstract class AnalysisModel implements Serializable {
 		  IMatrix coords, IVector nodalFieldVariables) {
 	  throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  public IVector getSmoothedGreenLagrangeStrainTensor(IMatrix shapeFunctions, IMatrix smoothedShapeFunctions,
+			IMatrix nodalCoordinates, IVector nodalFieldVariables) {
+	  throw new UnsupportedOperationException("Operation not supported");
+	}
 
   /**
    * Mounts the matrix of the material properties for the analysis model type.
@@ -1483,5 +1488,6 @@ public abstract class AnalysisModel implements Serializable {
   public Tensor getSkewDeviatoricProjector() {
     throw new UnsupportedOperationException("Operation not supported");
   }
+
 }
 

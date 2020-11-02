@@ -77,11 +77,13 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 
 		//Getting the internal variables vector (i.e. the components of the right Cauchy-Green tensor)
 		IVector internalVariables = (IVector) cv.get(Degeneration.IVAR);
+		double c11 = 0.5 * internalVariables.getElement(0) + 1.0;
+		double c22 = 0.5 * internalVariables.getElement(1) + 1.0;
+		double c12 = internalVariables.getElement(2);
 
 		//The first and third invariants of the right Cauchy-Green tensor
-		double I1 = 1.0 + internalVariables.getElement(0) + internalVariables.getElement(1);
-		double I3 = internalVariables.getElement(0) * internalVariables.getElement(1) 
-				- internalVariables.getElement(2) * internalVariables.getElement(2);
+		double I1 = 1.0 + c11 + c22;
+		double I3 = c11 * c22 - c12 * c12;
 
 		//Getting the J (i.e. the square root of the determinant of the right C-G tensor)
 		double j = Math.pow(I3, 0.5);
@@ -95,7 +97,8 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 				- shearModulus * I1 * Math.pow(j, -2.0/3.0) / 6.0;
 
 		//Getting the inverse of the right Cauchy-Green tensor
-		IMatrix inverseRightCauchyGreen = this.getInverseRightCauchyGreen(internalVariables);
+		double[] cauchyGreenVector = {c11, c22, c12};
+		IMatrix inverseRightCauchyGreen = this.getInverseRightCauchyGreen(new IVector(cauchyGreenVector));
 
 		//Mounting the tangent constitutive operator
 		IMatrix tangentC = new IMatrix(3, 3);
@@ -155,13 +158,14 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 	/**
 	 * Returns the inverse of the right Cauchy-Green tensor for a plane 
 	 * strain problem, represented by a 2 x 2 matrix. 
-	 * @param internalVariables
+	 * @param internalVariables an instance of the class {@link IVector} containing the elements of the Green-Lagrange
+	 * strain tensor (E11, E22, 2*E12)
 	 * @return
 	 */
 	private IMatrix getInverseRightCauchyGreen(IVector internalVariables) {
 		//The components of the right Cauchy-Green tensor, in plane strain
-		double c11 = internalVariables.getElement(0);
-		double c22 = internalVariables.getElement(1);
+		double c11 = 0.5 * internalVariables.getElement(0) + 1.0;
+		double c22 = 0.5 * internalVariables.getElement(1) + 1.0;
 		double c12 = internalVariables.getElement(2);
 
 		//The third invariant
@@ -185,20 +189,27 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 	@Override
 	public IVector mountDualInternalVariableVector(IVector internalVariables, AnalysisModel am, Material mat,
 			HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+
+		/*
+		 * Updating the internal variables value in the current variables map, with the 
+		 * vector internalVariables, which contains the components of the 
+		 * Green-Lagrange strain tensor (E11, E22, 2*E12)
+		 */
+		cv.put(Degeneration.IVAR, internalVariables);
+
 		//Getting the shear modulus and bulk modulus
 		IMatrix materialParameters = mat.getPt();
 		double shearModulus = materialParameters.getElement(0, 0);
 		double bulkModulus = materialParameters.getElement(1, 0);
 
 		//The plane strain internal variables (the components of the right Cauchy-Green tensor)
-		double c11 = internalVariables.getElement(0);
-		double c22 = internalVariables.getElement(1);
+		double c11 = 0.5 * internalVariables.getElement(0) + 1.0;
+		double c22 = 0.5 * internalVariables.getElement(1) + 1.0;
 		double c12 = internalVariables.getElement(2);
 
 		//The first and third invariants of the right Cauchy-Green tensor
-		double I1 = 1.0 + internalVariables.getElement(0) + internalVariables.getElement(1);
-		double I3 = internalVariables.getElement(0) * internalVariables.getElement(1) 
-				- internalVariables.getElement(2) * internalVariables.getElement(2);
+		double I1 = 1.0 + c11 + c22;
+		double I3 = c11 * c22 - c12 * c12;
 
 		//Getting the J (i.e. the square root of the determinant of the right C-G tensor)
 		double j = Math.pow(I3, 0.5);
@@ -211,7 +222,7 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 				+ bulkModulus * j * (j - 1.0) * c11 / I3);//S22
 		secondPK.setElement(2, shearModulus * Math.pow(j, -2.0 / 3.0) * I1 * c12 / 3.0 / I3 
 				- bulkModulus * j * (j - 1.0) * c12 / I3);//S12		
-		
+
 		return secondPK;
 	}
 
