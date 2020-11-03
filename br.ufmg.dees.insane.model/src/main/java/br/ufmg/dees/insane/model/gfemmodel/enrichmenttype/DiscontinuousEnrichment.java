@@ -287,11 +287,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
 	public double locateIntegPoint(Element e, IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
 
-		IPoint3d firstPoint = null;
-		IPoint3d secondPoint = null;
-		IPoint3d referenceFirstPoint = null;
-		IPoint3d referenceSecondPoint = null;
-		IPoint3d analysisPoint = null;
 		double finalAbxAc = 0.0;
 
 		ArrayList<DiscontinuityByGfem> listOfCracks = ((GFemElement) e).getListOfCracks();
