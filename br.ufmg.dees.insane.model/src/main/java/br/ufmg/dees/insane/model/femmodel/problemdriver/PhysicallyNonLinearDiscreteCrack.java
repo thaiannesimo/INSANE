@@ -25,48 +25,48 @@ public class PhysicallyNonLinearDiscreteCrack extends PhysicallyNonLinear{
   }
 
   public IVector getF(Element e) throws Exception {
-    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-    IVector internalForce = new IVector(numberOfDegreesOfFreedom);
-    internalForce.zero();
-    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
-    AnalysisModel analysisModel = e.getAnalysisModel();
-    Shape shape = e.getShape();
-    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-  
-        
-    while (gns.hasNext()) {
-      Degeneration degeneration = gns.next();
-      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-
-      IMatrix matrixT;
-      if (analysisModel instanceof ContactPointPlane) {
-        double angle = ((Bar) e).getOrientation();
-        matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
-      } else {
-        matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      }
-
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-      matrixB.mul(matrixT);
-      matrixB.transpose();
-      IVector f = new IVector(numberOfDegreesOfFreedom);
-      f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      double weight = degeneration.getRepresentation().getWeight();
-      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-      double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
-      f.scale(integrationCoef);
-      internalForce.add(f);
-    }
+//    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+//    IVector internalForce = new IVector(numberOfDegreesOfFreedom);
+//    internalForce.zero();
+//    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+//    AnalysisModel analysisModel = e.getAnalysisModel();
+//    Shape shape = e.getShape();
+//    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+//  
+//        
+//    while (gns.hasNext()) {
+//      Degeneration degeneration = gns.next();
+//      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+//      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+//      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+//      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+//
+//      IMatrix matrixT;
+//      if (analysisModel instanceof ContactPointPlane) {
+//        double angle = ((Bar) e).getOrientation();
+//        matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
+//      } else {
+//        matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+//      }
+//
+//      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+//      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+//      matrixB.mul(matrixT);
+//      matrixB.transpose();
+//      IVector f = new IVector(numberOfDegreesOfFreedom);
+//      f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
+//      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+//      double weight = degeneration.getRepresentation().getWeight();
+//      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+//      double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
+//      f.scale(integrationCoef);
+//      internalForce.add(f);
+//    }
+    IVector internalForce = super.getF(e);
     
      Iterator<ElementNode> iterator = e.getIncidence().iterator();
     
     while (iterator.hasNext()) {
-       
       ElementNode aPoint = iterator.next();
       IPoint3d naturalCoordsC = e.getNaturalCoords(aPoint);         
       double [] coords = naturalCoordsC.getCoords();
@@ -74,7 +74,6 @@ public class PhysicallyNonLinearDiscreteCrack extends PhysicallyNonLinear{
       PrescribedDegeneration dgn = (PrescribedDegeneration)aPoint.getNodeValues().get(ElementNode.NODAL_DEGENERATION);
       dgn.setMaterial(e.getDegenerations().get(0).getMaterial());
       IVector stress = ((ParametricElement) e).getDegenerationDualInternalVariables(dgn);
-
     }
     
     return internalForce;
