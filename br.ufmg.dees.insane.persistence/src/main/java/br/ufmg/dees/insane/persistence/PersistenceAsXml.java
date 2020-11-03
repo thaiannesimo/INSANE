@@ -3770,7 +3770,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_1, Double.parseDouble(text));
             }
-         // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
+            // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL_2"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
@@ -3794,7 +3794,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_C, Double.parseDouble(text));
             }
-         // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
+            // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL_T"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
@@ -10644,6 +10644,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // material).getInelasticLaw();
         // fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
         // }
+        
+        // Homogenized micropolar material parameters
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C11)) {
+          OMElement elmLch = fac.createOMElement("c11", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
 
       }
 
