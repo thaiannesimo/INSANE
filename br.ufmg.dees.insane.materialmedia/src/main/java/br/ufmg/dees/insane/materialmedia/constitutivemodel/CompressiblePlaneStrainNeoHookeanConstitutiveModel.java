@@ -93,8 +93,8 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 		double a2 = shearModulus * I1 * Math.pow(j, -2.0/3.0) / 9.0 
 				+ 0.5 * bulkModulus * j * (j - 1.0) 
 				+ 0.5 * bulkModulus * j * j;
-		double a3 = 0.5 * bulkModulus * j * (j - 1.0) 
-				- shearModulus * I1 * Math.pow(j, -2.0/3.0) / 6.0;
+		double a3 = - 0.5 * bulkModulus * j * (j - 1.0) 
+				+ shearModulus * I1 * Math.pow(j, -2.0/3.0) / 6.0;
 
 		//Getting the inverse of the right Cauchy-Green tensor
 //		double[] cauchyGreenVector = {c11, c22, c12};
