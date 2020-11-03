@@ -103,14 +103,12 @@ public class HomogenizedMicroPolarPlaneStress extends MicroPolarPlane {
     }
     return b;
   }  
+  
+  @Override
+  public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
+    return e;
+  }
   //*****************************************************************************************
-
-
-
-
-
-
-
 
   @Override
   public IMatrix getGeneralizedStressTransformationMatrix(IMatrix rotationVectors) {
