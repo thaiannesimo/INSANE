@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
+import br.ufmg.dees.insane.analysismodel.nonlinear.NonLinearPlane;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-
 import java.io.Serializable;
 
 /**
@@ -38,7 +38,7 @@ import java.io.Serializable;
  * @author Jamile Fuina, Samuel Penna
  * @since 05/05/2005
  */
-public class PlaneStress extends Plane implements Serializable {
+public class PlaneStress extends NonLinearPlane implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -252,6 +252,22 @@ public class PlaneStress extends Plane implements Serializable {
     tensor.setElement(0, 1, a.getElement(2) / 2.0);
     tensor.setElement(1, 1, a.getElement(1));
     tensor.setElement(1, 0, a.getElement(2) / 2.0);
+    return tensor;
+  }
+  
+  @Override
+  public IMatrix getActiveGradDeformationTensor(IVector a) {
+    IMatrix tensor = new IMatrix(3, 3);
+    tensor.setElement(0, 0, 1.0 + a.getElement(0));
+    tensor.setElement(0, 1, a.getElement(1));
+    tensor.setElement(1, 0, a.getElement(2));
+    tensor.setElement(1, 1, 1.0 + a.getElement(3));
+    tensor.setElement(2, 2, 1.0);
+    
+  /*  double aux1 = tensor.getElement(0, 0) * tensor.getElement(1, 1) * tensor.getElement(2, 2);
+    double aux2 = tensor.getElement(1, 0) * tensor.getElement(0, 1) * tensor.getElement(2, 2);
+    double J = Math.pow(aux1 - aux2, -1.0 / 3.0);
+    tensor.scale(J);*/
     return tensor;
   }
 
@@ -495,6 +511,23 @@ public class PlaneStress extends Plane implements Serializable {
       b.setElement(1, ((2 * i) + 1), dG.getElement(1, i));
       b.setElement(2, (2 * i), dG.getElement(1, i));
       b.setElement(2, ((2 * i) + 1), dG.getElement(0, i));
+    }
+    return b;
+  }
+  
+  @Override
+  public IMatrix getFsInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    int nNos = d.getNumCol();
+    IMatrix dG = new IMatrix(2, d.getNumCol());
+    IMatrix b = new IMatrix(4, (2 * nNos));
+    IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
+    dG.mul(j1, d);
+    for (int i = 0; i < nNos; i++) {
+      b.setElement(0, (2 * i), dG.getElement(0, i));
+      b.setElement(1, ((2 * i) + 1), dG.getElement(1, i));
+      b.setElement(2, ((2 * i) + 1), dG.getElement(0, i));
+      b.setElement(3, (2 * i), dG.getElement(1, i));
+  
     }
     return b;
   }

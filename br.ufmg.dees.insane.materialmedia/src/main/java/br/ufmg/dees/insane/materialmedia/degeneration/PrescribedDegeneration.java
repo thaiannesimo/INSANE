@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlane;
+import br.ufmg.dees.insane.analysismodel.NonLinearAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlane;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -278,7 +280,11 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     AnalysisModel am = repr.getAnalysisModel();
     IVector stress = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
     stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
-    this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+    if(this.getRepresentation().getConstitutiveVariables().containsKey("TOTAL_STRAIN_VECTOR")) {
+      this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, this.getRepresentation().getConstitutiveVariables().get("TOTAL_STRAIN_VECTOR"));
+    } else {
+      this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+    }
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
     return stress;
   }
@@ -311,7 +317,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   @Override
   public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
-    return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariablesOperator(b, this.getMaterial().getPt());
+    return ((NonLinearAnalysisModel) this.getRepresentation().getAnalysisModel()).modifyNonLinearInternalVariablesOperator(b, this.getMaterial().getPt());
   }
 
   @Override

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
+import br.ufmg.dees.insane.analysismodel.NonLinearAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -49,7 +50,7 @@ public class GeometricallyNonLinearUl extends Parametric {
 
   @Override
   public String getLabel() {
-    return "GeometricallyNonLinearUL";
+    return "GeometricallyNonLinearUl";
   }
 
   @Override
@@ -122,9 +123,9 @@ public class GeometricallyNonLinearUl extends Parametric {
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, updatedCartesianNodalCoordsMatrix);
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, updatedCartesianNodalCoordsMatrix);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, updatedCartesianNodalCoordsMatrix);
-      IMatrix matrixB = analysisModel.getNonLinearInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, updatedCartesianNodalCoordsMatrix);
+      IMatrix matrixB = ((NonLinearAnalysisModel) analysisModel).getNonLinearInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, updatedCartesianNodalCoordsMatrix);
       matrixB = degeneration.nonLinearInternalVariableOperatorModifier(matrixB);
-      IMatrix matrixC = analysisModel.getNonLinearDualInternalVariablesMatrix(((ParametricElement) e).getDegenerationCauchyDualInternalVariables(degeneration));
+      IMatrix matrixC = ((NonLinearAnalysisModel) analysisModel).getNonLinearDualInternalVariablesMatrix(((ParametricElement) e).getDegenerationCauchyDualInternalVariables(degeneration));
       IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);

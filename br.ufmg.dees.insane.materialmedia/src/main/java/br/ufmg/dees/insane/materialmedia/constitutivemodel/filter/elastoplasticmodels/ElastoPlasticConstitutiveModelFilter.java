@@ -57,15 +57,17 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public static final String PLASTIC_STRAIN = "PLASTIC_STRAIN";
   public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
   public static final String STRESS_TENSOR = "STRESS_TENSOR";
+  public static final String KIRCHHOFF_STRESS_TENSOR = "KIRCHHOFF_STRESS_TENSOR";
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
   public static final String STRAIN_MATRIX = "STRAIN_MATRIX";
+  public static final String CAUCHY_GREEN = "CAUCHY_GREEN";
   public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES";
   public static final String KAPPA = "KAPPA";
   public static final String ALPHA = "ALPHA"; // strain associated with the hardening/softening
   public static final String J_ACT = "J_ACT";
   public static final String DUAL_INTERNAL_VARIABLES = "DUAL_INTERNAL_VARIABLES";
   public static final String EQUIVALENT_PLASTIC_STRAIN = "EQUIVALENT_PLASTIC_STRAIN";
-  //Phase Field hash maps
+  public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
   public static final String ZETA = "ZETA";
   public static final String A_ZETA = "A_ZETA";
   public static final String B_ZETA = "B_ZETA";
@@ -118,6 +120,17 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
     return new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
   }
   
+  /**
+   * getElasticTensor.
+   * @param cpm The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return the secant tensor.
+   */
+  public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    return new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
+  }
+
   /** This methods calculates sigma trial for the return algorithm.
    * @param filter the constitutive model filter.
    * @param am analysis model.
@@ -139,7 +152,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public double equivalentPlasticStrain(HashMap<Object, Object> cv) {
     throw new UnsupportedOperationException("Equivalent plastic strain not valid!"); 
   }
-
+  
   /**
    * getComplianceTensor.
    * @param am The analysis model.
@@ -149,6 +162,17 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
    */
   public Tensor getComplianceTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return new Tensor(am.getComplianceTensor(mat.getPs()));
+  }
+  
+  /**
+   * getComplianceTensor.
+   * @param cpm The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return the secant tensor.
+   */
+  public Tensor getComplianceTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    return new Tensor(cpm.getComplianceTensor(mat.getPs()));
   }
 
   /**
@@ -160,6 +184,17 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
    */
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return this.getElasticTensor(am, mat, cv);
+  }
+  
+  /**
+   * getElasticTensor.
+   * @param cpm The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return the secant tensor.
+   */
+  public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    return this.getElasticTensor(cpm, mat, cv);
   }
 
   /**
@@ -343,6 +378,14 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public IVector getInternalVariblesIncrements(IVector vector, ContinuousPointModel cpm) {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
+  
+  public IMatrix getDeformationGradient(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+
+  public IMatrix getLeftCauchyGreen(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
 
   /**
    * Returns the return mapping algorithm.
@@ -376,5 +419,18 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
     }
 
   }
+
+  public Tensor getlogStrain(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+
+  public Tensor getPlasticGradDeform(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+
+  public IMatrix getRotate(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+
 
 }

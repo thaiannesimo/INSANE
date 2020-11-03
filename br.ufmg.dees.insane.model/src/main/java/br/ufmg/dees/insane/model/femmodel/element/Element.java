@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.NonLinearAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -915,6 +916,31 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IVector res = (matrixB.mul(t.mul(displ)));
     return res;
   }
+  
+  /**
+   * Return the Internal Variables in a provided point.
+   * 
+   * @param dg The Degeneration located in the point.
+   * @return The IVector containing the Internal Variables in a provided point
+   */
+  public IVector getGradFInternalVariables(Degeneration dg) {
+    double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+    IMatrix b = this.getCartesianNodalCoordsMatrix();
+    IVector displ = new IVector(this.getStateVariables());
+    IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
+    IMatrix matrixB;
+    if (analysisModel instanceof PlaneShell) {
+      Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
+      Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
+      matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, b), ms.getSecondDerivedShapeFunction(a, b), ms.getShapeFunction(a, b),
+          bs.getDerivedShapeFunction(a, b), bs.getSecondDerivedShapeFunction(a, b), bs.getShapeFunction(a, b), b);
+    } else {
+      matrixB = ((NonLinearAnalysisModel) analysisModel).getNonLinearInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
+    }
+    matrixB = dg.nonLinearInternalVariableOperatorModifier(matrixB);
+    IVector res = (matrixB.mul(t.mul(displ)));
+    return res;
+  }
 
   /**
    * Return the Internal Variables in a provided point.
@@ -956,14 +982,14 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IMatrix d2 = shape.getSecondDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix());
     IVector n = shape.getShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix());
     IMatrix c = this.getCartesianNodalCoordsMatrix();
-    return analysisModel.getAlmansiInternalVariables(d, d2, n, c, u);
+    return ((NonLinearAnalysisModel) analysisModel).getAlmansiInternalVariables(d, d2, n, c, u);
   }
 
   /**
    * Return the Green Internal Variables in a provided point.
    * 
    * @param dg The Degeneration located in the point.
-   * @return The IVector containing the Gree Internal Variables in a provided
+   * @return The IVector containing the Green Internal Variables in a provided
    *         point
    */
   public IVector getPointGreenInternalVariables(Degeneration dg) {
@@ -973,7 +999,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IMatrix d2 = shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix());
     IVector n = shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix());
     IMatrix c = this.getCartesianNodalCoordsMatrix();
-    return analysisModel.getGreenInternalVariables(d, d2, n, c, u);
+    return ((NonLinearAnalysisModel) analysisModel).getGreenInternalVariables(d, d2, n, c, u);
   }
 
   /**
@@ -1441,7 +1467,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @return natCoord The natural coordinates of the point.
    */
   public IPoint3d getNaturalCoords(IPoint3d aPoint) {
-    IMatrix cn = this.getCartesianNodalCoordsMatrix(); // Nodes Coordinates
+    IMatrix cn = this.getLocalCartesianNodalCoordsMatrix(); // Nodes Coordinates
     IMatrix dl = shape.getDerivedShapeFunction(new double[3], cn); // Local derivatives
     int numberOfComponents = dl.getNumRow();
     IVector stepXyz = aPoint.toVector(); // Cartesian coordinates
@@ -1517,8 +1543,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * Method must be called after the method init() of the element.
    */
   public void setProblemDriver() {
-    if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear")) {
-      // changing simple shape to enriched shape
+    if (this.problemDriver.getLabel().equals("GFemParametric") 
+        || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear") 
+        || this.problemDriver.getLabel().equals("GFemFlatShellNonLinearTl")
+        || this.problemDriver.getLabel().equals("GFemGeometricallyNonLinearTl")
+        || this.problemDriver.getLabel().equals("GFemGeometricallyNonLinearUl")) {
+        // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
       Shape newShape = new EnrichedShape(); // make the new shape (now the shape is enriched)
       newShape.setOriginalShape(oldShape); // store the old shape into the enrichedShape (will be important to construct the shapeFuction)

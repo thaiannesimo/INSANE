@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
+import br.ufmg.dees.insane.analysismodel.nonlinear.NonLinearAxisymmetric;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -43,7 +44,7 @@ import java.util.ArrayList;
  *         Ramon Silva, Jamile Fuina, Tatiana Ribeiro, Samuel Penna
  * @since September 2004, last modified June 2008
  */
-public class Axisymmetric extends Plane implements Serializable {
+public class Axisymmetric extends NonLinearAxisymmetric implements Serializable {
 
   private static final long serialVersionUID = 1L;
   private static final double ZERO = 1.0e-10;
@@ -506,6 +507,17 @@ public class Axisymmetric extends Plane implements Serializable {
     tensor.setElement(1, 0, a.getElement(3) / 2.0);
     return tensor;
   }
+  
+  @Override
+  public IMatrix getActiveGradDeformationTensor(IVector a) {
+    IMatrix tensor = new IMatrix(3, 3);
+    tensor.setElement(0, 0, 1.0 + a.getElement(0));
+    tensor.setElement(0, 1, a.getElement(1));
+    tensor.setElement(1, 0, a.getElement(3));
+    tensor.setElement(1, 1, 1.0 + a.getElement(4));
+    tensor.setElement(2, 2, 1.0 + a.getElement(2));
+    return tensor;
+  }
 
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
@@ -730,53 +742,6 @@ public class Axisymmetric extends Plane implements Serializable {
   }
 
   @Override
-  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-    int nNos = n.getSize();
-    IMatrix invertJacobian;
-    IMatrix dG = new IMatrix(2, nNos);
-    IMatrix b = new IMatrix(5, (2 * nNos));
-    IVector x = new IVector(nNos);
-    x.zero();
-
-    invertJacobian = this.invertJacobian(this.getJacobian(d, c));
-    dG.mul(invertJacobian, d);
-
-    c.getColumn(0, x); // nodal x-coordinates
-    double r = x.dot(n); // radius at the integration point
-
-    for (int i = 0; i < nNos; i++) {
-      b.setElement(0, (2 * i), dG.getElement(0, i)); // du/dr
-      b.setElement(1, (2 * i), dG.getElement(1, i)); // dv/dy
-      // u/r -> hoop strain
-      if (r < ZERO) {
-        b.setElement(2, (2 * i), b.getElement(0, (2 * i)));
-      } else {
-        b.setElement(2, (2 * i), (n.getElement(i)) / r);
-      }
-      b.setElement(3, ((2 * i) + 1), dG.getElement(0, i)); // dv/dr
-      b.setElement(4, ((2 * i) + 1), dG.getElement(1, i)); // du/dy
-
-    }
-
-    return (b);
-  }
-
-  @Override
-  public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
-    IMatrix mat = new IMatrix(5, 5);
-    mat.setElement(0, 0, a.getElement(0));
-    mat.setElement(0, 1, a.getElement(3));
-    mat.setElement(1, 1, a.getElement(1));
-    mat.setElement(1, 0, a.getElement(3));
-    mat.setElement(2, 2, a.getElement(2));
-    mat.setElement(3, 2, a.getElement(0));
-    mat.setElement(3, 3, a.getElement(3));
-    mat.setElement(4, 3, a.getElement(1));
-    mat.setElement(4, 2, a.getElement(3));
-    return mat;
-  }
-
-  @Override
   public BooleanPointValues getTemperatureAffectedInternalVariables() {
     BooleanPointValues temperatureAffectedInternalVariables = new BooleanPointValues();
     temperatureAffectedInternalVariables.addPointValue(true);
@@ -786,4 +751,5 @@ public class Axisymmetric extends Plane implements Serializable {
     return temperatureAffectedInternalVariables;
 
   }
+
 }

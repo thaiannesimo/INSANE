@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.NonLinearAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricproperties.PrescribedGeometricProperties;
@@ -315,7 +316,7 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
 
   @Override
   public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
-    return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariablesOperator(b, this.getMaterial().getPt());
+    return ((NonLinearAnalysisModel) this.getRepresentation().getAnalysisModel()).modifyNonLinearInternalVariablesOperator(b, this.getMaterial().getPt());
   }
 
   @Override

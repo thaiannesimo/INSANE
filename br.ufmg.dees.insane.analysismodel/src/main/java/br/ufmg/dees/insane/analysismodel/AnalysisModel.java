@@ -33,6 +33,9 @@ import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggered
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverSmoothedMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
+import br.ufmg.dees.insane.analysismodel.nonlinear.GFemMarguerrePlaneShell;
+import br.ufmg.dees.insane.analysismodel.nonlinear.MarguerrePlaneShell;
+import br.ufmg.dees.insane.analysismodel.nonlinear.MarguerrePlate;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -929,63 +932,6 @@ public abstract class AnalysisModel implements Serializable {
 
   // Methods for nonlinear analysis
   /**
-   * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
-   * @param d The matrix containing local derivates of shape functions.
-   * @param d2 The matrix containing local second derivates of shape functions.
-   * @param n The vector containing shape functions in natural coordinates.
-   * @param c The matrix containing nodal coordinates in cartesian system.
-   * @return The matrix representing the transformation between internal variable and state variable (B)
-   */
-  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-
-  /**
-   * Modifies matrix of the Non-Linear Internal Variable Operator for the analysis model type.
-   * @param e The matrix representing the transformation between internal variable and state variable (B).
-   * @param p The matrix of material properties.
-   * @return The matrix B modified.
-   */
-  public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-
-  /**
-   * Returns the dual internal variables matrix for a point used in non-linear analysis.
-   * @param a The IVector containing dual internal variables in the point.
-   * @return The dual internal variables matrix for a point used in non-linear analysis.
-   */
-  public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-
-  /**
-   * Returns the Almansi Internal Variables.
-   * @param d The matrix containing derivates of the shape functions.
-   * @param d2 The matrix containing local second derivates of shape functions.
-   * @param n The vector containing shape functions.
-   * @param c The matrix containing nodal coordinates.
-   * @param u The vector containing the nodal state variables
-   * @return the Almansi Internal Variables
-   */
-  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-
-  /**
-   * Returns the Almansi Internal Variables.
-   * @param d The matrix containing derivates of the shape functions.
-   * @param d2 The matrix containing local second derivates of shape functions.
-   * @param n The vector containing shape functions.
-   * @param c The matrix containing nodal coordinates.
-   * @param u The vector containing the nodal state variables
-   * @return the Almansi Internal Variables
-   */
-  public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-
-  /**
    * Returns the local Cartesian nodal coordinates matrix.
    * @param cn The Global Cartesian nodal coordinates matrix
    * @return The local Cartesian nodal coordinates matrix.
@@ -1137,6 +1083,7 @@ public abstract class AnalysisModel implements Serializable {
    * @return a instance of an specified analysis model.
    */
   public static AnalysisModel createInstance(String s) {
+
     if (s.equals(PlaneStressPhaseFieldStaggeredSolver.class.getSimpleName())) {
       return new PlaneStressPhaseFieldStaggeredSolver();
     }
@@ -1230,6 +1177,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(GFemReissnerMindlinPlate.class.getSimpleName())) {
       return new GFemReissnerMindlinPlate();
     }
+    if (s.equals(GFemMarguerrePlaneShell.class.getSimpleName())) {
+      return new GFemMarguerrePlaneShell();
+    }
     if (s.equals(GFemSolid.class.getSimpleName())) {
       return new GFemSolid();
     }
@@ -1268,6 +1218,12 @@ public abstract class AnalysisModel implements Serializable {
     }
     if (s.equals(LineStretch.class.getSimpleName())) {
       return new LineStretch();
+    }
+    if (s.equals(MarguerrePlaneShell.class.getSimpleName())) {
+      return new MarguerrePlaneShell();
+    }
+    if (s.equals(MarguerrePlate.class.getSimpleName())) {
+      return new MarguerrePlate();
     }
     if (s.equals(MzcKirchhoffPlate.class.getSimpleName())) {
       return new MzcKirchhoffPlate();
@@ -1471,6 +1427,16 @@ public abstract class AnalysisModel implements Serializable {
    */
   public Tensor getSkewDeviatoricProjector() {
     throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  public IMatrix getFsInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  public IMatrix getActiveGradDeformationTensor(IVector a) {
+    // TODO Auto-generated method stub
+    return null;
   }
 }
 

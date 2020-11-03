@@ -37,7 +37,7 @@ import java.util.LinkedList;
  */
 public final class ColorsPalette {
 
-  private static float intesity = 0.75f;
+  private static float intesity = 0.5f;
 
   /**
    * The method return a scale color.

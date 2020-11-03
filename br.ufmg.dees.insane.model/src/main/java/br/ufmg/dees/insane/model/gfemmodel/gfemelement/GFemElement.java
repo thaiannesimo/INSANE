@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.model.gfemmodel.gfemelement;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.nonlinear.GFemNonLinearAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.nonlinear.GFemMarguerrePlaneShell;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
@@ -121,8 +123,13 @@ public class GFemElement extends ParametricElement {
     IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((EnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
     IMatrix matrixB;
     IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
-    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+    if ((GFemAnalysisModel) this.getAnalysisModel() instanceof GFemMarguerrePlaneShell) {
+      matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getOriginalShape().getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
         ((EnrichedShape) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+    } else {
+      matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+          ((EnrichedShape) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+    }
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     return (matrixB.mul(t.mul(displ)));
   }
@@ -742,20 +749,58 @@ public class GFemElement extends ParametricElement {
     return this.elm.getUpdatedCartesianNodalCoordsMatrix();
   }
 
+//modificado geometricamente nao linear
+  
   /**
-   * Returns the cartesian nodal coordinates vector of this Element.
+   * Returns the cartesian nodal coordinates vector of this Element.* 
    * @return The cartesian nodal coordinates vector.
    */
   public IVector getUpdatedCartesianNodalCoordsVector() {
-    return this.elm.getUpdatedCartesianNodalCoordsVector();
+    IVector elmNodeCoords = new IVector(3 * this.getIncidence().size());
+    ListIterator<ElementNode> nodes = elm.getIncidence().listIterator();
+    int j = 0;
+    while (nodes.hasNext()) {
+      ElementNode node = nodes.next();
+      for (int i = 0; i < 3; i++) {
+        if (i==2) {
+          elmNodeCoords.setElement(i + j,node.getCoords()[i] +0.0);
+        }else {
+          elmNodeCoords.setElement(i + j,
+            node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+         }
+        }
+      j = j + 3;
+    }
+    return (elmNodeCoords);
   }
 
+//modificado geometricamente nao linear
+  
   /**
-   * Returns the cartesian nodal displacements matrix of this Element.
+   * Returns the cartesian nodal displacements matrix of this Element. * 
    * @return The cartesian nodal displacements matrix.
    */
   public IMatrix getCartesianNodalDisplacementsMatrix() {
-    return this.getCartesianNodalDisplacementsMatrix();
+    int col = this.getAnalysisModel().getDofLabels().getSize();
+    int row = this.getNumberOfDegreesOfFreedom()/col;
+    IMatrix cN = new IMatrix(row, col);
+    ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+    int position = 0;
+    while (nds.hasNext()) {
+      Node node = nds.next();
+      PointValues dofLabels = node.getNodeValues(Node.DOF_LABELS);
+      int nDOF = dofLabels.getSize();
+      int i = 0;
+      while (i < nDOF) {
+        for (int j = 0; j < cN.getNumCol(); j++) {       
+          cN.setElement((position), j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+          i++;
+        }
+        position++;
+      }
+      
+    }
+    return (cN);
   }
 
   /**
@@ -799,7 +844,13 @@ public class GFemElement extends ParametricElement {
    * @return The IVector containing the cartesian coordinates of a point.
    */
   public IVector getCartesianPointCoords(double[] point) {
-    return this.elm.getCartesianPointCoords(point);
+    IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+    IVector pointCoords = new IVector(matrixN.getNumRow());
+  
+   if (this.getMyProblemDriver().getLabel().equals("GFemGeometricallyNonLinearUl")) {pointCoords.mul(matrixN, this.getUpdatedCartesianNodalCoordsVector());
+   }else {pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
+   }
+    return pointCoords;
   }
 
   /**
@@ -808,7 +859,16 @@ public class GFemElement extends ParametricElement {
    * @return The IVector containing the Almansi Internal Variables in a provided point
    */
   public IVector getPointAlmansiInternalVariables(Degeneration dg) {
-    return this.elm.getPointAlmansiInternalVariables(dg);
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) this.getAnalysisModel();
+    EnrichedShape shape = (EnrichedShape) this.getShape();
+    double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+    IMatrix u = this.getCartesianNodalDisplacementsMatrix();
+    IMatrix d = shape.getDerivedShapeFunction(a, this);
+    IMatrix d2 = shape.getSecondDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix());
+    IMatrix n = shape.getShapeFunction(a, this);
+    IMatrix c = this.getUpdatedCartesianNodalCoordsMatrix();
+    return ((GFemNonLinearAnalysisModel) analysisModel).getAlmansiInternalVariables(d, d2, n, c, u);
+    
   }
 
   /**
@@ -817,7 +877,20 @@ public class GFemElement extends ParametricElement {
    * @return The IVector containing the Gree Internal Variables in a provided point
    */
   public IVector getPointGreenInternalVariables(Degeneration dg) {
-    return this.elm.getPointGreenInternalVariables(dg);
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) this.getAnalysisModel();
+    EnrichedShape shape = (EnrichedShape) this.getShape();
+    double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+    IMatrix u = this.getCartesianNodalDisplacementsMatrix();
+    IMatrix d = shape.getDerivedShapeFunction(a, this);
+    IMatrix d2;
+    if (analysisModel instanceof GFemMarguerrePlaneShell) {
+      d2 = shape.getOriginalShape().getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix());
+    } else {
+      d2 = shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix());
+    }
+    IMatrix n = shape.getShapeFunction(a, this);
+    IMatrix c = this.getCartesianNodalCoordsMatrix();
+    return ((GFemNonLinearAnalysisModel) analysisModel).getGreenInternalVariables(d, d2, n, c, u);
   }
 
   /**

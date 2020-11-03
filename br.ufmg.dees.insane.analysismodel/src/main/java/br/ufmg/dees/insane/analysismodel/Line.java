@@ -199,11 +199,6 @@ public abstract class Line extends AnalysisModel {
   }
 
   @Override
-  public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
-    return e;
-  }
-
-  @Override
   public IVector getDeviatoricDualInternalVariable(IVector s) {
     IVector deviatoric = new IVector(3);
     double p = s.getElement(0) / 3.0;

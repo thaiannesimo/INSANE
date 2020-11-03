@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidime
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSpaceFrameFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMaterialPointVonMises;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -116,9 +117,47 @@ public class UcmSingleLoadingFunction extends UnifiedConstitutiveModel implement
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
     double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getElement(0, 0);
     Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad));
+    IMatrix r;
+    if (this.getFilter() instanceof SlfepCmMaterialPointVonMises) {
+      if (((Double) cv.get(SlfepCmMaterialPointVonMises.PLASTIC_MULTIPLIER)) == 0.0) {
+        tangentOperator = new Tensor(secantOperator);
+        r = cpm.reduceToMatrix(tangentOperator);
+        IMatrix pointCoords = new IMatrix(3, 1);
+        IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
+        pointCoords.setElement(0, 0, mpCoords.getX());
+        pointCoords.setElement(1, 0, mpCoords.getY());
+        pointCoords.setElement(2, 0, mpCoords.getZ());
+        IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
+        IMatrix matProps = mat.getPt(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
+        IMatrix ct = new IMatrix(l.getNumCol(), l.getNumCol());
+        IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
+        aux.mulTransposeLeft(l, r);
+        ct.mul(aux, l);
+        cpm.modifyInternalVariableOperator(ct, matProps);
+        return ct;
+      } else {
+        Tensor aux = delta.scale2(hardSoft);
+        Tensor aux1 = secantOperator.add2(aux);
+        tangentOperator = new Tensor(aux1);
+        r = cpm.reduceToMatrix(tangentOperator);
+        IMatrix pointCoords = new IMatrix(3, 1);
+        IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
+        pointCoords.setElement(0, 0, mpCoords.getX());
+        pointCoords.setElement(1, 0, mpCoords.getY());
+        pointCoords.setElement(2, 0, mpCoords.getZ());
+        IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
+        IMatrix matProps = mat.getPt(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
+        IMatrix ct = new IMatrix(l.getNumCol(), l.getNumCol());
+        IMatrix aux2 = new IMatrix(l.getNumCol(), l.getNumRow());
+        aux2.mulTransposeLeft(l, r);
+        ct.mul(aux2, l);
+        cpm.modifyInternalVariableOperator(ct, matProps);
+        return ct;
+      }
+    }  
     Tensor deltaL = new Tensor(delta.scale(hardSoft));
     tangentOperator = new Tensor(secantOperator.add2(deltaL));
-    IMatrix r = cpm.reduceToMatrix(tangentOperator);
+    r = cpm.reduceToMatrix(tangentOperator);
     if (this.getFilter() instanceof SlfoCmSpaceFrameFilter || this.getFilter() instanceof SlfepCmUnidimensionalPlasticity) {
       IMatrix pointCoords = new IMatrix(3, 1);
       IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
