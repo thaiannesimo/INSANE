@@ -1130,7 +1130,7 @@ public abstract class Model extends Observable {
    * <p>
    * *NOTE*: Works for FEM based Insane models. The filling of the HEDS here
    * might fail for other models (not sure).
-   * Borrowed from 
+   * Borrowed from Humberto_GLPropagation_Bruna_Local branch
    * 
    * @author Humberto Monteiro
    * @return A Half Edge Data Structure of the inputed model.
