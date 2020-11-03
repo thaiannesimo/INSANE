@@ -1432,6 +1432,117 @@ public final class ComputationalGeometry {
 	
 	// All the following methods were borrowed from Humberto_GLPropagation_Bruna_Local branch
 	
+	 /**
+	   * Tests if the line segment from (initialPoint1) to (finalPoint1) intersects the line segment
+	   * from (initialPoint2) to (finalPoint2). 2D Only (XY).
+	   * 
+	   * <p>ADAPTED FROM: Achin Kumar
+	   * 
+	   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
+	   * 
+	   * <p>https://github.com/Infernus666/RayCast-android
+	   * 
+	   * @author Humberto Monteiro
+	   * 
+	   * @param initialPoint1 the coordinates of the beginning of the first specified line segment
+	   * @param finalPoint1 the coordinates of the end of the first specified line segment
+	   * @param initialPoint2 the coordinates of the beginning of the second specified line segment
+	   * @param finalPoint2 the coordinates of the end of the second specified line segment
+	   * @return <code>true</code> if the first specified line segment and the second specified line
+	   *         segment intersect each other; <code>false</code> otherwise.
+	   */
+	  public static boolean intersects2(IPoint3d initialPoint1, IPoint3d finalPoint1, IPoint3d initialPoint2,
+	      IPoint3d finalPoint2) {
+
+	    // Checking where each colinear point lies with respect to the other line
+	    int checkLine1AndInitPoint2 = getRelativePosition(initialPoint1, finalPoint1, initialPoint2);
+	    int checkLine1AndFinalPoint2 = getRelativePosition(initialPoint1, finalPoint1, finalPoint2);
+	    int checkLine2AndInitPoint1 = getRelativePosition(initialPoint2, finalPoint2, initialPoint1);
+	    int checkLine2AndFinalPoint1 = getRelativePosition(initialPoint2, finalPoint2, finalPoint1);
+
+	    /*
+	     * If the relative position indicators of two colinear points have different signs (i.e. the
+	     * initial point and the final point are on different sides of the other line); then its line
+	     * crosses the other one
+	     */
+	    boolean intersect = ((checkLine1AndInitPoint2 * checkLine1AndFinalPoint2) <= 0)
+	        && ((checkLine2AndInitPoint1 * checkLine2AndFinalPoint1 <= 0));
+
+	    return intersect;
+	  }
+
+	 /**
+	   * Returns an indicator of where the specified point (PX,PY) lies with respect to the line segment
+	   * from (X1,Y1) to (X2,Y2). The return value can be either 1, -1, or 0 and indicates in which
+	   * direction the specified line must pivot around its first endpoint, (X1,Y1), in order to point
+	   * at the specified point (PX,PY). 2D Only.
+	   * 
+	   * <p>A return value of 1 indicates that the line segment must turn in the direction that takes
+	   * the positive X axis towards the negative Y axis. In the default coordinate system used by Java
+	   * 2D, this direction is counterclockwise.
+	   * 
+	   * <p>A return value of -1 indicates that the line segment must turn in the direction that takes
+	   * the positive X axis towards the positive Y axis. In the default coordinate system, this
+	   * direction is clockwise.
+	   *
+	   * <p>A return value of 0 indicates that the point lies exactly on the line segment. Note that an
+	   * indicator value of 0 is rare and not useful for determining colinearity because of floating
+	   * point rounding issues.
+	   *
+	   * <p>If the point is colinear with the line segment, but not between the endpoints, then the
+	   * value will be -1 if the point lies "beyond (X1,Y1)" or 1 if the point lies "beyond (X2,Y2)".
+	   * 
+	   * <p>ADAPTED FROM: Achin Kumar
+	   * 
+	   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
+	   * 
+	   * <p>https://github.com/Infernus666/RayCast-android
+	   * 
+	   * @author Humberto Monteiro
+	   * 
+	   * @param linePoint1 the coordinates of the beginning of the specified line segment
+	   * @param linePoint2 the coordinates of the end of the specified line segment
+	   * @param point the coordinates of the specified point to be compared with the specified line
+	   *        segment
+	   * @return an integer that indicates the position of the third specified coordinates with respect
+	   *         to the line segment formed by the first two specified coordinates.
+	   */
+	  public static int getRelativePosition(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d point) {
+	    double x1 = linePoint1.getX();
+	    double y1 = linePoint1.getY();
+	    double x2 = linePoint2.getX() - x1;
+	    double y2 = linePoint2.getY() - y1;
+	    double px = point.getX() - x1;
+	    double py = point.getY() - y1;
+
+	    double check = px * y2 - py * x2;
+
+	    if (check == 0.0) {
+	      /*
+	       * The point is colinear, classify based on which side of the segment the point falls on. We
+	       * can calculate a relative value using the projection of PX,PY onto the segment - a negative
+	       * value indicates the point projects outside of the segment in the direction of the
+	       * particular endpoint used as the origin for the projection.
+	       */
+	      check = px * x2 + py * y2;
+	      if (check > 0.0) {
+	        /*
+	         * Reverse the projection to be relative to the original X2,Y2 X2 and Y2 are simply negated.
+	         * PX and PY need to have (X2 - X1) or (Y2 - Y1) subtracted from them (based on the original
+	         * values) Since we really want to get a positive answer when the point is "beyond (X2,Y2)",
+	         * then we want to calculate the inverse anyway - thus we leave X2 & Y2 negated.
+	         */
+	        px -= x2;
+	        py -= y2;
+	        check = px * x2 + py * y2;
+	        if (check < 0.0) {
+	          check = 0.0;
+	        }
+	      }
+	    }
+	    return (check < 0) ? -1 : ((check > 0) ? 1 : 0);
+	  }
+	
 	/**
 	   * Assuming that the passed edges form a closed polygon, this method tells whether the given point
 	   * lies inside or outside the polygon using the Ray Casting Method. 2D only (XY).

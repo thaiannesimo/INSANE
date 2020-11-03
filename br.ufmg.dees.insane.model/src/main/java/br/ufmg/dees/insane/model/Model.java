@@ -27,17 +27,21 @@
 package br.ufmg.dees.insane.model;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -1117,5 +1121,46 @@ public abstract class Model extends Observable {
    */
   public ArrayList<DiscontinuityByGfem> getDiscontinuities() {
     return null;
+  }
+  
+  /**
+   * Returns a Half Edge Data Structure (HEDS) of a model. This HEDS can be used
+   * to perform geometric operations more easily. For example: get the boundary
+   * of the domain.
+   * <p>
+   * *NOTE*: Works for FEM based Insane models. The filling of the HEDS here
+   * might fail for other models (not sure).
+   * Borrowed from 
+   * 
+   * @author Humberto Monteiro
+   * @return A Half Edge Data Structure of the inputed model.
+   */
+  public HalfEdgeDataStructure getModelHalfEdgeDataStructure() {
+    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
+    // Fill vertices list
+    int numNodes = this.getNodesList().size();
+    for (int i = 0; i < numNodes; i++) {
+      String id = this.getNodesList().get(i).getLabel();
+      double[] coordsVector = this.getNodesList().get(i).getCoords();
+      IPoint3d coordsIpoint = new IPoint3d(coordsVector);
+      Vertex vertex = new Vertex(id, coordsIpoint);
+      heds.getVerticesList().add(i, vertex);
+    }
+
+    // Fill edge, loop and face lists
+    int numElem = this.getElementsList().size();
+    for (int i = 0; i < numElem; i++) {
+      LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+      ArrayList<ElementNode> incidence = this.getElementsList().get(i).getIncidence();
+
+      for (int j = 0; j < incidence.size(); j++) {
+
+        Vertex vertex = heds.getVertex(incidence.get(j).getLabel());
+        vertices.add(vertex);
+      }
+      heds.fillHalfEdgeDataStructureFromFace(vertices, Integer.toString(i + 1));
+    }
+
+    return heds;
   }
 }
