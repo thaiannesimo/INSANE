@@ -26,11 +26,6 @@
 
 package br.ufmg.dees.insane.geometry.computationalgeometry;
 
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import java.awt.Point;
 import java.awt.Polygon;
 import java.util.ArrayList;
@@ -38,6 +33,12 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class for computational geometry.
@@ -1428,5 +1429,256 @@ public final class ComputationalGeometry {
 		}
 		return sameOrientation;
 	}
+	
+	// All the following methods were borrowed from Humberto_GLPropagation_Bruna_Local branch
+	
+	/**
+	   * Assuming that the passed edges form a closed polygon, this method tells whether the given point
+	   * lies inside or outside the polygon using the Ray Casting Method. 2D only (XY).
+	   * 
+	   * <p>ADAPTED FROM: Achin Kumar
+	   * 
+	   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
+	   * 
+	   * <p>https://github.com/Infernus666/RayCast-android
+	   * 
+	   * @author Humberto Monteiro
+	   *
+	   * @param polygon List with the polygon edges.
+	   * @param point The point which one would like to check
+	   * @return <code>true</code> if the point is inside the polygon. <code>false</code> otherwise.
+	   */
+	  public static boolean isPointInPolygonByRayCast(ArrayList<Edge> polygon, IPoint3d point) {
+
+	    // Shooting a horizontal ray from the given point to +infinity
+	    IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
+	    int intersectionCount = 0;
+
+	    // Picking an edge and checking the intersection between the ray and the edge.
+	    for (Edge edge : polygon) {
+	      IPoint3d initialPoint1 = edge.getVStart().getCoords();
+	      IPoint3d finalPoint1 = edge.getVEnd().getCoords();
+
+	      if (intersects2(initialPoint1, finalPoint1, point, pointInInfinity)) {
+	        intersectionCount++;
+	      }
+	    }
+
+	    // System.out.println("Intersections: " + intersectionCount);
+
+	    /*
+	     * If intersectionCount is even the point is outside the polygon; if it is odd, the point lies
+	     * inside the polygon.
+	     */
+	    return (intersectionCount % 2 != 0);
+	  }
+
+	  /**
+	   * Assuming that the passed edges form a closed polygon, this method tells whether the given point
+	   * lies inside or outside the polygon using the Ray Casting Method. 2D only (XY).
+	   * 
+	   * <p>ADAPTED FROM: Achin Kumar
+	   * 
+	   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
+	   * 
+	   * <p>https://github.com/Infernus666/RayCast-android
+	   * 
+	   * @author Humberto Monteiro
+	   *
+	   * @param polygon List with the polygon vertices in IPoint3d.
+	   * @param point The point which one would like to check
+	   * @return <code>true</code> if the point is inside the polygon. <code>false</code> otherwise.
+	   */
+	  public static boolean isPointInPolygonByRayCast2(ArrayList<IPoint3d> polygon, IPoint3d point) {
+
+	    // Shooting a horizontal ray from the given point to +infinity
+	    IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
+	    int intersectionCount = 0;
+
+	    // Picking an edge and checking the intersection between the ray and the edge.
+	    for (int i = 0; i < polygon.size(); i++) {
+	      int nextIndex = i + 1;
+	      IPoint3d initialPoint1 = polygon.get(i);
+	      IPoint3d finalPoint1 = polygon.get((nextIndex % polygon.size()));
+
+	      if (intersects2(initialPoint1, finalPoint1, point, pointInInfinity)) {
+	        intersectionCount++;
+	      }
+	    }
+
+	    // System.out.println("Intersections: " + intersectionCount);
+
+	    /*
+	     * If intersectionCount is even the point is outside the polygon; if it is odd, the point lies
+	     * inside the polygon.
+	     */
+	    return (intersectionCount % 2 != 0);
+	  }
+
+	  // TODO CHANGE isPointInPolygonByRayCast with the fail treatment
+	  // TODO PUT isPointInPolygonByRayCast in isPointInOrOnPolygonByRayCast
+	  /**
+	   * Assuming that the passed edges form a closed polygon, this method tells whether the given point
+	   * lies inside the polygon, outside the polygon or on a polygon edge using the Ray Casting Method
+	   * and a "Point on a line" method. 2D only (XY).
+	   * 
+	   * @see #isPointInPolygonByRayCast(ArrayList, IPoint3d)
+	   * @see #isPointOnStraightLine(IPoint3d, IPoint3d, IPoint3d)
+	   * 
+	   * @author Humberto Monteiro
+	   *
+	   * @param polygon List with the polygon edges.
+	   * @param point The point which one would like to check.
+	   * @return <code>true</code> if the point is in or on the polygon. <code>false</code> otherwise.
+	   */
+	  public static boolean isPointInOrOnPolygonByRayCast(ArrayList<Edge> polygon, IPoint3d point) {
+
+	    // Checking if point is on an edge of the polygon
+	    for (Edge edge : polygon) {
+	      IPoint3d initialPoint1 = edge.getVStart().getCoords();
+	      IPoint3d finalPoint1 = edge.getVEnd().getCoords();
+	      // boolean isOn = isPointOnStraightLine(point, initialPoint1, finalPoint1);
+	      if (isPointOnStraightLine(point, initialPoint1, finalPoint1)) {
+	        return true;
+	      }
+	    }
+
+	    // TODO CHANGE THIS PART (CALL isPointInPolygonByRayCast)
+
+	    // Shooting a horizontal ray from the given point to +infinity
+	    IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
+	    int intersectionCount = 0;
+
+	    // Picking an edge and checking the intersection between the ray and the edge.
+	    for (Edge edge : polygon) {
+	      IPoint3d initialPoint1 = edge.getVStart().getCoords();
+	      IPoint3d finalPoint1 = edge.getVEnd().getCoords();
+
+	      /*
+	       * If Ycoord. of 'point' is the same of some 'polygon' vertex Ycoord., the method potentially
+	       * fails. So 'point' is slightly moved (on y) to perform the check.
+	       */
+	      IPoint3d newPoint = new IPoint3d(point);
+	      if (point.getY() == initialPoint1.getY() || point.getY() == finalPoint1.getY()) {
+	        double delta = 1.0e-6;
+	        newPoint.setY(point.getY() - delta);
+	      }
+
+	      // Checking the intersection between the ray and the edge
+	      if (intersects2(initialPoint1, finalPoint1, newPoint, pointInInfinity)) {
+	        intersectionCount++;
+	      }
+	    }
+
+	    // System.out.println("Intersections: " + intersectionCount);
+
+	    /*
+	     * If intersectionCount is even (including 0) the point is outside the polygon; if it is odd,
+	     * the point lies inside the polygon.
+	     */
+	    return (intersectionCount % 2 != 0);
+	  }
+
+	  /**
+	   * Assuming that the passed edges form a closed polygon, this method tells whether the given point
+	   * lies inside the polygon, outside the polygon or on a polygon edge using the Ray Casting Method
+	   * and a "Point on a line" method. 2D only (XY).
+	   * 
+	   * @see #isPointInPolygonByRayCast2(ArrayList, IPoint3d)
+	   * @see #isPointOnStraightLine(IPoint3d, IPoint3d, IPoint3d)
+	   * 
+	   * @author Humberto Monteiro
+	   *
+	   * @param polygon List with the polygon vertices in IPoint3d.
+	   * @param point The point which one would like to check
+	   * @return <code>true</code> if the point is in or on the polygon. <code>false</code> otherwise.
+	   */
+	  public static boolean isPointInOrOnPolygonByRayCast2(ArrayList<IPoint3d> polygon, IPoint3d point) {
+
+	    // Checking if point is on an edge of the polygon
+	    for (int i = 0; i < polygon.size(); i++) {
+	      int nextIndex = i + 1;
+	      IPoint3d initialPoint1 = polygon.get(i);
+	      IPoint3d finalPoint1 = polygon.get((nextIndex % polygon.size()));
+	      // boolean isOn = isPointOnStraightLine(point, initialPoint1, finalPoint1);
+	      if (isPointOnStraightLine(point, initialPoint1, finalPoint1)) {
+	        return true;
+	      }
+	    }
+
+	    // TODO CHANGE THIS PART (CALL isPointInPolygonByRayCast)
+
+	    // Shooting a horizontal ray from the given point to +infinity
+	    IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
+	    int intersectionCount = 0;
+
+	    // Picking an edge and checking the intersection between the ray and the edge.
+	    for (int i = 0; i < polygon.size(); i++) {
+	      int nextIndex = i + 1;
+	      IPoint3d initialPoint1 = polygon.get(i);
+	      IPoint3d finalPoint1 = polygon.get((nextIndex % polygon.size()));
+
+	      /*
+	       * If Ycoord. of 'point' is the same of some 'polygon' vertex Ycoord., the method potentially
+	       * fails. So 'point' is slightly moved (on y) to perform the check.
+	       */
+	      IPoint3d newPoint = new IPoint3d(point);
+	      if (point.getY() == initialPoint1.getY() || point.getY() == finalPoint1.getY()) {
+	        double delta = 1.0e-6;
+	        newPoint.setY(point.getY() - delta);
+	      }
+
+	      // Checking the intersection between the ray and the edge
+	      if (intersects2(initialPoint1, finalPoint1, newPoint, pointInInfinity)) {
+	        intersectionCount++;
+	      }
+	    }
+
+	    // System.out.println("Intersections: " + intersectionCount);
+
+	    /*
+	     * If intersectionCount is even (including 0) the point is outside the polygon; if it is odd,
+	     * the point lies inside the polygon.
+	     */
+	    return (intersectionCount % 2 != 0);
+	  }
+
+	  /**
+	   * Checks whether a given point is inside or on the boundary of a circle or not.
+	   * 
+	   * @author Humberto Monteiro
+	   * 
+	   * @param point The investigated point.
+	   * @param center The center of the circle.
+	   * @param radius The radius of the circle.
+	   * @return <code>true</code> if the point is inside the circle. <code>false</code> otherwise.
+	   */
+	  public static boolean isPointInOrOnCircle(IPoint3d point, IPoint3d center, double radius) {
+	    boolean isInside = false;
+	    double distance = point.distance(center);
+	    if (distance <= radius) {
+	      isInside = true;
+	    }
+	    return isInside;
+	  }
+
+	  /**
+	   * Checks whether a given point is inside a circle or not.
+	   * 
+	   * @author Humberto Monteiro
+	   * 
+	   * @param point The investigated point.
+	   * @param center The center of the circle.
+	   * @param radius The radius of the circle.
+	   * @return <code>true</code> if the point is inside the circle. <code>false</code> otherwise.
+	   */
+	  public static boolean isPointInCircle(IPoint3d point, IPoint3d center, double radius) {
+	    boolean isInside = false;
+	    double distance = point.distance(center);
+	    if (distance < radius) {
+	      isInside = true;
+	    }
+	    return isInside;
+	  }
 
 } // end of this class
