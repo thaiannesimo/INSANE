@@ -16,7 +16,10 @@ public class HomogenizedMicropolarMaterial extends Material {
 
   
   public HomogenizedMicropolarMaterial() {
-    
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
+    this.setMaterialValues(new HashMap<String, Double>(36));
+
   }
   
   public HomogenizedMicropolarMaterial(double c11, double c12, double c13, double c14, double c15, double c16, 
