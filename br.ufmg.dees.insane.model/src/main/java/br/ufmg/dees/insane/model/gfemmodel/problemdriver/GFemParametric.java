@@ -804,6 +804,7 @@ public class GFemParametric extends SolidMech {
       internalForce.add(matrixT.mul(f));
     }
     
+  
     ArrayList<String> keys = new ArrayList<String>();
     keys.addAll(((GFemElement) e).getCracksIntegrationPoints().keySet());
     for (int i = 0; i < keys.size(); i++) {
@@ -824,33 +825,17 @@ public class GFemParametric extends SolidMech {
         Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
         IVector crackOpening = ((GFemElement) e).getCrackOpening(naturalCoords, keys.get(i));
+
         Representation representation = degeneration.getRepresentation();
         // ////////////////////////////////////////////////////////////////////////////////////////
         System.out.print(" " + degeneration.getLabel() + "=");
         // ////////////////////////////////////////////////////////////////////////////////////////
+
         IVector tLocal = representation.getCm().mountDualInternalVariableVector(crackOpening, e.getAnalysisModel(), degeneration.getMaterial(), representation.getConstitutiveVariables(), representation.getPreviousVariables());
         IVector tGlobal = lt.mul(tLocal);
         
-//        IMatrix localDerivates = ((EnrichedShape) e.getShape()).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IVector shapeFunction = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-//        IMatrix n = e.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cartesianNodalCoordsMatrix);
-//        
-//        IMatrix nCrack = new IMatrix(n.getNumRow(), numberOfDegreesOfFreedom);
-//        
-//        PointValues dofLabels;
-//        int column = 0;
-//        for (int j = 0; j < e.getIncidence().size(); j++) {
-//          dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
-//          int m = 0;
-//          for (int k = 0; k < dofLabels.getSize(); k++) { 
-//            if (dofLabels.getStringPointValue(k).contains("-" + keys.get(i) + "-")) {             
-//              nCrack.setColumn(column, n.getColumn(dominion * j + m));
-//              m++;
-//            }
-//            column++;
-//          } 
-//        }       
-        
+             
         IMatrix nTest = ((GFemElement) e).getStatesVariablesOperatorOnCrack(naturalCoords, keys.get(i));
         
         IVector f = new IVector(numberOfDegreesOfFreedom);
