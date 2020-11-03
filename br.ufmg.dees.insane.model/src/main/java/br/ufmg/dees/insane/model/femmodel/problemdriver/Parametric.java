@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -59,8 +60,10 @@ import br.ufmg.dees.insane.model.femmodel.load.PointEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.VolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.VolumeInitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.VolumeTemperatureVariationEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -247,6 +250,8 @@ public class Parametric extends SolidMech {
     AnalysisModel analysisModel = e.getAnalysisModel();
     Shape shape = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+  
+        
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
@@ -275,6 +280,7 @@ public class Parametric extends SolidMech {
       f.scale(integrationCoef);
       internalForce.add(f);
     }
+          
     return internalForce;
   }
 

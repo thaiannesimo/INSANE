@@ -3125,7 +3125,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ft"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
+              
+              if (mat instanceof Concrete) {
+                 mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
+              } else if (mat instanceof ExponentialDamage) {
+                mat.setMaterialValues(ExponentialDamage.F_T, Double.parseDouble(text));;
+              }
             }
             // Read "<Ftr1 ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ftr1"));

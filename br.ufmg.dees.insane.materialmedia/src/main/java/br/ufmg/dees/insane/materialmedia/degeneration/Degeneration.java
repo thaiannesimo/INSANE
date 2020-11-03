@@ -69,6 +69,8 @@ public abstract class Degeneration implements Serializable {
   public static final String ORIGIN = "ORIGIN";
 
   public static final String ALPHA = "ALPHA";
+  
+  public static final String NODAL_DEGENERATION = "NODAL_DEGENERATION";
 
   public static final String W = "W";
 

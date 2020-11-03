@@ -56,7 +56,7 @@ public class GeoJoglView extends IView {
     // Specifies a set of OpenGL capabilities, based on your profile.
     GLCapabilities caps = new GLCapabilities(glp);
     caps.setDoubleBuffered(true);
-    caps.setHardwareAccelerated(true);
+    caps.setHardwareAccelerated(false);
 
     DrawingArea canvas = new DrawingArea(this, caps);
 

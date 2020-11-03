@@ -465,6 +465,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
       // dgn.getMaterial().getMaterialValues().put(FractureMechanicsBasedMaterials.H,
       // Math.sqrt(area));
     }
+  
     this.setDofLabels();
     this.setElementGlobalIndexes();
     this.setProblemDriver();
@@ -1692,6 +1693,10 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public static Element createInstance(String s) {
     if (s.equals("ParametricElement.Quadrilateral")) {
       return new Quadrilateral();
+    }
+    
+    if (s.equals("ParametricElement.QuadrilateralDiscreteCrack")) {
+      return new QuadrilateralDiscreteCrack();
     }
 
     if (s.equals("SubParametricElement.Quadrilateral")) {

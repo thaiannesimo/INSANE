@@ -52,6 +52,8 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
   /** The initial modulus of elasticity of this Material. */
   public static final String E0 = "E0";
 
+  public static final String F_T = "F_T";
+  
   /** The secante damage value. */
   public static final String W1 = "W1";
 
