@@ -1337,27 +1337,28 @@ public final class ComputationalGeometry {
 		double dot2 = p1p2.dot(p2p3);
 		double dot3 = p1p2.dot(p1p2);
 		double distance = 0.0;
-		
+
 		// Case 1
 
 		if (dot2 > 0) {
-			
+
 			distance = Math.sqrt(p2p3.getElement(0) * p2p3.getElement(0) + p2p3.getElement(1) * p2p3.getElement(1));
 
-		// Case 2
+			// Case 2
 
 		} else if (dot1 < 0) {
 
-			distance = Math.sqrt(p1p3.getElement(0) * p1p3.getElement(0) + p1p3.getElement(1) * p1p3.getElement(1));	
-			
-		// Other cases
-		
+			distance = Math.sqrt(p1p3.getElement(0) * p1p3.getElement(0) + p1p3.getElement(1) * p1p3.getElement(1));
+
+			// Other cases
+
 		} else {
 			double crossProduct = Math
 					.abs(p1p2.getElement(0) * p1p3.getElement(1) - p1p2.getElement(1) * p1p3.getElement(0));
-			
-		// In order to prevent exceptions if the user passes to points with same coordinates
-			
+
+			// In order to prevent exceptions if the user passes to points with same
+			// coordinates
+
 			if (dot3 != 0) {
 				distance = crossProduct / Math.sqrt(dot3);
 			} else {
@@ -1366,6 +1367,66 @@ public final class ComputationalGeometry {
 		}
 
 		return distance;
+	}
+
+	/**
+	 * This method computes the projection of vector v1 onto vector v2, considering
+	 * proj = (v1 dot v2/||v2||²) v2
+	 * 
+	 * @author Thaianne Oliveira
+	 * 
+	 * @param p1 IPoint3d that represents vector v1
+	 * @param p2 IPoint3d that represents vector v2
+	 * @return projection the projection of vector v1 onto vector v2
+	 */
+
+	public static IPoint3d getVectorProjection(IPoint3d p1, IPoint3d p2) {
+		IVector v1 = new IVector(p1);
+		IVector v2 = new IVector(p2);
+		double squaredNorm = v2.normSquared();
+		double dot = v1.dot(v2);
+		v2.scale(dot / squaredNorm);
+		IPoint3d projection = new IPoint3d(v2);
+		return projection;
+	}
+
+	/**
+	 * This method verifies if two vectors with the same direction have the same
+	 * orientation. Suitable for 2-D problems.
+	 * 
+	 * @author Thaianne Oliveira
+	 * 
+	 * @param p1 IPoint3d that represents vector v1
+	 * @param p2 IPoint3d that represents vector v2
+	 * @return sameOrientation true, if they do, false, if they do not
+	 */
+
+	public static boolean doTheseVectorsHaveTheSameOrientation(IPoint3d p1, IPoint3d p2) {
+		double tol = 2e-6;
+		boolean sameOrientation = false;
+		// Case 1
+
+		if (p1.isTheSame(p2)) {
+			sameOrientation = true;
+		}
+		// Case 2 - vectors have the same X coordinates
+		else if (Math.abs(p1.getX() - p2.getX()) < tol) {
+			if (p1.getY() * p2.getY() > 0) {
+				sameOrientation = true;
+			}
+		}
+		// Case 3 - vectors have the same Y coordinates
+
+		else if (Math.abs(p1.getY() - p2.getY()) < tol) {
+			if (p1.getX() * p2.getX() > 0) {
+				sameOrientation = true;
+			}
+		}
+		// Case 4 - different coordinates
+		else if (p1.getX() * p2.getX() > 0 && p1.getY() * p2.getY() > 0) {
+			sameOrientation = true;
+		}
+		return sameOrientation;
 	}
 
 } // end of this class
