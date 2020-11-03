@@ -176,7 +176,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /** The emissivity of this Material. */
   public static final String EMISSIVITY = "EMISSIVITY";
-
+  
   /**
    * Returns a matrix with the tangent material properties at zero internal
    * variable.
@@ -1012,6 +1012,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof  PopovicsSaenzIngraffeaPsSecant) {
       return  PopovicsSaenzIngraffeaPsSecant.class.getSimpleName();
     }
+    if (mat instanceof  HomogenizedMicropolarMaterial) {
+      return  HomogenizedMicropolarMaterial.class.getSimpleName();
+    }   
     return null;
   }
 
@@ -1280,7 +1283,11 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof MazarsMisesDruckerPragerMaterial) {
       return true;
     }
+    if (mat instanceof HomogenizedMicropolarMaterial) {
+      return false;
+    }
     return false;
+
   }
 
   /**
