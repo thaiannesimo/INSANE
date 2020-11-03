@@ -17,16 +17,8 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
   private static final long serialVersionUID = 1L;
 
   public void init() {
-
-    this.initDegenerations();
-    ListIterator<Degeneration> dgs = (ListIterator<Degeneration>) this.getDegenerations();
-    while (dgs.hasNext()) {
-      Degeneration dgn = dgs.next();
-      dgn.init();
-      // dgn.getMaterial().getMaterialValues().put(FractureMechanicsBasedMaterials.H,
-      // Math.sqrt(area));
-    }
-  
+    super.init();
+    
     ListIterator<ElementNode> ndgs = this.getIncidence().listIterator();
     while (ndgs.hasNext()) {
       ElementNode node = ndgs.next();
@@ -34,33 +26,11 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
       dgn.init();
       dgn.getRepresentation().getConstitutiveVariables().put(Degeneration.NODAL_DEGENERATION, true);
     }
-    
-    this.setDofLabels();
-    this.setElementGlobalIndexes();
-    this.setProblemDriver();
   }
   
   public void initDegenerations() {
-    int k = 1;
-    IntegrationPoint ip = new GaussPoint();
-    for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
-      for (int j = 0; j < (this.getIntegrationOrder()[1]); j++) {
-        Representation representation = new Representation();
-        INaturalCoords nc = new INaturalCoords();
-        nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, i));
-        nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, j));
-        representation.setNaturalcoords(nc);
-        //Setting the cartesian coordinates of the integration point
-        representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).getVector()));
-        representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIntegrationOrder()[0] - 1, j));
-        representation.setAnalysisModel(this.getAnalysisModel());
-        representation.setCm(this.getConstitutiveModel());
-        (this.getDegenerations().get(k - 1)).setRepresentation(representation);
-        (this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
-        k++;
-      }
-    }
-    
+   super.initDegenerations();
+   
     Iterator<ElementNode> iterator = this.getIncidence().iterator();
     while (iterator.hasNext()) {
       ElementNode aPoint = iterator.next();
@@ -79,11 +49,7 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
       degeneration.setMaterial(this.getDegenerations().get(0).getMaterial());
       degeneration.setLabel("ND-" + aPoint.getLabel());
       aPoint.getNodeValues().put(ElementNode.NODAL_DEGENERATION, degeneration);
-            
     }
-    
-    
-    
   }
   
 }
