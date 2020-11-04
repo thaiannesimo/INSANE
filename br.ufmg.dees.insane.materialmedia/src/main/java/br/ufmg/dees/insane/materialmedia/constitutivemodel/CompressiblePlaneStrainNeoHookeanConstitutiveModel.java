@@ -6,7 +6,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.meshfree.PlaneMeshFreeTotalLagrangianGreenLagrangeStrain;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -266,7 +266,7 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 
 	@Override
 	public boolean isCombinable(AnalysisModel analysisModel) {
-		if (analysisModel instanceof PlaneMeshFreeTotalLagrangianGreenLagrangeStrain) {
+		if (analysisModel instanceof PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain) {
 			return true;
 		}
 		return false;

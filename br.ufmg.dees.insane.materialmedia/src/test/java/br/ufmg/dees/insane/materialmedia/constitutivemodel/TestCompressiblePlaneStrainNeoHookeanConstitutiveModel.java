@@ -10,7 +10,7 @@ import java.util.HashMap;
 import org.junit.Before;
 import org.junit.Test;
 
-import br.ufmg.dees.insane.analysismodel.meshfree.PlaneMeshFreeTotalLagrangianGreenLagrangeStrain;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.materialmedia.material.CompressibleIsotropicNeoHookeanMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -22,7 +22,7 @@ public class TestCompressiblePlaneStrainNeoHookeanConstitutiveModel {
 
 	private CompressiblePlaneStrainNeoHookeanConstitutiveModel cm;
 	private IVector internalVariables;
-	private PlaneMeshFreeTotalLagrangianGreenLagrangeStrain am;
+	private PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain am;
 	private CompressibleIsotropicNeoHookeanMaterial material;
 	
 	private final double tolerance = 1.0e-10;
@@ -39,7 +39,7 @@ public class TestCompressiblePlaneStrainNeoHookeanConstitutiveModel {
 		double[] ivar = {2.0e-4, 8.125E-05, 2.0e-5};
 		this.internalVariables = new IVector(ivar);
 		
-		this.am = new PlaneMeshFreeTotalLagrangianGreenLagrangeStrain();
+		this.am = new PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain();
 		this.material = new CompressibleIsotropicNeoHookeanMaterial(1000.0, 5000.0);
 		
 	}

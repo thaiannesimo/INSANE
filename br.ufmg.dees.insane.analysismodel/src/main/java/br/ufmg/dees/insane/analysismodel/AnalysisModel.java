@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.analysismodel;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStressMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MonPFPlaneStressMeshfree;
-import br.ufmg.dees.insane.analysismodel.meshfree.PlaneMeshFreeTotalLagrangianGreenLagrangeStrain;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
@@ -1408,8 +1408,8 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(EmbeddedBond.class.getSimpleName())) {
       return new EmbeddedBond();
     }
-    if (s.equals(PlaneMeshFreeTotalLagrangianGreenLagrangeStrain.class.getSimpleName())) {
-        return new PlaneMeshFreeTotalLagrangianGreenLagrangeStrain();
+    if (s.equals(PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain.class.getSimpleName())) {
+        return new PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain();
     }
     if (s.equals("CompositeReinforcedConcrete_PlaneStress")) {
       CompositeReinforcedConcrete am = new CompositeReinforcedConcrete();
