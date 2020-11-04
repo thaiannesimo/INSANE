@@ -77,8 +77,8 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 
 		//Getting the internal variables vector (i.e. the components of the right Cauchy-Green tensor)
 		IVector internalVariables = (IVector) cv.get(Degeneration.IVAR);
-		double c11 = 0.5 * internalVariables.getElement(0) + 1.0;
-		double c22 = 0.5 * internalVariables.getElement(1) + 1.0;
+		double c11 = 2.0 * internalVariables.getElement(0) + 1.0;
+		double c22 = 2.0 * internalVariables.getElement(1) + 1.0;
 		double c12 = internalVariables.getElement(2);
 
 		//The first and third invariants of the right Cauchy-Green tensor
@@ -165,8 +165,8 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 	 */
 	private IMatrix getInverseRightCauchyGreen(IVector internalVariables) {
 		//The components of the right Cauchy-Green tensor, in plane strain
-		double c11 = 0.5 * internalVariables.getElement(0) + 1.0;
-		double c22 = 0.5 * internalVariables.getElement(1) + 1.0;
+		double c11 = 2.0 * internalVariables.getElement(0) + 1.0;
+		double c22 = 2.0 * internalVariables.getElement(1) + 1.0;
 		double c12 = internalVariables.getElement(2);
 
 		//The third invariant
@@ -204,8 +204,8 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 		double bulkModulus = materialParameters.getElement(1, 0);
 
 		//The plane strain internal variables (the components of the right Cauchy-Green tensor)
-		double c11 = 0.5 * internalVariables.getElement(0) + 1.0;
-		double c22 = 0.5 * internalVariables.getElement(1) + 1.0;
+		double c11 = 2.0 * internalVariables.getElement(0) + 1.0;
+		double c22 = 2.0 * internalVariables.getElement(1) + 1.0;
 		double c12 = internalVariables.getElement(2);
 
 		//The first and third invariants of the right Cauchy-Green tensor

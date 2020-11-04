@@ -138,7 +138,7 @@ public abstract class SmoothingDomain extends IntegrationDomain {
 
 		//The coordinates of the nodes of the general support domain
 		IMatrix nodalCoordinates = generalSupportDomain.getLocalCartesianNodalCoordsMatrix();
-		
+
 		//The nodal values of the field variables
 		IVector nodalFieldVariables = generalSupportDomain.getStateVariables();
 
@@ -146,8 +146,8 @@ public abstract class SmoothingDomain extends IntegrationDomain {
 		IMatrix smoothedIntVarMatrix = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(
 				shapeFunctions, smoothedShapeFunctions, nodalCoordinates, nodalFieldVariables);
 
-		IVector stateVar = generalSupportDomain.getStateVariables();
-		IVector intVar = smoothedIntVarMatrix.mul(stateVar);
+		// IVector stateVar = generalSupportDomain.getStateVariables();
+		IVector intVar = smoothedIntVarMatrix.mul(nodalFieldVariables);
 		return intVar;
 
 	}
