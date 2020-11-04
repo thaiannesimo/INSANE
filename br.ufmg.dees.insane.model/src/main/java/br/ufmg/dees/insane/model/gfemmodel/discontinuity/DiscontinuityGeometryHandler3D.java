@@ -3202,10 +3202,10 @@ public class DiscontinuityGeometryHandler3D {
   
   /**
    * Returns the centroid computed from the provided list of points.
-   * @param listOfpoints the provided list of poionts
+   * @param listOfpoints the provided list of points
    * @return the centroid computed from the provided list of points
    */
-  public double[] getCentroidOfPoints(List<Point_3> listOfpoints) {
+  public Point_3 getCentroidOfPoints(List<Point_3> listOfpoints) {
     double x = 0;
     double y = 0;
     double z = 0;
@@ -3223,7 +3223,7 @@ public class DiscontinuityGeometryHandler3D {
     centroid[0] = xm;
     centroid[1] = ym;
     centroid[2] = zm;
-    return centroid;
+    return new Point_3(xm, ym, zm);
   }
   
   /**
@@ -3244,6 +3244,68 @@ public class DiscontinuityGeometryHandler3D {
       }
     }
     return result;
+  }
+  
+  /**
+   * Returns a list of points composed by the intersection points between the provided tetrahedral element and the provided crack tip.
+   * @param elm the provided tetrahedral element
+   * @param surfaceTip the provided crack tip
+   * @return a list of points composed by the intersection points between the provided tetrahedral element and the provided crack tip
+   */
+  public List<Point_3> getCrackTipPointsInsideElement(Element elm, List<FacetEdge> surfaceTip) {
+    List<Point_3> resultList = new ArrayList<Point_3>();
+    if (elm.getIncidence().size() == 4) {
+      Point_3 p = new Point_3(elm.getIncidence().get(0).getX(), elm.getIncidence().get(0).getY(), elm.getIncidence().get(0).getZ());
+      Point_3 q = new Point_3(elm.getIncidence().get(1).getX(), elm.getIncidence().get(1).getY(), elm.getIncidence().get(1).getZ());
+      Point_3 r = new Point_3(elm.getIncidence().get(2).getX(), elm.getIncidence().get(2).getY(), elm.getIncidence().get(2).getZ());
+      Point_3 s = new Point_3(elm.getIncidence().get(3).getX(), elm.getIncidence().get(3).getY(), elm.getIncidence().get(3).getZ());
+      
+      Polyhedron_3 tetrahedron = new Polyhedron_3() ;
+      tetrahedron.make_tetrahedron(p, q, r, s);
+      
+      List<Point_3> elementAndSegmentTipIntersectionPoints = new ArrayList<Point_3>();
+      List<Point_3> pointsFromSegmentTipInsideOfElement = new ArrayList<Point_3>();
+      
+      ListIterator<FacetEdge> edges = surfaceTip.listIterator();
+      while(edges.hasNext()) {
+        FacetEdge edge = edges.next();
+        IPoint3d point1 = edge.getMyVertices().get(0).getCoords();
+        Point_3 p1 = new Point_3(point1.getX(), point1.getY(), point1.getZ());
+        IPoint3d point2 = edge.getMyVertices().get(1).getCoords();
+        Point_3 p2 = new Point_3(point2.getX(), point2.getY(), point2.getZ());
+        Segment_3 tipSegment = new Segment_3(p1, p2);
+        if (this.pointIsInsideTetrahedron(tetrahedron, p1)) {
+          pointsFromSegmentTipInsideOfElement.add(p1.clone());
+        }
+        if (this.pointIsInsideTetrahedron(tetrahedron, p2)) {
+          pointsFromSegmentTipInsideOfElement.add(p2.clone());
+        }
+        // constructs AABB tree
+        Iterator<Polyhedron_3_Facet_handle> tetrahedronFacetsIt = tetrahedron.facets();
+        CGAL.AABB_tree.AABB_tree_Polyhedron_3_Facet_handle tree = new AABB_tree_Polyhedron_3_Facet_handle(tetrahedronFacetsIt);
+        // Finds intersection points between the tetrahedron facets and the crack tip segment 
+        if (tree.do_intersect(tipSegment)) {
+          List<Object_and_Polyhedron_3_Facet_handle> intersectionsList = new ArrayList<Object_and_Polyhedron_3_Facet_handle>();
+          tree.all_intersections(tipSegment, intersectionsList);
+          ListIterator<Object_and_Polyhedron_3_Facet_handle> intersectionPoints = intersectionsList.listIterator();
+          while (intersectionPoints.hasNext()) {
+            Object_and_Polyhedron_3_Facet_handle intersectionPoint = intersectionPoints.next();
+            if (intersectionPoint.getFirst().is_Point_3()) {
+              Point_3 point = intersectionPoint.getFirst().get_Point_3();
+              if (this.pointIsInsideTetrahedron(tetrahedron, point)) {
+                elementAndSegmentTipIntersectionPoints.add(point);
+              }
+            }
+          }
+        } 
+      }
+      
+      resultList.addAll(pointsFromSegmentTipInsideOfElement);
+      resultList.addAll(elementAndSegmentTipIntersectionPoints);
+      removingDuplicatedPoints(resultList, 1.0e-6);
+      
+    }
+    return resultList;
   }
   
   /**

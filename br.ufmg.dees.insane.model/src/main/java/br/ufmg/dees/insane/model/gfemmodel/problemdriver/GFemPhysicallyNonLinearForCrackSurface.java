@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
+import br.ufmg.dees.insane.geometry.surface3d.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstitutiveModel3D;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
@@ -45,6 +46,7 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.femmodel.shape.Tetra4;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3DforCohesiveCracks;
@@ -409,6 +411,8 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
         finalStiffnessMatrix.add(stiffnessMatrix);
       }
     }
+    
+    IMatrix s = this.getS(e);
 
     return (finalStiffnessMatrix);
   }
@@ -923,6 +927,71 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
     }
     
     return vector_t_c;
+  }
+  
+  /**
+   * If the provided element contains the cohesive crack tip, computes the nodal stress 
+   * projection vector in the normal direction of the fictitious crack at its tip. 
+   * For the cohesive crack problems, the stress projection at the crack tip is required 
+   * to be equal to the tensile strength of the material.
+   * @param e the provided element.
+   * @return the nodal stress projection vector in the normal direction of the fictitious
+   * crack. 
+   * @throws Exception 
+   */
+  @SuppressWarnings("unchecked")
+  public IMatrix getS(Element e) throws Exception {
+    IMatrix sFinal = new IMatrix(1, e.getNumberOfDegreesOfFreedom());
+    sFinal.setZero();
+    if (e.getElementValues().containsKey("CRACK_TIP_POINTS")) {
+      GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
+      EnrichedShape3D shape = (EnrichedShape3D) e.getShape();
+      Degeneration dg = e.getDegenerations().get(0);
+      SurfaceDiscontinuityByGfem  sD = (SurfaceDiscontinuityByGfem) e.getElementValues("mSurfaceDiscontinuity");
+      List<Point_3> crackTipPoints = ((List<Point_3>) e.getElementValues("CRACK_TIP_POINTS"));
+      ListIterator<Point_3> pointsList = crackTipPoints.listIterator();
+      IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+      int n = 0;
+      while (pointsList.hasNext()) {
+        Point_3 globalPoint = pointsList.next();
+        // transform the crack tip point in global coords to local coords of parent tetrahedron element
+        double[] gPoint = new double[3];
+        gPoint[0] = globalPoint.x();
+        gPoint[1] = globalPoint.y();
+        gPoint[2] = globalPoint.z();
+        double[] localPoint = ((Tetra4) e.getShape().getOriginalShape()).cartesianCoordsToNaturalCoords(gPoint, cartesianNodalCoordsMatrix);
+        List<Vertex> crackTipVertices = sD.getSurfaceTip();
+        Vertex nearestVertex = sD.getVertexNearestFromProvidedPoint(globalPoint, crackTipVertices);
+        IVector normal = nearestVertex.getNormalVector();
+        double nx = normal.getElement(0);
+        double ny = normal.getElement(1);
+        double nz = normal.getElement(2);
+        IMatrix matrixM = new IMatrix(6, 1);
+        matrixM.setElement(0, 0, Math.pow(nx, 2.0));
+        matrixM.setElement(1, 0, Math.pow(ny, 2.0));
+        matrixM.setElement(2, 0, Math.pow(nz, 2.0));
+        matrixM.setElement(3, 0, 2.0 * ny * nz);
+        matrixM.setElement(4, 0, 2.0 * nx * nz);
+        matrixM.setElement(5, 0, 2.0 * nx * ny);
+        
+        IMatrix shapeFunction = shape.getShapeFunction(localPoint, e);
+        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(localPoint, e);
+        IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(localPoint, cartesianNodalCoordsMatrix);
+        IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+        IMatrix matrixC = dg.mountCt();
+        
+        IMatrix sCurrent = new IMatrix(matrixM.getNumCol(), matrixB.getNumCol());
+        IMatrix s1 = new IMatrix(matrixM.getNumCol(), matrixC.getNumCol());
+        s1.mulTransposeLeft(matrixM, matrixC);
+        sCurrent.mul(s1, matrixB);
+        sFinal.add(sCurrent);
+        n++;
+      }
+      if (n > 0) {
+        sFinal.scale(1.0 / n);
+      }
+    }
+    return sFinal;
   }
 
 }

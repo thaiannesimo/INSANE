@@ -2770,4 +2770,8 @@ public class FemAssembler implements Assembler, Serializable {
       element.setIterationEnd();
     }
   }
+  
+  public IVector getS() {
+    return null;
+  }
 }

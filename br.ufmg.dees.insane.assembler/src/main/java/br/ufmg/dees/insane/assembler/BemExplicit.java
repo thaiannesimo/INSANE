@@ -971,4 +971,10 @@ public class BemExplicit extends BemAssembler {
 
   }
 
+  @Override
+  public IVector getS() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }

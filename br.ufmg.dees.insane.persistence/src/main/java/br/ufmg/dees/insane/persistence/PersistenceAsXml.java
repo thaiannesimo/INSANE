@@ -319,6 +319,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.MfreeDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.MfreeGeneralizedDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.OrthogonalResidueControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.SphericalArcLengthControlWithZeroSIFCondition;
 import br.ufmg.dees.insane.solution.iterativestrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
@@ -1363,6 +1364,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               is = new OrthogonalResidueControl();
             } else if (isClass.equals("WorkControl")) {
               is = new WorkControl();
+            } else if (isClass.equals("SphericalArcLengthControlWithZeroSIFCondition")) {
+              is = new SphericalArcLengthControlWithZeroSIFCondition();
             } else {
               throw new Exception("Invalid IterativeStrategy Class");
             }

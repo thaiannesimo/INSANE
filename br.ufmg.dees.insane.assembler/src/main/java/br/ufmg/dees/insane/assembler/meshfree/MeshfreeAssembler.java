@@ -2040,4 +2040,10 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     return equations;
   }
 
+  @Override
+  public IVector getS() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }

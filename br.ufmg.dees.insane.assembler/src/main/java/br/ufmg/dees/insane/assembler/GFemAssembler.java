@@ -838,6 +838,38 @@ public class GFemAssembler extends FemAssembler {
 
     }
   }
+  /**
+  * Returns the row matrix S of this assembler. 
+  * If the model's elements contains a cohesive crack tip, computes the nodal stress 
+  * projection vector in the normal direction of the fictitious crack at its tip. 
+  * For the cohesive crack problems, the stress projection at the crack tip is required 
+  * to be equal to the tensile strength of the material.
+  */
+  public IVector getS() {
+    IVector sFinal = new IVector(this.getSizeOfXu());
+    sFinal.zero();
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int[] redEquations = this.getElementEquations(element);
+      IMatrix s = null;
+      try {
+        s = ((GFemElement) element).getS();
+      } catch (Exception e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+      // Adding elements' equivalent DualVariable vector to model's equivalent
+      // DualVariable vector
+      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+        int a = redEquations[i];
+        if (a > 0) {
+          sFinal.setElement(a - 1, sFinal.getElement(a - 1) + s.getElement(0, i));
+        }
+      }
+    }
+    return (sFinal);
+  }
 
   // /* (non-Javadoc)
   // * @see br.ufmg.dees.insane.assembler.FemAssembler#numberEquations()

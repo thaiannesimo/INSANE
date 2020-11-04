@@ -751,6 +751,15 @@ public interface Assembler {
    * FrameElement non-linear analysis.
    */
   public abstract void setIterationEnd();
+  
+  /**
+   * Returns the row matrix S of this assembler. 
+   * If the model's elements contains a cohesive crack tip, computes the nodal stress 
+   * projection vector in the normal direction of the fictitious crack at its tip. 
+   * For the cohesive crack problems, the stress projection at the crack tip is required 
+   * to be equal to the tensile strength of the material.
+   */
+   public abstract IVector getS();
 
   /**
    * Assembler Factory class.

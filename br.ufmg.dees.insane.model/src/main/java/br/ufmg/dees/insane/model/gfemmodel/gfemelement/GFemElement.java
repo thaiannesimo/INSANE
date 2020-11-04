@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinearForCrackSurface;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -1401,6 +1402,23 @@ public class GFemElement extends ParametricElement {
       globalDisplacementJump = n.mul(discontinuousVariables);
     }
     return globalDisplacementJump;
+  }
+  
+  /**
+   * Returns the row matrix S of this element in the global coords. 
+   * If this element contains a cohesive crack tip, computes the nodal stress 
+   * projection vector in the normal direction of the fictitious crack at its tip. 
+   * For the cohesive crack problems, the stress projection at the crack tip is required 
+   * to be equal to the tensile strength of the material.
+   * @return The row matrix S of this Eelement in the global coords.
+   * @throws Exception 
+   */
+  public IMatrix getS() throws Exception {
+    IMatrix s = null;
+    if (this.getProblemDriver() instanceof GFemPhysicallyNonLinearForCrackSurface) {
+      s = ((GFemPhysicallyNonLinearForCrackSurface) this.getProblemDriver()).getS(this);
+    }
+    return s;
   }
 
 }

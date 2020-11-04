@@ -3123,6 +3123,7 @@ public class SurfaceDiscontinuityByGfem {
           
           this.setSurfaceGeometry(this.geometryHandler.getSurface3d());
           this.unenrichingNodes();
+          this.clearCrackTipInformationFromElementValues();
           this.buildCrack();
           int[] cTipLabels = this.findCrackTipVerticesLabelsCloser(this.surfaceTipVerticesCoords);
           this.buildSurfaceDiscontinuityTip(cTipLabels);
@@ -6246,15 +6247,14 @@ public class SurfaceDiscontinuityByGfem {
    * @param listOfVertices the provided list of vertices
    * @return the vertex of the provided list of vertices nearest from provided point
    */
-  private Vertex getVertexNearestFromProvidedPoint(IPoint3d providedPoint, List<Vertex> listOfVertices) {
+  public Vertex getVertexNearestFromProvidedPoint(Point_3 providedPoint, List<Vertex> listOfVertices) {
     double minDist = Double.MAX_VALUE;
-    Point_3 pointRef = new Point_3(providedPoint.getX(), providedPoint.getY(), providedPoint.getZ());
     Vertex result = null;
     if (listOfVertices.size() > 1) {
       ListIterator<Vertex> points = listOfVertices.listIterator();
       while (points.hasNext()) {
         Vertex point = points.next();
-        double currentDist = CGAL.Kernel.CGAL_Kernel.squared_distance(pointRef, new Point_3(point.getCoords().getX(), point.getCoords().getY(), point.getCoords().getZ()));
+        double currentDist = CGAL.Kernel.CGAL_Kernel.squared_distance(providedPoint, new Point_3(point.getCoords().getX(), point.getCoords().getY(), point.getCoords().getZ()));
         if (currentDist < minDist) {
           result = point;
           minDist = currentDist;
@@ -7074,6 +7074,11 @@ public class SurfaceDiscontinuityByGfem {
       if (!crackIntegrationPoints.isEmpty()) {
         ((GFemElement) element).addCohesiveCrackSurfaceIntegrationPoints(crackSurfaceIPsKey, crackIntegrationPoints);
       }
+      List<Point_3> crackTipPoints = this.geometryHandler.getCrackTipPointsInsideElement(element, getSurfaceTipEdges());
+      if (!crackTipPoints.isEmpty()) {
+        element.getElementValues().put("CRACK_TIP_POINTS", crackTipPoints);
+      }
+      
     }
   }
   
@@ -7153,6 +7158,16 @@ public class SurfaceDiscontinuityByGfem {
     double jac = 2.0 * area;
     double newWeight = jac * gpWeight;
     representation.setWeight(newWeight);
+  }
+  
+  private void clearCrackTipInformationFromElementValues() {
+    ListIterator<Element> elements = this.elements.listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      if (element.getElementValues().containsKey("CRACK_TIP_POINTS")) {
+        element.getElementValues().remove("CRACK_TIP_POINTS");
+      }
+    }
   }
   
 }
