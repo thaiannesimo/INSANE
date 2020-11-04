@@ -100,6 +100,7 @@ import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialSoftening;
 import br.ufmg.dees.insane.materialmedia.material.GeneralIsotropicDeviatoricVolumetricDamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.GranularMaterial;
 import br.ufmg.dees.insane.materialmedia.material.HawkinsBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
@@ -4400,6 +4401,90 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               mat.setMicrocontinuumGeometry(text);
+            }
+            
+            // Read "<RVE size ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "RveSize"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((GranularMaterial) mat).setRveSize(Double.parseDouble(text));
+            }
+            
+            // Read "<DistributionType ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DistributionType"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((GranularMaterial) mat).setDistributionType(text);
+            }
+            
+            // Read "<MappingType ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MappingType"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((GranularMaterial) mat).setMappingType(text);
+            }
+            
+            // Read "<MinSieveSize ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MinSieveSize"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((GranularMaterial) mat).setMinSieveSize(Double.parseDouble(text));
+            }
+            
+            // Read "<MaxSieveSize ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MaxSieveSize"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((GranularMaterial) mat).setMaxSieveSize(Double.parseDouble(text));
+            }
+            
+            // Read "<ElementSize ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ElementSize"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((GranularMaterial) mat).setElementSize(Double.parseDouble(text));
+            }
+            
+            // Read "<FullerExp ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FullerExp"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((GranularMaterial) mat).setFullerExp(Double.parseDouble(text));
+            }
+            
+            // Read "<ParticleFraction ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ParticleFraction"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((GranularMaterial) mat).setParticleFraction(Double.parseDouble(text));
+            }
+            
+            // Read "<DistributionFactor ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DistributionFactor"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((GranularMaterial) mat).setDistributionFactor(Double.parseDouble(text));
+            }
+            
+            // Read "<ParticleType ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ParticleType"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((GranularMaterial) mat).setParticleType(text);
+            }
+            
+            // Read "<ParticleMaterial ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ParticleMaterial"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((GranularMaterial) mat).setParticleMaterial(model.getMaterial(text));
+            }
+            
+            // Read "<MatrixMaterial ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MatrixMaterial"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((GranularMaterial) mat).setMatrixMaterial(model.getMaterial(text));
             }
 
             model.add(mat);
@@ -10823,8 +10908,65 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMicrocontinuum.addChild(fac.createOMText(material.getMicrocontinuumGeometry()));
           elmMaterial.addChild(elmMicrocontinuum);
         }
-
+        
         // End of micromorphic linear elastic isotropic material parameters
+
+        // Parameters for granular (heterogeneous) material
+        
+        if (material instanceof GranularMaterial) {
+          
+          OMElement elmRveSize = fac.createOMElement("RveSize", omNs);
+          elmRveSize.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getRveSize())));
+          elmMaterial.addChild(elmRveSize);
+          
+          OMElement elmDistributionType = fac.createOMElement("DistributionType", omNs);
+          elmDistributionType.addChild(fac.createOMText(((GranularMaterial) material).getDistributionType()));
+          elmMaterial.addChild(elmDistributionType);
+          
+          OMElement elmMappingType = fac.createOMElement("MappingType", omNs);
+          elmMappingType.addChild(fac.createOMText(((GranularMaterial) material).getMappingType()));
+          elmMaterial.addChild(elmMappingType);
+          
+          OMElement elmMinSieveSize = fac.createOMElement("MinSieveSize", omNs);
+          elmMinSieveSize.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getMinSieveSize())));
+          elmMaterial.addChild(elmMinSieveSize);
+          
+          OMElement elmMaxSieveSize = fac.createOMElement("MaxSieveSize", omNs);
+          elmMaxSieveSize.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getMaxSieveSize())));
+          elmMaterial.addChild(elmMaxSieveSize);
+          
+          OMElement elmElementSize = fac.createOMElement("ElementSize", omNs);
+          elmElementSize.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getElementSize())));
+          elmMaterial.addChild(elmElementSize);
+          
+          OMElement elmFullerExp = fac.createOMElement("FullerExp", omNs);
+          elmFullerExp.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getFullerExp())));
+          elmMaterial.addChild(elmFullerExp);
+          
+          OMElement elmParticleFraction = fac.createOMElement("ParticleFraction", omNs);
+          elmParticleFraction.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getParticleFraction())));
+          elmMaterial.addChild(elmParticleFraction);
+          
+          OMElement elmDistributionFactor = fac.createOMElement("DistributionFactor", omNs);
+          elmDistributionFactor.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getDistributionFactor())));
+          elmMaterial.addChild(elmDistributionFactor);
+          
+          OMElement elmParticleType = fac.createOMElement("ParticleType", omNs);
+          elmParticleType.addChild(fac.createOMText(((GranularMaterial) material).getParticleType()));
+          elmMaterial.addChild(elmParticleType);
+          
+          OMElement elmParticleMaterial = fac.createOMElement("ParticleMaterial", omNs);
+          elmParticleMaterial.addChild(fac.createOMText(((GranularMaterial) material).getParticleMaterial().getLabel()));
+          elmMaterial.addChild(elmParticleMaterial);
+          
+          OMElement elmMatrixMaterial = fac.createOMElement("MatrixMaterial", omNs);
+          elmMatrixMaterial.addChild(fac.createOMText(((GranularMaterial) material).getMatrixMaterial().getLabel()));
+          elmMaterial.addChild(elmMatrixMaterial);
+          
+        }
+     
+        // End of parameters for granular (heterogeneous) material
+        
 
         // if (material instanceof MomentCurvatureMaterial) {
         // OMElement elmTagBondLawX = fac.createOMElement("BondLawX",

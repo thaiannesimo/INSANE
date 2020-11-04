@@ -442,6 +442,8 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2));
     imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67));
     imats.add(new MazarsMisesDruckerPragerMaterial(20000.0, 0.2, 0.4));
+    imats.add(new GranularMaterial());
+
     return imats;
   }
 
@@ -752,6 +754,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (ExponentialDamage.class.getSimpleName().equals(mat)) {
     	material = new ExponentialDamage();
+    }
+    if (GranularMaterial.class.getSimpleName().equals(mat)) {
+      material = new GranularMaterial();
     }
     return material;
   }

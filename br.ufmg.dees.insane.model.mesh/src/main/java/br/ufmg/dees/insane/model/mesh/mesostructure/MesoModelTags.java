@@ -80,6 +80,11 @@ public interface MesoModelTags {
   public static final String CONTINUOUS = "Continuous";
   
   public static final String PRESCRIBED = "Prescribed";
+  
+  // Mapping types 
+  public static final String TRANSFINITE = "Transfinite";
+  
+  public static final String RANDOM = "Random";
    
   // Numerical treatment types
   public static final String CONFORM_MESH = "1";
@@ -111,6 +116,8 @@ public interface MesoModelTags {
   public static final String AGGREGATE = "Aggregate";
   
   public static final String INTERFACE = "Interface";
+  
+  public static final String IS_PARTICLE = "Particle";
   
 
 }

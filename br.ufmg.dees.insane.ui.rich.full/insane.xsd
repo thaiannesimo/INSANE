@@ -604,6 +604,18 @@
         <xs:element minOccurs="0" ref="Tau_11" />
         <xs:element minOccurs="0" ref="l_ch" />
         <xs:element minOccurs="0" ref="Microcontinuum" />
+        <xs:element minOccurs="0" ref="RveSize" />
+        <xs:element minOccurs="0" ref="DistributionType" />
+        <xs:element minOccurs="0" ref="MappingType" />
+        <xs:element minOccurs="0" ref="MinSieveSize" />
+        <xs:element minOccurs="0" ref="MaxSieveSize" />
+        <xs:element minOccurs="0" ref="ElementSize" />
+        <xs:element minOccurs="0" ref="FullerExp" />
+        <xs:element minOccurs="0" ref="ParticleFraction" />
+        <xs:element minOccurs="0" ref="DistributionFactor" />
+        <xs:element minOccurs="0" ref="ParticleType" />
+        <xs:element minOccurs="0" ref="ParticleMaterial" />
+        <xs:element minOccurs="0" ref="MatrixMaterial" />
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -782,6 +794,18 @@
   <xs:element name="Tau_11" type="xs:double" />
   <xs:element name="l_ch" type="xs:double" />
   <xs:element name="Microcontinuum" type="xs:string" />
+  <xs:element name="RveSize" type="xs:double" />
+  <xs:element name="DistributionType" type="xs:string" />
+  <xs:element name="MappingType" type="xs:string" />
+  <xs:element name="MinSieveSize" type="xs:double" />
+  <xs:element name="MaxSieveSize" type="xs:double" />
+  <xs:element name="ElementSize" type="xs:double" />
+  <xs:element name="FullerExp" type="xs:double" />
+  <xs:element name="ParticleFraction" type="xs:double" />
+  <xs:element name="DistributionFactor" type="xs:double" />
+  <xs:element name="ParticleType" type="xs:string" />
+  <xs:element name="ParticleMaterial" type="xs:string" />
+  <xs:element name="MatrixMaterial" type="xs:string" />
 
   <xs:element name="ShearProperties">
     <xs:complexType>

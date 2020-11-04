@@ -145,7 +145,7 @@ public class NonConformMeshMultiphaseElementTreatTypeSetuper implements Heteroge
       isInsideParticle = isInsideParticle(intPointCoord, particle);
 
       if (isInsideParticle) {
-        face.setValue("PARTICLE", isInsideParticle);
+        face.setValue(MesoModelTags.IS_PARTICLE, isInsideParticle);
         numberOfFacesWithParticles++;
         
         facesWithParticleList.add(face);

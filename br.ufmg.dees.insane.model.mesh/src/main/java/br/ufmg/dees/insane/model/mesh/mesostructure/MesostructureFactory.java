@@ -48,6 +48,7 @@ public class MesostructureFactory {
   /** Deals with the particle distribution. */
   public static ParticleDataManager pdm;
     
+
   /**
    * @param rveSize
    * @param distributionType
@@ -59,10 +60,6 @@ public class MesostructureFactory {
    * @param particleFraction
    * @param distributionFactor
    * @param particleType
-   * @param matrixE
-   * @param matrixPoisson
-   * @param particleE
-   * @param particlePoisson
    * @return
    */
   public static HalfEdgeDataStructure generateMesostructure(double rveSize, String distributionType, String mappingType, double minSieveSize, 
@@ -101,12 +98,12 @@ public class MesostructureFactory {
 
     HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
 
-    if (mappingType.equals("Random")) { // Random distribution
+    if (mappingType.equals(MesoModelTags.RANDOM)) { // Random distribution
       RandomMesh randomMesh = new RandomMesh(boundary, elementSize);
       randomMesh.generateMesh();
       heds = randomMesh.getNewDataStructure();
 
-    } else if (mappingType.equals("Transfinite")) { // Transfinite mapping
+    } else if (mappingType.equals(MesoModelTags.TRANSFINITE)) { // Transfinite mapping
       int numberOfDivisions = (int) (rveSize / elementSize);
       Divisions.setNumberOfDivisions(
           boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge(),
