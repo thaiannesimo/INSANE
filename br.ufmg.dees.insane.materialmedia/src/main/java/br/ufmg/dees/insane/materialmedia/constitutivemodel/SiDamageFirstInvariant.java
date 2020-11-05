@@ -108,14 +108,14 @@ public class SiDamageFirstInvariant extends ScalarDamageConstitutiveModel implem
 		      cv.put(ScalarDamageConstitutiveModel.KAPPA, preMaxStrain);
 		    }
 
-		    this.unLoadLaw(strain, am, mat, cv, previous);
+		    this.unLoadLaw(am, mat, cv, previous);
 
 		    IMatrix dCs = mountCs(am, mat, cv);
 		    IVector res = dCs.mul(e);
 		    return res;
 		  }
 	  
-	  protected void unLoadLaw(IMatrix eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	  protected void unLoadLaw(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		    double curEqvStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
 		    double curSDamage = 0.0;
 		    double curTDamage = 0.0;
