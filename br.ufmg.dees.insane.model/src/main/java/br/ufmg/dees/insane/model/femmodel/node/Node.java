@@ -894,9 +894,6 @@ public class Node extends IPoint3d implements java.io.Serializable {
           g_yy.add(g0);
           g_xy.add(g0);
 
-          double g1;
-          double g2;
-
           if (enrichmentArray != null) {
             for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
 

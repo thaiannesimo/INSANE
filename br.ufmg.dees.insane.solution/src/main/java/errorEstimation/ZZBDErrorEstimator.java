@@ -7,7 +7,6 @@ import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
@@ -29,8 +28,8 @@ import java.util.ListIterator;
 import java.util.TreeSet;
 
 /**
- * A class representing the ZZ-BD error estimator. Used for 2D GFEM models
- * containing a crack (class NewLEFMCrackGrowthByGFem). See "Efficient and
+ * A class representing the ZZ-BD error estimator. Used on 2D GFEM models that
+ * may contain a crack (class NewLEFMCrackGrowthByGFem). See "Efficient and
  * Accurate Stress Recovery Procedure and A-Posteriori Error Estimator for the
  * Stable Generalized/Extended Finite Element Method" by Lins et al (2019).
  * 
@@ -174,11 +173,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double globalError = this.getGlobalEnergyNormError();
     System.out.println("\n GLOBAL ERROR = " + globalError);
 
-    double exactGlobalError = this.getExactGlobalEnergyNormErrorCantileverBeam();
-    System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
-
-    double recovStressError = this.getGlobalRecoveredStressesErrorCantileverBeam();
-    System.out.println("\n RECOVERED STRESSES GLOBAL ERROR = " + recovStressError);
+    // double exactGlobalError =
+    // this.getExactGlobalEnergyNormErrorCantileverBeam();
+    // System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
+    //
+    // double recovStressError =
+    // this.getGlobalRecoveredStressesErrorCantileverBeam();
+    // System.out.println("\n RECOVERED STRESSES GLOBAL ERROR = " +
+    // recovStressError);
 
     // Printing the time spent in error calculation:
     long endTime = System.currentTimeMillis();
@@ -287,7 +289,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
         // 1) Getting the GFEM stresses:
 
-        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon); // filho
+        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
 
         // 2) Getting the recovered stresses:
 
@@ -559,7 +561,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       // Storing pU*g in the shape function vectors:
 
-      for (int m = 0; m < g_xx.size(); m++) {
+      for (int m = 0; m < g_xx.size(); m++) { // g_xx, yy and xy have the same
+                                              // size
         double auxShape_xx = pU * g_xx.get(m);
         double auxShape_yy = pU * g_yy.get(m);
         double auxShape_xy = pU * g_xy.get(m);
@@ -636,8 +639,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           }
         }
 
-        // // Raio de enriquecimento = 2 h:
-        //
+        // // // Raio de enriquecimento = 2 h:
+        // //
         // ArrayList<Element> radiusElements = new ArrayList<Element>();
         // double diameter =
         // this.getDiameter(this.getModel().getElementsList().get(0));
@@ -646,7 +649,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         // // 1
         // // elemento
         // // qualquer
-        // double radius = 2 * diameter;
+        // double radius = 10 * diameter;
         //
         // for (Element element :
         // this.getModel().getElementsList()) {
@@ -684,17 +687,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
           // Adds the branch functions:
 
-          if (node.nodeValuesContainsKey(Node.ENRICHMENT_ERROR)) {
-
-            ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
-            newEnrichment.add(branchFunctions);
-            node.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
-
-          } else {
-            ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-            enrich.add(branchFunctions);
-            node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
-          }
+          ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+          enrich.add(branchFunctions);
+          node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
 
           // Includes DOFLabels
           if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
@@ -712,43 +707,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         }
       }
     }
-  }
-
-  /**
-   * Returns the diameter of the element
-   * 
-   * @param e
-   * @return
-   */
-  public double getDiameter(Element e) {
-
-    ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
-
-    IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
-
-    for (int i = 0; i < elemEdges.size(); i++) {
-      coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
-      coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
-    }
-
-    coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
-
-    coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
-
-    double principalDiagonal = 0.0;
-
-    double secondaryDiagonal = 0.0;
-
-    for (int i = 0; i < elemEdges.size(); i++) {
-      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
-      secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
-    }
-
-    double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
-
-    double diameter = Math.sqrt(area);
-
-    return diameter;
   }
 
   /**

@@ -166,6 +166,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean stableGlobalLocalEnrichment;
 
   protected boolean irregularMesh;
+  
+  protected boolean imposeAsymptoticSolution;
 
   // END GMF - Crack Propagation
 
@@ -796,6 +798,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setSubdivisionIntegration(boolean subdivisionIntegration) {
     this.subdivisionIntegration = subdivisionIntegration;
+  }
+
+  public boolean isImposeAsymptoticSolution() {
+    return imposeAsymptoticSolution;
+  }
+
+  public void setImposeAsymptoticSolution(boolean imposeAsymptoticSolution) {
+    this.imposeAsymptoticSolution = imposeAsymptoticSolution;
   }
 
 } // end class

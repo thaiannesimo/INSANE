@@ -1,8 +1,9 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
-import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
@@ -286,10 +287,26 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
+//    GFemElement e1 = (GFemElement) globalModel.getElementsList().get(0);
+//    GFemElement e10 = (GFemElement) globalModel.getElementsList().get(9);
+//
+//    e1.setImposeAsymptoticSolution(true);
+//    e10.setImposeAsymptoticSolution(true);
+//
+//    // IVector n1 = new IVector(2);
+//    // n1.setElement(1, 1.0);
+//    //
+//    // IVector n10 = new IVector(2);
+//    // n10.setElement(1, 1.0);
+//    //
+//    // e1.setNormal(n1);
+//    // e10.setNormal(n10);
+
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
     globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
+
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
@@ -312,11 +329,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       }
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
-      
-//      GFemAssemblerSparse ass = new GFemAssemblerSparse();
-//      ass.setModel(globalModel);
-      
-ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel)globalModel, 201);
+      // GFemAssemblerSparse ass = new GFemAssemblerSparse();
+      // ass.setModel(globalModel);
+
+      ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
       zz.calculateError();
 
     } catch (Exception e) {
@@ -1041,6 +1057,15 @@ ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel)globalModel, 201);
   @Override
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();
+
+    // Por enquanto, seta true em todos os elementos globais. Para evitar de procurar quais elementos estão no contorno.
+    if (this.isImposeAsymptoticSolution()) {
+
+      for (Element element : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+        
+        ((GFemElement) element).setImposeAsymptoticSolution(true);
+      }
+    }
     manageGlobalListening();
   }
 

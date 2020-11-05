@@ -78,9 +78,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     IVector g1 = new IVector(3);
 
-    // ArrayList<Double> polarCoordinates =
-    // this.getPolarCoordinates(cartesianCoords);
-    ArrayList<Double> polarCoordinates = this.geometricProperties(cartesianCoords);
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoords);
 
     double r = polarCoordinates.get(0);
 
@@ -88,9 +86,9 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     theta = theta - this.theta0;
     if (theta > Math.PI) {
-      theta = theta - 2 * Math.PI;
+      theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
-      theta = theta + 2 * Math.PI;
+      theta = theta + 2.0 * Math.PI;
     }
 
     // Getting the coordinates of the current node:
@@ -98,43 +96,42 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     coordinatesNode.setElement(0, node.getX());
     coordinatesNode.setElement(1, node.getY());
 
-    // ArrayList<Double> polarCoordinatesNode =
-    // this.getPolarCoordinates(coordinatesNode);
-    ArrayList<Double> polarCoordinatesNode = this.geometricProperties(coordinatesNode);
+     ArrayList<Double> polarCoordinatesNode =
+     this.getPolarCoordinates(coordinatesNode);
 
     double rNode = polarCoordinatesNode.get(0);
     double thetaNode = polarCoordinatesNode.get(1);
 
     thetaNode = thetaNode - this.theta0;
     if (thetaNode > Math.PI) {
-      thetaNode = thetaNode - 2 * Math.PI;
+      thetaNode = thetaNode - 2.0 * Math.PI;
     } else if (thetaNode < (-Math.PI)) {
-      thetaNode = thetaNode + 2 * Math.PI;
+      thetaNode = thetaNode + 2.0 * Math.PI;
     }
 
     double lambda1 = 0.5;
-    double Q1 = 1 / 3;
+    double Q1 = 1.0 / 3.0;
 
     // ---------------- Sigma_11 ---------------------------------
 
-    double g1_1 = lambda1 * Math.pow(r, lambda1 - 1) * ((2 - Q1 * (lambda1 + 1)) * Math.cos((lambda1 - 1) * theta) - (lambda1 - 1) * Math.cos((lambda1 - 3) * theta));
-    double g1_1_Node = lambda1 * Math.pow(rNode, lambda1 - 1) * ((2 - Q1 * (lambda1 + 1)) * Math.cos((lambda1 - 1) * thetaNode) - (lambda1 - 1) * Math.cos((lambda1 - 3) * thetaNode));
+    double g1_1 = lambda1 * Math.pow(r, lambda1 - 1.0) * ((2.0 - Q1 * (lambda1 + 1.0)) * Math.cos((lambda1 - 1.0) * theta) - (lambda1 - 1.0) * Math.cos((lambda1 - 3.0) * theta));
+    double g1_1_Node = lambda1 * Math.pow(rNode, lambda1 - 1.0) * ((2.0 - Q1 * (lambda1 + 1.0)) * Math.cos((lambda1 - 1.0) * thetaNode) - (lambda1 - 1.0) * Math.cos((lambda1 - 3.0) * thetaNode));
 
     // ---------------- Sigma_22 ---------------------------------
 
-    double g2_1 = lambda1 * Math.pow(r, lambda1 - 1) * ((2 + Q1 * (lambda1 + 1)) * Math.cos((lambda1 - 1) * theta) + (lambda1 - 1) * Math.cos((lambda1 - 3) * theta));
-    double g2_1_Node = lambda1 * Math.pow(rNode, lambda1 - 1) * ((2 + Q1 * (lambda1 + 1)) * Math.cos((lambda1 - 1) * thetaNode) + (lambda1 - 1) * Math.cos((lambda1 - 3) * thetaNode));
+    double g2_1 = lambda1 * Math.pow(r, lambda1 - 1.0) * ((2.0 + Q1 * (lambda1 + 1.0)) * Math.cos((lambda1 - 1.0) * theta) + (lambda1 - 1.0) * Math.cos((lambda1 - 3.0) * theta));
+    double g2_1_Node = lambda1 * Math.pow(rNode, lambda1 - 1.0) * ((2.0 + Q1 * (lambda1 + 1.0)) * Math.cos((lambda1 - 1.0) * thetaNode) + (lambda1 - 1.0) * Math.cos((lambda1 - 3.0) * thetaNode));
 
     // ---------------- Sigma_12 ---------------------------------
 
-    double g3_1 = lambda1 * Math.pow(r, lambda1 - 1) * ((lambda1 - 1) * Math.sin((lambda1 - 3) * theta) + Q1 * (lambda1 + 1) * Math.sin((lambda1 - 1) * theta)); // Rodenas
-    double g3_1_Node = lambda1 * Math.pow(rNode, lambda1 - 1) * ((lambda1 - 1) * Math.sin((lambda1 - 3) * thetaNode) + Q1 * (lambda1 + 1) * Math.sin((lambda1 - 1) * thetaNode)); // Rodenas
+    double g3_1 = lambda1 * Math.pow(r, lambda1 - 1.0) * ((lambda1 - 1.0) * Math.sin((lambda1 - 3.0) * theta) + Q1 * (lambda1 + 1.0) * Math.sin((lambda1 - 1.0) * theta));
+    double g3_1_Node = lambda1 * Math.pow(rNode, lambda1 - 1.0) * ((lambda1 - 1.0) * Math.sin((lambda1 - 3.0) * thetaNode) + Q1 * (lambda1 + 1.0) * Math.sin((lambda1 - 1.0) * thetaNode)); // Rodenas
 
     // Stress rotation: from local to global
-    double auxTheta = 2 * Math.PI - theta0;
+    double auxTheta = 2.0 * Math.PI - theta0;
 
-    double cos2T = Math.cos(2 * auxTheta);
-    double sin2T = Math.sin(2 * auxTheta);
+    double cos2T = Math.cos(2.0 * auxTheta);
+    double sin2T = Math.sin(2.0 * auxTheta);
 
     double sigma_xx = 0.5 * (g1_1 + g2_1) + 0.5 * (g1_1 - g2_1) * cos2T + g3_1 * sin2T;
     double sigma_xx_Node = 0.5 * (g1_1_Node + g2_1_Node) + 0.5 * (g1_1_Node - g2_1_Node) * cos2T + g3_1_Node * sin2T;
@@ -149,17 +146,17 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     double aux_xx = sigma_xx;
     if (sigma_xx_Node != 0) {
-      aux_xx = (aux_xx / sigma_xx_Node) - 1;
+      aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
     }
 
     double aux_yy = sigma_yy;
     if (sigma_yy_Node != 0) {
-      aux_yy = (aux_yy / sigma_yy_Node) - 1;
+      aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
     }
 
     double aux_xy = sigma_xy;
     if (sigma_xy_Node != 0) {
-      aux_xy = (aux_xy / sigma_xy_Node) - 1;
+      aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
     }
 
     // Setting the vector with the g functions:
@@ -186,9 +183,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     double lambda2 = 0.5;
     double Q2 = -1.0;
 
-    // ArrayList<Double> polarCoordinates =
-    // this.getPolarCoordinates(cartesianCoords);
-    ArrayList<Double> polarCoordinates = this.geometricProperties(cartesianCoords);
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoords);
 
     double r = polarCoordinates.get(0);
 
@@ -196,9 +191,9 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     theta = theta - this.theta0;
     if (theta > Math.PI) {
-      theta = theta - 2 * Math.PI;
+      theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
-      theta = theta + 2 * Math.PI;
+      theta = theta + 2.0 * Math.PI;
     }
 
     // Getting the coordinates of the current node:
@@ -206,39 +201,38 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     coordinatesNode.setElement(0, node.getX());
     coordinatesNode.setElement(1, node.getY());
 
-    // ArrayList<Double> polarCoordinatesNode =
-    // this.getPolarCoordinates(coordinatesNode);
-    ArrayList<Double> polarCoordinatesNode = this.geometricProperties(coordinatesNode);
+     ArrayList<Double> polarCoordinatesNode =
+     this.getPolarCoordinates(coordinatesNode);
 
     double rNode = polarCoordinatesNode.get(0);
     double thetaNode = polarCoordinatesNode.get(1);
 
     thetaNode = thetaNode - this.theta0;
     if (thetaNode > Math.PI) {
-      thetaNode = thetaNode - 2 * Math.PI;
+      thetaNode = thetaNode - 2.0 * Math.PI;
     } else if (thetaNode < (-Math.PI)) {
-      thetaNode = thetaNode + 2 * Math.PI;
+      thetaNode = thetaNode + 2.0 * Math.PI;
     }
 
     // ---------------- Sigma_11 ---------------------------------
 
-    double g1_2 = lambda2 * Math.pow(r, lambda2 - 1) * ((2 - Q2 * (lambda2 + 1)) * Math.sin((lambda2 - 1) * theta) - (lambda2 - 1) * Math.sin((lambda2 - 3) * theta));
-    double g1_2_Node = lambda2 * Math.pow(rNode, lambda2 - 1) * ((2 - Q2 * (lambda2 + 1)) * Math.sin((lambda2 - 1) * thetaNode) - (lambda2 - 1) * Math.sin((lambda2 - 3) * thetaNode));
+    double g1_2 = lambda2 * Math.pow(r, lambda2 - 1.0) * ((2.0 - Q2 * (lambda2 + 1.0)) * Math.sin((lambda2 - 1.0) * theta) - (lambda2 - 1.0) * Math.sin((lambda2 - 3.0) * theta));
+    double g1_2_Node = lambda2 * Math.pow(rNode, lambda2 - 1.0) * ((2.0 - Q2 * (lambda2 + 1.0)) * Math.sin((lambda2 - 1.0) * thetaNode) - (lambda2 - 1.0) * Math.sin((lambda2 - 3.0) * thetaNode));
 
     // ---------------- Sigma_22 ---------------------------------
 
-    double g2_2 = lambda2 * Math.pow(r, lambda2 - 1) * ((2 + Q2 * (lambda2 + 1)) * Math.sin((lambda2 - 1) * theta) + (lambda2 - 1) * Math.sin((lambda2 - 3) * theta));
-    double g2_2_Node = lambda2 * Math.pow(rNode, lambda2 - 1) * ((2 + Q2 * (lambda2 + 1)) * Math.sin((lambda2 - 1) * thetaNode) + (lambda2 - 1) * Math.sin((lambda2 - 3) * thetaNode));
+    double g2_2 = lambda2 * Math.pow(r, lambda2 - 1.0) * ((2.0 + Q2 * (lambda2 + 1.0)) * Math.sin((lambda2 - 1.0) * theta) + (lambda2 - 1.0) * Math.sin((lambda2 - 3.0) * theta));
+    double g2_2_Node = lambda2 * Math.pow(rNode, lambda2 - 1.0) * ((2.0 + Q2 * (lambda2 + 1.0)) * Math.sin((lambda2 - 1.0) * thetaNode) + (lambda2 - 1.0) * Math.sin((lambda2 - 3.0) * thetaNode));
     // ---------------- Sigma_12 ---------------------------------
 
-    double g3_2 = -1.0 * lambda2 * Math.pow(r, lambda2 - 1) * ((lambda2 - 1) * Math.cos((lambda2 - 3) * theta) + Q2 * (lambda2 + 1) * Math.cos((lambda2 - 1) * theta));
-    double g3_2_Node = -1.0 * lambda2 * Math.pow(rNode, lambda2 - 1) * ((lambda2 - 1) * Math.cos((lambda2 - 3) * thetaNode) + Q2 * (lambda2 + 1) * Math.cos((lambda2 - 1) * thetaNode));
+    double g3_2 = -1.0 * lambda2 * Math.pow(r, lambda2 - 1.0) * ((lambda2 - 1.0) * Math.cos((lambda2 - 3.0) * theta) + Q2 * (lambda2 + 1.0) * Math.cos((lambda2 - 1.0) * theta));
+    double g3_2_Node = -1.0 * lambda2 * Math.pow(rNode, lambda2 - 1.0) * ((lambda2 - 1.0) * Math.cos((lambda2 - 3.0) * thetaNode) + Q2 * (lambda2 + 1.0) * Math.cos((lambda2 - 1.0) * thetaNode));
 
     // Stress rotation: from local to global
-    double auxTheta = 2 * Math.PI - theta0;
+    double auxTheta = 2.0 * Math.PI - theta0;
 
-    double cos2T = Math.cos(2 * auxTheta);
-    double sin2T = Math.sin(2 * auxTheta);
+    double cos2T = Math.cos(2.0 * auxTheta);
+    double sin2T = Math.sin(2.0 * auxTheta);
 
     double sigma_xx = 0.5 * (g1_2 + g2_2) + 0.5 * (g1_2 - g2_2) * cos2T + g3_2 * sin2T;
     double sigma_xx_Node = 0.5 * (g1_2_Node + g2_2_Node) + 0.5 * (g1_2_Node - g2_2_Node) * cos2T + g3_2_Node * sin2T;
@@ -253,17 +247,17 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     double aux_xx = sigma_xx;
     if (sigma_xx_Node != 0) {
-      aux_xx = (aux_xx / sigma_xx_Node) - 1;
+      aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
     }
 
     double aux_yy = sigma_yy;
     if (sigma_yy_Node != 0) {
-      aux_yy = (aux_yy / sigma_yy_Node) - 1;
+      aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
     }
 
     double aux_xy = sigma_xy;
     if (sigma_xy_Node != 0) {
-      aux_xy = (aux_xy / sigma_xy_Node) - 1;
+      aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
     }
 
     // Setting the vector with the g functions:
@@ -307,7 +301,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     // 2) Polar coordinates r and theta from local coordinates x and y:
 
-    double r = Math.sqrt(Math.pow(xp, 2) + Math.pow(yp, 2));
+    double r = Math.sqrt(Math.pow(xp, 2.0) + Math.pow(yp, 2.0));
 
     double theta = Math.acos(xp / r);
 
@@ -315,15 +309,15 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     if (xp < 0 & yp < 0) { // 3rd quadrant
 
-      theta = 2 * Math.PI - theta;
+      theta = 2.0 * Math.PI - theta;
 
     } else if (xp > 0 & yp < 0) { // 4th quadrant
 
-      theta = 2 * Math.PI - theta;
+      theta = 2.0 * Math.PI - theta;
 
     } else if (Math.abs(xp) < 1E-9 & yp < 0) {
 
-      theta = 3 * Math.PI / 2;
+      theta = 3.0 * Math.PI / 2.0;
     }
 
     // Storing r and theta

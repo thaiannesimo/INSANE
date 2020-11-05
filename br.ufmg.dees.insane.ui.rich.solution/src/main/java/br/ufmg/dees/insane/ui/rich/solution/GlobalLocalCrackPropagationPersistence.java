@@ -73,13 +73,15 @@ public class GlobalLocalCrackPropagationPersistence {
   public void prepareTest() {
     // Fill global model
     this.fillGlobalModel();
-
+    
+    
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
      
-    
+    simulationManager.setImposeAsymptoticSolution(true);
+
    // SOLVER
     simulationManager.setLocalSolverType(201);
     simulationManager.setGlobalSolverType(201);
