@@ -193,18 +193,18 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
 
     // em x
     phi = phiEps * cost - phiEta * sent;
-    phiI = phiIEps * cost - phiIEta * sent;
-    if (phiI != 0) {
-      phi = (phi / phiI) - 1.0;
-    }
+//    phiI = phiIEps * cost - phiIEta * sent;
+//    if (phiI != 0) {
+//      phi = (phi / phiI) - 1.0;
+//    }
     multipliersX.add(phi);
 
     // em y
     phi = phiEps * sent + phiEta * cost;
-    phiI = phiIEps * sent + phiIEta * cost;
-    if (phiI != 0) {
-      phi = (phi / phiI) - 1.0;
-    }
+//    phiI = phiIEps * sent + phiIEta * cost;
+//    if (phiI != 0) {
+//      phi = (phi / phiI) - 1.0;
+//    }
     multipliersY.add(phi);
 
     // all nodal dofs have the same multiplier, then:
@@ -297,21 +297,21 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     // em X
     ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
     dPHIdx = dPHIepsDeps * Math.pow(cost, 2.0) + dPHIetaDeta * Math.pow(sent, 2.0) - (dPHIepsDeta + dPHIetaDeps) * sent * cost;
-    phiI = phiIEps * cost - phiIEta * sent;
-    if (phiI != 0) {
-      dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto
-      // x_i,y_i
-    }
+//    phiI = phiIEps * cost - phiIEta * sent;
+//    if (phiI != 0) {
+//      dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto
+//      // x_i,y_i
+//    }
     xDerivedMult1.add(dPHIdx);
 
     // em Y
     ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
     dPHIdx = (dPHIepsDeps - dPHIetaDeta) * (sent * cost) - dPHIepsDeta * Math.pow(sent, 2) + dPHIetaDeps * Math.pow(cost, 2.0);
-    phiI = phiIEps * sent + phiIEta * cost;
-    if (phiI != 0) {
-      dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto
-      // x_i,y_i
-    }
+//    phiI = phiIEps * sent + phiIEta * cost;
+//    if (phiI != 0) {
+//      dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto
+//      // x_i,y_i
+//    }
     xDerivedMult2.add(dPHIdx);
 
     // all nodal dofs have the same multiplier, then:
@@ -434,21 +434,21 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     // em X
     ArrayList<Double> yDerivedMult1 = new ArrayList<Double>();
     dPHIdy = (dPHIepsDeps - dPHIetaDeta) * (sent * cost) - dPHIetaDeps * Math.pow(sent, 2.0) + dPHIepsDeta * Math.pow(cost, 2.0);
-    phiI = phiIEps * cost - phiIEta * sent;
-    if (phiI != 0) {
-      dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto
-      // x_i,y_i
-    }
+//    phiI = phiIEps * cost - phiIEta * sent;
+//    if (phiI != 0) {
+//      dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto
+//      // x_i,y_i
+//    }
     yDerivedMult1.add(dPHIdy);
 
     // em Y
     ArrayList<Double> yDerivedMult2 = new ArrayList<Double>();
     dPHIdy = dPHIepsDeps * Math.pow(sent, 2.0) + dPHIetaDeta * Math.pow(cost, 2.0) + (dPHIepsDeta + dPHIetaDeps) * sent * cost;
-    phiI = phiIEps * sent + phiIEta * cost;
-    if (phiI != 0) {
-      dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto
-      // x_i,y_i
-    }
+//    phiI = phiIEps * sent + phiIEta * cost;
+//    if (phiI != 0) {
+//      dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto
+//      // x_i,y_i
+//    }
     yDerivedMult2.add(dPHIdy);
 
     // all nodal dofs have the same multiplier, then:

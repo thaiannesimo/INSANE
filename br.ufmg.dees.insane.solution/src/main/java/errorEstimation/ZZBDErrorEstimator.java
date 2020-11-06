@@ -173,9 +173,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double globalError = this.getGlobalEnergyNormError();
     System.out.println("\n GLOBAL ERROR = " + globalError);
 
-    // double exactGlobalError =
-    // this.getExactGlobalEnergyNormErrorCantileverBeam();
-    // System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
+     double exactGlobalError =
+     this.getExactGlobalEnergyNormErrorAsymptoticSolution();
+     System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
     //
     // double recovStressError =
     // this.getGlobalRecoveredStressesErrorCantileverBeam();
@@ -1230,6 +1230,253 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // Printing the global error
     System.out.println("\n GLOBAL ERROR OF THE RECOVERED STRESSES  = " + globalErrorNorm);
+
+    return globalErrorNorm;
+  }
+
+  /**
+   * Returns the exact error in energy norm of the element. Cantilever beam:
+   * Lins et al. 2019
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getExactEnergyNormErrorAsymptoticSolution(GFemElement element) throws Exception {
+
+    double energyError = 0.0;
+
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+
+      GFemElement sonElement = le.next();
+
+      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+
+      while (gns.hasNext()) { // Loop over the integration points
+
+        Degeneration degeneration = gns.next();
+
+        // Natural coordinates in localCloudElement (son):
+        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // 1) Getting the GFEM stresses:
+
+        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon); // filho
+
+        // 2) Getting the exact stresses:
+
+        IVector exactStresses = this.getAsymptoticSolution(naturalCoordsSon, sonElement);
+
+        // 3) Subtracting Sigma* - Sigma
+
+        IVector diff = exactStresses.sub2(stresses);
+
+        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
+        IMatrix C = null;
+
+        if (analysisModel instanceof GFemPlaneStress) {
+          PlaneStress auxAnalysisModel = new PlaneStress();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        } else if (analysisModel instanceof GFemPlaneStrain) {
+
+          PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        }
+
+        // 4) Multiplying by C
+
+        IVector diffxD = new IVector(diff.getSize());
+        diffxD.mul(diff, C); // Stores the multiplication in diffxD
+
+        // Computing the error in energy norm:
+
+        double tempEnergyNormError = IVector.mul(diffxD, diff);
+
+        // Getting the integration factors
+
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+            sonElement.getLocalCartesianNodalCoordsMatrix());
+        if (element.isRedefined()) {
+          jac = 1.0;
+        }
+        double coeff = element.getElmCoefficient();
+
+        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
+
+        energyError += tempEnergyNormError;
+
+      }
+
+    }
+
+    double energyNormError = Math.sqrt(energyError);
+
+    return energyNormError;
+  }
+
+  /**
+   * Returns the Asymptotic Solution in the gauss point. See Section 6.2 of
+   * "Efficient and Accurate Stress Recovery Procedure and A-Posteriori Error
+   * Estimator for the Stable Generalized/Extended Finite Element Method" by
+   * Lins et al. (2019).
+   * 
+   * @author Gabriela Fonseca
+   */
+  public IVector getAsymptoticSolution(double[] naturalCoords, GFemElement element) {
+
+    // Cartesian coordinates:
+    IVector cartesianCoordinates = element.getCartesianPointCoords(naturalCoords);
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoordinates);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    double theta0 = this.getModel().getDiscontinuitiesNewLefmCrack().get(0).getLastTheta0();
+    theta = theta - theta0;
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    // Stress components for modes I and II:
+
+    double sigma_xx_1 = (1.0 / (4.0 * Math.sqrt(r))) * (3.0 * Math.cos(0.5 * theta) + Math.cos(2.5 * theta));
+    double sigma_yy_1 = (1.0 / (4.0 * Math.sqrt(r))) * (5.0 * Math.cos(0.5 * theta) - Math.cos(2.5 * theta));
+    double sigma_xy_1 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.sin(2.5 * theta) - Math.sin(0.5 * theta));
+
+    double sigma_xx_2 = (-1.0 / (4.0 * Math.sqrt(r))) * (7.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
+    double sigma_yy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (-1.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
+    double sigma_xy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.cos(2.5 * theta) + 3.0 * Math.cos(0.5 * theta));
+
+    // Total stresses in the local coordinate system: x,y
+    double sigma_xx = sigma_xx_1 + sigma_xx_2;
+    double sigma_yy = sigma_yy_1 + sigma_yy_2;
+    double sigma_xy = sigma_xy_1 + sigma_xy_2;
+
+    // Stress rotation: from local to global
+    double auxTheta = 2.0 * Math.PI - theta0;
+
+    double cos2T = Math.cos(2.0 * auxTheta);
+    double sin2T = Math.sin(2.0 * auxTheta);
+
+    // Stresses in the global coordinate system: X,Y
+    double sigma_XX = 0.5 * (sigma_xx + sigma_yy) + 0.5 * (sigma_xx - sigma_yy) * cos2T + sigma_xy * sin2T;
+
+    double sigma_YY = 0.5 * (sigma_xx + sigma_yy) - 0.5 * (sigma_xx - sigma_yy) * cos2T - sigma_xy * sin2T;
+
+    double sigma_XY = -1.0 * 0.5 * (sigma_xx - sigma_yy) * sin2T + sigma_xy * cos2T;
+
+    IVector exactStresses = new IVector(3);
+
+    exactStresses.setElement(0, sigma_XX);
+    exactStresses.setElement(1, sigma_YY);
+    exactStresses.setElement(2, sigma_XY);
+
+    return exactStresses;
+  }
+
+  /**
+   * Returns the polar coordinates of the vector. See Appendix A of the phd
+   * thesis of Rafael Marques Lins.
+   * 
+   * @author Gabriela Fonseca
+   * @param cartesianCoordinates vector in global cartesian coordinates
+   */
+  public ArrayList<Double> getPolarCoordinates(IVector cartesianCoordinates) {
+
+    NewLefmCrackGrowthByGfem crack = this.getModel().getDiscontinuitiesNewLefmCrack().get(0);
+
+    double theta0 = crack.getLastTheta0();
+    double XcrackTip = crack.getLastPoint().getX();
+    double YcrackTip = crack.getLastPoint().getY();
+
+    double Xp = cartesianCoordinates.getElement(0);
+    double Yp = cartesianCoordinates.getElement(1);
+
+    double cosTheta0 = Math.cos(theta0);
+    double sinTheta0 = Math.sin(theta0);
+
+    // 1) Local coordinates x and y from global coordinates X and Y:
+
+    double xp = (Xp - XcrackTip) * cosTheta0 + (Yp - YcrackTip) * sinTheta0;
+    double yp = -(Xp - XcrackTip) * sinTheta0 + (Yp - YcrackTip) * cosTheta0;
+
+    // 2) Polar coordinates r and theta from local coordinates x and y:
+
+    double r = Math.sqrt(Math.pow(xp, 2) + Math.pow(yp, 2));
+
+ double theta;
+    
+    if(Math.abs(xp) < 1E-6) {
+      theta = 0.0;
+    } else {
+      
+      theta = Math.acos(xp / r);
+      
+    }
+
+    // Correcting theta in the 3rd and 4th quadrants:
+
+    if (xp < 0 & yp < 0) { // 3rd quadrant
+
+      theta = 2.0 * Math.PI - theta;
+
+    } else if (xp > 0 & yp < 0) { // 4th quadrant
+
+      theta = 2.0 * Math.PI - theta;
+
+    } else if (Math.abs(xp) < 1E-9 & yp < 0) {
+
+      theta = 3.0 * Math.PI / 2.0;
+    }
+
+    // Storing r and theta
+    ArrayList<Double> polarCoords = new ArrayList<Double>();
+    polarCoords.add(r);
+    polarCoords.add(theta);
+
+    return polarCoords;
+  }
+  
+  /**
+   * Exact global error for the cantilever beam.
+   * 
+   * @throws Exception
+   */
+  public double getExactGlobalEnergyNormErrorAsymptoticSolution() throws Exception {
+
+    double globalError = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : this.getModel().getElementsList()) {
+
+      double e = this.getExactEnergyNormErrorAsymptoticSolution((GFemElement) element);
+
+      // Printing the error in each element:
+      // System.out.println("\n Exact Error in element " + element.getLabel() +
+      // " = " + e);
+
+      double e2 = Math.pow(e, 2);
+
+      // Adding the contribution of each element
+      globalError += e2;
+
+    }
+
+    double globalErrorNorm = Math.sqrt(globalError);
 
     return globalErrorNorm;
   }

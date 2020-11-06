@@ -96,10 +96,14 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     coordinatesNode.setElement(0, node.getX());
     coordinatesNode.setElement(1, node.getY());
 
-     ArrayList<Double> polarCoordinatesNode =
-     this.getPolarCoordinates(coordinatesNode);
+    ArrayList<Double> polarCoordinatesNode = this.getPolarCoordinates(coordinatesNode);
 
     double rNode = polarCoordinatesNode.get(0);
+    double oldRnode = 0.0;
+
+    if (rNode == 0.0) { //Para não dar NaN
+      rNode = 1E-9;
+    }
     double thetaNode = polarCoordinatesNode.get(1);
 
     thetaNode = thetaNode - this.theta0;
@@ -145,19 +149,21 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // Normalizing and making zero at the node:
 
     double aux_xx = sigma_xx;
-    if (sigma_xx_Node != 0) {
-      aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
-    }
-
     double aux_yy = sigma_yy;
-    if (sigma_yy_Node != 0) {
-      aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
-    }
-
     double aux_xy = sigma_xy;
-    if (sigma_xy_Node != 0) {
-      aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
-    }
+
+//      if (sigma_xx_Node != 0) {
+//        aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
+//      }
+//
+//      if (sigma_yy_Node != 0) {
+//        aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
+//      }
+//
+//      if (sigma_xy_Node != 0) {
+//        aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
+//      }
+
 
     // Setting the vector with the g functions:
     g1.setElement(0, aux_xx);
@@ -201,10 +207,14 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     coordinatesNode.setElement(0, node.getX());
     coordinatesNode.setElement(1, node.getY());
 
-     ArrayList<Double> polarCoordinatesNode =
-     this.getPolarCoordinates(coordinatesNode);
+    ArrayList<Double> polarCoordinatesNode = this.getPolarCoordinates(coordinatesNode);
 
     double rNode = polarCoordinatesNode.get(0);
+    double oldRnode = 0.0;
+
+    if (rNode == 0.0) {
+      rNode = 1E-9;
+    }
     double thetaNode = polarCoordinatesNode.get(1);
 
     thetaNode = thetaNode - this.theta0;
@@ -246,20 +256,22 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // Normalizing and making zero at the node:
 
     double aux_xx = sigma_xx;
-    if (sigma_xx_Node != 0) {
-      aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
-    }
-
     double aux_yy = sigma_yy;
-    if (sigma_yy_Node != 0) {
-      aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
-    }
-
     double aux_xy = sigma_xy;
-    if (sigma_xy_Node != 0) {
-      aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
-    }
 
+//    if (oldRnode != 0.0) {
+//      if (sigma_xx_Node != 0) {
+//        aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
+//      }
+//
+//      if (sigma_yy_Node != 0) {
+//        aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
+//      }
+//
+//      if (sigma_xy_Node != 0) {
+//        aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
+//      }
+//    }
     // Setting the vector with the g functions:
     g2.setElement(0, aux_xx);
     g2.setElement(1, aux_yy);
@@ -303,7 +315,15 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     double r = Math.sqrt(Math.pow(xp, 2.0) + Math.pow(yp, 2.0));
 
-    double theta = Math.acos(xp / r);
+    double theta;
+
+    if (Math.abs(xp) < 1E-6) {
+      theta = 0.0;
+    } else {
+
+      theta = Math.acos(xp / r);
+
+    }
 
     // Correcting theta in the 3rd and 4th quadrants:
 

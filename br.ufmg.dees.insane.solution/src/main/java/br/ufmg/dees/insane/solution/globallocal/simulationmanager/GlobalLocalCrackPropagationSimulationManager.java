@@ -286,22 +286,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.setUpGlobalProblem();
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
+    
+    // PROBLEMA ASSINTÓTICO
 
-//    GFemElement e1 = (GFemElement) globalModel.getElementsList().get(0);
-//    GFemElement e10 = (GFemElement) globalModel.getElementsList().get(9);
-//
-//    e1.setImposeAsymptoticSolution(true);
-//    e10.setImposeAsymptoticSolution(true);
-//
-//    // IVector n1 = new IVector(2);
-//    // n1.setElement(1, 1.0);
-//    //
-//    // IVector n10 = new IVector(2);
-//    // n10.setElement(1, 1.0);
-//    //
-//    // e1.setNormal(n1);
-//    // e10.setNormal(n10);
-
+    ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0).setAsymptoticProblem(true);
+    
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
@@ -1058,11 +1047,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();
 
-    // Por enquanto, seta true em todos os elementos globais. Para evitar de procurar quais elementos estão no contorno.
+    // Por enquanto, seta true em todos os elementos globais. Para evitar de
+    // procurar quais elementos estão no contorno.
     if (this.isImposeAsymptoticSolution()) {
 
       for (Element element : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
-        
+
         ((GFemElement) element).setImposeAsymptoticSolution(true);
       }
     }

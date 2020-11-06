@@ -1089,12 +1089,11 @@ public abstract class EquivalentNodalValue {
    */
   public IVector getAsymptoticSolution(double[] naturalCoords) {
 
-
     // Crack informations: PREENCHER!
-    double theta0 = 0.0;
+    double theta0 = 0.0001;
 
-    double XcrackTip = 0.5;
-    double YcrackTip = 0.5;
+    double XcrackTip = 0.5001;
+    double YcrackTip = 0.5001;
 
     // Cartesian coordinates:
     IVector cartesianCoordinates = element.getCartesianPointCoords(naturalCoords);
@@ -1108,9 +1107,9 @@ public abstract class EquivalentNodalValue {
 
     theta = theta - theta0;
     if (theta > Math.PI) {
-      theta = theta - 2 * Math.PI;
+      theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
-      theta = theta + 2 * Math.PI;
+      theta = theta + 2.0 * Math.PI;
     }
 
     // Stress components for modes I and II:
@@ -1179,21 +1178,29 @@ public abstract class EquivalentNodalValue {
 
     double r = Math.sqrt(Math.pow(xp, 2) + Math.pow(yp, 2));
 
-    double theta = Math.acos(xp / r);
+    double theta;
+
+    if (Math.abs(xp) < 1E-6) {
+      theta = 0.0;
+    } else {
+
+      theta = Math.acos(xp / r);
+
+    }
 
     // Correcting theta in the 3rd and 4th quadrants:
 
     if (xp < 0 & yp < 0) { // 3rd quadrant
 
-      theta = 2 * Math.PI - theta;
+      theta = 2.0 * Math.PI - theta;
 
     } else if (xp > 0 & yp < 0) { // 4th quadrant
 
-      theta = 2 * Math.PI - theta;
+      theta = 2.0 * Math.PI - theta;
 
     } else if (Math.abs(xp) < 1E-9 & yp < 0) {
 
-      theta = 3 * Math.PI / 2;
+      theta = 3.0 * Math.PI / 2.0;
     }
 
     // Storing r and theta
