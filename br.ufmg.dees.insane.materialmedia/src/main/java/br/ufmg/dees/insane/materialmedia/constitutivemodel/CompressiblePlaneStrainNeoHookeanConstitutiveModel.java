@@ -104,17 +104,29 @@ public class CompressiblePlaneStrainNeoHookeanConstitutiveModel extends Constitu
 		//Mounting the tangent constitutive operator
 		IMatrix tangentC = new IMatrix(3, 3);
 
+		// dS11/dC11
 		tangentC.setElement(0, 0, 2.0 * this.getdSdC(0, 0, 0, 0, a1, a2, a3, inverseRightCauchyGreen));
+		// dS11/dC22
 		tangentC.setElement(0, 1, 2.0 * this.getdSdC(0, 0, 1, 1, a1, a2, a3, inverseRightCauchyGreen));
-		tangentC.setElement(0, 2, 4.0 * this.getdSdC(0, 0, 0, 1, a1, a2, a3, inverseRightCauchyGreen));
+		// dS11/dC12
+		tangentC.setElement(0, 2, 1.0 * this.getdSdC(0, 0, 0, 1, a1, a2, a3, inverseRightCauchyGreen));
 
-		tangentC.setElement(1, 0, tangentC.getElement(0, 1));
+		// dS22/dC11
+//		tangentC.setElement(1, 0, tangentC.getElement(0, 1));
+		tangentC.setElement(1, 0, 2.0 * this.getdSdC(1, 1, 0, 0, a1, a2, a3, inverseRightCauchyGreen));
+		// dS22/dC22
 		tangentC.setElement(1, 1, 2.0 * this.getdSdC(1, 1, 1, 1, a1, a2, a3, inverseRightCauchyGreen));
-		tangentC.setElement(1, 2, 4.0 * this.getdSdC(1, 1, 0, 1, a1, a2, a3, inverseRightCauchyGreen));
+		// dS22/dC12
+		tangentC.setElement(1, 2, 1.0 * this.getdSdC(1, 1, 0, 1, a1, a2, a3, inverseRightCauchyGreen));
 
-		tangentC.setElement(2, 0, tangentC.getElement(0, 2));
-		tangentC.setElement(2, 1, tangentC.getElement(1, 2));
-		tangentC.setElement(2, 2, 4.0 * this.getdSdC(0, 1, 0, 1, a1, a2, a3, inverseRightCauchyGreen));
+		// dS12/dC11
+//		tangentC.setElement(2, 0, tangentC.getElement(0, 2));
+		tangentC.setElement(2, 0, 2.0 * this.getdSdC(0, 1, 0, 0, a1, a2, a3, inverseRightCauchyGreen));
+		// dS12/dC22
+//		tangentC.setElement(2, 1, tangentC.getElement(1, 2));
+		tangentC.setElement(2, 1, 2.0 * this.getdSdC(0, 1, 1, 1, a1, a2, a3, inverseRightCauchyGreen));
+		// dS12/dC12
+		tangentC.setElement(2, 2, 1.0 * this.getdSdC(0, 1, 0, 1, a1, a2, a3, inverseRightCauchyGreen));
 
 		return tangentC;
 	}

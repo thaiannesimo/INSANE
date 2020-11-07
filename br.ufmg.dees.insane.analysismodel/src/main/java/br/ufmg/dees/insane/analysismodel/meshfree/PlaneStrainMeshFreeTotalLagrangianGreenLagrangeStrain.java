@@ -45,7 +45,7 @@ public class PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain extends Plane
 
 	@Override
 	public String getLabel() {
-		return "PlaneMeshFreeTotalLagrangianGreenLagrangeStrain";
+		return "PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain";
 	}
 
 	@Override
@@ -259,6 +259,7 @@ public class PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain extends Plane
 		
 		//Mounting the Green-Lagrange strain vector
 		IVector greenLagrange = new IVector(3);
+		//E11 = 0.5 * (C11 - 1)
 		greenLagrange.setElement(0, 0.5 * (f.getElement(0) * f.getElement(0) + f.getElement(2) * f.getElement(2) - 1.0));
 		greenLagrange.setElement(1, 0.5 * (f.getElement(1) * f.getElement(1) + f.getElement(3) * f.getElement(3) - 1.0));
 		greenLagrange.setElement(2, f.getElement(0) * f.getElement(1) + f.getElement(2) * f.getElement(3));

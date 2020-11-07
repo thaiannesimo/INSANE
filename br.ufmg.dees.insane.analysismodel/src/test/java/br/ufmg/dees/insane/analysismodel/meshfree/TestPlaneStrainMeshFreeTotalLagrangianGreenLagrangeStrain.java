@@ -15,7 +15,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author lapo
  *
  */
-public class TestPlaneStressMeshFreeTotalLagrangianGreenLagrangeStrain {
+public class TestPlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain {
 
 	private PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain am;
 	private IMatrix shapes;

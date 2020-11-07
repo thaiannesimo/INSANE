@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
@@ -5952,7 +5953,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           //          }
 
           //Appending the internal variables
-          IVector intVar = ((SmoothingDomain) intDom).getPointInternalVariables();
+          IVector intVar;
+          
+          if (((SmoothingDomain) intDom).getAnalysisModel() instanceof PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain) {
+        	  intVar = ((SmoothingDomain) intDom).getGreenLagrangeStrainTensor();
+          } else {
+        	  intVar = ((SmoothingDomain) intDom).getPointInternalVariables();
+          }
           for (int i = 0; i < intVar.getSize(); i++) {
             fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
             fileWriter.append(COMMA_DELIMITER);
