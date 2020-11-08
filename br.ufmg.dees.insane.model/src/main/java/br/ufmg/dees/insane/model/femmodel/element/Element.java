@@ -213,6 +213,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * The key for the shift in discontinuous elements in BEM analysis.
    */
   public static final String LAMBDA = "LAMBDA";
+  
+  /**
+   * The key for the element barycenter.
+   */
+  public static final String BARYCENTER = "BARYCENTER"; //new Livia
 
   /** Checker if this element is divided by a crack. */
   private boolean isSplit = false;

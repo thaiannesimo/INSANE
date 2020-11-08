@@ -189,6 +189,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * The key used to set additional state variable in the nodes, in models that need it.
    */
   public static final String ADDITIONAL_STATE_VARIABLE = "ADDITIONAL_STATE_VARIABLE";
+  
+  /**
+   * The key used to set the elements list which this node belongs.
+   */
+  public static final String ELEMENTS_LIST = "ELEMENTS_LIST"; //new Livia
 
   /**
    * The angle between the local X axis and the global X axis.
