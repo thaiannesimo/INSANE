@@ -32,15 +32,14 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 
 
 public class NodalDuplicationDataManager extends ModelDataManager {
-
-  private boolean nodalDuplication = false;
   
-  private double limitCrack;
+  private double limitCrack = 0.2;
   
   /**
    * The constructor of this class.
@@ -52,6 +51,8 @@ public class NodalDuplicationDataManager extends ModelDataManager {
   public NodalDuplicationDataManager(Model model) {
     this.setModel(model);
   }
+  
+  ArrayList<Node> extraNodeList = new ArrayList<Node>();
 
   /**
    * Initialize.
@@ -69,12 +70,7 @@ public class NodalDuplicationDataManager extends ModelDataManager {
       String referenceNodeLabel = referenceNode.getLabel();
       double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
       if (phaseField >= this.getLimitCrack()) {
-        Node newNode = (Node) referenceNode.clone();
-        newNode.setLabel(referenceNodeLabel+"'");
-        /*ElementNode newElementNode = new ElementNode(newNode);
-        newElementNode.setElementNodeValues(newNode.getNodeValues());*/
         ListIterator<Element> referenceElementList = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_LIST).listIterator();
-        //int sizeElementList = 0;
          while (referenceElementList.hasNext()) {
            Element currentElm = referenceElementList.next();
            IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
@@ -85,7 +81,11 @@ public class NodalDuplicationDataManager extends ModelDataManager {
                 ElementNode currentNode = currentElementNodes.next();
                 String currentNodeLabel = currentNode.getLabel();
                 if (currentNodeLabel.equals(referenceNodeLabel)) {
-                  currentElm.getIncidence().set(i, (ElementNode) newNode);//here I need to set an elementNode, not a not (cast is not enough)
+                  ElementNode newElementNode = (ElementNode) currentNode.clone();
+                  newElementNode.setLabel(currentNodeLabel + "'");
+                  //this.getModel().getNodesList().add(newElementNode.getNode());
+                  this.getExtraNodeList().add(newElementNode.getNode());
+                  currentElm.getIncidence().set(i, newElementNode);
                 }
                 i = i + 1;  
              }
@@ -93,16 +93,17 @@ public class NodalDuplicationDataManager extends ModelDataManager {
          }
       }
     }
+    this.newNodeList();
   }
 
-  public boolean isNodalDuplication() {
-    return nodalDuplication;
+  public void newNodeList() {
+    ListIterator<Node> extraNodeList = this.getExtraNodeList().listIterator();
+    while (extraNodeList.hasNext()) {
+      Node currentExtraNode = extraNodeList.next();
+      this.getModel().getNodesList().add(currentExtraNode);
+    }
   }
-
-  public void setNodalDuplication(boolean nodalDuplication) {
-    this.nodalDuplication = nodalDuplication;
-  }
-
+  
   public double getLimitCrack() {
     return limitCrack;
   }
@@ -111,4 +112,13 @@ public class NodalDuplicationDataManager extends ModelDataManager {
     this.limitCrack = limitCrack;
   }
 
+  public ArrayList<Node> getExtraNodeList() {
+    return extraNodeList;
+  }
+
+  public void setExtraNodeList(ArrayList<Node> nodeList) {
+    this.extraNodeList = nodeList;
+  }
+
+  
 }
