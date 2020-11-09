@@ -133,12 +133,11 @@ public class GFemElement extends ParametricElement {
    * Identifies the stress component for the ZZ-BD error estimator
    */
   private int d;
-  
+
   /**
    * True to impose the asymptotic solution of modes I and II. \ GMF
    */
-  private boolean imposeAsymptoticSolution;
-  
+  private boolean asymptoticProblemBoundaryConditions;
 
   /**
    * Return the Internal Variables in a provided point.
@@ -1753,13 +1752,12 @@ public class GFemElement extends ParametricElement {
     this.d = d;
   }
 
-  public boolean imposeAsymptoticSolution() {
-    return imposeAsymptoticSolution;
+  public boolean isAsymptoticProblemBoundaryConditions() {
+    return asymptoticProblemBoundaryConditions;
   }
 
-  public void setImposeAsymptoticSolution(boolean imposeAsymptoticSolution) {
-    this.imposeAsymptoticSolution = imposeAsymptoticSolution;
+  public void setAsymptoticProblemBoundaryConditions(boolean asymptoticProblemBoundaryConditions) {
+    this.asymptoticProblemBoundaryConditions = asymptoticProblemBoundaryConditions;
   }
-
 
 }

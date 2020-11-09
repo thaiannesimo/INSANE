@@ -359,31 +359,33 @@ public abstract class EquivalentNodalValue {
                                                                    // system
 
       IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+
+      // GMF BEGIN
+
       IVector load = new IVector(n.getNumRow());
 
-      if (((GFemElement) element).imposeAsymptoticSolution()) {
+      if (((GFemElement) element).isAsymptoticProblemBoundaryConditions()) {
 
-        // // Getting the normal vector:
-        // IVector normal = new IVector(3);
-        //
-        // if (rst[0] == 1.0) {
-        // normal.setElement(0, 1.0);
-        //
-        // } else if (rst[0] == -1.0) {
-        //
-        // normal.setElement(0, -1.0);
-        // } else if (rst[1] == -1.0) {
-        //
-        // normal.setElement(1, -1.0);
-        // } else if (rst[1] == 1.0) {
-        // normal.setElement(1, 1.0);
-        // }
+        // MUDAR AQUI:
+        int mode = 3;
 
-        load = this.getAsymptoticSolution(rst);
+        if (mode == 1) {
+          load = this.getAsymptoticSolutionMode1(rst);
+        }
+
+        else if (mode == 2) {
+          load = this.getAsymptoticSolutionMode2(rst);
+        }
+
+        else if (mode == 3) {
+          load = this.getAsymptoticSolutionMixedMode(rst);
+        }
 
       }
 
       else {
+
+        // GMF END
 
         load = this.getLoadVector(naturalCoords); // Load vector as an
                                                   // interpolation of the load
@@ -1080,20 +1082,20 @@ public abstract class EquivalentNodalValue {
   }
 
   /**
-   * Returns the Asymptotic Solution in the gauss point. See Section 6.2 of
-   * "Efficient and Accurate Stress Recovery Procedure and A-Posteriori Error
-   * Estimator for the Stable Generalized/Extended Finite Element Method" by
-   * Lins et al. (2019).
+   * Returns the Asymptotic Solution for mode I in the gauss point. See Section
+   * 6.2 of "Efficient and Accurate Stress Recovery Procedure and A-Posteriori
+   * Error Estimator for the Stable Generalized/Extended Finite Element Method"
+   * by Lins et al. (2019).
    * 
    * @author Gabriela Fonseca
    */
-  public IVector getAsymptoticSolution(double[] naturalCoords) {
+  public IVector getAsymptoticSolutionMode1(double[] naturalCoords) {
 
-    // Crack informations: PREENCHER!
-    double theta0 = 0.0001;
+    // MUDAR AQUI!
+    double theta0 = 0.0;
 
-    double XcrackTip = 0.5001;
-    double YcrackTip = 0.5001;
+    double XcrackTip = 0.5;
+    double YcrackTip = 0.5;
 
     // Cartesian coordinates:
     IVector cartesianCoordinates = element.getCartesianPointCoords(naturalCoords);
@@ -1105,47 +1107,25 @@ public abstract class EquivalentNodalValue {
 
     double theta = polarCoordinates.get(1);
 
-    theta = theta - theta0;
+    // theta = theta - theta0;
     if (theta > Math.PI) {
       theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
       theta = theta + 2.0 * Math.PI;
     }
 
-    // Stress components for modes I and II:
+    // Stress components for mode I:
 
     double sigma_xx_1 = (1.0 / (4.0 * Math.sqrt(r))) * (3.0 * Math.cos(0.5 * theta) + Math.cos(2.5 * theta));
     double sigma_yy_1 = (1.0 / (4.0 * Math.sqrt(r))) * (5.0 * Math.cos(0.5 * theta) - Math.cos(2.5 * theta));
     double sigma_xy_1 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.sin(2.5 * theta) - Math.sin(0.5 * theta));
 
-    double sigma_xx_2 = (-1.0 / (4.0 * Math.sqrt(r))) * (7.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
-    double sigma_yy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (-1.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
-    double sigma_xy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.cos(2.5 * theta) + 3.0 * Math.cos(0.5 * theta));
-
-    // Total stresses in the local coordinate system: x,y
-    double sigma_xx = sigma_xx_1 + sigma_xx_2;
-    double sigma_yy = sigma_yy_1 + sigma_yy_2;
-    double sigma_xy = sigma_xy_1 + sigma_xy_2;
-
-    // Stress rotation: from local to global
-    double auxTheta = 2.0 * Math.PI - theta0;
-
-    double cos2T = Math.cos(2.0 * auxTheta);
-    double sin2T = Math.sin(2.0 * auxTheta);
-
-    // Stresses in the global coordinate system: X,Y
-    double sigma_XX = 0.5 * (sigma_xx + sigma_yy) + 0.5 * (sigma_xx - sigma_yy) * cos2T + sigma_xy * sin2T;
-
-    double sigma_YY = 0.5 * (sigma_xx + sigma_yy) - 0.5 * (sigma_xx - sigma_yy) * cos2T - sigma_xy * sin2T;
-
-    double sigma_XY = -1.0 * 0.5 * (sigma_xx - sigma_yy) * sin2T + sigma_xy * cos2T;
-
     // Assembling the Cauchy tensor
     IMatrix stressTensor = new IMatrix(2, 2);
-    stressTensor.setElement(0, 0, sigma_XX);
-    stressTensor.setElement(1, 1, sigma_YY);
-    stressTensor.setElement(0, 1, sigma_XY);
-    stressTensor.setElement(1, 0, sigma_XY);
+    stressTensor.setElement(0, 0, sigma_xx_1);
+    stressTensor.setElement(1, 1, sigma_yy_1);
+    stressTensor.setElement(0, 1, sigma_xy_1);
+    stressTensor.setElement(1, 0, sigma_xy_1);
 
     // Calculating the traction vector:
     IVector normal = this.getNormal();
@@ -1155,7 +1135,79 @@ public abstract class EquivalentNodalValue {
   }
 
   /**
-   * Returns the polar coordinates of the vector. See Appendix A of the phd
+   * Returns the Asymptotic Solution for mode II in the gauss point. See Section
+   * 6.2 of "Efficient and Accurate Stress Recovery Procedure and A-Posteriori
+   * Error Estimator for the Stable Generalized/Extended Finite Element Method"
+   * by Lins et al. (2019).
+   * 
+   * @author Gabriela Fonseca
+   */
+  public IVector getAsymptoticSolutionMode2(double[] naturalCoords) {
+
+    // MUDAR AQUI!
+    double theta0 = 0.0;
+
+    double XcrackTip = 0.5;
+    double YcrackTip = 0.5;
+
+    // Cartesian coordinates:
+    IVector cartesianCoordinates = element.getCartesianPointCoords(naturalCoords);
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoordinates, theta0, XcrackTip, YcrackTip);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    // theta = theta - theta0;
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    // Stress components for mode II:
+
+    double sigma_xx_2 = (-1.0 / (4.0 * Math.sqrt(r))) * (7.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
+    double sigma_yy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (-1.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
+    double sigma_xy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.cos(2.5 * theta) + 3.0 * Math.cos(0.5 * theta));
+
+    // Assembling the Cauchy tensor
+    IMatrix stressTensor = new IMatrix(2, 2);
+    stressTensor.setElement(0, 0, sigma_xx_2);
+    stressTensor.setElement(1, 1, sigma_yy_2);
+    stressTensor.setElement(0, 1, sigma_xy_2);
+    stressTensor.setElement(1, 0, sigma_xy_2);
+
+    // Calculating the traction vector:
+    IVector normal = this.getNormal();
+    IVector t = stressTensor.mul(normal);
+
+    return t;
+  }
+
+  /**
+   * Returns the Asymptotic Solution for mixed mode in the gauss point. See
+   * Section 6.2 of "Efficient and Accurate Stress Recovery Procedure and
+   * A-Posteriori Error Estimator for the Stable Generalized/Extended Finite
+   * Element Method" by Lins et al. (2019).
+   * 
+   * @author Gabriela Fonseca
+   */
+  public IVector getAsymptoticSolutionMixedMode(double[] naturalCoords) {
+
+    IVector modeI = this.getAsymptoticSolutionMode1(naturalCoords);
+    IVector modeII = this.getAsymptoticSolutionMode2(naturalCoords);
+
+    IVector mixedMode = new IVector(2);
+    mixedMode.add(modeI, modeII);
+
+    return mixedMode;
+  }
+
+  /**
+   * Returns the polar coordinates of the point. See Appendix A of the phd
    * thesis of Rafael Marques Lins.
    * 
    * @author Gabriela Fonseca
@@ -1211,6 +1263,15 @@ public abstract class EquivalentNodalValue {
     return polarCoords;
   }
 
+  /**
+   * Returns the normal vector for the asymptotic problem of Lins et al. (2019).
+   * Valid only for the 1x1 plate with vertices at (0,0), (1,0), (1,1) and
+   * (0,1).
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @return
+   */
   private IVector getNormal() {
 
     IVector normal = new IVector(2);
@@ -1224,11 +1285,7 @@ public abstract class EquivalentNodalValue {
     // Aresta vertical:
     if (initialPoint.getX() == finalPoint.getX()) {
 
-      // Teste da normal à esquerda
-      IPoint3d pRight = new IPoint3d(initialPoint.getX() + 0.1, 0.5 * (initialPoint.getY() + finalPoint.getY()), 0.0);
-      IPoint3d pLeft = new IPoint3d(initialPoint.getX() + 1.0E4, 0.5 * (initialPoint.getY() + finalPoint.getY()), 0.0);
-
-      if (ComputationalGeometry.intersects2(initialPoint, finalPoint, pRight, pLeft)) {
+      if (initialPoint.getX() == 0.0) {
         normal.setElement(0, -1.0);
       } else {
         normal.setElement(0, 1.0);
@@ -1236,17 +1293,15 @@ public abstract class EquivalentNodalValue {
 
     } else if (initialPoint.getY() == finalPoint.getY()) {
 
-      // Teste da normal acima
-      IPoint3d pDown = new IPoint3d(0.5 * (initialPoint.getX() + finalPoint.getX()), initialPoint.getY() - 0.1, 0.0);
-      IPoint3d pUp = new IPoint3d(0.5 * (initialPoint.getX() + finalPoint.getX()), initialPoint.getY() + 1.0E4, 0.0);
-
-      if (ComputationalGeometry.intersects2(initialPoint, finalPoint, pDown, pUp)) {
-        normal.setElement(1, 1.0);
-      } else {
+      if (initialPoint.getY() == 0.0) {
         normal.setElement(1, -1.0);
+      } else {
+        normal.setElement(1, 1.0);
       }
     }
 
+    // System.out.println("Elemento " + this.element.getLabel() + " normal: " +
+    // normal);
     return normal;
   }
 }

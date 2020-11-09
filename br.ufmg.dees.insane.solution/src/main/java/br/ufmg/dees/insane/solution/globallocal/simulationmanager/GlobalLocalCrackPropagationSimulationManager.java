@@ -289,7 +289,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     
     // PROBLEMA ASSINTÓTICO
 
-    ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0).setAsymptoticProblem(true);
+    if(!((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().isEmpty()) {
+    ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0).setLins2019(true);
+    }
     
     globalAssembler.setModel(globalModel);
 
@@ -1053,7 +1055,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       for (Element element : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
-        ((GFemElement) element).setImposeAsymptoticSolution(true);
+        ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
       }
     }
     manageGlobalListening();

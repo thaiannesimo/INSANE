@@ -84,7 +84,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     double theta = polarCoordinates.get(1);
 
-    theta = theta - this.theta0;
+//    theta = theta - this.theta0;
     if (theta > Math.PI) {
       theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
@@ -106,7 +106,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     }
     double thetaNode = polarCoordinatesNode.get(1);
 
-    thetaNode = thetaNode - this.theta0;
+//    thetaNode = thetaNode - this.theta0;
     if (thetaNode > Math.PI) {
       thetaNode = thetaNode - 2.0 * Math.PI;
     } else if (thetaNode < (-Math.PI)) {
@@ -152,17 +152,17 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     double aux_yy = sigma_yy;
     double aux_xy = sigma_xy;
 
-//      if (sigma_xx_Node != 0) {
-//        aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
-//      }
-//
-//      if (sigma_yy_Node != 0) {
-//        aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
-//      }
-//
-//      if (sigma_xy_Node != 0) {
-//        aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
-//      }
+      if (sigma_xx_Node != 0) {
+        aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
+      }
+
+      if (sigma_yy_Node != 0) {
+        aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
+      }
+
+      if (sigma_xy_Node != 0) {
+        aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
+      }
 
 
     // Setting the vector with the g functions:
@@ -195,7 +195,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     double theta = polarCoordinates.get(1);
 
-    theta = theta - this.theta0;
+//    theta = theta - this.theta0;
     if (theta > Math.PI) {
       theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
@@ -217,7 +217,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     }
     double thetaNode = polarCoordinatesNode.get(1);
 
-    thetaNode = thetaNode - this.theta0;
+//    thetaNode = thetaNode - this.theta0;
     if (thetaNode > Math.PI) {
       thetaNode = thetaNode - 2.0 * Math.PI;
     } else if (thetaNode < (-Math.PI)) {
@@ -259,19 +259,17 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     double aux_yy = sigma_yy;
     double aux_xy = sigma_xy;
 
-//    if (oldRnode != 0.0) {
-//      if (sigma_xx_Node != 0) {
-//        aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
-//      }
-//
-//      if (sigma_yy_Node != 0) {
-//        aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
-//      }
-//
-//      if (sigma_xy_Node != 0) {
-//        aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
-//      }
-//    }
+      if (sigma_xx_Node != 0) {
+        aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
+      }
+
+      if (sigma_yy_Node != 0) {
+        aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
+      }
+
+      if (sigma_xy_Node != 0) {
+        aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
+      }
     // Setting the vector with the g functions:
     g2.setElement(0, aux_xx);
     g2.setElement(1, aux_yy);

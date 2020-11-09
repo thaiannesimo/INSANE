@@ -195,7 +195,7 @@ public class NewLefmCrackGrowthByGfem {
 
   private boolean subdivisionIntegration;
 
-  private boolean asymptoticProblem = true;
+  private boolean lins2019 = true;
 
   // ## END ATTRIBUTES #
 
@@ -306,7 +306,7 @@ public class NewLefmCrackGrowthByGfem {
 
   public void buildNotch() {
 
-    if (!this.isAsymptoticProblem()) {
+    if (!this.isLins2019()) {
 
       boolean onlyOneElement = false;
       IPoint3d pIni;
@@ -987,40 +987,41 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-//      ArrayList<Element> radiusElements = new ArrayList<Element>();
-//      double radius = 0.2;
-//
-//      for (Element element : this.model.getElementsList()) {
-//
-//        for (int i = 0; i < element.getIncidence().size(); i++) {
-//
-//          double xp = element.getIncidence().get(i).getX();
-//          double yp = element.getIncidence().get(i).getY();
-//
-//          double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) + Math.pow((this.lastPoint.getY() - yp), 2));
-//
-//          if (rad <= radius) {
-//            radiusElements.add(element);
-//            break;
-//          }
-//        }
-//      }
-//
-//      // Percorre radiusElements:
-//
-//      for (Element element : radiusElements) {
-//        int[] integrationOrder = { 8, 8, 0 };
-//        ((ParametricElement) element).setIntegrationOrder(integrationOrder);
-//        ArrayList<ElementNode> inc = element.getIncidence();
-//
-//        for (int k = 0; k < inc.size(); k++) {
-//          Node n = inc.get(k).getNode();
-//          if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)) {
-//            nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
-//          }
-//
-//        }
-//      }
+      // ArrayList<Element> radiusElements = new ArrayList<Element>();
+      // double radius = 0.2;
+      //
+      // for (Element element : this.model.getElementsList()) {
+      //
+      // for (int i = 0; i < element.getIncidence().size(); i++) {
+      //
+      // double xp = element.getIncidence().get(i).getX();
+      // double yp = element.getIncidence().get(i).getY();
+      //
+      // double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) +
+      // Math.pow((this.lastPoint.getY() - yp), 2));
+      //
+      // if (rad <= radius) {
+      // radiusElements.add(element);
+      // break;
+      // }
+      // }
+      // }
+      //
+      // // Percorre radiusElements:
+      //
+      // for (Element element : radiusElements) {
+      // int[] integrationOrder = { 8, 8, 0 };
+      // ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+      // ArrayList<ElementNode> inc = element.getIncidence();
+      //
+      // for (int k = 0; k < inc.size(); k++) {
+      // Node n = inc.get(k).getNode();
+      // if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)) {
+      // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
+      // }
+      //
+      // }
+      // }
 
       // Enriching the nodes.
       this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);
@@ -1035,9 +1036,9 @@ public class NewLefmCrackGrowthByGfem {
       this.enrichedNodesByCrackEnrLastPoint = nodesToBeEnrichedWithCrackEnrichmentLastPoint;
 
     } else {
-      
+
       //////////////////////////////////////////////////////////////
-      
+
       // Asymptotic solution:
 
       ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentLastPoint = new ArrayList<Node>();
@@ -1047,6 +1048,7 @@ public class NewLefmCrackGrowthByGfem {
       Element elm = this.model.getElementsList().get(0);
 
       double h = elm.getIncidence().get(0).getNode().getY() - elm.getIncidence().get(2).getNode().getY();
+      h = Math.abs(h);
 
       double xDir = 0.625;
       double xEsq = 0.375;
@@ -3588,13 +3590,14 @@ public class NewLefmCrackGrowthByGfem {
     this.subdivisionIntegration = subdivisionIntegration;
   }
 
-  public boolean isAsymptoticProblem() {
-    return asymptoticProblem;
+  public boolean isLins2019() {
+    return lins2019;
   }
 
-  public void setAsymptoticProblem(boolean asymptoticProblem) {
-    this.asymptoticProblem = asymptoticProblem;
+  public void setLins2019(boolean lins2019) {
+    this.lins2019 = lins2019;
   }
+
 
   // ## END GETTERS AND SETTERS #
 }
