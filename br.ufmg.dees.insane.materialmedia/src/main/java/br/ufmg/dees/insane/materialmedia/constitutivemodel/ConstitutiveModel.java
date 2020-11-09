@@ -509,7 +509,10 @@ public abstract class ConstitutiveModel {
     }
     if (SiDamageFirstInvariant.class.getSimpleName().equals(constModel)) {
         cm = new SiDamageFirstInvariant();
-      }
+    }
+    if (SiDamageBimodularBehavior.class.getSimpleName().equals(constModel)) {
+        cm = new SiDamageBimodularBehavior();
+    }		
     if (MonPFIsotropicConstModel.class.getSimpleName().equals(constModel)) {
       cm = new MonPFIsotropicConstModel();
     }

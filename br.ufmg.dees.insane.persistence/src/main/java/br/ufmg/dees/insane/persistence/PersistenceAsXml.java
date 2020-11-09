@@ -103,6 +103,7 @@ import br.ufmg.dees.insane.materialmedia.material.GeneralIsotropicDeviatoricVolu
 import br.ufmg.dees.insane.materialmedia.material.HawkinsBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
+import br.ufmg.dees.insane.materialmedia.material.LinearExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MaterialKeys;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMicropolarMaterial;
@@ -3819,8 +3820,43 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_MAX2, Double.parseDouble(text));
             }
-            
+     
             //livia end
+            
+         // Read "<E_lin_0 ...>" used in materials LinearExponentialDamageMaterial
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E_lin_0"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(LinearExponentialDamage.E_lin_0, Double.parseDouble(text));
+            }
+            
+         // Read "<Betha ...>" used in materials LinearExponentialDamageMaterial
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(LinearExponentialDamage.BETHA, Double.parseDouble(text));
+            }
+            
+         // Read "<Aph ...>" used in materials LinearExponentialDamageMaterial
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(LinearExponentialDamage.ALPHA, Double.parseDouble(text));
+            }
+            
+         // Read "<KAPPA_0 ...>" used in materials LinearExponentialDamageMaterial
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(LinearExponentialDamage.KAPPA_0, Double.parseDouble(text));
+            }
+            
+         // Read "<KAPPA_F ...>" used in materials LinearExponentialDamageMaterial
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_F"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(LinearExponentialDamage.KAPPA_F, Double.parseDouble(text));
+            }
             
             // Read "<HardeningLaw ...>" used in elastoplastic materials
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningLaw"));
