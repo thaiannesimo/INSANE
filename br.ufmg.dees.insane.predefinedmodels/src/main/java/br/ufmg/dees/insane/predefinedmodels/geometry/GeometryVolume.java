@@ -7,7 +7,6 @@ package br.ufmg.dees.insane.predefinedmodels.geometry;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.meshing.VolumeMeshing;
-
 import java.util.ArrayList;
 
 

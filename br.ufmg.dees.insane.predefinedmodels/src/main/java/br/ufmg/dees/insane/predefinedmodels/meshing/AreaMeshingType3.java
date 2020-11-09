@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
 
@@ -195,6 +196,14 @@ public class AreaMeshingType3 extends AreaMeshing {
             ((BemNode) n).setActive(active);
             if (!internal) {
               n.setNodeValues(Node.RESTRAINTS, surfaceGeometry.displacementPrescribed());
+            } else {
+              BooleanPointValues aux = new BooleanPointValues();    //@ inserida condição de restrição nula em ponto interno, para
+              aux.addPointValue(false);                             //@ tentar eliminar problema na extrapolação de valores para os
+              aux.addPointValue(false);                             //@ nós geométricos em elem. constantes (15out20)
+              if (surfaceGeometry.isSurface3d()) {
+                aux.addPointValue(false);
+              }
+              n.setNodeValues(Node.RESTRAINTS, aux);
             }
           }
 

@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import java.util.ArrayList;
 import java.util.Collections;
 
@@ -114,25 +115,32 @@ public class VolumeMeshing {
           BemNode nodeBem = new BemNode();
           nodeBem = null;
           //@ checa se coincide com algum nó existente, numa lista de nós possíveis, c/ tolerancia:
-          nodeBem = checkCoincidencePointAndNode(point, leftFace.getNodesList(), model, 0.001);
+          nodeBem = checkCoincidencePointAndNode(point, leftFace.getNodesList(), model, 0.0001);
           if (nodeBem == null) {
-            nodeBem = checkCoincidencePointAndNode(point, rightFace.getNodesList(), model, 0.001);
+            nodeBem = checkCoincidencePointAndNode(point, rightFace.getNodesList(), model, 0.0001);
             if (nodeBem == null) {
               nodeBem = checkCoincidencePointAndNode(point, bottonFace.getNodesList(), 
-                  model, 0.001);
+                  model, 0.0001);
               if (nodeBem == null) {
                 nodeBem = checkCoincidencePointAndNode(point, topFace.getNodesList(), 
-                    model, 0.001);
+                    model, 0.0001);
               }
             }
           }
  
-          //@ create a new node, if thera is not a node in this point
+          //@ create a new node, if there is not a node in this point
           if (nodeBem == null) {
             nodeBem = new BemNode(point);
             nodeBem.setLabel("" + nodesCount);
             nodesCount++;
             nodeBem.setInternal(true);
+            
+            BooleanPointValues aux = new BooleanPointValues();    //@ inserida condição de restrição nula em ponto interno, para
+            aux.addPointValue(false);                             //@ tentar eliminar problema na extrapolação de valores para os
+            aux.addPointValue(false);                             //@ nós geométricos em elem. constantes
+            aux.addPointValue(false);
+            nodeBem.setNodeValues(Node.RESTRAINTS, aux);
+            
             model.add(nodeBem);                           //@ insert the new node in the model
           } // -- end if
 
@@ -162,7 +170,7 @@ public class VolumeMeshing {
           if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {    //@ --- para quando for implementada célula com descontinuidade
             newCell = new BemElementWithEmbeddedDiscont();
           }
-          
+
           newCell.addNode(bemNodesOfVolume[i][j][k]);                 // 1st node
           newCell.addNode(bemNodesOfVolume[i + 1][j][k]);             // 2nd node
           newCell.addNode(bemNodesOfVolume[i + 1][j][k + 1]);         // 3rd node
@@ -171,9 +179,9 @@ public class VolumeMeshing {
           newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k]);         // 6th node
           newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k + 1]);     // 7th node
           newCell.addNode(bemNodesOfVolume[i][j + 1][k + 1]);         // 8th node
-
+          
           cellCount++;
-          newCell.setLabel("Cell" + cellCount);            // a label for each new cell
+          newCell.setLabel("C" + cellCount);            // a label for each new cell
           newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
           newCell.setAnalysisModel(model.getGlobalAnalysisModel());
           newCell.setProblemDriver(model.getProblemDriver());

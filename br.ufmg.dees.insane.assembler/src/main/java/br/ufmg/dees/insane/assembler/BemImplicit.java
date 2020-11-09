@@ -1270,7 +1270,7 @@ public class BemImplicit extends BemAssembler {
     BemModel model = ((BemModel) getModel());
     BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
 
-    ArrayList<BemElement> ccpElements = model.getNodeBoundaryElements(ccp);
+    ArrayList<BemElement> ccpElements = model.getNodeBoundaryElements(ccp);   //@ get boundary el. which share the given node
 
     assembleFirstBieFreeTerms(matrices, ccp, ccpElements);
     assembleSecondBieFreeTerms(matrices, ccp, ccpElements, pd.getSecondBieFormulationKey(ccp));
@@ -1859,7 +1859,7 @@ public class BemImplicit extends BemAssembler {
           }
         }
 
-        if (model.nodeActiveInitialField(bn)) {
+        if (model.nodeActiveInitialField(bn)) {   //@ verifies if the second variable field is to be controlled in the given node
           for (int j = 0; j < bn.getNodeValues(Node.DIVEQUATIONS).getSize(); j++) {
             nunBoundaryAndInternalDiv++;
             bn.getNodeValues(Node.DIVEQUATIONS).setPointValueAsInt(j, nunBoundaryAndInternalDiv);

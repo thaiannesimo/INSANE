@@ -71,12 +71,12 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
 
   private static double[] matMazParams0 = new double[] { 0.00011, 0.99, 1500.0 };
 
-  private static Double[] dispCtrlParameters = new Double[] { 5., 2., 0.051 };
+  private static Double[] dispCtrlParameters = new Double[] { 5., 2., 0.1 };    //@ { 5., 2., 0.051 }
 
-  private static int numberElementsSemiCircle = 2;
-  private static int numberElementsBase = 1;
-  private static int numberElementsHalfHeightRight = 1;
-  private static int numberElementsHalfHeightLeft = 1;
+  private static int numberElementsSemiCircle = 16;
+  private static int numberElementsBase = 8;
+  private static int numberElementsHalfHeightRight = 8;
+  private static int numberElementsHalfHeightLeft = 8;
 
   @Override
   public void setModelIdentification(BemModel model) {

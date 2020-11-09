@@ -61,9 +61,9 @@ public class SolverPreDefinedModel {
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
-  private static int threadsToAssembly = 8;
+  private static int threadsToAssembly = 8;  //@ default = 8
 
-  private static String material = MaterialSelector.M_MAZARS;
+  private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -77,7 +77,7 @@ public class SolverPreDefinedModel {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 100000;
+  private static int maxNumberOfIterations = 400;
   private static double convergenceTolerance = 1E-4;
   private static int convergenceType = 1;
 
@@ -102,8 +102,8 @@ public class SolverPreDefinedModel {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 59;
-  private static Integer numberOfStepsFinal = 59;
+  private static Integer numberOfStepsInitial = 100;
+  private static Integer numberOfStepsFinal = 100;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;

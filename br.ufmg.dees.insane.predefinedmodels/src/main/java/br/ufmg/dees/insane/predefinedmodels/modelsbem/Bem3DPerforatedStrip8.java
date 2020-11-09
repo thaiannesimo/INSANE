@@ -44,7 +44,9 @@ import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh3D;
+import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import java.util.ArrayList;
 
@@ -57,19 +59,26 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
   private static double dE = 70000.0;
   private static double dNu = 0.2;
+  private static double ft = 200.0;   // 2.0
+  private static double gf = 0.1;
+  private static double chLength = 40.0;
 
-  private static Double thickness = 0.5 * w;
-  private static Double radius = 2.5 * w;
-  private static Double halfbase = 2.5 * w;
-  private static Double halfheight = 9.0 * w;
+  private static Double thickness = 0.5 * w;      // 0.5 * w
+  private static Double radius = 5.0 * w;         // 2.5 * w
+  private static Double halfbase = 5.0 * w;       // 2.5 * w
+  private static Double halfheight = 18.0 * w;     // 9.0 * w
 
   private static Double q = 0.47 * 243.0;
 
-  private static int numberElementsHalfSemiCircle = 3;
-  private static int numberElementsBases = 3;
-  private static int numberElementsHalfHeights = 3;
-  private static int numberElementsThickness = 2;
+  private static double[] matVonParams0 = new double[] { 243.0, +0.032 * dE};    //{ 243.0, +0.032 * dE }
+  
+  private static Double[] dispCtrlParameters = new Double[] { 10., 2., 0.1 };  // {9., 2., 0.051}
 
+  private static int numberElementsHalfSemiCircle = 2;
+  private static int numberElementsBases = 2;
+  private static int numberElementsHalfHeights = 2;
+  private static int numberElementsThickness = 1;
+ 
   @Override
   public void setModelIdentification(BemModel model) {
 
@@ -98,11 +107,23 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       return true;
     }
-
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS)) {
+      MaterialSelector.setMazars(model, 0, dE, dNu, new double[] { 0.0001, 0.95, 10000.0, 1.0, 3000.0 });
+      return true;
+    }
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+      MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
+      return true;
+    }
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
+      double[] param = new double[] {(ft / Math.sqrt(dE)), 0.999, chLength * ft / (gf * Math.sqrt(dE))};
+      MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, param);
+      return true;
+    }
     return false;
-
   }
 
+  
   @Override
   public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
@@ -267,7 +288,6 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     //  ----------------------
     
     BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry, volumeGeometry);
-
     // -- This can be used instead, if no domain discretization is wanted
     //BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry);
 
@@ -292,4 +312,19 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
   }
 
+  
+  @Override
+  public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
+
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+      return true;
+    }
+
+    return false;
+
+  }
+  
+  
+  
 }
