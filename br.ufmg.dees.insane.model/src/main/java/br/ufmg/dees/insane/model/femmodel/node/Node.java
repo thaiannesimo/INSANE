@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.femmodel.node;
 
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
@@ -350,6 +351,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
   @SuppressWarnings("unchecked")
   public ArrayList<EnrichmentType> getArrayNodeValues(String key) {
     return (ArrayList<EnrichmentType>) this.nodeValues.get(key);
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<Element> getArrayNodeElementCloud(String key) { //new Livia
+    return (ArrayList<Element>) this.nodeValues.get(key);
   }
 
   /**

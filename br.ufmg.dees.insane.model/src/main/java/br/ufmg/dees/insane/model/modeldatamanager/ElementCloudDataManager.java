@@ -123,6 +123,7 @@ public class ElementCloudDataManager extends ModelDataManager {
 	    		 aux = aux + referenceElementList.get(i).getLabel() + " ;";
 	    	 }
 	    	 System.out.println("Node " + referenceNodeLabel + aux);
+	    	 referenceNode.setNodeValues(Node.ELEMENTS_LIST, referenceElementList);
 	    }
   }
 

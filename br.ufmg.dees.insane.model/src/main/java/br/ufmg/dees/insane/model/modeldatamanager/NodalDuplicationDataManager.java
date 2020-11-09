@@ -26,23 +26,21 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.localizationanalysis.CartesianParametrization;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import java.util.HashMap;
 import java.util.ListIterator;
 
 
 
 public class NodalDuplicationDataManager extends ModelDataManager {
 
-  private boolean isActive = false;
+  private boolean nodalDuplication = false;
+  
+  private double limitCrack;
   
   /**
    * The constructor of this class.
@@ -64,43 +62,53 @@ public class NodalDuplicationDataManager extends ModelDataManager {
 
   @Override
   public void compute() throws Exception {
-    // checking strain localization
-    ListIterator<Element> itElem = this.getModel().getElementsList().listIterator();
-    while (itElem.hasNext()) {
-      Element elm = itElem.next();
-      ListIterator<Degeneration> itDegen = elm.getDegenerations().listIterator();
-      while (itDegen.hasNext()) {
-        Degeneration degen = itDegen.next();
-        Material mat = degen.getMaterial();
-        AnalysisModel am = degen.getRepresentation().getAnalysisModel();
-        HashMap<Object, Object> cv = degen.getRepresentation().getConstitutiveVariables();
-        UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) degen.getRepresentation().getCm();
-             
-        Tensor tangentOperator = cm.mountCtTensor(am, mat, cv);
-
-        CartesianParametrization cp = new CartesianParametrization();
-
-        boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
-        if (incipientWeakDiscontinuity) {
-          //System.out.println("Localização detectada!!");
-          // System.out.println("Passo: "+stepCount);
-          // System.out.println("Elemento: " + elm.getLabel());
-          // System.out.println("Ponto de integração: " + degen.getLabel());
-          // System.out.println("Direção normal à superfície de descontinuidade: " + cp.getSurfaceDirection());
-          degen.setDiscontinuitySurface("DISCONTINUITY_SURFACE", cp.getSurfaceDirection());
-          // System.out.println("Direção normal à superfície de descontinuidade:
-          // "+cp.getAuxDirection());
-        }
+    //finding the elements that a specific node belong
+    ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
+    while (nodeList.hasNext()) {
+      Node referenceNode = nodeList.next();
+      String referenceNodeLabel = referenceNode.getLabel();
+      double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+      if (phaseField >= this.getLimitCrack()) {
+        Node newNode = (Node) referenceNode.clone();
+        newNode.setLabel(referenceNodeLabel+"'");
+        /*ElementNode newElementNode = new ElementNode(newNode);
+        newElementNode.setElementNodeValues(newNode.getNodeValues());*/
+        ListIterator<Element> referenceElementList = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_LIST).listIterator();
+        //int sizeElementList = 0;
+         while (referenceElementList.hasNext()) {
+           Element currentElm = referenceElementList.next();
+           IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
+           if(barycenter.getX() > referenceNode.getX()) {
+             ListIterator<ElementNode> currentElementNodes = currentElm.getIncidence().listIterator();
+             int i = 0;
+             while (currentElementNodes.hasNext()) {
+                ElementNode currentNode = currentElementNodes.next();
+                String currentNodeLabel = currentNode.getLabel();
+                if (currentNodeLabel.equals(referenceNodeLabel)) {
+                  currentElm.getIncidence().set(i, (ElementNode) newNode);//here I need to set an elementNode, not a not (cast is not enough)
+                }
+                i = i + 1;  
+             }
+           }
+         }
       }
     }
   }
 
-  public boolean isActive() {
-    return isActive;
+  public boolean isNodalDuplication() {
+    return nodalDuplication;
   }
 
-  public void setActive(boolean isActive) {
-    this.isActive = isActive;
+  public void setNodalDuplication(boolean nodalDuplication) {
+    this.nodalDuplication = nodalDuplication;
+  }
+
+  public double getLimitCrack() {
+    return limitCrack;
+  }
+
+  public void setLimitCrack(double limitCrack) {
+    this.limitCrack = limitCrack;
   }
 
 }

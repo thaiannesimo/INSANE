@@ -26,9 +26,10 @@
 
 package br.ufmg.dees.insane.model.femmodel;
 
-import java.io.Serializable;
-
 import br.ufmg.dees.insane.model.modeldatamanager.ElementCloudDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.NodalDuplicationDataManager;
+
+import java.io.Serializable;
 
 /**
  * A class representing a NonLocal FEM model.
@@ -42,6 +43,7 @@ public class DiscreteCrackFemModel extends FemModel implements Serializable {
   private static final long serialVersionUID = 1L;
 
   private ElementCloudDataManager elementCloud;
+  private NodalDuplicationDataManager nodalDuplication;
 
   /**
    * (non-Javadoc).
@@ -55,6 +57,14 @@ public class DiscreteCrackFemModel extends FemModel implements Serializable {
     this.setElementCloud(elementCloud);
     this.getElementCloud().init();
   }
+  
+  @Override
+  public void update() throws Exception {
+    super.update();
+    nodalDuplication = new NodalDuplicationDataManager(this);
+    this.setNodalDuplication(nodalDuplication);
+    this.getNodalDuplication().compute();   
+  }
 
 public ElementCloudDataManager getElementCloud() {
 	return elementCloud;
@@ -63,6 +73,16 @@ public ElementCloudDataManager getElementCloud() {
 public void setElementCloud(ElementCloudDataManager elementCloud) {
 	this.elementCloud = elementCloud;
 }
+
+public NodalDuplicationDataManager getNodalDuplication() {
+  return nodalDuplication;
+}
+
+public void setNodalDuplication(NodalDuplicationDataManager nodalDuplication) {
+  this.nodalDuplication = nodalDuplication;
+}
+
+
 
   
 
