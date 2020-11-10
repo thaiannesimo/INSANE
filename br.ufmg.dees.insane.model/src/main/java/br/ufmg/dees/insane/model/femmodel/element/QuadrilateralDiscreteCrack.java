@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.SiDamage2;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
@@ -51,5 +52,15 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
       aPoint.getNodeValues().put(ElementNode.NODAL_DEGENERATION, degeneration);
     }
   }
+  
+  public void update() {
+    super.update();
+    Iterator<ElementNode> iterator = this.getIncidence().iterator();
+    while (iterator.hasNext()) {
+      ElementNode aPoint = iterator.next();
+      PrescribedDegeneration dg = (PrescribedDegeneration)aPoint.getElementNodeValues().get(ElementNode.NODAL_DEGENERATION);
+      boolean isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SiDamage2.IS_CRACK);
+    }
+        }
   
 }
