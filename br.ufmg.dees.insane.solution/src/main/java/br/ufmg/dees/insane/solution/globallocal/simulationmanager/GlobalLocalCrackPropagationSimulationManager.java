@@ -293,6 +293,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0).setLins2019(true);
     }
     
+    
+    ((GFemModel) globalModel).setEnergyNormErrorEstimation(true);
+    
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);

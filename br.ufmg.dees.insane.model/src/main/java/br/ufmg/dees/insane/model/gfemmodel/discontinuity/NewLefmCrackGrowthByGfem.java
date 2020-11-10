@@ -1098,42 +1098,6 @@ public class NewLefmCrackGrowthByGfem {
 
     }
 
-    // ArrayList<Node> nodesList = this.model.getNodesList();
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(8));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(10));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(12));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(9));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(11));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(13));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(26));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(27));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(28));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(36));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(37));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(38));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(39));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(40));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(47));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(48));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(49));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(50));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(51));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(58));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(59));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(60));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(61));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(62));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(69));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(70));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(71));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(72));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(73));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(80));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(81));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(82));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(83));
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(nodesList.get(84));
-
   }
 
   /**
@@ -3597,7 +3561,6 @@ public class NewLefmCrackGrowthByGfem {
   public void setLins2019(boolean lins2019) {
     this.lins2019 = lins2019;
   }
-
 
   // ## END GETTERS AND SETTERS #
 }

@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.HeatTransferAxisymmetric;
-import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Hexahedral;
@@ -40,7 +39,6 @@ import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
@@ -1107,7 +1105,6 @@ public abstract class EquivalentNodalValue {
 
     double theta = polarCoordinates.get(1);
 
-    // theta = theta - theta0;
     if (theta > Math.PI) {
       theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
@@ -1160,7 +1157,6 @@ public abstract class EquivalentNodalValue {
 
     double theta = polarCoordinates.get(1);
 
-    // theta = theta - theta0;
     if (theta > Math.PI) {
       theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
@@ -1269,7 +1265,6 @@ public abstract class EquivalentNodalValue {
    * (0,1).
    * 
    * @author Gabriela Fonseca
-   * 
    * @return
    */
   private IVector getNormal() {

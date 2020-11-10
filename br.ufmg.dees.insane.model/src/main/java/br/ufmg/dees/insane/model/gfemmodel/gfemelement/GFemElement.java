@@ -27,7 +27,6 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
-import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -135,9 +134,16 @@ public class GFemElement extends ParametricElement {
   private int d;
 
   /**
-   * True to impose the asymptotic solution of modes I and II. \ GMF
+   * True to impose the asymptotic solution. \ GMF
    */
   private boolean asymptoticProblemBoundaryConditions;
+  
+  /**
+   * The key informing the estimated error by the ZZ-BD /GMF.
+   */
+  public static final String ERROR_ZZBD = "ERROR_ZZBD";
+  
+  
 
   /**
    * Return the Internal Variables in a provided point.

@@ -89,6 +89,13 @@ public class GFemModel extends FemModel {
    * Necessary for Kappa calculation (global-local analysis)
    */
   private int sizeOfGlobalXu;
+  
+  /**
+   * True to estimate the error in energt norm /GMF.
+   */
+  private boolean energyNormErrorEstimation;
+  
+  
 
   /**
    * getEnrichList.
@@ -533,5 +540,15 @@ public class GFemModel extends FemModel {
   public void setSizeOFGlobalXu(int sizeOFGlobalXu) {
     this.sizeOfGlobalXu = sizeOFGlobalXu;
   }
+
+  public boolean isEnergyNormErrorEstimation() {
+    return energyNormErrorEstimation;
+  }
+
+  public void setEnergyNormErrorEstimation(boolean energyNormErrorEstimation) {
+    this.energyNormErrorEstimation = energyNormErrorEstimation;
+  }
+
+
 
 }
