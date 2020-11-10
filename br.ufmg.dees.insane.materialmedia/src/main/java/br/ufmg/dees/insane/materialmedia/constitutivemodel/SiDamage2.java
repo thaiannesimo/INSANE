@@ -56,7 +56,7 @@ public class SiDamage2 extends ScalarDamageConstitutiveModel implements Serializ
 
   @Override
   public String getLabel() {
-    return "SiDamage2";
+    return this.getClass().getSimpleName();
   }
 
   @Override
@@ -267,6 +267,7 @@ public class SiDamage2 extends ScalarDamageConstitutiveModel implements Serializ
 
     previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, 0.0);
     previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
+    previous.put(ScalarDamageConstitutiveModel.IS_CRACK, false);
 
     cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIv, nIv));
     cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, new IMatrix(nIv, nIv));
@@ -277,6 +278,7 @@ public class SiDamage2 extends ScalarDamageConstitutiveModel implements Serializ
 
     cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, 0.0);
     cv.put(ScalarDamageConstitutiveModel.KAPPA, k0);
+    cv.put(ScalarDamageConstitutiveModel.IS_CRACK, false);
   }
 
   @Override

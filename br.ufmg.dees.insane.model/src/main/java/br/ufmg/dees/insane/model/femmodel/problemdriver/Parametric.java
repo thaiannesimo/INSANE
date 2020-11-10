@@ -250,8 +250,6 @@ public class Parametric extends SolidMech {
     AnalysisModel analysisModel = e.getAnalysisModel();
     Shape shape = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-  
-        
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();

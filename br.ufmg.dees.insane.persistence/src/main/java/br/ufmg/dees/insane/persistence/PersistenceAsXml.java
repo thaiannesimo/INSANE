@@ -195,6 +195,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Layer;
 import br.ufmg.dees.insane.model.femmodel.element.NodalIntegrationCell;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralCell;
+import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralDiscreteCrack;
 import br.ufmg.dees.insane.model.femmodel.element.ReinforcedElement;
 import br.ufmg.dees.insane.model.femmodel.element.ReinforcedLayer;
 import br.ufmg.dees.insane.model.femmodel.element.TriangularCell;
@@ -13082,7 +13083,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               auxShape = auxElm;
               auxElm = elm.getClass().getSuperclass().getSimpleName();
             }
-            String s = elm.getClass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
+            
+            String s = "";
+            if(elm instanceof QuadrilateralDiscreteCrack) {
+              s = elm.getClass().getSuperclass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
+            } else {
+              s = elm.getClass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
+            }
+            
+            
             if (model instanceof BemModel && ((BemElement) elm).isInternal()) {
               s = elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" + "." + auxShape;
             }

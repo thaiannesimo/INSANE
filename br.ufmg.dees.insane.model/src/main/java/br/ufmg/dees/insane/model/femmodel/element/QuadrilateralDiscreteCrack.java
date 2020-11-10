@@ -5,11 +5,11 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
-import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
 
@@ -23,7 +23,7 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
     ListIterator<ElementNode> ndgs = this.getIncidence().listIterator();
     while (ndgs.hasNext()) {
       ElementNode node = ndgs.next();
-      Degeneration dgn = (Degeneration)node.getNodeValues().get(ElementNode.NODAL_DEGENERATION);
+      Degeneration dgn = (Degeneration)node.getElementNodeValues().get(ElementNode.NODAL_DEGENERATION);
       dgn.init();
       dgn.getRepresentation().getConstitutiveVariables().put(Degeneration.NODAL_DEGENERATION, true);
     }
@@ -49,7 +49,7 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
       degeneration.setRepresentation(representation);
       degeneration.setMaterial(this.getDegenerations().get(0).getMaterial());
       degeneration.setLabel("ND-" + aPoint.getLabel());
-      aPoint.getNodeValues().put(ElementNode.NODAL_DEGENERATION, degeneration);
+      aPoint.getElementNodeValues().put(ElementNode.NODAL_DEGENERATION, degeneration);
     }
   }
   
@@ -58,9 +58,22 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
     Iterator<ElementNode> iterator = this.getIncidence().iterator();
     while (iterator.hasNext()) {
       ElementNode aPoint = iterator.next();
-      PrescribedDegeneration dg = (PrescribedDegeneration)aPoint.getElementNodeValues().get(ElementNode.NODAL_DEGENERATION);
+      PrescribedDegeneration dg = (PrescribedDegeneration) aPoint.getElementNodeValues().get(ElementNode.NODAL_DEGENERATION);
       boolean isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SiDamage2.IS_CRACK);
+      
+      
+      if(isCrack) {
+        
+        Node newnode = new Node();
+        newnode.setNodeValues((HashMap<String, Object>)aPoint.getNode().getNodeValues().clone());
+        
+        
+      }
+      
+      
+      
+      
     }
-        }
-  
+  }
+
 }
