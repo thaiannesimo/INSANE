@@ -48,19 +48,12 @@ public class BH1 extends BH8 implements SubElementable, Serializable {
     double[] n8 = natCoords.getColumn(7).toDoubleArray();
     double[] cp = { 0.0, 0.0, 0.0 };
 
-    elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n5, n6, n7, n8 });    // original version
+    elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n5, n6, n7, n8 });
     elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n1, n4, n3, n2 });
     elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n2, n3, n7, n6 });  
     elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n1, n5, n8, n4 });  
     elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n3, n4, n8, n7 });  
     elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n1, n2, n6, n5 });
-    
-//    elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n5, n6, n7, n8 });    // original version
-//    elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n4, n3, n2, n1 });
-//    elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n3, n7, n6, n2 });  
-//    elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n5, n8, n4, n1 });  
-//    elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n8, n7, n3, n4 });  
-//    elmsNaturalCoords.add(new double[][] { cp, cp, cp, cp, n2, n6, n5, n1 });  
     
     return elmsNaturalCoords;
 

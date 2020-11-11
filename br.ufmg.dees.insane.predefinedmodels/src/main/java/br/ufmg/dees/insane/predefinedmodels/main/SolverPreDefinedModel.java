@@ -57,13 +57,13 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_3D_RECTANGULAR_STRIP_8;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_RECTANGULAR_STRIP_4;
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
   private static int threadsToAssembly = 8;  //@ default = 8
 
-  private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
+  private static String material = MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -116,7 +116,7 @@ public class SolverPreDefinedModel {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.LINEAR;
+  private static String shapeType2D = ShapeTypeSelector.CONSTANT;
   private static String shapeType3D = ShapeTypeSelector.CONSTANT;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
@@ -1322,7 +1322,9 @@ public class SolverPreDefinedModel {
 
     BEM_CSDA_PETERSSON1981,
     BEM_CSDA_ARREAINGRAFFEA1982,
-    BEM_CSDA_SHI2000
+    BEM_CSDA_SHI2000,
+    BEM_CSDA_RECTANGULAR_STRIP_4,
+    BEM_CSDA_3D_RECTANGULAR_STRIP_8
 
   }
 
