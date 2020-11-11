@@ -82,67 +82,63 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.solveGlobalProblem();
     sendMessage();
 
-    // long startTime = System.currentTimeMillis();
-    //
-    // // Solution considering a fixed local problem:
-    // if (!this.isAdaptiveLocalModel()) {
-    // this.execute2();
-    //
-    // // Solution considering an adaptive local problem:
-    // } else {
-    //
-    // // Defines the initial crack tip(s) used to build the first local
-    // problem:
-    //
-    // this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
-    // this.listOfLastPoints.add(this.getInitialSecondPoint());
-    //
-    // this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
-    // this.listOfFirstPoints.add(this.getInitialFirstPoint());
-    //
-    // // LOOP OVER CRACK PROPAGATION STEPS
-    //
-    // for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps();
-    // stepNumber++) {
-    //
-    // this.allkI.clear();
-    // this.allkII.clear();
-    //
-    // long parcialStartTime = System.currentTimeMillis();
-    //
-    // this.stepNumber = stepNumber;
-    // this.cycleNumber = 0;
-    //
-    // System.out.println("\n---------------------------------------------");
-    // System.out.println("---- Crack Propagation Step Number " + (stepNumber +
-    // 1) + " ----");
-    // System.out.println("---------------------------------------------");
-    //
-    // // The initial global problem is solved only in the first step of crack
-    // // propagation.
-    // if (stepNumber == 0) {
-    //
-    // this.solveGlobalProblem();
-    // sendMessage();
-    //
-    // }
-    //
-    // // Solves the Global-Local Cycles (until kI convergence):
-    // this.solveGlobalLocalCycles();
-    //
-    // // Prepares the solution for the next propagation step:
-    // this.afterLastCycle();
-    //
-    // long parcialEndTime = System.currentTimeMillis();
-    // System.out.println("\n Time of Step " + (this.stepNumber + 1) + " (s) = "
-    // + (parcialEndTime - parcialStartTime) / 1000);
-    //
-    // }
-    //
-    // long endTime = System.currentTimeMillis();
-    //
-    // System.out.println("\nTotal time (s) = " + (endTime - startTime) / 1000);
-    // }
+    long startTime = System.currentTimeMillis();
+
+    // Solution considering a fixed local problem:
+    if (!this.isAdaptiveLocalModel()) {
+      this.execute2();
+
+      // Solution considering an adaptive local problem:
+    } else {
+
+      // Defines the initial crack tip(s) used to build the first local problem:
+
+      this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
+      this.listOfLastPoints.add(this.getInitialSecondPoint());
+
+      this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
+      this.listOfFirstPoints.add(this.getInitialFirstPoint());
+
+      // LOOP OVER CRACK PROPAGATION STEPS
+
+      for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
+
+        this.allkI.clear();
+        this.allkII.clear();
+
+        long parcialStartTime = System.currentTimeMillis();
+
+        this.stepNumber = stepNumber;
+        this.cycleNumber = 0;
+
+        System.out.println("\n---------------------------------------------");
+        System.out.println("---- Crack Propagation Step Number " + (stepNumber + 1) + " ----");
+        System.out.println("---------------------------------------------");
+
+        // The initial global problem is solved only in the first step of crack
+        // propagation.
+        if (stepNumber == 0) {
+
+          this.solveGlobalProblem();
+          sendMessage();
+
+        }
+
+        // Solves the Global-Local Cycles (until kI convergence):
+        this.solveGlobalLocalCycles();
+
+        // Prepares the solution for the next propagation step:
+        this.afterLastCycle();
+
+        long parcialEndTime = System.currentTimeMillis();
+        System.out.println("\n Time of Step " + (this.stepNumber + 1) + " (s) = " + (parcialEndTime - parcialStartTime) / 1000);
+
+      }
+
+      long endTime = System.currentTimeMillis();
+
+      System.out.println("\nTotal time (s) = " + (endTime - startTime) / 1000);
+    }
   }
 
   /**
@@ -286,16 +282,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.setUpGlobalProblem();
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
-    
-    // PROBLEMA ASSINTÓTICO
 
-    if(!((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().isEmpty()) {
-    ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0).setLins2019(true);
-    }
-    
-    
-    ((GFemModel) globalModel).setEnergyNormErrorEstimation(true);
-    
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
@@ -303,31 +290,37 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     globalSolution.setSolverType(this.getGlobalSolverType());
 
+//    // PROBLEMA ASSINTÓTICO
+//    this.setImposeAsymptoticSolution(true);
+//    if (!((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().isEmpty()) {
+//      ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0).setLins2019(true);
+//    }
+//
+//    // ERROR ESTIMATION:
+//    ((GFemModel) globalModel).setEnergyNormErrorEstimation(true);
+
     try {
 
       globalSolution.execute();
-      ArrayList<NewLefmCrackGrowthByGfem> allCracks = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack();
-
-      if (!allCracks.isEmpty()) {
-        NewLefmCrackGrowthByGfem crack = allCracks.get(0);
-
-        crack.calculateStressIntensityFactors();
-
-        // For simplicity, the sifs of the second crack tip will be used for the
-        // convergence analysis
-        // (even for double crack tip):
-        ArrayList<Double> sifs = crack.getSifsSecondCrackTip();
-        System.out.println("KI= " + sifs.get(0));
-        System.out.println("KII= " + sifs.get(1));
-
-      }
+//      ArrayList<NewLefmCrackGrowthByGfem> allCracks = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack();
+//
+//      if (!allCracks.isEmpty()) {
+//        NewLefmCrackGrowthByGfem crack = allCracks.get(0);
+//
+//        crack.calculateStressIntensityFactors();
+//
+//        // For simplicity, the sifs of the second crack tip will be used for the
+//        // convergence analysis
+//        // (even for double crack tip):
+//        ArrayList<Double> sifs = crack.getSifsSecondCrackTip();
+//        System.out.println("KI= " + sifs.get(0));
+//        System.out.println("KII= " + sifs.get(1));
+//
+//      }
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
-      // GFemAssemblerSparse ass = new GFemAssemblerSparse();
-      // ass.setModel(globalModel);
-
-      ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
-      zz.calculateError();
+//      ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
+//      zz.calculateError();
 
     } catch (Exception e) {
       e.printStackTrace();

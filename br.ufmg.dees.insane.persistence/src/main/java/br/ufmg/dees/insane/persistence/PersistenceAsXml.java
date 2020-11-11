@@ -11073,7 +11073,22 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
           // Creating elements "pathPoint"
-          allPoints = discontinuity.getAllPoints();
+          
+          // GMF BEGIN
+          if(!discontinuity.isLins2019()) {
+            allPoints = discontinuity.getAllPoints();
+          }
+          else {
+            IPoint3d p1 = new IPoint3d(0.0, 0.5, 0.0);
+            IPoint3d p2 = new IPoint3d(0.5, 0.5, 0.0);
+            
+            ArrayList<IPoint3d> allPointsAux =  new  ArrayList<IPoint3d>(2);
+            allPointsAux.add(p1);
+            allPointsAux.add(p2);
+            allPoints = allPointsAux;
+          }
+          
+          // GMF END
           if (allPoints != null) {
             OMElement elmPathPoint;
             for (int i = 0; i < allPoints.size(); i++) {
@@ -13758,27 +13773,27 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
           // GMF BEGIN
           
-          if(model instanceof GFemModel ) {
-            
-            if(((GFemModel) model).isEnergyNormErrorEstimation()) {
-
-          // Creating element "ErrorZZBD"
-          OMElement estimatedError = fac.createOMElement("EstimatedError", omNs);
-
-          OMElement zzBd = fac.createOMElement("ZZBD", omNs);
-
-          fmt.applyPattern("0.000000000E00"); // rps
-          
-          double error = (Double) elm.getElementValues(GFemElement.ERROR_ZZBD);
-          zzBd.addChild(fac.createOMText(String.valueOf(fmt.format(error))));
-
-          estimatedError.addChild(zzBd);
-          
-          elmElement.addChild(estimatedError);
-
-          // GMF END
-          }
-          }
+//          if(model instanceof GFemModel ) {
+//            
+//            if(((GFemModel) model).isEnergyNormErrorEstimation()) {
+//
+//          // Creating element "ErrorZZBD"
+////          OMElement estimatedError = fac.createOMElement("EstimatedError", omNs);
+////
+////          OMElement zzBd = fac.createOMElement("ZZBD", omNs);
+////
+////          fmt.applyPattern("0.000000000E00"); // rps
+////          
+////          double error = (Double) elm.getElementValues(GFemElement.ERROR_ZZBD);
+////          zzBd.addChild(fac.createOMText(String.valueOf(fmt.format(error))));
+////
+////          estimatedError.addChild(zzBd);
+////          
+////          elmElement.addChild(estimatedError);
+//
+//          // GMF END
+//          }
+//          }
 
         }
       } // End of creating elements "Element"

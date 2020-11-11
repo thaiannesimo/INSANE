@@ -15,7 +15,7 @@ public class GfemPropagationPersistence {
   static String glsmType = "GfemCrackPropagation";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\bu_ca\\OneDrive\\Documents\\Mestrado UFMG\\Insane\\Exemplos\\Dissertação\\Com Propagação - Gabriela\\Ex9 Kink GfemPropagation NUMINT";
+  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\ArquivoEntrada";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -66,47 +66,12 @@ public class GfemPropagationPersistence {
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
-    simulationManager.setGlobalSolverType(1);
+    simulationManager.setGlobalSolverType(201);
 
-    // Crack Propagation
+    // PROBLEMA ASSINTÓTICO:
+    simulationManager.setImposeAsymptoticSolution(true);
 
-    simulationManager.setEvaluationModel("Local");
-
-    String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
-    this.simulationManager.setDiscontinuityType(discontinuityType);
-
-    String label = "D1";
-    this.simulationManager.setDiscontinuityLabel(label);
-
-    IPoint3d firstPoint = new IPoint3d(7.0, 8.0, 0.0);
-    this.simulationManager.setInitialFirstPoint(firstPoint);
-
-    double firstTheta = 3.14159265358;
-
-    this.simulationManager.setInitialFirstTheta(firstTheta);
-
-    IPoint3d secondPoint = new IPoint3d(5.0, 8.0, 0.0);
-    this.simulationManager.setInitialSecondPoint(secondPoint);
-
-    double secondTheta = 3.14159265358;
-    this.simulationManager.setInitialSecondTheta(secondTheta);
-
-    int fracModes = 4;
-    this.simulationManager.setFracModes(fracModes);
-
-    double interactIntegRadiusMultiplier = 2.0;
-    this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
-
-    int singleOrDoubleCrackTip = 1;
-    this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
-
-    double crackIncrement = 0.5;
-    this.simulationManager.setCrackIncrement(crackIncrement);
-
-    int crackPropagationSteps = 1;
-    this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
-
-  } // end setUp
+  }
 
   /**
    * testGlobalLocalLinearWithHeterogeneity.

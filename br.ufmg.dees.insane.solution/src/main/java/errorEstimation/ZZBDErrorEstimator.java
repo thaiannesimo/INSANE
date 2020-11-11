@@ -185,6 +185,82 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Printing the time spent in error calculation:
     long endTime = System.currentTimeMillis();
     System.out.printf("\nTotal time for error calculation: " + (endTime - startTime) + " ms \n");
+
+//    int a = 575;
+//    int col1 = 0;
+//    for (int i = a; i < (a + 12); i++) {
+//      System.out.println("0 " + col1 + " " + this.getEnergyNormError((GFemElement) this.model.getElementsList().get(i)));
+//      col1++;
+//    }
+//
+//    a += 40;
+//    int col2 = 0;
+//    for (int i = a; i < (a + 12); i++) {
+//      System.out.println("1 " + col2 + " " + this.getEnergyNormError((GFemElement) this.model.getElementsList().get(i)));
+//      col2++;
+//    }
+//    a += 40;
+//    int col3 = 0;
+//    for (int i = a; i < (a + 12); i++) {
+//      System.out.println("2 " + col3 + " " + this.getEnergyNormError((GFemElement) this.model.getElementsList().get(i)));
+//      col3++;
+//    }
+//    a += 40;
+//    int col4 = 0;
+//    for (int i = a; i < (a + 12); i++) {
+//      System.out.println("3 " + col4 + " " + this.getEnergyNormError((GFemElement) this.model.getElementsList().get(i)));
+//      col4++;
+//    }
+//    a += 40;
+//    int col5 = 0;
+//    for (int i = a; i < (a + 12); i++) {
+//      System.out.println("4 " + col5 + " " + this.getEnergyNormError((GFemElement) this.model.getElementsList().get(i)));
+//      col5++;
+//    }
+//    a += 40;
+//    int col6 = 0;
+//    for (int i = a; i < (a + 12); i++) {
+//      System.out.println("5 " + col6 + " " + this.getEnergyNormError((GFemElement) this.model.getElementsList().get(i)));
+//      col6++;
+//    }
+//
+//    a += 40;
+//    int col7 = 0;
+//    for (int i = a; i < (a + 12); i++) {
+//      System.out.println("6 " + col7 + " " + this.getEnergyNormError((GFemElement) this.model.getElementsList().get(i)));
+//      col7++;
+//    }
+//    a += 40;
+//    int col8 = 0;
+//    for (int i = a; i < (a + 12); i++) {
+//      System.out.println("7 " + col8 + " " + this.getEnergyNormError((GFemElement) this.model.getElementsList().get(i)));
+//      col8++;
+//    }
+//    a += 40;
+//    int col9 = 0;
+//    for (int i = a; i < (a + 12); i++) {
+//      System.out.println("8 " + col9 + " " + this.getEnergyNormError((GFemElement) this.model.getElementsList().get(i)));
+//      col9++;
+//    }
+//    a += 40;
+//    int col10 = 0;
+//    for (int i = a; i < (a + 12); i++) {
+//      System.out.println("9 " + col10 + " " + this.getEnergyNormError((GFemElement) this.model.getElementsList().get(i)));
+//      col10++;
+//    }
+//    a += 40;
+//    int col11 = 0;
+//    for (int i = a; i < (a + 12); i++) {
+//      System.out.println("10 " + col11 + " " + this.getEnergyNormError((GFemElement) this.model.getElementsList().get(i)));
+//      col11++;
+//    }
+//
+//    a += 40;
+//    int col12 = 0;
+//    for (int i = a; i < (a + 12); i++) {
+//      System.out.println("11 " + col12 + " " + this.getEnergyNormError((GFemElement) this.model.getElementsList().get(i)));
+//      col12++;
+//    }
   }
 
   /**
@@ -237,9 +313,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       double e = this.getEnergyNormError((GFemElement) element);
 
-      // Printing the error in each element:
-      // System.out.println("\n Error in element " + element.getLabel() + " = "
-      // + e);
+//       Printing the error in each element:
+//       System.out.println("Error in element " + element.getLabel() + " = "
+//       + e);
 
       double e2 = Math.pow(e, 2);
 
@@ -345,7 +421,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
 
     double energyNormError = Math.sqrt(energyError);
-    
+
     element.setElementValues(GFemElement.ERROR_ZZBD, energyNormError);
 
     return energyNormError;

@@ -15,8 +15,9 @@ import java.util.ArrayList;
 
 /**
  * A class representing branch functions (functions with a singularity at r=0).
- * See "Error estimation for crack simulations using the XFEM" by Prange et al
- * (2012).
+ * "Efficient and Accurate Stress Recovery Procedure and A-Posteriori Error
+ * Estimator for the Stable Generalized/Extended Finite Element Method" by Lins,
+ * Proença and Duarte (2019).
  * 
  * @author Gabriela Fonseca
  * @since October 2020
@@ -84,7 +85,8 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     double theta = polarCoordinates.get(1);
 
-//    theta = theta - this.theta0;
+    
+    //Correcting theta: necessary due to Java's sin and cos functions.
     if (theta > Math.PI) {
       theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
@@ -99,14 +101,13 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     ArrayList<Double> polarCoordinatesNode = this.getPolarCoordinates(coordinatesNode);
 
     double rNode = polarCoordinatesNode.get(0);
-    double oldRnode = 0.0;
 
-    if (rNode == 0.0) { //Para não dar NaN
+    if (rNode == 0.0) { // Avoiding NaN
       rNode = 1E-9;
     }
     double thetaNode = polarCoordinatesNode.get(1);
 
-//    thetaNode = thetaNode - this.theta0;
+    // thetaNode = thetaNode - this.theta0;
     if (thetaNode > Math.PI) {
       thetaNode = thetaNode - 2.0 * Math.PI;
     } else if (thetaNode < (-Math.PI)) {
@@ -152,18 +153,17 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     double aux_yy = sigma_yy;
     double aux_xy = sigma_xy;
 
-      if (sigma_xx_Node != 0) {
-        aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
-      }
+    if (sigma_xx_Node != 0) {
+      aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
+    }
 
-      if (sigma_yy_Node != 0) {
-        aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
-      }
+    if (sigma_yy_Node != 0) {
+      aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
+    }
 
-      if (sigma_xy_Node != 0) {
-        aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
-      }
-
+    if (sigma_xy_Node != 0) {
+      aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
+    }
 
     // Setting the vector with the g functions:
     g1.setElement(0, aux_xx);
@@ -195,7 +195,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     double theta = polarCoordinates.get(1);
 
-//    theta = theta - this.theta0;
+    // theta = theta - this.theta0;
     if (theta > Math.PI) {
       theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
@@ -210,14 +210,13 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     ArrayList<Double> polarCoordinatesNode = this.getPolarCoordinates(coordinatesNode);
 
     double rNode = polarCoordinatesNode.get(0);
-    double oldRnode = 0.0;
 
     if (rNode == 0.0) {
-      rNode = 1E-9;
+      rNode = 1E-9; // Avoiding NaN
     }
     double thetaNode = polarCoordinatesNode.get(1);
 
-//    thetaNode = thetaNode - this.theta0;
+    // thetaNode = thetaNode - this.theta0;
     if (thetaNode > Math.PI) {
       thetaNode = thetaNode - 2.0 * Math.PI;
     } else if (thetaNode < (-Math.PI)) {
@@ -259,17 +258,17 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     double aux_yy = sigma_yy;
     double aux_xy = sigma_xy;
 
-      if (sigma_xx_Node != 0) {
-        aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
-      }
+    if (sigma_xx_Node != 0) {
+      aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
+    }
 
-      if (sigma_yy_Node != 0) {
-        aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
-      }
+    if (sigma_yy_Node != 0) {
+      aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
+    }
 
-      if (sigma_xy_Node != 0) {
-        aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
-      }
+    if (sigma_xy_Node != 0) {
+      aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
+    }
     // Setting the vector with the g functions:
     g2.setElement(0, aux_xx);
     g2.setElement(1, aux_yy);
@@ -287,7 +286,7 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
   }
 
   /**
-   * Returns the polar coordinates of the vector. See Appendix A of the phd
+   * Returns the polar coordinates of the point. See Appendix A of the phd
    * thesis of Rafael Marques Lins.
    * 
    * @author Gabriela Fonseca
@@ -323,7 +322,8 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
 
     }
 
-    // Correcting theta in the 3rd and 4th quadrants:
+    // Correcting theta in the 3rd and 4th quadrants: necessary due to Java's
+    // "acos" function.
 
     if (xp < 0 & yp < 0) { // 3rd quadrant
 
