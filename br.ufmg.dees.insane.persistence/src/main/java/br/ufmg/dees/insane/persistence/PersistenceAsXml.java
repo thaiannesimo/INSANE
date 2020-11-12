@@ -4486,6 +4486,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               ((GranularMaterial) mat).setMatrixMaterial(model.getMaterial(text));
             }
+            
+            if (mat instanceof GranularMaterial) {
+              ((GranularMaterial) mat).generateGranularStructure();
+            }
 
             model.add(mat);
           } // end of read each Material

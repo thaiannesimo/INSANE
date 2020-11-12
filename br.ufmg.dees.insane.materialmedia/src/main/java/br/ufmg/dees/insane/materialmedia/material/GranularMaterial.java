@@ -107,6 +107,8 @@ public class GranularMaterial extends Material {
    * @param particleFraction Volume fraction of particles
    * @param distributionFactor Defines the minimum thickness of the mortar film between two particles
    * @param particleType Particle type (e.g. spherical or irregular/polygonal)
+   * @param particleMaterial Particle material
+   * @param matrixMaterial Matrix material
    */
   public GranularMaterial(double rveSize, String distributionType, String mappingType, double minSieveSize,
       double maxSieveSize, double elementSize, double fullerExp, double particleFraction, double distributionFactor,
@@ -130,120 +132,261 @@ public class GranularMaterial extends Material {
     this.setParticleMaterial(particleMaterial);
     this.setMatrixMaterial(matrixMaterial);
 
+    this.generateGranularStructure();
+  }
+
+  /**
+   * This method constructs the granular half-edge data structure and associates each face with its specific material 
+   */
+  public void generateGranularStructure() {
+    
     // constructing the granular data structure
     this.granularDataStructure = MesostructureFactory.generateMesostructure(rveSize, distributionType, mappingType,
         minSieveSize, maxSieveSize, elementSize, fullerExp, particleFraction, distributionFactor, particleType);
-    
+
     // setting the materials to the faces
     for (Face face : granularDataStructure.getFacesList()) {
-      if ((boolean) face.getValues().get(MesoModelTags.IS_PARTICLE)) {
-        face.setValue(MesoModelTags.AGGREGATE, particleMaterial);
-      } else {
+      try {
+        if ((boolean) face.getValues().get(MesoModelTags.IS_PARTICLE)) {
+          face.setValue(MesoModelTags.AGGREGATE, particleMaterial);
+        }
+      } catch (Exception e) {
         face.setValue(MesoModelTags.MATRIX, matrixMaterial);
       }
     }
   }
-
+  
+  
+  /**
+   * Return the Half-edge Data Structure that stores the planar division of the mesostructure.
+   * 
+   * @return the Half-edge Data Structure
+   */
   public HalfEdgeDataStructure getGranularDataStructure() {
     return granularDataStructure;
   }
 
+  /**
+   * Set the Half-edge Data Structure that stores the planar division of the mesostructure.
+   * 
+   * @param granularDataStructure the Half-edge Data Structure
+   */
   public void setGranularDataStructure(HalfEdgeDataStructure granularDataStructure) {
     this.granularDataStructure = granularDataStructure;
   }
 
+  /**
+   * Return the RVE size.
+   * 
+   * @return the RVE size
+   */
   public double getRveSize() {
     return rveSize;
   }
 
+  /**
+   * Set the RVE size.
+   * 
+   * @param rveSize The RVE size
+   */
   public void setRveSize(double rveSize) {
     this.rveSize = rveSize;
   }
 
+  /**
+   * Return the particles distribution type (e.g. continuous or prescribed).
+   * 
+   * @return The distribution type
+   */
   public String getDistributionType() {
     return distributionType;
   }
 
+  /**
+   * Set the particles distribution type (e.g. continuous or prescribed).
+   * 
+   * @param distributionType The distribution type
+   */
   public void setDistributionType(String distributionType) {
     this.distributionType = distributionType;
   }
 
+  /**
+   * Return the mapping type for the generation of the RVE mesh ("Transfinite" or "Random").
+   * 
+   * @return The mapping type
+   */
   public String getMappingType() {
     return mappingType;
   }
 
+  /**
+   * Set the mapping type for the generation of the RVE mesh ("Transfinite" or "Random").
+   * 
+   * @param mappingType The mapping type
+   */
   public void setMappingType(String mappingType) {
     this.mappingType = mappingType;
   }
 
+  /**
+   * Return the minimum sieve size for the distribution of the particles.
+   * 
+   * @return The minimum sieve size
+   */
   public double getMinSieveSize() {
     return minSieveSize;
   }
 
+  /**
+   * Set the minimum sieve size for the distribution of the particles.
+   * 
+   * @param minSieveSize The minimum sieve size
+   */
   public void setMinSieveSize(double minSieveSize) {
     this.minSieveSize = minSieveSize;
   }
 
+  /**
+   * Return the maximum sieve size for the distribution of the particles.
+   * 
+   * @return The maximum sieve size
+   */
   public double getMaxSieveSize() {
     return maxSieveSize;
   }
 
+  /**
+   * Set the maximum sieve size for the distribution of the particles.
+   *  
+   * @param maxSieveSize The maximum sieve size 
+   */
   public void setMaxSieveSize(double maxSieveSize) {
     this.maxSieveSize = maxSieveSize;
   }
 
+  /**
+   * Return the element size for the definition of the RVE mesh.
+   *  
+   * @return The element size
+   */
   public double getElementSize() {
     return elementSize;
   }
 
+  /**
+   * Set the element size for the definition of the RVE mesh
+   * 
+   * @param elementSize The element size
+   */
   public void setElementSize(double elementSize) {
     this.elementSize = elementSize;
   }
 
+  /**
+   * Return the <i>n</i> exponent in Fuller equation of gradation.
+   * 
+   * @return The Fuller exponent
+   */
   public double getFullerExp() {
     return fullerExp;
   }
 
+  /**
+   * Set the <i>n</i> exponent in Fuller equation of gradation.
+   * 
+   * @param fullerExp The Fuller exponent
+   */
   public void setFullerExp(double fullerExp) {
     this.fullerExp = fullerExp;
   }
 
+  /**
+   * Return the volume fraction of particles.
+   * 
+   * @return The particle fraction
+   */
   public double getParticleFraction() {
     return particleFraction;
   }
 
+  /**
+   * Set the volume fraction of particles.
+   * 
+   * @param particleFraction The particle fraction
+   */
   public void setParticleFraction(double particleFraction) {
     this.particleFraction = particleFraction;
   }
 
+  /**
+   * Return the distribution factor that defines the minimum thickness of the mortar film between two particles.
+   * 
+   * @return The distribution factor
+   */
   public double getDistributionFactor() {
     return distributionFactor;
   }
 
+  /**
+   * Set the distribution factor that defines the minimum thickness of the mortar film between two particles.
+   * 
+   * @param distributionFactor The distribution factor
+   */
   public void setDistributionFactor(double distributionFactor) {
     this.distributionFactor = distributionFactor;
   }
 
+  /**
+   * Return the particle type (e.g. spherical or irregular/polygonal).
+   * 
+   * @return The particle type
+   */
   public String getParticleType() {
     return particleType;
   }
 
+  /**
+   * Set the particle type (e.g. spherical or irregular/polygonal).
+   * 
+   * @param particleType The particle type
+   */
   public void setParticleType(String particleType) {
     this.particleType = particleType;
   }
   
+  /**
+   * Return the particle material.
+   * 
+   * @return The particle material
+   */
   public Material getParticleMaterial() {
     return particleMaterial;
   }
 
+  /**
+   * Set the particle material.
+   * 
+   * @param particleMaterial The material particle
+   */
   public void setParticleMaterial(Material particleMaterial) {
     this.particleMaterial = particleMaterial;
   }
 
+  /**
+   * Return the matrix material.
+   * 
+   * @return The matrix material
+   */
   public Material getMatrixMaterial() {
     return matrixMaterial;
   }
 
+  /**
+   * Set the matrix material.
+   * 
+   * @param matrixMaterial The matrix material
+   */
   public void setMatrixMaterial(Material matrixMaterial) {
     this.matrixMaterial = matrixMaterial;
   }
