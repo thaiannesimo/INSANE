@@ -6,6 +6,7 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
 
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaInitialStrainLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaLoad;
@@ -26,6 +27,7 @@ import br.ufmg.dees.insane.model.igamodel.load.ElementLineLoadIga;
 import br.ufmg.dees.insane.model.igamodel.model.IgaModel;
 import br.ufmg.dees.insane.model.igamodel.node.IgaControlPoint;
 import br.ufmg.dees.insane.model.igamodel.shape.NurbsBasis1D;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -91,6 +93,14 @@ public class IgaAssembler extends FemAssembler {
 	        }
 	      }
 	    }
+	    
+      /*
+       * if
+       * (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model
+       * .PENALTY_METHOD)) { kr.add(this.getCpm());
+       * System.out.println("kr (Penalty) condition number = " +
+       * kr.cond2norm()); }
+       */
 	    
     // Adding stiffness related with penalty method
     /*double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
@@ -587,6 +597,47 @@ public class IgaAssembler extends FemAssembler {
       }
 
     }
+  }
+  
+  /**
+   * Returns the matrix C from Penalty method. This matrix is not reduced
+   * because the length of Xu is the same length of X for Mesh Free Models with
+   * Penalty Factor. This method loop over the list of Essential Boundary
+   * Elements.
+   * 
+   * @return The matrix C from Penalty method.
+   * @throws Exception An exception can be thrown
+   */
+  protected IMatrix getCpm() throws Exception {
+    double penaltyFactor = ((IgaModel) this.getModel()).getPenaltyParameter();
+
+    IMatrix kpm = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    
+    // ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+    ListIterator<Element> elements = ((IgaModel) this.getModel()).getElementsList().listIterator();
+    while (elements.hasNext()) {
+  
+
+  //  while (boundaryElements.hasNext()) {
+    //  Element element = boundaryElements.next();
+      
+      Element element = elements.next();
+      int nDof = element.getNumberOfDegreesOfFreedom();
+      int[] redEquations = this.getElementEquations(element);
+      IMatrix cpm = element.getCpm();
+      for (int i = 0; i < nDof; i++) {
+        int a = redEquations[i];
+        for (int j = 0; j < nDof; j++) {
+          int b = redEquations[j];
+          if (a > 0 && b > 0) {
+            kpm.setElement(a - 1, b - 1, kpm.getElement(a - 1, b - 1) + cpm.getElement(i, j));
+          }
+        }
+      }
+    }
+    kpm.scale(penaltyFactor);
+    kpm.write("M Penalty");
+    return kpm;
   }
   
 

@@ -560,6 +560,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillMfreeNodesListFromFile(fileName);
       fillPenaltyParameterFromFile(fileName);
     }
+    
+    
+    // Karla doutorado inicio
+    if (model instanceof IgaModel) {
+      fillPenaltyParameterFromFile(fileName);
+    }
+    
+    //Karla doutorado fim
+    
+    
     fillMaterialsListFromFile(fileName);
     fillDegenerationListFromFile(fileName);
     fillElementsListFromFile(fileName);
@@ -588,6 +598,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillVoronoiFromFile(fileName);
       fillVoronoiCellPostProcessorFromFile(fileName);
     }
+    
+    //Karla doutorado
+    if (model instanceof IgaModel) {
+      fillRestraintsFromFile(fileName);
+    }
+    //Karla doutorado fim
 
     if (model instanceof GFemModel) {
       fillDiscontinuityByGfemListFromFile(fileName);
@@ -6761,6 +6777,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (model instanceof MfreeModel) {
               ((MfreeModel) model).add(restraint);
             }
+            
+            //Karla doutorado inicio
+            if (model instanceof IgaModel) {
+              ((IgaModel) model).add(restraint);
+            }
+            
+            //Karla doutorado fim
           } // end of each Restraint
         } // end of while (LoadingListIter.hasNext())
       } // end of RestraintsListElement
@@ -7175,6 +7198,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (model instanceof MfreeModel) {
           ((MfreeModel) model).setPenaltyParameter(penaltyParameter);
         }
+        
+        //Karla doutorado
+        if (model instanceof IgaModel) {
+          ((IgaModel) model).setPenaltyParameter(penaltyParameter);
+        }
+        //Karla doutorado fim
 
       }
     } catch (Exception e) {

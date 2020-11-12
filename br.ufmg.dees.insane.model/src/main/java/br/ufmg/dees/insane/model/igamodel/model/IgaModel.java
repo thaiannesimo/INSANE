@@ -68,7 +68,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 /**
  * A class representing a IGA model.
  * 
- * @author Karla Santos, Felício Barros
+ * @author Karla Santos, Felï¿½cio Barros
  * @since June 2020, last modified June 2020
  **/
 
@@ -221,6 +221,10 @@ public class IgaModel extends FemModel {
 						}
 					
 				} //end if
+				if (poly == 1 & b < m) {
+	        a = b;
+	        b = b + 1;
+	      }
 			} // end while
 			return c;
 		} // end method
@@ -230,7 +234,7 @@ public class IgaModel extends FemModel {
 			int poly=this.getPoly();
 			IVector knotVectorY = this.getKnotVectorY();
 			
-			int m = knotVectorX.getSize();
+			int m = knotVectorY.getSize();
 			int a = poly+1;
 			int b = a+1;
 			int nb = 1;
@@ -314,6 +318,10 @@ public class IgaModel extends FemModel {
 						}
 					
 				} //end if
+				if (poly == 1 & b < m) {
+	        a = b;
+	        b = b + 1;
+	      }
 			} // end while
 			return c;
 		} // end method
