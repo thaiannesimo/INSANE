@@ -772,7 +772,7 @@ public interface Assembler {
               case SuiteSparse:
                 return new NonLocalPhaseFieldFemAssemblerSparse();
               default:
-                return new PhaseFieldFemAssembler(); //need to change
+                return new NonLocalPhaseFieldFemAssembler(); 
             }
                     
           }
