@@ -38,36 +38,46 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
  * This class represents the following numerical treatment type of random
  * particles distribution geometries:
  * 
- * <p>NON-CONFORM MESH 2 (MULTIPHASE ELEMENT APPROACH): On the initial inputed
+ * <p>
+ * NON-CONFORM MESH 2 (MULTIPHASE ELEMENT APPROACH): On the initial inputed
  * mesh, the particles geometries are superimposed and to each integration point
  * a specific material (dgn) is appointed, depending on where this point lies
  * (whether it is inside a particle or whether it lies outside the particles).
  * 
- * <p>The mesh should be fine enough to capture the geometries of the particles.
+ * <p>
+ * The mesh should be fine enough to capture the geometries of the particles and
+ * the minimum size of the particle should be greater than the smallest face
+ * (each face will only have one dgn).
  * 
- * <p>Ex.: dgn4 of Elem1 and dgn1 of Elem2 will receive material properties of
- * the particles. <br>
+ * <p>
+ * Ex.: dgn1 of Face3 will receive a key informing that it contains a particle.
+ * <br>
  * 
  * <pre>
  *  
  *    |y 
- *    |     Elem1           Elem2
- *   \4---------------3---------------6 ---> p
- *   \|       _______ |               | --->
- *   \| dgn2  \ dgn4 ||  dgn2    dgn4 | --->
- *   \|        \____/ |  _____        | --->
- *   \|               | /     \       | --->
- *   \| dgn1    dgn3  | \dgn1 /  dgn3 | --->
- *   \|               |  \___/        | --->
- *   \1---------------2---------------5 ---> __x
+ *    |     Face3           Face4
+ *   \7---------------8---------------9 ---> p
+ *   \|   ____________|__             | --->               
+ *   \|  |  dgn1      |  |   dgn1     | --->               
+ *   \|  |            |  |            | --->
+ *   \4--\------------5--|------------6 --->                
+ *   \|   \___________|_/             | --->
+ *   \|     dgn1      |     dgn1      | --->
+ *   \|               |               | --->
+ *   \1---------------2---------------3 ---> __x
+ *          Face1           Face2
  * </pre>
  * 
- * @author Humberto Monteiro
+ * @author Humberto Monteiro, adapted by Pamela Nogueira
  *
  */
 public class NonConformMeshMultiphaseElementTreatTypeSetuper implements HeterogeneitySetuper {
   
+  /** The number of faces that contain particles. */
   private int numberOfFacesWithParticles = 0;
+  
+  /** The number of faces in the mesostructure. */
   private int numberOfFaces;
   
   /** A list of placed particles. */
@@ -78,21 +88,14 @@ public class NonConformMeshMultiphaseElementTreatTypeSetuper implements Heteroge
   private long endTime;
 
   /**
-   * Checks whether a element integration point (degeneration) is inside a
-   * particle or not; if it is, the method replaces the inputed degeneration by
-   * the one related to the particle.
+   * Checks whether a element integration point is inside a particle or not; if
+   * it is, the method adds to the face a key to its hashmap informing that it
+   * contains a particle.
    * 
-   * <p>The Setuper acts after the Model initialization (which creates all the
-   * elements integration points - dgn). So in order to maintain Insane data
-   * flow and as the degeneration already are created and initialized (with its
-   * Representation set, etc.), it's necessary to 'reset' the degenerations to
-   * the Model ones and then initialize the elements again; (Assembler.init() ->
-   * Model.init() -> Element.init() -> Degeneration.init()).
-   * 
-   * @param numericalModel The numerical model used to solve the problem.
+   * @param heds The halfedge data structure that contains the mesh of the mesostructure.
    * @param dataManager The particle data manager with the particles info.
    * 
-   * @author Humberto Monteiro
+   * @author Humberto Monteiro, adapted by Pamela Nogueira
    */
   public void setUp(HalfEdgeDataStructure heds, ParticleDataManager pdm) {
 
@@ -114,20 +117,18 @@ public class NonConformMeshMultiphaseElementTreatTypeSetuper implements Heteroge
   } // end setUp
 
   /**
-   * Checks whether a element integration point (degeneration) is inside a
-   * particle or not; if it is, replaces the inputed degeneration by the one
-   * related to the particle.
+   * Checks whether a element integration point is inside a particle or not; if
+   * it is, adds a key to the hashmap of the face informing that it contains a
+   * particle.
    * 
-   * <p>"Auxiliary method extracted just for better reading of the code."
+   * <p>
+   * "Auxiliary method extracted just for better reading of the code."
    * 
-   * @param numericalModel The numerical model used to solve the problem.
+   * @param hedsThe halfedge data structure that contains the mesh of the mesostructure.
    * @param dataManager The particle data manager with the particles info.
-   * @param element The current element in
-   *        setUpNonConformMeshMultiphaseElementApproach.
-   * @param elementDegenerations A clone of degenerations list
-   *        [element.getDegenerations()].
+   * @param face The current face
    * 
-   * @author Humberto Monteiro
+   * @author Humberto Monteiro, adapted by Pamela Nogueira
    */
   private void addStringParticleToFaceInMultiphaseApproach(HalfEdgeDataStructure heds, ParticleDataManager dataManager,
       Face face) {
@@ -159,44 +160,6 @@ public class NonConformMeshMultiphaseElementTreatTypeSetuper implements Heteroge
   } // end changeParticleDegenerationInMultiphaseApproach
 
   /**
-   * 'Resets' the degenerations which were not modified by the incidence of a
-   * particle (matrix degenerations = related to the matrix phase).
-   * 
-   * <p>"Auxiliary method extracted just for better reading of the code."
-   * 
-   * @param numericalModel The numerical model used to solve the problem.
-   * @param dataManager The particle data manager with the particles info.
-   * @param elementDegenerations A clone of degenerations list
-   *        [element.getDegenerations()].
-   * 
-   * @author Humberto Monteiro
-   */
-//  private void resetMatrixDegenerationsInMultiphaseApproach(Model numericalModel, ParticleDataManager dataManager,
-//      ArrayList<Degeneration> elementDegenerations) {
-//
-//    for (int i = 0; i < elementDegenerations.size(); i++) {
-//
-//      Degeneration dgn = elementDegenerations.get(i);
-//
-//      if (dgn.getRepresentation() != null) {
-//
-//        // Getting the matrix dgn name from the 'dataManager'; 1st label
-//        String matrixDgnLabel = dataManager.getDegenerationLabels().get(0);
-//
-//        // Getting the particle degeneration object from 'numericalModel'
-//        Degeneration matrixDgn = numericalModel.getDegeneration(matrixDgnLabel);
-//
-//        // Replacing the initiated degeneration by the correct model one
-//        elementDegenerations.remove(dgn);
-//        elementDegenerations.add(i, matrixDgn);
-//
-//      } // end if
-//
-//    } // end for each dgn (matrix)
-//
-//  } // end resetMatrixDegenerationsInMultiphaseApproach
-
-  /**
    * Checks whether a point is inside a particle or not.
    * 
    * @param point A point.
@@ -220,32 +183,6 @@ public class NonConformMeshMultiphaseElementTreatTypeSetuper implements Heteroge
     return isInsideParticle;
   }
 
-  /**
-   * 'Inits' an element.
-   * 
-   * <p>This method is equivalent to the init() method of the superclass
-   * Element. The Setuper needs the superclass routine, instead of the
-   * specializations.
-   * 
-   * @see Element
-   * 
-   * @param element An element
-   * 
-   * @author Humberto Monteiro
-   */
-//  private void initElement(Element element) {
-//    element.initDegenerations();
-//    ListIterator<Degeneration> dgs = element.getDegenerations().listIterator();
-//    while (dgs.hasNext()) {
-//      Degeneration dgn = dgs.next();
-//      dgn.init();
-//    }
-//    element.setDofLabels();
-//    element.setElementGlobalIndexes();
-//    element.setProblemDriver();
-//  }
-  
-  
   /**
    * Prints a summary of the set up process.
    */
@@ -278,26 +215,56 @@ public class NonConformMeshMultiphaseElementTreatTypeSetuper implements Heteroge
 
   }
 
+  /**
+   * Return the number of faces in this mesostructure that contain particles.
+   * 
+   * @return The number of faces with particles
+   */
   public int getNumberOfFacesWithParticles() {
     return numberOfFacesWithParticles;
   }
 
+  /**
+   * Set the number of faces in this mesostructure that contain particles.
+   *  
+   * @param numberOfFacesWithParticles The number of faces with particles
+   */
   public void setNumberOfFacesWithParticles(int numberOfFacesWithParticles) {
     this.numberOfFacesWithParticles = numberOfFacesWithParticles;
   }
 
+  /**
+   * Return the list that contains the faces that contain particles.
+   * 
+   * @return The list of faces with particles
+   */
   public ArrayList<Face> getFacesList() {
     return facesWithParticleList;
   }
 
+  /**
+   * Set the list that contains the faces that contain particles.
+   * 
+   * @param facesList The list of faces with particles
+   */
   public void setFacesList(ArrayList<Face> facesList) {
     this.facesWithParticleList = facesList;
   }
 
+  /**
+   * Return the number of faces of the mesotructure mesh (half-edge data structure).
+   * 
+   * @return The number of faces
+   */
   public int getNumberOfFaces() {
     return numberOfFaces;
   }
 
+  /**
+   * Set the number of faces of the mesotructure mesh (half-edge data structure).
+   * 
+   * @param numberOfFaces The number of faces
+   */
   public void setNumberOfFaces(int numberOfFaces) {
     this.numberOfFaces = numberOfFaces;
   }

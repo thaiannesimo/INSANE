@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * materials in which two phases are distinguished (heterogeneity and matrix), 
  * like concrete (coarse aggregate + cementitious matrix).
  * 
- * @author Humberto Monteiro
+ * @author Humberto Monteiro, adapted by Pamela Nogueira
  * 
  */
 public abstract class Particle {

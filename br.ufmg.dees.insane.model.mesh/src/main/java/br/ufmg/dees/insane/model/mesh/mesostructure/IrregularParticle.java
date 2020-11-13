@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
 /**
  * This class represents an irregular particle.
  * 
- * @author Humberto Monteiro
+ * @author Humberto Monteiro, adapted by Pamela Nogueira
  *
  */
 public class IrregularParticle extends Particle {

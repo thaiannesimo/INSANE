@@ -39,22 +39,24 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * This class represents a data manager for random particle distributions. It
- * pre-processes the input data and provides the Model with the particle
- * distribution information needed. The class uses a stochastic heuristic
- * algorithm (take-and-place algorithm) to create and position particles inside
- * a domain, one-by-one.
+ * pre-processes the input data and provides the particle distribution
+ * information needed. The class uses a stochastic heuristic algorithm
+ * (take-and-place algorithm) to create and position particles inside a domain,
+ * one-by-one.
  * 
- * <p>References:
- * 
- * <p>Wang, Z., Kwan, A. and Chan, H., 1999. ‘Mesoscopic study of concrete i:
+ * <p>
+ * References:
+ * <p>
+ * Wang, Z., Kwan, A. and Chan, H., 1999. ‘Mesoscopic study of concrete i:
  * generation of random aggregate structure and finite element mesh’. Computers
  * & Structures, vol. 70(5), pp. 533-544.
  * 
- * <p>Wriggers, P. and Moftah, S., 2006. ‘Mesoscale models for concrete:
+ * <p>
+ * Wriggers, P. and Moftah, S., 2006. ‘Mesoscale models for concrete:
  * Homogenization and damage behavior’. Finite Elements in Analysis and Design,
  * vol. 42(7), pp. 623-636.
  * 
- * @author Humberto Monteiro
+ * @author Humberto Monteiro, adapted by Pamela Nogueira
  *
  */
 public class ParticleDataManager {
@@ -81,8 +83,6 @@ public class ParticleDataManager {
   private ArrayList<Double> prescribedPercentage;
 
   // Common parameters
-  /** The numerical model id. */
-  private String numericalModel;
 
   /** The numerical treatment type id. */
   private String numericalTreatType;
@@ -176,7 +176,6 @@ public class ParticleDataManager {
     ArrayList<Double> gradingInterval = getGradingInterval();
 
     // TWO DIMENSIONAL PROBLEM
-   // if (this.getModel().getGlobalAnalysisModel() instanceof Plane) {
 
       // # BEGIN TAKE PROCESS #
       double remainingArea = 0;
@@ -363,15 +362,7 @@ public class ParticleDataManager {
       // For the summary
       leftArea = remainingArea;
       area = domainArea;
-
-      // Three dimensional problem
-      // TODO 3D case
-      // } else if (this.getModel().getGlobalAnalysisModel() instanceof Solid) {
-      //
-      // } // end else if 3D problem
-
-    //} // end if 2D or 3D check
-
+      
   }
 
   /**
@@ -478,10 +469,6 @@ public class ParticleDataManager {
     return gradingInterval;
   }
 
-  // TODO alterar getPassingPercentage: passar distributionType e
-  // currentSieveSize
-  // e dentro do método fazer o devido tratamento
-  // !!acho que vou deixar assim mesmo!!
   /**
    * Returns the passing percentage of particles through a sieve size.
    * 'Continuous' granulometric curve.
@@ -758,24 +745,6 @@ public class ParticleDataManager {
    */
   public void setMinSieveSize(double minSieveSize) {
     this.minSieveSize = minSieveSize;
-  }
-
-  /**
-   * Returns the numerical model id which would be used to solve the problem.
-   * 
-   * @return The numerical model id.
-   */
-  public String getNumericalModelId() {
-    return numericalModel;
-  }
-
-  /**
-   * Sets the numerical model id which would be used to solve the problem.
-   * 
-   * @param numericalModel A numerical model id.
-   */
-  public void setNumericalModelId(String numericalModel) {
-    this.numericalModel = numericalModel;
   }
 
   /**

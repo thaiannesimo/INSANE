@@ -50,17 +50,19 @@ public class MesostructureFactory {
     
 
   /**
-   * @param rveSize
-   * @param distributionType
-   * @param mappingType
-   * @param minSieveSize
-   * @param maxSieveSize
-   * @param elementSize
-   * @param fullerExp
-   * @param particleFraction
-   * @param distributionFactor
-   * @param particleType
-   * @return
+   * Method that generates the mesostructure of a heterogeneous material.
+   * 
+   * @param rveSize RVE (representative volume element) size
+   * @param distributionType Particles distribution type (e.g. continuous or prescribed)
+   * @param mappingType Mapping type for the generation of the RVE mesh ("Transfinite" or "Random")
+   * @param minSieveSize Minimum sieve size for the distribution of the particles
+   * @param maxSieveSize Maximum sieve size for the distribution of the particles
+   * @param elementSize Element size for the definition of the RVE mesh
+   * @param fullerExp <i>n</i> exponent in Fuller equation of gradation
+   * @param particleFraction Volume fraction of particles
+   * @param distributionFactor Defines the minimum thickness of the mortar film between two particles
+   * @param particleType Particle type (e.g. spherical or irregular/polygonal)
+   * @return The mesostructure half-edge data structure
    */
   public static HalfEdgeDataStructure generateMesostructure(double rveSize, String distributionType, String mappingType, double minSieveSize, 
       double maxSieveSize, double elementSize, double fullerExp, double particleFraction, double distributionFactor, String particleType) {
@@ -136,7 +138,6 @@ public class MesostructureFactory {
     
     NonConformMeshMultiphaseElementTreatTypeSetuper setuper = new NonConformMeshMultiphaseElementTreatTypeSetuper();
     setuper.setUp(heds, pdm);
-    
     
     return heds;
     

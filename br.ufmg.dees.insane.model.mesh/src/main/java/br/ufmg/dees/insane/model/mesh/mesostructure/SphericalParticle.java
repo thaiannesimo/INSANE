@@ -112,14 +112,6 @@ public class SphericalParticle extends Particle {
       }
     }
 
-    // //test
-    // String print = "";
-    // for (IPoint3d iPoint3d : discretizedShape) {
-    // print += iPoint3d.getX() + ", " + iPoint3d.getY() + ";\n";
-    // }
-    // print += "];";
-    // System.out.println(print);
-
     return discretizedShape;
   }
 

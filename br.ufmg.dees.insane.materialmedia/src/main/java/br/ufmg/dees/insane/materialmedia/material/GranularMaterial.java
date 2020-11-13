@@ -156,7 +156,6 @@ public class GranularMaterial extends Material {
     }
   }
   
-  
   /**
    * Return the Half-edge Data Structure that stores the planar division of the mesostructure.
    * 
@@ -402,9 +401,5 @@ public class GranularMaterial extends Material {
     // TODO Auto-generated method stub
     return false;
   }
-
-  
-
-
 
 }

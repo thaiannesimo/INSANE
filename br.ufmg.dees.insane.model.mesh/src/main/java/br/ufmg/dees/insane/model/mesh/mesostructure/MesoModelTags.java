@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.mesh.mesostructure;
 /**
  * Class of constants/tags used in mesostructuremodel package.
  * 
- * @author Humberto Monteiro
+ * @author Humberto Monteiro, adapted by Pamela Nogueira
  *
  */
 public interface MesoModelTags {

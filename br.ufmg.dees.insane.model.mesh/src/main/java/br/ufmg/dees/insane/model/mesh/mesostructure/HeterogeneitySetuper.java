@@ -41,17 +41,16 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
  * to implement this interface. Multiple strategies to introduce the particles 
  * information are possible and should be implemented inside the setup() context.
  * 
- * @author Humberto Monteiro
+ * @author Humberto Monteiro, adapted by Pamela Nogueira
  *
  */
 public interface HeterogeneitySetuper {
-  
+
   /**
-   * This method sets-up the numerical model with some pre-process information 
-   * (ex: the geometrical info. of a random distribution of particles. It performs 
-   * the communication between a numerical  model (FemModel, GfemModel, MfreeModel etc.)
-   * and the mesostructureModel, represented by a distribution of particles made 
-   * by its dataManager)
+   * This method sets-up the half-edge data structure with some pre-process
+   * information. It performs the communication between a half-edge data
+   * structure, which contains the discretization of the RVE, and the
+   * mesostructure distribution of particles made by its dataManager.
    */
   public void setUp(HalfEdgeDataStructure heds, ParticleDataManager pdm);
 
