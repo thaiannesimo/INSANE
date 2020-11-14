@@ -166,6 +166,7 @@ import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonCoupled;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
@@ -604,6 +605,8 @@ public abstract class Persistence extends Observable implements Observer {
           step = new MfreeStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
           step = new StandardNewtonRaphsonMls();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonCoupled")) {
+          step = new StandardNewtonRaphsonCoupled();
         } else {
           throw new Exception("Invalid Step Class");
         }
@@ -667,7 +670,7 @@ public abstract class Persistence extends Observable implements Observer {
         } else {
           step.setLoadFactorMultiplier(1.0);
         }
-
+        
         ((StaticEquilibriumPath) solution).setStep(step);
       } // end of reading step
 

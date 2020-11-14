@@ -225,65 +225,76 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   
   private void fillSubstituteDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
-    //Create the half edge data structure
-    this.createHalfEdgeDataStructure(omElement, ns);
-    
-    //Instance of DataModelPersistence for store the informations about the meshfree region
-    this.createMeshfreeModel(omElement, ns);
-    
-    //Set the meshfree model in discrete model
-    this.setDiscreteModel(this.dataModelPersistence.getDataManager().getDiscreteModel());
-    
-    //Setting the geometric model into the discrete model
-    this.getDiscreteModel().setDomainTopologies(domainTopologies);
-    
-    System.out.println("Loading the discrete model");
-    //Fill the supporte node selection
-    OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
-    this.fillSupportNodeSelection(elmDiscreteModelParameters, ns);
-    
-    //Clear the node list created in data model persistence
-    this.getDiscreteModel().getNodesList().clear();
-    
-    //Fill the replacement information (element list or region)
-    this.fillReplacementInformationFromFile(omElement, ns);
+    if (!(elmDiscreteModel == null)) {
+      System.out.println("Loading the discrete model");
+      //Read the model type
+      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
 
-    //Fill the nodes list
-    this.fillNodesListFromFile(elmDiscreteModel, ns);
+      //Model instance
+      this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
+    
+      //Create the half edge data structure
+      this.createHalfEdgeDataStructure(omElement, ns);
+      
+      //Instance of DataModelPersistence for store the informations about the meshfree region
+      this.createMeshfreeModel(omElement, ns);
+      
+      //Set the meshfree model in discrete model
+      this.setDiscreteModel(this.dataModelPersistence.getDataManager().getDiscreteModel());
+      
+      //Setting the geometric model into the discrete model
+      this.getDiscreteModel().setDomainTopologies(domainTopologies);
+      
+      System.out.println("Loading the discrete model");
+      //Fill the supporte node selection
+      OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
+      this.fillSupportNodeSelection(elmDiscreteModelParameters, ns);
+      
+      //Clear the node list created in data model persistence
+      this.getDiscreteModel().getNodesList().clear();
+      
+      //Fill the replacement information (element list or region)
+      this.fillReplacementInformationFromFile(omElement, ns);
+  
+      //Fill the nodes list
+      this.fillNodesListFromFile(elmDiscreteModel, ns);
+    }
   }
   
   private void fillLocalizationDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
-    System.out.println("Loading the discrete model");
-    //Read the model type
-    String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
-  
-    //Model instance
-    this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
-
-    //Create the half edge data structure
-    this.createHalfEdgeDataStructure(omElement, ns);
-    ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFemHeds(this.domainTopologies.get("1"));
-      //this.createMeshfreeModel(omElement, ns);
-//      ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy());
-  //  ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(new NsPim2dStrategy());
-  
-    //Fill the discrete model parameters
-    this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
-
-    //Fill the meshfree model parameters
-    this.fillMeshfreeModelParametersFromFile(elmDiscreteModel, ns);
+    if (!(elmDiscreteModel == null)) {
+      System.out.println("Loading the discrete model");
+      //Read the model type
+      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
     
-    //Fill the nodes list
-    this.fillNodesListFromFile(elmDiscreteModel, ns);
+      //Model instance
+      this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
   
-    ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setDomainTopologies(new HashMap<String, HalfEdgeDataStructure>());
-
-    // setting the localization analysis in the model
-    LocalizationAnalysisDataManager localizationDm = null;
-    localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
-    localizationDm.setActive(isLocalization);
-    this.getDiscreteModel().setLocalizationDataManager(localizationDm);
+      //Create the half edge data structure
+      this.createHalfEdgeDataStructure(omElement, ns);
+      ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFemHeds(this.domainTopologies.get("1"));
+        //this.createMeshfreeModel(omElement, ns);
+  //      ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy());
+    //  ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(new NsPim2dStrategy());
+    
+      //Fill the discrete model parameters
+      this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
+  
+      //Fill the meshfree model parameters
+      this.fillMeshfreeModelParametersFromFile(elmDiscreteModel, ns);
+      
+      //Fill the nodes list
+      this.fillNodesListFromFile(elmDiscreteModel, ns);
+    
+      ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setDomainTopologies(new HashMap<String, HalfEdgeDataStructure>());
+  
+      // setting the localization analysis in the model
+      LocalizationAnalysisDataManager localizationDm = null;
+      localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
+      localizationDm.setActive(isLocalization);
+      this.getDiscreteModel().setLocalizationDataManager(localizationDm);
+    }
   }
   
   /**

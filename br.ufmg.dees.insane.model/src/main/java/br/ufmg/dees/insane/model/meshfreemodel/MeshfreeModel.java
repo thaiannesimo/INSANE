@@ -871,7 +871,7 @@ public class MeshfreeModel extends Model {
         @Override
         public void run() {
           //Loop over the integration cells of each integration domain
-          ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+          ListIterator<IntegrationCell> intCells = integrationDomain.getIntegrationCells().listIterator();
           while (intCells.hasNext()) {
             IntegrationCell intCell = intCells.next();
             //Loop over the integration points of each integration cell
@@ -891,7 +891,7 @@ public class MeshfreeModel extends Model {
               //Set the support node inside the degeneration
               dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
               //Find the support nodes
-              intDom.getSupportNodesStrategy().findSupportDomain(sd, intDom.getHalfedge());
+              integrationDomain.getSupportNodesStrategy().findSupportDomain(sd, integrationDomain.getHalfedge());
               //							this.model.getSupportNodesStrategy(intDom.getSupportNodesStrategy()).findSupportDomain(sd, this.model.domainTopology);
               //              this.model.supportNodesStrategy.findSupportDomain(sd, this.model.domainTopology);
               //Initialization of the support domain

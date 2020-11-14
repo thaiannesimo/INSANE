@@ -49,6 +49,13 @@
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
+    
+    <!-- Other dependencies -->
+    <dependency>
+      <groupId>cgal</groupId>
+      <artifactId>cgal-fatjar</artifactId>
+      <version>5.0</version>
+    </dependency>
   </dependencies>
   
 </project>
