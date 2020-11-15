@@ -14,10 +14,10 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * This class represents a Phase Field Fem Assembler using Suit Sparse solution.
- * @author Livia Ramos
- * @since October, 2020
- *
+ * NonLocalPhaseFieldFemAssembler.
+ * @author Livia Ramos Santos Pereira
+ * @since November 2020
+ * @see PhaseFieldFemAssemblerSparse
  */
 public class NonLocalPhaseFieldFemAssemblerSparse extends PhaseFieldFemAssemblerSparse {
 	 private static final long serialVersionUID = 1L;
@@ -34,7 +34,7 @@ public class NonLocalPhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler
    * @throws Exception e
    */
   public void updateLocalVariables() throws Exception {
-    // atualiza as deformacoes, contudo, estas nao sao necessariamente as variaveis nao locais.
+	// actualize the strains, but they are not necessary the nonlocal measures
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
