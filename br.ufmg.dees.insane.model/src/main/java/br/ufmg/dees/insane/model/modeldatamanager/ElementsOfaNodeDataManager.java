@@ -36,16 +36,17 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * A class representing a spatial average applied to nonLocalModels, mfreeModels, xfemModel, gfemModels etc.
- * @author Samuel Silva Penna
- * @since October 2010 (13/10/2010)
+ * A class representing the elements of a node.
+ * This class also calculates the barycenter of all elements.
+ * @author Livia Ramos Santos Pereira
+ * @since November 2020 
  */
-public class ElementCloudDataManager extends ModelDataManager {
+public class ElementsOfaNodeDataManager extends ModelDataManager {
 
   /**
-   * The constructor of this class..
+   * The constructor of this class.
    */
-  public ElementCloudDataManager() {
+  public ElementsOfaNodeDataManager() {
 
   }
 
@@ -53,7 +54,7 @@ public class ElementCloudDataManager extends ModelDataManager {
    * The constructor of this class.
    * @param model fem model.
    */
-  public ElementCloudDataManager(FemModel model) {
+  public ElementsOfaNodeDataManager(FemModel model) {
     this.setModel(model);
   }
 
@@ -62,12 +63,12 @@ public class ElementCloudDataManager extends ModelDataManager {
    */
   public void init() {
     // computing the barycenter
-	  this.barycenterCalculatus();
+	  this.getBarycenter();
 	//finding the elements that a specific node belong
 	  this.elementCloud();	  
     }
   
-  public void barycenterCalculatus() {
+  public void getBarycenter() {
 	    // computing the barycenter
 	    ListIterator<Element> elms = this.getModel().getElementsList().listIterator();
 	    while (elms.hasNext()) {

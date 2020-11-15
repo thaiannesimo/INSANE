@@ -33,13 +33,22 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 
 
 
-public class NodalDuplicationDataManager extends ModelDataManager {
+public class NodalDuplicationDataManager extends ModelDataManager implements Cloneable {
   
-  private double limitCrack = 0.2;
+  /**
+   * Limit that defines if there is nodal duplication or not.
+   */
+  private double limitCrack = 0.01;
+  
+  /**
+   * List of extra nodes originated of the nodal duplication.
+   */
+  ArrayList<Node> extraNodeList = new ArrayList<Node>();
   
   /**
    * The constructor of this class.
@@ -52,7 +61,7 @@ public class NodalDuplicationDataManager extends ModelDataManager {
     this.setModel(model);
   }
   
-  ArrayList<Node> extraNodeList = new ArrayList<Node>();
+  
 
   /**
    * Initialize.
@@ -64,30 +73,39 @@ public class NodalDuplicationDataManager extends ModelDataManager {
   @Override
   public void compute() throws Exception {
     //finding the elements that a specific node belong
+    //list of all nodes of the model in the end of a step
     ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
     while (nodeList.hasNext()) {
       Node referenceNode = nodeList.next();
       String referenceNodeLabel = referenceNode.getLabel();
+      //getting the phase field value associated with the reference node
       double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+      // this boolean marks that the reference node was not duplicated yet
+      boolean nodeDuplicated = false;
+      //possible new node (if the duplication is needed)
+      ElementNode newElementNode = new ElementNode();
+      // if the limit crack is reached, it starts the nodal duplication
       if (phaseField >= this.getLimitCrack()) {
         ListIterator<Element> referenceElementList = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_LIST).listIterator();
          while (referenceElementList.hasNext()) {
+           // elements that contain the reference node
            Element currentElm = referenceElementList.next();
            IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
-           if(barycenter.getX() > referenceNode.getX()) {
-             ListIterator<ElementNode> currentElementNodes = currentElm.getIncidence().listIterator();
-             int i = 0;
-             while (currentElementNodes.hasNext()) {
-                ElementNode currentNode = currentElementNodes.next();
-                String currentNodeLabel = currentNode.getLabel();
-                if (currentNodeLabel.equals(referenceNodeLabel)) {
-                  ElementNode newElementNode = (ElementNode) currentNode.clone();
-                  newElementNode.setLabel(currentNodeLabel + "'");
-                  //this.getModel().getNodesList().add(newElementNode.getNode());
-                  this.getExtraNodeList().add(newElementNode.getNode());
-                  currentElm.getIncidence().set(i, newElementNode);
-                }
-                i = i + 1;  
+           //the elements which are on the left of the reference node do not suffer modifications
+           //the elements which are on the left now has a new node in his incidence that replaces the reference node
+             if(barycenter.getX() > referenceNode.getX()) { //pensar no caso de baricentro negativo (acho que não preciso me preocupar com isso --> o x mais a direita sempre é o maior, independentemente de sinal)
+             int i = this.getIncidencePosition(currentElm, referenceNode);
+             if (nodeDuplicated == false) {
+               //it informs that this node has already been duplicated
+               nodeDuplicated = true;
+               ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
+               newElementNode = this.duplicator(currentNode);
+               currentElm.getIncidence().set(i, newElementNode);
+               this.getExtraNodeList().add(newElementNode.getNode());
+             } else if (nodeDuplicated == true) {
+               /*if another element contains the reference node and its barycenter is on the right, 
+                * this element must use the same duplicated node as the the other element in same situation*/
+               currentElm.getIncidence().set(i, newElementNode);
              }
            }
          }
@@ -96,12 +114,56 @@ public class NodalDuplicationDataManager extends ModelDataManager {
     this.newNodeList();
   }
 
-  public void newNodeList() {
-    ListIterator<Node> extraNodeList = this.getExtraNodeList().listIterator();
-    while (extraNodeList.hasNext()) {
-      Node currentExtraNode = extraNodeList.next();
-      this.getModel().getNodesList().add(currentExtraNode);
+  /**
+   * This method is responsible to duplicate an ElementNode
+   */
+  @SuppressWarnings("unchecked")
+  public ElementNode duplicator(ElementNode elementNode) throws CloneNotSupportedException{
+    Node newNode = new Node();
+    ElementNode newElementNode = new ElementNode();
+    newNode.setPoint(elementNode.getNode().getPoint());
+    int newNodeIdentifier = this.getModel().getNodesList().size() + this.getExtraNodeList().size() + 1;
+    String newNodeLabel = Integer.toString(newNodeIdentifier);
+    newNode.setLabel(newNodeLabel);
+    newNode.setNodeValues((HashMap<String, Object>) elementNode.getNode().getNodeValues().clone());
+    newElementNode.setNode(newNode);
+    newElementNode.setElementNodeValues((HashMap<String, Object>) elementNode.getElementNodeValues().clone());
+    newElementNode.setDofLables(elementNode.getDofLables());
+    return newElementNode;
+  }
+  
+  /** This method informs the index of a node in the element incidence
+   * @param element current element
+   * @param node node which is necessary to know the position in the incidence
+   * @return
+   */
+  public int getIncidencePosition(Element element, Node node) {
+    int position = 0;
+    int i = 0;
+    ListIterator<ElementNode> elementNodes = element.getIncidence().listIterator();
+    while (elementNodes.hasNext()) {
+      Node currentNode = elementNodes.next().getNode();
+      if(currentNode.getLabel().equals(node.getLabel())) {
+        position = i;
+        break;
+      }
+      i = i + 1;
     }
+    return position;
+    
+  }
+  
+  /** 
+   * This method created a new node list, including the original list
+   * and the duplicated nodes
+   */
+  public void newNodeList() {
+    ListIterator<Node> newNodeList = this.getExtraNodeList().listIterator();
+    while (newNodeList.hasNext()) {
+      Node currrentNewNode = newNodeList.next();
+      this.getModel().getNodesList().add(currrentNewNode);
+    }
+    this.setExtraNodeList(new ArrayList<Node>());;
   }
   
   public double getLimitCrack() {

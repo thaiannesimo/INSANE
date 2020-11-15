@@ -26,15 +26,15 @@
 
 package br.ufmg.dees.insane.model.femmodel;
 
-import br.ufmg.dees.insane.model.modeldatamanager.ElementCloudDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.ElementsOfaNodeDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalDuplicationDataManager;
 
 import java.io.Serializable;
 
 /**
- * A class representing a NonLocal FEM model.
- * @author Samuel Silva Penna
- * @since October 2010, (13/10/2010)
+ * A class representing a discrete crack FEM model.
+ * @author Livia Ramos Santos Pereira
+ * @since November 2020
  * @see FemModel
  **/
 
@@ -42,7 +42,14 @@ public class DiscreteCrackFemModel extends FemModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  private ElementCloudDataManager elementCloud;
+  /**
+   * Data manager that informs which elements belong to which nodes;
+   */
+  private ElementsOfaNodeDataManager elementCloud;
+  
+  /**
+   * Data manager that informs if the current node must be duplicated;
+   */
   private NodalDuplicationDataManager nodalDuplication;
 
   /**
@@ -52,25 +59,27 @@ public class DiscreteCrackFemModel extends FemModel implements Serializable {
   public void init() {
     // initializing the model
     super.init();
-    // calculating the elements barycenter and which node belongs to which elements
-    elementCloud = new ElementCloudDataManager(this);
+    // initializing the elements of a node data manager
+    elementCloud = new ElementsOfaNodeDataManager(this);
     this.setElementCloud(elementCloud);
-    this.getElementCloud().init();
+    //initializing the nodal duplication data manager
+    nodalDuplication = new NodalDuplicationDataManager(this);//colocar no init
+    this.setNodalDuplication(nodalDuplication);// colocar no init
+    // calculating the elements barycenter and which node belongs to which elements
+    this.getElementCloud().init();    
   }
   
   @Override
   public void update() throws Exception {
     super.update();
-    nodalDuplication = new NodalDuplicationDataManager(this);
-    this.setNodalDuplication(nodalDuplication);
     this.getNodalDuplication().compute();   
   }
 
-public ElementCloudDataManager getElementCloud() {
+public ElementsOfaNodeDataManager getElementCloud() {
 	return elementCloud;
 }
 
-public void setElementCloud(ElementCloudDataManager elementCloud) {
+public void setElementCloud(ElementsOfaNodeDataManager elementCloud) {
 	this.elementCloud = elementCloud;
 }
 
