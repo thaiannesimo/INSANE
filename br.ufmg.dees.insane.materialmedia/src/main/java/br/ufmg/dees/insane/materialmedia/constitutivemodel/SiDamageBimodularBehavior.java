@@ -22,6 +22,10 @@ public class SiDamageBimodularBehavior extends ScalarDamageConstitutiveModel imp
 	
 	private static final double tol = 0.0000000001;
 	
+	private static final String KAPPA_T = "KAPPA_T";
+	
+	private static final String KAPPA_C = "KAPPA_C";
+	
 	public SiDamageBimodularBehavior() {
 		
 	}
@@ -80,14 +84,24 @@ public class SiDamageBimodularBehavior extends ScalarDamageConstitutiveModel imp
 
 		    double eqvStrain = this.getEquivalentStrain(strain);
 		    cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
-
+		    
 		    // Computing the history variable.
-		    double preMaxStrain = (Double) previous.get(ScalarDamageConstitutiveModel.KAPPA);
 		    double curEqvS = eqvStrain;
-		    if (Math.abs(preMaxStrain) <= Math.abs(curEqvS)) {
-		      cv.put(ScalarDamageConstitutiveModel.KAPPA, curEqvS);
-		    } else {
-		      cv.put(ScalarDamageConstitutiveModel.KAPPA, preMaxStrain);
+		    
+		    if(eqvStrain > 0) {
+		    	double preMaxStrain = (Double) previous.get(SiDamageBimodularBehavior.KAPPA_T);
+		    	if (preMaxStrain <= curEqvS) {
+		    		cv.put(SiDamageBimodularBehavior.KAPPA_T, curEqvS);
+		    	} else {
+		    		cv.put(SiDamageBimodularBehavior.KAPPA_T, preMaxStrain);
+		    	}
+		    }else {
+		    	double preMaxStrain = (Double) previous.get(SiDamageBimodularBehavior.KAPPA_C);
+		    	if (Math.abs(preMaxStrain) <= Math.abs(curEqvS)) {
+		    		cv.put(SiDamageBimodularBehavior.KAPPA_C, Math.abs(curEqvS));
+		    	} else {
+		    		cv.put(SiDamageBimodularBehavior.KAPPA_C, Math.abs(preMaxStrain));
+		    	}
 		    }
 
 		    this.unLoadLaw(am, mat, cv, previous);
@@ -98,16 +112,18 @@ public class SiDamageBimodularBehavior extends ScalarDamageConstitutiveModel imp
 		  }
 	  
 	  protected void unLoadLaw(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		  
 		    double curEqvStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
 		    double curSDamage = 0.0;
 		    double curTDamage = 0.0;
 		    double prevSDamage = (Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE);
+		    
+		  if(curEqvStrain > 0) {
+		    double k0 = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_T);
+		    double kcur = (Double) cv.get(SiDamageBimodularBehavior.KAPPA_T);
+		    double kprev = (Double) previous.get(SiDamageBimodularBehavior.KAPPA_T);
 
-		    double k0 = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_0);
-		    double kcur = Math.abs((Double) cv.get(ScalarDamageConstitutiveModel.KAPPA));
-		    double kprev = Math.abs((Double) previous.get(ScalarDamageConstitutiveModel.KAPPA));
-
-		    double f = Math.abs(curEqvStrain) - kcur;
+		    double f = curEqvStrain - kcur;
 		    double kp = kcur - kprev;
 		    double fp = f - ((Double) previous.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
 
@@ -131,9 +147,43 @@ public class SiDamageBimodularBehavior extends ScalarDamageConstitutiveModel imp
 		    } else {
 		      System.out.println("Tilt");
 		    }
-            
-		    System.out.println((Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE));
+		    
 		    cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, f);
+		    
+		  }else {
+			  
+			  	double k0 = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_C);
+			    double kcur = (Double) cv.get(SiDamageBimodularBehavior.KAPPA_C);
+			    double kprev = (Double) previous.get(SiDamageBimodularBehavior.KAPPA_C);
+
+			    double f = Math.abs(curEqvStrain) - kcur;
+			    double kp = kcur - kprev;
+			    double fp = f - ((Double) previous.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
+
+			    if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
+			      // Elastic behavior
+			      curSDamage = 0.0;
+			      curTDamage = 0.0;
+			    } else if (f <= tol && kp >= -tol && Math.abs(fp) <= tol || Math.abs(f) <= tol  && kp >= -tol && fp > tol) {
+			      // Loading with damage
+			      curSDamage = ((LinearExponentialDamage) mat).getDamage(curEqvStrain);
+			      curTDamage = ((LinearExponentialDamage) mat).getInelasticModulus(curEqvStrain);
+			      //System.out.println(curEqvStrain);
+			    } else if (f <= tol && Math.abs(kp) <= tol && fp < -tol) {
+			      // Unloading
+			      curSDamage = prevSDamage;
+			      curTDamage = 0.0;
+			    } else if (f <= tol && Math.abs(kp) <= tol && fp > tol && Math.abs(kcur - k0) > tol) {
+			      // Reloading
+			      curSDamage = prevSDamage;
+			      curTDamage = 0.0;
+			    } else {
+			      System.out.println("Tilt");
+			    }
+			    
+			    cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, f);
+		  }
+		    
 		    cv.put(ScalarDamageConstitutiveModel.SDAMAGE, curSDamage);
 		    cv.put(ScalarDamageConstitutiveModel.TDAMAGE, curTDamage);
 		  }
@@ -169,11 +219,12 @@ public class SiDamageBimodularBehavior extends ScalarDamageConstitutiveModel imp
 	    previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((LinearExponentialDamage) mat).getDamage(0.0));
 	    previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((LinearExponentialDamage) mat).getInelasticModulus(0.0));
 
-	    double k0 = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_0);
-	    double kf = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_F);
+	    double kt = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_T);
+	    double kc = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_C);
 
 	    previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, 0.0);
-	    previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
+	    previous.put(SiDamageBimodularBehavior.KAPPA_T, kt);
+	    previous.put(SiDamageBimodularBehavior.KAPPA_C, kc);
 
 	    cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIv, nIv));
 	    cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, new IMatrix(nIv, nIv));
@@ -183,8 +234,8 @@ public class SiDamageBimodularBehavior extends ScalarDamageConstitutiveModel imp
 	    cv.put(ScalarDamageConstitutiveModel.TDAMAGE, 0.0);
 
 	    cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, 0.0);
-	    cv.put(ScalarDamageConstitutiveModel.KAPPA, k0);
-	    cv.put(ScalarDamageConstitutiveModel.KAPPA, kf);
+	    cv.put(SiDamageBimodularBehavior.KAPPA_T, kt);
+	    cv.put(SiDamageBimodularBehavior.KAPPA_C, kc);
 	  }
 
 	  @Override
@@ -195,7 +246,8 @@ public class SiDamageBimodularBehavior extends ScalarDamageConstitutiveModel imp
 	    previous.put(ScalarDamageConstitutiveModel.SDAMAGE, cv.get(ScalarDamageConstitutiveModel.SDAMAGE));
 	    previous.put(ScalarDamageConstitutiveModel.TDAMAGE, cv.get(ScalarDamageConstitutiveModel.TDAMAGE));
 	    previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, cv.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
-	    previous.put(ScalarDamageConstitutiveModel.KAPPA, cv.get(ScalarDamageConstitutiveModel.KAPPA));
+	    previous.put(SiDamageBimodularBehavior.KAPPA_T, cv.get(SiDamageBimodularBehavior.KAPPA_T));
+	    previous.put(SiDamageBimodularBehavior.KAPPA_C, cv.get(SiDamageBimodularBehavior.KAPPA_C));
 	  }
 	  
 	  public void check(AnalysisModel am, Material mat) throws Exception {

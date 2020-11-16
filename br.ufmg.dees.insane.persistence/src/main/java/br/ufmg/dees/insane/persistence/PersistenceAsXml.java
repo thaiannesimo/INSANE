@@ -3824,17 +3824,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             //livia end
             
          // Read "<E_lin_0 ...>" used in materials LinearExponentialDamageMaterial
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E_lin_0"));
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_C"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(LinearExponentialDamage.E_lin_0, Double.parseDouble(text));
+              mat.setMaterialValues(LinearExponentialDamage.BETHA_C, Double.parseDouble(text));
             }
             
          // Read "<Betha ...>" used in materials LinearExponentialDamageMaterial
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha"));
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_T"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(LinearExponentialDamage.BETHA, Double.parseDouble(text));
+              mat.setMaterialValues(LinearExponentialDamage.BETHA_T, Double.parseDouble(text));
             }
             
          // Read "<Aph ...>" used in materials LinearExponentialDamageMaterial
@@ -3844,11 +3844,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               mat.setMaterialValues(LinearExponentialDamage.ALPHA, Double.parseDouble(text));
             }
             
-         // Read "<KAPPA_0 ...>" used in materials LinearExponentialDamageMaterial
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
+         // Read "<KAPPA_T ...>" used in materials LinearExponentialDamageMaterial
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_T"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(LinearExponentialDamage.KAPPA_0, Double.parseDouble(text));
+              mat.setMaterialValues(LinearExponentialDamage.KAPPA_T, Double.parseDouble(text));
+            }
+            
+            // Read "<KAPPA_C ...>" used in materials LinearExponentialDamageMaterial
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_C"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(LinearExponentialDamage.KAPPA_C, Double.parseDouble(text));
             }
             
          // Read "<KAPPA_F ...>" used in materials LinearExponentialDamageMaterial

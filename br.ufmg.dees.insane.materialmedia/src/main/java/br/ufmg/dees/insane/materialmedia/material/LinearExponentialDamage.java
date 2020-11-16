@@ -51,22 +51,24 @@ public class LinearExponentialDamage extends DamageableMaterial implements Damag
 
   /** The initial modulus of elasticity of this Material. */
   public static final String E0 = "E0";
-  
-  public static final String E_lin_0 = "E_lin_0";
-
-  /** The Retention Coeficient . */
-  public static final String BTH = "Bth";
 
   /** The tension resistance limit of this Material . */
-  public static final String KAPPA_0 = "KAPPA_0";
+  public static final String KAPPA_T = "KAPPA_T";
   
+  /** The compression resistance limit of this Material . */
+  public static final String KAPPA_C = "KAPPA_C";
+  
+  /** Final strain of this Material, used on linear constitutive law for compression . */
   public static final String KAPPA_F = "KAPPA_Final";
 
   /** The tension stretch limit of this Material. */
   public static final String ALPHA = "Aph";
 
   /** The tension stretch limit of this Material. */
-  public static final String BETHA = "BETHA";
+  public static final String BETHA_T = "BETHA_T";
+  
+  /** The compression stretch limit of this Material. */
+  public static final String BETHA_C = "BETHA_C";
 
   /** The zero value of this Material. */
   private static final double ZERO = 0.000000001;
@@ -90,19 +92,19 @@ public class LinearExponentialDamage extends DamageableMaterial implements Damag
    * @param ko ko
    * @param bth bth
    * @param alpha alpa
-   * @param betha betha
+   * @param betha_t betha
    */
-  public LinearExponentialDamage(double e0, double ni, double ko, double bth, double alpha, double betha, double E_lin, double k_final) {
+  public LinearExponentialDamage(double e0, double ni, double kt, double kc, double alpha, double betha_t, double betha_c, double k_final) {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(8, 1));
     this.setMaterialValues(LinearExponentialDamage.E0, e0);
-    this.setMaterialValues(LinearExponentialDamage.KAPPA_0, ko);
+    this.setMaterialValues(LinearExponentialDamage.KAPPA_T, kt);
+    this.setMaterialValues(LinearExponentialDamage.KAPPA_C, kc);
     this.setMaterialValues(Material.POISSON, ni);
-    this.setMaterialValues(LinearExponentialDamage.BTH, bth);
     this.setMaterialValues(LinearExponentialDamage.ALPHA, alpha);
-    this.setMaterialValues(LinearExponentialDamage.BETHA, betha);
-    this.setMaterialValues(LinearExponentialDamage.E_lin_0, E_lin);
+    this.setMaterialValues(LinearExponentialDamage.BETHA_T, betha_t);
+    this.setMaterialValues(LinearExponentialDamage.BETHA_C, betha_c);
     this.setMaterialValues(LinearExponentialDamage.KAPPA_F, k_final);
   }
 
@@ -179,29 +181,31 @@ public class LinearExponentialDamage extends DamageableMaterial implements Damag
    */
   public double getDamage(double eps) {
     double alpha = this.getMaterialValues(LinearExponentialDamage.ALPHA).doubleValue();
-    double betha = this.getMaterialValues(LinearExponentialDamage.BETHA).doubleValue();
-    double ko = this.getMaterialValues(LinearExponentialDamage.KAPPA_0).doubleValue();
-    double kf = this.getMaterialValues(LinearExponentialDamage.KAPPA_F).doubleValue();
+    double betha_t = this.getMaterialValues(LinearExponentialDamage.BETHA_T).doubleValue();
+    double betha_c = this.getMaterialValues(LinearExponentialDamage.BETHA_C).doubleValue();
+    double kt = this.getMaterialValues(LinearExponentialDamage.KAPPA_T).doubleValue();
+    double kc = this.getMaterialValues(LinearExponentialDamage.KAPPA_C).doubleValue();
+    //double kf = this.getMaterialValues(LinearExponentialDamage.KAPPA_F).doubleValue();
     double w = 0;
+    double eo = this.getMaterialValues(LinearExponentialDamage.E0);
+    
+    double kf = eo * kc / betha_c + kc;
 
     if (eps > 0.0) {
-      if (eps <= ko) {
+      if (eps <= kt) {
         w = 0.0;
       }
-      if (eps > ko) {
-        w = 1 - (ko / eps) * (1.0 - alpha + alpha * (Math.exp(-betha * (eps - ko))));
+      if (eps > kt) {
+        w = 1 - (kt / eps) * (1.0 - alpha + alpha * (Math.exp(-betha_t * (eps - kt))));
       }
     }
 
     if (eps < 0.0) {
-     if(Math.abs(eps)<= ko) {
+     if(Math.abs(eps)<= kc) {
     	 w = 0.0;
      }
      else {
-    	 w = (Math.abs(eps)-ko)/(kf-ko);
-    	 /*if(w>1) {
-    		 w=1;
-    	 }*/
+    	 w = kf / (kf - kc)*(1 - kc / Math.abs(eps));
      }
     }
 
@@ -219,26 +223,31 @@ public class LinearExponentialDamage extends DamageableMaterial implements Damag
    */
   public double getInelasticModulus(double eps) {
     double alpha = this.getMaterialValues(LinearExponentialDamage.ALPHA).doubleValue();
-    double betha = this.getMaterialValues(LinearExponentialDamage.BETHA).doubleValue();
-    double ko = this.getMaterialValues(LinearExponentialDamage.KAPPA_0).doubleValue();
-    double kf = this.getMaterialValues(LinearExponentialDamage.KAPPA_F).doubleValue();
+    double betha_t = this.getMaterialValues(LinearExponentialDamage.BETHA_T).doubleValue();
+    double betha_c = this.getMaterialValues(LinearExponentialDamage.BETHA_C).doubleValue();
+    double kt = this.getMaterialValues(LinearExponentialDamage.KAPPA_T).doubleValue();
+    double kc = this.getMaterialValues(LinearExponentialDamage.KAPPA_C).doubleValue();
+    //double kf = this.getMaterialValues(LinearExponentialDamage.KAPPA_F).doubleValue();
     double w = 0;
-
+    double eo = this.getMaterialValues(LinearExponentialDamage.E0);
+    
+    double kf = eo * kc / betha_c + kc;
+    
     if (eps > 0.0) {
-      if (eps <= ko) {
+      if (eps <= kt) {
         w = 0.0;
       }
-      if (eps > ko) {
-        w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko)))) + (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
+      if (eps > kt) {
+        w = (kt / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha_t * (eps - kt)))) + (kt / eps) * (alpha * betha_t * Math.exp((-betha_t * (eps - kt))));
       }
     }
 
     if (eps < 0.0) {
-      if(Math.abs(eps)<= ko) {
+      if(Math.abs(eps)<= kc) {
        	 w = 0.0;
       }
       else {
-       	 w = 1/(kf-ko);
+    	  w = kf / (kf - kc)*(kc / Math.abs(eps));
       }      
     }
 
@@ -248,7 +257,6 @@ public class LinearExponentialDamage extends DamageableMaterial implements Damag
 
     return w;
   }
- 
 
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
