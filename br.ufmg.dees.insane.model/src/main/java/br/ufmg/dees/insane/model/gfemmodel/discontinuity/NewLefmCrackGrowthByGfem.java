@@ -195,7 +195,7 @@ public class NewLefmCrackGrowthByGfem {
 
   private boolean subdivisionIntegration;
 
-  private boolean lins2019 = true;
+  private boolean lins2019 = false;
 
   // ## END ATTRIBUTES #
 
@@ -286,7 +286,7 @@ public class NewLefmCrackGrowthByGfem {
 
     this.subdivisionIntegration = subdivisionIntegration;
 
-    this.buildNotch(); // Comentar para rodar global-local
+//    this.buildNotch(); // Comentar para rodar global-local
 
   }
 
@@ -960,32 +960,32 @@ public class NewLefmCrackGrowthByGfem {
 
       }
 
-      // Only OD enrichments:
-
-      for (Node auxN : nodesToBeEnrichedWithHeaviside) {
-        if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(auxN)) {
-          nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(auxN);
-        }
-      }
-      nodesToBeEnrichedWithHeaviside.clear();
-
-      // Increasing the enrichment radius
-
-      double radius = 1.0;
-
-      for (Node n : this.model.getNodesList()) {
-        double xp = n.getX();
-        double yp = n.getY();
-
-        double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) + Math.pow((this.lastPoint.getY() - yp), 2));
-
-        if (rad <= radius) {
-          if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)) {
-            nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
-
-          }
-        }
-      }
+//      // Only OD enrichments:
+//
+//      for (Node auxN : nodesToBeEnrichedWithHeaviside) {
+//        if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(auxN)) {
+//          nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(auxN);
+//        }
+//      }
+//      nodesToBeEnrichedWithHeaviside.clear();
+//
+//      // Increasing the enrichment radius
+//
+//      double radius = 1.0;
+//
+//      for (Node n : this.model.getNodesList()) {
+//        double xp = n.getX();
+//        double yp = n.getY();
+//
+//        double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) + Math.pow((this.lastPoint.getY() - yp), 2));
+//
+//        if (rad <= radius) {
+//          if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)) {
+//            nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
+//
+//          }
+//        }
+//      }
 
       // ArrayList<Element> radiusElements = new ArrayList<Element>();
       // double radius = 0.2;

@@ -79,8 +79,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   @Override
   public void execute() {
-    this.solveGlobalProblem();
-    sendMessage();
 
     long startTime = System.currentTimeMillis();
 
@@ -290,37 +288,31 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     globalSolution.setSolverType(this.getGlobalSolverType());
 
-//    // PROBLEMA ASSINTÓTICO
-//    this.setImposeAsymptoticSolution(true);
-//    if (!((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().isEmpty()) {
-//      ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0).setLins2019(true);
-//    }
-//
-//    // ERROR ESTIMATION:
-//    ((GFemModel) globalModel).setEnergyNormErrorEstimation(true);
-
     try {
 
       globalSolution.execute();
-//      ArrayList<NewLefmCrackGrowthByGfem> allCracks = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack();
-//
-//      if (!allCracks.isEmpty()) {
-//        NewLefmCrackGrowthByGfem crack = allCracks.get(0);
-//
-//        crack.calculateStressIntensityFactors();
-//
-//        // For simplicity, the sifs of the second crack tip will be used for the
-//        // convergence analysis
-//        // (even for double crack tip):
-//        ArrayList<Double> sifs = crack.getSifsSecondCrackTip();
-//        System.out.println("KI= " + sifs.get(0));
-//        System.out.println("KII= " + sifs.get(1));
-//
-//      }
+      // ArrayList<NewLefmCrackGrowthByGfem> allCracks = ((GFemModel)
+      // globalModel).getDiscontinuitiesNewLefmCrack();
+      //
+      // if (!allCracks.isEmpty()) {
+      // NewLefmCrackGrowthByGfem crack = allCracks.get(0);
+      //
+      // crack.calculateStressIntensityFactors();
+      //
+      // // For simplicity, the sifs of the second crack tip will be used for
+      // the
+      // // convergence analysis
+      // // (even for double crack tip):
+      // ArrayList<Double> sifs = crack.getSifsSecondCrackTip();
+      // System.out.println("KI= " + sifs.get(0));
+      // System.out.println("KII= " + sifs.get(1));
+      //
+      // }
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
-//      ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
-//      zz.calculateError();
+      // ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel,
+      // 201);
+      // zz.calculateError();
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -1045,15 +1037,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();
 
-    // Por enquanto, seta true em todos os elementos globais. Para evitar de
-    // procurar quais elementos estão no contorno.
-    if (this.isImposeAsymptoticSolution()) {
-
-      for (Element element : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
-
-        ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
-      }
-    }
     manageGlobalListening();
   }
 

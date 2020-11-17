@@ -145,56 +145,61 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
 
-    // The global enriched nodes for the local adaptive model simulation are
-    // defined
-    // in the scope of getGlobalElementsForAdaptiveLocalModel() -
-    // LocalSetuperGfem class.
-    if (!simulationManager.isAdaptiveLocalModel()) {
+     // The global enriched nodes for the local adaptive model simulation are
+     // defined
+     // in the scope of getGlobalElementsForAdaptiveLocalModel() -
+     // LocalSetuperGfem class.
+     if (!simulationManager.isAdaptiveLocalModel()) {
+    
+     ArrayList<IPoint3d> polygonVertices = ((LocalSetuperGfem)
+     simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
+    
+     ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem)
+     simulationManager.getLocalProblemSetuper()).getGlobalElementsForLocalModel();
+    
+     for (Element globalElement : globalElementsForLocalModel) {
+    
+     for (int i = 0; i < globalElement.getIncidence().size(); i++) {
+    
+     Node globalNode = globalElement.getIncidence().get(i).getNode();
+    
+     // Select all nodes of globalElementsForGlobalModel located completely
+     // inside the polygon - clouds entirely within the local domain.
+    
+     if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices,
+     globalNode)) {
+    
+     if (!globalEnrichedNodes.contains(globalNode)) {
+     globalEnrichedNodes.add(globalNode);
+    
+     }
+    
+     }
+    
+     ArrayList<Element> cloud =
+     simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(globalNode);
+     int cont = 0;
+     for (Element cloudGlobalElement : cloud) {
+     if (!globalElementsForLocalModel.contains(cloudGlobalElement)) {
+     cont++;
+     }
+     }
+     if (cont == 0) {
+     if (!globalEnrichedNodes.contains(globalNode)) {
+     globalEnrichedNodes.add(globalNode);
+    
+     }
+     }
+    
+     }
+    
+     }
 
-      ArrayList<IPoint3d> polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
 
-      ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getGlobalElementsForLocalModel();
+    simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
 
-      for (Element globalElement : globalElementsForLocalModel) {
 
-        for (int i = 0; i < globalElement.getIncidence().size(); i++) {
-
-          Node globalNode = globalElement.getIncidence().get(i).getNode();
-
-          // Select all nodes of globalElementsForGlobalModel located completely
-          // inside the polygon - clouds entirely within the local domain.
-
-          if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalNode)) {
-
-            if (!globalEnrichedNodes.contains(globalNode)) {
-              globalEnrichedNodes.add(globalNode);
-
-            }
-
-          }
-
-          ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(globalNode);
-          int cont = 0;
-          for (Element cloudGlobalElement : cloud) {
-            if (!globalElementsForLocalModel.contains(cloudGlobalElement)) {
-              cont++;
-            }
-          }
-          if (cont == 0) {
-            if (!globalEnrichedNodes.contains(globalNode)) {
-              globalEnrichedNodes.add(globalNode);
-
-            }
-          }
-
-        }
-
-      }
-
-      simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
-    }
-
-    System.out.println("Number of global enriched nodes: " + simulationManager.getGlobalEnrichedNodes().size());
+  }
   }
 
   /**
