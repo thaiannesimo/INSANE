@@ -32,12 +32,14 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
 import br.ufmg.dees.insane.persistence.heds.HedsPersistence;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 
 import com.github.grlapo.gmshtoinsane.GmshToInsane;
 
 import java.io.File;
+import java.io.IOException;
 
 import javax.swing.JFileChooser;
 
@@ -63,19 +65,34 @@ public class ImportGmshMeshFileCommand implements Command {
   @Override
   public void execute() {
     fileChooser.showOpenDialog(owner);
-    File meshFile = GmshToInsane.convertGmshMesh(fileChooser.getSelectedFile());
+    // File meshFile = GmshToInsane.convertGmshMesh(fileChooser.getSelectedFile());
+    File gmshFile = fileChooser.getSelectedFile();
+    String gmshFilePath = gmshFile.getPath();
     
-    HedsPersistence hedsP = new HedsPersistence();
-    heds = hedsP.fillInsaneFromFile(meshFile);
-
-    this.parent = new InternalInterfacePlaneMesh();
-    this.owner.addInternalFrame(parent);
-    this.parent.setPath(meshFile.getParent());
-    this.parent.setModelName(meshFile.getName().replaceFirst(".imesh", ""));
-    (((IView) parent.getView()).getController()).setModel(heds);
-    (((IView) parent.getView()).getController()).fit();
-    ((IView) parent.getView()).getDrawingArea().recompose();
-    ((IView) parent.getView()).getDrawingArea().display();
+    
+    
+    TranscriptionGmshToMesh transcriptor = new TranscriptionGmshToMesh();
+    
+    transcriptor.setGmshFile(gmshFilePath);
+    
+    try {
+      transcriptor.fillMeshFromGmsh();
+    } catch (IOException e1) {
+      e1.printStackTrace();
+    }
+//    
+//    
+//    HedsPersistence hedsP = new HedsPersistence();
+//    heds = hedsP.fillInsaneFromFile(meshFile);
+//
+//    this.parent = new InternalInterfacePlaneMesh();
+//    this.owner.addInternalFrame(parent);
+//    this.parent.setPath(meshFile.getParent());
+//    this.parent.setModelName(meshFile.getName().replaceFirst(".imesh", ""));
+//    (((IView) parent.getView()).getController()).setModel(heds);
+//    (((IView) parent.getView()).getController()).fit();
+//    ((IView) parent.getView()).getDrawingArea().recompose();
+//    ((IView) parent.getView()).getDrawingArea().display();
 
   }
 
