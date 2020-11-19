@@ -646,6 +646,9 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals(GeometricallyNonlinearTotalLagrangianSmoothedPim.class.getSimpleName())) {
         return new GeometricallyNonlinearTotalLagrangianSmoothedPim();
     }
+    if (s.equals(GeometricallyNonlinearTotalLagragianSolidPlaneFem.class.getSimpleName())) {
+        return new GeometricallyNonlinearTotalLagragianSolidPlaneFem();
+    }
     if (s.equals("FlatShell")) {
       FlatShell probDriver = new FlatShell();
       probDriver.setBendingProblemDriver(new Parametric());

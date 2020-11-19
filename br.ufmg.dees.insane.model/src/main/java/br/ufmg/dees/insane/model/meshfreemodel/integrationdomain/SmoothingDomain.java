@@ -184,11 +184,11 @@ public abstract class SmoothingDomain extends IntegrationDomain {
 		IVector nodalFieldVariables = generalSupportDomain.getStateVariables();
 
 		//The smoothed internal variables operator
-		IMatrix smoothedIntVarMatrix = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(
-				shapeFunctions, smoothedShapeFunctions, nodalCoordinates);
+//		IMatrix smoothedIntVarMatrix = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(
+//				shapeFunctions, smoothedShapeFunctions, nodalCoordinates);
 
 		IVector stateVar = generalSupportDomain.getStateVariables();
-		IVector intVar = smoothedIntVarMatrix.mul(stateVar);
+//		IVector intVar = smoothedIntVarMatrix.mul(stateVar);
 		return this.getAnalysisModel().getSmoothedGreenLagrangeStrainTensor(shapeFunctions, smoothedShapeFunctions, nodalCoordinates, nodalFieldVariables);
 	}
 

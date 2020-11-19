@@ -60,6 +60,30 @@ public class PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain extends Plane
 		return dLabels;
 	}
 
+	/**
+	 * It provides the operator that, once multiplied with the increment of the 
+	 * field variables, returns the increment of the internal variable, that is the 
+	 * increment of the Green-Lagrange strain tensor. It emphasized that this operator 
+	 * doesn't return the Green-Lagrange strain tensor once multiplies with the 
+	 * field variable; in order to obtain such tensor, the method 
+	 * "getSmoothedGreenLagrangeStrainTensor" should be used.
+	 * 
+	 * <table>
+	 * <tr>
+	 * <td>F<sub>11</sub> PHI<sub>,1</sub></td>
+	 * <td>F<sub>21</sub> PHI<sub>,1</sub></td>
+	 * </tr>
+	 * <tr>
+	 * <td>F<sub>12</sub> PHI<sub>,2</sub></td>
+	 * <td>F<sub>22</sub> PHI<sub>,2</sub></td>
+	 * </tr>
+	 * <tr>
+	 * <td>F<sub>11</sub> PHI<sub>,2</sub> + F<sub>12</sub> PHI<sub>,1</sub></td>
+	 * <td>F<sub>21</sub> PHI<sub>,2</sub> + F<sub>22</sub> PHI<sub>,1</sub></td>
+	 * </tr>
+	 * </table> 
+	 * <p>
+	 */
 	@Override
 	public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, 
 			IMatrix coords, IVector nodalDisplacements) {

@@ -1411,6 +1411,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain.class.getSimpleName())) {
         return new PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain();
     }
+    if (s.equals(PlaneStrainTotalLagrangianGreenLagrangeStrain.class.getSimpleName())) {
+        return new PlaneStrainTotalLagrangianGreenLagrangeStrain();
+    }
     if (s.equals("CompositeReinforcedConcrete_PlaneStress")) {
       CompositeReinforcedConcrete am = new CompositeReinforcedConcrete();
       am.setParentAnalysisModel(new PlaneStress());

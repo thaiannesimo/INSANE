@@ -45,7 +45,7 @@ public class TestGeometricallyNonlinearTotalLagrangianSmoothedPim {
 		this.analysisModel = new PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain();
 
 		degeneration = new TestDegeneration();
-		((PrescribedDegeneration) degeneration).setThickness(1.0);
+		((TestDegeneration) degeneration).setThickness(1.0);
 
 		this.node1 = new MeshfreeNode(new IPoint3d(0.0, 0.0));
 		this.node2 = new MeshfreeNode(new IPoint3d(1.0, 0.0));
@@ -192,9 +192,21 @@ public class TestGeometricallyNonlinearTotalLagrangianSmoothedPim {
 			dualInternaVariables.setElement(2, 0.4);
 			return dualInternaVariables;
 		}
+
+		@Override
+		public IVector getSecondPiolaKirchhoffDualInternalVariables() throws Exception {
+			IVector dualInternaVariables = new IVector(3);
+			dualInternaVariables.setElement(0, 0.2);
+			dualInternaVariables.setElement(1, 0.3);
+			dualInternaVariables.setElement(2, 0.4);
+			return dualInternaVariables;
+		}
+	
 	}
 
 	private class TestDegeneration extends PrescribedDegeneration {
+
+		private static final long serialVersionUID = 1L;
 
 		@Override
 		public IMatrix mountCt() throws Exception {
@@ -213,6 +225,16 @@ public class TestGeometricallyNonlinearTotalLagrangianSmoothedPim {
 			constitutiveMatrix.setElement(2, 2, 6.0);
 
 			return constitutiveMatrix;
+		}
+
+		
+		@Override
+		public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+			IVector dualInternaVariables = new IVector(3);
+			dualInternaVariables.setElement(0, 0.2);
+			dualInternaVariables.setElement(1, 0.3);
+			dualInternaVariables.setElement(2, 0.4);
+			return dualInternaVariables;
 		}
 
 	}
