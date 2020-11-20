@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.parser.transcriptor;
 
 import br.ufmg.dees.insane.parser.transcriptor.mesh.TranscriptionMesh;
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 
@@ -11,13 +10,24 @@ public class TranscriptionGmshToMesh {
   private TranscriptionMesh mesh;
   private String gmshFile;
 
-  public TranscriptionGmshToMesh(TranscriptionMesh mesh) {
+  public TranscriptionGmshToMesh(TranscriptionMesh mesh, String meshName) {
     this.mesh = mesh;
+    mesh.setMeshName(meshName);
   }
   
   
-  public TranscriptionGmshToMesh() {
-    this(new TranscriptionMesh());
+  public TranscriptionMesh getMesh() {
+    return mesh;
+  }
+
+
+  public void setMesh(TranscriptionMesh mesh) {
+    this.mesh = mesh;
+  }
+
+
+  public TranscriptionGmshToMesh(String meshName) {
+    this(new TranscriptionMesh(), meshName);
   }
 
 
@@ -27,19 +37,32 @@ public class TranscriptionGmshToMesh {
     try (BufferedReader fileReader = new BufferedReader(new FileReader(gmshFile))) {
       
       boolean found = false;
-      String line = null;
+      String line = null; 
+      
       while (!found) {
+        
         line = fileReader.readLine();
-        if (line == "$Nodes") {
+        
+        if (line.equals("$Nodes")) {
           FillingMeshFromGmsh.readNodes(fileReader, mesh);
           found = true;
         }
       }
       
-    } catch (Exception e) {
-      String msg = "ERROR IN DATA READING\n" + e.getMessage();
-      System.out.println(msg);
+      found = false;
+      while (!found) {
+        
+        line = fileReader.readLine();
+        
+        if (line.equals("$Elements")) {
+          FillingMeshFromGmsh.readElements(fileReader, mesh);
+          found = true;
+        }
+      } 
       
+    } catch (Exception e) {
+      String msg = "ERROR IN NODES READINGg\n" + e.getMessage();
+      System.out.println(msg);
     }
 
   }

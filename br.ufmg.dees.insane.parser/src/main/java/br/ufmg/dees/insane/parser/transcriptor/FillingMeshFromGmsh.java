@@ -1,65 +1,142 @@
 package br.ufmg.dees.insane.parser.transcriptor;
 
+import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshEdgeTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshFaceTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshNodeTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.TranscriptionMesh;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 
 public class FillingMeshFromGmsh {
-  
   public static void readNodes(BufferedReader bf, TranscriptionMesh ms) {
-    
-    String line = "";
+
+    String line;
     String[] splitLine;
-    int numEntityBlocks;
-    int numNodes;
-    int minNodeTag;
-    int maxNodeTag;
-    
-    int nodesInBlock;
-    
+
     ArrayList<MeshNodeTranscription> nodeList = new ArrayList<>();
-    
+
     try {
       line = bf.readLine();
-      splitLine = line.split(" ");
-      numEntityBlocks = Integer.parseInt(splitLine[0]);
-      numNodes = Integer.parseInt(splitLine[1]);
-      minNodeTag = Integer.parseInt(splitLine[2]);
-      maxNodeTag = Integer.parseInt(splitLine[3]);
-      
+
+      //    splitLine = line.split(" ");
+      //    int numEntityBlocks = Integer.parseInt(splitLine[0]);
+      //    int numNodes = Integer.parseInt(splitLine[1]);
+      //    int minNodeTag = Integer.parseInt(splitLine[2]);
+      //    int maxNodeTag = Integer.parseInt(splitLine[3]);
+
       line = bf.readLine();
-      while (line != "$EndNodes") {
+      while (!line.equals("$EndNodes")) {
         splitLine = line.split(" ");
-        
+
         int blockNodes = Integer.parseInt(splitLine[3]);
         int nodeTag;
-        
+
         for (int i = 0; i < blockNodes; i++) {
           nodeTag = Integer.parseInt(bf.readLine());
           nodeList.add(new MeshNodeTranscription(nodeTag));
         }
-        
-        for (int i = 0; i < blockNodes; i++) {
+
+        for (int i = nodeList.size() - blockNodes; i < nodeList.size(); i++) {
           splitLine = bf.readLine().split(" ");
-          nodeList.get(i).setX(Integer.parseInt(splitLine[0]));
-          nodeList.get(i).setY(Integer.parseInt(splitLine[1]));
-          nodeList.get(i).setZ(Integer.parseInt(splitLine[2]));
+          nodeList.get(i).setX(Double.parseDouble(splitLine[0]));
+          nodeList.get(i).setY(Double.parseDouble(splitLine[1]));
+          nodeList.get(i).setZ(Double.parseDouble(splitLine[2]));
         }
-        
+
         line = bf.readLine();
       }
     } catch (Exception e) {
       e.printStackTrace();
     }
-    
+
     MeshNodeTranscription[] meshNodesList = new MeshNodeTranscription[nodeList.size()];
-    
+
     for (int i = 0; i < nodeList.size(); i++) {
       meshNodesList[i] = nodeList.get(i);
     }
-    
+
     ms.setNodes(meshNodesList);
+  }
+
+  public static void readElements(BufferedReader bf, TranscriptionMesh ms) {
+    String line;
+    String[] splitLine;
+
+    Set<MeshEdgeTranscription> edgeList = new HashSet<>();
+    ArrayList<MeshFaceTranscription> faceList = new ArrayList<>();
+
+    HashMap<Integer, Integer> nodesPerFace = new HashMap<>();
+    nodesPerFace.put(2, 3);
+    nodesPerFace.put(3, 4);
+
+    try {
+      bf.readLine();
+      line = bf.readLine();
+
+      while (!line.equals("$EndElements")) {
+
+        splitLine = line.split(" ");
+        int elementType = Integer.parseInt(splitLine[2]);
+
+
+        if (nodesPerFace.containsKey(elementType)) {
+          int numElements = Integer.parseInt(splitLine[3]);
+          for (int i = 0; i < numElements; i++) {
+            line = bf.readLine();
+            splitLine = line.split(" ");
+
+            int nodes = nodesPerFace.get(elementType);
+            String[] faceEdges = new String[nodes];
+            for (int j = 1; j < nodes; j++) {
+              String edge = makeMinMaxEdge(Integer.parseInt(splitLine[j]), Integer.parseInt(splitLine[j + 1]));
+              faceEdges[j - 1] = edge;
+              edgeList.add(new MeshEdgeTranscription(edge));
+            }
+            String edge = makeMinMaxEdge(Integer.parseInt(splitLine[1]), Integer.parseInt(splitLine[nodes]));
+            faceEdges[nodes - 1] = edge;
+            edgeList.add(new MeshEdgeTranscription(edge));
+
+            faceList.add(new MeshFaceTranscription(faceEdges));
+          }
+
+          line = bf.readLine();
+        } else {
+          for (int i = 0; i < Integer.parseInt(splitLine[3]); i++) {
+            bf.readLine();
+          }
+          line = bf.readLine();
+        }
+      }
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    MeshEdgeTranscription[] meshEdgeList = new MeshEdgeTranscription[edgeList.size()];
+
+    edgeList.toArray(meshEdgeList);
+
+    ms.setEdges(meshEdgeList);
+
+    MeshFaceTranscription[] meshFaceList = new MeshFaceTranscription[faceList.size()];
+
+    for (int i = 0; i < faceList.size(); i++) {
+      meshFaceList[i] = faceList.get(i);
+    }
+    ms.setFace(meshFaceList);
+
+  }
+
+  private static String makeMinMaxEdge(int node1, int node2) {
+    if (node2 > node1) {
+      return node1 + "-" + node2;
+    } else {
+      return node2 + "-" + node1;
+    }
+
 
   }
 }
