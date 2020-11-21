@@ -274,6 +274,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       //Create the half edge data structure
       this.createHalfEdgeDataStructure(omElement, ns);
       ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFemHeds(this.domainTopologies.get("1"));
+      ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setInitialFemHeds(this.domainTopologies.get("1"));
         //this.createMeshfreeModel(omElement, ns);
   //      ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy());
     //  ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStragtegy(new NsPim2dStrategy());

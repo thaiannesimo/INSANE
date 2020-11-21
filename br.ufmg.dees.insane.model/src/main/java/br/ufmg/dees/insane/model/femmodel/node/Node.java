@@ -196,6 +196,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public static final String PREVIOUS_VARIABLE = "PREVIOUS_VARIABLE";
 
   /**
+   * The key use to set the constitutive variable extrapolated to node, information needed to coupled meshfree models.
+   */
+  public static final String CONSTITUTIVE_VARIABLE = "CONSTITUTIVE_VARIABLE";
+
+  /**
    * The recurrence number of this node in the model, information needed to coupled meshfree models.
    */
   private int recurrenceNumber = 0;

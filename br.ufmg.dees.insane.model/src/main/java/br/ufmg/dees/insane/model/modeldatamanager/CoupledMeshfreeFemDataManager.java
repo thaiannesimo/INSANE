@@ -93,8 +93,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   public void modifyCoupledMeshfreeFemModel(HashSet<Element> elem) {
     
     this.removedElementList = elem;
-    
-    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomains().clear();
 
     // put elements received from list in the appropriate region
     this.determineRegions(elem);
@@ -132,8 +130,11 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       // tranform the integration point in a node
       this.transformIntegrationPointToNode(element);
       
+//      // update recurrence number
+//      this.updateRecurrenceNumber();
+      
       // extrapolate the previous variable to nodes
-      this.extrapolatePreviousVariablesToNodes(element);
+//      this.extrapolatePreviousVariablesToNodes(element);
       
       // get the face of the element and set the attributes
       Face f = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getFace(element.getLabel());
@@ -172,6 +173,9 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       //*************************************comentado em 11/10/2020 para testar as transferência das variáveis de estado
       // remove the element from the list
 //      ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getElementsList().remove(element);
+      
+      // remove the face from fem heds
+      ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().removeFace(f);
     }
   }
   
@@ -296,7 +300,11 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     
     // create the meshfree integration domains
     this.createIntegrationDomains(key);
+
     
+    // transferido para o modelo
+    
+    /**
     // initializes the integration domains
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).initIntegrationDomains();
     
@@ -313,6 +321,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     this.setStateVariableToNewNodes();
     
     this.setInternalVariablesToMeshfreeDomains();
+    */
   }
   
   
@@ -328,6 +337,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     int label = this.getModel().getNodesList().size() + 1;
     node.setLabel(String.valueOf(label));
     node.setNodeValues(Node.PREVIOUS_VARIABLE, element.getDegenerations().get(0).getRepresentation().getPreviousVariables());
+    node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, element.getDegenerations().get(0).getRepresentation().getConstitutiveVariables());
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).add(node);
 //    node.incrementRecurrenceNumber();
 //    node.setRecurrenceNumber(3);
@@ -460,22 +470,44 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     //this.meshfreeHE.put(key, delaunay.fillHalfEdge());
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().put(String.valueOf(key), delaunay.fillHalfEdge());
     
-    this.updateRecurrenceNumber(key);
+//    this.updateRecurrenceNumber(key);
   }
   
   
-  private void updateRecurrenceNumber(Integer key) {
-//    for (int i = 1; i <= ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().size(); i++) {
-//    LinkedList<Vertex> vertexList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(i)).getVerticesList();
-    LinkedList<Vertex> vertexList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key)).getVerticesList();
+//  private void updateRecurrenceNumber(Integer key) {
+//    LinkedList<Vertex> vertexList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key)).getVerticesList();
+//    for (Vertex vertex : vertexList) {
+//      Node node = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode(vertex.getId());
+//      node.setRecurrenceNumber(0);
+//    }
+//    LinkedList<Face> faceList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key)).getFacesList();
+//    for (Face face : faceList) {
+//      LinkedList<Loop> loopList = face.getLoopList();
+//      for (Loop loop : loopList) {
+//        List<HalfEdge> heList = loop.getHalfEdgeList();
+//        for (HalfEdge he : heList) {
+//          Node node = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode(he.getId());
+//          node.incrementRecurrenceNumber();
+//        }
+//      }
+//          
+//    }
+//  }
+  
+  private void updateRecurrenceNumber() {
+    Set<String> keyList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().keySet();
+    Iterator<String> keyIterator = keyList.iterator();
+    while (keyIterator.hasNext()) {
+      String key = (String) keyIterator.next();
+      LinkedList<Vertex> vertexList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key)).getVerticesList();
       for (Vertex vertex : vertexList) {
         Node node = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode(vertex.getId());
         node.setRecurrenceNumber(0);
       }
-//    }
+    }
     
-//    for (int i = 1; i <= ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().size(); i++) {
-//      LinkedList<Face> faceList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(i)).getFacesList();
+    while (keyIterator.hasNext()) {
+      String key = (String) keyIterator.next();
       LinkedList<Face> faceList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key)).getFacesList();
       for (Face face : faceList) {
         LinkedList<Loop> loopList = face.getLoopList();
@@ -486,12 +518,9 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
             node.incrementRecurrenceNumber();
           }
         }
-            
       }
-//    }
+    }
   }
-  
-  
   
   private void setFaceAttributes(Face face, Element element) {
     HashMap<String, Object> values = new HashMap<>();
@@ -571,7 +600,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
         System.out.println("Need to implement!!!");
       } else if (intDomain instanceof CellBasedSmoothingDomain) {
         // List of nodes of smoothing domain
-        ArrayList<Node> nodeList = new ArrayList<Node>();
+/**        ArrayList<Node> nodeList = new ArrayList<Node>();
         
         // find nodes of smoothing domain
         Face face = ((CellBasedSmoothingDomain) intDomain).getFace();
@@ -618,7 +647,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
         
         
         ((CellBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables(previousVariable);
-      }
+*/    }
     }
   }
   
@@ -674,4 +703,15 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     }
     return lbl;
   }
+
+  public HashMap<String, Node> getNewNodesList() {
+    return newNodesList;
+  }
+
+  public void setNewNodesList(HashMap<String, Node> newNodesList) {
+    this.newNodesList = newNodesList;
+  }
+  
+  
+  
 }
