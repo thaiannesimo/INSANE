@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import java.io.File;
 import java.io.IOException;
 import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
 
 /**
  * This class imports a Gmsh mesh file. It creates a .imesh file and opens it in the 
@@ -54,8 +55,8 @@ public class ImportGmshMeshFileCommand implements Command {
   private HalfEdgeDataStructure heds;
   private InsaneInternalInterface parent;
   
-  public ImportGmshMeshFileCommand(InsaneInterface parent) {
-    this.owner = parent;
+  public ImportGmshMeshFileCommand(InsaneInterface owner) {
+    this.owner = owner;
     fileChooser.setFileFilter(filter);
   }
 
@@ -73,8 +74,16 @@ public class ImportGmshMeshFileCommand implements Command {
     
     transcriptor.setGmshFile(gmshFilePath);
     
+    boolean transcripted = false;
+    
     try {
-      transcriptor.fillMeshFromGmsh();
+      transcripted = transcriptor.fillMeshFromGmsh();
+      if (!transcripted) {
+        JOptionPane.showMessageDialog(owner,
+            "Error in File Reading", "Error Message",
+            JOptionPane.ERROR_MESSAGE);
+        return;
+      }
     } catch (IOException e1) {
       e1.printStackTrace();
     }

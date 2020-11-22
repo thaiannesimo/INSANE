@@ -12,7 +12,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class FillingMeshFromGmsh {
-  public static void readNodes(BufferedReader bf, TranscriptionMesh ms) {
+  public static boolean readNodes(BufferedReader bf, TranscriptionMesh ms) {
 
     String line;
     String[] splitLine;
@@ -49,8 +49,13 @@ public class FillingMeshFromGmsh {
 
         line = bf.readLine();
       }
+    } catch (NullPointerException e) {
+      String msg = "Couldn't find $EndNodes" + e.getMessage();
+      System.out.println(msg);
+      return false;
     } catch (Exception e) {
       e.printStackTrace();
+      return false;
     }
 
     MeshNodeTranscription[] meshNodesList = new MeshNodeTranscription[nodeList.size()];
@@ -60,9 +65,10 @@ public class FillingMeshFromGmsh {
     }
 
     ms.setNodes(meshNodesList);
+    return true;
   }
 
-  public static void readElements(BufferedReader bf, TranscriptionMesh ms) {
+  public static boolean readElements(BufferedReader bf, TranscriptionMesh ms) {
     String line;
     String[] splitLine;
 
@@ -111,8 +117,13 @@ public class FillingMeshFromGmsh {
           line = bf.readLine();
         }
       }
+    } catch (NullPointerException e) {
+      String msg = "Couldn't find $EndElements" + e.getMessage();
+      System.out.println(msg);
+      return false;
     } catch (Exception e) {
       e.printStackTrace();
+      return false;
     }
 
     MeshEdgeTranscription[] meshEdgeList = new MeshEdgeTranscription[edgeList.size()];
@@ -128,6 +139,7 @@ public class FillingMeshFromGmsh {
     }
     ms.setFace(meshFaceList);
 
+    return true;
   }
 
   private static String makeMinMaxEdge(int node1, int node2) {
