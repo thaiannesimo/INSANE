@@ -26,18 +26,16 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
+import java.io.Serializable;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScalarDamageConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.SiDamageBimodularBehavior;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.LinearExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.io.Serializable;
-import java.util.HashMap;
 
 /**
  * This class represents a isotropic bimodular behavior constitutive model. '
@@ -76,14 +74,11 @@ public class SlfiCmBimodularBehavior extends IsotropicConstitutiveModelFilter im
 
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    
-	  Tensor n = new Tensor(2);
-    
-	  for(int i = 0; i<2; i++) {
-		 n.setElement(i, i, 1);  
-	  }    
-	  
-	  return n;
+    Tensor n = new Tensor(2);
+    for (int i = 0; i < 2; i++) {
+      n.setElement(i, i, 1);
+    }
+    return n;
   }
 
   @Override
@@ -100,42 +95,29 @@ public class SlfiCmBimodularBehavior extends IsotropicConstitutiveModelFilter im
    * @return eqv strain
    */
   protected double getEquivalentStrain(Tensor strainTensor) {
-	  double value = 0.0;
-	  
-	  for(int i = 0; i<2; i++) {
-			value =  value + strainTensor.getTensor().getElement(i, i);
-	  }
-   
-	return value;
+    double value = 0.0;
+    for (int i = 0; i < 2; i++) {
+      value = value + strainTensor.getTensor().getElement(i, i);
+    }
+    return value;
   }
 
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
-
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-
+    cv.put(SlfiCmBimodularBehavior.STRAIN_TENSOR, strainTensor);
+    
     double eqvs = this.getEquivalentStrain(strainTensor);
-
+    cv.put(SlfiCmBimodularBehavior.EQUIVALENT_STRAIN, eqvs);
+    
     // Persist the hardening softening potential
     Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
     double hspot = aux.getValue();
     cv.put(SlfiCmBimodularBehavior.HARDENING_SOFTENING_POTENTIAL, hspot);
 
-    cv.put(SlfiCmBimodularBehavior.STRAIN_TENSOR, strainTensor);
-    cv.put(SlfiCmBimodularBehavior.EQUIVALENT_STRAIN, eqvs);
-
     // Computing the historical variable.
-    /*double preMaxStrain = (Double) previous.get(SlfiCmBimodularBehavior.KAPPA);
-    if (preMaxStrain <= eqvs) {
-      cv.put(SlfiCmBimodularBehavior.KAPPA, eqvs);
-    } else {
-      cv.put(SlfiCmBimodularBehavior.KAPPA, preMaxStrain);
-    }*/
-    
-   // System.out.println("teste");
-    
-    if(eqvs > 0) {
+    if(eqvs >= 0) {
     	double preMaxStrain = (Double) previous.get(SlfiCmBimodularBehavior.KAPPA_T);
     	if (preMaxStrain <= eqvs) {
     		cv.put(SlfiCmBimodularBehavior.KAPPA_T, eqvs);
@@ -178,95 +160,68 @@ public class SlfiCmBimodularBehavior extends IsotropicConstitutiveModelFilter im
     double kp = kcur - kprev;
     double fp = f - ((Double) previous.get(SlfiCmBimodularBehavior.LOADING_FUNCTION));*/
     
-    if(curEqvStrain > 0) {
-	    double k0 = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_T);
-	    double kcur = (Double) cv.get(SlfiCmBimodularBehavior.KAPPA_T);
-	    double kprev = (Double) previous.get(SlfiCmBimodularBehavior.KAPPA_T);
+   if (curEqvStrain >= 0) {
+     double k0 = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_T);
+     double kcur = (Double) cv.get(SlfiCmBimodularBehavior.KAPPA_T);
+     double kprev = (Double) previous.get(SlfiCmBimodularBehavior.KAPPA_T);
 
-	    double f = curEqvStrain - kcur;
-	    double kp = kcur - kprev;
-	    double fp = f - ((Double) previous.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
+     double f = curEqvStrain - kcur;
+     double kp = kcur - kprev;
+     double fp = f - ((Double) previous.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
 
-	    if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
-	      // Elastic behavior
-	      curSDamage = 0.0;
-	      curTDamage = 0.0;
-	    } else if (f <= tol && kp >= -tol && Math.abs(fp) <= tol || Math.abs(f) <= tol  && kp >= -tol && fp > tol) {
-	      // Loading with damage
-	      curSDamage = ((LinearExponentialDamage) mat).getDamage(curEqvStrain);
-	      curTDamage = ((LinearExponentialDamage) mat).getInelasticModulus(curEqvStrain);
-	      //System.out.println(curEqvStrain);
-	    } else if (f <= tol && Math.abs(kp) <= tol && fp < -tol) {
-	      // Unloading
-	      curSDamage = prevSDamage;
-	      curTDamage = 0.0;
-	    } else if (f <= tol && Math.abs(kp) <= tol && fp > tol && Math.abs(kcur - k0) > tol) {
-	      // Reloading
-	      curSDamage = prevSDamage;
-	      curTDamage = 0.0;
-	    } else {
-	      System.out.println("Tilt");
-	    }
-	    
-	    cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, f);
-	    
-	  }else {
-		  
-		  	double k0 = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_C);
-		    double kcur = (Double) cv.get(SlfiCmBimodularBehavior.KAPPA_C);
-		    double kprev = (Double) previous.get(SlfiCmBimodularBehavior.KAPPA_C);
+     if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
+       // Elastic behavior
+       curSDamage = 0.0;
+       curTDamage = 0.0;
+     } else if (f <= tol && kp >= -tol && Math.abs(fp) <= tol || Math.abs(f) <= tol && kp >= -tol && fp > tol) {
+       // Loading with damage
+       curSDamage = ((LinearExponentialDamage) mat).getDamage(curEqvStrain);
+       curTDamage = ((LinearExponentialDamage) mat).getInelasticModulus(curEqvStrain);
+       // System.out.println(curEqvStrain);
+     } else if (f <= tol && Math.abs(kp) <= tol && fp < -tol) {
+       // Unloading
+       curSDamage = prevSDamage;
+       curTDamage = 0.0;
+     } else if (f <= tol && Math.abs(kp) <= tol && fp > tol && Math.abs(kcur - k0) > tol) {
+       // Reloading
+       curSDamage = prevSDamage;
+       curTDamage = 0.0;
+     } else {
+       System.out.println("Tilt");
+     }
+     cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, f);
+   } else {
+     double k0 = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_C);
+     double kcur = (Double) cv.get(SlfiCmBimodularBehavior.KAPPA_C);
+     double kprev = (Double) previous.get(SlfiCmBimodularBehavior.KAPPA_C);
 
-		    double f = Math.abs(curEqvStrain) - kcur;
-		    double kp = kcur - kprev;
-		    double fp = f - ((Double) previous.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
+     double f = Math.abs(curEqvStrain) - kcur;
+     double kp = kcur - kprev;
+     double fp = f - ((Double) previous.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
 
-		    if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
-		      // Elastic behavior
-		      curSDamage = 0.0;
-		      curTDamage = 0.0;
-		    } else if (f <= tol && kp >= -tol && Math.abs(fp) <= tol || Math.abs(f) <= tol  && kp >= -tol && fp > tol) {
-		      // Loading with damage
-		      curSDamage = ((LinearExponentialDamage) mat).getDamage(curEqvStrain);
-		      curTDamage = ((LinearExponentialDamage) mat).getInelasticModulus(curEqvStrain);
-		      //System.out.println(curEqvStrain);
-		    } else if (f <= tol && Math.abs(kp) <= tol && fp < -tol) {
-		      // Unloading
-		      curSDamage = prevSDamage;
-		      curTDamage = 0.0;
-		    } else if (f <= tol && Math.abs(kp) <= tol && fp > tol && Math.abs(kcur - k0) > tol) {
-		      // Reloading
-		      curSDamage = prevSDamage;
-		      curTDamage = 0.0;
-		    } else {
-		      System.out.println("Tilt");
-		    }
-		    
-		    cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, f);
-	  }
-    /*if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
-      // Elastic behavior
-      curSDamage = ((MazarsLemaitreMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((MazarsLemaitreMaterial) mat).getInelasticModulus(curEqvStrain);
-    } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
-      // Loading with damage
-      curSDamage = ((MazarsLemaitreMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((MazarsLemaitreMaterial) mat).getInelasticModulus(curEqvStrain);
-    } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
-      // Unloading
-      curSDamage = prevSDamage;
-      curTDamage = 0.0;
-    } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
-      // Reloading
-      curSDamage = prevSDamage;
-      curTDamage = 0.0;
-    } else {
-      System.out.println("Loading/Unloading default case: SLFICMMazarsLemaitre");
-      curSDamage = ((MazarsLemaitreMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((MazarsLemaitreMaterial) mat).getInelasticModulus(curEqvStrain);
-    }*/
+     if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
+       // Elastic behavior
+       curSDamage = 0.0;
+       curTDamage = 0.0;
+     } else if (f <= tol && kp >= -tol && Math.abs(fp) <= tol || Math.abs(f) <= tol && kp >= -tol && fp > tol) {
+       // Loading with damage
+       curSDamage = ((LinearExponentialDamage) mat).getDamage(curEqvStrain);
+       curTDamage = ((LinearExponentialDamage) mat).getInelasticModulus(curEqvStrain);
+       // System.out.println(curEqvStrain);
+     } else if (f <= tol && Math.abs(kp) <= tol && fp < -tol) {
+       // Unloading
+       curSDamage = prevSDamage;
+       curTDamage = 0.0;
+     } else if (f <= tol && Math.abs(kp) <= tol && fp > tol && Math.abs(kcur - k0) > tol) {
+       // Reloading
+       curSDamage = prevSDamage;
+       curTDamage = 0.0;
+     } else {
+       System.out.println("Tilt");
+     }
+     cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, f);
+   }
 
-   // cv.put(SlfiCmBimodularBehavior.LOADING_FUNCTION, f);
-    
     cv.put(SlfiCmBimodularBehavior.SDAMAGE, curSDamage);
     cv.put(SlfiCmBimodularBehavior.TDAMAGE, curTDamage);
 
