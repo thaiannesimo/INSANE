@@ -44,7 +44,7 @@ import javax.swing.JOptionPane;
 /**
  * This class imports a Gmsh mesh file. It creates a .imesh file and opens it in the 
  * Insane "mesh" windows.
- * @author Lapo Gori
+ * @author Lapo Gori & Rafael Bayao
  * @since august 2018
  *
  */
@@ -55,16 +55,20 @@ public class ImportGmshMeshFileCommand implements Command {
   private HalfEdgeDataStructure heds;
   private InsaneInternalInterface parent;
   
+  /**
+   * The constructor of this class.
+   * @param owner owner
+   */
   public ImportGmshMeshFileCommand(InsaneInterface owner) {
     this.owner = owner;
     fileChooser.setFileFilter(filter);
   }
 
+
   @Override
   public void execute() {
     fileChooser.showOpenDialog(owner);
 
-    // File meshFile = GmshToInsane.convertGmshMesh(fileChooser.getSelectedFile());
     File gmshFile = fileChooser.getSelectedFile();
     String gmshFilePath = gmshFile.getPath();
     
@@ -78,6 +82,8 @@ public class ImportGmshMeshFileCommand implements Command {
     
     try {
       transcripted = transcriptor.fillMeshFromGmsh();
+      
+      // Check if transcription was successful. If Not return.
       if (!transcripted) {
         JOptionPane.showMessageDialog(owner,
             "Error in File Reading", "Error Message",

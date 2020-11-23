@@ -10,15 +10,28 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 
+/**
+ * Class responsible for writing a file with information from the mesh of Gmsh. 
+ * @author Rafael Bayao
+ * @since 23/11/2020
+ */
 public class XmlWritterGmshToMesh {
   
   private TranscriptionMesh model;
   private String fileName;
   
+  /**
+   * The constructor of this class.
+   * @param fileName fileName
+   */
   public XmlWritterGmshToMesh(String fileName) {
     this.fileName = fileName;
   }
   
+  /**
+   * fillXmlFromMesh method.
+   * @throws IOException e
+   */
   public void fillXmlFromMesh() throws IOException {
     
     File exitFile = new File(fileName);
@@ -55,27 +68,43 @@ public class XmlWritterGmshToMesh {
     text.println("\t</DataStructure>");
     text.println("</InsaneHEDS>");
     text.close();
-    
-    
-    
   }
 
+  /**
+   * Return the model the TranscriptionMesh.
+   * @return model the TranscriptionMesh
+   */
   public TranscriptionMesh getModel() {
     return model;
   }
 
+  /**
+   * Set the model the TranscriptionMesh.
+   * @param model the TranscriptionMesh
+   */
   public void setModel(TranscriptionMesh model) {
     this.model = model;
   }
 
+  /**
+   * Return the fileName the String.
+   * @return fileName the String
+   */
   public String getFileName() {
     return fileName;
   }
 
+  /**
+   * Set the fileName the String.
+   * @param fileName the String
+   */
   public void setFileName(String fileName) {
     this.fileName = fileName;
   }
   
-  
-
 }
+
+
+
+
+

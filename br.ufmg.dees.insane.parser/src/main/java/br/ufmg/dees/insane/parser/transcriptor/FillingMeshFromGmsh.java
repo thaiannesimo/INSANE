@@ -5,13 +5,25 @@ import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshFaceTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshNodeTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.TranscriptionMesh;
 import java.io.BufferedReader;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
+
+/**
+ * A class to fill the mesh file of Gmsh.
+ * @author Rafael Bayao
+ * @since 23/11/2020
+ */
 public class FillingMeshFromGmsh {
+  
+  /**
+   * Read the $Nodes section.
+   * @param bf the BufferedReader
+   * @param ms the TranscriptionMesh
+   * @return true if successful else false
+   */
   public static boolean readNodes(BufferedReader bf, TranscriptionMesh ms) {
 
     String line;
@@ -68,6 +80,12 @@ public class FillingMeshFromGmsh {
     return true;
   }
 
+  /**
+   * Read the $Elements section.
+   * @param bf the BufferedReader
+   * @param ms the TranscriptionMesh
+   * @return true if successful else false
+   */
   public static boolean readElements(BufferedReader bf, TranscriptionMesh ms) {
     String line;
     String[] splitLine;
@@ -142,6 +160,12 @@ public class FillingMeshFromGmsh {
     return true;
   }
 
+  /**
+   * Sort nodes in order to avoid duplicates.
+   * @param node1 the int
+   * @param node2 the int
+   * @return "minNode-maxNode" the String
+   */
   private static String makeMinMaxEdge(int node1, int node2) {
     if (node2 > node1) {
       return node1 + "-" + node2;
