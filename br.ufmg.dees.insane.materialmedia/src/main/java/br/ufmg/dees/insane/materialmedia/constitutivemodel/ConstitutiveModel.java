@@ -62,6 +62,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensoria
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmThemodynamicalForceDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfgiCmDeviatoricVolumetricMicroPolarMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmBimodularBehavior;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVreeCyclic;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmIfiDamage;
@@ -622,6 +623,12 @@ public abstract class ConstitutiveModel {
       SlfiCmMazarsLemaitre filter = new SlfiCmMazarsLemaitre();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_BimodularBehavior")) {
+        cm = new UcmSingleLoadingFunction();
+        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_BimodularBehavior");
+        SlfiCmBimodularBehavior filter = new SlfiCmBimodularBehavior();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      }
     if (constModel.equals("SLFICM_MazarsDruckerPrager")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsDruckerPrager");
