@@ -9,6 +9,8 @@ import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
+import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
+import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
@@ -33,7 +35,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 
-  /** A class to represent a rectangular strip under traction and cell with embeeded discontinuity. */
+/** A class to represent a rectangular strip under traction and a cell with embedded discontinuity. */
     
 public class BemCsdaRectangularStrip4 extends BemModelInstance {    
 
@@ -49,8 +51,8 @@ public class BemCsdaRectangularStrip4 extends BemModelInstance {
   private static Double length = 1.0 * a;
   private static Double height = 1.0 * a;
 
-  private static int nunFactorlessElementsL = 2;
-  private static int nunFactorlessElementsH = 2;
+  private static int nunFactorlessElementsL = 1;
+  private static int nunFactorlessElementsH = 1;
 
   private static double q = 1.0 * a;
 
@@ -144,18 +146,6 @@ public class BemCsdaRectangularStrip4 extends BemModelInstance {
 
         break;
 
-//      case CUSTOMIZED: // Do all changes and tests in loading conditions here:
-//
-//          // -----------------------------------------------------------------------------------
-//
-//        double[] disp1 = new double[] { 2.0, 0.0 };
-//        BemLoadings.applyConstantDisp(disp1, 
-//            Geometry.getGeometryEdge("bc", mesh.get(0).getEdgesGeometry()), model);
-//
-//        // -----------------------------------------------------------------------------------
-//
-//        break;
-
       default:
         System.out.print("\n Could not apply load. \n\n");
         throw new UnsupportedOperationException();
@@ -163,16 +153,67 @@ public class BemCsdaRectangularStrip4 extends BemModelInstance {
 
   }
 
-    @Override
-    public void setDifferentMaterialOnNodesDgn(BemModel model) {
+  @Override
+  public void setDifferentMaterialOnNodesDgn(BemModel model) {
 
-    }
+  }
 
-    @Override
-    public void activateParticularCells(BemModel model) {
+  @Override
+  public void activateParticularCells(BemModel model) {
 
-    }
+    double tol = a * 0.001;
 
+    double x1 = 0.0 - tol;
+    double x2 = length + tol;
+    double y1 = 0.0 - tol;
+    double y2 = 0.0 + tol;
+    
+    for (int i = 0; i < model.getElementsList().size(); i++) {
+
+      BemElement elem = (BemElement) model.getElementsList().get(i);
+
+      if (elem.isInternal()) {                                                      //@ if (elem.isInternal() && !elem.isActive()) {
+
+        int count = 0;
+        int lastInc = 0;
+
+        for (int j = 0; j < elem.getIncidence().size(); j++) {
+          IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
+          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2) {
+            count++;
+            lastInc = j;
+          }
+        }
+
+        if (count > 1) {
+
+          elem.setActive(true);
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
+          }
+
+          if (elem instanceof BemElementWithEmbeddedDiscont) {
+            ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();   //@ alteração em relação às classes de referencia:
+            if (lastInc == elem.getIncidence().size()) {                             //@  if (lastInc == 0) {
+              initDiscontEdge.add(elem.getIncidence().get(lastInc));                 //@  initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
+              lastInc = 0;
+            } else {
+              initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
+            }
+            initDiscontEdge.add(elem.getIncidence().get(lastInc));
+            ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
+          }
+
+        }
+
+      }
+
+    }  //@ end for (i): each element of model
+    
+  }
+
+  
   @Override
   public void setModelIdentification(BemModel model) {
 
@@ -187,6 +228,7 @@ public class BemCsdaRectangularStrip4 extends BemModelInstance {
     ((BemProblemDriver) model.getProblemDriver()).setFundamentalSolution(new Kelvin2DPlaneStress());
     model.setGlobalAnalysisModel(new BemPlaneStress());
     model.setLabel(this.getClass().getSimpleName());
+    model.setCellGenCrit(new CellWithEmbeddedDiscontinuityGenerationCriteria());          //@  added for CSDA 19nov
 
   }
 

@@ -76,12 +76,12 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   private static double loadSize = 2.0;
   private static double meshSize = 1.0;
 
-  private static int neH = 20;
-  private static int neL01 = 50;
-  private static int neL02 = 98;
-  private static int neL03 = 100;
-  private static int neA = 30;
-  private static int neW2 = 3;
+  private static int neH = 1;       //@  20
+  private static int neL01 = 1;    //@  50
+  private static int neL02 = 1;    //@  98
+  private static int neL03 = 1;   //@ 100
+  private static int neA = 1;      //@ 30
+  private static int neW2 = 1;      //@ 3
   private static int neLoad2 = 1;
 
   private static double q = 1000.0;

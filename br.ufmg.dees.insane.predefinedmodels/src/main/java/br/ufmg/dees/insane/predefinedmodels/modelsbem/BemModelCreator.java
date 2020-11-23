@@ -193,6 +193,9 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_RECTANGULAR_STRIP_8)) {
       modI = new BemCsda3DRectangularStrip8();
     }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_EX00)) {
+      modI = new BEM_CSDA_ex00();
+    }
     
     // ----------------------------------------------------------------
 

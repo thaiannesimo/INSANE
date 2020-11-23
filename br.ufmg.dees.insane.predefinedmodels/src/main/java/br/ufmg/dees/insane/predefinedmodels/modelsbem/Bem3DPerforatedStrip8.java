@@ -59,11 +59,11 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
   private static double dE = 70000.0;
   private static double dNu = 0.2;
-  private static double ft = 200.0;   // 2.0
+  private static double ft = 243.0;   // 2.0
   private static double gf = 0.1;
   private static double chLength = 40.0;
 
-  private static Double thickness = 0.5 * w;      // 0.5 * w
+  private static Double thickness = 1.0 * w;      // 0.5 * w
   private static Double radius = 5.0 * w;         // 2.5 * w
   private static Double halfbase = 5.0 * w;       // 2.5 * w
   private static Double halfheight = 18.0 * w;     // 9.0 * w
@@ -74,9 +74,9 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
   
   private static Double[] dispCtrlParameters = new Double[] { 10., 2., 0.1 };  // {9., 2., 0.051}
 
-  private static int numberElementsHalfSemiCircle = 2;
-  private static int numberElementsBases = 2;
-  private static int numberElementsHalfHeights = 2;
+  private static int numberElementsHalfSemiCircle = 3;
+  private static int numberElementsBases = 3;
+  private static int numberElementsHalfHeights = 3;
   private static int numberElementsThickness = 1;
  
   @Override
@@ -279,11 +279,31 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     
     ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
     
-    GeometryVolume volumA = new GeometryVolume("volumA", faceH, faceB, ffaceA, bfaceA, faceA, faceInternal1);
-    GeometryVolume volumB = new GeometryVolume("volumB", faceG, faceInternal2, ffaceB, bfaceB, faceInternal1, faceF);
+//v1
+//    GeometryVolume volumA = new GeometryVolume("volumA", faceH, faceB, ffaceA, bfaceA, faceA, faceInternal1);
+//    GeometryVolume volumB = new GeometryVolume("volumB", faceG, faceInternal2, ffaceB, bfaceB, faceInternal1, faceF);
+//    GeometryVolume volumC = new GeometryVolume("volumC", faceInternal2, faceD, ffaceC, bfaceC, faceC, faceE);
+
+//v2    
+    GeometryVolume volumA = new GeometryVolume("volumA", faceB, faceH, bfaceA, ffaceA, faceInternal1, faceA);
+    GeometryVolume volumB = new GeometryVolume("volumB", faceInternal2, faceG, bfaceB, ffaceB, faceF, faceInternal1);
+    GeometryVolume volumC = new GeometryVolume("volumC", faceD, faceInternal2, bfaceC, ffaceC, faceE, faceC);
+    
+//v3    
+//    GeometryVolume volumA = new GeometryVolume("volumA", bfaceA, ffaceA, faceInternal1, faceA, faceB, faceH);
+//    GeometryVolume volumB = new GeometryVolume("volumB", bfaceB, ffaceB, faceF, faceInternal1, faceInternal2, faceG);
+//    GeometryVolume volumC = new GeometryVolume("volumC", bfaceC, ffaceC, faceE, faceC, faceD, faceInternal2);    
+    
+    
+//v4    
+//  GeometryVolume volumA = new GeometryVolume("volumA", ffaceA, bfaceA, faceA, faceInternal1, faceH, faceB);
+//  GeometryVolume volumB = new GeometryVolume("volumB", ffaceB, bfaceB, faceInternal1, faceF, faceG, faceInternal2);
+//  GeometryVolume volumC = new GeometryVolume("volumC", ffaceC, bfaceC, faceC, faceE, faceInternal2, faceD);
+    
     
     volumeGeometry.add(volumA);
     volumeGeometry.add(volumB);
+    volumeGeometry.add(volumC);
     
     //  ----------------------
     
@@ -312,6 +332,17 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
   }
 
+  
+//  @Override
+//  public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
+//
+//    BemModel model = mesh.get(0).getModel();
+//    
+//    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, 
+//        new IPoint3d(radius + halfbase, halfheight, 0.5 * -thickness), Mesh.BPV_FFT);
+//    
+//  }
+  
   
   @Override
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {

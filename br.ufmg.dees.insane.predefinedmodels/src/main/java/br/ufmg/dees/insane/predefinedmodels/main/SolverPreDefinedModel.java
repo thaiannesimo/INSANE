@@ -116,7 +116,7 @@ public class SolverPreDefinedModel {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.CONSTANT;
+  private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;
   private static String shapeType3D = ShapeTypeSelector.CONSTANT;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
@@ -1324,7 +1324,8 @@ public class SolverPreDefinedModel {
     BEM_CSDA_ARREAINGRAFFEA1982,
     BEM_CSDA_SHI2000,
     BEM_CSDA_RECTANGULAR_STRIP_4,
-    BEM_CSDA_3D_RECTANGULAR_STRIP_8
+    BEM_CSDA_3D_RECTANGULAR_STRIP_8,
+    BEM_CSDA_EX00
 
   }
 
