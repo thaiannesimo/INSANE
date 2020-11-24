@@ -384,6 +384,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
       incidence.add(a);
     }
   }
+  
+  public void setNewNode(ElementNode a, int b) {
+    incidence.remove(b);
+    incidence.add(b, a);
+  }
 
   /**
    * Adds the specified Node to the incidence.
@@ -1724,6 +1729,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
     }
     if (s.equals("Triangular.TriangularInterfaceElement")) {
       return new TriangularInterfaceElement();
+    }
+    if (s.equals("ParametricElement.TriangularDiscreteCrack")) {
+      return new TriangularDiscreteCrack();
     }
     if (s.equals("ParametricElement.Triangular")) {
       return new Triangular();
