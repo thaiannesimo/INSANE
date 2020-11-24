@@ -10,6 +10,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
@@ -37,6 +38,22 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
       Degeneration dgn = (Degeneration)node.getElementNodeValues().get(ElementNode.NODAL_DEGENERATION);
       dgn.init();
       dgn.getRepresentation().getConstitutiveVariables().put(Degeneration.NODAL_DEGENERATION, true);
+      
+      if (node.getNode().getNodeValues().containsKey(Node.CLOUD)) {
+        ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNode().getNodeValues().get(Node.CLOUD);
+        if (nodalCloud != null) {
+          nodalCloud.add(this);
+          node.getNode().getNodeValues().put(Node.CLOUD, nodalCloud);
+        } else {
+          nodalCloud = new ArrayList<Element>();
+          nodalCloud.add(this);
+          node.getNode().getNodeValues().put(Node.CLOUD, nodalCloud);
+        }
+      } else {
+        ArrayList<Element> nodalCloud = new ArrayList<Element>();
+        nodalCloud.add(this);
+        node.getNode().getNodeValues().put(Node.CLOUD, nodalCloud);
+      }
     }
   }
   
@@ -74,7 +91,6 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
       boolean isDuplicated = (Boolean) aPoint.getNodeValues().get(Node.IS_DUPLICATED);
      
       if(isCrack && isDuplicated) {
-        
         ElementNode newnode = new ElementNode();
         newnode.setPoint((ElementNode) aPoint.clone());
         newnode.setAngle(aPoint.getAngle());
@@ -83,7 +99,6 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
         aPoint.getNodeValues().put(Node.IS_DUPLICATED, true);
         int b = this.getIncidence().indexOf(aPoint);
         this.setNewNode(newnode, b);
-        
       }
 
     }
