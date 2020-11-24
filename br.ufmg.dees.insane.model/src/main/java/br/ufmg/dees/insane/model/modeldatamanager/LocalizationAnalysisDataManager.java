@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.materialmedia.localizationanalysis.CartesianParametri
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -91,7 +92,9 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
           //System.out.println("Direção normal à superfície de descontinuidade: " + cp.getSurfaceDirection());
           degen.setDiscontinuitySurface("DISCONTINUITY_SURFACE", cp.getSurfaceDirection());
           //System.out.println("Direção normal à superfície de descontinuidade: " + cp.getAuxDirection());
-          this.elementList.add(elm);
+          if(elm.getShape() instanceof T3) {
+            this.elementList.add(elm);
+          }
         }
       }
     }
