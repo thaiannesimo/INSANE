@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.femmodel.node;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
@@ -189,6 +190,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * The key used to set additional state variable in the nodes, in models that need it.
    */
   public static final String ADDITIONAL_STATE_VARIABLE = "ADDITIONAL_STATE_VARIABLE";
+
+  public static final String IS_DUPLICATED = "IS_DUPLICATED";
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -581,4 +584,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
   private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
     stream.defaultReadObject();
   }
+  
+
+  
+  
 }
