@@ -28,7 +28,9 @@ package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.femmodel.DiscreteCrackFemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalDiscreteCrackFemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
@@ -766,6 +768,26 @@ public interface Assembler {
      * @throws Exception exception in case 
      */
     public static Assembler createInstance(Model m, SolverType solverType, String solutionName) {
+    	
+        if ((m instanceof NonLocalDiscreteCrackFemModel) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
+            switch (solverType) {
+              case SuiteSparse:
+                return new NonLocalDiscreteCrackFemAssemblerSparse();
+              default:
+                return new NonLocalDiscreteCrackFemAssembler(); 
+            }
+                    
+          }
+        
+        if ((m instanceof DiscreteCrackFemModel) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
+            switch (solverType) {
+              case SuiteSparse:
+                return new DiscreteCrackFemAssemblerSparse();
+              default:
+                return new DiscreteCrackFemAssembler(); 
+            }
+                    
+          }
       
         if ((m instanceof NonLocalFemModel) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
             switch (solverType) {

@@ -43,7 +43,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   /**
    * Limit that defines if there is nodal duplication or not.
    */
-  private double limitCrack = 0.01;
+  private double limitCrack = 0.001;
   
   /**
    * List of extra nodes originated of the nodal duplication.
@@ -93,8 +93,10 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
            IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
            //the elements which are on the left of the reference node do not suffer modifications
            //the elements which are on the left now has a new node in his incidence that replaces the reference node
-             if(barycenter.getX() > referenceNode.getX()) { //pensar no caso de baricentro negativo (acho que não preciso me preocupar com isso --> o x mais a direita sempre é o maior, independentemente de sinal)
-             int i = this.getIncidencePosition(currentElm, referenceNode);
+             if(barycenter.getX() > referenceNode.getX()) { 
+            /*ArrayList<ElementNode> incidence = currentElm.getIncidence();
+            int j = incidence.indexOf(referenceNode); //ver isso com cuidado pois foi ideia do SAMUEL*/
+            int i = this.getIncidencePosition(currentElm, referenceNode);
              if (nodeDuplicated == false) {
                //it informs that this node has already been duplicated
                nodeDuplicated = true;
@@ -129,6 +131,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     newElementNode.setNode(newNode);
     newElementNode.setElementNodeValues((HashMap<String, Object>) elementNode.getElementNodeValues().clone());
     newElementNode.setDofLables(elementNode.getDofLables());
+    newElementNode.setGlobalDofIndexes(elementNode.getGlobalDofIndexes());
     return newElementNode;
   }
   
@@ -163,7 +166,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       Node currrentNewNode = newNodeList.next();
       this.getModel().getNodesList().add(currrentNewNode);
     }
-    this.setExtraNodeList(new ArrayList<Node>());;
+    this.setExtraNodeList(new ArrayList<Node>());
   }
   
   public double getLimitCrack() {
