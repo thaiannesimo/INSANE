@@ -138,7 +138,6 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 
 		////////////////////////////////////////////////////////
 		//This block must be used until the shape functions have been updated in order to be thread safe
-
 		for (IntegrationDomain integrationDomain : this.getIntegrationDomains()) {
 			MeshfreeShape shapeFunction = integrationDomain.getShapeFunction();
 
