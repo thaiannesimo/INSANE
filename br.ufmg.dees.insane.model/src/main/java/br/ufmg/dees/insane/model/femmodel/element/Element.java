@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
+import br.ufmg.dees.insane.analysismodel.PlaneStrainTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
@@ -908,6 +909,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
       Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
       matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, b), ms.getSecondDerivedShapeFunction(a, b), ms.getShapeFunction(a, b),
           bs.getDerivedShapeFunction(a, b), bs.getSecondDerivedShapeFunction(a, b), bs.getShapeFunction(a, b), b);
+    } else if (analysisModel instanceof PlaneStrainTotalLagrangianGreenLagrangeStrain) {
+    	matrixB = null;
+    	return analysisModel.getGreenInternalVariables(shape.getDerivedShapeFunction(a, b), 
+    			shape.getSecondDerivedShapeFunction(a, b), 
+    			shape.getShapeFunction(a, b), b, this.getCartesianNodalDisplacementsMatrix());
     } else {
       matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
     }
