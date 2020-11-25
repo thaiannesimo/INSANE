@@ -41,11 +41,11 @@ public class BemCsdaRectangularStrip4 extends BemModelInstance {
 
   private static double a = 1.0;
 
-  private static double dE = 20000.0 * a;
+  private static double dE = 100.0 * a;
   private static double dNu = 0.2;
     
-  private static double ft = 2.0;
-  private static double gf = 0.2;
+  private static double ft = 1.0;
+  private static double gf = 0.02;
   private static double chLength = 400.0;
 
   private static Double length = 1.0 * a;
@@ -64,7 +64,7 @@ public class BemCsdaRectangularStrip4 extends BemModelInstance {
     
   private static double[] matSimoJuParams = new double[] { ft / Math.sqrt(dE), 1.0, chLength * ft / (gf * Math.sqrt(dE))};
 
-  private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.001 * a };
+  private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.1 * a };
 
   private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
 
