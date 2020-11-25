@@ -857,11 +857,20 @@ public class MeshfreeModel extends Model {
     //    System.out.println("Selection strategy: " + this.supportNodesStrategy.getClass().getSimpleName());
     final long startTime = System.currentTimeMillis();
 
-    //Loop over the integration domains
-    ExecutorService executor = Executors.newFixedThreadPool(5);
-    ListIterator<IntegrationDomain> intDoms = this.integrationDomains.listIterator();
-    while (intDoms.hasNext()) {
-      IntegrationDomain intDom = intDoms.next();
+//<<<<<<< HEAD
+//    //Loop over the integration domains
+//    ExecutorService executor = Executors.newFixedThreadPool(5);
+//    ListIterator<IntegrationDomain> intDoms = this.integrationDomains.listIterator();
+//    while (intDoms.hasNext()) {
+//      IntegrationDomain intDom = intDoms.next();
+//=======
+		//Loop over the integration domains
+		ExecutorService executor = Executors.newFixedThreadPool(
+				Runtime.getRuntime().availableProcessors());
+		ListIterator<IntegrationDomain> intDoms = this.integrationDomains.listIterator();
+		while (intDoms.hasNext()) {
+			IntegrationDomain intDom = intDoms.next();
+//>>>>>>> refs/heads/master
 
       Runnable runnable = new Runnable() {
 
