@@ -27,27 +27,7 @@ public class DiscreteCrackFemAssemblerSparse extends PhaseFieldFemAssemblerSpars
   public void update() throws Exception {
     super.update();
     this.numberEquations();
-  }
-  
-  /*protected int[] getElementEquations(Element e) {
-	    int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
-	    ElementNode node;
-	    ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
-	    int i = 0;
-	    while (nodes.hasNext()) {
-	      node = nodes.next();
-	      int nDof = node.getNodeValues(Node.DOF_LABELS).getSize();
-	      for (int j = 0; j < nDof; j++) {
-	        if (nDof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
-	          equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDofIndexes().getIntPointValue(j));
-	        } else {
-	          equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
-	        }
-	      }
-	      i += nDof;
-	    }
-	    return equations;
-	  }*/
-  
+    this.setSparseDs();
+  } 
 
 }

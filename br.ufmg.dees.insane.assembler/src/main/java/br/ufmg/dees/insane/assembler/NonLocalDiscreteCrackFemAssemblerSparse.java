@@ -21,6 +21,7 @@ public class NonLocalDiscreteCrackFemAssemblerSparse extends NonLocalPhaseFieldF
   public void update() throws Exception {
     super.update();
     this.numberEquations();
+    this.setSparseDs();
   }
   
 
