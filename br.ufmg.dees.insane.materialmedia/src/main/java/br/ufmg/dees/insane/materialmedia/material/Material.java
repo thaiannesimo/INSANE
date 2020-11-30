@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterialBimodularBehavior;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMicropolarMaterial;
@@ -745,6 +746,10 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (LinearExponentialDamage.class.getSimpleName().equals(mat)) {
     	material = new LinearExponentialDamage();
+    }
+    
+    if (DamageableMaterialBimodularBehavior.class.getSimpleName().equals(mat)) {
+      material = new DamageableMaterialBimodularBehavior();
     }
     return material;
   }

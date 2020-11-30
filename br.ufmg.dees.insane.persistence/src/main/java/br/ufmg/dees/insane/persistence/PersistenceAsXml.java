@@ -120,6 +120,7 @@ import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterialBimodularBehavior;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMicropolarMaterial;
@@ -3886,7 +3887,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
               fillInelasticLaw(ns, xmlElement, mat, dl);
-              ((MazarsModifiedDamage) mat).setTensionDamageLaw(dl);
+              if (mat instanceof MazarsModifiedDamage) {
+                ((MazarsModifiedDamage) mat).setTensionDamageLaw(dl);
+              }
+              if (mat instanceof DamageableMaterialBimodularBehavior) {
+                ((DamageableMaterialBimodularBehavior) mat).setTensionDamageLaw(dl);
+              }
             }
 
             // Read "<CompessionDamageLaw ...>" used in materials DamageLaw
@@ -3894,7 +3900,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
               fillInelasticLaw(ns, xmlElement, mat, dl);
-              ((MazarsModifiedDamage) mat).setCompressionDamageLaw(dl);
+              if (mat instanceof MazarsModifiedDamage) {
+                ((MazarsModifiedDamage) mat).setCompressionDamageLaw(dl);
+              }
+              if (mat instanceof DamageableMaterialBimodularBehavior) {
+                ((DamageableMaterialBimodularBehavior) mat).setCompressionDamageLaw(dl);
+              }
             }
 
             // Read "<LeukartDamageLaw ...>" used in materials DamageLaw
@@ -4611,7 +4622,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private InelasticLaw getInelasticLaw(String ns, OMElement xmlElement) {
     InelasticLaw inelasticLaw = null;
     if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponential")) {
-      inelasticLaw = new DamageLawExponential();
     //LIVIA NEW
     } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawBiLinearElastic")) {
       inelasticLaw = new DamageLawBiLinearElastic();
