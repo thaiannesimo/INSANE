@@ -32,8 +32,10 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScalarDamageConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.LinearExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterialBimodularBehavior;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -152,16 +154,8 @@ public class SlfiCmBimodularBehavior extends IsotropicConstitutiveModelFilter im
     double curTDamage = (Double) cv.get(SlfiCmBimodularBehavior.TDAMAGE);
     double prevSDamage = (Double) previous.get(SlfiCmBimodularBehavior.SDAMAGE);
 
-   /* double k0 = ((MazarsLemaitreMaterial) mat).getDamageLaw().getKappa0();
-    double kcur = (Double) cv.get(SlfiCmBimodularBehavior.KAPPA);
-    double kprev = (Double) previous.get(SlfiCmBimodularBehavior.KAPPA);
-
-    double f = curEqvStrain - kcur;
-    double kp = kcur - kprev;
-    double fp = f - ((Double) previous.get(SlfiCmBimodularBehavior.LOADING_FUNCTION));*/
-    
-   if (curEqvStrain >= 0) {
-     double k0 = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_T);
+    if (curEqvStrain >= 0) {
+     double k0 = ((InelasticLaw)((DamageableMaterialBimodularBehavior)mat).getTensionDamageLaw()).getKappa0();
      double kcur = (Double) cv.get(SlfiCmBimodularBehavior.KAPPA_T);
      double kprev = (Double) previous.get(SlfiCmBimodularBehavior.KAPPA_T);
 
@@ -175,9 +169,8 @@ public class SlfiCmBimodularBehavior extends IsotropicConstitutiveModelFilter im
        curTDamage = 0.0;
      } else if (f <= tol && kp >= -tol && Math.abs(fp) <= tol || Math.abs(f) <= tol && kp >= -tol && fp > tol) {
        // Loading with damage
-       curSDamage = ((LinearExponentialDamage) mat).getDamage(curEqvStrain);
-       curTDamage = ((LinearExponentialDamage) mat).getInelasticModulus(curEqvStrain);
-       // System.out.println(curEqvStrain);
+       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
+       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
      } else if (f <= tol && Math.abs(kp) <= tol && fp < -tol) {
        // Unloading
        curSDamage = prevSDamage;
@@ -191,7 +184,7 @@ public class SlfiCmBimodularBehavior extends IsotropicConstitutiveModelFilter im
      }
      cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, f);
    } else {
-     double k0 = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_C);
+     double k0 = ((InelasticLaw)((DamageableMaterialBimodularBehavior)mat).getCompressionDamageLaw()).getKappa0();
      double kcur = (Double) cv.get(SlfiCmBimodularBehavior.KAPPA_C);
      double kprev = (Double) previous.get(SlfiCmBimodularBehavior.KAPPA_C);
 
@@ -205,8 +198,8 @@ public class SlfiCmBimodularBehavior extends IsotropicConstitutiveModelFilter im
        curTDamage = 0.0;
      } else if (f <= tol && kp >= -tol && Math.abs(fp) <= tol || Math.abs(f) <= tol && kp >= -tol && fp > tol) {
        // Loading with damage
-       curSDamage = ((LinearExponentialDamage) mat).getDamage(curEqvStrain);
-       curTDamage = ((LinearExponentialDamage) mat).getInelasticModulus(curEqvStrain);
+       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
+       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
        // System.out.println(curEqvStrain);
      } else if (f <= tol && Math.abs(kp) <= tol && fp < -tol) {
        // Unloading
@@ -264,8 +257,8 @@ public class SlfiCmBimodularBehavior extends IsotropicConstitutiveModelFilter im
     previous.put(SlfiCmBimodularBehavior.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
     previous.put(SlfiCmBimodularBehavior.LOADING_FUNCTION, 0.0);
-    double kt = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_T);
-    double kc = ((LinearExponentialDamage) mat).getMaterialValues(LinearExponentialDamage.KAPPA_C);
+    double kt = ((DamageableMaterialBimodularBehavior) mat).getTensionDamageLaw().getKappa0();
+    double kc = ((DamageableMaterialBimodularBehavior) mat).getCompressionDamageLaw().getKappa0();
     previous.put(SlfiCmBimodularBehavior.KAPPA_C, kt);
     previous.put(SlfiCmBimodularBehavior.KAPPA_T, kc);
     

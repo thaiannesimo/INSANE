@@ -80,7 +80,7 @@ public class DamageableMaterialBimodularBehavior extends Material implements Dam
 
 	  @Override
 	  public IMatrix getPs(IMatrix e) {
-	    return this.getPs();
+	    return null;
 	  }
 
 	  /**
@@ -95,12 +95,12 @@ public class DamageableMaterialBimodularBehavior extends Material implements Dam
 
 	  @Override
 	  public IMatrix getPt() {
-	    return this.getPs();
+	    return null;
 	  }
 
 	  @Override
 	  public IMatrix getPt(IMatrix e) {
-	    return this.getPt();
+	    return null;
 	  }
 
 	  /**
@@ -193,14 +193,24 @@ public class DamageableMaterialBimodularBehavior extends Material implements Dam
 
 	@Override
 	public double getDamage(double eps) {
-		// TODO Auto-generated method stub
-		return 0;
+		double d = 0.0;
+		if(eps>=0) {
+		  d = this.tensionDamageLaw.getDamage(eps);
+		}else if(eps<0) {
+		  d = this.compressionDamageLaw.getDamage(eps);
+		}
+		return d;
 	}
 
 	@Override
 	public double getInelasticModulus(double eps) {
-		// TODO Auto-generated method stub
-		return 0;
+    double im = 0.0;
+    if(eps>=0) {
+      im = this.tensionDamageLaw.getInelasticModulus(eps);
+    }else if(eps<0) {
+      im = this.compressionDamageLaw.getInelasticModulus(eps);
+    }
+    return im;
 	}
 
 }
