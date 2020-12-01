@@ -185,6 +185,7 @@ import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrack;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
@@ -1852,7 +1853,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new FemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModel")) {
           model = new NonLocalFemModel();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel") || (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelDiscreteCrack")) {
+          model = new FemModelDiscreteCrack();
+        }else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel") || (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
           if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
             model = new HpCloudModel();
           } else {

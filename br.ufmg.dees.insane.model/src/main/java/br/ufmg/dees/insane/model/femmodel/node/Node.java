@@ -191,7 +191,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
    */
   public static final String ADDITIONAL_STATE_VARIABLE = "ADDITIONAL_STATE_VARIABLE";
 
-  public static final String IS_DUPLICATED = "IS_DUPLICATED";
+ 
+  public static final String NODAL_DEGENERATION = "NODAL_DEGENERATION";
 
   /**
    * The angle between the local X axis and the global X axis.

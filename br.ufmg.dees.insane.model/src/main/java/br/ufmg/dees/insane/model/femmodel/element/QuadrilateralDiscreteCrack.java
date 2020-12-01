@@ -35,7 +35,7 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
     ListIterator<ElementNode> ndgs = this.getIncidence().listIterator();
     while (ndgs.hasNext()) {
       ElementNode node = ndgs.next();
-      Degeneration dgn = (Degeneration)node.getElementNodeValues().get(ElementNode.NODAL_DEGENERATION);
+      Degeneration dgn = (Degeneration)node.getNodeValues().get(Node.NODAL_DEGENERATION);
       dgn.init();
       dgn.getRepresentation().getConstitutiveVariables().put(Degeneration.NODAL_DEGENERATION, true);
       
@@ -77,31 +77,10 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
       degeneration.setRepresentation(representation);
       degeneration.setMaterial(this.getDegenerations().get(0).getMaterial());
       degeneration.setLabel("ND-" + aPoint.getLabel());
-      aPoint.getElementNodeValues().put(ElementNode.NODAL_DEGENERATION, degeneration);
+      aPoint.getNodeValues().put(Node.NODAL_DEGENERATION, degeneration);
     }
   }
   
-  public void update() {
-    super.update();
-    Iterator<ElementNode> iterator = this.getIncidence().iterator();
-    while (iterator.hasNext()) {
-      ElementNode aPoint = iterator.next();
-      PrescribedDegeneration dg = (PrescribedDegeneration) aPoint.getElementNodeValues().get(ElementNode.NODAL_DEGENERATION);
-      boolean isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SiDamage2.IS_CRACK);
-      boolean isDuplicated = (Boolean) aPoint.getNodeValues().get(Node.IS_DUPLICATED);
-     
-      if(isCrack && isDuplicated) {
-        ElementNode newnode = new ElementNode();
-        newnode.setPoint((ElementNode) aPoint.clone());
-        newnode.setAngle(aPoint.getAngle());
-        newnode.setNodeValues((HashMap<String, Object>)aPoint.getNode().getNodeValues().clone());
-        newnode.getNodeValues().put(Node.IS_DUPLICATED, true);
-        aPoint.getNodeValues().put(Node.IS_DUPLICATED, true);
-        int b = this.getIncidence().indexOf(aPoint);
-        this.setNewNode(newnode, b);
-      }
 
-    }
-  }
 
 }

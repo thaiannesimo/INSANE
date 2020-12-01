@@ -385,9 +385,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
     }
   }
   
-  public void setNewNode(ElementNode a, int b) {
+  public void setNewNode(Node a, int b) {
     incidence.remove(b);
-    incidence.add(b, a);
+    incidence.add(b, (ElementNode) a);
   }
 
   /**
