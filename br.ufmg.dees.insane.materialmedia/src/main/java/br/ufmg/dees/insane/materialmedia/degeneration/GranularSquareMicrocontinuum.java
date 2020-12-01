@@ -26,11 +26,19 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialmedia.material.GranularMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.MaterialKeys;
+import br.ufmg.dees.insane.model.mesh.mesostructure.MesoModelTags;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -38,8 +46,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
-
-import java.util.ListIterator;
 
 /**
  * A class representing a square microcontinuum (RVE) assigned to a granular RVE.
@@ -56,17 +62,17 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
   /** The characteristic length of this microcontinuum (material particle). */
   private final double lch;
   
-  /** The vertices coordinates of this "square" microcontinuum. */
+  /** The coordinates of the vertices that define the geometry of this granular "square" microcontinuum. */
   private final IMatrix cVertices = new IMatrix(4, 2);
+  
+  private final double numberOfFaces;
   
   /**
    * Build a granular square microcontinuum (RVE) and its (micro)degenerations.
    * 
    * @param dgnMacro The (macro)degeneration that contains this microcontinuum.
-   * @param nSubInternalIPs The number of internal (micro)degenations (integration points) in each direction.
-   * @param nSubcontourIPs The number of contour (micro)degenations (integration points) in each subcontour.
    */  
-  public GranularSquareMicrocontinuum(Degeneration dgnMacro, int nSubInternalIPs, int nSubcontourIPs) {
+  public GranularSquareMicrocontinuum(Degeneration dgnMacro) {
     
     // Build microcontinuum (macro)degeneration
     this.setHeight(0.0);
@@ -78,20 +84,19 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
     this.setThickness(((PrescribedDegeneration) dgnMacro).getThickness());   
     
     // Get (micro)degenerations parameters
-    Material material = ((PrescribedDegeneration) dgnMacro).getMaterial();
+    Material granularMat = ((PrescribedDegeneration) dgnMacro).getMaterial();
+    Material matrixMat = ((GranularMaterial) granularMat).getMatrixMaterial();
+    Material particleMat = ((GranularMaterial) granularMat).getParticleMaterial();
   
     String analysisModelLabel = dgnMacro.getRepresentation().getAnalysisModel().getLabel();
     int beginIndex = MicromorphicMedia.class.getSimpleName().length();
     int endIndex = analysisModelLabel.length();
     AnalysisModel analysisModel = AnalysisModel.createInstance(analysisModelLabel.substring(beginIndex, endIndex));
     
-    ConstitutiveModel constModel = dgnMacro.getRepresentation().getCm();
-    
-    // Delete (macro)degeneration constitutive model
-    this.getRepresentation().setCm(null);
+    ConstitutiveModel constModel = new LinearElasticConstModel(); //CORRETO?
     
     // Geometric informations
-    lch = material.getMaterialValues(MaterialKeys.L_CH);
+    lch = ((GranularMaterial) granularMat).getRveSize();
     
     cVertices.setElement(0, 0, -0.5 * lch);
     cVertices.setElement(0, 1, -0.5 * lch);
@@ -102,35 +107,42 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
     cVertices.setElement(3, 0, -0.5 * lch);
     cVertices.setElement(3, 1,  0.5 * lch);
     
+    // Granular data structure
+    HalfEdgeDataStructure heds = ((GranularMaterial) granularMat).getGranularDataStructure();
+    this.numberOfFaces = heds.getNumberOfFaces();
+    
     IntegrationPoint ip = new GaussPoint();
     
     // Build internal (micro)degeneration
-    int dgNumber = nSubInternalIPs * nSubInternalIPs;
-    for (int i = 0; i < dgNumber; i++) {
+    for (Face face : heds.getFacesList()) {
       PrescribedDegeneration dgn = new PrescribedDegeneration();
       dgn.setHeight(0.0);
       dgn.setThickness(0.0);
       dgn.getDegenerationValues().clear();
-      dgn.setMaterial(material);
+      try {
+        if ((boolean) face.getValues().get(MesoModelTags.IS_PARTICLE)) {
+          dgn.setMaterial(particleMat);
+        }
+      } catch (Exception e) {
+        dgn.setMaterial(matrixMat);
+      }
       this.getInternalDegenerations().add(dgn);
     }
     
-    int k = 1;
-    for (int i = 0; i < nSubInternalIPs; i++) {
-      for (int j = 0; j < nSubInternalIPs; j++) {
-        Representation representation = new Representation();
-        INaturalCoords nc = new INaturalCoords();
-        nc.setCsi1(ip.getCoord(nSubInternalIPs - 1, i));
-        nc.setCsi2(ip.getCoord(nSubInternalIPs - 1, j));
-        representation.setNaturalcoords(nc);
-        representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble())));
-        representation.setWeight(ip.getWeight(nSubInternalIPs - 1, i) * ip.getWeight(nSubInternalIPs - 1, j));
-        representation.setAnalysisModel(analysisModel);
-        representation.setCm(constModel);
-        (this.getInternalDegenerations().get(k - 1)).setRepresentation(representation);
-        (this.getInternalDegenerations().get(k - 1)).setLabel("iIP-" + k);
-        k++;
-      }
+    for (int i = 0; i < heds.getNumberOfFaces(); i++) {
+      Face face = heds.getFacesList().get(i);
+      ArrayList<Vertex> faceVertices = face.getVertices();
+      Representation representation = new Representation();
+      INaturalCoords nc = new INaturalCoords();
+      nc.setCsi1(ip.getCoord(0, 0));
+      nc.setCsi2(ip.getCoord(0, 0));
+      representation.setNaturalcoords(nc);
+      representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble(), faceVertices)));
+      representation.setWeight(ip.getWeight(0,0) * ip.getWeight(0,0));
+      representation.setAnalysisModel(analysisModel);
+      representation.setCm(constModel);
+      (this.getInternalDegenerations().get(i - 1)).setRepresentation(representation);
+      (this.getInternalDegenerations().get(i - 1)).setLabel("iIP-" + i);
     }
     
     ListIterator<Degeneration> dgs = this.getInternalDegenerations().listIterator();
@@ -139,42 +151,50 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
       dgn.init();
     }
     
-    // Build contour (micro)degenerations
-    dgNumber = this.getNumberOfSubcontours() * nSubcontourIPs;
-    for (int i = 0; i < dgNumber; i++) {
-      PrescribedDegeneration dgn = new PrescribedDegeneration();
-      dgn.setHeight(0.0);
-      dgn.setThickness(0.0);
-      dgn.getDegenerationValues().clear();
-      dgn.setMaterial(material);
-      this.getContourDegenerations().add(dgn);
-    }
-    
-    k = 1;
-    for (int i = 0; i < this.getNumberOfSubcontours(); i++) {
-      for (int j = 0; j < nSubcontourIPs; j++) {
-        Representation representation = new Representation();
-        INaturalCoords nc = new INaturalCoords();
-        nc.setCsi1(ip.getCoord(nSubcontourIPs - 1, j));
-        representation.setNaturalcoords(nc);
-        representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble(), i)));
-        representation.setWeight(ip.getWeight(nSubcontourIPs - 1, j));
-        representation.setAnalysisModel(analysisModel);
-        representation.setCm(constModel);
-        (this.getContourDegenerations().get(k - 1)).setRepresentation(representation);
-        (this.getContourDegenerations().get(k - 1)).setLabel("cIP-" + k);
-        k++;
-      }
-    }
-    
-    dgs = this.getContourDegenerations().listIterator();
-    while (dgs.hasNext()) {
-      Degeneration dgn = dgs.next();
-      dgn.init();
-    }
-
   }
   
+  /**
+   * @param point
+   * @param faceVertices
+   * @return
+   */
+  public double[] getCartesianPointCoords(double[] point, ArrayList<Vertex> faceVertices) {
+    double a = point[0];
+    double b = point[1];
+
+    IVector n = new IVector(4);
+
+    double n0 = ((0.25) * (1 - a) * (1 - b));
+    double n1 = ((0.25) * (1 + a) * (1 - b));
+    double n2 = ((0.25) * (1 + a) * (1 + b));
+    double n3 = ((0.25) * (1 - a) * (1 + b));
+
+    n.setElement(0, n0);
+    n.setElement(1, n1);
+    n.setElement(2, n2);
+    n.setElement(3, n3);
+
+    double[] pointCoords = new double[2];
+    
+    IMatrix verticesCoords = new IMatrix(4, 2);
+    
+    verticesCoords.setElement(0, 0, faceVertices.get(0).getCoords().getX());
+    verticesCoords.setElement(0, 1, faceVertices.get(0).getCoords().getY());
+    verticesCoords.setElement(1, 0, faceVertices.get(1).getCoords().getX());
+    verticesCoords.setElement(1, 1, faceVertices.get(1).getCoords().getY());
+    verticesCoords.setElement(2, 0, faceVertices.get(2).getCoords().getX());
+    verticesCoords.setElement(2, 1, faceVertices.get(2).getCoords().getY());
+    verticesCoords.setElement(3, 0, faceVertices.get(3).getCoords().getX());
+    verticesCoords.setElement(3, 1, faceVertices.get(3).getCoords().getY());
+    
+    for (int i = 0; i < 2; i++) {      
+      pointCoords[i] = n.dot(verticesCoords.getColumn(i));     
+    }
+
+    return pointCoords;
+
+  }
+      
   @Override
   public double[] getCartesianPointCoords(double[] point) {
     double a = point[0];
@@ -232,12 +252,12 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
   
   @Override
   public double getDomainJacobianTransformation(double[] point) {
-    return (0.5 * lch) * (0.5 * lch);
+    return (0.5 * lch/numberOfFaces) * (0.5 * lch/numberOfFaces);
   }
   
   @Override
   public double getContourJacobianTransformation(double[] point, int subcontour) {
-    return (0.5 * lch);
+    return (0.5 * lch/numberOfFaces);
   }
   
   @Override
@@ -262,7 +282,7 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
   
   @Override
   public double getGeometricDomain() {
-    return lch * lch;
+    return lch/numberOfFaces * lch/numberOfFaces;
   }
   
   @Override
