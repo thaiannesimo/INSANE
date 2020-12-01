@@ -25,15 +25,14 @@
  */
 package br.ufmg.dees.insane.model.femmodel;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.SiDamage2;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.ListIterator;
 
 public class FemModelDiscreteCrack extends FemModel {
   
@@ -57,7 +56,7 @@ public class FemModelDiscreteCrack extends FemModel {
         nNewLabel++;
         String newlabel = String.valueOf(nNewLabel);
         Node newnode = nodalDuplication(aPoint, newlabel);
-        Iterator<Element> nodalCloud = (Iterator<Element>) aPoint.getNodeValues().get(Node.CLOUD);
+        Iterator<Element> nodalCloud = ((ArrayList<Element>) aPoint.getNodeValues().get(Node.CLOUD)).iterator();
        
         while (nodalCloud.hasNext()) {
           

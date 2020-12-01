@@ -33,7 +33,7 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
     ListIterator<ElementNode> ndgs = this.getIncidence().listIterator();
     while (ndgs.hasNext()) {
       ElementNode node = ndgs.next();
-      Degeneration dgn = (Degeneration)node.getNodeValues().get(Node.NODAL_DEGENERATION);
+      Degeneration dgn = (Degeneration)node.getNode().getNodeValues().get(Node.NODAL_DEGENERATION);
       dgn.init();
       dgn.getRepresentation().getConstitutiveVariables().put(Degeneration.NODAL_DEGENERATION, true);
       
