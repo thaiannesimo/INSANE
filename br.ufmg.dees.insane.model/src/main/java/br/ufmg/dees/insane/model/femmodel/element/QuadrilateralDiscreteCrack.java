@@ -1,6 +1,9 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.SiDamage2;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
@@ -9,11 +12,6 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.ListIterator;
 
 public class QuadrilateralDiscreteCrack extends Quadrilateral {
   
@@ -77,7 +75,7 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
       degeneration.setRepresentation(representation);
       degeneration.setMaterial(this.getDegenerations().get(0).getMaterial());
       degeneration.setLabel("ND-" + aPoint.getLabel());
-      aPoint.getNodeValues().put(Node.NODAL_DEGENERATION, degeneration);
+      aPoint.getNode().getNodeValues().put(Node.NODAL_DEGENERATION, degeneration);
     }
   }
   

@@ -140,11 +140,11 @@ public class SiDamage2 extends ScalarDamageConstitutiveModel implements Serializ
     IMatrix dCs = mountCs(am, mat, cv);
     IVector res = dCs.mul(e);
     
-    IVector principais = new IVector(3);
+    
     
      
     if (cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
-        
+      IVector principais = new IVector(3);
         double aux1 = res.getElement(0);
         double aux2 = res.getElement(1);
         double aux3 = res.getElement(2);
