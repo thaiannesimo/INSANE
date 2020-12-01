@@ -42,12 +42,15 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.Radial;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -338,6 +341,27 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     node.setLabel(String.valueOf(label));
     node.setNodeValues(Node.PREVIOUS_VARIABLE, element.getDegenerations().get(0).getRepresentation().getPreviousVariables());
     node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, element.getDegenerations().get(0).getRepresentation().getConstitutiveVariables());
+//    Set<String> keyList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getSupportNodesStrategiesList().keySet();
+//    for (String key : keyList) {
+//      SupportNodesStrategy sns = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getSupportNodesStrategiesList().get(key);
+//      if (sns instanceof InfluenceDomainsStrategy) {
+//        Radial r = new Radial();
+//        r.setLabel(sns.getLabel());
+//        r.setRadius(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).);
+//        node.setNodeValues("INFLUENCE_DOMAIN", new Radial());
+//      }
+//    }
+    if (! ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getInfluenceDomainsList().isEmpty()) {
+      Set<String> keyList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getInfluenceDomainsList().keySet();
+      for (String key : keyList) {
+        InfluenceDomain id = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getInfluenceDomainsList().get(key);
+        if (id instanceof Radial) {
+          node.setNodeValues("INFLUENCE_DOMAIN", id);
+        }
+      }
+    }
+    
+    
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).add(node);
 //    node.incrementRecurrenceNumber();
 //    node.setRecurrenceNumber(3);

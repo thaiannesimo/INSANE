@@ -1405,6 +1405,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 } //End of <IntegrationCell>
               } //End of cells iterator
             }
+            
+            //Setting the domain topology
+            intDom.setHalfedge(this.discreteModel.getDomainTopologies().get("1"));
 
             //Adding this integration domain to the model
             this.discreteModel.addIntegrationDomain(intDom);
