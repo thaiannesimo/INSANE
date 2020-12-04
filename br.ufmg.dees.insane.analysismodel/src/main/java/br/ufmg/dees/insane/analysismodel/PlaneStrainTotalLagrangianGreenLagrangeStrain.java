@@ -155,9 +155,11 @@ public class PlaneStrainTotalLagrangianGreenLagrangeStrain extends PlaneStrain {
 
 		//Mounting the Green-Lagrange strain vector
 		IVector greenLagrange = new IVector(3);
-		//E11 = 0.5 * (C11 - 1)
+		//E11 = 0.5 * (C11 - 1) = 0.5 * (F11 * F11 + F21 * F21 - 1)
 		greenLagrange.setElement(0, 0.5 * (defGrad.getElement(0) * defGrad.getElement(0) + defGrad.getElement(2) * defGrad.getElement(2) - 1.0));
+		//E22 = 0.5 * (C22 - 1) = 0.5 * (F12 * F12 + F22 * F22 - 1)
 		greenLagrange.setElement(1, 0.5 * (defGrad.getElement(1) * defGrad.getElement(1) + defGrad.getElement(3) * defGrad.getElement(3) - 1.0));
+		//2E12 = C12 = F11 * F12 + F21 * F22
 		greenLagrange.setElement(2, defGrad.getElement(0) * defGrad.getElement(1) + defGrad.getElement(2) * defGrad.getElement(3));
 
 		return greenLagrange;
