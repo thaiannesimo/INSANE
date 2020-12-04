@@ -906,7 +906,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public IVector getPointInternalVariables(Degeneration dg) {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IMatrix b = this.getCartesianNodalCoordsMatrix();
-    IVector displ = new IVector(this.getStateVariables());
+    IVector displ = new IVector(this.getStateVariables()); //access the nodal displacements
     IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
     IMatrix matrixB;
     if (analysisModel instanceof PlaneShell) {

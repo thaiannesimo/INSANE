@@ -26,15 +26,15 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.ListIterator;
 
 
 
@@ -94,15 +94,16 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
            //the elements which are on the left of the reference node do not suffer modifications
            //the elements which are on the left now has a new node in his incidence that replaces the reference node
              if(barycenter.getX() > referenceNode.getX()) { 
-            /*ArrayList<ElementNode> incidence = currentElm.getIncidence();
-            int j = incidence.indexOf(referenceNode); //ver isso com cuidado pois foi ideia do SAMUEL*/
             int i = this.getIncidencePosition(currentElm, referenceNode);
              if (nodeDuplicated == false) {
                //it informs that this node has already been duplicated
                nodeDuplicated = true;
                ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
                newElementNode = this.duplicator(currentNode);
+               System.out.println("Reference node - Label: " + currentNode.getLabel() + "; Code: " +  currentNode.getNode());
+               System.out.println("New node - Label: " +  newElementNode.getLabel() + "; Code: " + newElementNode.getNode());
                currentElm.getIncidence().set(i, newElementNode);
+               currentElm.setElementGlobalIndexes();//AQUI COLOCAR O setElementGlobalIndexes()
                this.getExtraNodeList().add(newElementNode.getNode());
              } else if (nodeDuplicated == true) {
                /*if another element contains the reference node and its barycenter is on the right, 
@@ -132,6 +133,12 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     newElementNode.setElementNodeValues((HashMap<String, Object>) elementNode.getElementNodeValues().clone());
     newElementNode.setDofLables(elementNode.getDofLables());
     newElementNode.setGlobalDofIndexes(elementNode.getGlobalDofIndexes());
+    // Creating the additional keys from Phase-field problems
+    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_RESTRAINTS, elementNode.getNodeValues(Node.ADDITIONAL_RESTRAINTS));
+    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, elementNode.getNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE));
+    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, elementNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE));
+    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_DOF_LABELS, elementNode.getNodeValues(Node.ADDITIONAL_DOF_LABELS));
+    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_EQUATIONS, elementNode.getNodeValues(Node.ADDITIONAL_EQUATIONS));
     return newElementNode;
   }
   
