@@ -241,6 +241,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   final String NEW_LINE_SEPARATOR = "\n";
 
   final String COMMA_DELIMITER = ",";
+  
+  private VtkWriter vtkWriter;
 
   /**
    * Default empty constructor.
@@ -4997,6 +4999,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     
     //Fill the integration domains list
     this.fillCsvIntegrationDomainsListFromInputData();
+    this.vtkWriter.fillVtkIntegrationDomainsListFromInputData(this.csvPath, this.csvBaseFileName);
     
     //Fill the finite elements list
     this.fillCsvFiniteElementsListFromInputData();
