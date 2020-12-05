@@ -112,7 +112,7 @@
     
     <dependency>
       <groupId>vtk</groupId>
-      <artifactId>vtk</artifactId>
+      <artifactId>vtk-fatjar</artifactId>
       <version>8.1.1</version>
     </dependency>
 
