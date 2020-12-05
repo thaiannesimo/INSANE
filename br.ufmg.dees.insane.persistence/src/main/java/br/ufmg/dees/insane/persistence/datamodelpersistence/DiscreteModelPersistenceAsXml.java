@@ -4999,7 +4999,6 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     
     //Fill the integration domains list
     this.fillCsvIntegrationDomainsListFromInputData();
-    this.vtkWriter.fillVtkIntegrationDomainsListFromInputData(this.csvPath, this.csvBaseFileName);
     
     //Fill the finite elements list
     this.fillCsvFiniteElementsListFromInputData();
@@ -5014,6 +5013,27 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     System.out.println("----------------------------------------------------");
 
 
+  }
+  
+  public void fillVtkFilesFromInputData() {
+
+	  System.out.println("----------------------------------------------------");
+	  System.out.println("Fill the csv files of the discrete model");
+	  System.out.println("----------------------------------------------------");
+	  final long startTimeTot = System.currentTimeMillis();
+
+	  this.vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
+	  this.vtkWriter.SetNodesList(this.discreteModel.getNodesList());
+	  this.vtkWriter.SetVerticesList(this.discreteModel.getIntegrationCellsVertices());
+	  this.vtkWriter.setIntegrationDomainsList(this.discreteModel.getIntegrationDomains());
+	  
+	  this.vtkWriter.fillVtkIntegrationDomainsListFromInputData();
+
+	  final long endTimeTot = System.currentTimeMillis();
+	  System.out.println("OPERATION SUCCEEDED");
+	  System.out.println("Total time:");
+	  System.out.println(endTimeTot - startTimeTot + " ms");
+	  System.out.println("----------------------------------------------------");
   }
 
   /**

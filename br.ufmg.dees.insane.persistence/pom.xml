@@ -109,6 +109,12 @@
         </exclusion>
       </exclusions>
     </dependency>
+    
+    <dependency>
+      <groupId>vtk</groupId>
+      <artifactId>vtk</artifactId>
+      <version>8.1.1</version>
+    </dependency>
 
     <!-- https://mvnrepository.com/artifact/com.itextpdf/itextpdf -->
     <dependency>

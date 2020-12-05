@@ -5599,4 +5599,6 @@ public abstract class Persistence extends Observable implements Observer {
 
   public abstract void fillCsvFilesFromInputData();
 
+  public abstract void fillVtkFilesFromInputData();
+
 }
