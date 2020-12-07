@@ -75,12 +75,35 @@ public class DamageableMaterialBimodularBehavior extends Material implements Dam
 
 	  @Override
 	  public IMatrix getPs() {
-	    return null;
+		    IMatrix ps = new IMatrix(6, 6);
+		    double e0 = this.getMaterialValues(Material.E0).doubleValue();
+		    double e1 = e0;
+		    double e2 = e0;
+		    double e3 = e0;
+		    double v = this.getMaterialValues(Material.POISSON).doubleValue();
+		    double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
+		    double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
+		    double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
+
+		    ps.setElement(0, 0, e1);
+		    ps.setElement(0, 1, v);
+		    ps.setElement(0, 2, v);
+		    ps.setElement(1, 0, v);
+		    ps.setElement(1, 1, e2);
+		    ps.setElement(1, 2, v);
+		    ps.setElement(2, 0, v);
+		    ps.setElement(2, 1, v);
+		    ps.setElement(2, 2, e3);
+		    ps.setElement(3, 3, g12);
+		    ps.setElement(4, 4, g13);
+		    ps.setElement(5, 5, g23);
+
+		    return ps;
 	  }
 
 	  @Override
 	  public IMatrix getPs(IMatrix e) {
-	    return null;
+		  return this.getPs();
 	  }
 
 	  /**
@@ -95,12 +118,12 @@ public class DamageableMaterialBimodularBehavior extends Material implements Dam
 
 	  @Override
 	  public IMatrix getPt() {
-	    return null;
+		  return this.getPs();
 	  }
 
 	  @Override
 	  public IMatrix getPt(IMatrix e) {
-	    return null;
+		  return this.getPt();
 	  }
 
 	  /**

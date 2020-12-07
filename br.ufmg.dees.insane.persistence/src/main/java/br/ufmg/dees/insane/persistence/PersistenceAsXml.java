@@ -4622,7 +4622,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private InelasticLaw getInelasticLaw(String ns, OMElement xmlElement) {
     InelasticLaw inelasticLaw = null;
     if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponential")) {
-    //LIVIA NEW
+      inelasticLaw = new DamageLawExponential();
+    	//LIVIA NEW
     } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawBiLinearElastic")) {
       inelasticLaw = new DamageLawBiLinearElastic();
     } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawPolynomialElastic")) {
@@ -4710,7 +4711,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     } else {
       inlXmlElement = null;
     }
-
+    
     OMElement internalXmlElement;
     String text;
     if (inl instanceof DamageLawExponential) {

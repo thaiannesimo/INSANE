@@ -259,8 +259,8 @@ public class SlfiCmBimodularBehavior extends IsotropicConstitutiveModelFilter im
     previous.put(SlfiCmBimodularBehavior.LOADING_FUNCTION, 0.0);
     double kt = ((DamageableMaterialBimodularBehavior) mat).getTensionDamageLaw().getKappa0();
     double kc = ((DamageableMaterialBimodularBehavior) mat).getCompressionDamageLaw().getKappa0();
-    previous.put(SlfiCmBimodularBehavior.KAPPA_C, kt);
-    previous.put(SlfiCmBimodularBehavior.KAPPA_T, kc);
+    previous.put(SlfiCmBimodularBehavior.KAPPA_C, kc);
+    previous.put(SlfiCmBimodularBehavior.KAPPA_T, kt);
     
     cv.put(SlfiCmBimodularBehavior.EQUIVALENT_STRAIN, 0.0);
     cv.put(SlfiCmBimodularBehavior.SDAMAGE, 0.0);
