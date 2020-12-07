@@ -6324,6 +6324,25 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.fillCsvElementsListFromOutputData();
     this.fillCsvForLocalizationAnalysis();
     
+    //Fill vtk files
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.00000000000000E00");
+    String step = "";
+    String loadFactor = "";
+    if (this.getSolution() instanceof SteadyState) {
+      step = "0";
+      loadFactor = "1";
+    } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+      step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+      loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
+    }
+    this.vtkWriter.fillNodalResults(this.discreteModel.getNodesList(), 
+    		this.discreteModel.getGlobalAnalysisModel(), step);
+    this.vtkWriter.fillSmoothingDomainsResults(this.discreteModel.getIntegrationDomains());
+    
     this.fillCsvStepsInfo();
     //this.fillCsvLinearSystem();
 

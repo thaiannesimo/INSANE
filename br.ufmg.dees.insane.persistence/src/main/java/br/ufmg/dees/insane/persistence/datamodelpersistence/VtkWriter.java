@@ -7,6 +7,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
@@ -16,6 +17,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import vtk.vtkCellArray;
+import vtk.vtkDoubleArray;
 import vtk.vtkNativeLibrary;
 import vtk.vtkPoints;
 import vtk.vtkPolyData;
@@ -81,6 +83,8 @@ public class VtkWriter {
 		File vtkDirectory = new File(vtkPath);
 		if (vtkDirectory.mkdir()) {};
 		this.rootName = rootName;
+		File vtkFieldVarDirectory = new File(vtkPath + File.separator + "field-variables");
+		if (vtkFieldVarDirectory.mkdir()) {};
 	}
 
 	public void SetNodesList(ArrayList<Node> nodesList) {
@@ -159,6 +163,74 @@ public class VtkWriter {
 		writer.SetFileName(this.vtkPath + File.separator + this.rootName + "-spim-background-cells.vtp");
 		writer.AddInputDataObject(polydata);
 		writer.Write();
+	}
+
+	public void fillNodalResults(ArrayList<Node> nodesList, AnalysisModel analysisModel, String step) {
+		//Preparing the vtk objects that will store the field variables for each step
+		vtkDoubleArray displacements = new vtkDoubleArray();
+		displacements.SetNumberOfComponents(3);
+		displacements.SetName("displacements");
+		displacements.SetNumberOfTuples(nodesList.size());
+
+		ArrayList<vtkDoubleArray> otherFieldVariables = new ArrayList<vtkDoubleArray>();
+		for (String fieldVarLabel : analysisModel.getDofLabels().getStringPointValue()) {
+			if ((!fieldVarLabel.equals("Dx")) && (!fieldVarLabel.equals("Dy")) 
+					&& (!fieldVarLabel.equals("Dz"))) {
+				vtkDoubleArray otherFieldVariable = new vtkDoubleArray();
+				otherFieldVariable.SetNumberOfTuples(nodesList.size());
+				otherFieldVariable.SetName(fieldVarLabel);
+				otherFieldVariables.add(otherFieldVariable);
+			}
+		}
+
+		ArrayList<String> fieldVarLabel = analysisModel.getDofLabels().getStringPointValue();
+		int nodeCounter = 0;
+		for (Node node : nodesList) {
+			ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE)
+					.getDoublePointValue();
+			int nodeIndex = this.nodesIndices.get(node.getLabel());
+			int variableCounter = 0;
+			double dx = 0.0;
+			double dy = 0.0;
+			double dz = 0.0;
+			for (double variableValue : stateVariables) {
+				if (fieldVarLabel.get(variableCounter).equals("Dx")) {
+					dx = variableValue;
+				} else if (fieldVarLabel.get(variableCounter).equals("Dy")) {
+					dy = variableValue;
+				} else if (fieldVarLabel.get(variableCounter).equals("Dz")) {
+					dz = variableValue;
+				} else {
+					otherFieldVariables.get(nodeCounter).SetValue(nodeIndex, variableValue);
+				}
+				variableCounter++;
+			}
+			displacements.SetTuple3(nodeIndex, dx, dy, dz);
+			nodeCounter++;
+		}
+
+		vtkPolyData polydata = new vtkPolyData();
+		polydata.SetPoints(this.nodesList);
+		polydata.SetPolys(this.backgroundCellsList);
+		polydata.GetPointData().AddArray(displacements);
+		for (vtkDoubleArray value : otherFieldVariables) {
+			polydata.GetPointData().AddArray(value);
+		}
+
+		vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
+
+		writer.SetFileName(this.vtkPath + File.separator + "field-variables" 
+				+ File.separator + this.rootName 
+				+ "step-" + step + ".vtp");
+		writer.AddInputDataObject(polydata);
+		writer.Write();
+
+
+	}
+
+	public void fillSmoothingDomainsResults(ArrayList<IntegrationDomain> integrationDomains) {
+		// TODO Auto-generated method stub
+
 	}
 
 
