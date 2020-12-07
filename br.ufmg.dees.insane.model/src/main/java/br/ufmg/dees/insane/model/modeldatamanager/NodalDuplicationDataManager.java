@@ -46,6 +46,11 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   private double limitCrack = 0.001;
   
   /**
+ * This boolean reports whether a node is restricted or not.
+ */
+boolean restrainedNode = false;
+  
+  /**
    * List of extra nodes originated of the nodal duplication.
    */
   ArrayList<Node> extraNodeList = new ArrayList<Node>();
@@ -76,42 +81,53 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     //list of all nodes of the model in the end of a step
     ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
     while (nodeList.hasNext()) {
+      this.setRestrainedNode(false);
       Node referenceNode = nodeList.next();
-      String referenceNodeLabel = referenceNode.getLabel();
-      //getting the phase field value associated with the reference node
-      double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
-      // this boolean marks that the reference node was not duplicated yet
-      boolean nodeDuplicated = false;
-      //possible new node (if the duplication is needed)
-      ElementNode newElementNode = new ElementNode();
-      // if the limit crack is reached, it starts the nodal duplication
-      if (phaseField >= this.getLimitCrack()) {
-        ListIterator<Element> referenceElementList = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_LIST).listIterator();
-         while (referenceElementList.hasNext()) {
-           // elements that contain the reference node
-           Element currentElm = referenceElementList.next();
-           IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
-           //the elements which are on the left of the reference node do not suffer modifications
-           //the elements which are on the left now has a new node in his incidence that replaces the reference node
-             if(barycenter.getX() > referenceNode.getX()) { 
-            int i = this.getIncidencePosition(currentElm, referenceNode);
-             if (nodeDuplicated == false) {
-               //it informs that this node has already been duplicated
-               nodeDuplicated = true;
-               ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
-               newElementNode = this.duplicator(currentNode);
-               System.out.println("Reference node - Label: " + currentNode.getLabel() + "; Code: " +  currentNode.getNode());
-               System.out.println("New node - Label: " +  newElementNode.getLabel() + "; Code: " + newElementNode.getNode());
-               currentElm.getIncidence().set(i, newElementNode);
-               currentElm.setElementGlobalIndexes();//AQUI COLOCAR O setElementGlobalIndexes()
-               this.getExtraNodeList().add(newElementNode.getNode());
-             } else if (nodeDuplicated == true) {
-               /*if another element contains the reference node and its barycenter is on the right, 
-                * this element must use the same duplicated node as the the other element in same situation*/
-               currentElm.getIncidence().set(i, newElementNode);
+      //checking for nodal restriction (Restrained nodes must not be duplicated)
+      ArrayList<Boolean> nodeRestrains = referenceNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
+      for (int index = 0; index < nodeRestrains.size(); index++) {
+          boolean restrain = nodeRestrains.get(index);
+          if (restrain == true) {
+        	  this.setRestrainedNode(true);
+          }
+      }
+      if(this.isRestrainedNode() == false) {
+    	  String referenceNodeLabel = referenceNode.getLabel();
+          //getting the phase field value associated with the reference node
+          double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+          // this boolean marks that the reference node was not duplicated yet
+          boolean nodeDuplicated = false;
+          //possible new node (if the duplication is needed)
+          ElementNode newElementNode = new ElementNode();
+          // if the limit crack is reached, it starts the nodal duplication
+          if (phaseField >= this.getLimitCrack()) {
+            ListIterator<Element> referenceElementList = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_LIST).listIterator();
+             while (referenceElementList.hasNext()) {
+               // elements that contain the reference node
+               Element currentElm = referenceElementList.next();
+               IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
+               //the elements which are on the left of the reference node do not suffer modifications
+               //the elements which are on the left now has a new node in his incidence that replaces the reference node
+                 if(barycenter.getX() > referenceNode.getX()) { 
+                int i = this.getIncidencePosition(currentElm, referenceNode);
+                 if (nodeDuplicated == false) {
+                   //it informs that this node has already been duplicated
+                   nodeDuplicated = true;
+                   ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
+                   newElementNode = this.duplicator(currentNode);
+                   System.out.println("Reference node - Label: " + currentNode.getLabel() + "; Code: " +  currentNode.getNode());
+                   System.out.println("New node - Label: " +  newElementNode.getLabel() + "; Code: " + newElementNode.getNode());
+                   currentElm.getIncidence().set(i, newElementNode);
+                   currentElm.setElementGlobalIndexes();//AQUI COLOCAR O setElementGlobalIndexes()
+                   this.getExtraNodeList().add(newElementNode.getNode());
+                 } else if (nodeDuplicated == true) {
+                   /*if another element contains the reference node and its barycenter is on the right, 
+                    * this element must use the same duplicated node as the the other element in same situation*/
+                   currentElm.getIncidence().set(i, newElementNode);
+                 }
+               }
              }
-           }
-         }
+          }
       }
     }
     this.newNodeList();
@@ -192,5 +208,14 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     this.extraNodeList = nodeList;
   }
 
+public boolean isRestrainedNode() {
+	return restrainedNode;
+}
+
+public void setRestrainedNode(boolean restrainedNode) {
+	this.restrainedNode = restrainedNode;
+}
+
+  
   
 }
