@@ -5026,8 +5026,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	  this.vtkWriter.SetNodesList(this.discreteModel.getNodesList());
 	  this.vtkWriter.SetVerticesList(this.discreteModel.getIntegrationCellsVertices());
 	  this.vtkWriter.setIntegrationDomainsList(this.discreteModel.getIntegrationDomains());
+	  this.vtkWriter.setBackgroundCellsList(this.discreteModel.getDomainTopology());
 	  
 	  this.vtkWriter.fillVtkIntegrationDomainsListFromInputData();
+	  this.vtkWriter.fillVtkBackgroundCellsListFromInputData();
 
 	  final long endTimeTot = System.currentTimeMillis();
 	  System.out.println("OPERATION SUCCEEDED");
