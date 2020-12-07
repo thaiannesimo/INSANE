@@ -220,7 +220,7 @@ public class DamageableMaterialBimodularBehavior extends Material implements Dam
 		if(eps>=0) {
 		  d = this.tensionDamageLaw.getDamage(eps);
 		}else if(eps<0) {
-		  d = this.compressionDamageLaw.getDamage(eps);
+		  d = this.compressionDamageLaw.getDamage(Math.abs(eps));
 		}
 		return d;
 	}
@@ -231,7 +231,7 @@ public class DamageableMaterialBimodularBehavior extends Material implements Dam
     if(eps>=0) {
       im = this.tensionDamageLaw.getInelasticModulus(eps);
     }else if(eps<0) {
-      im = this.compressionDamageLaw.getInelasticModulus(eps);
+      im = this.compressionDamageLaw.getInelasticModulus(Math.abs(eps));
     }
     return im;
 	}

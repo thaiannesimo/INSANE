@@ -165,8 +165,10 @@ public class SlfiCmBimodularBehavior extends IsotropicConstitutiveModelFilter im
 
      if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
        // Elastic behavior
-       curSDamage = 0.0;
-       curTDamage = 0.0;
+       //curSDamage = 0.0;
+       //curTDamage = 0.0;
+       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
+       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
      } else if (f <= tol && kp >= -tol && Math.abs(fp) <= tol || Math.abs(f) <= tol && kp >= -tol && fp > tol) {
        // Loading with damage
        curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
@@ -194,8 +196,10 @@ public class SlfiCmBimodularBehavior extends IsotropicConstitutiveModelFilter im
 
      if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
        // Elastic behavior
-       curSDamage = 0.0;
-       curTDamage = 0.0;
+       //curSDamage = 0.0;
+       //curTDamage = 0.0;
+       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
+       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
      } else if (f <= tol && kp >= -tol && Math.abs(fp) <= tol || Math.abs(f) <= tol && kp >= -tol && fp > tol) {
        // Loading with damage
        curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
