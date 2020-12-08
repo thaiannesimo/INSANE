@@ -57,15 +57,20 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromElementsData;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.File;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Observable;
 import java.util.Set;
 import java.util.StringTokenizer;
 
@@ -744,6 +749,31 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.fillFileFromInputData();
     this.serializeTreeIntoXmlDocument(path);    
   }
+  
+  @Override
+  public void fillVtkFilesFromInputData() {
+
+	  System.out.println("----------------------------------------------------");
+	  System.out.println("Fill the csv files of the discrete model");
+	  System.out.println("----------------------------------------------------");
+	  final long startTimeTot = System.currentTimeMillis();
+
+	  this.setVtkWriter(new VtkWriter(this.csvPath, this.csvBaseFileName));
+	  this.getVtkWriter().SetNodesList(this.getDiscreteModel().getNodesList());
+	  this.getVtkWriter().SetVerticesList(this.getDiscreteModel().getIntegrationCellsVertices());
+	  this.getVtkWriter().setIntegrationDomainsList(this.getDiscreteModel().getIntegrationDomains());
+	  this.getVtkWriter().setFiniteElementsList(this.getDiscreteModel().getElementsList());
+	  this.getVtkWriter().setBackgroundCellsList(this.getDiscreteModel().getDomainTopologies());
+	  
+//	  this.getVtkWriter().fillVtkIntegrationDomainsListFromInputData();
+//	  this.getVtkWriter().fillVtkBackgroundCellsListFromInputData();
+
+	  final long endTimeTot = System.currentTimeMillis();
+	  System.out.println("OPERATION SUCCEEDED");
+	  System.out.println("Total time:");
+	  System.out.println(endTimeTot - startTimeTot + " ms");
+	  System.out.println("----------------------------------------------------");
+  }
 
   /**
    * This method fills the localization analysis status.
@@ -970,5 +1000,142 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
 //      // TODO: handle exception
 //    }
 //  }
+  
+  @Override
+  public void update(Observable o, Object arg) {
+    this.init();
+
+    //Fill csv files from output data
+    this.fillCsvNodesListFromOutputData();
+    this.fillCsvIntegrationPointsListFromOutputData();
+    this.fillCsvElementsListFromOutputData();
+    this.fillCsvForLocalizationAnalysis();
+    
+    //Fill vtk files
+    this.getVtkWriter().update(this.getDiscreteModel().getNodesList(), 
+    		this.getDiscreteModel().getElementsList(),
+    		this.getDiscreteModel().getDomainTopologies(),
+    		this.getDiscreteModel().getIntegrationCellsVertices(), 
+    		this.getDiscreteModel().getIntegrationDomains());
+    
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.00000000000000E00");
+    String step = "";
+    String loadFactor = "";
+    if (this.getSolution() instanceof SteadyState) {
+      step = "0";
+      loadFactor = "1";
+    } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+      step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+      loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
+    }
+    this.getVtkWriter().fillCoupledModelNodalResults(this.getDiscreteModel().getNodesList(), 
+    		this.getDiscreteModel().getGlobalAnalysisModel(), step);
+    this.getVtkWriter().fillCoupledModelCellsResults(this.getDiscreteModel().getIntegrationDomains(), this.getDiscreteModel().getElementsList(), 
+    		this.getDiscreteModel().getGlobalAnalysisModel(), step);
+    
+    this.fillCsvStepsInfo();
+    //this.fillCsvLinearSystem();
+
+    if (this.getPath().equals("")) {
+      //      File newdir0 = new File("RESULTS");
+      //      if (newdir0.mkdir()) {
+      //        //TODO
+      //      }
+      //      File newdir = new File(newdir0.getAbsolutePath() + File.separator + this.discreteModel.getLabel());
+      //      if (newdir.mkdir()) {
+      //        //TODO
+      //      }
+      //
+      //      DecimalFormat fmt = new DecimalFormat();
+      //      fmt.applyPattern("000");
+
+      //this.fillFileFromOutputData();
+
+      //      if (this.getSolution() instanceof StaticEquilibriumPath) {
+      //        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
+      //            + File.separator + this.discreteModel.getLabel() + "-STEP-" 
+      //            + fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()) + ".xml");
+      //      } else if (this.getSolution() instanceof DynamicEquilibriumPath) {
+      //        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
+      //            + File.separator + this.discreteModel.getLabel() 
+      //            + "-STEP-" + fmt.format(((DynamicEquilibriumPath) this.getSolution()).getCurrentStep()) + ".xml");
+      //      } else if (this.getSolution() instanceof SteadyState) {
+      //        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
+      //            + File.separator + this.discreteModel.getLabel() 
+      //            + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+      //        q++;
+      //      }
+    } else {
+
+      //      File newdirPath = new File(this.getPath());
+      //      if (newdirPath.mkdir()) {
+      //        //TODO
+      //      }
+      //      File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
+      //      if (newdir0.mkdir()) {
+      //        //TODO
+      //      }
+      //      File newdir1;
+      //      if (this.getSubPath() != null) {
+      //        newdir1 = new File(newdir0.getAbsolutePath() + File.separator + this.getSubPath());
+      //      } else {
+      //        newdir1 = new File(newdir0.getAbsolutePath() + File.separator);
+      //      }
+      //      if (newdir1.mkdir()) {
+      //        //TODO
+      //      }
+      //      DecimalFormat fmt = new DecimalFormat();
+      //      fmt.applyPattern("000");
+      //      File newdir2;
+
+      //      if (this.getSolution() instanceof DynamicEquilibriumPath) {
+      //        int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath) this.getSolution())
+      //            .getLoadCombination().getLabel());
+      //        newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
+      //      } else {
+      //        newdir2 = newdir1;
+      //      }
+      //      if (newdir2.mkdir()) {
+      //        //TODO
+      //      }
+      //      this.fillFileFromOutputData();
+      //
+      //
+      //      if (this.getSolution() instanceof StaticEquilibriumPath) {
+      //        if (((StaticEquilibriumPath) this.getSolution()).getStep().getLabel() == cont) {
+      //          fmt = new DecimalFormat();
+      //          fmt.applyPattern("000");
+      //          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+      //          + "-STEP-" + fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()) + ".xml");
+      //          cont += printSteps;
+      //        }
+      //      } else if (this.getSolution() instanceof DynamicEquilibriumPath) {
+      //        fmt = new DecimalFormat();
+      //        fmt.applyPattern("000");
+      //        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+      //        + "-STEP-" + fmt.format(((DynamicEquilibriumPath) this.getSolution()).getCurrentStep()) + ".xml");
+      //      } else if (this.getSolution() instanceof SteadyState || this.getSolution() instanceof BemSteadyState) {
+      //        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+      //        + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+      //        q++;
+      //      } else if (this.getSolution() instanceof ModalVibration) {
+      //        fmt = new DecimalFormat();
+      //        fmt.applyPattern("000");
+      //        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+      //        + "-MODE-" + fmt.format(((ModalVibration) this.getSolution()).getCurrentMode()) + ".xml");
+      //      } else if (this.getSolution() instanceof GlobalLocal) {
+      //        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+      //        + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+      //        this.setFileName(this.getFileName() + "-GlobalEnriched");
+      //      }
+      this.setChanged();
+      this.notifyObservers();
+    } // end of else
+
+  }
   
 }

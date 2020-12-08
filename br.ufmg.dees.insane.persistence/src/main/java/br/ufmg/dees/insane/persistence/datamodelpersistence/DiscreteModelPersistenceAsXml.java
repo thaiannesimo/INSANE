@@ -242,6 +242,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
   final String COMMA_DELIMITER = ",";
   
+  private VtkWriter vtkWriter;
+  
   /**
    * Default empty constructor.
    */
@@ -5039,6 +5041,30 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 
   }
+  
+  public void fillVtkFilesFromInputData() {
+
+	  System.out.println("----------------------------------------------------");
+	  System.out.println("Fill the csv files of the discrete model");
+	  System.out.println("----------------------------------------------------");
+	  final long startTimeTot = System.currentTimeMillis();
+
+	  this.vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
+	  this.vtkWriter.SetNodesList(this.discreteModel.getNodesList());
+	  this.vtkWriter.SetVerticesList(this.discreteModel.getIntegrationCellsVertices());
+	  this.vtkWriter.setIntegrationDomainsList(this.discreteModel.getIntegrationDomains());
+//	  this.vtkWriter.setFiniteElementsList(this.discreteModel.getElementsList());
+	  this.vtkWriter.setBackgroundCellsList(this.discreteModel.getDomainTopologies());
+	  
+	  this.vtkWriter.fillVtkIntegrationDomainsListFromInputData();
+	  this.vtkWriter.fillVtkBackgroundCellsListFromInputData();
+
+	  final long endTimeTot = System.currentTimeMillis();
+	  System.out.println("OPERATION SUCCEEDED");
+	  System.out.println("Total time:");
+	  System.out.println(endTimeTot - startTimeTot + " ms");
+	  System.out.println("----------------------------------------------------");
+  }
 
   /**
    * Fill a csv file containing the nodes of the model.
@@ -6329,6 +6355,26 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.fillCsvElementsListFromOutputData();
     this.fillCsvForLocalizationAnalysis();
     
+    //Fill vtk files
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.00000000000000E00");
+    String step = "";
+    String loadFactor = "";
+    if (this.getSolution() instanceof SteadyState) {
+      step = "0";
+      loadFactor = "1";
+    } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+      step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+      loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
+    }
+    this.vtkWriter.fillNodalResults(this.discreteModel.getNodesList(), 
+    		this.discreteModel.getGlobalAnalysisModel(), step);
+    this.vtkWriter.fillSmoothingDomainsResults(this.discreteModel.getIntegrationDomains(), 
+    		this.discreteModel.getGlobalAnalysisModel(), step);
+    
     this.fillCsvStepsInfo();
     //this.fillCsvLinearSystem();
 
@@ -6471,6 +6517,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    */
   public void setCsvBaseFileName(String csvBaseFileName) {
     this.csvBaseFileName = csvBaseFileName;
+  }
+  
+  public VtkWriter getVtkWriter() {
+	  return this.vtkWriter;
+  }
+  
+  public void setVtkWriter(VtkWriter vtkWriter) {
+	  this.vtkWriter = vtkWriter;
   }
 
 
