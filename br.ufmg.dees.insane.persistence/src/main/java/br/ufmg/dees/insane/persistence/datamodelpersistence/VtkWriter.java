@@ -299,21 +299,22 @@ public class VtkWriter {
 				throw new UnsupportedOperationException("Operation not supported"); 
 			}
 			
-			vtkPolyData polydata = new vtkPolyData();
-			polydata.SetPoints(this.verticesList);
-			polydata.SetPolys(this.integrationDomainsList);
-			for (vtkDoubleArray value : smoothingDomainsVariables.values()) {
-				polydata.GetCellData().AddArray(value);
-			}
-
-			vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
-
-			writer.SetFileName(this.vtkPath + File.separator + "internal-variables" 
-					+ File.separator + this.rootName 
-					+ "step-" + step + ".vtp");
-			writer.AddInputDataObject(polydata);
-			writer.Write();
+			
 		}
+		vtkPolyData polydata = new vtkPolyData();
+		polydata.SetPoints(this.verticesList);
+		polydata.SetPolys(this.integrationDomainsList);
+		for (vtkDoubleArray value : smoothingDomainsVariables.values()) {
+			polydata.GetCellData().AddArray(value);
+		}
+
+		vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
+
+		writer.SetFileName(this.vtkPath + File.separator + "internal-variables" 
+				+ File.separator + this.rootName 
+				+ "step-" + step + ".vtp");
+		writer.AddInputDataObject(polydata);
+		writer.Write();
 
 
 	}
