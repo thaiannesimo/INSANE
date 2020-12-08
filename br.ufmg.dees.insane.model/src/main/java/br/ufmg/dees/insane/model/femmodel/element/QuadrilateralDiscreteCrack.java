@@ -20,27 +20,27 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
   public void init() {
     super.init();
     
-    ListIterator<ElementNode> ndgs = this.getIncidence().listIterator();
-    while (ndgs.hasNext()) {
-      ElementNode node = ndgs.next();
-      Degeneration dgn = (Degeneration)node.getNode().getNodeValues().get(Node.NODAL_DEGENERATION);
+    ListIterator<ElementNode> it = this.getIncidence().listIterator();
+    while (it.hasNext()) {
+      ElementNode elmNode = it.next();
+      Degeneration dgn = (Degeneration)elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
       dgn.init();
       dgn.getRepresentation().getConstitutiveVariables().put(Degeneration.NODAL_DEGENERATION, true);
       
-      if (node.getNode().getNodeValues().containsKey(Node.CLOUD)) {
-        ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNode().getNodeValues().get(Node.CLOUD);
+      if (elmNode.getNode().getNodeValues().containsKey(Node.CLOUD)) {
+        ArrayList<Element> nodalCloud = (ArrayList<Element>) elmNode.getNode().getNodeValues().get(Node.CLOUD);
         if (nodalCloud != null) {
           nodalCloud.add(this);
-          node.getNode().getNodeValues().put(Node.CLOUD, nodalCloud);
+          elmNode.getNode().getNodeValues().put(Node.CLOUD, nodalCloud);
         } else {
           nodalCloud = new ArrayList<Element>();
           nodalCloud.add(this);
-          node.getNode().getNodeValues().put(Node.CLOUD, nodalCloud);
+          elmNode.getNode().getNodeValues().put(Node.CLOUD, nodalCloud);
         }
       } else {
         ArrayList<Element> nodalCloud = new ArrayList<Element>();
         nodalCloud.add(this);
-        node.getNode().getNodeValues().put(Node.CLOUD, nodalCloud);
+        elmNode.getNode().getNodeValues().put(Node.CLOUD, nodalCloud);
       }
     }
   }
@@ -50,8 +50,8 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
    
     Iterator<ElementNode> iterator = this.getIncidence().iterator();
     while (iterator.hasNext()) {
-      ElementNode aPoint = iterator.next();
-      IPoint3d naturalCoordsC = this.getNaturalCoords(aPoint);         
+      ElementNode elmNode = iterator.next();
+      IPoint3d naturalCoordsC = this.getNaturalCoords(elmNode);         
       double [] coords = naturalCoordsC.getCoords();
       PrescribedDegeneration degeneration = new PrescribedDegeneration();
       Representation representation = new Representation();
@@ -59,13 +59,14 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
       nc.setCsi1(coords[0]);
       nc.setCsi2(coords[1]);
       representation.setNaturalcoords(nc);
-      representation.setCartesianCoords(new IPoint3d (aPoint.getCoords()));
+      representation.setCartesianCoords(new IPoint3d (elmNode.getCoords()));
       representation.setAnalysisModel(this.getAnalysisModel());
       representation.setCm(this.getConstitutiveModel());
       degeneration.setRepresentation(representation);
       degeneration.setMaterial(this.getDegenerations().get(0).getMaterial());
-      degeneration.setLabel("ND-" + aPoint.getLabel());
-      aPoint.getNode().getNodeValues().put(Node.NODAL_DEGENERATION, degeneration);
+      degeneration.setLabel("ND-" + elmNode.getLabel());
+      //aPoint.getNode().getNodeValues().put(Node.NODAL_DEGENERATION, degeneration);
+      elmNode.getElementNodeValues().put(Node.NODAL_DEGENERATION, degeneration);
     }
   }
   

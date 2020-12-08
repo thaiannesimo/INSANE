@@ -24,11 +24,11 @@ public class PhysicallyNonLinearDiscreteCrack extends PhysicallyNonLinear{
     Iterator<ElementNode> iterator = e.getIncidence().iterator();
 
     while (iterator.hasNext()) {
-      ElementNode aPoint = iterator.next();
-      IPoint3d naturalCoordsC = e.getNaturalCoords(aPoint);
+      ElementNode elmNode = iterator.next();
+      IPoint3d naturalCoordsC = e.getNaturalCoords(elmNode);
       double[] coords = naturalCoordsC.getCoords();
       IVector strain = e.getPointInternalVariables(coords);
-      PrescribedDegeneration dgn = (PrescribedDegeneration) aPoint.getNode().getNodeValues().get(Node.NODAL_DEGENERATION);
+      PrescribedDegeneration dgn = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
       dgn.setMaterial(e.getDegenerations().get(0).getMaterial());
       IVector stress = ((ParametricElement) e).getDegenerationDualInternalVariables(dgn);
     }

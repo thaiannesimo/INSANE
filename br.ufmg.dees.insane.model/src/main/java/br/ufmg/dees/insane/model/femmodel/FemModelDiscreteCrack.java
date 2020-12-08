@@ -50,46 +50,63 @@ public class FemModelDiscreteCrack extends FemModel {
     int nNewLabel = this.getNumberOfNodes();
         
     while (iterator.hasNext()) {
-      Node aPoint = iterator.next();
-      PrescribedDegeneration dg = (PrescribedDegeneration) aPoint.getNodeValues().get(Node.NODAL_DEGENERATION);
-      boolean isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SiDamage2.IS_CRACK);
+      Node node = iterator.next();
+      ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
+      
+      
+      // Acessar a "cloud" do nó que devolve uma lista de elementos;
+      // Percorrer esta lista de elementos verificando na incidencia de cada elemento se
+      //       no Element node correpondente ao "node" foi detectdo a trinca.
+      boolean isCrack = false;
+      for (int i = 0; i < nodalCloud.size(); i++) {
+        Element e = nodalCloud.get(i);
+        ArrayList<ElementNode> elmNodesList = e.getIncidence();
+        for (int j = 0; j < elmNodesList.size(); j++) {
+          ElementNode elmNode = elmNodesList.get(j);
+          if (elmNode.getNode() == node) {
+            PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+            isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SiDamage2.IS_CRACK);
+            break;
+          }
+        }
+      }
+//      PrescribedDegeneration dg = (PrescribedDegeneration) node.getNodeValues().get(Node.NODAL_DEGENERATION);
+//      boolean isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SiDamage2.IS_CRACK);
+      
       boolean isRestricted = false;
-
-      for (int i = 0; i < aPoint.getNumberOfDegreesOfFreedom(); i++) {
-        if (aPoint.nodeValuesContainsKey(Node.RESTRAINTS) && aPoint.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i) == true) {
+      for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+        if (node.nodeValuesContainsKey(Node.RESTRAINTS) && node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j) == true) {
           isRestricted = true;
         }
       }
       
       if (isCrack && !isRestricted) {
-        
-        nNewLabel++;
-        String newlabel = String.valueOf(nNewLabel);
-        Node newnode = nodalDuplication(aPoint, newlabel);
-        Iterator<Element> nodalCloud = ((ArrayList<Element>) aPoint.getNodeValues().get(Node.CLOUD)).iterator();
-
-        // if (nodalCloud.size() > 1)
-        
-        while (nodalCloud.hasNext()) {
+        if (nodalCloud.size() > 1) {
+          nNewLabel++;
+          String newlabel = String.valueOf(nNewLabel);
+          Node newnode = nodalDuplication(node, newlabel);
           
-          //verificação do coordX_centroide < coorX_newnode
-          Element element = nodalCloud.next();
-          ArrayList<ElementNode> incidence = element.getIncidence();
-          double cx = 0.0;
-          for (int i = 0; i < incidence.size(); i++) {
-            cx = incidence.get(i).getX() + cx;
-          }
-          cx = cx/incidence.size();
-          
-          if (cx > aPoint.getX()) {
-            int index = 0;
-            while (Integer.parseInt(aPoint.getLabel()) != Integer.parseInt(incidence.get(index).getLabel())) {
-              index++;
+          Iterator<Element> it = nodalCloud.iterator();
+          while (it.hasNext()) {
+            // verificação do coordX_centroide < coorX_newnode
+            Element element = it.next();
+            ArrayList<ElementNode> incidence = element.getIncidence();
+            double cx = 0.0;
+            for (int i = 0; i < incidence.size(); i++) {
+              cx = incidence.get(i).getX() + cx;
             }
-            //element.setNewNode((ElementNode) newnode, index);
+            cx = cx / incidence.size();
+
+            if (cx > node.getX()) {
+              int index = 0;
+              while (Integer.parseInt(node.getLabel()) != Integer.parseInt(incidence.get(index).getLabel())) {
+                index++;
+              }
+              // element.setNewNode((ElementNode) newnode, index);
+            }
           }
         }
-      }  
+      }
     
     }
   }
