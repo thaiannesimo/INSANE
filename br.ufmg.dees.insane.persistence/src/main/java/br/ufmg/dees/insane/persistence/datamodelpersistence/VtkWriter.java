@@ -8,14 +8,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import vtk.vtkCellArray;
 import vtk.vtkDoubleArray;
 import vtk.vtkNativeLibrary;
@@ -85,6 +89,8 @@ public class VtkWriter {
 		this.rootName = rootName;
 		File vtkFieldVarDirectory = new File(vtkPath + File.separator + "field-variables");
 		if (vtkFieldVarDirectory.mkdir()) {};
+		File vtkIntVarDirectory = new File(vtkPath + File.separator + "internal-variables");
+		if (vtkIntVarDirectory.mkdir()) {};
 	}
 
 	public void SetNodesList(ArrayList<Node> nodesList) {
@@ -190,6 +196,7 @@ public class VtkWriter {
 					.getDoublePointValue();
 			int nodeIndex = this.nodesIndices.get(node.getLabel());
 			int variableCounter = 0;
+			int otherVariablesCounter = 0;
 			double dx = 0.0;
 			double dy = 0.0;
 			double dz = 0.0;
@@ -201,7 +208,8 @@ public class VtkWriter {
 				} else if (fieldVarLabel.get(variableCounter).equals("Dz")) {
 					dz = variableValue;
 				} else {
-					otherFieldVariables.get(nodeCounter).SetValue(nodeIndex, variableValue);
+					otherFieldVariables.get(otherVariablesCounter).SetValue(nodeIndex, variableValue);
+					otherVariablesCounter++;
 				}
 				variableCounter++;
 			}
@@ -228,8 +236,85 @@ public class VtkWriter {
 
 	}
 
-	public void fillSmoothingDomainsResults(ArrayList<IntegrationDomain> integrationDomains) {
-		// TODO Auto-generated method stub
+	public void fillSmoothingDomainsResults(ArrayList<IntegrationDomain> integrationDomains, 
+			AnalysisModel analysisModel, String step) {
+
+		String[] internalVariables = analysisModel.getInternalVariablesLabels();
+		String[] dualInternalVariables = analysisModel.getDualInternalVariablesLabels();
+		HashMap<String, vtkDoubleArray> smoothingDomainsVariables = new HashMap<String, vtkDoubleArray>();
+		//		ArrayList<vtkDoubleArray> smoothingDomainsVariables = new ArrayList<vtkDoubleArray>();
+		for (String variable : internalVariables) {
+			vtkDoubleArray variablesArray = new vtkDoubleArray();
+			variablesArray.SetNumberOfTuples(integrationDomains.size());
+			variablesArray.SetName(variable);
+			smoothingDomainsVariables.put(variable, variablesArray);
+		}
+		for (String variable : dualInternalVariables) {
+			vtkDoubleArray variablesArray = new vtkDoubleArray();
+			variablesArray.SetNumberOfTuples(integrationDomains.size());
+			variablesArray.SetName(variable);
+			smoothingDomainsVariables.put(variable, variablesArray);
+		}
+
+		for (IntegrationDomain integrationDomain : integrationDomains) {
+			if (integrationDomain instanceof SmoothingDomain) {
+				Degeneration dg = ((SmoothingDomain) integrationDomain).getDg();
+				
+				//Appending the internal variables
+				IVector intVar;
+				if (((SmoothingDomain) integrationDomain).getAnalysisModel() instanceof 
+						PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain) {
+					intVar = ((SmoothingDomain) integrationDomain).getGreenLagrangeStrainTensor();
+				} else {
+					intVar = ((SmoothingDomain) integrationDomain).getPointInternalVariables();
+				}
+				int internalVariablesCounter = 0;
+				for (double value : intVar.getVector()) {
+					smoothingDomainsVariables.get(internalVariables[internalVariablesCounter])
+					.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+							value);
+					internalVariablesCounter++;
+				}
+
+				//Appending the dual internal variables
+				try {
+					IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+					int dualInternalVariablesCounter = 0;
+					for (double value : dualIntVar.getVector()) {
+						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+								value);
+						dualInternalVariablesCounter++;
+					}
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+				
+				
+				//Appending the constitutive variables
+				//TODO
+				
+			} else {
+				throw new UnsupportedOperationException("Operation not supported"); 
+			}
+			
+			vtkPolyData polydata = new vtkPolyData();
+			polydata.SetPoints(this.verticesList);
+			polydata.SetPolys(this.integrationDomainsList);
+			for (vtkDoubleArray value : smoothingDomainsVariables.values()) {
+				polydata.GetCellData().AddArray(value);
+			}
+
+			vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
+
+			writer.SetFileName(this.vtkPath + File.separator + "internal-variables" 
+					+ File.separator + this.rootName 
+					+ "step-" + step + ".vtp");
+			writer.AddInputDataObject(polydata);
+			writer.Write();
+		}
+
 
 	}
 

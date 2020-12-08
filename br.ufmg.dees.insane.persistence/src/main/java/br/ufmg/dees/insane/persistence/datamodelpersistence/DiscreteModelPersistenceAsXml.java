@@ -6341,7 +6341,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
     this.vtkWriter.fillNodalResults(this.discreteModel.getNodesList(), 
     		this.discreteModel.getGlobalAnalysisModel(), step);
-    this.vtkWriter.fillSmoothingDomainsResults(this.discreteModel.getIntegrationDomains());
+    this.vtkWriter.fillSmoothingDomainsResults(this.discreteModel.getIntegrationDomains(), 
+    		this.discreteModel.getGlobalAnalysisModel(), step);
     
     this.fillCsvStepsInfo();
     //this.fillCsvLinearSystem();
