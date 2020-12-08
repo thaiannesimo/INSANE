@@ -28,10 +28,12 @@ package br.ufmg.dees.insane.model.femmodel;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.SiDamage2;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 
 public class FemModelDiscreteCrack extends FemModel {
@@ -51,20 +53,41 @@ public class FemModelDiscreteCrack extends FemModel {
       Node aPoint = iterator.next();
       PrescribedDegeneration dg = (PrescribedDegeneration) aPoint.getNodeValues().get(Node.NODAL_DEGENERATION);
       boolean isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SiDamage2.IS_CRACK);
+      boolean isRestricted = false;
+
+      for (int i = 0; i < aPoint.getNumberOfDegreesOfFreedom(); i++) {
+        if (aPoint.nodeValuesContainsKey(Node.RESTRAINTS) && aPoint.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i) == true) {
+          isRestricted = true;
+        }
+      }
       
-      if (isCrack) {
+      if (isCrack && !isRestricted) {
+        
         nNewLabel++;
         String newlabel = String.valueOf(nNewLabel);
         Node newnode = nodalDuplication(aPoint, newlabel);
         Iterator<Element> nodalCloud = ((ArrayList<Element>) aPoint.getNodeValues().get(Node.CLOUD)).iterator();
-       
+
+        // if (nodalCloud.size() > 1)
+        
         while (nodalCloud.hasNext()) {
           
           //verificação do coordX_centroide < coorX_newnode
           Element element = nodalCloud.next();
-          int index = element.getIncidence().indexOf(aPoint);
-          element.setNewNode(newnode, index);
+          ArrayList<ElementNode> incidence = element.getIncidence();
+          double cx = 0.0;
+          for (int i = 0; i < incidence.size(); i++) {
+            cx = incidence.get(i).getX() + cx;
+          }
+          cx = cx/incidence.size();
           
+          if (cx > aPoint.getX()) {
+            int index = 0;
+            while (Integer.parseInt(aPoint.getLabel()) != Integer.parseInt(incidence.get(index).getLabel())) {
+              index++;
+            }
+            //element.setNewNode((ElementNode) newnode, index);
+          }
         }
       }  
     
@@ -72,7 +95,7 @@ public class FemModelDiscreteCrack extends FemModel {
   }
   
   public Node nodalDuplication (Node aPoint, String newlabel) {
-   
+    
     Node newnode = new Node();
     newnode.setPoint((Node) aPoint.clone());
     newnode.setLabel(newlabel);
