@@ -103,6 +103,8 @@ public class VtkWriter {
 	}
 
 	public void SetNodesList(ArrayList<Node> nodesList) {
+		this.nodesList = new vtkPoints();
+		this.nodesIndices = new HashMap<String, Integer>();
 		int nodeCounter = 0;
 		for (Node node : nodesList) {
 			this.nodesIndices.put(node.getLabel(), nodeCounter);
@@ -113,6 +115,7 @@ public class VtkWriter {
 
 	public void SetVerticesList(ArrayList<IntegrationCellVertex> verticesList) {
 		this.verticesList = new vtkPoints();
+		this.verticesIndices = new HashMap<String, Integer>();
 		int vertexCounter = 0;
 		for (IntegrationCellVertex vertex : verticesList) {
 			this.verticesIndices.put(vertex.getLabel(), vertexCounter);
@@ -545,7 +548,7 @@ public class VtkWriter {
 
 		vtkPolyData spimPolyData = new vtkPolyData();
 		spimPolyData.SetPoints(this.nodesList);
-		spimPolyData.SetPolys(this.integrationDomainsList);
+		spimPolyData.SetPolys(this.backgroundCellsList);
 		spimPolyData.GetPointData().AddArray(displacements);
 		for (vtkDoubleArray value : otherFieldVariables) {
 			spimPolyData.GetPointData().AddArray(value);
