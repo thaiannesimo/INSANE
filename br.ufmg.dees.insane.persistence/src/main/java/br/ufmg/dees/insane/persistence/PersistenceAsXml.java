@@ -1300,6 +1300,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } else {
           step.setLoadFactorMultiplier(1.0);
         }
+        
+        // Read "<GlobalTolerance ...>" -- In phase-field models
+        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "GlobalTolerance"));
+        if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).setGlobalTolerance(Double.parseDouble(text));
+        }
 
         ((StaticEquilibriumPath) solution).setStep(step);
       }

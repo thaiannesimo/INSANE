@@ -146,6 +146,7 @@
       <xs:all>
         <xs:element ref="NumMaxIterations" />
         <xs:element ref="Tolerance" />
+        <xs:element minOccurs="0" ref="GlobalTolerance" />
         <xs:element ref="ConvergenceType" />
         <xs:element minOccurs="0" ref="EquilibriumType" />
         <xs:element minOccurs="0" ref="LoadFactorMultiplier" />
@@ -156,6 +157,7 @@
 
   <xs:element name="NumMaxIterations" type="xs:integer" />
   <xs:element name="Tolerance" type="xs:double" />
+  <xs:element name="GlobalTolerance" type="xs:double" />
   <xs:element name="ConvergenceType" type="xs:integer" />
   <xs:element name="EquilibriumType" type="xs:string" />
   <xs:element name="LoadFactorMultiplier" type="xs:double" />
