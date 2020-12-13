@@ -136,8 +136,7 @@ public class HomogenizedMicroPolarPlaneStress extends MicroPolarPlane {
 
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-    // TODO Auto-generated method stub
-    return null;
+    return e;
   }
 
 
