@@ -84,6 +84,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private HashSet<Node> meshfreeNodesList;
   private double scale = 2.0; 
   private int numberOfMonomials = 3;
+  private HashSet<Element> elementList;
  
   public CoupledSmoothedPimMeshfreeFemModel() {
     super();
@@ -212,7 +213,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         this.detectedLocalization = true;
         
         // get the element list due the region previously determined
-        HashSet<Element> elementList = this.getElementList(this.getLocalizationDataManager().getElementList());
+        this.elementList = this.getElementList(this.getLocalizationDataManager().getElementList());
         
         // update internal variables in the meshfree nodes
 //        this.updateInternalVariablesInMeshfreenodes();
@@ -221,9 +222,6 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         // extrapolate the internal variables to nodes of the element list
 //        this.extrapolateInternalVariablesToNodes();
         this.extrapolateInternalVariablesToNodesByLeastSquares();        
-        
-        // clear the integration domains
-        this.getIntegrationDomains().clear();
         
         // modify the model creating the meshfree domain based on the element list
         this.coupledMeshfreeFemDataManager.modifyCoupledMeshfreeFemModel(elementList);
@@ -415,12 +413,12 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       
       Iterator<Element> eListIterator = this.getElementsList().iterator();
       while (eListIterator.hasNext()) {
-        boolean isInsideRegion = true;
+        boolean isInsideRegion = false;
         Element elem = (Element) eListIterator.next();
         IPoint3d ipCoord = elem.getDegenerations().get(0).getRepresentation().getCartesianCoords();
         isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(ipCoord, region);
 //        Iterator<ElementNode> nodesIterator = elem.getVertices().iterator();
-//        while (nodesIterator.hasNext() && isInsideRegion) {
+//        while (nodesIterator.hasNext() && !isInsideRegion) {
 //          ElementNode node = (ElementNode) nodesIterator.next();
 //          IPoint3d pgPoint = node.getPoint();
 //          isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(pgPoint, region);
@@ -460,7 +458,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       }
       // verify if it exists meshfree domains
       Set<String> updatedMeshfreeHEKeys = new HashSet<String>();
-      if (! this.getDomainTopologies().isEmpty()) {
+      if (this.getIntegrationDomains().size() != 0) {
         Set<String> meshfreeHEKeys = this.getDomainTopologies().keySet();
         for (String key : meshfreeHEKeys) {
           // get the vertex in the meshfree domains (if it exists) 
@@ -523,7 +521,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       }
       // verify if it exists meshfree domains
       Set<String> updatedMeshfreeHEKeys = new HashSet<String>();
-      if (! this.getDomainTopologies().isEmpty()) {
+      if (this.getIntegrationDomains().size() != 0) {
         Set<String> meshfreeHEKeys = this.getDomainTopologies().keySet();
         for (String key : meshfreeHEKeys) {
           // get the vertex in the meshfree domains (if it exists) 
@@ -1009,5 +1007,20 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     return p;
   }
   
+  public void updateElementListAndNodesList(HashSet<Element> complementaryList) {
+    for (Element element : complementaryList) {
+      this.elementList.add(element);
+      if (element.getShape() instanceof T3) {
+        Iterator<ElementNode> insideNodesIterator = element.getVertices().iterator();
+        while (insideNodesIterator.hasNext()) {
+          ElementNode elementNode = (ElementNode) insideNodesIterator.next();
+          this.nodesList.add(elementNode.getNode());
+          this.meshfreeNodesList.add(elementNode.getNode());
+        }
+      }
+    }
+//    this.extrapolateInternalVariablesToNodes();
+    this.extrapolateInternalVariablesToNodesByLeastSquares();
+  }
   
 }

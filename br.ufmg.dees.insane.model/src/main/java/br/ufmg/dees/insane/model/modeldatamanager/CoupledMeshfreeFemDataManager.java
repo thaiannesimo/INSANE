@@ -50,7 +50,6 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
-import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -72,6 +71,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   private HashMap<Integer, List<Face>> regions;
   private HashMap<String, Node> newNodesList;
   private HashSet<Element> removedElementList;
+  private double angle = 120.0;
 
   public CoupledMeshfreeFemDataManager() {
     this.regions  = new HashMap<Integer, List<Face>>();
@@ -100,6 +100,9 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     // put elements received from list in the appropriate region
     this.determineRegions(elem);
     
+    // clear the integration domains
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomains().clear();
+    
     // set the meshfree regions
     for (int i = 1; i <= this.regions.size(); i++) {
       ArrayList<Face> faceList = (ArrayList<Face>) this.regions.get(i); 
@@ -114,6 +117,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    */
   private void determineRegions(HashSet<Element> elem) {
     Iterator<Element> elemIterator = elem.iterator();
+    HalfEdgeDataStructure femHeds = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds();
     
     while (elemIterator.hasNext()) {
       Element element = (Element) elemIterator.next();
@@ -140,9 +144,11 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
 //      this.extrapolatePreviousVariablesToNodes(element);
       
       // get the face of the element and set the attributes
-      Face f = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getFace(element.getLabel());
+//      Face f = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getFace(element.getLabel());
+      Face f = femHeds.getFace(element.getLabel());
       if (f == null) {
-        f = this.findFaceByPoints(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds(), pList);
+//        f = this.findFaceByPoints(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds(), pList);
+        f = this.findFaceByPoints(femHeds, pList);
       }
       
       this.setFaceAttributes(f, element);
@@ -172,13 +178,65 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
           this.mergeRegions(f, fMapId, regions);
         }
       }
-
+      
       //*************************************comentado em 11/10/2020 para testar as transferência das variáveis de estado
       // remove the element from the list
 //      ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getElementsList().remove(element);
       
       // remove the face from fem heds
-      ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().removeFace(f);
+//      ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().removeFace(f);
+      femHeds.removeFace(f);
+    }
+    
+    // verify for nonconformity shape of the regions
+    HashSet<Element> complementaryList = new HashSet<Element>();
+    Set<Integer> regionsKey = this.regions.keySet();
+    for (Integer key : regionsKey) {
+      List<Face> facesList = this.regions.get(key);
+      if (facesList.size() > 1) {
+        Iterator<Face> facesListIterator = facesList.iterator();
+        LinkedList<Edge> edgeBoundaryList = new LinkedList<Edge>();
+        
+        // find the boundary of the region
+        while (facesListIterator.hasNext()) {
+          Face face = (Face) facesListIterator.next();
+          this.findEdgeBoundaryMeshfreeRegion(face, edgeBoundaryList);
+        }
+
+        LinkedList<Vertex> verticesList = this.sortTheVerticesCounterClockwise(edgeBoundaryList);
+       
+        int j = 0;
+        int k = 0;
+        for (int i = 0; i < verticesList.size(); i++) {
+          j = i + 1;
+          k = i - 1;
+          if (i == 0) {
+            k = verticesList.size() - 1;
+          } else if (i == (verticesList.size() - 1)) {
+            j = 0;
+          }
+          
+          Vertex pointA = verticesList.get(i);
+          Vertex pointB = verticesList.get(j);
+          Vertex pointC = verticesList.get(k);
+          
+          boolean isBigger = this.angleIsBigger(pointA, pointB, pointC);
+          if (!isBigger) {
+            Edge edgeAB = femHeds.searchEdge(pointA, pointB, edgeBoundaryList);
+            Edge edgeAC = femHeds.searchEdge(pointA, pointC, edgeBoundaryList);
+            HashSet<Face> complementaryFace = this.getCommonFace(pointA, edgeAB, edgeAC);
+            for (Face face : complementaryFace) {
+              Element element = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getElement(face.getId());
+              complementaryList.add(element);
+            }
+          }
+        }
+      }      
+    }
+    
+    if (complementaryList.size() != 0) {
+      this.determineRegions(complementaryList);
+      ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).updateElementListAndNodesList(complementaryList);
     }
   }
   
@@ -264,6 +322,145 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       regions.put(auxNewId, mergeList);
     }
   }
+  
+  
+  @SuppressWarnings("unchecked")
+  private LinkedList<Vertex> sortTheVerticesCounterClockwise(LinkedList<Edge> edgeBoundaryList) {
+    LinkedList<Edge> eList = (LinkedList<Edge>) edgeBoundaryList.clone();
+    LinkedList<Vertex> vList = new LinkedList<Vertex>();
+    boolean findVertex = false;
+    Vertex firstVertex = this.getLowerLeftVertex(edgeBoundaryList);
+    Vertex lastVertex = this.getRightVertex(firstVertex, edgeBoundaryList);
+    vList.add(0, firstVertex);
+    vList.add(1, lastVertex);
+    Edge e = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().searchEdge(firstVertex, lastVertex, edgeBoundaryList);
+    eList.remove(e);
+    while (eList.size() != 1) {
+      findVertex = false;
+      Iterator<Edge> edgeList = eList.iterator();
+      while (edgeList.hasNext() && !findVertex) {
+        Edge edge = (Edge) edgeList.next();
+        findVertex = lastVertex.getId().equals(edge.getVStart().getId());  
+        if (findVertex) {
+          lastVertex = edge.getVEnd();
+          vList.add(vList.size(), lastVertex);
+          eList.remove(edge);
+        } else {
+          findVertex = lastVertex.getId().equals(edge.getVEnd().getId());  
+          if (findVertex) {
+            lastVertex = edge.getVStart();
+            vList.add(vList.size(), lastVertex);
+            eList.remove(edge);
+          }
+        }
+      }
+    }    
+    
+    return vList;
+  }
+  
+  
+  private Vertex getLowerLeftVertex(LinkedList<Edge> edgeBoundaryList) {
+    Vertex v = new Vertex();
+    v = edgeBoundaryList.getFirst().getVStart();
+    for (Edge edge : edgeBoundaryList) {
+      IPoint3d pointA = edge.getVStart().getCoords();
+      IPoint3d pointB = edge.getVEnd().getCoords();
+      if (v.getCoords().getY() > pointA.getY()) {
+        v = edge.getVStart();
+      } else if (v.getCoords().getY() == pointA.getY()) {
+        if (v.getCoords().getX() > pointA.getX()) {
+          v = edge.getVStart();
+        }
+      } 
+      
+      if (v.getCoords().getY() > pointB.getY()) {
+        v = edge.getVEnd();
+      } else if (v.getCoords().getY() == pointB.getY()) {
+        if (v.getCoords().getX() > pointB.getX()) {
+          v = edge.getVEnd();
+        }
+      } 
+    }
+    
+    return v;
+  }
+  
+  
+  private Vertex getRightVertex(Vertex firstVertex, LinkedList<Edge> edgeBoundaryList) {
+    ArrayList<Vertex> vList = new ArrayList<>();
+    Iterator<Edge> eListIterator = edgeBoundaryList.iterator();
+    int numVertex = 0;
+    while (eListIterator.hasNext() && numVertex < 2) {
+      Edge edge = (Edge) eListIterator.next();
+      if (edge.getVStart().isTheSame(firstVertex)) {
+        vList.add(edge.getVEnd());
+        numVertex++;
+      } else if (edge.getVEnd().isTheSame(firstVertex)) {
+        vList.add(edge.getVStart());
+        numVertex++;
+      }
+    }
+    
+    if (vList.get(0).getCoords().getX() > vList.get(1).getCoords().getX()) {
+      return vList.get(0);
+    } else {
+      return vList.get(1);
+    }
+  }
+  
+  
+  /**
+   * Verify if the angle between the vertex is bigger than reference angle.
+   * @param a vertex common to the other two
+   * @param b one vertex
+   * @param c another vertex
+   * @return a boolean
+   */
+  private boolean angleIsBigger(Vertex a, Vertex b, Vertex c) {
+    IPoint3d vectorAB = new IPoint3d(b.getCoords().getX() - a.getCoords().getX(), b.getCoords().getY() - a.getCoords().getY());
+    IPoint3d vectorAC = new IPoint3d(c.getCoords().getX() - a.getCoords().getX(), c.getCoords().getY() - a.getCoords().getY());
+
+    double dot = vectorAB.getX()*vectorAC.getX() + vectorAB.getY()*vectorAC.getY();
+    double det = vectorAC.getX()*vectorAB.getY() - vectorAC.getY()*vectorAB.getX(); 
+    
+    double theta = Math.atan2(det, dot);
+    if (theta < 0) {
+      theta += (Math.PI * 2.0);
+    }
+    
+    return ((this.angle * Math.PI / 180) < theta);
+  }
+  
+  /**
+   * 
+   * @param pointA
+   * @param edgeAB
+   * @param edgeAC
+   * @return
+   */
+  private HashSet<Face> getCommonFace(Vertex pointA, Edge edgeAB, Edge edgeAC) {
+    HashSet<Face> commonFaces = new HashSet<>();
+    ArrayList<String> aFacesId = pointA.getFacesId();
+    for (String faceId : aFacesId) {
+      Face face = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getFace(faceId);
+      if (face != null) {
+        Iterator<Loop> loopIterator = face.getLoopList().iterator();
+        while (loopIterator.hasNext()) {
+          Loop loop = (Loop) loopIterator.next();
+          Iterator<HalfEdge> heIterator =  loop.getHalfEdgeList().iterator();
+          while (heIterator.hasNext()) {
+            HalfEdge halfEdge = (HalfEdge) heIterator.next();
+            if (halfEdge.getEdge().isSimilarTo(edgeAB) || halfEdge.getEdge().isSimilarTo(edgeAC)) {
+              commonFaces.add(face);
+            }
+          }
+        }
+      }
+    }
+    return commonFaces;
+  }
+  
   
   /**
    * Find the boundary of region, create halfedge data structure, set the face attributes and create integration domains.

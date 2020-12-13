@@ -166,7 +166,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     //Fill the localization analysis
     this.fillLocalizationAnalysisFromFile(elmDiscreteModel, ns);
 
-    if (this.isLocalization) {
+    if (this.isLocalization || !this.isLocalization) {
       this.fillLocalizationDiscreteModelFromFile(omElement, ns);
     } else if (regionForReplacement == null && elmElementListForReplacement == null) {
       this.fillCombinedDiscreteModelFromFile(omElement, ns);
