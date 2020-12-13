@@ -10648,11 +10648,221 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // Homogenized micropolar material parameters
         
         if (material.getMaterialValues().containsKey(MaterialKeys.C11)) {
-          OMElement elmLch = fac.createOMElement("c11", omNs);
+          OMElement elmLch = fac.createOMElement("C11", omNs);
           elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
           elmMaterial.addChild(elmLch);
         }
 
+        if (material.getMaterialValues().containsKey(MaterialKeys.C12)) {
+          OMElement elmLch = fac.createOMElement("C12", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C13)) {
+          OMElement elmLch = fac.createOMElement("C13", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C14)) {
+          OMElement elmLch = fac.createOMElement("C14", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C15)) {
+          OMElement elmLch = fac.createOMElement("C15", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C16)) {
+          OMElement elmLch = fac.createOMElement("C16", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }    
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C21)) {
+          OMElement elmLch = fac.createOMElement("C21", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+
+        if (material.getMaterialValues().containsKey(MaterialKeys.C22)) {
+          OMElement elmLch = fac.createOMElement("C22", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C23)) {
+          OMElement elmLch = fac.createOMElement("C23", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C24)) {
+          OMElement elmLch = fac.createOMElement("C24", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C25)) {
+          OMElement elmLch = fac.createOMElement("C25", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C26)) {
+          OMElement elmLch = fac.createOMElement("C26", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C31)) {
+          OMElement elmLch = fac.createOMElement("C31", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+
+        if (material.getMaterialValues().containsKey(MaterialKeys.C32)) {
+          OMElement elmLch = fac.createOMElement("C32", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C33)) {
+          OMElement elmLch = fac.createOMElement("C33", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C34)) {
+          OMElement elmLch = fac.createOMElement("C34", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C35)) {
+          OMElement elmLch = fac.createOMElement("C35", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C36)) {
+          OMElement elmLch = fac.createOMElement("C36", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C41)) {
+          OMElement elmLch = fac.createOMElement("C41", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+
+        if (material.getMaterialValues().containsKey(MaterialKeys.C42)) {
+          OMElement elmLch = fac.createOMElement("C42", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C43)) {
+          OMElement elmLch = fac.createOMElement("C43", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C44)) {
+          OMElement elmLch = fac.createOMElement("C44", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C45)) {
+          OMElement elmLch = fac.createOMElement("C45", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C46)) {
+          OMElement elmLch = fac.createOMElement("C46", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C51)) {
+          OMElement elmLch = fac.createOMElement("C51", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+
+        if (material.getMaterialValues().containsKey(MaterialKeys.C52)) {
+          OMElement elmLch = fac.createOMElement("C52", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C53)) {
+          OMElement elmLch = fac.createOMElement("C53", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C54)) {
+          OMElement elmLch = fac.createOMElement("C54", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C55)) {
+          OMElement elmLch = fac.createOMElement("C55", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C56)) {
+          OMElement elmLch = fac.createOMElement("C56", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+ 
+        if (material.getMaterialValues().containsKey(MaterialKeys.C61)) {
+          OMElement elmLch = fac.createOMElement("C61", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+
+        if (material.getMaterialValues().containsKey(MaterialKeys.C62)) {
+          OMElement elmLch = fac.createOMElement("C62", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C63)) {
+          OMElement elmLch = fac.createOMElement("C63", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C64)) {
+          OMElement elmLch = fac.createOMElement("C64", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C65)) {
+          OMElement elmLch = fac.createOMElement("C65", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.C66)) {
+          OMElement elmLch = fac.createOMElement("C66", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.C11))));
+          elmMaterial.addChild(elmLch);
+        }
+        
       }
 
       docOutput = root;
