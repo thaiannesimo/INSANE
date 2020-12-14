@@ -510,8 +510,8 @@ public abstract class ConstitutiveModel {
     if (SiDamage.class.getSimpleName().equals(constModel)) {
       cm = new SiDamage();
     }
-    if (MonPFIsotropicConstModel.class.getSimpleName().equals(constModel)) {
-      cm = new MonPFIsotropicConstModel();
+    if (MonPfIsotropicConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new MonPfIsotropicConstModel();
     }
     if (StgPfIsotropicConstModel.class.getSimpleName().equals(constModel)) {
       cm = new StgPfIsotropicConstModel();
@@ -527,6 +527,9 @@ public abstract class ConstitutiveModel {
     }
     if (StgPfAmorConstModel.class.getSimpleName().equals(constModel)) {
       cm = new StgPfAmorConstModel();
+    }
+    if (StgPfWu2018ConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfWu2018ConstModel();
     }
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
