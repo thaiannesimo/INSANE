@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 public class FemModelDiscreteCrack extends FemModel {
   
@@ -82,27 +83,28 @@ public class FemModelDiscreteCrack extends FemModel {
       
       if (isCrack && !isRestricted) {
         if (nodalCloud.size() > 1) {
-          nNewLabel++;
-          String newlabel = String.valueOf(nNewLabel);
-          Node newnode = nodalDuplication(node, newlabel);
-          
+                   
           Iterator<Element> it = nodalCloud.iterator();
           while (it.hasNext()) {
-            // verificação do coordX_centroide < coorX_newnode
             Element element = it.next();
             ArrayList<ElementNode> incidence = element.getIncidence();
             double cx = 0.0;
             for (int i = 0; i < incidence.size(); i++) {
               cx = incidence.get(i).getX() + cx;
             }
+            
             cx = cx / incidence.size();
 
             if (cx > node.getX()) {
+              nNewLabel++;
+              String newlabel = String.valueOf(nNewLabel);
               int index = 0;
               while (Integer.parseInt(node.getLabel()) != Integer.parseInt(incidence.get(index).getLabel())) {
                 index++;
               }
-              // element.setNewNode((ElementNode) newnode, index);
+              ElementNode teste = incidence.get(index);
+              ElementNode newnode = nodalDuplication(incidence.get(index), newlabel);
+              element.setNewNode(newnode, index);
             }
           }
         }
@@ -111,15 +113,15 @@ public class FemModelDiscreteCrack extends FemModel {
     }
   }
   
-  public Node nodalDuplication (Node aPoint, String newlabel) {
+  public ElementNode nodalDuplication (ElementNode node, String newlabel) {
     
-    Node newnode = new Node();
-    newnode.setPoint((Node) aPoint.clone());
+    ElementNode newnode = new ElementNode();
+    newnode.setPoint((IPoint3d) node.clone());
     newnode.setLabel(newlabel);
-    if (aPoint.getAngle() != 0.0) {
-       newnode.setAngle(aPoint.getAngle());
+    if (node.getAngle() != 0.0) {
+       newnode.setAngle(node.getAngle());
     }
-    newnode.setNodeValues((HashMap<String, Object>)aPoint.getNodeValues().clone());
+    newnode.setElementNodeValues((HashMap<String, Object>)node.getElementNodeValues().clone());
     return newnode;
   
   }
