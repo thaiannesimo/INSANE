@@ -102,8 +102,8 @@ public class FemModelDiscreteCrack extends FemModel {
               while (Integer.parseInt(node.getLabel()) != Integer.parseInt(incidence.get(index).getLabel())) {
                 index++;
               }
-              ElementNode teste = incidence.get(index);
-              ElementNode newnode = nodalDuplication(incidence.get(index), newlabel);
+              ElementNode aux = incidence.get(index);
+              ElementNode newnode = nodalDuplication(aux, newlabel);
               element.setNewNode(newnode, index);
             }
           }
@@ -114,16 +114,27 @@ public class FemModelDiscreteCrack extends FemModel {
   }
   
   public ElementNode nodalDuplication (ElementNode node, String newlabel) {
+   
+    IPoint3d coords = (IPoint3d) node.getNode().getPoint().clone();
     
-    ElementNode newnode = new ElementNode();
-    newnode.setPoint((IPoint3d) node.clone());
-    newnode.setLabel(newlabel);
+    // clonar o nó dentro de elemento node
+    Node newnode = node.getNode();
+    
+    ElementNode newElmnode = new ElementNode();
+    newElmnode.setNode(newnode);
+    newElmnode.setPoint(coords);
+    newElmnode.setLabel(newlabel);
+    
+    //Estas variaveis também devem ser clonadas
+    newElmnode.setDofLables(node.getDofLables());
+    newElmnode.setGlobalDofIndexes(node.getGlobalDofIndexes());
+    
+    
     if (node.getAngle() != 0.0) {
-       newnode.setAngle(node.getAngle());
+       newElmnode.setAngle(node.getAngle());
     }
-    newnode.setElementNodeValues((HashMap<String, Object>)node.getElementNodeValues().clone());
-    return newnode;
-  
+    newElmnode.setElementNodeValues((HashMap<String, Object>)node.getElementNodeValues().clone());
+    return newElmnode;
   }
   
 
