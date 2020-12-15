@@ -29,14 +29,16 @@ package br.ufmg.dees.insane.util.pointvalues;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 /**
  * Class representing DoublePointValues.
  * 
  * @author Roque Pitangueira, Samir Saliba, Flavio Fonseca, Jamile Fuina, Marcos
- *         Fonseca
- * @since August 2005, last modified October 2007
+ *         FonsecaSamuel Silva Penna
+ * @since August 2005, last modified December 2020
  */
-public class DoublePointValues extends PointValues implements Serializable {
+public class DoublePointValues extends PointValues implements Serializable, Cloneable {
 
   private static final long serialVersionUID = 1L;
 
@@ -62,6 +64,7 @@ public class DoublePointValues extends PointValues implements Serializable {
     }
     doublePointValue = aux;
   }
+
 
   @Override
   public ArrayList<Double> getPointValue() {
@@ -247,6 +250,19 @@ public class DoublePointValues extends PointValues implements Serializable {
       pv = pv * a;
       this.setPointValueAsDouble(i, pv);
     }
+  }
+  
+  @Override
+  public Object clone() {
+    ArrayList<Double> array = new ArrayList<Double>();
+    for(int i=0;i<this.doublePointValue.size();i++) {
+      array.add(i, this.doublePointValue.get(i));
+    }
+    IPoint3d point = (IPoint3d) this.getPoint().clone();
+    DoublePointValues ndpv = new DoublePointValues();
+    ndpv.setPoint(point);
+    ndpv.setPointValueAsDouble(array);
+    return ndpv;
   }
 
 }

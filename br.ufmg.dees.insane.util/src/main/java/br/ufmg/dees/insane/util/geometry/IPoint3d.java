@@ -37,9 +37,9 @@ import java.util.List;
  * A 3 element point that is represented by double precision floating point
  * x,y,z coordinates.
  * 
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Fonseca, Flavio & Pitangueira, Roque, Samuel Silva Penna
  * @since May 2004
- * @version 06/09/2007
+ * @version 15/12/2020
  */
 public class IPoint3d implements Serializable, Cloneable {
 
@@ -258,9 +258,14 @@ public class IPoint3d implements Serializable, Cloneable {
 
   @Override
   public Object clone() {
-    IPoint3d newP3d = new IPoint3d(this.x, this.y, this.z);
-    return newP3d;
+    try {
+      IPoint3d newP3d = (IPoint3d) super.clone();
+      return newP3d;
+    } catch (CloneNotSupportedException e) {
+      throw new Error("Clonning ERROR - This should never happen!");
+    }
   }
+
 
   /**
    * Sets the scale.

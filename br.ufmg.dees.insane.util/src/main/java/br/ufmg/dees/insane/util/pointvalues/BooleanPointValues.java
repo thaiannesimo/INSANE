@@ -29,14 +29,16 @@ package br.ufmg.dees.insane.util.pointvalues;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 /**
  * Class representing BooleanPointValues.
  * 
  * @author Roque Pitangueira, Samir Saliba, Flavio Fonseca, Jamile Fuina, Marcos
- *         Fonseca
- * @since August 2005, last modified October 2007
+ *         Fonseca, Samuel Silva Penna
+ * @since August 2005, last modified December 2020
  */
-public class BooleanPointValues extends PointValues implements Serializable {
+public class BooleanPointValues extends PointValues implements Serializable, Cloneable {
 
   private static final long serialVersionUID = 1L;
 
@@ -173,4 +175,17 @@ public class BooleanPointValues extends PointValues implements Serializable {
     return this.booleanPointValue.size();
   }
 
+  @Override
+  public Object clone() {
+    ArrayList<Boolean> array = new ArrayList<Boolean>();
+    for(int i=0;i<this.booleanPointValue.size();i++) {
+      array.add(i, this.booleanPointValue.get(i));
+    }
+    IPoint3d point = (IPoint3d) this.getPoint().clone();
+   BooleanPointValues ndpv = new BooleanPointValues();
+    ndpv.setPoint(point);
+    ndpv.setPointValueAsBoolean(array);
+    return ndpv;
+  }
+  
 }
