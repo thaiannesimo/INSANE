@@ -30,7 +30,11 @@ import br.ufmg.dees.insane.analysismodel.BemSolidElasticity;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin3D;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
+import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
@@ -255,6 +259,49 @@ public class BemCsda3DRectangularStrip8 extends BemModelInstance {
   }
 
   
+  @Override
+  public void activateParticularCells(BemModel model) {
+
+    double tol = w * 0.001;
+    double x1 = 0.0 - tol;
+    double x2 = lengthx + tol;
+    double y1 = 0.0 - tol;
+    double y2 = 0.0 + tol;
+    double z1 = 0.5 * -lengthz - tol;
+    double z2 = 0.5 * +lengthz + tol;
+        
+    for (int i = 0; i < model.getElementsList().size(); i++) {
+
+      BemElement elem = (BemElement) model.getElementsList().get(i);
+
+      if (elem.isInternal() && elem instanceof BemElementWithEmbeddedDiscont) {
+
+        int count = 0;
+        ArrayList<ElementNode> initDiscontElemFace = new ArrayList<ElementNode>();
+
+        for (int j = 0; j < elem.getIncidence().size(); j++) {
+          
+          IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
+          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
+            count++;
+            initDiscontElemFace.add(elem.getIncidence().get(j));
+          }
+
+          if (count > 3) {    // mín. 4 ptos para definir face de uma célula hexaedrica
+
+            elem.setActive(true);
+            for (int k = 0; k < elem.getIncidence().size(); k++) {
+              ((BemNode) elem.getIncidence().get(k).getNode()).setActive(true);
+            }
+
+            ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontElemFace);
+//            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
+            initDiscontElemFace.clear();
+          }
+        }
+      }
+    }
+  }
   
   
   

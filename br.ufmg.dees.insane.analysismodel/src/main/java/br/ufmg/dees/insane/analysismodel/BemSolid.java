@@ -89,5 +89,58 @@ public abstract class BemSolid extends BemAnalysisModel {
     }
 
   }
+  
+  
+  /**
+   * From AnalysisModel.java: Get the mGrad matrix which represents a gradient vector v.
+   * @param v An IVector: the gradient of an scalar function.
+   * @return The mGrad matrix.
+   */
+  @Override
+  public IMatrix getGradientVectorAsMatrix(IVector v) {
 
+    double v1 = v.getElement(0);
+    double v2 = v.getElement(1);
+    double v3 = v.getElement(2);
+    
+    IMatrix mSymGrad = new IMatrix(6, 3);  
+    mSymGrad.setZero();
+    
+    mSymGrad.setElement(0, 0, v1);
+    mSymGrad.setElement(1, 1, v2);
+    mSymGrad.setElement(2, 2, v3);
+    mSymGrad.setElement(3, 0, v2);
+    mSymGrad.setElement(3, 1, v1);
+    mSymGrad.setElement(4, 0, v3);
+    mSymGrad.setElement(4, 2, v1);
+    mSymGrad.setElement(5, 1, v3);
+    mSymGrad.setElement(5, 2, v2);
+   
+    return mSymGrad;
+
+  }
+  
+  @Override
+  public IMatrix getSymmetricPartOfAGradientVectorAsMatrix(IVector v) {
+
+    double v1 = v.getElement(0);
+    double v2 = v.getElement(1);
+    double v3 = v.getElement(3);
+
+    IMatrix mSymGrad = new IMatrix(6, 3);
+    
+    mSymGrad.setElement(0, 0, v1);
+    mSymGrad.setElement(1, 1, v2);
+    mSymGrad.setElement(2, 1, v3);
+    mSymGrad.setElement(3, 0, 0.5 * v2);
+    mSymGrad.setElement(3, 1, 0.5 * v1);    
+    mSymGrad.setElement(4, 0, 0.5 * v3);
+    mSymGrad.setElement(4, 2, 0.5 * v1);
+    mSymGrad.setElement(5, 1, 0.5 * v3);
+    mSymGrad.setElement(5, 2, 0.5 * v2);
+    
+    return mSymGrad;
+
+  }
+  
 }

@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.predefinedmodels.meshing;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
@@ -168,7 +169,7 @@ public class VolumeMeshing {
             newCell = new BemConstantElement();
           }
           if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {    //@ --- para quando for implementada célula com descontinuidade
-            newCell = new BemElementWithEmbeddedDiscont();
+            newCell = new Bem3dCellWithEmbeddedDiscont();
           }
 
           newCell.addNode(bemNodesOfVolume[i][j][k]);                 // 1st node
