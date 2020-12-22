@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -71,6 +72,19 @@ public abstract class ReturnMappingAlgorithm {
    */
   public abstract void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)
       throws ReturnNotAchieved;
+  
+  /**
+   * Return Mapping Algorithm algorithm.
+   * @param e strain vector
+   * @param filter the filter to set
+   * @param cpm cpm
+   * @param mat mat
+   * @param cv cv
+   * @param previous pr
+   * @throws ReturnNotAchieved exception
+   */
+  public abstract void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)
+      throws ReturnNotAchieved;
 
   /**
    * The method is a factory of the INSANE analysis models.
@@ -106,6 +120,15 @@ public abstract class ReturnMappingAlgorithm {
    * @return Returns true if the analysis model is combinable with this constitutive model.
    */
   public boolean isCombinable(AnalysisModel am) {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
+  
+  /**
+   * Checks if an given returnMappingAlgorithm is combinable with this constitutive model.
+   * @param am The analysis model to be checked.
+   * @return Returns true if the analysis model is combinable with this constitutive model.
+   */
+  public boolean isCombinable(ContinuousPointModel cpm) {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
 

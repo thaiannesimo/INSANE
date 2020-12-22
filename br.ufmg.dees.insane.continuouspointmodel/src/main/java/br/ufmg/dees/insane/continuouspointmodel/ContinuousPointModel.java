@@ -54,6 +54,10 @@ public abstract class ContinuousPointModel {
   public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Obtains the matrix that transform the internal variable to dual internal
@@ -212,6 +216,10 @@ public abstract class ContinuousPointModel {
    * @return The active internal variable tensor.
    */
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  public IMatrix getActiveGradDeformationTensor(IVector e) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 

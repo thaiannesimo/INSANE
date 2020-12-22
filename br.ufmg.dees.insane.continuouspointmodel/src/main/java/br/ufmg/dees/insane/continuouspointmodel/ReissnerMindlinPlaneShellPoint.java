@@ -55,6 +55,23 @@ public class ReissnerMindlinPlaneShellPoint extends ReissnerMindlinPlatePoint im
     return l;
   }
   
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    IMatrix l = new IMatrix(8, 12);
+    l.setElement(0, 0, 1.0);
+    l.setElement(1, 1, 1.0);
+    l.setElement(2, 2, 1.0);
+    l.setElement(3, 3, 1.0);
+    l.setElement(0, 4, c.getElement(2, 0));
+    l.setElement(1, 5, c.getElement(2, 0));
+    l.setElement(2, 6, c.getElement(2, 0));
+    l.setElement(3, 7, c.getElement(2, 0));
+    l.setElement(4, 8, 1.0);
+    l.setElement(5, 9, 1.0);
+    l.setElement(6, 10, 1.0);
+    l.setElement(7, 11, 1.0);
+    return l;
+  }
+  
   @Override
   public IMatrix getDualInternalVariableOperator(IMatrix e) {
     IMatrix d = new IMatrix(5, 5);

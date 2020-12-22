@@ -113,8 +113,20 @@ public class PlaneShellThickness extends Degeneration {
       }
     }
     IMatrix aux = this.mountCs();
-    IVector generalizedStress = aux.mul(v);
-    this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+    IVector strain = new IVector(8);
+    if (v.getSize() == 12) {
+      strain.setElement(1, v.getElement(3));
+      strain.setElement(2, v.getElement(1) + v.getElement(2));
+      strain.setElement(3, v.getElement(4));
+      strain.setElement(4, v.getElement(7));
+      strain.setElement(5, v.getElement(5) + v.getElement(6));
+      strain.setElement(6, v.getElement(8) + v.getElement(10));
+      strain.setElement(7, v.getElement(8) + v.getElement(10));
+     } else {
+       strain = v;
+     }
+    IVector generalizedStress = aux.mul(strain);
+    this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, strain);
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, generalizedStress);
     return generalizedStress;
   }

@@ -930,10 +930,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
     IMatrix matrixB;
     if (analysisModel instanceof PlaneShell) {
-      Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
-      Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
-      matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, b), ms.getSecondDerivedShapeFunction(a, b), ms.getShapeFunction(a, b),
-          bs.getDerivedShapeFunction(a, b), bs.getSecondDerivedShapeFunction(a, b), bs.getShapeFunction(a, b), b);
+      matrixB = ((PlaneShell) analysisModel).getNonLinearInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
     } else {
       matrixB = ((NonLinearAnalysisModel) analysisModel).getNonLinearInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
     }

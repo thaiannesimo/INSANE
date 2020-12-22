@@ -233,6 +233,21 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     tensor.setElement(2, 1, a.getElement(4) / 2.0);
     return tensor;
   }
+  
+  @Override
+  public IMatrix getActiveGradDeformationTensor(IVector a) {
+    IMatrix tensor = new IMatrix(3, 3);
+    tensor.setElement(0, 0, 1.0 + a.getElement(0));
+    tensor.setElement(0, 1, a.getElement(1));
+    tensor.setElement(0, 2, a.getElement(6));
+    tensor.setElement(1, 0, a.getElement(2));
+    tensor.setElement(1, 1, 1.0 + a.getElement(3));
+    tensor.setElement(1, 2, a.getElement(7));
+    tensor.setElement(2, 0, a.getElement(4));
+    tensor.setElement(2, 1, a.getElement(5));
+    tensor.setElement(2, 2, 1.0 + a.getElement(5));
+    return tensor;
+  }
 
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {

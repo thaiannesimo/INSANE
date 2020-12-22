@@ -486,4 +486,9 @@ public abstract class PlaneShell extends AnalysisModel {
     return localCoords;
   }
 
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }
