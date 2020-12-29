@@ -410,8 +410,16 @@ public class GFemModel extends FemModel {
 	}
 
 	/**
-	 * Method responsible for evaluating the cracks propagation.
+	 * This method evaluate a crack propagation. Since in a generic case a crack can
+	 * propagate through both tips, there are some cases to consider after the call
+	 * of the method update. If the discontinuity that is propagating is the first
+	 * crack segment, both tips are checked and two new crack segments are
+	 * initialized with a constructor from DiscontinuityByGfem. Otherwise, the
+	 * method checks if the propagation occurs in the last or in the first point,
+	 * and creates as well a new object DiscontinuityByGfem. Those objects are added
+	 * to the model's discontinuities list.
 	 */
+
 	private void evaluateCracksPropagation() {
 		boolean isFirstCrackSeg;
 		boolean isLastCrackSeg;
@@ -431,11 +439,14 @@ public class GFemModel extends FemModel {
 					discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(),
 							discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
 							firstPoint1, lastPoint1, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach,
-							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false));
+							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false,
+							discontinuities.get(i).getNextFirstTheta0(), 0.0,
+							discontinuities.get(i).getFirstElement()));
 					discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(),
 							discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
 							firstPoint2, lastPoint2, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach,
-							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true));
+							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true, 0.0,
+							discontinuities.get(i).getNextLastTheta0(), discontinuities.get(i).getLastElement()));
 
 				} else if (discontinuities.get(i).isThisTheFirstCrackSegment() != isFirstCrackSeg) {
 					IPoint3d firstPoint = discontinuities.get(i).getNextFirstPoint();
@@ -443,14 +454,17 @@ public class GFemModel extends FemModel {
 					discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(),
 							discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
 							firstPoint, lastPoint, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach,
-							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false));
+							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false,
+							discontinuities.get(i).getNextFirstTheta0(), 0.0,
+							discontinuities.get(i).getFirstElement()));
 				} else if (discontinuities.get(i).isThisTheLastCrackSegment() != isLastCrackSeg) {
 					IPoint3d firstPoint = discontinuities.get(i).getLastPoint();
 					IPoint3d lastPoint = discontinuities.get(i).getNextLastPoint();
 					discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(),
 							discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
 							firstPoint, lastPoint, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach,
-							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true));
+							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true, 0.0,
+							discontinuities.get(i).getNextLastTheta0(), discontinuities.get(i).getLastElement()));
 				}
 			}
 		}
