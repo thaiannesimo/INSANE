@@ -1512,20 +1512,25 @@ public class GFemElement extends ParametricElement {
 			dofLabels = this.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
 			enrichmentArray = this.getIncidence().get(j).getNode().getArrayNodeValues(Node.ENRICHMENT_TYPE);
 			int contEnrichArray = enrichmentArray.size();
+			ArrayList<Double> finalJumpFunction = new ArrayList<Double>();
 			for (int n = 0; n < contEnrichArray; n++) {
 				enrich = enrichmentArray.get(n);
 				if (enrich.isThisACohesiveCrackEnrichment()) {
 					jumpFunction = enrich.getJumpAtEnrichmentFunctionOnCrack(naturalCoordsInGlobalCoords,
 							this.getIncidence().get(j));
+					for (int l = 0; l < jumpFunction.size(); l++) {
+						finalJumpFunction.add(jumpFunction.get(l));
+					}
 				}
 			}
+			finalJumpFunction.trimToSize();
 			int m = 0;
 			for (int k = 0; k < dofLabels.getSize(); k++) {
 				if (dofLabels.getStringPointValue(k).contains("-" + key + "-")) {
 					if (k % 2 == 0) {
-						nCrack.setElement(0, column, shapeFunction.getElement(j) * jumpFunction.get(m));
+						nCrack.setElement(0, column, shapeFunction.getElement(j) * finalJumpFunction.get(m));
 					} else {
-						nCrack.setElement(1, column, shapeFunction.getElement(j) * jumpFunction.get(m));
+						nCrack.setElement(1, column, shapeFunction.getElement(j) * finalJumpFunction.get(m));
 					}
 					m++;
 				}
