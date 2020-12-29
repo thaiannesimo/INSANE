@@ -1430,6 +1430,7 @@ public final class ComputationalGeometry {
 		return sameOrientation;
 	}
 	
+
 	// All the following methods were borrowed from Humberto_GLPropagation_Bruna_Local branch
 	
 	 /**
