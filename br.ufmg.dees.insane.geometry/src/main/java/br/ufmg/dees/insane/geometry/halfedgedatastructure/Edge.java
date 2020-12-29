@@ -26,10 +26,11 @@
 
 package br.ufmg.dees.insane.geometry.halfedgedatastructure;
 
-import br.ufmg.dees.insane.util.geometry.Curve;
-
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
+
+import br.ufmg.dees.insane.util.geometry.Curve;
 
 /**
  * This class represents an edge of a half-edge data structure.
@@ -39,288 +40,317 @@ import java.util.HashMap;
  */
 public class Edge implements Serializable, Comparable<Edge> {
 
-  private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-  private String id;
-  private HalfEdge rightHalfEdge;
-  private HalfEdge leftHalfEdge;
-  private Vertex vStart;
-  private Vertex vEnd;
-  private Vertex control1;
-  private Vertex control2;
-  private Vertex center;
-  private Curve shapeCurve = null;
-  private HashMap<String, Object> values;
-  private boolean isOuterEdge = false;
+	private String id;
+	private HalfEdge rightHalfEdge;
+	private HalfEdge leftHalfEdge;
+	private Vertex vStart;
+	private Vertex vEnd;
+	private Vertex control1;
+	private Vertex control2;
+	private Vertex center;
+	private Curve shapeCurve = null;
+	private HashMap<String, Object> values;
+	private boolean isOuterEdge = false;
 
-  /**
-   * @return the isOuterEdge
-   */
-  public boolean isOuterEdge() {
-    return isOuterEdge;
-  }
+	/**
+	 * @return the isOuterEdge
+	 */
+	public boolean isOuterEdge() {
+		return isOuterEdge;
+	}
 
-  /**
-   * @param isOuterEdge the isOuterEdge to set
-   */
-  public void setOuterEdge(boolean isOuterEdge) {
-    this.isOuterEdge = isOuterEdge;
-  }
+	/**
+	 * @param isOuterEdge the isOuterEdge to set
+	 */
+	public void setOuterEdge(boolean isOuterEdge) {
+		this.isOuterEdge = isOuterEdge;
+	}
 
-  /**
-   * The constructor default.
-   */
-  public Edge() {
-    this.values = new HashMap<String, Object>();
-  }
+	/**
+	 * The constructor default.
+	 */
+	public Edge() {
+		this.values = new HashMap<String, Object>();
+	}
 
-  /**
-   * The constructor of this class.
-   * 
-   * @param heR The right halfedge.
-   * @param heL The left halfedge.
-   */
-  public Edge(HalfEdge heR, HalfEdge heL) {
-    this.values = new HashMap<String, Object>();
-    this.rightHalfEdge = heR;
-    this.leftHalfEdge = heL;
-    this.vStart = rightHalfEdge.getVertex();
-    this.vEnd = leftHalfEdge.getVertex();
-    this.id = vStart.getId() + "-" + vEnd.getId();
-  }
+	/**
+	 * The constructor of this class.
+	 * 
+	 * @param heR The right halfedge.
+	 * @param heL The left halfedge.
+	 */
+	public Edge(HalfEdge heR, HalfEdge heL) {
+		this.values = new HashMap<String, Object>();
+		this.rightHalfEdge = heR;
+		this.leftHalfEdge = heL;
+		this.vStart = rightHalfEdge.getVertex();
+		this.vEnd = leftHalfEdge.getVertex();
+		this.id = vStart.getId() + "-" + vEnd.getId();
+	}
 
-  /**
-   * The constructor of this class.
-   * 
-   * @param v1 The first vertex.
-   * @param v2 The second vertex.
-   */
-  public Edge(Vertex v1, Vertex v2) {
-    this.values = new HashMap<String, Object>();
-    this.vStart = v1;
-    this.vEnd = v2;
-    this.rightHalfEdge = new HalfEdge(v1, this);
-    this.leftHalfEdge = new HalfEdge(v2, this);
-    this.id = vStart.getId() + "-" + vEnd.getId();
-  }
+	/**
+	 * The constructor of this class.
+	 * 
+	 * @param v1 The first vertex.
+	 * @param v2 The second vertex.
+	 */
+	public Edge(Vertex v1, Vertex v2) {
+		this.values = new HashMap<String, Object>();
+		this.vStart = v1;
+		this.vEnd = v2;
+		this.rightHalfEdge = new HalfEdge(v1, this);
+		this.leftHalfEdge = new HalfEdge(v2, this);
+		this.id = vStart.getId() + "-" + vEnd.getId();
+	}
 
-  /**
-   * The constructor of this class.
-   * 
-   * @param v1 The first vertex.
-   * @param v2 The second vertex.
-   * @param iD The vertex id.
-   */
-  public Edge(String iD, Vertex v1, Vertex v2) {
-    this.vStart = v1;
-    this.vEnd = v2;
-    this.rightHalfEdge = new HalfEdge(v1, this);
-    this.leftHalfEdge = new HalfEdge(v2, this);
-    this.id = iD;
-    this.values = new HashMap<String, Object>();
-  }
+	/**
+	 * The constructor of this class.
+	 * 
+	 * @param v1 The first vertex.
+	 * @param v2 The second vertex.
+	 * @param iD The vertex id.
+	 */
+	public Edge(String iD, Vertex v1, Vertex v2) {
+		this.vStart = v1;
+		this.vEnd = v2;
+		this.rightHalfEdge = new HalfEdge(v1, this);
+		this.leftHalfEdge = new HalfEdge(v2, this);
+		this.id = iD;
+		this.values = new HashMap<String, Object>();
+	}
 
-  /**
-   * @return Returns the leftHalfEdge.
-   */
-  public HalfEdge getLeftHalfEdge() {
-    return leftHalfEdge;
-  }
+	/**
+	 * @return Returns the leftHalfEdge.
+	 */
+	public HalfEdge getLeftHalfEdge() {
+		return leftHalfEdge;
+	}
 
-  /**
-   * @param leftHalfEdge The leftHalfEdge to set.
-   */
-  public void setLeftHalfEdge(HalfEdge leftHalfEdge) {
-    this.leftHalfEdge = leftHalfEdge;
-  }
+	/**
+	 * @param leftHalfEdge The leftHalfEdge to set.
+	 */
+	public void setLeftHalfEdge(HalfEdge leftHalfEdge) {
+		this.leftHalfEdge = leftHalfEdge;
+	}
 
-  /**
-   * @return Returns the rightHalfEdge.
-   */
-  public HalfEdge getRightHalfEdge() {
-    return rightHalfEdge;
-  }
+	/**
+	 * @return Returns the rightHalfEdge.
+	 */
+	public HalfEdge getRightHalfEdge() {
+		return rightHalfEdge;
+	}
 
-  /**
-   * @param rightHalfEdge The rightHalfEdge to set.
-   */
-  public void setRightHalfEdge(HalfEdge rightHalfEdge) {
-    this.rightHalfEdge = rightHalfEdge;
-  }
+	/**
+	 * @param rightHalfEdge The rightHalfEdge to set.
+	 */
+	public void setRightHalfEdge(HalfEdge rightHalfEdge) {
+		this.rightHalfEdge = rightHalfEdge;
+	}
 
-  /**
-   * @return Returns the vEnd.
-   */
-  public Vertex getVEnd() {
-    return vEnd;
-  }
+	/**
+	 * @return Returns the vEnd.
+	 */
+	public Vertex getVEnd() {
+		return vEnd;
+	}
 
-  /**
-   * @param end The vEnd to set.
-   */
-  public void setVEnd(Vertex end) {
-    vEnd = end;
-  }
+	/**
+	 * @param end The vEnd to set.
+	 */
+	public void setVEnd(Vertex end) {
+		vEnd = end;
+	}
 
-  /**
-   * @return Returns the vStart.
-   */
-  public Vertex getVStart() {
-    return vStart;
-  }
+	/**
+	 * @return Returns the vStart.
+	 */
+	public Vertex getVStart() {
+		return vStart;
+	}
 
-  /**
-   * @param start The vStart to set.
-   */
-  public void setVStart(Vertex start) {
-    vStart = start;
-  }
+	/**
+	 * @param start The vStart to set.
+	 */
+	public void setVStart(Vertex start) {
+		vStart = start;
+	}
 
-  /**
-   * @return Returns the center of control.
-   */
-  public Vertex getCenter() {
-    return center;
-  }
+	/**
+	 * @return Returns the center of control.
+	 */
+	public Vertex getCenter() {
+		return center;
+	}
 
-  /**
-   * @param v The center to set.
-   */
-  public void setCenter(Vertex v) {
-    center = v;
-  }
+	/**
+	 * @param v The center to set.
+	 */
+	public void setCenter(Vertex v) {
+		center = v;
+	}
 
-  /**
-   * @return Returns the vertex of control.
-   */
-  public Vertex getControl1() {
-    return control1;
-  }
+	/**
+	 * @return Returns the vertex of control.
+	 */
+	public Vertex getControl1() {
+		return control1;
+	}
 
-  /**
-   * @param control The control to set.
-   */
-  public void setControl1(Vertex control) {
-    control1 = control;
-  }
+	/**
+	 * @param control The control to set.
+	 */
+	public void setControl1(Vertex control) {
+		control1 = control;
+	}
 
-  /**
-   * @return Returns the vertex of control 2.
-   */
-  public Vertex getControl2() {
-    return control2;
-  }
+	/**
+	 * @return Returns the vertex of control 2.
+	 */
+	public Vertex getControl2() {
+		return control2;
+	}
 
-  /**
-   * @param control The vertex of control 2 to set.
-   */
-  public void setControl2(Vertex control) {
-    control2 = control;
-  }
+	/**
+	 * @param control The vertex of control 2 to set.
+	 */
+	public void setControl2(Vertex control) {
+		control2 = control;
+	}
 
-  /**
-   * @return Returns the id.
-   */
-  public String getId() {
-    return id;
-  }
+	/**
+	 * @return Returns the id.
+	 */
+	public String getId() {
+		return id;
+	}
 
-  /**
-   * @param id The id to set.
-   */
-  public void setId(String id) {
-    this.id = id;
-  }
+	/**
+	 * @param id The id to set.
+	 */
+	public void setId(String id) {
+		this.id = id;
+	}
 
-  /**
-   * @return the shapeCurve
-   */
-  public Curve getShapeCurve() {
-    return shapeCurve;
-  }
+	/**
+	 * @return the shapeCurve
+	 */
+	public Curve getShapeCurve() {
+		return shapeCurve;
+	}
 
-  /**
-   * @param shapeCurve the shapeCurve to set
-   */
-  public void setShapeCurve(Curve shapeCurve) {
-    this.shapeCurve = shapeCurve;
-  }
+	/**
+	 * @param shapeCurve the shapeCurve to set
+	 */
+	public void setShapeCurve(Curve shapeCurve) {
+		this.shapeCurve = shapeCurve;
+	}
 
-  /**
-   * @return the values
-   */
-  public HashMap<String, Object> getValues() {
-    return values;
-  }
+	/**
+	 * @return the values
+	 */
+	public HashMap<String, Object> getValues() {
+		return values;
+	}
 
-  /**
-   * Returns a value.
-   * 
-   * @param key The key of the value.
-   * @return The vertex value.
-   */
-  public Object getValue(String key) {
-    return this.values.get(key);
-  }
+	/**
+	 * Returns a value.
+	 * 
+	 * @param key The key of the value.
+	 * @return The vertex value.
+	 */
+	public Object getValue(String key) {
+		return this.values.get(key);
+	}
 
-  /**
-   * @param values the values to set
-   */
-  public void setValues(HashMap<String, Object> values) {
-    this.values = values;
-  }
+	/**
+	 * @param values the values to set
+	 */
+	public void setValues(HashMap<String, Object> values) {
+		this.values = values;
+	}
 
-  /**
-   * The method set a value at a key of the edge values.
-   * 
-   * @param key The key of the value.
-   * @param value The value.
-   */
-  public void setValue(String key, Object value) {
-    this.values.put(key, value);
-  }
+	/**
+	 * The method set a value at a key of the edge values.
+	 * 
+	 * @param key   The key of the value.
+	 * @param value The value.
+	 */
+	public void setValue(String key, Object value) {
+		this.values.put(key, value);
+	}
 
-  /**
-   * The method to get the edge length.
-   * 
-   * @return the length
-   */
-  public double getLength() {
-    double dx = this.getVStart().getCoords().getX() - this.getVEnd().getCoords().getX();
-    double dy = this.getVStart().getCoords().getY() - this.getVEnd().getCoords().getY();
-    double dz = this.getVStart().getCoords().getZ() - this.getVEnd().getCoords().getZ();
-    return Math.sqrt(dx * dx + dy * dy + dz * dz);
-  }
+	/**
+	 * The method to get the edge length.
+	 * 
+	 * @return the length
+	 */
+	public double getLength() {
+		double dx = this.getVStart().getCoords().getX() - this.getVEnd().getCoords().getX();
+		double dy = this.getVStart().getCoords().getY() - this.getVEnd().getCoords().getY();
+		double dz = this.getVStart().getCoords().getZ() - this.getVEnd().getCoords().getZ();
+		return Math.sqrt(dx * dx + dy * dy + dz * dz);
+	}
 
-  /**
-   * A method to turn the Edges comparable, just to be possible a TreeSet of
-   * Edges.
-   * 
-   * @param edge The Edge to be compared with this.
-   * @return 1
-   */
-  public int compareTo(Edge edge) {
-    if (this.getId().equals(edge.getId())) {
-      return 0;
-    }
-    return 1;
-  }
+	/**
+	 * A method to turn the Edges comparable, just to be possible a TreeSet of
+	 * Edges.
+	 * 
+	 * @param edge The Edge to be compared with this.
+	 * @return 1
+	 */
+	public int compareTo(Edge edge) {
+		if (this.getId().equals(edge.getId())) {
+			return 0;
+		}
+		return 1;
+	}
 
-  // Mudanca do original.
-  /**
-   * A method to analyze if two edges are similar.
-   * 
-   * @param edge The edge to be compared to this.
-   * @return true if both edges have the same vertices. False otherwise.
-   */
-  public boolean isSimilarTo(Edge edge) {
-    boolean isSimilar = (this.getVStart().isTheSame(edge.getVStart()) && this.getVEnd().isTheSame(edge.getVEnd()))
-        || (this.getVStart().isTheSame(edge.getVEnd()) && this.getVEnd().isTheSame(edge.getVStart()));
+	// Mudanca do original.
+	/**
+	 * A method to analyze if two edges are similar.
+	 * 
+	 * @param edge The edge to be compared to this.
+	 * @return true if both edges have the same vertices. False otherwise.
+	 */
+	public boolean isSimilarTo(Edge edge) {
+		boolean isSimilar = (this.getVStart().isTheSame(edge.getVStart()) && this.getVEnd().isTheSame(edge.getVEnd()))
+				|| (this.getVStart().isTheSame(edge.getVEnd()) && this.getVEnd().isTheSame(edge.getVStart()));
 
-    // if (this.shapeCurve != null && isSimilar) {
-    // isSimilar = this.shapeCurve.isSimilar(edge.getShapeCurve());
-    // }
+		// if (this.shapeCurve != null && isSimilar) {
+		// isSimilar = this.shapeCurve.isSimilar(edge.getShapeCurve());
+		// }
 
-    return isSimilar;
-  }
+		return isSimilar;
+	}
+
+	/**
+	 * Return the two half edges of this edge. Borrowed from
+	 * Humberto_GLPropagation_Bruna_Local branch
+	 * 
+	 * @return heList The list with the half edges.
+	 */
+	public ArrayList<HalfEdge> getHalfEdgesList() {
+		ArrayList<HalfEdge> heList = new ArrayList<>();
+		heList.add(this.leftHalfEdge);
+		heList.add(this.rightHalfEdge);
+		return heList;
+	}
+
+	/**
+	 * Return the two half edges of some edge. Borrowed from
+	 * Humberto_GLPropagation_Bruna_Local branch
+	 * 
+	 * 
+	 * @param edge The edge.
+	 * @return heList The list with the half edges.
+	 */
+	public ArrayList<HalfEdge> getHalfEdgesList(Edge edge) {
+		ArrayList<HalfEdge> heList = new ArrayList<>();
+		heList.add(edge.getLeftHalfEdge());
+		heList.add(edge.getRightHalfEdge());
+		return heList;
+	}
+
 }
