@@ -653,6 +653,17 @@ public class ODCrackEnrichmentMode1 extends EnrichmentType {
       ly = ly / r;
 
       theta = Math.acos(lx);
+      
+      double tolerance = 2.0E-6;
+   // Preventing errors in adjustment due to zero representation
+
+   		if (Math.abs(lx) < tolerance) {
+   			lx = 0.0;
+   		}
+
+   		if (Math.abs(ly) < tolerance) {
+   			ly = 0.0;
+   		}
 
       if (lx > 0) {
         if (ly * lx < 0) {
