@@ -1,0 +1,2086 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x00007f28d923e768, pid=17727, tid=17822
+#
+# JRE version: Java(TM) SE Runtime Environment (13.0.2+8) (build 13.0.2+8)
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (13.0.2+8, mixed mode, sharing, tiered, compressed oops, g1 gc, linux-amd64)
+# Problematic frame:
+# C  0x00007f28d923e768
+#
+# Core dump will be written. Default location: Core dumps may be processed with "/usr/share/apport/apport %p %s %c %d %P %E" (or dumping to /home/lapo/git/insane/br.ufmg.dees.insane.ui.rich.full/core.17727)
+#
+# If you would like to submit a bug report, please visit:
+#   http://bugreport.java.com/bugreport/crash.jsp
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -agentlib:jdwp=transport=dt_socket,suspend=y,address=localhost:34451 -Xmx5G -javaagent:/opt/eclipse-java-2019-12-R-linux-gtk-x86_64/eclipse/configuration/org.eclipse.osgi/222/0/.cp/lib/javaagent-shaded.jar -Dfile.encoding=UTF-8 br.ufmg.dees.insane.ui.rich.full.Insane
+
+Host: Intel(R) Core(TM) i7-6700HQ CPU @ 2.60GHz, 8 cores, 7G, Ubuntu 18.04.5 LTS
+Time: Tue Dec  8 13:27:33 2020 -03 elapsed time: 258 seconds (0d 0h 4m 18s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007f28b8595800):  JavaThread "Thread-2" [_thread_in_native, id=17822, stack(0x00007f28db0b1000,0x00007f28db1b2000)]
+
+Stack: [0x00007f28db0b1000,0x00007f28db1b2000],  sp=0x00007f28db1afd78,  free space=1019k
+Native frames: (J=compiled Java code, A=aot compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  0x00007f28d923e768
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  vtk.vtkXMLWriter.Write_41()I+0
+j  vtk.vtkXMLWriter.Write()I+1
+j  br.ufmg.dees.insane.persistence.datamodelpersistence.VtkWriter.fillSmoothingDomainsResults(Ljava/util/ArrayList;Lbr/ufmg/dees/insane/analysismodel/AnalysisModel;Ljava/lang/String;)V+569
+j  br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml.update(Ljava/util/Observable;Ljava/lang/Object;)V+187
+j  java.util.Observable.notifyObservers(Ljava/lang/Object;)V+55 java.base@13.0.2
+j  br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel.update()V+11
+j  br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler.update()V+4
+j  br.ufmg.dees.insane.solution.StaticEquilibriumPath.execute()V+118
+j  br.ufmg.dees.insane.ui.rich.solution.MeshfreeSolverClass.run()V+347
+j  java.lang.Thread.run()V+11 java.base@13.0.2
+v  ~StubRoutines::call_stub
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 2 (SEGV_ACCERR), si_addr: 0x00007f28d923e768
+
+Register to memory mapping:
+
+RAX=0x00007f28b86ef080 points into unknown readable memory: 00 00 00 00 00 00 00 00
+RBX=0x00007f28a406b060 points into unknown readable memory: 00 00 00 00 00 00 00 00
+RCX=0x0000000000000035 is an unknown value
+RDX=0x00007f28db1afe70 is pointing into the stack for thread: 0x00007f28b8595800
+RSP=0x00007f28db1afd78 is pointing into the stack for thread: 0x00007f28b8595800
+RBP=0x00007f28a4060150 points into unknown readable memory: 40 69 81 d8 28 7f 00 00
+RSI=0x00007f28a4060150 points into unknown readable memory: 40 69 81 d8 28 7f 00 00
+RDI=0x00007f28b86ef060 points into unknown readable memory: 80 f0 6e b8 28 7f 00 00
+R8 =0x00007f28a4075270 points into unknown readable memory: 01 00 00 00 00 00 00 00
+R9 =0x00007f28a4032a60 points into unknown readable memory: 80 40 03 a4 28 7f 00 00
+R10=0x00007f28a40008d0 points into unknown readable memory: 00 00 00 01 00 00 07 00
+R11=0x0 is NULL
+R12=0x00007f28db1afe70 is pointing into the stack for thread: 0x00007f28b8595800
+R13=0x00007f28a4032a60 points into unknown readable memory: 80 40 03 a4 28 7f 00 00
+R14=0xcccccccccccccccd is an unknown value
+R15=0x0000000000000008 is an unknown value
+
+
+Registers:
+RAX=0x00007f28b86ef080, RBX=0x00007f28a406b060, RCX=0x0000000000000035, RDX=0x00007f28db1afe70
+RSP=0x00007f28db1afd78, RBP=0x00007f28a4060150, RSI=0x00007f28a4060150, RDI=0x00007f28b86ef060
+R8 =0x00007f28a4075270, R9 =0x00007f28a4032a60, R10=0x00007f28a40008d0, R11=0x0000000000000000
+R12=0x00007f28db1afe70, R13=0x00007f28a4032a60, R14=0xcccccccccccccccd, R15=0x0000000000000008
+RIP=0x00007f28d923e768, EFLAGS=0x0000000000010206, CSGSFS=0x002b000000000033, ERR=0x0000000000000015
+  TRAPNO=0x000000000000000e
+
+Top of Stack: (sp=0x00007f28db1afd78)
+0x00007f28db1afd78:   00007f28d84334c8 0000000000000000
+0x00007f28db1afd88:   00007f28db1afe70 00007f28db1afe70
+0x00007f28db1afd98:   00007f28a4077cc0 00007f28a4006080
+0x00007f28db1afda8:   00007f28d842b73f 00007f28a4073220 
+
+Instructions: (pc=0x00007f28d923e768)
+0x00007f28d923e668:   2d 07 03 fd 07 00 00 00 00 00 00 00 00 00 00 00
+0x00007f28d923e678:   00 00 00 00 00 00 00 80 a0 98 23 d9 28 7f 00 00
+0x00007f28d923e688:   00 00 00 00 00 00 00 00 a0 5a 1e 54 29 7f 00 00
+0x00007f28d923e698:   0a 00 00 00 01 00 0d 00 16 00 99 03 9a 03 02 00
+0x00007f28d923e6a8:   05 00 03 00 00 00 02 00 b2 96 00 59 4b 03 2a be
+0x00007f28d923e6b8:   59 3c bd 00 02 59 4d 03 1b b8 cf 00 2c b0 01 00
+0x00007f28d923e6c8:   18 ca 19 5b 29 7f 00 00 78 e6 23 d9 28 7f 00 00
+0x00007f28d923e6d8:   00 00 00 00 00 00 00 00 90 3e 24 d9 28 7f 00 00
+0x00007f28d923e6e8:   09 00 00 00 fe ff ff ff 00 00 00 00 00 00 00 00
+0x00007f28d923e6f8:   c0 f7 a7 3c 29 7f 00 00 5c 5e ab 3c 29 7f 00 00
+0x00007f28d923e708:   00 00 00 00 00 00 00 00 c0 f7 a7 3c 29 7f 00 00
+0x00007f28d923e718:   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80
+0x00007f28d923e728:   a0 98 23 d9 28 7f 00 00 00 00 00 00 00 00 00 00
+0x00007f28d923e738:   68 5a 1e 54 29 7f 00 00 09 00 00 00 01 00 0c 00
+0x00007f28d923e748:   0a 00 04 04 b1 04 03 00 02 00 01 00 01 00 03 00
+0x00007f28d923e758:   12 02 2a b8 d0 00 c0 00 02 b0 01 00 00 00 00 00
+0x00007f28d923e768:   18 ca 19 5b 29 7f 00 00 20 e7 23 d9 28 7f 00 00
+0x00007f28d923e778:   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0x00007f28d923e788:   09 00 00 00 fe ff ff ff 00 00 00 00 00 00 00 00
+0x00007f28d923e798:   c0 f7 a7 3c 29 7f 00 00 60 61 ab 3c 29 7f 00 00
+0x00007f28d923e7a8:   00 00 00 00 00 00 00 00 c0 f7 a7 3c 29 7f 00 00
+0x00007f28d923e7b8:   00 00 00 00 00 00 00 00 06 00 00 00 08 00 02 00
+0x00007f28d923e7c8:   09 00 0a 00 00 00 00 00 00 00 00 00 00 00 00 00
+0x00007f28d923e7d8:   10 00 00 00 04 00 00 00 00 00 00 00 0e 00 00 00
+0x00007f28d923e7e8:   0f 00 00 00 0a 00 00 00 07 00 00 00 05 00 00 00
+0x00007f28d923e7f8:   02 00 00 00 09 00 00 00 0b 00 00 00 0d 00 00 00
+0x00007f28d923e808:   0c 00 00 00 01 00 00 00 06 00 00 00 08 00 00 00
+0x00007f28d923e818:   03 00 00 00 00 00 00 00 64 00 00 00 00 01 07 01
+0x00007f28d923e828:   07 01 01 01 01 0c 0a 01 01 01 01 01 01 0c 0a 01
+0x00007f28d923e838:   01 01 01 0c 0a 01 64 01 01 0c 09 01 64 01 01 0c
+0x00007f28d923e848:   0a 01 64 01 01 0c 0b 01 01 01 01 01 0c 0a 01 01
+0x00007f28d923e858:   01 0c 0a 01 01 0c 0a 01 01 0c 0a 01 01 0c 0a 01 
+
+
+Stack slot to memory mapping:
+stack at sp + 0 slots: 0x00007f28d84334c8: _ZN14vtkInformation16ReportReferencesEP19vtkGarbageCollector+0x0000000000000078 in /home/lapo/.vtk/libvtkCommonCore.so at 0x00007f28d822c000
+stack at sp + 1 slots: 0x0 is NULL
+stack at sp + 2 slots: 0x00007f28db1afe70 is pointing into the stack for thread: 0x00007f28b8595800
+stack at sp + 3 slots: 0x00007f28db1afe70 is pointing into the stack for thread: 0x00007f28b8595800
+stack at sp + 4 slots: 0x00007f28a4077cc0 points into unknown readable memory: ff ff ff ff ff ff ff ff
+stack at sp + 5 slots: 0x00007f28a4006080 points into unknown readable memory: d0 64 ff 9f 28 7f 00 00
+stack at sp + 6 slots: 0x00007f28d842b73f: <offset 0x00000000001ff73f> in /home/lapo/.vtk/libvtkCommonCore.so at 0x00007f28d822c000
+stack at sp + 7 slots: 0x00007f28a4073220 points into unknown readable memory: 50 01 06 a4 28 7f 00 00
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007f29546a8dc0, length=19, elements={
+0x00007f29541f2800, 0x00007f29541f4800, 0x00007f29541f9800, 0x00007f29541fb800,
+0x00007f29541fd800, 0x00007f29541ff800, 0x00007f2954226800, 0x00007f295426c000,
+0x00007f2954270000, 0x00007f29545a3800, 0x00007f295468c000, 0x00007f29546b9000,
+0x00007f295478e800, 0x00007f29547cb800, 0x00007f295487d000, 0x00007f295401c800,
+0x00007f28b8595800, 0x00007f28b8596800, 0x00007f2904001800
+}
+
+Java Threads: ( => current thread )
+  0x00007f29541f2800 JavaThread "Reference Handler" daemon [_thread_blocked, id=17741, stack(0x00007f2930344000,0x00007f2930445000)]
+  0x00007f29541f4800 JavaThread "Finalizer" daemon [_thread_blocked, id=17742, stack(0x00007f2930243000,0x00007f2930344000)]
+  0x00007f29541f9800 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=17743, stack(0x00007f2930142000,0x00007f2930243000)]
+  0x00007f29541fb800 JavaThread "C2 CompilerThread0" daemon [_thread_blocked, id=17744, stack(0x00007f2930041000,0x00007f2930142000)]
+  0x00007f29541fd800 JavaThread "C1 CompilerThread0" daemon [_thread_blocked, id=17745, stack(0x00007f292141e000,0x00007f292151f000)]
+  0x00007f29541ff800 JavaThread "Sweeper thread" daemon [_thread_blocked, id=17746, stack(0x00007f292131d000,0x00007f292141e000)]
+  0x00007f2954226800 JavaThread "Common-Cleaner" daemon [_thread_blocked, id=17747, stack(0x00007f292121c000,0x00007f292131d000)]
+  0x00007f295426c000 JavaThread "JDWP Transport Listener: dt_socket" daemon [_thread_in_native, id=17749, stack(0x00007f292111b000,0x00007f292121c000)]
+  0x00007f2954270000 JavaThread "JDWP Event Helper Thread" daemon [_thread_blocked, id=17750, stack(0x00007f292101a000,0x00007f292111b000)]
+  0x00007f29545a3800 JavaThread "Service Thread" daemon [_thread_blocked, id=17756, stack(0x00007f2920e18000,0x00007f2920f19000)]
+  0x00007f295468c000 JavaThread "Java2D Disposer" daemon [_thread_blocked, id=17765, stack(0x00007f28db6fe000,0x00007f28db7ff000)]
+  0x00007f29546b9000 JavaThread "AWT-XAWT" daemon [_thread_in_native, id=17766, stack(0x00007f28db1ed000,0x00007f28db2ee000)]
+  0x00007f295478e800 JavaThread "AWT-Shutdown" [_thread_blocked, id=17769, stack(0x00007f28daf77000,0x00007f28db078000)]
+  0x00007f29547cb800 JavaThread "AWT-EventQueue-0" [_thread_blocked, id=17770, stack(0x00007f28dab3d000,0x00007f28dac3e000)]
+  0x00007f295487d000 JavaThread "TimerQueue" daemon [_thread_blocked, id=17776, stack(0x00007f28d9ff4000,0x00007f28da0f5000)]
+  0x00007f295401c800 JavaThread "DestroyJavaVM" [_thread_blocked, id=17728, stack(0x00007f295bd67000,0x00007f295be68000)]
+=>0x00007f28b8595800 JavaThread "Thread-2" [_thread_in_native, id=17822, stack(0x00007f28db0b1000,0x00007f28db1b2000)]
+  0x00007f28b8596800 JavaThread "Thread-3" [_thread_blocked, id=17823, stack(0x00007f28d97ae000,0x00007f28d98af000)]
+  0x00007f2904001800 JavaThread "SIGTERM handler" daemon [_thread_blocked, id=21917, stack(0x00007f2920f19000,0x00007f292101a000)]
+
+Other Threads:
+  0x00007f29541ef800 VMThread "VM Thread" [stack: 0x00007f2930447000,0x00007f2930547000] [id=17740]
+  0x00007f29540ab800 GCTaskThread "GC Thread#0" [stack: 0x00007f295860f000,0x00007f295870f000] [id=17729]
+  0x00007f2918001000 GCTaskThread "GC Thread#1" [stack: 0x00007f28da4ff000,0x00007f28da5ff000] [id=17771]
+  0x00007f2918002800 GCTaskThread "GC Thread#2" [stack: 0x00007f28da3fd000,0x00007f28da4fd000] [id=17772]
+  0x00007f2918004000 GCTaskThread "GC Thread#3" [stack: 0x00007f28da2fb000,0x00007f28da3fb000] [id=17773]
+  0x00007f2918005800 GCTaskThread "GC Thread#4" [stack: 0x00007f28da1f9000,0x00007f28da2f9000] [id=17774]
+  0x00007f2918007000 GCTaskThread "GC Thread#5" [stack: 0x00007f28da0f7000,0x00007f28da1f7000] [id=17775]
+  0x00007f29540d6000 ConcurrentGCThread "G1 Main Marker" [stack: 0x00007f295850d000,0x00007f295860d000] [id=17730]
+  0x00007f29540d7800 ConcurrentGCThread "G1 Conc#0" [stack: 0x00007f295840b000,0x00007f295850b000] [id=17731]
+  0x00007f2924001000 ConcurrentGCThread "G1 Conc#1" [stack: 0x00007f28daa3d000,0x00007f28dab3d000] [id=17807]
+  0x00007f295416d800 ConcurrentGCThread "G1 Refine#0" [stack: 0x00007f2930768000,0x00007f2930868000] [id=17732]
+  0x00007f295416f000 ConcurrentGCThread "G1 Young RemSet Sampling" [stack: 0x00007f2930666000,0x00007f2930766000] [id=17733]
+
+Threads with active compile tasks:
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap address: 0x00000006c0000000, size: 5120 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+Narrow klass base: 0x0000000800000000, Narrow klass shift: 3
+Compressed class space size: 1073741824 Address: 0x0000000800aed000
+
+Heap:
+ garbage-first heap   total 52224K, used 27749K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 19 young (19456K), 3 survivors (3072K)
+ Metaspace       used 29888K, capacity 30267K, committed 30768K, reserved 1077248K
+  class space    used 3537K, capacity 3673K, committed 3712K, reserved 1048576K
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, A=archive, TAMS=top-at-mark-start (previous, next)
+|   0|0x00000006c0000000, 0x00000006c0100000, 0x00000006c0100000|100%|HS|  |TAMS 0x00000006c0100000, 0x00000006c0000000| Complete 
+|   1|0x00000006c0100000, 0x00000006c0200000, 0x00000006c0200000|100%|HS|  |TAMS 0x00000006c0200000, 0x00000006c0100000| Complete 
+|   2|0x00000006c0200000, 0x00000006c0300000, 0x00000006c0300000|100%| O|  |TAMS 0x00000006c0300000, 0x00000006c0200000| Untracked 
+|   3|0x00000006c0300000, 0x00000006c0400000, 0x00000006c0400000|100%| O|  |TAMS 0x00000006c03d7e00, 0x00000006c0300000| Untracked 
+|   4|0x00000006c0400000, 0x00000006c0500000, 0x00000006c0500000|100%| O|  |TAMS 0x00000006c0400000, 0x00000006c0400000| Untracked 
+|   5|0x00000006c0500000, 0x00000006c0600000, 0x00000006c0600000|100%| O|  |TAMS 0x00000006c0500000, 0x00000006c0500000| Untracked 
+|   6|0x00000006c0600000, 0x00000006c06f2000, 0x00000006c0700000| 94%| O|  |TAMS 0x00000006c0600000, 0x00000006c0600000| Untracked 
+|   7|0x00000006c0700000, 0x00000006c0800000, 0x00000006c0800000|100%| O|  |TAMS 0x00000006c0700000, 0x00000006c0700000| Untracked 
+|   8|0x00000006c0800000, 0x00000006c0900000, 0x00000006c0900000|100%| O|  |TAMS 0x00000006c0800000, 0x00000006c0800000| Untracked 
+|   9|0x00000006c0900000, 0x00000006c0a00000, 0x00000006c0a00000|100%| O|  |TAMS 0x00000006c0900000, 0x00000006c0900000| Untracked 
+|  10|0x00000006c0a00000, 0x00000006c0a2cc00, 0x00000006c0b00000| 17%| O|  |TAMS 0x00000006c0a00000, 0x00000006c0a00000| Untracked 
+|  11|0x00000006c0b00000, 0x00000006c0b00000, 0x00000006c0c00000|  0%| F|  |TAMS 0x00000006c0b00000, 0x00000006c0b00000| Untracked 
+|  12|0x00000006c0c00000, 0x00000006c0c00000, 0x00000006c0d00000|  0%| F|  |TAMS 0x00000006c0c00000, 0x00000006c0c00000| Untracked 
+|  13|0x00000006c0d00000, 0x00000006c0d00000, 0x00000006c0e00000|  0%| F|  |TAMS 0x00000006c0d00000, 0x00000006c0d00000| Untracked 
+|  14|0x00000006c0e00000, 0x00000006c0e00000, 0x00000006c0f00000|  0%| F|  |TAMS 0x00000006c0e00000, 0x00000006c0e00000| Untracked 
+|  15|0x00000006c0f00000, 0x00000006c0f00000, 0x00000006c1000000|  0%| F|  |TAMS 0x00000006c0f00000, 0x00000006c0f00000| Untracked 
+|  16|0x00000006c1000000, 0x00000006c1000000, 0x00000006c1100000|  0%| F|  |TAMS 0x00000006c1000000, 0x00000006c1000000| Untracked 
+|  17|0x00000006c1100000, 0x00000006c1100000, 0x00000006c1200000|  0%| F|  |TAMS 0x00000006c1100000, 0x00000006c1100000| Untracked 
+|  18|0x00000006c1200000, 0x00000006c1200000, 0x00000006c1300000|  0%| F|  |TAMS 0x00000006c1200000, 0x00000006c1200000| Untracked 
+|  19|0x00000006c1300000, 0x00000006c1300000, 0x00000006c1400000|  0%| F|  |TAMS 0x00000006c1300000, 0x00000006c1300000| Untracked 
+|  20|0x00000006c1400000, 0x00000006c1438a18, 0x00000006c1500000| 22%| S|CS|TAMS 0x00000006c1400000, 0x00000006c1400000| Complete 
+|  21|0x00000006c1500000, 0x00000006c1600000, 0x00000006c1600000|100%| S|CS|TAMS 0x00000006c1500000, 0x00000006c1500000| Complete 
+|  22|0x00000006c1600000, 0x00000006c1600000, 0x00000006c1700000|  0%| F|  |TAMS 0x00000006c1600000, 0x00000006c1600000| Untracked 
+|  23|0x00000006c1700000, 0x00000006c1700000, 0x00000006c1800000|  0%| F|  |TAMS 0x00000006c1700000, 0x00000006c1700000| Untracked 
+|  24|0x00000006c1800000, 0x00000006c1900000, 0x00000006c1900000|100%| S|CS|TAMS 0x00000006c1800000, 0x00000006c1800000| Complete 
+|  25|0x00000006c1900000, 0x00000006c1900000, 0x00000006c1a00000|  0%| F|  |TAMS 0x00000006c1900000, 0x00000006c1900000| Untracked 
+|  26|0x00000006c1a00000, 0x00000006c1a00000, 0x00000006c1b00000|  0%| F|  |TAMS 0x00000006c1a00000, 0x00000006c1a00000| Untracked 
+|  27|0x00000006c1b00000, 0x00000006c1b00000, 0x00000006c1c00000|  0%| F|  |TAMS 0x00000006c1b00000, 0x00000006c1b00000| Untracked 
+|  28|0x00000006c1c00000, 0x00000006c1c00000, 0x00000006c1d00000|  0%| F|  |TAMS 0x00000006c1c00000, 0x00000006c1c00000| Untracked 
+|  29|0x00000006c1d00000, 0x00000006c1d00000, 0x00000006c1e00000|  0%| F|  |TAMS 0x00000006c1d00000, 0x00000006c1d00000| Untracked 
+|  30|0x00000006c1e00000, 0x00000006c1e00000, 0x00000006c1f00000|  0%| F|  |TAMS 0x00000006c1e00000, 0x00000006c1e00000| Untracked 
+|  31|0x00000006c1f00000, 0x00000006c1f00000, 0x00000006c2000000|  0%| F|  |TAMS 0x00000006c1f00000, 0x00000006c1f00000| Untracked 
+|  32|0x00000006c2000000, 0x00000006c2000000, 0x00000006c2100000|  0%| F|  |TAMS 0x00000006c2000000, 0x00000006c2000000| Untracked 
+|  33|0x00000006c2100000, 0x00000006c212b178, 0x00000006c2200000| 16%| E|  |TAMS 0x00000006c2100000, 0x00000006c2100000| Complete 
+|  34|0x00000006c2200000, 0x00000006c2300000, 0x00000006c2300000|100%| E|CS|TAMS 0x00000006c2200000, 0x00000006c2200000| Complete 
+|  35|0x00000006c2300000, 0x00000006c2400000, 0x00000006c2400000|100%| E|CS|TAMS 0x00000006c2300000, 0x00000006c2300000| Complete 
+|  36|0x00000006c2400000, 0x00000006c2500000, 0x00000006c2500000|100%| E|  |TAMS 0x00000006c2400000, 0x00000006c2400000| Complete 
+|  37|0x00000006c2500000, 0x00000006c2600000, 0x00000006c2600000|100%| E|CS|TAMS 0x00000006c2500000, 0x00000006c2500000| Complete 
+|  38|0x00000006c2600000, 0x00000006c2700000, 0x00000006c2700000|100%| E|CS|TAMS 0x00000006c2600000, 0x00000006c2600000| Complete 
+|  39|0x00000006c2700000, 0x00000006c2800000, 0x00000006c2800000|100%| E|CS|TAMS 0x00000006c2700000, 0x00000006c2700000| Complete 
+|  40|0x00000006c2800000, 0x00000006c2900000, 0x00000006c2900000|100%| E|CS|TAMS 0x00000006c2800000, 0x00000006c2800000| Complete 
+|  41|0x00000006c2900000, 0x00000006c2a00000, 0x00000006c2a00000|100%| E|CS|TAMS 0x00000006c2900000, 0x00000006c2900000| Complete 
+|  42|0x00000006c2a00000, 0x00000006c2b00000, 0x00000006c2b00000|100%| E|CS|TAMS 0x00000006c2a00000, 0x00000006c2a00000| Complete 
+|  43|0x00000006c2b00000, 0x00000006c2c00000, 0x00000006c2c00000|100%| E|CS|TAMS 0x00000006c2b00000, 0x00000006c2b00000| Complete 
+| 117|0x00000006c7500000, 0x00000006c7600000, 0x00000006c7600000|100%| E|CS|TAMS 0x00000006c7500000, 0x00000006c7500000| Complete 
+| 118|0x00000006c7600000, 0x00000006c7700000, 0x00000006c7700000|100%| E|CS|TAMS 0x00000006c7600000, 0x00000006c7600000| Complete 
+| 119|0x00000006c7700000, 0x00000006c7800000, 0x00000006c7800000|100%| E|CS|TAMS 0x00000006c7700000, 0x00000006c7700000| Complete 
+| 120|0x00000006c7800000, 0x00000006c7900000, 0x00000006c7900000|100%| E|CS|TAMS 0x00000006c7800000, 0x00000006c7800000| Complete 
+| 123|0x00000006c7b00000, 0x00000006c7c00000, 0x00000006c7c00000|100%| E|CS|TAMS 0x00000006c7b00000, 0x00000006c7b00000| Complete 
+|5118|0x00000007ffe00000, 0x00000007ffe48000, 0x00000007fff00000| 28%|OA|  |TAMS 0x00000007ffe48000, 0x00000007ffe00000| Untracked 
+|5119|0x00000007fff00000, 0x00000007fff7a000, 0x0000000800000000| 47%|CA|  |TAMS 0x00000007fff7a000, 0x00000007fff00000| Untracked 
+
+Card table byte_map: [0x00007f293b66c000,0x00007f293c06c000] _byte_map_base: 0x00007f293806c000
+
+Marking Bits (Prev, Next): (CMBitMap*) 0x00007f29540acd38, (CMBitMap*) 0x00007f29540accf8
+ Prev Bits: [0x00007f2930c6c000, 0x00007f2935c6c000)
+ Next Bits: [0x00007f2935c6c000, 0x00007f293ac6c000)
+
+Polling page: 0x00007f295bd65000
+
+Metaspace:
+
+Usage:
+  Non-class:     25,97 MB capacity,    25,73 MB (>99%) used,   194,08 KB ( <1%) free+waste,    49,06 KB ( <1%) overhead. 
+      Class:      3,59 MB capacity,     3,45 MB ( 96%) used,   112,70 KB (  3%) free+waste,    22,88 KB ( <1%) overhead. 
+       Both:     29,56 MB capacity,    29,19 MB ( 99%) used,   306,77 KB (  1%) free+waste,    71,94 KB ( <1%) overhead. 
+
+Virtual space:
+  Non-class space:       28,00 MB reserved,      26,42 MB ( 94%) committed 
+      Class space:        1,00 GB reserved,       3,62 MB ( <1%) committed 
+             Both:        1,03 GB reserved,      30,05 MB (  3%) committed 
+
+Chunk freelists:
+   Non-Class:  442,00 KB
+       Class:  19,00 KB
+        Both:  461,00 KB
+
+MaxMetaspaceSize: unlimited
+CompressedClassSpaceSize: 1,00 GB
+
+CodeHeap 'non-profiled nmethods': size=120028Kb used=2268Kb max_used=2313Kb free=117759Kb
+ bounds [0x00007f2944535000, 0x00007f29447a5000, 0x00007f294ba6c000]
+CodeHeap 'profiled nmethods': size=120028Kb used=7065Kb max_used=8057Kb free=112962Kb
+ bounds [0x00007f293cffe000, 0x00007f293d7de000, 0x00007f2944535000]
+CodeHeap 'non-nmethods': size=5704Kb used=1493Kb max_used=1571Kb free=4210Kb
+ bounds [0x00007f293ca6c000, 0x00007f293ccdc000, 0x00007f293cffe000]
+ total_blobs=5869 nmethods=3469 adapters=661
+ compilation: enabled
+              stopped_count=0, restarted_count=0
+ full_count=0
+
+Compilation events (20 events):
+Event: 38,314 Thread 0x00007f29541fd800 4124       1       sun.font.GlyphList::getImages (5 bytes)
+Event: 38,314 Thread 0x00007f29541fd800 nmethod 4124 0x00007f29446b7d10 code [0x00007f29446b7ea0, 0x00007f29446b7fd0]
+Event: 38,314 Thread 0x00007f29541fd800 4125       1       sun.font.GlyphList::getPositions (5 bytes)
+Event: 38,314 Thread 0x00007f29541fd800 nmethod 4125 0x00007f29446b7990 code [0x00007f29446b7b20, 0x00007f29446b7c50]
+Event: 38,672 Thread 0x00007f29541fb800 4126       4       sun.awt.SunToolkit::awtUnlock (7 bytes)
+Event: 38,678 Thread 0x00007f29541fb800 nmethod 4126 0x00007f29446b7210 code [0x00007f29446b73c0, 0x00007f29446b7768]
+Event: 39,662 Thread 0x00007f29541fb800 4127       4       java.security.AccessControlContext::optimize (319 bytes)
+Event: 39,691 Thread 0x00007f29541fb800 nmethod 4127 0x00007f294463bc10 code [0x00007f294463be00, 0x00007f294463d308]
+Event: 44,823 Thread 0x00007f29541fb800 4128       4       java.lang.StringBuilder::append (9 bytes)
+Event: 44,824 Thread 0x00007f29541fb800 nmethod 4128 0x00007f294463b690 code [0x00007f294463b820, 0x00007f294463b908]
+Event: 67,132 Thread 0x00007f29541fd800 4131       3       java.lang.Integer::toString (8 bytes)
+Event: 67,132 Thread 0x00007f29541fd800 nmethod 4131 0x00007f293d277590 code [0x00007f293d277740, 0x00007f293d2778e8]
+Event: 80,677 Thread 0x00007f29541fd800 4132       3       java.lang.Integer::toHexString (6 bytes)
+Event: 80,677 Thread 0x00007f29541fd800 nmethod 4132 0x00007f293d288210 code [0x00007f293d2883c0, 0x00007f293d288528]
+Event: 88,102 Thread 0x00007f29541fb800 4133       4       java.util.HashMap$HashIterator::hasNext (13 bytes)
+Event: 88,103 Thread 0x00007f29541fb800 nmethod 4133 0x00007f2944622c10 code [0x00007f2944622d80, 0x00007f2944622df8]
+Event: 88,103 Thread 0x00007f29541fb800 4134       4       java.util.HashMap$HashIterator::nextNode (100 bytes)
+Event: 88,110 Thread 0x00007f29541fb800 nmethod 4134 0x00007f2944649f90 code [0x00007f294464a120, 0x00007f294464a598]
+Event: 92,695 Thread 0x00007f29541fb800 4135       4       java.util.concurrent.locks.ReentrantLock$Sync::nonfairTryAcquire (67 bytes)
+Event: 92,700 Thread 0x00007f29541fb800 nmethod 4135 0x00007f2944681210 code [0x00007f29446813a0, 0x00007f2944681618]
+
+GC Heap History (16 events):
+Event: 7,078 GC heap before
+{Heap before GC invocations=0 (full 0):
+ garbage-first heap   total 129024K, used 26376K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 24 young (24576K), 0 survivors (0K)
+ Metaspace       used 11659K, capacity 11976K, committed 12160K, reserved 1060864K
+  class space    used 1234K, capacity 1383K, committed 1408K, reserved 1048576K
+}
+Event: 7,088 GC heap after
+{Heap after GC invocations=1 (full 0):
+ garbage-first heap   total 129024K, used 7783K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 3 young (3072K), 3 survivors (3072K)
+ Metaspace       used 11659K, capacity 11976K, committed 12160K, reserved 1060864K
+  class space    used 1234K, capacity 1383K, committed 1408K, reserved 1048576K
+}
+Event: 24,262 GC heap before
+{Heap before GC invocations=1 (full 0):
+ garbage-first heap   total 129024K, used 80487K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 74 young (75776K), 3 survivors (3072K)
+ Metaspace       used 19938K, capacity 20380K, committed 20864K, reserved 1067008K
+  class space    used 2179K, capacity 2343K, committed 2432K, reserved 1048576K
+}
+Event: 24,269 GC heap after
+{Heap after GC invocations=2 (full 0):
+ garbage-first heap   total 129024K, used 11205K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 7 young (7168K), 7 survivors (7168K)
+ Metaspace       used 19938K, capacity 20380K, committed 20864K, reserved 1067008K
+  class space    used 2179K, capacity 2343K, committed 2432K, reserved 1048576K
+}
+Event: 24,293 GC heap before
+{Heap before GC invocations=2 (full 0):
+ garbage-first heap   total 129024K, used 13253K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 10 young (10240K), 7 survivors (7168K)
+ Metaspace       used 20663K, capacity 21035K, committed 21296K, reserved 1069056K
+  class space    used 2248K, capacity 2412K, committed 2432K, reserved 1048576K
+}
+Event: 24,301 GC heap after
+{Heap after GC invocations=3 (full 0):
+ garbage-first heap   total 129024K, used 11697K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 4 young (4096K), 4 survivors (4096K)
+ Metaspace       used 20663K, capacity 21035K, committed 21296K, reserved 1069056K
+  class space    used 2248K, capacity 2412K, committed 2432K, reserved 1048576K
+}
+Event: 24,566 GC heap before
+{Heap before GC invocations=4 (full 0):
+ garbage-first heap   total 48128K, used 46513K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 38 young (38912K), 4 survivors (4096K)
+ Metaspace       used 22930K, capacity 23339K, committed 23728K, reserved 1071104K
+  class space    used 2908K, capacity 3052K, committed 3072K, reserved 1048576K
+}
+Event: 24,570 GC heap after
+{Heap after GC invocations=5 (full 0):
+ garbage-first heap   total 52224K, used 11916K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 4 young (4096K), 4 survivors (4096K)
+ Metaspace       used 22930K, capacity 23339K, committed 23728K, reserved 1071104K
+  class space    used 2908K, capacity 3052K, committed 3072K, reserved 1048576K
+}
+Event: 25,644 GC heap before
+{Heap before GC invocations=5 (full 0):
+ garbage-first heap   total 52224K, used 34444K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 27 young (27648K), 4 survivors (4096K)
+ Metaspace       used 24650K, capacity 25085K, committed 25520K, reserved 1071104K
+  class space    used 3030K, capacity 3183K, committed 3328K, reserved 1048576K
+}
+Event: 25,648 GC heap after
+{Heap after GC invocations=6 (full 0):
+ garbage-first heap   total 52224K, used 12528K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 2 young (2048K), 2 survivors (2048K)
+ Metaspace       used 24650K, capacity 25085K, committed 25520K, reserved 1071104K
+  class space    used 3030K, capacity 3183K, committed 3328K, reserved 1048576K
+}
+Event: 26,842 GC heap before
+{Heap before GC invocations=6 (full 0):
+ garbage-first heap   total 52224K, used 35056K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 24 young (24576K), 2 survivors (2048K)
+ Metaspace       used 26362K, capacity 26781K, committed 27184K, reserved 1073152K
+  class space    used 3262K, capacity 3407K, committed 3456K, reserved 1048576K
+}
+Event: 26,844 GC heap after
+{Heap after GC invocations=7 (full 0):
+ garbage-first heap   total 52224K, used 12333K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 2 young (2048K), 2 survivors (2048K)
+ Metaspace       used 26362K, capacity 26781K, committed 27184K, reserved 1073152K
+  class space    used 3262K, capacity 3407K, committed 3456K, reserved 1048576K
+}
+Event: 27,919 GC heap before
+{Heap before GC invocations=7 (full 0):
+ garbage-first heap   total 52224K, used 35885K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 25 young (25600K), 2 survivors (2048K)
+ Metaspace       used 27710K, capacity 28157K, committed 28848K, reserved 1075200K
+  class space    used 3362K, capacity 3503K, committed 3584K, reserved 1048576K
+}
+Event: 27,920 GC heap after
+{Heap after GC invocations=8 (full 0):
+ garbage-first heap   total 52224K, used 12764K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 2 young (2048K), 2 survivors (2048K)
+ Metaspace       used 27710K, capacity 28157K, committed 28848K, reserved 1075200K
+  class space    used 3362K, capacity 3503K, committed 3584K, reserved 1048576K
+}
+Event: 30,975 GC heap before
+{Heap before GC invocations=8 (full 0):
+ garbage-first heap   total 52224K, used 37340K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 26 young (26624K), 2 survivors (2048K)
+ Metaspace       used 28980K, capacity 29448K, committed 30000K, reserved 1075200K
+  class space    used 3468K, capacity 3636K, committed 3712K, reserved 1048576K
+}
+Event: 30,978 GC heap after
+{Heap after GC invocations=9 (full 0):
+ garbage-first heap   total 52224K, used 13413K [0x00000006c0000000, 0x0000000800000000)
+  region size 1024K, 3 young (3072K), 3 survivors (3072K)
+ Metaspace       used 28980K, capacity 29448K, committed 30000K, reserved 1075200K
+  class space    used 3468K, capacity 3636K, committed 3712K, reserved 1048576K
+}
+
+Deoptimization events (20 events):
+Event: 36,812 Thread 0x00007f29547cb800 Uncommon trap: trap_request=0xffffff45 fr.pc=0x00007f294466edcc relative=0x000000000000010c
+Event: 36,812 Thread 0x00007f29547cb800 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00007f294466edcc method=java.lang.StrictMath.floorOrCeil(DDDD)D @ 14 c2
+Event: 36,812 Thread 0x00007f29547cb800 DEOPT PACKING pc=0x00007f294466edcc sp=0x00007f28dac3b520
+Event: 36,812 Thread 0x00007f29547cb800 DEOPT UNPACKING pc=0x00007f293cab4e25 sp=0x00007f28dac3b488 mode 2
+Event: 36,863 Thread 0x00007f28a4016000 DEOPT PACKING pc=0x00007f293d54db4c sp=0x00007f2881aa16e0
+Event: 36,863 Thread 0x00007f28a4016000 DEOPT UNPACKING pc=0x00007f293cab533a sp=0x00007f2881aa0bc8 mode 1
+Event: 36,868 Thread 0x00007f28a4014000 DEOPT PACKING pc=0x00007f293d54dca4 sp=0x00007f28819a06e0
+Event: 36,868 Thread 0x00007f28a4014000 DEOPT UNPACKING pc=0x00007f293cab533a sp=0x00007f288199fc30 mode 1
+Event: 36,868 Thread 0x00007f28a400e000 DEOPT PACKING pc=0x00007f293d54dca4 sp=0x00007f28d97ac6e0
+Event: 36,868 Thread 0x00007f28a400e000 DEOPT UNPACKING pc=0x00007f293cab533a sp=0x00007f28d97abc30 mode 1
+Event: 36,868 Thread 0x00007f28a4012000 DEOPT PACKING pc=0x00007f293d54dca4 sp=0x00007f28d90ab6e0
+Event: 36,868 Thread 0x00007f28a4012000 DEOPT UNPACKING pc=0x00007f293cab533a sp=0x00007f28d90aac30 mode 1
+Event: 36,869 Thread 0x00007f28a401a000 DEOPT PACKING pc=0x00007f293d54db4c sp=0x00007f2881ca36e0
+Event: 36,869 Thread 0x00007f28a401a000 DEOPT UNPACKING pc=0x00007f293cab533a sp=0x00007f2881ca2bc8 mode 1
+Event: 36,869 Thread 0x00007f28a4018000 DEOPT PACKING pc=0x00007f293d54db4c sp=0x00007f2881ba26e0
+Event: 36,869 Thread 0x00007f28a4018000 DEOPT UNPACKING pc=0x00007f293cab533a sp=0x00007f2881ba1bc8 mode 1
+Event: 36,964 Thread 0x00007f28b8595800 Uncommon trap: trap_request=0xffffff45 fr.pc=0x00007f29445f5578 relative=0x0000000000002718
+Event: 36,964 Thread 0x00007f28b8595800 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00007f29445f5578 method=java.text.DecimalFormat.subformatNumber(Ljava/lang/StringBuffer;Ljava/text/Format$FieldDelegate;ZZIIII)V @ 73 c2
+Event: 36,964 Thread 0x00007f28b8595800 DEOPT PACKING pc=0x00007f29445f5578 sp=0x00007f28db1b0250
+Event: 36,964 Thread 0x00007f28b8595800 DEOPT UNPACKING pc=0x00007f293cab4e25 sp=0x00007f28db1b01c8 mode 2
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (1 events):
+Event: 254,593 Thread 0x00007f29541ef800 redefined class name=br.ufmg.dees.insane.persistence.datamodelpersistence.VtkWriter, count=1
+
+Internal exceptions (20 events):
+Event: 35,750 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c782a8e0}> (0x00000006c782a8e0) 
+thrown [open/src/hotspot/share/prims/jvm.cpp, line 3349]
+Event: 35,750 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c782a8e0}> (0x00000006c782a8e0) 
+thrown [open/src/hotspot/share/prims/jni.cpp, line 598]
+Event: 35,757 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c7839960}> (0x00000006c7839960) 
+thrown [open/src/hotspot/share/prims/jvm.cpp, line 3349]
+Event: 35,757 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c7839960}> (0x00000006c7839960) 
+thrown [open/src/hotspot/share/prims/jni.cpp, line 598]
+Event: 35,852 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c7848dd8}> (0x00000006c7848dd8) 
+thrown [open/src/hotspot/share/prims/jvm.cpp, line 3349]
+Event: 35,852 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c7848dd8}> (0x00000006c7848dd8) 
+thrown [open/src/hotspot/share/prims/jni.cpp, line 598]
+Event: 35,877 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c7857e58}> (0x00000006c7857e58) 
+thrown [open/src/hotspot/share/prims/jvm.cpp, line 3349]
+Event: 35,877 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c7857e58}> (0x00000006c7857e58) 
+thrown [open/src/hotspot/share/prims/jni.cpp, line 598]
+Event: 35,926 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c7866ed8}> (0x00000006c7866ed8) 
+thrown [open/src/hotspot/share/prims/jvm.cpp, line 3349]
+Event: 35,926 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c7866ed8}> (0x00000006c7866ed8) 
+thrown [open/src/hotspot/share/prims/jni.cpp, line 598]
+Event: 35,947 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c78761a8}> (0x00000006c78761a8) 
+thrown [open/src/hotspot/share/prims/jvm.cpp, line 3349]
+Event: 35,947 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c78761a8}> (0x00000006c78761a8) 
+thrown [open/src/hotspot/share/prims/jni.cpp, line 598]
+Event: 35,956 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c7885228}> (0x00000006c7885228) 
+thrown [open/src/hotspot/share/prims/jvm.cpp, line 3349]
+Event: 35,956 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c7885228}> (0x00000006c7885228) 
+thrown [open/src/hotspot/share/prims/jni.cpp, line 598]
+Event: 35,986 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c78942f8}> (0x00000006c78942f8) 
+thrown [open/src/hotspot/share/prims/jvm.cpp, line 3349]
+Event: 35,986 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c78942f8}> (0x00000006c78942f8) 
+thrown [open/src/hotspot/share/prims/jni.cpp, line 598]
+Event: 36,008 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c78a3388}> (0x00000006c78a3388) 
+thrown [open/src/hotspot/share/prims/jvm.cpp, line 3349]
+Event: 36,008 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c78a3388}> (0x00000006c78a3388) 
+thrown [open/src/hotspot/share/prims/jni.cpp, line 598]
+Event: 36,065 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c78b2770}> (0x00000006c78b2770) 
+thrown [open/src/hotspot/share/prims/jvm.cpp, line 3349]
+Event: 36,065 Thread 0x00007f29547cb800 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000006c78b2770}> (0x00000006c78b2770) 
+thrown [open/src/hotspot/share/prims/jni.cpp, line 598]
+
+Events (20 events):
+Event: 254,773 Executing VM operation: GetFrameLocation
+Event: 254,773 Executing VM operation: GetFrameLocation done
+Event: 254,773 Executing VM operation: get/set locals
+Event: 254,773 Executing VM operation: get/set locals done
+Event: 258,218 Thread 0x00007f28f8001800 Thread exited: 0x00007f28f8001800
+Event: 258,218 loading class jdk/internal/misc/Signal$1
+Event: 258,218 loading class jdk/internal/misc/Signal$1 done
+Event: 258,219 Thread 0x00007f2904001800 Thread added: 0x00007f2904001800
+Event: 258,219 Protecting memory [0x00007f2920f19000,0x00007f2920f1d000] with protection modes 0
+Event: 258,219 Executing VM operation: RevokeBias
+Event: 258,219 Executing VM operation: RevokeBias done
+Event: 258,219 Thread 0x00007f28f0008000 Thread added: 0x00007f28f0008000
+Event: 258,219 Protecting memory [0x00007f2881aa3000,0x00007f2881aa7000] with protection modes 0
+Event: 258,219 loading class sun/awt/X11/XSystemTrayPeer
+Event: 258,219 loading class java/awt/peer/SystemTrayPeer
+Event: 258,219 loading class java/awt/peer/SystemTrayPeer done
+Event: 258,219 loading class sun/awt/X11/XSystemTrayPeer done
+Event: 258,220 Executing VM operation: RevokeBias
+Event: 258,220 Executing VM operation: RevokeBias done
+Event: 258,220 Thread 0x00007f28f0008000 Thread exited: 0x00007f28f0008000
+
+
+Dynamic libraries:
+00400000-00401000 r-xp 00000000 08:05 11674839                           /usr/lib/jvm/java-13-oracle/bin/java
+00401000-00402000 r--p 00000000 08:05 11674839                           /usr/lib/jvm/java-13-oracle/bin/java
+00402000-00403000 rw-p 00001000 08:05 11674839                           /usr/lib/jvm/java-13-oracle/bin/java
+02255000-02276000 rw-p 00000000 00:00 0                                  [heap]
+6c0000000-6c2c00000 rw-p 00000000 00:00 0 
+6c2c00000-6c7500000 ---p 00000000 00:00 0 
+6c7500000-6c7900000 rw-p 00000000 00:00 0 
+6c7900000-6c7b00000 ---p 00000000 00:00 0 
+6c7b00000-6c7c00000 rw-p 00000000 00:00 0 
+6c7c00000-7ffe00000 ---p 00000000 00:00 0 
+7ffe00000-7ffe48000 rw-p 00b68000 08:05 11693962                         /usr/lib/jvm/java-13-oracle/lib/server/classes.jsa
+7ffe48000-7fff00000 rw-p 00000000 00:00 0 
+7fff00000-7fff7a000 rw-p 00aee000 08:05 11693962                         /usr/lib/jvm/java-13-oracle/lib/server/classes.jsa
+7fff7a000-800000000 rw-p 00000000 00:00 0 
+800000000-800003000 rwxp 00001000 08:05 11693962                         /usr/lib/jvm/java-13-oracle/lib/server/classes.jsa
+800003000-800aed000 rw-p 00004000 08:05 11693962                         /usr/lib/jvm/java-13-oracle/lib/server/classes.jsa
+800aed000-800e8d000 rw-p 00000000 00:00 0 
+800e8d000-840aed000 ---p 00000000 00:00 0 
+7f285c000000-7f285c021000 rw-p 00000000 00:00 0 
+7f285c021000-7f2860000000 ---p 00000000 00:00 0 
+7f2864000000-7f2864021000 rw-p 00000000 00:00 0 
+7f2864021000-7f2868000000 ---p 00000000 00:00 0 
+7f2868000000-7f2868021000 rw-p 00000000 00:00 0 
+7f2868021000-7f286c000000 ---p 00000000 00:00 0 
+7f286c000000-7f286c021000 rw-p 00000000 00:00 0 
+7f286c021000-7f2870000000 ---p 00000000 00:00 0 
+7f2870000000-7f2870021000 rw-p 00000000 00:00 0 
+7f2870021000-7f2874000000 ---p 00000000 00:00 0 
+7f2874000000-7f2874021000 rw-p 00000000 00:00 0 
+7f2874021000-7f2878000000 ---p 00000000 00:00 0 
+7f2878000000-7f2878021000 rw-p 00000000 00:00 0 
+7f2878021000-7f287c000000 ---p 00000000 00:00 0 
+7f287c000000-7f287c021000 rw-p 00000000 00:00 0 
+7f287c021000-7f2880000000 ---p 00000000 00:00 0 
+7f28817a0000-7f28817a4000 ---p 00000000 00:00 0 
+7f28817a4000-7f28818a1000 rw-p 00000000 00:00 0 
+7f28818a1000-7f28818a5000 ---p 00000000 00:00 0 
+7f28818a5000-7f28819a2000 rw-p 00000000 00:00 0 
+7f28819a2000-7f28819a6000 ---p 00000000 00:00 0 
+7f28819a6000-7f2881aa3000 rw-p 00000000 00:00 0 
+7f2881aa3000-7f2881aa7000 ---p 00000000 00:00 0 
+7f2881aa7000-7f2881ba4000 rw-p 00000000 00:00 0 
+7f2881ba4000-7f2881ba8000 ---p 00000000 00:00 0 
+7f2881ba8000-7f2881d25000 rw-p 00000000 00:00 0 
+7f2881d25000-7f2881ea5000 ---p 00000000 00:00 0 
+7f2881ea5000-7f2881eca000 r-xp 00000000 08:05 11430947                   /home/lapo/.vtk/libvtkViewsCore.so
+7f2881eca000-7f28820c9000 ---p 00025000 08:05 11430947                   /home/lapo/.vtk/libvtkViewsCore.so
+7f28820c9000-7f28820cb000 r--p 00024000 08:05 11430947                   /home/lapo/.vtk/libvtkViewsCore.so
+7f28820cb000-7f28820cc000 rw-p 00026000 08:05 11430947                   /home/lapo/.vtk/libvtkViewsCore.so
+7f28820cc000-7f28820db000 r-xp 00000000 08:05 11430948                   /home/lapo/.vtk/libvtkViewsCoreJava.so
+7f28820db000-7f28822db000 ---p 0000f000 08:05 11430948                   /home/lapo/.vtk/libvtkViewsCoreJava.so
+7f28822db000-7f28822dc000 r--p 0000f000 08:05 11430948                   /home/lapo/.vtk/libvtkViewsCoreJava.so
+7f28822dc000-7f28822dd000 rw-p 00010000 08:05 11430948                   /home/lapo/.vtk/libvtkViewsCoreJava.so
+7f28822dd000-7f28822f4000 r-xp 00000000 08:05 11276026                   /usr/lib/x86_64-linux-gnu/libICE.so.6.3.0
+7f28822f4000-7f28824f3000 ---p 00017000 08:05 11276026                   /usr/lib/x86_64-linux-gnu/libICE.so.6.3.0
+7f28824f3000-7f28824f4000 r--p 00016000 08:05 11276026                   /usr/lib/x86_64-linux-gnu/libICE.so.6.3.0
+7f28824f4000-7f28824f5000 rw-p 00017000 08:05 11276026                   /usr/lib/x86_64-linux-gnu/libICE.so.6.3.0
+7f28824f5000-7f28824f8000 rw-p 00000000 00:00 0 
+7f28824f8000-7f28824ff000 r-xp 00000000 08:05 11280173                   /usr/lib/x86_64-linux-gnu/libSM.so.6.0.1
+7f28824ff000-7f28826fe000 ---p 00007000 08:05 11280173                   /usr/lib/x86_64-linux-gnu/libSM.so.6.0.1
+7f28826fe000-7f28826ff000 r--p 00006000 08:05 11280173                   /usr/lib/x86_64-linux-gnu/libSM.so.6.0.1
+7f28826ff000-7f2882700000 rw-p 00007000 08:05 11280173                   /usr/lib/x86_64-linux-gnu/libSM.so.6.0.1
+7f2882700000-7f288276e000 r-xp 00000000 08:05 11272454                   /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0
+7f288276e000-7f288296d000 ---p 0006e000 08:05 11272454                   /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0
+7f288296d000-7f2882995000 r--p 0006d000 08:05 11272454                   /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0
+7f2882995000-7f2882996000 rw-p 00095000 08:05 11272454                   /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0
+7f2882996000-7f28829b6000 rw-p 00000000 00:00 0 
+7f28829b6000-7f28829c6000 r-xp 00000000 08:05 11275480                   /usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0
+7f28829c6000-7f2882bc5000 ---p 00010000 08:05 11275480                   /usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0
+7f2882bc5000-7f2882bc6000 r--p 0000f000 08:05 11275480                   /usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0
+7f2882bc6000-7f2882bc7000 rw-p 00010000 08:05 11275480                   /usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0
+7f2882bc7000-7f2882be7000 rw-p 00000000 00:00 0 
+7f2882be7000-7f2882c49000 r-xp 00000000 08:05 11276989                   /usr/lib/x86_64-linux-gnu/libXt.so.6.0.0
+7f2882c49000-7f2882e49000 ---p 00062000 08:05 11276989                   /usr/lib/x86_64-linux-gnu/libXt.so.6.0.0
+7f2882e49000-7f2882e4a000 r--p 00062000 08:05 11276989                   /usr/lib/x86_64-linux-gnu/libXt.so.6.0.0
+7f2882e4a000-7f2882e4f000 rw-p 00063000 08:05 11276989                   /usr/lib/x86_64-linux-gnu/libXt.so.6.0.0
+7f2882e4f000-7f2882e50000 rw-p 00000000 00:00 0 
+7f2882e50000-7f2882ec5000 r-xp 00000000 08:05 11413163                   /home/lapo/.vtk/libvtkglew.so
+7f2882ec5000-7f28830c4000 ---p 00075000 08:05 11413163                   /home/lapo/.vtk/libvtkglew.so
+7f28830c4000-7f28830cb000 r--p 00074000 08:05 11413163                   /home/lapo/.vtk/libvtkglew.so
+7f28830cb000-7f28830cc000 rw-p 0007b000 08:05 11413163                   /home/lapo/.vtk/libvtkglew.so
+7f28830cc000-7f28830d4000 rw-p 00000000 00:00 0 
+7f28830d4000-7f2883145000 r-xp 00000000 08:05 11277636                   /usr/lib/x86_64-linux-gnu/libGL.so.1.0.0
+7f2883145000-7f2883344000 ---p 00071000 08:05 11277636                   /usr/lib/x86_64-linux-gnu/libGL.so.1.0.0
+7f2883344000-7f288335e000 r--p 00070000 08:05 11277636                   /usr/lib/x86_64-linux-gnu/libGL.so.1.0.0
+7f288335e000-7f288335f000 rw-p 0008a000 08:05 11277636                   /usr/lib/x86_64-linux-gnu/libGL.so.1.0.0
+7f288335f000-7f2883360000 rw-p 00000000 00:00 0 
+7f2883360000-7f2883378000 r-xp 00000000 08:05 11413161                   /home/lapo/.vtk/libvtkgl2ps.so
+7f2883378000-7f2883577000 ---p 00018000 08:05 11413161                   /home/lapo/.vtk/libvtkgl2ps.so
+7f2883577000-7f2883578000 r--p 00017000 08:05 11413161                   /home/lapo/.vtk/libvtkgl2ps.so
+7f2883578000-7f2883579000 rw-p 00018000 08:05 11413161                   /home/lapo/.vtk/libvtkgl2ps.so
+7f2883579000-7f2883771000 r-xp 00000000 08:05 11430935                   /home/lapo/.vtk/libvtkRenderingOpenGL2.so
+7f2883771000-7f2883971000 ---p 001f8000 08:05 11430935                   /home/lapo/.vtk/libvtkRenderingOpenGL2.so
+7f2883971000-7f2883980000 r--p 001f8000 08:05 11430935                   /home/lapo/.vtk/libvtkRenderingOpenGL2.so
+7f2883980000-7f2883983000 rw-p 00207000 08:05 11430935                   /home/lapo/.vtk/libvtkRenderingOpenGL2.so
+7f2883983000-7f2883984000 rw-p 00000000 00:00 0 
+7f2883984000-7f2883994000 r-xp 00000000 08:05 11430927                   /home/lapo/.vtk/libvtkRenderingGL2PSOpenGL2.so
+7f2883994000-7f2883b94000 ---p 00010000 08:05 11430927                   /home/lapo/.vtk/libvtkRenderingGL2PSOpenGL2.so
+7f2883b94000-7f2883b95000 r--p 00010000 08:05 11430927                   /home/lapo/.vtk/libvtkRenderingGL2PSOpenGL2.so
+7f2883b95000-7f2883b96000 rw-p 00011000 08:05 11430927                   /home/lapo/.vtk/libvtkRenderingGL2PSOpenGL2.so
+7f2883b96000-7f2883b98000 r-xp 00000000 08:05 11430928                   /home/lapo/.vtk/libvtkRenderingGL2PSOpenGL2Java.so
+7f2883b98000-7f2883d97000 ---p 00002000 08:05 11430928                   /home/lapo/.vtk/libvtkRenderingGL2PSOpenGL2Java.so
+7f2883d97000-7f2883d98000 r--p 00001000 08:05 11430928                   /home/lapo/.vtk/libvtkRenderingGL2PSOpenGL2Java.so
+7f2883d98000-7f2883d99000 rw-p 00002000 08:05 11430928                   /home/lapo/.vtk/libvtkRenderingGL2PSOpenGL2Java.so
+7f2883d99000-7f2883dab000 r-xp 00000000 08:05 11430914                   /home/lapo/.vtk/libvtkParallelCoreJava.so
+7f2883dab000-7f2883faa000 ---p 00012000 08:05 11430914                   /home/lapo/.vtk/libvtkParallelCoreJava.so
+7f2883faa000-7f2883fab000 r--p 00011000 08:05 11430914                   /home/lapo/.vtk/libvtkParallelCoreJava.so
+7f2883fab000-7f2883fac000 rw-p 00012000 08:05 11430914                   /home/lapo/.vtk/libvtkParallelCoreJava.so
+7f2883fac000-7f2884035000 r-xp 00000000 08:05 11413155                   /home/lapo/.vtk/libvtkfreetype.so
+7f2884035000-7f2884235000 ---p 00089000 08:05 11413155                   /home/lapo/.vtk/libvtkfreetype.so
+7f2884235000-7f288423a000 r--p 00089000 08:05 11413155                   /home/lapo/.vtk/libvtkfreetype.so
+7f288423a000-7f288423b000 rw-p 0008e000 08:05 11413155                   /home/lapo/.vtk/libvtkfreetype.so
+7f288423b000-7f288458e000 r-xp 00000000 08:05 11430937                   /home/lapo/.vtk/libvtkRenderingVolume.so
+7f288458e000-7f288478d000 ---p 00353000 08:05 11430937                   /home/lapo/.vtk/libvtkRenderingVolume.so
+7f288478d000-7f2884793000 r--p 00352000 08:05 11430937                   /home/lapo/.vtk/libvtkRenderingVolume.so
+7f2884793000-7f2884794000 rw-p 00358000 08:05 11430937                   /home/lapo/.vtk/libvtkRenderingVolume.so
+7f2884794000-7f2884954000 rw-p 00000000 00:00 0 
+7f2884954000-7f2884991000 r-xp 00000000 08:05 11430925                   /home/lapo/.vtk/libvtkRenderingFreeType.so
+7f2884991000-7f2884b90000 ---p 0003d000 08:05 11430925                   /home/lapo/.vtk/libvtkRenderingFreeType.so
+7f2884b90000-7f2884b93000 r--p 0003c000 08:05 11430925                   /home/lapo/.vtk/libvtkRenderingFreeType.so
+7f2884b93000-7f2884c00000 rw-p 0003f000 08:05 11430925                   /home/lapo/.vtk/libvtkRenderingFreeType.so
+7f2884c00000-7f2884d1f000 r-xp 00000000 08:05 11430917                   /home/lapo/.vtk/libvtkRenderingAnnotation.so
+7f2884d1f000-7f2884f1e000 ---p 0011f000 08:05 11430917                   /home/lapo/.vtk/libvtkRenderingAnnotation.so
+7f2884f1e000-7f2884f28000 r--p 0011e000 08:05 11430917                   /home/lapo/.vtk/libvtkRenderingAnnotation.so
+7f2884f28000-7f2884f2a000 rw-p 00128000 08:05 11430917                   /home/lapo/.vtk/libvtkRenderingAnnotation.so
+7f2884f2a000-7f2884f75000 r-xp 00000000 08:05 11430497                   /home/lapo/.vtk/libvtkInteractionStyle.so
+7f2884f75000-7f2885174000 ---p 0004b000 08:05 11430497                   /home/lapo/.vtk/libvtkInteractionStyle.so
+7f2885174000-7f288517a000 r--p 0004a000 08:05 11430497                   /home/lapo/.vtk/libvtkInteractionStyle.so
+7f288517a000-7f288517b000 rw-p 00050000 08:05 11430497                   /home/lapo/.vtk/libvtkInteractionStyle.so
+7f288517b000-7f28853e9000 r-xp 00000000 08:05 11430499                   /home/lapo/.vtk/libvtkInteractionWidgets.so
+7f28853e9000-7f28855e8000 ---p 0026e000 08:05 11430499                   /home/lapo/.vtk/libvtkInteractionWidgets.so
+7f28855e8000-7f2885608000 r--p 0026d000 08:05 11430499                   /home/lapo/.vtk/libvtkInteractionWidgets.so
+7f2885608000-7f288560c000 rw-p 0028d000 08:05 11430499                   /home/lapo/.vtk/libvtkInteractionWidgets.so
+7f288560c000-7f2885621000 r-xp 00000000 08:05 11430495                   /home/lapo/.vtk/libvtkInteractionImage.so
+7f2885621000-7f2885821000 ---p 00015000 08:05 11430495                   /home/lapo/.vtk/libvtkInteractionImage.so
+7f2885821000-7f2885822000 r--p 00015000 08:05 11430495                   /home/lapo/.vtk/libvtkInteractionImage.so
+7f2885822000-7f2885823000 rw-p 00016000 08:05 11430495                   /home/lapo/.vtk/libvtkInteractionImage.so
+7f2885823000-7f288582c000 r-xp 00000000 08:05 11430496                   /home/lapo/.vtk/libvtkInteractionImageJava.so
+7f288582c000-7f2885a2c000 ---p 00009000 08:05 11430496                   /home/lapo/.vtk/libvtkInteractionImageJava.so
+7f2885a2c000-7f2885a2d000 r--p 00009000 08:05 11430496                   /home/lapo/.vtk/libvtkInteractionImageJava.so
+7f2885a2d000-7f2885a2e000 rw-p 0000a000 08:05 11430496                   /home/lapo/.vtk/libvtkInteractionImageJava.so
+7f2885a2e000-7f2885aa9000 r-xp 00000000 08:05 11430493                   /home/lapo/.vtk/libvtkInfovisLayout.so
+7f2885aa9000-7f2885ca8000 ---p 0007b000 08:05 11430493                   /home/lapo/.vtk/libvtkInfovisLayout.so
+7f2885ca8000-7f2885cae000 r--p 0007a000 08:05 11430493                   /home/lapo/.vtk/libvtkInfovisLayout.so
+7f2885cae000-7f2885caf000 rw-p 00080000 08:05 11430493                   /home/lapo/.vtk/libvtkInfovisLayout.so
+7f2885caf000-7f2885cee000 r-xp 00000000 08:05 11430494                   /home/lapo/.vtk/libvtkInfovisLayoutJava.so
+7f2885cee000-7f2885eed000 ---p 0003f000 08:05 11430494                   /home/lapo/.vtk/libvtkInfovisLayoutJava.so
+7f2885eed000-7f2885eef000 r--p 0003e000 08:05 11430494                   /home/lapo/.vtk/libvtkInfovisLayoutJava.so
+7f2885eef000-7f2885ef0000 rw-p 00040000 08:05 11430494                   /home/lapo/.vtk/libvtkInfovisLayoutJava.so
+7f2885ef0000-7f2885f28000 r-xp 00000000 08:05 11430492                   /home/lapo/.vtk/libvtkInfovisCoreJava.so
+7f2885f28000-7f2886128000 ---p 00038000 08:05 11430492                   /home/lapo/.vtk/libvtkInfovisCoreJava.so
+7f2886128000-7f2886129000 r--p 00038000 08:05 11430492                   /home/lapo/.vtk/libvtkInfovisCoreJava.so
+7f2886129000-7f288612a000 rw-p 00039000 08:05 11430492                   /home/lapo/.vtk/libvtkInfovisCoreJava.so
+7f288612a000-7f2886153000 r-xp 00000000 08:05 11430489                   /home/lapo/.vtk/libvtkImagingStencil.so
+7f2886153000-7f2886352000 ---p 00029000 08:05 11430489                   /home/lapo/.vtk/libvtkImagingStencil.so
+7f2886352000-7f2886354000 r--p 00028000 08:05 11430489                   /home/lapo/.vtk/libvtkImagingStencil.so
+7f2886354000-7f2886355000 rw-p 0002a000 08:05 11430489                   /home/lapo/.vtk/libvtkImagingStencil.so
+7f2886355000-7f288635f000 r-xp 00000000 08:05 11430490                   /home/lapo/.vtk/libvtkImagingStencilJava.so
+7f288635f000-7f288655e000 ---p 0000a000 08:05 11430490                   /home/lapo/.vtk/libvtkImagingStencilJava.so
+7f288655e000-7f288655f000 r--p 00009000 08:05 11430490                   /home/lapo/.vtk/libvtkImagingStencilJava.so
+7f288655f000-7f2886560000 rw-p 0000a000 08:05 11430490                   /home/lapo/.vtk/libvtkImagingStencilJava.so
+7f2886560000-7f2886582000 r-xp 00000000 08:05 11430487                   /home/lapo/.vtk/libvtkImagingStatistics.so
+7f2886582000-7f2886781000 ---p 00022000 08:05 11430487                   /home/lapo/.vtk/libvtkImagingStatistics.so
+7f2886781000-7f2886783000 r--p 00021000 08:05 11430487                   /home/lapo/.vtk/libvtkImagingStatistics.so
+7f2886783000-7f2886784000 rw-p 00023000 08:05 11430487                   /home/lapo/.vtk/libvtkImagingStatistics.so
+7f2886784000-7f288678d000 r-xp 00000000 08:05 11430488                   /home/lapo/.vtk/libvtkImagingStatisticsJava.so
+7f288678d000-7f288698c000 ---p 00009000 08:05 11430488                   /home/lapo/.vtk/libvtkImagingStatisticsJava.so
+7f288698c000-7f288698d000 r--p 00008000 08:05 11430488                   /home/lapo/.vtk/libvtkImagingStatisticsJava.so
+7f288698d000-7f288698e000 rw-p 00009000 08:05 11430488                   /home/lapo/.vtk/libvtkImagingStatisticsJava.so
+7f288698e000-7f288699f000 r-xp 00000000 08:05 11430486                   /home/lapo/.vtk/libvtkImagingSourcesJava.so
+7f288699f000-7f2886b9e000 ---p 00011000 08:05 11430486                   /home/lapo/.vtk/libvtkImagingSourcesJava.so
+7f2886b9e000-7f2886b9f000 r--p 00010000 08:05 11430486                   /home/lapo/.vtk/libvtkImagingSourcesJava.so
+7f2886b9f000-7f2886ba0000 rw-p 00011000 08:05 11430486                   /home/lapo/.vtk/libvtkImagingSourcesJava.so
+7f2886ba0000-7f2886c21000 r-xp 00000000 08:05 11430483                   /home/lapo/.vtk/libvtkImagingMorphological.so
+7f2886c21000-7f2886e21000 ---p 00081000 08:05 11430483                   /home/lapo/.vtk/libvtkImagingMorphological.so
+7f2886e21000-7f2886e24000 r--p 00081000 08:05 11430483                   /home/lapo/.vtk/libvtkImagingMorphological.so
+7f2886e24000-7f2886e25000 rw-p 00084000 08:05 11430483                   /home/lapo/.vtk/libvtkImagingMorphological.so
+7f2886e25000-7f2886e36000 r-xp 00000000 08:05 11430484                   /home/lapo/.vtk/libvtkImagingMorphologicalJava.so
+7f2886e36000-7f2887036000 ---p 00011000 08:05 11430484                   /home/lapo/.vtk/libvtkImagingMorphologicalJava.so
+7f2887036000-7f2887037000 r--p 00011000 08:05 11430484                   /home/lapo/.vtk/libvtkImagingMorphologicalJava.so
+7f2887037000-7f2887038000 rw-p 00012000 08:05 11430484                   /home/lapo/.vtk/libvtkImagingMorphologicalJava.so
+7f2887038000-7f2887079000 r-xp 00000000 08:05 11430481                   /home/lapo/.vtk/libvtkImagingMath.so
+7f2887079000-7f2887278000 ---p 00041000 08:05 11430481                   /home/lapo/.vtk/libvtkImagingMath.so
+7f2887278000-7f288727b000 r--p 00040000 08:05 11430481                   /home/lapo/.vtk/libvtkImagingMath.so
+7f288727b000-7f288727c000 rw-p 00043000 08:05 11430481                   /home/lapo/.vtk/libvtkImagingMath.so
+7f288727c000-7f2887285000 r-xp 00000000 08:05 11430482                   /home/lapo/.vtk/libvtkImagingMathJava.so
+7f2887285000-7f2887484000 ---p 00009000 08:05 11430482                   /home/lapo/.vtk/libvtkImagingMathJava.so
+7f2887484000-7f2887485000 r--p 00008000 08:05 11430482                   /home/lapo/.vtk/libvtkImagingMathJava.so
+7f2887485000-7f2887486000 rw-p 00009000 08:05 11430482                   /home/lapo/.vtk/libvtkImagingMathJava.so
+7f2887486000-7f28874f5000 r-xp 00000000 08:05 11430479                   /home/lapo/.vtk/libvtkImagingHybrid.so
+7f28874f5000-7f28876f4000 ---p 0006f000 08:05 11430479                   /home/lapo/.vtk/libvtkImagingHybrid.so
+7f28876f4000-7f28876f8000 r--p 0006e000 08:05 11430479                   /home/lapo/.vtk/libvtkImagingHybrid.so
+7f28876f8000-7f28876f9000 rw-p 00072000 08:05 11430479                   /home/lapo/.vtk/libvtkImagingHybrid.so
+7f28876f9000-7f288771b000 r-xp 00000000 08:05 11430480                   /home/lapo/.vtk/libvtkImagingHybridJava.so
+7f288771b000-7f288791b000 ---p 00022000 08:05 11430480                   /home/lapo/.vtk/libvtkImagingHybridJava.so
+7f288791b000-7f288791c000 r--p 00022000 08:05 11430480                   /home/lapo/.vtk/libvtkImagingHybridJava.so
+7f288791c000-7f288791d000 rw-p 00023000 08:05 11430480                   /home/lapo/.vtk/libvtkImagingHybridJava.so
+7f288791d000-7f288793f000 r-xp 00000000 08:05 11430477                   /home/lapo/.vtk/libvtkImagingGeneralJava.so
+7f288793f000-7f2887b3f000 ---p 00022000 08:05 11430477                   /home/lapo/.vtk/libvtkImagingGeneralJava.so
+7f2887b3f000-7f2887b40000 r--p 00022000 08:05 11430477                   /home/lapo/.vtk/libvtkImagingGeneralJava.so
+7f2887b40000-7f2887b41000 rw-p 00023000 08:05 11430477                   /home/lapo/.vtk/libvtkImagingGeneralJava.so
+7f2887b41000-7f2887b49000 r-xp 00000000 08:05 11427863                   /home/lapo/.vtk/libvtkImagingFourierJava.so
+7f2887b49000-7f2887d48000 ---p 00008000 08:05 11427863                   /home/lapo/.vtk/libvtkImagingFourierJava.so
+7f2887d48000-7f2887d49000 r--p 00007000 08:05 11427863                   /home/lapo/.vtk/libvtkImagingFourierJava.so
+7f2887d49000-7f2887d4a000 rw-p 00008000 08:05 11427863                   /home/lapo/.vtk/libvtkImagingFourierJava.so
+7f2887d4a000-7f2887d9c000 r-xp 00000000 08:05 11413173                   /home/lapo/.vtk/libvtkImagingColor.so
+7f2887d9c000-7f2887f9c000 ---p 00052000 08:05 11413173                   /home/lapo/.vtk/libvtkImagingColor.so
+7f2887f9c000-7f2887f9f000 r--p 00052000 08:05 11413173                   /home/lapo/.vtk/libvtkImagingColor.so
+7f2887f9f000-7f2887fa0000 rw-p 00055000 08:05 11413173                   /home/lapo/.vtk/libvtkImagingColor.so
+7f2887fa0000-7f2887fa8000 r-xp 00000000 08:05 11413175                   /home/lapo/.vtk/libvtkImagingColorJava.so
+7f2887fa8000-7f28881a7000 ---p 00008000 08:05 11413175                   /home/lapo/.vtk/libvtkImagingColorJava.so
+7f28881a7000-7f28881a8000 r--p 00007000 08:05 11413175                   /home/lapo/.vtk/libvtkImagingColorJava.so
+7f28881a8000-7f28881a9000 rw-p 00008000 08:05 11413175                   /home/lapo/.vtk/libvtkImagingColorJava.so
+7f28881a9000-7f28881b5000 r-xp 00000000 08:05 11430898                   /home/lapo/.vtk/libvtkIOVideo.so
+7f28881b5000-7f28883b4000 ---p 0000c000 08:05 11430898                   /home/lapo/.vtk/libvtkIOVideo.so
+7f28883b4000-7f28883b5000 r--p 0000b000 08:05 11430898                   /home/lapo/.vtk/libvtkIOVideo.so
+7f28883b5000-7f28883b6000 rw-p 0000c000 08:05 11430898                   /home/lapo/.vtk/libvtkIOVideo.so
+7f28883b6000-7f28883bb000 r-xp 00000000 08:05 11430899                   /home/lapo/.vtk/libvtkIOVideoJava.so
+7f28883bb000-7f28885bb000 ---p 00005000 08:05 11430899                   /home/lapo/.vtk/libvtkIOVideoJava.so
+7f28885bb000-7f28885bc000 r--p 00005000 08:05 11430899                   /home/lapo/.vtk/libvtkIOVideoJava.so
+7f28885bc000-7f28885bd000 rw-p 00006000 08:05 11430899                   /home/lapo/.vtk/libvtkIOVideoJava.so
+7f28885bd000-7f28885ca000 r-xp 00000000 08:05 11430896                   /home/lapo/.vtk/libvtkIOTecplotTable.so
+7f28885ca000-7f28887c9000 ---p 0000d000 08:05 11430896                   /home/lapo/.vtk/libvtkIOTecplotTable.so
+7f28887c9000-7f28887ca000 r--p 0000c000 08:05 11430896                   /home/lapo/.vtk/libvtkIOTecplotTable.so
+7f28887ca000-7f28887cb000 rw-p 0000d000 08:05 11430896                   /home/lapo/.vtk/libvtkIOTecplotTable.so
+7f28887cb000-7f28887cf000 r-xp 00000000 08:05 11430897                   /home/lapo/.vtk/libvtkIOTecplotTableJava.so
+7f28887cf000-7f28889cf000 ---p 00004000 08:05 11430897                   /home/lapo/.vtk/libvtkIOTecplotTableJava.so
+7f28889cf000-7f28889d0000 r--p 00004000 08:05 11430897                   /home/lapo/.vtk/libvtkIOTecplotTableJava.so
+7f28889d0000-7f28889d1000 rw-p 00005000 08:05 11430897                   /home/lapo/.vtk/libvtkIOTecplotTableJava.so
+7f28889d1000-7f2888a64000 r-xp 00000000 08:05 11430941                   /home/lapo/.vtk/libvtksqlite.so
+7f2888a64000-7f2888c64000 ---p 00093000 08:05 11430941                   /home/lapo/.vtk/libvtksqlite.so
+7f2888c64000-7f2888c65000 r--p 00093000 08:05 11430941                   /home/lapo/.vtk/libvtksqlite.so
+7f2888c65000-7f2888c67000 rw-p 00094000 08:05 11430941                   /home/lapo/.vtk/libvtksqlite.so
+7f2888c67000-7f2888ca8000 r-xp 00000000 08:05 11430894                   /home/lapo/.vtk/libvtkIOSQL.so
+7f2888ca8000-7f2888ea8000 ---p 00041000 08:05 11430894                   /home/lapo/.vtk/libvtkIOSQL.so
+7f2888ea8000-7f2888eaa000 r--p 00041000 08:05 11430894                   /home/lapo/.vtk/libvtkIOSQL.so
+7f2888eaa000-7f2888eab000 rw-p 00043000 08:05 11430894                   /home/lapo/.vtk/libvtkIOSQL.so
+7f2888eab000-7f2888ebb000 r-xp 00000000 08:05 11430895                   /home/lapo/.vtk/libvtkIOSQLJava.so
+7f2888ebb000-7f28890ba000 ---p 00010000 08:05 11430895                   /home/lapo/.vtk/libvtkIOSQLJava.so
+7f28890ba000-7f28890bb000 r--p 0000f000 08:05 11430895                   /home/lapo/.vtk/libvtkIOSQLJava.so
+7f28890bb000-7f28890bc000 rw-p 00010000 08:05 11430895                   /home/lapo/.vtk/libvtkIOSQLJava.so
+7f28890bc000-7f28890e5000 r-xp 00000000 08:05 11430890                   /home/lapo/.vtk/libvtkIOParallelXML.so
+7f28890e5000-7f28892e5000 ---p 00029000 08:05 11430890                   /home/lapo/.vtk/libvtkIOParallelXML.so
+7f28892e5000-7f28892ea000 r--p 00029000 08:05 11430890                   /home/lapo/.vtk/libvtkIOParallelXML.so
+7f28892ea000-7f28892eb000 rw-p 0002e000 08:05 11430890                   /home/lapo/.vtk/libvtkIOParallelXML.so
+7f28892eb000-7f28892f4000 r-xp 00000000 08:05 11430891                   /home/lapo/.vtk/libvtkIOParallelXMLJava.so
+7f28892f4000-7f28894f3000 ---p 00009000 08:05 11430891                   /home/lapo/.vtk/libvtkIOParallelXMLJava.so
+7f28894f3000-7f28894f4000 r--p 00008000 08:05 11430891                   /home/lapo/.vtk/libvtkIOParallelXMLJava.so
+7f28894f4000-7f28894f5000 rw-p 00009000 08:05 11430891                   /home/lapo/.vtk/libvtkIOParallelXMLJava.so
+7f28894f5000-7f2889527000 r-xp 00000000 08:05 11430905                   /home/lapo/.vtk/libvtkjsoncpp.so
+7f2889527000-7f2889726000 ---p 00032000 08:05 11430905                   /home/lapo/.vtk/libvtkjsoncpp.so
+7f2889726000-7f2889727000 r--p 00031000 08:05 11430905                   /home/lapo/.vtk/libvtkjsoncpp.so
+7f2889727000-7f2889728000 rw-p 00032000 08:05 11430905                   /home/lapo/.vtk/libvtkjsoncpp.so
+7f2889728000-7f288979f000 r-xp 00000000 08:05 11430888                   /home/lapo/.vtk/libvtkIOParallel.so
+7f288979f000-7f288999f000 ---p 00077000 08:05 11430888                   /home/lapo/.vtk/libvtkIOParallel.so
+7f288999f000-7f28899a2000 r--p 00077000 08:05 11430888                   /home/lapo/.vtk/libvtkIOParallel.so
+7f28899a2000-7f28899a4000 rw-p 0007a000 08:05 11430888                   /home/lapo/.vtk/libvtkIOParallel.so
+7f28899a4000-7f28899b6000 r-xp 00000000 08:05 11430889                   /home/lapo/.vtk/libvtkIOParallelJava.so
+7f28899b6000-7f2889bb5000 ---p 00012000 08:05 11430889                   /home/lapo/.vtk/libvtkIOParallelJava.so
+7f2889bb5000-7f2889bb6000 r--p 00011000 08:05 11430889                   /home/lapo/.vtk/libvtkIOParallelJava.so
+7f2889bb6000-7f2889bb7000 rw-p 00012000 08:05 11430889                   /home/lapo/.vtk/libvtkIOParallelJava.so
+7f2889bb7000-7f2889bcd000 r-xp 00000000 08:05 11430892                   /home/lapo/.vtk/libvtkIOPLY.so
+7f2889bcd000-7f2889dcc000 ---p 00016000 08:05 11430892                   /home/lapo/.vtk/libvtkIOPLY.so
+7f2889dcc000-7f2889dcd000 r--p 00015000 08:05 11430892                   /home/lapo/.vtk/libvtkIOPLY.so
+7f2889dcd000-7f2889dce000 rw-p 00016000 08:05 11430892                   /home/lapo/.vtk/libvtkIOPLY.so
+7f2889dce000-7f2889dd0000 rw-p 00000000 00:00 0 
+7f2889dd0000-7f2889dd6000 r-xp 00000000 08:05 11430893                   /home/lapo/.vtk/libvtkIOPLYJava.so
+7f2889dd6000-7f2889fd6000 ---p 00006000 08:05 11430893                   /home/lapo/.vtk/libvtkIOPLYJava.so
+7f2889fd6000-7f2889fd7000 r--p 00006000 08:05 11430893                   /home/lapo/.vtk/libvtkIOPLYJava.so
+7f2889fd7000-7f2889fd8000 rw-p 00007000 08:05 11430893                   /home/lapo/.vtk/libvtkIOPLYJava.so
+7f2889fd8000-7f2889ff9000 r-xp 00000000 08:05 11430911                   /home/lapo/.vtk/libvtknetcdfcpp.so
+7f2889ff9000-7f288a1f9000 ---p 00021000 08:05 11430911                   /home/lapo/.vtk/libvtknetcdfcpp.so
+7f288a1f9000-7f288a1fa000 r--p 00021000 08:05 11430911                   /home/lapo/.vtk/libvtknetcdfcpp.so
+7f288a1fa000-7f288a1fb000 rw-p 00022000 08:05 11430911                   /home/lapo/.vtk/libvtknetcdfcpp.so
+7f288a1fb000-7f288a267000 r-xp 00000000 08:05 11430886                   /home/lapo/.vtk/libvtkIONetCDF.so
+7f288a267000-7f288a467000 ---p 0006c000 08:05 11430886                   /home/lapo/.vtk/libvtkIONetCDF.so
+7f288a467000-7f288a469000 r--p 0006c000 08:05 11430886                   /home/lapo/.vtk/libvtkIONetCDF.so
+7f288a469000-7f288a46a000 rw-p 0006e000 08:05 11430886                   /home/lapo/.vtk/libvtkIONetCDF.so
+7f288a46a000-7f288a47c000 r-xp 00000000 08:05 11430887                   /home/lapo/.vtk/libvtkIONetCDFJava.so
+7f288a47c000-7f288a67b000 ---p 00012000 08:05 11430887                   /home/lapo/.vtk/libvtkIONetCDFJava.so
+7f288a67b000-7f288a67c000 r--p 00011000 08:05 11430887                   /home/lapo/.vtk/libvtkIONetCDFJava.so
+7f288a67c000-7f288a67d000 rw-p 00012000 08:05 11430887                   /home/lapo/.vtk/libvtkIONetCDFJava.so
+7f288a67d000-7f288a6c1000 r-xp 00000000 08:05 11430912                   /home/lapo/.vtk/libvtkoggtheora.so
+7f288a6c1000-7f288a8c0000 ---p 00044000 08:05 11430912                   /home/lapo/.vtk/libvtkoggtheora.so
+7f288a8c0000-7f288a8c1000 r--p 00043000 08:05 11430912                   /home/lapo/.vtk/libvtkoggtheora.so
+7f288a8c1000-7f288a8c2000 rw-p 00044000 08:05 11430912                   /home/lapo/.vtk/libvtkoggtheora.so
+7f288a8c2000-7f288a8cc000 r-xp 00000000 08:05 11430884                   /home/lapo/.vtk/libvtkIOMovie.so
+7f288a8cc000-7f288aacc000 ---p 0000a000 08:05 11430884                   /home/lapo/.vtk/libvtkIOMovie.so
+7f288aacc000-7f288aacd000 r--p 0000a000 08:05 11430884                   /home/lapo/.vtk/libvtkIOMovie.so
+7f288aacd000-7f288aace000 rw-p 0000b000 08:05 11430884                   /home/lapo/.vtk/libvtkIOMovie.so
+7f288aace000-7f288aad2000 r-xp 00000000 08:05 11430885                   /home/lapo/.vtk/libvtkIOMovieJava.so
+7f288aad2000-7f288acd1000 ---p 00004000 08:05 11430885                   /home/lapo/.vtk/libvtkIOMovieJava.so
+7f288acd1000-7f288acd2000 r--p 00003000 08:05 11430885                   /home/lapo/.vtk/libvtkIOMovieJava.so
+7f288acd2000-7f288acd3000 rw-p 00004000 08:05 11430885                   /home/lapo/.vtk/libvtkIOMovieJava.so
+7f288acd3000-7f288ad46000 r-xp 00000000 08:05 11430882                   /home/lapo/.vtk/libvtkIOMINC.so
+7f288ad46000-7f288af46000 ---p 00073000 08:05 11430882                   /home/lapo/.vtk/libvtkIOMINC.so
+7f288af46000-7f288af49000 r--p 00073000 08:05 11430882                   /home/lapo/.vtk/libvtkIOMINC.so
+7f288af49000-7f288af4a000 rw-p 00076000 08:05 11430882                   /home/lapo/.vtk/libvtkIOMINC.so
+7f288af4a000-7f288af5c000 r-xp 00000000 08:05 11430883                   /home/lapo/.vtk/libvtkIOMINCJava.so
+7f288af5c000-7f288b15b000 ---p 00012000 08:05 11430883                   /home/lapo/.vtk/libvtkIOMINCJava.so
+7f288b15b000-7f288b15c000 r--p 00011000 08:05 11430883                   /home/lapo/.vtk/libvtkIOMINCJava.so
+7f288b15c000-7f288b15d000 rw-p 00012000 08:05 11430883                   /home/lapo/.vtk/libvtkIOMINCJava.so
+7f288b15d000-7f288b1aa000 r-xp 00000000 08:05 11430880                   /home/lapo/.vtk/libvtkIOLSDyna.so
+7f288b1aa000-7f288b3a9000 ---p 0004d000 08:05 11430880                   /home/lapo/.vtk/libvtkIOLSDyna.so
+7f288b3a9000-7f288b3aa000 r--p 0004c000 08:05 11430880                   /home/lapo/.vtk/libvtkIOLSDyna.so
+7f288b3aa000-7f288b3ab000 rw-p 0004d000 08:05 11430880                   /home/lapo/.vtk/libvtkIOLSDyna.so
+7f288b3ab000-7f288b3b8000 r-xp 00000000 08:05 11430881                   /home/lapo/.vtk/libvtkIOLSDynaJava.so
+7f288b3b8000-7f288b5b8000 ---p 0000d000 08:05 11430881                   /home/lapo/.vtk/libvtkIOLSDynaJava.so
+7f288b5b8000-7f288b5b9000 r--p 0000d000 08:05 11430881                   /home/lapo/.vtk/libvtkIOLSDynaJava.so
+7f288b5b9000-7f288b5ba000 rw-p 0000e000 08:05 11430881                   /home/lapo/.vtk/libvtkIOLSDynaJava.so
+7f288b5ba000-7f288b5bf000 r-xp 00000000 08:05 11430903                   /home/lapo/.vtk/libvtkIOXMLParserJava.so
+7f288b5bf000-7f288b7be000 ---p 00005000 08:05 11430903                   /home/lapo/.vtk/libvtkIOXMLParserJava.so
+7f288b7be000-7f288b7bf000 r--p 00004000 08:05 11430903                   /home/lapo/.vtk/libvtkIOXMLParserJava.so
+7f288b7bf000-7f288b7c0000 rw-p 00005000 08:05 11430903                   /home/lapo/.vtk/libvtkIOXMLParserJava.so
+7f288b7c0000-7f288b939000 r-xp 00000000 08:05 11430907                   /home/lapo/.vtk/libvtklibxml2.so
+7f288b939000-7f288bb39000 ---p 00179000 08:05 11430907                   /home/lapo/.vtk/libvtklibxml2.so
+7f288bb39000-7f288bb41000 r--p 00179000 08:05 11430907                   /home/lapo/.vtk/libvtklibxml2.so
+7f288bb41000-7f288bb45000 rw-p 00181000 08:05 11430907                   /home/lapo/.vtk/libvtklibxml2.so
+7f288bb45000-7f288bb46000 rw-p 00000000 00:00 0 
+7f288bb46000-7f288bc21000 r-xp 00000000 08:05 11430491                   /home/lapo/.vtk/libvtkInfovisCore.so
+7f288bc21000-7f288be20000 ---p 000db000 08:05 11430491                   /home/lapo/.vtk/libvtkInfovisCore.so
+7f288be20000-7f288be29000 r--p 000da000 08:05 11430491                   /home/lapo/.vtk/libvtkInfovisCore.so
+7f288be29000-7f288be2b000 rw-p 000e3000 08:05 11430491                   /home/lapo/.vtk/libvtkInfovisCore.so
+7f288be2b000-7f288bf03000 r-xp 00000000 08:05 11430900                   /home/lapo/.vtk/libvtkIOXML.so
+7f288bf03000-7f288c102000 ---p 000d8000 08:05 11430900                   /home/lapo/.vtk/libvtkIOXML.so
+7f288c102000-7f288c110000 r--p 000d7000 08:05 11430900                   /home/lapo/.vtk/libvtkIOXML.so
+7f288c110000-7f288c112000 rw-p 000e5000 08:05 11430900                   /home/lapo/.vtk/libvtkIOXML.so
+7f288c112000-7f288c134000 r-xp 00000000 08:05 11430901                   /home/lapo/.vtk/libvtkIOXMLJava.so
+7f288c134000-7f288c333000 ---p 00022000 08:05 11430901                   /home/lapo/.vtk/libvtkIOXMLJava.so
+7f288c333000-7f288c334000 r--p 00021000 08:05 11430901                   /home/lapo/.vtk/libvtkIOXMLJava.so
+7f288c334000-7f288c335000 rw-p 00022000 08:05 11430901                   /home/lapo/.vtk/libvtkIOXMLJava.so
+7f288c335000-7f288c359000 r-xp 00000000 08:05 11430879                   /home/lapo/.vtk/libvtkIOLegacyJava.so
+7f288c359000-7f288c558000 ---p 00024000 08:05 11430879                   /home/lapo/.vtk/libvtkIOLegacyJava.so
+7f288c558000-7f288c559000 r--p 00023000 08:05 11430879                   /home/lapo/.vtk/libvtkIOLegacyJava.so
+7f288c559000-7f288c55a000 rw-p 00024000 08:05 11430879                   /home/lapo/.vtk/libvtkIOLegacyJava.so
+7f288c55a000-7f288c5c7000 r-xp 00000000 08:05 11430876                   /home/lapo/.vtk/libvtkIOInfovis.so
+7f288c5c7000-7f288c7c7000 ---p 0006d000 08:05 11430876                   /home/lapo/.vtk/libvtkIOInfovis.so
+7f288c7c7000-7f288c7cb000 r--p 0006d000 08:05 11430876                   /home/lapo/.vtk/libvtkIOInfovis.so
+7f288c7cb000-7f288c7cc000 rw-p 00071000 08:05 11430876                   /home/lapo/.vtk/libvtkIOInfovis.so
+7f288c7cc000-7f288c7e9000 r-xp 00000000 08:05 11430877                   /home/lapo/.vtk/libvtkIOInfovisJava.so
+7f288c7e9000-7f288c9e8000 ---p 0001d000 08:05 11430877                   /home/lapo/.vtk/libvtkIOInfovisJava.so
+7f288c9e8000-7f288c9e9000 r--p 0001c000 08:05 11430877                   /home/lapo/.vtk/libvtkIOInfovisJava.so
+7f288c9e9000-7f288c9ea000 rw-p 0001d000 08:05 11430877                   /home/lapo/.vtk/libvtkIOInfovisJava.so
+7f288c9ea000-7f288ca27000 r-xp 00000000 08:05 11430526                   /home/lapo/.vtk/libvtkIOImport.so
+7f288ca27000-7f288cc27000 ---p 0003d000 08:05 11430526                   /home/lapo/.vtk/libvtkIOImport.so
+7f288cc27000-7f288cc28000 r--p 0003d000 08:05 11430526                   /home/lapo/.vtk/libvtkIOImport.so
+7f288cc28000-7f288cc29000 rw-p 0003e000 08:05 11430526                   /home/lapo/.vtk/libvtkIOImport.so
+7f288cc29000-7f288cc2e000 r-xp 00000000 08:05 11430875                   /home/lapo/.vtk/libvtkIOImportJava.so
+7f288cc2e000-7f288ce2d000 ---p 00005000 08:05 11430875                   /home/lapo/.vtk/libvtkIOImportJava.so
+7f288ce2d000-7f288ce2e000 r--p 00004000 08:05 11430875                   /home/lapo/.vtk/libvtkIOImportJava.so
+7f288ce2e000-7f288ce2f000 rw-p 00005000 08:05 11430875                   /home/lapo/.vtk/libvtkIOImportJava.so
+7f288ce2f000-7f288ce63000 r-xp 00000000 08:05 11430904                   /home/lapo/.vtk/libvtkjpeg.so
+7f288ce63000-7f288d062000 ---p 00034000 08:05 11430904                   /home/lapo/.vtk/libvtkjpeg.so
+7f288d062000-7f288d063000 r--p 00033000 08:05 11430904                   /home/lapo/.vtk/libvtkjpeg.so
+7f288d063000-7f288d064000 rw-p 00034000 08:05 11430904                   /home/lapo/.vtk/libvtkjpeg.so
+7f288d064000-7f288d0d9000 r-xp 00000000 08:05 11430943                   /home/lapo/.vtk/libvtktiff.so
+7f288d0d9000-7f288d2d8000 ---p 00075000 08:05 11430943                   /home/lapo/.vtk/libvtktiff.so
+7f288d2d8000-7f288d2d9000 r--p 00074000 08:05 11430943                   /home/lapo/.vtk/libvtktiff.so
+7f288d2d9000-7f288d2dc000 rw-p 00075000 08:05 11430943                   /home/lapo/.vtk/libvtktiff.so
+7f288d2dc000-7f288d2dd000 rw-p 00000000 00:00 0 
+7f288d2dd000-7f288d30a000 r-xp 00000000 08:05 11430915                   /home/lapo/.vtk/libvtkpng.so
+7f288d30a000-7f288d50a000 ---p 0002d000 08:05 11430915                   /home/lapo/.vtk/libvtkpng.so
+7f288d50a000-7f288d50b000 r--p 0002d000 08:05 11430915                   /home/lapo/.vtk/libvtkpng.so
+7f288d50b000-7f288d50c000 rw-p 0002e000 08:05 11430915                   /home/lapo/.vtk/libvtkpng.so
+7f288d50c000-7f288d5a9000 r-xp 00000000 08:05 11430909                   /home/lapo/.vtk/libvtkmetaio.so
+7f288d5a9000-7f288d7a8000 ---p 0009d000 08:05 11430909                   /home/lapo/.vtk/libvtkmetaio.so
+7f288d7a8000-7f288d7aa000 r--p 0009c000 08:05 11430909                   /home/lapo/.vtk/libvtkmetaio.so
+7f288d7aa000-7f288d7ab000 rw-p 0009e000 08:05 11430909                   /home/lapo/.vtk/libvtkmetaio.so
+7f288d7ab000-7f288d7ac000 rw-p 00000000 00:00 0 
+7f288d7ac000-7f288d7c5000 r-xp 00000000 08:05 11413046                   /home/lapo/.vtk/libvtkDICOMParser.so
+7f288d7c5000-7f288d9c5000 ---p 00019000 08:05 11413046                   /home/lapo/.vtk/libvtkDICOMParser.so
+7f288d9c5000-7f288d9c6000 r--p 00019000 08:05 11413046                   /home/lapo/.vtk/libvtkDICOMParser.so
+7f288d9c6000-7f288d9c7000 rw-p 0001a000 08:05 11413046                   /home/lapo/.vtk/libvtkDICOMParser.so
+7f288d9c7000-7f288db2f000 r-xp 00000000 08:05 11430515                   /home/lapo/.vtk/libvtkIOImage.so
+7f288db2f000-7f288dd2f000 ---p 00168000 08:05 11430515                   /home/lapo/.vtk/libvtkIOImage.so
+7f288dd2f000-7f288dd39000 r--p 00168000 08:05 11430515                   /home/lapo/.vtk/libvtkIOImage.so
+7f288dd39000-7f288dd3b000 rw-p 00172000 08:05 11430515                   /home/lapo/.vtk/libvtkIOImage.so
+7f288dd3b000-7f288dd83000 r-xp 00000000 08:05 11430522                   /home/lapo/.vtk/libvtkIOImageJava.so
+7f288dd83000-7f288df83000 ---p 00048000 08:05 11430522                   /home/lapo/.vtk/libvtkIOImageJava.so
+7f288df83000-7f288df84000 r--p 00048000 08:05 11430522                   /home/lapo/.vtk/libvtkIOImageJava.so
+7f288df84000-7f288df85000 rw-p 00049000 08:05 11430522                   /home/lapo/.vtk/libvtkIOImageJava.so
+7f288df85000-7f288e0a8000 r-xp 00000000 08:05 11430513                   /home/lapo/.vtk/libvtkIOGeometry.so
+7f288e0a8000-7f288e2a8000 ---p 00123000 08:05 11430513                   /home/lapo/.vtk/libvtkIOGeometry.so
+7f288e2a8000-7f288e2ae000 r--p 00123000 08:05 11430513                   /home/lapo/.vtk/libvtkIOGeometry.so
+7f288e2ae000-7f288e2b1000 rw-p 00129000 08:05 11430513                   /home/lapo/.vtk/libvtkIOGeometry.so
+7f288e2b1000-7f288e2e6000 r-xp 00000000 08:05 11430514                   /home/lapo/.vtk/libvtkIOGeometryJava.so
+7f288e2e6000-7f288e4e6000 ---p 00035000 08:05 11430514                   /home/lapo/.vtk/libvtkIOGeometryJava.so
+7f288e4e6000-7f288e4e7000 r--p 00035000 08:05 11430514                   /home/lapo/.vtk/libvtkIOGeometryJava.so
+7f288e4e7000-7f288e4e8000 rw-p 00036000 08:05 11430514                   /home/lapo/.vtk/libvtkIOGeometryJava.so
+7f288e4e8000-7f288e507000 r-xp 00000000 08:05 11413171                   /home/lapo/.vtk/libvtkhdf5_hl.so.8.0.2
+7f288e507000-7f288e707000 ---p 0001f000 08:05 11413171                   /home/lapo/.vtk/libvtkhdf5_hl.so.8.0.2
+7f288e707000-7f288e708000 r--p 0001f000 08:05 11413171                   /home/lapo/.vtk/libvtkhdf5_hl.so.8.0.2
+7f288e708000-7f288e709000 rw-p 00020000 08:05 11413171                   /home/lapo/.vtk/libvtkhdf5_hl.so.8.0.2
+7f288e709000-7f288e71a000 rw-p 00000000 00:00 0 
+7f288e71a000-7f288e7d3000 r-xp 00000000 08:05 11430910                   /home/lapo/.vtk/libvtkNetCDF.so
+7f288e7d3000-7f288e9d2000 ---p 000b9000 08:05 11430910                   /home/lapo/.vtk/libvtkNetCDF.so
+7f288e9d2000-7f288ea20000 r--p 000b8000 08:05 11430910                   /home/lapo/.vtk/libvtkNetCDF.so
+7f288ea20000-7f288ea24000 rw-p 00106000 08:05 11430910                   /home/lapo/.vtk/libvtkNetCDF.so
+7f288ea24000-7f288ea28000 rw-p 00000000 00:00 0 
+7f288ea28000-7f288ea54000 r-xp 00000000 08:05 11413052                   /home/lapo/.vtk/libvtkexpat.so
+7f288ea54000-7f288ec54000 ---p 0002c000 08:05 11413052                   /home/lapo/.vtk/libvtkexpat.so
+7f288ec54000-7f288ec56000 r--p 0002c000 08:05 11413052                   /home/lapo/.vtk/libvtkexpat.so
+7f288ec56000-7f288ec57000 rw-p 0002e000 08:05 11413052                   /home/lapo/.vtk/libvtkexpat.so
+7f288ec57000-7f288ec9f000 r-xp 00000000 08:05 11413051                   /home/lapo/.vtk/libvtkexoIIc.so
+7f288ec9f000-7f288ee9e000 ---p 00048000 08:05 11413051                   /home/lapo/.vtk/libvtkexoIIc.so
+7f288ee9e000-7f288ee9f000 r--p 00047000 08:05 11413051                   /home/lapo/.vtk/libvtkexoIIc.so
+7f288ee9f000-7f288eea0000 rw-p 00048000 08:05 11413051                   /home/lapo/.vtk/libvtkexoIIc.so
+7f288eea0000-7f288eeb6000 r-xp 00000000 08:05 11430902                   /home/lapo/.vtk/libvtkIOXMLParser.so
+7f288eeb6000-7f288f0b5000 ---p 00016000 08:05 11430902                   /home/lapo/.vtk/libvtkIOXMLParser.so
+7f288f0b5000-7f288f0b6000 r--p 00015000 08:05 11430902                   /home/lapo/.vtk/libvtkIOXMLParser.so
+7f288f0b6000-7f288f0b7000 rw-p 00016000 08:05 11430902                   /home/lapo/.vtk/libvtkIOXMLParser.so
+7f288f0b7000-7f288f159000 r-xp 00000000 08:05 11430507                   /home/lapo/.vtk/libvtkIOExodus.so
+7f288f159000-7f288f359000 ---p 000a2000 08:05 11430507                   /home/lapo/.vtk/libvtkIOExodus.so
+7f288f359000-7f288f35c000 r--p 000a2000 08:05 11430507                   /home/lapo/.vtk/libvtkIOExodus.so
+7f288f35c000-7f288f35e000 rw-p 000a5000 08:05 11430507                   /home/lapo/.vtk/libvtkIOExodus.so
+7f288f35e000-7f288f379000 r-xp 00000000 08:05 11430508                   /home/lapo/.vtk/libvtkIOExodusJava.so
+7f288f379000-7f288f578000 ---p 0001b000 08:05 11430508                   /home/lapo/.vtk/libvtkIOExodusJava.so
+7f288f578000-7f288f579000 r--p 0001a000 08:05 11430508                   /home/lapo/.vtk/libvtkIOExodusJava.so
+7f288f579000-7f288f57a000 rw-p 0001b000 08:05 11430508                   /home/lapo/.vtk/libvtkIOExodusJava.so
+7f288f57a000-7f288f5ea000 r-xp 00000000 08:05 11430505                   /home/lapo/.vtk/libvtkIOEnSight.so
+7f288f5ea000-7f288f7e9000 ---p 00070000 08:05 11430505                   /home/lapo/.vtk/libvtkIOEnSight.so
+7f288f7e9000-7f288f7ec000 r--p 0006f000 08:05 11430505                   /home/lapo/.vtk/libvtkIOEnSight.so
+7f288f7ec000-7f288f7ed000 rw-p 00072000 08:05 11430505                   /home/lapo/.vtk/libvtkIOEnSight.so
+7f288f7ed000-7f288f7f6000 r-xp 00000000 08:05 11430506                   /home/lapo/.vtk/libvtkIOEnSightJava.so
+7f288f7f6000-7f288f9f6000 ---p 00009000 08:05 11430506                   /home/lapo/.vtk/libvtkIOEnSightJava.so
+7f288f9f6000-7f288f9f7000 r--p 00009000 08:05 11430506                   /home/lapo/.vtk/libvtkIOEnSightJava.so
+7f288f9f7000-7f288f9f8000 rw-p 0000a000 08:05 11430506                   /home/lapo/.vtk/libvtkIOEnSightJava.so
+7f288f9f8000-7f288fa11000 r-xp 00000000 08:05 11430504                   /home/lapo/.vtk/libvtkIOCoreJava.so
+7f288fa11000-7f288fc11000 ---p 00019000 08:05 11430504                   /home/lapo/.vtk/libvtkIOCoreJava.so
+7f288fc11000-7f288fc12000 r--p 00019000 08:05 11430504                   /home/lapo/.vtk/libvtkIOCoreJava.so
+7f288fc12000-7f288fc13000 rw-p 0001a000 08:05 11430504                   /home/lapo/.vtk/libvtkIOCoreJava.so
+7f288fc13000-7f288ff03000 r-xp 00000000 08:05 11413167                   /home/lapo/.vtk/libvtkhdf5.so.8.0.2
+7f288ff03000-7f2890103000 ---p 002f0000 08:05 11413167                   /home/lapo/.vtk/libvtkhdf5.so.8.0.2
+7f2890103000-7f2890108000 r--p 002f0000 08:05 11413167                   /home/lapo/.vtk/libvtkhdf5.so.8.0.2
+7f2890108000-7f289010e000 rw-p 002f5000 08:05 11413167                   /home/lapo/.vtk/libvtkhdf5.so.8.0.2
+7f289010e000-7f2890110000 rw-p 00000000 00:00 0 
+7f2890110000-7f2890146000 r-xp 00000000 08:05 11430501                   /home/lapo/.vtk/libvtkIOAMR.so
+7f2890146000-7f2890346000 ---p 00036000 08:05 11430501                   /home/lapo/.vtk/libvtkIOAMR.so
+7f2890346000-7f2890348000 r--p 00036000 08:05 11430501                   /home/lapo/.vtk/libvtkIOAMR.so
+7f2890348000-7f2890349000 rw-p 00038000 08:05 11430501                   /home/lapo/.vtk/libvtkIOAMR.so
+7f2890349000-7f2890351000 r-xp 00000000 08:05 11430502                   /home/lapo/.vtk/libvtkIOAMRJava.so
+7f2890351000-7f2890550000 ---p 00008000 08:05 11430502                   /home/lapo/.vtk/libvtkIOAMRJava.so
+7f2890550000-7f2890551000 r--p 00007000 08:05 11430502                   /home/lapo/.vtk/libvtkIOAMRJava.so
+7f2890551000-7f2890552000 rw-p 00008000 08:05 11430502                   /home/lapo/.vtk/libvtkIOAMRJava.so
+7f2890552000-7f2890585000 r-xp 00000000 08:05 11430944                   /home/lapo/.vtk/libvtkverdict.so
+7f2890585000-7f2890784000 ---p 00033000 08:05 11430944                   /home/lapo/.vtk/libvtkverdict.so
+7f2890784000-7f2890785000 r--p 00032000 08:05 11430944                   /home/lapo/.vtk/libvtkverdict.so
+7f2890785000-7f2890786000 rw-p 00033000 08:05 11430944                   /home/lapo/.vtk/libvtkverdict.so
+7f2890786000-7f289078a000 rw-p 00000000 00:00 0 
+7f289078a000-7f28907ac000 r-xp 00000000 08:05 11413151                   /home/lapo/.vtk/libvtkFiltersVerdict.so
+7f28907ac000-7f28909ac000 ---p 00022000 08:05 11413151                   /home/lapo/.vtk/libvtkFiltersVerdict.so
+7f28909ac000-7f28909ae000 r--p 00022000 08:05 11413151                   /home/lapo/.vtk/libvtkFiltersVerdict.so
+7f28909ae000-7f28909af000 rw-p 00024000 08:05 11413151                   /home/lapo/.vtk/libvtkFiltersVerdict.so
+7f28909af000-7f28909c4000 r-xp 00000000 08:05 11413153                   /home/lapo/.vtk/libvtkFiltersVerdictJava.so
+7f28909c4000-7f2890bc3000 ---p 00015000 08:05 11413153                   /home/lapo/.vtk/libvtkFiltersVerdictJava.so
+7f2890bc3000-7f2890bc4000 r--p 00014000 08:05 11413153                   /home/lapo/.vtk/libvtkFiltersVerdictJava.so
+7f2890bc4000-7f2890bc5000 rw-p 00015000 08:05 11413153                   /home/lapo/.vtk/libvtkFiltersVerdictJava.so
+7f2890bc5000-7f2890bcc000 r-xp 00000000 08:05 11413147                   /home/lapo/.vtk/libvtkFiltersTopology.so
+7f2890bcc000-7f2890dcc000 ---p 00007000 08:05 11413147                   /home/lapo/.vtk/libvtkFiltersTopology.so
+7f2890dcc000-7f2890dcd000 r--p 00007000 08:05 11413147                   /home/lapo/.vtk/libvtkFiltersTopology.so
+7f2890dcd000-7f2890dce000 rw-p 00008000 08:05 11413147                   /home/lapo/.vtk/libvtkFiltersTopology.so
+7f2890dce000-7f2890dd0000 r-xp 00000000 08:05 11413149                   /home/lapo/.vtk/libvtkFiltersTopologyJava.so
+7f2890dd0000-7f2890fcf000 ---p 00002000 08:05 11413149                   /home/lapo/.vtk/libvtkFiltersTopologyJava.so
+7f2890fcf000-7f2890fd0000 r--p 00001000 08:05 11413149                   /home/lapo/.vtk/libvtkFiltersTopologyJava.so
+7f2890fd0000-7f2890fd1000 rw-p 00002000 08:05 11413149                   /home/lapo/.vtk/libvtkFiltersTopologyJava.so
+7f2890fd1000-7f2890fe9000 r-xp 00000000 08:05 11413143                   /home/lapo/.vtk/libvtkFiltersTexture.so
+7f2890fe9000-7f28911e9000 ---p 00018000 08:05 11413143                   /home/lapo/.vtk/libvtkFiltersTexture.so
+7f28911e9000-7f28911eb000 r--p 00018000 08:05 11413143                   /home/lapo/.vtk/libvtkFiltersTexture.so
+7f28911eb000-7f28911ec000 rw-p 0001a000 08:05 11413143                   /home/lapo/.vtk/libvtkFiltersTexture.so
+7f28911ec000-7f28911fa000 r-xp 00000000 08:05 11413145                   /home/lapo/.vtk/libvtkFiltersTextureJava.so
+7f28911fa000-7f28913f9000 ---p 0000e000 08:05 11413145                   /home/lapo/.vtk/libvtkFiltersTextureJava.so
+7f28913f9000-7f28913fa000 r--p 0000d000 08:05 11413145                   /home/lapo/.vtk/libvtkFiltersTextureJava.so
+7f28913fa000-7f28913fb000 rw-p 0000e000 08:05 11413145                   /home/lapo/.vtk/libvtkFiltersTextureJava.so
+7f28913fb000-7f289140c000 r-xp 00000000 08:05 11413127                   /home/lapo/.vtk/libvtkFiltersSelection.so
+7f289140c000-7f289160c000 ---p 00011000 08:05 11413127                   /home/lapo/.vtk/libvtkFiltersSelection.so
+7f289160c000-7f289160d000 r--p 00011000 08:05 11413127                   /home/lapo/.vtk/libvtkFiltersSelection.so
+7f289160d000-7f289160e000 rw-p 00012000 08:05 11413127                   /home/lapo/.vtk/libvtkFiltersSelection.so
+7f289160e000-7f2891615000 r-xp 00000000 08:05 11413129                   /home/lapo/.vtk/libvtkFiltersSelectionJava.so
+7f2891615000-7f2891815000 ---p 00007000 08:05 11413129                   /home/lapo/.vtk/libvtkFiltersSelectionJava.so
+7f2891815000-7f2891816000 r--p 00007000 08:05 11413129                   /home/lapo/.vtk/libvtkFiltersSelectionJava.so
+7f2891816000-7f2891817000 rw-p 00008000 08:05 11413129                   /home/lapo/.vtk/libvtkFiltersSelectionJava.so
+7f2891817000-7f2891884000 r-xp 00000000 08:05 11413131                   /home/lapo/.vtk/libvtkFiltersSMP.so
+7f2891884000-7f2891a83000 ---p 0006d000 08:05 11413131                   /home/lapo/.vtk/libvtkFiltersSMP.so
+7f2891a83000-7f2891a85000 r--p 0006c000 08:05 11413131                   /home/lapo/.vtk/libvtkFiltersSMP.so
+7f2891a85000-7f2891a91000 rw-p 0006e000 08:05 11413131                   /home/lapo/.vtk/libvtkFiltersSMP.so
+7f2891a91000-7f2891a99000 r-xp 00000000 08:05 11413133                   /home/lapo/.vtk/libvtkFiltersSMPJava.so
+7f2891a99000-7f2891c99000 ---p 00008000 08:05 11413133                   /home/lapo/.vtk/libvtkFiltersSMPJava.so
+7f2891c99000-7f2891c9a000 r--p 00008000 08:05 11413133                   /home/lapo/.vtk/libvtkFiltersSMPJava.so
+7f2891c9a000-7f2891c9b000 rw-p 00009000 08:05 11413133                   /home/lapo/.vtk/libvtkFiltersSMPJava.so
+7f2891c9b000-7f2891ca7000 r-xp 00000000 08:05 11413123                   /home/lapo/.vtk/libvtkFiltersProgrammable.so
+7f2891ca7000-7f2891ea6000 ---p 0000c000 08:05 11413123                   /home/lapo/.vtk/libvtkFiltersProgrammable.so
+7f2891ea6000-7f2891ea7000 r--p 0000b000 08:05 11413123                   /home/lapo/.vtk/libvtkFiltersProgrammable.so
+7f2891ea7000-7f2891ea8000 rw-p 0000c000 08:05 11413123                   /home/lapo/.vtk/libvtkFiltersProgrammable.so
+7f2891ea8000-7f2891ead000 r-xp 00000000 08:05 11413125                   /home/lapo/.vtk/libvtkFiltersProgrammableJava.so
+7f2891ead000-7f28920ac000 ---p 00005000 08:05 11413125                   /home/lapo/.vtk/libvtkFiltersProgrammableJava.so
+7f28920ac000-7f28920ad000 r--p 00004000 08:05 11413125                   /home/lapo/.vtk/libvtkFiltersProgrammableJava.so
+7f28920ad000-7f28920ae000 rw-p 00005000 08:05 11413125                   /home/lapo/.vtk/libvtkFiltersProgrammableJava.so
+7f28920ae000-7f2892195000 r-xp 00000000 08:05 11413113                   /home/lapo/.vtk/libvtkFiltersPoints.so
+7f2892195000-7f2892394000 ---p 000e7000 08:05 11413113                   /home/lapo/.vtk/libvtkFiltersPoints.so
+7f2892394000-7f289239c000 r--p 000e6000 08:05 11413113                   /home/lapo/.vtk/libvtkFiltersPoints.so
+7f289239c000-7f289239d000 rw-p 000ee000 08:05 11413113                   /home/lapo/.vtk/libvtkFiltersPoints.so
+7f289239d000-7f28923e0000 r-xp 00000000 08:05 11413115                   /home/lapo/.vtk/libvtkFiltersPointsJava.so
+7f28923e0000-7f28925df000 ---p 00043000 08:05 11413115                   /home/lapo/.vtk/libvtkFiltersPointsJava.so
+7f28925df000-7f28925e1000 r--p 00042000 08:05 11413115                   /home/lapo/.vtk/libvtkFiltersPointsJava.so
+7f28925e1000-7f28925e2000 rw-p 00044000 08:05 11413115                   /home/lapo/.vtk/libvtkFiltersPointsJava.so
+7f28925e2000-7f2892621000 r-xp 00000000 08:05 11419758                   /home/lapo/.vtk/libvtkImagingCoreJava.so
+7f2892621000-7f2892821000 ---p 0003f000 08:05 11419758                   /home/lapo/.vtk/libvtkImagingCoreJava.so
+7f2892821000-7f2892822000 r--p 0003f000 08:05 11419758                   /home/lapo/.vtk/libvtkImagingCoreJava.so
+7f2892822000-7f2892823000 rw-p 00040000 08:05 11419758                   /home/lapo/.vtk/libvtkImagingCoreJava.so
+7f2892823000-7f2892838000 r-xp 00000000 08:05 11413097                   /home/lapo/.vtk/libvtkFiltersParallelImaging.so
+7f2892838000-7f2892a38000 ---p 00015000 08:05 11413097                   /home/lapo/.vtk/libvtkFiltersParallelImaging.so
+7f2892a38000-7f2892a3a000 r--p 00015000 08:05 11413097                   /home/lapo/.vtk/libvtkFiltersParallelImaging.so
+7f2892a3a000-7f2892a3b000 rw-p 00017000 08:05 11413097                   /home/lapo/.vtk/libvtkFiltersParallelImaging.so
+7f2892a3b000-7f2892a3f000 r-xp 00000000 08:05 11413099                   /home/lapo/.vtk/libvtkFiltersParallelImagingJava.so
+7f2892a3f000-7f2892c3e000 ---p 00004000 08:05 11413099                   /home/lapo/.vtk/libvtkFiltersParallelImagingJava.so
+7f2892c3e000-7f2892c3f000 r--p 00003000 08:05 11413099                   /home/lapo/.vtk/libvtkFiltersParallelImagingJava.so
+7f2892c3f000-7f2892c40000 rw-p 00004000 08:05 11413099                   /home/lapo/.vtk/libvtkFiltersParallelImagingJava.so
+7f2892c40000-7f2892c94000 r-xp 00000000 08:05 11413137                   /home/lapo/.vtk/libvtkFiltersSourcesJava.so
+7f2892c94000-7f2892e93000 ---p 00054000 08:05 11413137                   /home/lapo/.vtk/libvtkFiltersSourcesJava.so
+7f2892e93000-7f2892e95000 r--p 00053000 08:05 11413137                   /home/lapo/.vtk/libvtkFiltersSourcesJava.so
+7f2892e95000-7f2892e96000 rw-p 00055000 08:05 11413137                   /home/lapo/.vtk/libvtkFiltersSourcesJava.so
+7f2892e96000-7f2892f40000 r-xp 00000000 08:05 11413095                   /home/lapo/.vtk/libvtkFiltersParallel.so
+7f2892f40000-7f2893140000 ---p 000aa000 08:05 11413095                   /home/lapo/.vtk/libvtkFiltersParallel.so
+7f2893140000-7f2893149000 r--p 000aa000 08:05 11413095                   /home/lapo/.vtk/libvtkFiltersParallel.so
+7f2893149000-7f289314b000 rw-p 000b3000 08:05 11413095                   /home/lapo/.vtk/libvtkFiltersParallel.so
+7f289314b000-7f289316f000 r-xp 00000000 08:05 11413101                   /home/lapo/.vtk/libvtkFiltersParallelJava.so
+7f289316f000-7f289336f000 ---p 00024000 08:05 11413101                   /home/lapo/.vtk/libvtkFiltersParallelJava.so
+7f289336f000-7f2893370000 r--p 00024000 08:05 11413101                   /home/lapo/.vtk/libvtkFiltersParallelJava.so
+7f2893370000-7f2893371000 rw-p 00025000 08:05 11413101                   /home/lapo/.vtk/libvtkFiltersParallelJava.so
+7f2893371000-7f28933e1000 r-xp 00000000 08:05 11413091                   /home/lapo/.vtk/libvtkFiltersModeling.so
+7f28933e1000-7f28935e0000 ---p 00070000 08:05 11413091                   /home/lapo/.vtk/libvtkFiltersModeling.so
+7f28935e0000-7f28935e6000 r--p 0006f000 08:05 11413091                   /home/lapo/.vtk/libvtkFiltersModeling.so
+7f28935e6000-7f28935e8000 rw-p 00075000 08:05 11413091                   /home/lapo/.vtk/libvtkFiltersModeling.so
+7f28935e8000-7f2893616000 r-xp 00000000 08:05 11413093                   /home/lapo/.vtk/libvtkFiltersModelingJava.so
+7f2893616000-7f2893816000 ---p 0002e000 08:05 11413093                   /home/lapo/.vtk/libvtkFiltersModelingJava.so
+7f2893816000-7f2893817000 r--p 0002e000 08:05 11413093                   /home/lapo/.vtk/libvtkFiltersModelingJava.so
+7f2893817000-7f2893818000 rw-p 0002f000 08:05 11413093                   /home/lapo/.vtk/libvtkFiltersModelingJava.so
+7f2893818000-7f28938ff000 r-xp 00000000 08:05 11430476                   /home/lapo/.vtk/libvtkImagingGeneral.so
+7f28938ff000-7f2893afe000 ---p 000e7000 08:05 11430476                   /home/lapo/.vtk/libvtkImagingGeneral.so
+7f2893afe000-7f2893b05000 r--p 000e6000 08:05 11430476                   /home/lapo/.vtk/libvtkImagingGeneral.so
+7f2893b05000-7f2893b06000 rw-p 000ed000 08:05 11430476                   /home/lapo/.vtk/libvtkImagingGeneral.so
+7f2893b06000-7f2893b1a000 r-xp 00000000 08:05 11413141                   /home/lapo/.vtk/libvtkFiltersStatisticsJava.so
+7f2893b1a000-7f2893d1a000 ---p 00014000 08:05 11413141                   /home/lapo/.vtk/libvtkFiltersStatisticsJava.so
+7f2893d1a000-7f2893d1b000 r--p 00014000 08:05 11413141                   /home/lapo/.vtk/libvtkFiltersStatisticsJava.so
+7f2893d1b000-7f2893d1c000 rw-p 00015000 08:05 11413141                   /home/lapo/.vtk/libvtkFiltersStatisticsJava.so
+7f2893d1c000-7f2893d36000 r-xp 00000000 08:05 11413087                   /home/lapo/.vtk/libvtkFiltersImaging.so
+7f2893d36000-7f2893f36000 ---p 0001a000 08:05 11413087                   /home/lapo/.vtk/libvtkFiltersImaging.so
+7f2893f36000-7f2893f37000 r--p 0001a000 08:05 11413087                   /home/lapo/.vtk/libvtkFiltersImaging.so
+7f2893f37000-7f2893f38000 rw-p 0001b000 08:05 11413087                   /home/lapo/.vtk/libvtkFiltersImaging.so
+7f2893f38000-7f2893f40000 r-xp 00000000 08:05 11413089                   /home/lapo/.vtk/libvtkFiltersImagingJava.so
+7f2893f40000-7f289413f000 ---p 00008000 08:05 11413089                   /home/lapo/.vtk/libvtkFiltersImagingJava.so
+7f289413f000-7f2894140000 r--p 00007000 08:05 11413089                   /home/lapo/.vtk/libvtkFiltersImagingJava.so
+7f2894140000-7f2894141000 rw-p 00008000 08:05 11413089                   /home/lapo/.vtk/libvtkFiltersImagingJava.so
+7f2894141000-7f2894193000 r-xp 00000000 08:05 11413083                   /home/lapo/.vtk/libvtkFiltersHyperTree.so
+7f2894193000-7f2894393000 ---p 00052000 08:05 11413083                   /home/lapo/.vtk/libvtkFiltersHyperTree.so
+7f2894393000-7f2894397000 r--p 00052000 08:05 11413083                   /home/lapo/.vtk/libvtkFiltersHyperTree.so
+7f2894397000-7f2894398000 rw-p 00056000 08:05 11413083                   /home/lapo/.vtk/libvtkFiltersHyperTree.so
+7f2894398000-7f28943b0000 r-xp 00000000 08:05 11413085                   /home/lapo/.vtk/libvtkFiltersHyperTreeJava.so
+7f28943b0000-7f28945af000 ---p 00018000 08:05 11413085                   /home/lapo/.vtk/libvtkFiltersHyperTreeJava.so
+7f28945af000-7f28945b0000 r--p 00017000 08:05 11413085                   /home/lapo/.vtk/libvtkFiltersHyperTreeJava.so
+7f28945b0000-7f28945b1000 rw-p 00018000 08:05 11413085                   /home/lapo/.vtk/libvtkFiltersHyperTreeJava.so
+7f28945b1000-7f28947af000 r-xp 00000000 08:05 11430923                   /home/lapo/.vtk/libvtkRenderingCore.so
+7f28947af000-7f28949af000 ---p 001fe000 08:05 11430923                   /home/lapo/.vtk/libvtkRenderingCore.so
+7f28949af000-7f28949c5000 r--p 001fe000 08:05 11430923                   /home/lapo/.vtk/libvtkRenderingCore.so
+7f28949c5000-7f28949c9000 rw-p 00214000 08:05 11430923                   /home/lapo/.vtk/libvtkRenderingCore.so
+7f28949c9000-7f2894a0f000 r-xp 00000000 08:05 11430485                   /home/lapo/.vtk/libvtkImagingSources.so
+7f2894a0f000-7f2894c0e000 ---p 00046000 08:05 11430485                   /home/lapo/.vtk/libvtkImagingSources.so
+7f2894c0e000-7f2894c10000 r--p 00045000 08:05 11430485                   /home/lapo/.vtk/libvtkImagingSources.so
+7f2894c10000-7f2894c11000 rw-p 00047000 08:05 11430485                   /home/lapo/.vtk/libvtkImagingSources.so
+7f2894c11000-7f2894cf5000 r-xp 00000000 08:05 11413079                   /home/lapo/.vtk/libvtkFiltersHybrid.so
+7f2894cf5000-7f2894ef5000 ---p 000e4000 08:05 11413079                   /home/lapo/.vtk/libvtkFiltersHybrid.so
+7f2894ef5000-7f2894efb000 r--p 000e4000 08:05 11413079                   /home/lapo/.vtk/libvtkFiltersHybrid.so
+7f2894efb000-7f2894efd000 rw-p 000ea000 08:05 11413079                   /home/lapo/.vtk/libvtkFiltersHybrid.so
+7f2894efd000-7f2894f2b000 r-xp 00000000 08:05 11413081                   /home/lapo/.vtk/libvtkFiltersHybridJava.so
+7f2894f2b000-7f289512b000 ---p 0002e000 08:05 11413081                   /home/lapo/.vtk/libvtkFiltersHybridJava.so
+7f289512b000-7f289512c000 r--p 0002e000 08:05 11413081                   /home/lapo/.vtk/libvtkFiltersHybridJava.so
+7f289512c000-7f289512d000 rw-p 0002f000 08:05 11413081                   /home/lapo/.vtk/libvtkFiltersHybridJava.so
+7f289512d000-7f2895152000 r-xp 00000000 08:05 11413077                   /home/lapo/.vtk/libvtkFiltersGeometryJava.so
+7f2895152000-7f2895352000 ---p 00025000 08:05 11413077                   /home/lapo/.vtk/libvtkFiltersGeometryJava.so
+7f2895352000-7f2895353000 r--p 00025000 08:05 11413077                   /home/lapo/.vtk/libvtkFiltersGeometryJava.so
+7f2895353000-7f2895354000 rw-p 00026000 08:05 11413077                   /home/lapo/.vtk/libvtkFiltersGeometryJava.so
+7f2895354000-7f2895384000 r-xp 00000000 08:05 11413071                   /home/lapo/.vtk/libvtkFiltersGeneric.so
+7f2895384000-7f2895583000 ---p 00030000 08:05 11413071                   /home/lapo/.vtk/libvtkFiltersGeneric.so
+7f2895583000-7f2895586000 r--p 0002f000 08:05 11413071                   /home/lapo/.vtk/libvtkFiltersGeneric.so
+7f2895586000-7f2895587000 rw-p 00032000 08:05 11413071                   /home/lapo/.vtk/libvtkFiltersGeneric.so
+7f2895587000-7f28955a2000 r-xp 00000000 08:05 11413073                   /home/lapo/.vtk/libvtkFiltersGenericJava.so
+7f28955a2000-7f28957a1000 ---p 0001b000 08:05 11413073                   /home/lapo/.vtk/libvtkFiltersGenericJava.so
+7f28957a1000-7f28957a2000 r--p 0001a000 08:05 11413073                   /home/lapo/.vtk/libvtkFiltersGenericJava.so
+7f28957a2000-7f28957a3000 rw-p 0001b000 08:05 11413073                   /home/lapo/.vtk/libvtkFiltersGenericJava.so
+7f28957a3000-7f2895845000 r-xp 00000000 08:05 11413135                   /home/lapo/.vtk/libvtkFiltersSources.so
+7f2895845000-7f2895a45000 ---p 000a2000 08:05 11413135                   /home/lapo/.vtk/libvtkFiltersSources.so
+7f2895a45000-7f2895a4d000 r--p 000a2000 08:05 11413135                   /home/lapo/.vtk/libvtkFiltersSources.so
+7f2895a4d000-7f2895a4f000 rw-p 000aa000 08:05 11413135                   /home/lapo/.vtk/libvtkFiltersSources.so
+7f2895a4f000-7f2895ad2000 r-xp 00000000 08:05 11413075                   /home/lapo/.vtk/libvtkFiltersGeometry.so
+7f2895ad2000-7f2895cd1000 ---p 00083000 08:05 11413075                   /home/lapo/.vtk/libvtkFiltersGeometry.so
+7f2895cd1000-7f2895cd6000 r--p 00082000 08:05 11413075                   /home/lapo/.vtk/libvtkFiltersGeometry.so
+7f2895cd6000-7f2895cd7000 rw-p 00087000 08:05 11413075                   /home/lapo/.vtk/libvtkFiltersGeometry.so
+7f2895cd7000-7f2895d51000 r-xp 00000000 08:05 11413063                   /home/lapo/.vtk/libvtkFiltersFlowPaths.so
+7f2895d51000-7f2895f51000 ---p 0007a000 08:05 11413063                   /home/lapo/.vtk/libvtkFiltersFlowPaths.so
+7f2895f51000-7f2895f55000 r--p 0007a000 08:05 11413063                   /home/lapo/.vtk/libvtkFiltersFlowPaths.so
+7f2895f55000-7f2895f56000 rw-p 0007e000 08:05 11413063                   /home/lapo/.vtk/libvtkFiltersFlowPaths.so
+7f2895f56000-7f2895f78000 r-xp 00000000 08:05 11413065                   /home/lapo/.vtk/libvtkFiltersFlowPathsJava.so
+7f2895f78000-7f2896177000 ---p 00022000 08:05 11413065                   /home/lapo/.vtk/libvtkFiltersFlowPathsJava.so
+7f2896177000-7f2896178000 r--p 00021000 08:05 11413065                   /home/lapo/.vtk/libvtkFiltersFlowPathsJava.so
+7f2896178000-7f2896179000 rw-p 00022000 08:05 11413065                   /home/lapo/.vtk/libvtkFiltersFlowPathsJava.so
+7f2896179000-7f28963fa000 r-xp 00000000 08:05 11413177                   /home/lapo/.vtk/libvtkImagingCore.so
+7f28963fa000-7f28965f9000 ---p 00281000 08:05 11413177                   /home/lapo/.vtk/libvtkImagingCore.so
+7f28965f9000-7f2896603000 r--p 00280000 08:05 11413177                   /home/lapo/.vtk/libvtkImagingCore.so
+7f2896603000-7f2896604000 rw-p 0028a000 08:05 11413177                   /home/lapo/.vtk/libvtkImagingCore.so
+7f2896604000-7f2896605000 rw-p 00000000 00:00 0 
+7f2896605000-7f2896627000 r-xp 00000000 08:05 11421264                   /home/lapo/.vtk/libvtkImagingFourier.so
+7f2896627000-7f2896826000 ---p 00022000 08:05 11421264                   /home/lapo/.vtk/libvtkImagingFourier.so
+7f2896826000-7f2896829000 r--p 00021000 08:05 11421264                   /home/lapo/.vtk/libvtkImagingFourier.so
+7f2896829000-7f289682a000 rw-p 00024000 08:05 11421264                   /home/lapo/.vtk/libvtkImagingFourier.so
+7f289682a000-7f289684d000 r-xp 00000000 08:05 11406968                   /home/lapo/.vtk/libvtkalglib.so
+7f289684d000-7f2896a4d000 ---p 00023000 08:05 11406968                   /home/lapo/.vtk/libvtkalglib.so
+7f2896a4d000-7f2896a4e000 r--p 00023000 08:05 11406968                   /home/lapo/.vtk/libvtkalglib.so
+7f2896a4e000-7f2896a4f000 rw-p 00024000 08:05 11406968                   /home/lapo/.vtk/libvtkalglib.so
+7f2896a4f000-7f2896adc000 r-xp 00000000 08:05 11413139                   /home/lapo/.vtk/libvtkFiltersStatistics.so
+7f2896adc000-7f2896cdc000 ---p 0008d000 08:05 11413139                   /home/lapo/.vtk/libvtkFiltersStatistics.so
+7f2896cdc000-7f2896ce0000 r--p 0008d000 08:05 11413139                   /home/lapo/.vtk/libvtkFiltersStatistics.so
+7f2896ce0000-7f2896ce1000 rw-p 00091000 08:05 11413139                   /home/lapo/.vtk/libvtkFiltersStatistics.so
+7f2896ce1000-7f2896f4b000 r-xp 00000000 08:05 11413067                   /home/lapo/.vtk/libvtkFiltersGeneral.so
+7f2896f4b000-7f289714b000 ---p 0026a000 08:05 11413067                   /home/lapo/.vtk/libvtkFiltersGeneral.so
+7f289714b000-7f2897161000 r--p 0026a000 08:05 11413067                   /home/lapo/.vtk/libvtkFiltersGeneral.so
+7f2897161000-7f2897173000 rw-p 00280000 08:05 11413067                   /home/lapo/.vtk/libvtkFiltersGeneral.so
+7f2897173000-7f2897174000 rw-p 00000000 00:00 0 
+7f2897174000-7f2897216000 r-xp 00000000 08:05 11413069                   /home/lapo/.vtk/libvtkFiltersGeneralJava.so
+7f2897216000-7f2897416000 ---p 000a2000 08:05 11413069                   /home/lapo/.vtk/libvtkFiltersGeneralJava.so
+7f2897416000-7f2897419000 r--p 000a2000 08:05 11413069                   /home/lapo/.vtk/libvtkFiltersGeneralJava.so
+7f2897419000-7f289741a000 rw-p 000a5000 08:05 11413069                   /home/lapo/.vtk/libvtkFiltersGeneralJava.so
+7f289741a000-7f28974e5000 r-xp 00000000 08:05 11413059                   /home/lapo/.vtk/libvtkFiltersExtraction.so
+7f28974e5000-7f28976e4000 ---p 000cb000 08:05 11413059                   /home/lapo/.vtk/libvtkFiltersExtraction.so
+7f28976e4000-7f28976ea000 r--p 000ca000 08:05 11413059                   /home/lapo/.vtk/libvtkFiltersExtraction.so
+7f28976ea000-7f28976ec000 rw-p 000d0000 08:05 11413059                   /home/lapo/.vtk/libvtkFiltersExtraction.so
+7f28976ec000-7f289770f000 r-xp 00000000 08:05 11413061                   /home/lapo/.vtk/libvtkFiltersExtractionJava.so
+7f289770f000-7f289790e000 ---p 00023000 08:05 11413061                   /home/lapo/.vtk/libvtkFiltersExtractionJava.so
+7f289790e000-7f289790f000 r--p 00022000 08:05 11413061                   /home/lapo/.vtk/libvtkFiltersExtractionJava.so
+7f289790f000-7f2897910000 rw-p 00023000 08:05 11413061                   /home/lapo/.vtk/libvtkFiltersExtractionJava.so
+7f2897910000-7f28979c9000 r-xp 00000000 08:05 11413057                   /home/lapo/.vtk/libvtkFiltersCoreJava.so
+7f28979c9000-7f2897bc9000 ---p 000b9000 08:05 11413057                   /home/lapo/.vtk/libvtkFiltersCoreJava.so
+7f2897bc9000-7f2897bcc000 r--p 000b9000 08:05 11413057                   /home/lapo/.vtk/libvtkFiltersCoreJava.so
+7f2897bcc000-7f2897bcd000 rw-p 000bc000 08:05 11413057                   /home/lapo/.vtk/libvtkFiltersCoreJava.so
+7f2897bcd000-7f2897be6000 r-xp 00000000 08:05 11430953                   /home/lapo/.vtk/libvtkzlib.so
+7f2897be6000-7f2897de6000 ---p 00019000 08:05 11430953                   /home/lapo/.vtk/libvtkzlib.so
+7f2897de6000-7f2897de7000 r--p 00019000 08:05 11430953                   /home/lapo/.vtk/libvtkzlib.so
+7f2897de7000-7f2897de8000 rw-p 0001a000 08:05 11430953                   /home/lapo/.vtk/libvtkzlib.so
+7f2897de8000-7f2897dff000 r-xp 00000000 08:05 11430908                   /home/lapo/.vtk/libvtklz4.so
+7f2897dff000-7f2897ffe000 ---p 00017000 08:05 11430908                   /home/lapo/.vtk/libvtklz4.so
+7f2897ffe000-7f2897fff000 r--p 00016000 08:05 11430908                   /home/lapo/.vtk/libvtklz4.so
+7f2897fff000-7f2898000000 rw-p 00017000 08:05 11430908                   /home/lapo/.vtk/libvtklz4.so
+7f2898000000-7f2898021000 rw-p 00000000 00:00 0 
+7f2898021000-7f289c000000 ---p 00000000 00:00 0 
+7f289c074000-7f289c0da000 r-xp 00000000 08:05 11430503                   /home/lapo/.vtk/libvtkIOCore.so
+7f289c0da000-7f289c2d9000 ---p 00066000 08:05 11430503                   /home/lapo/.vtk/libvtkIOCore.so
+7f289c2d9000-7f289c2de000 r--p 00065000 08:05 11430503                   /home/lapo/.vtk/libvtkIOCore.so
+7f289c2de000-7f289c2df000 rw-p 0006a000 08:05 11430503                   /home/lapo/.vtk/libvtkIOCore.so
+7f289c2df000-7f289c38b000 r-xp 00000000 08:05 11430878                   /home/lapo/.vtk/libvtkIOLegacy.so
+7f289c38b000-7f289c58a000 ---p 000ac000 08:05 11430878                   /home/lapo/.vtk/libvtkIOLegacy.so
+7f289c58a000-7f289c592000 r--p 000ab000 08:05 11430878                   /home/lapo/.vtk/libvtkIOLegacy.so
+7f289c592000-7f289c594000 rw-p 000b3000 08:05 11430878                   /home/lapo/.vtk/libvtkIOLegacy.so
+7f289c594000-7f289c5eb000 r-xp 00000000 08:05 11430913                   /home/lapo/.vtk/libvtkParallelCore.so
+7f289c5eb000-7f289c7ea000 ---p 00057000 08:05 11430913                   /home/lapo/.vtk/libvtkParallelCore.so
+7f289c7ea000-7f289c7ec000 r--p 00056000 08:05 11430913                   /home/lapo/.vtk/libvtkParallelCore.so
+7f289c7ec000-7f289c7ed000 rw-p 00058000 08:05 11430913                   /home/lapo/.vtk/libvtkParallelCore.so
+7f289c7ed000-7f289cc6d000 r-xp 00000000 08:05 11413055                   /home/lapo/.vtk/libvtkFiltersCore.so
+7f289cc6d000-7f289ce6c000 ---p 00480000 08:05 11413055                   /home/lapo/.vtk/libvtkFiltersCore.so
+7f289ce6c000-7f289ce7f000 r--p 0047f000 08:05 11413055                   /home/lapo/.vtk/libvtkFiltersCore.so
+7f289ce7f000-7f289ce99000 rw-p 00492000 08:05 11413055                   /home/lapo/.vtk/libvtkFiltersCore.so
+7f289ce99000-7f289cec2000 r-xp 00000000 08:05 11413053                   /home/lapo/.vtk/libvtkFiltersAMR.so
+7f289cec2000-7f289d0c1000 ---p 00029000 08:05 11413053                   /home/lapo/.vtk/libvtkFiltersAMR.so
+7f289d0c1000-7f289d0c3000 r--p 00028000 08:05 11413053                   /home/lapo/.vtk/libvtkFiltersAMR.so
+7f289d0c3000-7f289d0c4000 rw-p 0002a000 08:05 11413053                   /home/lapo/.vtk/libvtkFiltersAMR.so
+7f289d0c4000-7f289d0d0000 r-xp 00000000 08:05 11413054                   /home/lapo/.vtk/libvtkFiltersAMRJava.so
+7f289d0d0000-7f289d2cf000 ---p 0000c000 08:05 11413054                   /home/lapo/.vtk/libvtkFiltersAMRJava.so
+7f289d2cf000-7f289d2d0000 r--p 0000b000 08:05 11413054                   /home/lapo/.vtk/libvtkFiltersAMRJava.so
+7f289d2d0000-7f289d2d1000 rw-p 0000c000 08:05 11413054                   /home/lapo/.vtk/libvtkFiltersAMRJava.so
+7f289d2d1000-7f289d2d7000 r-xp 00000000 08:05 11413043                   /home/lapo/.vtk/libvtkCommonSystemJava.so
+7f289d2d7000-7f289d4d7000 ---p 00006000 08:05 11413043                   /home/lapo/.vtk/libvtkCommonSystemJava.so
+7f289d4d7000-7f289d4d8000 r--p 00006000 08:05 11413043                   /home/lapo/.vtk/libvtkCommonSystemJava.so
+7f289d4d8000-7f289d4d9000 rw-p 00007000 08:05 11413043                   /home/lapo/.vtk/libvtkCommonSystemJava.so
+7f289d4d9000-7f289d4df000 r-xp 00000000 08:05 11413041                   /home/lapo/.vtk/libvtkCommonMiscJava.so
+7f289d4df000-7f289d6de000 ---p 00006000 08:05 11413041                   /home/lapo/.vtk/libvtkCommonMiscJava.so
+7f289d6de000-7f289d6df000 r--p 00005000 08:05 11413041                   /home/lapo/.vtk/libvtkCommonMiscJava.so
+7f289d6df000-7f289d6e0000 rw-p 00006000 08:05 11413041                   /home/lapo/.vtk/libvtkCommonMiscJava.so
+7f289d6e0000-7f289d787000 r-xp 00000000 08:05 11413036                   /home/lapo/.vtk/libvtkCommonExecutionModel.so
+7f289d787000-7f289d986000 ---p 000a7000 08:05 11413036                   /home/lapo/.vtk/libvtkCommonExecutionModel.so
+7f289d986000-7f289d990000 r--p 000a6000 08:05 11413036                   /home/lapo/.vtk/libvtkCommonExecutionModel.so
+7f289d990000-7f289d992000 rw-p 000b0000 08:05 11413036                   /home/lapo/.vtk/libvtkCommonExecutionModel.so
+7f289d992000-7f289d9cc000 r-xp 00000000 08:05 11413037                   /home/lapo/.vtk/libvtkCommonExecutionModelJava.so
+7f289d9cc000-7f289dbcb000 ---p 0003a000 08:05 11413037                   /home/lapo/.vtk/libvtkCommonExecutionModelJava.so
+7f289dbcb000-7f289dbcc000 r--p 00039000 08:05 11413037                   /home/lapo/.vtk/libvtkCommonExecutionModelJava.so
+7f289dbcc000-7f289dbcd000 rw-p 0003a000 08:05 11413037                   /home/lapo/.vtk/libvtkCommonExecutionModelJava.so
+7f289dbcd000-7f289dbed000 r-xp 00000000 08:05 11413038                   /home/lapo/.vtk/libvtkCommonMath.so
+7f289dbed000-7f289dded000 ---p 00020000 08:05 11413038                   /home/lapo/.vtk/libvtkCommonMath.so
+7f289dded000-7f289ddee000 r--p 00020000 08:05 11413038                   /home/lapo/.vtk/libvtkCommonMath.so
+7f289ddee000-7f289ddef000 rw-p 00021000 08:05 11413038                   /home/lapo/.vtk/libvtkCommonMath.so
+7f289ddef000-7f289de02000 r-xp 00000000 08:05 11413042                   /home/lapo/.vtk/libvtkCommonSystem.so
+7f289de02000-7f289e002000 ---p 00013000 08:05 11413042                   /home/lapo/.vtk/libvtkCommonSystem.so
+7f289e002000-7f289e003000 r--p 00013000 08:05 11413042                   /home/lapo/.vtk/libvtkCommonSystem.so
+7f289e003000-7f289e004000 rw-p 00014000 08:05 11413042                   /home/lapo/.vtk/libvtkCommonSystem.so
+7f289e004000-7f289e005000 rw-p 00000000 00:00 0 
+7f289e005000-7f289e01e000 r-xp 00000000 08:05 11413040                   /home/lapo/.vtk/libvtkCommonMisc.so
+7f289e01e000-7f289e21d000 ---p 00019000 08:05 11413040                   /home/lapo/.vtk/libvtkCommonMisc.so
+7f289e21d000-7f289e21e000 r--p 00018000 08:05 11413040                   /home/lapo/.vtk/libvtkCommonMisc.so
+7f289e21e000-7f289e21f000 rw-p 00019000 08:05 11413040                   /home/lapo/.vtk/libvtkCommonMisc.so
+7f289e21f000-7f289e24d000 r-xp 00000000 08:05 11413044                   /home/lapo/.vtk/libvtkCommonTransforms.so
+7f289e24d000-7f289e44d000 ---p 0002e000 08:05 11413044                   /home/lapo/.vtk/libvtkCommonTransforms.so
+7f289e44d000-7f289e44f000 r--p 0002e000 08:05 11413044                   /home/lapo/.vtk/libvtkCommonTransforms.so
+7f289e44f000-7f289e450000 rw-p 00030000 08:05 11413044                   /home/lapo/.vtk/libvtkCommonTransforms.so
+7f289e450000-7f289e45f000 r-xp 00000000 08:05 11413039                   /home/lapo/.vtk/libvtkCommonMathJava.so
+7f289e45f000-7f289e65f000 ---p 0000f000 08:05 11413039                   /home/lapo/.vtk/libvtkCommonMathJava.so
+7f289e65f000-7f289e660000 r--p 0000f000 08:05 11413039                   /home/lapo/.vtk/libvtkCommonMathJava.so
+7f289e660000-7f289e661000 rw-p 00010000 08:05 11413039                   /home/lapo/.vtk/libvtkCommonMathJava.so
+7f289e661000-7f289e678000 r-xp 00000000 08:05 11413045                   /home/lapo/.vtk/libvtkCommonTransformsJava.so
+7f289e678000-7f289e877000 ---p 00017000 08:05 11413045                   /home/lapo/.vtk/libvtkCommonTransformsJava.so
+7f289e877000-7f289e878000 r--p 00016000 08:05 11413045                   /home/lapo/.vtk/libvtkCommonTransformsJava.so
+7f289e878000-7f289e879000 rw-p 00017000 08:05 11413045                   /home/lapo/.vtk/libvtkCommonTransformsJava.so
+7f289e879000-7f289ec46000 r-xp 00000000 08:05 11413034                   /home/lapo/.vtk/libvtkCommonDataModel.so
+7f289ec46000-7f289ee45000 ---p 003cd000 08:05 11413034                   /home/lapo/.vtk/libvtkCommonDataModel.so
+7f289ee45000-7f289ee5e000 r--p 003cc000 08:05 11413034                   /home/lapo/.vtk/libvtkCommonDataModel.so
+7f289ee5e000-7f289ee6e000 rw-p 003e5000 08:05 11413034                   /home/lapo/.vtk/libvtkCommonDataModel.so
+7f289ee6e000-7f289efa7000 r-xp 00000000 08:05 11413035                   /home/lapo/.vtk/libvtkCommonDataModelJava.so
+7f289efa7000-7f289f1a6000 ---p 00139000 08:05 11413035                   /home/lapo/.vtk/libvtkCommonDataModelJava.so
+7f289f1a6000-7f289f1a9000 r--p 00138000 08:05 11413035                   /home/lapo/.vtk/libvtkCommonDataModelJava.so
+7f289f1a9000-7f289f1ac000 rw-p 0013b000 08:05 11413035                   /home/lapo/.vtk/libvtkCommonDataModelJava.so
+7f289f1ac000-7f289f1dc000 r-xp 00000000 08:05 11408433                   /home/lapo/.vtk/libvtkCommonComputationalGeometry.so
+7f289f1dc000-7f289f3dc000 ---p 00030000 08:05 11408433                   /home/lapo/.vtk/libvtkCommonComputationalGeometry.so
+7f289f3dc000-7f289f3e1000 r--p 00030000 08:05 11408433                   /home/lapo/.vtk/libvtkCommonComputationalGeometry.so
+7f289f3e1000-7f289f3e2000 rw-p 00035000 08:05 11408433                   /home/lapo/.vtk/libvtkCommonComputationalGeometry.so
+7f289f3e2000-7f289f406000 r-xp 00000000 08:05 11412830                   /home/lapo/.vtk/libvtkCommonComputationalGeometryJava.so
+7f289f406000-7f289f605000 ---p 00024000 08:05 11412830                   /home/lapo/.vtk/libvtkCommonComputationalGeometryJava.so
+7f289f605000-7f289f606000 r--p 00023000 08:05 11412830                   /home/lapo/.vtk/libvtkCommonComputationalGeometryJava.so
+7f289f606000-7f289f607000 rw-p 00024000 08:05 11412830                   /home/lapo/.vtk/libvtkCommonComputationalGeometryJava.so
+7f289f607000-7f289f623000 r-xp 00000000 08:05 11408425                   /home/lapo/.vtk/libvtkCommonColor.so
+7f289f623000-7f289f822000 ---p 0001c000 08:05 11408425                   /home/lapo/.vtk/libvtkCommonColor.so
+7f289f822000-7f289f823000 r--p 0001b000 08:05 11408425                   /home/lapo/.vtk/libvtkCommonColor.so
+7f289f823000-7f289f824000 rw-p 0001c000 08:05 11408425                   /home/lapo/.vtk/libvtkCommonColor.so
+7f289f824000-7f289f828000 r-xp 00000000 08:05 11408428                   /home/lapo/.vtk/libvtkCommonColorJava.so
+7f289f828000-7f289fa27000 ---p 00004000 08:05 11408428                   /home/lapo/.vtk/libvtkCommonColorJava.so
+7f289fa27000-7f289fa28000 r--p 00003000 08:05 11408428                   /home/lapo/.vtk/libvtkCommonColorJava.so
+7f289fa28000-7f289fa29000 rw-p 00004000 08:05 11408428                   /home/lapo/.vtk/libvtkCommonColorJava.so
+7f289fa29000-7f289fa74000 r-xp 00000000 08:05 11430942                   /home/lapo/.vtk/libvtksys.so
+7f289fa74000-7f289fc74000 ---p 0004b000 08:05 11430942                   /home/lapo/.vtk/libvtksys.so
+7f289fc74000-7f289fc75000 r--p 0004b000 08:05 11430942                   /home/lapo/.vtk/libvtksys.so
+7f289fc75000-7f289fc76000 rw-p 0004c000 08:05 11430942                   /home/lapo/.vtk/libvtksys.so
+7f289fc76000-7f289fc77000 rw-p 00000000 00:00 0 
+7f289fc77000-7f289fdf0000 r-xp 00000000 08:05 11279335                   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.25
+7f289fdf0000-7f289fff0000 ---p 00179000 08:05 11279335                   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.25
+7f289fff0000-7f289fffa000 r--p 00179000 08:05 11279335                   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.25
+7f289fffa000-7f289fffc000 rw-p 00183000 08:05 11279335                   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.25
+7f289fffc000-7f28a0000000 rw-p 00000000 00:00 0 
+7f28a0000000-7f28a0021000 rw-p 00000000 00:00 0 
+7f28a0021000-7f28a4000000 ---p 00000000 00:00 0 
+7f28a4000000-7f28a40b7000 rw-p 00000000 00:00 0 
+7f28a40b7000-7f28a8000000 ---p 00000000 00:00 0 
+7f28a8000000-7f28a8021000 rw-p 00000000 00:00 0 
+7f28a8021000-7f28ac000000 ---p 00000000 00:00 0 
+7f28ac000000-7f28ac021000 rw-p 00000000 00:00 0 
+7f28ac021000-7f28b0000000 ---p 00000000 00:00 0 
+7f28b0000000-7f28b0021000 rw-p 00000000 00:00 0 
+7f28b0021000-7f28b4000000 ---p 00000000 00:00 0 
+7f28b4000000-7f28b4021000 rw-p 00000000 00:00 0 
+7f28b4021000-7f28b8000000 ---p 00000000 00:00 0 
+7f28b8000000-7f28b8774000 rw-p 00000000 00:00 0 
+7f28b8774000-7f28bc000000 ---p 00000000 00:00 0 
+7f28bc000000-7f28bc021000 rw-p 00000000 00:00 0 
+7f28bc021000-7f28c0000000 ---p 00000000 00:00 0 
+7f28c0000000-7f28c0037000 rw-p 00000000 00:00 0 
+7f28c0037000-7f28c4000000 ---p 00000000 00:00 0 
+7f28c4000000-7f28c4021000 rw-p 00000000 00:00 0 
+7f28c4021000-7f28c8000000 ---p 00000000 00:00 0 
+7f28c8000000-7f28c8021000 rw-p 00000000 00:00 0 
+7f28c8021000-7f28cc000000 ---p 00000000 00:00 0 
+7f28cc000000-7f28cc021000 rw-p 00000000 00:00 0 
+7f28cc021000-7f28d0000000 ---p 00000000 00:00 0 
+7f28d0000000-7f28d0021000 rw-p 00000000 00:00 0 
+7f28d0021000-7f28d4000000 ---p 00000000 00:00 0 
+7f28d4000000-7f28d4021000 rw-p 00000000 00:00 0 
+7f28d4021000-7f28d8000000 ---p 00000000 00:00 0 
+7f28d8014000-7f28d802b000 r-xp 00000000 08:05 15991088                   /lib/x86_64-linux-gnu/libgcc_s.so.1
+7f28d802b000-7f28d822a000 ---p 00017000 08:05 15991088                   /lib/x86_64-linux-gnu/libgcc_s.so.1
+7f28d822a000-7f28d822b000 r--p 00016000 08:05 15991088                   /lib/x86_64-linux-gnu/libgcc_s.so.1
+7f28d822b000-7f28d822c000 rw-p 00017000 08:05 15991088                   /lib/x86_64-linux-gnu/libgcc_s.so.1
+7f28d822c000-7f28d860c000 r-xp 00000000 08:05 11413032                   /home/lapo/.vtk/libvtkCommonCore.so
+7f28d860c000-7f28d880c000 ---p 003e0000 08:05 11413032                   /home/lapo/.vtk/libvtkCommonCore.so
+7f28d880c000-7f28d882a000 r--p 003e0000 08:05 11413032                   /home/lapo/.vtk/libvtkCommonCore.so
+7f28d882a000-7f28d8831000 rw-p 003fe000 08:05 11413032                   /home/lapo/.vtk/libvtkCommonCore.so
+7f28d8831000-7f28d8832000 rw-p 00000000 00:00 0 
+7f28d8832000-7f28d8838000 r-xp 00000000 08:05 11430951                   /home/lapo/.vtk/libvtkWrappingJava.so
+7f28d8838000-7f28d8a37000 ---p 00006000 08:05 11430951                   /home/lapo/.vtk/libvtkWrappingJava.so
+7f28d8a37000-7f28d8a38000 r--p 00005000 08:05 11430951                   /home/lapo/.vtk/libvtkWrappingJava.so
+7f28d8a38000-7f28d8a39000 rw-p 00006000 08:05 11430951                   /home/lapo/.vtk/libvtkWrappingJava.so
+7f28d8a39000-7f28d8abd000 r-xp 00000000 08:05 11413033                   /home/lapo/.vtk/libvtkCommonCoreJava.so
+7f28d8abd000-7f28d8cbd000 ---p 00084000 08:05 11413033                   /home/lapo/.vtk/libvtkCommonCoreJava.so
+7f28d8cbd000-7f28d8cbe000 r--p 00084000 08:05 11413033                   /home/lapo/.vtk/libvtkCommonCoreJava.so
+7f28d8cbe000-7f28d8cc0000 rw-p 00085000 08:05 11413033                   /home/lapo/.vtk/libvtkCommonCoreJava.so
+7f28d8cc0000-7f28d8ec0000 rw-p 00000000 00:00 0 
+7f28d8fac000-7f28d8fb0000 ---p 00000000 00:00 0 
+7f28d8fb0000-7f28d92ad000 rw-p 00000000 00:00 0 
+7f28d92ad000-7f28d94ad000 rw-p 00000000 00:00 0 
+7f28d94ad000-7f28d96ad000 rw-p 00000000 00:00 0 
+7f28d96ad000-7f28d96b1000 ---p 00000000 00:00 0 
+7f28d96b1000-7f28d97ae000 rw-p 00000000 00:00 0 
+7f28d97ae000-7f28d97b2000 ---p 00000000 00:00 0 
+7f28d97b2000-7f28d98af000 rw-p 00000000 00:00 0 
+7f28d98f3000-7f28d98f7000 ---p 00000000 00:00 0 
+7f28d98f7000-7f28d9bf4000 rw-p 00000000 00:00 0 
+7f28d9bf4000-7f28d9de0000 rw-p 00000000 00:00 0 
+7f28d9de0000-7f28d9df4000 ---p 00000000 00:00 0 
+7f28d9df4000-7f28d9ff4000 rw-p 00000000 00:00 0 
+7f28d9ff4000-7f28d9ff8000 ---p 00000000 00:00 0 
+7f28d9ff8000-7f28da0f5000 rw-p 00000000 00:00 0 
+7f28da0f5000-7f28da0f6000 ---p 00000000 00:00 0 
+7f28da0f6000-7f28da1f7000 rw-p 00000000 00:00 0 
+7f28da1f7000-7f28da1f8000 ---p 00000000 00:00 0 
+7f28da1f8000-7f28da2f9000 rw-p 00000000 00:00 0 
+7f28da2f9000-7f28da2fa000 ---p 00000000 00:00 0 
+7f28da2fa000-7f28da3fb000 rw-p 00000000 00:00 0 
+7f28da3fb000-7f28da3fc000 ---p 00000000 00:00 0 
+7f28da3fc000-7f28da4fd000 rw-p 00000000 00:00 0 
+7f28da4fd000-7f28da4fe000 ---p 00000000 00:00 0 
+7f28da4fe000-7f28da7ff000 rw-p 00000000 00:00 0 
+7f28da7ff000-7f28da9ff000 rw-p 00000000 00:00 0 
+7f28da9ff000-7f28daa06000 r--s 00000000 08:05 7606162                    /var/cache/fontconfig/4be9850f182b35c1350b6bbf2e42601c-le64.cache-7
+7f28daa06000-7f28daa0c000 r--s 00000000 08:05 7606526                    /var/cache/fontconfig/6fe8b0d39a161d19087fe931545dda13-le64.cache-7
+7f28daa3b000-7f28daa3c000 ---p 00000000 00:00 0 
+7f28daa3c000-7f28dab3d000 rw-p 00000000 00:00 0 
+7f28dab3d000-7f28dab41000 ---p 00000000 00:00 0 
+7f28dab41000-7f28dac3e000 rw-p 00000000 00:00 0 
+7f28dac3e000-7f28dac45000 r--s 00000000 08:05 7606162                    /var/cache/fontconfig/4be9850f182b35c1350b6bbf2e42601c-le64.cache-7
+7f28dac45000-7f28dac46000 r--s 00000000 08:05 7615445                    /var/cache/fontconfig/087e1975ba9a574b140bb1df193bf770-le64.cache-7
+7f28dac46000-7f28dac4c000 r--s 00000000 08:05 7606526                    /var/cache/fontconfig/6fe8b0d39a161d19087fe931545dda13-le64.cache-7
+7f28dac4c000-7f28dac50000 r--s 00000000 08:05 7612822                    /var/cache/fontconfig/6aa41aa22e18b8fa06a12da28ea9c28b-le64.cache-7
+7f28dac50000-7f28dac5b000 r--s 00000000 08:05 7606141                    /var/cache/fontconfig/945677eb7aeaf62f1d50efc3fb3ec7d8-le64.cache-7
+7f28dac5b000-7f28dac62000 r--s 00000000 08:05 7615440                    /var/cache/fontconfig/63c7aca0c1b0a3f740ee470c2e28e675-le64.cache-7
+7f28dac62000-7f28dac6b000 r--s 00000000 08:05 7612677                    /var/cache/fontconfig/a6d8cf8e4ec09cdbc8633c31745a07dd-le64.cache-7
+7f28dac6b000-7f28dac70000 r--s 00000000 08:05 7615548                    /var/cache/fontconfig/2300eef321c393bfd76478a5c0e95b23-le64.cache-7
+7f28dac70000-7f28dac71000 r--s 00000000 08:05 7615547                    /var/cache/fontconfig/0d8c3b2ac0904cb8a57a757ad11a4a08-le64.cache-7
+7f28dac71000-7f28dac75000 r--s 00000000 08:05 7612653                    /var/cache/fontconfig/de156ccd2eddbdc19d37a45b8b2aac9c-le64.cache-7
+7f28dac75000-7f28dac8a000 r--s 00000000 08:05 7615537                    /var/cache/fontconfig/04aabc0a78ac019cf9454389977116d2-le64.cache-7
+7f28dac8a000-7f28dac8b000 r--s 00000000 08:05 7615534                    /var/cache/fontconfig/1ac9eb803944fde146138c791f5cc56a-le64.cache-7
+7f28dac8b000-7f28dac8c000 r--s 00000000 08:05 7615438                    /var/cache/fontconfig/b95bc8ffbebda2bbdae4265e45b8178d-le64.cache-7
+7f28dac8c000-7f28dac90000 r--s 00000000 08:05 7615524                    /var/cache/fontconfig/385c0604a188198f04d133e54aba7fe7-le64.cache-7
+7f28dac90000-7f28dac91000 r--s 00000000 08:05 7615513                    /var/cache/fontconfig/9c956a7723ca69a44b382d9179c9802f-le64.cache-7
+7f28dac91000-7f28dac92000 r--s 00000000 08:05 7615436                    /var/cache/fontconfig/dc05db6664285cc2f12bf69c139ae4c3-le64.cache-7
+7f28dac92000-7f28dac94000 r--s 00000000 08:05 7615435                    /var/cache/fontconfig/14a5e22175779b556eaa434240950366-le64.cache-7
+7f28dac94000-7f28dac95000 r--s 00000000 08:05 7612830                    /var/cache/fontconfig/660208299946a285a940457d1287da33-le64.cache-7
+7f28dac95000-7f28dac96000 r--s 00000000 08:05 7612444                    /var/cache/fontconfig/5d1cca7074f29429a8d18692746c2426-le64.cache-7
+7f28dac96000-7f28dac98000 r--s 00000000 08:05 7605629                    /var/cache/fontconfig/4f3e3037c9980c83b53a9351efadef62-le64.cache-7
+7f28dac98000-7f28dac9a000 r--s 00000000 08:05 7615421                    /var/cache/fontconfig/767a8244fc0220cfb567a839d0392e0b-le64.cache-7
+7f28dac9a000-7f28dac9f000 r--s 00000000 08:05 7615511                    /var/cache/fontconfig/bbd3eebb6912613e2596f2fd46535a95-le64.cache-7
+7f28dac9f000-7f28daca0000 r--s 00000000 08:05 7612409                    /var/cache/fontconfig/9eae20f1ff8cc0a7d125749e875856bd-le64.cache-7
+7f28daca0000-7f28dacd9000 r--s 00000000 08:05 7615502                    /var/cache/fontconfig/0bd3dc0958fa2205aaaa8ebb13e2872b-le64.cache-7
+7f28dacd9000-7f28dacdc000 r--s 00000000 08:05 7615387                    /var/cache/fontconfig/bf2c1853a9e9b00bb02fe2e9bcf1e201-le64.cache-7
+7f28dacdc000-7f28dace3000 r--s 00000000 08:05 7612401                    /var/cache/fontconfig/8801497958630a81b71ace7c5f9b32a8-le64.cache-7
+7f28dace3000-7f28dad1e000 r--s 00000000 08:05 7602298                    /var/cache/fontconfig/365b55f210c0a22e9a19e35191240f32-le64.cache-7
+7f28dad1e000-7f28dad23000 r--s 00000000 08:05 7615384                    /var/cache/fontconfig/def309198bfa603429122923fa2bb2d4-le64.cache-7
+7f28dad23000-7f28dad27000 r--s 00000000 08:05 7617634                    /var/cache/fontconfig/c57959a16110560c8d0fcea73374aeeb-le64.cache-7
+7f28dad27000-7f28dad28000 r--s 00000000 08:05 7615379                    /var/cache/fontconfig/b872e6e592da6075ffa4ab0a1fcc0c75-le64.cache-7
+7f28dad28000-7f28dad29000 r--s 00000000 08:05 7612272                    /var/cache/fontconfig/f6d4eedfaab2589bde49f7a3ff831d22-le64.cache-7
+7f28dad29000-7f28dad2a000 r--s 00000000 08:05 7615376                    /var/cache/fontconfig/589f83ef4c36d296ce6e1c846f468f08-le64.cache-7
+7f28dad2a000-7f28dad2b000 r--s 00000000 08:05 7615269                    /var/cache/fontconfig/bab58bb527bb656aaa9f116d68a48d89-le64.cache-7
+7f28dad2b000-7f28dad2c000 r--s 00000000 08:05 7615253                    /var/cache/fontconfig/2171a34dccabdb6bcbbc728186263178-le64.cache-7
+7f28dad2c000-7f28dad2d000 r--s 00000000 08:05 7615173                    /var/cache/fontconfig/c5c45a61289222e0d30b1a26ef4effbe-le64.cache-7
+7f28dad2d000-7f28dad2e000 r--s 00000000 08:05 7615067                    /var/cache/fontconfig/aec30016f93e1b46d1a973dce0d74068-le64.cache-7
+7f28dad2e000-7f28dad2f000 r--s 00000000 08:05 7615040                    /var/cache/fontconfig/3f589640d34b7dc9042c8d453f7c8b9c-le64.cache-7
+7f28dad2f000-7f28dad30000 r--s 00000000 08:05 7615036                    /var/cache/fontconfig/16c2fda60d1b4b719f4b3d06fd951d25-le64.cache-7
+7f28dad30000-7f28dad31000 r--s 00000000 08:05 7612199                    /var/cache/fontconfig/a48eab177a16e4f3713381162db2f3e9-le64.cache-7
+7f28dad31000-7f28dad32000 r--s 00000000 08:05 7615501                    /var/cache/fontconfig/564b2e68ac9bc4e36a6f7f6d6125ec1c-le64.cache-7
+7f28dad32000-7f28dad33000 r--s 00000000 08:05 7619565                    /var/cache/fontconfig/da43223dd54fb3bb4243ae19d4b583b2-le64.cache-7
+7f28dad33000-7f28dad39000 r--s 00000000 08:05 7612172                    /var/cache/fontconfig/3047814df9a2f067bd2d96a2b9c36e5a-le64.cache-7
+7f28dad39000-7f28dad41000 r--s 00000000 08:05 7612166                    /var/cache/fontconfig/bf3b770c553c462765856025a94f1ce6-le64.cache-7
+7f28dad41000-7f28dad42000 r--s 00000000 08:05 7612148                    /var/cache/fontconfig/56cf4f4769d0f4abc89a4895d7bd3ae1-le64.cache-7
+7f28dad42000-7f28dad43000 r--s 00000000 08:05 7612112                    /var/cache/fontconfig/b9d506c9ac06c20b433354fa67a72993-le64.cache-7
+7f28dad43000-7f28dad49000 r--s 00000000 08:05 7612018                    /var/cache/fontconfig/b47c4e1ecd0709278f4910c18777a504-le64.cache-7
+7f28dad49000-7f28dad4c000 r--s 00000000 08:05 7614896                    /var/cache/fontconfig/14d493b97896515cad3840ba4896e372-le64.cache-7
+7f28dad4c000-7f28dad4e000 r--s 00000000 08:05 7611940                    /var/cache/fontconfig/715927c029ee5789f7bcbe92036c8d73-le64.cache-7
+7f28dad4e000-7f28dad51000 r--s 00000000 08:05 7611899                    /var/cache/fontconfig/e49e89034d371f0f9de17aab02136486-le64.cache-7
+7f28dad51000-7f28dad53000 r--s 00000000 08:05 7615499                    /var/cache/fontconfig/4b14b093aebc79c320de5e86ae1d3314-le64.cache-7
+7f28dad53000-7f28dad54000 r--s 00000000 08:05 7614716                    /var/cache/fontconfig/8aec10f4cc8391dcef22ca549f1e4354-le64.cache-7
+7f28dad54000-7f28dad67000 r--s 00000000 08:05 7614668                    /var/cache/fontconfig/d52a8644073d54c13679302ca1180695-le64.cache-7
+7f28dad67000-7f28dad68000 r--s 00000000 08:05 7614608                    /var/cache/fontconfig/370e5b74bf5dafc30834de68e24a87a4-le64.cache-7
+7f28dad68000-7f28dad69000 r--s 00000000 08:05 7611880                    /var/cache/fontconfig/6b2c5944714ca7831b25bed9e85cb5c8-le64.cache-7
+7f28dad69000-7f28dad6a000 r--s 00000000 08:05 7614472                    /var/cache/fontconfig/d5178ab6d91b49bf20a416737dcea9e8-le64.cache-7
+7f28dad6a000-7f28dad6b000 r--s 00000000 08:05 7614467                    /var/cache/fontconfig/551ecf3b0e8b0bca0f25c0944f561853-le64.cache-7
+7f28dad6b000-7f28dad6e000 r--s 00000000 08:05 7614459                    /var/cache/fontconfig/f259c2cffa685e28062317905db73c4a-le64.cache-7
+7f28dad6e000-7f28dad70000 r--s 00000000 08:05 7611863                    /var/cache/fontconfig/550f3886151c940c12a5ed35f6a00586-le64.cache-7
+7f28dad70000-7f28dad76000 r--s 00000000 08:05 7605423                    /var/cache/fontconfig/75ad6aa2358a85f0de2c8ee4837e8227-le64.cache-7
+7f28dad78000-7f28dad79000 r--s 00000000 08:05 7615445                    /var/cache/fontconfig/087e1975ba9a574b140bb1df193bf770-le64.cache-7
+7f28dad79000-7f28dad7d000 r--s 00000000 08:05 7612822                    /var/cache/fontconfig/6aa41aa22e18b8fa06a12da28ea9c28b-le64.cache-7
+7f28dad7d000-7f28dad88000 r--s 00000000 08:05 7606141                    /var/cache/fontconfig/945677eb7aeaf62f1d50efc3fb3ec7d8-le64.cache-7
+7f28dad88000-7f28dad8f000 r--s 00000000 08:05 7615440                    /var/cache/fontconfig/63c7aca0c1b0a3f740ee470c2e28e675-le64.cache-7
+7f28dad8f000-7f28dad98000 r--s 00000000 08:05 7612677                    /var/cache/fontconfig/a6d8cf8e4ec09cdbc8633c31745a07dd-le64.cache-7
+7f28dad98000-7f28dad9d000 r--s 00000000 08:05 7615548                    /var/cache/fontconfig/2300eef321c393bfd76478a5c0e95b23-le64.cache-7
+7f28dad9d000-7f28dad9e000 r--s 00000000 08:05 7615547                    /var/cache/fontconfig/0d8c3b2ac0904cb8a57a757ad11a4a08-le64.cache-7
+7f28dad9e000-7f28dada2000 r--s 00000000 08:05 7612653                    /var/cache/fontconfig/de156ccd2eddbdc19d37a45b8b2aac9c-le64.cache-7
+7f28dada2000-7f28dadb7000 r--s 00000000 08:05 7615537                    /var/cache/fontconfig/04aabc0a78ac019cf9454389977116d2-le64.cache-7
+7f28dadb7000-7f28dadb8000 r--s 00000000 08:05 7615534                    /var/cache/fontconfig/1ac9eb803944fde146138c791f5cc56a-le64.cache-7
+7f28dadb8000-7f28dadb9000 r--s 00000000 08:05 7615438                    /var/cache/fontconfig/b95bc8ffbebda2bbdae4265e45b8178d-le64.cache-7
+7f28dadb9000-7f28dadbd000 r--s 00000000 08:05 7615524                    /var/cache/fontconfig/385c0604a188198f04d133e54aba7fe7-le64.cache-7
+7f28dadbd000-7f28dadbe000 r--s 00000000 08:05 7615513                    /var/cache/fontconfig/9c956a7723ca69a44b382d9179c9802f-le64.cache-7
+7f28dadbe000-7f28dadbf000 r--s 00000000 08:05 7615436                    /var/cache/fontconfig/dc05db6664285cc2f12bf69c139ae4c3-le64.cache-7
+7f28dadbf000-7f28dadc1000 r--s 00000000 08:05 7615435                    /var/cache/fontconfig/14a5e22175779b556eaa434240950366-le64.cache-7
+7f28dadc1000-7f28dadc2000 r--s 00000000 08:05 7612830                    /var/cache/fontconfig/660208299946a285a940457d1287da33-le64.cache-7
+7f28dadc2000-7f28dadc3000 r--s 00000000 08:05 7612444                    /var/cache/fontconfig/5d1cca7074f29429a8d18692746c2426-le64.cache-7
+7f28dadc3000-7f28dadc5000 r--s 00000000 08:05 7605629                    /var/cache/fontconfig/4f3e3037c9980c83b53a9351efadef62-le64.cache-7
+7f28dadc5000-7f28dadc7000 r--s 00000000 08:05 7615421                    /var/cache/fontconfig/767a8244fc0220cfb567a839d0392e0b-le64.cache-7
+7f28dadc7000-7f28dadcc000 r--s 00000000 08:05 7615511                    /var/cache/fontconfig/bbd3eebb6912613e2596f2fd46535a95-le64.cache-7
+7f28dadcc000-7f28dadcd000 r--s 00000000 08:05 7612409                    /var/cache/fontconfig/9eae20f1ff8cc0a7d125749e875856bd-le64.cache-7
+7f28dadcd000-7f28dae06000 r--s 00000000 08:05 7615502                    /var/cache/fontconfig/0bd3dc0958fa2205aaaa8ebb13e2872b-le64.cache-7
+7f28dae06000-7f28dae09000 r--s 00000000 08:05 7615387                    /var/cache/fontconfig/bf2c1853a9e9b00bb02fe2e9bcf1e201-le64.cache-7
+7f28dae09000-7f28dae10000 r--s 00000000 08:05 7612401                    /var/cache/fontconfig/8801497958630a81b71ace7c5f9b32a8-le64.cache-7
+7f28dae10000-7f28dae4b000 r--s 00000000 08:05 7602298                    /var/cache/fontconfig/365b55f210c0a22e9a19e35191240f32-le64.cache-7
+7f28dae4b000-7f28dae50000 r--s 00000000 08:05 7615384                    /var/cache/fontconfig/def309198bfa603429122923fa2bb2d4-le64.cache-7
+7f28dae50000-7f28dae54000 r--s 00000000 08:05 7617634                    /var/cache/fontconfig/c57959a16110560c8d0fcea73374aeeb-le64.cache-7
+7f28dae54000-7f28dae55000 r--s 00000000 08:05 7615379                    /var/cache/fontconfig/b872e6e592da6075ffa4ab0a1fcc0c75-le64.cache-7
+7f28dae55000-7f28dae56000 r--s 00000000 08:05 7612272                    /var/cache/fontconfig/f6d4eedfaab2589bde49f7a3ff831d22-le64.cache-7
+7f28dae56000-7f28dae57000 r--s 00000000 08:05 7615376                    /var/cache/fontconfig/589f83ef4c36d296ce6e1c846f468f08-le64.cache-7
+7f28dae57000-7f28dae58000 r--s 00000000 08:05 7615269                    /var/cache/fontconfig/bab58bb527bb656aaa9f116d68a48d89-le64.cache-7
+7f28dae58000-7f28dae59000 r--s 00000000 08:05 7615253                    /var/cache/fontconfig/2171a34dccabdb6bcbbc728186263178-le64.cache-7
+7f28dae59000-7f28dae5a000 r--s 00000000 08:05 7615173                    /var/cache/fontconfig/c5c45a61289222e0d30b1a26ef4effbe-le64.cache-7
+7f28dae5a000-7f28dae5b000 r--s 00000000 08:05 7615067                    /var/cache/fontconfig/aec30016f93e1b46d1a973dce0d74068-le64.cache-7
+7f28dae5b000-7f28dae5c000 r--s 00000000 08:05 7615040                    /var/cache/fontconfig/3f589640d34b7dc9042c8d453f7c8b9c-le64.cache-7
+7f28dae5c000-7f28dae5d000 r--s 00000000 08:05 7615036                    /var/cache/fontconfig/16c2fda60d1b4b719f4b3d06fd951d25-le64.cache-7
+7f28dae5d000-7f28dae5e000 r--s 00000000 08:05 7612199                    /var/cache/fontconfig/a48eab177a16e4f3713381162db2f3e9-le64.cache-7
+7f28dae5e000-7f28dae5f000 r--s 00000000 08:05 7615501                    /var/cache/fontconfig/564b2e68ac9bc4e36a6f7f6d6125ec1c-le64.cache-7
+7f28dae5f000-7f28dae60000 r--s 00000000 08:05 7619565                    /var/cache/fontconfig/da43223dd54fb3bb4243ae19d4b583b2-le64.cache-7
+7f28dae60000-7f28dae66000 r--s 00000000 08:05 7612172                    /var/cache/fontconfig/3047814df9a2f067bd2d96a2b9c36e5a-le64.cache-7
+7f28dae66000-7f28dae6e000 r--s 00000000 08:05 7612166                    /var/cache/fontconfig/bf3b770c553c462765856025a94f1ce6-le64.cache-7
+7f28dae6e000-7f28dae6f000 r--s 00000000 08:05 7612148                    /var/cache/fontconfig/56cf4f4769d0f4abc89a4895d7bd3ae1-le64.cache-7
+7f28dae6f000-7f28dae70000 r--s 00000000 08:05 7612112                    /var/cache/fontconfig/b9d506c9ac06c20b433354fa67a72993-le64.cache-7
+7f28dae70000-7f28dae76000 r--s 00000000 08:05 7612018                    /var/cache/fontconfig/b47c4e1ecd0709278f4910c18777a504-le64.cache-7
+7f28dae76000-7f28dae79000 r--s 00000000 08:05 7614896                    /var/cache/fontconfig/14d493b97896515cad3840ba4896e372-le64.cache-7
+7f28dae79000-7f28dae7b000 r--s 00000000 08:05 7611940                    /var/cache/fontconfig/715927c029ee5789f7bcbe92036c8d73-le64.cache-7
+7f28dae7b000-7f28dae7e000 r--s 00000000 08:05 7611899                    /var/cache/fontconfig/e49e89034d371f0f9de17aab02136486-le64.cache-7
+7f28dae7e000-7f28dae80000 r--s 00000000 08:05 7615499                    /var/cache/fontconfig/4b14b093aebc79c320de5e86ae1d3314-le64.cache-7
+7f28dae80000-7f28dae81000 r--s 00000000 08:05 7614716                    /var/cache/fontconfig/8aec10f4cc8391dcef22ca549f1e4354-le64.cache-7
+7f28dae81000-7f28dae94000 r--s 00000000 08:05 7614668                    /var/cache/fontconfig/d52a8644073d54c13679302ca1180695-le64.cache-7
+7f28dae94000-7f28dae95000 r--s 00000000 08:05 7614608                    /var/cache/fontconfig/370e5b74bf5dafc30834de68e24a87a4-le64.cache-7
+7f28dae95000-7f28dae96000 r--s 00000000 08:05 7611880                    /var/cache/fontconfig/6b2c5944714ca7831b25bed9e85cb5c8-le64.cache-7
+7f28dae96000-7f28dae97000 r--s 00000000 08:05 7614472                    /var/cache/fontconfig/d5178ab6d91b49bf20a416737dcea9e8-le64.cache-7
+7f28dae97000-7f28dae98000 r--s 00000000 08:05 7614467                    /var/cache/fontconfig/551ecf3b0e8b0bca0f25c0944f561853-le64.cache-7
+7f28dae98000-7f28dae9b000 r--s 00000000 08:05 7614459                    /var/cache/fontconfig/f259c2cffa685e28062317905db73c4a-le64.cache-7
+7f28dae9b000-7f28dae9d000 r--s 00000000 08:05 7611863                    /var/cache/fontconfig/550f3886151c940c12a5ed35f6a00586-le64.cache-7
+7f28dae9d000-7f28daea0000 r--s 00000000 08:05 7611854                    /var/cache/fontconfig/674d1711f2d1d2a09646eb0bdcadee49-le64.cache-7
+7f28daea0000-7f28daea1000 r--s 00000000 08:05 7614446                    /var/cache/fontconfig/8a687c406b77f27d99abfeeba937fcce-le64.cache-7
+7f28daea1000-7f28daea7000 r--s 00000000 08:05 7605423                    /var/cache/fontconfig/75ad6aa2358a85f0de2c8ee4837e8227-le64.cache-7
+7f28daea7000-7f28daea8000 r--s 00000000 08:05 7615495                    /var/cache/fontconfig/3f7329c5293ffd510edef78f73874cfd-le64.cache-7
+7f28daea8000-7f28daea9000 r--s 00000000 08:05 7615494                    /var/cache/fontconfig/ac2cf712d852da827a87a9baf682f5b9-le64.cache-7
+7f28daea9000-7f28daeab000 r--s 00000000 08:05 7611687                    /var/cache/fontconfig/65f976e5259cbe6dc7697b8648396239-le64.cache-7
+7f28daeab000-7f28daeb7000 r--s 00000000 08:05 7614434                    /var/cache/fontconfig/d589a48862398ed80a3d6066f4f56f4c-le64.cache-7
+7f28daeb7000-7f28daebb000 r--s 00000000 08:05 7611640                    /var/cache/fontconfig/246184dc75a16901ca37d96895904249-le64.cache-7
+7f28daebb000-7f28daec0000 r--s 00000000 08:05 7615493                    /var/cache/fontconfig/b25010134a2e462c779c1c1d5ccbff7b-le64.cache-7
+7f28daec0000-7f28daec1000 r--s 00000000 08:05 7614433                    /var/cache/fontconfig/94f7fe9bd33aadfac165873bd010d595-le64.cache-7
+7f28daec1000-7f28daec3000 r--s 00000000 08:05 7615489                    /var/cache/fontconfig/423767150eb258c59035de29db6fca84-le64.cache-7
+7f28daec3000-7f28daec4000 r--s 00000000 08:05 7615488                    /var/cache/fontconfig/845c20fd2c4814bcec78e05d37a63ccc-le64.cache-7
+7f28daec4000-7f28daec5000 r--s 00000000 08:05 7614422                    /var/cache/fontconfig/e7de81b01590fb7e12b38e274e17d0db-le64.cache-7
+7f28daec5000-7f28daec9000 r--s 00000000 08:05 7615483                    /var/cache/fontconfig/6386b86020ecc1ef9690bb720a13964f-le64.cache-7
+7f28daec9000-7f28daeca000 r--s 00000000 08:05 7615481                    /var/cache/fontconfig/406a1d2d2bf3ed7664fbadefac0b2f66-le64.cache-7
+7f28daeca000-7f28daecc000 r--s 00000000 08:05 7614419                    /var/cache/fontconfig/67709b7835c0f764c1135060c9575660-le64.cache-7
+7f28daecc000-7f28daece000 r--s 00000000 08:05 7614394                    /var/cache/fontconfig/099525ddca5eae4f2477b69cf2d7f16d-le64.cache-7
+7f28daece000-7f28daed0000 r--s 00000000 08:05 7614380                    /var/cache/fontconfig/61092ac79d9058a69eda095afa0a78f1-le64.cache-7
+7f28daed0000-7f28daed2000 r--s 00000000 08:05 7611543                    /var/cache/fontconfig/a722efc6911bbe16667b1a77497ffd37-le64.cache-7
+7f28daed2000-7f28daed4000 r--s 00000000 08:05 7611513                    /var/cache/fontconfig/d63fdd8e0f42559533dd777c334fdfcc-le64.cache-7
+7f28daed4000-7f28daed5000 r--s 00000000 08:05 7614378                    /var/cache/fontconfig/30829fa25452a46451e813d634d7f916-le64.cache-7
+7f28daed5000-7f28daee6000 r--s 00000000 08:05 7615475                    /var/cache/fontconfig/198d8fcf01c96d0cf813f74fd759bdb7-le64.cache-7
+7f28daee6000-7f28daee7000 r--s 00000000 08:05 7614282                    /var/cache/fontconfig/0c9eb80ebd1c36541ebe2852d3bb0c49-le64.cache-7
+7f28daee7000-7f28daee8000 r--s 00000000 08:05 7614066                    /var/cache/fontconfig/22368d551a680bfe5a62c02760edf4ea-le64.cache-7
+7f28daee8000-7f28daee9000 r--s 00000000 08:05 7613998                    /var/cache/fontconfig/4d9c95eba1cb85bbcf2878543262124a-le64.cache-7
+7f28daee9000-7f28daeea000 r--s 00000000 08:05 7613641                    /var/cache/fontconfig/85e0a52ce643a7ba2ae53e5d6949cead-le64.cache-7
+7f28daeea000-7f28daeeb000 r--s 00000000 08:05 7613552                    /var/cache/fontconfig/49f0de54bdd920fe4f0dfd4cbac43e6b-le64.cache-7
+7f28daeeb000-7f28daeec000 r--s 00000000 08:05 7611492                    /var/cache/fontconfig/f6e6e0a5c3d2f6ae0c0c2e0ecd42a997-le64.cache-7
+7f28daeec000-7f28daeed000 r--s 00000000 08:05 7606137                    /var/cache/fontconfig/4b2eda6bb976bda485cb2176619421d5-le64.cache-7
+7f28daeed000-7f28daef0000 r--s 00000000 08:05 7615455                    /var/cache/fontconfig/75114ca45c98e8a441da0ff356701271-le64.cache-7
+7f28daef0000-7f28daefb000 r--s 00000000 08:05 7613490                    /var/cache/fontconfig/83bf95040141907cd45bb53cf7c1c148-le64.cache-7
+7f28daefb000-7f28daf0a000 r--s 00000000 08:05 7610326                    /var/cache/fontconfig/9b89f8e3dae116d678bbf48e5f21f69b-le64.cache-7
+7f28daf0a000-7f28daf0c000 r--s 00000000 08:05 7615453                    /var/cache/fontconfig/6afa1bb216ce958c1589e297e8008489-le64.cache-7
+7f28daf0c000-7f28daf0e000 r--s 00000000 08:05 7615452                    /var/cache/fontconfig/6e6b34ae150a7ad95e82fb4a522f0bda-le64.cache-7
+7f28daf0e000-7f28daf0f000 r--s 00000000 08:05 7611362                    /var/cache/fontconfig/3334a778d104e76d188e9df399bc24d2-le64.cache-7
+7f28daf0f000-7f28daf16000 r--s 00000000 08:05 7611282                    /var/cache/fontconfig/53d14c92082a93e67d5078324eb314ca-le64.cache-7
+7f28daf16000-7f28daf1a000 r--s 00000000 08:05 7610784                    /var/cache/fontconfig/6c08beecf0dac481ec92e759e0c2e6d7-le64.cache-7
+7f28daf1a000-7f28daf1e000 r--s 00000000 08:05 7610734                    /var/cache/fontconfig/4d6aee6d44eccb37054d3216e945f618-le64.cache-7
+7f28daf1e000-7f28daf22000 r--s 00000000 08:05 7610710                    /var/cache/fontconfig/d6c6df98c3df5faf9bd0f8ef4d91efe5-le64.cache-7
+7f28daf22000-7f28daf26000 r--s 00000000 08:05 7610541                    /var/cache/fontconfig/9fb319ef52839f11ee26ab8b4cffa12b-le64.cache-7
+7f28daf26000-7f28daf28000 r--s 00000000 08:05 7610268                    /var/cache/fontconfig/43bfe21a9e1edebcf703d79ee2950b06-le64.cache-7
+7f28daf28000-7f28daf3b000 r--s 00000000 08:05 7610212                    /var/cache/fontconfig/4ac51e5cfbc76fc3f983e470323a16d3-le64.cache-7
+7f28daf3b000-7f28daf3e000 r--s 00000000 08:05 7610207                    /var/cache/fontconfig/c19b55eb3b4c5b40ea175e31682068a5-le64.cache-7
+7f28daf3e000-7f28daf44000 r--s 00000000 08:05 7615450                    /var/cache/fontconfig/3629f2adf904f9a612908891fae71ceb-le64.cache-7
+7f28daf44000-7f28daf67000 r--s 00000000 08:05 7618158                    /var/cache/fontconfig/e13b20fdb08344e0e664864cc2ede53d-le64.cache-7
+7f28daf67000-7f28daf6d000 r--s 00000000 08:05 7603397                    /var/cache/fontconfig/7ef2298fde41cc6eeb7af42e48b7d293-le64.cache-7
+7f28daf6e000-7f28daf6f000 r-xp 00000000 08:05 11681995                   /usr/lib/jvm/java-13-oracle/lib/libjawt.so
+7f28daf6f000-7f28daf70000 r--p 00000000 08:05 11681995                   /usr/lib/jvm/java-13-oracle/lib/libjawt.so
+7f28daf70000-7f28daf71000 rw-p 00001000 08:05 11681995                   /usr/lib/jvm/java-13-oracle/lib/libjawt.so
+7f28daf71000-7f28daf77000 rw-s 00000000 00:05 3571747                    /SYSV00000000 (deleted)
+7f28daf77000-7f28daf7b000 ---p 00000000 00:00 0 
+7f28daf7b000-7f28db078000 rw-p 00000000 00:00 0 
+7f28db078000-7f28db0ae000 r-xp 00000000 08:05 11681994                   /usr/lib/jvm/java-13-oracle/lib/libjavajpeg.so
+7f28db0ae000-7f28db0af000 ---p 00036000 08:05 11681994                   /usr/lib/jvm/java-13-oracle/lib/libjavajpeg.so
+7f28db0af000-7f28db0b0000 r--p 00036000 08:05 11681994                   /usr/lib/jvm/java-13-oracle/lib/libjavajpeg.so
+7f28db0b0000-7f28db0b1000 rw-p 00037000 08:05 11681994                   /usr/lib/jvm/java-13-oracle/lib/libjavajpeg.so
+7f28db0b1000-7f28db0b5000 ---p 00000000 00:00 0 
+7f28db0b5000-7f28db1b2000 rw-p 00000000 00:00 0 
+7f28db1b2000-7f28db1b3000 r--s 00000000 08:05 7610112                    /var/cache/fontconfig/c277e94e32b20404286a1ddafa5a80f0-le64.cache-7
+7f28db1b3000-7f28db1b6000 r--s 00000000 08:05 7613481                    /var/cache/fontconfig/de83a0a961185c8bd1f159015d56c039-le64.cache-7
+7f28db1b6000-7f28db1b7000 r--s 00000000 08:05 7606527                    /var/cache/fontconfig/2736766d4907c6828b9382ebdbe3064b-le64.cache-7
+7f28db1b7000-7f28db1bb000 r--s 00000000 08:05 7610102                    /var/cache/fontconfig/198dcdad82c1ebc3868edff741eb1653-le64.cache-7
+7f28db1bb000-7f28db1be000 r--s 00000000 08:05 7615557                    /var/cache/fontconfig/16326683038b281783a0ef8c680e3a10-le64.cache-7
+7f28db1be000-7f28db1cb000 r--s 00000000 08:05 7609698                    /var/cache/fontconfig/8f02d4cb045bd6ce15663e43f347c9f8-le64.cache-7
+7f28db1cb000-7f28db1cc000 r--s 00000000 08:05 7613455                    /var/cache/fontconfig/e0aa53bcfa504e64f87823c16bc01eb6-le64.cache-7
+7f28db1cc000-7f28db1ed000 r--s 00000000 08:05 7615553                    /var/cache/fontconfig/467c019e582ee353435ea5c21d137ef6-le64.cache-7
+7f28db1ed000-7f28db1f1000 ---p 00000000 00:00 0 
+7f28db1f1000-7f28db2ee000 rw-p 00000000 00:00 0 
+7f28db2ee000-7f28db2f3000 r-xp 00000000 08:05 11279176                   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+7f28db2f3000-7f28db4f2000 ---p 00005000 08:05 11279176                   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+7f28db4f2000-7f28db4f3000 r--p 00004000 08:05 11279176                   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+7f28db4f3000-7f28db4f4000 rw-p 00005000 08:05 11279176                   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+7f28db4f4000-7f28db4fd000 r-xp 00000000 08:05 11274662                   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+7f28db4fd000-7f28db6fc000 ---p 00009000 08:05 11274662                   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+7f28db6fc000-7f28db6fd000 r--p 00008000 08:05 11274662                   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+7f28db6fd000-7f28db6fe000 rw-p 00009000 08:05 11274662                   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+7f28db6fe000-7f28db702000 ---p 00000000 00:00 0 
+7f28db702000-7f28db7ff000 rw-p 00000000 00:00 0 
+7f28db7ff000-7f28db800000 ---p 00000000 00:00 0 
+7f28db800000-7f28dc000000 rw-p 00000000 00:00 0 
+7f28dc000000-7f28dc021000 rw-p 00000000 00:00 0 
+7f28dc021000-7f28e0000000 ---p 00000000 00:00 0 
+7f28e0000000-7f28e0003000 r--s 00000000 08:05 7611854                    /var/cache/fontconfig/674d1711f2d1d2a09646eb0bdcadee49-le64.cache-7
+7f28e0003000-7f28e0004000 r--s 00000000 08:05 7614446                    /var/cache/fontconfig/8a687c406b77f27d99abfeeba937fcce-le64.cache-7
+7f28e0004000-7f28e0005000 r--s 00000000 08:05 7615495                    /var/cache/fontconfig/3f7329c5293ffd510edef78f73874cfd-le64.cache-7
+7f28e0005000-7f28e0006000 r--s 00000000 08:05 7615494                    /var/cache/fontconfig/ac2cf712d852da827a87a9baf682f5b9-le64.cache-7
+7f28e0006000-7f28e0008000 r--s 00000000 08:05 7611687                    /var/cache/fontconfig/65f976e5259cbe6dc7697b8648396239-le64.cache-7
+7f28e0008000-7f28e0014000 r--s 00000000 08:05 7614434                    /var/cache/fontconfig/d589a48862398ed80a3d6066f4f56f4c-le64.cache-7
+7f28e0014000-7f28e0018000 r--s 00000000 08:05 7611640                    /var/cache/fontconfig/246184dc75a16901ca37d96895904249-le64.cache-7
+7f28e0018000-7f28e001d000 r--s 00000000 08:05 7615493                    /var/cache/fontconfig/b25010134a2e462c779c1c1d5ccbff7b-le64.cache-7
+7f28e001d000-7f28e001e000 r--s 00000000 08:05 7614433                    /var/cache/fontconfig/94f7fe9bd33aadfac165873bd010d595-le64.cache-7
+7f28e001e000-7f28e0020000 r--s 00000000 08:05 7615489                    /var/cache/fontconfig/423767150eb258c59035de29db6fca84-le64.cache-7
+7f28e0020000-7f28e0021000 r--s 00000000 08:05 7615488                    /var/cache/fontconfig/845c20fd2c4814bcec78e05d37a63ccc-le64.cache-7
+7f28e0021000-7f28e0022000 r--s 00000000 08:05 7614422                    /var/cache/fontconfig/e7de81b01590fb7e12b38e274e17d0db-le64.cache-7
+7f28e0022000-7f28e0026000 r--s 00000000 08:05 7615483                    /var/cache/fontconfig/6386b86020ecc1ef9690bb720a13964f-le64.cache-7
+7f28e0026000-7f28e0027000 r--s 00000000 08:05 7615481                    /var/cache/fontconfig/406a1d2d2bf3ed7664fbadefac0b2f66-le64.cache-7
+7f28e0027000-7f28e0029000 r--s 00000000 08:05 7614419                    /var/cache/fontconfig/67709b7835c0f764c1135060c9575660-le64.cache-7
+7f28e0029000-7f28e002b000 r--s 00000000 08:05 7614394                    /var/cache/fontconfig/099525ddca5eae4f2477b69cf2d7f16d-le64.cache-7
+7f28e002b000-7f28e002d000 r--s 00000000 08:05 7614380                    /var/cache/fontconfig/61092ac79d9058a69eda095afa0a78f1-le64.cache-7
+7f28e002d000-7f28e002f000 r--s 00000000 08:05 7611543                    /var/cache/fontconfig/a722efc6911bbe16667b1a77497ffd37-le64.cache-7
+7f28e002f000-7f28e0031000 r--s 00000000 08:05 7611513                    /var/cache/fontconfig/d63fdd8e0f42559533dd777c334fdfcc-le64.cache-7
+7f28e0031000-7f28e0032000 r--s 00000000 08:05 7614378                    /var/cache/fontconfig/30829fa25452a46451e813d634d7f916-le64.cache-7
+7f28e0032000-7f28e0043000 r--s 00000000 08:05 7615475                    /var/cache/fontconfig/198d8fcf01c96d0cf813f74fd759bdb7-le64.cache-7
+7f28e0043000-7f28e0044000 r--s 00000000 08:05 7614282                    /var/cache/fontconfig/0c9eb80ebd1c36541ebe2852d3bb0c49-le64.cache-7
+7f28e0044000-7f28e0045000 r--s 00000000 08:05 7614066                    /var/cache/fontconfig/22368d551a680bfe5a62c02760edf4ea-le64.cache-7
+7f28e0045000-7f28e0046000 r--s 00000000 08:05 7613998                    /var/cache/fontconfig/4d9c95eba1cb85bbcf2878543262124a-le64.cache-7
+7f28e0046000-7f28e0047000 r--s 00000000 08:05 7613641                    /var/cache/fontconfig/85e0a52ce643a7ba2ae53e5d6949cead-le64.cache-7
+7f28e0047000-7f28e0048000 r--s 00000000 08:05 7613552                    /var/cache/fontconfig/49f0de54bdd920fe4f0dfd4cbac43e6b-le64.cache-7
+7f28e0048000-7f28e0049000 r--s 00000000 08:05 7611492                    /var/cache/fontconfig/f6e6e0a5c3d2f6ae0c0c2e0ecd42a997-le64.cache-7
+7f28e0049000-7f28e004a000 r--s 00000000 08:05 7606137                    /var/cache/fontconfig/4b2eda6bb976bda485cb2176619421d5-le64.cache-7
+7f28e004a000-7f28e004d000 r--s 00000000 08:05 7615455                    /var/cache/fontconfig/75114ca45c98e8a441da0ff356701271-le64.cache-7
+7f28e004d000-7f28e0058000 r--s 00000000 08:05 7613490                    /var/cache/fontconfig/83bf95040141907cd45bb53cf7c1c148-le64.cache-7
+7f28e0058000-7f28e0067000 r--s 00000000 08:05 7610326                    /var/cache/fontconfig/9b89f8e3dae116d678bbf48e5f21f69b-le64.cache-7
+7f28e0067000-7f28e0069000 r--s 00000000 08:05 7615453                    /var/cache/fontconfig/6afa1bb216ce958c1589e297e8008489-le64.cache-7
+7f28e0069000-7f28e0070000 r--s 00000000 08:05 7611282                    /var/cache/fontconfig/53d14c92082a93e67d5078324eb314ca-le64.cache-7
+7f28e0070000-7f28e0074000 r--s 00000000 08:05 7610784                    /var/cache/fontconfig/6c08beecf0dac481ec92e759e0c2e6d7-le64.cache-7
+7f28e0074000-7f28e0087000 r--s 00000000 08:05 7610212                    /var/cache/fontconfig/4ac51e5cfbc76fc3f983e470323a16d3-le64.cache-7
+7f28e0087000-7f28e00aa000 r--s 00000000 08:05 7618158                    /var/cache/fontconfig/e13b20fdb08344e0e664864cc2ede53d-le64.cache-7
+7f28e00aa000-7f28e00ab000 ---p 00000000 00:00 0 
+7f28e00ab000-7f28e08ab000 rw-p 00000000 00:00 0 
+7f28e08ab000-7f28e08ac000 ---p 00000000 00:00 0 
+7f28e08ac000-7f28e10ac000 rw-p 00000000 00:00 0 
+7f28e10ac000-7f28e10b8000 r-xp 00000000 08:05 11666101                   /usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so
+7f28e10b8000-7f28e12b7000 ---p 0000c000 08:05 11666101                   /usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so
+7f28e12b7000-7f28e12b8000 r--p 0000b000 08:05 11666101                   /usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so
+7f28e12b8000-7f28e12b9000 rw-p 0000c000 08:05 11666101                   /usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so
+7f28e12b9000-7f28e1309000 r--p 00000000 08:05 12453020                   /usr/share/glib-2.0/schemas/gschemas.compiled
+7f28e1309000-7f28e130f000 r-xp 00000000 08:05 16007171                   /lib/x86_64-linux-gnu/libuuid.so.1.3.0
+7f28e130f000-7f28e150e000 ---p 00006000 08:05 16007171                   /lib/x86_64-linux-gnu/libuuid.so.1.3.0
+7f28e150e000-7f28e150f000 r--p 00005000 08:05 16007171                   /lib/x86_64-linux-gnu/libuuid.so.1.3.0
+7f28e150f000-7f28e1510000 rw-p 00006000 08:05 16007171                   /lib/x86_64-linux-gnu/libuuid.so.1.3.0
+7f28e1510000-7f28e1557000 r-xp 00000000 08:05 15990954                   /lib/x86_64-linux-gnu/libblkid.so.1.1.0
+7f28e1557000-7f28e1757000 ---p 00047000 08:05 15990954                   /lib/x86_64-linux-gnu/libblkid.so.1.1.0
+7f28e1757000-7f28e175b000 r--p 00047000 08:05 15990954                   /lib/x86_64-linux-gnu/libblkid.so.1.1.0
+7f28e175b000-7f28e175c000 rw-p 0004b000 08:05 15990954                   /lib/x86_64-linux-gnu/libblkid.so.1.1.0
+7f28e175c000-7f28e175d000 rw-p 00000000 00:00 0 
+7f28e175d000-7f28e17cd000 r-xp 00000000 08:05 15992634                   /lib/x86_64-linux-gnu/libpcre.so.3.13.3
+7f28e17cd000-7f28e19cd000 ---p 00070000 08:05 15992634                   /lib/x86_64-linux-gnu/libpcre.so.3.13.3
+7f28e19cd000-7f28e19ce000 r--p 00070000 08:05 15992634                   /lib/x86_64-linux-gnu/libpcre.so.3.13.3
+7f28e19ce000-7f28e19cf000 rw-p 00071000 08:05 15992634                   /lib/x86_64-linux-gnu/libpcre.so.3.13.3
+7f28e19cf000-7f28e19d6000 r-xp 00000000 08:05 11272369                   /usr/lib/x86_64-linux-gnu/libffi.so.6.0.4
+7f28e19d6000-7f28e1bd5000 ---p 00007000 08:05 11272369                   /usr/lib/x86_64-linux-gnu/libffi.so.6.0.4
+7f28e1bd5000-7f28e1bd6000 r--p 00006000 08:05 11272369                   /usr/lib/x86_64-linux-gnu/libffi.so.6.0.4
+7f28e1bd6000-7f28e1bd7000 rw-p 00007000 08:05 11272369                   /usr/lib/x86_64-linux-gnu/libffi.so.6.0.4
+7f28e1bd7000-7f28e1c28000 r-xp 00000000 08:05 15991937                   /lib/x86_64-linux-gnu/libmount.so.1.1.0
+7f28e1c28000-7f28e1e27000 ---p 00051000 08:05 15991937                   /lib/x86_64-linux-gnu/libmount.so.1.1.0
+7f28e1e27000-7f28e1e29000 r--p 00050000 08:05 15991937                   /lib/x86_64-linux-gnu/libmount.so.1.1.0
+7f28e1e29000-7f28e1e2a000 rw-p 00052000 08:05 15991937                   /lib/x86_64-linux-gnu/libmount.so.1.1.0
+7f28e1e2a000-7f28e1e2b000 rw-p 00000000 00:00 0 
+7f28e1e2b000-7f28e1e42000 r-xp 00000000 08:05 15992363                   /lib/x86_64-linux-gnu/libresolv-2.27.so
+7f28e1e42000-7f28e2041000 ---p 00017000 08:05 15992363                   /lib/x86_64-linux-gnu/libresolv-2.27.so
+7f28e2041000-7f28e2042000 r--p 00016000 08:05 15992363                   /lib/x86_64-linux-gnu/libresolv-2.27.so
+7f28e2042000-7f28e2043000 rw-p 00017000 08:05 15992363                   /lib/x86_64-linux-gnu/libresolv-2.27.so
+7f28e2043000-7f28e2045000 rw-p 00000000 00:00 0 
+7f28e2045000-7f28e206a000 r-xp 00000000 08:05 15992638                   /lib/x86_64-linux-gnu/libselinux.so.1
+7f28e206a000-7f28e2269000 ---p 00025000 08:05 15992638                   /lib/x86_64-linux-gnu/libselinux.so.1
+7f28e2269000-7f28e226a000 r--p 00024000 08:05 15992638                   /lib/x86_64-linux-gnu/libselinux.so.1
+7f28e226a000-7f28e226b000 rw-p 00025000 08:05 15992638                   /lib/x86_64-linux-gnu/libselinux.so.1
+7f28e226b000-7f28e226d000 rw-p 00000000 00:00 0 
+7f28e226d000-7f28e2381000 r-xp 00000000 08:05 11275053                   /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.5600.4
+7f28e2381000-7f28e2581000 ---p 00114000 08:05 11275053                   /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.5600.4
+7f28e2581000-7f28e2582000 r--p 00114000 08:05 11275053                   /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.5600.4
+7f28e2582000-7f28e2583000 rw-p 00115000 08:05 11275053                   /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.5600.4
+7f28e2583000-7f28e2584000 rw-p 00000000 00:00 0 
+7f28e2584000-7f28e2587000 r-xp 00000000 08:05 11275119                   /usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.5600.4
+7f28e2587000-7f28e2786000 ---p 00003000 08:05 11275119                   /usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.5600.4
+7f28e2786000-7f28e2787000 r--p 00002000 08:05 11275119                   /usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.5600.4
+7f28e2787000-7f28e2788000 rw-p 00003000 08:05 11275119                   /usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.5600.4
+7f28e2788000-7f28e27da000 r-xp 00000000 08:05 11275120                   /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.5600.4
+7f28e27da000-7f28e29da000 ---p 00052000 08:05 11275120                   /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.5600.4
+7f28e29da000-7f28e29db000 r--p 00052000 08:05 11275120                   /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.5600.4
+7f28e29db000-7f28e29dc000 rw-p 00053000 08:05 11275120                   /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.5600.4
+7f28e29dc000-7f28e2b71000 r-xp 00000000 08:05 11275034                   /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.5600.4
+7f28e2b71000-7f28e2d71000 ---p 00195000 08:05 11275034                   /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.5600.4
+7f28e2d71000-7f28e2d78000 r--p 00195000 08:05 11275034                   /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.5600.4
+7f28e2d78000-7f28e2d79000 rw-p 0019c000 08:05 11275034                   /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.5600.4
+7f28e2d79000-7f28e2d7b000 rw-p 00000000 00:00 0 
+7f28e2d7b000-7f28e2d85000 r-xp 00000000 08:05 11272467                   /usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0
+7f28e2d85000-7f28e2f84000 ---p 0000a000 08:05 11272467                   /usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0
+7f28e2f84000-7f28e2f85000 r--p 00009000 08:05 11272467                   /usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0
+7f28e2f85000-7f28e2f86000 rw-p 0000a000 08:05 11272467                   /usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0
+7f28e2f86000-7f28e2fb7000 r-xp 00000000 08:05 11273013                   /usr/lib/x86_64-linux-gnu/libpng16.so.16.34.0
+7f28e2fb7000-7f28e31b6000 ---p 00031000 08:05 11273013                   /usr/lib/x86_64-linux-gnu/libpng16.so.16.34.0
+7f28e31b6000-7f28e31b7000 r--p 00030000 08:05 11273013                   /usr/lib/x86_64-linux-gnu/libpng16.so.16.34.0
+7f28e31b7000-7f28e31b8000 rw-p 00031000 08:05 11273013                   /usr/lib/x86_64-linux-gnu/libpng16.so.16.34.0
+7f28e31b8000-7f28e3265000 r-xp 00000000 08:05 11273622                   /usr/lib/x86_64-linux-gnu/libfreetype.so.6.15.0
+7f28e3265000-7f28e3464000 ---p 000ad000 08:05 11273622                   /usr/lib/x86_64-linux-gnu/libfreetype.so.6.15.0
+7f28e3464000-7f28e346b000 r--p 000ac000 08:05 11273622                   /usr/lib/x86_64-linux-gnu/libfreetype.so.6.15.0
+7f28e346b000-7f28e346c000 rw-p 000b3000 08:05 11273622                   /usr/lib/x86_64-linux-gnu/libfreetype.so.6.15.0
+7f28e346c000-7f28e35af000 r-xp 00000000 08:05 11681987                   /usr/lib/jvm/java-13-oracle/lib/libfontmanager.so
+7f28e35af000-7f28e35b1000 r--p 00142000 08:05 11681987                   /usr/lib/jvm/java-13-oracle/lib/libfontmanager.so
+7f28e35b1000-7f28e35b2000 rw-p 00144000 08:05 11681987                   /usr/lib/jvm/java-13-oracle/lib/libfontmanager.so
+7f28e35b2000-7f28e35b6000 rw-p 00000000 00:00 0 
+7f28e35b6000-7f28e35b8000 r-xp 00000000 08:05 11280210                   /usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0
+7f28e35b8000-7f28e37b7000 ---p 00002000 08:05 11280210                   /usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0
+7f28e37b7000-7f28e37b8000 r--p 00001000 08:05 11280210                   /usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0
+7f28e37b8000-7f28e37b9000 rw-p 00002000 08:05 11280210                   /usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0
+7f28e37b9000-7f28e37cc000 r-xp 00000000 08:05 15990801                   /lib/x86_64-linux-gnu/libbsd.so.0.8.7
+7f28e37cc000-7f28e39cb000 ---p 00013000 08:05 15990801                   /lib/x86_64-linux-gnu/libbsd.so.0.8.7
+7f28e39cb000-7f28e39cc000 r--p 00012000 08:05 15990801                   /lib/x86_64-linux-gnu/libbsd.so.0.8.7
+7f28e39cc000-7f28e39cd000 rw-p 00013000 08:05 15990801                   /lib/x86_64-linux-gnu/libbsd.so.0.8.7
+7f28e39cd000-7f28e39ce000 rw-p 00000000 00:00 0 
+7f28e39ce000-7f28e39d3000 r-xp 00000000 08:05 11273706                   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+7f28e39d3000-7f28e3bd2000 ---p 00005000 08:05 11273706                   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+7f28e3bd2000-7f28e3bd3000 r--p 00004000 08:05 11273706                   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+7f28e3bd3000-7f28e3bd4000 rw-p 00005000 08:05 11273706                   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+7f28e3bd4000-7f28e3bd6000 r-xp 00000000 08:05 11273654                   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+7f28e3bd6000-7f28e3dd6000 ---p 00002000 08:05 11273654                   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+7f28e3dd6000-7f28e3dd7000 r--p 00002000 08:05 11273654                   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+7f28e3dd7000-7f28e3dd8000 rw-p 00003000 08:05 11273654                   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+7f28e3dd8000-7f28e3dfe000 r-xp 00000000 08:05 11276475                   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+7f28e3dfe000-7f28e3ffe000 ---p 00026000 08:05 11276475                   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+7f28e3ffe000-7f28e3fff000 r--p 00026000 08:05 11276475                   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+7f28e3fff000-7f28e4000000 rw-p 00027000 08:05 11276475                   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+7f28e4000000-7f28e4021000 rw-p 00000000 00:00 0 
+7f28e4021000-7f28e8000000 ---p 00000000 00:00 0 
+7f28e8000000-7f28e8021000 rw-p 00000000 00:00 0 
+7f28e8021000-7f28ec000000 ---p 00000000 00:00 0 
+7f28ec000000-7f28ec021000 rw-p 00000000 00:00 0 
+7f28ec021000-7f28f0000000 ---p 00000000 00:00 0 
+7f28f0000000-7f28f0021000 rw-p 00000000 00:00 0 
+7f28f0021000-7f28f4000000 ---p 00000000 00:00 0 
+7f28f4000000-7f28f4021000 rw-p 00000000 00:00 0 
+7f28f4021000-7f28f8000000 ---p 00000000 00:00 0 
+7f28f8000000-7f28f8044000 rw-p 00000000 00:00 0 
+7f28f8044000-7f28fc000000 ---p 00000000 00:00 0 
+7f28fc000000-7f28fcdee000 rw-p 00000000 00:00 0 
+7f28fcdee000-7f2900000000 ---p 00000000 00:00 0 
+7f2900000000-7f2900021000 rw-p 00000000 00:00 0 
+7f2900021000-7f2904000000 ---p 00000000 00:00 0 
+7f2904000000-7f2904021000 rw-p 00000000 00:00 0 
+7f2904021000-7f2908000000 ---p 00000000 00:00 0 
+7f2908000000-7f290b6c1000 rw-p 00000000 00:00 0 
+7f290b6c1000-7f290c000000 ---p 00000000 00:00 0 
+7f290c000000-7f290c021000 rw-p 00000000 00:00 0 
+7f290c021000-7f2910000000 ---p 00000000 00:00 0 
+7f2910000000-7f2910021000 rw-p 00000000 00:00 0 
+7f2910021000-7f2914000000 ---p 00000000 00:00 0 
+7f2914000000-7f2914021000 rw-p 00000000 00:00 0 
+7f2914021000-7f2918000000 ---p 00000000 00:00 0 
+7f2918000000-7f2918062000 rw-p 00000000 00:00 0 
+7f2918062000-7f291c000000 ---p 00000000 00:00 0 
+7f291c000000-7f291c021000 rw-p 00000000 00:00 0 
+7f291c021000-7f2920000000 ---p 00000000 00:00 0 
+7f2920000000-7f2920002000 r--s 00000000 08:05 7615452                    /var/cache/fontconfig/6e6b34ae150a7ad95e82fb4a522f0bda-le64.cache-7
+7f2920002000-7f2920003000 r--s 00000000 08:05 7611362                    /var/cache/fontconfig/3334a778d104e76d188e9df399bc24d2-le64.cache-7
+7f2920003000-7f2920007000 r--s 00000000 08:05 7610734                    /var/cache/fontconfig/4d6aee6d44eccb37054d3216e945f618-le64.cache-7
+7f2920007000-7f292000b000 r--s 00000000 08:05 7610710                    /var/cache/fontconfig/d6c6df98c3df5faf9bd0f8ef4d91efe5-le64.cache-7
+7f292000b000-7f292000f000 r--s 00000000 08:05 7610541                    /var/cache/fontconfig/9fb319ef52839f11ee26ab8b4cffa12b-le64.cache-7
+7f292000f000-7f2920015000 r--s 00000000 08:05 7615450                    /var/cache/fontconfig/3629f2adf904f9a612908891fae71ceb-le64.cache-7
+7f2920015000-7f2920036000 r--s 00000000 08:05 7615553                    /var/cache/fontconfig/467c019e582ee353435ea5c21d137ef6-le64.cache-7
+7f2920036000-7f2920045000 r-xp 00000000 08:05 11272729                   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+7f2920045000-7f2920244000 ---p 0000f000 08:05 11272729                   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+7f2920244000-7f2920245000 r--p 0000e000 08:05 11272729                   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+7f2920245000-7f2920246000 rw-p 0000f000 08:05 11272729                   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+7f2920246000-7f292024b000 r-xp 00000000 08:05 11272863                   /usr/lib/x86_64-linux-gnu/libXtst.so.6.1.0
+7f292024b000-7f292044a000 ---p 00005000 08:05 11272863                   /usr/lib/x86_64-linux-gnu/libXtst.so.6.1.0
+7f292044a000-7f292044b000 r--p 00004000 08:05 11272863                   /usr/lib/x86_64-linux-gnu/libXtst.so.6.1.0
+7f292044b000-7f292044c000 rw-p 00005000 08:05 11272863                   /usr/lib/x86_64-linux-gnu/libXtst.so.6.1.0
+7f292044c000-7f2920455000 r-xp 00000000 08:05 11272438                   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+7f2920455000-7f2920654000 ---p 00009000 08:05 11272438                   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+7f2920654000-7f2920655000 r--p 00008000 08:05 11272438                   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+7f2920655000-7f2920656000 rw-p 00009000 08:05 11272438                   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+7f2920656000-7f2920789000 r-xp 00000000 08:05 11279109                   /usr/lib/x86_64-linux-gnu/libX11.so.6.3.0
+7f2920789000-7f2920989000 ---p 00133000 08:05 11279109                   /usr/lib/x86_64-linux-gnu/libX11.so.6.3.0
+7f2920989000-7f292098a000 r--p 00133000 08:05 11279109                   /usr/lib/x86_64-linux-gnu/libX11.so.6.3.0
+7f292098a000-7f292098e000 rw-p 00134000 08:05 11279109                   /usr/lib/x86_64-linux-gnu/libX11.so.6.3.0
+7f292098e000-7f292099f000 r-xp 00000000 08:05 11280200                   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+7f292099f000-7f2920b9e000 ---p 00011000 08:05 11280200                   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+7f2920b9e000-7f2920b9f000 r--p 00010000 08:05 11280200                   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+7f2920b9f000-7f2920ba0000 rw-p 00011000 08:05 11280200                   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+7f2920ba0000-7f2920ba2000 r--s 00000000 08:05 7610268                    /var/cache/fontconfig/43bfe21a9e1edebcf703d79ee2950b06-le64.cache-7
+7f2920ba2000-7f2920ba5000 r--s 00000000 08:05 7610207                    /var/cache/fontconfig/c19b55eb3b4c5b40ea175e31682068a5-le64.cache-7
+7f2920ba5000-7f2920ba8000 r--s 00000000 08:05 7613481                    /var/cache/fontconfig/de83a0a961185c8bd1f159015d56c039-le64.cache-7
+7f2920ba8000-7f2920bae000 r--s 00000000 08:05 7603397                    /var/cache/fontconfig/7ef2298fde41cc6eeb7af42e48b7d293-le64.cache-7
+7f2920bae000-7f2920bbb000 r--s 00000000 08:05 7609698                    /var/cache/fontconfig/8f02d4cb045bd6ce15663e43f347c9f8-le64.cache-7
+7f2920bbb000-7f2920bdb000 r--p 00000000 08:05 13109933                   /usr/share/locale-langpack/it/LC_MESSAGES/glib20.mo
+7f2920bdb000-7f2920c39000 r-xp 00000000 08:05 11681984                   /usr/lib/jvm/java-13-oracle/lib/libawt_xawt.so
+7f2920c39000-7f2920c3a000 r--p 0005d000 08:05 11681984                   /usr/lib/jvm/java-13-oracle/lib/libawt_xawt.so
+7f2920c3a000-7f2920c3d000 rw-p 0005e000 08:05 11681984                   /usr/lib/jvm/java-13-oracle/lib/libawt_xawt.so
+7f2920c3d000-7f2920c3f000 rw-p 00000000 00:00 0 
+7f2920c3f000-7f2920ce4000 r-xp 00000000 08:05 11681982                   /usr/lib/jvm/java-13-oracle/lib/libawt.so
+7f2920ce4000-7f2920ce5000 r--p 000a4000 08:05 11681982                   /usr/lib/jvm/java-13-oracle/lib/libawt.so
+7f2920ce5000-7f2920cf1000 rw-p 000a5000 08:05 11681982                   /usr/lib/jvm/java-13-oracle/lib/libawt.so
+7f2920cf1000-7f2920d16000 rw-p 00000000 00:00 0 
+7f2920d16000-7f2920d17000 ---p 00000000 00:00 0 
+7f2920d17000-7f2920e18000 rw-p 00000000 00:00 0 
+7f2920e18000-7f2920e1c000 ---p 00000000 00:00 0 
+7f2920e1c000-7f2920f19000 rw-p 00000000 00:00 0 
+7f2920f19000-7f2920f1d000 ---p 00000000 00:00 0 
+7f2920f1d000-7f292101a000 rw-p 00000000 00:00 0 
+7f292101a000-7f292101e000 ---p 00000000 00:00 0 
+7f292101e000-7f292111b000 rw-p 00000000 00:00 0 
+7f292111b000-7f292111f000 ---p 00000000 00:00 0 
+7f292111f000-7f292121c000 rw-p 00000000 00:00 0 
+7f292121c000-7f2921220000 ---p 00000000 00:00 0 
+7f2921220000-7f292131d000 rw-p 00000000 00:00 0 
+7f292131d000-7f2921321000 ---p 00000000 00:00 0 
+7f2921321000-7f292141e000 rw-p 00000000 00:00 0 
+7f292141e000-7f2921422000 ---p 00000000 00:00 0 
+7f2921422000-7f292151f000 rw-p 00000000 00:00 0 
+7f292151f000-7f2921800000 r--p 00000000 08:05 11304479                   /usr/lib/locale/locale-archive
+7f2921800000-7f2924000000 rw-p 00000000 00:00 0 
+7f2924000000-7f2924021000 rw-p 00000000 00:00 0 
+7f2924021000-7f2928000000 ---p 00000000 00:00 0 
+7f2928000000-7f2928021000 rw-p 00000000 00:00 0 
+7f2928021000-7f292c000000 ---p 00000000 00:00 0 
+7f292c000000-7f292c021000 rw-p 00000000 00:00 0 
+7f292c021000-7f2930000000 ---p 00000000 00:00 0 
+7f2930000000-7f2930009000 r--p 00000000 08:05 11012995                   /home/lapo/.config/dconf/user
+7f2930009000-7f293002a000 r--p 00000000 08:05 13110132                   /usr/share/locale-langpack/it/LC_MESSAGES/libc.mo
+7f293002a000-7f293003f000 r-xp 00000000 08:05 11693940                   /usr/lib/jvm/java-13-oracle/lib/libnet.so
+7f293003f000-7f2930040000 r--p 00014000 08:05 11693940                   /usr/lib/jvm/java-13-oracle/lib/libnet.so
+7f2930040000-7f2930041000 rw-p 00015000 08:05 11693940                   /usr/lib/jvm/java-13-oracle/lib/libnet.so
+7f2930041000-7f2930045000 ---p 00000000 00:00 0 
+7f2930045000-7f2930142000 rw-p 00000000 00:00 0 
+7f2930142000-7f2930146000 ---p 00000000 00:00 0 
+7f2930146000-7f2930243000 rw-p 00000000 00:00 0 
+7f2930243000-7f2930247000 ---p 00000000 00:00 0 
+7f2930247000-7f2930344000 rw-p 00000000 00:00 0 
+7f2930344000-7f2930348000 ---p 00000000 00:00 0 
+7f2930348000-7f2930445000 rw-p 00000000 00:00 0 
+7f2930445000-7f2930446000 ---p 00000000 00:00 0 
+7f2930446000-7f2930664000 rw-p 00000000 00:00 0 
+7f2930664000-7f2930665000 ---p 00000000 00:00 0 
+7f2930665000-7f2930766000 rw-p 00000000 00:00 0 
+7f2930766000-7f2930767000 ---p 00000000 00:00 0 
+7f2930767000-7f2930d1c000 rw-p 00000000 00:00 0 
+7f2930d1c000-7f2930e40000 ---p 00000000 00:00 0 
+7f2930e40000-7f2930e50000 rw-p 00000000 00:00 0 
+7f2930e50000-7f2930e58000 ---p 00000000 00:00 0 
+7f2930e58000-7f2930e5c000 rw-p 00000000 00:00 0 
+7f2930e5c000-7f2935c64000 ---p 00000000 00:00 0 
+7f2935c64000-7f2935d1c000 rw-p 00000000 00:00 0 
+7f2935d1c000-7f2935e40000 ---p 00000000 00:00 0 
+7f2935e40000-7f2935e50000 rw-p 00000000 00:00 0 
+7f2935e50000-7f2935e58000 ---p 00000000 00:00 0 
+7f2935e58000-7f2935e5c000 rw-p 00000000 00:00 0 
+7f2935e5c000-7f293ac64000 ---p 00000000 00:00 0 
+7f293ac64000-7f293ac82000 rw-p 00000000 00:00 0 
+7f293ac82000-7f293aca6000 ---p 00000000 00:00 0 
+7f293aca6000-7f293acaa000 rw-p 00000000 00:00 0 
+7f293acaa000-7f293b66b000 ---p 00000000 00:00 0 
+7f293b66b000-7f293b682000 rw-p 00000000 00:00 0 
+7f293b682000-7f293b6a6000 ---p 00000000 00:00 0 
+7f293b6a6000-7f293b6aa000 rw-p 00000000 00:00 0 
+7f293b6aa000-7f293c06b000 ---p 00000000 00:00 0 
+7f293c06b000-7f293c082000 rw-p 00000000 00:00 0 
+7f293c082000-7f293c0a6000 ---p 00000000 00:00 0 
+7f293c0a6000-7f293c0aa000 rw-p 00000000 00:00 0 
+7f293c0aa000-7f293ca6b000 ---p 00000000 00:00 0 
+7f293ca6b000-7f293ca6c000 rw-p 00000000 00:00 0 
+7f293ca6c000-7f293ccdc000 rwxp 00000000 00:00 0 
+7f293ccdc000-7f293cffe000 ---p 00000000 00:00 0 
+7f293cffe000-7f293d7de000 rwxp 00000000 00:00 0 
+7f293d7de000-7f2944535000 ---p 00000000 00:00 0 
+7f2944535000-7f29447a5000 rwxp 00000000 00:00 0 
+7f29447a5000-7f294ba6c000 ---p 00000000 00:00 0 
+7f2954000000-7f2954a6a000 rw-p 00000000 00:00 0 
+7f2954a6a000-7f2958000000 ---p 00000000 00:00 0 
+7f2958000000-7f2958001000 r--s 00000000 08:05 7610112                    /var/cache/fontconfig/c277e94e32b20404286a1ddafa5a80f0-le64.cache-7
+7f2958001000-7f2958005000 r--s 00000000 08:05 7610102                    /var/cache/fontconfig/198dcdad82c1ebc3868edff741eb1653-le64.cache-7
+7f2958005000-7f2958409000 rw-p 00000000 00:00 0 
+7f2958409000-7f295840a000 ---p 00000000 00:00 0 
+7f295840a000-7f295850b000 rw-p 00000000 00:00 0 
+7f295850b000-7f295850c000 ---p 00000000 00:00 0 
+7f295850c000-7f295860d000 rw-p 00000000 00:00 0 
+7f295860d000-7f295860e000 ---p 00000000 00:00 0 
+7f295860e000-7f2959067000 rw-p 00000000 00:00 0 
+7f2959067000-7f295914d000 ---p 00000000 00:00 0 
+7f295914d000-7f295915d000 rw-p 00000000 00:00 0 
+7f295915d000-7f2959238000 ---p 00000000 00:00 0 
+7f2959238000-7f2959243000 r-xp 00000000 08:05 15992011                   /lib/x86_64-linux-gnu/libnss_files-2.27.so
+7f2959243000-7f2959442000 ---p 0000b000 08:05 15992011                   /lib/x86_64-linux-gnu/libnss_files-2.27.so
+7f2959442000-7f2959443000 r--p 0000a000 08:05 15992011                   /lib/x86_64-linux-gnu/libnss_files-2.27.so
+7f2959443000-7f2959444000 rw-p 0000b000 08:05 15992011                   /lib/x86_64-linux-gnu/libnss_files-2.27.so
+7f2959444000-7f295944a000 rw-p 00000000 00:00 0 
+7f295944a000-7f2959461000 r-xp 00000000 08:05 15991999                   /lib/x86_64-linux-gnu/libnsl-2.27.so
+7f2959461000-7f2959660000 ---p 00017000 08:05 15991999                   /lib/x86_64-linux-gnu/libnsl-2.27.so
+7f2959660000-7f2959661000 r--p 00016000 08:05 15991999                   /lib/x86_64-linux-gnu/libnsl-2.27.so
+7f2959661000-7f2959662000 rw-p 00017000 08:05 15991999                   /lib/x86_64-linux-gnu/libnsl-2.27.so
+7f2959662000-7f2959664000 rw-p 00000000 00:00 0 
+7f2959664000-7f295966f000 r-xp 00000000 08:05 15992019                   /lib/x86_64-linux-gnu/libnss_nis-2.27.so
+7f295966f000-7f295986e000 ---p 0000b000 08:05 15992019                   /lib/x86_64-linux-gnu/libnss_nis-2.27.so
+7f295986e000-7f295986f000 r--p 0000a000 08:05 15992019                   /lib/x86_64-linux-gnu/libnss_nis-2.27.so
+7f295986f000-7f2959870000 rw-p 0000b000 08:05 15992019                   /lib/x86_64-linux-gnu/libnss_nis-2.27.so
+7f2959870000-7f2959878000 r-xp 00000000 08:05 15992003                   /lib/x86_64-linux-gnu/libnss_compat-2.27.so
+7f2959878000-7f2959a78000 ---p 00008000 08:05 15992003                   /lib/x86_64-linux-gnu/libnss_compat-2.27.so
+7f2959a78000-7f2959a79000 r--p 00008000 08:05 15992003                   /lib/x86_64-linux-gnu/libnss_compat-2.27.so
+7f2959a79000-7f2959a7a000 rw-p 00009000 08:05 15992003                   /lib/x86_64-linux-gnu/libnss_compat-2.27.so
+7f2959a7a000-7f2959a81000 r-xp 00000000 08:05 15992365                   /lib/x86_64-linux-gnu/librt-2.27.so
+7f2959a81000-7f2959c80000 ---p 00007000 08:05 15992365                   /lib/x86_64-linux-gnu/librt-2.27.so
+7f2959c80000-7f2959c81000 r--p 00006000 08:05 15992365                   /lib/x86_64-linux-gnu/librt-2.27.so
+7f2959c81000-7f2959c82000 rw-p 00007000 08:05 15992365                   /lib/x86_64-linux-gnu/librt-2.27.so
+7f2959c82000-7f2959e1f000 r-xp 00000000 08:05 15991978                   /lib/x86_64-linux-gnu/libm-2.27.so
+7f2959e1f000-7f295a01e000 ---p 0019d000 08:05 15991978                   /lib/x86_64-linux-gnu/libm-2.27.so
+7f295a01e000-7f295a01f000 r--p 0019c000 08:05 15991978                   /lib/x86_64-linux-gnu/libm-2.27.so
+7f295a01f000-7f295a020000 rw-p 0019d000 08:05 15991978                   /lib/x86_64-linux-gnu/libm-2.27.so
+7f295a020000-7f295b0e0000 r-xp 00000000 08:05 11693964                   /usr/lib/jvm/java-13-oracle/lib/server/libjvm.so
+7f295b0e0000-7f295b0e1000 ---p 010c0000 08:05 11693964                   /usr/lib/jvm/java-13-oracle/lib/server/libjvm.so
+7f295b0e1000-7f295b1a2000 r--p 010c0000 08:05 11693964                   /usr/lib/jvm/java-13-oracle/lib/server/libjvm.so
+7f295b1a2000-7f295b1dc000 rw-p 01181000 08:05 11693964                   /usr/lib/jvm/java-13-oracle/lib/server/libjvm.so
+7f295b1dc000-7f295b25e000 rw-p 00000000 00:00 0 
+7f295b25e000-7f295b445000 r-xp 00000000 08:05 15991959                   /lib/x86_64-linux-gnu/libc-2.27.so
+7f295b445000-7f295b645000 ---p 001e7000 08:05 15991959                   /lib/x86_64-linux-gnu/libc-2.27.so
+7f295b645000-7f295b649000 r--p 001e7000 08:05 15991959                   /lib/x86_64-linux-gnu/libc-2.27.so
+7f295b649000-7f295b64b000 rw-p 001eb000 08:05 15991959                   /lib/x86_64-linux-gnu/libc-2.27.so
+7f295b64b000-7f295b64f000 rw-p 00000000 00:00 0 
+7f295b64f000-7f295b652000 r-xp 00000000 08:05 15991977                   /lib/x86_64-linux-gnu/libdl-2.27.so
+7f295b652000-7f295b851000 ---p 00003000 08:05 15991977                   /lib/x86_64-linux-gnu/libdl-2.27.so
+7f295b851000-7f295b852000 r--p 00002000 08:05 15991977                   /lib/x86_64-linux-gnu/libdl-2.27.so
+7f295b852000-7f295b853000 rw-p 00003000 08:05 15991977                   /lib/x86_64-linux-gnu/libdl-2.27.so
+7f295b853000-7f295b86d000 r-xp 00000000 08:05 15992361                   /lib/x86_64-linux-gnu/libpthread-2.27.so
+7f295b86d000-7f295ba6c000 ---p 0001a000 08:05 15992361                   /lib/x86_64-linux-gnu/libpthread-2.27.so
+7f295ba6c000-7f295ba6d000 r--p 00019000 08:05 15992361                   /lib/x86_64-linux-gnu/libpthread-2.27.so
+7f295ba6d000-7f295ba6e000 rw-p 0001a000 08:05 15992361                   /lib/x86_64-linux-gnu/libpthread-2.27.so
+7f295ba6e000-7f295ba72000 rw-p 00000000 00:00 0 
+7f295ba72000-7f295ba8e000 r-xp 00000000 08:05 15991189                   /lib/x86_64-linux-gnu/libz.so.1.2.11
+7f295ba8e000-7f295bc8d000 ---p 0001c000 08:05 15991189                   /lib/x86_64-linux-gnu/libz.so.1.2.11
+7f295bc8d000-7f295bc8e000 r--p 0001b000 08:05 15991189                   /lib/x86_64-linux-gnu/libz.so.1.2.11
+7f295bc8e000-7f295bc8f000 rw-p 0001c000 08:05 15991189                   /lib/x86_64-linux-gnu/libz.so.1.2.11
+7f295bc8f000-7f295bcb8000 r-xp 00000000 08:05 15991103                   /lib/x86_64-linux-gnu/ld-2.27.so
+7f295bcb8000-7f295bcb9000 r--s 00000000 08:05 7606527                    /var/cache/fontconfig/2736766d4907c6828b9382ebdbe3064b-le64.cache-7
+7f295bcb9000-7f295bcbc000 r--s 00000000 08:05 7615557                    /var/cache/fontconfig/16326683038b281783a0ef8c680e3a10-le64.cache-7
+7f295bcbc000-7f295bcbd000 r--s 00000000 08:05 7613455                    /var/cache/fontconfig/e0aa53bcfa504e64f87823c16bc01eb6-le64.cache-7
+7f295bcbd000-7f295bcbe000 r--s 00000000 00:36 88                         /run/user/1000/dconf/user
+7f295bcbe000-7f295bccf000 r-xp 00000000 08:05 11693941                   /usr/lib/jvm/java-13-oracle/lib/libnio.so
+7f295bccf000-7f295bcd0000 r--p 00010000 08:05 11693941                   /usr/lib/jvm/java-13-oracle/lib/libnio.so
+7f295bcd0000-7f295bcd1000 rw-p 00011000 08:05 11693941                   /usr/lib/jvm/java-13-oracle/lib/libnio.so
+7f295bcd1000-7f295bcd6000 r-xp 00000000 08:05 11681985                   /usr/lib/jvm/java-13-oracle/lib/libdt_socket.so
+7f295bcd6000-7f295bcd7000 r--p 00004000 08:05 11681985                   /usr/lib/jvm/java-13-oracle/lib/libdt_socket.so
+7f295bcd7000-7f295bcd8000 rw-p 00005000 08:05 11681985                   /usr/lib/jvm/java-13-oracle/lib/libdt_socket.so
+7f295bcd8000-7f295bcdf000 r--s 00000000 08:05 11539423                   /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache
+7f295bcdf000-7f295bce4000 rw-p 00000000 00:00 0 
+7f295bce4000-7f295bceb000 ---p 00000000 00:00 0 
+7f295bceb000-7f295bd06000 r-xp 00000000 08:05 11693931                   /usr/lib/jvm/java-13-oracle/lib/libjimage.so
+7f295bd06000-7f295bd07000 ---p 0001b000 08:05 11693931                   /usr/lib/jvm/java-13-oracle/lib/libjimage.so
+7f295bd07000-7f295bd09000 r--p 0001b000 08:05 11693931                   /usr/lib/jvm/java-13-oracle/lib/libjimage.so
+7f295bd09000-7f295bd0a000 rw-p 0001d000 08:05 11693931                   /usr/lib/jvm/java-13-oracle/lib/libjimage.so
+7f295bd0a000-7f295bd11000 r-xp 00000000 08:05 11693950                   /usr/lib/jvm/java-13-oracle/lib/libzip.so
+7f295bd11000-7f295bd12000 r--p 00006000 08:05 11693950                   /usr/lib/jvm/java-13-oracle/lib/libzip.so
+7f295bd12000-7f295bd13000 rw-p 00007000 08:05 11693950                   /usr/lib/jvm/java-13-oracle/lib/libzip.so
+7f295bd13000-7f295bd1b000 rw-s 00000000 08:05 22806715                   /tmp/hsperfdata_lapo/17727
+7f295bd1b000-7f295bd25000 r-xp 00000000 08:05 11681988                   /usr/lib/jvm/java-13-oracle/lib/libinstrument.so
+7f295bd25000-7f295bd26000 r--p 00009000 08:05 11681988                   /usr/lib/jvm/java-13-oracle/lib/libinstrument.so
+7f295bd26000-7f295bd27000 rw-p 0000a000 08:05 11681988                   /usr/lib/jvm/java-13-oracle/lib/libinstrument.so
+7f295bd27000-7f295bd63000 r-xp 00000000 08:05 11689673                   /usr/lib/jvm/java-13-oracle/lib/libjdwp.so
+7f295bd63000-7f295bd64000 r--p 0003b000 08:05 11689673                   /usr/lib/jvm/java-13-oracle/lib/libjdwp.so
+7f295bd64000-7f295bd65000 rw-p 0003c000 08:05 11689673                   /usr/lib/jvm/java-13-oracle/lib/libjdwp.so
+7f295bd65000-7f295bd66000 ---p 00000000 00:00 0 
+7f295bd66000-7f295bd67000 r--p 00000000 00:00 0 
+7f295bd67000-7f295bd6b000 ---p 00000000 00:00 0 
+7f295bd6b000-7f295be6a000 rw-p 00000000 00:00 0 
+7f295be6a000-7f295be79000 r-xp 00000000 08:05 11693932                   /usr/lib/jvm/java-13-oracle/lib/libjli.so
+7f295be79000-7f295be7a000 r--p 0000e000 08:05 11693932                   /usr/lib/jvm/java-13-oracle/lib/libjli.so
+7f295be7a000-7f295be7b000 rw-p 0000f000 08:05 11693932                   /usr/lib/jvm/java-13-oracle/lib/libjli.so
+7f295be7b000-7f295be7c000 ---p 00000000 00:00 0 
+7f295be7c000-7f295bea3000 r-xp 00000000 08:05 11681993                   /usr/lib/jvm/java-13-oracle/lib/libjava.so
+7f295bea3000-7f295bea4000 r--p 00026000 08:05 11681993                   /usr/lib/jvm/java-13-oracle/lib/libjava.so
+7f295bea4000-7f295bea6000 rw-p 00027000 08:05 11681993                   /usr/lib/jvm/java-13-oracle/lib/libjava.so
+7f295bea6000-7f295beb3000 r-xp 00000000 08:05 11693949                   /usr/lib/jvm/java-13-oracle/lib/libverify.so
+7f295beb3000-7f295beb5000 r--p 0000c000 08:05 11693949                   /usr/lib/jvm/java-13-oracle/lib/libverify.so
+7f295beb5000-7f295beb6000 rw-p 0000e000 08:05 11693949                   /usr/lib/jvm/java-13-oracle/lib/libverify.so
+7f295beb6000-7f295beb8000 rw-p 00000000 00:00 0 
+7f295beb8000-7f295beb9000 r--p 00029000 08:05 15991103                   /lib/x86_64-linux-gnu/ld-2.27.so
+7f295beb9000-7f295beba000 rw-p 0002a000 08:05 15991103                   /lib/x86_64-linux-gnu/ld-2.27.so
+7f295beba000-7f295bebb000 rw-p 00000000 00:00 0 
+7ffdce0eb000-7ffdce10e000 rw-p 00000000 00:00 0                          [stack]
+7ffdce1c8000-7ffdce1cb000 r--p 00000000 00:00 0                          [vvar]
+7ffdce1cb000-7ffdce1cd000 r-xp 00000000 00:00 0                          [vdso]
+ffffffffff600000-ffffffffff601000 r-xp 00000000 00:00 0                  [vsyscall]
+
+
+VM Arguments:
+jvm_args: -agentlib:jdwp=transport=dt_socket,suspend=y,address=localhost:34451 -Xmx5G -javaagent:/opt/eclipse-java-2019-12-R-linux-gtk-x86_64/eclipse/configuration/org.eclipse.osgi/222/0/.cp/lib/javaagent-shaded.jar -Dfile.encoding=UTF-8 
+java_command: br.ufmg.dees.insane.ui.rich.full.Insane
+java_class_path (initial): /home/lapo/git/insane/br.ufmg.dees.insane.ui.rich.full/target/classes:/home/lapo/.m2/repository/javax/servlet/servlet-api/2.3/servlet-api-2.3.jar:/home/lapo/.m2/repository/javax/ws/rs/jsr311-api/1.1.1/jsr311-api-1.1.1.jar:/home/lapo/.m2/repository/javax/activation/activation/1.1.1/activation-1.1.1.jar:/home/lapo/git/insane/br.ufmg.dees.insane.analysismodel/target/test-classes:/home/lapo/git/insane/br.ufmg.dees.insane.analysismodel/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.util/target/test-classes:/home/lapo/git/insane/br.ufmg.dees.insane.util/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.images/target/classes:/home/lapo/.m2/repository/junit/junit/4.13/junit-4.13.jar:/home/lapo/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/lapo/.m2/repository/br/ufmg/dees/insane/jni/flame/1.0/flame-1.0.jar:/home/lapo/.m2/repository/br/ufmg/dees/insane/jni/metis/5.1/metis-5.1.jar:/home/lapo/.m2/repository/br/ufmg/dees/insane/jni/suitesparse-umfpack/5.3.0/suitesparse-umfpack-5.3.0.jar:/home/lapo/.m2/repository/com/googlecode/matrix-toolkits-java/mtj/1.0.4/mtj-1.0.4.jar:/home/lapo/.m2/repository/net/sourceforge/f2j/arpack_combined_all/0.1/arpack_combined_all-0.1.jar:/home/lapo/.m2/repository/com/github/fommil/netlib/core/1.1.2/core-1.1.2.jar:/home/lapo/.m2/repository/com/github/fommil/netlib/netlib-native_ref-osx-x86_64/1.1/netlib-native_ref-osx-x86_64-1.1-natives.jar:/home/lapo/.m2/repository/com/github/fommil/netlib/native_ref-java/1.1/native_ref-java-1.1.jar:/home/lapo/.m2/repository/com/github/fommil/jniloader/1.1/jniloader-1.1.jar:/home/lapo/.m2/repository/com/github/fommil/netlib/netlib-native_ref-linux-x86_64/1.1/netlib-native_ref-linux-x86_64-1.1-natives.jar:/home/lapo/.m2/repository/com/github/fommil/netlib/netlib-native_ref-linux-i686/1.1/netlib-native_ref-linux-i686-1.1-natives.jar:/home/lapo/.m2/repository/com/github/fommil/netlib/netlib-native_ref-win-x86_64/1.1/netlib-native_ref-win-x86_64-1
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 2                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 8                                         {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 130023424                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 5368709120                                {product} {command line}
+   size_t MaxNewSize                               = 3221225472                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5839372                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122909434                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122909434                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 5368709120                             {manageable} {ergonomic}
+     bool UseCompressedClassPointers               = true                                 {lp64_product} {ergonomic}
+     bool UseCompressedOops                        = true                                 {lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+JAVA_HOME=/usr/lib/jvm/java-13-oracle
+PATH=/home/lapo/bin:/home/lapo/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/usr/lib/jvm/java-13-oracle/bin:/usr/lib/jvm/java-13-oracle/db/bin
+USERNAME=lapo
+LD_LIBRARY_PATH=/home/lapo/.vtk
+SHELL=/bin/bash
+DISPLAY=:0
+
+Signal Handlers:
+SIGSEGV: [libjvm.so+0xdc0200], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGBUS: [libjvm.so+0xdc0200], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGFPE: [libjvm.so+0xdc0200], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGPIPE: SIG_IGN, sa_mask[0]=00000000000010000000000000000000, sa_flags=SA_RESTART
+SIGXFSZ: [libjvm.so+0xb9f710], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGILL: [libjvm.so+0xdc0200], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGUSR2: [libjvm.so+0xb9f5a0], sa_mask[0]=00100000000000000000000000000000, sa_flags=SA_RESTART|SA_SIGINFO
+SIGHUP: [libjvm.so+0xb9fd10], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGINT: [libjvm.so+0xb9fd10], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGTERM: [libjvm.so+0xb9fd10], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGQUIT: [libjvm.so+0xb9fd10], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+
+
+---------------  S Y S T E M  ---------------
+
+OS:DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=18.04
+DISTRIB_CODENAME=bionic
+DISTRIB_DESCRIPTION="Ubuntu 18.04.5 LTS"
+uname:Linux 4.15.0-126-generic #129-Ubuntu SMP Mon Nov 23 18:53:38 UTC 2020 x86_64
+libc:glibc 2.27 NPTL 2.27 
+rlimit: STACK 8192k, CORE 0k, NPROC 31089, NOFILE 4096, AS infinity, DATA infinity, FSIZE infinity
+load average:0,81 0,58 0,42
+
+/proc/meminfo:
+MemTotal:        8063608 kB
+MemFree:          152948 kB
+MemAvailable:    2795816 kB
+Buffers:          572792 kB
+Cached:          2280824 kB
+SwapCached:            0 kB
+Active:          5674500 kB
+Inactive:        1542636 kB
+Active(anon):    4025344 kB
+Inactive(anon):   535272 kB
+Active(file):    1649156 kB
+Inactive(file):  1007364 kB
+Unevictable:          48 kB
+Mlocked:              48 kB
+SwapTotal:       8284156 kB
+SwapFree:        8283376 kB
+Dirty:                84 kB
+Writeback:             0 kB
+AnonPages:       4363692 kB
+Mapped:          1110388 kB
+Shmem:            200956 kB
+Slab:             389952 kB
+SReclaimable:     295184 kB
+SUnreclaim:        94768 kB
+KernelStack:       25312 kB
+PageTables:        86552 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    12315960 kB
+Committed_AS:   13297364 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+CmaTotal:              0 kB
+CmaFree:               0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+DirectMap4k:      549788 kB
+DirectMap2M:     7735296 kB
+DirectMap1G:     1048576 kB
+
+
+/proc/sys/kernel/threads-max (system-wide limit on the number of threads):
+62178
+
+
+/proc/sys/vm/max_map_count (maximum number of memory map areas a process may have):
+65530
+
+
+/proc/sys/kernel/pid_max (system-wide limit on number of process identifiers):
+32768
+
+
+
+container (cgroup) information:
+container_type: cgroupv1
+cpu_cpuset_cpus: 0-7
+cpu_memory_nodes: 0
+active_processor_count: 8
+cpu_quota: no quota
+cpu_period: 100000
+cpu_shares: no shares
+memory_limit_in_bytes: unlimited
+memory_and_swap_limit_in_bytes: not supported
+memory_soft_limit_in_bytes: unlimited
+memory_usage_in_bytes: 7390842880
+memory_max_usage_in_bytes: unlimited
+
+Steal ticks since vm start: 0
+Steal ticks percentage since vm start:  0,000
+
+CPU:total 8 (initial active 8) (4 cores per cpu, 2 threads per core) family 6 model 94 stepping 3, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, rtm, 3dnowpref, lzcnt, ht, tsc, tscinvbit, bmi1, bmi2, adx, fma
+CPU Model and flags from /proc/cpuinfo:
+model name	: Intel(R) Core(TM) i7-6700HQ CPU @ 2.60GHz
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp md_clear flush_l1d
+
+Memory: 4k page, physical 8063608k(152948k free), swap 8284156k(8283376k free)
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (13.0.2+8) for linux-amd64 JRE (13.0.2+8), built on Dec 11 2019 09:23:46 by "mach5one" with gcc 8.2.0
+
+END.
