@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.persistence.datamodelpersistence;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
-import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverSmoothedMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
@@ -5531,7 +5531,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           header += dofsLabelsList.next() + this.COMMA_DELIMITER;
         }
         //Phase Field
-        if (this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverSmoothedMeshfree) {
+        if (this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
           StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModelMeshfree) this.getDiscreteModel().getGlobalAnalysisModel()).getAdditionalDofLabels();
           String additionalDofLabel = spv1.getStringPointValue(0);
           header += additionalDofLabel + this.COMMA_DELIMITER;
@@ -5610,7 +5610,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         }
         
         //Phase Field
-        if ((this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree) || (this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverSmoothedMeshfree)) {
+        if ((this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree) || (this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree)) {
           double addStateVariables = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
           fileWriter.append(String.valueOf(fmt.format(addStateVariables)));
         }

@@ -200,10 +200,6 @@ public abstract class ConstitutiveModel {
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
-  
-  public IMatrix mountCth(AnalysisModel am, Material mat, HashMap<Object, Object> cv, IVector v) throws Exception {
-    throw new UnsupportedOperationException("Constitutive model not valid!");
-  }
 
   /**
    * Mounts the tangent constitutive matrix for the informed internal variable.
@@ -535,8 +531,26 @@ public abstract class ConstitutiveModel {
     if (StgPfAmorConstModel.class.getSimpleName().equals(constModel)) {
       cm = new StgPfAmorConstModel();
     }
-    if (MonPFIsotropicConstModel.class.getSimpleName().equals(constModel)) {
-      cm = new MonPFIsotropicConstModel();
+    if (MonPfIsotropicConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new MonPfIsotropicConstModel();
+    }
+    if (StgPfIsotropicConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfIsotropicConstModel();
+    }
+    if (StgPfIsotropicConstModelKappa0.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfIsotropicConstModelKappa0();
+    }
+    if (StgPfMieheConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfMieheConstModel();
+    }
+    if (StgPfLancioniConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfLancioniConstModel();
+    }
+    if (StgPfAmorConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfAmorConstModel();
+    }
+    if (StgPfWu2018ConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfWu2018ConstModel();
     }
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
