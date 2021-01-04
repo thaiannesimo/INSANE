@@ -219,7 +219,8 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * Sets the global convergence.
    */
   public void setBothConvergence() {
-    Convergence conv = new Convergence(tolerance);
+    Convergence conv = new Convergence(0.005); //here we can put the original tolerance or an arbitrary tolerance like 0.001 or o.005
+    //Brach phase field - actualized! new tag GlobalTolerance
     if (convType == FORCE) {
       bothConvergence = conv.checkConvergence(q, r);
     } else if (convType == DISPLACEMENT) {

@@ -354,7 +354,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
   }
   
   @SuppressWarnings("unchecked")
-  public ArrayList<Element> getArrayNodeElementCloud(String key) { //new Livia
+  public ArrayList<Element> getArrayNodeElementList(String key) { //new Livia
     return (ArrayList<Element>) this.nodeValues.get(key);
   }
 
