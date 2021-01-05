@@ -51,7 +51,6 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
     this.loadFactorTotal = 0.0;
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
-    
   }
 
   /**

@@ -124,7 +124,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       
       System.out.println("=======================================");
       System.out.println("Elemento : " + element.getLabel());
-      System.out.println("=======================================");
       
       
       LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
@@ -150,6 +149,8 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
 //        f = this.findFaceByPoints(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds(), pList);
         f = this.findFaceByPoints(femHeds, pList);
       }
+      System.out.println("Face : " + f.getId());
+      System.out.println("=======================================");
       
       this.setFaceAttributes(f, element);
       

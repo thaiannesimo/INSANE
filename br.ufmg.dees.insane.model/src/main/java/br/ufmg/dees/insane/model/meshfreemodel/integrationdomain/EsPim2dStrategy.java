@@ -34,6 +34,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Set;
 
 /**
  * The class {@link EsPim2dStrategy} represents a strategy for the 
@@ -69,6 +72,19 @@ public class EsPim2dStrategy extends Smoothed2dStrategy {
    * smoothed point interpolation method (ES-PIM). Part of the vertices are the 
    * centroids of the background cells; the other correspond to the nodes of the
    * discrete model.
+   * 
+   * When include the integration cell vertex in the map using the line:
+   *  face.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+   * the map of the several faces presented a strange behaviour, where more than one
+   * map were modified in the same time (is possible that this problem happens because 
+   * the map is been modified in processing time together threads). For overcome this
+   * issue was necessary to changed the simple line by:
+   *  HashMap<String, Object> map = this.insertIntegrationCellVertex(face);
+   *  map.put(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+   *  face.setValues(map);
+   * where the map was cloned and completely set.
+   * Modificated by: Samir Silva Saliba (January 2021)
+   * 
    */
   private void generateVertices() {
     /*
@@ -107,7 +123,10 @@ public class EsPim2dStrategy extends Smoothed2dStrategy {
       String label = "" + (this.getModel().getIntegrationCellsVertices().size() + 1);
       integrationCellVertex.setLabel(label);
       integrationCellVertex.setContainingFace(face);
-      face.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+      //face.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+      HashMap<String, Object> map = this.insertIntegrationCellVertex(face);
+      map.put(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
+      face.setValues(map);
       this.getModel().addIntegrationCellsVertex(integrationCellVertex);
     }
   }
@@ -260,4 +279,20 @@ public class EsPim2dStrategy extends Smoothed2dStrategy {
 
   }
 
+  /**
+   * Clone the map to overcome the issue conform informed above.
+   * @param face face that the map will be cloned
+   * @return new map just like the old one
+   */
+  private HashMap<String, Object> insertIntegrationCellVertex(Face face) {
+    HashMap<String, Object> map = new HashMap<String, Object>();
+    Set<String> keySet = face.getValues().keySet();
+    Iterator<String> keyIterator = keySet.iterator();
+    while (keyIterator.hasNext()) {
+      String key = (String) keyIterator.next();
+      map.put(key, face.getValue(key));
+    }
+    return map;
+  }
+  
 }

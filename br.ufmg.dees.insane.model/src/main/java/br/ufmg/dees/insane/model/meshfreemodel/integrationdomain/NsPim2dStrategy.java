@@ -169,6 +169,10 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
 
       //Set the node associated to the smoothing domain
       smoothingDomain.setNode((MeshfreeNode) nodalVertex.getValues().get(MeshfreeModel.NODE));
+      
+      System.out.println("************************************************************************************");
+      System.out.println("Node: " + nodalVertex.getId());
+      System.out.println("************************************************************************************");
 
       /*
        * Set the degeneration, analysis model, and constitutive model. These informations 
@@ -444,7 +448,7 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
    */
   private HashMap<String, Object> insertIntegrationCellVertex(Face face) {
     HashMap<String, Object> map = new HashMap<String, Object>();
-    Set keySet = face.getValues().keySet();
+    Set<String> keySet = face.getValues().keySet();
     Iterator<String> keyIterator = keySet.iterator();
     while (keyIterator.hasNext()) {
       String key = (String) keyIterator.next();
