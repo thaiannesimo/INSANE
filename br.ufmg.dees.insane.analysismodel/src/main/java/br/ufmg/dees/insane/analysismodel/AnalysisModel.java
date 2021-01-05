@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.analysismodel;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStressMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MonPFPlaneStressMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
@@ -113,6 +114,7 @@ public abstract class AnalysisModel implements Serializable {
    * @return the matrix representing the transformation between internal
    *         variable and state variable (usually indicated as B)
    */
+  @Deprecated
   public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix coords, double[] outwardNormal, double smoothingArea) {
     throw new UnsupportedOperationException("Operation not supported");
   }
@@ -131,6 +133,28 @@ public abstract class AnalysisModel implements Serializable {
       IMatrix coords) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  /**
+   * Returns the matrix representing the smoothed internal variables operator of 
+   * a smoothing domain. This method receives as input four matrices, containing 
+   * the shape functions, the smoothed shape functions, the coordinates 
+   * associated to the support nodes of the smoothing domain, and the nodal values 
+   * of the field variables.
+   * @param shapes an instance of the class {@link IMatrix} containing the shape functions of the nodes of the smoothing domain
+   * @param smoothedShapes an instance of the class {@link IMatrix} containing the smoothed shape functions of the nodes of the smoothing domain
+   * @param coords an instance of the class {@link IMatrix} containing the coordinates of the support nodes of the smoothing domain
+   * @param nodalFieldVariables an instance of the class {@link IVector} containing the nodal values of the field variables
+   * @return an instance of the class {@link IMatrix}
+   */
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, 
+		  IMatrix coords, IVector nodalFieldVariables) {
+	  throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  public IVector getSmoothedGreenLagrangeStrainTensor(IMatrix shapeFunctions, IMatrix smoothedShapeFunctions,
+			IMatrix nodalCoordinates, IVector nodalFieldVariables) {
+	  throw new UnsupportedOperationException("Operation not supported");
+	}
 
   /**
    * Mounts the matrix of the material properties for the analysis model type.
@@ -1384,6 +1408,12 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(EmbeddedBond.class.getSimpleName())) {
       return new EmbeddedBond();
     }
+    if (s.equals(PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain.class.getSimpleName())) {
+        return new PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain();
+    }
+    if (s.equals(PlaneStrainTotalLagrangianGreenLagrangeStrain.class.getSimpleName())) {
+        return new PlaneStrainTotalLagrangianGreenLagrangeStrain();
+    }
     if (s.equals("CompositeReinforcedConcrete_PlaneStress")) {
       CompositeReinforcedConcrete am = new CompositeReinforcedConcrete();
       am.setParentAnalysisModel(new PlaneStress());
@@ -1461,5 +1491,6 @@ public abstract class AnalysisModel implements Serializable {
   public Tensor getSkewDeviatoricProjector() {
     throw new UnsupportedOperationException("Operation not supported");
   }
+
 }
 

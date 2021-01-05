@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
+import br.ufmg.dees.insane.analysismodel.PlaneStrainTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
@@ -498,6 +499,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   private File csvNodesOutputFile;
   private File csvIntPointsOutputFile;
+  private File csvElementsOutputFile;
   final String NEW_LINE_SEPARATOR = "\n";
   final String COMMA_DELIMITER = ",";
 
@@ -3004,6 +3006,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               mat.setMaterialValues(Material.SHEAR_MODULUS23, Double.parseDouble(text));
+            }
+            // Read "<BulkModulus ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BulkModulus"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(Material.BULK_MODULUS, Double.parseDouble(text));
             }
             // Read "<ShearFactor ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearFactor"));
@@ -14830,11 +14838,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           fmt = new DecimalFormat();
           fmt.applyPattern("000");
           // Comment the following line to suppress the XML output
-          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+//          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
           cont += printSteps;
 
-          // Writing the CSV file
-          // this.writeCsvFile(newdir0.getAbsolutePath() + File.separator + fileName);
+          // Writing the CSV files
+          this.writeCsvFiles();
 
         }
       } else if (solution instanceof DynamicEquilibriumPath) {
@@ -14862,120 +14870,72 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * Write a csv file.
    */
-  private void writeCsvFile(String path) {
-
-    final String newLineSeparator = "\n";
-    // final String commaDelimiter = ",";
-
-    FileWriter fileWriter;
-
-    if (this.csvFile == null) {
-      // If it doesn't exist, create the file
-      this.csvFile = new File(path + File.separator + "data.csv");
-
-      try {
-        // Initialize the file writer
-        fileWriter = new FileWriter(this.csvFile);
-
-        // Write the header
-        String header = "";
-        header += "step,";
-        header += "x,y,z,";
-        String[] spv = this.model.getGlobalAnalysisModel().getInternalVariablesLabels();
-        for (int i = 0; i < spv.length; i++) {
-          header += spv[i] + ",";
-        }
-        header += "D,";
-        header += "1/H,";
-        header += "eq_strain";
-
-        fileWriter.append(header);
-        fileWriter.append(newLineSeparator);
-
-        fileWriter.flush();
-        fileWriter.close();
-
-      } catch (Exception e) {
-        // TODO: handle exception
-      }
-    }
-
-    // Writing the model output data
-
-    try {
-
-      fileWriter = new FileWriter(this.csvFile, true);
-
-      // Loop over the integration points
-      ListIterator<Element> elements = this.model.getElementsList().listIterator();
-      Element elm;
-      while (elements.hasNext()) {
-        elm = elements.next();
-        ListIterator<Degeneration> dgs = elm.getDegenerations().listIterator();
-        Degeneration dg;
-        while (dgs.hasNext()) {
-          dg = dgs.next();
-
-          // Writing the step
-          fileWriter.append(String.valueOf(((StaticEquilibriumPath) this.solution).getStep().getLabel()));
-          fileWriter.append(COMMA_DELIMITER);
-
-          // Writing the coordinates
-          IVector coordsVec = elm.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
-
-          fileWriter.append(String.valueOf(coordsVec.getElement(0)));
-          fileWriter.append(COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(coordsVec.getElement(1)));
-          fileWriter.append(COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(coordsVec.getElement(2)));
-          fileWriter.append(COMMA_DELIMITER);
-
-          // Writing the deformation components
-
-          // Reading the deformation tensor
-          Tensor defTensor;
-          if (dg.getRepresentation().getConstitutiveVariables().containsKey("STRAIN_TENSOR")) {
-            defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("STRAIN_TENSOR");
-          } else if (dg.getRepresentation().getConstitutiveVariables().containsKey("GENERALIZED_STRAIN_TENSOR")) {
-            defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("GENERALIZED_STRAIN_TENSOR");
-          } else {
-            defTensor = null;
-            fileWriter.close();
-            throw new UnsupportedOperationException("Can't find a deformation tensor");
-          }
-          IVector defVector = dg.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(defTensor.getTensor());
-
-          // Writing the components
-          for (int i = 0; i < defVector.getSize(); i++) {
-            fileWriter.append(String.valueOf(defVector.getElement(i)));
-            fileWriter.append(COMMA_DELIMITER);
-          }
-
-          // Writing the damage variable and the hardening modulus
-          double damage = (double) dg.getRepresentation().getConstitutiveVariables().get("SDAMAGE");
-          double h = (double) dg.getRepresentation().getConstitutiveVariables().get("HARDENING_SOFTENING_POTENTIAL");
-          double eqStrain = (double) dg.getRepresentation().getConstitutiveVariables().get("EQUIVALENT_STRAIN");
-
-          fileWriter.append(String.valueOf(damage));
-          fileWriter.append(COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(h));
-          fileWriter.append(COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(eqStrain));
-          fileWriter.append(newLineSeparator);
-
-          fileWriter.flush();
-        }
-      }
-
-      fileWriter.close();
-
-      // The
-    } catch (IOException e) {
-      // TODO Auto-generated catch block
-      e.printStackTrace();
-    }
+private void writeCsvFiles() {
+	  
+	  File csvDirectory = new File(this.path + File.separator + "CSV_RESULTS");
+	  csvDirectory.mkdir();
+	  this.csvBaseFileName = this.fileName;
+	  this.csvPath = csvDirectory.getAbsolutePath() + File.separator + this.csvBaseFileName;
+	  File csvFilesDirectory = new File(this.csvPath);
+	  csvFilesDirectory.mkdir();
+	  
+//	  this.fillCsvNodesListFromInputData();
+//	  this.fillCsvFiniteElementsListFromInputData();
+	  this.fillCsvNodesListFromOutputData();
+	  this.fillCsvElementsListFromOutputData();
 
   }
+
+/**
+ * Fill a csv file containing the list of integration domains.
+ */
+public void fillCsvFiniteElementsListFromInputData() {
+	  
+	  try {
+
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+	      fmt.applyPattern("0.00000000000000E00");
+
+	      //Creates the file
+	      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-finiteelements.csv");
+
+	      //Setting the file writer 
+	      FileWriter fileWriter = new FileWriter(file, false);
+
+	      //Setting the header of the file
+	      String header = "";
+	      header += "element" + this.COMMA_DELIMITER;
+	      header += "number_of_nodes" + this.COMMA_DELIMITER;
+	      header += "incidence" + this.NEW_LINE_SEPARATOR;
+	      
+	      //Append the header
+	      fileWriter.append(header);
+	      
+	      //Loop over the elements
+	      for (Element element : this.model.getElementsList()) {
+	    	  fileWriter.append(element.getLabel());
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          fileWriter.append(String.valueOf(element.getIncidence().size()));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          String incidence = "";
+	          for (Node node : element.getIncidence()) {
+	        	  incidence += node.getLabel() + " ";
+	          }
+	          fileWriter.append(incidence);
+	          fileWriter.append(this.NEW_LINE_SEPARATOR);
+	      }
+
+	      fileWriter.flush();
+	      fileWriter.close();
+
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+	  
+}
 
   /**
    * Reads the root element from a xml file.
@@ -15528,6 +15488,203 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
 
   }
+  
+  public void fillCsvElementsListFromOutputData() {
+	    
+	    FileWriter fileWriter;
+
+	    if (this.csvElementsOutputFile == null) {
+	      //If it doesn't exist, create a new file and set its header
+	      this.csvElementsOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-elementsresults.csv");
+
+	      try {
+
+	        //Initialization of the file writer
+	        fileWriter = new FileWriter(this.csvElementsOutputFile);
+
+	        //Setting the header
+	        String header = "";
+	        header += "step" + this.COMMA_DELIMITER;
+	        header += "load-factor" + this.COMMA_DELIMITER;
+	        header += "element" + this.COMMA_DELIMITER;
+	        header += "area" + this.COMMA_DELIMITER;
+	        header += "number of i.p." + this.COMMA_DELIMITER;
+	        header += "i.p." + this.COMMA_DELIMITER;
+	        header += "x" + this.COMMA_DELIMITER;
+	        header += "y" + this.COMMA_DELIMITER;
+	        header += "z" + this.COMMA_DELIMITER;
+
+	        String[] spv;
+	        spv = this.getModel().getGlobalAnalysisModel().getInternalVariablesLabels();
+	        for (int i = 0; i < spv.length; i++) {
+	          header += spv[i] + this.COMMA_DELIMITER;
+	        }
+
+	        spv = this.getModel().getGlobalAnalysisModel().getDualInternalVariablesLabels();
+	        for (int i = 0; i < spv.length; i++) {
+	          header += spv[i] + this.COMMA_DELIMITER;
+	        }
+
+	        header += "Constitutive variables labels" + this.COMMA_DELIMITER;
+	        header += "Constitutive variables values" + this.NEW_LINE_SEPARATOR;
+
+	        //Appending the header
+	        fileWriter.append(header);
+
+	        fileWriter.flush();
+	        fileWriter.close();
+
+	      } catch (Exception e) {
+	        // TODO: handle exception
+	      }
+	    } //End of existence check
+
+	    try {
+
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+	      fmt.applyPattern("0.00000000000000E00");
+
+	      //Setting the file writer 
+	      fileWriter = new FileWriter(this.csvElementsOutputFile, true);
+
+	      //Auxiliary variables
+	      Element element;
+	      Degeneration dg;
+	      String step = "0";
+	      String constVarLabels = "";
+	      String constVarValues = "";
+	      String loadFactor = "";
+	      
+
+	      //Setting the step
+	      if (this.getSolution() instanceof SteadyState) {
+	        step = "0";
+	        loadFactor = "1";
+	      } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+	        step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+	        loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
+	      }
+
+	      //Loop over the elements
+	      ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+	      while (elements.hasNext()) {
+	        //This integration domain
+	        element = elements.next();
+	        
+	        //Loop over the integration points
+	        ListIterator<Degeneration> dgs = element.getDegenerations().listIterator();
+	        while (dgs.hasNext()) {
+	          dg = dgs.next();
+	          
+	          //Appending the step
+	          fileWriter.append(step);
+	          fileWriter.append(COMMA_DELIMITER);
+
+	          //Appending the load factor
+	          fileWriter.append(loadFactor);
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          
+	          //Appending the element name
+	          fileWriter.append(element.getLabel());
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          
+	          //Appending the element area
+	          double area = 0;
+	          if (element.getIncidence().size() == 3) {
+	        	  IMatrix cartesianNodalCoordsMatrix = element.getLocalCartesianNodalCoordsMatrix();
+	        	  double x1 = cartesianNodalCoordsMatrix.getElement(0, 0);
+	        	  double y1 = cartesianNodalCoordsMatrix.getElement(0, 1);
+	        	  double x2 = cartesianNodalCoordsMatrix.getElement(1, 0);
+	        	  double y2 = cartesianNodalCoordsMatrix.getElement(1, 1);
+	        	  double x3 = cartesianNodalCoordsMatrix.getElement(2, 0);
+	        	  double y3 = cartesianNodalCoordsMatrix.getElement(2, 1);
+	        	  
+	        	  area = 0.5 * Math.abs(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2));
+	          }
+	          fileWriter.append(String.valueOf(fmt.format(area)));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          
+	          //Appending the number of integration points
+	          fileWriter.append(String.valueOf(element.getDegenerations().size()));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          
+	          //Appending the integration point name
+	          fileWriter.append(dg.getLabel());
+	          fileWriter.append(this.COMMA_DELIMITER);
+
+	          //Appending the coordinates
+	          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getX())));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getY())));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getZ())));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          
+	          //Appending the internal variables
+	          IVector intVar;
+	          if (element.getAnalysisModel() instanceof PlaneStrainTotalLagrangianGreenLagrangeStrain) {
+	        	  intVar = element.getPointGreenInternalVariables(dg);
+	          } else {
+	        	  intVar = element.getPointInternalVariables(dg);
+	          }
+	          for (int i = 0; i < intVar.getSize(); i++) {
+	            fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
+	            fileWriter.append(COMMA_DELIMITER);
+	          }
+
+	          //Appending the dual internal variables
+	          IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+	          for (int i = 0; i < dualIntVar.getSize(); i++) {
+	            fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
+	            fileWriter.append(COMMA_DELIMITER);
+	          }
+
+	          //Appending the constitutive variables
+	          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+
+	            //The constitutive variables labels
+	            String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
+	            //Setting the field "Constitutive variables labels"
+	            constVarLabels = "";
+	            for (int i = 0; i < cvLabels.length; i++) {
+	              constVarLabels += cvLabels[i] + " ";
+	            }
+	            constVarLabels = constVarLabels.trim();
+
+	            //Appending the labels
+	            fileWriter.append(constVarLabels);
+	            fileWriter.append(this.COMMA_DELIMITER);
+
+	            //The constitutive variables
+	            constVarValues = "";
+	            for (int i = 0; i < cvLabels.length; i++) {
+	              double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+	              constVarValues += fmt.format(value) + " ";
+	            }
+	            fileWriter.append(constVarValues);
+	            fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+	          } else {
+	            fileWriter.append("none");
+	            fileWriter.append(this.COMMA_DELIMITER);
+	            fileWriter.append("none");
+	            fileWriter.append(this.NEW_LINE_SEPARATOR);
+	          }
+	          
+	        }
+	      }
+
+	      fileWriter.flush();
+	      fileWriter.close();
+
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+	    
+	  }
 
   /**
    * Fil csv file.

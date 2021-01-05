@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.analysismodel.meshfree;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * The class {@link PlaneStrainMeshfree} represents an analysis model 
@@ -78,6 +79,12 @@ public class PlaneStrainMeshfree extends PlaneStrain {
     }
     return b;
     
+  }
+  
+  @Override
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, IMatrix coords, 
+		  IVector nodalFieldVariables) {
+    return this.getSmoothedInternalVariablesOperator(shapes, smoothedShapes, coords);
   }
 
   @Override

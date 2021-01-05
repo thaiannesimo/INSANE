@@ -513,6 +513,9 @@ public abstract class ConstitutiveModel {
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
     }
+    if (CompressiblePlaneStrainNeoHookeanConstitutiveModel.class.getSimpleName().equals(constModel)) {
+        cm = new CompressiblePlaneStrainNeoHookeanConstitutiveModel();
+    }
 
     // SLFICM: Single Loading Function Isotropic Constitutive Model
     // SLFGICM: Single Loading Function Generali Isotropic Constitutive Model

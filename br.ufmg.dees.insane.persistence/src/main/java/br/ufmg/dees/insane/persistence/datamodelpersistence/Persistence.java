@@ -2531,6 +2531,12 @@ public abstract class Persistence extends Observable implements Observer {
               text = xmlElement.getText().trim();
               mat.setMaterialValues(Material.SHEAR_MODULUS23, Double.parseDouble(text));
             }
+            // Read "<BulkModulus ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BulkModulus"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(Material.BULK_MODULUS, Double.parseDouble(text));
+            }
             // Read "<ShearFactor ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearFactor"));
             if (!(xmlElement == null)) {
