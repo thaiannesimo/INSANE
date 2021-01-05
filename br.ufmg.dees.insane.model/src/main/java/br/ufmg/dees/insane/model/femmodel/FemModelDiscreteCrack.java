@@ -36,6 +36,8 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 public class FemModelDiscreteCrack extends FemModel {
   
@@ -105,12 +107,17 @@ public class FemModelDiscreteCrack extends FemModel {
               ElementNode aux = incidence.get(index);
               ElementNode newnode = nodalDuplication(aux, newlabel);
               element.setNewNode(newnode, index);
+            //adicionar novo nó na nodelist
+              
             }
           }
         }
       }
     
     }
+    
+    
+    
   }
   
   public ElementNode nodalDuplication (ElementNode node, String newlabel) {
@@ -118,7 +125,12 @@ public class FemModelDiscreteCrack extends FemModel {
     IPoint3d coords = (IPoint3d) node.getNode().getPoint().clone();
     
     // clonar o nó dentro de elemento node
-    Node newnode = node.getNode();
+    Node newnode1 = node.getNode();
+    Node newnode = new Node();
+    newnode.setLabel(newlabel);
+    newnode.setPoint(coords);
+    newnode.setNodeValues((HashMap<String, Object>) node.getNode().getNodeValues().clone());
+    
     
     ElementNode newElmnode = new ElementNode();
     newElmnode.setNode(newnode);
@@ -126,8 +138,8 @@ public class FemModelDiscreteCrack extends FemModel {
     newElmnode.setLabel(newlabel);
     
     //Estas variaveis também devem ser clonadas
-    newElmnode.setDofLables(node.getDofLables());
-    newElmnode.setGlobalDofIndexes(node.getGlobalDofIndexes());
+    newElmnode.setDofLables((StringPointValues) node.getDofLables().clone());
+    newElmnode.setGlobalDofIndexes((IntPointValues) node.getGlobalDofIndexes().clone());
     
     
     if (node.getAngle() != 0.0) {
