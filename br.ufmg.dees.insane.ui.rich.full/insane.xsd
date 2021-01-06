@@ -616,6 +616,8 @@
         <xs:element minOccurs="0" ref="ParticleType" />
         <xs:element minOccurs="0" ref="ParticleMaterial" />
         <xs:element minOccurs="0" ref="MatrixMaterial" />
+        <xs:element minOccurs="0" ref="MacroscaleMaterial" />
+        <xs:element minOccurs="0" ref="MicroscaleMaterial" />
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -806,6 +808,8 @@
   <xs:element name="ParticleType" type="xs:string" />
   <xs:element name="ParticleMaterial" type="xs:string" />
   <xs:element name="MatrixMaterial" type="xs:string" />
+  <xs:element name="MacroscaleMaterial" type="xs:string" />
+  <xs:element name="MicroscaleMaterial" type="xs:string" />
 
   <xs:element name="ShearProperties">
     <xs:complexType>

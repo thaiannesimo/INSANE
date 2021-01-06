@@ -758,6 +758,9 @@ public abstract class Material implements Serializable, Documentable {
     if (GranularMaterial.class.getSimpleName().equals(mat)) {
       material = new GranularMaterial();
     }
+    if (HomogenizedMaterial.class.getSimpleName().equals(mat)) {
+      material = new HomogenizedMaterial();
+    }
     return material;
   }
 

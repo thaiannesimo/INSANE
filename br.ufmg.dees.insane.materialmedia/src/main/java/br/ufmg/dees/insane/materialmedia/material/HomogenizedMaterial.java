@@ -31,24 +31,26 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 
 /**
- * A class representing a homogenized non-linear heterogeneous biphasic material.
+ * A class representing a homogenized heterogeneous biphasic material.
  * @author Pamela Nogueira
  * @since November, 2020
  */
+
 public class HomogenizedMaterial extends Material {
 
   private static final long serialVersionUID = 1L;
   
-  /** Non-linear material (controls the macro non-linear process). */
-  private Material nonLinearMat;
+  /** Macroscale material (controls the macro process). */
+  private Material macroscaleMat;
   
-  /** Granular material (stores the properties of the heterogeneous structure). */
-  private GranularMaterial granularMat;
+  /** Granular microscale material (stores the properties of the heterogeneous structure). */
+  private GranularMaterial microscaleMat;
   
   /**
-   * Constructs a homogenized non-linear biphasic material.
+   * Constructs a homogenized biphasic material.
    */
   public HomogenizedMaterial() {
     String label = this.getClass().getSimpleName();
@@ -58,69 +60,73 @@ public class HomogenizedMaterial extends Material {
 
   /**
    * Constructor method for this class.
-   * @param nonLinearMat The non-linear material
-   * @param granularMat The granular material
+   * @param macroscaleMat The macroscale material
+   * @param microscaleMat The microscale (granular) material 
    */
-  public HomogenizedMaterial(Material nonLinearMat, GranularMaterial granularMat) {
+  public HomogenizedMaterial(Material macroscaleMat, GranularMaterial microscaleMat) {
 
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
 
-    this.setNonLinearMat(nonLinearMat);
-    this.setGranularMat(granularMat);
-    
+    this.setMacroscaleMat(macroscaleMat);
+    this.setMicroscaleMat(microscaleMat);
   }
 
   /**
-   * Return the non-linear material.
+   * Return the macroscale material
    * 
-   * @return the non-linear material
+   * @return the macroscale material
    */
-  public Material getNonLinearMat() {
-    return nonLinearMat;
+  public Material getMacroscaleMat() {
+    return macroscaleMat;
   }
-
 
   /**
-   * Set the non-linear material.
+   * Set the macroscale material
    * 
-   * @param nonLinearMat The non-linear material
+   * @param macroscaleMat the macroscale material
    */
-  public void setNonLinearMat(Material nonLinearMat) {
-    this.nonLinearMat = nonLinearMat;
+  public void setMacroscaleMat(Material macroscaleMat) {
+    this.macroscaleMat = macroscaleMat;
   }
+
+  /**
+   * Return the microscale (granular) material
+   * 
+   * @return the microscale material
+   */
+  public GranularMaterial getMicroscaleMat() {
+    return microscaleMat;
+  }
+
+  /**
+   * Set the microscale (granular) material
+   * 
+   * @param microscaleMat the microscale material
+   */
+  public void setMicroscaleMat(GranularMaterial microscaleMat) {
+    this.microscaleMat = microscaleMat;
+  }
+
+  /**
+   * Return the DamageLaw for the macroscale material.
+   * @return the damageLaw the DamageLaw.
+   */
+  public InelasticLaw getDamageLaw() {
+    return this.macroscaleMat.getDamageLaw();
+  }
+
   
-
-  /**
-   * Return the granular material.
-   * 
-   * @return The granular material
-   */
-  public GranularMaterial getGranularMat() {
-    return granularMat;
+  @Override
+  public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+    // TODO Auto-generated method stub
+    return false;
   }
-
-
-  /**
-   * Set the granular material.
-   * 
-   * @param granularMat The granular material
-   */
-  public void setGranularMat(GranularMaterial granularMat) {
-    this.granularMat = granularMat;
-  }
-  
 
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
-  }
-
-  @Override
-  public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    // TODO Auto-generated method stub
-    return false;
   }
 
 }
