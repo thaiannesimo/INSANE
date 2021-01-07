@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensor;
@@ -135,6 +132,9 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * A class representing a Constitutive Model.
@@ -465,6 +465,18 @@ public abstract class ConstitutiveModel {
   public static ConstitutiveModel createInstance(String constModel, String anlModel) {
     // Creating a instance of a constitutive model.
     ConstitutiveModel cm = null;
+    
+    // *********************************************************
+    // Initializing Machine Learning-based Constitutive models.
+    // *********************************************************
+    // BEGIN ÁLEFE
+    if (NeuralNetworkConstitutiveModel.class.getSimpleName().equals(constModel)) {
+      cm = new NeuralNetworkConstitutiveModel();
+    }
+    //END ÁLEFE
+    // *********************************************************
+    // Ending Machine Learning-based Constitutive models.
+    // *********************************************************
     if (LinearElasticConstModel.class.getSimpleName().equals(constModel)) {
       cm = new LinearElasticConstModel();
     }
