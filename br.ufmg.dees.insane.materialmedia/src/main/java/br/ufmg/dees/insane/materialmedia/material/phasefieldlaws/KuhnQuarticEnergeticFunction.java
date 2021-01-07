@@ -4,7 +4,7 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  * This class represents the Energetic Degradation function of Kuhn et al.
  * Article: C. Kuhn, A. Schuter, and R. M�ller. On degradation functions in phase field fracture models.
  * Computational Materials Science, 108, Part B:374 to 384, 2015.
- * @author Hugo Mouro Leao
+ * @author Hugo Mouro Leão
  * @since May, 2020
  *
  */

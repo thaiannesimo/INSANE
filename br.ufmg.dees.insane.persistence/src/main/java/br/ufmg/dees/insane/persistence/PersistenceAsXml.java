@@ -33,10 +33,15 @@ import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysismodel.Grid;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
+import br.ufmg.dees.insane.analysismodel.PlaneStrainPhaseFieldStaggeredSolver;
+import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
+import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
 import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlaneShellPoint;
@@ -61,6 +66,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicrostretchSimo;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicrostretchVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelOzbolt;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
@@ -79,6 +85,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretchVree;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialmedia.degeneration.NonLinearPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
@@ -117,6 +124,7 @@ import br.ufmg.dees.insane.materialmedia.material.Steel;
 import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
+import br.ufmg.dees.insane.materialmedia.material.VonMisesPhaseField;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
@@ -176,6 +184,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTo
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
@@ -325,6 +334,7 @@ import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
@@ -1219,6 +1229,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step = new MfreeStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
           step = new StandardNewtonRaphsonMls();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldStandardNewtonRaphsonStaggeredSolver")) {
+          step = new PhaseFieldStandardNewtonRaphsonStaggeredSolver();
         } else {
           throw new Exception("Invalid Step Class");
         }
@@ -1287,6 +1299,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step.setLoadFactorMultiplier(Double.parseDouble(text));
         } else {
           step.setLoadFactorMultiplier(1.0);
+        }
+        
+        // Read "<GlobalTolerance ...>" -- In phase-field models
+        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "GlobalTolerance"));
+        if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).setGlobalTolerance(Double.parseDouble(text));
         }
 
         ((StaticEquilibriumPath) solution).setStep(step);
@@ -3819,6 +3838,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_MAX2, Double.parseDouble(text));
             }
+            // Read "<BETHA_E ...>" used in elastoplastic materials with phase-field
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_E"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.BETHA_E, Double.parseDouble(text));
+            }
+            // Read "<BETHA_P ...>" used in elastoplastic materials with phase-field
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_P"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.BETHA_P, Double.parseDouble(text));
+            }
+            // Read "<W_0 ...>" used in elastoplastic materials with phase-field
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "W_0"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.W_0, Double.parseDouble(text));
+            }
             
             //livia end
             
@@ -4135,6 +4172,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               EnergeticDegradationFunction g = EnergeticDegradationFunction.createInstance(text);
               ((PhaseFieldGeneralMaterial) mat).setG(g);
+            }
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "PlasticEnergeticDegradationFunction"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              EnergeticDegradationFunction gp = EnergeticDegradationFunction.createInstance(text);
+              ((VonMisesPhaseField) mat).setGp(gp);
             }
             
             //Read "<GeometricCrackFunction ...>" used in Phase Field materials
@@ -5448,6 +5491,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
               PrescribedDegeneration xFemPdg = new XfemPrescribedDegeneration();
               dg = xFemPdg;
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PhaseFieldPrescribedDegeneration")) {
+              PrescribedDegeneration pfPdg = new PhaseFieldPrescribedDegeneration();
+              dg = pfPdg;
             } else {
               throw new Exception("Invalid Degeneration Class");
             }
@@ -9971,6 +10017,33 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMisesDruckerPragerMaterial.K))));
           elmMaterial.addChild(elmMatPar);
         }
+        
+        //Phase-field start
+        
+        if (material.getMaterialValues().containsKey(PhaseFieldGeneralMaterial.LENGTH_SCALE)) {
+          OMElement elmMatPar = fac.createOMElement("LENGTH_SCALE", omNs);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PhaseFieldMaterial.LENGTH_SCALE))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        
+        if (material instanceof PhaseFieldGeneralMaterial) {
+          OMElement elmMatPar = fac.createOMElement("GeometricCrackFunction", omNs);
+          elmMatPar.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getAlpha().getClass().getSimpleName()));
+          elmMaterial.addChild(elmMatPar);
+        }
+        
+        if (material instanceof PhaseFieldGeneralMaterial) {
+          OMElement elmMatPar = fac.createOMElement("EnergeticDegradationFunction", omNs);
+          elmMatPar.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getG().getClass().getSimpleName()));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material instanceof VonMisesPhaseField) {
+          OMElement elmMatPar = fac.createOMElement("PlasticEnergeticDegradationFunction", omNs);
+          elmMatPar.addChild(fac.createOMText(((VonMisesPhaseField) material).getGp().getClass().getSimpleName()));
+          elmMaterial.addChild(elmMatPar);
+        }
+        
+        //Phase-field end
 
         if (material instanceof LeukartRammMaterial) {
           OMElement elmTagDamLaw = fac.createOMElement("LeukartDamageLaw", omNs);
@@ -12165,9 +12238,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmLabels.addChild(fac.createOMText(" "));
             }
           }
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_DOF_LABELS)) { //test
+            elmLabels.addChild(fac.createOMText(" "));
+            elmLabels.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_DOF_LABELS).getStringPointValue(0))));
+          } //test
           elmNodeValues.addChild(elmLabels);
         }
-
+        
         // Creating elements "Restraints"
         if (node.nodeValuesContainsKey(Node.RESTRAINTS) && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
           OMElement elmRestraints = fac.createOMElement("Restraints", omNs);
@@ -12176,6 +12253,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (i != node.getNumberOfDegreesOfFreedom() - 1) {
               elmRestraints.addChild(fac.createOMText(" "));
             }
+          }
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_RESTRAINTS)) {
+            elmRestraints.addChild(fac.createOMText(" "));
+            elmRestraints.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_RESTRAINTS).getBooleanPointValue(0))));
           }
           elmNodeValues.addChild(elmRestraints);
         }
@@ -12229,6 +12310,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmPreDisplacements.addChild(fac.createOMText(" "));
             }
           }
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_PRE_STATE_VARIABLE)) {
+            elmPreDisplacements.addChild(fac.createOMText(" "));
+            elmPreDisplacements.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE).getDoublePointValue(0))));
+          }
           elmNodeValues.addChild(elmPreDisplacements);
         }
 
@@ -12256,6 +12341,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               if (i != node.getNumberOfDegreesOfFreedom() - 1) {
                 elmDisplacements.addChild(fac.createOMText(" "));
               }
+            }
+            if (node.nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
+              elmDisplacements.addChild(fac.createOMText(" "));
+              elmDisplacements.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0))));
             }
 
           } else if (node.getArrayNodeValues(Node.ENRICHMENT_TYPE).size() == 0) {
@@ -13234,6 +13323,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 elmIntVarLabels.addChild(fac.createOMText(" "));
               }
             }
+            if (elm.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+              PhaseFieldStaggeredAnalysisModel am = (PhaseFieldStaggeredAnalysisModel) elm.getAnalysisModel();
+              labels = am.getAdditionalInternalVariablesLabels();
+              for (int i = 0; i< labels.length; i++) {
+                elmIntVarLabels.addChild(fac.createOMText(" "));
+                elmIntVarLabels.addChild(fac.createOMText(labels[i]));
+              }
+            }
           }
 
           elmInternalValues.addChild(elmIntVarLabels);
@@ -13258,7 +13355,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 dualIntVarLabels.addChild(fac.createOMText(" "));
               }
             }
+            
+            if (elm.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+              PhaseFieldStaggeredAnalysisModel am = (PhaseFieldStaggeredAnalysisModel) elm.getAnalysisModel();
+              labels = am.getAdditionalDualInternalVariablesLabels();
+              for (int i = 0; i < labels.length; i++) {
+                dualIntVarLabels.addChild(fac.createOMText(" "));
+                dualIntVarLabels.addChild(fac.createOMText(labels[i]));
+              }
+            }
+
           }
+          
           elmInternalValues.addChild(dualIntVarLabels);
 
           // - Pegar, em cada T3, a degenera��o de cada um de seus 3 n�s
@@ -13496,6 +13604,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                               elmSectionStrain.addChild(fac.createOMText(" "));
                             }
                           }
+                          if (dg instanceof PhaseFieldPrescribedDegeneration) {
+                            elmSectionStrain.addChild(fac.createOMText(" "));
+                            HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
+                            double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+                            elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((phi)))));
+                          }
                         }
 
                         elmElmDegeneration.addChild(elmSectionStrain);
@@ -13522,6 +13636,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                             }
                           }
                         }
+                        
                         elmElmDegeneration.addChild(elmSectionStress);
 
                         // BEGIN_CHANGE
@@ -13790,6 +13905,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
                 intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
               }
+
               if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
                 int nRows = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
                 if (model instanceof BemModel && (elm instanceof BemConstantElement)) {
@@ -13870,6 +13986,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
                         elmNodalStrain.addChild(fac.createOMText(" "));
                       }
+                    }
+                    if (elm.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+                      double nodalPhi = (Double) en.getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+                      elmNodalStrain.addChild(fac.createOMText(" "));
+                      elmNodalStrain.addChild(fac.createOMText(String.valueOf(fmt.format(nodalPhi))));
                     }
                   }
                   elmNode.addChild(elmNodalStrain);
@@ -14830,11 +14951,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           fmt = new DecimalFormat();
           fmt.applyPattern("000");
           // Comment the following line to suppress the XML output
-          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+//          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
           cont += printSteps;
 
           // Writing the CSV file
-          // this.writeCsvFile(newdir0.getAbsolutePath() + File.separator + fileName);
+           this.writeCsvFiles();
 
         }
       } else if (solution instanceof DynamicEquilibriumPath) {
@@ -14862,118 +14983,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * Write a csv file.
    */
-  private void writeCsvFile(String path) {
-
-    final String newLineSeparator = "\n";
-    // final String commaDelimiter = ",";
-
-    FileWriter fileWriter;
-
-    if (this.csvFile == null) {
-      // If it doesn't exist, create the file
-      this.csvFile = new File(path + File.separator + "data.csv");
-
-      try {
-        // Initialize the file writer
-        fileWriter = new FileWriter(this.csvFile);
-
-        // Write the header
-        String header = "";
-        header += "step,";
-        header += "x,y,z,";
-        String[] spv = this.model.getGlobalAnalysisModel().getInternalVariablesLabels();
-        for (int i = 0; i < spv.length; i++) {
-          header += spv[i] + ",";
-        }
-        header += "D,";
-        header += "1/H,";
-        header += "eq_strain";
-
-        fileWriter.append(header);
-        fileWriter.append(newLineSeparator);
-
-        fileWriter.flush();
-        fileWriter.close();
-
-      } catch (Exception e) {
-        // TODO: handle exception
-      }
-    }
-
-    // Writing the model output data
-
-    try {
-
-      fileWriter = new FileWriter(this.csvFile, true);
-
-      // Loop over the integration points
-      ListIterator<Element> elements = this.model.getElementsList().listIterator();
-      Element elm;
-      while (elements.hasNext()) {
-        elm = elements.next();
-        ListIterator<Degeneration> dgs = elm.getDegenerations().listIterator();
-        Degeneration dg;
-        while (dgs.hasNext()) {
-          dg = dgs.next();
-
-          // Writing the step
-          fileWriter.append(String.valueOf(((StaticEquilibriumPath) this.solution).getStep().getLabel()));
-          fileWriter.append(COMMA_DELIMITER);
-
-          // Writing the coordinates
-          IVector coordsVec = elm.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
-
-          fileWriter.append(String.valueOf(coordsVec.getElement(0)));
-          fileWriter.append(COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(coordsVec.getElement(1)));
-          fileWriter.append(COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(coordsVec.getElement(2)));
-          fileWriter.append(COMMA_DELIMITER);
-
-          // Writing the deformation components
-
-          // Reading the deformation tensor
-          Tensor defTensor;
-          if (dg.getRepresentation().getConstitutiveVariables().containsKey("STRAIN_TENSOR")) {
-            defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("STRAIN_TENSOR");
-          } else if (dg.getRepresentation().getConstitutiveVariables().containsKey("GENERALIZED_STRAIN_TENSOR")) {
-            defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("GENERALIZED_STRAIN_TENSOR");
-          } else {
-            defTensor = null;
-            fileWriter.close();
-            throw new UnsupportedOperationException("Can't find a deformation tensor");
-          }
-          IVector defVector = dg.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(defTensor.getTensor());
-
-          // Writing the components
-          for (int i = 0; i < defVector.getSize(); i++) {
-            fileWriter.append(String.valueOf(defVector.getElement(i)));
-            fileWriter.append(COMMA_DELIMITER);
-          }
-
-          // Writing the damage variable and the hardening modulus
-          double damage = (double) dg.getRepresentation().getConstitutiveVariables().get("SDAMAGE");
-          double h = (double) dg.getRepresentation().getConstitutiveVariables().get("HARDENING_SOFTENING_POTENTIAL");
-          double eqStrain = (double) dg.getRepresentation().getConstitutiveVariables().get("EQUIVALENT_STRAIN");
-
-          fileWriter.append(String.valueOf(damage));
-          fileWriter.append(COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(h));
-          fileWriter.append(COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(eqStrain));
-          fileWriter.append(newLineSeparator);
-
-          fileWriter.flush();
-        }
-      }
-
-      fileWriter.close();
-
-      // The
-    } catch (IOException e) {
-      // TODO Auto-generated catch block
-      e.printStackTrace();
-    }
+  private void writeCsvFiles() {
+	  
+	  File csvDirectory = new File(this.path + File.separator + "CSV_RESULTS");
+	  csvDirectory.mkdir();
+	  this.csvBaseFileName = this.fileName;
+	  this.csvPath = csvDirectory.getAbsolutePath() + File.separator + this.csvBaseFileName;
+	  File csvFilesDirectory = new File(this.csvPath);
+	  csvFilesDirectory.mkdir();
+	  
+	  this.fillCsvNodesListFromInputData();
+	  this.fillCsvFiniteElementsListFromInputData();
+	  this.fillCsvNodesListFromOutputData();
 
   }
 
@@ -15280,7 +15301,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     this.fillCsvNodesListFromInputData();
 
     // Fill the integration domains list
-    this.fillCsvElementsListFromInputData();
+    this.fillCsvFiniteElementsListFromInputData();
 
     final long endTimeTot = System.currentTimeMillis();
     System.out.println("OPERATION SUCCEEDED");
@@ -15368,47 +15389,52 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * Fill a csv file containing the list of integration domains.
    */
-  public void fillCsvElementsListFromInputData() {
+public void fillCsvFiniteElementsListFromInputData() {
+	  
+	  try {
 
-    try {
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+	      fmt.applyPattern("0.00000000000000E00");
 
-      // Creates the background cells list file
-      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationdomains.csv");
+	      //Creates the file
+	      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-finiteelements.csv");
 
-      // Setting the file writer
-      FileWriter fileWriter = new FileWriter(file, false);
+	      //Setting the file writer 
+	      FileWriter fileWriter = new FileWriter(file, false);
 
-      // Setting the header of the file
-      String header = "";
-      header += "element" + this.COMMA_DELIMITER;
-      header += "incidence" + this.COMMA_DELIMITER;
+	      //Setting the header of the file
+	      String header = "";
+	      header += "element" + this.COMMA_DELIMITER;
+	      header += "number_of_nodes" + this.COMMA_DELIMITER;
+	      header += "incidence" + this.NEW_LINE_SEPARATOR;
+	      
+	      //Append the header
+	      fileWriter.append(header);
+	      
+	      //Loop over the elements
+	      for (Element element : this.model.getElementsList()) {
+	    	  fileWriter.append(element.getLabel());
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          fileWriter.append(String.valueOf(element.getIncidence().size()));
+	          fileWriter.append(this.COMMA_DELIMITER);
+	          String incidence = "";
+	          for (Node node : element.getIncidence()) {
+	        	  incidence += node.getLabel() + " ";
+	          }
+	          fileWriter.append(incidence);
+	          fileWriter.append(this.NEW_LINE_SEPARATOR);
+	      }
 
-      // Append the header
-      fileWriter.append(header);
-      fileWriter.append(this.NEW_LINE_SEPARATOR);
+	      fileWriter.flush();
+	      fileWriter.close();
 
-      ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        String label = element.getLabel();
-        fileWriter.append(label);
-        fileWriter.append(this.COMMA_DELIMITER);
-
-        ListIterator<ElementNode> nodes = element.getIncidence().listIterator();
-        while (nodes.hasNext()) {
-          ElementNode node = nodes.next();
-          fileWriter.append(node.getLabel() + " ");
-        }
-        fileWriter.append(this.NEW_LINE_SEPARATOR);
-      }
-
-      fileWriter.flush();
-      fileWriter.close();
-
-    } catch (Exception e) {
-      // TODO: handle exception
-    }
-
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+	  
   }
 
   /**
@@ -15448,6 +15474,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         while (dofsLabelsList.hasNext()) {
           header += dofsLabelsList.next() + this.COMMA_DELIMITER;
         }
+        
+        //Phase Field
+        if (this.model.getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolver || 
+        		this.model.getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolver) {
+          StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModel) model.getGlobalAnalysisModel()).getAdditionalDofLabels();
+          String additionalDofLabel = spv1.getStringPointValue(0);
+          header += additionalDofLabel + this.COMMA_DELIMITER;
+        }
+        
         header = header.substring(0, header.length() - 1);
         header += this.NEW_LINE_SEPARATOR;
 
@@ -15514,8 +15549,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           fileWriter.append(String.valueOf(fmt.format(stateVariables.get(i))));
           fileWriter.append(this.COMMA_DELIMITER);
         }
-        // Appending the last value
         fileWriter.append(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
+        
+      //Phase Field
+        if ((this.model.getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolver) 
+        		|| (this.model.getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolver)) {
+        	fileWriter.append(this.COMMA_DELIMITER);
+          double addStateVariables = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+          fileWriter.append(String.valueOf(fmt.format(addStateVariables)));
+        } 
+        // Appending the last value
+//        fileWriter.append(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
         fileWriter.append(this.NEW_LINE_SEPARATOR);
 
       } // End loop over the nodes

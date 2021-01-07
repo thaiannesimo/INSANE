@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemai
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterialPhaseField;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsModifiedDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
@@ -425,6 +426,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new JuMaterial(20000.0, 0.2));
     imats.add(new JuMicropolarMaterial());
     imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007));
+    imats.add(new MazarsMaterialPhaseField(20000.0, 0.2, 0.00007, 0.01, 0.001));
     imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0));
     imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0));
     imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0));
@@ -698,6 +700,9 @@ public abstract class Material implements Serializable, Documentable {
     if (MazarsMaterial.class.getSimpleName().equals(mat)) {
       material = new MazarsMaterial();
     }
+    if (MazarsMaterialPhaseField.class.getSimpleName().equals(mat)) {
+      material = new MazarsMaterialPhaseField();
+    }
     if (MazarsMicropolarMaterial.class.getSimpleName().equals(mat)) {
       material = new MazarsMicropolarMaterial();
     }
@@ -944,6 +949,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (mat instanceof MazarsMaterial) {
       return MazarsMaterial.class.getSimpleName();
+    }
+    if (mat instanceof MazarsMaterialPhaseField) {
+      return MazarsMaterialPhaseField.class.getSimpleName();
     }
     if (mat instanceof MazarsMicropolarMaterial) {
       return MazarsMicropolarMaterial.class.getSimpleName();
@@ -1238,6 +1246,9 @@ public abstract class Material implements Serializable, Documentable {
       return true;
     }
     if (mat instanceof MazarsMaterial) {
+      return true;
+    }
+    if (mat instanceof MazarsMaterialPhaseField) {
       return true;
     }
     if (mat instanceof MazarsMicropolarMaterial) {

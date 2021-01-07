@@ -2,7 +2,7 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
 
 /**
  * An abstract class that represents the Energetic Degradation Function of phase-field theory.
- * @author Hugo Mouro Leao
+ * @author Hugo Mouro Leão
  * @since May, 2020
  *
  */
