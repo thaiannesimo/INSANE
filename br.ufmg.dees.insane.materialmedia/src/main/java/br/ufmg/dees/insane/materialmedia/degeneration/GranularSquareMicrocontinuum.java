@@ -72,7 +72,7 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
   private final IMatrix cVertices = new IMatrix(4, 2);
 
   private final double numberOfFaces;
-  
+
   private final HalfEdgeDataStructure heds;
 
   /**
@@ -108,7 +108,6 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
     AnalysisModel analysisModel = AnalysisModel.createInstance(analysisModelLabel.substring(beginIndex, endIndex));
 
     ConstitutiveModel constModel = new LinearElasticConstModel(); // CORRETO?
-    
 
     // Geometric informations
     lch = ((GranularMaterial) granularMat).getRveSize();
@@ -173,7 +172,7 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
         dgn.init();
       }
     }
-    
+
     ((PrescribedDegeneration) dgnMacro).setMaterial(((HomogenizedMaterial) homogenizedMat).getMacroscaleMat());
 
   }
@@ -334,7 +333,7 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
 
     // quadrilateral
     if (face.getVertices().size() == 4) {
-      jac = (0.5 * lch / numberOfFaces) * (0.5 * lch / numberOfFaces);
+      jac = (0.5 * lch / Math.sqrt(numberOfFaces)) * (0.5 * lch / Math.sqrt(numberOfFaces));
 
       // triangular
     } else if (face.getVertices().size() == 3) {
@@ -416,7 +415,7 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
 
     // quadrilateral
     if (face.getVertices().size() == 4) {
-      geomDomain = (lch / numberOfFaces) * (lch / numberOfFaces);
+      geomDomain = (lch / Math.sqrt(numberOfFaces)) * (lch / Math.sqrt(numberOfFaces));
 
       // triangular
     } else if (face.getVertices().size() == 3) {
@@ -720,12 +719,12 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
     return parameterHopmk1;
   }
 
-//////////////////////////////////////////////////////////////////////////////////////
-/*
-* Domain integrals
-*/
-//////////////////////////////////////////////////////////////////////////////////////
-  
+  //////////////////////////////////////////////////////////////////////////////////////
+  /*
+   * Domain integrals
+   */
+  //////////////////////////////////////////////////////////////////////////////////////
+
   /**
    * @param v
    * @param face
@@ -733,36 +732,37 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
    * @return
    * @throws Exception
    */
-  protected IVector mountConstitutiveModuleColumnByHomogenization(IVector v , byte equilibriumType) throws Exception {
+  protected IVector mountConstitutiveModuleColumnByHomogenization(IVector v, byte equilibriumType) throws Exception {
     Representation repr = this.getRepresentation();
     MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
     int dimension = am.getDominion();
-    
+
     IVector constitutiveColumn = null;
     if (dimension == 2) {
       constitutiveColumn = new IVector(16);
     } else if (dimension == 3) {
       constitutiveColumn = new IVector(45);
     }
-    
+
     Tensor tkl = new Tensor(2, dimension);
     Tensor skl = new Tensor(2, dimension);
     Tensor mklm = new Tensor(3, dimension);
-    
+
     for (Face face : heds.getFacesList()) {
 
       // for a granular microcontinuum, the face contains a list of its
       // degenerations
-      
+
       ArrayList<Degeneration> internalDegenerationsFace = ((ArrayList<Degeneration>) face.getValue("faceDegList"));
       int nInternalDegenerations = internalDegenerationsFace.size();
       Tensor[] internalCauchyStress = new Tensor[nInternalDegenerations];
       for (int i = 0; i < nInternalDegenerations; i++) {
-        internalCauchyStress[i] = this.getMicroDualInternalVariables(internalDegenerationsFace.get(i), v, equilibriumType);
+        internalCauchyStress[i] = this.getMicroDualInternalVariables(internalDegenerationsFace.get(i), v,
+            equilibriumType);
       }
 
       // area of each subdomain contained by this degeneration
-      double geometricDomain = this.getGeometricDomain();
+      double geometricDomain = this.getGeometricDomain(face);
 
       // t_kl integral for all the degenerations of the current face
       for (int k = 1; k <= dimension; k++) {
@@ -775,14 +775,13 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
             double[] pointCoords = dgn.getRepresentation().getCartesianCoords().getCoords();
             Tensor cauchyStress = internalCauchyStress[index];
             double weight = dgn.getRepresentation().getWeight();
-            double jac = this.getDomainJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble(), face);
+            double jac = this.getDomainJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble(),
+                face);
             double coeff = this.getMicrocontinuumCoefficient(face);
             Tensor cauchyStressDiv = this.getMicroDualInternalVariablesDivergent(dgn, v, equilibriumType);
 
-            for (int j = 1; j <= dimension; j++) {
-              value += 1 / geometricDomain * (cauchyStress.getValue(k, l)
-                  + pointCoords[k - 1] * cauchyStressDiv.getValue(l) * weight * jac * coeff);
-            }
+            value += 1 / geometricDomain * (cauchyStress.getValue(k, l)
+                + pointCoords[k - 1] * cauchyStressDiv.getValue(l) * weight * jac * coeff);
 
           }
           tkl.setValue(k, l, value);
@@ -837,90 +836,108 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
 
     return constitutiveColumn;
   }
-  
+
   /**
-   * Return the "dual internal variables divergent" of the microscopic motion (inside microcontinuum) in a provided point due to an elementary state.
+   * Return the "dual internal variables divergent" of the microscopic motion
+   * (inside microcontinuum) in a provided point due to an elementary state.
    * Note: Suitable only for (macro)internal variable elementary states.
    * 
-   * @param dgn The (micro)degeneration located in the point.
-   * @param v = [epsilon, phi, gamma] A particular set of internal variables in an elementary state.
-   * @param equilibriumType Equilibrium type: 1 - "Tangent", 2 - "Secant" and 3 - "Elastic".
+   * @param dgn
+   *          The (micro)degeneration located in the point.
+   * @param v
+   *          = [epsilon, phi, gamma] A particular set of internal variables in
+   *          an elementary state.
+   * @param equilibriumType
+   *          Equilibrium type: 1 - "Tangent", 2 - "Secant" and 3 - "Elastic".
    * 
-   * @return The "dual internal variables" of the microscopic motion (inside microcontinuum) in a provided point due to an elementary state.
+   * @return The "dual internal variables" of the microscopic motion (inside
+   *         microcontinuum) in a provided point due to an elementary state.
    */
-  private Tensor getMicroDualInternalVariablesDivergent(Degeneration dgn, IVector v, byte equilibriumType) throws Exception {
+  private Tensor getMicroDualInternalVariablesDivergent(Degeneration dgn, IVector v, byte equilibriumType)
+      throws Exception {
     Representation repr = dgn.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
-    
+
     Tensor dispSecondGrad = this.getMicroInternalVariablesGradient(dgn, v);
-    
+
     int dimension = am.getDominion();
-    
+
     IVector dualIntVarGradVector = new IVector(dimension);
-    
+
     // sigma_il,i = D_iljk,i * u'k,j + D_ijkl * u'_k,ji
-    
+
     // D_ijkl * u'_k,ji
-    //Tensor constTensor = null;
-    
-//    if (equilibriumType == (byte) 1) {
-//      constTensor = am.getDualInternalVariablesOperatorTensor(repr.getCm().mountCt(am, dgn.getMaterial(), repr.getConstitutiveVariables()));
-//    } else if (equilibriumType == (byte) 2) {
-//      constTensor = am.getDualInternalVariablesOperatorTensor(repr.getCm().mountCs(am, dgn.getMaterial(), repr.getConstitutiveVariables()));
-//    } else if (equilibriumType == (byte) 3) {
-//      constTensor = am.getDualInternalVariablesOperatorTensor(repr.getCm().mountC(am, dgn.getMaterial(), repr.getConstitutiveVariables()));
-//    }
-    
+    // Tensor constTensor = null;
+
+    // if (equilibriumType == (byte) 1) {
+    // constTensor =
+    // am.getDualInternalVariablesOperatorTensor(repr.getCm().mountCt(am,
+    // dgn.getMaterial(), repr.getConstitutiveVariables()));
+    // } else if (equilibriumType == (byte) 2) {
+    // constTensor =
+    // am.getDualInternalVariablesOperatorTensor(repr.getCm().mountCs(am,
+    // dgn.getMaterial(), repr.getConstitutiveVariables()));
+    // } else if (equilibriumType == (byte) 3) {
+    // constTensor =
+    // am.getDualInternalVariablesOperatorTensor(repr.getCm().mountC(am,
+    // dgn.getMaterial(), repr.getConstitutiveVariables()));
+    // }
+
     Tensor constTensor = am.getDualInternalVariablesOperatorTensor(dgn.getMaterial().getPs());
-    
+
     for (int l = 1; l <= dimension; l++) {
       double value = 0.0;
       for (int i = 1; i <= dimension; i++) {
         for (int j = 1; j <= dimension; j++) {
           for (int k = 1; k <= dimension; k++) {
-            
+
             value += constTensor.getValue(i, l, j, k) * dispSecondGrad.getValue(k, j, i);
           }
         }
       }
       dualIntVarGradVector.setElement(l - 1, value);
     }
-    
-    dualIntVarGradVector = am.modifyDualInternalVariablesVector(dualIntVarGradVector,this.getGeometricProperties());
-    
+
+    dualIntVarGradVector = am.modifyDualInternalVariablesVector(dualIntVarGradVector, this.getGeometricProperties());
+
     Tensor dualIntVarGrad = new Tensor(1, dimension);
     for (int l = 1; l <= dimension; l++) {
       dualIntVarGrad.setValue(l, dualIntVarGradVector.getElement(l - 1));
     }
-    
+
     return dualIntVarGrad;
   }
-  
+
   /**
-   * Return the gradient of the internal variables of the microscopic motion (inside microcontinuum) in a provided point.
-   * Note: u'_k,ji = 2 * J_ap1 * δ_ajim * Em * epsilon_pk + Hijqn1 * gamma_kqn
+   * Return the gradient of the internal variables of the microscopic motion
+   * (inside microcontinuum) in a provided point. Note: u'_k,ji = 2 * J_ap1 *
+   * δ_ajim * Em * epsilon_pk + Hijqn1 * gamma_kqn
    *
    * 
-   * @param dgn The (micro)degeneration located in the point.
-   * @param v = [epsilon, phi, gamma] A particular set of internal variable of this degeneration.
+   * @param dgn
+   *          The (micro)degeneration located in the point.
+   * @param v
+   *          = [epsilon, phi, gamma] A particular set of internal variable of
+   *          this degeneration.
    * 
-   * @return The internal variables gradient of the microscopic motion (inside microcontinuum) in a provided point.
+   * @return The internal variables gradient of the microscopic motion (inside
+   *         microcontinuum) in a provided point.
    */
   private Tensor getMicroInternalVariablesGradient(Degeneration dgn, IVector v) {
     Representation repr = this.getRepresentation();
     MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
-    
+
     Tensor epsilon = am.getRelativeDeformationTensor(v);
     Tensor gamma = am.getMicrodeformationGradientTensor(v);
-    
+
     double[] pointCoords = dgn.getRepresentation().getCartesianCoords().getCoords();
-    
+
     Tensor parametroJap1 = this.getInverseGeometricParameterJ();
     Tensor parameterHijqn1 = this.getInverseGeometricParamenterH();
-    
+
     int dimension = am.getDominion();
     Tensor displacementSecondGradient = new Tensor(3, dimension);
-    
+
     for (int k = 1; k <= dimension; k++) {
       for (int j = 1; j <= dimension; j++) {
         for (int i = 1; i <= dimension; i++) {
@@ -928,24 +945,24 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
           for (int a = 1; a <= dimension; a++) {
             for (int p = 1; p <= dimension; p++) {
               for (int m = 1; m <= dimension; m++) {
-                value += 2 * parametroJap1.getValue(a, p) * Tensor.kroneckerDelta(a, j, i, m) * pointCoords[m - 1] * epsilon.getValue(p, k);
+                value += 2 * parametroJap1.getValue(a, p) * Tensor.kroneckerDelta(a, j, i, m) * pointCoords[m - 1]
+                    * epsilon.getValue(p, k);
               }
             }
           }
-          
+
           for (int q = 1; q <= dimension; q++) {
             for (int n = 1; n <= dimension; n++) {
               value += parameterHijqn1.getValue(i, j, q, n) * gamma.getValue(k, q, n);
             }
           }
-          
+
           displacementSecondGradient.setValue(k, j, i, value);
         }
       }
     }
-    
+
     return displacementSecondGradient;
   }
-  
-  
+
 }
