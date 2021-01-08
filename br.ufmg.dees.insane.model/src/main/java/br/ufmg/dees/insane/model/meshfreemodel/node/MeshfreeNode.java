@@ -53,6 +53,8 @@ public class MeshfreeNode extends Node {
    */
   private Vertex vertex;
   
+  private int vertexIndexIn3dTriangulation;
+  
   /**
    * Construct a meshfree node.
    */
@@ -112,6 +114,22 @@ public class MeshfreeNode extends Node {
   public void setVertex(Vertex vertex) {
     this.vertex = vertex;
   }
+
+/**
+ * @return the vertexIndexIn3dTriangulation
+ */
+public int getVertexIndexIn3dTriangulation() {
+	return vertexIndexIn3dTriangulation;
+}
+
+/**
+ * @param vertexIndexIn3dTriangulation the vertexIndexIn3dTriangulation to set
+ */
+public void setVertexIndexIn3dTriangulation(int vertexIndexIn3dTriangulation) {
+	this.vertexIndexIn3dTriangulation = vertexIndexIn3dTriangulation;
+}
+  
+  
   
   
 

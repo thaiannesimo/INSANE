@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysismodel.meshfree.MonPFPlaneStressMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.SolidMeshfree;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -1380,6 +1381,9 @@ public abstract class AnalysisModel implements Serializable {
     }
     if (s.equals(SolidMfree.class.getSimpleName())) {
       return new SolidMfree();
+    }
+    if (s.equals(SolidMeshfree.class.getSimpleName())) {
+    	return new SolidMeshfree();
     }
     if (s.equals(HpCloudSolid.class.getSimpleName())) {
       return new HpCloudSolid();

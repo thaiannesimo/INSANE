@@ -124,6 +124,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichmen
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel_3D;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
@@ -161,7 +162,9 @@ import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileWriter;
+import java.io.IOException;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -298,48 +301,50 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    */
   public void fillDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
 
-    //Read the element <DiscreteModel>
-    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
-    if (!(elmDiscreteModel == null)) {
-      //Read the model type
-      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
+	  //Read the element <DiscreteModel>
+	  OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
+	  if (!(elmDiscreteModel == null)) {
+		  //Read the model type
+		  String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
 
-      //Model instance
-      this.discreteModel = (MeshfreeModel) Model.createInstance(discreteModelType);
+		  //Model instance
+		  this.discreteModel = (MeshfreeModel) Model.createInstance(discreteModelType);
 
-      //Setting the geometric model into the discrete model
-      this.discreteModel.setDomainTopology(this.getGeometricModel());
+		  //Setting the geometric model into the discrete model
+		  this.discreteModel.setDomainTopology(this.getGeometricModel());
 
-      //Fill the discrete model parameters
-      this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
+		  //Fill the discrete model parameters
+		  this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
 
-      //Fill the nodes list
-      this.fillNodesListFromFile(elmDiscreteModel, ns);
+		  //Fill the nodes list
+		  this.fillNodesListFromFile(elmDiscreteModel, ns);
 
-      this.fillIntegrationCellsVerticesListFromFile(elmDiscreteModel, ns);
-      
-      //Fill the integration domains list
-      this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
+		  this.fillIntegrationCellsVerticesListFromFile(elmDiscreteModel, ns);
 
-      //Fill the restraints list 
-      this.fillRestraintsListFromFile(elmDiscreteModel, ns);
+		  //Fill the integration domains list
+		  this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
 
-      //Fill the loadings list
-      this.fillLoadingsListFromFile(elmDiscreteModel, ns);
+		  //Fill the restraints list 
+		  this.fillRestraintsListFromFile(elmDiscreteModel, ns);
 
-      //Fill the scalar functions
-      this.fillScalarFunctionsFromFile(elmDiscreteModel, ns);
-      this.discreteModel.addScalarFunctions(this.getScalarFunctionsList());
+		  //Fill the loadings list
+		  this.fillLoadingsListFromFile(elmDiscreteModel, ns);
 
-      //Fill the loading combinations
-      this.fillLoadCombinationsFromFile(elmDiscreteModel, ns);
-      this.discreteModel.addLoadCombinations(this.getLoadCombinationsList());
+		  //Fill the scalar functions
+		  this.fillScalarFunctionsFromFile(elmDiscreteModel, ns);
+		  this.discreteModel.addScalarFunctions(this.getScalarFunctionsList());
 
-    }
+		  //Fill the loading combinations
+		  this.fillLoadCombinationsFromFile(elmDiscreteModel, ns);
+		  this.discreteModel.addLoadCombinations(this.getLoadCombinationsList());
+
+	  }
 
   }
 
-  /**
+  
+
+/**
    * Fill the discrete model parameters.
    * @param omElement the child of the XML input file containing the discrete model parameters
    * @param ns the namespace
@@ -841,9 +846,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * Fill the nodes list.
    * @param omElement the child of the XML input file containing the nodes list
    * @param ns the namespace
+ * @throws IOException 
    */
   @SuppressWarnings("unchecked")
-  public void fillNodesListFromFile(OMElement omElement, String ns) {
+  public void fillNodesListFromFile(OMElement omElement, String ns) throws IOException {
 
     //Auxiliary variables
     MeshfreeNode node;
@@ -1059,7 +1065,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
   }
 
-  public void fillIntegrationCellsVerticesListFromFile(OMElement omElement, String ns) {
+  public void fillIntegrationCellsVerticesListFromFile(OMElement omElement, String ns) throws FileNotFoundException, IOException {
 	  try {
 
 		  OMElement xmlElement;
@@ -1130,9 +1136,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * Fills the list of integration domains from the input file.
    * @param omElement the child of the XML containing the integration domains list
    * @param ns the namespace
+ * @throws IOException 
+ * @throws Exception 
    */
   @SuppressWarnings("unchecked")
-  public void fillIntegrationDomainsListFromFile(OMElement omElement, String ns) {
+  public void fillIntegrationDomainsListFromFile(OMElement omElement, String ns) throws IOException, Exception {
 
     //Auxiliary variables
     IntegrationDomain intDom;

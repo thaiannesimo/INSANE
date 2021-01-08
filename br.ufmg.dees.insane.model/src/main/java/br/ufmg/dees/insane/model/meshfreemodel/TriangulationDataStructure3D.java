@@ -16,6 +16,10 @@ public class TriangulationDataStructure3D {
 	public TriangulationDataStructure3D() {
 		
 	}
+
+	public TriangulationDataStructure3D(Triangulation_3 triangulation) {
+		this.triangulation = triangulation;
+	}
 	
 	
 	

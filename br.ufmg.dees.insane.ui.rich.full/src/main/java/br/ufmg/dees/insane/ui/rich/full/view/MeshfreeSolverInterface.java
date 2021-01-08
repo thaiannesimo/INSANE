@@ -202,6 +202,7 @@ public class MeshfreeSolverInterface extends JFrame {
               //Read the model type
               String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
               discreteModelPersistence = Persistence.createInstance(discreteModelType);
+              discreteModelPersistence.setPath(parentPath);
               discreteModelPersistence.fillInsaneFromFile(path);
             }
           } catch (Exception e1) {
