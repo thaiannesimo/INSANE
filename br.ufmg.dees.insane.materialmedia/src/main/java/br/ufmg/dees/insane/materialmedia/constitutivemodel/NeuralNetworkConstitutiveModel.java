@@ -17,7 +17,7 @@ import java.util.HashMap;
  * @author Álefe Freitas Figueiredo
  * @since December, 2020
  */
-public abstract class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements Serializable {
+public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements Serializable {
 
   // Estudar quais variáveis irão entrar e quais precisam sair desses método
   // No MLP em python, eu entro no método com as variáveis Element e Regressor
@@ -55,6 +55,36 @@ public abstract class NeuralNetworkConstitutiveModel extends ConstitutiveModel i
   @Override
   public String getLabel() {
     return "NeuralNetworkConstitutiveModel";
+  }
+
+  @Override
+  public void check(Material mat) throws MaterialNotValid {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public int getNumberOfVariables() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public int getNumberOfPreviousVariables() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public boolean isCombinable(AnalysisModel a) {
+    // TODO Auto-generated method stub
+    return false;
   }
 
 }
