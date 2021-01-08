@@ -1273,6 +1273,10 @@ public class IgaModel extends FemModel {
 		}
 	}
 
+  public ArrayList<FemValues> getRestraints() {
+    return restraints;
+  }
+
 	/**
 	 * This method gets the natural borders defined at the XML file and redefine
 	 * then in order to have more accurate results when using SCNI. This is
@@ -1424,6 +1428,18 @@ public class IgaModel extends FemModel {
 	    return (igaControlPoints);
 	  }*/
 
+  
+  public FemValues getRestraints(String a) {
+    FemValues restraint;
+    ListIterator<FemValues> lcs = restraints.listIterator();
+    while (lcs.hasNext()) {
+      restraint = lcs.next();
+      if (restraint.getLabel().equals(a)) {
+        return (restraint);
+      }
+    }
+    return (null);
+  }
 
 
 }

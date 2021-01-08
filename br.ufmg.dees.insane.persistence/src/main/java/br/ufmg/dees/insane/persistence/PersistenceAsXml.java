@@ -233,6 +233,7 @@ import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudNodalIntegrationCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpQuadrilateralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
+import br.ufmg.dees.insane.model.igamodel.generalvalue.ElementLineValueIga;
 import br.ufmg.dees.insane.model.igamodel.load.ElementLineLoadIga;
 import br.ufmg.dees.insane.model.igamodel.model.IgaModel;
 import br.ufmg.dees.insane.model.igamodel.node.IgaControlPoint;
@@ -6641,7 +6642,22 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 } else {
                   elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
                 }
-                elmRestraint = new ElementLineValue();
+                
+//Karla doutorado
+                
+                if(model instanceof IgaModel) {
+                  elmRestraint = new ElementLineValueIga();
+                                  
+                } else {
+                                
+                  elmRestraint = new ElementLineValue();
+                }
+                
+                //Kala doutorado final
+                
+                
+                
+            //    elmRestraint = new ElementLineValue();
                 Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
                 while (elmLoadIter.hasNext()) {
                   OMElement xmlElement2 = elmLoadIter.next();
