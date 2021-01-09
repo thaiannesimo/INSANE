@@ -258,6 +258,9 @@ public class Shapes {
     if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.QUADRATIC)) {
       return QUADRATIC;
     }
+    if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT)) {
+      return CELL_WITH_EMBEDDED_DISCONT;
+    }
     if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.AS_DEFINED_BY_MODEL)) {
       return elemType;
     }

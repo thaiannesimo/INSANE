@@ -54,7 +54,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   private boolean discontActive = false;
 
-  private IVector displJump = new IVector(2);
+  private IVector displJump = new IVector(2);   // correção para 3 é feita em método "init", para caso tridimensional
 
   private IVector geometricGradient = new IVector(2);
 

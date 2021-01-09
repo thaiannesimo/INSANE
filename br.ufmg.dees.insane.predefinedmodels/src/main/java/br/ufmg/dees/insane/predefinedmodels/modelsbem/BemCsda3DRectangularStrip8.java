@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.BemSolidElasticity;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin3D;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
@@ -61,11 +62,11 @@ public class BemCsda3DRectangularStrip8 extends BemModelInstance {
 
   private static double w = 1.0;
 
-  private static double dE = 20000.0 * w;    
+  private static double dE = 100.0 * w;    //= 20000.0 * w
   private static double dNu = 0.2;           
-  private static double ft = 2.0;           
-  private static double gf = 0.2;
-  private static double chLength = 400.0;   //@ 40
+  private static double ft = 1.0;       //= 2.0         
+  private static double gf = 0.02;      //= 0.2
+  private static double chLength = 400.0;
 
   private static Double lengthx = 1.0 * w;
   private static Double lengthy = 1.0 * w;
@@ -79,7 +80,7 @@ public class BemCsda3DRectangularStrip8 extends BemModelInstance {
   
   private static double[] matVonParams0 = new double[] { 2.0, +0.05 * dE};
   
-  private static Double[] dispCtrlParameters = new Double[] { 3., 1., +0.001 * w };  //@ {3., 1., +0.01}
+  private static Double[] dispCtrlParameters = new Double[] { 3., 1., +0.1 * w };  //@  {3., 1., +0.001*w}
 
   
   @Override
@@ -274,7 +275,7 @@ public class BemCsda3DRectangularStrip8 extends BemModelInstance {
 
       BemElement elem = (BemElement) model.getElementsList().get(i);
 
-      if (elem.isInternal() && elem instanceof BemElementWithEmbeddedDiscont) {
+      if (elem.isInternal() && elem instanceof Bem3dCellWithEmbeddedDiscont) {
 
         int count = 0;
         ArrayList<ElementNode> initDiscontElemFace = new ArrayList<ElementNode>();
@@ -294,7 +295,7 @@ public class BemCsda3DRectangularStrip8 extends BemModelInstance {
               ((BemNode) elem.getIncidence().get(k).getNode()).setActive(true);
             }
 
-            ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontElemFace);
+            ((Bem3dCellWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialFace(initDiscontElemFace);
 //            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
             initDiscontElemFace.clear();
           }

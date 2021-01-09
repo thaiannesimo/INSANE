@@ -2344,4 +2344,40 @@ public class IMatrix implements Serializable, Cloneable {
     return cofactor;
   }
   
+  
+  /**
+   * Returns the inverse of a 3 x 3 matrix.
+   * @return The inverse matrix of this 3 x 3 matrix
+   */
+  public final IMatrix inverse3x3() {
+    
+    if (this.numRow != 3 || this.numCol!= 3) {
+      throw (new MismatchedSizeException("IMatrix.inverse3x3() demands a matrix 3 x 3."));
+    }
+    IMatrix inv = new IMatrix(3, 3);
+
+    double determ = this.getElement(0, 0) * this.getElement(1, 1) * this.getElement(2, 2) 
+        + this.getElement(0, 1) * this.getElement(1, 2) * this.getElement(2, 0)
+        + this.getElement(0, 2) * this.getElement(1, 0) * this.getElement(2, 1)
+        - this.getElement(0, 2) * this.getElement(1, 1) * this.getElement(2, 0)
+        - this.getElement(0, 0) * this.getElement(1, 2) * this.getElement(2, 1)
+        - this.getElement(0, 1) * this.getElement(1, 0) * this.getElement(2, 2);
+
+    // Adjunct matrix
+    inv.setElement(0, 0, this.getElement(1, 1) * this.getElement(2, 2) - this.getElement(1, 2) * this.getElement(2, 1));
+    inv.setElement(0, 1, - this.getElement(1, 0) * this.getElement(2, 2) + this.getElement(1, 2) * this.getElement(2, 0));
+    inv.setElement(0, 2, this.getElement(1, 0) * this.getElement(2, 1) - this.getElement(1, 1) * this.getElement(2, 0));
+    inv.setElement(1, 0, - this.getElement(0, 1) * this.getElement(2, 2) + this.getElement(0, 2) * this.getElement(2, 1));
+    inv.setElement(1, 1, this.getElement(0, 0) * this.getElement(2, 2) - this.getElement(0, 2) * this.getElement(2, 0));
+    inv.setElement(1, 2, - this.getElement(0, 0) * this.getElement(2, 1) + this.getElement(0, 1) * this.getElement(2, 0));
+    inv.setElement(2, 0, this.getElement(0, 1) * this.getElement(1, 2) - this.getElement(0, 2) * this.getElement(1, 1));
+    inv.setElement(2, 1, - this.getElement(0, 0) * this.getElement(1, 2) + this.getElement(0, 2) * this.getElement(1, 0));
+    inv.setElement(2, 2, this.getElement(0, 0) * this.getElement(1, 1) - this.getElement(0, 1) * this.getElement(1, 0));
+    
+    inv.transpose();
+    inv.scale(1.0 / determ);
+        
+    return inv;
+  }
+  
 }

@@ -671,8 +671,8 @@ public class BemSolidElasticity extends BemSolid {
     double delta = (1.0 - vxy * vyx - vyz * vzy - vzx * vxz - 2 * vxy * vyz * vzx) / (ex * ey * ez);
 
     s.setElement(0, 0, (1 - vyz * vzy) / (ey * ez * delta));
-    s.setElement(1, 1, (vyx + -vzx * vyz) / (ey * ez * delta));
-    s.setElement(2, 2, (vzx + -vyx * vzy) / (ey * ez * delta));
+    s.setElement(1, 1, (vyx + vzx * vyz) / (ey * ez * delta)); // s.setElement(1, 1, (vyx + -vzx * vyz) / (ey * ez * delta));
+    s.setElement(2, 2, (vzx + vyx * vzy) / (ey * ez * delta)); // s.setElement(2, 2, (vzx + -vyx * vzy) / (ey * ez * delta));
 
     s.setElement(3, 3, (vxy + vxz * vzy) / (ez * ex * delta));
     s.setElement(4, 4, (1 - vzx * vxz) / (ez * ex * delta));

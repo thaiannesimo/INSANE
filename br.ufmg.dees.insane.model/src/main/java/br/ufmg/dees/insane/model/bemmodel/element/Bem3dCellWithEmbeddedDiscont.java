@@ -141,39 +141,39 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
         
       }
       
-      setGeomIncOfDiscontFinalEdge(finalFace);
-      
     }
+      
+    setGeomIncOfDiscontFinalFace(finalFace);
    
   }  // end of: setGeomIncOfDiscontFinalFace
   
   
   /**
-   * Set the geometric incidences that define the final element edge crossed by the discontinuity surface.
+   * Set the geometric incidences that define the final element face crossed by the discontinuity surface.
    * @param finalIncidences The ArrayList with the incidences.
    */
-  public void setGeomIncOfDiscontFinalEdge(ArrayList<ElementNode> finalIncidences) {
+  public void setGeomIncOfDiscontFinalFace(ArrayList<ElementNode> finalIncidences) {
     for (int i = 0; i < finalIncidences.size(); i++) {
-      geomIncOfDiscontFinalEdge.add(i, finalIncidences.get(i));
+      geomIncOfDiscontFinalFace.add(i, finalIncidences.get(i));
     }
   }  
   
   /**
-   * Set the geometric incidences that define the initial element edge crossed by the discontinuity surface.
+   * Set the geometric incidences that define the initial element face crossed by the discontinuity surface.
    * @param initIncidences The ArrayList with the incidences.
    */
-  public void setGeomIncOfDiscontInitialEdge(ArrayList<ElementNode> initIncidences) {
+  public void setGeomIncOfDiscontInitialFace(ArrayList<ElementNode> initIncidences) {
     for (int i = 0; i < initIncidences.size(); i++) {
-      geomIncOfDiscontInitialEdge.add(i, initIncidences.get(i));
+      geomIncOfDiscontInitialFace.add(i, initIncidences.get(i));
     }
   }
 
   /**
-   * Get the geometric incidences that define the initial element edge crossed by the discontinuity surface.
+   * Get the geometric incidences that define the initial element face crossed by the discontinuity surface.
    * @return geomIncOfDiscontInitialEdge The ArrayList with the incidences.
    */
-  public ArrayList<ElementNode> getGeomIncOfDiscontInitialEdge() {
-    return geomIncOfDiscontInitialEdge;
+  public ArrayList<ElementNode> getGeomIncOfDiscontInitialFace() {
+    return geomIncOfDiscontInitialFace;
   }
 
   /**
@@ -243,7 +243,7 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
 
   /**
    * A method to track the discontinuity segment inside the element, using a normal direction given by degeneration.
-   * By now (13dez20), it just takes the baricenter of the initial geometric face of the element as initial point, and the 
+   * By now (22dez20), it just takes the baricenter of the initial geometric face of the element as initial point, and the 
    * baricenter of the oposite face of the element as final point. The "geomIncOfDiscontInitialFace" and 
    * "geomIncOfDiscontFinalFace" are geometric nodes set in aleatory order. 
    * @param normal An IVector with the normal direction to the discontinuity surface
@@ -302,7 +302,7 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
       }
     }
 
-    IMatrix matrixInvDxDeta = new IMatrix(matrixDxDeta.inverse());
+    IMatrix matrixInvDxDeta = new IMatrix(matrixDxDeta.inverse3x3());
 
     gradPhi.set(matrixInvDxDeta.mul(vectorDphiDeta));
 
