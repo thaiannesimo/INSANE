@@ -1,7 +1,5 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import static org.junit.Assert.assertEquals;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.ConstrainedDelaunay;
@@ -18,9 +16,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CsPimTriangular2dStrategy;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
@@ -31,7 +27,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedList;
 
 import org.junit.Before;

@@ -3,10 +3,6 @@
  */
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 //<<<<<<< HEAD
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -21,6 +17,11 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import vtk.vtkCellArray;
 import vtk.vtkDoubleArray;
 import vtk.vtkMultiBlockDataSet;

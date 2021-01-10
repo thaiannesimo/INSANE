@@ -30,9 +30,6 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
@@ -167,7 +164,6 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -1852,6 +1848,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     //Fill the <SupportNodesStrategiesList>
     OMElement elmSuppNodesStrategies = Persistence.getFac().createOMElement("SupportNodesStrategiesList", Persistence.getOmNs());
     for (Map.Entry<String, SupportNodesStrategy> entry : this.discreteModel.getSupportNodesStrategiesList().entrySet()) {
+//    for (IObject<String, SupportNodesStrategy> entry : this.discreteModel.getSupportNodesStrategiesList().entrySet()) {
     	OMElement elmSuppNodes = Persistence.getFac().createOMElement("SupportNodesSelection", Persistence.getOmNs());
     	//TODO FINIRE
     	elmSuppNodes.addAttribute("type", entry.getValue().getClass().getSimpleName(), null);

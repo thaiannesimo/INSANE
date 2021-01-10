@@ -46,7 +46,6 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -555,10 +554,6 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         for (String key : meshfreeHEKeys) {
           // get the vertex in the meshfree domains (if it exists) 
           Vertex meshfreeVertex = this.getDomainTopologies().get(key).getVertex(node.getLabel());
-          System.out.println("***************************************************************************");
-          System.out.println("Node: " + node.getLabel());
-          System.out.println("Vertex: " + meshfreeVertex.getId());
-          System.out.println("***************************************************************************");
           if (meshfreeVertex.getId() != null) {
             numberOfAdjacentsElements = numberOfAdjacentsElements + node.getRecurrenceNumber();
             updatedMeshfreeHEKeys.add(key);

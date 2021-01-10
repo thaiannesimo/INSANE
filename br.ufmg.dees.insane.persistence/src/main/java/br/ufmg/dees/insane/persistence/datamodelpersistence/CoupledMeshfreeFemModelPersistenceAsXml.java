@@ -1010,6 +1010,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.fillCsvIntegrationPointsListFromOutputData();
     this.fillCsvElementsListFromOutputData();
     this.fillCsvForLocalizationAnalysis();
+    this.fillCsvFilesFromInputData();
     
     //Fill vtk files
     this.getVtkWriter().update(this.getDiscreteModel().getNodesList(), 

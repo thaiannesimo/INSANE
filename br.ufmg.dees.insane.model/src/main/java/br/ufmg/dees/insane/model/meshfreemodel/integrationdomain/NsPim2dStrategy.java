@@ -112,7 +112,7 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
      * Generating the vertices associated to the centroids of 
      * the background cells.
      */
-    int vertexCounter = 0;
+    int vertexCounter = 0 + this.getModel().getIntegrationCellsVertices().size();
     for (Face face : this.getDomainDataStructure().getFacesList()) {
       IPolygon polygon = face.faceToPolygon();
       IPoint3d centroid = polygon.getCentroid();
@@ -169,10 +169,6 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
 
       //Set the node associated to the smoothing domain
       smoothingDomain.setNode((MeshfreeNode) nodalVertex.getValues().get(MeshfreeModel.NODE));
-      
-      System.out.println("************************************************************************************");
-      System.out.println("Node: " + nodalVertex.getId());
-      System.out.println("************************************************************************************");
 
       /*
        * Set the degeneration, analysis model, and constitutive model. These informations 
@@ -202,12 +198,13 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
       //is added to the vertices list
       boolean isOuter = false;
       for (Edge edge : this.getDomainDataStructure().getEdges(nodalVertex)) {
-        vertices.add((IntegrationCellVertex) edge.getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
         if (edge.isOuter()) {
           isOuter = true;
+          vertices.add(0, (IntegrationCellVertex) edge.getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+        } else {
+          vertices.add((IntegrationCellVertex) edge.getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
         }
       }
-      
       
       //Sorting the vertices in a counterclockwise manner
       ArrayList<IntegrationCellVertex> sortedVertices;
@@ -225,7 +222,7 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
         nodalVertex.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
         vertices.add(integrationCellVertex);
         this.getModel().addIntegrationCellsVertex(integrationCellVertex);
-        sortedVertices = IntegrationCellVertex.sortVertices(vertices, integrationCellVertex);
+        sortedVertices = IntegrationCellVertex.sortVertices(vertices, integrationCellVertex, this.getDomainDataStructure());
       } else {
         sortedVertices = IntegrationCellVertex.sortVertices(vertices);
       }
@@ -283,6 +280,12 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
             } else {
               face = secondVertex.getContainingFace();
             }
+            
+            System.out.println("********************************************************************************");
+            System.out.println("Node: " + nodalVertex.getId());
+            System.out.println("Face: " + face.getId());
+            System.out.println("********************************************************************************");
+            
             this.addIntegrationCell(String.valueOf(cellCounter), firstVertex, secondVertex, 
                 face, smoothingDomain, nodalVertex.getCoords());
             /*

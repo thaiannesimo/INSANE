@@ -68,19 +68,25 @@ import java.util.Set;
 public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   
   private HalfEdgeDataStructure boundaryHE;
-  private HashMap<Integer, List<Face>> regions;
+//  private HashMap<Integer, List<Face>> regions;
+  private HashMap<Integer, ArrayList<Face>> regions;
+//  private HashMap<String, Node> newNodesList;
   private HashMap<String, Node> newNodesList;
   private HashSet<Element> removedElementList;
   private double angle = 120.0;
 
   public CoupledMeshfreeFemDataManager() {
-    this.regions  = new HashMap<Integer, List<Face>>();
+//    this.regions  = new HashMap<Integer, List<Face>>();
+    this.regions  = new HashMap<Integer, ArrayList<Face>>();
+//    this.newNodesList = new HashMap<String, Node>();
     this.newNodesList = new HashMap<String, Node>();
   }
   
   public CoupledMeshfreeFemDataManager(Model model) {
     this.setModel(model);
-    this.regions  = new HashMap<Integer, List<Face>>();
+//    this.regions  = new HashMap<Integer, List<Face>>();
+    this.regions  = new HashMap<Integer, ArrayList<Face>>();
+//    this.newNodesList = new HashMap<String, Node>();
     this.newNodesList = new HashMap<String, Node>();
   }
   
@@ -122,10 +128,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     while (elemIterator.hasNext()) {
       Element element = (Element) elemIterator.next();
       
-      System.out.println("=======================================");
-      System.out.println("Elemento : " + element.getLabel());
-      
-      
       LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
       for (int i = 0; i < element.getIncidence().size(); i++) {
         Node node = element.getIncidence().get(i).getNode();
@@ -149,8 +151,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
 //        f = this.findFaceByPoints(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds(), pList);
         f = this.findFaceByPoints(femHeds, pList);
       }
-      System.out.println("Face : " + f.getId());
-      System.out.println("=======================================");
       
       this.setFaceAttributes(f, element);
       
@@ -247,7 +247,8 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    * @param fMap map with list of faces
    * @return ArrayList of integer that represent the key of HashMap fMap
    */
-  private ArrayList<Integer> findAdjacentFaces(Face f, HashMap<Integer, List<Face>> fMap) {
+//  private ArrayList<Integer> findAdjacentFaces(Face f, HashMap<Integer, List<Face>> fMap) {
+  private ArrayList<Integer> findAdjacentFaces(Face f, HashMap<Integer, ArrayList<Face>> fMap) {
     boolean isAjacent = false;
     HashSet<Integer> fMapId = new HashSet<Integer>();
     for (int i = 1; i <= fMap.size(); i++) {
@@ -288,11 +289,12 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    * @param regions HashMap with the regions
    */
   @SuppressWarnings("unchecked")
-  private void mergeRegions(Face f, ArrayList<Integer> fMapId, HashMap<Integer, List<Face>> regions) {
-    HashMap<Integer, List<Face>> newRegions = new HashMap<Integer, List<Face>>();
+//  private void mergeRegions(Face f, ArrayList<Integer> fMapId, HashMap<Integer, List<Face>> regions) {
+  private void mergeRegions(Face f, ArrayList<Integer> fMapId, HashMap<Integer, ArrayList<Face>> regions) {
+    HashMap<Integer, ArrayList<Face>> newRegions = new HashMap<Integer, ArrayList<Face>>();
     HashMap<Integer, HalfEdgeDataStructure> newHeds = new HashMap<Integer, HalfEdgeDataStructure>();
     //int auxRenumber = regions.size();
-    List<Face> mergeList = new ArrayList<Face>();
+    ArrayList<Face> mergeList = new ArrayList<Face>();
     mergeList.add(f);
     Iterator<Integer> fMapIdIterator = fMapId.iterator();
     while (fMapIdIterator.hasNext()) {
@@ -308,7 +310,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       regions.put(1, mergeList);
     } else {
       int auxNewId = 1;
-      newRegions = (HashMap<Integer, List<Face>>) regions.clone();
+      newRegions =  (HashMap<Integer, ArrayList<Face>>) regions.clone();
       newHeds = (HashMap<Integer, HalfEdgeDataStructure>) ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().clone();
       regions.clear();
       ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().clear();

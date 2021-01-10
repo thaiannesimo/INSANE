@@ -5,8 +5,11 @@ package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -123,14 +126,62 @@ public class IntegrationCellVertex {
   * @param points unsorted list of IntegrationCellVertex
   * @return sorted list of IntegrationCellVertex
   */
-	public static ArrayList<IntegrationCellVertex> sortVertices(ArrayList<IntegrationCellVertex> points, IntegrationCellVertex r) {
-	  //    public List<Point2D.Double> outerTrees(Point2D.Double[] points) {
-	  if (points.size() <= 1) {
-	    return points;
-	  }
-	  sortByPolar(points, r);
-	  return points;
-	}                               
+	public static ArrayList<IntegrationCellVertex> sortVertices(ArrayList<IntegrationCellVertex> points, IntegrationCellVertex r, HalfEdgeDataStructure he) {
+	  ArrayList<IntegrationCellVertex> sortedPoints = new ArrayList<>();
+	  
+	  Edge edge01 = points.get(0).edge;
+	  
+    ArrayList<Face> faces01 = he.getFaces(edge01);
+	  
+    Face face01 = faces01.get(0);
+    
+    if (ccw(points.get(0), ((IntegrationCellVertex) face01.getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX)), r) > 0) {
+      sortedPoints.add(points.get(0));
+      sortedPoints.add((IntegrationCellVertex) face01.getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+    } else {
+      sortedPoints.add(points.get(1));
+      ArrayList<Face> faces02 = he.getFaces(points.get(1).getContainingEdge());
+      Face face02 = faces02.get(0);
+      sortedPoints.add((IntegrationCellVertex) face02.getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+    }
+    
+    int i = 0;
+    while (points.size() - 2 > i) {
+      i = i + 2;
+      for (Edge edge : he.getEdges(sortedPoints.get(i-1).face)) {
+        if (! edge.isSimilarTo(sortedPoints.get(i-2).edge)) {
+          for (IntegrationCellVertex icv : points) {
+            if (icv.edge != null) {
+              if (icv.edge.isSimilarTo(edge)) {
+                sortedPoints.add(icv);
+                break;
+              }
+            }
+          }
+        }
+      }
+      
+      if (points.size() - 2 > i) {
+        for (Face face : he.getFaces(sortedPoints.get(i).edge)) {
+          if (! face.getId().equals(sortedPoints.get(i-1).face.getId())) {
+            sortedPoints.add((IntegrationCellVertex) face.getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
+          }
+        }
+      }
+    }
+    
+    sortedPoints.add(0, r);
+
+	  return sortedPoints;
+	}
+//  public static ArrayList<IntegrationCellVertex> sortVertices(ArrayList<IntegrationCellVertex> points, IntegrationCellVertex r) {
+//	  //    public List<Point2D.Double> outerTrees(Point2D.Double[] points) {
+//	  if (points.size() <= 1) {
+//	    return points;
+//	  }
+//	  sortByPolar(points, r);
+//	  return points;
+//	}                               
 
 	/**
 	 * Verify the direction of the angle between three IntegrationCellVertex.
@@ -144,60 +195,60 @@ public class IntegrationCellVertex {
 	  return ang;       
 	}
 
-	/**
-	 * Calculate the distance between two IntegrationCellVertex.
-	 * @return distance square of |p - q|.
-	 */
-	private static double dist(IntegrationCellVertex p, IntegrationCellVertex q) {
-	  double d = ((p.getPoint().getX() - q.getPoint().getX()) * (p.getPoint().getX() - q.getPoint().getX())
-	      + (p.getPoint().getY() - q.getPoint().getY()) * (p.getPoint().getY() - q.getPoint().getY()));
-	  return d;
-	}
-
-	/**
-	 * Sort a list of IntegrationCellVertex by angle and distance.
-	 * @param points list of IntegrationCellVertex
-	 * @param r reference point
-	 */
-	private static void sortByPolar(ArrayList<IntegrationCellVertex> points, IntegrationCellVertex r) {
-	  points.remove(r);
-	  Collections.sort(points, (p, q) -> {
-	    double compPolar = ccw(p, r, q);
-	    double compDist = dist(p, r) - dist(q, r); 
-	    return compPolar == 0 ? valor(compDist) : valor(compPolar);
-	  });
-	  points.add(0, r);
-	  // find collinear points in the end positions
-	  IntegrationCellVertex p = points.get(0);
-	  IntegrationCellVertex q = points.get(points.size() - 1);
-	  int i = points.size() - 2;
-	  while (i >= 0 && ccw(p, q, points.get(i)) == 0) {
-	    i--;
-	  }
-	  // reverse sort order of collinear points in the end positions
-	  for (int l = i + 1, h = points.size() - 1; l < h; l++, h--) {
-	    IntegrationCellVertex tmp = points.get(l);
-	    points.set(l, points.get(h));
-	    points.set(h, tmp);
-	  }
-	}
-
-	/**
-	 * Convert a double value to int to use in the sort method.
-	 * @param val double value
-	 * @return
-	 */
-	private static int valor(double val) {
-	  if (val > 0.0) {
-	    return 1;
-	  } else {
-	    if (val < 0.0) {
-	      return -1;
-	    } else {
-	      return 0;
-	    }
-	  }
-	}
+//	/**
+//	 * Calculate the distance between two IntegrationCellVertex.
+//	 * @return distance square of |p - q|.
+//	 */
+//	private static double dist(IntegrationCellVertex p, IntegrationCellVertex q) {
+//	  double d = ((p.getPoint().getX() - q.getPoint().getX()) * (p.getPoint().getX() - q.getPoint().getX())
+//	      + (p.getPoint().getY() - q.getPoint().getY()) * (p.getPoint().getY() - q.getPoint().getY()));
+//	  return d;
+//	}
+//
+//	/**
+//	 * Sort a list of IntegrationCellVertex by angle and distance.
+//	 * @param points list of IntegrationCellVertex
+//	 * @param r reference point
+//	 */
+//	private static void sortByPolar(ArrayList<IntegrationCellVertex> points, IntegrationCellVertex r) {
+//	  points.remove(r);
+//	  Collections.sort(points, (p, q) -> {
+//	    double compPolar = ccw(p, r, q);
+//	    double compDist = dist(p, r) - dist(q, r); 
+//	    return compPolar == 0 ? valor(compDist) : valor(compPolar);
+//	  });
+//	  points.add(0, r);
+//	  // find collinear points in the end positions
+//	  IntegrationCellVertex p = points.get(0);
+//	  IntegrationCellVertex q = points.get(points.size() - 1);
+//	  int i = points.size() - 2;
+//	  while (i >= 0 && ccw(p, q, points.get(i)) == 0) {
+//	    i--;
+//	  }
+//	  // reverse sort order of collinear points in the end positions
+//	  for (int l = i + 1, h = points.size() - 1; l < h; l++, h--) {
+//	    IntegrationCellVertex tmp = points.get(l);
+//	    points.set(l, points.get(h));
+//	    points.set(h, tmp);
+//	  }
+//	}
+//
+//	/**
+//	 * Convert a double value to int to use in the sort method.
+//	 * @param val double value
+//	 * @return
+//	 */
+//	private static int valor(double val) {
+//	  if (val > 0.0) {
+//	    return 1;
+//	  } else {
+//	    if (val < 0.0) {
+//	      return -1;
+//	    } else {
+//	      return 0;
+//	    }
+//	  }
+//	}
 
 	
 	/**

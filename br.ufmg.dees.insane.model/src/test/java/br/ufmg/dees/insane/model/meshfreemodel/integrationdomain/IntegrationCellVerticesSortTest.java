@@ -140,17 +140,17 @@ public class IntegrationCellVerticesSortTest {
       System.out.println(vertex.getLabel());
     }
     
-    this.sortedVertices2 = IntegrationCellVertex.sortVertices(vertices2, v1s);
-    System.out.println("\n-------------------------------------------------\nSorted vertices #2");
-    for (IntegrationCellVertex vertex2 : sortedVertices2) {
-      System.out.println(vertex2.getLabel());
-    }
-    
-    this.sortedVertices3 = IntegrationCellVertex.sortVertices(vertices3, v1s2);
-    System.out.println("\n-------------------------------------------------\nSorted vertices #3");
-    for (IntegrationCellVertex vertex3 : sortedVertices3) {
-      System.out.println(vertex3.getLabel());
-    }
+//    this.sortedVertices2 = IntegrationCellVertex.sortVertices(vertices2, v1s);
+//    System.out.println("\n-------------------------------------------------\nSorted vertices #2");
+//    for (IntegrationCellVertex vertex2 : sortedVertices2) {
+//      System.out.println(vertex2.getLabel());
+//    }
+//    
+//    this.sortedVertices3 = IntegrationCellVertex.sortVertices(vertices3, v1s2);
+//    System.out.println("\n-------------------------------------------------\nSorted vertices #3");
+//    for (IntegrationCellVertex vertex3 : sortedVertices3) {
+//      System.out.println(vertex3.getLabel());
+//    }
     
 	}
 

@@ -91,10 +91,13 @@ public class EsPim2dStrategy extends Smoothed2dStrategy {
      * Generation of the vertices associated to the vertices 
      * of the background cells.
      */
+    int vertexCounter = 0 + this.getModel().getIntegrationCellsVertices().size();
     for (Vertex vertex : this.getDomainDataStructure().getVerticesList()) {
       IntegrationCellVertex integrationCellVertex = new IntegrationCellVertex();
       integrationCellVertex.setPoint(vertex.getCoords());
       integrationCellVertex.setLabel(vertex.getId());
+      vertexCounter += 1;
+      integrationCellVertex.setLabel(String.valueOf(vertexCounter));
       integrationCellVertex.setContainingVertex(vertex);
       vertex.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
       this.getModel().addIntegrationCellsVertex(integrationCellVertex);
@@ -120,8 +123,9 @@ public class EsPim2dStrategy extends Smoothed2dStrategy {
        * These vertices are numbered progressively, starting from the 
        * last number of the vertices associated to the nodes.
        */
-      String label = "" + (this.getModel().getIntegrationCellsVertices().size() + 1);
-      integrationCellVertex.setLabel(label);
+      vertexCounter += 1;
+//      String label = "" + (this.getModel().getIntegrationCellsVertices().size() + 1);
+      integrationCellVertex.setLabel(String.valueOf(vertexCounter));
       integrationCellVertex.setContainingFace(face);
       //face.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
       HashMap<String, Object> map = this.insertIntegrationCellVertex(face);
