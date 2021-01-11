@@ -168,6 +168,15 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean irregularMesh;
   
   protected boolean imposeAsymptoticSolution;
+  
+  protected boolean transferRecovSolution;
+  
+  protected boolean geometricalEnrichment;
+  
+  protected double enrichmentRadius;
+  
+  protected boolean onlyODenrichments;
+
 
   // END GMF - Crack Propagation
 
@@ -806,6 +815,38 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setImposeAsymptoticSolution(boolean imposeAsymptoticSolution) {
     this.imposeAsymptoticSolution = imposeAsymptoticSolution;
+  }
+
+  public boolean isTransferRecovSolution() {
+    return transferRecovSolution;
+  }
+
+  public void setTransferRecovSolution(boolean transferRecovSolution) {
+    this.transferRecovSolution = transferRecovSolution;
+  }
+
+  public boolean isGeometricalEnrichment() {
+    return geometricalEnrichment;
+  }
+
+  public void setGeometricalEnrichment(boolean geometricalEnrichment) {
+    this.geometricalEnrichment = geometricalEnrichment;
+  }
+
+  public double getEnrichmentRadius() {
+    return enrichmentRadius;
+  }
+
+  public void setEnrichmentRadius(double enrichmentRadius) {
+    this.enrichmentRadius = enrichmentRadius;
+  }
+
+  public boolean isOnlyODenrichments() {
+    return onlyODenrichments;
+  }
+
+  public void setOnlyODenrichments(boolean onlyODenrichments) {
+    this.onlyODenrichments = onlyODenrichments;
   }
 
 } // end class

@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
+import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -73,50 +73,68 @@ public class GlobalLocalCrackPropagationPersistence {
   public void prepareTest() {
     // Fill global model
     this.fillGlobalModel();
-    
-    
+
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
-     
-    simulationManager.setImposeAsymptoticSolution(false);
+    // ERROR
 
-   // SOLVER
+    simulationManager.setImposeAsymptoticSolution(true);
+
+    // CAUCHY + RECOVERED SOLUTION
+    simulationManager.setTransferRecovSolution(false);
+
+    // SOLVER
     simulationManager.setLocalSolverType(201);
     simulationManager.setGlobalSolverType(201);
-    
+
     // BOUNDARY CONDITIONS
-    
+
     simulationManager.setBoundaryInformationNumber(3);
-    simulationManager.setPenaltyParameter(1E10);
-    
+    simulationManager.setPenaltyParameter(1e10);
+
     simulationManager.setKappaCalculation(false);
     simulationManager.setKappaParameter(0);
     
+    // Printing the b.c. informations:
+
     
-    
+    if (simulationManager.getBoundaryInformationNumber() == 5) {
+      System.out.println("BOUNDARY CONDITIONS: Cauchy" );
+      System.out.println("Kappa calculation: " + simulationManager.isKappaCalculation());
+      if (!simulationManager.isKappaCalculation()) {
+        System.out.println("Kappa =  " + simulationManager.getKappaParameter());
+      }
+      System.out.println("Recovered solution: " + simulationManager.isTransferRecovSolution());
+    }
+
+    if (simulationManager.getBoundaryInformationNumber() == 3) {
+      System.out.println("BOUNDARY CONDITIONS: Dirichlet" );
+      System.out.println("Penalty Parameter =  " + simulationManager.getPenaltyParameter());
+    }
+
     // LOCAL MESH
     simulationManager.setDivisionsNumber(3);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setAdaptiveLocalModel(true);
-//    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.45, 3.25, 0.0));
-//    simulationManager.setLocalProblemHeight(1.42);
-//    simulationManager.setLocalProblemWidth(1.044);
+//     simulationManager.setLocalProblemCenterPoint(new IPoint3d(5.0, 0.5,
+//     0.0));
+//     simulationManager.setLocalProblemHeight(0.4375);
+//     simulationManager.setLocalProblemWidth(5.75);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // TRUE FOR MIXED MODE
-    simulationManager.setConvergencekII(true);
+    simulationManager.setConvergencekII(false);
 
-        
     // Label
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    AnalysisModel am = new GFemPlaneStress();
+    AnalysisModel am = new GFemPlaneStrain();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver
@@ -165,26 +183,25 @@ public class GlobalLocalCrackPropagationPersistence {
     // CRACK PROPAGATION
 
     simulationManager.setEvaluationModel("Local");
-    
+
     String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
     this.simulationManager.setDiscontinuityType(discontinuityType);
 
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 0.5, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
     double firstTheta = 0.0;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(0.5, 0.5, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
     double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
-
 
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);
@@ -200,10 +217,24 @@ public class GlobalLocalCrackPropagationPersistence {
 
     int crackPropagationSteps = 1;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
-    
+
     // Integration by Bruna Caroline
     boolean subdivisionIntegration = false;
     this.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
+    
+    //Geometrical Enrichment
+    boolean geometricalEnrichment = false;
+    this.simulationManager.setGeometricalEnrichment(geometricalEnrichment);
+    
+    // Enrichment radius
+    double enrichmentRadius = 0.2;
+    this.simulationManager.setEnrichmentRadius(enrichmentRadius);
+    
+    // Only OD enrichments
+    boolean onlyOD = true;
+    this.simulationManager.setOnlyODenrichments(onlyOD);
+    
+    
 
   } // end setUp
 
@@ -274,4 +305,3 @@ public class GlobalLocalCrackPropagationPersistence {
   }
 
 }
-

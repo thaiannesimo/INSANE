@@ -34,6 +34,8 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
@@ -137,13 +139,16 @@ public class GFemElement extends ParametricElement {
    * True to impose the asymptotic solution. \ GMF
    */
   private boolean asymptoticProblemBoundaryConditions;
-  
+
   /**
    * The key informing the estimated error by the ZZ-BD /GMF.
    */
   public static final String ERROR_ZZBD = "ERROR_ZZBD";
-  
-  
+
+  /**
+   * The key informing the estimated error by the ZZ-BD /GMF.
+   */
+  public boolean transferRecovSolution;
 
   /**
    * Return the Internal Variables in a provided point.
@@ -430,25 +435,46 @@ public class GFemElement extends ParametricElement {
    */
   public IVector getPointTraction(double[] a, IVector directionVector) {
 
-    // dualInternalVariable
-    IVector dualVariable = new IVector(3);
-    try {
-      IVector strain = this.getPointInternalVariables(a);
-      dualVariable = this.getDegenerations().get(0).mountDualInternalVariableVector(strain);
-    } catch (Exception e) {
-      // TODO Auto-generated catch block
-      e.printStackTrace();
-    } // only for linear case
-
-    // mounting stress tensor
-    IMatrix stressTensor = new IMatrix(2, 2);
-    stressTensor.setElement(0, 0, dualVariable.getElement(0)); // sigmaxx
-    stressTensor.setElement(0, 1, dualVariable.getElement(2)); // tauxy
-    stressTensor.setElement(1, 0, dualVariable.getElement(2)); // tauxy
-    stressTensor.setElement(1, 1, dualVariable.getElement(1)); // sigmayy
-
-    // calculing traction vector
     IVector traction = new IVector(2);
+    IMatrix stressTensor = new IMatrix(2, 2);
+
+    // Standard traction calculation:
+    if (!this.isTransferRecovSolution()) {
+
+      // Dual Internal Variable
+      IVector dualVariable = new IVector(3);
+      try {
+        IVector strain = this.getPointInternalVariables(a);
+        dualVariable = this.getDegenerations().get(0).mountDualInternalVariableVector(strain);
+      } catch (Exception e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      } // only for linear case
+
+      // Assembling the stress tensor
+      stressTensor = new IMatrix(2, 2);
+      stressTensor.setElement(0, 0, dualVariable.getElement(0)); // sigma_xx
+      stressTensor.setElement(0, 1, dualVariable.getElement(2)); // sigma_xy
+      stressTensor.setElement(1, 0, dualVariable.getElement(2)); // sigma_xy
+      stressTensor.setElement(1, 1, dualVariable.getElement(1)); // sigma_yy
+
+      // Traction computed with the recovered solution // GMF
+    } else {
+
+      // Cartesian coordinates:
+      IVector cartesianCoords = this.getCartesianPointCoords(a);
+      IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(a, cartesianCoords);
+
+      //  Assembling the stress tensor
+      stressTensor.setElement(0, 0, recoveredStresses.getElement(0)); // sigma_xx
+      stressTensor.setElement(0, 1, recoveredStresses.getElement(2)); // sigma_xy
+      stressTensor.setElement(1, 0, recoveredStresses.getElement(2)); // sigma_xy
+      stressTensor.setElement(1, 1, recoveredStresses.getElement(1)); // sigma_yy
+
+    }
+
+    // Calculing the traction vector
+
     traction.mult(directionVector, stressTensor);
 
     return traction;
@@ -1719,6 +1745,136 @@ public class GFemElement extends ParametricElement {
     return position;
   }
 
+  /**
+   * Returns the recovered stresses at the gauss point.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public IVector getRecoveredStressesAtGaussPoint(double[] naturalCoordsFather, IVector cartesianCoords) {
+
+    IVector recoveredStresses = new IVector(3);
+
+    // The shape functions of the recovered stress field:
+    IVector shapeRecov_xx = this.getShapeFunctionRecoveredStresses(naturalCoordsFather, cartesianCoords).get(0);
+    IVector shapeRecov_yy = this.getShapeFunctionRecoveredStresses(naturalCoordsFather, cartesianCoords).get(1);
+    IVector shapeRecov_xy = this.getShapeFunctionRecoveredStresses(naturalCoordsFather, cartesianCoords).get(2);
+
+    // The nodal parameters of the recovered solution:
+    IVector nodalParameters_xx = new IVector(this.getNodalParametersErrorZZBD(1));
+    IVector nodalParameters_yy = new IVector(this.getNodalParametersErrorZZBD(2));
+    IVector nodalParameters_xy = new IVector(this.getNodalParametersErrorZZBD(3));
+
+    // Shape functions x nodal parameters for each stress component:
+    double recoveredStress_xx = IVector.mul(shapeRecov_xx, nodalParameters_xx);
+    double recoveredStress_yy = IVector.mul(shapeRecov_yy, nodalParameters_yy);
+    double recoveredStress_xy = IVector.mul(shapeRecov_xy, nodalParameters_xy);
+
+    // Assembling the vector of the recovered stresses:
+    recoveredStresses.setElement(0, recoveredStress_xx);
+    recoveredStresses.setElement(1, recoveredStress_yy);
+    recoveredStresses.setElement(2, recoveredStress_xy);
+
+    return recoveredStresses;
+  }
+
+  /**
+   * Returns the shapes functions of the recovered solution, evaluated at the
+   * gauss point, following the incidence of the element.
+   * 
+   * @return ArrayList<IVector> that contains the shape function vectors for
+   *         d=1, d=2 and d=3, respectively.
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<IVector> getShapeFunctionRecoveredStresses(double[] naturalCoordsFather, IVector cartesianCoords) {
+
+    ArrayList<IVector> shapeFunctionsList = new ArrayList<IVector>(3);
+
+    // One shape function vector for each stress component:
+    IVector shapeFunctionVector_xx = new IVector(this.getNumberOfDegreesOfFreedomError());
+    IVector shapeFunctionVector_yy = new IVector(this.getNumberOfDegreesOfFreedomError());
+    IVector shapeFunctionVector_xy = new IVector(this.getNumberOfDegreesOfFreedomError());
+
+    IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
+
+    // Getting the incidence:
+    ArrayList<ElementNode> incidence = this.getIncidence();
+
+    int numberOfNodes = incidence.size();
+
+    double pU = 0.0;
+
+    int aux = 0;
+
+    // The PU of the current element in the current gauss point:
+    IVector shapeFunctionAtGaussPoint = this.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, cN);
+
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) {
+
+      // Current node
+      Node node = incidence.get(contNode).getNode();
+
+      // PU of the current node in the current gauss point:
+      pU = shapeFunctionAtGaussPoint.getElement(contNode);
+
+      // Getting the branch functions:
+
+      ArrayList<EnrichmentType> enrichmentArray = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
+
+      ArrayList<Double> g_xx = new ArrayList<Double>();
+      ArrayList<Double> g_yy = new ArrayList<Double>();
+      ArrayList<Double> g_xy = new ArrayList<Double>();
+
+      double g0 = 1.0;
+      g_xx.add(g0);
+      g_yy.add(g0);
+      g_xy.add(g0);
+
+      if (enrichmentArray != null) {
+        for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
+
+          if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
+
+            IVector gModeI = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(cartesianCoords, node);
+            IVector gModeII = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(cartesianCoords, node);
+
+            g_xx.add(gModeI.getElement(0));
+            g_xx.add(gModeII.getElement(0));
+
+            g_yy.add(gModeI.getElement(1));
+            g_yy.add(gModeII.getElement(1));
+
+            g_xy.add(gModeI.getElement(2));
+            g_xy.add(gModeII.getElement(2));
+
+          }
+        }
+      }
+
+      // Storing pU*g in the shape function vectors:
+
+      for (int m = 0; m < g_xx.size(); m++) { // g_xx, yy and xy have the same
+                                              // size
+        double auxShape_xx = pU * g_xx.get(m);
+        double auxShape_yy = pU * g_yy.get(m);
+        double auxShape_xy = pU * g_xy.get(m);
+
+        shapeFunctionVector_xx.setElement(aux, auxShape_xx);
+        shapeFunctionVector_yy.setElement(aux, auxShape_yy);
+        shapeFunctionVector_xy.setElement(aux, auxShape_xy);
+
+        aux++;
+      }
+
+    }
+
+    // Adding to the list of vectors:
+    shapeFunctionsList.add(shapeFunctionVector_xx);
+    shapeFunctionsList.add(shapeFunctionVector_yy);
+    shapeFunctionsList.add(shapeFunctionVector_xy);
+
+    return shapeFunctionsList;
+  }
+
   public String getDiscontTypeLabel() {
     return discontTypeLabel;
   }
@@ -1764,6 +1920,14 @@ public class GFemElement extends ParametricElement {
 
   public void setAsymptoticProblemBoundaryConditions(boolean asymptoticProblemBoundaryConditions) {
     this.asymptoticProblemBoundaryConditions = asymptoticProblemBoundaryConditions;
+  }
+
+  public boolean isTransferRecovSolution() {
+    return transferRecovSolution;
+  }
+
+  public void setTransferRecovSolution(boolean transferRecovSolution) {
+    this.transferRecovSolution = transferRecovSolution;
   }
 
 }

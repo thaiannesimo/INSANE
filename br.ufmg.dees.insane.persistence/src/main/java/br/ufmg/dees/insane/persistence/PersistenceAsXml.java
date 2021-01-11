@@ -7486,8 +7486,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               IPoint3d firstPoint = null;
               IPoint3d secondPoint = null;
 
-              double firstTheta0 = 0, lastTheta0 = 0, integRadiusMult = 0, crackIncrement = 0;
+              double firstTheta0 = 0, lastTheta0 = 0, integRadiusMult = 0, crackIncrement = 0,  enrichmentRadius = 0.0;
               int fracModes = 0, singleOrDoubleCrackTip = 0;
+             Boolean geometricalEnrichment =  false, onlyOD = false;
+             
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -7559,9 +7561,34 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 text = xmlElement.getText().trim();
                 crackIncrement = Double.parseDouble(text);
               }
+              
+           // Read "<geometricalEnrichment ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "GeometricalEnrichmentStrategy"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                geometricalEnrichment = Boolean.parseBoolean(text);
+              }
+              
+              if(geometricalEnrichment == true) {
+             // Read "<EnrichmentRadius ...>"
+                xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "EnrichmentRadius"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  enrichmentRadius = Double.parseDouble(text);
+                }
+              }
+              
+           
+              
+           // Read "<OnlyODEnrichments ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "OnlyODEnrichments"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                onlyOD = Boolean.parseBoolean(text);
+              }
 
               ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
-                  .add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0, fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement, false)); // sem
+                  .add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0, fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement, false, geometricalEnrichment, enrichmentRadius, onlyOD)); // sem
                                                                                                                                                                                                  // Integração
                                                                                                                                                                                                  // da
                                                                                                                                                                                                  // Bruna

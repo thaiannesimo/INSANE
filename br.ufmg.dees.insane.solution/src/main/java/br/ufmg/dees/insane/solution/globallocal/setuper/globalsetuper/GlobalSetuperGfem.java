@@ -50,7 +50,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   @Override
   public void setUpGlobalProblem() {
 
+    // Setar isTransferRecov neste método para aproveitar o loop
     this.setLocalElementsStage1();
+    
+   
 
   }
 
@@ -85,6 +88,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       localElements.add(globalElement);
       ((Element) globalElement).setElementValues("LOCAL_ELEMENTS", localElements);
+      
+      if(simulationManager.isTransferRecovSolution()) {
+        ((GFemElement) globalElement).setTransferRecovSolution(true);
+      }
 
     }
 

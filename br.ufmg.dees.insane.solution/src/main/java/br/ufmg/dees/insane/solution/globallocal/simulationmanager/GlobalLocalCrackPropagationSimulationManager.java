@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackErrorEstimation;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -118,7 +119,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (stepNumber == 0) {
 
           this.solveGlobalProblem();
-          sendMessage();
+//          sendMessage();
 
         }
 
@@ -174,7 +175,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-    sendMessage();
+//    sendMessage();
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
@@ -211,7 +212,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE LOCAL PROBLEM
       this.solveLocalProblem();
-      sendMessage();
+//      sendMessage();
 
       // Calculates the Stress Intensity Factors for the current Global-Local
       // Cycle
@@ -221,7 +222,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE ENRICHED GLOBAL PROBLEM
       this.solveEnrichedGlobalProblem();
-      sendMessage();
+//      sendMessage();
 
       // Updates the last values of kI (for convergence analysis):
       double kICurrentCycle = 0.0;
@@ -288,28 +289,18 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     globalSolution.setSolverType(this.getGlobalSolverType());
 
+    // ERROR ESTIMATION:
+    ((GFemModel) globalModel).setEnergyNormErrorEstimation(true);
+
     try {
 
       globalSolution.execute();
-      // ArrayList<NewLefmCrackGrowthByGfem> allCracks = ((GFemModel)
-      // globalModel).getDiscontinuitiesNewLefmCrack();
-      //
-      // if (!allCracks.isEmpty()) {
-      // NewLefmCrackGrowthByGfem crack = allCracks.get(0);
-      //
-      // crack.calculateStressIntensityFactors();
-      //
-      // // For simplicity, the sifs of the second crack tip will be used for
-      // the
-      // // convergence analysis
-      // // (even for double crack tip):
-      // ArrayList<Double> sifs = crack.getSifsSecondCrackTip();
-      // System.out.println("KI= " + sifs.get(0));
-      // System.out.println("KII= " + sifs.get(1));
-      //
-      // }
-      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
+//      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+
+//      this.calculateGlobalProblemError();
+
+      // // TRIGGERS THE ERROR CALCULATION:
       // ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel,
       // 201);
       // zz.calculateError();
@@ -344,7 +335,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     try {
 
       localSolution.execute();
-      localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
+//      localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = localAssembler.getXu();
       // System.out.println("\nDisplacements: \n" + displacements);
@@ -386,181 +377,36 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       e.printStackTrace();
     }
 
-    // -----------------------------
+//    globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
-    // if (this.stepNumber == 0) {
+    this.calculateEnrichedGlobalProblemError();
+
+    // // TRIGGERS THE ERROR CALCULATION:
+    // ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel,
+    // 201);
+    // zz.setEnrichedGlobalProblem(true);
     //
-    // System.out.println("\nEnergia de Deforma��o por elemento: \n");
+    // // Busco a trinca existente no problema local:
+    // // Por enquanto, apenas 1 segmento
+    // CrackErrorEstimation crackEnrGlobalProblem = new
+    // CrackErrorEstimation(((GFemModel)
+    // this.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().get(0),
+    // globalModel);
+    // zz.setCrackInEnrichedGlobalProblem(crackEnrGlobalProblem);
     //
-    // ArrayList<Element> blendingElements = new ArrayList<Element>();
-    // blendingElements =
-    // globalLocalDataManager.getGlobalModel().getElementsList();
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(5));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(6));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(7));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(8));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(9));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(10));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(11));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(12));
-    // //
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(41));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(42));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(43));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(44));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(45));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(46));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(47));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(48));
-    // //
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(77));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(78));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(79));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(80));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(81));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(82));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(83));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(84));
-    // //
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(113));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(114));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(115));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(116));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(117));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(118));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(119));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(120));
-    // //
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(149));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(150));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(151));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(152));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(153));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(154));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(155));
-    // //
-    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(156));
+    // ArrayList<CrackErrorEstimation> crackslist = new
+    // ArrayList<CrackErrorEstimation>();
+    // crackslist.add(crackEnrGlobalProblem);
+    // ((GFemModel) globalModel).setCrackErrorEstimation(crackslist);
     //
-    // IMatrix originalDerivedShapeFunction = new IMatrix();
-    //
-    // for (int i = 0; i < blendingElements.size(); i++) {
-    //
-    // Element auxPai = blendingElements.get(i);
-    //
-    // ListIterator<Element> le = ((ArrayList<Element>)
-    // auxPai.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    //
-    // double strainEnergyElement = 0;
-    //
-    // while (le.hasNext()) {
-    //
-    // Element aux = le.next();
-    //
-    // ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
-    // GFemAnalysisModel analysisModel = (GFemAnalysisModel)
-    // aux.getAnalysisModel();
-    // IMatrix cartesianNodalCoordsMatrix =
-    // aux.getLocalCartesianNodalCoordsMatrix();
-    // EnrichedShape shape = (EnrichedShape) aux.getShape();
-    //
-    // while (gns.hasNext()) {
-    // Degeneration degeneration = gns.next();
-    // double[] naturalCoords =
-    // degeneration.getRepresentation().getNaturalcoords().toDouble(); // ver
-    // // se
-    // // est�
-    // // correto:
-    // // PG
-    // // do
-    // // filho.
-    // // Creio que est� correto, pois EnrichedShape recebe PG em coord.
-    // // naturais do filho e faz a troca para o sistema do pai
-    //
-    // originalDerivedShapeFunction =
-    // shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
-    // cartesianNodalCoordsMatrix);
-    // double integrationFactor = analysisModel.getIntegrationFactor(null,
-    // cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-    // double weight = degeneration.getRepresentation().getWeight();
-    // double jac =
-    // analysisModel.getJacobianTransformation(originalDerivedShapeFunction,
-    // cartesianNodalCoordsMatrix);
-    // double coeff = aux.getElmCoefficient();
-    // IVector stresses = null;
     // try {
-    // stresses = aux.getPointDualInternalVariables(naturalCoords);
+    // zz.calculateError();
     // } catch (Exception e) {
     // // TODO Auto-generated catch block
     // e.printStackTrace();
     // }
-    // IVector strains = aux.getPointInternalVariables(naturalCoords);
-    // double u = stresses.getElement(0) * strains.getElement(0) +
-    // stresses.getElement(1) * strains.getElement(1) + stresses.getElement(2) *
-    // strains.getElement(2);
-    // u = u * 0.5 * jac * weight * coeff * integrationFactor; // soma de u
-    // // pelos PG
-    // // dos
-    // // elementos
-    // // filhos
-    // // (loop nos
-    // // filhos +
-    // // loop nos
-    // // PG do
-    // // filho)
     //
-    // strainEnergyElement += u;
-    // }
-    //
-    // }
-    //
-    // System.out.println("Strain Energy of Element " + auxPai.getLabel() + " "
-    // + strainEnergyElement);
-    // }
-    // }
-    // ----------------------------------------
-
-    globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
-
-    IVector displacements = globalAssembler.getXu();
+    // IVector displacements = globalAssembler.getXu();
     // System.out.println("\nDisplacements: \n" + displacements);
 
   }
@@ -624,7 +470,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // Creates a new crack:
       NewLefmCrackGrowthByGfem newCrack = new NewLefmCrackGrowthByGfem(listOfFirstPoints.get(i), listOfLastPoints.get(i), label, (GFemModel) globalLocalDataManager.getLocalModelsList().get(0),
-          listOfFirstAngles.get(i), listOfLastAngles.get(i), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), 1, this.getCrackIncrement(), this.isSubdivisionIntegration());
+          listOfFirstAngles.get(i), listOfLastAngles.get(i), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), 1, this.getCrackIncrement(), this.isSubdivisionIntegration(),
+          this.isGeometricalEnrichment(), this.getEnrichmentRadius(), this.isOnlyODenrichments());
 
       if (this.getSingleOrDoubleCrackTip() == 2) {
         newCrack.setDoubleCrackTipAnalysis(true);
@@ -1033,9 +880,82 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   // }
   // }
 
+  /**
+   * Estimates de error in the global problem using the ZZ-BD error estimator.
+   */
+  public void calculateGlobalProblemError() {
+
+    GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
+
+    ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
+    try {
+      zz.calculateError();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+  }
+
+  /**
+   * Estimates de error in the local problem using the ZZ-BD error estimator.
+   */
+  public void calculateLocalProblemError() {
+
+    GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
+
+    ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) localModel, 201);
+    try {
+      zz.calculateError();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+  }
+
+  /**
+   * Estimates de error in the global problem using the ZZ-BD error estimator.
+   */
+  public void calculateEnrichedGlobalProblemError() {
+
+    GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
+
+    // Busco a trinca existente no problema local:
+    // Por enquanto, apenas 1 segmento
+    CrackErrorEstimation crackEnrGlobalProblem = new CrackErrorEstimation(((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().get(0),
+        globalModel);
+
+    // Adiciono no modelo
+    ArrayList<CrackErrorEstimation> crackslist = new ArrayList<CrackErrorEstimation>();
+    crackslist.add(crackEnrGlobalProblem);
+    ((GFemModel) globalModel).setCrackErrorEstimation(crackslist);
+
+    ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
+
+    zz.setEnrichedGlobalProblem(true);
+
+    zz.setCrackInEnrichedGlobalProblem(crackEnrGlobalProblem);
+
+    try {
+      zz.calculateError();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+  }
+
   @Override
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();
+    
+    // Por enquanto, seta true em todos os elementos globais. Para evitar de
+    // procurar quais elementos estão no contorno.
+    if (this.isImposeAsymptoticSolution()) {
+
+      for (Element element : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+
+        ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
+      }
+    }
 
     manageGlobalListening();
   }
@@ -1043,12 +963,32 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   @Override
   public void setUpLocalProblem() {
     localSetuper.setUpLocalProblem();
+    
+    // Por enquanto, seta true em todos os elementos globais. Para evitar de
+    // procurar quais elementos estão no contorno.
+    if (this.isImposeAsymptoticSolution()) {
+
+      for (Element element : this.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList()) {
+
+        ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
+      }
+    }
     manageLocalListening();
   }
 
   @Override
   public void setUpEnrichedGlobalProblem() {
     globalSetuper.setUpEnrichedGlobalProblem();
+    
+    // Por enquanto, seta true em todos os elementos globais. Para evitar de
+    // procurar quais elementos estão no contorno.
+    if (this.isImposeAsymptoticSolution()) {
+
+      for (Element element : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+
+        ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
+      }
+    }
   }
 
   public int getStepNumber() {

@@ -158,7 +158,6 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
     }
 
-
     return globalElementsForLocalModel;
 
   }
@@ -548,7 +547,8 @@ public class LocalSetuperGfem extends LocalSetuper {
     Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(), simulationManager.getInitialSecondPoint(), "D0", localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
-        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), simulationManager.isSubdivisionIntegration());
+        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), simulationManager.isSubdivisionIntegration(), simulationManager.isGeometricalEnrichment(),
+        simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments());
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());

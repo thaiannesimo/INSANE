@@ -24,6 +24,7 @@ package br.ufmg.dees.insane.model.gfemmodel.model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackErrorEstimation;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
@@ -61,6 +62,9 @@ public class GFemModel extends FemModel {
   /** This FemModel's discontinuity by GFEM list. */
   private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
   private ArrayList<NewLefmCrackGrowthByGfem> discontinuitiesNewLefmCrack = new ArrayList<NewLefmCrackGrowthByGfem>();
+  
+  /** Used in the enriched global problem with the ZZ-BD error estimator / GMF */
+  private ArrayList<CrackErrorEstimation> crackErrorEstimation = new ArrayList<CrackErrorEstimation>();
 
   /** DiscontinuityType. */
   private String discontinuityType;
@@ -547,6 +551,14 @@ public class GFemModel extends FemModel {
 
   public void setEnergyNormErrorEstimation(boolean energyNormErrorEstimation) {
     this.energyNormErrorEstimation = energyNormErrorEstimation;
+  }
+
+  public ArrayList<CrackErrorEstimation> getCrackErrorEstimation() {
+    return crackErrorEstimation;
+  }
+
+  public void setCrackErrorEstimation(ArrayList<CrackErrorEstimation> crackErrorEstimation) {
+    this.crackErrorEstimation = crackErrorEstimation;
   }
 
 

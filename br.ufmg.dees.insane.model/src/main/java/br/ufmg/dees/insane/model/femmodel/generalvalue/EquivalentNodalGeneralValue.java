@@ -28,9 +28,12 @@ import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -3919,8 +3922,10 @@ public abstract class EquivalentNodalGeneralValue {
           IVector directionVector = new IVector(2);
           directionVector.setElement(0, 0);
           directionVector.setElement(1, -1);
+          
+          IVector traction = new IVector(2);
 
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+           traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
 
           IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
           IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
@@ -4435,6 +4440,10 @@ public abstract class EquivalentNodalGeneralValue {
 
     return feq;
   }
+  
+  
+  
+  
 
   /**
    * Returns the element.
