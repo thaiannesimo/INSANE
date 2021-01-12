@@ -30,6 +30,8 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel_3D;
+import br.ufmg.dees.insane.model.meshfreemodel.TriangulationDataStructure3D;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -47,63 +49,72 @@ import java.util.ListIterator;
  */
 public class InfluenceDomainsStrategy extends SupportNodesStrategy {
 
-  /**
-   * An {@link ArrayList} containing the protected segments of the model.
-   */
-  private ArrayList<Segment> protectedSegments = new ArrayList<>();
+	/**
+	 * An {@link ArrayList} containing the protected segments of the model.
+	 */
+	private ArrayList<Segment> protectedSegments = new ArrayList<>();
 
-  @Override
-  public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
+	@Override
+	public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
 
-    Degeneration dg = sd.getDegeneration();
-    IPoint3d point = dg.getRepresentation().getCartesianCoords();
+		Degeneration dg = sd.getDegeneration();
+		IPoint3d point = dg.getRepresentation().getCartesianCoords();
 
-    ListIterator<Vertex> verticesList = domainTopology.getVerticesList().listIterator();
-    while (verticesList.hasNext()) {
-      Vertex vertex = verticesList.next();
-      MeshfreeNode node = (MeshfreeNode) vertex.getValue(MeshfreeModel.NODE);
-      InfluenceDomain influenceDomain = (InfluenceDomain) node.getNodeValues()
-          .get(MeshfreeNode.INFLUENCE_DOMAIN);
-      if (influenceDomain.isInside(point, node.getPoint())) {
-        if (this.protectedSegments.isEmpty()) {
-          sd.addNode(node);
-        } else {
-          Segment segment = new Segment(point, node.getPoint());
-          boolean intersect = false;
-          ListIterator<Segment> segmentsIterator = this.protectedSegments.listIterator();
-          while (segmentsIterator.hasNext()) {
-            Segment protectedSegment = segmentsIterator.next();
-            if (segment.properIntersection(protectedSegment)) {
-              intersect = true;
-              break;
-            }
-          } //End loop segments
-          if (!intersect) {
-            sd.addNode(node);
-          }
-        }
-      }
-    }
+		ListIterator<Vertex> verticesList = domainTopology.getVerticesList().listIterator();
+		while (verticesList.hasNext()) {
+			Vertex vertex = verticesList.next();
+			MeshfreeNode node = (MeshfreeNode) vertex.getValue(MeshfreeModel.NODE);
+			InfluenceDomain influenceDomain = (InfluenceDomain) node.getNodeValues()
+					.get(MeshfreeNode.INFLUENCE_DOMAIN);
+			if (influenceDomain.isInside(point, node.getPoint())) {
+				if (this.protectedSegments.isEmpty()) {
+					sd.addNode(node);
+				} else {
+					Segment segment = new Segment(point, node.getPoint());
+					boolean intersect = false;
+					ListIterator<Segment> segmentsIterator = this.protectedSegments.listIterator();
+					while (segmentsIterator.hasNext()) {
+						Segment protectedSegment = segmentsIterator.next();
+						if (segment.properIntersection(protectedSegment)) {
+							intersect = true;
+							break;
+						}
+					} //End loop segments
+					if (!intersect) {
+						sd.addNode(node);
+					}
+				}
+			}
+		}
 
-  }
+	}
 
-  /**
-   * @return the protectedSegments
-   */
-  public ArrayList<Segment> getProtectedSegments() {
-    return protectedSegments;
-  }
+	/**
+	 * @return the protectedSegments
+	 */
+	public ArrayList<Segment> getProtectedSegments() {
+		return protectedSegments;
+	}
 
-  /**
-   * @param protectedSegments the protectedSegments to set
-   */
-  public void setProtectedSegments(ArrayList<Segment> protectedSegments) {
-    this.protectedSegments = protectedSegments;
-  }
+	/**
+	 * @param protectedSegments the protectedSegments to set
+	 */
+	public void setProtectedSegments(ArrayList<Segment> protectedSegments) {
+		this.protectedSegments = protectedSegments;
+	}
 
-  public void addProtectedSegment(Segment segment) {
-    this.protectedSegments.add(segment);
-  }
+	public void addProtectedSegment(Segment segment) {
+		this.protectedSegments.add(segment);
+	}
+
+	@Override
+	public void findSupportDomain(SupportDomain sd, 
+			TriangulationDataStructure3D domainTopology, 
+			SmoothedPimMeshfreeModel_3D model) {
+		throw new UnsupportedOperationException("The support nodes selection strategy " 
+				+ InfluenceDomainsStrategy.class.getSimpleName() + " is not available " 
+				+ "for three-dimensional models");
+	}
 
 
 

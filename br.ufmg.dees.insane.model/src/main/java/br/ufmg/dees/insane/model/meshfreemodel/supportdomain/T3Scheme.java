@@ -26,17 +26,17 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel_3D;
+import br.ufmg.dees.insane.model.meshfreemodel.TriangulationDataStructure3D;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import java.util.ListIterator;
+import CGAL.Kernel.Point_3;
 
 /**
  * A class representing a T3-scheme for support nodes selection, that should 
@@ -69,6 +69,31 @@ public class T3Scheme extends SupportNodesStrategy {
 		}
 
 	} //End of method findSupportDomain
+	
+	@Override
+	public void findSupportDomain(SupportDomain sd, 
+			TriangulationDataStructure3D domainTopology, 
+			SmoothedPimMeshfreeModel_3D model) {
+		IPoint3d sdPoint = sd.getDegeneration().getRepresentation().getCartesianCoords();
+		CGAL.Kernel.Point_3 cgalPoint = new Point_3(sdPoint.getX(), sdPoint.getY(), sdPoint.getZ());
+		CGAL.Triangulation_3.Triangulation_3_Cell_handle containingTetrahedron = 
+				domainTopology.getCgalTriangulation().locate(cgalPoint);
+		if (containingTetrahedron != null) {
+			for (int i = 0; i < 4; i++) {
+				CGAL.Kernel.Point_3 point = containingTetrahedron.vertex(i).point();
+				MeshfreeNode node = (MeshfreeNode) model.getNode(point.x(), point.y(), point.z());
+				if (node == null) {
+					throw new RuntimeException("A node with the informed coordinates has not been found");
+				} else {
+					sd.addNode(node);
+				}
+			}
+		} else {
+			throw new RuntimeException("The " + T3Scheme.class.getSimpleName() + " has failed to find "
+					+ "a containing tetrahedron for the informed point os the smoothing domain " 
+					+ sd.getLabel());
+		}
+	}
 
 
 }

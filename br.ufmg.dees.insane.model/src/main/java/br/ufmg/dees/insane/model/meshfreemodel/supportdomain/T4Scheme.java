@@ -32,6 +32,8 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel_3D;
+import br.ufmg.dees.insane.model.meshfreemodel.TriangulationDataStructure3D;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 
 /**
@@ -99,4 +101,13 @@ public class T4Scheme extends SupportNodesStrategy {
 		}
 
 	} //End of method findSupportDomain
+	
+	@Override
+	public void findSupportDomain(SupportDomain sd, 
+			TriangulationDataStructure3D domainTopology, 
+			SmoothedPimMeshfreeModel_3D model) {
+		throw new UnsupportedOperationException("The support nodes selection strategy " 
+				+ T4Scheme.class.getSimpleName() + " is not available " 
+				+ "for three-dimensional models");
+	}
 }

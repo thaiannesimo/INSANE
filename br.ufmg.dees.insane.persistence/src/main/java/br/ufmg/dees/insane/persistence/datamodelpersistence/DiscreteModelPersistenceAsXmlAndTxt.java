@@ -13,6 +13,8 @@ import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
 
+import com.itextpdf.text.pdf.hyphenation.TernaryTree.Iterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.Model;
@@ -210,113 +212,120 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 	@Override
 	public void fillIntegrationDomainsListFromFile(OMElement omElement, String ns) throws Exception {
 		OMElement intDomainsListElement = omElement.getFirstChildWithName(new QName(ns, "IntegrationDomainsList"));
-		String fileName = intDomainsListElement.getAttributeValue(new QName(null, "filename")).trim();
-		File file = new File(this.getPath() + File.separator + fileName);
-		BufferedReader br = new BufferedReader(new FileReader(file));
-		String line;
-		//Read the first line of the file and check if it corresponds to "#Smoothing domains"
-		line = br.readLine();
-		if (line.equals("#Smoothing domains")) {
-
-			//Read the number of smoothing domains
-			int numberOfSd = Integer.parseInt(br.readLine().trim());
-			int sdCounter = 1;
+		java.util.Iterator<OMElement> lists = intDomainsListElement.getChildrenWithName(new QName(ns, "List"));
+		while (lists.hasNext()) {
+			OMElement list = lists.next();
+			String domainName = list.getAttributeValue(new QName(null, "domain_topology")).trim();
+			String fileName = list.getAttributeValue(new QName(null, "filename")).trim();
+			File file = new File(this.getPath() + File.separator + fileName);
+			BufferedReader br = new BufferedReader(new FileReader(file));
+			String line;
+			//Read the first line of the file and check if it corresponds to "#Smoothing domains"
 			line = br.readLine();
-			while ((!line.equals("#End smoothing domains vertices")) || (sdCounter < numberOfSd)) {
-				//SD1 NodeBasedSmoothingDomain 1 0.018213470756105032 sh1 t3scheme degeneration SolidMeshfree 1 12
-				StringTokenizer st = new StringTokenizer(line, " ");
-				//Integration domain label
-				String label = st.nextToken();
-				//Type of smoothing domain
-				String intDomainType = st.nextToken();
-				SmoothingDomain sd = (SmoothingDomain) IntegrationDomain.createInstance(intDomainType);
-				sd.setLabel(label);
-				//The object which the smoothing domain is associated to
-				String sdCentralObjetc = st.nextToken();
-				if (sd instanceof NodeBasedSmoothingDomain) {
-					((NodeBasedSmoothingDomain) sd).setNode((MeshfreeNode) this.getDiscreteModel().getNode(sdCentralObjetc));
-				} else {
-					br.close();//Closing the buffered reader
-					throw new IOException("The informed type of Smoothing Domain is not supported");
-				}
-				//The smoothing domain volume
-				sd.setValue(SmoothingDomain.SMOOTHING_AREA, Double.parseDouble(st.nextToken()));
-				//The shape function
-				sd.setShapeFunction(this.getDiscreteModel().getShapeFunction(st.nextToken()));
-				//The support nodes selection scheme
-				sd.setSupportNodesStrategy(this.getDiscreteModel().getSupportNodesStrategy(st.nextToken()));
-				//The degeneration
-				sd.setDg(this.getDiscreteModel().getDegeneration(st.nextToken()));
-				//The analysis model
-				String analysisModel = st.nextToken();
-				if (this.getDiscreteModel().getAnalysisModel(analysisModel) == null) {
-					this.getDiscreteModel().add(AnalysisModel.createInstance(analysisModel));
-				}
-				sd.setAnalysisModel(this.getDiscreteModel().getAnalysisModel(analysisModel));
-				//The constitutive model
-				String constitutiveModel = st.nextToken();
-				ConstitutiveModel cm = ConstitutiveModel.createInstance(constitutiveModel, 
-						((SmoothingDomain) sd).getAnalysisModel().getClass().getSimpleName());
-				((SmoothingDomain) sd).setConstitutiveModel(cm);
-				//The integration order
-				int[] intOrder = {0, 0, 0};
-				intOrder[0] = Integer.parseInt(st.nextToken());
-				intOrder[1] = Integer.parseInt(st.nextToken());
-				intOrder[2] = Integer.parseInt(st.nextToken());
-				sd.setIntegrationOrder(intOrder);
+			if (line.equals("#Smoothing domains")) {
 
-				//The number of integration cells
-				int numberOfIntegrationCells = Integer.parseInt(st.nextToken());
-				int integrationCellsCounter = 0;
-				while (integrationCellsCounter < numberOfIntegrationCells) {
-					integrationCellsCounter++;
-					line = br.readLine();
-					StringTokenizer intCellSt = new StringTokenizer(line, " ");
-					//The label of the integration cell
-					String intCellLabel = intCellSt.nextToken();
-					//The type of integration cell + info from the smoothing domain
-					IntegrationCell intCell = IntegrationCell.createInstance(intCellSt.nextToken());
-					intCell.setLabel(intCellLabel);
-					intCell.setIntegrationDomain(sd);
-					intCell.setAnalysisModel(((SmoothingDomain) intCell.getIntegrationDomain()).getAnalysisModel());
-					ConstitutiveModel intCellCm = ConstitutiveModel.createInstance(constitutiveModel, intCell.getAnalysisModel().getClass().getSimpleName());
-					intCell.setConstitutiveModel(intCellCm);
-					intCell.addDegeneration(this.getDiscreteModel().getDegeneration(((SmoothingDomain) sd).getDg().getOriginalLabel()));
-					//The incidence
-					if (intCell instanceof TriangularIntCell) {
-						intCell.addVertex(this.getDiscreteModel().getIntegrationCellsVertex(intCellSt.nextToken()));
-						intCell.addVertex(this.getDiscreteModel().getIntegrationCellsVertex(intCellSt.nextToken()));
-						intCell.addVertex(this.getDiscreteModel().getIntegrationCellsVertex(intCellSt.nextToken()));
+				//Read the number of smoothing domains
+				int numberOfSd = Integer.parseInt(br.readLine().trim());
+				int sdCounter = 1;
+				line = br.readLine();
+				while ((!line.equals("#End smoothing domains vertices")) || (sdCounter < numberOfSd)) {
+					//SD1 NodeBasedSmoothingDomain 1 0.018213470756105032 sh1 t3scheme degeneration SolidMeshfree 1 12
+					StringTokenizer st = new StringTokenizer(line, " ");
+					//Integration domain label
+					String label = st.nextToken();
+					//Type of smoothing domain
+					String intDomainType = st.nextToken();
+					SmoothingDomain sd = (SmoothingDomain) IntegrationDomain.createInstance(intDomainType);
+					sd.setLabel(label);
+					sd.setDomainTopologyName(domainName);
+					//The object which the smoothing domain is associated to
+					String sdCentralObjetc = st.nextToken();
+					if (sd instanceof NodeBasedSmoothingDomain) {
+						((NodeBasedSmoothingDomain) sd).setNode((MeshfreeNode) this.getDiscreteModel().getNode(sdCentralObjetc));
 					} else {
 						br.close();//Closing the buffered reader
-						throw new IOException("The informed type of integration cell is not supported");
+						throw new IOException("The informed type of Smoothing Domain is not supported");
 					}
-					//The normal vector
-					double[] outwardNormal = new double[3];
-					outwardNormal[0] = Double.parseDouble(intCellSt.nextToken());
-					outwardNormal[1] = Double.parseDouble(intCellSt.nextToken());
-					outwardNormal[2] = Double.parseDouble(intCellSt.nextToken());
-					intCell.addValue(IntegrationCell.OUTWARD_NORMAL, outwardNormal);
-					
-					sd.addIntegrationCell(intCell);
-				}//End integration cells
+					//The smoothing domain volume
+					sd.setValue(SmoothingDomain.SMOOTHING_AREA, Double.parseDouble(st.nextToken()));
+					//The shape function
+					sd.setShapeFunction(this.getDiscreteModel().getShapeFunction(st.nextToken()));
+					//The support nodes selection scheme
+					sd.setSupportNodesStrategy(this.getDiscreteModel().getSupportNodesStrategy(st.nextToken()));
+					//The degeneration
+					sd.setDg(this.getDiscreteModel().getDegeneration(st.nextToken()));
+					//The analysis model
+					String analysisModel = st.nextToken();
+					if (this.getDiscreteModel().getAnalysisModel(analysisModel) == null) {
+						this.getDiscreteModel().add(AnalysisModel.createInstance(analysisModel));
+					}
+					sd.setAnalysisModel(this.getDiscreteModel().getAnalysisModel(analysisModel));
+					//The constitutive model
+					String constitutiveModel = st.nextToken();
+					ConstitutiveModel cm = ConstitutiveModel.createInstance(constitutiveModel, 
+							((SmoothingDomain) sd).getAnalysisModel().getClass().getSimpleName());
+					((SmoothingDomain) sd).setConstitutiveModel(cm);
+					//The integration order
+					int[] intOrder = {0, 0, 0};
+					intOrder[0] = Integer.parseInt(st.nextToken());
+					intOrder[1] = Integer.parseInt(st.nextToken());
+					intOrder[2] = Integer.parseInt(st.nextToken());
+					sd.setIntegrationOrder(intOrder);
 
-				this.getDiscreteModel().addIntegrationDomain(sd);
+					//The number of integration cells
+					int numberOfIntegrationCells = Integer.parseInt(st.nextToken());
+					int integrationCellsCounter = 0;
+					while (integrationCellsCounter < numberOfIntegrationCells) {
+						integrationCellsCounter++;
+						line = br.readLine();
+						StringTokenizer intCellSt = new StringTokenizer(line, " ");
+						//The label of the integration cell
+						String intCellLabel = intCellSt.nextToken();
+						//The type of integration cell + info from the smoothing domain
+						IntegrationCell intCell = IntegrationCell.createInstance(intCellSt.nextToken());
+						intCell.setLabel(intCellLabel);
+						intCell.setIntegrationDomain(sd);
+						intCell.setAnalysisModel(((SmoothingDomain) intCell.getIntegrationDomain()).getAnalysisModel());
+						ConstitutiveModel intCellCm = ConstitutiveModel.createInstance(constitutiveModel, intCell.getAnalysisModel().getClass().getSimpleName());
+						intCell.setConstitutiveModel(intCellCm);
+						intCell.addDegeneration(this.getDiscreteModel().getDegeneration(((SmoothingDomain) sd).getDg().getOriginalLabel()));
+						//The incidence
+						if (intCell instanceof TriangularIntCell) {
+							intCell.addVertex(this.getDiscreteModel().getIntegrationCellsVertex(intCellSt.nextToken()));
+							intCell.addVertex(this.getDiscreteModel().getIntegrationCellsVertex(intCellSt.nextToken()));
+							intCell.addVertex(this.getDiscreteModel().getIntegrationCellsVertex(intCellSt.nextToken()));
+						} else {
+							br.close();//Closing the buffered reader
+							throw new IOException("The informed type of integration cell is not supported");
+						}
+						//The normal vector
+						double[] outwardNormal = new double[3];
+						outwardNormal[0] = Double.parseDouble(intCellSt.nextToken());
+						outwardNormal[1] = Double.parseDouble(intCellSt.nextToken());
+						outwardNormal[2] = Double.parseDouble(intCellSt.nextToken());
+						intCell.addValue(IntegrationCell.OUTWARD_NORMAL, outwardNormal);
+						
+						sd.addIntegrationCell(intCell);
+					}//End integration cells
 
-				sdCounter++;
-				line = br.readLine();
-			}
+					this.getDiscreteModel().addIntegrationDomain(sd);
 
-			if (!line.equals("#End smoothing domains")) {
+					sdCounter++;
+					line = br.readLine();
+				}
+
+				if (!line.equals("#End smoothing domains")) {
+					br.close();//Closing the buffered reader
+					throw new IOException("The smoothing domains file must end with: #End smoothing domains");
+				}
+
+			} else {
 				br.close();//Closing the buffered reader
-				throw new IOException("The smoothing domains file must end with: #End smoothing domains");
+				throw new IOException("The integration domains file must begin with: #Smoothing domains");	
 			}
-
-		} else {
 			br.close();//Closing the buffered reader
-			throw new IOException("The integration domains file must begin with: #Smoothing domains");	
+			
 		}
-		br.close();//Closing the buffered reader
 	}
 
 }

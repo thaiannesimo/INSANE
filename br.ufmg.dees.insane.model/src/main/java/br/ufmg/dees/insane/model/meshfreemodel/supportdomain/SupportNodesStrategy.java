@@ -27,6 +27,8 @@
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel_3D;
+import br.ufmg.dees.insane.model.meshfreemodel.TriangulationDataStructure3D;
 
 /**
  * A class representing a selection strategy for the support nodes.
@@ -62,6 +64,8 @@ public abstract class SupportNodesStrategy {
    * @param domainTopology the half-edge data structure
    */
   public abstract void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology);
+  
+  public abstract void findSupportDomain(SupportDomain sd, TriangulationDataStructure3D domainTopology, SmoothedPimMeshfreeModel_3D model);
 
   /**
    * Creates an instance of this class according to the informed string.

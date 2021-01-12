@@ -21,6 +21,10 @@ public class TriangulationDataStructure3D {
 		this.triangulation = triangulation;
 	}
 	
+	public Triangulation_3 getCgalTriangulation() {
+		return this.triangulation;
+	}
+	
 	
 	
 }

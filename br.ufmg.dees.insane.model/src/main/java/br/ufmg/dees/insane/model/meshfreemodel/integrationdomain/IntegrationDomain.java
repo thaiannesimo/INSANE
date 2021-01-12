@@ -103,6 +103,8 @@ public class IntegrationDomain {
 	 */
 	private int[] integrationOrder;
 
+	private String setDomainTopologyName;
+
 	/**
 	 * Constructs an empty integration domain.
 	 */
@@ -465,6 +467,14 @@ public class IntegrationDomain {
 	 */
 	public void setShapeFunction(MeshfreeShape shapeFunction) {
 		this.shapeFunction = shapeFunction;
+	}
+	
+	public void setDomainTopologyName(String domainName) {
+		this.setDomainTopologyName = domainName;
+	}
+	
+	public String getDomainTopologyName() {
+		return this.setDomainTopologyName;
 	}
 
 

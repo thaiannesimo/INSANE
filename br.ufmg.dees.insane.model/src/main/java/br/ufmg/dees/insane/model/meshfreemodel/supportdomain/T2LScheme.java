@@ -34,6 +34,8 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel_3D;
+import br.ufmg.dees.insane.model.meshfreemodel.TriangulationDataStructure3D;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 
 import java.util.ArrayList;
@@ -197,5 +199,14 @@ public class T2LScheme extends SupportNodesStrategy {
     vertex2l = vertex2l.stream().distinct().collect(Collectors.toList());
     return vertex2l;
   }
+  
+  @Override
+	public void findSupportDomain(SupportDomain sd, 
+			TriangulationDataStructure3D domainTopology, 
+			SmoothedPimMeshfreeModel_3D model) {
+		throw new UnsupportedOperationException("The support nodes selection strategy " 
+				+ T2LScheme.class.getSimpleName() + " is not available " 
+				+ "for three-dimensional models");
+	}
   
 }
