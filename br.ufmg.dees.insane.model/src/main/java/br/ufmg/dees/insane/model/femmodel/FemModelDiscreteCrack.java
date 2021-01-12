@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 public class FemModelDiscreteCrack extends FemModel {
-
   /**
    * 
    */
