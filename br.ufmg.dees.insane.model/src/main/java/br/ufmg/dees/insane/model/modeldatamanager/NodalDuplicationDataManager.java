@@ -48,7 +48,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   /**
    * Limit that defines if there is nodal duplication or not.
    */
-  private double limitCrack = 0.001;
+  private double limitCrack = 0.98;
   
   /**
  * This boolean reports whether a node is restricted or not.
@@ -72,6 +72,8 @@ boolean restrainedNode = false;
   }
   
   public boolean once = true;
+  public boolean once2 = true;
+  public boolean once3 = false;
   
   
 
@@ -107,9 +109,9 @@ boolean restrainedNode = false;
           //possible new node (if the duplication is needed)
           ElementNode newElementNode = new ElementNode();
           // if the limit crack is reached, it starts the nodal duplication
-          if (phaseField >= this.getLimitCrack() && referenceNodeLabel.equals("2") && once) {
-          //if (phaseField >= this.getLimitCrack()) {
-        	  this.once = false;
+          //if (phaseField >= this.getLimitCrack() && referenceNodeLabel.equals("2") && once) { //copiar o if e alterar o label do nó
+          if (phaseField >= this.getLimitCrack() && !referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0)) {
+        	  referenceNode.setNodeValues(Node.IS_CLONED, true);
         	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_LIST);
         	  ArrayList<Element> referenceElementListUpdated = new ArrayList<Element>();
               ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
@@ -169,6 +171,9 @@ boolean restrainedNode = false;
     newElementNode.setElementNodeValues((HashMap<String, Object>) elementNode.getElementNodeValues().clone()); //is it necessary to clone map for map? like the node values?
     newElementNode.setDofLables(elementNode.getDofLables());
     newElementNode.setGlobalDofIndexes(elementNode.getGlobalDofIndexes());
+    BooleanPointValues isCloned = new BooleanPointValues();
+    isCloned.addPointValue(true);
+    newElementNode.getNode().setNodeValues(Node.IS_CLONED, isCloned);
     //Cloning the traditional hash maps of a node
     if((PointValues) elementNode.getNode().getNodeValues(Node.DOF_LABELS) != null) {
     	PointValues dofLabels = new StringPointValues((StringPointValues) elementNode.getNode().getNodeValues(Node.DOF_LABELS));
@@ -248,10 +253,6 @@ boolean restrainedNode = false;
     if((DoublePointValues) elementNode.getNode().getNodeValues(Node.MFREE_NODAL_STRESSES) != null) {
     	DoublePointValues mfreeNodalStresses = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.MFREE_NODAL_STRESSES));
         newElementNode.getNode().setNodeValues(Node.MFREE_NODAL_STRESSES, mfreeNodalStresses);
-    }
-    if((PointValues) elementNode.getNode().getNodeValues(Node.CLOUD) != null) {
-        PointValues mfreeNodeCloud = (PointValues) elementNode.getNode().getNodeValues(Node.CLOUD); //how to use new here
-        newElementNode.getNode().setNodeValues(Node.CLOUD, mfreeNodeCloud);
     }
     // Creating the additional keys from Phase-field problems
     BooleanPointValues additionalRestrains = new BooleanPointValues((BooleanPointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_RESTRAINTS));

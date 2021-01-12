@@ -26,17 +26,6 @@
 
 package br.ufmg.dees.insane.model.femmodel.node;
 
-import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
-import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -44,6 +33,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.ListIterator;
+
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * A class representing a node.
@@ -195,6 +196,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * The key used to set the elements list which this node belongs.
    */
   public static final String ELEMENTS_LIST = "ELEMENTS_LIST"; //new Livia
+  
+  /**
+   * The key used to set if a node has already been cloned or not (or is product of a cloning process)
+   */
+  public static final String IS_CLONED = "IS_CLONED"; //new Livia
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -496,6 +502,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
    */
   public void init(PointValues dofLabels) {
     this.setNodeValues(DOF_LABELS, dofLabels);
+    BooleanPointValues isCloned = new BooleanPointValues();
+    isCloned.addPointValue(false);
     DoublePointValues stateVar = new DoublePointValues();
     DoublePointValues derivedStateVar = new DoublePointValues();
     DoublePointValues secondDerivedStateVar = new DoublePointValues();
@@ -510,6 +518,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
       unknowDualVar.addPointValue(0.0);
       equations.addPointValue(0);
     }
+    this.setNodeValues(Node.IS_CLONED, isCloned);
     this.setNodeValues(Node.STATE_VARIABLE, stateVar);
     this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
     this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
@@ -522,6 +531,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * Assigns initial state.
    */
   public void assignInitialState() {
+	BooleanPointValues isCloned = new BooleanPointValues();
+	isCloned.addPointValue(false);
     DoublePointValues stateVar = new DoublePointValues();
     DoublePointValues derivedStateVar = new DoublePointValues();
     DoublePointValues secondDerivedStateVar = new DoublePointValues();
@@ -532,6 +543,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
       secondDerivedStateVar.addPointValue(0.0);
       unknowDualVar.addPointValue(0.0);
     }
+    this.setNodeValues(Node.IS_CLONED, isCloned);
     this.setNodeValues(Node.STATE_VARIABLE, stateVar);
     this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
     this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
