@@ -135,7 +135,6 @@ public class FemModelDiscreteCrack extends FemModel {
   public ElementNode nodalDuplication(ElementNode node, String newlabel) {
 
     IPoint3d coords = (IPoint3d) node.getNode().getPoint().clone();
-
     // clonar o nó dentro de elemento node
     Node newnode1 = node.getNode();
     Node newnode = new Node();
