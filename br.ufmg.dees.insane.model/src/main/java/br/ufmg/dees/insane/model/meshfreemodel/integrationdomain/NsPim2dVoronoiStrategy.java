@@ -253,17 +253,18 @@ public class NsPim2dVoronoiStrategy extends Smoothed2dStrategy {
 
 					this.addIntegrationCell(String.valueOf(cellCounter), firstVertex, secondVertex, 
 							face, smoothingDomain, nodalVertex.getCoords());
-					/*
-					 * Evaluation of the contribution to the total area of the triangle 
-					 * formed by the two vertices of this cell and the node.
-					 */
-					area += 0.5 * Math.abs(firstVertex.getPoint().getX() 
-							* (secondVertex.getPoint().getY() - nodalVertex.getCoords().getY()) 
-							+ secondVertex.getPoint().getX() 
-							* (nodalVertex.getCoords().getY() - firstVertex.getPoint().getY())
-							+ nodalVertex.getCoords().getX() 
-							* (firstVertex.getPoint().getY() - secondVertex.getPoint().getY()));
+					
 				}
+				/*
+				 * Evaluation of the contribution to the total area of the triangle 
+				 * formed by the two vertices of this cell and the node.
+				 */
+				area += 0.5 * Math.abs(firstVertex.getPoint().getX() 
+						* (secondVertex.getPoint().getY() - nodalVertex.getCoords().getY()) 
+						+ secondVertex.getPoint().getX() 
+						* (nodalVertex.getCoords().getY() - firstVertex.getPoint().getY())
+						+ nodalVertex.getCoords().getX() 
+						* (firstVertex.getPoint().getY() - secondVertex.getPoint().getY()));
 			}//End loop over the vertices
 			//End generation of integration cells
 

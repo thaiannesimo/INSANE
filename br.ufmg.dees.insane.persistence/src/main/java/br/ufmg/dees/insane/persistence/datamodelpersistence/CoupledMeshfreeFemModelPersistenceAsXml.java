@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CsPimTriangular
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dVoronoiStrategy;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromElementsData;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
@@ -342,6 +343,10 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
             String cells = integrationDomainsStrategy.getAttributeValue(new QName(null, "cells")).trim();
             ((CsPimTriangular2dStrategy) ids).setNumberOfCells(Integer.valueOf(cells));
             ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStrategy(ids);
+          } else if (integrationDomainsStrategyType.equals(NsPim2dVoronoiStrategy.class.getSimpleName())) {
+        	  ids = new NsPim2dVoronoiStrategy();
+              ids.setIntegrationOrder(integrationOrder);
+              ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setIntegrationDomainStrategy(ids);
           }
         }
       }
