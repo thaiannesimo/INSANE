@@ -52,6 +52,10 @@ public class SmoothedPimMeshfreeModel_3D extends SmoothedPimMeshfreeModel {
 	public TriangulationDataStructure3D getDomainTopology(String key) {
 		return this.domainTopologies.get(key);
 	}
+	
+	public HashMap<String, TriangulationDataStructure3D> getDomainTopologies() {
+		return this.domainTopologies;
+	}
 
 	@Override
 	public void initSupportDomains() {

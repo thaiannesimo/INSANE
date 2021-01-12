@@ -15,6 +15,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.TriangulationDataStructure3D;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
@@ -147,6 +148,11 @@ public class VtkWriter {
 			this.backgroundCellsIndices.put(backgroundCell.getId(), backgroundCellCounter);
 			backgroundCellCounter++;
 		}
+	}
+	
+	public void setBackgroundCellsList(HashMap<String, TriangulationDataStructure3D> domainTopologies) {
+		// TODO Auto-generated method stub
+		
 	}
 
 	public void fillVtkIntegrationDomainsListFromInputData() {
@@ -318,6 +324,8 @@ public class VtkWriter {
 
 
 	}
+
+	
 
 
 

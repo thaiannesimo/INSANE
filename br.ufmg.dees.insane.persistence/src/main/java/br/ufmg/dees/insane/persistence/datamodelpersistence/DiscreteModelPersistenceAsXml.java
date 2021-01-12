@@ -5034,7 +5034,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	  this.vtkWriter.SetNodesList(this.discreteModel.getNodesList());
 	  this.vtkWriter.SetVerticesList(this.discreteModel.getIntegrationCellsVertices());
 	  this.vtkWriter.setIntegrationDomainsList(this.discreteModel.getIntegrationDomains());
-	  this.vtkWriter.setBackgroundCellsList(this.discreteModel.getDomainTopology());
+	  if (this.discreteModel instanceof SmoothedPimMeshfreeModel_3D) {
+		  this.vtkWriter.setBackgroundCellsList(((SmoothedPimMeshfreeModel_3D) this.discreteModel).getDomainTopologies());
+	  } else {
+		  this.vtkWriter.setBackgroundCellsList(this.discreteModel.getDomainTopology());
+	  }
 	  
 	  this.vtkWriter.fillVtkIntegrationDomainsListFromInputData();
 	  this.vtkWriter.fillVtkBackgroundCellsListFromInputData();
