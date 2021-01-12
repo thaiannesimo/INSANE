@@ -168,10 +168,8 @@ public class NsPim2dVoronoiStrategy extends Smoothed2dStrategy {
 			//Getting the vertices associated to the edges connected to the current vertex.
 			//Also checking if one of the edges is on the boundary. If it is, also the node 
 			//is added to the vertices list
-			boolean isOuter = false;
 			for (Edge edge : this.getDomainDataStructure().getEdges(nodalVertex)) {
 				if (edge.isOuter()) {
-					isOuter = true;
 					vertices.add(0, (IntegrationCellVertex) edge.getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
 				}
 			}
