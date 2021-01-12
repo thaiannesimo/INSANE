@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 public class FemModelDiscreteCrack extends FemModel {
-  
+
   /**
    * 
    */
@@ -48,18 +48,18 @@ public class FemModelDiscreteCrack extends FemModel {
 
   public void update() throws Exception {
     super.update();
-    
+
     Iterator<Node> iterator = this.getNodesList().iterator();
     int nNewLabel = this.getNumberOfNodes();
-        
+
     while (iterator.hasNext()) {
       Node node = iterator.next();
       ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
-      
-      
+
       // Acessar a "cloud" do nó que devolve uma lista de elementos;
-      // Percorrer esta lista de elementos verificando na incidencia de cada elemento se
-      //       no Element node correpondente ao "node" foi detectdo a trinca.
+      // Percorrer esta lista de elementos verificando na incidencia de cada
+      // elemento se
+      // no Element node correpondente ao "node" foi detectdo a trinca.
       boolean isCrack = false;
       for (int i = 0; i < nodalCloud.size(); i++) {
         Element e = nodalCloud.get(i);
@@ -73,81 +73,90 @@ public class FemModelDiscreteCrack extends FemModel {
           }
         }
       }
-//      PrescribedDegeneration dg = (PrescribedDegeneration) node.getNodeValues().get(Node.NODAL_DEGENERATION);
-//      boolean isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SiDamage2.IS_CRACK);
-      
+      // PrescribedDegeneration dg = (PrescribedDegeneration)
+      // node.getNodeValues().get(Node.NODAL_DEGENERATION);
+      // boolean isCrack = (Boolean)
+      // dg.getRepresentation().getConstitutiveVariables().get(SiDamage2.IS_CRACK);
+
       boolean isRestricted = false;
       for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
         if (node.nodeValuesContainsKey(Node.RESTRAINTS) && node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j) == true) {
           isRestricted = true;
         }
       }
-      
+
       if (isCrack && !isRestricted) {
         if (nodalCloud.size() > 1) {
-                   
+
+          nNewLabel++;
+          String newlabel = String.valueOf(nNewLabel);
+
           Iterator<Element> it = nodalCloud.iterator();
+          int indexElement = 0;
+
           while (it.hasNext()) {
             Element element = it.next();
             ArrayList<ElementNode> incidence = element.getIncidence();
+
+            int index = 0;
+
+            for (int k = 0; k < incidence.size(); k++) {
+              ElementNode elmNode = incidence.get(k);
+              if (elmNode.getNode() == node) {
+                index = k;
+              }
+            }
+
+            ElementNode aux = incidence.get(index);
+            ElementNode newnode = nodalDuplication(aux, newlabel);
+            ArrayList<Element> newNodalCloud = (ArrayList<Element>) newnode.getNodeValues().get(Node.CLOUD);
+
             double cx = 0.0;
             for (int i = 0; i < incidence.size(); i++) {
               cx = incidence.get(i).getX() + cx;
             }
-            
             cx = cx / incidence.size();
 
             if (cx > node.getX()) {
-              nNewLabel++;
-              String newlabel = String.valueOf(nNewLabel);
-              int index = 0;
-              while (Integer.parseInt(node.getLabel()) != Integer.parseInt(incidence.get(index).getLabel())) {
-                index++;
-              }
-              ElementNode aux = incidence.get(index);
-              ElementNode newnode = nodalDuplication(aux, newlabel);
               element.setNewNode(newnode, index);
-            //adicionar novo nó na nodelist
-              
+              nodalCloud.remove(index);
+              this.add(newnode.getNode());
+            } else if (cx < node.getX()) {
+              newNodalCloud.remove(index);
             }
           }
         }
       }
-    
+
     }
-    
-    
-    
+
   }
-  
-  public ElementNode nodalDuplication (ElementNode node, String newlabel) {
-   
+
+  public ElementNode nodalDuplication(ElementNode node, String newlabel) {
+
     IPoint3d coords = (IPoint3d) node.getNode().getPoint().clone();
-    
+
     // clonar o nó dentro de elemento node
     Node newnode1 = node.getNode();
     Node newnode = new Node();
     newnode.setLabel(newlabel);
     newnode.setPoint(coords);
     newnode.setNodeValues((HashMap<String, Object>) node.getNode().getNodeValues().clone());
-    
-    
+
     ElementNode newElmnode = new ElementNode();
     newElmnode.setNode(newnode);
     newElmnode.setPoint(coords);
     newElmnode.setLabel(newlabel);
-    
-    //Estas variaveis também devem ser clonadas
+
+    // Estas variaveis também devem ser clonadas
     newElmnode.setDofLables((StringPointValues) node.getDofLables().clone());
     newElmnode.setGlobalDofIndexes((IntPointValues) node.getGlobalDofIndexes().clone());
-    
-    
+
     if (node.getAngle() != 0.0) {
-       newElmnode.setAngle(node.getAngle());
+      newElmnode.setAngle(node.getAngle());
     }
-    newElmnode.setElementNodeValues((HashMap<String, Object>)node.getElementNodeValues().clone());
+    newElmnode.setElementNodeValues((HashMap<String, Object>) node.getElementNodeValues().clone());
     return newElmnode;
   }
-  
 
 }
