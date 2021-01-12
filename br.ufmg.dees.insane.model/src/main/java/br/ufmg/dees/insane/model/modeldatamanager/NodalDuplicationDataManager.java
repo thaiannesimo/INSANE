@@ -48,7 +48,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   /**
    * Limit that defines if there is nodal duplication or not.
    */
-  private double limitCrack = 0.98;
+  private double limitCrack = 0.02;
   
   /**
  * This boolean reports whether a node is restricted or not.
@@ -111,7 +111,9 @@ boolean restrainedNode = false;
           // if the limit crack is reached, it starts the nodal duplication
           //if (phaseField >= this.getLimitCrack() && referenceNodeLabel.equals("2") && once) { //copiar o if e alterar o label do nó
           if (phaseField >= this.getLimitCrack() && !referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0)) {
-        	  referenceNode.setNodeValues(Node.IS_CLONED, true);
+        	  BooleanPointValues isCloned = new BooleanPointValues();
+        	  isCloned.addPointValue(true);
+        	  referenceNode.setNodeValues(Node.IS_CLONED, isCloned);
         	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_LIST);
         	  ArrayList<Element> referenceElementListUpdated = new ArrayList<Element>();
               ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
