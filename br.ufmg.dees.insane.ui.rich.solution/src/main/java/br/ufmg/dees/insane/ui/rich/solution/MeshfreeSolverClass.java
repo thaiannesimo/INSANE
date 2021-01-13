@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel_3D;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -57,101 +58,102 @@ import javax.swing.JOptionPane;
  */
 public class MeshfreeSolverClass implements Runnable {
 
-  private final Interface parent;
-  private boolean isSynchSolver;
-  private SynchronizedSolverManager syncSolverManager;
-  private final DiscreteModelPersistenceAsXml dmP;
+	private final Interface parent;
+	private boolean isSynchSolver;
+	private SynchronizedSolverManager syncSolverManager;
+	private final DiscreteModelPersistenceAsXml dmP;
 
-  /**
-   * Constructor.
-   * @param parent parent interface.
-   * @param dmP persistence.
-   */
-  public MeshfreeSolverClass(Interface parent, DiscreteModelPersistenceAsXml dmP) {
-    this.parent = parent;
-    this.syncSolverManager = new SynchronizedSolverManager();
-    this.dmP = dmP;  
-  }
+	/**
+	 * Constructor.
+	 * @param parent parent interface.
+	 * @param dmP persistence.
+	 */
+	public MeshfreeSolverClass(Interface parent, DiscreteModelPersistenceAsXml dmP) {
+		this.parent = parent;
+		this.syncSolverManager = new SynchronizedSolverManager();
+		this.dmP = dmP;  
+	}
 
-  @Override
-  public void run() {
+	@Override
+	public void run() {
 
-    ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
 
-    try {
+		try {
 
-      //Initialization of the assembler
-      Assembler a = null;
-      if (this.dmP.getDiscreteModel() instanceof CoupledSmoothedPimMeshfreeFemModel) {
-        if (dmP.getSolution().getSolverType().getIndex() == 200) {
-          a = new CoupledSmoothedMeshfreeFemAssemblerSparse();
-        } else {
-          a = new CoupledSmoothedMeshfreeFemAssembler();
-        }
-      } else if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel) {
-        if (dmP.getSolution().getSolverType().getIndex() == 200) {
-          a = new SmoothedMeshfreeAssemblerSparse();
-        } else {
-          a = new SmoothedMeshfreeAssembler();
-        }
-      } else if (this.dmP.getDiscreteModel() instanceof CoupledMeshfreeFemModel) {
-        if (dmP.getSolution().getSolverType().getIndex() == 200) {
-          a = new CoupledMeshfreeFemAssemblerSparse();
-        } else {
-          a = new CoupledMeshfreeFemAssembler();
-        }
-      } else if (this.dmP.getDiscreteModel() instanceof MeshfreeModel) {
-        if (dmP.getSolution().getSolverType().getIndex() == 200) {
-          a = new MeshfreeAssemblerSparse();
-        } else {
-          a = new MeshfreeAssembler();
-        }
-      }
+			//Initialization of the assembler
+			Assembler a = null;
+			if (this.dmP.getDiscreteModel() instanceof CoupledSmoothedPimMeshfreeFemModel) {
+				if (dmP.getSolution().getSolverType().getIndex() == 200) {
+					a = new CoupledSmoothedMeshfreeFemAssemblerSparse();
+				} else {
+					a = new CoupledSmoothedMeshfreeFemAssembler();
+				}
+			} else if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel || 
+					this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel_3D) {
+				if (dmP.getSolution().getSolverType().getIndex() == 200) {
+					a = new SmoothedMeshfreeAssemblerSparse();
+				} else {
+					a = new SmoothedMeshfreeAssembler();
+				}
+			} else if (this.dmP.getDiscreteModel() instanceof CoupledMeshfreeFemModel) {
+				if (dmP.getSolution().getSolverType().getIndex() == 200) {
+					a = new CoupledMeshfreeFemAssemblerSparse();
+				} else {
+					a = new CoupledMeshfreeFemAssembler();
+				}
+			} else if (this.dmP.getDiscreteModel() instanceof MeshfreeModel) {
+				if (dmP.getSolution().getSolverType().getIndex() == 200) {
+					a = new MeshfreeAssemblerSparse();
+				} else {
+					a = new MeshfreeAssembler();
+				}
+			}
 
-      dmP.setId("Main");
-      dmP.init();
-      a.setModel(dmP.getDiscreteModel());
-      dmP.getDiscreteModel().addObserver(dmP);
-      if (isSynchSolver) {
-        dmP.addObserver(syncSolverManager);
-      }
-      dmP.getSolution().setAssembler(a);
+			dmP.setId("Main");
+			dmP.init();
+			a.setModel(dmP.getDiscreteModel());
+			dmP.getDiscreteModel().addObserver(dmP);
+			if (isSynchSolver) {
+				dmP.addObserver(syncSolverManager);
+			}
+			dmP.getSolution().setAssembler(a);
 
-      Iterator<LoadCombination> it = dmP.getDiscreteModel().getLoadCombinationsList().iterator();
+			Iterator<LoadCombination> it = dmP.getDiscreteModel().getLoadCombinationsList().iterator();
 
-      while (it.hasNext()) {
-        LoadCombination loadCombination = it.next();
-        dmP.getSolution().setLoadCombination(loadCombination);
+			while (it.hasNext()) {
+				LoadCombination loadCombination = it.next();
+				dmP.getSolution().setLoadCombination(loadCombination);
 
-        try {
-          dmP.getSolution().execute();
-        } catch (Exception e) {
-          e.printStackTrace();
-        }
-      }
+				try {
+					dmP.getSolution().execute();
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
 
-    } catch (Exception e) {
-      Toolkit.getDefaultToolkit().beep();
-      JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(),
-          bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
-    }
+		} catch (Exception e) {
+			Toolkit.getDefaultToolkit().beep();
+			JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(),
+					bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
+		}
 
-  }
+	}
 
-  /**
-   * .
-   * @return true or false
-   */
-  public boolean isSynchSolver() {
-    return isSynchSolver;
-  }
+	/**
+	 * .
+	 * @return true or false
+	 */
+	public boolean isSynchSolver() {
+		return isSynchSolver;
+	}
 
-  /**
-   * .
-   * @param isSynchSolver true or false
-   */
-  public void setSynchSolver(boolean isSynchSolver) {
-    this.isSynchSolver = isSynchSolver;
-  }
+	/**
+	 * .
+	 * @param isSynchSolver true or false
+	 */
+	public void setSynchSolver(boolean isSynchSolver) {
+		this.isSynchSolver = isSynchSolver;
+	}
 
 }

@@ -304,6 +304,7 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 						outwardNormal[1] = Double.parseDouble(intCellSt.nextToken());
 						outwardNormal[2] = Double.parseDouble(intCellSt.nextToken());
 						intCell.addValue(IntegrationCell.OUTWARD_NORMAL, outwardNormal);
+						intCell.initShape();
 						
 						sd.addIntegrationCell(intCell);
 					}//End integration cells
