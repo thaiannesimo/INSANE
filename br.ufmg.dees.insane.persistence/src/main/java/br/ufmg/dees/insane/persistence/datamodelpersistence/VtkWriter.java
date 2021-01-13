@@ -7,27 +7,40 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import javax.naming.OperationNotSupportedException;
+
+import CGAL.Mesh_3.Cell_predicate;
+import CGAL.Triangulation_3.CGAL_Triangulation_3;
+import CGAL.Triangulation_3.Triangulation_3;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.TriangulationDataStructure3D;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import vtk.vtkCellArray;
 import vtk.vtkDoubleArray;
+import vtk.vtkIdList;
+import vtk.vtkIdTypeArray;
 import vtk.vtkNativeLibrary;
 import vtk.vtkPoints;
 import vtk.vtkPolyData;
 import vtk.vtkPolygon;
+import vtk.vtkTetra;
+import vtk.vtkUnstructuredGrid;
 import vtk.vtkXMLPolyDataWriter;
+import vtk.vtkXMLUnstructuredGridWriter;
 
 /**
  * @author lapo
@@ -48,7 +61,10 @@ public class VtkWriter {
 	private HashMap<String, Integer> integrationDomainsIndices;
 
 	private vtkCellArray backgroundCellsList;
-	private HashMap<String, Integer> backgroundCellsIndices;
+	//private HashMap<String, Integer> backgroundCellsIndices;
+	
+	//private ArrayList<vtkIdTypeArray> backgroundCellsList3D;
+	//private HashMap<String, Integer> backgroundCellsIndices3D;
 
 	static {
 		if (!vtkNativeLibrary.LoadAllNativeLibraries()) {
@@ -71,7 +87,8 @@ public class VtkWriter {
 		this.integrationDomainsList = new vtkCellArray();
 		this.integrationDomainsIndices = new HashMap<String, Integer>();
 		this.backgroundCellsList = new vtkCellArray();
-		this.backgroundCellsIndices = new HashMap<String, Integer>();
+		//this.backgroundCellsIndices = new HashMap<String, Integer>();
+		//this.backgroundCellsList3D = new ArrayList<vtkIdTypeArray>();
 	}
 
 	public VtkWriter(String path, String rootName) {
@@ -82,7 +99,9 @@ public class VtkWriter {
 		this.integrationDomainsList = new vtkCellArray();
 		this.integrationDomainsIndices = new HashMap<String, Integer>();
 		this.backgroundCellsList = new vtkCellArray();
-		this.backgroundCellsIndices = new HashMap<String, Integer>();
+		//this.backgroundCellsIndices = new HashMap<String, Integer>();
+		//this.backgroundCellsList3D = new ArrayList<vtkIdTypeArray>();
+		
 
 		this.vtkPath = path + File.separator + "vtk-files";
 		File vtkDirectory = new File(vtkPath);
@@ -132,9 +151,36 @@ public class VtkWriter {
 		}
 
 	}
+	
+	public void set3DIntegrationDomainsList(ArrayList<IntegrationDomain> integrationDomains) throws OperationNotSupportedException {
+		int integrationDomainCounter = 0;
+		for (IntegrationDomain integrationDomain : integrationDomains) {
+			if (integrationDomain instanceof NodeBasedSmoothingDomain) {
+				//TODO
+			} else {
+				throw new OperationNotSupportedException("Operation not supported");
+			}
+			
+			//OLD
+			vtkPolygon polygon = new vtkPolygon();
+			polygon.GetPointIds().SetNumberOfIds(integrationDomain.getIntegrationCells().size());
+			int vertexIdCounter = 0;
+			for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
+				//Get the second vertex of each integration cell
+				IntegrationCellVertex vertex = intCell.getIncidence().get(
+						intCell.getIncidence().size() - 1);
+				polygon.GetPointIds().SetId(vertexIdCounter, this.verticesIndices.get(vertex.getLabel()));
+				vertexIdCounter++;
+			}
+			this.integrationDomainsList.InsertNextCell(polygon);
+			this.integrationDomainsIndices.put(integrationDomain.getLabel(), integrationDomainCounter);
+			integrationDomainCounter++;
+		}
+
+	}
 
 	public void setBackgroundCellsList(HalfEdgeDataStructure domainTopology) {
-		int backgroundCellCounter = 0;
+		//int backgroundCellCounter = 0;
 		for (Face backgroundCell : domainTopology.getFacesList()) {
 			vtkPolygon polygon = new vtkPolygon();
 			polygon.GetPointIds().SetNumberOfIds(backgroundCell.getVertices().size());
@@ -145,14 +191,28 @@ public class VtkWriter {
 				vertexIdCounter++;
 			}
 			this.backgroundCellsList.InsertNextCell(polygon);
-			this.backgroundCellsIndices.put(backgroundCell.getId(), backgroundCellCounter);
-			backgroundCellCounter++;
+			//this.backgroundCellsIndices.put(backgroundCell.getId(), backgroundCellCounter);
+			//backgroundCellCounter++;
 		}
 	}
 	
-	public void setBackgroundCellsList(HashMap<String, TriangulationDataStructure3D> domainTopologies) {
-		// TODO Auto-generated method stub
-		
+	public void setBackgroundCellsList(HashMap<String, TriangulationDataStructure3D> domainTopologies, Model model) {
+		//int backgroundCellCounter = 0;
+		for (TriangulationDataStructure3D triangulationDs : domainTopologies.values()) {
+			Triangulation_3 cgalTriangulation = triangulationDs.getCgalTriangulation();
+//			vtkIdTypeArray idArray = new vtkIdTypeArray();
+			vtkTetra tetrahedron = new vtkTetra();
+			for (CGAL.Triangulation_3.Triangulation_3_Cell_handle cell : cgalTriangulation.finite_cells()) {
+				for (int i = 0; i < 4; i++) {
+					CGAL.Kernel.Point_3 point = cell.vertex(i).point();
+					Node node = model.getNode(point.x(), point.y(), point.z());
+					tetrahedron.GetPointIds().SetId(i, this.nodesIndices.get(node.getLabel()));
+//					idArray.InsertNextValue(this.nodesIndices.get(node.getLabel()));
+				}
+				this.backgroundCellsList.InsertNextCell(tetrahedron);
+//				this.backgroundCellsList3D.add(idArray);
+			}
+		}
 	}
 
 	public void fillVtkIntegrationDomainsListFromInputData() {
@@ -174,6 +234,16 @@ public class VtkWriter {
 		vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
 		writer.SetFileName(this.vtkPath + File.separator + this.rootName + "-spim-background-cells.vtp");
 		writer.AddInputDataObject(polydata);
+		writer.Write();
+	}
+	
+	public void fillVtk3DBackgroundCellsListFromInputData() {
+		vtkUnstructuredGrid unstructuredGrid = new vtkUnstructuredGrid();
+		unstructuredGrid.SetPoints(this.nodesList);
+		unstructuredGrid.SetCells(10, this.backgroundCellsList);//10 is the internal identifier for a tetrahedron
+		vtkXMLUnstructuredGridWriter writer = new vtkXMLUnstructuredGridWriter();
+		writer.SetFileName(this.vtkPath + File.separator + this.rootName + "-spim-background-cells.vtu");
+		writer.AddInputDataObject(unstructuredGrid);
 		writer.Write();
 	}
 

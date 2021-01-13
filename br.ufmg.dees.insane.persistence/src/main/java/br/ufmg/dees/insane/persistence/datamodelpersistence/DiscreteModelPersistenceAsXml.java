@@ -5026,22 +5026,25 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void fillVtkFilesFromInputData() {
 
 	  System.out.println("----------------------------------------------------");
-	  System.out.println("Fill the csv files of the discrete model");
+	  System.out.println("Fill the vtk files of the discrete model");
 	  System.out.println("----------------------------------------------------");
 	  final long startTimeTot = System.currentTimeMillis();
 
 	  this.vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
 	  this.vtkWriter.SetNodesList(this.discreteModel.getNodesList());
 	  this.vtkWriter.SetVerticesList(this.discreteModel.getIntegrationCellsVertices());
-	  this.vtkWriter.setIntegrationDomainsList(this.discreteModel.getIntegrationDomains());
+	  this.vtkWriter.setIntegrationDomainsList(this.discreteModel.getIntegrationDomains());//Forse funziona anche per il 3D
 	  if (this.discreteModel instanceof SmoothedPimMeshfreeModel_3D) {
-		  this.vtkWriter.setBackgroundCellsList(((SmoothedPimMeshfreeModel_3D) this.discreteModel).getDomainTopologies());
+//		  this.vtkWriter.set3DIntegrationDomainsList(this.discreteModel.getIntegrationDomains());
+		  this.vtkWriter.setBackgroundCellsList(((SmoothedPimMeshfreeModel_3D) this.discreteModel).getDomainTopologies(), this.discreteModel);
+		  this.vtkWriter.fillVtk3DBackgroundCellsListFromInputData();
 	  } else {
 		  this.vtkWriter.setBackgroundCellsList(this.discreteModel.getDomainTopology());
+		  this.vtkWriter.fillVtkBackgroundCellsListFromInputData();
 	  }
 	  
 	  this.vtkWriter.fillVtkIntegrationDomainsListFromInputData();
-	  this.vtkWriter.fillVtkBackgroundCellsListFromInputData();
+	  
 
 	  final long endTimeTot = System.currentTimeMillis();
 	  System.out.println("OPERATION SUCCEEDED");
