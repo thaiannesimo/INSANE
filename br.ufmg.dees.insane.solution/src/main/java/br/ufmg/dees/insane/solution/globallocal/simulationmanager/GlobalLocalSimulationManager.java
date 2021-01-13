@@ -176,6 +176,15 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected double enrichmentRadius;
   
   protected boolean onlyODenrichments;
+  
+  protected boolean lins2019;
+  
+  protected boolean gfemAnalysis;
+  
+  protected int mode;
+  
+  
+
 
 
   // END GMF - Crack Propagation
@@ -847,6 +856,30 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setOnlyODenrichments(boolean onlyODenrichments) {
     this.onlyODenrichments = onlyODenrichments;
+  }
+
+  public boolean isLins2019() {
+    return lins2019;
+  }
+
+  public void setLins2019(boolean lins2019) {
+    this.lins2019 = lins2019;
+  }
+
+  public boolean isGfemAnalysis() {
+    return gfemAnalysis;
+  }
+
+  public void setGfemAnalysis(boolean gfemAnalysis) {
+    this.gfemAnalysis = gfemAnalysis;
+  }
+
+  public int getMode() {
+    return mode;
+  }
+
+  public void setMode(int mode) {
+    this.mode = mode;
   }
 
 } // end class

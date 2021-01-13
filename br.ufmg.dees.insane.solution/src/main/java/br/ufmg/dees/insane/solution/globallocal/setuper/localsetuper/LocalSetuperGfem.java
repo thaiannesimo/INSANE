@@ -18,6 +18,7 @@ import br.ufmg.dees.insane.model.mesh.nodegeneration.LineBasedMesh;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -63,7 +64,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     GFemModel localModel = LocalProblemParser.translateMeshToModel(localProblemHeds, simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
         simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
         simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaParameter(), simulationManager.getPenaltyParameter(),
-        simulationManager.isKappaCalculation());
+        simulationManager.isKappaCalculation(), simulationManager.isLins2019());
 
     if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumericalIntegrationDataManager() != null) {
       this.setUpNumericalIntegrationDataManager(localModel);
@@ -129,33 +130,60 @@ public class LocalSetuperGfem extends LocalSetuper {
    *         form the local model.
    */
   public ArrayList<Element> getGlobalElementsForLocalModel() {
-
+   
+    
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
-
-    if (simulationManager.isAdaptiveLocalModel()) {
-
-      globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
-
+    
+    if (simulationManager.isLins2019()) {
+      
+      GlobalSetuperGfem gSetuper = (GlobalSetuperGfem) simulationManager.getGlobalProblemSetuper();
+      gSetuper.getAllEnrichedGlobalNodes();
+      
+      ArrayList<Node> enrichedNodes = simulationManager.getGlobalEnrichedNodes();
+//      System.out.println("GlobalElements:");
+      for(Node node: enrichedNodes) {
+        
+        ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
+        for(Element auxElem : cloud) {
+          if(!globalElementsForLocalModel.contains(auxElem)) {
+            globalElementsForLocalModel.add(auxElem);
+//            System.out.println(auxElem.getLabel());
+            
+          }
+        }
+       
+      }
+        
+        
+        
     } else {
 
-      ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
+      if (simulationManager.isAdaptiveLocalModel()) {
 
-      ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
+        globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
 
-      for (Element globalElement : globalElements) {
+      } else {
 
-        for (int i = 0; i < globalElement.getIncidence().size(); i++) {
+        ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
 
-          // If the element has at least one node inside the polygon, it is
-          // added to globalElementsForLocalModel.
+        ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
 
-          if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
-            globalElementsForLocalModel.add(globalElement);
-            break;
+        for (Element globalElement : globalElements) {
+
+          for (int i = 0; i < globalElement.getIncidence().size(); i++) {
+
+            // If the element has at least one node inside the polygon, it is
+            // added to globalElementsForLocalModel.
+
+            if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
+              globalElementsForLocalModel.add(globalElement);
+              break;
+            }
+
           }
-
         }
       }
+
     }
 
     return globalElementsForLocalModel;
@@ -548,7 +576,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(), simulationManager.getInitialSecondPoint(), "D0", localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), simulationManager.isSubdivisionIntegration(), simulationManager.isGeometricalEnrichment(),
-        simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments());
+        simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments(), simulationManager.isLins2019(), simulationManager.isGfemAnalysis());
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());

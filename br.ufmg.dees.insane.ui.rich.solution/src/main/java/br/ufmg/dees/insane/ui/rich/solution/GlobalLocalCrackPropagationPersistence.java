@@ -26,7 +26,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\ArquivoEntrada";
+  static final String ROOT_PATH = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -78,9 +78,13 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
-    // ERROR
+    // ASYMPTOTIC PROBLEM
 
     simulationManager.setImposeAsymptoticSolution(true);
+    simulationManager.setMode(1);
+    if (simulationManager.isImposeAsymptoticSolution()) {
+      System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
+    }
 
     // CAUCHY + RECOVERED SOLUTION
     simulationManager.setTransferRecovSolution(false);
@@ -96,12 +100,11 @@ public class GlobalLocalCrackPropagationPersistence {
 
     simulationManager.setKappaCalculation(false);
     simulationManager.setKappaParameter(0);
-    
+
     // Printing the b.c. informations:
 
-    
     if (simulationManager.getBoundaryInformationNumber() == 5) {
-      System.out.println("BOUNDARY CONDITIONS: Cauchy" );
+      System.out.println("BOUNDARY CONDITIONS: Cauchy");
       System.out.println("Kappa calculation: " + simulationManager.isKappaCalculation());
       if (!simulationManager.isKappaCalculation()) {
         System.out.println("Kappa =  " + simulationManager.getKappaParameter());
@@ -110,7 +113,7 @@ public class GlobalLocalCrackPropagationPersistence {
     }
 
     if (simulationManager.getBoundaryInformationNumber() == 3) {
-      System.out.println("BOUNDARY CONDITIONS: Dirichlet" );
+      System.out.println("BOUNDARY CONDITIONS: Dirichlet");
       System.out.println("Penalty Parameter =  " + simulationManager.getPenaltyParameter());
     }
 
@@ -118,10 +121,10 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setDivisionsNumber(3);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setAdaptiveLocalModel(true);
-//     simulationManager.setLocalProblemCenterPoint(new IPoint3d(5.0, 0.5,
-//     0.0));
-//     simulationManager.setLocalProblemHeight(0.4375);
-//     simulationManager.setLocalProblemWidth(5.75);
+    // simulationManager.setLocalProblemCenterPoint(new IPoint3d(5.0, 0.5,
+    // 0.0));
+    // simulationManager.setLocalProblemHeight(0.4375);
+    // simulationManager.setLocalProblemWidth(5.75);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
@@ -181,6 +184,8 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setLocalEnrichmentsList(enrichList);
 
     // CRACK PROPAGATION
+    
+    System.out.println("\n CRACK INFORMATIONS:");
 
     simulationManager.setEvaluationModel("Local");
 
@@ -192,16 +197,20 @@ public class GlobalLocalCrackPropagationPersistence {
 
     IPoint3d firstPoint = new IPoint3d(0.0, 0.5, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
+    System.out.println("FirstPoint = " + firstPoint.getX() + ", " + firstPoint.getY() );
 
     double firstTheta = 0.0;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
+    System.out.println("FirstTheta = " + firstTheta );
 
     IPoint3d secondPoint = new IPoint3d(0.5, 0.5, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
+    System.out.println("SecondPoint = " + firstPoint.getX() + ", " + firstPoint.getY() );
 
     double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
+    System.out.println("FirstTheta = " + secondTheta );
 
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);
@@ -221,20 +230,26 @@ public class GlobalLocalCrackPropagationPersistence {
     // Integration by Bruna Caroline
     boolean subdivisionIntegration = false;
     this.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
-    
-    //Geometrical Enrichment
+
+    // Geometrical Enrichment
     boolean geometricalEnrichment = false;
     this.simulationManager.setGeometricalEnrichment(geometricalEnrichment);
-    
+
     // Enrichment radius
     double enrichmentRadius = 0.2;
     this.simulationManager.setEnrichmentRadius(enrichmentRadius);
-    
+
     // Only OD enrichments
     boolean onlyOD = true;
     this.simulationManager.setOnlyODenrichments(onlyOD);
-    
-    
+
+    // Only OD enrichments
+    boolean lins2019 = true;
+    this.simulationManager.setLins2019(lins2019);
+
+    // Only OD enrichments
+    boolean gfemAnalysis = false;
+    this.simulationManager.setGfemAnalysis(gfemAnalysis);
 
   } // end setUp
 

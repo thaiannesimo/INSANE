@@ -8,13 +8,17 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
@@ -22,29 +26,34 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
+import br.ufmg.dees.insane.util.values.PointValue;
 
 import java.util.ArrayList;
 
 /**
- * This class creates an adaptive Local GFEM Model from its HalfEdgeDataStructure. The properties of
- * the model are filled with attributes from the class LocalSetuperGFem.
- * 
- * <p>*NOTE*: If you want to enrich the local problem, all the nodes will be enriched with the same
- * enrichment function. So far only polynomial enrichment is expected.
- * 
- * <p>*NOTE*: The local adaptive model will not be subject to any load present in the global model.
- * 
- * <p>*NOTE*: Works only for two-dimensional problems.
+ * This class creates an adaptive Local GFEM Model from its
+ * HalfEdgeDataStructure. The properties of the model are filled with attributes
+ * from the class LocalSetuperGFem.
+ * <p>
+ * *NOTE*: If you want to enrich the local problem, all the nodes will be
+ * enriched with the same enrichment function. So far only polynomial enrichment
+ * is expected.
+ * <p>
+ * *NOTE*: The local adaptive model will not be subject to any load present in
+ * the global model.
+ * <p>
+ * *NOTE*: Works only for two-dimensional problems.
  * 
  * @author Gabriela Fonseca
- *
  */
 
 public class LocalProblemParser {
@@ -62,26 +71,26 @@ public class LocalProblemParser {
    * Builds a GFEM adaptive Local Model.
    * 
    * @author Gabriela Fonseca
-   * 
    * @param localHeds The HalfEdgeDataStructure of the adaptive local model.
    * @param localLabel The label of the adaptive local model.
    * @param localAnalysisModel The AnalysisModel of the adaptive local model.
    * @param localProblemDriver The ProblemDriver of the adaptive local model.
    * @param localMaterial The Material of the adaptive local model.
    * @param localDegeneration The Degeneration of the adaptive local model.
-   * @param localConstitutiveModel The Constitutive Model of the adaptive local model.
-   * @param localLoadCombination The LoadCombination of the adaptive local model.
-   * @param localEnrichmentsList The enrichment list of the adaptive local model.
-   * 
+   * @param localConstitutiveModel The Constitutive Model of the adaptive local
+   *          model.
+   * @param localLoadCombination The LoadCombination of the adaptive local
+   *          model.
+   * @param localEnrichmentsList The enrichment list of the adaptive local
+   *          model.
    * @return A local Model.
    */
-  public static GFemModel translateMeshToModel(HalfEdgeDataStructure localHeds, String localLabel,
-      AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
-      Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination,
-      ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter, boolean isKappaCalculation) {
+  public static GFemModel translateMeshToModel(HalfEdgeDataStructure localHeds, String localLabel, AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
+      Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination, ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter,
+      double penaltyParameter, boolean isKappaCalculation, boolean lins2019) {
 
-    GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver,
-        localDegeneration, localConstitutiveModel, localEnrichmentsList, kappaParameter, penaltyParameter);
+    GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration, localConstitutiveModel, localEnrichmentsList, kappaParameter,
+        penaltyParameter, lins2019);
 
     localModel.setLabel(localLabel);
 
@@ -100,7 +109,7 @@ public class LocalProblemParser {
     localModel.setKappaParameter(kappaParameter);
 
     localModel.setPenaltyParameter(penaltyParameter);
-    
+
     localModel.setKappaCalculation(isKappaCalculation);
 
     if (localEnrichmentsList != null) {
@@ -134,17 +143,16 @@ public class LocalProblemParser {
   /**
    * Returns a local Model with its list of Nodes and Elements filled.
    * 
-   * @author Gabriela Fonseca - based on PlaneStaticAnalysis class (Parser package).
-   * 
+   * @author Gabriela Fonseca - based on PlaneStaticAnalysis class (Parser
+   *         package).
    * @param localHeds The HalfEdgeDataStructure of the adaptive local model.
    * @param localAnalysisModel The AnalysisModel of the adaptive local model.
-   * @param localEnrichmentsList The enrichment list of the adaptive local model.
-   * 
+   * @param localEnrichmentsList The enrichment list of the adaptive local
+   *          model.
    * @return A local Model.
    */
-  public static GFemModel fillNodesAndElementsList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel,
-      ProblemDriver localProblemDriver, Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel,
-      ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter) {
+  public static GFemModel fillNodesAndElementsList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Degeneration localDegeneration,
+      ConstitutiveModel localConstitutiveModel, ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter, boolean lins2019) {
 
     GFemModel localModel = new GFemModel();
 
@@ -219,8 +227,7 @@ public class LocalProblemParser {
         if (enrichment instanceof PolynomialEnrichment) {
 
           // creates additional degrees of freedom
-          for (int j = 0; j < dofLabels.size()
-              * ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size(); j++) {
+          for (int j = 0; j < dofLabels.size() * ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size(); j++) {
             enrichmentDofLabels.add("e" + (j + 1));
           }
         }
@@ -335,10 +342,75 @@ public class LocalProblemParser {
 
       element.setIncidence(elementNodesList);
 
+      if (lins2019) {
+
+        // Asymptotic Problem
+
+        // Se o elemento tiver aresta em x=0,0: criar pointLoads com os nós
+        // dessa
+        // aresta
+        IPoint3d point1 = new IPoint3d();
+        IPoint3d point2 = new IPoint3d();
+
+        int cont = 0;
+        boolean boundaryElement = false;
+        for (int a = 0; a < element.getIncidence().size(); a++) {
+          IPoint3d n = element.getIncidence().get(a).getNode().getPoint();
+
+          if (n.getX() < 1e-6) {
+
+            if (cont == 0) {
+              point1 = n;
+              cont++;
+            } 
+            else  {
+              point2 = n;
+//              System.out.println("Elemento: " + element.getLabel() + " point1: " + point1.getX() + ", " + point1.getY() + "   point2: " + point2.getX() + ", " + point2.getY());
+              boundaryElement = true;
+              break;
+              
+
+            }
+
+          }
+
+          
+        }
+        
+        if(boundaryElement) {
+
+        DoublePointValues dpv = new DoublePointValues();
+        dpv.addDoublePointValue(0, 0.0);
+        dpv.addDoublePointValue(1, 0.0);
+
+        PointLoad pLoad1 = new PointLoad();
+        pLoad1.setCoord(point1);
+        pLoad1.addLoad(dpv);
+
+        PointLoad pLoad2 = new PointLoad();
+        pLoad2.setCoord(point2);
+        pLoad2.addLoad(dpv);
+
+        ArrayList<ElementLoad> dualVariables = new ArrayList<ElementLoad>();
+
+        ElementLineLoad elLoad = new ElementLineLoad();
+        elLoad.setFunction(new L2());
+        elLoad.add(pLoad1);
+        elLoad.add(pLoad2);
+
+        dualVariables.add(elLoad);
+
+        element.setElementValues(Element.LINE_DUAL_VARIABLE, dualVariables);
+        }
+        
+       
+      }
+
       // Parametric Element inside GFemElement
       GFemElement elm = new GFemElement();
       elm.setParametricElm(element);
       localModel.add(elm);
+
     }
 
     return localModel;

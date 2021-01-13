@@ -195,16 +195,19 @@ public class NewLefmCrackGrowthByGfem {
 
   private boolean subdivisionIntegration;
 
-  private boolean lins2019 = true;
-  
+  private boolean lins2019;
+
   /** True to use the geometrical enrichment strategy around the crack tip. */
   private boolean geometricalEnrichment;
-  
-  /**The value of the enrichment radius (for geometrical enrichment). */
+
+  /** The value of the enrichment radius (for geometrical enrichment). */
   private double enrichmentRadius;
-  
+
   /** True to use only the OD enrichments (no Heaviside function). */
   private boolean onlyODenrichments;
+
+  /** True for GFEM analysis (not GFEM global-local) */
+  private boolean gfemAnalysis;
 
   // ## END ATTRIBUTES #
 
@@ -234,17 +237,19 @@ public class NewLefmCrackGrowthByGfem {
    * @param crackInc The crack increment for propagation
    */
   public NewLefmCrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, double firstTheta0, double lastTheta0, int fracModes, double integRadiusMult,
-      int singleOrDoubleCrackTip, double crackInc , boolean isSubdivisionIntegration, boolean geometricalEnrichment, double enrichmentRadius, boolean onlyOD) {
+      int singleOrDoubleCrackTip, double crackInc, boolean isSubdivisionIntegration, boolean geometricalEnrichment, double enrichmentRadius, boolean onlyOD, boolean lins2019, boolean gfemAnalysis) {
 
     this.firstPoint = firstPoint;
     this.lastPoint = lastPoint;
     this.label = label;
     this.model = model;
     this.elements = this.model.getElementsList();
-    
+
     this.geometricalEnrichment = geometricalEnrichment;
-    this.enrichmentRadius  = enrichmentRadius;
+    this.enrichmentRadius = enrichmentRadius;
     this.onlyODenrichments = onlyOD;
+    this.lins2019 = lins2019;
+    this.gfemAnalysis = gfemAnalysis;
 
     this.firstTheta0 = firstTheta0;
     this.lastTheta0 = lastTheta0;
@@ -299,7 +304,9 @@ public class NewLefmCrackGrowthByGfem {
 
     this.subdivisionIntegration = isSubdivisionIntegration;
 
-//     this.buildNotch(); // Comentar para rodar global-local
+    if (this.gfemAnalysis) {
+      this.buildNotch(); // Comentar para rodar global-local
+    }
 
   }
 
@@ -974,37 +981,36 @@ public class NewLefmCrackGrowthByGfem {
       }
 
       // Only OD enrichments:
-      
-      if(this.onlyODenrichments) {
 
-      for (Node auxN : nodesToBeEnrichedWithHeaviside) {
-        if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(auxN)) {
-          nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(auxN);
+      if (this.onlyODenrichments) {
+
+        for (Node auxN : nodesToBeEnrichedWithHeaviside) {
+          if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(auxN)) {
+            nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(auxN);
+          }
         }
-      }
-      nodesToBeEnrichedWithHeaviside.clear();
+        nodesToBeEnrichedWithHeaviside.clear();
       }
 
-       // Geometrical enrichment strategy: Lins 2015
-      
-      if(this.isGeometricalEnrichment()) {
-        
-       double radius = this.getEnrichmentRadius();
-      
-       for (Node n : this.model.getNodesList()) {
-       double xp = n.getX();
-       double yp = n.getY();
-      
-       double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) +
-       Math.pow((this.lastPoint.getY() - yp), 2));
-      
-       if (rad <= radius) {
-       if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)) {
-       nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
-      
-       }
-       }
-       }
+      // Geometrical enrichment strategy: Lins 2015
+
+      if (this.isGeometricalEnrichment()) {
+
+        double radius = this.getEnrichmentRadius();
+
+        for (Node n : this.model.getNodesList()) {
+          double xp = n.getX();
+          double yp = n.getY();
+
+          double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) + Math.pow((this.lastPoint.getY() - yp), 2));
+
+          if (rad <= radius) {
+            if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)) {
+              nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
+
+            }
+          }
+        }
       }
 
       // ArrayList<Element> radiusElements = new ArrayList<Element>();
@@ -1081,12 +1087,24 @@ public class NewLefmCrackGrowthByGfem {
         double x = node.getX();
         double y = node.getY();
 
-        // Atravessados pela trinca
-        if (x >= 0.0 && x <= 0.5) {
-          if (y >= (0.5 - h) && y <= (0.5 + h)) {
+        double limInfY = 0.5 - h;
+        double limSupY = 0.5 + h;
 
-            if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
-              nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
+        double checkXSup = 0.5 - x;
+
+        double checkYInf = y - limInfY;
+        double checkYSup = limSupY - y;
+
+        // Atravessados pela trinca
+        if (x >= 0.0) {
+          if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
+            if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
+              if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
+                if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
+                  nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
+                }
+              }
+
             }
 
           }

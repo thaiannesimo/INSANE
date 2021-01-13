@@ -26,18 +26,11 @@
 
 package br.ufmg.dees.insane.model.femmodel.node;
 
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -534,6 +527,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
    */
   public void clearDofLables() {
     this.setNodeValues(DOF_LABELS, new StringPointValues());
+
   }
 
   /**
@@ -591,6 +585,36 @@ public class Node extends IPoint3d implements java.io.Serializable {
     this.setNodeValues(Node.NODAL_PARAM_ZZBD_2, nodalParam2);
     this.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam3);
   }
+
+  /**
+   * The method clears the unknown variables of the node for error calculation
+   * by the ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void clearErrorZZBD() {
+    StringPointValues dofLabelsError = new StringPointValues();
+
+    this.setNodeValues(DOF_LABELS_ERROR, dofLabelsError);
+
+    DoublePointValues nodalParam1 = new DoublePointValues();
+    DoublePointValues nodalParam2 = new DoublePointValues();
+    DoublePointValues nodalParam3 = new DoublePointValues();
+
+    IntPointValues equations = new IntPointValues();
+    this.setNodeValues(Node.EQUATIONS_ERROR, equations);
+    this.setNodeValues(Node.NODAL_PARAM_ZZBD_1, nodalParam1);
+    this.setNodeValues(Node.NODAL_PARAM_ZZBD_2, nodalParam2);
+    this.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam3);
+
+    
+//    Removes the branch functions in Node.ENRICHMENT_ERROR
+    ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+
+    this.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+
+  }
+
 
   /**
    * Assigns initial state.
@@ -668,7 +692,5 @@ public class Node extends IPoint3d implements java.io.Serializable {
   private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
     stream.defaultReadObject();
   }
-
-  
 
 }

@@ -119,7 +119,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (stepNumber == 0) {
 
           this.solveGlobalProblem();
-//          sendMessage();
+//           sendMessage();
 
         }
 
@@ -175,7 +175,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-//    sendMessage();
+//     sendMessage();
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
@@ -212,7 +212,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE LOCAL PROBLEM
       this.solveLocalProblem();
-//      sendMessage();
+//       sendMessage();
 
       // Calculates the Stress Intensity Factors for the current Global-Local
       // Cycle
@@ -222,7 +222,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE ENRICHED GLOBAL PROBLEM
       this.solveEnrichedGlobalProblem();
-//      sendMessage();
+//       sendMessage();
 
       // Updates the last values of kI (for convergence analysis):
       double kICurrentCycle = 0.0;
@@ -296,14 +296,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       globalSolution.execute();
 
-//      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+//       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
-//      this.calculateGlobalProblemError();
+      this.calculateGlobalProblemError();
 
-      // // TRIGGERS THE ERROR CALCULATION:
-      // ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel,
-      // 201);
-      // zz.calculateError();
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -325,7 +321,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
 
-    localAssembler.setModel(localModel);
+    if(this.lins2019) {
+      localModel.setAsymptoticProblem(true);
+    }
+    
+        localAssembler.setModel(localModel);
 
     localSolution.setAssembler(localAssembler);
 
@@ -335,7 +335,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     try {
 
       localSolution.execute();
-//      localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
+       localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = localAssembler.getXu();
       // System.out.println("\nDisplacements: \n" + displacements);
@@ -377,7 +377,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       e.printStackTrace();
     }
 
-//    globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+     globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
     this.calculateEnrichedGlobalProblemError();
 
@@ -471,7 +471,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // Creates a new crack:
       NewLefmCrackGrowthByGfem newCrack = new NewLefmCrackGrowthByGfem(listOfFirstPoints.get(i), listOfLastPoints.get(i), label, (GFemModel) globalLocalDataManager.getLocalModelsList().get(0),
           listOfFirstAngles.get(i), listOfLastAngles.get(i), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), 1, this.getCrackIncrement(), this.isSubdivisionIntegration(),
-          this.isGeometricalEnrichment(), this.getEnrichmentRadius(), this.isOnlyODenrichments());
+          this.isGeometricalEnrichment(), this.getEnrichmentRadius(), this.isOnlyODenrichments(), this.isLins2019(), this.isGfemAnalysis());
 
       if (this.getSingleOrDoubleCrackTip() == 2) {
         newCrack.setDoubleCrackTipAnalysis(true);
@@ -888,8 +888,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
 
     ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
+    
     try {
+      
+      
       zz.calculateError();
+     
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -918,6 +922,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   public void calculateEnrichedGlobalProblemError() {
 
     GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
+    
+//    Limpar os dados do erro que vêm do global inicial: dofs nos nós, enriquecimento. Voltar tudo do initError
 
     // Busco a trinca existente no problema local:
     // Por enquanto, apenas 1 segmento
@@ -936,6 +942,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     zz.setCrackInEnrichedGlobalProblem(crackEnrGlobalProblem);
 
     try {
+      
+      if(this.isLins2019()) {
+        zz.setAsymptoticProblem(true);
+      }
+      
       zz.calculateError();
     } catch (Exception e) {
       e.printStackTrace();
@@ -946,7 +957,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   @Override
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();
-    
+
     // Por enquanto, seta true em todos os elementos globais. Para evitar de
     // procurar quais elementos estão no contorno.
     if (this.isImposeAsymptoticSolution()) {
@@ -954,6 +965,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       for (Element element : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
         ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
+        ((GFemElement) element).setMode(this.getMode());
       }
     }
 
@@ -963,7 +975,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   @Override
   public void setUpLocalProblem() {
     localSetuper.setUpLocalProblem();
-    
+
     // Por enquanto, seta true em todos os elementos globais. Para evitar de
     // procurar quais elementos estão no contorno.
     if (this.isImposeAsymptoticSolution()) {
@@ -971,6 +983,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       for (Element element : this.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList()) {
 
         ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
+        ((GFemElement) element).setMode(this.getMode());
       }
     }
     manageLocalListening();
@@ -979,7 +992,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   @Override
   public void setUpEnrichedGlobalProblem() {
     globalSetuper.setUpEnrichedGlobalProblem();
-    
+
     // Por enquanto, seta true em todos os elementos globais. Para evitar de
     // procurar quais elementos estão no contorno.
     if (this.isImposeAsymptoticSolution()) {
@@ -987,6 +1000,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       for (Element element : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
         ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
+        ((GFemElement) element).setMode(this.getMode());
       }
     }
   }

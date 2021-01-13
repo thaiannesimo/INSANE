@@ -43,7 +43,6 @@ import java.util.TreeSet;
  */
 /**
  * @author notebook
- *
  */
 public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
@@ -108,7 +107,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   private int[] apError;
 
-  
   /**
    * True for the 3rd step of GFEM global-local analysis.
    */
@@ -118,6 +116,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    * The crack representation in the enriched global problem
    */
   private CrackErrorEstimation crackInEnrichedGlobalProblem;
+
+  private boolean asymptoticProblem = false;
 
   // END ATTRIBUTES
 
@@ -156,6 +156,12 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     this.setSparseDsError();
   }
 
+  public void clearErrorEnrichedGlobalProblem() {
+    ((GFemModel) this.getModel()).clearErrorZZBD();
+    // this.numberEquationsErrorZZBD();
+    // this.setSparseDsError();
+  }
+
   /**
    * This method triggers the error calculation and prints the local and global
    * errors.
@@ -168,7 +174,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     System.out.println("\n\n *** Starting the error calculation... *** \n");
 
     // Initializing the equations:
-
+    if (this.enrichedGlobalProblem) {
+      this.clearErrorEnrichedGlobalProblem();
+    }
     this.initError();
 
     // Assembling Ad and Fd for the 3 stress components:
@@ -192,19 +200,18 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double globalError = this.getGlobalEnergyNormError();
     System.out.println("\n GLOBAL ERROR = " + globalError);
 
+    if (this.asymptoticProblem) {
+
+      double exactGlobalError = this.getExactGlobalEnergyNormErrorAsymptoticSolution();
+      System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
+
+      // double recovStressError =
+      // this.getRecoveredStressesErrorAysmptoticProblem(mode);
+      // System.out.println("\n GLOBAL ERROR OF THE RECOVERED STRESSES = " +
+      // recovStressError);
+    }
     // Asymptotic Problem:
 
-    // // ALTERAR AQUI:
-    // int mode = 3;
-    //
-    // double exactGlobalError =
-    // this.getExactGlobalEnergyNormErrorAsymptoticSolution(mode);
-    // System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
-    //
-    // double recovStressError =
-    // this.getRecoveredStressesErrorAysmptoticProblem(mode);
-    // System.out.println("\n GLOBAL ERROR OF THE RECOVERED STRESSES = " +
-    // recovStressError);
     //
     // // Printing the time spent in error calculation:
     // long endTime = System.currentTimeMillis();
@@ -263,9 +270,10 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       double e = this.getEnergyNormError((GFemElement) element);
 
-      // Printing the error in each element:
-      // System.out.println("Error in element " + element.getLabel() + " = "
-      // + e);
+//       Printing the error in each element:
+       System.out.println("Estimated Error in element " + element.getLabel() +
+       " = "
+       + e);
 
       double e2 = Math.pow(e, 2);
 
@@ -979,7 +987,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         }
       }
     } else { // Enriched global problem
-      
+
       ArrayList<CrackErrorEstimation> crackList = model.getCrackErrorEstimation();
 
       if (!crackList.isEmpty()) {
@@ -1000,7 +1008,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           // The nodes to be enriched with branch functions:
           ArrayList<Node> nodesToBeEnriched = crack.selectNodes();
 
-          
           for (Node node : nodesToBeEnriched) {
 
             // Adds the branch functions:
@@ -1009,18 +1016,20 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
             enrich.add(branchFunctions);
             node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
 
-            // Includes DOFLabels
-            if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
-              ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
-              ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
-            } else {
-              StringPointValues spv = new StringPointValues();
-              spv.addPointValue("D0");
-              spv.addPointValue("D1");
-              spv.addPointValue("D2");
+            // // Includes DOFLabels
+            // if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
+            // ((StringPointValues)
+            // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
+            // ((StringPointValues)
+            // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
+            // } else {
+            StringPointValues spv = new StringPointValues();
+            spv.addPointValue("D0");
+            spv.addPointValue("D1");
+            spv.addPointValue("D2");
 
-              node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
-            }
+            node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+            // }
 
           }
         }
@@ -1586,7 +1595,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    * 
    * @author Gabriela Fonseca
    */
-  public double getExactEnergyNormErrorAsymptoticSolution(GFemElement element, int mode) throws Exception {
+  public double getExactEnergyNormErrorAsymptoticSolution(GFemElement element) throws Exception {
 
     double energyError = 0.0;
 
@@ -1615,6 +1624,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         // 2) Getting the exact stresses:
 
         IVector exactStresses = new IVector(3);
+
+        int mode = ((GFemElement) element).getMode();
 
         if (mode == 1) {
           exactStresses = this.getAsymptoticSolutionMode1(naturalCoordsSon, sonElement);
@@ -1787,11 +1798,26 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   public ArrayList<Double> getPolarCoordinates(IVector cartesianCoordinates) {
 
-    NewLefmCrackGrowthByGfem crack = this.getModel().getDiscontinuitiesNewLefmCrack().get(0);
+    double theta0 = 0.0;
+    double XcrackTip = 0.5;
+    double YcrackTip = 0.5;
 
-    double theta0 = crack.getLastTheta0();
-    double XcrackTip = crack.getLastPoint().getX();
-    double YcrackTip = crack.getLastPoint().getY();
+    if (this.enrichedGlobalProblem) {
+
+      CrackErrorEstimation crackEnrichedGlP = model.getCrackErrorEstimation().get(0);
+
+      theta0 = crackEnrichedGlP.getLastTheta0();
+      XcrackTip = crackEnrichedGlP.getLastPoint().getX();
+      YcrackTip = crackEnrichedGlP.getLastPoint().getY();
+
+    } else {
+
+      NewLefmCrackGrowthByGfem crack = this.getModel().getDiscontinuitiesNewLefmCrack().get(0);
+
+      theta0 = crack.getLastTheta0();
+      XcrackTip = crack.getLastPoint().getX();
+      YcrackTip = crack.getLastPoint().getY();
+    }
 
     double Xp = cartesianCoordinates.getElement(0);
     double Yp = cartesianCoordinates.getElement(1);
@@ -1847,18 +1873,18 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    * @author Gabriela Fonseca
    * @throws Exception
    */
-  public double getExactGlobalEnergyNormErrorAsymptoticSolution(int mode) throws Exception {
+  public double getExactGlobalEnergyNormErrorAsymptoticSolution() throws Exception {
 
     double globalError = 0.0;
 
     // Calculating the error in each element:
     for (Element element : this.getModel().getElementsList()) {
 
-      double e = this.getExactEnergyNormErrorAsymptoticSolution((GFemElement) element, mode);
+      double e = this.getExactEnergyNormErrorAsymptoticSolution((GFemElement) element);
 
       // Printing the error in each element:
-      // System.out.println("\n Exact Error in element " + element.getLabel() +
-      // " = " + e);
+       System.out.println(" Exact Error in element " + element.getLabel() +
+       " = " + e);
 
       double e2 = Math.pow(e, 2);
 
@@ -2020,6 +2046,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   public void setCrackInEnrichedGlobalProblem(CrackErrorEstimation crackInEnrichedGlobalProblem) {
     this.crackInEnrichedGlobalProblem = crackInEnrichedGlobalProblem;
+  }
+
+  public boolean isAsymptoticProblem() {
+    return asymptoticProblem;
+  }
+
+  public void setAsymptoticProblem(boolean asymptoticProblem) {
+    this.asymptoticProblem = asymptoticProblem;
   }
 
 } // end class
