@@ -167,4 +167,8 @@ public abstract class ElementValue implements java.io.Serializable {
    */
   public abstract String getBoundaryElementAnalysisModelLabel(String modelLabel, int dominion);
 
+  public ArrayList<PointValue> getPointValues() {
+    return pointValues;
+  }
+
 }

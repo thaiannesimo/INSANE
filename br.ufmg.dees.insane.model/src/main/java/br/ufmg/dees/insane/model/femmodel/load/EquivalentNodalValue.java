@@ -364,8 +364,7 @@ public abstract class EquivalentNodalValue {
 
       if (((GFemElement) element).isAsymptoticProblemBoundaryConditions()) {
 
-        // MUDAR AQUI:
-        int mode = 3;
+        int mode = ((GFemElement) element).getMode();
 
         if (mode == 1) {
           load = this.getAsymptoticSolutionMode1(rst);
@@ -1089,9 +1088,7 @@ public abstract class EquivalentNodalValue {
    */
   public IVector getAsymptoticSolutionMode1(double[] naturalCoords) {
 
-    // MUDAR AQUI!
     double theta0 = 0.0;
-
     double XcrackTip = 0.5;
     double YcrackTip = 0.5;
 
@@ -1141,9 +1138,7 @@ public abstract class EquivalentNodalValue {
    */
   public IVector getAsymptoticSolutionMode2(double[] naturalCoords) {
 
-    // MUDAR AQUI!
     double theta0 = 0.0;
-
     double XcrackTip = 0.5;
     double YcrackTip = 0.5;
 
@@ -1280,7 +1275,7 @@ public abstract class EquivalentNodalValue {
     // Aresta vertical:
     if (initialPoint.getX() == finalPoint.getX()) {
 
-      if (initialPoint.getX() == 0.0) {
+      if (initialPoint.getX() < 1e-6) {
         normal.setElement(0, -1.0);
       } else {
         normal.setElement(0, 1.0);
@@ -1288,15 +1283,14 @@ public abstract class EquivalentNodalValue {
 
     } else if (initialPoint.getY() == finalPoint.getY()) {
 
-      if (initialPoint.getY() == 0.0) {
+      if (initialPoint.getY() < 1e-6) {
         normal.setElement(1, -1.0);
       } else {
         normal.setElement(1, 1.0);
       }
     }
 
-    // System.out.println("Elemento " + this.element.getLabel() + " normal: " +
-    // normal);
+//    System.out.println("Elemento " + this.element.getLabel() + " normal: " + normal);
     return normal;
   }
 }

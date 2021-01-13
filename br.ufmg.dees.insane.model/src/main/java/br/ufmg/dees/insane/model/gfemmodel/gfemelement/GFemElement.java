@@ -141,6 +141,11 @@ public class GFemElement extends ParametricElement {
   private boolean asymptoticProblemBoundaryConditions;
 
   /**
+   * The fracture mode of the asymptotic solution. \ GMF
+   */
+  private int mode;
+
+  /**
    * The key informing the estimated error by the ZZ-BD /GMF.
    */
   public static final String ERROR_ZZBD = "ERROR_ZZBD";
@@ -465,7 +470,7 @@ public class GFemElement extends ParametricElement {
       IVector cartesianCoords = this.getCartesianPointCoords(a);
       IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(a, cartesianCoords);
 
-      //  Assembling the stress tensor
+      // Assembling the stress tensor
       stressTensor.setElement(0, 0, recoveredStresses.getElement(0)); // sigma_xx
       stressTensor.setElement(0, 1, recoveredStresses.getElement(2)); // sigma_xy
       stressTensor.setElement(1, 0, recoveredStresses.getElement(2)); // sigma_xy
@@ -752,7 +757,22 @@ public class GFemElement extends ParametricElement {
    * @author Gabriela Fonseca
    */
   public void initErrorZZBD() {
-    this.setDofLabelsErrorZZBD();
+    int step = (int) this.getElementValues(STEP_GL);
+    if (step == 3) {
+      this.setDofLabelsErrorZZBDEnrichedGlobalProblem();
+    } else {
+
+      this.setDofLabelsErrorZZBD();
+    }
+  }
+
+  /**
+   * Initializes the element for the ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void clearErrorZZBD() {
+    this.clearDofLabelsErrorZZBD();
   }
 
   /**
@@ -1042,6 +1062,58 @@ public class GFemElement extends ParametricElement {
 
       if (node.getNodeValues(Node.DOF_LABELS_ERROR) == null) {
 
+        this.getNode(i).initErrorZZBD(newDofs); // Adds zeros to
+                                                // Equations_Erros
+
+      } else { // DOF labels previously defined (enrichWithBranchFunctions
+               // method).
+
+        oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS_ERROR);
+
+        if (newDofs.getSize() > oldDofs.getSize()) {
+          this.getNode(i).initErrorZZBD(newDofs);
+
+        } else {
+
+          this.getNode(i).initErrorZZBD(oldDofs);
+        }
+      }
+      i++;
+    }
+  }
+
+  /**
+   * Sets the DOF labels for the ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setDofLabelsErrorZZBDEnrichedGlobalProblem() {
+
+    // Creating the standard DOF label
+    StringPointValues spv = new StringPointValues();
+    spv.addPointValue("D0");
+
+    // Adding the DOF label over the incidence
+    ArrayList<StringPointValues> nodalDoflabels = new ArrayList<StringPointValues>();
+    for (int i = 0; i < this.elm.getIncidence().size(); i++) {
+      nodalDoflabels.add(i, spv);
+    }
+
+    ListIterator<ElementNode> nodes = this.elm.getIncidence().listIterator();
+
+    int i = 0;
+
+    StringPointValues oldDofs = new StringPointValues();
+    StringPointValues newDofs = new StringPointValues();
+
+    while (nodes.hasNext()) {
+
+      ElementNode node = nodes.next();
+
+      newDofs = nodalDoflabels.get(i); // spv: "D0"
+
+      if (node.getNodeValues(Node.DOF_LABELS_ERROR).getStringPointValue().isEmpty()) {
+
         this.getNode(i).initErrorZZBD(newDofs); // Adds zeros to Equations_Erros
 
       } else { // DOF labels previously defined (enrichWithBranchFunctions
@@ -1058,6 +1130,24 @@ public class GFemElement extends ParametricElement {
         }
       }
       i++;
+    }
+  }
+
+  /**
+   * Sets the DOF labels for the ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void clearDofLabelsErrorZZBD() {
+
+    ListIterator<ElementNode> nodes = this.elm.getIncidence().listIterator();
+
+
+    while (nodes.hasNext()) {
+
+      ElementNode node = nodes.next();
+      node.clearErrorZZBD();
+
     }
   }
 
@@ -1928,6 +2018,14 @@ public class GFemElement extends ParametricElement {
 
   public void setTransferRecovSolution(boolean transferRecovSolution) {
     this.transferRecovSolution = transferRecovSolution;
+  }
+
+  public int getMode() {
+    return mode;
+  }
+
+  public void setMode(int mode) {
+    this.mode = mode;
   }
 
 }

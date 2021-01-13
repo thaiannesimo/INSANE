@@ -114,6 +114,11 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       // TRIGGERS THE ERROR CALCULATION:
       ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
+      
+      if(this.imposeAsymptoticSolution) {
+        zz.setAsymptoticProblem(true);
+      }
+      
       zz.calculateError();
 
     } catch (Exception e) {
@@ -121,24 +126,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     }
   }
 
-  /**
-   * Adds the initial notch of a LEFM Crack Propagation analysis.
-   *
-   * @author Gabriela Fonseca
-   */
-  public void addInitialNotch() {
 
-    Model model = this.getGlobalLocalDataManager().getGlobalModel();
-    NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(this.getInitialFirstPoint(), this.getInitialSecondPoint(), "D0", model, this.getInitialFirstTheta(),
-        this.getInitialSecondTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement(), this.isSubdivisionIntegration(),
-        this.isGeometricalEnrichment(), this.getEnrichmentRadius(), this.isOnlyODenrichments());
-
-    ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(firstCrack);
-    ((GFemModel) model).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
-
-    firstCrack.setAdaptiveLocalModel(false);
-    firstCrack.buildNotch();
-  }
 
   @Override
   public void setUpGlobalProblem() {
@@ -151,6 +139,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       for (Element element : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
         ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
+        ((GFemElement) element).setMode(this.getMode());
       }
     }
     manageGlobalListening();

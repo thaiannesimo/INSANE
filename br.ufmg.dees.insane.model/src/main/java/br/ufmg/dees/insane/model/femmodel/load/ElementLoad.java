@@ -80,6 +80,20 @@ public abstract class ElementLoad implements java.io.Serializable {
       pointLoads.add(pl);
     }
   }
+  
+  /**
+   * Used in the asymptotic problem (local problem)
+   * @author Gabriela Fonseca
+   * @param points
+   */
+  public ElementLoad(ArrayList<PointLoad> points) {
+    pointLoads = new ArrayList<PointLoad>();
+    ListIterator<PointLoad> pls = points.listIterator();
+    while (pls.hasNext()) {
+      PointLoad pl = new PointLoad(pls.next());
+      pointLoads.add(pl);
+    }
+  }
 
   /**
    * Returns the number of loads of this ElementLoad.
@@ -173,5 +187,15 @@ public abstract class ElementLoad implements java.io.Serializable {
     }
     return elmValue;
   }
+
+  public Shape getFunction() {
+    return function;
+  }
+
+  public void setFunction(Shape function) {
+    this.function = function;
+  }
+
+
 
 }

@@ -95,9 +95,14 @@ public class GFemModel extends FemModel {
   private int sizeOfGlobalXu;
   
   /**
-   * True to estimate the error in energt norm /GMF.
+   * True to estimate the error in energy norm /GMF.
    */
   private boolean energyNormErrorEstimation;
+  
+  /**
+   * True for the asymptotic problem GMF
+   */
+  private boolean asymptoticProblem;
   
   
 
@@ -194,6 +199,22 @@ public class GFemModel extends FemModel {
     while (j.hasNext()) {
       GFemElement elem = (GFemElement) j.next();
       elem.initErrorZZBD();
+    }
+
+    // Verificar se � necess�rio na integra��o da Bruna para o erro:
+
+    // // initializing data manager for numerical integration
+    // if(this.getNumericalIntegrationDataManager() != null){
+    // this.getNumericalIntegrationDataManager().init();
+    // }
+  }
+  
+  public void clearErrorZZBD() {
+
+    ListIterator<Element> j = this.getElementsList().listIterator();
+    while (j.hasNext()) {
+      GFemElement elem = (GFemElement) j.next();
+      elem.clearErrorZZBD();
     }
 
     // Verificar se � necess�rio na integra��o da Bruna para o erro:
@@ -559,6 +580,14 @@ public class GFemModel extends FemModel {
 
   public void setCrackErrorEstimation(ArrayList<CrackErrorEstimation> crackErrorEstimation) {
     this.crackErrorEstimation = crackErrorEstimation;
+  }
+
+  public boolean isAsymptoticProblem() {
+    return asymptoticProblem;
+  }
+
+  public void setAsymptoticProblem(boolean asymptoticProblem) {
+    this.asymptoticProblem = asymptoticProblem;
   }
 
 

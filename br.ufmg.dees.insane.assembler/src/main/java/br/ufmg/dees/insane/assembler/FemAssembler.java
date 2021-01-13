@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.model.femmodel.load.ElementVolumeTemperatureVariation
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -1392,6 +1393,10 @@ public class FemAssembler implements Assembler, Serializable {
       }
       node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
     }
+    
+//    GMF BEGIN
+    if( !((GFemModel) this.getModel()).isAsymptoticProblem()) { 
+//      GMF END
     Iterator<Element> iteratorElm = this.getModel().getElementsList().iterator();
     while (iteratorElm.hasNext()) {
       Element elm = iteratorElm.next();
@@ -1411,6 +1416,8 @@ public class FemAssembler implements Assembler, Serializable {
         ElementNode elmNode = iteratorElmNode.next();
         elmNode.getElementNodeValues().remove(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE);
       }
+    }
+    
     }
   }
 

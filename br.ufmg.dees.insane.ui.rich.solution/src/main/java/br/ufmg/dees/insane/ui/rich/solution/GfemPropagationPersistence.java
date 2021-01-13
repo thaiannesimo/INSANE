@@ -15,7 +15,7 @@ public class GfemPropagationPersistence {
   static String glsmType = "GfemCrackPropagation";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\ArquivoEntrada";
+  static final String ROOT_PATH = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -70,6 +70,10 @@ public class GfemPropagationPersistence {
 
     // PROBLEMA ASSINTÓTICO:
     simulationManager.setImposeAsymptoticSolution(true);
+    simulationManager.setMode(1);
+    if (simulationManager.isImposeAsymptoticSolution()) {
+      System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
+    }
 
   }
 
