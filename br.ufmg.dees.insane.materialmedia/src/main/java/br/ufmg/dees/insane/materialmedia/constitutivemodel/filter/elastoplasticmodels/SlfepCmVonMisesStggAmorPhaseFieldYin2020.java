@@ -68,11 +68,13 @@ public class SlfepCmVonMisesStggAmorPhaseFieldYin2020 extends SlfepCmVonMises im
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, e);
     Tensor totalStrainTensor = new Tensor(2);
     totalStrainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-    Tensor elasticStrainTensor = totalStrainTensor.sub3(plasticStrain);
+    Tensor elasticStrainTensor = totalStrainTensor.sub3(plasticStrain);//pode chamar o hash map
     IVector elasticStrainVector = new IVector(3);
-    elasticStrainVector.setElement(0, elasticStrainTensor.getElement(0, 0)); //doubt
+    IMatrix elasticStrainMatrix = elasticStrainTensor.getTensor();
+    elasticStrainVector = am.getActiveDualInternalVariablesVector(elasticStrainMatrix);
+    /*elasticStrainVector.setElement(0, elasticStrainTensor.getElement(0, 0)); //doubt
     elasticStrainVector.setElement(1, elasticStrainTensor.getElement(1,1));
-    elasticStrainVector.setElement(2, 2.0 * elasticStrainTensor.getElement(1,0));
+    elasticStrainVector.setElement(2, 2.0 * elasticStrainTensor.getElement(1,0));*/
     
     //Calculating the strain tensor
     //Tensor c = this.mountTensorCt(am, mat, cv);
@@ -118,7 +120,7 @@ public class SlfepCmVonMisesStggAmorPhaseFieldYin2020 extends SlfepCmVonMises im
     sigma.add(idTensor.scale2(k * this.heaviside(tr) * tr));
     sigma.scale(g.getFunctionValue(phi));
     sigma.add(idTensor.scale2(k * this.heaviside(-1 * tr) * tr));   
-    cv.put(SlfepCmVonMisesStggAmorPhaseFieldYin2020.SIGMA_DEVIATORIC, sigma);
+    cv.put(SlfepCmVonMisesStggAmorPhaseFieldYin2020.SIGMA_DEVIATORIC, sigma);//mudar para sigma apenas no lugar do deviatoric
 
     return sigma;
   }
