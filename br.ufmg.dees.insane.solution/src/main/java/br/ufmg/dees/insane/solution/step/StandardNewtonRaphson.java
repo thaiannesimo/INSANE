@@ -155,6 +155,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       } else {
         this.cuu = assembler.getIncrementalCuu();
       }
+      
+      double scn = cuu.getScaledConditionNumberMatrixByEigenValues();
+      this.setConditionNumber(scn);
 
        this.getXPXQ();
 //      this.getXPandXQ();
@@ -195,8 +198,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
         // Computing condition number in G/XFEM Analysis
 
-        double scn = cuu.getScaledConditionNumberMatrixByEigenValues();
-        this.setConditionNumber(scn);
+//        double scn = cuu.getScaledConditionNumberMatrixByEigenValues();
+//        this.setConditionNumber(scn);
         return;
       }
     }
