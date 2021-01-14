@@ -23,8 +23,14 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   private IMatrix cuuFi;
   private boolean convResultFi;
   private boolean bothConvergence;
+  private double globalTolerance;
 
-  /**
+
+  public PhaseFieldStandardNewtonRaphsonStaggeredSolver() {
+	  this.globalTolerance = -1;
+  }
+
+/**
    * This method initializes the variables that will be used in execute method.
    */
   private void init() {
@@ -46,6 +52,10 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     solverAdapter.initIterationSolverVariables();
 
     stepCount++;
+    
+    if (globalTolerance == -1) {
+    	globalTolerance = tolerance;    	
+    }
   }
   
   /**
@@ -169,7 +179,6 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     this.setPredictorState();
     currentGlobalIteration = 1;
     for (int i = 0; i < numMaxIterations; i++) {
-      System.out.println("Current Global Iteration = " + currentGlobalIteration);
       this.convergeDisplacements();
       if (currentIteration >= numMaxIterations) {
         break;
@@ -219,7 +228,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * Sets the global convergence.
    */
   public void setBothConvergence() {
-    Convergence conv = new Convergence(tolerance);
+    Convergence conv = new Convergence(globalTolerance);
     if (convType == FORCE) {
       bothConvergence = conv.checkConvergence(q, r);
     } else if (convType == DISPLACEMENT) {
@@ -229,6 +238,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     } else {
       bothConvergence = false;
     }
+    System.out.println("Current Global Iteration = " + currentGlobalIteration + ", GlobalError = " + conv.getError());
   }
 
   /**
@@ -277,5 +287,21 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    */
   public IVector getInitialXFi() {
     return initialXFi;
+  }
+  
+  /**
+   * The global tolerance.
+   * @return A double with the global tolerance value.
+   */
+  public double getGlobalTolerance() {
+	return globalTolerance;
+  }
+  
+  /**
+   * Sets the global tolerance.
+   * @param globalTolerance Global tolerance value.
+   */
+  public void setGlobalTolerance(double globalTolerance) {
+	this.globalTolerance = globalTolerance;
   }
 }

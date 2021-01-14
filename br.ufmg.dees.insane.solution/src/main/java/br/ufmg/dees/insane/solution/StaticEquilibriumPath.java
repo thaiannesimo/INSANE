@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.solution;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
@@ -45,6 +47,7 @@ import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.DiscreteCrackFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -52,8 +55,6 @@ import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
-
-import java.util.HashMap;
 
 /**
  * A class defining a Static Equilibrium Path.
@@ -134,7 +135,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     this.step.setConstantLoad(this.getAssembler().setConstantLoad());
 
     do {
-      if (step.getAssembler() instanceof XFemAssembler) {
+      if (step.getAssembler() instanceof XFemAssembler || step.getAssembler() instanceof DiscreteCrackFemAssembler) {//here i also need to include my new assembler
         this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
         this.step.setConstantLoad(this.getAssembler().setConstantLoad());
       } else if (step.getAssembler() instanceof GFemAssembler) {
@@ -145,7 +146,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
       }
 
       System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
-      if(this.getCurrentStep() == 25) {
+      if(this.getCurrentStep() == 8) {
         System.out.println("Get into here!");
       }
 

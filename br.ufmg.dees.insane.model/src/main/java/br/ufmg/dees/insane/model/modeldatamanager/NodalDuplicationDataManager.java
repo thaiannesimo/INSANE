@@ -26,15 +26,20 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.ListIterator;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 
 
@@ -43,7 +48,12 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   /**
    * Limit that defines if there is nodal duplication or not.
    */
-  private double limitCrack = 0.01;
+  private double limitCrack = 0.02;
+  
+  /**
+ * This boolean reports whether a node is restricted or not.
+ */
+boolean restrainedNode = false;
   
   /**
    * List of extra nodes originated of the nodal duplication.
@@ -61,6 +71,10 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     this.setModel(model);
   }
   
+  public boolean once = true;
+  public boolean once2 = true;
+  public boolean once3 = false;
+  
   
 
   /**
@@ -70,45 +84,73 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 
   }
 
-  @Override
+@Override
   public void compute() throws Exception {
     //finding the elements that a specific node belong
     //list of all nodes of the model in the end of a step
     ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
     while (nodeList.hasNext()) {
+      this.setRestrainedNode(false);
       Node referenceNode = nodeList.next();
-      String referenceNodeLabel = referenceNode.getLabel();
-      //getting the phase field value associated with the reference node
-      double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
-      // this boolean marks that the reference node was not duplicated yet
-      boolean nodeDuplicated = false;
-      //possible new node (if the duplication is needed)
-      ElementNode newElementNode = new ElementNode();
-      // if the limit crack is reached, it starts the nodal duplication
-      if (phaseField >= this.getLimitCrack()) {
-        ListIterator<Element> referenceElementList = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_LIST).listIterator();
-         while (referenceElementList.hasNext()) {
-           // elements that contain the reference node
-           Element currentElm = referenceElementList.next();
-           IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
-           //the elements which are on the left of the reference node do not suffer modifications
-           //the elements which are on the left now has a new node in his incidence that replaces the reference node
-             if(barycenter.getX() > referenceNode.getX()) { //pensar no caso de baricentro negativo (acho que não preciso me preocupar com isso --> o x mais a direita sempre é o maior, independentemente de sinal)
-             int i = this.getIncidencePosition(currentElm, referenceNode);
-             if (nodeDuplicated == false) {
-               //it informs that this node has already been duplicated
-               nodeDuplicated = true;
-               ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
-               newElementNode = this.duplicator(currentNode);
-               currentElm.getIncidence().set(i, newElementNode);
-               this.getExtraNodeList().add(newElementNode.getNode());
-             } else if (nodeDuplicated == true) {
-               /*if another element contains the reference node and its barycenter is on the right, 
-                * this element must use the same duplicated node as the the other element in same situation*/
-               currentElm.getIncidence().set(i, newElementNode);
+      //checking for nodal restriction (Restrained nodes must not be duplicated)
+      ArrayList<Boolean> nodeRestrains = referenceNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
+      for (int index = 0; index < nodeRestrains.size(); index++) {
+          boolean restrain = nodeRestrains.get(index);
+          if (restrain == true) {
+        	  this.setRestrainedNode(true);
+          }
+      }
+      if(this.isRestrainedNode() == false) {
+    	  String referenceNodeLabel = referenceNode.getLabel();
+          //getting the phase field value associated with the reference node
+          double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+          // this boolean marks that the reference node was not duplicated yet
+          boolean nodeDuplicated = false;
+          //possible new node (if the duplication is needed)
+          ElementNode newElementNode = new ElementNode();
+          // if the limit crack is reached, it starts the nodal duplication
+          //if (phaseField >= this.getLimitCrack() && referenceNodeLabel.equals("2") && once) { //copiar o if e alterar o label do nó
+          if (phaseField >= this.getLimitCrack() && !referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0)) {
+        	  BooleanPointValues isCloned = new BooleanPointValues();
+        	  isCloned.addPointValue(true);
+        	  referenceNode.setNodeValues(Node.IS_CLONED, isCloned);
+        	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_LIST);
+        	  ArrayList<Element> referenceElementListUpdated = new ArrayList<Element>();
+              ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
+             while (referenceElementListIterator.hasNext()) {
+               // elements that contain the reference node
+               Element currentElm = referenceElementListIterator.next();
+               IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
+               //the elements which are on the left of the reference node do not suffer modifications
+               //the elements which are on the left now has a new node in his incidence that replaces the reference node
+                 if(barycenter.getX() > referenceNode.getX()) { 
+                int i = this.getIncidencePosition(currentElm, referenceNode);
+                 if (nodeDuplicated == false) {
+                   //it informs that this node has already been duplicated
+                   nodeDuplicated = true;
+                   ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
+                   newElementNode = this.duplicator(currentNode);
+                   System.out.println("Reference node - Label: " + currentNode.getLabel() + "; Code: " +  currentNode.getNode());
+                   System.out.println("New node - Label: " +  newElementNode.getLabel() + "; Code: " + newElementNode.getNode());
+                   //updating incidence
+                   currentElm.getIncidence().set(i, newElementNode);
+                   //setting global indexes
+                   currentElm.setElementGlobalIndexes();
+                   this.getExtraNodeList().add(newElementNode.getNode());
+                 } else if (nodeDuplicated == true) {
+                   /*if another element contains the reference node and its barycenter is on the right, 
+                    * this element must use the same duplicated node as the the other element in same situation*/
+                   currentElm.getIncidence().set(i, newElementNode);
+                 }
+               }
+                 else {
+                	 referenceElementListUpdated.add(currentElm);
+                 }
              }
-           }
-         }
+             //updating the element list of a the new node
+             this.newNodeElementList(referenceElementList, referenceElementListUpdated, newElementNode.getNode());
+             referenceNode.setNodeValues(Node.ELEMENTS_LIST, referenceElementListUpdated);             
+          }
       }
     }
     this.newNodeList();
@@ -121,14 +163,110 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   public ElementNode duplicator(ElementNode elementNode) throws CloneNotSupportedException{
     Node newNode = new Node();
     ElementNode newElementNode = new ElementNode();
-    newNode.setPoint(elementNode.getNode().getPoint());
+    IPoint3d newIPoint3d = new IPoint3d(elementNode.getNode().getPoint().getX(), elementNode.getNode().getPoint().getY(), elementNode.getNode().getPoint().getZ());
+    newNode.setPoint(newIPoint3d);
     int newNodeIdentifier = this.getModel().getNodesList().size() + this.getExtraNodeList().size() + 1;
     String newNodeLabel = Integer.toString(newNodeIdentifier);
     newNode.setLabel(newNodeLabel);
-    newNode.setNodeValues((HashMap<String, Object>) elementNode.getNode().getNodeValues().clone());
+    //newNode.setNodeValues((HashMap<String, Object>) elementNode.getNode().getNodeValues().clone());
     newElementNode.setNode(newNode);
-    newElementNode.setElementNodeValues((HashMap<String, Object>) elementNode.getElementNodeValues().clone());
+    newElementNode.setElementNodeValues((HashMap<String, Object>) elementNode.getElementNodeValues().clone()); //is it necessary to clone map for map? like the node values?
     newElementNode.setDofLables(elementNode.getDofLables());
+    newElementNode.setGlobalDofIndexes(elementNode.getGlobalDofIndexes());
+    BooleanPointValues isCloned = new BooleanPointValues();
+    isCloned.addPointValue(true);
+    newElementNode.getNode().setNodeValues(Node.IS_CLONED, isCloned);
+    //Cloning the traditional hash maps of a node
+    if((PointValues) elementNode.getNode().getNodeValues(Node.DOF_LABELS) != null) {
+    	PointValues dofLabels = new StringPointValues((StringPointValues) elementNode.getNode().getNodeValues(Node.DOF_LABELS));
+    	newElementNode.getNode().setNodeValues(Node.DOF_LABELS, dofLabels);
+    }
+    if((BooleanPointValues) elementNode.getNode().getNodeValues(Node.RESTRAINTS) != null) {
+    	BooleanPointValues restraints = new BooleanPointValues((BooleanPointValues) elementNode.getNode().getNodeValues(Node.RESTRAINTS));
+    	newElementNode.getNode().setNodeValues(Node.RESTRAINTS, restraints);
+    }
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.COEFFICIENTS_C) != null) {
+    	DoublePointValues stiffness = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.COEFFICIENTS_C));
+    	newElementNode.getNode().setNodeValues(Node.COEFFICIENTS_C, stiffness);
+    }
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.STATE_VARIABLE) != null) {
+    	DoublePointValues stateVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.STATE_VARIABLE));
+        newElementNode.getNode().setNodeValues(Node.STATE_VARIABLE, stateVar);
+    }
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.PRE_STATE_VARIABLE) != null) {
+        DoublePointValues preStateVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.PRE_STATE_VARIABLE));
+        newElementNode.getNode().setNodeValues(Node.PRE_STATE_VARIABLE, preStateVar);
+    }
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.DERIVED_STATE_VARIABLE) != null) {
+        DoublePointValues derivedStateVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.DERIVED_STATE_VARIABLE));
+        newElementNode.getNode().setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
+    } 
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE) != null) {
+        DoublePointValues secondDerivedStateVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE));
+        newElementNode.getNode().setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
+    } 
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.UNKNOWN_DUAL_VARIABLE) != null) {
+        DoublePointValues unknowDualVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.UNKNOWN_DUAL_VARIABLE));
+        newElementNode.getNode().setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
+    } 
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.DUAL_VARIABLE) != null) {
+        DoublePointValues dualVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.DUAL_VARIABLE));
+        newElementNode.getNode().setNodeValues(Node.DUAL_VARIABLE, dualVar);
+    } 
+    if((IntPointValues) elementNode.getNode().getNodeValues(Node.EQUATIONS) != null) {
+        IntPointValues equations = new IntPointValues((IntPointValues) elementNode.getNode().getNodeValues(Node.EQUATIONS));
+        newElementNode.getNode().setNodeValues(Node.EQUATIONS, equations);
+    }
+    //others maps
+    BooleanPointValues dualRestraints = (BooleanPointValues) elementNode.getNode().getNodeValues(Node.DUAL_VARIABLE_RESTRAINT);
+    newElementNode.getNode().setNodeValues(Node.DUAL_VARIABLE_RESTRAINT, dualRestraints);
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE) != null) {
+        DoublePointValues preDerivedStateVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE));
+        newElementNode.getNode().setNodeValues(Node.PRE_DERIVED_STATE_VARIABLE, preDerivedStateVar);
+    }
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.PRE_DUAL_VARIABLE) != null) {
+    	DoublePointValues preDualVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.PRE_DUAL_VARIABLE));
+        newElementNode.getNode().setNodeValues(Node.PRE_DUAL_VARIABLE, preDualVar);
+    }
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.COEFFICIENTS_A) != null) {
+    	DoublePointValues a = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.COEFFICIENTS_A));
+        newElementNode.getNode().setNodeValues(Node.COEFFICIENTS_A, a);
+    }
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.COEFFICIENTS_B) != null) {
+    	DoublePointValues b = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.COEFFICIENTS_B));
+        newElementNode.getNode().setNodeValues(Node.COEFFICIENTS_B, b);
+    }
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.ENRICHMENT_TYPE) != null) {
+    	DoublePointValues enrichmentType = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.ENRICHMENT_TYPE));
+        newElementNode.getNode().setNodeValues(Node.ENRICHMENT_TYPE, enrichmentType);
+    }
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.SCALING_FACTOR) != null) {
+    	DoublePointValues scalingFactor = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.SCALING_FACTOR));
+        newElementNode.getNode().setNodeValues(Node.SCALING_FACTOR, scalingFactor);
+    }
+    if((StringPointValues) elementNode.getNode().getNodeValues(Node.LOCAL_ENRICHER) != null) {
+    	StringPointValues localEnricher = new StringPointValues((StringPointValues) elementNode.getNode().getNodeValues(Node.LOCAL_ENRICHER));
+        newElementNode.getNode().setNodeValues(Node.LOCAL_ENRICHER, localEnricher);
+    }
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.MFREE_NODAL_STRAINS) != null) {
+    	DoublePointValues mfreeNodalStrains = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.MFREE_NODAL_STRAINS));
+        newElementNode.getNode().setNodeValues(Node.MFREE_NODAL_STRAINS, mfreeNodalStrains);
+    }
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.MFREE_NODAL_STRESSES) != null) {
+    	DoublePointValues mfreeNodalStresses = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.MFREE_NODAL_STRESSES));
+        newElementNode.getNode().setNodeValues(Node.MFREE_NODAL_STRESSES, mfreeNodalStresses);
+    }
+    // Creating the additional keys from Phase-field problems
+    BooleanPointValues additionalRestrains = new BooleanPointValues((BooleanPointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_RESTRAINTS));
+    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_RESTRAINTS, additionalRestrains);
+    DoublePointValues additionalPreStateVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE));
+    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, additionalPreStateVar);
+ 	DoublePointValues additionalStateVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE));
+    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, additionalStateVar);
+    StringPointValues additionalDofLabels = new StringPointValues((StringPointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_DOF_LABELS));
+    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_DOF_LABELS, additionalDofLabels);
+    IntPointValues additionalEquations = new IntPointValues((IntPointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_EQUATIONS));
+    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_EQUATIONS,  additionalEquations);
     return newElementNode;
   }
   
@@ -163,7 +301,25 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       Node currrentNewNode = newNodeList.next();
       this.getModel().getNodesList().add(currrentNewNode);
     }
-    this.setExtraNodeList(new ArrayList<Node>());;
+    this.setExtraNodeList(new ArrayList<Node>());
+  }
+  
+  /** This method is responsible to feel the map ELEMENT_LIST of the new node
+ * @param referenceElementList original element list related with the reference node BEFORE the duplication
+ * @param referenceElementListUpdated updated element list related with the reference node AFTER the duplication
+ * @param newNode the new node from the nodal duplication process
+ */
+public void newNodeElementList(ArrayList<Element> referenceElementList, ArrayList<Element> referenceElementListUpdated, Node newNode) {
+	  ArrayList<Element> newNodeElementList = new ArrayList<Element>();
+	  ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
+	  while (referenceElementListIterator.hasNext()) {
+          // elements that contain the reference node
+          Element currentElm = referenceElementListIterator.next();
+          if(referenceElementListUpdated.contains(currentElm) == false) {
+        	  newNodeElementList.add(currentElm);
+          }
+	  }
+	  newNode.setNodeValues(Node.ELEMENTS_LIST, newNodeElementList);
   }
   
   public double getLimitCrack() {
@@ -182,5 +338,14 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     this.extraNodeList = nodeList;
   }
 
+public boolean isRestrainedNode() {
+	return restrainedNode;
+}
+
+public void setRestrainedNode(boolean restrainedNode) {
+	this.restrainedNode = restrainedNode;
+}
+
+  
   
 }
