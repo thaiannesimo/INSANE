@@ -42,7 +42,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   /** A list with all the last crack tip points. */
   private ArrayList<IPoint3d> listOfLastPoints = new ArrayList<IPoint3d>();
 
-  /** A list with all the first crack tip angles. */
   private ArrayList<Double> listOfFirstAngles = new ArrayList<Double>();
 
   /** A list with all the last crack tip angle. */
@@ -119,7 +118,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (stepNumber == 0) {
 
           this.solveGlobalProblem();
-//           sendMessage();
+          // sendMessage();
 
         }
 
@@ -175,7 +174,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-//     sendMessage();
+    // sendMessage();
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
@@ -212,7 +211,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE LOCAL PROBLEM
       this.solveLocalProblem();
-//       sendMessage();
+      // sendMessage();
 
       // Calculates the Stress Intensity Factors for the current Global-Local
       // Cycle
@@ -222,7 +221,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE ENRICHED GLOBAL PROBLEM
       this.solveEnrichedGlobalProblem();
-//       sendMessage();
+      // sendMessage();
 
       // Updates the last values of kI (for convergence analysis):
       double kICurrentCycle = 0.0;
@@ -296,10 +295,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       globalSolution.execute();
 
-//       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+      // globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       this.calculateGlobalProblemError();
-
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -321,11 +319,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
 
-    if(this.lins2019) {
+    if (this.lins2019) {
       localModel.setAsymptoticProblem(true);
     }
-    
-        localAssembler.setModel(localModel);
+
+    localAssembler.setModel(localModel);
 
     localSolution.setAssembler(localAssembler);
 
@@ -335,7 +333,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     try {
 
       localSolution.execute();
-       localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
+      localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = localAssembler.getXu();
       // System.out.println("\nDisplacements: \n" + displacements);
@@ -377,37 +375,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       e.printStackTrace();
     }
 
-     globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+    globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
     this.calculateEnrichedGlobalProblemError();
-
-    // // TRIGGERS THE ERROR CALCULATION:
-    // ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel,
-    // 201);
-    // zz.setEnrichedGlobalProblem(true);
-    //
-    // // Busco a trinca existente no problema local:
-    // // Por enquanto, apenas 1 segmento
-    // CrackErrorEstimation crackEnrGlobalProblem = new
-    // CrackErrorEstimation(((GFemModel)
-    // this.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().get(0),
-    // globalModel);
-    // zz.setCrackInEnrichedGlobalProblem(crackEnrGlobalProblem);
-    //
-    // ArrayList<CrackErrorEstimation> crackslist = new
-    // ArrayList<CrackErrorEstimation>();
-    // crackslist.add(crackEnrGlobalProblem);
-    // ((GFemModel) globalModel).setCrackErrorEstimation(crackslist);
-    //
-    // try {
-    // zz.calculateError();
-    // } catch (Exception e) {
-    // // TODO Auto-generated catch block
-    // e.printStackTrace();
-    // }
-    //
-    // IVector displacements = globalAssembler.getXu();
-    // System.out.println("\nDisplacements: \n" + displacements);
 
   }
 
@@ -888,12 +858,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
 
     ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
-    
+
     try {
-      
-      
+
       zz.calculateError();
-     
+
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -922,15 +891,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   public void calculateEnrichedGlobalProblemError() {
 
     GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
-    
-//    Limpar os dados do erro que vêm do global inicial: dofs nos nós, enriquecimento. Voltar tudo do initError
 
     // Busco a trinca existente no problema local:
     // Por enquanto, apenas 1 segmento
     CrackErrorEstimation crackEnrGlobalProblem = new CrackErrorEstimation(((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().get(0),
         globalModel);
 
-    // Adiciono no modelo
+    // Adiciono no modelo global enriquecido
     ArrayList<CrackErrorEstimation> crackslist = new ArrayList<CrackErrorEstimation>();
     crackslist.add(crackEnrGlobalProblem);
     ((GFemModel) globalModel).setCrackErrorEstimation(crackslist);
@@ -942,11 +909,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     zz.setCrackInEnrichedGlobalProblem(crackEnrGlobalProblem);
 
     try {
-      
-      if(this.isLins2019()) {
+
+      if (this.isLins2019()) {
         zz.setAsymptoticProblem(true);
       }
-      
+
       zz.calculateError();
     } catch (Exception e) {
       e.printStackTrace();

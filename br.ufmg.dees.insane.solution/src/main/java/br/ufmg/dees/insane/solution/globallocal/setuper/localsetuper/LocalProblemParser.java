@@ -401,6 +401,8 @@ public class LocalProblemParser {
         dualVariables.add(elLoad);
 
         element.setElementValues(Element.LINE_DUAL_VARIABLE, dualVariables);
+        int[] integrationOrderCrack = { 8, 8, 0 };
+        ((ParametricElement) element).setIntegrationOrder(integrationOrderCrack);
         }
         
        

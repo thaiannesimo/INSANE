@@ -209,20 +209,18 @@ public class GFemModel extends FemModel {
     // }
   }
   
-  public void clearErrorZZBD() {
+  /**
+   * Erases the degrees of freedom associated to the error calculation.
+   * @author Gabriela Fonseca
+   */
+  public void clearErrorDofsZZBD() {
 
     ListIterator<Element> j = this.getElementsList().listIterator();
     while (j.hasNext()) {
       GFemElement elem = (GFemElement) j.next();
-      elem.clearErrorZZBD();
+      elem.clearErrorDofsZZBD();
     }
 
-    // Verificar se � necess�rio na integra��o da Bruna para o erro:
-
-    // // initializing data manager for numerical integration
-    // if(this.getNumericalIntegrationDataManager() != null){
-    // this.getNumericalIntegrationDataManager().init();
-    // }
   }
 
   @Override

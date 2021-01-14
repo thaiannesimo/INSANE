@@ -166,26 +166,24 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean stableGlobalLocalEnrichment;
 
   protected boolean irregularMesh;
-  
+
   protected boolean imposeAsymptoticSolution;
-  
+
   protected boolean transferRecovSolution;
-  
+
   protected boolean geometricalEnrichment;
-  
+
   protected double enrichmentRadius;
-  
+
   protected boolean onlyODenrichments;
-  
+
   protected boolean lins2019;
-  
+
   protected boolean gfemAnalysis;
-  
+
   protected int mode;
-  
-  
 
-
+  protected boolean removeCrackFunctionsEnrGlProblem;
 
   // END GMF - Crack Propagation
 
@@ -275,7 +273,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem.class.getSimpleName())) {
       globalSetuper = new GlobalSetuperGfem();
-//       globalAssembler = new GFemAssembler();
+      // globalAssembler = new GFemAssembler();
       globalAssembler = new GFemAssemblerSparse();
 
     }
@@ -290,7 +288,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     if (locSetuperType.equals(LocalSetuperGfem.class.getSimpleName())) {
       localSetuper = new LocalSetuperGfem();
       localAssembler = new GFemAssemblerSparse();
-//      localAssembler = new GFemAssembler();
+      // localAssembler = new GFemAssembler();
     }
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem2.class.getSimpleName())) {
@@ -881,5 +879,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   public void setMode(int mode) {
     this.mode = mode;
   }
+
+  public boolean isRemoveCrackFunctionsEnrGlProblem() {
+    return removeCrackFunctionsEnrGlProblem;
+  }
+
+  public void setRemoveCrackFunctionsEnrGlProblem(boolean removeCrackFunctionsEnrGlProblem) {
+    this.removeCrackFunctionsEnrGlProblem = removeCrackFunctionsEnrGlProblem;
+  }
+
 
 } // end class

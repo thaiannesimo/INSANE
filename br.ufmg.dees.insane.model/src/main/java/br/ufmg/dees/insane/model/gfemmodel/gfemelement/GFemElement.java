@@ -767,12 +767,20 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Initializes the element for the ZZ-BD error estimator.
+   * Erases the degrees of freedom associated to the error calculation.
    * 
    * @author Gabriela Fonseca
    */
-  public void clearErrorZZBD() {
-    this.clearDofLabelsErrorZZBD();
+  public void clearErrorDofsZZBD() {
+    ListIterator<ElementNode> nodes = this.elm.getIncidence().listIterator();
+
+    while (nodes.hasNext()) {
+
+      ElementNode node = nodes.next();
+      node.clearErrorDofsZZBD();
+
+    }
+    ;
   }
 
   /**
@@ -1130,24 +1138,6 @@ public class GFemElement extends ParametricElement {
         }
       }
       i++;
-    }
-  }
-
-  /**
-   * Sets the DOF labels for the ZZ-BD error estimator.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public void clearDofLabelsErrorZZBD() {
-
-    ListIterator<ElementNode> nodes = this.elm.getIncidence().listIterator();
-
-
-    while (nodes.hasNext()) {
-
-      ElementNode node = nodes.next();
-      node.clearErrorZZBD();
-
     }
   }
 

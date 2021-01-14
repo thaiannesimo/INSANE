@@ -81,7 +81,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // ASYMPTOTIC PROBLEM
 
     simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(1);
+    simulationManager.setMode(3);
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
     }
@@ -243,13 +243,20 @@ public class GlobalLocalCrackPropagationPersistence {
     boolean onlyOD = true;
     this.simulationManager.setOnlyODenrichments(onlyOD);
 
-    // Only OD enrichments
+    // Lins 2019
     boolean lins2019 = true;
     this.simulationManager.setLins2019(lins2019);
 
-    // Only OD enrichments
+    // GFEM Analysis
     boolean gfemAnalysis = false;
     this.simulationManager.setGfemAnalysis(gfemAnalysis);
+    
+    
+ // Remove the crack enrichments functions in the enrichedGlobalProblem
+    boolean removeCrackEnr = true;
+    System.out.println("Trinca apenas no global inicial = " + removeCrackEnr);
+    this.simulationManager.setRemoveCrackFunctionsEnrGlProblem(removeCrackEnr);
+
 
   } // end setUp
 

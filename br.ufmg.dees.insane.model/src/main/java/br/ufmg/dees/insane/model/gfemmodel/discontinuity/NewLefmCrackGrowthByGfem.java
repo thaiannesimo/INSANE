@@ -1102,12 +1102,46 @@ public class NewLefmCrackGrowthByGfem {
               if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
                 if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
                   nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
-                }
-              }
 
+                  
+//                  Changing the integration order
+                  ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
+
+                  for (Element cloudElement : cloud) {
+
+                    if (!this.elemDiscontinuity.contains(cloudElement)) {
+                      this.elemDiscontinuity.add(cloudElement);
+
+                      if (!this.isSubdivisionIntegration()) {
+                        int[] integrationOrder = { 8, 8, 0 };
+                        ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+
+                      } else {
+                        int[] integrationOrder = { 4, 4, 0 };
+
+                        if (cloudElement.isFullyDivided()) {
+                          integrationOrder[0] = 12;
+                          integrationOrder[1] = 12;
+                        }
+                        if (cloudElement.isCrackTipInside()) {
+                          integrationOrder[0] = 24;
+                          integrationOrder[1] = 24;
+                        }
+                        ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+
+                      }
+
+                    }
+
+                  }
+
+                }
+
+              }
             }
 
           }
+
         }
 
         if (x >= xEsq && x <= xDir) {
@@ -1115,6 +1149,36 @@ public class NewLefmCrackGrowthByGfem {
 
             if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
               nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
+              
+//              Changing the integration order
+              ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
+
+              for (Element cloudElement : cloud) {
+
+                if (!this.elemDiscontinuity.contains(cloudElement)) {
+                  this.elemDiscontinuity.add(cloudElement);
+                  
+                  if (!this.isSubdivisionIntegration()) {
+                    int[] integrationOrder = { 8, 8, 0 };
+                    ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+
+                  } else {
+                    int[] integrationOrder = { 4, 4, 0 };
+
+                    if (cloudElement.isFullyDivided()) {
+                      integrationOrder[0] = 12;
+                      integrationOrder[1] = 12;
+                    }
+                    if (cloudElement.isCrackTipInside()) {
+                      integrationOrder[0] = 24;
+                      integrationOrder[1] = 24;
+                    }
+                    ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+
+                  }
+                }
+
+              }
             }
 
           }
@@ -1126,6 +1190,10 @@ public class NewLefmCrackGrowthByGfem {
       this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);
 
       for (Element element : this.elemDiscontinuity) {
+
+        // Acho que essa linha é necessária apenas para usar corretamente a
+        // função
+        // de Heaviside 14-01-21
         ((GFemElement) element).getListOfCracks().add(this);
 
       }
@@ -3347,6 +3415,29 @@ public class NewLefmCrackGrowthByGfem {
     double diameter = Math.sqrt(area);
 
     return diameter;
+  }
+
+  /**
+   * Given a model and a node, returns the node cloud (all the elements that
+   * contain this node).
+   * 
+   * @author Humberto Monteiro
+   * @param node Some node.
+   * @param model A model.
+   * @return A list with the cloud elements.
+   */
+  public ArrayList<Element> getNodeCloud(Node node, Model model) {
+    ArrayList<Element> cloud = new ArrayList<Element>();
+    for (Element element : model.getElementsList()) {
+      for (ElementNode elementNode : element.getIncidence()) {
+        // Comparing the node coordinates instead of the labels
+        IPoint3d nodeCoords = elementNode.getNode().getPoint();
+        if (node.getPoint().equals(nodeCoords)) {
+          cloud.add(element);
+        }
+      }
+    }
+    return cloud;
   }
 
   // ## BEGIN GETTERS AND SETTERS #

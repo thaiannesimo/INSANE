@@ -587,12 +587,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
   }
 
   /**
-   * The method clears the unknown variables of the node for error calculation
-   * by the ZZ-BD error estimator.
+   * Erases the degrees of freedom associated to the error calculation.
    * 
    * @author Gabriela Fonseca
    */
-  public void clearErrorZZBD() {
+  public void clearErrorDofsZZBD() {
     StringPointValues dofLabelsError = new StringPointValues();
 
     this.setNodeValues(DOF_LABELS_ERROR, dofLabelsError);

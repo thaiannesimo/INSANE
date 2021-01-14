@@ -44,6 +44,10 @@ import java.util.TreeSet;
 /**
  * @author notebook
  */
+/**
+ * @author Gabriela Fonseca
+ *
+ */
 public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   // BEGIN ATTRIBUTES
@@ -156,10 +160,12 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     this.setSparseDsError();
   }
 
-  public void clearErrorEnrichedGlobalProblem() {
-    ((GFemModel) this.getModel()).clearErrorZZBD();
-    // this.numberEquationsErrorZZBD();
-    // this.setSparseDsError();
+  /**
+   * Erases the degrees of freedom associated to the error calculation.
+   * @author Gabriela Fonseca
+   */
+  public void clearErrorDOFSEnrichedGlobalProblem() {
+    ((GFemModel) this.getModel()).clearErrorDofsZZBD();
   }
 
   /**
@@ -175,7 +181,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // Initializing the equations:
     if (this.enrichedGlobalProblem) {
-      this.clearErrorEnrichedGlobalProblem();
+      this.clearErrorDOFSEnrichedGlobalProblem();
     }
     this.initError();
 
@@ -270,10 +276,10 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       double e = this.getEnergyNormError((GFemElement) element);
 
-//       Printing the error in each element:
-       System.out.println("Estimated Error in element " + element.getLabel() +
-       " = "
-       + e);
+      // Printing the error in each element:
+      // System.out.println("Estimated Error in element " + element.getLabel() +
+      // " = "
+      // + e);
 
       double e2 = Math.pow(e, 2);
 
@@ -1883,8 +1889,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       double e = this.getExactEnergyNormErrorAsymptoticSolution((GFemElement) element);
 
       // Printing the error in each element:
-       System.out.println(" Exact Error in element " + element.getLabel() +
-       " = " + e);
+      // System.out.println(" Exact Error in element " + element.getLabel() +
+      // " = " + e);
 
       double e2 = Math.pow(e, 2);
 
