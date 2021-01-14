@@ -12,6 +12,7 @@ import java.util.concurrent.TimeUnit;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
@@ -56,7 +57,7 @@ public class SmoothedPimMeshfreeModel_3D extends SmoothedPimMeshfreeModel {
 	public HashMap<String, TriangulationDataStructure3D> getDomainTopologies() {
 		return this.domainTopologies;
 	}
-
+	
 	@Override
 	public void initSupportDomains() {
 		this.computeSupportDomainsOnSmoothingDomainsBoundary();
@@ -180,9 +181,6 @@ public class SmoothedPimMeshfreeModel_3D extends SmoothedPimMeshfreeModel {
 	 * the support domains of the integration points on its boundary.
 	 */
 	private void computeGeneralSmoothingDomains() {
-		
-		//Init the support domains of the degenerations in the integration cells
-		super.initSupportDomains();
 
 		//Init the support domains of the smoothing domains
 		System.out.println("----------------------------------------------------");

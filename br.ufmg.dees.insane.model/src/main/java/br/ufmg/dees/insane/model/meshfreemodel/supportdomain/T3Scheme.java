@@ -74,10 +74,17 @@ public class T3Scheme extends SupportNodesStrategy {
 	public void findSupportDomain(SupportDomain sd, 
 			TriangulationDataStructure3D domainTopology, 
 			SmoothedPimMeshfreeModel_3D model) {
-		IPoint3d sdPoint = sd.getDegeneration().getRepresentation().getCartesianCoords();
-		CGAL.Kernel.Point_3 cgalPoint = new Point_3(sdPoint.getX(), sdPoint.getY(), sdPoint.getZ());
-		CGAL.Triangulation_3.Triangulation_3_Cell_handle containingTetrahedron = 
-				domainTopology.getCgalTriangulation().locate(cgalPoint);
+		
+		CGAL.Triangulation_3.Triangulation_3_Cell_handle containingTetrahedron = null;
+		//Check if the point associated to the support domain lies on a boundary facet
+		if (sd.getDegeneration().getMeshFreeValues().containsKey(Degeneration.FACE)) {
+			int[] facet = (int[]) sd.getDegeneration().getMeshFreeValues().get(Degeneration.FACE);
+			containingTetrahedron = domainTopology.getTetrahedron(facet[0]);
+		} else {
+			IPoint3d sdPoint = sd.getDegeneration().getRepresentation().getCartesianCoords();
+			CGAL.Kernel.Point_3 cgalPoint = new Point_3(sdPoint.getX(), sdPoint.getY(), sdPoint.getZ());
+			containingTetrahedron = domainTopology.getCgalTriangulation().locate(cgalPoint);
+		}
 		if (containingTetrahedron != null) {
 			for (int i = 0; i < 4; i++) {
 				CGAL.Kernel.Point_3 point = containingTetrahedron.vertex(i).point();

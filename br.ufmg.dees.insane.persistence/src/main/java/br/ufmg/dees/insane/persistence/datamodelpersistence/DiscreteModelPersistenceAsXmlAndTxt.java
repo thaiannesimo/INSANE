@@ -17,6 +17,7 @@ import com.itextpdf.text.pdf.hyphenation.TernaryTree.Iterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
@@ -28,6 +29,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmooth
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularIntCell;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw.ParisLaw;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
@@ -297,6 +299,18 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 						} else {
 							br.close();//Closing the buffered reader
 							throw new IOException("The informed type of integration cell is not supported");
+						}
+						for (IntegrationCellVertex vertex : intCell.getIncidence()) {
+							String vertexLabel = vertex.getLabel();
+							if (vertexLabel.contains("c") && vertexLabel.contains("i")) {
+								StringTokenizer vertexLabelTokenizer = new StringTokenizer(vertexLabel, "-");
+								vertexLabelTokenizer.nextToken();
+								int cellIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
+								vertexLabelTokenizer.nextToken();
+								int facetIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
+								int[] facet = {cellIndex, facetIndex};
+								intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE, facet);
+							}
 						}
 						//The normal vector
 						double[] outwardNormal = new double[3];
