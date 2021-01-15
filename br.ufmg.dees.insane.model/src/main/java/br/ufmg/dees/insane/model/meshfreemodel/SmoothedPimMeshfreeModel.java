@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
@@ -38,6 +39,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -58,6 +60,8 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 	 * set of triangular domains.
 	 */
 	private ArrayList<IntegrationDomain> backgroundIntegrationDomains = new ArrayList<IntegrationDomain>();
+	
+	private HashMap<String, AnalysisModel> integrationCellsAnalysisModels = new HashMap<String, AnalysisModel>();
 
 	/**
 	 * Construct a PIM meshfree model.
@@ -80,6 +84,14 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 	 */
 	public void setBackgroundIntegrationDomains(ArrayList<IntegrationDomain> backgroundIntegrationDomains) {
 		this.backgroundIntegrationDomains = backgroundIntegrationDomains;
+	}
+	
+	public void addIntegrationCellAnalysisModel(String key, AnalysisModel am) {
+		this.integrationCellsAnalysisModels.put(key, am);
+	}
+	
+	public AnalysisModel getIntegrationCellAnalysisModel(String key) {
+		return this.integrationCellsAnalysisModels.get(key);
 	}
 
 	/**

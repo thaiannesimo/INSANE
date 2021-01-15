@@ -16,11 +16,13 @@ import org.apache.axiom.om.OMElement;
 import com.itextpdf.text.pdf.hyphenation.TernaryTree.Iterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel_3D;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
@@ -29,10 +31,11 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmooth
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularIntCell;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
-import br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw.ParisLaw;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+
 
 /**
  * @author lapo
@@ -69,6 +72,8 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 
 			if (this.getDiscreteModel() instanceof SmoothedPimMeshfreeModel_3D) {
 				((SmoothedPimMeshfreeModel_3D) this.getDiscreteModel()).setDomainTopology(this.getGeometricModels3D());
+				((SmoothedPimMeshfreeModel) this.getDiscreteModel()).addIntegrationCellAnalysisModel(
+						ReissnerMindlinPlate.class.getSimpleName(), new ReissnerMindlinPlate());
 			} else {
 				this.getDiscreteModel().setDomainTopology(this.getGeometricModel());
 			}
@@ -225,7 +230,7 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 			//Read the first line of the file and check if it corresponds to "#Smoothing domains"
 			line = br.readLine();
 			if (line.equals("#Smoothing domains")) {
-
+				
 				//Read the number of smoothing domains
 				int numberOfSd = Integer.parseInt(br.readLine().trim());
 				int sdCounter = 1;
@@ -287,7 +292,13 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 						IntegrationCell intCell = IntegrationCell.createInstance(intCellSt.nextToken());
 						intCell.setLabel(intCellLabel);
 						intCell.setIntegrationDomain(sd);
-						intCell.setAnalysisModel(((SmoothingDomain) intCell.getIntegrationDomain()).getAnalysisModel());
+//						intCell.setAnalysisModel(((SmoothingDomain) intCell.getIntegrationDomain()).getAnalysisModel());
+						if (this.getDiscreteModel() instanceof SmoothedPimMeshfreeModel_3D) {
+							intCell.setAnalysisModel(((SmoothedPimMeshfreeModel) this.getDiscreteModel())
+									.getIntegrationCellAnalysisModel(ReissnerMindlinPlate.class.getSimpleName()));
+						} else {
+							intCell.setAnalysisModel(((SmoothingDomain) intCell.getIntegrationDomain()).getAnalysisModel());
+						}
 						ConstitutiveModel intCellCm = ConstitutiveModel.createInstance(constitutiveModel, intCell.getAnalysisModel().getClass().getSimpleName());
 						intCell.setConstitutiveModel(intCellCm);
 						intCell.addDegeneration(this.getDiscreteModel().getDegeneration(((SmoothingDomain) sd).getDg().getOriginalLabel()));
