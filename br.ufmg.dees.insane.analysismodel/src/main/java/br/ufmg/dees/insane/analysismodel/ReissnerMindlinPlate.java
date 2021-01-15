@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
+import br.ufmg.dees.insane.util.geometry.Global3dToLocalPlaneCoordinates;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
@@ -513,7 +514,9 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
   @Override
   public IMatrix getLocalCartesianNodalCoordsMatrix(IMatrix cn) {
     int nNos = cn.getNumRow();
-    IMatrix r = this.getRotationMatrix(cn);
+//    IMatrix r = this.getRotationMatrix(cn);
+    IMatrix r = Global3dToLocalPlaneCoordinates.
+    		getLocalPlaneCoordinatesRotationMatrixXYIntersection(cn);
     IMatrix localCoords = new IMatrix(nNos, 2);
     for (int i = 0; i < nNos; i++) {
       IVector gc = new IVector(3);
