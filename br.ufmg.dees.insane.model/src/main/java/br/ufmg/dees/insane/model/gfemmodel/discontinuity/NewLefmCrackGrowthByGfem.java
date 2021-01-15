@@ -243,8 +243,7 @@ public class NewLefmCrackGrowthByGfem {
     this.lastPoint = lastPoint;
     this.label = label;
     this.model = model;
-    this.elements = this.model.getElementsList();
-
+    this.elements = ((GFemModel) this.model).getElementsList();
     this.geometricalEnrichment = geometricalEnrichment;
     this.enrichmentRadius = enrichmentRadius;
     this.onlyODenrichments = onlyOD;
@@ -325,6 +324,9 @@ public class NewLefmCrackGrowthByGfem {
    */
 
   public void buildNotch() {
+    long startTime = System.currentTimeMillis();
+    System.out.println("Starting build notch");
+    System.out.println("Number of pre selected elements:" + this.elements.size());
 
     if (!this.isLins2019()) {
 
@@ -1103,8 +1105,7 @@ public class NewLefmCrackGrowthByGfem {
                 if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
                   nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
 
-                  
-//                  Changing the integration order
+                  // Changing the integration order
                   ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
 
                   for (Element cloudElement : cloud) {
@@ -1149,15 +1150,15 @@ public class NewLefmCrackGrowthByGfem {
 
             if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
               nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
-              
-//              Changing the integration order
+
+              // Changing the integration order
               ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
 
               for (Element cloudElement : cloud) {
 
                 if (!this.elemDiscontinuity.contains(cloudElement)) {
                   this.elemDiscontinuity.add(cloudElement);
-                  
+
                   if (!this.isSubdivisionIntegration()) {
                     int[] integrationOrder = { 8, 8, 0 };
                     ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
@@ -1203,6 +1204,8 @@ public class NewLefmCrackGrowthByGfem {
       this.enrichedNodesByCrackEnrLastPoint = nodesToBeEnrichedWithCrackEnrichmentLastPoint;
     }
 
+    long endTime = System.currentTimeMillis();
+    System.out.println("Build notch time:" + (endTime - startTime) / 1000);
   }
 
   /**

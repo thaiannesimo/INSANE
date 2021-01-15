@@ -62,8 +62,10 @@ public class GFemModel extends FemModel {
   /** This FemModel's discontinuity by GFEM list. */
   private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
   private ArrayList<NewLefmCrackGrowthByGfem> discontinuitiesNewLefmCrack = new ArrayList<NewLefmCrackGrowthByGfem>();
-  
-  /** Used in the enriched global problem with the ZZ-BD error estimator / GMF */
+
+  /**
+   * Used in the enriched global problem with the ZZ-BD error estimator / GMF
+   */
   private ArrayList<CrackErrorEstimation> crackErrorEstimation = new ArrayList<CrackErrorEstimation>();
 
   /** DiscontinuityType. */
@@ -93,18 +95,16 @@ public class GFemModel extends FemModel {
    * Necessary for Kappa calculation (global-local analysis)
    */
   private int sizeOfGlobalXu;
-  
+
   /**
    * True to estimate the error in energy norm /GMF.
    */
   private boolean energyNormErrorEstimation;
-  
+
   /**
    * True for the asymptotic problem GMF
    */
   private boolean asymptoticProblem;
-  
-  
 
   /**
    * getEnrichList.
@@ -208,9 +208,10 @@ public class GFemModel extends FemModel {
     // this.getNumericalIntegrationDataManager().init();
     // }
   }
-  
+
   /**
    * Erases the degrees of freedom associated to the error calculation.
+   * 
    * @author Gabriela Fonseca
    */
   public void clearErrorDofsZZBD() {
@@ -587,7 +588,5 @@ public class GFemModel extends FemModel {
   public void setAsymptoticProblem(boolean asymptoticProblem) {
     this.asymptoticProblem = asymptoticProblem;
   }
-
-
 
 }
