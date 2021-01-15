@@ -235,7 +235,7 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 				int numberOfSd = Integer.parseInt(br.readLine().trim());
 				int sdCounter = 1;
 				line = br.readLine();
-				while ((!line.equals("#End smoothing domains vertices")) || (sdCounter < numberOfSd)) {
+				while ((!line.equals("#End smoothing domains")) || (sdCounter > numberOfSd)) {
 					//SD1 NodeBasedSmoothingDomain 1 0.018213470756105032 sh1 t3scheme degeneration SolidMeshfree 1 12
 					StringTokenizer st = new StringTokenizer(line, " ");
 					//Integration domain label
