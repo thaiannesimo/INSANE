@@ -437,6 +437,148 @@ public class VtkWriter {
 
 
 	}
+	
+	public void fill3dNodalResults(ArrayList<Node> nodesList, AnalysisModel analysisModel, String step) {
+		//Preparing the vtk objects that will store the field variables for each step
+		vtkDoubleArray displacements = new vtkDoubleArray();
+		displacements.SetNumberOfComponents(3);
+		displacements.SetName("displacements");
+		displacements.SetNumberOfTuples(nodesList.size());
+
+		ArrayList<vtkDoubleArray> otherFieldVariables = new ArrayList<vtkDoubleArray>();
+		for (String fieldVarLabel : analysisModel.getDofLabels().getStringPointValue()) {
+			if ((!fieldVarLabel.equals("Dx")) && (!fieldVarLabel.equals("Dy")) 
+					&& (!fieldVarLabel.equals("Dz"))) {
+				vtkDoubleArray otherFieldVariable = new vtkDoubleArray();
+				otherFieldVariable.SetNumberOfTuples(nodesList.size());
+				otherFieldVariable.SetName(fieldVarLabel);
+				otherFieldVariables.add(otherFieldVariable);
+			}
+		}
+
+		ArrayList<String> fieldVarLabel = analysisModel.getDofLabels().getStringPointValue();
+		int nodeCounter = 0;
+		for (Node node : nodesList) {
+			ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE)
+					.getDoublePointValue();
+			int nodeIndex = this.nodesIndices.get(node.getLabel());
+			int variableCounter = 0;
+			int otherVariablesCounter = 0;
+			double dx = 0.0;
+			double dy = 0.0;
+			double dz = 0.0;
+			for (double variableValue : stateVariables) {
+				if (fieldVarLabel.get(variableCounter).equals("Dx")) {
+					dx = variableValue;
+				} else if (fieldVarLabel.get(variableCounter).equals("Dy")) {
+					dy = variableValue;
+				} else if (fieldVarLabel.get(variableCounter).equals("Dz")) {
+					dz = variableValue;
+				} else {
+					otherFieldVariables.get(otherVariablesCounter).SetValue(nodeIndex, variableValue);
+					otherVariablesCounter++;
+				}
+				variableCounter++;
+			}
+			displacements.SetTuple3(nodeIndex, dx, dy, dz);
+			nodeCounter++;
+		}
+
+		vtkUnstructuredGrid unstructuredGrid = new vtkUnstructuredGrid();
+		unstructuredGrid.SetPoints(this.nodesList);
+		unstructuredGrid.SetCells(10, this.backgroundCellsList);
+		unstructuredGrid.GetPointData().AddArray(displacements);
+		for (vtkDoubleArray value : otherFieldVariables) {
+			unstructuredGrid.GetPointData().AddArray(value);
+		}
+		vtkXMLUnstructuredGridWriter writer = new vtkXMLUnstructuredGridWriter();
+		writer.SetFileName(this.vtkPath + File.separator + "field-variables" 
+				+ File.separator + this.rootName 
+				+ "step-" + step + ".vtu");
+		writer.AddInputDataObject(unstructuredGrid);
+		writer.Write();
+	}
+	
+	public void fill3dSmoothingDomainsResults(ArrayList<IntegrationDomain> integrationDomains, 
+			AnalysisModel analysisModel, String step) {
+
+		String[] internalVariables = analysisModel.getInternalVariablesLabels();
+		String[] dualInternalVariables = analysisModel.getDualInternalVariablesLabels();
+		HashMap<String, vtkDoubleArray> smoothingDomainsVariables = new HashMap<String, vtkDoubleArray>();
+		//		ArrayList<vtkDoubleArray> smoothingDomainsVariables = new ArrayList<vtkDoubleArray>();
+		for (String variable : internalVariables) {
+			vtkDoubleArray variablesArray = new vtkDoubleArray();
+			variablesArray.SetNumberOfTuples(integrationDomains.size());
+			variablesArray.SetName(variable);
+			smoothingDomainsVariables.put(variable, variablesArray);
+		}
+		for (String variable : dualInternalVariables) {
+			vtkDoubleArray variablesArray = new vtkDoubleArray();
+			variablesArray.SetNumberOfTuples(integrationDomains.size());
+			variablesArray.SetName(variable);
+			smoothingDomainsVariables.put(variable, variablesArray);
+		}
+
+		for (IntegrationDomain integrationDomain : integrationDomains) {
+			if (integrationDomain instanceof SmoothingDomain) {
+				Degeneration dg = ((SmoothingDomain) integrationDomain).getDg();
+				
+				//Appending the internal variables
+				IVector intVar;
+				if (((SmoothingDomain) integrationDomain).getAnalysisModel() instanceof 
+						PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain) {
+					intVar = ((SmoothingDomain) integrationDomain).getGreenLagrangeStrainTensor();
+				} else {
+					intVar = ((SmoothingDomain) integrationDomain).getPointInternalVariables();
+				}
+				int internalVariablesCounter = 0;
+				//TODO This point must take into account that there are more than one solid for each SD
+				for (double value : intVar.getVector()) {
+					smoothingDomainsVariables.get(internalVariables[internalVariablesCounter])
+					.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+							value);
+					internalVariablesCounter++;
+				}
+
+				//Appending the dual internal variables
+				try {
+					IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+					int dualInternalVariablesCounter = 0;
+					for (double value : dualIntVar.getVector()) {
+						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+								value);
+						dualInternalVariablesCounter++;
+					}
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+				
+				
+				//Appending the constitutive variables
+				//TODO
+				
+			} else {
+				throw new UnsupportedOperationException("Operation not supported"); 
+			}
+			
+			
+		}
+		vtkUnstructuredGrid unstructuredGrid = new vtkUnstructuredGrid();
+		unstructuredGrid.SetPoints(this.verticesList);
+		unstructuredGrid.SetCells(10, this.integrationDomainsList);
+		for (vtkDoubleArray value : smoothingDomainsVariables.values()) {
+			unstructuredGrid.GetCellData().AddArray(value);
+		}
+		vtkXMLUnstructuredGridWriter writer = new vtkXMLUnstructuredGridWriter();
+		writer.SetFileName(this.vtkPath + File.separator + "internal-variables" 
+				+ File.separator + this.rootName 
+				+ "step-" + step + ".vtu");
+		writer.AddInputDataObject(unstructuredGrid);
+		writer.Write();
+
+	}
 
 	
 

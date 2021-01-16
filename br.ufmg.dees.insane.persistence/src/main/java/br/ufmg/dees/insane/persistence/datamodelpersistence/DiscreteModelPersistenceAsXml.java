@@ -6364,10 +6364,17 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
       loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
     }
-    this.vtkWriter.fillNodalResults(this.discreteModel.getNodesList(), 
-    		this.discreteModel.getGlobalAnalysisModel(), step);
-    this.vtkWriter.fillSmoothingDomainsResults(this.discreteModel.getIntegrationDomains(), 
-    		this.discreteModel.getGlobalAnalysisModel(), step);
+    if (this.getDiscreteModel() instanceof SmoothedPimMeshfreeModel_3D) {
+    	this.vtkWriter.fill3dNodalResults(this.discreteModel.getNodesList(), 
+    			this.discreteModel.getGlobalAnalysisModel(), step);
+    	this.vtkWriter.fill3dSmoothingDomainsResults(this.discreteModel.getIntegrationDomains(), 
+    			this.discreteModel.getGlobalAnalysisModel(), step);
+    } else {
+    	this.vtkWriter.fillNodalResults(this.discreteModel.getNodesList(), 
+    			this.discreteModel.getGlobalAnalysisModel(), step);
+    	this.vtkWriter.fillSmoothingDomainsResults(this.discreteModel.getIntegrationDomains(), 
+    			this.discreteModel.getGlobalAnalysisModel(), step);
+    }
     
     this.fillCsvStepsInfo();
     //this.fillCsvLinearSystem();
