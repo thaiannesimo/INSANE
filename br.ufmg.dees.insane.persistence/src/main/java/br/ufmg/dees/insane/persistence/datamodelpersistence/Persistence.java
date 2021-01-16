@@ -207,6 +207,7 @@ import java.util.Observable;
 import java.util.Observer;
 import java.util.StringTokenizer;
 
+import javax.naming.OperationNotSupportedException;
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -5626,6 +5627,6 @@ public abstract class Persistence extends Observable implements Observer {
 
   public abstract void fillCsvFilesFromInputData();
 
-  public abstract void fillVtkFilesFromInputData();
+  public abstract void fillVtkFilesFromInputData() throws OperationNotSupportedException;
 
 }

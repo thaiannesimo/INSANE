@@ -176,6 +176,7 @@ import java.util.Map.Entry;
 import java.util.Observable;
 import java.util.StringTokenizer;
 
+import javax.naming.OperationNotSupportedException;
 import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMAbstractFactory;
@@ -5033,17 +5034,26 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	  this.vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
 	  this.vtkWriter.SetNodesList(this.discreteModel.getNodesList());
 	  this.vtkWriter.SetVerticesList(this.discreteModel.getIntegrationCellsVertices());
-	  this.vtkWriter.setIntegrationDomainsList(this.discreteModel.getIntegrationDomains());//Forse funziona anche per il 3D
+//	  this.vtkWriter.setIntegrationDomainsList(this.discreteModel.getIntegrationDomains());//Forse funziona anche per il 3D
 	  if (this.discreteModel instanceof SmoothedPimMeshfreeModel_3D) {
 //		  this.vtkWriter.set3DIntegrationDomainsList(this.discreteModel.getIntegrationDomains());
+		  try {
+			this.vtkWriter.set3DIntegrationDomainsList(this.discreteModel.getIntegrationDomains());
+		} catch (OperationNotSupportedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		  this.vtkWriter.setBackgroundCellsList(((SmoothedPimMeshfreeModel_3D) this.discreteModel).getDomainTopologies(), this.discreteModel);
 		  this.vtkWriter.fillVtk3DBackgroundCellsListFromInputData();
+		  this.vtkWriter.fillVtk3DIntegrationDomainsListFromInputData();
 	  } else {
+		  this.vtkWriter.setIntegrationDomainsList(this.discreteModel.getIntegrationDomains());
 		  this.vtkWriter.setBackgroundCellsList(this.discreteModel.getDomainTopology());
 		  this.vtkWriter.fillVtkBackgroundCellsListFromInputData();
+		  this.vtkWriter.fillVtkIntegrationDomainsListFromInputData();
 	  }
 	  
-	  this.vtkWriter.fillVtkIntegrationDomainsListFromInputData();
+	  
 	  
 
 	  final long endTimeTot = System.currentTimeMillis();
