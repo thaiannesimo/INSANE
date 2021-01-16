@@ -523,7 +523,6 @@ public class VtkWriter {
 			if (integrationDomain instanceof SmoothingDomain) {
 				Degeneration dg = ((SmoothingDomain) integrationDomain).getDg();
 				
-				//Appending the internal variables
 				IVector intVar;
 				if (((SmoothingDomain) integrationDomain).getAnalysisModel() instanceof 
 						PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain) {
@@ -531,28 +530,28 @@ public class VtkWriter {
 				} else {
 					intVar = ((SmoothingDomain) integrationDomain).getPointInternalVariables();
 				}
-				int internalVariablesCounter = 0;
-				//TODO This point must take into account that there are more than one solid for each SD
-				for (double value : intVar.getVector()) {
-					smoothingDomainsVariables.get(internalVariables[internalVariablesCounter])
-					.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
-							value);
-					internalVariablesCounter++;
-				}
-
-				//Appending the dual internal variables
+				IVector dualIntVar = null;
 				try {
-					IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-					int dualInternalVariablesCounter = 0;
-					for (double value : dualIntVar.getVector()) {
-						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
-						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
-								value);
-						dualInternalVariablesCounter++;
-					}
+					dualIntVar = dg.mountDualInternalVariableVector(intVar);
 				} catch (Exception e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
+				}
+				for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
+					//TODO Check for boundary facets, as in the creation of the internal tetrahedra
+					String tetrahedronLabel = integrationDomain.getLabel() + "-" + intCell.getLabel();
+					int internalVariablesCounter = 0;
+					for (double value : intVar.getVector()) {
+						smoothingDomainsVariables.get(internalVariables[internalVariablesCounter])
+						.SetValue(this.integrationDomainsIndices.get(tetrahedronLabel), value);
+						internalVariablesCounter++;
+					}
+					int dualInternalVariablesCounter = 0;
+					for (double value : dualIntVar.getVector()) {
+						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+						.SetValue(this.integrationDomainsIndices.get(tetrahedronLabel), value);
+						dualInternalVariablesCounter++;
+					}
 				}
 				
 				
