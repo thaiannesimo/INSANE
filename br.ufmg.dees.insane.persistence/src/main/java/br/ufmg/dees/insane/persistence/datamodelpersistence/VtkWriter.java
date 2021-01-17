@@ -66,7 +66,7 @@ public class VtkWriter {
 
 	private vtkCellArray backgroundCellsList;
 	//private HashMap<String, Integer> backgroundCellsIndices;
-	
+
 	//private ArrayList<vtkIdTypeArray> backgroundCellsList3D;
 	//private HashMap<String, Integer> backgroundCellsIndices3D;
 
@@ -109,7 +109,7 @@ public class VtkWriter {
 		this.verticesLabels = new vtkStringArray();
 		//this.backgroundCellsIndices = new HashMap<String, Integer>();
 		//this.backgroundCellsList3D = new ArrayList<vtkIdTypeArray>();
-		
+
 
 		this.vtkPath = path + File.separator + "vtk-files";
 		File vtkDirectory = new File(vtkPath);
@@ -162,7 +162,7 @@ public class VtkWriter {
 		}
 
 	}
-	
+
 	public void set3DIntegrationDomainsList(ArrayList<IntegrationDomain> integrationDomains) throws OperationNotSupportedException {
 		int tetrahedronCounter = 0;
 		for (IntegrationDomain integrationDomain : integrationDomains) {
@@ -203,7 +203,7 @@ public class VtkWriter {
 						throw new OperationNotSupportedException("Operation not supported");
 					}
 				}
-				
+
 			} else {
 				throw new OperationNotSupportedException("Operation not supported");
 			}
@@ -227,22 +227,22 @@ public class VtkWriter {
 			//backgroundCellCounter++;
 		}
 	}
-	
+
 	public void setBackgroundCellsList(HashMap<String, TriangulationDataStructure3D> domainTopologies, Model model) {
 		//int backgroundCellCounter = 0;
 		for (TriangulationDataStructure3D triangulationDs : domainTopologies.values()) {
 			Triangulation_3 cgalTriangulation = triangulationDs.getCgalTriangulation();
-//			vtkIdTypeArray idArray = new vtkIdTypeArray();
+			//			vtkIdTypeArray idArray = new vtkIdTypeArray();
 			vtkTetra tetrahedron = new vtkTetra();
 			for (CGAL.Triangulation_3.Triangulation_3_Cell_handle cell : cgalTriangulation.finite_cells()) {
 				for (int i = 0; i < 4; i++) {
 					CGAL.Kernel.Point_3 point = cell.vertex(i).point();
 					Node node = model.getNode(point.x(), point.y(), point.z());
 					tetrahedron.GetPointIds().SetId(i, this.nodesIndices.get(node.getLabel()));
-//					idArray.InsertNextValue(this.nodesIndices.get(node.getLabel()));
+					//					idArray.InsertNextValue(this.nodesIndices.get(node.getLabel()));
 				}
 				this.backgroundCellsList.InsertNextCell(tetrahedron);
-//				this.backgroundCellsList3D.add(idArray);
+				//				this.backgroundCellsList3D.add(idArray);
 			}
 		}
 	}
@@ -258,12 +258,12 @@ public class VtkWriter {
 		writer.Write();
 
 	}
-	
+
 	public void fillVtk3DIntegrationDomainsListFromInputData() {
 		vtkUnstructuredGrid unstructuredGrid = new vtkUnstructuredGrid();
 		unstructuredGrid.SetPoints(this.verticesList);
 		unstructuredGrid.SetCells(10, integrationDomainsList);
-//		unstructuredGrid.GetPointData().AddArray(this.verticesLabels);
+		//		unstructuredGrid.GetPointData().AddArray(this.verticesLabels);
 		vtkXMLUnstructuredGridWriter writer = new vtkXMLUnstructuredGridWriter();
 		writer.SetFileName(this.vtkPath + File.separator + this.rootName + "-spim-mesh.vtu");
 		writer.AddInputDataObject(unstructuredGrid);
@@ -279,7 +279,7 @@ public class VtkWriter {
 		writer.AddInputDataObject(polydata);
 		writer.Write();
 	}
-	
+
 	public void fillVtk3DBackgroundCellsListFromInputData() {
 		vtkUnstructuredGrid unstructuredGrid = new vtkUnstructuredGrid();
 		unstructuredGrid.SetPoints(this.nodesList);
@@ -378,7 +378,7 @@ public class VtkWriter {
 		for (IntegrationDomain integrationDomain : integrationDomains) {
 			if (integrationDomain instanceof SmoothingDomain) {
 				Degeneration dg = ((SmoothingDomain) integrationDomain).getDg();
-				
+
 				//Appending the internal variables
 				IVector intVar;
 				if (((SmoothingDomain) integrationDomain).getAnalysisModel() instanceof 
@@ -409,16 +409,16 @@ public class VtkWriter {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-				
-				
+
+
 				//Appending the constitutive variables
 				//TODO
-				
+
 			} else {
 				throw new UnsupportedOperationException("Operation not supported"); 
 			}
-			
-			
+
+
 		}
 		vtkPolyData polydata = new vtkPolyData();
 		polydata.SetPoints(this.verticesList);
@@ -437,7 +437,7 @@ public class VtkWriter {
 
 
 	}
-	
+
 	public void fill3dNodalResults(ArrayList<Node> nodesList, AnalysisModel analysisModel, String step) {
 		//Preparing the vtk objects that will store the field variables for each step
 		vtkDoubleArray displacements = new vtkDoubleArray();
@@ -498,7 +498,7 @@ public class VtkWriter {
 		writer.AddInputDataObject(unstructuredGrid);
 		writer.Write();
 	}
-	
+
 	public void fill3dSmoothingDomainsResults(ArrayList<IntegrationDomain> integrationDomains, 
 			AnalysisModel analysisModel, String step) {
 
@@ -508,13 +508,15 @@ public class VtkWriter {
 		//		ArrayList<vtkDoubleArray> smoothingDomainsVariables = new ArrayList<vtkDoubleArray>();
 		for (String variable : internalVariables) {
 			vtkDoubleArray variablesArray = new vtkDoubleArray();
-			variablesArray.SetNumberOfTuples(integrationDomains.size());
+//			variablesArray.SetNumberOfTuples(integrationDomains.size());
+			variablesArray.SetNumberOfTuples(this.integrationDomainsIndices.size());
 			variablesArray.SetName(variable);
 			smoothingDomainsVariables.put(variable, variablesArray);
 		}
 		for (String variable : dualInternalVariables) {
 			vtkDoubleArray variablesArray = new vtkDoubleArray();
-			variablesArray.SetNumberOfTuples(integrationDomains.size());
+//			variablesArray.SetNumberOfTuples(integrationDomains.size());
+			variablesArray.SetNumberOfTuples(integrationDomainsIndices.size());
 			variablesArray.SetName(variable);
 			smoothingDomainsVariables.put(variable, variablesArray);
 		}
@@ -522,7 +524,7 @@ public class VtkWriter {
 		for (IntegrationDomain integrationDomain : integrationDomains) {
 			if (integrationDomain instanceof SmoothingDomain) {
 				Degeneration dg = ((SmoothingDomain) integrationDomain).getDg();
-				
+
 				IVector intVar;
 				if (((SmoothingDomain) integrationDomain).getAnalysisModel() instanceof 
 						PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain) {
@@ -538,31 +540,36 @@ public class VtkWriter {
 					e.printStackTrace();
 				}
 				for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
-					//TODO Check for boundary facets, as in the creation of the internal tetrahedra
-					String tetrahedronLabel = integrationDomain.getLabel() + "-" + intCell.getLabel();
-					int internalVariablesCounter = 0;
-					for (double value : intVar.getVector()) {
-						smoothingDomainsVariables.get(internalVariables[internalVariablesCounter])
-						.SetValue(this.integrationDomainsIndices.get(tetrahedronLabel), value);
-						internalVariablesCounter++;
-					}
-					int dualInternalVariablesCounter = 0;
-					for (double value : dualIntVar.getVector()) {
-						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
-						.SetValue(this.integrationDomainsIndices.get(tetrahedronLabel), value);
-						dualInternalVariablesCounter++;
+					String label0 = intCell.getIncidence().get(0).getLabel();
+					String label1 = intCell.getIncidence().get(1).getLabel();
+					String label2 = intCell.getIncidence().get(2).getLabel();
+					if ((!label0.contains("n-")) && (!label1.contains("n-")) && (!label2.contains("n-"))) {
+						//TODO Check for boundary facets, as in the creation of the internal tetrahedra
+						String tetrahedronLabel = integrationDomain.getLabel() + "-" + intCell.getLabel();
+						int internalVariablesCounter = 0;
+						for (double value : intVar.getVector()) {
+							smoothingDomainsVariables.get(internalVariables[internalVariablesCounter])
+							.SetValue(this.integrationDomainsIndices.get(tetrahedronLabel), value);
+							internalVariablesCounter++;
+						}
+						int dualInternalVariablesCounter = 0;
+						for (double value : dualIntVar.getVector()) {
+							smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+							.SetValue(this.integrationDomainsIndices.get(tetrahedronLabel), value);
+							dualInternalVariablesCounter++;
+						}
 					}
 				}
-				
-				
+
+
 				//Appending the constitutive variables
 				//TODO
-				
+
 			} else {
 				throw new UnsupportedOperationException("Operation not supported"); 
 			}
-			
-			
+
+
 		}
 		vtkUnstructuredGrid unstructuredGrid = new vtkUnstructuredGrid();
 		unstructuredGrid.SetPoints(this.verticesList);
@@ -579,9 +586,9 @@ public class VtkWriter {
 
 	}
 
-	
 
-	
+
+
 
 
 
