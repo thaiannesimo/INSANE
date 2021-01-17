@@ -110,7 +110,7 @@ boolean restrainedNode = false;
           ElementNode newElementNode = new ElementNode();
           // if the limit crack is reached, it starts the nodal duplication
           //if (phaseField >= this.getLimitCrack() && referenceNodeLabel.equals("2") && once) { //copiar o if e alterar o label do nó
-          if (phaseField >= this.getLimitCrack() && !referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0)) {
+          if (phaseField >= this.getLimitCrack() && !referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0) && !this.thereAreNodeExceptions(referenceNode)) {
         	  BooleanPointValues isCloned = new BooleanPointValues();
         	  isCloned.addPointValue(true);
         	  referenceNode.setNodeValues(Node.IS_CLONED, isCloned);
@@ -154,6 +154,7 @@ boolean restrainedNode = false;
       }
     }
     this.newNodeList();
+    this.removingFreeElements();
   }
 
   /**
@@ -302,6 +303,34 @@ boolean restrainedNode = false;
       this.getModel().getNodesList().add(currrentNewNode);
     }
     this.setExtraNodeList(new ArrayList<Node>());
+  }
+  
+  public boolean thereAreNodeExceptions(Node referenceNode) {
+	  boolean thereAreExceptions = false;
+	  if(referenceNode.getArrayNodeElementList(Node.ELEMENTS_LIST).size() == 1) {
+		  thereAreExceptions = true;  
+	  }
+	  return thereAreExceptions;
+  }
+  
+  public void removingFreeElements() {
+	  boolean remove = true;
+	  ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
+	  while(elementListIterator.hasNext()) {
+		  Element currentElement = elementListIterator.next();
+		  ListIterator<ElementNode> nodeListIterator = currentElement.getIncidence().listIterator();
+		  while(nodeListIterator.hasNext()) {
+			  ElementNode currentNode = nodeListIterator.next();
+			  int size = currentNode.getNode().getArrayNodeElementList(Node.ELEMENTS_LIST).size();
+			  if(size != 1) {
+				  remove = false;
+				  break;
+			  }
+		  }
+		  if(remove == true) {
+			  this.getModel().getElementsList().remove(currentElement);
+		  }
+	  }
   }
   
   /** This method is responsible to feel the map ELEMENT_LIST of the new node
