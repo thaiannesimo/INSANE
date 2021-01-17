@@ -162,7 +162,8 @@ public class IsotropicConstitutiveModelPhaseFieldFilter extends PhaseFieldConsti
   
   
   //It is necessary to change the historical variable?
-  public void historicalPfVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  @Override
+  public void historicalPfVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception{
     //Calculating psi0 = ycur
     double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
     double v = (Double) mat.getMaterialValues(Material.POISSON);

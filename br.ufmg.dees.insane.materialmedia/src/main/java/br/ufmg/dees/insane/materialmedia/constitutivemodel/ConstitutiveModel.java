@@ -132,6 +132,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiC
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSimoJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfoCmNonLocalSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.phasefield.IsotropicConstitutiveModelPhaseFieldFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.phasefield.MieheConstitutiveModelPhaseFieldFilter;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.EquivalentStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.JuVdEquivStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.LemaitreVdEquivStrain;
@@ -561,9 +562,11 @@ public abstract class ConstitutiveModel {
     
     //Damage with Phase-Field Constitutive Model --> this must be more general (for any damage model)
     //Should I put the Mazars in the constitutive model name? As I did with De Borst Model?
-    if (UcmSlfDamageStggPhaseField.class.getSimpleName().equals(constModel)) {
+    //if (UcmSlfDamageStggPhaseField.class.getSimpleName().equals(constModel)) {
+    if (constModel.equals("UcmSlfDamageStggPhaseFieldSiMazarsPfIsotropic")) {
     	//creating the constitutive model
       cm = new UcmSlfDamageStggPhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("UcmSlfDamageStggPhaseFieldSiMazarsPfIsotropic");
       ((UnifiedConstitutiveModel) cm).setLabel(UcmSlfDamageStggPhaseField.class.getSimpleName());
       //creating the composite filter
       UnifiedConstitutiveModelCompoundFilter compositeFilter = new UnifiedConstitutiveModelCompoundFilter();
@@ -575,6 +578,29 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       //creating the phase field filter
       IsotropicConstitutiveModelPhaseFieldFilter filterPhaseField = new IsotropicConstitutiveModelPhaseFieldFilter();
+      //setting the phase field filter inside the constitutive model
+      ((UnifiedCompoundConstitutiveModel) cm).setFilterPf(filterPhaseField);
+      //setting the traditional filter inside the composite filter
+      compositeFilter.setFilter(filter);      
+      //setting the phase field filter inside the composite filter
+      compositeFilter.setFilterPf(filterPhaseField);
+    }
+    
+    if (constModel.equals("UcmSlfDamageStggPhaseFieldSiMazarsPfMiehe")) {
+    	//creating the constitutive model
+      cm = new UcmSlfDamageStggPhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("UcmSlfDamageStggPhaseFieldSiMazarsPfMiehe");
+      ((UnifiedConstitutiveModel) cm).setLabel(UcmSlfDamageStggPhaseField.class.getSimpleName());
+      //creating the composite filter
+      UnifiedConstitutiveModelCompoundFilter compositeFilter = new UnifiedConstitutiveModelCompoundFilter();
+      //setting the composite filter inside the constitutive model
+      ((UnifiedCompoundConstitutiveModel) cm).setCompositeFilter(compositeFilter);
+      //creating the traditional filter
+      SlfiCmSiDamageMazars filter = new SlfiCmSiDamageMazars();//how this can be more general?
+      //setting the traditional filter inside the constitutive model
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      //creating the phase field filter
+      MieheConstitutiveModelPhaseFieldFilter filterPhaseField = new MieheConstitutiveModelPhaseFieldFilter();
       //setting the phase field filter inside the constitutive model
       ((UnifiedCompoundConstitutiveModel) cm).setFilterPf(filterPhaseField);
       //setting the traditional filter inside the composite filter
@@ -618,6 +644,27 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       //creating the phase field filter
       IsotropicConstitutiveModelPhaseFieldFilter filterPhaseField = new IsotropicConstitutiveModelPhaseFieldFilter();
+      //setting the phase field filter inside the constitutive model
+      ((UnifiedCompoundConstitutiveModel) cm).setFilterPf(filterPhaseField);
+      //setting the traditional filter inside the composite filter
+      compositeFilter.setFilter(filter);      
+      //setting the phase field filter inside the composite filter
+      compositeFilter.setFilterPf(filterPhaseField);
+    }
+    if (constModel.equals("UcmSlfDamageStggPhaseFieldDeBorstPfMiehe")) {
+    	//creating the constitutive model
+      cm = new UcmSlfDamageStggPhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("UcmSlfDamageStggPhaseFieldDeBorstPfMiehe");
+      //creating the composite filter
+      UnifiedConstitutiveModelCompoundFilter compositeFilter = new UnifiedConstitutiveModelCompoundFilter();
+      //setting the composite filter inside the constitutive model
+      ((UnifiedCompoundConstitutiveModel) cm).setCompositeFilter(compositeFilter);
+      //creating the traditional filter
+      SlfoCmSoDamageDeBorstFilter filter = new SlfoCmSoDamageDeBorstFilter();//how this can be more general?
+      //setting the traditional filter inside the constitutive model
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      //creating the phase field filter
+      MieheConstitutiveModelPhaseFieldFilter filterPhaseField = new  MieheConstitutiveModelPhaseFieldFilter();
       //setting the phase field filter inside the constitutive model
       ((UnifiedCompoundConstitutiveModel) cm).setFilterPf(filterPhaseField);
       //setting the traditional filter inside the composite filter

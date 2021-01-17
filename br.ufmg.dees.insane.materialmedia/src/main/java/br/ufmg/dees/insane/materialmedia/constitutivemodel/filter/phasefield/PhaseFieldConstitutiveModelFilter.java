@@ -24,6 +24,10 @@ public abstract class PhaseFieldConstitutiveModelFilter implements Serializable{
 	  
 	  public static final String STRAINS = "STRAINS";
 	  
+	  public static final String TR_STRAINS = "TR_STRAINS";
+	  
+	  public static final String ACTIVE_TR_STRAINS = "ACTIVE_TR_STRAINS";
+	  
 	  public static final String COUPLED_INTEGRITY = "COUPLED_INTEGRITY";
 	  
 	  public static final String PHI = "PHI";
@@ -37,7 +41,15 @@ public abstract class PhaseFieldConstitutiveModelFilter implements Serializable{
 	  public static final String PHI_Y = "PHI_Y";
 	  
 	  public static final String PSI_0 = "PSI_0";
-
+	  
+	  public static final String PSI0_POSITIVE = "PSI0_POSITIVE";
+	  
+	  public static final String PSI0_NEGATIVE = "PSI0_NEGATIVE";
+	  
+	  public static final String P_POSITIVE = "P_POSITIVE";
+	  
+	  public static final String P_NEGATIVE = "P_NEGATIVE";
+	  
 	  public static final double ZERO = 0.000000001;
 	  
 	  /**
@@ -99,7 +111,7 @@ public abstract class PhaseFieldConstitutiveModelFilter implements Serializable{
 	    throw new UnsupportedOperationException("This is not a valid operation!");
 	  }
 
-	  public void historicalPfVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	  public void historicalPfVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception{
 	    throw new UnsupportedOperationException("This is not a valid operation!");
 	  }
 
