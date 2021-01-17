@@ -230,7 +230,7 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 			//Read the first line of the file and check if it corresponds to "#Smoothing domains"
 			line = br.readLine();
 			if (line.equals("#Smoothing domains")) {
-				
+
 				//Read the number of smoothing domains
 				int numberOfSd = Integer.parseInt(br.readLine().trim());
 				int sdCounter = 1;
@@ -292,7 +292,7 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 						IntegrationCell intCell = IntegrationCell.createInstance(intCellSt.nextToken());
 						intCell.setLabel(intCellLabel);
 						intCell.setIntegrationDomain(sd);
-//						intCell.setAnalysisModel(((SmoothingDomain) intCell.getIntegrationDomain()).getAnalysisModel());
+						//						intCell.setAnalysisModel(((SmoothingDomain) intCell.getIntegrationDomain()).getAnalysisModel());
 						if (this.getDiscreteModel() instanceof SmoothedPimMeshfreeModel_3D) {
 							intCell.setAnalysisModel(((SmoothedPimMeshfreeModel) this.getDiscreteModel())
 									.getIntegrationCellAnalysisModel(ReissnerMindlinPlate.class.getSimpleName()));
@@ -311,18 +311,9 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 							br.close();//Closing the buffered reader
 							throw new IOException("The informed type of integration cell is not supported");
 						}
-						for (IntegrationCellVertex vertex : intCell.getIncidence()) {
-							String vertexLabel = vertex.getLabel();
-							if (vertexLabel.contains("c") && vertexLabel.contains("i")) {
-								StringTokenizer vertexLabelTokenizer = new StringTokenizer(vertexLabel, "-");
-								vertexLabelTokenizer.nextToken();
-								int cellIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
-								vertexLabelTokenizer.nextToken();
-								int facetIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
-								int[] facet = {cellIndex, facetIndex};
-								intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE, facet);
-							}
-						}
+						//Check if the integration cell is on the boundary
+						this.boundaryCheck(sd, intCell);
+
 						//The normal vector
 						double[] outwardNormal = new double[3];
 						outwardNormal[0] = Double.parseDouble(intCellSt.nextToken());
@@ -330,7 +321,7 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 						outwardNormal[2] = Double.parseDouble(intCellSt.nextToken());
 						intCell.addValue(IntegrationCell.OUTWARD_NORMAL, outwardNormal);
 						intCell.initShape();
-						
+
 						sd.addIntegrationCell(intCell);
 					}//End integration cells
 
@@ -350,7 +341,92 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 				throw new IOException("The integration domains file must begin with: #Smoothing domains");	
 			}
 			br.close();//Closing the buffered reader
-			
+
+		}
+	}
+
+	private void boundaryCheck(SmoothingDomain sd, IntegrationCell intCell) throws IOException {
+		if (sd instanceof NodeBasedSmoothingDomain) {
+			/*
+			 * For an NS domain, an integration cell is on the boundary if one of 
+			 * its incidence vertices corresponds to a node, or if two of its 
+			 * incidence vertices lie on two edges
+			 */
+			String labelsUnion = "";
+			for (IntegrationCellVertex vertex : intCell.getIncidence()) {
+				labelsUnion += vertex.getLabel();
+			}
+			int numberOfEdgeVertices = labelsUnion.length() - labelsUnion.replaceAll("e", "").length();
+			if (labelsUnion.contains("n") && numberOfEdgeVertices != 2 && labelsUnion.contains("c") && labelsUnion.contains("i")) {
+				/*
+				 * The facet is composed by a node, and edge vertex, and a circumcenter.
+				 */
+				for (IntegrationCellVertex vertex : intCell.getIncidence()) {
+					String vertexLabel = vertex.getLabel();
+					if (vertexLabel.contains("c") && vertexLabel.contains("i")) {
+						StringTokenizer vertexLabelTokenizer = new StringTokenizer(vertexLabel, "-");
+						vertexLabelTokenizer.nextToken();
+						int cellIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
+						vertexLabelTokenizer.nextToken();
+						int facetIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
+						int[] facet = {cellIndex, facetIndex};
+						intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE, facet);
+					} 
+				}
+				
+			} else if (labelsUnion.contains("n") && numberOfEdgeVertices == 2) {
+				/*
+				 * The facet is composed by a node and two edge vertices. In order to identify the facet, 
+				 * the other integration cell that share the same two edge vertices must be found.
+				 */
+				String[] edgeVertexLabels = {" ", " "};
+				int edgeVertexCounter = 0;
+				for (IntegrationCellVertex vertex : intCell.getIncidence()) {
+					String vertexLabel = vertex.getLabel();
+					if (vertexLabel.contains("e")) {
+						edgeVertexLabels[edgeVertexCounter] = vertex.getLabel();
+						edgeVertexCounter++;
+					}
+				}
+				for (IntegrationCell auxiliaryIntCell : sd.getIntegrationCells()) {
+					String auxiliaryLabelsUnion = "";
+					for (IntegrationCellVertex vertex : auxiliaryIntCell.getIncidence()) {
+						auxiliaryLabelsUnion += vertex.getLabel();
+					}
+					if (auxiliaryLabelsUnion.contains(edgeVertexLabels[0]) && auxiliaryLabelsUnion.contains(edgeVertexLabels[1])) {
+						for (IntegrationCellVertex vertex : auxiliaryIntCell.getIncidence()) {
+							if (vertex.getLabel().contains("c") && vertex.getLabel().contains("i")) {
+								StringTokenizer vertexLabelTokenizer = new StringTokenizer(vertex.getLabel(), "-");
+								vertexLabelTokenizer.nextToken();
+								int cellIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
+								vertexLabelTokenizer.nextToken();
+								int facetIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
+								int[] facet = {cellIndex, facetIndex};
+								intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE, facet);
+							}
+						}
+					}
+				}
+				
+			} else if ((!labelsUnion.contains("n")) && numberOfEdgeVertices == 2 && labelsUnion.contains("c") && labelsUnion.contains("i")) {
+				/**
+				 * The facet is composed by two edge vertices and a circumcenter.
+				 */
+				for (IntegrationCellVertex vertex : intCell.getIncidence()) {
+					String vertexLabel = vertex.getLabel();
+					if (vertexLabel.contains("c") && vertexLabel.contains("i")) {
+						StringTokenizer vertexLabelTokenizer = new StringTokenizer(vertexLabel, "-");
+						vertexLabelTokenizer.nextToken();
+						int cellIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
+						vertexLabelTokenizer.nextToken();
+						int facetIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
+						int[] facet = {cellIndex, facetIndex};
+						intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE, facet);
+					} 
+				}
+			}
+		} else {
+			throw new IOException("The informed type of Smoothing Domain is not supported");
 		}
 	}
 
