@@ -312,7 +312,7 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 							throw new IOException("The informed type of integration cell is not supported");
 						}
 						//Check if the integration cell is on the boundary
-						this.boundaryCheck(sd, intCell);
+						//this.boundaryCheck(sd, intCell);
 
 						//The normal vector
 						double[] outwardNormal = new double[3];
@@ -320,6 +320,18 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 						outwardNormal[1] = Double.parseDouble(intCellSt.nextToken());
 						outwardNormal[2] = Double.parseDouble(intCellSt.nextToken());
 						intCell.addValue(IntegrationCell.OUTWARD_NORMAL, outwardNormal);
+						
+						if (intCellSt.hasMoreTokens()) {
+							String containingFacet = intCellSt.nextToken();
+							StringTokenizer vertexLabelTokenizer = new StringTokenizer(containingFacet, "-");
+							vertexLabelTokenizer.nextToken();//c
+							int cellIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
+							vertexLabelTokenizer.nextToken();//i
+							int facetIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
+							int[] facet = {cellIndex, facetIndex};
+							intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE, facet);
+						}
+						
 						intCell.initShape();
 
 						sd.addIntegrationCell(intCell);

@@ -168,24 +168,18 @@ public class VtkWriter {
 		for (IntegrationDomain integrationDomain : integrationDomains) {
 			if (integrationDomain instanceof NodeBasedSmoothingDomain) {
 				/*
-				 * For each facet of the node-based smoothing domain, a tetrahedron is created, 
-				 * using the three points of the facet and the central node of the smoothing 
-				 * domain.
+				 * In order to be represented in the vtk format, each 3d smoothing domain is 
+				 * decomposed is tetrahedra. Each tetrahedron is built using the node of the 
+				 * node-based smoothing domain, and the three vertices of a triangular integration 
+				 * cell. If an integration cell is on the boundary of the problem domain, the 
+				 * corresponding tetrahedron is not built.
 				 */
-				this.intDomainsTetrahedraCounter.put(((NodeBasedSmoothingDomain) integrationDomain).getNode().getLabel(), 
-						integrationDomain.getIntegrationCells().size());
+//				this.intDomainsTetrahedraCounter.put(((NodeBasedSmoothingDomain) integrationDomain).getNode().getLabel(), 
+//						integrationDomain.getIntegrationCells().size());
 				String nodeVerdexId = "n-" + ((NodeBasedSmoothingDomain) integrationDomain).getNode().getLabel(); 
 				for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
 					if (intCell instanceof TriangularIntCell) {
-						/*
-						 * Get the labels of the vertices and verify if one of them is a node 
-						 * (check if the label contains "n"). If one of the vertices corresponds 
-						 * to a node, a tetrahedron for the current integration cell is not created.
-						 */
-						String label0 = intCell.getIncidence().get(0).getLabel();
-						String label1 = intCell.getIncidence().get(1).getLabel();
-						String label2 = intCell.getIncidence().get(2).getLabel();
-						if ((!label0.contains("n-")) && (!label1.contains("n-")) && (!label2.contains("n-"))) {
+						if (!intCell.getDegenerations().get(0).getMeshFreeValues().containsKey(Degeneration.FACE)) {
 							vtkTetra tetrahedron = new vtkTetra();
 							int v0 = this.verticesIndices.get(intCell.getIncidence().get(0).getLabel());
 							int v1 = this.verticesIndices.get(intCell.getIncidence().get(1).getLabel());
@@ -198,7 +192,7 @@ public class VtkWriter {
 							this.integrationDomainsList.InsertNextCell(tetrahedron);
 							this.integrationDomainsIndices.put(integrationDomain.getLabel() + "-" + intCell.getLabel(), tetrahedronCounter);
 							tetrahedronCounter++;
-						} 
+						}
 					} else {
 						throw new OperationNotSupportedException("Operation not supported");
 					}
@@ -540,11 +534,7 @@ public class VtkWriter {
 					e.printStackTrace();
 				}
 				for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
-					String label0 = intCell.getIncidence().get(0).getLabel();
-					String label1 = intCell.getIncidence().get(1).getLabel();
-					String label2 = intCell.getIncidence().get(2).getLabel();
-					if ((!label0.contains("n-")) && (!label1.contains("n-")) && (!label2.contains("n-"))) {
-						//TODO Check for boundary facets, as in the creation of the internal tetrahedra
+					if (!intCell.getDegenerations().get(0).getMeshFreeValues().containsKey(Degeneration.FACE)) {
 						String tetrahedronLabel = integrationDomain.getLabel() + "-" + intCell.getLabel();
 						int internalVariablesCounter = 0;
 						for (double value : intVar.getVector()) {
