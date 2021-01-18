@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.parser.transcriptor;
 
+import br.ufmg.dees.insane.parser.transcriptor.mesh.EntityBlock;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshEdgeTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshFaceTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshNodeTranscription;
@@ -41,15 +42,23 @@ public class FillingMeshFromGmsh {
       //    int maxNodeTag = Integer.parseInt(splitLine[3]);
 
       line = bf.readLine();
+      int nodeTag;
+      
       while (!line.equals("$EndNodes")) {
         splitLine = line.split(" ");
 
+        int dimBlock = Integer.parseInt(splitLine[0]);
+        int dimTag = Integer.parseInt(splitLine[1]);
         int blockNodes = Integer.parseInt(splitLine[3]);
-        int nodeTag;
-
+        
+        EntityBlock block = new EntityBlock(dimBlock, dimTag);
+        
+        ms.addEntityBlock(block);
+        
         for (int i = 0; i < blockNodes; i++) {
           nodeTag = Integer.parseInt(bf.readLine());
-          nodeList.add(new MeshNodeTranscription(nodeTag));
+          nodeList.add(new MeshNodeTranscription(nodeTag, block));
+          block.addNodeEntity(nodeList.get(nodeList.size() - 1));
         }
 
         for (int i = nodeList.size() - blockNodes; i < nodeList.size(); i++) {
@@ -57,6 +66,7 @@ public class FillingMeshFromGmsh {
           nodeList.get(i).setX(Double.parseDouble(splitLine[0]));
           nodeList.get(i).setY(Double.parseDouble(splitLine[1]));
           nodeList.get(i).setZ(Double.parseDouble(splitLine[2]));
+          nodeList.get(i).updateVertexCoord();
         }
 
         line = bf.readLine();
@@ -92,6 +102,8 @@ public class FillingMeshFromGmsh {
 
     Set<MeshEdgeTranscription> edgeList = new HashSet<>();
     ArrayList<MeshFaceTranscription> faceList = new ArrayList<>();
+    
+    EntityBlock block;
 
     HashMap<Integer, Integer> nodesPerFace = new HashMap<>();
     nodesPerFace.put(2, 3);
@@ -104,11 +116,15 @@ public class FillingMeshFromGmsh {
       while (!line.equals("$EndElements")) {
 
         splitLine = line.split(" ");
+        int dimBlock = Integer.parseInt(splitLine[0]);
+        int dimTag = Integer.parseInt(splitLine[1]);
         int elementType = Integer.parseInt(splitLine[2]);
-
-
+        int numElements = Integer.parseInt(splitLine[3]);
+        
         if (nodesPerFace.containsKey(elementType)) {
-          int numElements = Integer.parseInt(splitLine[3]);
+          
+          block = getBlock(ms, dimBlock, dimTag);
+          
           for (int i = 0; i < numElements; i++) {
             line = bf.readLine();
             splitLine = line.split(" ");
@@ -118,22 +134,35 @@ public class FillingMeshFromGmsh {
             for (int j = 1; j < nodes; j++) {
               String edge = makeMinMaxEdge(Integer.parseInt(splitLine[j]), Integer.parseInt(splitLine[j + 1]));
               faceEdges[j - 1] = edge;
-              edgeList.add(new MeshEdgeTranscription(edge));
+              edgeList.add(new MeshEdgeTranscription(edge, null));
             }
             String edge = makeMinMaxEdge(Integer.parseInt(splitLine[1]), Integer.parseInt(splitLine[nodes]));
             faceEdges[nodes - 1] = edge;
-            edgeList.add(new MeshEdgeTranscription(edge));
+            edgeList.add(new MeshEdgeTranscription(edge, null));
 
-            faceList.add(new MeshFaceTranscription(faceEdges));
+            MeshFaceTranscription newFace = new MeshFaceTranscription(faceEdges, Integer.parseInt(splitLine[0]), block);
+            faceList.add(newFace);
+            block.addElementEntity(newFace);
           }
 
-          line = bf.readLine();
+        } else if (elementType == 1) {
+          
+          block = getBlock(ms, dimBlock, dimTag);
+          
+          for (int i = 0; i < numElements; i++) {
+            line = bf.readLine();
+            splitLine = line.split(" ");
+            String edge = makeMinMaxEdge(Integer.parseInt(splitLine[1]), Integer.parseInt(splitLine[2]));
+            MeshEdgeTranscription newEdge = new MeshEdgeTranscription(edge, block);
+            edgeList.add(newEdge);
+            block.addElementEntity(newEdge);
+          }
         } else {
           for (int i = 0; i < Integer.parseInt(splitLine[3]); i++) {
             bf.readLine();
           }
-          line = bf.readLine();
         }
+        line = bf.readLine();
       }
     } catch (NullPointerException e) {
       String msg = "Couldn't find $EndElements" + e.getMessage();
@@ -160,6 +189,21 @@ public class FillingMeshFromGmsh {
     return true;
   }
 
+  private static EntityBlock getBlock(TranscriptionMesh ms, int dimBlock, int dimTag){
+    
+    EntityBlock block = null;
+    for (int i = 0; i < ms.getBlocks().size(); i++) {
+      block = ms.getBlocks().get(i);
+      if (block.getDimBlock() == dimBlock && block.getDimTag() == dimTag) {
+        return block;
+      }
+    }
+    
+    block = new EntityBlock(dimBlock, dimTag);
+    ms.addEntityBlock(block);
+    return block;
+    
+  }
   /**
    * Sort nodes in order to avoid duplicates.
    * @param node1 the int
@@ -172,7 +216,7 @@ public class FillingMeshFromGmsh {
     } else {
       return node2 + "-" + node1;
     }
-
-
   }
-}
+
+ }
+

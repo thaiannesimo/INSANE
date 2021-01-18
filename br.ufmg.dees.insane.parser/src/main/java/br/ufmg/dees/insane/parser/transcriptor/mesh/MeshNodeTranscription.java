@@ -1,19 +1,24 @@
 package br.ufmg.dees.insane.parser.transcriptor.mesh;
 
-
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 
 /**
  * A class that represents the node for Gmsh importation.
  * @author Rafael Bayao
  * @since 23/11/2020
  */
-public class MeshNodeTranscription {
+public class MeshNodeTranscription extends Vertex implements MeshElementTranscription{
   
-  private int id;
-  
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
   private double x;
   private double y;
   private double z;
+  
+  protected Object idGmsh;
+  private EntityBlock block;
   
   /**
    * The constructor of this class.
@@ -23,7 +28,8 @@ public class MeshNodeTranscription {
    * @param z z
    */
   public MeshNodeTranscription(int id, double x, double y, double z) {
-    this.id = id;
+    super(Integer.toString(id), null);
+    this.setIdGmsh(Integer.valueOf(id));
     this.x = x;
     this.y = y;
     this.z = z;
@@ -32,25 +38,16 @@ public class MeshNodeTranscription {
   /**
    * The constructor of this class.
    * @param id id
+   * @param blockDim blockDim
+   * @param dimTag dimTag
    */
-  public MeshNodeTranscription(int id) {
-    this.id = id;
+  public MeshNodeTranscription(int id, EntityBlock block) {
+    this.setIdGmsh(Integer.valueOf(id));
+    this.setBlock(block);
   }
-  
-  /**
-   * Return the id the int.
-   * @return id the int
-   */
-  public int getId() {
-    return id;
-  }
-  
-  /**
-   * Set the int the id.
-   * @param id the int
-   */
-  public void setId(int id) {
-    this.id = id;
+
+  public MeshNodeTranscription() {
+    // TODO Auto-generated constructor stub
   }
 
   /**
@@ -100,6 +97,78 @@ public class MeshNodeTranscription {
   public void setZ(double z) {
     this.z = z;
   }
-
   
+  public EntityBlock getBlock() {
+    return block;
+  }
+
+  /**
+   * @param block the block to set
+   */
+  public void setBlock(EntityBlock block) {
+    this.block = block;
+  }
+
+  /**
+   * @return the id
+   */
+  public Object getIdGmsh() {
+    return idGmsh;
+  }
+
+  /**
+   * @param id the id to set
+   */
+  public void setIdGmsh(Object id) {
+    this.idGmsh = id;
+  }
+
+  /**
+   * @return the dimBlock
+   */
+  public int getDimBlock() {
+    return this.block.getDimBlock();
+  }
+
+  /**
+   * @param dimBlock the dimBlock to set
+   */
+  public void setDimBlock(int dimBlock) {
+    this.block.setDimBlock(dimBlock);
+  }
+
+  /**
+   * @return the dimTag
+   */
+  public int getDimTag() {
+    return this.block.getDimTag();
+  }
+
+  /**
+   * @param dimTag the dimTag to set
+   */
+  public void setDimTag(int dimTag) {
+    this.block.setDimTag(dimTag);
+  }
+
+  @Override
+  public boolean equals(Object obj) {
+    if (this == obj) {
+      return true;
+    } else if (obj == null || getClass() != obj.getClass()) {
+      return false;
+    } else {
+      return this.getIdGmsh().equals(((MeshElementTranscription) obj).getIdGmsh());
+    }
+  }
+  
+  @Override
+  public int hashCode() {
+    return this.getIdGmsh().hashCode() * 51;
+  }
+
+  public void updateVertexCoord() {
+    this.setCoords(new double[] {this.x, this.y, this.z});
+  }
 }
+

@@ -43,14 +43,14 @@ public class XmlWritterGmshToMesh {
     text.println("\t<DataStructure name=\"" + model.getMeshName() + "\">");
     text.println("\t\t<VertexList>");
     for (MeshNodeTranscription node : model.getNodes()) {
-      text.println("\t\t\t<Vertex label=\"" + node.getId() + "\">");
+      text.println("\t\t\t<Vertex label=\"" + node.getIdGmsh() + "\">");
       text.println("\t\t\t\t<Coord>" + node.getX() + " " + node.getY() + " " + node.getZ() + "</Coord>");
       text.println("\t\t\t</Vertex>");
     }
     text.println("\t\t</VertexList>");
     text.println("\t\t<EdgeList>");
     for (MeshEdgeTranscription edge : model.getEdges()) {
-      text.println("\t\t\t<Edge label=\"" + edge.getId() + "\">");
+      text.println("\t\t\t<Edge label=\"" + edge.getIdGmsh() + "\">");
       text.println("\t\t\t\t<VertexIncidence>" + edge.getNode1() + " " + edge.getNode2() + "</VertexIncidence>");
       text.println("\t\t\t\t<Shape>Edge</Shape>");
       text.println("\t\t\t</Edge>");

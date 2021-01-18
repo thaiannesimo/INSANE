@@ -6,33 +6,36 @@ package br.ufmg.dees.insane.parser.transcriptor.mesh;
  * @since 23/11/2020
  */
 
-public class MeshEdgeTranscription {
+public class MeshEdgeTranscription implements MeshElementTranscription{
 
-  private String id;
   private int node1;
   private int node2;
+  private String idGmsh;
+  private EntityBlock block;
 
   /**
    * The constructor of this class.
    * Recommendation: node1 < node2
-   * @param id id
+   * @param idGmsh idGmsh
    * @param node1 node 1
    * @param node2 node 2
    */
-  public MeshEdgeTranscription(String id, int node1, int node2) {
+  public MeshEdgeTranscription(String idGmsh, int node1, int node2, EntityBlock block) {
     this.node1 = node1;
     this.node2 = node2;
-    this.id = id;
+    this.setIdGmsh(idGmsh);
+    this.setBlock(block);
   }
   
   /**
    * The constructor of this class.
    * Recommendation: node1 < node2
-   * @param id id
+   * @param idGmsh idGmsh
    */
   
-  public MeshEdgeTranscription(String id) {
-    this(id, Integer.parseInt(id.split("-")[0]),Integer.parseInt(id.split("-")[1]));
+  public MeshEdgeTranscription(String idGmsh, EntityBlock block) {
+    this(idGmsh, Integer.parseInt(idGmsh.split("-")[0]),Integer.parseInt(idGmsh.split("-")[1]), block);
+
   }
   
   /**
@@ -41,7 +44,7 @@ public class MeshEdgeTranscription {
    * @param node2 the int
    */
   
-  public MeshEdgeTranscription(int node1, int node2) {
+  public MeshEdgeTranscription(int node1, int node2, EntityBlock block) {
     // Nodes sorted in order to make a pattern for faces formation
     if (node2 >= node1) {
       this.node1 = node1;
@@ -50,23 +53,12 @@ public class MeshEdgeTranscription {
       this.node1 = node2;
       this.node2 = node1;
     }
-    this.id = this.node1 + "-" + this.node2;
+    this.setIdGmsh(this.node1 + "-" + this.node2);
+    this.setBlock(block);
   }
 
-  /**
-   * Return the id the String.
-   * @return id
-   */
-  public String getId() {
-    return id;
-  }
-
-  /**
-   * Set the String to id.
-   * @param id the id to set
-   */
-  public void setId(String id) {
-    this.id = id;
+  public MeshEdgeTranscription() {
+    // just for fitting some methods
   }
 
   /**
@@ -101,7 +93,7 @@ public class MeshEdgeTranscription {
   public void setNode2(int node2) {
     this.node2 = node2;
   }
-
+  
   @Override
   public boolean equals(Object obj) {
     if (this == obj) {
@@ -109,14 +101,57 @@ public class MeshEdgeTranscription {
     } else if (obj == null || getClass() != obj.getClass()) {
       return false;
     } else {
-      return this.getId().equals(((MeshEdgeTranscription) obj).getId());
+      return this.getIdGmsh().equals(((MeshElementTranscription) obj).getIdGmsh());
     }
   }
   
   @Override
   public int hashCode() {
-    return this.getId().hashCode() * 51;
+    return this.getIdGmsh().hashCode() * 51;
   }
+
+  @Override
+  public EntityBlock getBlock() {
+    return this.block;
+  }
+
+  @Override
+  public void setBlock(EntityBlock block) {
+    this.block = block;
+    
+  }
+
+  @Override
+  public Object getIdGmsh() {
+    return this.idGmsh;
+  }
+
+  @Override
+  public void setIdGmsh(Object idGmsh) {
+    this.idGmsh = (String) idGmsh;
+    
+  }
+
+  @Override
+  public int getDimBlock() {
+    return this.block.getDimBlock();
+  }
+
+  @Override
+  public void setDimBlock(int dimBlock) {
+    this.block.setDimBlock(dimBlock);
+  }
+
+  @Override
+  public int getDimTag() {
+    return this.block.getDimTag();
+  }
+
+  @Override
+  public void setDimTag(int dimTag) {
+    this.block.setDimTag(dimTag);
+  }
+
 }
 
 

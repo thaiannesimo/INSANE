@@ -527,14 +527,18 @@ public class HedsPersistence implements Serializable {
 
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "DataStructure"));
 
+      System.out.println("Começa a montar nós");
       OMElement vertexListElement = modelElement.getFirstChildWithName(new QName(ns, "VertexList"));
       fillVertexListFromFile(vertexListElement, this.verticesMap, ns);
 
+      System.out.println("Começa a montar arestas");
       OMElement edgeListElement = modelElement.getFirstChildWithName(new QName(ns, "EdgeList"));
       fillEdgeListFromFile(edgeListElement, this.verticesMap, this.edgesMap, ns);
 
+      System.out.println("Começa a montar faces");
       OMElement faceListElement = modelElement.getFirstChildWithName(new QName(ns, "FaceList"));
       fillFaceListFromFile(faceListElement, this.edgesMap, ns);
+      System.out.println("Termina a montar heds");
 
     } catch (Exception e) {
       //does nothing
@@ -569,6 +573,7 @@ public class HedsPersistence implements Serializable {
           vertex.setId((isVertex.getAttributeValue(new QName(null, "label"))).trim());
           // Each vertex has "Coord"
           // Read "<Coord>"
+          System.out.println("Vertex id: " + vertex.getId());
           xmlElement = isVertex.getFirstChildWithName(new QName(ns, "Coord"));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
@@ -628,6 +633,7 @@ public class HedsPersistence implements Serializable {
 
               opMe.addEdge(start, end, label);
               edgesMap.put(label, opMe.getEdge());
+              System.out.println("Edge: " + label);
 
             } else if (shape.equals("Circle")) {
 

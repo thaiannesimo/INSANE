@@ -32,10 +32,15 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
 import br.ufmg.dees.insane.parser.transcriptor.XmlWritterGmshToMesh;
 import br.ufmg.dees.insane.persistence.heds.HedsPersistence;
+import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NewAnalysisModelDialog;
+
 import java.io.File;
 import java.io.IOException;
 import javax.swing.JFileChooser;
@@ -96,32 +101,85 @@ public class ImportGmshMeshFileCommand implements Command {
     
     String fileName = gmshFile.getParent() + File.separator + name + ".imesh";
     
-    XmlWritterGmshToMesh writter = new XmlWritterGmshToMesh(fileName);
-    writter.setModel(transcriptor.getMesh());
     
-    try {
-      writter.fillXmlFromMesh();
-    } catch (IOException e1) {
-      e1.printStackTrace();
-    }
-    
-    
-    File meshFile = new File(fileName);
-    
-    
-    HedsPersistence hedsP = new HedsPersistence();
-    heds = hedsP.fillInsaneFromFile(meshFile);
-
     this.parent = new InternalInterfacePlaneMesh();
-    this.owner.addInternalFrame(parent);
-    this.parent.setPath(meshFile.getParent());
-    this.parent.setModelName(meshFile.getName().replaceFirst(".imesh", ""));
-    (((IView) parent.getView()).getController()).setModel(heds);
-    (((IView) parent.getView()).getController()).fit();
-    ((IView) parent.getView()).getDrawingArea().recompose();
-    ((IView) parent.getView()).getDrawingArea().display();
+    this.parent.setOwner(owner);
+    
+    if (this.isWithAssistent()) {
+      
+      Combinable newCombinable = this.newAnalysisModel();
+      
+      this.parent = new GeneralInternalInterfaceAttributes();
+      this.parent.setOwner(owner);
+      this.parent.setPath(gmshFile.getParent());
+      newCombinable = Combinable.getInstance(newCombinable.getLabel(), newCombinable.getAnalysisModelLabel());
+      this.parent.setCombinable(newCombinable);
+      this.parent.validate();
+      
+      OpenAttributesAssistentCommand attrAssistent = new OpenAttributesAssistentCommand((InternalInterfaceAttributes) parent, transcriptor);
+      attrAssistent.execute();
+      
+      if (parent.getCombinable().getAnalysisModel() == null) {
+        JOptionPane.showMessageDialog(owner,
+            "Can't proceed without setting an Analysis Model", "Error Message",
+            JOptionPane.ERROR_MESSAGE);
+        return;
+      
+      }
+    } else {
+      XmlWritterGmshToMesh writter = new XmlWritterGmshToMesh(fileName);
+      writter.setModel(transcriptor.getMesh());
+      
+      try {
+        writter.fillXmlFromMesh();
+      } catch (IOException e1) {
+        e1.printStackTrace();
+      }
+
+      File meshFile = new File(fileName);
+      
+      
+      HedsPersistence hedsP = new HedsPersistence();
+      System.out.println("Começa a montar heds");
+      heds = hedsP.fillInsaneFromFile(meshFile);
+
+      this.owner.addInternalFrame(parent);
+      this.parent.setPath(meshFile.getParent());
+      this.parent.setModelName(meshFile.getName().replaceFirst(".imesh", ""));
+      System.out.println("ComeçaIView");
+      (((IView) parent.getView()).getController()).setModel(heds);
+      (((IView) parent.getView()).getController()).fit();
+      ((IView) parent.getView()).getDrawingArea().recompose();
+      ((IView) parent.getView()).getDrawingArea().display();
+      System.out.println("End");
+    }
 
   }
+
+
+  private Boolean isWithAssistent() {
+    Object[] options = {"YES", "NO"};
+    
+    int option = JOptionPane.showOptionDialog(parent, "Open Attributes Assistent?", "Attributes Assistent",
+        JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE,
+            null, options, options[0]);
+    
+    if (option == 0) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+
+  private Combinable newAnalysisModel() {
+    NewAnalysisModelDialog anDIalog = new NewAnalysisModelDialog(parent);
+    anDIalog.setVisible(true);
+    return anDIalog.getCombinable();
+
+    
+  }
+
 
   @Override
   public void undo() {

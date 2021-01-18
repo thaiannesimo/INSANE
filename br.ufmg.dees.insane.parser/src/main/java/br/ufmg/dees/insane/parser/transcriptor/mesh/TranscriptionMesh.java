@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.parser.transcriptor.mesh;
 
+import java.util.ArrayList;
 
 /**
  * A class that represents the mesh entities for Gmsh importation.
@@ -11,6 +12,8 @@ public class TranscriptionMesh {
   private MeshEdgeTranscription[] edges;
   private MeshFaceTranscription[] face;
   private String meshName;
+  private ArrayList<EntityBlock> blocks = new ArrayList<>();
+  
   
   /**
    * Return the nodes the MeshNodeTranscription[].
@@ -75,6 +78,24 @@ public class TranscriptionMesh {
    */
   public void setMeshName(String meshName) {
     this.meshName = meshName;
+  }
+
+  /**
+   * @return the blocks
+   */
+  public ArrayList<EntityBlock> getBlocks() {
+    return blocks;
+  }
+
+  /**
+   * @param blocks the blocks to set
+   */
+  public void setBlocks(ArrayList<EntityBlock> blocks) {
+    this.blocks = blocks;
+  }
+  
+  public void addEntityBlock(EntityBlock block) {
+    this.blocks.add(block);
   }
   
 

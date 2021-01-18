@@ -1,0 +1,446 @@
+package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
+
+import br.ufmg.dees.insane.commons.CmdButton;
+import br.ufmg.dees.insane.commons.CmdMenu;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ChooseConstitutiveModelCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateDiscontinuityCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateEnrichmentCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateNewLoadingAndLoadCaseCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsAreaLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsConcentradedLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsDistributedLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCaseCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCombinationsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodalLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodeAttributesCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenSelectionAssistent;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
+
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTabbedPane;
+import javax.swing.WindowConstants;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+import javax.swing.text.JTextComponent;
+
+public class AttributesAssistentDialog extends JDialog implements ActionListener, ChangeListener {
+  
+  private CmdButton btnChooseConstitutiveModelCmd = new CmdButton();
+  private CmdButton btnCreateMaterialCmd = new CmdButton();
+  private CmdButton btnCreateCrossSectionCmd = new CmdButton();
+  private CmdButton btnCreateEnrichmentCmd = new CmdButton();
+  private CmdButton btnCreateDiscontinuityCmd = new CmdButton();
+  
+  private CmdButton btnLoadCombinationsCmd = new CmdButton();
+  private CmdButton btnLoadCaseCmd = new CmdButton();
+  private CmdButton btnNodalLoadsCmd = new CmdButton();
+  private CmdButton btnElementsConcentratedLoadsCmd = new CmdButton();
+  private CmdButton btnElementsDistributedLoadsCmd = new CmdButton();
+  private CmdButton btnElementsAreaLoadsCmd = new CmdButton();
+  private CmdButton btnSelectElementsLoads = new CmdButton();
+  private JLabel lbSelectElementsLoads = new JLabel();
+  
+  private CmdButton btnNodalAttributesCmd = new CmdButton();
+  private CmdButton btnNodalRestraintsCmd = new CmdButton();
+  private CmdButton btnNodalSpringsCmd = new CmdButton();
+  private CmdButton btnNodalDisplacementsCmd = new CmdButton();
+  private CmdButton btnNodalGfemEnrichmentCmd = new CmdButton();
+  private CmdButton btnSelectElementsNodes = new CmdButton();
+  private JLabel lbSelectElementsNodes = new JLabel();
+  
+  private CmdButton btnElementsAttributesCmd;
+  private CmdButton btnVerifyDataConsistenceCmd;
+  
+  private CmdButton btnNewProcessorCmd;
+  
+  private JButton btnRun;
+  private JButton btnCancel;
+  
+  private InternalInterfaceAttributes intFrame;
+  private TranscriptionGmshToMesh transcriptor;
+  private Combinable combinable;
+  private JTabbedPane tabbedPane;
+  private Container container;
+  private ResourceBundle bundle;
+
+  private static final int width = 300;
+  private static final Dimension dimTabPanels = new Dimension(width, 285);
+  private static final Dimension dimTabButtons = new Dimension(width, 40);
+  private static final Dimension dimButtons = new Dimension(100, 25);
+
+
+  /**
+   * @param intFrame
+   * @param transcriptor 
+   */
+  public AttributesAssistentDialog(InternalInterfaceAttributes intFrame, TranscriptionGmshToMesh transcriptor) {
+    this.intFrame = intFrame;
+    this.transcriptor = transcriptor;
+    this.combinable = intFrame.getCombinable();
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
+        intFrame.getOwner().getLocale());
+    init();
+    this.enableSelectionButtons(false);
+    this.setDimensionComponent(this, new Dimension(width, 405));
+    this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
+    this.setResizable(false);
+    this.setModal(false);
+    this.validate();
+    this.setVisible(false);
+    this.setTitle("Attributes Assistent");
+    
+  }
+  
+
+
+  private void init() {
+    // TODO Image ico 
+    // this.setIconImage(ico);
+    
+    tabbedPane = new JTabbedPane();
+    this.setDimensionComponent(tabbedPane, new Dimension(dimTabPanels));
+    tabbedPane.add("Material", getMaterialTab());
+    tabbedPane.add("Loads", getLoadsTab());
+    tabbedPane.add("Nodal Attributes", getNodalAttributesTab());
+//    tabbedPane.add("Elements Attributes", getElementsAttributesTab());
+    
+    container = getContentPane();
+    container.add(BorderLayout.NORTH, tabbedPane);
+    container.add(BorderLayout.CENTER, getAnalysisPanel());
+    
+    container.add(BorderLayout.SOUTH, this.getPanelButtons());
+  }
+
+
+  private Component getMaterialTab() {
+    
+    JPanel panelMaterial = new JPanel();
+    panelMaterial.setLayout(new BoxLayout(panelMaterial, BoxLayout.Y_AXIS));
+    this.setDimensionComponent(panelMaterial, new Dimension(dimTabPanels));
+    
+    //Button Choose Constitutive Model
+    this.btnChooseConstitutiveModelCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Db.png")));
+    this.btnChooseConstitutiveModelCmd.setText("Choose Constitutive Model");
+    this.makeTabCmdBtn(btnChooseConstitutiveModelCmd);
+    this.btnChooseConstitutiveModelCmd.setCommand(new ChooseConstitutiveModelCommand(intFrame));
+    panelMaterial.add(btnChooseConstitutiveModelCmd);
+    
+    //Button Create Materials
+    this.btnCreateMaterialCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
+    this.btnCreateMaterialCmd.setText("Materials List");
+    this.makeTabCmdBtn(btnCreateMaterialCmd);
+    this.btnCreateMaterialCmd.setCommand(new CreateMaterialCommand(intFrame));
+    panelMaterial.add(btnCreateMaterialCmd);
+    
+    //Button Create Cross Section
+    this.btnCreateCrossSectionCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
+    this.btnCreateCrossSectionCmd.setText("Degenerations List");
+    this.makeTabCmdBtn(btnCreateCrossSectionCmd);
+    this.btnCreateCrossSectionCmd.setCommand(new CreateCrossSectionCommand(intFrame));
+    panelMaterial.add(btnCreateCrossSectionCmd);
+    
+    //Button Create Enrichment
+    this.btnCreateEnrichmentCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
+    this.btnCreateEnrichmentCmd.setText("Enrichment List");
+    this.makeTabCmdBtn(btnCreateEnrichmentCmd);
+    this.btnCreateEnrichmentCmd.setCommand(new CreateEnrichmentCommand(intFrame));
+    panelMaterial.add(btnCreateEnrichmentCmd);
+    
+    //Button Create Discontinuity
+    this.btnCreateDiscontinuityCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceDSelection.gif")));
+    this.btnCreateDiscontinuityCmd.setText("Create Discontinuity");
+    this.makeTabCmdBtn(btnCreateDiscontinuityCmd);
+    this.btnCreateDiscontinuityCmd.setCommand(new CreateDiscontinuityCommand(intFrame));
+    panelMaterial.add(btnCreateDiscontinuityCmd);
+    
+    return panelMaterial;
+  }
+  
+  private Component getLoadsTab() {
+    
+    JPanel panelLoads = new JPanel();
+    panelLoads.setLayout(new BoxLayout(panelLoads, BoxLayout.Y_AXIS));
+    this.setDimensionComponent(panelLoads, new Dimension(dimTabPanels));
+    
+    //Button Loads Combinations
+    this.btnLoadCombinationsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
+    this.btnLoadCombinationsCmd.setText("Define Loads Combinations");
+    this.makeTabCmdBtn(btnLoadCombinationsCmd);
+    this.btnLoadCombinationsCmd.setCommand(new LoadCombinationsCommand(intFrame) {
+      @Override
+      public void execute() {
+        LoadCombinationsDialog dlg = new LoadCombinationsDialog(intFrame);
+        dlg.setModal(false);
+        dlg.setVisible(true);
+      }
+    });
+    panelLoads.add(btnLoadCombinationsCmd);
+    
+    //Button Loads Case
+    this.btnLoadCaseCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadCase.gif")));
+    this.btnLoadCaseCmd.setText("Set Load Cases");
+    this.makeTabCmdBtn(btnLoadCaseCmd);
+    this.btnLoadCaseCmd.setCommand(new LoadCaseCommand(intFrame) {
+      @Override
+      public void execute() {
+        LoadCaseIncDialog dlg = new LoadCaseIncDialog(intFrame);
+        dlg.setModal(false);
+        dlg.setVisible(true);
+      }
+    });
+    panelLoads.add(btnLoadCaseCmd);
+    
+    //Button Nodal Load
+    this.btnNodalLoadsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
+    this.btnNodalLoadsCmd.setText("Concentrated Loads at Node");
+    this.makeTabCmdBtn(btnNodalLoadsCmd);
+    this.btnNodalLoadsCmd.setCommand(new NodalLoadsCommand(intFrame));
+    panelLoads.add(btnNodalLoadsCmd);
+    
+    //Button Elements Concentrated Load
+    this.btnElementsConcentratedLoadsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
+    this.btnElementsConcentratedLoadsCmd.setText("Concentrated Loads at Edge Element");
+    this.makeTabCmdBtn(btnElementsConcentratedLoadsCmd);
+    this.btnElementsConcentratedLoadsCmd.setCommand(new ElementsConcentradedLoadsCommand(intFrame));
+    panelLoads.add(btnElementsConcentratedLoadsCmd);
+    
+    //Button Elements Distributed Load
+    this.btnElementsDistributedLoadsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));
+    this.btnElementsDistributedLoadsCmd.setText("Distributed Loads at Edge Element");
+    this.makeTabCmdBtn(btnElementsDistributedLoadsCmd);
+    this.btnElementsDistributedLoadsCmd.setCommand(new ElementsDistributedLoadsCommand(intFrame));
+    panelLoads.add(btnElementsConcentratedLoadsCmd);
+    
+    //Button Area Distributed Load
+    this.btnElementsAreaLoadsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
+    this.btnElementsAreaLoadsCmd.setText("Area Loads at Plane Elements");
+    this.makeTabCmdBtn(btnElementsAreaLoadsCmd);
+    this.btnElementsAreaLoadsCmd.setCommand(new ElementsAreaLoadsCommand(intFrame));
+    panelLoads.add(btnElementsAreaLoadsCmd);
+    
+    //Button Select Nodes
+    this.btnSelectElementsLoads.setText("Open Selection Assistent");
+    this.makeTabCmdBtn(btnSelectElementsLoads);
+    this.btnSelectElementsLoads.setCommand(new OpenSelectionAssistent(intFrame, transcriptor));
+    panelLoads.add(btnSelectElementsLoads);
+    
+    this.lbSelectElementsLoads.setText("No instance selected");
+    this.lbSelectElementsLoads.setForeground(Color.red);
+    panelLoads.add(lbSelectElementsLoads);
+    
+    return panelLoads;
+  }
+  
+  
+  private Component getNodalAttributesTab() {
+    
+    JPanel panelNodes = new JPanel();
+    panelNodes.setLayout(new BoxLayout(panelNodes, BoxLayout.Y_AXIS));
+    this.setDimensionComponent(panelNodes, new Dimension(dimTabPanels));
+    
+    //Button Nodal Attributes
+    this.btnNodalAttributesCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeParameters16.gif")));
+    this.btnNodalAttributesCmd.setText("Define Loads Combinations");
+    this.makeTabCmdBtn(btnNodalAttributesCmd);
+    this.btnNodalAttributesCmd.setCommand(new NodeAttributesCommand(intFrame, 0));
+    panelNodes.add(btnNodalAttributesCmd);
+    
+    //Button Nodal Restraints
+    this.btnNodalRestraintsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Restraint16.gif")));
+    this.btnNodalRestraintsCmd.setText("Define Loads Combinations");
+    this.makeTabCmdBtn(btnNodalRestraintsCmd);
+    this.btnNodalRestraintsCmd.setCommand(new NodeAttributesCommand(intFrame, 0));
+    panelNodes.add(btnNodalRestraintsCmd);
+    
+    //Button Springs
+    this.btnNodalSpringsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Spring16.gif")));
+    this.btnNodalSpringsCmd.setText("Define Loads Combinations");
+    this.makeTabCmdBtn(btnNodalSpringsCmd);
+    this.btnNodalSpringsCmd.setCommand(new NodeAttributesCommand(intFrame, 1));
+    panelNodes.add(btnNodalSpringsCmd);
+    
+    //Button Node Displacements
+    this.btnNodalDisplacementsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Displace16.gif")));
+    this.btnNodalDisplacementsCmd.setText("Define Loads Combinations");
+    this.makeTabCmdBtn(btnNodalDisplacementsCmd);
+    this.btnNodalDisplacementsCmd.setCommand(new NodeAttributesCommand(intFrame, 2));
+    panelNodes.add(btnNodalDisplacementsCmd);
+    
+    //Button Nodal Enrichment
+    this.btnNodalGfemEnrichmentCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TensorElement.gif")));
+    this.btnNodalGfemEnrichmentCmd.setText("Define Loads Combinations");
+    this.makeTabCmdBtn(btnNodalGfemEnrichmentCmd);
+    this.btnNodalGfemEnrichmentCmd.setCommand(new NodeAttributesCommand(intFrame, 3));
+    panelNodes.add(btnNodalGfemEnrichmentCmd);
+    
+    this.btnSelectElementsNodes.setText("Open Selection Assistent");
+    this.makeTabCmdBtn(btnSelectElementsNodes);
+    this.btnSelectElementsNodes.setCommand(new OpenSelectionAssistent(intFrame, transcriptor));
+    panelNodes.add(btnSelectElementsNodes);
+    
+    this.lbSelectElementsNodes.setText("No instance selected");
+    this.lbSelectElementsNodes.setForeground(Color.red);
+    panelNodes.add(lbSelectElementsNodes);
+
+    
+    return panelNodes;
+  }
+  
+  private Component getAnalysisPanel() {
+    Dimension dimAnalysisPanel = new Dimension(width, 45);
+    
+    JPanel elemAnalysisPanel = new JPanel();
+    elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
+    this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
+
+    JLabel label = new JLabel(combinable.getAnalysisModelLabel());
+    Dimension dimTxtf = new Dimension(width - 20, 20);
+    this.setDimensionComponent(label, dimTxtf);
+
+    elemAnalysisPanel.add(label);
+
+    return elemAnalysisPanel;
+  }
+  
+  private Component getPanelButtons() {
+    btnRun = new JButton(bundle.getString("btnOk"));
+    this.setDimensionComponent(btnRun, dimButtons);
+    btnRun.addActionListener(this);
+    getRootPane().setDefaultButton(btnRun);
+
+    btnCancel = new JButton(bundle.getString("btnCancel"));
+    this.setDimensionComponent(btnCancel, dimButtons);
+    btnCancel.addActionListener(this);
+
+    JPanel panelButtons = new JPanel();
+    this.setDimensionComponent(panelButtons, new Dimension(width, 35));
+    panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+
+    panelButtons.add(btnRun);
+    panelButtons.add(btnCancel);
+
+    return panelButtons;
+  }
+
+  private void setDimensionComponent(Component comp, Dimension dim) {
+    comp.setSize(dim);
+    comp.setPreferredSize(dim);
+    comp.setMinimumSize(dim);
+    comp.setMaximumSize(dim);    
+  }
+  
+  private void makeTabBtn(JButton button) {
+    this.setDimensionComponent(button, new Dimension(dimTabButtons));
+    button.setBorderPainted(true);
+    button.setFont(new Font("Arial", Font.PLAIN, 12));
+    button.addActionListener(this.intFrame);
+  }
+  
+  private void makeTabCmdBtn(CmdButton button) {
+    button.removeListeners();
+    this.makeTabBtn(button);
+  }
+  
+  private void enableSelectionButtons(boolean b) {
+    this.enableNodalButtons(b);
+    this.enableEdgeButtons(b);  
+    this.enableFaceButtons(b);
+    if (!b) {
+      this.lbSelectElementsLoads.setText("No instances selected");
+      this.lbSelectElementsLoads.setForeground(Color.red);
+      this.lbSelectElementsNodes.setText("No instances selected");
+      this.lbSelectElementsNodes.setForeground(Color.red);
+    }
+    
+  }
+
+  private void enableFaceButtons(boolean b) {
+    this.btnElementsAreaLoadsCmd.setEnabled(b);
+    if (b) {
+      this.lbSelectElementsLoads.setText("Select Edges/Nodes to enable Commands");
+      this.lbSelectElementsLoads.setForeground(Color.blue);
+      this.lbSelectElementsNodes.setText("Select Edges/Nodes to enable Commands");
+      this.lbSelectElementsNodes.setForeground(Color.blue);
+    }
+  }
+
+  private void enableEdgeButtons(boolean b) {
+    this.btnElementsConcentratedLoadsCmd.setEnabled(b);
+    this.btnElementsDistributedLoadsCmd.setEnabled(b);
+    if (b) {
+      this.lbSelectElementsLoads.setText("Select Faces/Nodes to enable Commands");
+      this.lbSelectElementsLoads.setForeground(Color.blue);
+      this.lbSelectElementsNodes.setText("Select Faces/Nodes to enable Commands");
+      this.lbSelectElementsNodes.setForeground(Color.blue);
+    }
+  }
+
+  private void enableNodalButtons(boolean b) {
+    this.btnNodalLoadsCmd.setEnabled(b);
+    this.btnNodalAttributesCmd.setEnabled(b);
+    this.btnNodalRestraintsCmd.setEnabled(b);
+    this.btnNodalSpringsCmd.setEnabled(b);
+    this.btnNodalDisplacementsCmd.setEnabled(b);
+    this.btnNodalGfemEnrichmentCmd.setEnabled(b);
+    
+    if (b) {
+      this.lbSelectElementsLoads.setText("Select Edges/Faces to enable Commands");
+      this.lbSelectElementsLoads.setForeground(Color.blue);
+      this.lbSelectElementsNodes.setText("Select Edges/Faces to enable Commands");
+      this.lbSelectElementsNodes.setForeground(Color.blue);
+    }
+  }
+  
+  
+
+  @Override
+  public void stateChanged(ChangeEvent e) {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void actionPerformed(ActionEvent e) {
+    if (e.getSource() == btnRun) {
+      transcriptor.setMesh(null);
+      
+    }
+    else if (e.getSource() == btnCancel) {
+      
+    }
+    
+  }
+
+  
+  
+
+
+  
+  
+
+}
