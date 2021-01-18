@@ -193,6 +193,7 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
       for (Face face :  this.getDomainDataStructure().getFaces(nodalVertex.getId())) {
         vertices.add((IntegrationCellVertex) face.getValue(MeshfreeModel.INTEGRATION_CELL_VERTEX));
       }
+      
       //Getting the vertices associated to the edges connected to the current vertex.
       //Also checking if one of the edges is on the boundary. If it is, also the node 
       //is added to the vertices list
@@ -281,24 +282,31 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
               face = secondVertex.getContainingFace();
             }
             
-            System.out.println("********************************************************************************");
-            System.out.println("Node: " + nodalVertex.getId());
-            System.out.println("Face: " + face.getId());
-            System.out.println("********************************************************************************");
-            
             this.addIntegrationCell(String.valueOf(cellCounter), firstVertex, secondVertex, 
                 face, smoothingDomain, nodalVertex.getCoords());
-            /*
-             * Evaluation of the contribution to the total area of the triangle 
-             * formed by the two vertices of this cell and the node.
-             */
-            area += 0.5 * Math.abs(firstVertex.getPoint().getX() 
-                * (secondVertex.getPoint().getY() - nodalVertex.getCoords().getY()) 
-                + secondVertex.getPoint().getX() 
-                * (nodalVertex.getCoords().getY() - firstVertex.getPoint().getY())
-                + nodalVertex.getCoords().getX() 
-                * (firstVertex.getPoint().getY() - secondVertex.getPoint().getY()));
+//            /*
+//             * Evaluation of the contribution to the total area of the triangle 
+//             * formed by the two vertices of this cell and the node.
+//             */
+//            area += 0.5 * Math.abs(firstVertex.getPoint().getX() 
+//                * (secondVertex.getPoint().getY() - nodalVertex.getCoords().getY()) 
+//                + secondVertex.getPoint().getX() 
+//                * (nodalVertex.getCoords().getY() - firstVertex.getPoint().getY())
+//                + nodalVertex.getCoords().getX() 
+//                * (firstVertex.getPoint().getY() - secondVertex.getPoint().getY()));
           }
+          
+          /*
+           * Evaluation of the contribution to the total area of the triangle 
+           * formed by the two vertices of this cell and the node.
+           */
+          area += 0.5 * Math.abs(firstVertex.getPoint().getX() 
+              * (secondVertex.getPoint().getY() - nodalVertex.getCoords().getY()) 
+              + secondVertex.getPoint().getX() 
+              * (nodalVertex.getCoords().getY() - firstVertex.getPoint().getY())
+              + nodalVertex.getCoords().getX() 
+              * (firstVertex.getPoint().getY() - secondVertex.getPoint().getY()));
+          
         }//End loop over the vertices
       } else {
         /*

@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
@@ -189,7 +188,7 @@ public class NsPim2dVoronoiStrategy extends Smoothed2dStrategy {
 			nodalVertex.setValue(MeshfreeModel.INTEGRATION_CELL_VERTEX, integrationCellVertex);
 			vertices.add(integrationCellVertex);
 			this.getModel().addIntegrationCellsVertex(integrationCellVertex);
-			sortedVertices = IntegrationCellVertex.sortVertices(vertices, integrationCellVertex, this.getDomainDataStructure());
+			sortedVertices = IntegrationCellVertex.sortVertices(vertices, integrationCellVertex);
 
 			//Creating the integration cells
 			/*
@@ -243,11 +242,6 @@ public class NsPim2dVoronoiStrategy extends Smoothed2dStrategy {
 					} else {
 						face = secondVertex.getContainingFace();
 					}
-
-					System.out.println("********************************************************************************");
-					System.out.println("Node: " + nodalVertex.getId());
-					System.out.println("Face: " + face.getId());
-					System.out.println("********************************************************************************");
 
 					this.addIntegrationCell(String.valueOf(cellCounter), firstVertex, secondVertex, 
 							face, smoothingDomain, nodalVertex.getCoords());

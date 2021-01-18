@@ -46,7 +46,9 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -83,6 +85,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private HashMap<String, Object> values;
   private ArrayList<Node> newNodesList;
   private HashSet<Node> nodesList;
+  private HashSet<Node> extrapolateNodesList;
   private HashSet<Node> meshfreeNodesList;
   private double scale = 2.0; 
   private int numberOfMonomials = 3;
@@ -94,6 +97,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     this.coupledMeshfreeFemDataManager = new CoupledMeshfreeFemDataManager(this);
     this.values = new HashMap<String, Object>();
     this.meshfreeNodesList = new HashSet<Node>();
+    this.extrapolateNodesList = new HashSet<Node>();
   }
   
   /**
@@ -219,7 +223,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         
         // update internal variables in the meshfree nodes
 //        this.updateInternalVariablesInMeshfreenodes();
-        this.updateInternalVariablesInMeshfreenodesByLeastSquares();
+//        this.updateInternalVariablesInMeshfreenodesByLeastSquares();
         
         // extrapolate the internal variables to nodes of the element list
 //        this.extrapolateInternalVariablesToNodes();
@@ -351,8 +355,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    */
   private void updateInternalVariablesInMeshfreenodesByLeastSquares() {
     HashSet<Node> meshfreeNodeUpdate = this.removeNodesListFromMeshfreeNodesList(this.meshfreeNodesList, this.nodesList);
-    ArrayList<Degeneration> degenerationList = new ArrayList<Degeneration>();
     for (Node node : meshfreeNodeUpdate) {
+      ArrayList<Degeneration> degenerationList = new ArrayList<Degeneration>();
       // get the number of adjacents faces to the vertex
       double numberOfAdjacentsElements = 0.0;
       // verify if it exists meshfree domains
@@ -372,31 +376,25 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       // add the meshfree's degenerations to the list - at this moment this code works only for cell based
       for (String key : updatedMeshfreeHEKeys) {
         Vertex meshfreeVertex = this.getDomainTopologies().get(key).getVertex(node.getLabel());
-        if (this.getIntegrationDomainStrategy() instanceof CsPimTriangular2dStrategy) {
-          for (int i = 0; i < meshfreeVertex.getFacesId().size(); i++) {
-            String faceId = meshfreeVertex.getFacesId().get(i);
-            IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + faceId);
-            degenerationList.add(((CellBasedSmoothingDomain) intDomain).getDg());
+        if (meshfreeVertex != null) {
+          if (this.getIntegrationDomainStrategy() instanceof CsPimTriangular2dStrategy) {
+            for (int i = 0; i < meshfreeVertex.getFacesId().size(); i++) {
+              String faceId = meshfreeVertex.getFacesId().get(i);
+              IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + faceId);
+              degenerationList.add(((CellBasedSmoothingDomain) intDomain).getDg());
+            }
+          } else if (this.getIntegrationDomainStrategy() instanceof EsPim2dStrategy) {
+            for (Edge edge : this.getDomainTopologies().get(key).getEdges(meshfreeVertex)) {
+              IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + edge.getId());
+              degenerationList.add(((EdgeBasedSmoothingDomain) intDomain).getDg());
+            }
+          } else if (this.getIntegrationDomainStrategy() instanceof NsPim2dStrategy) {
+            IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + node.getLabel());
+            degenerationList.add(((NodeBasedSmoothingDomain) intDomain).getDg());
           }
-        } else if (this.getIntegrationDomainStrategy() instanceof EsPim2dStrategy) {
-          HashSet<Edge> edgesList = new HashSet<>(); 
-          for (int i = 0; i < meshfreeVertex.getFacesId().size(); i++) {
-            String faceId = meshfreeVertex.getFacesId().get(i);
-            Face face = this.getDomainTopologies().get(key).getFace(faceId);
-            Edge[] edges = face.getEdges(meshfreeVertex);
-            edgesList.add(edges[0]);
-            edgesList.add(edges[1]);
-          }
-          for (Edge edge : edgesList) {
-            IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + edge.getId());
-            degenerationList.add(((EdgeBasedSmoothingDomain) intDomain).getDg());
-          }
-        } else if (this.getIntegrationDomainStrategy() instanceof NsPim2dStrategy) {
-//          IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + node.getLabel());
-//          degenerationList.add(((NodeBasedSmoothingDomain) intDomain).getDg());
         }
       }
-      if (!degenerationList.isEmpty()) {
+      if (degenerationList.size() >= 2) {
         this.leastSquaresInternalVariable(node, degenerationList, Node.PREVIOUS_VARIABLE);
         this.leastSquaresInternalVariable(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
       }
@@ -442,12 +440,6 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         Element elem = (Element) eListIterator.next();
         IPoint3d ipCoord = elem.getDegenerations().get(0).getRepresentation().getCartesianCoords();
         isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(ipCoord, region);
-//        Iterator<ElementNode> nodesIterator = elem.getVertices().iterator();
-//        while (nodesIterator.hasNext() && !isInsideRegion) {
-//          ElementNode node = (ElementNode) nodesIterator.next();
-//          IPoint3d pgPoint = node.getPoint();
-//          isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(pgPoint, region);
-//        }
         if (isInsideRegion && elem.getShape() instanceof T3) {
           newElementList.add(elem);
           Iterator<ElementNode> insideNodesIterator = elem.getVertices().iterator();
@@ -455,6 +447,10 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
             ElementNode elementNode = (ElementNode) insideNodesIterator.next();
             this.nodesList.add(elementNode.getNode());
             this.meshfreeNodesList.add(elementNode.getNode());
+            for (Edge e : this.femHeds.getEdges(this.femHeds.getVertex((elementNode.getNode().getLabel())))) {
+              this.extrapolateNodesList.add(this.getNode(e.getVStart().getId()));
+              this.extrapolateNodesList.add(this.getNode(e.getVEnd().getId()));
+            }
           }
         }
       }
@@ -532,21 +528,30 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    */
   private void extrapolateInternalVariablesToNodesByLeastSquares() {
     // go through the node list
-    Iterator<Node> nodesIterator = this.nodesList.iterator();
-    ArrayList<Degeneration> degenerationList = new ArrayList<Degeneration>();
+    Iterator<Node> nodesIterator = this.extrapolateNodesList.iterator();
     while (nodesIterator.hasNext()) {
+      HashSet<Degeneration> degenerationHSList = new HashSet<Degeneration>();
       Node node = nodesIterator.next();
+
+
+      
+      System.out.println("******************************************************************************************************");
+      System.out.println("Nó: " + node.getLabel());
+      System.out.println("******************************************************************************************************");
+      
+      
+      
       // get the fem vertex
-      Vertex vertex = this.getFemHeds().getVertex(node.getLabel());
-      // get the adjacents elements/faces to the vertex
-      double numberOfAdjacentsElements = 0.0;
-      for (String faceId : vertex.getFacesId()) {
-        Element element = this.getElement(faceId);
-        if (element != null) {
-          numberOfAdjacentsElements ++;
-          degenerationList.add(element.getDegenerations().get(0));
+      Vertex femVertex = this.getFemHeds().getVertex(node.getLabel());
+      if (femVertex != null) {
+        for (String faceId : femVertex.getFacesId()) {
+          Element element = this.getElement(faceId);
+          if (element != null) {
+            degenerationHSList.add(element.getDegenerations().get(0));
+          }
         }
       }
+      
       // verify if it exists meshfree domains
       Set<String> updatedMeshfreeHEKeys = new HashSet<String>();
       if (this.getIntegrationDomains().size() != 0) {
@@ -555,7 +560,6 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           // get the vertex in the meshfree domains (if it exists) 
           Vertex meshfreeVertex = this.getDomainTopologies().get(key).getVertex(node.getLabel());
           if (meshfreeVertex.getId() != null) {
-            numberOfAdjacentsElements = numberOfAdjacentsElements + node.getRecurrenceNumber();
             updatedMeshfreeHEKeys.add(key);
           }
         }
@@ -564,53 +568,126 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       // add the meshfree's degenerations to the list - at this moment this code works only for cell based
       for (String key : updatedMeshfreeHEKeys) {
         Vertex meshfreeVertex = this.getDomainTopologies().get(key).getVertex(node.getLabel());
-        if (this.getIntegrationDomainStrategy() instanceof CsPimTriangular2dStrategy) {
-          for (int i = 0; i < meshfreeVertex.getFacesId().size(); i++) {
-            String faceId = meshfreeVertex.getFacesId().get(i);
-            IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + faceId);
-            degenerationList.add(((CellBasedSmoothingDomain) intDomain).getDg());
+        if (meshfreeVertex != null) {
+          if (this.getIntegrationDomainStrategy() instanceof CsPimTriangular2dStrategy) {
+            for (int i = 0; i < meshfreeVertex.getFacesId().size(); i++) {
+              String faceId = meshfreeVertex.getFacesId().get(i);
+              IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + faceId);
+              degenerationHSList.add(((CellBasedSmoothingDomain) intDomain).getDg());
+            }
+          } else if (this.getIntegrationDomainStrategy() instanceof EsPim2dStrategy) {
+            for (Edge edge : this.getDomainTopologies().get(key).getEdges(meshfreeVertex)) {
+              IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + edge.getId());
+              degenerationHSList.add(((EdgeBasedSmoothingDomain) intDomain).getDg());
+            }
+          } else if (this.getIntegrationDomainStrategy() instanceof NsPim2dStrategy) {
+            IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + node.getLabel());
+            degenerationHSList.add(((NodeBasedSmoothingDomain) intDomain).getDg());
           }
-        } else if (this.getIntegrationDomainStrategy() instanceof EsPim2dStrategy) {
-          HashSet<Edge> edgesList = new HashSet<>(); 
-          for (int i = 0; i < meshfreeVertex.getFacesId().size(); i++) {
-            String faceId = meshfreeVertex.getFacesId().get(i);
-            Face face = this.getDomainTopologies().get(key).getFace(faceId);
-            Edge[] edges = face.getEdges(meshfreeVertex);
-            edgesList.add(edges[0]);
-            edgesList.add(edges[1]);
-          }
-          for (Edge edge : edgesList) {
-            IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + edge.getId());
-            degenerationList.add(((EdgeBasedSmoothingDomain) intDomain).getDg());
-          }
-        } else if (this.getIntegrationDomainStrategy() instanceof NsPim2dStrategy) {
-//          IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + node.getLabel());
-//          degenerationList.add(((NodeBasedSmoothingDomain) intDomain).getDg());
         }
       }
       
-      if (!degenerationList.isEmpty()) {
+      ArrayList<Degeneration> degenerationList = new ArrayList<>(degenerationHSList);
+          
+      // extrapolate to node
+      if (degenerationList.size() > 2) {
         this.leastSquaresInternalVariable(node, degenerationList, Node.PREVIOUS_VARIABLE);
         this.leastSquaresInternalVariable(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
+      } else if (degenerationList.size() == 2) {
+        HashMap<Object, Object> meshfreePreviousVariables = new HashMap<>();
+        HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<>();
+        boolean isFirst = true;
+        for (Degeneration dg : degenerationList) {
+          HashMap<Object, Object> nodePreviousVariables = dg.getRepresentation().getPreviousVariables();
+          HashMap<Object, Object> nodeConstitutiveVariables = dg.getRepresentation().getConstitutiveVariables();
+          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, 2, isFirst);
+          this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, 2, isFirst);
+          isFirst = false;
+        }
+        node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);
+        node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, meshfreeConstitutiveVariables);
+      } else {
+        node.setNodeValues(Node.PREVIOUS_VARIABLE, degenerationList.get(0).getRepresentation().getPreviousVariables());
+        node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, degenerationList.get(0).getRepresentation().getConstitutiveVariables());
       }
     }
   }
-  
+
+//  private void extrapolateInternalVariablesToNodesByLeastSquares() {
+//    // go through the node list
+//    Iterator<Node> nodesIterator = this.nodesList.iterator();
+//    while (nodesIterator.hasNext()) {
+//      ArrayList<Degeneration> degenerationList = new ArrayList<Degeneration>();
+//      Node node = nodesIterator.next();
+//      // get the fem vertex
+//      Vertex vertex = this.getFemHeds().getVertex(node.getLabel());
+//      // get the adjacents elements/faces to the vertex
+//      double numberOfAdjacentsElements = 0.0;
+//      for (String faceId : vertex.getFacesId()) {
+//        Element element = this.getElement(faceId);
+//        if (element != null) {
+//          numberOfAdjacentsElements ++;
+//          degenerationList.add(element.getDegenerations().get(0));
+//        }
+//      }
+//      // verify if it exists meshfree domains
+//      Set<String> updatedMeshfreeHEKeys = new HashSet<String>();
+//      if (this.getIntegrationDomains().size() != 0) {
+//        Set<String> meshfreeHEKeys = this.getDomainTopologies().keySet();
+//        for (String key : meshfreeHEKeys) {
+//          // get the vertex in the meshfree domains (if it exists) 
+//          Vertex meshfreeVertex = this.getDomainTopologies().get(key).getVertex(node.getLabel());
+//          if (meshfreeVertex.getId() != null) {
+//            numberOfAdjacentsElements = numberOfAdjacentsElements + node.getRecurrenceNumber();
+//            updatedMeshfreeHEKeys.add(key);
+//          }
+//        }
+//      }
+//      
+//      // add the meshfree's degenerations to the list - at this moment this code works only for cell based
+//      for (String key : updatedMeshfreeHEKeys) {
+//        Vertex meshfreeVertex = this.getDomainTopologies().get(key).getVertex(node.getLabel());
+//        if (meshfreeVertex != null) {
+//          if (this.getIntegrationDomainStrategy() instanceof CsPimTriangular2dStrategy) {
+//            for (int i = 0; i < meshfreeVertex.getFacesId().size(); i++) {
+//              String faceId = meshfreeVertex.getFacesId().get(i);
+//              IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + faceId);
+//              degenerationList.add(((CellBasedSmoothingDomain) intDomain).getDg());
+//            }
+//          } else if (this.getIntegrationDomainStrategy() instanceof EsPim2dStrategy) {
+//            for (Edge edge : this.getDomainTopologies().get(key).getEdges(meshfreeVertex)) {
+//              IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + edge.getId());
+//              degenerationList.add(((EdgeBasedSmoothingDomain) intDomain).getDg());
+//            }
+//          } else if (this.getIntegrationDomainStrategy() instanceof NsPim2dStrategy) {
+//            IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + node.getLabel());
+//            degenerationList.add(((NodeBasedSmoothingDomain) intDomain).getDg());
+//          }
+//        }
+//      }
+//      
+//      if (degenerationList.size() >= 2) {
+//        this.leastSquaresInternalVariable(node, degenerationList, Node.PREVIOUS_VARIABLE);
+//        this.leastSquaresInternalVariable(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
+//      }
+//    }
+//  }
+
   
   /**
    * Perform a average of the internal variables.
    * 
    * @param setInternalVariables a HashMap<Object, Object> that will be set the internal variables
    * @param getInternalVariables a HashMap<Object, Object> that will be get the internal variables
-   * @param numberOfAdjacentElements a number of adjacent elements of the node 
+   * @param numberOfTermsToBeAveraged a number of terms to be averaged 
    * @param isFirst inform if the first time that perform this method
    */
-  private void averageInternalVariables(HashMap<Object, Object> setInternalVariables, HashMap<Object, Object> getInternalVariables, double numberOfAdjacentElements, boolean isFirst) {
+  private void averageInternalVariables(HashMap<Object, Object> setInternalVariables, HashMap<Object, Object> getInternalVariables, double numberOfTermsToBeAveraged, boolean isFirst) {
     Set<Object> pvKeyList = getInternalVariables.keySet();
     for (Object pvKey : pvKeyList) {
       Object pv = getInternalVariables.get(pvKey);
       if (pv instanceof Double) {
-        Double newValue = (Double) pv / numberOfAdjacentElements;
+        Double newValue = (Double) pv / numberOfTermsToBeAveraged;
         if (isFirst) {
           setInternalVariables.put(pvKey, newValue);
         } else {
@@ -619,7 +696,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         }
       } else if (pv instanceof IVector) {
         IVector newValue = (IVector)((IVector) pv).clone();
-        newValue.scale((1.0 / numberOfAdjacentElements));
+        newValue.scale((1.0 / numberOfTermsToBeAveraged));
         if (isFirst) {
           setInternalVariables.put(pvKey, newValue);
         } else {
@@ -629,7 +706,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         }
       } else if (pv instanceof IMatrix) {
         IMatrix newValue = (IMatrix) ((IMatrix) pv).clone();
-        newValue.scale((1.0 / numberOfAdjacentElements));
+        newValue.scale((1.0 / numberOfTermsToBeAveraged));
         if (isFirst) {
           setInternalVariables.put(pvKey, newValue);
         } else {
@@ -639,7 +716,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         }
       } else if (pv instanceof Tensor) {
         Tensor newValue = (Tensor) ((Tensor) pv).clone();
-        newValue.scale((1.0 / numberOfAdjacentElements));
+        newValue.scale((1.0 / numberOfTermsToBeAveraged));
         if (isFirst) {
           setInternalVariables.put(pvKey, newValue);
         } else {
@@ -666,12 +743,15 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private void leastSquaresInternalVariable(Node interestPoint, ArrayList<Degeneration> degenerationList, String variables) {
     
     // get the minimum and maximum values of the coordinates
+    IVector minMax = this.minimumAndMaximumValuesOfCoordinates(degenerationList);
     
     IMatrix A = new IMatrix(this.numberOfMonomials, this.numberOfMonomials);
     A.setZero();
     for (Degeneration dg : degenerationList) {
       double x = dg.getRepresentation().getCartesianCoords().getX();
       double y = dg.getRepresentation().getCartesianCoords().getY();
+//      double x = -1 + 2 * ((xDg - minMax.getElement(0)) / (minMax.getElement(1) - minMax.getElement(0)));
+//      double y = -1 + 2 * ((yDg - minMax.getElement(2)) / (minMax.getElement(3) - minMax.getElement(2)));
       IMatrix P = this.getPolynomioP(x, y);
       A.add(P.transpose3().mul2(P));
     }
@@ -705,6 +785,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           }
           double x = dg.getRepresentation().getCartesianCoords().getX();
           double y = dg.getRepresentation().getCartesianCoords().getY();
+//          double x = -1 + 2 * ((xDg - minMax.getElement(0)) / (minMax.getElement(1) - minMax.getElement(0)));
+//          double y = -1 + 2 * ((yDg - minMax.getElement(2)) / (minMax.getElement(3) - minMax.getElement(2)));
           IMatrix P = this.getPolynomioP(x, y);
           b.add(P.transpose3().scale2(intVarValue));
         }
@@ -726,6 +808,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           }
           double x = dg.getRepresentation().getCartesianCoords().getX();
           double y = dg.getRepresentation().getCartesianCoords().getY();
+//          double x = -1 + 2 * ((xDg - minMax.getElement(0)) / (minMax.getElement(1) - minMax.getElement(0)));
+//          double y = -1 + 2 * ((yDg - minMax.getElement(2)) / (minMax.getElement(3) - minMax.getElement(2)));
           IMatrix P = this.getPolynomioP(x, y);
           b.add(P.transpose3().mul2(intVarValue.toMatrix().transpose3()));
         }
@@ -747,6 +831,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           }
           double x = dg.getRepresentation().getCartesianCoords().getX();
           double y = dg.getRepresentation().getCartesianCoords().getY();
+//          double x = -1 + 2 * ((xDg - minMax.getElement(0)) / (minMax.getElement(1) - minMax.getElement(0)));
+//          double y = -1 + 2 * ((yDg - minMax.getElement(2)) / (minMax.getElement(3) - minMax.getElement(2)));
           IMatrix P = this.getPolynomioP(x, y);
           b.add(P.transpose3().mul2(intVarValue.toVectorByRow().toMatrix()));
         }
@@ -768,6 +854,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           }
           double x = dg.getRepresentation().getCartesianCoords().getX();
           double y = dg.getRepresentation().getCartesianCoords().getY();
+//          double x = -1 + 2 * ((xDg - minMax.getElement(0)) / (minMax.getElement(1) - minMax.getElement(0)));
+//          double y = -1 + 2 * ((yDg - minMax.getElement(2)) / (minMax.getElement(3) - minMax.getElement(2)));
           IMatrix P = this.getPolynomioP(x, y);
           b.add(P.transpose3().mul2(intVarValue.secondOrderToVector().transpose3()));
         }
@@ -795,209 +883,6 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     }
     interestPoint.setNodeValues(variables, newVariables);
   }
-  
-
-//  private void leastSquaresInternalVariable(Node interestPoint, ArrayList<Degeneration> degenerationList) {
-//    
-//    // get the minimum and maximum values of the coordinates
-////    IVector minMaxCoords = this.minimumAndMaximumValuesOfCoordinates(degenerationList);
-//    
-//    IMatrix A = new IMatrix(this.numberOfMonomials, this.numberOfMonomials);
-//    A.setZero();
-//    for (Degeneration dg : degenerationList) {
-////      double x = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getX() - minMaxCoords.getElement(0)) / (minMaxCoords.getElement(2) - minMaxCoords.getElement(0)));
-////      double y = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getY() - minMaxCoords.getElement(1)) / (minMaxCoords.getElement(3) - minMaxCoords.getElement(1)));
-//      double x = dg.getRepresentation().getCartesianCoords().getX();
-//      double y = dg.getRepresentation().getCartesianCoords().getY();
-//      IMatrix P = this.getPolynomioP(x, y);
-//      A.add(P.transpose3().mul2(P));
-//    }
-//
-//    // create a map with new previous variables
-//    HashMap<Object, Object> newPreviousVariables = new HashMap<>();
-//    Set<Object> keyPVList = degenerationList.get(0).getRepresentation().getPreviousVariables().keySet();
-//    for (Object keyPV : keyPVList) {
-//      Object intVarType = degenerationList.get(0).getRepresentation().getPreviousVariables().get((String) keyPV);
-//      // if internal variable type is Double
-//      if (intVarType instanceof Double) {
-//        IMatrix b = new IMatrix(this.numberOfMonomials, 1);
-//        b.setZero();
-//        for (Degeneration dg : degenerationList) {
-//          Double intVarValue = (Double) dg.getRepresentation().getPreviousVariables((String) keyPV);
-////          double x = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getX() - minMaxCoords.getElement(0)) / (minMaxCoords.getElement(2) - minMaxCoords.getElement(0)));
-////          double y = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getY() - minMaxCoords.getElement(1)) / (minMaxCoords.getElement(3) - minMaxCoords.getElement(1)));
-//          double x = dg.getRepresentation().getCartesianCoords().getX();
-//          double y = dg.getRepresentation().getCartesianCoords().getY();
-//          IMatrix P = this.getPolynomioP(x, y);
-//          b.add(P.transpose3().scale2(intVarValue));
-//        }
-//        IMatrix a = A.inverseJama().mul2(b);
-//        IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
-//        IMatrix intVar = p.mul2(a);
-//        newPreviousVariables.put(keyPV, intVar.getElement(0, 0));
-//
-//        // if internal variable type is IVector
-//      } else if (intVarType instanceof IVector) {
-//        IMatrix b = new IMatrix(this.numberOfMonomials, ((IVector) intVarType).getSize());
-//        b.setZero();
-//        for (Degeneration dg : degenerationList) {
-//          IVector intVarValue = (IVector) ((IVector) dg.getRepresentation().getPreviousVariables((String) keyPV)).clone();
-////          double x = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getX() - minMaxCoords.getElement(0)) / (minMaxCoords.getElement(2) - minMaxCoords.getElement(0)));
-////          double y = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getY() - minMaxCoords.getElement(1)) / (minMaxCoords.getElement(3) - minMaxCoords.getElement(1)));
-//          double x = dg.getRepresentation().getCartesianCoords().getX();
-//          double y = dg.getRepresentation().getCartesianCoords().getY();
-//          IMatrix P = this.getPolynomioP(x, y);
-//          b.add(P.transpose3().mul2(intVarValue.toMatrix().transpose3()));
-//        }
-//        IMatrix a = A.inverseJama().mul2(b);
-//        IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
-//        IMatrix intVar = p.mul2(a);
-//        newPreviousVariables.put(keyPV, intVar.transpose3().toVector());
-//        
-//        // if internal variable type is IMatrix
-//      } else if (intVarType instanceof IMatrix) {
-//        IMatrix b = new IMatrix(this.numberOfMonomials, ((IMatrix) intVarType).getNumRow() * ((IMatrix) intVarType).getNumCol());
-//        b.setZero();
-//        for (Degeneration dg : degenerationList) {
-//          IMatrix intVarValue = (IMatrix) ((IMatrix) dg.getRepresentation().getPreviousVariables((String) keyPV)).clone();
-////          double x = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getX() - minMaxCoords.getElement(0)) / (minMaxCoords.getElement(2) - minMaxCoords.getElement(0)));
-////          double y = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getY() - minMaxCoords.getElement(1)) / (minMaxCoords.getElement(3) - minMaxCoords.getElement(1)));
-//          double x = dg.getRepresentation().getCartesianCoords().getX();
-//          double y = dg.getRepresentation().getCartesianCoords().getY();
-//          IMatrix P = this.getPolynomioP(x, y);
-//          b.add(P.transpose3().mul2(intVarValue.toVectorByRow().toMatrix()));
-//        }
-//        IMatrix a = A.inverseJama().mul2(b);
-//        IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
-//        IMatrix intVar = p.mul2(a);
-//        newPreviousVariables.put(keyPV, intVar.transpose3().toVector().toMatrixByRow());
-//        
-//        // if internal variable type is Tensor
-//      } else if (intVarType instanceof Tensor) {
-//        IMatrix b = new IMatrix(this.numberOfMonomials, ((Tensor) intVarType).getNumRow() * ((Tensor) intVarType).getNumCol());
-//        b.setZero();
-//        for (Degeneration dg : degenerationList) {
-//          Tensor intVarValue = (Tensor) ((Tensor) dg.getRepresentation().getPreviousVariables((String) keyPV)).clone();
-////          double x = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getX() - minMaxCoords.getElement(0)) / (minMaxCoords.getElement(2) - minMaxCoords.getElement(0)));
-////          double y = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getY() - minMaxCoords.getElement(1)) / (minMaxCoords.getElement(3) - minMaxCoords.getElement(1)));
-//          double x = dg.getRepresentation().getCartesianCoords().getX();
-//          double y = dg.getRepresentation().getCartesianCoords().getY();
-//          IMatrix P = this.getPolynomioP(x, y);
-//          b.add(P.transpose3().mul2(intVarValue.secondOrderToVector()));
-//        }
-//        IMatrix a = A.inverseJama().mul2(b);
-//        IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
-//        IMatrix intVar = p.mul2(a);
-//        newPreviousVariables.put(keyPV, intVar.transpose3().toVector().toMatrixByRow().toSecondOrderTensor());
-//        
-//        // if internal variable type is Boolean
-//      } else if (intVarType instanceof Boolean) {
-//        Boolean intVarValue = true;
-//        Iterator<Degeneration> ivIterator = degenerationList.iterator();
-//        while (ivIterator.hasNext() && intVarValue) {
-//          Degeneration dg = (Degeneration) ivIterator.next();
-//          intVarValue = (Boolean) dg.getRepresentation().getPreviousVariables((String) keyPV);
-//        }
-//        newPreviousVariables.put(keyPV, intVarValue);
-//      } else {
-//        
-//      }
-//    }
-//    interestPoint.setNodeValues(Node.PREVIOUS_VARIABLE, newPreviousVariables);
-//
-//    // create a map with new previous variables
-//    HashMap<Object, Object> newConstitutiveVariables = new HashMap<>();
-//    Set<Object> keyCVList = degenerationList.get(0).getRepresentation().getConstitutiveVariables().keySet();
-//    for (Object keyCV : keyCVList) {
-//      Object intVarType = degenerationList.get(0).getRepresentation().getConstitutiveVariables().get((String) keyCV);
-//      // if internal variable type is Double
-//      if (intVarType instanceof Double) {
-//        IMatrix b = new IMatrix(this.numberOfMonomials, 1);
-//        b.setZero();
-//        for (Degeneration dg : degenerationList) {
-//          Double intVarValue = (Double) dg.getRepresentation().getConstitutiveVariables((String) keyCV);
-////          double x = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getX() - minMaxCoords.getElement(0)) / (minMaxCoords.getElement(2) - minMaxCoords.getElement(0)));
-////          double y = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getY() - minMaxCoords.getElement(1)) / (minMaxCoords.getElement(3) - minMaxCoords.getElement(1)));
-//          double x = dg.getRepresentation().getCartesianCoords().getX();
-//          double y = dg.getRepresentation().getCartesianCoords().getY();
-//          IMatrix P = this.getPolynomioP(x, y);
-//          b.add(P.transpose3().scale2(intVarValue));
-//        }
-//        IMatrix a = A.inverseJama().mul2(b);
-//        IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
-//        IMatrix intVar = p.mul2(a);
-//        newConstitutiveVariables.put(keyCV, intVar.getElement(0, 0));
-//
-//        // if internal variable type is IVector
-//      } else if (intVarType instanceof IVector) {
-//        IMatrix b = new IMatrix(this.numberOfMonomials, ((IVector) intVarType).getSize());
-//        b.setZero();
-//        for (Degeneration dg : degenerationList) {
-//          IVector intVarValue = (IVector) ((IVector) dg.getRepresentation().getConstitutiveVariables((String) keyCV)).clone();
-////          double x = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getX() - minMaxCoords.getElement(0)) / (minMaxCoords.getElement(2) - minMaxCoords.getElement(0)));
-////          double y = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getY() - minMaxCoords.getElement(1)) / (minMaxCoords.getElement(3) - minMaxCoords.getElement(1)));
-//          double x = dg.getRepresentation().getCartesianCoords().getX();
-//          double y = dg.getRepresentation().getCartesianCoords().getY();
-//          IMatrix P = this.getPolynomioP(x, y);
-//          b.add(P.transpose3().mul2(intVarValue.toMatrix().transpose3()));
-//        }
-//        IMatrix a = A.inverseJama().mul2(b);
-//        IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
-//        IMatrix intVar = p.mul2(a);
-//        newConstitutiveVariables.put(keyCV, intVar.transpose3().toVector());
-//        
-//        // if internal variable type is IMatrix
-//      } else if (intVarType instanceof IMatrix) {
-//        IMatrix b = new IMatrix(this.numberOfMonomials, ((IMatrix) intVarType).getNumRow() * ((IMatrix) intVarType).getNumCol());
-//        b.setZero();
-//        for (Degeneration dg : degenerationList) {
-//          IMatrix intVarValue = (IMatrix) ((IMatrix) dg.getRepresentation().getConstitutiveVariables((String) keyCV)).clone();
-////          double x = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getX() - minMaxCoords.getElement(0)) / (minMaxCoords.getElement(2) - minMaxCoords.getElement(0)));
-////          double y = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getY() - minMaxCoords.getElement(1)) / (minMaxCoords.getElement(3) - minMaxCoords.getElement(1)));
-//          double x = dg.getRepresentation().getCartesianCoords().getX();
-//          double y = dg.getRepresentation().getCartesianCoords().getY();
-//          IMatrix P = this.getPolynomioP(x, y);
-//          b.add(P.transpose3().mul2(intVarValue.toVectorByRow().toMatrix()));
-//        }
-//        IMatrix a = A.inverseJama().mul2(b);
-//        IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
-//        IMatrix intVar = p.mul2(a);
-//        newConstitutiveVariables.put(keyCV, intVar.transpose3().toVector().toMatrixByRow());
-//        
-//        // if internal variable type is Tensor
-//      } else if (intVarType instanceof Tensor) {
-//        IMatrix b = new IMatrix(this.numberOfMonomials, ((Tensor) intVarType).getNumRow() * ((Tensor) intVarType).getNumCol());
-//        b.setZero();
-//        for (Degeneration dg : degenerationList) {
-//          Tensor intVarValue = (Tensor) ((Tensor) dg.getRepresentation().getConstitutiveVariables((String) keyCV)).clone();
-////          double x = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getX() - minMaxCoords.getElement(0)) / (minMaxCoords.getElement(2) - minMaxCoords.getElement(0)));
-////          double y = -1 + 2 * ((dg.getRepresentation().getCartesianCoords().getY() - minMaxCoords.getElement(1)) / (minMaxCoords.getElement(3) - minMaxCoords.getElement(1)));
-//          double x = dg.getRepresentation().getCartesianCoords().getX();
-//          double y = dg.getRepresentation().getCartesianCoords().getY();
-//          IMatrix P = this.getPolynomioP(x, y);
-//          b.add(P.transpose3().mul2(intVarValue.secondOrderToVector().transpose3()));
-//        }
-//        IMatrix a = A.inverseJama().mul2(b);
-//        IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
-//        IMatrix intVar = p.mul2(a);
-//        newConstitutiveVariables.put(keyCV, intVar.transpose3().toVector().toMatrixByRow().toSecondOrderTensor());
-//        
-//        // if internal variable type is Boolean
-//      } else if (intVarType instanceof Boolean) {
-//        Boolean intVarValue = true;
-//        Iterator<Degeneration> ivIterator = degenerationList.iterator();
-//        while (ivIterator.hasNext() && intVarValue) {
-//          Degeneration dg = (Degeneration) ivIterator.next();
-//          intVarValue = (Boolean) dg.getRepresentation().getPreviousVariables((String) keyCV);
-//        }
-//        newConstitutiveVariables.put(keyCV, intVarValue);
-//      } else {
-//        
-//      }
-//    }
-//    interestPoint.setNodeValues(Node.CONSTITUTIVE_VARIABLE, newConstitutiveVariables);
-//  }
-  
   
   /**
    * Update the recurrence number of the meshfree nodes.
@@ -1068,13 +953,15 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   @SuppressWarnings("unchecked")
   private void setInternalVariablesToMeshfreeDomains() {
 
-    HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
-    HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<Object, Object>();
-
-    for (String key : this.getDomainTopologies().keySet()) {
-      HalfEdgeDataStructure heds = this.getDomainTopologies().get(key);
+//    for (String key : this.getDomainTopologies().keySet()) {
+//      HalfEdgeDataStructure heds = this.getDomainTopologies().get(key);
       if (this.getIntegrationDomainStrategy() instanceof CsPimTriangular2dStrategy) {
-        for (Face face : heds.getFacesList()) {
+        for (IntegrationDomain intDomain : this.getIntegrationDomains()) {
+          Face face = ((CellBasedSmoothingDomain) intDomain).getFace();
+
+          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
+          HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<Object, Object>();
+          
           double numberOfNodes = face.getVertices().size();
           boolean isFirst = true;
           for (Vertex vertex : face.getVertices()) {
@@ -1086,21 +973,61 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
             isFirst = false;
           }
           
-          for (IntegrationCell cell : this.getIntegrationDomain("SD-" + face.getId()).getIntegrationCells()) {
-            cell.getDegenerations().get(0).getRepresentation().setConstitutiveVariables(meshfreeConstitutiveVariables);
-            cell.getDegenerations().get(0).getRepresentation().setPreviousVariables(meshfreePreviousVariables);
-          }
+          ((CellBasedSmoothingDomain) intDomain).getDg().getRepresentation().setConstitutiveVariables(meshfreeConstitutiveVariables);
+          ((CellBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables(meshfreePreviousVariables);
           
-          ((CellBasedSmoothingDomain) this.getIntegrationDomain("SD-" + face.getId())).getDg().getRepresentation().setConstitutiveVariables(meshfreeConstitutiveVariables);
-          ((CellBasedSmoothingDomain) this.getIntegrationDomain("SD-" + face.getId())).getDg().getRepresentation().setPreviousVariables(meshfreePreviousVariables);
         }          
+//        for (Face face : heds.getFacesList()) {
+//          double numberOfNodes = face.getVertices().size();
+//          boolean isFirst = true;
+//          for (Vertex vertex : face.getVertices()) {
+//            Node node = this.getNode(vertex.getId());
+//            HashMap<Object, Object> nodePreviousVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+//            HashMap<Object, Object> nodeConstitutiveVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
+//            this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, numberOfNodes, isFirst);
+//            this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, numberOfNodes, isFirst);
+//            isFirst = false;
+//          }
+//          
+//          for (IntegrationCell cell : this.getIntegrationDomain("SD-" + face.getId()).getIntegrationCells()) {
+//            cell.getDegenerations().get(0).getRepresentation().setConstitutiveVariables(meshfreeConstitutiveVariables);
+//            cell.getDegenerations().get(0).getRepresentation().setPreviousVariables(meshfreePreviousVariables);
+//          }
+//          
+//          ((CellBasedSmoothingDomain) this.getIntegrationDomain("SD-" + face.getId())).getDg().getRepresentation().setConstitutiveVariables(meshfreeConstitutiveVariables);
+//          ((CellBasedSmoothingDomain) this.getIntegrationDomain("SD-" + face.getId())).getDg().getRepresentation().setPreviousVariables(meshfreePreviousVariables);
+//        }          
       } else if (this.getIntegrationDomainStrategy() instanceof EsPim2dStrategy) {
-        
+        for (IntegrationDomain intDomain : this.getIntegrationDomains()) {
+          Edge edge = ((EdgeBasedSmoothingDomain) intDomain).getEdge();
+
+          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
+          HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<Object, Object>();
+          
+          Node nodeStart = this.getNode(edge.getVStart().getId());
+          HashMap<Object, Object> nodePreviousVariablesStart = (HashMap<Object, Object>) nodeStart.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+          HashMap<Object, Object> nodeConstitutiveVariablesStart = (HashMap<Object, Object>) nodeStart.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
+          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesStart, 2, true);
+          this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariablesStart, 2, true);
+          
+          Node nodeEnd = this.getNode(edge.getVEnd().getId());
+          HashMap<Object, Object> nodePreviousVariablesEnd = (HashMap<Object, Object>) nodeEnd.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+          HashMap<Object, Object> nodeConstitutiveVariablesEnd = (HashMap<Object, Object>) nodeEnd.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
+          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesEnd, 2, false);
+          this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariablesEnd, 2, false);
+          
+          ((EdgeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setConstitutiveVariables(meshfreeConstitutiveVariables);
+          ((EdgeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables(meshfreePreviousVariables);
+          
+        }
       } else if (this.getIntegrationDomainStrategy() instanceof NsPim2dStrategy) {
-        
+        for (IntegrationDomain intDomain : this.getIntegrationDomains()) {
+          MeshfreeNode node = ((NodeBasedSmoothingDomain) intDomain).getNode();
+          ((NodeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables((HashMap<Object, Object>) node.getNodeValues().get(Node.PREVIOUS_VARIABLE));
+          ((NodeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setConstitutiveVariables((HashMap<Object, Object>) node.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE));
+        }
       }
     }
-  }
   
   /**
    * Removes the nodes contained in the nodesList from the meshfreeNodesList. 
@@ -1159,8 +1086,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     }
     
     minMaxCoords.addElement(0, xmin);
-    minMaxCoords.addElement(1, ymin);
-    minMaxCoords.addElement(2, xmax);
+    minMaxCoords.addElement(1, xmax);
+    minMaxCoords.addElement(2, ymin);
     minMaxCoords.addElement(3, ymax);
     
     return minMaxCoords;
@@ -1196,11 +1123,15 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           ElementNode elementNode = (ElementNode) insideNodesIterator.next();
           this.nodesList.add(elementNode.getNode());
           this.meshfreeNodesList.add(elementNode.getNode());
+          for (Edge e : this.femHeds.getEdges(this.femHeds.getVertex((elementNode.getNode().getLabel())))) {
+            this.extrapolateNodesList.add(this.getNode(e.getVStart().getId()));
+            this.extrapolateNodesList.add(this.getNode(e.getVEnd().getId()));
+          }
         }
       }
     }
 //    this.extrapolateInternalVariablesToNodes();
-    this.extrapolateInternalVariablesToNodesByLeastSquares();
+//    this.extrapolateInternalVariablesToNodesByLeastSquares();
   }
   
 }

@@ -73,6 +73,8 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
 //  private HashMap<String, Node> newNodesList;
   private HashMap<String, Node> newNodesList;
   private HashSet<Element> removedElementList;
+  private HashSet<Element> complementaryList = new HashSet<Element>();
+  private double initialSize = 0;
   private double angle = 120.0;
 
   public CoupledMeshfreeFemDataManager() {
@@ -108,6 +110,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     
     // clear the integration domains
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomains().clear();
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationCellsVertices().clear();
     
     // set the meshfree regions
     for (int i = 1; i <= this.regions.size(); i++) {
@@ -190,7 +193,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     }
     
     // verify for nonconformity shape of the regions
-    HashSet<Element> complementaryList = new HashSet<Element>();
+//    HashSet<Element> complementaryList = new HashSet<Element>();
     Set<Integer> regionsKey = this.regions.keySet();
     for (Integer key : regionsKey) {
       List<Face> facesList = this.regions.get(key);
@@ -235,9 +238,14 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       }      
     }
     
-    if (complementaryList.size() != 0) {
+    if (this.complementaryList.size() > this.initialSize) {
+      this.initialSize = this.complementaryList.size(); 
       this.determineRegions(complementaryList);
+    }
+    
+    if (this.complementaryList.size() > 0) {
       ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).updateElementListAndNodesList(complementaryList);
+      complementaryList.clear();
     }
   }
   
