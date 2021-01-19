@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterial
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -95,6 +96,14 @@ public class DiscontinuityByGfem {
 	 */
 
 	private Element referenceElement;
+
+	/**
+	 * The element used as reference for removing CohesiveCrackTipEnrichment as the
+	 * crack propagates
+	 */
+
+	private Element nextFirstReferenceElement;
+	private Element nextLastReferenceElement;
 
 	/** The discontinuous enrichments. */
 	private EnrichmentType enrich;
@@ -298,6 +307,8 @@ public class DiscontinuityByGfem {
 
 		this.setThisTheFirstCrackSegment(true);
 		this.setThisTheLastCrackSegment(true);
+		this.setNextFirstReferenceElement(this.firstElement);
+		this.setNextLastReferenceElement(this.lastElement);
 
 		for (Element element : this.elemDiscontinuity) {
 			((GFemElement) element).getListOfCracks().add(this);
@@ -1671,6 +1682,25 @@ public class DiscontinuityByGfem {
 		// crack that splits this first element.
 		this.setsCohesion(firstElement);
 
+//		for (Element elm : this.elemDiscontinuity) {
+//			if (elm.getIncidence().size() == 4) {
+//				int[] integrationOrder = { 4, 4, 0 };
+//				if (elm.isFullyDivided()) {
+//					integrationOrder[0] = 7;
+//					integrationOrder[1] = 7;
+//				}
+//				if (elm.isCrackTipInside()) {
+//					integrationOrder[0] = 7;
+//					integrationOrder[1] = 7;
+//				}
+//				((ParametricElement) elm).setIntegrationOrder(integrationOrder);
+//			} else if (elm.getIncidence().size() == 3) {
+//				int[] integrationOrder = { 7, 0, 0 };
+//				((ParametricElement) elm).setIntegrationOrder(integrationOrder);
+//			}
+//
+//		}
+
 		// Sets the nodes that will not be enriched, among those belonging to the
 		// (initially) only one element containing this discontinuity.
 		ArrayList<Node> nodesNotEnriched = new ArrayList<Node>();
@@ -1695,6 +1725,8 @@ public class DiscontinuityByGfem {
 
 		this.setThisTheFirstCrackSegment(true);
 		this.setThisTheLastCrackSegment(true);
+		this.setNextFirstReferenceElement(this.firstElement);
+		this.setNextLastReferenceElement(this.lastElement);
 
 		// Finalize the build of this discontinuity through the propagation
 		// evaluated by the update method.
@@ -2066,6 +2098,448 @@ public class DiscontinuityByGfem {
 		}
 	}
 
+//	public void update() {
+//
+//
+//		ArrayList<ElementLine> firstElementEdges;
+//		ArrayList<ElementLine> lastElementEdges;
+//		ArrayList<ElementLine> currentElementEdges;
+//		IPoint3d pIni;
+//		IPoint3d pFin;
+//		ElementLine edgeDiscontinuityTip;
+//		Element currentElement;
+//		boolean propagation;
+//		IPoint3d extendedIntersection;
+//		IPoint3d firstElementPoint;
+//		IPoint3d secondElementPoint;
+//		IPoint3d directionVector;
+//		ArrayList<Node> nodesNotEnriched = null;
+//		ElementLine oppositeEdge;
+//
+//		// Update first point.
+//		propagation = true;
+//		while (propagation) {
+//			currentElement = null;
+//			if (ComputationalGeometry.isPointInPolygon(firstPoint, firstElement.getVertices())) {
+//				currentElement = firstElement;
+//			} else {
+//				firstElementEdges = firstElement.getShape().getLines(firstElement.getIncidence());
+//				edgeDiscontinuityTip = null;
+//				for (int i = 0; i < firstElementEdges.size(); i++) {
+//					pIni = firstElementEdges.get(i).getNodes().get(0);
+//					pFin = firstElementEdges.get(i).getNodes().get(firstElementEdges.get(i).getNodes().size() - 1);
+//					if (ComputationalGeometry.isPointOnStraightLine(firstPoint, pIni, pFin)) {
+//						edgeDiscontinuityTip = firstElementEdges.get(i);
+//						break;
+//					}
+//				}
+//				pIni = edgeDiscontinuityTip.getNodes().get(0);
+//				pFin = edgeDiscontinuityTip.getNodes().get(edgeDiscontinuityTip.getNodes().size() - 1);
+//				for (int i = 0; i < elements.size(); i++) {
+//					if (elements.get(i).getIncidence().contains(pIni)
+//							&& elements.get(i).getIncidence().contains(pFin)) {
+//						if (elements.get(i) != firstElement) {
+//							currentElement = elements.get(i);
+//							break;
+//						}
+//					}
+//				}
+//			}
+//
+//			if (currentElement == null) {
+//				propagation = false;
+//			} else if (currentElement.checksStrainLocalization()) {
+//				if (currentElement == firstElement) {
+//					currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
+//					firstElementPoint = firstPoint;
+//					secondElementPoint = (IPoint3d) currentElement
+//							.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+//					edgeDiscontinuityTip = null;
+//					for (int i = 0; i < currentElementEdges.size(); i++) {
+//						pIni = currentElementEdges.get(i).getNodes().get(0);
+//						pFin = currentElementEdges.get(i).getNodes()
+//								.get(currentElementEdges.get(i).getNodes().size() - 1);
+//						extendedIntersection = ComputationalGeometry.intersectionIncludingExtension(firstElementPoint,
+//								secondElementPoint, pIni, pFin);
+//						if (extendedIntersection != null) {
+//							if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
+//								if (extendedIntersection.distance(firstElementPoint) < extendedIntersection
+//										.distance(secondElementPoint)) {
+//									currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
+//											extendedIntersection);
+//									firstPoint = extendedIntersection;
+//									edgeDiscontinuityTip = currentElementEdges.get(i);
+//									break;
+//								}
+//							}
+//						}
+//					}
+//
+//					// Print the first and second point of intersection of this
+//					// discontinuity, due propagation of its first point, with the current
+//					// first element.
+//					System.out.println("\nCurrent first element containing the discontinuity " + label
+//							+ ", due propagation of its first point: \n");
+//					pIni = (IPoint3d) firstElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+//					pFin = (IPoint3d) firstElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+//					System.out.println(firstElement.getLabel() + ": FirstPoint: " + pIni.getX() + " " + pIni.getY()
+//							+ " " + pIni.getZ() + " SecondPoint: " + pFin.getX() + " " + pFin.getY() + " "
+//							+ pFin.getZ());
+//
+//					// Sets the nodes that will not be enriched, among those belonging to
+//					// the current first element containing this discontinuity.
+//					nodesNotEnriched = new ArrayList<Node>();
+//
+//					boolean isOuterContourEdge = true;
+//					pIni = edgeDiscontinuityTip.getNodes().get(0);
+//					pFin = edgeDiscontinuityTip.getNodes().get(edgeDiscontinuityTip.getNodes().size() - 1);
+//					int cont = 0;
+//					for (int i = 0; i < elements.size(); i++) {
+//						if (elements.get(i).getIncidence().contains(pIni)
+//								&& elements.get(i).getIncidence().contains(pFin)) {
+//							cont++;
+//							if (cont == 2) {
+//								isOuterContourEdge = false;
+//								break;
+//							}
+//						}
+//					}
+//
+//					if (!isOuterContourEdge) {
+//						for (int i = 0; i < edgeDiscontinuityTip.getNodes().size(); i++) {
+//							nodesNotEnriched.add(edgeDiscontinuityTip.getNodes().get(i).getNode());
+//						}
+//					}
+//
+//					oppositeEdge = null;
+//					for (int i = 0; i < currentElementEdges.size(); i++) {
+//						pIni = currentElementEdges.get(i).getNodes().get(0);
+//						pFin = currentElementEdges.get(i).getNodes()
+//								.get(currentElementEdges.get(i).getNodes().size() - 1);
+//						extendedIntersection = ComputationalGeometry.intersectionIncludingExtension(firstElementPoint,
+//								secondElementPoint, pIni, pFin);
+//						if (extendedIntersection != null) {
+//							if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
+//								if (extendedIntersection.distance(secondElementPoint) < extendedIntersection
+//										.distance(firstElementPoint)) {
+//									oppositeEdge = currentElementEdges.get(i);
+//									break;
+//								}
+//							}
+//						}
+//					}
+//
+//					for (int i = 0; i < oppositeEdge.getNodes().size(); i++) {
+//						if (!nodesNotEnriched.contains(oppositeEdge.getNodes().get(i).getNode())) {
+//							nodesNotEnriched.add(oppositeEdge.getNodes().get(i).getNode());
+//						}
+//					}
+//
+//				} else {
+//					currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
+//					directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement,
+//							this.getAllPoints().get(1), firstPoint);
+//					firstElementPoint = new IPoint3d(firstPoint.getX() + directionVector.getX(),
+//							firstPoint.getY() + directionVector.getY(), firstPoint.getZ() + directionVector.getZ());
+//					secondElementPoint = firstPoint;
+//					edgeDiscontinuityTip = null;
+//					for (int i = 0; i < currentElementEdges.size(); i++) {
+//						pIni = currentElementEdges.get(i).getNodes().get(0);
+//						pFin = currentElementEdges.get(i).getNodes()
+//								.get(currentElementEdges.get(i).getNodes().size() - 1);
+//						if (!ComputationalGeometry.isPointOnStraightLine(firstPoint, pIni, pFin)) {
+//							extendedIntersection = ComputationalGeometry
+//									.intersectionIncludingExtension(firstElementPoint, secondElementPoint, pIni, pFin);
+//							if (extendedIntersection != null) {
+//								if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
+//									elemDiscontinuity.add(currentElement);
+//									currentElement.setSplit(true);
+//									currentElement.setFullyDivided(true);
+//									currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
+//											extendedIntersection);
+//									currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
+//											secondElementPoint);
+//									firstPoint = extendedIntersection;
+//									firstElement = currentElement;
+//									edgeDiscontinuityTip = currentElementEdges.get(i);
+//									break;
+//								}
+//							}
+//						}
+//					}
+//
+//					// Print the first and second point of intersection of this
+//					// discontinuity, due propagation of its first point, with the current
+//					// first element.
+//					System.out.println("\nCurrent first element containing the discontinuity " + label
+//							+ ", due propagation of its first point: \n");
+//					pIni = (IPoint3d) firstElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+//					pFin = (IPoint3d) firstElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+//					System.out.println(firstElement.getLabel() + ": FirstPoint: " + pIni.getX() + " " + pIni.getY()
+//							+ " " + pIni.getZ() + " SecondPoint: " + pFin.getX() + " " + pFin.getY() + " "
+//							+ pFin.getZ());
+//
+//					// Sets the parameters for consideration of cohesion in the segment of
+//					// the crack that splits this first element.
+//					this.setsCohesion(firstElement);
+//
+//					// Sets the nodes that will not be enriched, among those belonging to
+//					// the current first element containing this discontinuity.
+//					nodesNotEnriched = new ArrayList<Node>();
+//
+//					boolean isOuterContourEdge = true;
+//					pIni = edgeDiscontinuityTip.getNodes().get(0);
+//					pFin = edgeDiscontinuityTip.getNodes().get(edgeDiscontinuityTip.getNodes().size() - 1);
+//					int cont = 0;
+//					for (int i = 0; i < elements.size(); i++) {
+//						if (elements.get(i).getIncidence().contains(pIni)
+//								&& elements.get(i).getIncidence().contains(pFin)) {
+//							cont++;
+//							if (cont == 2) {
+//								isOuterContourEdge = false;
+//								break;
+//							}
+//						}
+//					}
+//
+//					if (!isOuterContourEdge) {
+//						for (int i = 0; i < edgeDiscontinuityTip.getNodes().size(); i++) {
+//							nodesNotEnriched.add(edgeDiscontinuityTip.getNodes().get(i).getNode());
+//						}
+//					}
+//				}
+//
+//				// Sets nodes to be enriched.
+//				ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+//				for (int i = 0; i < firstElement.getIncidence().size(); i++) {
+//					if (!nodesNotEnriched.contains(firstElement.getIncidence().get(i).getNode())
+//							&& !enrichedNodes.contains(firstElement.getIncidence().get(i).getNode())) {
+//						nodesToBeEnriched.add(firstElement.getIncidence().get(i).getNode());
+//					}
+//				}
+//
+//				((GFemElement) firstElement).getListOfCracks().add(this);
+//
+//				// Enriching the nodes.
+//				this.enrichingNodes(nodesToBeEnriched, this.enrich);
+//
+//			} else {
+//				propagation = false;
+//			}
+//		}
+//
+//		// Update last point.
+//		propagation = true;
+//		while (propagation) {
+//			currentElement = null;
+//			if (ComputationalGeometry.isPointInPolygon(lastPoint, lastElement.getVertices())) {
+//				currentElement = lastElement;
+//			} else {
+//				lastElementEdges = lastElement.getShape().getLines(lastElement.getIncidence());
+//				edgeDiscontinuityTip = null;
+//				for (int i = 0; i < lastElementEdges.size(); i++) {
+//					pIni = lastElementEdges.get(i).getNodes().get(0);
+//					pFin = lastElementEdges.get(i).getNodes().get(lastElementEdges.get(i).getNodes().size() - 1);
+//					if (ComputationalGeometry.isPointOnStraightLine(lastPoint, pIni, pFin)) {
+//						edgeDiscontinuityTip = lastElementEdges.get(i);
+//						break;
+//					}
+//				}
+//				pIni = edgeDiscontinuityTip.getNodes().get(0);
+//				pFin = edgeDiscontinuityTip.getNodes().get(edgeDiscontinuityTip.getNodes().size() - 1);
+//				for (int i = 0; i < elements.size(); i++) {
+//					if (elements.get(i).getIncidence().contains(pIni)
+//							&& elements.get(i).getIncidence().contains(pFin)) {
+//						if (elements.get(i) != lastElement) {
+//							currentElement = elements.get(i);
+//							break;
+//						}
+//					}
+//				}
+//			}
+//
+//			if (currentElement == null) {
+//				propagation = false;
+//			} else if (currentElement.checksStrainLocalization()) {
+//				if (currentElement == lastElement) {
+//					currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
+//					firstElementPoint = (IPoint3d) currentElement
+//							.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+//					secondElementPoint = lastPoint;
+//					edgeDiscontinuityTip = null;
+//					for (int i = 0; i < currentElementEdges.size(); i++) {
+//						pIni = currentElementEdges.get(i).getNodes().get(0);
+//						pFin = currentElementEdges.get(i).getNodes()
+//								.get(currentElementEdges.get(i).getNodes().size() - 1);
+//						extendedIntersection = ComputationalGeometry.intersectionIncludingExtension(firstElementPoint,
+//								secondElementPoint, pIni, pFin);
+//						if (extendedIntersection != null) {
+//							if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
+//								if (extendedIntersection.distance(secondElementPoint) < extendedIntersection
+//										.distance(firstElementPoint)) {
+//									currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
+//											extendedIntersection);
+//									lastPoint = extendedIntersection;
+//									edgeDiscontinuityTip = currentElementEdges.get(i);
+//									break;
+//								}
+//							}
+//						}
+//					}
+//
+//					// Print the first and second point of intersection of this
+//					// discontinuity, due propagation of its last point, with the current
+//					// last element.
+//					System.out.println("\nCurrent last element containing the discontinuity " + label
+//							+ ", due propagation of its last point: \n");
+//					pIni = (IPoint3d) lastElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+//					pFin = (IPoint3d) lastElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+//					System.out.println(lastElement.getLabel() + ": FirstPoint: " + pIni.getX() + " " + pIni.getY() + " "
+//							+ pIni.getZ() + " SecondPoint: " + pFin.getX() + " " + pFin.getY() + " " + pFin.getZ());
+//
+//					// Sets the nodes that will not be enriched, among those belonging to
+//					// the current last element containing this discontinuity.
+//					nodesNotEnriched = new ArrayList<Node>();
+//
+//					boolean isOuterContourEdge = true;
+//					pIni = edgeDiscontinuityTip.getNodes().get(0);
+//					pFin = edgeDiscontinuityTip.getNodes().get(edgeDiscontinuityTip.getNodes().size() - 1);
+//					int cont = 0;
+//					for (int i = 0; i < elements.size(); i++) {
+//						if (elements.get(i).getIncidence().contains(pIni)
+//								&& elements.get(i).getIncidence().contains(pFin)) {
+//							cont++;
+//							if (cont == 2) {
+//								isOuterContourEdge = false;
+//								break;
+//							}
+//						}
+//					}
+//
+//					if (!isOuterContourEdge) {
+//						for (int i = 0; i < edgeDiscontinuityTip.getNodes().size(); i++) {
+//							nodesNotEnriched.add(edgeDiscontinuityTip.getNodes().get(i).getNode());
+//						}
+//					}
+//
+//					oppositeEdge = null;
+//					for (int i = 0; i < currentElementEdges.size(); i++) {
+//						pIni = currentElementEdges.get(i).getNodes().get(0);
+//						pFin = currentElementEdges.get(i).getNodes()
+//								.get(currentElementEdges.get(i).getNodes().size() - 1);
+//						extendedIntersection = ComputationalGeometry.intersectionIncludingExtension(firstElementPoint,
+//								secondElementPoint, pIni, pFin);
+//						if (extendedIntersection != null) {
+//							if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
+//								if (extendedIntersection.distance(firstElementPoint) < extendedIntersection
+//										.distance(secondElementPoint)) {
+//									oppositeEdge = currentElementEdges.get(i);
+//									break;
+//								}
+//							}
+//						}
+//					}
+//
+//					for (int i = 0; i < oppositeEdge.getNodes().size(); i++) {
+//						if (!nodesNotEnriched.contains(oppositeEdge.getNodes().get(i).getNode())) {
+//							nodesNotEnriched.add(oppositeEdge.getNodes().get(i).getNode());
+//						}
+//					}
+//
+//				} else {
+//					currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
+//					directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement,
+//							this.getAllPoints().get(this.getAllPoints().size() - 2), lastPoint);
+//					firstElementPoint = lastPoint;
+//					secondElementPoint = new IPoint3d(lastPoint.getX() + directionVector.getX(),
+//							lastPoint.getY() + directionVector.getY(), lastPoint.getZ() + directionVector.getZ());
+//					edgeDiscontinuityTip = null;
+//					for (int i = 0; i < currentElementEdges.size(); i++) {
+//						pIni = currentElementEdges.get(i).getNodes().get(0);
+//						pFin = currentElementEdges.get(i).getNodes()
+//								.get(currentElementEdges.get(i).getNodes().size() - 1);
+//						if (!ComputationalGeometry.isPointOnStraightLine(lastPoint, pIni, pFin)) {
+//							extendedIntersection = ComputationalGeometry
+//									.intersectionIncludingExtension(firstElementPoint, secondElementPoint, pIni, pFin);
+//							if (extendedIntersection != null) {
+//								if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
+//									elemDiscontinuity.add(currentElement);
+//									currentElement.setSplit(true);
+//									currentElement.setFullyDivided(true);
+//									currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
+//											firstElementPoint);
+//									currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
+//											extendedIntersection);
+//									lastPoint = extendedIntersection;
+//									lastElement = currentElement;
+//									edgeDiscontinuityTip = currentElementEdges.get(i);
+//									break;
+//								}
+//							}
+//						}
+//					}
+//
+//					// Print the first and second point of intersection of this
+//					// discontinuity, due propagation of its last point, with the current
+//					// last element.
+//					System.out.println("\nCurrent last element containing the discontinuity " + label
+//							+ ", due propagation of its last point: \n");
+//					pIni = (IPoint3d) lastElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+//					pFin = (IPoint3d) lastElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+//					System.out.println(lastElement.getLabel() + ": FirstPoint: " + pIni.getX() + " " + pIni.getY() + " "
+//							+ pIni.getZ() + " SecondPoint: " + pFin.getX() + " " + pFin.getY() + " " + pFin.getZ());
+//
+//					// Sets the parameters for consideration of cohesion in the segment of
+//					// the crack that splits this last element.
+//					this.setsCohesion(lastElement);
+//
+//					// Sets the nodes that will not be enriched, among those belonging to
+//					// the current last element containing this discontinuity.
+//					nodesNotEnriched = new ArrayList<Node>();
+//
+//					boolean isOuterContourEdge = true;
+//					pIni = edgeDiscontinuityTip.getNodes().get(0);
+//					pFin = edgeDiscontinuityTip.getNodes().get(edgeDiscontinuityTip.getNodes().size() - 1);
+//					int cont = 0;
+//					for (int i = 0; i < elements.size(); i++) {
+//						if (elements.get(i).getIncidence().contains(pIni)
+//								&& elements.get(i).getIncidence().contains(pFin)) {
+//							cont++;
+//							if (cont == 2) {
+//								isOuterContourEdge = false;
+//								break;
+//							}
+//						}
+//					}
+//
+//					if (!isOuterContourEdge) {
+//						for (int i = 0; i < edgeDiscontinuityTip.getNodes().size(); i++) {
+//							nodesNotEnriched.add(edgeDiscontinuityTip.getNodes().get(i).getNode());
+//						}
+//					}
+//				}
+//
+//				// Sets nodes to be enriched.
+//				ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+//				for (int i = 0; i < lastElement.getIncidence().size(); i++) {
+//					if (!nodesNotEnriched.contains(lastElement.getIncidence().get(i).getNode())
+//							&& !enrichedNodes.contains(lastElement.getIncidence().get(i).getNode())) {
+//						nodesToBeEnriched.add(lastElement.getIncidence().get(i).getNode());
+//					}
+//				}
+//
+//				((GFemElement) lastElement).getListOfCracks().add(this);
+//
+//				// Enriching the nodes.
+//				this.enrichingNodes(nodesToBeEnriched, this.enrich);
+//
+//			} else {
+//				propagation = false;
+//			}
+//		}
+//	
+//	}
+
 	public DiscontinuityByGfem(String referenceCrackLabel, String label, IPoint3d firstPoint, IPoint3d lastPoint,
 			Model model, String methodApproach, String heavisideApproach, ArrayList<Node> allNodesEnrichedWithHeaviside,
 			boolean isFirstCrack, boolean isLastCrack, double firstTheta0, double lastTheta0,
@@ -2092,13 +2566,13 @@ public class DiscontinuityByGfem {
 				((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrFirstP");
 				((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.firstPoint);
 				((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(firstTheta0);
-				crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
+//				crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
 			} else if (isThisTheLastCrackSegment) {
 				crackTipEnrich = new CohesiveCrackTipEnrichment();
 				((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrLastP");
 				((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.lastPoint);
 				((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(lastTheta0);
-				crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
+//				crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
 			}
 		} else if (this.methodApproach.trim().equals("GFEM") && this.heavisideApproach.trim().equals("Linear")) {
 			enrich = new LinearDiscontinuousEnrichment();
@@ -2392,24 +2866,24 @@ public class DiscontinuityByGfem {
 			this.setsCohesion(elemDiscontinuity.get(i));
 		}
 
-//		for (Element element : this.elemDiscontinuity) {
-//			if (element.getIncidence().size() == 4) {
-//				int[] integrationOrder = { 4, 4, 0 };
-//				if (element.isFullyDivided()) {
-//					integrationOrder[0] = 8;
-//					integrationOrder[1] = 8;
-//				}
-//				if (element.isCrackTipInside()) {
-//					integrationOrder[0] = 12;
-//					integrationOrder[1] = 12;
-//				}
-//				((ParametricElement) element).setIntegrationOrder(integrationOrder);
-//			} else if (element.getIncidence().size() == 3) {
-//				int[] integrationOrder = { 7, 0, 0 };
-//				((ParametricElement) element).setIntegrationOrder(integrationOrder);
-//			}
-//
-//		}
+		for (Element element : this.elemDiscontinuity) {
+			if (element.getIncidence().size() == 4) {
+				int[] integrationOrder = { 4, 4, 0 };
+				if (element.isFullyDivided()) {
+					integrationOrder[0] = 8;
+					integrationOrder[1] = 8;
+				}
+				if (element.isCrackTipInside()) {
+					integrationOrder[0] = 12;
+					integrationOrder[1] = 12;
+				}
+				((ParametricElement) element).setIntegrationOrder(integrationOrder);
+			} else if (element.getIncidence().size() == 3) {
+				int[] integrationOrder = { 7, 0, 0 };
+				((ParametricElement) element).setIntegrationOrder(integrationOrder);
+			}
+
+		}
 
 		// Sets the nodes that will not be enriched, among those belonging to the
 		// elements containing this discontinuity.
@@ -2444,6 +2918,18 @@ public class DiscontinuityByGfem {
 		for (Element element : this.elemDiscontinuity) {
 			((GFemElement) element).getListOfCracks().add(this);
 		}
+		
+		// Trying to compute SIFs:
+		
+//		IPoint3d crackTipPoint = new IPoint3d();
+//		if (this.isThisTheFirstCrackSegment) {
+//			crackTipPoint = this.firstPoint;
+//		} else if (isThisTheLastCrackSegment) {
+//			crackTipPoint = this.lastPoint;
+//		}
+//		this.model.setCrackTipPoint(crackTipPoint);
+//		this.model.setSifsComputationOn(true);
+
 
 		// Enriching the nodes.
 		this.enrichingNodes(nodesToBeEnrichedWithHeaviside, this.enrich);
@@ -2531,25 +3017,91 @@ public class DiscontinuityByGfem {
 	public ArrayList<Node> selectNodesToBeEnrichedWithCohesiveCrackTipEnrichment() {
 
 		ArrayList<Node> nodesToBeEnrichedWithCohesiveCrackTipEnr = new ArrayList<Node>();
+		ElementLine edgeDiscontinuityTip;
+		IPoint3d pIni;
+		IPoint3d pFin;
+		Element elementToEnrich = new GFemElement();
 
-		if (this.isThisTheFirstCrackSegment
-				&& ComputationalGeometry.isPointInPolygon(this.firstPoint, this.firstElement.getIncidence())) {
-			for (int i = 0; i < this.firstElement.getIncidence().size(); i++) {
-				if (!nodesToBeEnrichedWithCohesiveCrackTipEnr
-						.contains(this.firstElement.getIncidence().get(i).getNode())) {
-					nodesToBeEnrichedWithCohesiveCrackTipEnr.add(this.firstElement.getIncidence().get(i).getNode());
-					this.removeNodeFromList(this.firstElement.getIncidence().get(i).getNode());
+		if (this.isThisTheFirstCrackSegment) {
+//			this.setNextFirstReferenceElement(this.firstElement);
+			if (ComputationalGeometry.isPointInPolygon(this.firstPoint, this.firstElement.getIncidence())) {
+				this.setNextFirstReferenceElement(this.firstElement);
+				for (int i = 0; i < this.firstElement.getIncidence().size(); i++) {
+					if (!nodesToBeEnrichedWithCohesiveCrackTipEnr
+							.contains(this.firstElement.getIncidence().get(i).getNode())) {
+						nodesToBeEnrichedWithCohesiveCrackTipEnr.add(this.firstElement.getIncidence().get(i).getNode());
+						this.removeNodeFromList(this.firstElement.getIncidence().get(i).getNode());
+					}
+				}
+			} else if ((ComputationalGeometry.isPointOnPolygon(this.firstPoint, this.firstElement.getIncidence()))) {
+				edgeDiscontinuityTip = this.identifiyEdgeDiscontinuityTip(
+						this.firstElement.getShape().getLines(this.firstElement.getIncidence()), this.firstPoint);
+				pIni = edgeDiscontinuityTip.getNodes().get(0);
+				pFin = edgeDiscontinuityTip.getNodes().get(edgeDiscontinuityTip.getNodes().size() - 1);
+				boolean isElementOnOuterBoundary = true;
+
+				for (int i = 0; i < elements.size(); i++) {
+					if (elements.get(i).getIncidence().contains(pIni)
+							&& elements.get(i).getIncidence().contains(pFin)) {
+						if (!(elements.get(i) == this.firstElement)) {
+							elementToEnrich = elements.get(i);
+							this.setNextFirstReferenceElement(elements.get(i));
+							isElementOnOuterBoundary = false;
+							break;
+						}
+					}
+				}
+				if (!isElementOnOuterBoundary) {
+					for (int i = 0; i < elementToEnrich.getIncidence().size(); i++) {
+						if (!nodesToBeEnrichedWithCohesiveCrackTipEnr
+								.contains(elementToEnrich.getIncidence().get(i).getNode())) {
+							nodesToBeEnrichedWithCohesiveCrackTipEnr
+									.add(elementToEnrich.getIncidence().get(i).getNode());
+							this.removeNodeFromList(elementToEnrich.getIncidence().get(i).getNode());
+						}
+					}
 				}
 			}
 		}
 
-		if (this.isThisTheLastCrackSegment
-				&& ComputationalGeometry.isPointInPolygon(this.lastPoint, this.lastElement.getIncidence())) {
-			for (int i = 0; i < this.lastElement.getIncidence().size(); i++) {
-				if (!nodesToBeEnrichedWithCohesiveCrackTipEnr
-						.contains(this.lastElement.getIncidence().get(i).getNode())) {
-					nodesToBeEnrichedWithCohesiveCrackTipEnr.add(this.lastElement.getIncidence().get(i).getNode());
-					this.removeNodeFromList(this.lastElement.getIncidence().get(i).getNode());
+		if (this.isThisTheLastCrackSegment) {
+//			this.setNextLastReferenceElement(this.lastElement);
+			if (ComputationalGeometry.isPointInPolygon(this.lastPoint, this.lastElement.getIncidence())) {
+				this.setNextLastReferenceElement(this.lastElement);
+				for (int i = 0; i < this.lastElement.getIncidence().size(); i++) {
+					if (!nodesToBeEnrichedWithCohesiveCrackTipEnr
+							.contains(this.lastElement.getIncidence().get(i).getNode())) {
+						nodesToBeEnrichedWithCohesiveCrackTipEnr.add(this.lastElement.getIncidence().get(i).getNode());
+						this.removeNodeFromList(this.lastElement.getIncidence().get(i).getNode());
+					}
+				}
+			} else if ((ComputationalGeometry.isPointOnPolygon(this.lastPoint, this.lastElement.getIncidence()))) {
+				edgeDiscontinuityTip = this.identifiyEdgeDiscontinuityTip(
+						this.lastElement.getShape().getLines(this.lastElement.getIncidence()), this.lastPoint);
+				pIni = edgeDiscontinuityTip.getNodes().get(0);
+				pFin = edgeDiscontinuityTip.getNodes().get(edgeDiscontinuityTip.getNodes().size() - 1);
+				boolean isElementOnOuterBoundary = true;
+
+				for (int i = 0; i < elements.size(); i++) {
+					if (elements.get(i).getIncidence().contains(pIni)
+							&& elements.get(i).getIncidence().contains(pFin)) {
+						if (!(elements.get(i) == this.lastElement)) {
+							elementToEnrich = elements.get(i);
+							this.setNextLastReferenceElement(elements.get(i));
+							isElementOnOuterBoundary = false;
+							break;
+						}
+					}
+				}
+				if (!isElementOnOuterBoundary) {
+					for (int i = 0; i < elementToEnrich.getIncidence().size(); i++) {
+						if (!nodesToBeEnrichedWithCohesiveCrackTipEnr
+								.contains(elementToEnrich.getIncidence().get(i).getNode())) {
+							nodesToBeEnrichedWithCohesiveCrackTipEnr
+									.add(elementToEnrich.getIncidence().get(i).getNode());
+							this.removeNodeFromList(elementToEnrich.getIncidence().get(i).getNode());
+						}
+					}
 				}
 			}
 		}
@@ -2608,7 +3160,7 @@ public class DiscontinuityByGfem {
 //			nPoints = 1;
 //			}
 
-		int nPoints = 11;
+		int nPoints = 4;
 
 		IPoint3d pIni = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
 		IPoint3d pFin = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
@@ -2722,6 +3274,7 @@ public class DiscontinuityByGfem {
 			}
 //			if (this.label.equals("D1")) {
 			dinit = bth * g / (length);
+//			dinit = 0.0;
 //			} else {
 //				dinit = bth * g / (2 * length);
 //			}
@@ -3118,7 +3671,7 @@ public class DiscontinuityByGfem {
 	 * @return The (IPoint3d) direction vector of the initial segment of this
 	 *         discontinuity.
 	 */
-	protected IPoint3d getInitialSegmentDirectionByNonLocalPrincipalStrain(Element initialElement, IPoint3d centroid) {
+	public IPoint3d getInitialSegmentDirectionByNonLocalPrincipalStrain(Element initialElement, IPoint3d centroid) {
 		ArrayList<ElementLine> initialElementEdges = initialElement.getShape().getLines(initialElement.getIncidence());
 
 		IMatrix coordsVertices = new IMatrix(initialElementEdges.size() + 1, 2);
@@ -3923,6 +4476,22 @@ public class DiscontinuityByGfem {
 
 	public void setLastElement(Element lastElement) {
 		this.lastElement = lastElement;
+	}
+
+	public Element getNextFirstReferenceElement() {
+		return nextFirstReferenceElement;
+	}
+
+	public void setNextFirstReferenceElement(Element nextFirstReferenceElement) {
+		this.nextFirstReferenceElement = nextFirstReferenceElement;
+	}
+
+	public Element getNextLastReferenceElement() {
+		return nextLastReferenceElement;
+	}
+
+	public void setNextLastReferenceElement(Element nextLastReferenceElement) {
+		this.nextLastReferenceElement = nextLastReferenceElement;
 	}
 
 }
