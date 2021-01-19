@@ -441,12 +441,13 @@ public class GFemModel extends FemModel {
 							firstPoint1, lastPoint1, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach,
 							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false,
 							discontinuities.get(i).getNextFirstTheta0(), 0.0,
-							discontinuities.get(i).getFirstElement()));
+							discontinuities.get(i).getNextFirstReferenceElement()));
 					discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(),
 							discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
 							firstPoint2, lastPoint2, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach,
 							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true, 0.0,
-							discontinuities.get(i).getNextLastTheta0(), discontinuities.get(i).getLastElement()));
+							discontinuities.get(i).getNextLastTheta0(),
+							discontinuities.get(i).getNextLastReferenceElement()));
 
 				} else if (discontinuities.get(i).isThisTheFirstCrackSegment() != isFirstCrackSeg) {
 					IPoint3d firstPoint = discontinuities.get(i).getNextFirstPoint();
@@ -456,7 +457,7 @@ public class GFemModel extends FemModel {
 							firstPoint, lastPoint, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach,
 							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false,
 							discontinuities.get(i).getNextFirstTheta0(), 0.0,
-							discontinuities.get(i).getFirstElement()));
+							discontinuities.get(i).getNextFirstReferenceElement()));
 				} else if (discontinuities.get(i).isThisTheLastCrackSegment() != isLastCrackSeg) {
 					IPoint3d firstPoint = discontinuities.get(i).getLastPoint();
 					IPoint3d lastPoint = discontinuities.get(i).getNextLastPoint();
@@ -464,7 +465,8 @@ public class GFemModel extends FemModel {
 							discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
 							firstPoint, lastPoint, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach,
 							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true, 0.0,
-							discontinuities.get(i).getNextLastTheta0(), discontinuities.get(i).getLastElement()));
+							discontinuities.get(i).getNextLastTheta0(),
+							discontinuities.get(i).getNextLastReferenceElement()));
 				}
 			}
 		}
