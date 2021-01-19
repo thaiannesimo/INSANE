@@ -42,6 +42,7 @@ public class MeshNodeTranscription extends Vertex implements MeshElementTranscri
    * @param dimTag dimTag
    */
   public MeshNodeTranscription(int id, EntityBlock block) {
+    super(Integer.toString(id), null);
     this.setIdGmsh(Integer.valueOf(id));
     this.setBlock(block);
   }

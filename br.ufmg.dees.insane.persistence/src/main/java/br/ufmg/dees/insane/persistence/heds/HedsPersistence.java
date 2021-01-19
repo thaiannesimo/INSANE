@@ -518,9 +518,11 @@ public class HedsPersistence implements Serializable {
 
   public HalfEdgeDataStructure fillInsaneFromFile(File newdirPath) {
 
+    System.out.println("fillInsaneFromFile");
     heds = new HalfEdgeDataStructure();
 
     try {
+      System.out.println("Entra no try");
 
       OMElement root = readXmlFile(newdirPath.getAbsolutePath());
       String ns = root.getNamespace().getNamespaceURI();

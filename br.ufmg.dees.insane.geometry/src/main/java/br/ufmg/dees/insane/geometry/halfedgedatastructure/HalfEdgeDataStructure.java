@@ -81,6 +81,7 @@ public class HalfEdgeDataStructure implements Serializable {
    * The constructor of this class.
    */
   public HalfEdgeDataStructure() {
+    System.out.println("Construtor heds");
     solidsList = new LinkedList<Solid>();
     verticesList = new LinkedList<Vertex>();
     edgesList = new LinkedList<Edge>();

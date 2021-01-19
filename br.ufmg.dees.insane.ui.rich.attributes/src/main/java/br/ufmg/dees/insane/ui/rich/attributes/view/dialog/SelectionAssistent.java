@@ -4,6 +4,8 @@ import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.EntityBlock;
@@ -44,6 +46,10 @@ import javax.swing.event.ChangeListener;
 
 public class SelectionAssistent extends JDialog implements ActionListener, ChangeListener {
   
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
   private InternalInterfaceAttributes intFrame;
   private TranscriptionGmshToMesh transcriptor;
   private Controller controller;
@@ -70,7 +76,12 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
   private JButton btnSelectInArea = new JButton("Within area:");    
   private JTextField txtInArea = new JTextField();
   
+  private JButton btnOk = new JButton("Ok");
+  private JButton btnCancel = new JButton("Cancel");
+  
   Set<Vertex> vertexToSelect;
+  Set<Edge> edgeToSelect;
+  Set<Face> faceToSelect;
  
   
   private static final int width = 300;
@@ -100,6 +111,8 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
   private void init() {
     
     vertexToSelect = new HashSet<>();
+    edgeToSelect = new HashSet<>();
+    faceToSelect = new HashSet<>();
     
     container = getContentPane();
 //    private JPanel panelSelection;
@@ -109,10 +122,28 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
 //    private JPanel panelButtons;
     container.add(BorderLayout.NORTH, getEntityTypePanel());
     container.add(BorderLayout.CENTER, getSelectionPanel());
-//    container.add(BorderLayout.SOUTH, getButtonsPanel());
+    container.add(BorderLayout.SOUTH, getButtonsPanel());
     
   }
   
+  private Component getButtonsPanel() {
+    JPanel panelButtons = new JPanel();
+    this.setDimensionComponent(panelButtons, new Dimension(width+4, 35));
+    panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+    
+    this.setDimensionComponent(btnOk, new Dimension(100, 25));
+    btnOk.addActionListener(this);
+    
+    panelButtons.add(btnOk);
+    
+    this.setDimensionComponent(btnCancel, new Dimension(100, 25));
+    btnCancel.addActionListener(this);
+    
+    panelButtons.add(btnCancel);
+    
+    return panelButtons;
+  }
+
   private Component getEntityTypePanel() {
     
     JPanel panelEntityType = new JPanel();
@@ -121,8 +152,13 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     panelEntityType.setBorder(BorderFactory.createTitledBorder("Type"));
     
     rdoNode = new JRadioButton("Nodes", true);
+    rdoNode.addActionListener(this);
+
     rdoEdge = new JRadioButton("Edges");
+    rdoEdge.addActionListener(this);
+
     rdoFace = new JRadioButton("Faces");
+    rdoFace.addActionListener(this);
     
     btnGroupEntity.add(rdoNode);
     btnGroupEntity.add(rdoEdge);
@@ -279,38 +315,34 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     ArrayList<String> blocksDimTags = new ArrayList<>();
     
     if (entityDimension == 0) {
-      int counter0D = 0;
-      int counter1D = 0;
-      int counter2D = 0;
       
       for (int i=0; i < blocks.size(); i++) {
         
         if (blocks.get(i).getDimBlock() == 0) {
-          counter0D++;
-          String temp = "Point(" + counter0D + "): " + blocks.get(i).getNodeEntity().size() + " nodes";
+          String temp = "Point(" + blocks.get(i).getDimTag() + "): " + blocks.get(i).getNodeEntity().size() + " nodes";
           blocksDimTags.add(temp);
         } else if (blocks.get(i).getDimBlock() == 1) {
-          counter1D++;
-          String temp = "Line(" + counter1D + "): " + blocks.get(i).getNodeEntity().size() + " nodes";
+          String temp = "Line(" + blocks.get(i).getDimTag() + "): " + blocks.get(i).getNodeEntity().size() + " nodes";
           blocksDimTags.add(temp);
         } else {
-          counter2D++;
-          String temp = "Area(" + counter2D + "): " + blocks.get(i).getNodeEntity().size() + " nodes";
+          String temp = "Area(" + blocks.get(i).getDimTag() + "): " + blocks.get(i).getNodeEntity().size() + " nodes";
           blocksDimTags.add(temp);
         }
         
       }
       return blocksDimTags.toArray(new String[blocksDimTags.size()]);
+    } else if (entityDimension == 1) {
+      return new String[] {""};
+    } else {
+      
+      for (int i=0; i < blocks.size(); i++) {
+        if (blocks.get(i).getDimBlock() == 2) {
+          String temp = "Area(" + blocks.get(i).getDimTag() + "): " + blocks.get(i).getElementEntity().size() + " Faces";
+          blocksDimTags.add(temp);
+        }
+      }
+      return blocksDimTags.toArray(new String[blocksDimTags.size()]);
     }
-    return blocksDimTags.toArray(new String[blocksDimTags.size()]);
-//    for (int i=0;i < blocks.size(); i++) {
-//      if (blocks.get(i).getDimBlock() == dimBlock) {
-//        blocksDimTags.add(Integer.toString(blocks.get(i).getDimTag()));
-//      }
-//    }
-//    
-//    return blocksDimTags.toArray(new String[blocksDimTags.size()]);
-    
   }
   
   
@@ -327,14 +359,15 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
   }
   @Override
   public void actionPerformed(ActionEvent e) {
+    
     if (e.getSource() == btnSelectFromGroup) {
       int dim;
       if (rdoNode.isSelected()){
         dim = 0;
-      } else if(rdoEdge.isSelected()) {
-        dim = 1;
+//      } else if(rdoFace.isSelected()) {
+//        dim = 2;
       } else {
-        dim = 2;
+        dim = 1;
       }
       String comBoxSelected = (String) comBoxBlocks.getSelectedItem();
       
@@ -351,26 +384,97 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
       int tag = Integer.parseInt(((String) comBoxBlocks.getSelectedItem()).split("[\\(\\)]")[1]);
       
       ArrayList<Vertex> vertexToConfirm = new ArrayList<>();
+      ArrayList<Object> elementToConfirm = new ArrayList<>();
       
       ArrayList<EntityBlock> blocks = transcriptor.getMesh().getBlocks();
       for (int i = 0; i<blocks.size(); i++) {
-        if (blocks.get(i).getDimTag() == tag && blocks.get(i).getDimBlock() == dim) {
+        if (blocks.get(i).getDimTag() == tag && blocks.get(i).getDimBlock() == dimBlock) {
           if (dim ==0) {
             for(Vertex a : blocks.get(i).getNodeEntity()) {
               vertexToConfirm.add(a);
             }
-
-          } else {
+ 
+            int option = JOptionPane.showConfirmDialog(intFrame, "Confirm Selection?",
+                "Confirm Selection", JOptionPane.YES_NO_OPTION);
+            if (option == 0) {
+              this.addOrRemoveVertex(vertexToConfirm);
+              break;
+            } else {
+              break;
+            }
             
+          } else {
+            for(Object a : blocks.get(i).getElementEntity()) {
+              elementToConfirm.add(a);
+            }
+            int option = JOptionPane.showConfirmDialog(intFrame, "Confirm Selection?",
+                "Confirm Selection", JOptionPane.YES_NO_OPTION);
+            if (option == 0) {
+              this.addOrRemoveElement(elementToConfirm);
+              break;
+            } else {
+              break;
+            }
           }
         }
       }
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    else if (e.getSource() == rdoNode) {
+      comBoxBlocks.setModel(new DefaultComboBoxModel<String>(getCBoxList(0)));
+    } else if(e.getSource() == rdoEdge) {
+      comBoxBlocks.setModel(new DefaultComboBoxModel<String>(getCBoxList(1)));
+    } else if(e.getSource() == rdoFace) {
+      comBoxBlocks.setModel(new DefaultComboBoxModel<String>(getCBoxList(2)));
+    } else if (e.getSource() == btnCancel) {
+      dispose();
+    } else if (e.getSource() == btnOk) {
       
-      int option = JOptionPane.showConfirmDialog(intFrame, "Confirm Selection?",
-          "Confirm Selection", JOptionPane.YES_NO_OPTION);
+      ArrayList<Object> finalSelection;
+      if (rdoNode.isSelected()) {
+        finalSelection = new ArrayList<>(vertexToSelect);
+      } else if (rdoEdge.isSelected()) {
+        finalSelection = new ArrayList<>(edgeToSelect);
+      } else {
+        finalSelection = new ArrayList<>(faceToSelect);
+      }
       
-      if (option == 0) {
-        this.addOrRemoveVertex(vertexToConfirm);
+      if (finalSelection != null && finalSelection.size() > 0) {
+        controller.setSelections(finalSelection);
+        dispose();
+      } else {
+        dispose();
+      }
+
+    }
+    
+  }
+
+  private void addOrRemoveElement(ArrayList<Object> elementToConfirm) {
+    if (rdoAdd.isSelected()) {
+      if (rdoEdge.isSelected()) {
+        for (Object element : elementToConfirm) {
+          edgeToSelect.add((Edge) element);
+        }
+      } else {
+        for (Object element : elementToConfirm) {
+          faceToSelect.add((Face) element);
+        }
+      }
+      return;
+    } else {
+      if (rdoEdge.isSelected()) {
+        edgeToSelect.removeAll(elementToConfirm);
+      } else {
+        faceToSelect.removeAll(elementToConfirm);
       }
     }
     
@@ -379,17 +483,9 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
   private void addOrRemoveVertex(ArrayList<Vertex> vertexToConfirm) {
     if (rdoAdd.isSelected()) {
       vertexToSelect.addAll(vertexToConfirm);
-      System.out.println("Added");
-      for (Vertex v:vertexToSelect) {
-        System.out.println(v.getId());
-      }
       return;
     } else {
       vertexToSelect.removeAll(vertexToConfirm);
-      System.out.println("Removed");
-      for (Vertex v:vertexToSelect) {
-        System.out.println(v.getId());
-      }
       return;
     }
   }

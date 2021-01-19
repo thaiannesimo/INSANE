@@ -1,12 +1,18 @@
 package br.ufmg.dees.insane.parser.transcriptor.mesh;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+
 /**
  * A class that represents the face for Gmsh importation.
  * @author Rafael Bayao
  * @since 23/11/2020
  */
-public class MeshFaceTranscription implements MeshElementTranscription{
+public class MeshFaceTranscription extends Face implements MeshElementTranscription{
   
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
   private String[] edges;
   private int idGmsh;
   private EntityBlock block;
@@ -16,9 +22,11 @@ public class MeshFaceTranscription implements MeshElementTranscription{
    * @param edges list of edges
    */
   public MeshFaceTranscription(String[] edges, int id, EntityBlock block) {
+    super();
     this.setIdGmsh(Integer.valueOf(id));
     this.edges = edges.clone();
     this.setBlock(block);
+    this.setId(Integer.toString(idGmsh));
   }
 
   public MeshFaceTranscription() {

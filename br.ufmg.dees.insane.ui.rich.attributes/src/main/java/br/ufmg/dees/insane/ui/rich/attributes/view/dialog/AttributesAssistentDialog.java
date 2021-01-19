@@ -1,9 +1,10 @@
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.CmdButton;
-import br.ufmg.dees.insane.commons.CmdMenu;
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
@@ -29,9 +30,10 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -42,10 +44,8 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
-import javax.swing.WindowConstants;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-import javax.swing.text.JTextComponent;
 
 public class AttributesAssistentDialog extends JDialog implements ActionListener, ChangeListener {
   
@@ -61,7 +61,7 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
   private CmdButton btnElementsConcentratedLoadsCmd = new CmdButton();
   private CmdButton btnElementsDistributedLoadsCmd = new CmdButton();
   private CmdButton btnElementsAreaLoadsCmd = new CmdButton();
-  private CmdButton btnSelectElementsLoads = new CmdButton();
+  private JButton btnSelectElementsLoads = new JButton();
   private JLabel lbSelectElementsLoads = new JLabel();
   
   private CmdButton btnNodalAttributesCmd = new CmdButton();
@@ -69,7 +69,7 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
   private CmdButton btnNodalSpringsCmd = new CmdButton();
   private CmdButton btnNodalDisplacementsCmd = new CmdButton();
   private CmdButton btnNodalGfemEnrichmentCmd = new CmdButton();
-  private CmdButton btnSelectElementsNodes = new CmdButton();
+  private JButton btnSelectElementsNodes = new JButton();
   private JLabel lbSelectElementsNodes = new JLabel();
   
   private CmdButton btnElementsAttributesCmd;
@@ -244,8 +244,7 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
     
     //Button Select Nodes
     this.btnSelectElementsLoads.setText("Open Selection Assistent");
-    this.makeTabCmdBtn(btnSelectElementsLoads);
-    this.btnSelectElementsLoads.setCommand(new OpenSelectionAssistent(intFrame, transcriptor));
+    this.makeTabJBtn(btnSelectElementsLoads);
     panelLoads.add(btnSelectElementsLoads);
     
     this.lbSelectElementsLoads.setText("No instance selected");
@@ -298,11 +297,10 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
     panelNodes.add(btnNodalGfemEnrichmentCmd);
     
     this.btnSelectElementsNodes.setText("Open Selection Assistent");
-    this.makeTabCmdBtn(btnSelectElementsNodes);
-    this.btnSelectElementsNodes.setCommand(new OpenSelectionAssistent(intFrame, transcriptor));
+    this.makeTabJBtn(btnSelectElementsNodes);
     panelNodes.add(btnSelectElementsNodes);
     
-    this.lbSelectElementsNodes.setText("No instance selected");
+    this.lbSelectElementsNodes.setText("No instances selected");
     this.lbSelectElementsNodes.setForeground(Color.red);
     panelNodes.add(lbSelectElementsNodes);
 
@@ -354,15 +352,22 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
     comp.setMaximumSize(dim);    
   }
   
+  
+  private void makeTabJBtn(JButton button) {
+    button.addActionListener(this);
+    this.makeTabBtn(button);
+  }
+  
   private void makeTabBtn(JButton button) {
     this.setDimensionComponent(button, new Dimension(dimTabButtons));
     button.setBorderPainted(true);
     button.setFont(new Font("Arial", Font.PLAIN, 12));
-    button.addActionListener(this.intFrame);
+
   }
   
   private void makeTabCmdBtn(CmdButton button) {
     button.removeListeners();
+    button.addActionListener(this.intFrame);
     this.makeTabBtn(button);
   }
   
@@ -428,10 +433,30 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
   public void actionPerformed(ActionEvent e) {
     if (e.getSource() == btnRun) {
       transcriptor.setMesh(null);
-      
     }
     else if (e.getSource() == btnCancel) {
       
+    } else if (e.getSource() == btnSelectElementsLoads || e.getSource() == btnSelectElementsNodes) {
+      SelectionAssistent anDialog = new SelectionAssistent(intFrame, transcriptor);
+      anDialog.setVisible(true);
+      anDialog.addWindowListener(new WindowAdapter() {
+        
+        @Override
+        public void windowClosed(WindowEvent e) {
+          
+          enableSelectionButtons(false);
+          if (intFrame.getView().getController().getSelections()!=null && intFrame.getView().getController().getSelections().size()>0) {
+            if (intFrame.getView().getController().getSelections().get(0) instanceof Vertex) {
+              enableNodalButtons(true);
+            } else if (intFrame.getView().getController().getSelections().get(0) instanceof Edge) {
+              enableEdgeButtons(true);
+            } else {
+              enableFaceButtons(true);
+            };
+            
+          };
+        }
+      });
     }
     
   }
