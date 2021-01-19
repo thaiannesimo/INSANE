@@ -68,6 +68,8 @@ public class GFemElement extends ParametricElement {
 
 	private LinkedHashMap<String, ArrayList<Degeneration>> cracksIntegrationPoints = new LinkedHashMap<String, ArrayList<Degeneration>>();
 
+//	private HashMap<String, ArrayList<Degeneration>> cracksIntegrationPoints = new HashMap<String, ArrayList<Degeneration>>();
+	
 	private static final long serialVersionUID = 1L;
 
 	/**
@@ -1342,6 +1344,13 @@ public class GFemElement extends ParametricElement {
 	public LinkedHashMap<String, ArrayList<Degeneration>> getCracksIntegrationPoints() {
 		return cracksIntegrationPoints;
 	}
+	
+//	/**
+//	 * @return the cracksIntegrationPoints
+//	 */
+//	public HashMap<String, ArrayList<Degeneration>> getCracksIntegrationPoints() {
+//		return cracksIntegrationPoints;
+//	}
 
 	/**
 	 * Returns the normal and tangential displacements associated with separation of

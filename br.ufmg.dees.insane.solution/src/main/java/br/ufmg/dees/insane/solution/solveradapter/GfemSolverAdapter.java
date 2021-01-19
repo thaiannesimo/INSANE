@@ -41,7 +41,7 @@ public class GfemSolverAdapter extends SolverAdapter {
   @Override
   public IVector getXP(IMatrix c, IVector p) {
     LinearEquationSystems sel = new LinearEquationSystems();
-//     IVector res = sel.croutSolver(c, p);
+//    IVector res = sel.croutSolver(c, p);
     // IVector res = sel.babuskaSolverWithPCCGDiag(c, p);
     // IVector res = sel.babuskaSolverWithPCCGCholInc(c, p);
     // IVector res = sel.babuskaSolverWithCholesky(c, p);
