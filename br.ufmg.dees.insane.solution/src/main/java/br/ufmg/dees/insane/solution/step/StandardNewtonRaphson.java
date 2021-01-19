@@ -195,6 +195,22 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
             + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
+        
+        //Attempt to get SIFs; under revision
+        
+//        if (this.assembler.getModel().isSifsComputationOn()) {
+//            // SIF by JIntegral
+//            IPoint3d crackTipPoint = new IPoint3d();
+//            crackTipPoint.setX(this.assembler.getModel().getCrackTipPoint().getX());
+//            crackTipPoint.setY(this.assembler.getModel().getCrackTipPoint().getY());
+//            crackTipPoint.setZ(this.assembler.getModel().getCrackTipPoint().getZ());
+//            double integRadius = 2.0;
+//            LefmCrackGrowthByGfem sif = new LefmCrackGrowthByGfem();
+//            sif.setFractureMode(4);
+//            sif.setIntegralRadiusMultiplier(integRadius);
+//            sif.setModel(this.assembler.getModel());
+//            sif.getCrackPropagationStatus(crackTipPoint, this.assembler.getModel().getTheta0(), 2);
+//          }
 
         // Computing condition number in G/XFEM Analysis
 
