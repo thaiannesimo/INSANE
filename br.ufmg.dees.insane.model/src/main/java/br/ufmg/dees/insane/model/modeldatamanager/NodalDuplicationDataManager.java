@@ -48,7 +48,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   /**
    * Limit that defines if there is nodal duplication or not.
    */
-  private double limitCrack = 0.02;
+  private double limitCrack = 0.8;
   
   /**
  * This boolean reports whether a node is restricted or not.
