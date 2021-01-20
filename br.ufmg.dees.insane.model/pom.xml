@@ -52,6 +52,11 @@
     
     <!-- Other dependencies -->
     <dependency>
+      <groupId>vtk</groupId>
+      <artifactId>vtk-fatjar</artifactId>
+      <version>8.1.1</version>
+    </dependency>
+    <dependency>
       <groupId>cgal</groupId>
       <artifactId>cgal-fatjar</artifactId>
       <version>5.0</version>

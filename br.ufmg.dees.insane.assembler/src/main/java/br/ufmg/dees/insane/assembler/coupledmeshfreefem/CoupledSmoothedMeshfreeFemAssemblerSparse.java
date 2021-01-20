@@ -89,7 +89,7 @@ public class CoupledSmoothedMeshfreeFemAssemblerSparse  extends SmoothedMeshfree
   /**
    * Sets the Sparse Data Structure (SDS).
    */
-  private void setSparseDs() {
+  public void setSparseDs() {
 
     // Auxiliary variables
     ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel())

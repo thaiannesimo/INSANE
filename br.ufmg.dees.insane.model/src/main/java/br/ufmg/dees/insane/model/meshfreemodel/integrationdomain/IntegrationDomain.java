@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.map.IHashMap;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -74,7 +75,7 @@ public class IntegrationDomain {
   /**
    * The values of this integration domain.
    */
-  private HashMap<String, Object> values = new HashMap<String, Object>();
+  private IHashMap<String, Object> values = new IHashMap<String, Object>();
 
   /**
    * The list of integration cells of this integration domain.
@@ -113,7 +114,7 @@ public class IntegrationDomain {
    * Constructs an empty integration domain.
    */
   public IntegrationDomain() {
-    this.values = new HashMap<>();
+    this.values = new IHashMap<>();
   }
 
   /**
@@ -123,7 +124,7 @@ public class IntegrationDomain {
    */
   public IntegrationDomain(String id) {
     this.label = id;
-    this.values = new HashMap<>();
+    this.values = new IHashMap<>();
   }
 
   /**
@@ -178,7 +179,7 @@ public class IntegrationDomain {
   /**Returns the values of the integration domain.
    * @return the values
    */
-  public HashMap<String, Object> getValues() {
+  public IHashMap<String, Object> getValues() {
     return values;
   }
 
@@ -196,7 +197,7 @@ public class IntegrationDomain {
    * Set the values of this integration domain.
    * @param values the values to set
    */
-  public void setValues(HashMap<String, Object> values) {
+  public void setValues(IHashMap<String, Object> values) {
     this.values = values;
   }
 

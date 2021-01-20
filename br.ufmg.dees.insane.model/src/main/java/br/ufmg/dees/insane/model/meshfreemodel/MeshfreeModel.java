@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.T3Scheme;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.map.IHashMap;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -63,7 +64,7 @@ public class MeshfreeModel extends Model {
    * provided by the data manager after the node generation and 
    * redefinition of the half-edge data structure.
    */
-  private HashMap <String, HalfEdgeDataStructure> domainTopologies;
+  private IHashMap <String, HalfEdgeDataStructure> domainTopologies;
 
   /**
    * The list of integration domains of this model. It doesn't contains the 
@@ -113,16 +114,16 @@ public class MeshfreeModel extends Model {
   private SupportNodesStrategy supportNodesStrategy;
 
   /**
-   * An {@link HashMap} containing the list of support nodes 
+   * An {@link IHashMap} containing the list of support nodes 
    * strategies associated to this meshfree model, each one identified 
    * by its label as a key.
    */
-  private HashMap<String, SupportNodesStrategy> supportNodesStrategiesList;
+  private IHashMap<String, SupportNodesStrategy> supportNodesStrategiesList;
 
   /**
    * The list of influence domains.
    */
-  private HashMap<String, InfluenceDomain> influenceDomainsList;
+  private IHashMap<String, InfluenceDomain> influenceDomainsList;
 
   /**
    * The meshfree shape function type associated to this model.
@@ -217,13 +218,13 @@ public class MeshfreeModel extends Model {
    * Returns the domain topologies.
    * @return the domain topologies
    */
-  public HashMap<String, HalfEdgeDataStructure> getDomainTopologies() {
+  public IHashMap<String, HalfEdgeDataStructure> getDomainTopologies() {
     return domainTopologies;
   }
 
   public MeshfreeModel() {
-    this.supportNodesStrategiesList = new HashMap<String, SupportNodesStrategy>();
-    this.influenceDomainsList = new HashMap<String, InfluenceDomain>();
+    this.supportNodesStrategiesList = new IHashMap<String, SupportNodesStrategy>();
+    this.influenceDomainsList = new IHashMap<String, InfluenceDomain>();
     this.shapeFunctions = new ArrayList<MeshfreeShape>();
     this.meshfreeLoadings = new ArrayList<DiscreteValues>();
     this.currentMeshfreeRestraints = new ArrayList<DiscreteValues>();
@@ -235,7 +236,7 @@ public class MeshfreeModel extends Model {
    * Set the domain topologies.
    * @param domainTopologies the domain topology to set
    */
-  public void setDomainTopologies(HashMap<String, HalfEdgeDataStructure> domainTopologies) {
+  public void setDomainTopologies(IHashMap<String, HalfEdgeDataStructure> domainTopologies) {
     this.domainTopologies = domainTopologies;
   }
 
@@ -482,24 +483,24 @@ public class MeshfreeModel extends Model {
   }
 
   /**
-   * Returns an {@link HashMap} containing the list of support nodes 
+   * Returns an {@link IHashMap} containing the list of support nodes 
    * strategies associated to this meshfree model.
-   * @return an instance of the class {@link HashMap}
+   * @return an instance of the class {@link IHashMap}
    */
-  public HashMap<String, SupportNodesStrategy> getSupportNodesStrategiesList() {
+  public IHashMap<String, SupportNodesStrategy> getSupportNodesStrategiesList() {
     return supportNodesStrategiesList;
   }
 
   /**
    * Set the list of support nodes strategies of this meshfree model.
-   * @param supportNodesStrategiesList an {@link HashMap}
+   * @param supportNodesStrategiesList an {@link IHashMap}
    */
-  public void setSupportNodesStrategiesList(HashMap<String, SupportNodesStrategy> supportNodesStrategiesList) {
+  public void setSupportNodesStrategiesList(IHashMap<String, SupportNodesStrategy> supportNodesStrategiesList) {
     this.supportNodesStrategiesList = supportNodesStrategiesList;
   }
 
   /**
-   * Add an instance of the class {@link SupportNodesStrategy} to the {@link HashMap} 
+   * Add an instance of the class {@link SupportNodesStrategy} to the {@link IHashMap} 
    * containing the list of support nodes strategies of this meshfree model. 
    * @param supportNodesStrategy an instance of the class {@link SupportNodesStrategy}
    */
@@ -509,16 +510,16 @@ public class MeshfreeModel extends Model {
 
   /**
    * Returns the list of influence domains of this meshfree model.
-   * @return an instance of the class {@link HashMap}
+   * @return an instance of the class {@link IHashMap}
    */
-  public HashMap<String, InfluenceDomain> getInfluenceDomainsList() {
+  public IHashMap<String, InfluenceDomain> getInfluenceDomainsList() {
     return influenceDomainsList;
   }
 
   /**
    * @param influenceDomainsList the influenceDomainsList to set
    */
-  public void setInfluenceDomainsList(HashMap<String, InfluenceDomain> influenceDomainsList) {
+  public void setInfluenceDomainsList(IHashMap<String, InfluenceDomain> influenceDomainsList) {
     this.influenceDomainsList = influenceDomainsList;
   }
 

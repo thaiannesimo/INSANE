@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
+import br.ufmg.dees.insane.util.map.IHashMap;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.DomainLineValue;
@@ -67,13 +68,13 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
   /**
    * A map representing the association between a constrained vertex and its constrain.
    */
-  private HashMap<String, PointValue> restraintsMap;
+  private IHashMap<String, PointValue> restraintsMap;
 
   /**
    * Default empty constructor.
    */
   public PimModelGenerator() {
-    this.restraintsMap = new HashMap<>();
+    this.restraintsMap = new IHashMap<>();
   }
 
   @Override
@@ -246,7 +247,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     }
     //The new half-edge data structure of the domain
     HalfEdgeDataStructure newHeds = this.getDataModel().getNodalDistribution().generateVertices(originalHeds);
-    HashMap<String, HalfEdgeDataStructure> domainTopologies = new HashMap<String, HalfEdgeDataStructure>();
+    IHashMap<String, HalfEdgeDataStructure> domainTopologies = new IHashMap<String, HalfEdgeDataStructure>();
     domainTopologies.put("1", newHeds);
     
     //Adding the new domain topology to the model

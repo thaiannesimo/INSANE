@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.InformedDistribution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.map.IHashMap;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.util.ArrayList;
@@ -111,10 +112,10 @@ public abstract class MeshfreeModelGenerator {
     //Setting the support nodes strategy
 //    this.discreteModel.setSupportNodesStrategy((SupportNodesStrategy) 
 //    		this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEME));
-    this.discreteModel.setSupportNodesStrategiesList((HashMap<String, SupportNodesStrategy>) 
+    this.discreteModel.setSupportNodesStrategiesList((IHashMap<String, SupportNodesStrategy>) 
     		this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEMES_LIST));
     
-    this.discreteModel.setInfluenceDomainsList((HashMap<String, InfluenceDomain>) this.dataModel.getDiscreteModelParameters().get(DataModel.INFLUENCE_DOMAINS_LIST));
+    this.discreteModel.setInfluenceDomainsList((IHashMap<String, InfluenceDomain>) this.dataModel.getDiscreteModelParameters().get(DataModel.INFLUENCE_DOMAINS_LIST));
 
     //Setting the shape function
     // TODO see how to treat different shape functions
