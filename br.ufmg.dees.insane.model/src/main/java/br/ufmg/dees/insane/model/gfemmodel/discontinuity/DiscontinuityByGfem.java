@@ -2918,9 +2918,9 @@ public class DiscontinuityByGfem {
 		for (Element element : this.elemDiscontinuity) {
 			((GFemElement) element).getListOfCracks().add(this);
 		}
-		
+
 		// Trying to compute SIFs:
-		
+
 //		IPoint3d crackTipPoint = new IPoint3d();
 //		if (this.isThisTheFirstCrackSegment) {
 //			crackTipPoint = this.firstPoint;
@@ -2929,7 +2929,6 @@ public class DiscontinuityByGfem {
 //		}
 //		this.model.setCrackTipPoint(crackTipPoint);
 //		this.model.setSifsComputationOn(true);
-
 
 		// Enriching the nodes.
 		this.enrichingNodes(nodesToBeEnrichedWithHeaviside, this.enrich);
@@ -3160,7 +3159,7 @@ public class DiscontinuityByGfem {
 //			nPoints = 1;
 //			}
 
-		int nPoints = 4;
+		int nPoints = 7;
 
 		IPoint3d pIni = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
 		IPoint3d pFin = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
@@ -3353,8 +3352,6 @@ public class DiscontinuityByGfem {
 		for (int i = 0; i < nodesToBeEnriched.size(); i++) {
 			// Assigns enrichment.
 			if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-//				ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnriched.get(i)
-//						.getNodeValues().get(Node.ENRICHMENT_TYPE);
 				((ArrayList<EnrichmentType>) nodesToBeEnriched.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
 						.add(enrichment);
 			} else {
@@ -3383,8 +3380,6 @@ public class DiscontinuityByGfem {
 			// Includes restraint relating to enrichment.
 			if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
 				for (int j = 0; j < dOFLabels; j++) {
-					// ((BooleanPointValues)
-					// nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
 					((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(
 							((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS))
 									.getBooleanPointValue(j));
@@ -3448,9 +3443,12 @@ public class DiscontinuityByGfem {
 			// Includes state variable relating to enrichment, if the node requires
 			// this information.
 			if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+				if (((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.STATE_VARIABLE))
+						.getSize() == 2) {
 				for (int j = 0; j < dOFLabels; j++) {
-					((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.STATE_VARIABLE))
-							.addPointValue(0.0);
+						((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.STATE_VARIABLE))
+								.addPointValue(0.0);
+					}
 				}
 			}
 
@@ -3544,15 +3542,18 @@ public class DiscontinuityByGfem {
 				currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
 				ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
 				currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-				// 1st dof
-				double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-				stateVariable.addDoublePointValue(0, stateVar);
 
-				// 2nd dof
-				stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-				stateVariable.addDoublePointValue(1, stateVar);
+				// State variables must not be overwritten
 
-				currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+//				// 1st dof
+//				double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+//				stateVariable.addDoublePointValue(0, stateVar);
+//
+//				// 2nd dof
+//				stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+//				stateVariable.addDoublePointValue(1, stateVar);
+//
+//				currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
 			}
 
 		} else {
@@ -3591,11 +3592,13 @@ public class DiscontinuityByGfem {
 
 			currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
 
-			for (int k = 0; k < newDofLabel.getSize(); k++) {
-				stateVariable.addDoublePointValue(k,
-						currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-			}
-			currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+			// State variables must not be overwritten
+//
+//			for (int k = 0; k < newDofLabel.getSize(); k++) {
+//				stateVariable.addDoublePointValue(k,
+//						currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+//			}
+//			currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
 
 			BooleanPointValues newRestraints = new BooleanPointValues();
 			for (int k = 0; k < newDofLabel.getSize(); k++) {
