@@ -24,9 +24,9 @@ import br.ufmg.dees.insane.model.meshfreemodel.shape.PimShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.T3Scheme;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.map.IHashMap;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedList;
 
 import org.junit.Before;
@@ -257,7 +257,7 @@ public class CoupledMeshfreeFemDataManagerTest {
     ArrayList<MeshfreeShape> shapeList = new ArrayList<MeshfreeShape>();
     shapeList.add(shape);
     SupportNodesStrategy sns = new T3Scheme();
-    HashMap<String, SupportNodesStrategy> snsList = new HashMap<String, SupportNodesStrategy>();
+    IHashMap<String, SupportNodesStrategy> snsList = new IHashMap<String, SupportNodesStrategy>();
     snsList.put("t3scheme", sns);
     
     coupledModel.setShapeFunctionsList(shapeList);

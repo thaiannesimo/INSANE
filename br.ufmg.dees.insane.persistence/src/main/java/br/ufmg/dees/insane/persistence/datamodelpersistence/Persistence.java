@@ -186,6 +186,7 @@ import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.map.IHashMap;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarfunction.RampFunction;
@@ -283,7 +284,7 @@ public abstract class Persistence extends Observable implements Observer {
   /**
    * The map with geometric models.
    */
-  private HashMap<String, HalfEdgeDataStructure> geometricModels;
+  private IHashMap<String, HalfEdgeDataStructure> geometricModels;
 
   /**
    * A list of materials.
@@ -998,7 +999,7 @@ public abstract class Persistence extends Observable implements Observer {
     if (geomModelElement != null) {
 
       //Initialization of the half-edge data structure
-      this.geometricModels = new HashMap<String, HalfEdgeDataStructure>();
+      this.geometricModels = new IHashMap<String, HalfEdgeDataStructure>();
       HalfEdgeDataStructure geometricModel = new HalfEdgeDataStructure();
       this.geometricModels.put("1", geometricModel);
 
@@ -5346,7 +5347,7 @@ public abstract class Persistence extends Observable implements Observer {
    * Return the geometric models.
    * @return the map with the half-edges data structure representing the geometric models
    */
-  public HashMap<String, HalfEdgeDataStructure> getGeometricModels() {
+  public IHashMap<String, HalfEdgeDataStructure> getGeometricModels() {
     return geometricModels;
   }
 
@@ -5354,7 +5355,7 @@ public abstract class Persistence extends Observable implements Observer {
    * Set the geometric models.
    * @param geometricModels the half-edges data structures to set
    */
-  public void setGeometricModels(HashMap<String, HalfEdgeDataStructure> geometricModels) {
+  public void setGeometricModels(IHashMap<String, HalfEdgeDataStructure> geometricModels) {
     this.geometricModels = geometricModels;
   }
 

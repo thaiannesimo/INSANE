@@ -61,6 +61,7 @@ import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.map.IHashMap;
 
 import java.io.File;
 import java.text.DecimalFormat;
@@ -98,7 +99,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   private List<IPoint3d> regionForReplacement;
   
   //private HalfEdgeDataStructure heds;
-  private HashMap<String, HalfEdgeDataStructure> domainTopologies;
+  private IHashMap<String, HalfEdgeDataStructure> domainTopologies;
   
   private DataModelPersistenceAsXml dataModelPersistence;
   
@@ -294,7 +295,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       //Fill the nodes list
       this.fillNodesListFromFile(elmDiscreteModel, ns);
     
-      ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setDomainTopologies(new HashMap<String, HalfEdgeDataStructure>());
+      ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setDomainTopologies(new IHashMap<String, HalfEdgeDataStructure>());
   
       // setting the localization analysis in the model
       LocalizationAnalysisDataManager localizationDm = null;
@@ -567,7 +568,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
    * @throws Exception exception
    */
   public void createHalfEdgeDataStructure(OMElement omElement, String ns) throws Exception {
-    this.domainTopologies = new HashMap<String, HalfEdgeDataStructure>();
+    this.domainTopologies = new IHashMap<String, HalfEdgeDataStructure>();
     HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
     LinkedList<Vertex> vertices = new LinkedList<Vertex>();
     LinkedList<Edge> edges = new LinkedList<Edge>();

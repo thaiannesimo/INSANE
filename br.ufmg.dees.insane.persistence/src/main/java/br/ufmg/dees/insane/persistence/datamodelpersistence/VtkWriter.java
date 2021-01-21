@@ -17,6 +17,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.map.IHashMap;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -149,7 +150,7 @@ public class VtkWriter {
 
 	}
 
-	public void setBackgroundCellsList(HashMap<String, HalfEdgeDataStructure> topologicalDomains) {
+	public void setBackgroundCellsList(IHashMap<String, HalfEdgeDataStructure> topologicalDomains) {
 		this.backgroundCellsList = new vtkCellArray();
 		this.backgroundCellsIndices = new HashMap<String, Integer>();
 		int backgroundCellCounter = 0;
@@ -567,7 +568,7 @@ public class VtkWriter {
 	}
 
 	public void update(ArrayList<Node> nodesList, ArrayList<Element> elements, 
-			HashMap<String, HalfEdgeDataStructure> domainTopologies, 
+			IHashMap<String, HalfEdgeDataStructure> domainTopologies, 
 			ArrayList<IntegrationCellVertex> integrationCellsVertices,
 			ArrayList<IntegrationDomain> integrationDomains) {
 		this.SetNodesList(nodesList);

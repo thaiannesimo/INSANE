@@ -43,7 +43,6 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmooth
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CsPimTriangular2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
@@ -54,6 +53,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+import br.ufmg.dees.insane.util.map.IHashMap;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 import java.util.ArrayList;
@@ -82,7 +82,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private CoupledMeshfreeFemDataManager coupledMeshfreeFemDataManager;
   private boolean detectedLocalization = false;
   private int numberOfElementsChanged = 0;
-  private HashMap<String, Object> values;
+  private IHashMap<String, Object> values;
   private ArrayList<Node> newNodesList;
   private HashSet<Node> nodesList;
   private HashSet<Node> extrapolateNodesList;
@@ -95,7 +95,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     super();
 //    this.meshfreeHE = new HashMap<String, HalfEdgeDataStructure>();
     this.coupledMeshfreeFemDataManager = new CoupledMeshfreeFemDataManager(this);
-    this.values = new HashMap<String, Object>();
+    this.values = new IHashMap<String, Object>();
     this.meshfreeNodesList = new HashSet<Node>();
     this.extrapolateNodesList = new HashSet<Node>();
   }
@@ -242,7 +242,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         this.computeShapeFunctions();
         
         // set the state variable to new nodes and remove the elements replaced to meshfree from the model
-        HashMap<String, Node> newNodesList = this.coupledMeshfreeFemDataManager.getNewNodesList();
+        IHashMap<String, Node> newNodesList = this.coupledMeshfreeFemDataManager.getNewNodesList();
         this.setStateVariableToNewNodesAndRemoveElementsFromModel(elementList, newNodesList);
         
         // set the internal variables to meshfree domain
@@ -278,12 +278,12 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
 
 
-  public HashMap<String, Object> getValues() {
+  public IHashMap<String, Object> getValues() {
     return values;
   }
 
 
-  public void setValues(HashMap<String, Object> values) {
+  public void setValues(IHashMap<String, Object> values) {
     this.values = values;
   }
 
@@ -926,7 +926,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   /**
    * Set the state variable values to new nodes created in the center of mass of element and remove it from the element list of the model.
    */
-  private void setStateVariableToNewNodesAndRemoveElementsFromModel(HashSet<Element> elementList, HashMap<String, Node> newNodesList) {
+  private void setStateVariableToNewNodesAndRemoveElementsFromModel(HashSet<Element> elementList, IHashMap<String, Node> newNodesList) {
     ArrayList<Node> newNodesArrayList = new ArrayList<Node>();
     for (Element element : elementList) {
       Node node = newNodesList.get(element.getLabel());

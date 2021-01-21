@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledSmoothedMeshfreeFemAssembler;
+import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledSmoothedMeshfreeFemAssemblerSparse;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
@@ -165,6 +166,10 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
       }
       
       this.resizeVectors(numberOfNewEquations);
+      
+      if (this.assembler instanceof CoupledSmoothedMeshfreeFemAssemblerSparse) {
+        ((CoupledSmoothedMeshfreeFemAssemblerSparse) this.assembler).setSparseDs();
+      }
     }
   }
   
