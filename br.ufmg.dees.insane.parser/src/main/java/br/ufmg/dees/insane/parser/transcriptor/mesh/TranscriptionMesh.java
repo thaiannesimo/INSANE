@@ -1,6 +1,13 @@
 package br.ufmg.dees.insane.parser.transcriptor.mesh;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedList;
 
 /**
  * A class that represents the mesh entities for Gmsh importation.
@@ -10,9 +17,10 @@ import java.util.ArrayList;
 public class TranscriptionMesh {
   private MeshNodeTranscription[] nodes;
   private MeshEdgeTranscription[] edges;
-  private MeshFaceTranscription[] face;
+  private MeshFaceTranscription[] faces;
   private String meshName;
   private ArrayList<EntityBlock> blocks = new ArrayList<>();
+  private HalfEdgeDataStructure heds;
   
   
   /**
@@ -53,7 +61,7 @@ public class TranscriptionMesh {
    * @return face the MeshFaceTranscription[]
    */
   public MeshFaceTranscription[] getFace() {
-    return face;
+    return faces;
   }
 
   /**
@@ -61,7 +69,7 @@ public class TranscriptionMesh {
    * @param face the MeshFaceTranscription[]
    */
   public void setFace(MeshFaceTranscription[] face) {
-    this.face = face.clone();
+    this.faces = face.clone();
   }
 
   /**
@@ -96,6 +104,48 @@ public class TranscriptionMesh {
   
   public void addEntityBlock(EntityBlock block) {
     this.blocks.add(block);
+  }
+  
+  public HalfEdgeDataStructure getHalfEdgeDataStructure() {
+    heds = new HalfEdgeDataStructure();
+    HashMap<String, Vertex> verticesMap = new HashMap <>();
+    HashMap<String, Edge> edgesMap = new HashMap<>();
+    
+    fillVertices(verticesMap);
+    fillEdges(verticesMap, edgesMap);
+    fillFaces(edgesMap);
+    
+    
+    return heds;
+  }
+
+  private void fillFaces(HashMap<String, Edge> edgesMap) {
+    
+    for (MeshFaceTranscription face : faces) {
+      LinkedList<HalfEdge> hEdgesOriginalFaceList = heds.getHalfEdgesToFace(face.getEdgesList(edgesMap));
+      Face newFace = face.toFace(hEdgesOriginalFaceList);
+      heds.getFacesList().add(newFace);
+    }
+
+    
+  }
+
+  private void fillEdges(HashMap<String, Vertex> verticesMap, HashMap<String, Edge> edgesMap) {
+    for (MeshEdgeTranscription edge : edges) {
+      Edge newEdge = edge.toEdge(verticesMap);
+      heds.getEdgesList().add(newEdge);
+      edgesMap.put(newEdge.getId(), newEdge);
+    }
+    
+  }
+
+  private void fillVertices(HashMap<String, Vertex> verticesMap) {
+    for (MeshNodeTranscription node : nodes) {
+      Vertex newVertex = node.toVertex();
+      heds.getVerticesList().add(newVertex);
+      verticesMap.put(newVertex.getId(), newVertex);
+    }
+    
   }
   
 

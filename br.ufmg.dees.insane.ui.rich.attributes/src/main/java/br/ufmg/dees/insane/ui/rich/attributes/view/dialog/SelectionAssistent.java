@@ -9,6 +9,9 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.EntityBlock;
+import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshEdgeTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshFaceTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshNodeTranscription;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ChooseConstitutiveModelCommand;
 
@@ -75,6 +78,7 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
   //Do that thing which show annotation when the mouse is over the button
   private JButton btnSelectInArea = new JButton("Within area:");    
   private JTextField txtInArea = new JTextField();
+  private JButton btnSelectAll = new JButton("Select/Deselect All");
   
   private JButton btnOk = new JButton("Ok");
   private JButton btnCancel = new JButton("Cancel");
@@ -85,6 +89,8 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
  
   
   private static final int width = 300;
+  
+  private static final int BTN_HEIGHT = 35;
   
   
   
@@ -113,6 +119,10 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     vertexToSelect = new HashSet<>();
     edgeToSelect = new HashSet<>();
     faceToSelect = new HashSet<>();
+    
+    controller.setSelectedVerticesList(new ArrayList<Vertex>());
+    controller.setSelectedEdgesList(new ArrayList<Edge>());
+    controller.setSelectedFacesList(new ArrayList<Face>());
     
     container = getContentPane();
 //    private JPanel panelSelection;
@@ -186,109 +196,22 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     panelSelection.add(getInXCoord());
     panelSelection.add(getInYCoord());
     panelSelection.add(getInArea());
+    panelSelection.add(getAllSelected());
 
 
     
     return panelSelection;
   }
-
-  private Component getSelectFromGroup() {
-    
-    JPanel panelSelectFromGroup = new JPanel();
-    panelSelectFromGroup.setLayout(new BoxLayout(panelSelectFromGroup, BoxLayout.X_AXIS));
-    this.setDimensionComponent(panelSelectFromGroup, new Dimension(width+4, 40));
-    
-    this.setDimensionComponent(btnSelectFromGroup, new Dimension(width/2-10, 40));
-    btnSelectFromFile.setMinimumSize(new Dimension(140, 40));
-    btnSelectFromGroup.addActionListener(this);
-    
-    panelSelectFromGroup.add(btnSelectFromGroup);
-    
-    comBoxBlocks.setModel(new DefaultComboBoxModel<String>(getCBoxList(0)));
-    this.setDimensionComponent(comBoxBlocks, new Dimension(width/2-10, 40));
-    comBoxBlocks.setMinimumSize(new Dimension(135, 40));
-    
-    panelSelectFromGroup.add(comBoxBlocks);
-
-    return panelSelectFromGroup;
-  }
-
-  private Component getInXCoord() {
-    
-    JPanel panelInXCoord = new JPanel();
-    panelInXCoord.setLayout(new BoxLayout(panelInXCoord, BoxLayout.X_AXIS));
-    this.setDimensionComponent(panelInXCoord, new Dimension(width+4, 40));
-    
-    this.setDimensionComponent(btnSelectInXCoord, new Dimension(width/2-10, 40));
-    btnSelectInXCoord.setMinimumSize(new Dimension(140, 40));
-    btnSelectInXCoord.addActionListener(this);
-    
-    panelInXCoord.add(btnSelectInXCoord);
-    
-    this.setDimensionComponent(txtXCoord, new Dimension(width/2-10, 40));
-    txtXCoord.setMinimumSize(new Dimension(135, 40));
-    
-    panelInXCoord.add(txtXCoord);
-    
-    panelInXCoord.setAlignmentX(CENTER_ALIGNMENT);
-    
-    return panelInXCoord;
-  }
   
-  private Component getInYCoord() {
+  private Component getAllSelected() {
+    btnSelectAll.setBorderPainted(true);
+    btnSelectAll.setFont(new Font("Arial", Font.PLAIN, 12));
+    this.setDimensionComponent(btnSelectAll, new Dimension(width, BTN_HEIGHT));
+    btnSelectAll.setMinimumSize(new Dimension(width/2, BTN_HEIGHT));
+    btnSelectAll.addActionListener(this);
+    btnSelectAll.setAlignmentX(CENTER_ALIGNMENT);
     
-    JPanel panelInYCoord = new JPanel();
-    panelInYCoord.setLayout(new BoxLayout(panelInYCoord, BoxLayout.X_AXIS));
-    this.setDimensionComponent(panelInYCoord, new Dimension(width+4, 40));
-    
-    this.setDimensionComponent(btnSelectInYCoord, new Dimension(width/2-10, 40));
-    btnSelectInYCoord.setMinimumSize(new Dimension(140, 40));
-    btnSelectInYCoord.addActionListener(this);
-    
-    panelInYCoord.add(btnSelectInYCoord);
-    
-    this.setDimensionComponent(txtYCoord, new Dimension(width/2-10, 40));
-    txtYCoord.setMinimumSize(new Dimension(135, 40));
-    
-    panelInYCoord.add(txtYCoord);
-    
-    panelInYCoord.setAlignmentX(CENTER_ALIGNMENT);
-    
-    return panelInYCoord;
-  }
-  
-  private Component getInArea() {
-    
-    JPanel panelInArea = new JPanel();
-    panelInArea.setLayout(new BoxLayout(panelInArea, BoxLayout.X_AXIS));
-    this.setDimensionComponent(panelInArea, new Dimension(width+4, 40));
-    
-    this.setDimensionComponent(btnSelectInArea, new Dimension(width/2-10, 40));
-    btnSelectInArea.setMinimumSize(new Dimension(140, 40));
-    btnSelectInArea.addActionListener(this);
-    
-    panelInArea.add(btnSelectInArea);
-
-    this.setDimensionComponent(txtInArea, new Dimension(width/2-10, 40));
-    txtInArea.setMinimumSize(new Dimension(135, 40));
-    
-    panelInArea.add(txtInArea);
-    
-    panelInArea.setAlignmentX(CENTER_ALIGNMENT);
-    
-    return panelInArea;
-  }
-
-  private Component getSelectFromFile() {
-    
-    btnSelectFromFile.setBorderPainted(true);
-    btnSelectFromFile.setFont(new Font("Arial", Font.PLAIN, 12));
-    this.setDimensionComponent(btnSelectFromFile, new Dimension(width, 40));
-    btnSelectFromFile.setMinimumSize(new Dimension(width/2, 40));
-    btnSelectFromFile.addActionListener(this);
-    btnSelectFromFile.setAlignmentX(CENTER_ALIGNMENT);
-    
-    return btnSelectFromFile;
+    return btnSelectAll;
   }
 
   private Component getAddOrRemovePanel() {
@@ -309,6 +232,109 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     
     return panelAddOrRemoveElement;
   }
+
+  private Component getSelectFromFile() {
+    
+    btnSelectFromFile.setBorderPainted(true);
+    btnSelectFromFile.setFont(new Font("Arial", Font.PLAIN, 12));
+    this.setDimensionComponent(btnSelectFromFile, new Dimension(width, BTN_HEIGHT));
+    btnSelectFromFile.setMinimumSize(new Dimension(width/2, BTN_HEIGHT));
+    btnSelectFromFile.addActionListener(this);
+    btnSelectFromFile.setAlignmentX(CENTER_ALIGNMENT);
+    
+    return btnSelectFromFile;
+  }
+  
+  private Component getSelectFromGroup() {
+    
+    JPanel panelSelectFromGroup = new JPanel();
+    panelSelectFromGroup.setLayout(new BoxLayout(panelSelectFromGroup, BoxLayout.X_AXIS));
+    this.setDimensionComponent(panelSelectFromGroup, new Dimension(width+4, BTN_HEIGHT));
+    
+    this.setDimensionComponent(btnSelectFromGroup, new Dimension(width/2-10, BTN_HEIGHT));
+    btnSelectFromFile.setMinimumSize(new Dimension(140, 40));
+    btnSelectFromGroup.addActionListener(this);
+    
+    panelSelectFromGroup.add(btnSelectFromGroup);
+    
+    comBoxBlocks.setModel(new DefaultComboBoxModel<String>(getCBoxList(0)));
+    this.setDimensionComponent(comBoxBlocks, new Dimension(width/2-10, BTN_HEIGHT));
+    comBoxBlocks.setMinimumSize(new Dimension(135, BTN_HEIGHT));
+    
+    panelSelectFromGroup.add(comBoxBlocks);
+
+    return panelSelectFromGroup;
+  }
+
+  private Component getInXCoord() {
+    
+    JPanel panelInXCoord = new JPanel();
+    panelInXCoord.setLayout(new BoxLayout(panelInXCoord, BoxLayout.X_AXIS));
+    this.setDimensionComponent(panelInXCoord, new Dimension(width+4, BTN_HEIGHT));
+    
+    this.setDimensionComponent(btnSelectInXCoord, new Dimension(width/2-10, BTN_HEIGHT));
+    btnSelectInXCoord.setMinimumSize(new Dimension(140, BTN_HEIGHT));
+    btnSelectInXCoord.addActionListener(this);
+    
+    panelInXCoord.add(btnSelectInXCoord);
+    
+    this.setDimensionComponent(txtXCoord, new Dimension(width/2-10, BTN_HEIGHT));
+    txtXCoord.setMinimumSize(new Dimension(135, BTN_HEIGHT));
+    
+    panelInXCoord.add(txtXCoord);
+    
+    panelInXCoord.setAlignmentX(CENTER_ALIGNMENT);
+    
+    return panelInXCoord;
+  }
+  
+  private Component getInYCoord() {
+    
+    JPanel panelInYCoord = new JPanel();
+    panelInYCoord.setLayout(new BoxLayout(panelInYCoord, BoxLayout.X_AXIS));
+    this.setDimensionComponent(panelInYCoord, new Dimension(width+4, BTN_HEIGHT));
+    
+    this.setDimensionComponent(btnSelectInYCoord, new Dimension(width/2-10, BTN_HEIGHT));
+    btnSelectInYCoord.setMinimumSize(new Dimension(140, 40));
+    btnSelectInYCoord.addActionListener(this);
+    
+    panelInYCoord.add(btnSelectInYCoord);
+    
+    this.setDimensionComponent(txtYCoord, new Dimension(width/2-10, BTN_HEIGHT));
+    txtYCoord.setMinimumSize(new Dimension(135, 40));
+    
+    panelInYCoord.add(txtYCoord);
+    
+    panelInYCoord.setAlignmentX(CENTER_ALIGNMENT);
+    
+    return panelInYCoord;
+  }
+  
+  private Component getInArea() {
+    
+    JPanel panelInArea = new JPanel();
+    panelInArea.setLayout(new BoxLayout(panelInArea, BoxLayout.X_AXIS));
+    this.setDimensionComponent(panelInArea, new Dimension(width+4, BTN_HEIGHT));
+    
+    this.setDimensionComponent(btnSelectInArea, new Dimension(width/2-10, BTN_HEIGHT));
+    btnSelectInArea.setMinimumSize(new Dimension(140, BTN_HEIGHT));
+    btnSelectInArea.addActionListener(this);
+    
+    panelInArea.add(btnSelectInArea);
+
+    this.setDimensionComponent(txtInArea, new Dimension(width/2-10, BTN_HEIGHT));
+    txtInArea.setMinimumSize(new Dimension(135, BTN_HEIGHT));
+    
+    panelInArea.add(txtInArea);
+    
+    panelInArea.setAlignmentX(CENTER_ALIGNMENT);
+    
+    return panelInArea;
+  }
+
+
+
+
 
   private String[] getCBoxList(int entityDimension) {
     ArrayList<EntityBlock> blocks = transcriptor.getMesh().getBlocks();
@@ -383,13 +409,11 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
       
       int tag = Integer.parseInt(((String) comBoxBlocks.getSelectedItem()).split("[\\(\\)]")[1]);
       
-      ArrayList<Vertex> vertexToConfirm = new ArrayList<>();
-      ArrayList<Object> elementToConfirm = new ArrayList<>();
-      
       ArrayList<EntityBlock> blocks = transcriptor.getMesh().getBlocks();
       for (int i = 0; i<blocks.size(); i++) {
         if (blocks.get(i).getDimTag() == tag && blocks.get(i).getDimBlock() == dimBlock) {
           if (dim ==0) {
+            ArrayList<Vertex> vertexToConfirm = new ArrayList<>();
             for(Vertex a : blocks.get(i).getNodeEntity()) {
               vertexToConfirm.add(a);
             }
@@ -404,6 +428,7 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
             }
             
           } else {
+            ArrayList<Object> elementToConfirm = new ArrayList<>();
             for(Object a : blocks.get(i).getElementEntity()) {
               elementToConfirm.add(a);
             }
@@ -418,6 +443,50 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
           }
         }
       }
+    } else if(e.getSource()==btnSelectAll) {
+
+      if (rdoNode.isSelected()){
+
+        ArrayList<Vertex> vertexToConfirm = new ArrayList<>();
+        for (MeshNodeTranscription vertex : transcriptor.getMesh().getNodes()) {
+          vertexToConfirm.add((Vertex) vertex);
+        }
+        
+        int option = JOptionPane.showConfirmDialog(intFrame, "Confirm Selection?",
+            "Confirm Selection", JOptionPane.YES_NO_OPTION);
+        if (option == 0) {
+          this.addOrRemoveVertex(vertexToConfirm);
+        }
+          
+        
+      } else if(rdoFace.isSelected()) {
+        
+        ArrayList<Object> elementToConfirm = new ArrayList<>();
+        for (MeshFaceTranscription face : transcriptor.getMesh().getFace()) {
+          elementToConfirm.add((Face) face);
+        }
+        
+        int option = JOptionPane.showConfirmDialog(intFrame, "Confirm Selection?",
+            "Confirm Selection", JOptionPane.YES_NO_OPTION);
+        if (option == 0) {
+          this.addOrRemoveElement(elementToConfirm);
+        }
+        
+      } else {
+        
+        ArrayList<Object> elementToConfirm = new ArrayList<>();
+        for (MeshEdgeTranscription edge : transcriptor.getMesh().getEdges()) {
+          elementToConfirm.add((Edge) edge);
+        }
+        
+        int option = JOptionPane.showConfirmDialog(intFrame, "Confirm Selection?",
+            "Confirm Selection", JOptionPane.YES_NO_OPTION);
+        if (option == 0) {
+          this.addOrRemoveElement(elementToConfirm);
+        }
+        
+      }
+      
     }
     
     
@@ -438,19 +507,15 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
       dispose();
     } else if (e.getSource() == btnOk) {
       
-      ArrayList<Object> finalSelection;
+
       if (rdoNode.isSelected()) {
-        finalSelection = new ArrayList<>(vertexToSelect);
+        controller.getSelectedVerticesList().addAll(vertexToSelect);
+        dispose();
       } else if (rdoEdge.isSelected()) {
-        finalSelection = new ArrayList<>(edgeToSelect);
-      } else {
-        finalSelection = new ArrayList<>(faceToSelect);
-      }
-      
-      if (finalSelection != null && finalSelection.size() > 0) {
-        controller.setSelections(finalSelection);
+        controller.getSelectedEdgesList().addAll(edgeToSelect);
         dispose();
       } else {
+        controller.getSelectedFacesList().addAll(faceToSelect);
         dispose();
       }
 

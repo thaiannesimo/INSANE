@@ -171,5 +171,16 @@ public class MeshNodeTranscription extends Vertex implements MeshElementTranscri
   public void updateVertexCoord() {
     this.setCoords(new double[] {this.x, this.y, this.z});
   }
+  
+  public Vertex toVertex() {
+    Vertex newVertex = new Vertex(this.getId(),this.getCoords());
+    newVertex.setKeys(this.getKeys());
+    newVertex.setValues(this.getValues());
+    newVertex.setCtrlVertex(this.isCtrlVertex());
+    newVertex.setNotMovable(this.isNotMovable());
+    newVertex.setFacesId(this.getFacesId());
+    
+    return newVertex;
+  }
 }
 

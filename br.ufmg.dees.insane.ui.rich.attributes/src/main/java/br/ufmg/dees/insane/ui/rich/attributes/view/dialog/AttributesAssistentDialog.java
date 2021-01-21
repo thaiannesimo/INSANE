@@ -3,7 +3,10 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
@@ -14,6 +17,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateDiscontinuityCo
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateEnrichmentCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateNewLoadingAndLoadCaseCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsAreaLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsConcentradedLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsDistributedLoadsCommand;
@@ -34,14 +38,18 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.event.ChangeEvent;
@@ -72,12 +80,13 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
   private JButton btnSelectElementsNodes = new JButton();
   private JLabel lbSelectElementsNodes = new JLabel();
   
-  private CmdButton btnElementsAttributesCmd;
+  private JButton btnElementsAttributesCmd = new JButton();
   private CmdButton btnVerifyDataConsistenceCmd;
+  private JCheckBox checkGenerateGraphics = new JCheckBox();
   
   private CmdButton btnNewProcessorCmd;
   
-  private JButton btnRun;
+  private JButton btnOk;
   private JButton btnCancel;
   
   private InternalInterfaceAttributes intFrame;
@@ -124,9 +133,9 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
     tabbedPane = new JTabbedPane();
     this.setDimensionComponent(tabbedPane, new Dimension(dimTabPanels));
     tabbedPane.add("Material", getMaterialTab());
-    tabbedPane.add("Loads", getLoadsTab());
-    tabbedPane.add("Nodal Attributes", getNodalAttributesTab());
-//    tabbedPane.add("Elements Attributes", getElementsAttributesTab());
+    tabbedPane.add("Load", getLoadsTab());
+    tabbedPane.add("Node", getNodalAttributesTab());
+    tabbedPane.add("Element", getElementsAttributesTab());
     
     container = getContentPane();
     container.add(BorderLayout.NORTH, tabbedPane);
@@ -134,6 +143,28 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
     
     container.add(BorderLayout.SOUTH, this.getPanelButtons());
   }
+
+
+  private Component getElementsAttributesTab() {
+    
+    JPanel panelElements = new JPanel();
+    panelElements.setLayout(new BoxLayout(panelElements, BoxLayout.Y_AXIS));
+    this.setDimensionComponent(panelElements, new Dimension(dimTabPanels));
+    
+    //Button Elements Attributes
+    this.btnElementsAttributesCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Db.png")));
+    this.btnElementsAttributesCmd.setText("Choose Constitutive Model");
+    this.makeTabJBtn(btnElementsAttributesCmd);
+
+    panelElements.add(btnElementsAttributesCmd);
+    
+    
+    this.checkGenerateGraphics.setText("Draw model in Insane Interface");
+    this.checkGenerateGraphics.setSelected(true);
+    
+    return panelElements;
+  }
+
 
 
   private Component getMaterialTab() {
@@ -326,10 +357,10 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
   }
   
   private Component getPanelButtons() {
-    btnRun = new JButton(bundle.getString("btnOk"));
-    this.setDimensionComponent(btnRun, dimButtons);
-    btnRun.addActionListener(this);
-    getRootPane().setDefaultButton(btnRun);
+    btnOk = new JButton(bundle.getString("btnOk"));
+    this.setDimensionComponent(btnOk, dimButtons);
+    btnOk.addActionListener(this);
+    getRootPane().setDefaultButton(btnOk);
 
     btnCancel = new JButton(bundle.getString("btnCancel"));
     this.setDimensionComponent(btnCancel, dimButtons);
@@ -339,7 +370,7 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
     this.setDimensionComponent(panelButtons, new Dimension(width, 35));
     panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
 
-    panelButtons.add(btnRun);
+    panelButtons.add(btnOk);
     panelButtons.add(btnCancel);
 
     return panelButtons;
@@ -431,10 +462,17 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
 
   @Override
   public void actionPerformed(ActionEvent e) {
-    if (e.getSource() == btnRun) {
-      transcriptor.setMesh(null);
+    if (e.getSource() == btnOk) {
+      HalfEdgeDataStructure heds = transcriptor.getMesh().getHalfEdgeDataStructure();
+      this.intFrame.getOwner().addInternalFrame(intFrame);
+      if (checkGenerateGraphics.isSelected()) {
+        intFrame.setModel(heds);
+        dispose();
+      }
     }
     else if (e.getSource() == btnCancel) {
+      
+      dispose();
       
     } else if (e.getSource() == btnSelectElementsLoads || e.getSource() == btnSelectElementsNodes) {
       SelectionAssistent anDialog = new SelectionAssistent(intFrame, transcriptor);
@@ -445,27 +483,44 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
         public void windowClosed(WindowEvent e) {
           
           enableSelectionButtons(false);
-          if (intFrame.getView().getController().getSelections()!=null && intFrame.getView().getController().getSelections().size()>0) {
-            if (intFrame.getView().getController().getSelections().get(0) instanceof Vertex) {
+          ArrayList<Object> selections = intFrame.getView().getController().getSelections();
+          if (selections != null && selections.size() > 0) {
+            if (selections.get(2) != null && ((ArrayList<?>) selections.get(2)).size() > 0 ) {
               enableNodalButtons(true);
-            } else if (intFrame.getView().getController().getSelections().get(0) instanceof Edge) {
+            } else if (selections.get(0) != null && ((ArrayList<?>) selections.get(0)).size() > 0 ) {
               enableEdgeButtons(true);
-            } else {
+            } else if (selections.get(1) != null && ((ArrayList<?>) selections.get(1)).size() > 0 ){
               enableFaceButtons(true);
-            };
-            
-          };
+            }
+          }
         }
       });
-    }
+    } else if(e.getSource() == btnElementsAttributesCmd) {
+      ArrayList<Face> selection = ((IView) intFrame.getView()).getController().getSelectedFacesList();
     
+      if (selection != null) {
+        
+        if (selection.get(0) instanceof Face) {
+          
+          LinkedList<Edge> selectedEdge = new LinkedList<Edge>();
+          LinkedList<Face> selectedFace = new LinkedList<Face>();
+          
+          for (Face face : selection) {
+            selectedFace.add(face);
+          }
+          
+          if (!selectedEdge.isEmpty() || !selectedFace.isEmpty()) {
+            ElementAttributesDialog dlg = new ElementAttributesDialog(intFrame, selectedEdge, selectedFace);
+            dlg.getTabbedPane().setSelectedIndex(0);
+            dlg.setVisible(true);
+          } else {
+            JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdElementAtt"), bundle.getString("warning"),
+                JOptionPane.WARNING_MESSAGE);
+          }
+        }
+      }
+    }
   }
 
-  
-  
-
-
-  
-  
 
 }

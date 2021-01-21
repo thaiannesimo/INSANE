@@ -1,13 +1,22 @@
 package br.ufmg.dees.insane.parser.transcriptor.mesh;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+
+import java.util.HashMap;
+
 /**
  * A class that represents the edge for Gmsh importation.
  * @author Rafael Bayao
  * @since 23/11/2020
  */
 
-public class MeshEdgeTranscription implements MeshElementTranscription{
+public class MeshEdgeTranscription extends Edge implements MeshElementTranscription{
 
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
   private int node1;
   private int node2;
   private String idGmsh;
@@ -21,10 +30,12 @@ public class MeshEdgeTranscription implements MeshElementTranscription{
    * @param node2 node 2
    */
   public MeshEdgeTranscription(String idGmsh, int node1, int node2, EntityBlock block) {
+    super();
     this.node1 = node1;
     this.node2 = node2;
     this.setIdGmsh(idGmsh);
     this.setBlock(block);
+    this.setId(idGmsh);
   }
   
   /**
@@ -46,6 +57,7 @@ public class MeshEdgeTranscription implements MeshElementTranscription{
   
   public MeshEdgeTranscription(int node1, int node2, EntityBlock block) {
     // Nodes sorted in order to make a pattern for faces formation
+    super();
     if (node2 >= node1) {
       this.node1 = node1;
       this.node2 = node2;
@@ -55,6 +67,7 @@ public class MeshEdgeTranscription implements MeshElementTranscription{
     }
     this.setIdGmsh(this.node1 + "-" + this.node2);
     this.setBlock(block);
+    this.setId(idGmsh);
   }
 
   public MeshEdgeTranscription() {
@@ -152,6 +165,16 @@ public class MeshEdgeTranscription implements MeshElementTranscription{
     this.block.setDimTag(dimTag);
   }
 
+  public Edge toEdge(HashMap<String, Vertex> verticesMap) {
+    Edge newEdge = new Edge(verticesMap.get(Integer.toString(node1)), verticesMap.get(Integer.toString(node2)));
+    newEdge.setId(this.getId());
+    newEdge.getLeftHalfEdge().setId("he" + this.getId() + "L");
+    newEdge.getRightHalfEdge().setId("he" + this.getId() + "R");
+    
+    newEdge.setValues(this.getValues());
+    
+    return newEdge;
+  }
 }
 
 

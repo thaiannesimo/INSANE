@@ -1,6 +1,13 @@
 package br.ufmg.dees.insane.parser.transcriptor.mesh;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedList;
 
 /**
  * A class that represents the face for Gmsh importation.
@@ -123,6 +130,31 @@ public class MeshFaceTranscription extends Face implements MeshElementTranscript
   @Override
   public void setDimTag(int dimTag) {
     this.block.setDimTag(dimTag);
+  }
+  
+  public ArrayList<Edge> getEdgesList(HashMap<String, Edge> edgesMap) {
+    ArrayList<Edge> edgesList = new ArrayList<>();
+    for (String edgeId : edges) {
+      edgesList.add(edgesMap.get(edgeId));
+    }
+    return edgesList;
+  }
+  
+  public Face toFace(LinkedList<HalfEdge> heList) {
+    Loop loop = new Loop();
+    loop.setHalfEdgeList(heList);
+    
+    for (int i = 0; i < heList.size(); i++) {
+      heList.get(i).setLoop(loop);
+    }
+    Face face = new Face(this.getId(), loop);
+    loop.setFace(face);
+
+    
+    face.setKeys(this.getKeys());
+    face.setValues(this.getValues());
+    
+    return face;
   }
 
 }
