@@ -63,7 +63,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   private IHashMap<Integer, ArrayList<Face>> regions;
   private IHashMap<String, Node> newNodesList;
   private HashSet<Element> complementaryList = new HashSet<Element>();
-  private double initialSize = 0;
   private double angle = 120.0;
 
   public CoupledMeshfreeFemDataManager() {
@@ -149,6 +148,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       femHeds.removeFace(f);
     }
     
+    HashSet<Element> currentComplementaryList = new HashSet<Element>();
     // verify for nonconformity shape of the regions
     Set<Integer> regionsKey = this.regions.keySet();
     for (Integer key : regionsKey) {
@@ -187,6 +187,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
             HashSet<Face> complementaryFace = this.getCommonFace(pointA, edgeAB, edgeAC);
             for (Face face : complementaryFace) {
               Element element = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getElement(face.getId());
+              currentComplementaryList.add(element);
               complementaryList.add(element);
             }
           }
@@ -194,9 +195,8 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       }      
     }
     
-    if (this.complementaryList.size() > this.initialSize) {
-      this.initialSize = this.complementaryList.size(); 
-      this.determineRegions(complementaryList);
+    if (currentComplementaryList.size() > 0) {
+      this.determineRegions(currentComplementaryList);
     }
     
     if (this.complementaryList.size() > 0) {
@@ -494,7 +494,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).add(node);
 
     System.out.println("-----------------------------------------");
-    System.out.println("Elemento/Nó: " + element.getLabel() + " / " + node.getLabel());
+    System.out.println("Elemento/Nó, " + element.getLabel() + " , " + node.getLabel());
     System.out.println("-----------------------------------------");
     
     this.newNodesList.put(element.getLabel(), node);
@@ -537,7 +537,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    */
   private void addNewVertex(HashSet<Vertex> vertexList, String faceID) {
     System.out.println("-----------------------------------------");
-    System.out.println("Face: " + faceID);
+    System.out.println("Face, " + faceID);
     System.out.println("-----------------------------------------");
     Node node = this.newNodesList.get(faceID);
     Vertex vertex = new Vertex(node.getLabel(), node.getPoint());
