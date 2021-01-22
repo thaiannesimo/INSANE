@@ -30,8 +30,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -48,12 +50,21 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   /**
    * Limit that defines if there is nodal duplication or not.
    */
-  private double limitCrack = 0.8;
+  private double limitCrack = 0.5;
+  
+  //public static final String LIMIT_CRACK = "LIMIT_CRACK";
+  
+  /**
+ * This integer represents the crack criterion adopted
+ * 1 - phase-field criterion;
+ * 2 - damage criterion;
+ */
+private int crackCriterium = 1;
   
   /**
  * This boolean reports whether a node is restricted or not.
  */
-boolean restrainedNode = false;
+  boolean restrainedNode = false;
   
   /**
    * List of extra nodes originated of the nodal duplication.
@@ -103,15 +114,16 @@ boolean restrainedNode = false;
       if(this.isRestrainedNode() == false) {
     	  String referenceNodeLabel = referenceNode.getLabel();
           //getting the phase field value associated with the reference node
-          double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+          //double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
           // this boolean marks that the reference node was not duplicated yet
           boolean nodeDuplicated = false;
           //possible new node (if the duplication is needed)
           ElementNode newElementNode = new ElementNode();
           // if the limit crack is reached, it starts the nodal duplication
           //if (phaseField >= this.getLimitCrack() && referenceNodeLabel.equals("2") && once) { //copiar o if e alterar o label do nó
-          if (phaseField >= this.getLimitCrack() && !referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0) && !this.thereAreNodeExceptions(referenceNode)) {
-        	  BooleanPointValues isCloned = new BooleanPointValues();
+          //if (phaseField >= this.getLimitCrack() && !referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0) && !this.thereAreNodeExceptions(referenceNode)) {
+          if (this.isCracked(referenceNode) && !referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0) && !this.thereAreNodeExceptions(referenceNode)) {
+          	  BooleanPointValues isCloned = new BooleanPointValues();
         	  isCloned.addPointValue(true);
         	  referenceNode.setNodeValues(Node.IS_CLONED, isCloned);
         	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_LIST);
@@ -338,7 +350,7 @@ boolean restrainedNode = false;
  * @param referenceElementListUpdated updated element list related with the reference node AFTER the duplication
  * @param newNode the new node from the nodal duplication process
  */
-public void newNodeElementList(ArrayList<Element> referenceElementList, ArrayList<Element> referenceElementListUpdated, Node newNode) {
+  public void newNodeElementList(ArrayList<Element> referenceElementList, ArrayList<Element> referenceElementListUpdated, Node newNode) {
 	  ArrayList<Element> newNodeElementList = new ArrayList<Element>();
 	  ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
 	  while (referenceElementListIterator.hasNext()) {
@@ -349,6 +361,32 @@ public void newNodeElementList(ArrayList<Element> referenceElementList, ArrayLis
           }
 	  }
 	  newNode.setNodeValues(Node.ELEMENTS_LIST, newNodeElementList);
+  }
+
+  public boolean isCracked(Node referenceNode) {
+	boolean isCracked = false;
+	if(this.getCrackCriterium() == 1) {
+		double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+		if(phaseField >= this.getLimitCrack()) {
+			isCracked = true;
+		}
+	} else if (this.getCrackCriterium() == 2) {
+  	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_LIST);
+  	  int elementListSize = referenceElementList.size();
+        ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
+        double totalDamage = 0.0;
+        while (referenceElementListIterator.hasNext()) {
+            // elements that contain the reference node
+        	Triangular currentElm = (Triangular) referenceElementListIterator.next();
+            double damage = ((Double) currentElm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(SlfoCmSoDamageDeBorstFilter.SDAMAGE));
+            totalDamage = totalDamage + damage;
+          }
+        totalDamage = totalDamage / elementListSize;
+		if(totalDamage >= this.getLimitCrack()) {
+			isCracked = true;
+		} 
+	}
+	return isCracked;
   }
   
   public double getLimitCrack() {
@@ -367,13 +405,23 @@ public void newNodeElementList(ArrayList<Element> referenceElementList, ArrayLis
     this.extraNodeList = nodeList;
   }
 
-public boolean isRestrainedNode() {
+  public boolean isRestrainedNode() {
 	return restrainedNode;
+  }
+
+  public void setRestrainedNode(boolean restrainedNode) {
+	this.restrainedNode = restrainedNode;
+  }
+
+public int getCrackCriterium() {
+	return crackCriterium;
 }
 
-public void setRestrainedNode(boolean restrainedNode) {
-	this.restrainedNode = restrainedNode;
+public void setCrackCriterium(int crackCriterium) {
+	this.crackCriterium = crackCriterium;
 }
+
+
 
   
   
