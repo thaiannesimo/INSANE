@@ -475,6 +475,10 @@ public abstract class ConstitutiveModel {
     // BEGIN ÁLEFE
     if (NeuralNetworkConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new NeuralNetworkConstitutiveModel();
+      ((NeuralNetworkConstitutiveModel) cm).setLabel("NeuralNetworkConstitutiveModel");
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
+      MlfoCmFixedScPlaneStressFilter filter = new MlfoCmFixedScPlaneStressFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     //END ÁLEFE
     // *********************************************************

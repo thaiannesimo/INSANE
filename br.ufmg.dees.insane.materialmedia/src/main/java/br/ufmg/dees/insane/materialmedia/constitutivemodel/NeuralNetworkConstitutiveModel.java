@@ -32,6 +32,8 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
    * 
    */
   private static final long serialVersionUID = 1L;
+  
+  private String label;
 
   public NeuralNetworkConstitutiveModel() {
   }
@@ -56,11 +58,28 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
   public String getLabel() {
     return "NeuralNetworkConstitutiveModel";
   }
+  
+  /**
+   * setLabel.
+   * @param label label.
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
+
+  @Override
+  public void check(AnalysisModel am) throws AnalysisModelNotValid {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
 
   @Override
   public void check(Material mat) throws MaterialNotValid {
-    // TODO Auto-generated method stub
-    
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
+
+  @Override
+  public boolean isCombinable(AnalysisModel am) {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
   }
 
   @Override
@@ -79,12 +98,6 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
   public int getNumberOfPreviousVariables() {
     // TODO Auto-generated method stub
     return 0;
-  }
-
-  @Override
-  public boolean isCombinable(AnalysisModel a) {
-    // TODO Auto-generated method stub
-    return false;
   }
 
 }
