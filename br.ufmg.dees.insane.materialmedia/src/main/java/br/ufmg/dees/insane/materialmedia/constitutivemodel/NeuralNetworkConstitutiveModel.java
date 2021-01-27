@@ -4,6 +4,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -27,44 +28,49 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
   // Regressor é o MLP treinado.
   // Aqui, precisarei entrar com a variável Element, direto do INSANE. Ver ainda
   // como fazer para o Regressor ser chamado lá no python.
-  
+
   /**
    * 
    */
   private static final long serialVersionUID = 1L;
-  
-  private String label;
+
+  public static final String Sxx = "Sxx";
+
+  public static final String Hxx = "Hxx";
 
   public NeuralNetworkConstitutiveModel() {
   }
 
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    throw new UnsupportedOperationException("Constitutive model not valid!");
+
+    IMatrix C = new IMatrix();
+
+    return C;
+
   }
 
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    throw new UnsupportedOperationException("Constitutive model not valid!");
+
+    IMatrix Ct = new IMatrix();
+
+    return Ct;
   }
 
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    throw new UnsupportedOperationException("Constitutive model not valid!");
+
+    IMatrix Cs = new IMatrix();
+
+    return Cs;
+
   }
 
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
-  
+
   @Override
   public String getLabel() {
     return "NeuralNetworkConstitutiveModel";
-  }
-  
-  /**
-   * setLabel.
-   * @param label label.
-   */
-  public void setLabel(String label) {
-    this.label = label;
   }
 
   @Override
@@ -85,19 +91,22 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     // TODO Auto-generated method stub
-    
+
   }
 
-  @Override
   public int getNumberOfVariables() {
-    // TODO Auto-generated method stub
-    return 0;
+    return 1;
   }
 
-  @Override
   public int getNumberOfPreviousVariables() {
-    // TODO Auto-generated method stub
-    return 0;
+    return 1;
+  }
+
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+
+    cv.put(Sxx, 0.0);
+    previous.put(Hxx, 0.0);
+
   }
 
 }
