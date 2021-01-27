@@ -113,6 +113,12 @@ public class GFemElement extends ParametricElement {
    * something-->twins elements
    */
   public static final String LOCAL_TWINS = "LOCAL_TWINS";
+  
+  /** Spring boundary conditions in global-local analysis */
+  public static final String KAPPA_PARAMETER = "KAPPA_PARAMETER";
+  
+  /** Dirichlet boundary conditions in global-local analysis */
+  public static final String PENALTY_PARAMETER = "PENALTY_PARAMETER";
 
   /** DiscontinuityType. */
   private String discontinuityType;

@@ -63,7 +63,7 @@ public class CrackErrorEstimation {
   /** 1 for single crackTip 2 for double crackTips. */
   private int SingleOrDoubleCrackTip;
 
-  private boolean lins2019 = true;
+  private boolean lins2019 = false;
 
   // ## END ATTRIBUTES #
 
@@ -88,6 +88,8 @@ public class CrackErrorEstimation {
     this.firstTheta0 = crack.getFirstTheta0();
     this.lastTheta0 = crack.getLastTheta0();
     this.SingleOrDoubleCrackTip = crack.getSingleOrDoubleCrackTip();
+    
+    this.lins2019 = crack.isLins2019();
 
   }
 

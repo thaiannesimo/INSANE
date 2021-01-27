@@ -324,9 +324,8 @@ public class NewLefmCrackGrowthByGfem {
    */
 
   public void buildNotch() {
-    long startTime = System.currentTimeMillis();
+//    long startTime = System.currentTimeMillis();
     System.out.println("Starting build notch");
-    System.out.println("Number of pre selected elements:" + this.elements.size());
 
     if (!this.isLins2019()) {
 
@@ -1204,8 +1203,8 @@ public class NewLefmCrackGrowthByGfem {
       this.enrichedNodesByCrackEnrLastPoint = nodesToBeEnrichedWithCrackEnrichmentLastPoint;
     }
 
-    long endTime = System.currentTimeMillis();
-    System.out.println("Build notch time:" + (endTime - startTime) / 1000);
+    // long endTime = System.currentTimeMillis();
+    // System.out.println("Build notch time:" + (endTime - startTime) / 1000);
   }
 
   /**

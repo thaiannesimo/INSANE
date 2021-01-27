@@ -81,13 +81,10 @@ public class GlobalLocalCrackPropagationPersistence {
     // ASYMPTOTIC PROBLEM
 
     simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(3);
+    simulationManager.setMode(1);
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
     }
-
-    // CAUCHY + RECOVERED SOLUTION
-    simulationManager.setTransferRecovSolution(false);
 
     // SOLVER
     simulationManager.setLocalSolverType(201);
@@ -95,11 +92,13 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // BOUNDARY CONDITIONS
 
-    simulationManager.setBoundaryInformationNumber(3);
-    simulationManager.setPenaltyParameter(1e10);
+    simulationManager.setBoundaryInformationNumber(5);
+    simulationManager.setPenaltyParameter(0);
 
     simulationManager.setKappaCalculation(false);
-    simulationManager.setKappaParameter(0);
+    simulationManager.setKappaParameter(1e3);
+    // CAUCHY + RECOVERED SOLUTION
+    simulationManager.setTransferRecovSolution(false);
 
     // Printing the b.c. informations:
 
@@ -184,7 +183,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setLocalEnrichmentsList(enrichList);
 
     // CRACK PROPAGATION
-    
+
     System.out.println("\n CRACK INFORMATIONS:");
 
     simulationManager.setEvaluationModel("Local");
@@ -197,20 +196,20 @@ public class GlobalLocalCrackPropagationPersistence {
 
     IPoint3d firstPoint = new IPoint3d(0.0, 0.5, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
-    System.out.println("FirstPoint = " + firstPoint.getX() + ", " + firstPoint.getY() );
+    System.out.println("FirstPoint = " + firstPoint.getX() + ", " + firstPoint.getY());
 
     double firstTheta = 0.0;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
-    System.out.println("FirstTheta = " + firstTheta );
+    System.out.println("FirstTheta = " + firstTheta);
 
     IPoint3d secondPoint = new IPoint3d(0.5, 0.5, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
-    System.out.println("SecondPoint = " + firstPoint.getX() + ", " + firstPoint.getY() );
+    System.out.println("SecondPoint = " + firstPoint.getX() + ", " + firstPoint.getY());
 
     double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
-    System.out.println("FirstTheta = " + secondTheta );
+    System.out.println("FirstTheta = " + secondTheta);
 
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);
@@ -250,13 +249,11 @@ public class GlobalLocalCrackPropagationPersistence {
     // GFEM Analysis
     boolean gfemAnalysis = false;
     this.simulationManager.setGfemAnalysis(gfemAnalysis);
-    
-    
- // Remove the crack enrichments functions in the enrichedGlobalProblem
+
+    // Remove the crack enrichments functions in the enrichedGlobalProblem
     boolean removeCrackEnr = true;
     System.out.println("Trinca apenas no global inicial = " + removeCrackEnr);
     this.simulationManager.setRemoveCrackFunctionsEnrGlProblem(removeCrackEnr);
-
 
   } // end setUp
 

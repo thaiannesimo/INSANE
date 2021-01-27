@@ -319,8 +319,8 @@ public class LocalProblemParser {
       element.setMyProblemDriver(localProblemDriver);
       element.setConstitutiveModel(localConstitutiveModel);
       element.addDegeneration(localDegeneration);
-      element.setElementValues("kappaParameter", kappaParameter);
-      element.setElementValues("penaltyParameter", penaltyParameter);
+      element.setElementValues(GFemElement.KAPPA_PARAMETER, kappaParameter);
+      element.setElementValues(GFemElement.PENALTY_PARAMETER, penaltyParameter);
 
       incidence.clear();
       HalfEdge halfEdge;

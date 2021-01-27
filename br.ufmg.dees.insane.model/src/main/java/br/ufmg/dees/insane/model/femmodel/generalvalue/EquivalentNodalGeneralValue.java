@@ -22,18 +22,21 @@
 package br.ufmg.dees.insane.model.femmodel.generalvalue;
 
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Hexahedral;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
+import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -46,6 +49,7 @@ import br.ufmg.dees.insane.util.numericalintegration.VolumeGaussPoint;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ListIterator;
 
 /**
@@ -1412,7 +1416,6 @@ public abstract class EquivalentNodalGeneralValue {
     IVector integrationPointsWeights = weight;
 
     ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement) this.element).getElementValues("BOUNDARY_INFORMATION"));
-
 
     // If Quadrilateral
     if (boundaryInfo.size() == 4) {
@@ -3819,8 +3822,11 @@ public abstract class EquivalentNodalGeneralValue {
 
     IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
     feq.zero();
+
     int nrowns = 0;
     int ncol = 0;
+
+    // The integration order of the local element:
     int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
     int iO = integrationOrder[0];
 
@@ -3833,11 +3839,17 @@ public abstract class EquivalentNodalGeneralValue {
     IVector weight = new IVector(ncol);
 
     if (this.element.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+
       IntegrationPoint ip = new GaussPoint();
       for (int m = 0; m < (iO); m++) {
+
+        // Getting the unidimensional coordinates that are equivalent to the
+        // integration order of the local element:
+
         ipMatrix.setElement(0, m, ip.getCoord(iO - 1, m));
       }
 
+      // Getting the weights:
       for (int m = 0; m < (iO); m++) {
         weight.setElement(m, ip.getWeight(iO - 1, m));
       }
@@ -3846,357 +3858,131 @@ public abstract class EquivalentNodalGeneralValue {
     IMatrix integrationPointsNaturalCoords = ipMatrix;
     IVector integrationPointsWeights = weight;
 
+    // The integers related with the boundary conditions transferring (see
+    // setGlobalElementAndBoundaryInfo() in the class "LocalSetuperGfem")
     ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement) this.element).getElementValues("BOUNDARY_INFORMATION"));
-    double kappa = (double) this.element.getElementValues("kappaParameter");
 
-    // If Quadrilateral
+    // QUADRILATERAL ELEMENT
     if (boundaryInfo.size() == 4) {
-      if (boundaryInfo.get(0) == 5) {
 
-        // first edge
-        for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
-          double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+      // Loop over the edges of the local element
+      for (int countEdge = 0; countEdge < boundaryInfo.size(); countEdge++) {
 
-          double[] rst = new double[2];
-          rst[0] = naturalCoords[0];
-          rst[1] = -1;
+        // Check whether the the boundary conditions are to be calculated:
+        if (boundaryInfo.get(countEdge) == 5) {
 
-          // A-transforma coordenadas locais do elemento local em coordenadas
-          // globais
+          // Loop over the integration points of the local element
+          for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
 
-          // 1-pega o shape original(vai ser util para o calculo da
-          // transferencia de informacoes
-          // entre
-          // coordenadas globais e locais)
-          Shape localShape = this.element.getShape().getOriginalShape();
+            // The current integration point
+            double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-          // 2-paga coordenadas nodais
-          IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
+            // Changing to the line integral:
+            double[] edgeIntegrationPoint = new double[2];
 
-          // 3-calcula o valor em coordenadas globais as coordenadas do ponto de
-          // gauss
-          IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-          IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
-          glCoordFromLocalElemOld.mult(femShapeFunction, cN);
+            if (countEdge == 0) {
+              // The first edge
+              edgeIntegrationPoint[0] = naturalCoords[0];
+              edgeIntegrationPoint[1] = -1;
 
-          IVector glCoordFromLocalElem = new IVector(3);
-          for (int a = 0; a < 2; a++) {
-            glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+            } else if (countEdge == 1) {
+              // The second edge
+              edgeIntegrationPoint[0] = 1;
+              edgeIntegrationPoint[1] = naturalCoords[0];
+
+            } else if (countEdge == 2) {
+              // The third edge
+              edgeIntegrationPoint[0] = naturalCoords[0];
+              edgeIntegrationPoint[1] = 1;
+
+            } else if (countEdge == 3) {
+              // The fourth edge
+              edgeIntegrationPoint[0] = -1;
+              edgeIntegrationPoint[1] = naturalCoords[0];
+
+            }
+
+            
+//            The cartesian coordinates of the integration point:
+            IVector cartesianCoords = this.element.getCartesianPointCoords(edgeIntegrationPoint);
+
+            // The global element (father) of the local element:
+
+            GFemElement globalElement = ((GFemElement) this.element.getElementValues(GFemElement.GLOBAL_ELEMENT));
+
+            // The coordinates of the integration point in the global element's
+            // parametric system:
+
+            double[] naturalCoordsInGlobalElement = globalElement.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), 0.0)).getCoords();
+
+            // 1) Calculating the displacements from the global element
+
+            // The shape functions of the global element
+            IMatrix globalElmShapeFunction = ((EnrichedShape) globalElement.getShape()).getShapeFunction(naturalCoordsInGlobalElement, globalElement);
+
+            // An auxiliary matrix:
+            IMatrix identity_Aux = new IMatrix(IMatrix.identity(3));
+
+            // Nodal coordinates matrix of the global element:
+            IMatrix cN = globalElement.getCartesianNodalCoordsMatrix();
+
+            // Rearranging the shape functions:
+
+            IMatrix shapeFunc = globalElement.getAnalysisModel().getStateVariablesOperator(identity_Aux, globalElmShapeFunction, cN);
+
+            // The nodal displacements of the global element:
+            IVector nodalDisplacementsGlobalElm = new IVector(globalElement.getStateVariables());
+
+            // The global displacements in the integration point:
+            IVector globalDisplacementOnPoint = shapeFunc.mul(nodalDisplacementsGlobalElm);
+
+            // Multiplying the global displacements by the spring stiffness
+            // Kappa:
+            globalDisplacementOnPoint.scale((Double) this.element.getElementValues(GFemElement.KAPPA_PARAMETER));
+
+            // 2) Calculating the traction from the global element
+            IVector traction = new IVector(2);
+
+            // The outward normal vector
+            IVector normal = this.getNormal(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), 0.0), globalElement);
+//            System.out.println("Elemento global: " + globalElement.getLabel() + " Ponto: " + cartesianCoords.getElement(0) + ", " + cartesianCoords.getElement(1) + "Normal: " + normal.getElement(1)
+//                + " " + normal.getElement(1));
+
+            // The traction vector (calculated with the global element
+            // stresses):
+            traction = ((GFemElement) globalElement).getPointTraction(naturalCoordsInGlobalElement, normal);
+
+            // 3) Computing the equivalent nodal forces:
+
+            // Jacobian of the line integral: L/2
+            IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
+            IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
+            double j = p0.distance(p1) / 2;
+
+            // The shape functions of the local element:
+            IMatrix n = this.getStateVariableFunctionMatrix(edgeIntegrationPoint, this.element.getIncidence());
+            n.transpose();
+
+            // F_eq = N(local) * (traction + u (global)*kappa):
+            IVector feqi = n.mul(traction.add2(globalDisplacementOnPoint));
+
+            feqi.scale(integrationPointsWeights.getElement(i) * (j));
+            feq.add(feqi); // adds the contribution of each Gauss point and edge
+
           }
-          glCoordFromLocalElem.setElement(2, 0);
-
-          // B-pega essas coordenadas globais e transforma em coordenadas locais
-          // do elemento global
-          IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
-          GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
-          double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
-          // pega deslocamentos nodais do elemento mestre
-          double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-          IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-          for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-            nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-            nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-          }
-
-          // multiplica o N do elemento pelo deslocamento nodal, utilizando
-          // variável no N o ponto
-          // encontrado acima
-          Shape masterShape = masterElement.getShape();
-          // IMatrix cartesianNodalCoordsMatrix =
-          // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-          IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
-
-          // C-calculing traction
-          // IVector directionVector = new IVector(2);
-          // directionVector.setElement(0, p1.getX() - p0.getX());
-          // directionVector.setElement(1, p1.getY() - p0.getY());
-          // //normalizing the vector
-          // directionVector.normalize();
-          // double ctrlC = directionVector.getElement(0);
-          // directionVector.setElement(0, directionVector.getElement(1));
-          // directionVector.setElement(1, -ctrlC);
-
-          IVector directionVector = new IVector(2);
-          directionVector.setElement(0, 0);
-          directionVector.setElement(1, -1);
-          
-          IVector traction = new IVector(2);
-
-           traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
-
-          IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
-          IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
-          double j = p0.distance(p1) / 2;
-
-          IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
-
-          n.transpose();
-          IVector feqi = n.mul(traction.add2(displacementOnPoint));
-          feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq.add(feqi); // adds the contribution of each Gauss point for
-          // this edge
         }
+
       }
-
-      if (boundaryInfo.get(1) == 5) {
-
-        // second edge
-        for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
-          double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
-
-          double[] rst = new double[2];
-          rst[0] = 1;
-          rst[1] = naturalCoords[0];
-
-          // A-transforma coordenadas locais do elemento local em coordenadas
-          // globais
-
-          // 1-pega o shape original(vai ser util para o calculo da
-          // transferencia de informacoes
-          // entre
-          // coordenadas globais e locais)
-          Shape localShape = this.element.getShape().getOriginalShape();
-
-          // 2-paga coordenadas nodais
-          IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
-
-          // 3-calcula o valor em coordenadas globais as coordenadas do ponto de
-          // gauss
-          IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-          IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
-          glCoordFromLocalElemOld.mult(femShapeFunction, cN);
-
-          IVector glCoordFromLocalElem = new IVector(3);
-          for (int a = 0; a < 2; a++) {
-            glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
-          }
-          glCoordFromLocalElem.setElement(2, 0);
-
-          // B-pega essas coordenadas globais e transforma em coordenadas locais
-          // do elemento global
-          IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
-          GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
-          double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
-          // pega deslocamentos nodais do elemento mestre
-          double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-          IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-          for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-            nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-            nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-          }
-
-          // multiplica o N do elemento pelo deslocamento nodal, utilizando
-          // variável no N o ponto
-          // encontrado acima
-          Shape masterShape = masterElement.getShape();
-          // IMatrix cartesianNodalCoordsMatrix =
-          // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-          IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
-
-          // C-calculing traction
-          // IVector directionVector = new IVector(2);
-          // directionVector.setElement(0, p1.getX() - p2.getX());
-          // directionVector.setElement(1, p1.getY() - p2.getY());
-          IVector directionVector = new IVector(2);
-          directionVector.setElement(0, 1);
-          directionVector.setElement(1, 0);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
-
-          IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
-          IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
-          double j = p1.distance(p2) / 2;
-
-          IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
-
-          n.transpose();
-          IVector feqi = n.mul(traction.add2(displacementOnPoint));
-          feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq.add(feqi); // adds the contribution of each Gauss point for this
-                         // edge
-        }
-      }
-
-      if (boundaryInfo.get(2) == 5) {
-
-        // first edge
-        IVector feq1 = new IVector(this.element.getNumberOfDegreesOfFreedom());
-        feq1.zero();
-        for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
-          double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
-
-          double[] rst = new double[2];
-          rst[0] = naturalCoords[0];
-          rst[1] = 1;
-
-          // A-transforma coordenadas locais do elemento local em coordenadas
-          // globais
-
-          // 1-pega o shape original(vai ser util para o calculo da
-          // transferencia de informacoes
-          // entre
-          // coordenadas globais e locais)
-          Shape localShape = this.element.getShape().getOriginalShape();
-
-          // 2-paga coordenadas nodais
-          IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
-
-          // 3-calcula o valor em coordenadas globais as coordenadas do ponto de
-          // gauss
-          IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-          IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
-          glCoordFromLocalElemOld.mult(femShapeFunction, cN);
-
-          IVector glCoordFromLocalElem = new IVector(3);
-          for (int a = 0; a < 2; a++) {
-            glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
-          }
-          glCoordFromLocalElem.setElement(2, 0);
-
-          // B-pega essas coordenadas globais e transforma em coordenadas locais
-          // do elemento global
-          IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
-          GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
-          double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
-          // pega deslocamentos nodais do elemento mestre
-          double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-          IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-          for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-            nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-            nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-          }
-
-          // multiplica o N do elemento pelo deslocamento nodal, utilizando
-          // variável no N o ponto
-          // encontrado acima
-          Shape masterShape = masterElement.getShape();
-          // IMatrix cartesianNodalCoordsMatrix =
-          // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-          IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
-
-          // C-calculing traction
-          // IVector directionVector = new IVector(2);
-          // directionVector.setElement(0, p2.getX() - p3.getX());
-          // directionVector.setElement(1, p2.getY() - p3.getY());
-          IVector directionVector = new IVector(2);
-          directionVector.setElement(0, 0);
-          directionVector.setElement(1, 1);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
-
-          IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
-          IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
-          double j = p2.distance(p3) / 2;
-
-          IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
-
-          n.transpose();
-          IVector feqi = n.mul(traction.add2(displacementOnPoint));
-          feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq.add(feqi); // adds the contribution of each Gauss point for this
-                         // edge
-        }
-      }
-
-      if (boundaryInfo.get(3) == 5) {
-
-        // first edge
-        IVector feq1 = new IVector(this.element.getNumberOfDegreesOfFreedom());
-        feq1.zero();
-        for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
-          double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
-
-          double[] rst = new double[2];
-          rst[0] = -1;
-          rst[1] = naturalCoords[0];
-
-          // A-transforma coordenadas locais do elemento local em coordenadas
-          // globais
-
-          // 1-pega o shape original(vai ser util para o calculo da
-          // transferencia de informacoes
-          // entre
-          // coordenadas globais e locais)
-          Shape localShape = this.element.getShape().getOriginalShape();
-
-          // 2-paga coordenadas nodais
-          IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
-
-          // 3-calcula o valor em coordenadas globais as coordenadas do ponto de
-          // gauss
-          IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-          IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
-          glCoordFromLocalElemOld.mult(femShapeFunction, cN);
-
-          IVector glCoordFromLocalElem = new IVector(3);
-          for (int a = 0; a < 2; a++) {
-            glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
-          }
-          glCoordFromLocalElem.setElement(2, 0);
-
-          // B-pega essas coordenadas globais e transforma em coordenadas locais
-          // do elemento global
-          IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
-          GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
-          double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
-          // pega deslocamentos nodais do elemento mestre
-          double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-          IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-          for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-            nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-            nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-          }
-
-          // multiplica o N do elemento pelo deslocamento nodal, utilizando
-          // variável no N o ponto
-          // encontrado acima
-          Shape masterShape = masterElement.getShape();
-          // IMatrix cartesianNodalCoordsMatrix =
-          // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-          IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
-
-          // C-calculing traction
-          // IVector directionVector = new IVector(2);
-          // directionVector.setElement(0, p0.getX() - p3.getX());
-          // directionVector.setElement(1, p0.getY() - p3.getY());
-          IVector directionVector = new IVector(2);
-          directionVector.setElement(0, -1);
-          directionVector.setElement(1, 0);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
-
-          IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
-          IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
-          double j = p3.distance(p0) / 2;
-
-          IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
-
-          n.transpose();
-          IVector feqi = n.mul(traction.add2(displacementOnPoint));
-          feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq.add(feqi); // adds the contribution of each Gauss point for this
-                         // edge
-        }
-      }
-
     }
-    // If Triangular
+
+    // TRIANGULAR ELEMENT :
+//   Not revised! GMF 27-01-21
     else if (boundaryInfo.size() == 3) {
       if (boundaryInfo.get(0) == 5) {
 
         for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
           double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-          // point in
           Shape l2 = new L2();
           IMatrix cNL2 = new IMatrix(2, 2);
           cNL2.setElement(0, 0, this.element.getIncidence().get(0).getX());
@@ -4206,6 +3992,7 @@ public abstract class EquivalentNodalGeneralValue {
           IVector pointL2 = new IVector(2);
           IVector nL2 = l2.getShapeFunction(naturalCoords, null);
           pointL2.mult(nL2, cNL2);
+
           double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0)).getCoords();
           // 1-pega o shape original(vai ser util para o calculo da
           // transferencia de informacoes
@@ -4250,7 +4037,7 @@ public abstract class EquivalentNodalGeneralValue {
           // masterElement.getLocalCartesianNodalCoordsMatrix();
           IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
+          displacementOnPoint.scale((Double) this.element.getElementValues(GFemElement.KAPPA_PARAMETER));
 
           // C-calculing traction
           // IVector directionVector = new IVector(2);
@@ -4331,7 +4118,7 @@ public abstract class EquivalentNodalGeneralValue {
           // masterElement.getLocalCartesianNodalCoordsMatrix();
           IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
+          displacementOnPoint.scale((Double) this.element.getElementValues(GFemElement.KAPPA_PARAMETER));
 
           // C-calculing traction
           // IVector directionVector = new IVector(2);
@@ -4411,7 +4198,7 @@ public abstract class EquivalentNodalGeneralValue {
           // masterElement.getLocalCartesianNodalCoordsMatrix();
           IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
+          displacementOnPoint.scale((Double) this.element.getElementValues(GFemElement.KAPPA_PARAMETER));
 
           // C-calculing traction
           // IVector directionVector = new IVector(2);
@@ -4440,10 +4227,6 @@ public abstract class EquivalentNodalGeneralValue {
 
     return feq;
   }
-  
-  
-  
-  
 
   /**
    * Returns the element.
@@ -4479,6 +4262,126 @@ public abstract class EquivalentNodalGeneralValue {
    */
   public void setElmValue(ElementValue elmValue) {
     this.elmValue = elmValue;
+  }
+
+  /**
+   * Returns the value of the outward normal of the element in the desired
+   * point. NOTE: Works only for regular meshes.
+   * 
+   * @author Gabriela Fonseca
+   * @param point the desired point.
+   * @param element the desired element
+   * @return A IVector containing the values of the outward normal.
+   */
+  public IVector getNormal(IPoint3d currentPoint, Element globalElement) {
+
+    IVector vNormal = new IVector(2);
+
+    HalfEdgeDataStructure globalElementHeds = this.getElementHalfEdgeDataStructure(globalElement);
+
+    LinkedList<Edge> edgesList = globalElementHeds.getEdgesList();
+
+    for (Edge edge : edgesList) {
+      Vertex v1 = edge.getVStart();
+      Vertex v2 = edge.getVEnd();
+
+      IPoint3d p1 = v1.getCoords();
+      IPoint3d p2 = v2.getCoords();
+
+      if (ComputationalGeometry.isPointOnStraightLine(currentPoint, p1, p2)) {
+
+        // Check if the edge is horizontal:
+
+        if (Math.abs(p1.getY() - p2.getY()) < 1e-6) {
+
+          // Check if it is the bottom edge:
+
+          HalfEdge leftHalfEdge = edge.getLeftHalfEdge();
+
+          Vertex aux = leftHalfEdge.getVertex();
+
+          if (aux.getCoords().getX() >= p1.getX() && aux.getCoords().getX() >= p2.getX()) {
+            // Bottom edge
+            vNormal.setElement(0, 0.0);
+            vNormal.setElement(1, -1.0);
+            break;
+          } else {
+            // Top edge
+            vNormal.setElement(0, 0.0);
+            vNormal.setElement(1, 1.0);
+            break;
+
+          }
+
+        } else {
+          // Vertical edge
+
+          // Check if it is the left edge:
+
+          HalfEdge leftHalfEdge = edge.getLeftHalfEdge();
+
+          Vertex aux = leftHalfEdge.getVertex();
+
+          if (aux.getCoords().getY() <= p1.getY() && aux.getCoords().getY() <= p2.getY()) {
+            // Left edge
+            vNormal.setElement(0, -1.0);
+            vNormal.setElement(1, 0.0);
+            break;
+          } else {
+            // Right edge
+            vNormal.setElement(0, 1.0);
+            vNormal.setElement(1, 0.0);
+            break;
+
+          }
+
+        }
+      }
+
+    }
+
+    vNormal.scale(1 / vNormal.norm());
+    return vNormal;
+
+  }
+
+  /**
+   * Returns a Half Edge Data Structure (HEDS) of an Elment. This HEDS can be
+   * used to perform geometric operations more easily. For example: get the
+   * boundary of the domain.
+   * <p>
+   * *NOTE*: Works for FEM based Insane models. The filling of the HEDS here
+   * might fail for other models (not sure).
+   * 
+   * @author Humberto Monteiro and Gabriela Fonseca
+   * @return A Half Edge Data Structure of the inputed Element.
+   */
+  public HalfEdgeDataStructure getElementHalfEdgeDataStructure(Element element) {
+    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
+
+    // Fill vertices list
+
+    int numNodes = element.getIncidence().size();
+    for (int i = 0; i < numNodes; i++) {
+      String id = element.getIncidence().get(i).getLabel();
+      double[] coordsVector = element.getIncidence().get(i).getCoords();
+      IPoint3d coordsIpoint = new IPoint3d(coordsVector);
+      Vertex vertex = new Vertex(id, coordsIpoint);
+      heds.getVerticesList().add(i, vertex);
+    }
+
+    // Fill edge, loop and face lists
+
+    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+    ArrayList<ElementNode> incidence = element.getIncidence();
+    for (int j = 0; j < incidence.size(); j++) {
+
+      Vertex vertex = heds.getVerticesList().get(j);
+      vertices.add(vertex);
+    }
+    heds.fillHalfEdgeDataStructureFromFace(vertices, element.getLabel());
+
+    return heds;
   }
 
 }

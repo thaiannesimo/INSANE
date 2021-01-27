@@ -220,6 +220,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         }
 
       }
+      simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
 
     } else {
 
@@ -269,11 +270,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
           }
 
         }
-
+        simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
       }
 
     }
-    simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
+
   }
 
   /**
@@ -1165,7 +1166,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
             }
           }
           globalNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-          
+
           IntPointValues equations = new IntPointValues();
           globalNode.setNodeValues(Node.EQUATIONS, equations);
 

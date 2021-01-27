@@ -91,13 +91,8 @@ public class LocalSetuperGfem extends LocalSetuper {
     // Setting the global element and the boundary information:
 
     System.out.println("\nStarting setGlobalElementAndBoundaryInfo()...");
-    long startTime = System.currentTimeMillis();
 
     this.setGlobalElementAndBoundaryInfo();
-
-    long endTime = System.currentTimeMillis();
-
-    System.out.println("\n Time of setGlobalElementAndBoundaryInfo() " + (endTime - startTime) / 1000 + " s");
 
     // Setting the element itself as the local element:
     this.setLocalElementsStage2();
@@ -371,7 +366,6 @@ public class LocalSetuperGfem extends LocalSetuper {
     return a;
   }
 
-
   /**
    * Sets the "GLOBAL_ELEMENT" and "BOUNDARY_INFORMATION" of each local element.
    * Modified in 01/21
@@ -458,18 +452,19 @@ public class LocalSetuperGfem extends LocalSetuper {
                 break;
               }
             }
-         
+
             if (isOuterEdge) {
-              
-              // If the local edge belongs to the global boundary, the boundary conditions will not be imposed:
+
+              // If the local edge belongs to the global boundary, the boundary
+              // conditions will not be imposed:
               boundaryInformation.add(0);
 
             } else if (!isOuterEdge) {
-              
-              // If the local edge does not belongs to the global boundary, the boundary conditions will be imposed:
+
+              // If the local edge does not belongs to the global boundary, the
+              // boundary conditions will be imposed:
               boundaryInformation.add(simulationManager.getBoundaryInformationNumber());
             }
-
 
           }
 
