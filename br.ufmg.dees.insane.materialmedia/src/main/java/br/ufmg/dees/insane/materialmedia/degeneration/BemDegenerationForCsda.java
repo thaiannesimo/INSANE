@@ -506,11 +506,30 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
             IMatrix eigenvectors = new IMatrix(ievd.getV());
             IMatrix eigenvalues = new IMatrix(ievd.getD());
 
+//            int maxEingevaluePos = 0;
+//            if (eigenvalues.getElement(0, 0) < eigenvalues.getElement(1, 1)) {
+//                maxEingevaluePos = 1;
+//              }
+//            }
+
             int maxEingevaluePos = 0;
-            if (eigenvalues.getElement(0, 0) < eigenvalues.getElement(1, 1)) {
-              maxEingevaluePos = 1;
+            
+            if ((eigenvalues.getElement(1, 1)) > (eigenvalues.getElement(0, 0)) 
+                && (eigenvalues.getElement(1, 1)) > (eigenvalues.getElement(2, 2))) {
+              maxEingevaluePos = 1;            
+            } else if ((eigenvalues.getElement(2, 2)) > (eigenvalues.getElement(0, 0)) 
+                && (eigenvalues.getElement(2, 2)) > (eigenvalues.getElement(1, 1))) {
+              maxEingevaluePos = 2;
             }
 
+//            if (Math.abs(eigenvalues.getElement(1, 1)) > Math.abs(eigenvalues.getElement(0, 0)) 
+//                && Math.abs(eigenvalues.getElement(1, 1)) > Math.abs(eigenvalues.getElement(2, 2))) {
+//              maxEingevaluePos = 1;            
+//            } else if (Math.abs(eigenvalues.getElement(2, 2)) > Math.abs(eigenvalues.getElement(0, 0)) 
+//                && Math.abs(eigenvalues.getElement(2, 2)) > Math.abs(eigenvalues.getElement(1, 1))) {
+//              maxEingevaluePos = 2;
+//            }
+            
             IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
             firstPrincipalDir.setSize(am.getDominion());
             firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());

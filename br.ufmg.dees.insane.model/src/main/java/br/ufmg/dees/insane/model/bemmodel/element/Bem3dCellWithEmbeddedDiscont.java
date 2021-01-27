@@ -185,6 +185,14 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
   }
 
   /**
+   * Get the geometric incidences that define the final element face crossed by the discontinuity surface.
+   * @return geomIncOfDiscontFinalEdge The ArrayList with the incidences.
+   */
+  public ArrayList<ElementNode> getGeomIncOfDiscontFinalFace() {
+    return geomIncOfDiscontFinalFace;
+  }
+     
+  /**
    * Set the 1D-coordinate for the initial discontinuity position.
    * @param pos A double with the coordinate.
    */
@@ -259,7 +267,7 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
     }
     
     pinit.scale(1.0 / (double)geomIncOfDiscontInitialFace.size());
-
+    
     try {
       setGeomIncAffectedByDispJump(pinit, normal);
     } catch (Exception excep) {

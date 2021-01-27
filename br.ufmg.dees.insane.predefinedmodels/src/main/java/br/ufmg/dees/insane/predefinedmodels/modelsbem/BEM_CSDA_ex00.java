@@ -65,15 +65,15 @@ public class BEM_CSDA_ex00 extends BemModelInstance {
 
   private static Double l = 1.0;
   private static Double h = 1.0;
-  private static double w = 0.2;
+  private static double w = 0.1;    //0.2 strip width
   private static double b = 0.2;
   private static double t = 1.0;
 
   private static int neL = 1;
-  private static int neH = 2;
+  private static int neH = 2;   // num elem borda vertical
   private static int neB = 1;
   private static int neW = 1;
-  private static int neHim = 5;
+  private static int neHim = 24;   //4   núm células
 
   private static double q = 1.0;
 
@@ -188,7 +188,7 @@ public class BEM_CSDA_ex00 extends BemModelInstance {
 
       BemElement elem = (BemElement) model.getElementsList().get(i);
 
-      if (elem.isInternal() && !elem.isActive()) {
+      if (elem.isInternal()) {                                                      //@ if (elem.isInternal() && !elem.isActive()) {
 
         int count = 0;
         int lastInc = 0;
@@ -200,6 +200,11 @@ public class BEM_CSDA_ex00 extends BemModelInstance {
             lastInc = j;
           }
         }
+        
+
+        // ***********************************************************************temporário, para entrar em todas células
+        count = 2;
+        // ***************************************************************************** apagar !
 
         if (count > 1) {
 
@@ -208,17 +213,30 @@ public class BEM_CSDA_ex00 extends BemModelInstance {
             ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
           }
 
+          // trecho temporário, que arbitra face de início de descontinuidade no fundo de cada célula. Esse procedimento
+          //  é útil para ativação da descontinuidade em várias céluas simultaneamente, sem o mecanismo de propagação. 
+          //  Deve ser apagado, quando o tal mecanismo for implementado!
+          // *****************************************************************************
           if (elem instanceof BemElementWithEmbeddedDiscont) {
             ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
-            if (lastInc == 0) {
-              initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
-            } else {
-              initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
-            }
-            initDiscontEdge.add(elem.getIncidence().get(lastInc));
+            initDiscontEdge.add(elem.getIncidence().get(0));
+            initDiscontEdge.add(elem.getIncidence().get(1));
             ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
             ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
-          }
+          }  
+          // ***************************************************************************** O trecho abaixo deve ser "descomentado"
+          
+//          if (elem instanceof BemElementWithEmbeddedDiscont) {
+//            ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
+//            if (lastInc == 0) {
+//              initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
+//            } else {
+//              initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
+//            }
+//            initDiscontEdge.add(elem.getIncidence().get(lastInc));
+//            ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+//            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
+//          }
 
         }
 

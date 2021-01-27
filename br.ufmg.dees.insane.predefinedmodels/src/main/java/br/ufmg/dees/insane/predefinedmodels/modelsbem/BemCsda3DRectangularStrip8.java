@@ -220,7 +220,7 @@ public class BemCsda3DRectangularStrip8 extends BemModelInstance {
     
        
     BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry, volumeGeometry);
-    // -- This can be used instead, if no domain discretization is wanted
+    // -- This can be used instead, if no domain discretization is wanted:
     //BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry);
 
     

@@ -54,22 +54,22 @@ import java.util.ArrayList;
  */
 public class Bem3DBar extends BemModelInstance {
 
-  private static double dE = 2500.0;
-  private static double dNu = 0.3;
+  private static double dE = 100.0;    // 2500.0
+  private static double dNu = 0.0;    // 0.3
 
   // ----------------------------------------------
 
-  private static Double lengthx = 100.0;
-  private static Double lengthy = 20.0;
-  private static Double lengthz = 10.0;
-  private static double strip = 0.2;  // -- central strip, relative to total lenght (0 < strip < 1)
+  private static Double lengthx = 1.0;  // 100.0
+  private static Double lengthy = 1.0;   // 20.0
+  private static Double lengthz = 1.0;   // 10.0
+  private static double strip = 0.3;  // -- central strip, relative to total lenght (0 < strip < 1)
 
-  private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.001 };
+  private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.1 };
   
   // ----------------------------------------------
 
   private static boolean tensionLoad = true;
-  private static Double f1 = 5000.0 / (lengthy * lengthz);
+  private static Double f1 = 1.0 / (lengthy * lengthz);  // 5000.0
 
   private static boolean shearLoad = false;
   private static Double f2 = -300.0 / (lengthy * lengthz);
@@ -256,6 +256,7 @@ public class Bem3DBar extends BemModelInstance {
     GeometrySurface faceT3 = new GeometrySurface("faceT3", Mesh.BPV_FFF, rtedge34, tedge4, ltedge34, tedge3, +1, -1, -1, +1);
 
     // ------------------------- internal surfaces that delimit a volume
+    
     String internal = new String();
     GeometrySurface faceInternal1 = new GeometrySurface("faceInternal1", bedge2, ledge2, tedge2, redge2, 1, 1, 1, 1, internal);
     GeometrySurface faceInternal2 = new GeometrySurface("faceInternal2", bedge3, ledge3, tedge3, redge3, 1, 1, 1, 1, internal);
@@ -281,13 +282,15 @@ public class Bem3DBar extends BemModelInstance {
     
     ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
     
-    GeometryVolume volumA = new GeometryVolume("volumA", faceInternal1, faceInternal2, faceL2, faceR2, faceT2, faceB2);
-    //GeometryVolume volumB = new GeometryVolume("volumB", faceBack, faceInternal1, faceL1, faceR1, faceT1, faceB1);
-    //GeometryVolume volumC = new GeometryVolume("volumC", faceInternal2, faceFront, faceL3, faceR3, faceT3, faceB3);
+//    GeometryVolume volumA = new GeometryVolume("volumA", faceInternal1, faceInternal2, faceL2, faceR2, faceT2, faceB2);   //wrong version
+    
+    GeometryVolume volumA = new GeometryVolume("volumA", faceInternal2, faceInternal1, faceR2, faceL2, faceB2, faceT2);
+//    GeometryVolume volumB = new GeometryVolume("volumB", faceInternal1, faceBack, faceR1, faceL1, faceB1, faceT1);
+//    GeometryVolume volumC = new GeometryVolume("volumC", faceFront, faceInternal2, faceR3, faceL3, faceB3, faceT3);
     
     volumeGeometry.add(volumA);
-    //volumeGeometry.add(volumB);
-    //volumeGeometry.add(volumC);
+//    volumeGeometry.add(volumB);
+//   volumeGeometry.add(volumC);
     
     // ------------------------- 
 
