@@ -95,7 +95,6 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
     this.setThickness(((PrescribedDegeneration) dgnMacro).getThickness());
 
     Material homogenizedMat = ((PrescribedDegeneration) dgnMacro).getMaterial();
-    this.setMaterial(((HomogenizedMaterial) homogenizedMat).getMacroscaleMat()); // VERIFICAR
 
     // Get (micro)degenerations parameters
     Material granularMat = ((HomogenizedMaterial) homogenizedMat).getMicroscaleMat();
@@ -148,21 +147,24 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
     }
 
     for (Face face : heds.getFacesList()) {
-      for (int j = 0; j < nFaceIPs; j++) {
-        Representation representation = new Representation();
-        INaturalCoords nc = new INaturalCoords();
-        nc.setCsi1(ip.getCoord(0, 0));
-        nc.setCsi2(ip.getCoord(0, 0));
-        representation.setNaturalcoords(nc);
-        representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble(), face)));
-        representation.setWeight(ip.getWeight(0, 0) * ip.getWeight(0, 0));
-        representation.setAnalysisModel(analysisModel);
-        representation.setCm(constModel);
+      int k = 1;
+      for (int i = 0; i < nFaceIPs; i++) {
+        for (int j = 0; j < nFaceIPs; j++) {
+          Representation representation = new Representation();
+          INaturalCoords nc = new INaturalCoords();
+          nc.setCsi1(ip.getCoord(nFaceIPs - 1, i));
+          nc.setCsi2(ip.getCoord(nFaceIPs - 1, j));
+          representation.setNaturalcoords(nc);
+          representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble(), face)));
+          representation.setWeight(ip.getWeight(nFaceIPs - 1, i) * ip.getWeight(nFaceIPs - 1, j));
+          representation.setAnalysisModel(analysisModel);
+          representation.setCm(constModel);
 
-        ((ArrayList<Degeneration>) face.getValue("faceDegList")).get(j).setRepresentation(representation);
-        ((ArrayList<Degeneration>) face.getValue("faceDegList")).get(j).setLabel("iIP-" + (j + 1));
+          ((ArrayList<Degeneration>) face.getValue("faceDegList")).get(k -1).setRepresentation(representation);
+          ((ArrayList<Degeneration>) face.getValue("faceDegList")).get(k - 1).setLabel("iIP-" + k);
+          k++;
+        }
       }
-
     }
 
     for (Face face : heds.getFacesList()) {
