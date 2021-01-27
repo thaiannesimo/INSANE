@@ -138,36 +138,13 @@ public class ImportGmshMeshFileCommand implements Command {
       
       }
     } else {
-//      XmlWritterGmshToMesh writter = new XmlWritterGmshToMesh(fileName);
-//      writter.setModel(transcriptor.getMesh());
-//      
-//      try {
-//        writter.fillXmlFromMesh();
-//      } catch (IOException e1) {
-//        e1.printStackTrace();
-//      }
-
-
-      
-      
-//      HedsPersistence hedsP = new HedsPersistence();
-//      System.out.println("Começa a montar heds");
-//      heds = hedsP.fillInsaneFromFile(meshFile);
 
       heds = transcriptor.getMesh().getHalfEdgeDataStructure();
       this.owner.addInternalFrame(parent);
       this.parent.setPath(meshFile.getParent());
       this.parent.setModelName(meshFile.getName().replaceFirst(".imesh", ""));
-      System.out.println("ComeçaIView");
       ((InternalInterfacePlaneMesh) parent).setMeshModel(heds);
-//      (((IView) parent.getView()).getController()).setModel(heds);
-//      System.out.println("fit");
-//      (((IView) parent.getView()).getController()).fit();
-//      System.out.println("recompose");
-//      ((IView) parent.getView()).getDrawingArea().recompose();
-//      System.out.println("dsplay");
-//      ((IView) parent.getView()).getDrawingArea().display();
-//      System.out.println("End");
+
     }
 
   }

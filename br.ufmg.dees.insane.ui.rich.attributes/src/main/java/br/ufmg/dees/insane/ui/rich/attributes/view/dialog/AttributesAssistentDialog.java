@@ -2,6 +2,8 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.ProcessorCommand;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
@@ -10,6 +12,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
+import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshFaceTranscription;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ChooseConstitutiveModelCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCommand;
@@ -26,6 +29,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCombinationsComma
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodeAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenSelectionAssistent;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.VerifyDataConsistenceCommand;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -43,6 +47,7 @@ import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -81,7 +86,8 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
   private JLabel lbSelectElementsNodes = new JLabel();
   
   private JButton btnElementsAttributesCmd = new JButton();
-  private CmdButton btnVerifyDataConsistenceCmd;
+  private JButton btnSelectElementsElement = new JButton();
+  private CmdButton btnVerifyDataConsistenceCmd = new CmdButton();
   private JCheckBox checkGenerateGraphics = new JCheckBox();
   
   private CmdButton btnNewProcessorCmd;
@@ -152,15 +158,30 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
     this.setDimensionComponent(panelElements, new Dimension(dimTabPanels));
     
     //Button Elements Attributes
-    this.btnElementsAttributesCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Db.png")));
-    this.btnElementsAttributesCmd.setText("Choose Constitutive Model");
+    this.btnElementsAttributesCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElmAttributes16.gif")));
+    this.btnElementsAttributesCmd.setText("Elements Attributes");
     this.makeTabJBtn(btnElementsAttributesCmd);
 
     panelElements.add(btnElementsAttributesCmd);
     
+    this.btnSelectElementsElement.setText("Open Selection Assistent");
+    this.makeTabJBtn(btnSelectElementsElement);
+    panelElements.add(btnSelectElementsElement);
+    
+    panelElements.add(Box.createRigidArea(new Dimension(0,dimTabButtons.height)));
+    
+    //btnVerifyDataConsistenceCmd
+    this.btnVerifyDataConsistenceCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
+    this.btnVerifyDataConsistenceCmd.setText("Verify data consistence");
+    this.makeTabCmdBtn(btnVerifyDataConsistenceCmd);
+    this.btnVerifyDataConsistenceCmd.setCommand(new VerifyDataConsistenceCommand(intFrame));
+    panelElements.add(btnVerifyDataConsistenceCmd);
+    
     
     this.checkGenerateGraphics.setText("Draw model in Insane Interface");
     this.checkGenerateGraphics.setSelected(true);
+    
+    panelElements.add(checkGenerateGraphics);
     
     return panelElements;
   }
@@ -294,35 +315,35 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
     
     //Button Nodal Attributes
     this.btnNodalAttributesCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeParameters16.gif")));
-    this.btnNodalAttributesCmd.setText("Define Loads Combinations");
+    this.btnNodalAttributesCmd.setText("Define Nodal Atributtes");
     this.makeTabCmdBtn(btnNodalAttributesCmd);
     this.btnNodalAttributesCmd.setCommand(new NodeAttributesCommand(intFrame, 0));
     panelNodes.add(btnNodalAttributesCmd);
     
     //Button Nodal Restraints
     this.btnNodalRestraintsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Restraint16.gif")));
-    this.btnNodalRestraintsCmd.setText("Define Loads Combinations");
+    this.btnNodalRestraintsCmd.setText("Define Nodal Restraints");
     this.makeTabCmdBtn(btnNodalRestraintsCmd);
     this.btnNodalRestraintsCmd.setCommand(new NodeAttributesCommand(intFrame, 0));
     panelNodes.add(btnNodalRestraintsCmd);
     
     //Button Springs
     this.btnNodalSpringsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Spring16.gif")));
-    this.btnNodalSpringsCmd.setText("Define Loads Combinations");
+    this.btnNodalSpringsCmd.setText("Define Nodal Springs");
     this.makeTabCmdBtn(btnNodalSpringsCmd);
     this.btnNodalSpringsCmd.setCommand(new NodeAttributesCommand(intFrame, 1));
     panelNodes.add(btnNodalSpringsCmd);
     
     //Button Node Displacements
     this.btnNodalDisplacementsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Displace16.gif")));
-    this.btnNodalDisplacementsCmd.setText("Define Loads Combinations");
+    this.btnNodalDisplacementsCmd.setText("Define Nodal Displacements");
     this.makeTabCmdBtn(btnNodalDisplacementsCmd);
     this.btnNodalDisplacementsCmd.setCommand(new NodeAttributesCommand(intFrame, 2));
     panelNodes.add(btnNodalDisplacementsCmd);
     
     //Button Nodal Enrichment
     this.btnNodalGfemEnrichmentCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TensorElement.gif")));
-    this.btnNodalGfemEnrichmentCmd.setText("Define Loads Combinations");
+    this.btnNodalGfemEnrichmentCmd.setText("Define Nodal Enrichment");
     this.makeTabCmdBtn(btnNodalGfemEnrichmentCmd);
     this.btnNodalGfemEnrichmentCmd.setCommand(new NodeAttributesCommand(intFrame, 3));
     panelNodes.add(btnNodalGfemEnrichmentCmd);
@@ -465,16 +486,22 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
     if (e.getSource() == btnOk) {
       HalfEdgeDataStructure heds = transcriptor.getMesh().getHalfEdgeDataStructure();
       this.intFrame.getOwner().addInternalFrame(intFrame);
+      this.intFrame.getOwner().setActiveInternalFrame(intFrame);
       if (checkGenerateGraphics.isSelected()) {
         intFrame.setModel(heds);
         dispose();
+      } else {
+        Controller controller = intFrame.getView().getController();
+        controller.setHalfEdgeDataStructure(heds);
+
       }
     }
     else if (e.getSource() == btnCancel) {
       
       dispose();
       
-    } else if (e.getSource() == btnSelectElementsLoads || e.getSource() == btnSelectElementsNodes) {
+    } else if (e.getSource() == btnSelectElementsLoads || e.getSource() == btnSelectElementsNodes 
+        || e.getSource() == btnSelectElementsElement) {
       SelectionAssistent anDialog = new SelectionAssistent(intFrame, transcriptor);
       anDialog.setVisible(true);
       anDialog.addWindowListener(new WindowAdapter() {
@@ -484,7 +511,7 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
           
           enableSelectionButtons(false);
           ArrayList<Object> selections = intFrame.getView().getController().getSelections();
-          if (selections != null && selections.size() > 0) {
+          if (selections != null) {
             if (selections.get(2) != null && ((ArrayList<?>) selections.get(2)).size() > 0 ) {
               enableNodalButtons(true);
             } else if (selections.get(0) != null && ((ArrayList<?>) selections.get(0)).size() > 0 ) {
@@ -497,28 +524,32 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
       });
     } else if(e.getSource() == btnElementsAttributesCmd) {
       ArrayList<Face> selection = ((IView) intFrame.getView()).getController().getSelectedFacesList();
-    
-      if (selection != null) {
+      
+      if (selection == null || selection.size() == 0) {
+        selection = new ArrayList<Face>();
+        for (MeshFaceTranscription face : transcriptor.getMesh().getFace())
+        selection.add((Face) face);
+      }
         
-        if (selection.get(0) instanceof Face) {
-          
-          LinkedList<Edge> selectedEdge = new LinkedList<Edge>();
-          LinkedList<Face> selectedFace = new LinkedList<Face>();
-          
-          for (Face face : selection) {
-            selectedFace.add(face);
-          }
-          
-          if (!selectedEdge.isEmpty() || !selectedFace.isEmpty()) {
-            ElementAttributesDialog dlg = new ElementAttributesDialog(intFrame, selectedEdge, selectedFace);
-            dlg.getTabbedPane().setSelectedIndex(0);
-            dlg.setVisible(true);
-          } else {
-            JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdElementAtt"), bundle.getString("warning"),
-                JOptionPane.WARNING_MESSAGE);
+      if (selection.get(0) instanceof Face) {
+        
+        LinkedList<Edge> selectedEdge = new LinkedList<Edge>();
+        LinkedList<Face> selectedFace = new LinkedList<Face>();
+        
+        for (Face face : selection) {
+          selectedFace.add(face);
+        }
+        
+        if (!selectedEdge.isEmpty() || !selectedFace.isEmpty()) {
+          ElementAttributesDialog dlg = new ElementAttributesDialog(intFrame, selectedEdge, selectedFace);
+          dlg.getTabbedPane().setSelectedIndex(0);
+          dlg.setVisible(true);
+        } else {
+          JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdElementAtt"), bundle.getString("warning"),
+              JOptionPane.WARNING_MESSAGE);
           }
         }
-      }
+     
     }
   }
 
