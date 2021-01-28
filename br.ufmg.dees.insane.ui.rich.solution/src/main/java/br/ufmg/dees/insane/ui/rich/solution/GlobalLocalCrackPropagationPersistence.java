@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
+import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -80,8 +80,8 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // ASYMPTOTIC PROBLEM
 
-    simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(1);
+    simulationManager.setImposeAsymptoticSolution(false);
+    simulationManager.setMode(3);
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
     }
@@ -96,9 +96,9 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setPenaltyParameter(0);
 
     simulationManager.setKappaCalculation(false);
-    simulationManager.setKappaParameter(1e3);
+    simulationManager.setKappaParameter(1e2);
     // CAUCHY + RECOVERED SOLUTION
-    simulationManager.setTransferRecovSolution(false);
+    simulationManager.setTransferRecovSolution(true);
 
     // Printing the b.c. informations:
 
@@ -136,7 +136,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    AnalysisModel am = new GFemPlaneStrain();
+    AnalysisModel am = new GFemPlaneStress();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver
@@ -194,22 +194,18 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 0.5, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 10.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
-    System.out.println("FirstPoint = " + firstPoint.getX() + ", " + firstPoint.getY());
 
     double firstTheta = 0.0;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
-    System.out.println("FirstTheta = " + firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(0.5, 0.5, 0.0);
+    IPoint3d secondPoint = new IPoint3d(0.835, 10.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
-    System.out.println("SecondPoint = " + firstPoint.getX() + ", " + firstPoint.getY());
 
     double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
-    System.out.println("FirstTheta = " + secondTheta);
 
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);
@@ -239,11 +235,11 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
     // Only OD enrichments
-    boolean onlyOD = true;
+    boolean onlyOD = false;
     this.simulationManager.setOnlyODenrichments(onlyOD);
 
     // Lins 2019
-    boolean lins2019 = true;
+    boolean lins2019 = false;
     this.simulationManager.setLins2019(lins2019);
 
     // GFEM Analysis

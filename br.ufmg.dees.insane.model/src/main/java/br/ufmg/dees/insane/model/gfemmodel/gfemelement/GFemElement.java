@@ -438,7 +438,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the traction in a provided point.
-   * 
+   * This method is no longer used /GMF 28-01-21
    * @param a The array containing the tree natural coordinates of point.
    * @param directionVector direction.
    * @return sigma The IVector containing the dual internal variables in a
@@ -490,6 +490,9 @@ public class GFemElement extends ParametricElement {
 
     return traction;
   }
+ 
+
+  
 
   /**
    * Return the IMatrix containing the Internal Variables in all element nodes.
