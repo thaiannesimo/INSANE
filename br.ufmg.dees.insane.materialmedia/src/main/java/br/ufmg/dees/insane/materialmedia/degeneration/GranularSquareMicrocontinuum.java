@@ -127,9 +127,10 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
     IntegrationPoint ip = new GaussPoint();
 
     // Build internal (micro)degeneration
+    int dgNumber = nFaceIPs * nFaceIPs;
     for (Face face : heds.getFacesList()) {
       ArrayList<Degeneration> faceDegenerations = new ArrayList<Degeneration>();
-      for (int i = 0; i < nFaceIPs; i++) {
+      for (int i = 0; i < dgNumber; i++) {
         PrescribedDegeneration dgn = new PrescribedDegeneration();
         dgn.setHeight(0.0);
         dgn.setThickness(0.0);
