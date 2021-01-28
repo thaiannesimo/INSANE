@@ -179,9 +179,13 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
   private void resizeVectors(int numberOfNewEquations) {
     this.assembler.setSizeOfX(this.assembler.getSizeOfX() + numberOfNewEquations);
     this.assembler.setSizeOfXu(this.assembler.getSizeOfXu() + numberOfNewEquations);
-    ((CoupledSmoothedMeshfreeFemAssembler) this.assembler).getFemAssembler().setSizeOfX(this.assembler.getSizeOfX());
-    ((CoupledSmoothedMeshfreeFemAssembler) this.assembler).getFemAssembler().setSizeOfXu(this.assembler.getSizeOfXu());
-    
+    if (this.assembler instanceof CoupledSmoothedMeshfreeFemAssemblerSparse) {
+      ((CoupledSmoothedMeshfreeFemAssemblerSparse) this.assembler).getFemAssembler().setSizeOfX(this.assembler.getSizeOfX());
+      ((CoupledSmoothedMeshfreeFemAssemblerSparse) this.assembler).getFemAssembler().setSizeOfXu(this.assembler.getSizeOfXu());
+    } else {
+      ((CoupledSmoothedMeshfreeFemAssembler) this.assembler).getFemAssembler().setSizeOfX(this.assembler.getSizeOfX());
+      ((CoupledSmoothedMeshfreeFemAssembler) this.assembler).getFemAssembler().setSizeOfXu(this.assembler.getSizeOfXu());
+    }    
     IVector currentP = this.getProportionalLoad();
     IVector newP = new IVector(this.assembler.getSizeOfXu());
     newP.add2(currentP, 0);

@@ -766,10 +766,10 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
 
 	  this.setVtkWriter(new VtkWriter(this.csvPath, this.csvBaseFileName));
 	  this.getVtkWriter().SetNodesList(this.getDiscreteModel().getNodesList());
-	  this.getVtkWriter().SetVerticesList(this.getDiscreteModel().getIntegrationCellsVertices());
-	  this.getVtkWriter().setIntegrationDomainsList(this.getDiscreteModel().getIntegrationDomains());
-	  this.getVtkWriter().setFiniteElementsList(this.getDiscreteModel().getElementsList());
-	  this.getVtkWriter().setBackgroundCellsList(this.getDiscreteModel().getDomainTopologies());
+    this.getVtkWriter().setFiniteElementsList(this.getDiscreteModel().getElementsList());
+    this.getVtkWriter().SetVerticesList(this.getDiscreteModel().getIntegrationCellsVertices());
+    this.getVtkWriter().setIntegrationDomainsList(this.getDiscreteModel().getIntegrationDomains());
+    this.getVtkWriter().setBackgroundCellsList(this.getDiscreteModel().getDomainTopologies());
 	  
 //	  this.getVtkWriter().fillVtkIntegrationDomainsListFromInputData();
 //	  this.getVtkWriter().fillVtkBackgroundCellsListFromInputData();
@@ -1010,6 +1010,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   @Override
   public void update(Observable o, Object arg) {
     this.init();
+    
+    boolean localization = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).isDetectedLocalization();
 
     //Fill csv files from output data
     this.fillCsvNodesListFromOutputData();

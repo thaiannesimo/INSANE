@@ -281,6 +281,8 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
             } else {
               face = secondVertex.getContainingFace();
             }
+
+            System.out.println("Nó, " + nodalVertex.getId() + ", Face, " + face.getId());
             
             this.addIntegrationCell(String.valueOf(cellCounter), firstVertex, secondVertex, 
                 face, smoothingDomain, nodalVertex.getCoords());

@@ -493,10 +493,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).add(node);
 
-    System.out.println("-----------------------------------------");
-    System.out.println("Elemento/Nó, " + element.getLabel() + " , " + node.getLabel());
-    System.out.println("-----------------------------------------");
-    
     this.newNodesList.put(element.getLabel(), node);
   }
 
@@ -536,9 +532,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    * @param faceID id of face that contain the new node
    */
   private void addNewVertex(HashSet<Vertex> vertexList, String faceID) {
-    System.out.println("-----------------------------------------");
-    System.out.println("Face, " + faceID);
-    System.out.println("-----------------------------------------");
     Node node = this.newNodesList.get(faceID);
     Vertex vertex = new Vertex(node.getLabel(), node.getPoint());
     vertex.setValue(MeshfreeModel.NODE, node); 
@@ -600,12 +593,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    * This method is responsible to create the integration domains.
    */
   private void createIntegrationDomains(Integer key) {
-    
-    System.out.println("=================================================");
-    System.out.println("Chave :" + key);
-    System.out.println("Número de faces: " + ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key)).getFacesList().size());
-    System.out.println("=================================================");
-    
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().setDomainDataStructure(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key)));
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().setModel(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()));
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().generateIntegrationDomains();

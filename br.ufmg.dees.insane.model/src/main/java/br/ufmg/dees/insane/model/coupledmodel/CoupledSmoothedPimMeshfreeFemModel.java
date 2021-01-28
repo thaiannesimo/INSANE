@@ -213,14 +213,20 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     }
     
     if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
-      this.getLocalizationDataManager().compute();
-      if (this.getLocalizationDataManager().getElementList().size() != 0) {
-        this.numberOfElementsChanged = this.getLocalizationDataManager().getElementList().size();
+//      this.getLocalizationDataManager().compute();
+//      if (this.getLocalizationDataManager().getElementList().size() != 0) {
+//        this.numberOfElementsChanged = this.getLocalizationDataManager().getElementList().size();
+//        this.detectedLocalization = true;
+//        
+//        // get the element list due the region previously determined
+//        this.elementList = this.getElementList(this.getLocalizationDataManager().getElementList());
+
+      this.elementList = this.trigger();
+      if (elementList.size() != 0) {
+        this.numberOfElementsChanged = elementList.size();
         this.detectedLocalization = true;
-        
-        // get the element list due the region previously determined
-        this.elementList = this.getElementList(this.getLocalizationDataManager().getElementList());
-        
+        this.elementList = this.getElementList(this.elementList);
+      
         // update internal variables in the meshfree nodes
 //        this.updateInternalVariablesInMeshfreenodes();
 //        this.updateInternalVariablesInMeshfreenodesByLeastSquares();
@@ -533,13 +539,9 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       HashSet<Degeneration> degenerationHSList = new HashSet<Degeneration>();
       Node node = nodesIterator.next();
 
-
-      
-      System.out.println("******************************************************************************************************");
-      System.out.println("Nó: " + node.getLabel());
-      System.out.println("******************************************************************************************************");
-      
-      
+//      System.out.println("******************************************************************************************************");
+//      System.out.println("Nó: " + node.getLabel());
+//      System.out.println("******************************************************************************************************");
       
       // get the fem vertex
       Vertex femVertex = this.getFemHeds().getVertex(node.getLabel());
@@ -1132,6 +1134,23 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     }
 //    this.extrapolateInternalVariablesToNodes();
 //    this.extrapolateInternalVariablesToNodesByLeastSquares();
+  }
+  
+  
+  private HashSet<Element> trigger(){
+    HashSet<Element> elemList = new HashSet<Element>();
+    for (Element element : this.getElementsList()) {
+      for (Degeneration dg : element.getDegenerations()) {
+        double eq = (Double) dg.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
+        double k = (Double) dg.getRepresentation().getConstitutiveVariables("KAPPA");
+        
+        if (eq >= (0.6 * k)) {
+          elemList.add(element);
+        }
+      }
+    }
+    
+    return elemList;
   }
   
 }
