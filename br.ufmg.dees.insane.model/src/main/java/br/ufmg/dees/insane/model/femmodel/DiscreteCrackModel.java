@@ -1,0 +1,19 @@
+package br.ufmg.dees.insane.model.femmodel;
+
+/** This interface identifies a discrete crack model.
+ * All the models with remesh must have the methods that 
+ * inform the crack criterion and the crack limit.
+ * @author Livia Ramos 28/01/2021
+ *
+ */
+public interface DiscreteCrackModel {
+
+	public double getCrackLimit();
+
+	public void setCrackLimit(double crackLimit);
+
+	public int getCrackCriterion();
+
+	public void setCrackCriterion(int crackCriterion);  
+	
+}

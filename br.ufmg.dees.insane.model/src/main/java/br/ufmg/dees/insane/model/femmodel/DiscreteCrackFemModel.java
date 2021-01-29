@@ -38,7 +38,7 @@ import java.io.Serializable;
  * @see FemModel
  **/
 
-public class DiscreteCrackFemModel extends FemModel implements Serializable {
+public class DiscreteCrackFemModel extends FemModel implements DiscreteCrackModel, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -51,6 +51,18 @@ public class DiscreteCrackFemModel extends FemModel implements Serializable {
    * Data manager that informs if the current node must be duplicated;
    */
   private NodalDuplicationDataManager nodalDuplication;
+  
+  /**
+   * Limit that defines if there is nodal duplication or not.
+   */
+  private double crackLimit;
+  
+  /**
+ * This integer represents the crack criterion adopted
+ * 1 - phase-field criterion;
+ * 2 - damage criterion;
+ */
+private int crackCriterion;
 
   /**
    * (non-Javadoc).
@@ -91,8 +103,20 @@ public void setNodalDuplication(NodalDuplicationDataManager nodalDuplication) {
   this.nodalDuplication = nodalDuplication;
 }
 
+public double getCrackLimit() {
+  return crackLimit;
+}
 
+public void setCrackLimit(double crackLimit) {
+  this.crackLimit = crackLimit;
+}
 
-  
+public int getCrackCriterion() {
+	return crackCriterion;
+}
+
+public void setCrackCriterion(int crackCriterion) {
+	this.crackCriterion = crackCriterion;
+}  
 
 }

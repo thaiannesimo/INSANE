@@ -30,7 +30,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.FileWriter;
-import java.io.IOException;
 import java.io.OutputStream;
 import java.io.Serializable;
 import java.text.DecimalFormat;
@@ -74,8 +73,6 @@ import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
-import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
-import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
 import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlaneShellPoint;
@@ -229,6 +226,7 @@ import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.DiscreteCrackFemModel;
+import br.ufmg.dees.insane.model.femmodel.DiscreteCrackModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalDiscreteCrackFemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
@@ -385,7 +383,6 @@ import br.ufmg.dees.insane.util.geometry.IVolume;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -541,6 +538,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof NonLocalFemModel) {
       fillNonLocalParametersFromFile(fileName);
     }
+    if (model instanceof DiscreteCrackModel) {
+        fillDiscreteCrackParametersFromFile(fileName);
+      }
     if (model instanceof GFemModel) {
       fillEnrichmentListFromFile(fileName);
       fillPenaltyParameterFromFile(fileName);
@@ -2077,6 +2077,43 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     } catch (Exception e) {
       System.out.println("Error fill nonlocal Parameters");
     }
+  }
+  
+  /**
+   * This method fill the discrete crack model parameters.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillDiscreteCrackParametersFromFile(String fileName) throws Exception {
+	    DiscreteCrackModel discreteCrackModel = (DiscreteCrackModel) this.getModel();
+
+	    try {
+	      String ns = elementRoot.getNamespace().getNamespaceURI();
+	      String text;
+
+	      // Read "<Model ...>"
+	      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
+
+	      // Read "<DisckreteCrackParameters ...>"
+	      OMElement dcpElement = modelElement.getFirstChildWithName(new QName(ns, "DiscreteCrackParameters"));
+	      if (!(dcpElement == null)) {
+	        // Read "<CrackCriterium ...>"
+	        OMElement ccElement = dcpElement.getFirstChildWithName(new QName(ns, "CrackCriterion"));
+            if (!(ccElement == null)) {
+	              text = ccElement.getText().trim();
+	              discreteCrackModel.setCrackCriterion(Integer.parseInt(text));
+	            }
+	        // Read "<CrackLimit ...>"
+	        OMElement clElement = dcpElement.getFirstChildWithName(new QName(ns, "CrackLimit"));
+            if (!(clElement == null)) {
+	              text = clElement.getText().trim();
+	              discreteCrackModel.setCrackLimit(Double.parseDouble(text));
+	            }
+	      }
+	    } catch (Exception e) {
+	      System.out.println("Error fill Discrete Crack Parameters");
+	    }
   }
 
   /**
@@ -8491,6 +8528,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
     }
+    if (model instanceof DiscreteCrackModel) {
+        fillFileFromDiscreteCrackParameters();
+    }
     fillFileFromLocalizationAnalysis();
     fillFileFromProblemDriver();
     fillFileFromGlobalAnalysisModel();
@@ -8527,6 +8567,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fillFileFromModelTree();
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
+    }
+    if (model instanceof DiscreteCrackModel) {
+        fillFileFromDiscreteCrackParameters();
     }
     fillFileFromLocalizationAnalysis();
     fillFileFromProblemDriver();
@@ -9116,6 +9159,34 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       elmNonLocalParameters.addChild(elmDistFunc);
 
       elmModel.addChild(elmNonLocalParameters);
+
+      docOutput = root;
+
+    } catch (Exception e) {
+      System.out.println("Error fill file from model atributes");
+    }
+  }
+  
+  /**
+   * This Method fill a xml file with model attributes data.
+   */
+  public void fillFileFromDiscreteCrackParameters() {
+    try {
+
+      // Creating element "CrackCriterion"
+      OMElement elmCrackCriterion = fac.createOMElement("CrackCriterion", omNs);
+      elmCrackCriterion.addChild(fac.createOMText(String.valueOf(((DiscreteCrackModel) model).getCrackCriterion()))); 
+      
+      // Creating element "CrackLimit"
+      OMElement elmCrackLimit = fac.createOMElement("CrackLimit", omNs);
+   	  elmCrackLimit.addChild(fac.createOMText(String.valueOf(((DiscreteCrackModel) model).getCrackLimit()))); 
+
+      // Creating element "DiscreteCrackParameters"
+      OMElement elmDiscreteCrackParameters = fac.createOMElement("DiscreteCrackParameters", omNs);
+      elmDiscreteCrackParameters.addChild(elmCrackCriterion);
+      elmDiscreteCrackParameters.addChild(elmCrackLimit);
+
+      elmModel.addChild(elmDiscreteCrackParameters);
 
       docOutput = root;
 

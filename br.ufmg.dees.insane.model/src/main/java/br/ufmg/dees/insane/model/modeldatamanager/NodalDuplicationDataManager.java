@@ -32,6 +32,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.DiscreteCrackModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -46,21 +47,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 
 public class NodalDuplicationDataManager extends ModelDataManager implements Cloneable {
-  
-  /**
-   * Limit that defines if there is nodal duplication or not.
-   */
-  private double limitCrack = 0.5;
-  
-  //public static final String LIMIT_CRACK = "LIMIT_CRACK";
-  
-  /**
- * This integer represents the crack criterion adopted
- * 1 - phase-field criterion;
- * 2 - damage criterion;
- */
-private int crackCriterium = 1;
-  
+   
   /**
  * This boolean reports whether a node is restricted or not.
  */
@@ -142,8 +129,8 @@ private int crackCriterium = 1;
                    nodeDuplicated = true;
                    ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
                    newElementNode = this.duplicator(currentNode);
-                   System.out.println("Reference node - Label: " + currentNode.getLabel() + "; Code: " +  currentNode.getNode());
-                   System.out.println("New node - Label: " +  newElementNode.getLabel() + "; Code: " + newElementNode.getNode());
+                   /*System.out.println("Reference node - Label: " + currentNode.getLabel() + "; Code: " +  currentNode.getNode());
+                   System.out.println("New node - Label: " +  newElementNode.getLabel() + "; Code: " + newElementNode.getNode());*/
                    //updating incidence
                    currentElm.getIncidence().set(i, newElementNode);
                    //setting global indexes
@@ -365,12 +352,12 @@ private int crackCriterium = 1;
 
   public boolean isCracked(Node referenceNode) {
 	boolean isCracked = false;
-	if(this.getCrackCriterium() == 1) {
+	if(((DiscreteCrackModel) this.getModel()).getCrackCriterion() == 1) {
 		double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
-		if(phaseField >= this.getLimitCrack()) {
+		if(phaseField >= ((DiscreteCrackModel) this.getModel()).getCrackLimit()) {
 			isCracked = true;
 		}
-	} else if (this.getCrackCriterium() == 2) {
+	} else if (((DiscreteCrackModel) this.getModel()).getCrackCriterion() == 2) {
   	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_LIST);
   	  int elementListSize = referenceElementList.size();
         ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
@@ -382,19 +369,11 @@ private int crackCriterium = 1;
             totalDamage = totalDamage + damage;
           }
         totalDamage = totalDamage / elementListSize;
-		if(totalDamage >= this.getLimitCrack()) {
+		if(totalDamage >= ((DiscreteCrackModel) this.getModel()).getCrackLimit()) {
 			isCracked = true;
 		} 
 	}
 	return isCracked;
-  }
-  
-  public double getLimitCrack() {
-    return limitCrack;
-  }
-
-  public void setLimitCrack(double limitCrack) {
-    this.limitCrack = limitCrack;
   }
 
   public ArrayList<Node> getExtraNodeList() {
@@ -411,18 +390,6 @@ private int crackCriterium = 1;
 
   public void setRestrainedNode(boolean restrainedNode) {
 	this.restrainedNode = restrainedNode;
-  }
-
-public int getCrackCriterium() {
-	return crackCriterium;
-}
-
-public void setCrackCriterium(int crackCriterium) {
-	this.crackCriterium = crackCriterium;
-}
-
-
-
-  
+  } 
   
 }
