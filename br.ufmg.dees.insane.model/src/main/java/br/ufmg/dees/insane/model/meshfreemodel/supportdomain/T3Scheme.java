@@ -37,6 +37,10 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import CGAL.Kernel.Point_3;
+import CGAL.Triangulation_3.CGAL_Triangulation_3;
+import CGAL.Triangulation_3.Triangulation_3_Cell_handle;
+import CGAL.Triangulation_3.Triangulation_3_Facet;
+import CGAL.Triangulation_3.Triangulation_3_Vertex_handle;
 
 /**
  * A class representing a T3-scheme for support nodes selection, that should 
@@ -75,17 +79,41 @@ public class T3Scheme extends SupportNodesStrategy {
 			TriangulationDataStructure3D domainTopology, 
 			SmoothedPimMeshfreeModel_3D model) {
 		
-		CGAL.Triangulation_3.Triangulation_3_Cell_handle containingTetrahedron = null;
+		Triangulation_3_Cell_handle containingTetrahedron = null;
 		//Check if the point associated to the support domain lies on a boundary facet
 		if (sd.getDegeneration().getMeshFreeValues().containsKey(Degeneration.FACE)) {
 			int[] facet = (int[]) sd.getDegeneration().getMeshFreeValues().get(Degeneration.FACE);
 			containingTetrahedron = domainTopology.getTetrahedron(facet[0]);
+		} else if (sd.getDegeneration().getMeshFreeValues().containsKey(Degeneration.TETRAHEDRON)) {
+			containingTetrahedron = domainTopology.getTetrahedron((int) sd.getDegeneration().getMeshFreeValues().get(Degeneration.TETRAHEDRON));
 		} else {
 			IPoint3d sdPoint = sd.getDegeneration().getRepresentation().getCartesianCoords();
 			CGAL.Kernel.Point_3 cgalPoint = new Point_3(sdPoint.getX(), sdPoint.getY(), sdPoint.getZ());
 			containingTetrahedron = domainTopology.getCgalTriangulation().locate(cgalPoint);
 		}
-		if (containingTetrahedron != null) {
+		if (domainTopology.getCgalTriangulation().is_infinite(containingTetrahedron)) {
+			//If the cell is infinite, takes the adjacent cell
+			//0. Get the index of the infinite vertex inside the cell
+			//1. Get the facet opposite to the infinite vertex
+			//2. Get the mirror facet
+			//3. Get the cell which the mirror facet belongs to
+//			Triangulation_3_Vertex_handle infiniteVertex = containingTetrahedron
+//					.vertex(containingTetrahedron.index(domainTopology.getCgalTriangulation().infinite_vertex()));
+			Triangulation_3_Facet facet = new Triangulation_3_Facet(containingTetrahedron, 
+					containingTetrahedron.index(domainTopology.getCgalTriangulation().infinite_vertex()));
+			Triangulation_3_Facet mirrorFacet = domainTopology.getCgalTriangulation().mirror_facet(facet);
+			Triangulation_3_Cell_handle mirrorTetrahedron = mirrorFacet.getFirst();
+			for (int i = 0; i < 4; i++) {
+				CGAL.Kernel.Point_3 point = mirrorTetrahedron.vertex(i).point();
+				MeshfreeNode node = (MeshfreeNode) model.getNode(point.x(), point.y(), point.z());
+				if (node == null) {
+					throw new RuntimeException("A node with the informed coordinates has not been found");
+				} else {
+					sd.addNode(node);
+				}
+			}
+			
+		} else {
 			for (int i = 0; i < 4; i++) {
 				CGAL.Kernel.Point_3 point = containingTetrahedron.vertex(i).point();
 				MeshfreeNode node = (MeshfreeNode) model.getNode(point.x(), point.y(), point.z());
@@ -95,11 +123,23 @@ public class T3Scheme extends SupportNodesStrategy {
 					sd.addNode(node);
 				}
 			}
-		} else {
-			throw new RuntimeException("The " + T3Scheme.class.getSimpleName() + " has failed to find "
-					+ "a containing tetrahedron for the informed point os the smoothing domain " 
-					+ sd.getLabel());
 		}
+		
+//		if (containingTetrahedron != null) {
+//			for (int i = 0; i < 4; i++) {
+//				CGAL.Kernel.Point_3 point = containingTetrahedron.vertex(i).point();
+//				MeshfreeNode node = (MeshfreeNode) model.getNode(point.x(), point.y(), point.z());
+//				if (node == null) {
+//					throw new RuntimeException("A node with the informed coordinates has not been found");
+//				} else {
+//					sd.addNode(node);
+//				}
+//			}
+//		} else {
+//			throw new RuntimeException("The " + T3Scheme.class.getSimpleName() + " has failed to find "
+//					+ "a containing tetrahedron for the informed point os the smoothing domain " 
+//					+ sd.getLabel());
+//		}
 	}
 
 

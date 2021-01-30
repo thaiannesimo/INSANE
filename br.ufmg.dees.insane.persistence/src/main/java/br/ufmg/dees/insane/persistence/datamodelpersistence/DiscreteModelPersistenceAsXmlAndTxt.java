@@ -71,6 +71,8 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 			this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
 
 			if (this.getDiscreteModel() instanceof SmoothedPimMeshfreeModel_3D) {
+				System.out.println("    3.a SmoothedPimMeshfreeModel_3D");
+				
 				((SmoothedPimMeshfreeModel_3D) this.getDiscreteModel()).setDomainTopology(this.getGeometricModels3D());
 				((SmoothedPimMeshfreeModel) this.getDiscreteModel()).addIntegrationCellAnalysisModel(
 						ReissnerMindlinPlate.class.getSimpleName(), new ReissnerMindlinPlate());
@@ -79,20 +81,25 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 			}
 
 			//Fill the discrete model parameters
+			System.out.println("    3.b Fill the discrete model parameters");
 			this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
 
 			//Fill the nodes list
+			System.out.println("    3.c Fill the nodes list");
 			this.fillNodesListFromFile(elmDiscreteModel, ns);
 
+			System.out.println("    3.d Fill the integration cells vertices list");
 			this.fillIntegrationCellsVerticesListFromFile(elmDiscreteModel, ns);
 
 			//Fill the integration domains list
+			System.out.println("    3.e Fill the integration domains list");
 			this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
 
 			//Fill the restraints list 
 			this.fillRestraintsListFromFile(elmDiscreteModel, ns);
 
 			//Fill the loadings list
+			System.out.println("    3.f Fill the loadings list");
 			this.fillLoadingsListFromFile(elmDiscreteModel, ns);
 
 			//Fill the scalar functions
@@ -150,6 +157,16 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 					bpv.addPointValue(Boolean.parseBoolean(st.nextToken()));
 				}
 				node.setNodeValues(Node.RESTRAINTS, bpv);
+				
+				if (st.hasMoreElements()) {
+					if (st.nextToken().equals("MasterDOFs")) {
+						StringPointValues masterDofsSpv = new StringPointValues();
+						for (int i = 0; i < numberOfDofs; i++) {
+							masterDofsSpv.addPointValue(st.nextToken());
+						}
+						node.setNodeValues(Node.MASTER_SLAVE_DOF, masterDofsSpv);
+					}
+				}
 
 				this.getDiscreteModel().add(node);
 
@@ -245,6 +262,7 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 					SmoothingDomain sd = (SmoothingDomain) IntegrationDomain.createInstance(intDomainType);
 					sd.setLabel(label);
 					sd.setDomainTopologyName(domainName);
+//					System.out.println("        Smoothing domain: " + label);
 					//The object which the smoothing domain is associated to
 					String sdCentralObjetc = st.nextToken();
 					if (sd instanceof NodeBasedSmoothingDomain) {
@@ -330,6 +348,15 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 							int facetIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
 							int[] facet = {cellIndex, facetIndex};
 							intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE, facet);
+						} else {
+							for (IntegrationCellVertex intCellVertex : intCell.getIncidence()) {
+								if (intCellVertex.getLabel().contains("c-")) {
+									StringTokenizer vertexLabelTokenizer = new StringTokenizer(intCellVertex.getLabel(), "-");
+									vertexLabelTokenizer.nextToken();//c
+									int cellIndex = Integer.parseInt(vertexLabelTokenizer.nextToken());
+									intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.TETRAHEDRON, cellIndex);
+								}
+							}
 						}
 						
 						intCell.initShape();

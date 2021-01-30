@@ -140,6 +140,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -271,15 +272,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       String ns = root.getNamespace().getNamespaceURI();
 
       //Fill the solution 
-      System.out.println("Loading the solution");
+      System.out.println("1. Loading the solution");
       this.fillSolutionFromFile(root, ns);
 
       //Fill the geometric model. Later the geometric model must be associated to a discrete model
-      System.out.println("Loading the geometric model");
+      System.out.println("2. Loading the geometric model");
       this.fillGeometricModelFromFile(root, ns);
 
       //Fill the discrete model
-      System.out.println("Loading the discrete model");
+      System.out.println("3. Loading the discrete model");
       this.fillDiscreteModelFromFile(root, ns);
 
       long endTimeTot = System.currentTimeMillis();
@@ -5332,6 +5333,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           header += "v2" + this.COMMA_DELIMITER;
           header += "nx" + this.COMMA_DELIMITER;
           header += "ny" + this.NEW_LINE_SEPARATOR;
+        } else if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 3) {
+        	//Set three points for each cell
+        	header += "v1" + this.COMMA_DELIMITER;
+            header += "v2" + this.COMMA_DELIMITER;
+            header += "v3" + this.COMMA_DELIMITER;
+            header += "nx" + this.COMMA_DELIMITER;
+            header += "ny" + this.COMMA_DELIMITER;
+            header += "nz" + this.NEW_LINE_SEPARATOR;
         }
       } else {
         if (this.getDiscreteModel().getIntegrationDomains().get(0).getIntegrationCells().get(0).getIncidence().size() == 3) {
@@ -5408,6 +5417,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               fileWriter.append(this.COMMA_DELIMITER);
               fileWriter.append(String.valueOf(fmt.format(outwardNormal[1])));
               fileWriter.append(this.NEW_LINE_SEPARATOR);
+            } else if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 3) {
+            	double[] outwardNormal = (double[]) intCell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
+                fileWriter.append(String.valueOf(fmt.format(outwardNormal[0])));
+                fileWriter.append(this.COMMA_DELIMITER);
+                fileWriter.append(String.valueOf(fmt.format(outwardNormal[1])));
+                fileWriter.append(this.COMMA_DELIMITER);
+                fileWriter.append(String.valueOf(fmt.format(outwardNormal[2])));
+                fileWriter.append(this.NEW_LINE_SEPARATOR);
             }
           } else {
             fileWriter.append(this.NEW_LINE_SEPARATOR);
@@ -5424,6 +5441,123 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
 
   }
+  
+  public void fillCsvSupportDomains() {
+
+	    try {
+
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+	      fmt.applyPattern("0.00000000000000E00");
+
+	      //Creates the background cells list file
+	      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-supportdomains.csv");
+
+	      //Setting the file writer 
+	      FileWriter fileWriter = new FileWriter(file, false);
+
+	      //Setting the header of the file
+	      String header = "";
+	      header += "integrationdomain" + this.COMMA_DELIMITER;
+	      if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
+	        header += "SmoothingArea" + this.COMMA_DELIMITER;
+	      }
+	      header += "cellsnumber" + this.COMMA_DELIMITER;
+	      header += "integrationcell" + this.COMMA_DELIMITER;
+	      header += "pointsnumber" + this.COMMA_DELIMITER;
+
+	      //Set the number of cells and number of points depending on the model
+	      if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2) {
+	    	  //Set two points for each cell
+	    	  header += "v1" + this.COMMA_DELIMITER;
+	    	  header += "v2" + this.COMMA_DELIMITER;
+	      } else if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 3) {
+	    	  //Set three points for each cell
+	    	  header += "v1" + this.COMMA_DELIMITER;
+	    	  header += "v2" + this.COMMA_DELIMITER;
+	    	  header += "v3" + this.COMMA_DELIMITER;
+	      }
+	      header += "SupportNodes" + this.NEW_LINE_SEPARATOR;
+
+	      //Append the header
+	      fileWriter.append(header);
+
+	      //Auxiliary variables
+	      String intDomLabel;
+	      IntegrationDomain intDom;
+	      IntegrationCell intCell;
+	      IPoint3d point;
+	      int cellsNumber;
+	      int pointsNumber;
+
+	      //Loop over the integration domains
+	      ListIterator<IntegrationDomain> intDoms = this.discreteModel.getIntegrationDomains().listIterator();
+	      while (intDoms.hasNext()) {
+	        //This integration domain
+	        intDom = intDoms.next();
+
+	        //The label of this integration domain
+	        intDomLabel = intDom.getLabel();
+
+	        //The number of cells of this integration domain
+	        cellsNumber = intDom.getIntegrationCells().size();
+
+	        //Loop over the integration cells
+	        ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+	        while (intCells.hasNext()) {
+	          //This integration cell
+	          intCell = intCells.next();
+
+	          //Appending the integration domain label
+	          fileWriter.append(intDomLabel);
+	          fileWriter.append(this.COMMA_DELIMITER);
+
+	          //The area of the smoothing domain
+	          if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
+	            fileWriter.append(String.valueOf(fmt.format(((SmoothingDomain) intDom).getValues().get(SmoothingDomain.SMOOTHING_AREA))));
+	            fileWriter.append(this.COMMA_DELIMITER);
+	          }
+
+	          //Appending the number of integration cells of this integration domain
+	          fileWriter.append(String.valueOf(cellsNumber));
+	          fileWriter.append(this.COMMA_DELIMITER);
+
+	          //Appending the integration cell label
+	          fileWriter.append(intCell.getLabel());
+	          fileWriter.append(this.COMMA_DELIMITER);
+
+	          //Appending the number of points of this cell
+	          pointsNumber = intCell.getIncidence().size();
+	          fileWriter.append(String.valueOf(pointsNumber));
+	          fileWriter.append(this.COMMA_DELIMITER);
+
+	          //Loop over the vertices of this integration cell
+	          for (IntegrationCellVertex vertex : intCell.getIncidence()) {
+	        	  fileWriter.append(vertex.getLabel());
+	        	  fileWriter.append(this.COMMA_DELIMITER);
+	          }
+
+	          //Appending the support nodes
+	          SupportDomain supportDomain = (SupportDomain) intCell.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+	          for (Node node : supportDomain.getNodesList()) {
+	        	  fileWriter.append(node.getLabel());
+	        	  fileWriter.append(" ");
+	          }
+	          fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+	        } //End loop over the integration cells
+	      } //End loop over the integration domains
+
+	      fileWriter.flush();
+	      fileWriter.close();
+
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+
+	  }
   
   public void fillCsvFiniteElementsListFromInputData() {
 	  
@@ -6343,6 +6477,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void update(Observable o, Object arg) {
     this.init();
 
+    if (this.getSolution() instanceof SteadyState) {
+    	this.fillCsvSupportDomains();
+    } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+    	if (((StaticEquilibriumPath) this.getSolution()).getStep().getLabel() == 0) {
+    		this.fillCsvSupportDomains();
+    	}
+    }
+    
     //Fill csv files from output data
     this.fillCsvNodesListFromOutputData();
     this.fillCsvIntegrationPointsListFromOutputData();

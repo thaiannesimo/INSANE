@@ -572,7 +572,7 @@ public class MeshfreeModel extends Model {
 		} else {
 			for (MeshfreeShape existentShape : this.getShapeFunctions()) {
 				if (!(existentShape.getLabel().equals(shape.getLabel()))) {
-					this.shapeFunctions.add(shape);
+					this.getShapeFunctions().add(shape);
 				} else {
 					throw new Exception("A shape function with the same label already exist");
 				}

@@ -38,6 +38,8 @@ public class TriangulationDataStructure3D {
 		for (Triangulation_3_Cell_handle cell : this.triangulation.finite_cells()) {
 			if (cellIndex == cellCounter) {
 				return cell;
+			} else {
+				cellCounter++;
 			}
 		}
 		return null;
