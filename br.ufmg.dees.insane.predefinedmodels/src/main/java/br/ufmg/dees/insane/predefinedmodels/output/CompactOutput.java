@@ -784,7 +784,7 @@ public class CompactOutput {
    */
   private static void writeDiscontElemFile(Model model, String path, int currentStep, double loadFactorTotal) {
 
-    DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
+    DecimalFormat fmt = new DecimalFormat("0.00000000E00");
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
@@ -801,8 +801,8 @@ public class CompactOutput {
       FileWriter fstream = new FileWriter(file, true);
       BufferedWriter out = new BufferedWriter(fstream);
 
-      out.write(" *** Step: " + currentStep + "; LF: " + fmt.format(loadFactorTotal) + " ***"
-          + "\n\n Active cells with embedded discontinuity:\n");
+      out.write(" ********** Step:  " + currentStep + ";    LF: " + fmt.format(loadFactorTotal) + " **********"
+          + "\n\n Active cells with embedded discontinuity:");
 
       for (int i = 0; i < model.getElementsList().size(); i++) {
 
@@ -811,121 +811,159 @@ public class CompactOutput {
         if ((((BemElement) elem).isActive() && elem instanceof BemElementWithEmbeddedDiscont) 
             || (((BemElement) elem).isActive() && elem instanceof Bem3dCellWithEmbeddedDiscont)) {
 
-          out.write("\n  *** Element: " + elem.getLabel() + "\n\n  Incidence:");
+          out.write("\n\n  ***** Element: " + elem.getLabel() + "\n\n  Incidence:");
 
           for (int j = 0; j < elem.getIncidence().size(); j++) {
             out.write("  " + elem.getIncidence().get(j).getLabel() + " (" + elem.getIncidence().get(j).getNode().getX()
-                + ", " + elem.getIncidence().get(j).getNode().getY());
+                + ",   " + elem.getIncidence().get(j).getNode().getY());
             if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-              out.write(", " + elem.getIncidence().get(j).getNode().getZ());
+              out.write(",   " + elem.getIncidence().get(j).getNode().getZ());
             }
             out.write(")\n");
           }
 
-          out.write("\n  Geometric Incidences:\n");
+          
+          if (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontActiveStatus()) {
+            out.write("  Geometric Incidences:\n");
 
-          for (int j = 0; j < ((BemConstantElement) elem).getGeometricIncidences().size(); j++) {
-            out.write("  " + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
-                + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
-                + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ", "
-                + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getZ() + ")   ");
-            j++;
-            out.write(" \t" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
-                + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
-                + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ", "
-                + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getZ() + ")\n");
+            for (int j = 0; j < ((BemConstantElement) elem).getGeometricIncidences().size(); j++) {
+              out.write("  " + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ", "
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getZ() + ")   ");
+              j++;
+              out.write(" \t" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ", "
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getZ() + ")\n");
+            }
           }
 
-          out.write("\n  Discontinuity activated = >>>>>>>>>>>>>>>>>>>  "
+          out.write("  Discontinuity activated = >>>>>>>>>  "
               + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontActiveStatus()
-              + "  <<<<<<<<<<<<<<<<<<<<<<<<<<<<<< \n");
+              + "  <<<<<<<<<<<<<< \n");
 
-//          out.write("\n  Discontinuity bandwidth = "
-//              + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-//                  .getDiscontinuityBandwidth());
-
-          out.write("\n\n  Discontinuity normal dir = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontinuityNormalVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontinuityNormalVector().getElement(1)));
-          if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-            out.write(" \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                    .getDiscontinuityNormalVector().getElement(2)));
-          }
-
-          if (elem instanceof BemElementWithEmbeddedDiscont) {
-            out.write("\n\n  Initial discont. edge =");
-            for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
-              out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().get(j).getLabel());
-            }
-          } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-            out.write("\n\n  Initial discont. face =");
-            for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().size(); j++) {
-              out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().get(j).getLabel());
-            }
-          }
-
-          if (elem instanceof BemElementWithEmbeddedDiscont) {
-            out.write("\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getInitDiscontPos()));
-          }
           
-          if (elem instanceof BemElementWithEmbeddedDiscont) {
-            out.write("\n\n  Final discont. edge =");
-            for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().size(); j++) {
-              out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().get(j).getLabel());
+          if (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontActiveStatus()) {
+            
+//            out.write("\n  Discontinuity bandwidth = "
+//                + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityBandwidth());
+            
+            String divar = "";
+            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write("  Stress: " + "\t" + "S11" + "              " + "S22" + "              " + "S33" + "              " 
+                  + "S23" + "              " + "S13" + "              " + "S12" + "\n");
+              BemNode bn = (BemNode) elem.getIncidence().get(0).getNode();
+              if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
+                IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+                for (int ii = 0; ii < v.getSize(); ii++) {
+                  divar += fmt.format(v.getElement(ii)) + "   ";
+                }
+                out.write("          " + divar);
+              }
             }
-          } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-            out.write("\n\n  Final discont. face =");
-            for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().size(); j++) {
-              out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().get(j).getLabel());
-            }
-          }
-          
-          if (elem instanceof BemElementWithEmbeddedDiscont) {
-            out.write("\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getFinalDiscontPos()));
-          }
-              
-          if (elem instanceof BemElementWithEmbeddedDiscont) {
-            out.write("\n\n  Affected incidences =");
-            for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
-              out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
-            }  
-          } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-            out.write("\n\n  Affected incidences =");
-            for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
-              out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
-            }
-          }
+            
+            
+            
 
-          out.write("\n\n  Geometric Grad vector = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(1)));
-          if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-            out.write(" \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                .getGeometricGradientVector().getElement(2)));
-          }
-          
-          
-          out.write("\n\n  Displacement jump vector = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDisplacementJumpVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDisplacementJumpVector().getElement(1)));
-          if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-            out.write(" \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                .getDisplacementJumpVector().getElement(2))
-                + "\n");
-          }
+            out.write("\n  Discontinuity normal dir = "
+                + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDiscontinuityNormalVector().getElement(0))
+                + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDiscontinuityNormalVector().getElement(1)));
+            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write(" \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                      .getDiscontinuityNormalVector().getElement(2)));
+            }
 
+            if (elem instanceof BemElementWithEmbeddedDiscont) {
+              out.write("\n\n  Initial discont. edge =");
+              for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
+                out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().get(j).getLabel());
+              }
+            } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write("\n  Initial discont. face =");
+              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().size(); j++) {
+                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().get(j).getLabel());
+              }
+            }
+
+            if (elem instanceof BemElementWithEmbeddedDiscont) {
+              out.write("  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getInitDiscontPos()));
+            }
+            
+            if (elem instanceof BemElementWithEmbeddedDiscont) {
+              out.write("\n\n  Final discont. edge =");
+              for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().size(); j++) {
+                out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().get(j).getLabel());
+              }
+            } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write("\n  Final discont. face =");
+              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().size(); j++) {
+                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().get(j).getLabel());
+              }
+            }
+            
+            if (elem instanceof BemElementWithEmbeddedDiscont) {
+              out.write("\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getFinalDiscontPos()));
+            }
+                
+            if (elem instanceof BemElementWithEmbeddedDiscont) {
+              out.write("\n\n  Affected incidences =");
+              for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
+                out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
+              }  
+            } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write("\n  Affected incidences =");
+              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
+                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
+              }
+            }
+
+            out.write("\n  Geometric Grad vector = "
+                + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getGeometricGradientVector().getElement(0))
+                + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getGeometricGradientVector().getElement(1)));
+            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write(" \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getGeometricGradientVector().getElement(2)));
+            }
+            
+            out.write("\n  Displacement jump vector = "
+                + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDisplacementJumpVector().getElement(0))
+                + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDisplacementJumpVector().getElement(1)));
+            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write(" \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getDisplacementJumpVector().getElement(2))
+                  + "\n" + "  -----------------------------------------------------------------------------");
+            }
+            
+          } else {
+            
+            String divar = "";
+            
+            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write("  Stress: " + "\t" + "S11" + "              " + "S22" + "              " + "S33" + "              " 
+                  + "S23" + "              " + "S13" + "              " + "S12" + "\n");
+              BemNode bn = (BemNode) elem.getIncidence().get(0).getNode();
+              if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
+                IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+                for (int ii = 0; ii < v.getSize(); ii++) {
+                  divar += fmt.format(v.getElement(ii)) + "   ";
+                }
+                out.write("          " + divar);
+              }
+            }
+          }
         }
-
       }
 
-      out.write("\n----------------------------------------------------------------------------------------------\n\n");
+      //out.write("\n----------------------------------------------------------------------------------------------\n\n");
+      out.write("\n==================================================================================================================\n\n\n");
 
       out.close();
 

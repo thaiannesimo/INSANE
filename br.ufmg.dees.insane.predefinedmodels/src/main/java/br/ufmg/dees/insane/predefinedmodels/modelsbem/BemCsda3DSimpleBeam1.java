@@ -58,34 +58,34 @@ import java.util.ArrayList;
 public class BemCsda3DSimpleBeam1 extends BemModelInstance {
 
   private static double dE = 100.0;
-  private static double dNu = 0.0;
+  private static double dNu = 0.2;
   private static double ft = 1.0;         
   private static double gf = 0.02;
   private static double chLength = 400.0;
   
   // ----------------------------------------------
 
-  private static Double lengthx = 4.0;
+  private static Double lengthx = 6.0;
   private static Double lengthy = 1.0;
   private static Double lengthz = 1.0;
   private static double strip = 0.10;  // -- central strip width, relative to total lenght (0 < strip < 1)
 
-  private static Double[] dispCtrlParameters = new Double[] { 9., 2., -0.01 };
+  private static Double[] dispCtrlParameters = new Double[] { 9., 2., -0.5 };
   
   private static double[] matVonParams0 = new double[] { 2.0, +0.05 * dE};
 
   // ----------------------------------------------
 
-  private static boolean centralLoad = true; 
+  private static boolean centralLoad = false; 
   private static Double q1 = -100.0 / (strip * lengthx * lengthz);
 
-  private static boolean distributedLoad = false;
+  private static boolean distributedLoad = true;
   private static Double q2 = -1000.0 / (lengthx * lengthz);
   
   // ----------------------------------------------
 
-  private static int nunFactorlessElementsX = 2;
-  private static int nunFactorlessElementsY = 3;
+  private static int nunFactorlessElementsX = 1;
+  private static int nunFactorlessElementsY = 2;
   private static int nunFactorlessElementsZ = 2;
   private static int nunFactorlessElemAlongStrip = 1;
 
@@ -150,7 +150,7 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
     ArrayList<GeometryCorner> cornersGeometry = new ArrayList<GeometryCorner>();
 
     GeometryCorner vrb1 = new GeometryCorner("vrb1", Mesh.BPV_TTT, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * +lengthz));
-    GeometryCorner vlb1 = new GeometryCorner("vlb1", Mesh.BPV_FTF, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * -lengthz));
+    GeometryCorner vlb1 = new GeometryCorner("vlb1", Mesh.BPV_TTF, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * -lengthz));
     GeometryCorner vrt1 = new GeometryCorner("vrt1", Mesh.BPV_FFF, new IPoint3d(0.0, 0.5 * +lengthy, 0.5 * +lengthz));
     GeometryCorner vlt1 = new GeometryCorner("vlt1", Mesh.BPV_FFF, new IPoint3d(0.0, 0.5 * +lengthy, 0.5 * -lengthz));
 
@@ -422,13 +422,13 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
     }
   }
   
-  @Override
-  public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
-
-    BemModel model = mesh.get(0).getModel();
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * -lengthz), Mesh.BPV_TTT);
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * +lengthz), Mesh.BPV_TTT);
-    
-  }
+//  @Override
+//  public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
+//
+//    BemModel model = mesh.get(0).getModel();
+//    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * -lengthz), Mesh.BPV_TTT);
+//    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * +lengthz), Mesh.BPV_TTT);
+//    
+//  }
   
 }  // ======================================================================  end of class BemCsda3DSimpleBeam1

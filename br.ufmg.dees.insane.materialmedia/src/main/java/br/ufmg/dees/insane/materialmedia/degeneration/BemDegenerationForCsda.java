@@ -522,14 +522,6 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
               maxEingevaluePos = 2;
             }
 
-//            if (Math.abs(eigenvalues.getElement(1, 1)) > Math.abs(eigenvalues.getElement(0, 0)) 
-//                && Math.abs(eigenvalues.getElement(1, 1)) > Math.abs(eigenvalues.getElement(2, 2))) {
-//              maxEingevaluePos = 1;            
-//            } else if (Math.abs(eigenvalues.getElement(2, 2)) > Math.abs(eigenvalues.getElement(0, 0)) 
-//                && Math.abs(eigenvalues.getElement(2, 2)) > Math.abs(eigenvalues.getElement(1, 1))) {
-//              maxEingevaluePos = 2;
-//            }
-            
             IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
             firstPrincipalDir.setSize(am.getDominion());
             firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());

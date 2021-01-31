@@ -65,7 +65,7 @@ public class BEM_CSDA_ex00 extends BemModelInstance {
 
   private static Double l = 1.0;
   private static Double h = 1.0;
-  private static double w = 0.1;    //0.2 strip width
+  private static double w = 0.2;    //0.2 strip width
   private static double b = 0.2;
   private static double t = 1.0;
 
@@ -73,7 +73,7 @@ public class BEM_CSDA_ex00 extends BemModelInstance {
   private static int neH = 2;   // num elem borda vertical
   private static int neB = 1;
   private static int neW = 1;
-  private static int neHim = 24;   //4   núm células
+  private static int neHim = 5;   //4   núm células
 
   private static double q = 1.0;
 

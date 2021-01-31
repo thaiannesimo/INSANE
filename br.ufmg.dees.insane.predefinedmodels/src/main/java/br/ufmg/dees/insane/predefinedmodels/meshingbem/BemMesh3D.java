@@ -27,7 +27,9 @@
 package br.ufmg.dees.insane.predefinedmodels.meshingbem;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
@@ -37,8 +39,10 @@ import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType3;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.VolumeMeshing;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * BemMesh3D class.
@@ -101,7 +105,11 @@ public class BemMesh3D extends BemMesh {
     ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
     
     AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry);
+    
+    setEdgesTractionPrescriptonStatusToElementNodes(model, edgesGeometry);
+    setCornersTractionPrescriptonStatusToElementNodes(model, cornersGeometry);
 
+    
   }
 
   // --------------------------------------------------------------------- DOMAIN
@@ -183,7 +191,53 @@ public class BemMesh3D extends BemMesh {
     
   } //-- end of :     setListNodesToCorrepondentSurface ------------------------------------------
   
+
+  /**
+   * A method to set the prescribed statur of traction to element nodes that are corners of geometry.
+   * @param model A BemModel
+   * @param cornersGeometry An ArrayList of GeometryCorner
+   */
+  protected static void setCornersTractionPrescriptonStatusToElementNodes(BemModel model, ArrayList<GeometryCorner> cornersGeometry) {
+    for (int i = 0; i < model.getElementsList().size() ; i++) {
+      BemElement elem = (BemElement) model.getElementsList().get(i);
+      for (int j = 0; j < elem.getIncidence().size(); j++) {
+        HashMap<String, Object> hash = new HashMap<String, Object>();
+        for (int k = 0; k < cornersGeometry.size(); k++) {
+          if (elem.getIncidence().get(j).getPoint().equals(cornersGeometry.get(k).getPoint())) {
+            hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(cornersGeometry.get(k).displacementPrescribed()));
+            elem.getIncidence().get(j).setElementNodeValues(hash);
+          }
+        } //-- end for k (each corner of geometry)
+      }  //-- end for j (each node of the element)
+    }  //-- end for i  (each element of model)
+  } //-- end of :     setCornersTractionPrescriptonStatusToElementNodes --------------------------
   
-  
+
+  /**
+   * A method to set the prescribed status of traction to element nodes which belongs to an edge.
+   * @param model A BemModel
+   * @param edges An ArrayList of GeometryEdge
+   */
+  protected static void setEdgesTractionPrescriptonStatusToElementNodes(BemModel model, ArrayList<GeometryEdge> edges) {
+    
+    for (int i = 0; i < edges.size(); i++) {
+      GeometryEdge edge = edges.get(i); 
+      for (int j = 1; j < (edge.getNodesList().size() - 1); j++) {
+        BemNode node = (BemNode) edge.getNodesList().get(j);
+        for (int k = 0; k < model.getElementsList().size(); k++) {
+          BemElement elem = (BemElement) model.getElementsList().get(k);
+          for (int k2 = 0; k2 < elem.getIncidence().size(); k2++) {
+            HashMap<String, Object> hash = new HashMap<String, Object>();
+            if (elem.getIncidence().get(k2).getLabel().equals(node.getLabel())) {
+              hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(edge.displacementPrescribed()));
+              elem.getIncidence().get(k2).setElementNodeValues(hash);
+              
+            } //-- if  (element node is the edge node i)
+          } //-- end for k2  (each node of the element)
+        } //-- end for k  (each element of model)        
+      } //-- end for j  (each node of the edge, excludind first and last, which are corner points)
+    }  //-- end for i  (each edge of geometry)
+  } //-- end of :     setEdgesTractionPrescriptonStatusToElementNodes -----------------------------  
+
   
 }  // ====================================================================== end of class: BemMesh3D

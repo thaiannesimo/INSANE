@@ -2351,7 +2351,7 @@ public class IMatrix implements Serializable, Cloneable {
    */
   public final IMatrix inverse3x3() {
     
-    if (this.numRow != 3 || this.numCol!= 3) {
+    if (this.numRow != 3 || this.numCol != 3) {
       throw (new MismatchedSizeException("IMatrix.inverse3x3() demands a matrix 3 x 3."));
     }
     IMatrix inv = new IMatrix(3, 3);

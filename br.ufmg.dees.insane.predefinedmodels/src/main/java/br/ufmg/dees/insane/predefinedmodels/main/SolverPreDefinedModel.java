@@ -57,7 +57,7 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;      // *
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;      // **
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
