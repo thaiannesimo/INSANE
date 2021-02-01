@@ -26,10 +26,7 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.ListIterator;
-
+import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInZ;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.DiscreteCrackModel;
@@ -38,11 +35,17 @@ import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.ListIterator;
 
 
 
@@ -120,6 +123,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
                // elements that contain the reference node
                Element currentElm = referenceElementListIterator.next();
                IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
+              //calculating the barycenter in the local system
+               barycenter = this.localBarycenter(barycenter);
                //the elements which are on the left of the reference node do not suffer modifications
                //the elements which are on the left now has a new node in his incidence that replaces the reference node
                  if(barycenter.getX() > referenceNode.getX()) { 
@@ -129,8 +134,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
                    nodeDuplicated = true;
                    ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
                    newElementNode = this.duplicator(currentNode);
-                   /*System.out.println("Reference node - Label: " + currentNode.getLabel() + "; Code: " +  currentNode.getNode());
-                   System.out.println("New node - Label: " +  newElementNode.getLabel() + "; Code: " + newElementNode.getNode());*/
+                   System.out.println("Reference node - Label: " + currentNode.getLabel() + "; Code: " +  currentNode.getNode());
+                   System.out.println("New node - Label: " +  newElementNode.getLabel() + "; Code: " + newElementNode.getNode());
                    //updating incidence
                    currentElm.getIncidence().set(i, newElementNode);
                    //setting global indexes
@@ -156,6 +161,25 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     this.removingFreeElements();
   }
 
+  /** This method informs the barycenter of an element in the crack local system
+   * @param barycenter
+   * @return
+   */
+  public IPoint3d localBarycenter(IPoint3d barycenter) {
+    IVector barycenterVector = new IVector(4);
+    barycenterVector.setElement(0, barycenter.getX());
+    barycenterVector.setElement(1, barycenter.getY());
+    barycenterVector.setElement(2, barycenter.getZ());
+    barycenterVector.setElement(3, 1.0);
+    RotationInZ rotZ = new RotationInZ(0);
+    IMatrix matrixRotZ = rotZ.getMatrix(); //pq é 4x4 e não 3x3?
+    barycenterVector = matrixRotZ.mul(barycenterVector);
+    barycenter.setX(barycenterVector.getElement(0));
+    barycenter.setY(barycenterVector.getElement(1));
+    barycenter.setZ(barycenterVector.getElement(2));
+    return barycenter;
+  }
+  
   /**
    * This method is responsible to duplicate an ElementNode
    */
