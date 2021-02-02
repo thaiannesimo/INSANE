@@ -33,9 +33,9 @@ public class FemAssemblerSparseDiscreteCrack extends FemAssemblerSparse {
   private static final long serialVersionUID = 1L;
 
   public void update() throws Exception {
-    super.update();
     this.numberEquations();
     this.setSparseDs();
+    super.update();
   }
   
 }
