@@ -42,7 +42,7 @@ public class BooleanPointValues extends PointValues implements Serializable, Clo
 
   private static final long serialVersionUID = 1L;
 
-  private final ArrayList<Boolean> booleanPointValue;
+  private ArrayList<Boolean> booleanPointValue;
 
   /**
    * Constructs a BooleanPointValue.
@@ -125,9 +125,10 @@ public class BooleanPointValues extends PointValues implements Serializable, Clo
   
   @Override
   public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
-    for (int i = 0; i < booleanPointValue.size(); i++) {
-      this.booleanPointValue.set(i, bpv.get(i));
-    }
+    this.booleanPointValue =  bpv;
+//    for (int i = 0; i < bpv.size(); i++) {
+//      this.booleanPointValue.set(i, bpv.get(i));
+//    }
   }
 
   @Override
