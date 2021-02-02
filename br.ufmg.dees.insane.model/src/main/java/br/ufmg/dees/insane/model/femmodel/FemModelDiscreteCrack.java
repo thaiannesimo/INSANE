@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
@@ -121,7 +122,7 @@ public class FemModelDiscreteCrack extends FemModel {
               nodalCloud.remove(index);
               this.add(newnode.getNode());
             } else if (cx < node.getX()) {
-              newNodalCloud.remove(index);
+              //newNodalCloud.remove(index);
             }
           }
         }
@@ -135,25 +136,37 @@ public class FemModelDiscreteCrack extends FemModel {
 
     IPoint3d coords = (IPoint3d) node.getNode().getPoint().clone();
     // clonar o nó dentro de elemento node
-    Node newnode1 = node.getNode();
+    
     Node newnode = new Node();
-    newnode.setLabel(newlabel);
     newnode.setPoint(coords);
-    newnode.setNodeValues((HashMap<String, Object>) node.getNode().getNodeValues().clone());
+    newnode.setLabel(newlabel);
+       
+    //newnode.setNodeValues(Node.PRE_STATE_VARIABLE, node.getNode().getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE).getDoublePointValue().clone());
+    //newnode.setNodeValues(Node.DOF_LABELS, node.getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue().clone());
+    //newnode.setNodeValues(Node.COEFFICIENTS_C, node.getNode().getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue().clone());
+    //newnode.setNodeValues(Node.DERIVED_STATE_VARIABLE, node.getNode().getNodeValues(Node.DERIVED_STATE_VARIABLE).getDoublePointValue().clone());
+    //newnode.setNodeValues(Node.CLOUD, node.getNodeValues(Node.CLOUD).clone());
+    //newnode.setNodeValues(Node.DUAL_VARIABLE, node.getNode().getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue().clone());
+    //newnode.setNodeValues(Node.EQUATIONS, node.getNode().getNodeValues(Node.EQUATIONS).getIntPointValue().clone());
+    //newnode.setNodeValues(Node.STATE_VARIABLE, node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().clone());
+    //newnode.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, node.getNode().getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).getDoublePointValue().clone());
+    //newnode.setNodeValues(Node.RESTRAINTS, node.getNode().getNodeValues(Node.RESTRAINTS).getBooleanPointValue().clone());
+    //newnode.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, node.getNode().getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue().clone());
 
+    
     ElementNode newElmnode = new ElementNode();
     newElmnode.setNode(newnode);
     newElmnode.setPoint(coords);
     newElmnode.setLabel(newlabel);
-
-    // Estas variaveis também devem ser clonadas
+    
     newElmnode.setDofLables((StringPointValues) node.getDofLables().clone());
     newElmnode.setGlobalDofIndexes((IntPointValues) node.getGlobalDofIndexes().clone());
-
+    //newElmnode.setElementNodeValues(Node.NODAL_DEGENERATION, node.getElementNodeValues(Node.NODAL_DEGENERATION).clone());
+    
     if (node.getAngle() != 0.0) {
       newElmnode.setAngle(node.getAngle());
     }
-    newElmnode.setElementNodeValues((HashMap<String, Object>) node.getElementNodeValues().clone());
+    
     return newElmnode;
   }
 
