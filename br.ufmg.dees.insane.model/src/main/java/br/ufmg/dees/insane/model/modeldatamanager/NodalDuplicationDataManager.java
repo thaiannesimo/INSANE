@@ -27,7 +27,9 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInZ;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.DiscreteCrackModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -171,7 +173,21 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     barycenterVector.setElement(1, barycenter.getY());
     barycenterVector.setElement(2, barycenter.getZ());
     barycenterVector.setElement(3, 1.0);
-    RotationInZ rotZ = new RotationInZ(0);
+    double angle = 0.0;
+    if(this.getModel().getConstitutiveModelsList().get(0).getLabel().equals("UcmSlfDamageStggPhaseFieldDeBorstPfMiehe")) {
+      UnifiedConstitutiveModel cm = ((UnifiedConstitutiveModel) this.getModel().getConstitutiveModelsList().get(0));
+      SlfoCmSoDamageDeBorstFilter filter = (SlfoCmSoDamageDeBorstFilter) cm.getFilter();
+      angle = filter.getAngle();
+      if(angle != 0.0) {
+        System.out.println("angle = " + angle);
+      }
+      /*IMatrix trans = (IMatrix) filter.getFilterValues(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX); 
+      angle = trans.getElement(0, 0);
+      angle = Math.abs(Math.sqrt(angle));
+      angle = Math.acos(angle);
+      angle = Math.toDegrees(angle);*/
+    }
+    RotationInZ rotZ = new RotationInZ(angle);
     IMatrix matrixRotZ = rotZ.getMatrix(); //pq é 4x4 e não 3x3?
     barycenterVector = matrixRotZ.mul(barycenterVector);
     barycenter.setX(barycenterVector.getElement(0));
