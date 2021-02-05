@@ -63,8 +63,8 @@ public class Global3dToLocalPlaneCoordinates {
 		 * Check for special cases. 
 		 * 1. vz = (0 0 1) => vx = (1 0 0), vy = (0 1 0)
 		 * 2. vz = (0 0 -1) => vx = (1 0 0), vy = (0 -1 0)
-		 * 3. vz = (0 a b) => vx = (1 0 0), vy = (0 -b a)
-		 * 4. vz = (a 0 b) => vx = (0 1 0), vy = (b 0 -a)
+		 * 3. vz = (0 a b) => vx = (1 0 0), vy = (0 b -a)
+		 * 4. vz = (a 0 b) => vx = (0 1 0), vy = (-b 0 a)
 		 * 5. Otherwise vx and vy are calculated with the general expressions
 		 */
 		IVector vx = new IVector(3);
@@ -84,13 +84,13 @@ public class Global3dToLocalPlaneCoordinates {
 		} else if (Math.abs(vz.getElement(0)) <= toll 
 				&& Math.abs(vz.getElement(1)) > toll) {//3
 			double[] vxArray = {1.0, 0.0, 0.0};
-			double[] vyArray = {0.0, -vz.getElement(2), vz.getElement(1)};
+			double[] vyArray = {0.0, vz.getElement(2), -vz.getElement(1)};
 			vx.set(vxArray);
 			vy.set(vyArray);
 		} else if (Math.abs(vz.getElement(0)) > toll 
 				&& Math.abs(vz.getElement(1)) <= toll) {//4
 			double[] vxArray = {0.0, 1.0, 0.0};
-    		double[] vyArray = {vz.getElement(2), 0.0, -vz.getElement(0)};
+    		double[] vyArray = {-vz.getElement(2), 0.0, vz.getElement(0)};
     		vx.set(vxArray);
     		vy.set(vyArray);
 		} else {
