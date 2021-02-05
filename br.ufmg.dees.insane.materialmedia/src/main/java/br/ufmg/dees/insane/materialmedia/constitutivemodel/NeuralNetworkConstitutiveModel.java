@@ -49,6 +49,14 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
   public static final String dStrains = "dStrains";
 
   public static final String dStresses = "dStresses";
+  
+  public static final String stepCount = "stepCount";
+  
+  public static final String iterationCount = "iterationCount";
+  
+  public int step = 0;
+  
+  public int iteration = 0;
 
   public NeuralNetworkConstitutiveModel() {
   }
@@ -56,10 +64,6 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 
     this.check(am, mat);
-
-    // Setar em cada vetor o HashMap
-
-    IMatrix aux = am.getDualInternalVariablesOperator(mat.getPs());
     
     //Calculation of the strain incremental vector
 
@@ -69,17 +73,36 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
     dStrains.setElement(0, ((IVector) cv.get(NeuralNetworkConstitutiveModel.IVAR)).getElement(1) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(1));
     dStrains.setElement(0, ((IVector) cv.get(NeuralNetworkConstitutiveModel.IVAR)).getElement(2) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(2));
     
+    IMatrix aux = am.getDualInternalVariablesOperator(mat.getPs());
+    
+    IMatrix cij = new IMatrix(6, 6);
+    
+    String analysisModel;
+    analysisModel = am.getLabel();
+    
+    if (step==0 & iteration ==0)
+      
     // Inicializando a matriz constitutiva tangente
+      if (analysisModel.equals("PlaneStress")) {
+        
+        double k;
 
-    IMatrix Cij = new IMatrix(6, 6);
+        cij.setElement(0, 0, 0);
+        cij.setElement(0, 1, 0);
+        cij.setElement(0, 2, 0);
+        cij.setElement(1, 0, 0);
+        cij.setElement(1, 1, 0);
+        cij.setElement(1, 2, 0);
+        cij.setElement(2, 0, 0);
+        cij.setElement(2, 1, 0);
+        cij.setElement(2, 2, 0);
 
-    for (int i = 0; i < aux.getNumRow(); i++) {
-
-      for (int j = 0; j < aux.getNumCol(); j++) {
-
+      } else if (analysisModel.equals("PlaneStrain")) {
+        
       }
 
-    }
+    
+    else {
 
     // Loop para montar o vetor Cj da matriz Cij
 
@@ -100,7 +123,7 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
       elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(1));
       elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(2));
 
-      IVector Cj = new IVector(3);
+      IVector cj = new IVector(3);
 
       IVector dStresses = new IVector(3);
 
@@ -108,30 +131,32 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
         if (i == j) { // delta de kronecker
 
-          Cj.setElement(j, 1 * dStrains.getElement(j));
+          cj.setElement(j, 1 * dStrains.getElement(j));
 
         } else if (i != j) {
 
-          Cj.setElement(j, 0 * dStrains.getElement(j));
+          cj.setElement(j, 0 * dStrains.getElement(j));
 
         }
 
-        elementVariables.add(Cj.getElement(0));
-        elementVariables.add(Cj.getElement(1));
-        elementVariables.add(Cj.getElement(2));
+        elementVariables.add(cj.getElement(0));
+        elementVariables.add(cj.getElement(1));
+        elementVariables.add(cj.getElement(2));
 
         // Chamar a rede neural
         // Retornar um vetor com os acréscimos de tensão no vetor dStresses
 
-        Cij.setElement(0, i, dStresses.getElement(0) / dStrains.getElement(i));
-        Cij.setElement(1, i, dStresses.getElement(1) / dStrains.getElement(i));
-        Cij.setElement(2, i, dStresses.getElement(2) / dStrains.getElement(i));
+        cij.setElement(0, i, dStresses.getElement(0) / dStrains.getElement(i));
+        cij.setElement(1, i, dStresses.getElement(1) / dStrains.getElement(i));
+        cij.setElement(2, i, dStresses.getElement(2) / dStrains.getElement(i));
 
       }
 
     }
-
-    return Cij;
+    
+    }
+    
+    return cij;
 
   }
 
@@ -152,7 +177,6 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 
-    IVector stresses = new IVector(3);
     IVector dStresses = new IVector(3);
 
     ArrayList<Double> elementVariables = new ArrayList<Double>();
@@ -183,6 +207,8 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
     // Chamar a rede neural
     // Retornar um vetor com os acréscimos de tensão no vetor dStresses
     
+    IVector stresses = new IVector(3);
+    
     for (int i = 0; i < stresses.getSize(); i++) {
 
       stresses.setElement(i, dStresses.getElement(i) - ((IVector) cv.get(NeuralNetworkConstitutiveModel.DIVAR)).getElement(i));
@@ -190,6 +216,20 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
     }
     
     return stresses;
+  }
+  
+  @Override
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+
+    setStep(0);
+    setIteration(0);
+    cv.put(DIVAR, new IVector(am.getNumberOfInternalVariables()));
+    cv.put(IVAR, new IVector(am.getNumberOfInternalVariables()));
+    previous.put(lStresses, new IVector(am.getNumberOfInternalVariables()));
+    previous.put(lStrains, new IVector(am.getNumberOfInternalVariables()));
+    previous.put(pStresses, new IVector(am.getNumberOfInternalVariables()));
+    previous.put(pStrains, new IVector(am.getNumberOfInternalVariables()));
+
   }
 
   /**
@@ -203,11 +243,16 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 
+    step++;
+    
     previous.put(NeuralNetworkConstitutiveModel.pStresses, cv.get(NeuralNetworkConstitutiveModel.lStresses));
     previous.put(NeuralNetworkConstitutiveModel.pStrains, cv.get(NeuralNetworkConstitutiveModel.lStrains));
     previous.put(NeuralNetworkConstitutiveModel.lStresses, cv.get(NeuralNetworkConstitutiveModel.DIVAR));
     previous.put(NeuralNetworkConstitutiveModel.lStrains, cv.get(NeuralNetworkConstitutiveModel.IVAR));
-
+    
+    setStep(step);
+    setIteration(0);
+    
   }
 
   @Override
@@ -238,17 +283,6 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
     return 1;
   }
 
-  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-
-    cv.put(DIVAR, 0.0);
-    cv.put(IVAR, 0.0);
-    previous.put(lStresses, 0.0);
-    previous.put(lStrains, 0.0);
-    previous.put(pStresses, 0.0);
-    previous.put(pStrains, 0.0);
-
-  }
-
   /**
    * Checks the AnalysisModel and Material of the constitutiveModel owner, and
    * throws the exception, if necessary.
@@ -271,5 +305,23 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
       throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
     }
   }
+  
+  public int getStep() {
+    return step;
+  }
+  
+  public void setStep(int step) {
+    this.step = step;
+  }
+  
+  public int getIteration() {
+    return iteration;
+  }
+  
+  public void setIteration(int iteration) {
+    this.iteration = iteration;
+    
+  }
+
 
 }
