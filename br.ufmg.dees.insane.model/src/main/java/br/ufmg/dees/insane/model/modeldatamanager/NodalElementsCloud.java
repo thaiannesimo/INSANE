@@ -41,12 +41,12 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Livia Ramos Santos Pereira
  * @since November 2020 
  */
-public class ElementsOfaNodeDataManager extends ModelDataManager {
+public class NodalElementsCloud extends ModelDataManager {
 
   /**
    * The constructor of this class.
    */
-  public ElementsOfaNodeDataManager() {
+  public NodalElementsCloud() {
 
   }
 
@@ -54,7 +54,7 @@ public class ElementsOfaNodeDataManager extends ModelDataManager {
    * The constructor of this class.
    * @param model fem model.
    */
-  public ElementsOfaNodeDataManager(FemModel model) {
+  public NodalElementsCloud(FemModel model) {
     this.setModel(model);
   }
 

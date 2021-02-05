@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.model.femmodel;
 
-import br.ufmg.dees.insane.model.modeldatamanager.ElementsOfaNodeDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.NodalElementsCloud;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalDuplicationDataManager;
 
 import java.io.Serializable;
@@ -45,7 +45,7 @@ public class DiscreteCrackFemModel extends FemModel implements DiscreteCrackMode
   /**
    * Data manager that informs which elements belong to which nodes;
    */
-  private ElementsOfaNodeDataManager elementCloud;
+  private NodalElementsCloud elementCloud;
   
   /**
    * Data manager that informs if the current node must be duplicated;
@@ -72,7 +72,7 @@ private int crackCriterion;
     // initializing the model
     super.init();
     // initializing the elements of a node data manager
-    elementCloud = new ElementsOfaNodeDataManager(this);
+    elementCloud = new NodalElementsCloud(this);
     this.setElementCloud(elementCloud);
     //initializing the nodal duplication data manager
     nodalDuplication = new NodalDuplicationDataManager(this);//colocar no init
@@ -87,11 +87,11 @@ private int crackCriterion;
     this.getNodalDuplication().compute();   
   }
 
-public ElementsOfaNodeDataManager getElementCloud() {
+public NodalElementsCloud getElementCloud() {
 	return elementCloud;
 }
 
-public void setElementCloud(ElementsOfaNodeDataManager elementCloud) {
+public void setElementCloud(NodalElementsCloud elementCloud) {
 	this.elementCloud = elementCloud;
 }
 
