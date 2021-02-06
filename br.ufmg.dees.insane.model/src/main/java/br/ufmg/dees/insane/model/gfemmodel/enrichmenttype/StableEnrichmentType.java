@@ -34,11 +34,9 @@ public class StableEnrichmentType extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
-      ElementNode currentNode, Element element) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element element) {
 
-    ArrayList<ArrayList<Double>> originalMultipliers = this.enrich.getEnrichmentMultipliers(naturalCoordsInGlobalCoords,
-        currentNode, element);
+    ArrayList<ArrayList<Double>> originalMultipliers = this.enrich.getEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, element);
 
     // GMF
     GFemElement elementSon = (GFemElement) element;
@@ -57,8 +55,7 @@ public class StableEnrichmentType extends EnrichmentType {
     if (((GFemElement) elementSon).isStep3()) {
 
       IVector nCgC = naturalCoordsInGlobalCoords;
-      double[] natCoordInGlobalElement = element
-          .getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+      double[] natCoordInGlobalElement = element.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
       originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
     }
 
@@ -113,9 +110,14 @@ public class StableEnrichmentType extends EnrichmentType {
 
       // GMF
       if (this.enrich instanceof GlobalLocalEnrichment) {
-
         Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
-        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+
+        if (currentNodeNew.getNode().getMultSGFEM().isEmpty()) {
+          multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+          currentNodeNew.getNode().setMultSGFEM(multipliersNew);
+        } else {
+          multipliersNew = currentNodeNew.getNode().getMultSGFEM();
+        }
 
       } else {
 
@@ -217,11 +219,9 @@ public class StableEnrichmentType extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] integPoint, ElementNode currentNode, Element element) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element element) {
 
-    ArrayList<ArrayList<Double>> originalXDerived = this.enrich
-        .getXDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, element);
+    ArrayList<ArrayList<Double>> originalXDerived = this.enrich.getXDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, element);
 
     // GMF
     GFemElement elementSon = (GFemElement) element;
@@ -238,8 +238,7 @@ public class StableEnrichmentType extends EnrichmentType {
     // GMF
     if (((GFemElement) elementSon).isStep3()) {
       IVector nCgC = naturalCoordsInGlobalCoords;
-      double[] natCoordInGlobalElement = element
-          .getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+      double[] natCoordInGlobalElement = element.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
       derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
     }
 
@@ -286,32 +285,22 @@ public class StableEnrichmentType extends EnrichmentType {
         j1.transpose();
         j1.setScale(1.0 / jacobian.determinantLu());
       } else if (problemDimension == 3) {
-        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
-        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
-        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
+        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
         j1.transpose();
         j1.setScale((1.0 / (jacobian.determinantLu())));
       }
     } else {
       j1 = new IMatrix(1, 1);
-      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0)
-          + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
+      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0) + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
 
       problemDimension = 1;
     }
@@ -333,7 +322,7 @@ public class StableEnrichmentType extends EnrichmentType {
       xDerivedShape2.add(0.0);
     }
     for (int i = 0; i < originalXDerived3.size(); i++) {
-//      xDerivedShape3.add(0.0);
+      // xDerivedShape3.add(0.0);
     }
 
     // Gradient of the piecewise linear/bi-linear FE interpolant
@@ -354,8 +343,8 @@ public class StableEnrichmentType extends EnrichmentType {
       // GMF
       if (this.enrich instanceof GlobalLocalEnrichment) {
 
-        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
-        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+
+          multipliersNew = currentNodeNew.getNode().getMultSGFEM();
 
       } else {
 
@@ -457,11 +446,9 @@ public class StableEnrichmentType extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] integPoint, ElementNode currentNode, Element element) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element element) {
 
-    ArrayList<ArrayList<Double>> originalYDerived = this.enrich
-        .getYDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, element);
+    ArrayList<ArrayList<Double>> originalYDerived = this.enrich.getYDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, element);
 
     // GMF
     GFemElement elementSon = (GFemElement) element;
@@ -478,8 +465,7 @@ public class StableEnrichmentType extends EnrichmentType {
     // GMF
     if (((GFemElement) elementSon).isStep3()) {
       IVector nCgC = naturalCoordsInGlobalCoords;
-      double[] natCoordInGlobalElement = element
-          .getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+      double[] natCoordInGlobalElement = element.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
       derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
     }
 
@@ -521,32 +507,22 @@ public class StableEnrichmentType extends EnrichmentType {
         j1.transpose();
         j1.setScale(1.0 / jacobian.determinantLu());
       } else if (problemDimension == 3) {
-        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
-        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
-        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
+        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
         j1.transpose();
         j1.setScale((1.0 / (jacobian.determinantLu())));
       }
     } else {
       j1 = new IMatrix(1, 1);
-      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0)
-          + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
+      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0) + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
 
       problemDimension = 1;
     }
@@ -589,8 +565,7 @@ public class StableEnrichmentType extends EnrichmentType {
       // GMF
       if (this.enrich instanceof GlobalLocalEnrichment) {
 
-        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
-        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+        multipliersNew = currentNodeNew.getNode().getMultSGFEM();
 
       } else {
         multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
@@ -678,11 +653,9 @@ public class StableEnrichmentType extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] integPoint, ElementNode currentNode, Element element) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element element) {
 
-    ArrayList<ArrayList<Double>> originalZDerived = this.enrich
-        .getZDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, element);
+    ArrayList<ArrayList<Double>> originalZDerived = this.enrich.getZDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, element);
 
     // GMF
     GFemElement elementSon = (GFemElement) element;
@@ -699,8 +672,7 @@ public class StableEnrichmentType extends EnrichmentType {
     // GMF
     if (((GFemElement) elementSon).isStep3()) {
       IVector nCgC = naturalCoordsInGlobalCoords;
-      double[] natCoordInGlobalElement = element
-          .getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+      double[] natCoordInGlobalElement = element.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
       derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
     }
 
@@ -731,32 +703,22 @@ public class StableEnrichmentType extends EnrichmentType {
     // inverse of jacobian
     if (jacobianNumRows == jacobianNumCol) {
       if (problemDimension == 3) {
-        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
-        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
-        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
+        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
         j1.transpose();
         j1.setScale((1.0 / (jacobian.determinantLu())));
       }
     } else {
       j1 = new IMatrix(1, 1);
-      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0)
-          + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
+      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0) + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
 
       problemDimension = 1;
     }
@@ -871,9 +833,7 @@ public class StableEnrichmentType extends EnrichmentType {
    * the global node.
    * 
    * @author Gabriela Fonseca
-   * 
    * @param globalNodeCoords The coordinates of the global node.
-   * 
    * @return A local element.
    */
   public Element getLocalElement(IPoint3d globalNodeCoords) {
@@ -922,8 +882,7 @@ public class StableEnrichmentType extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element element) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
     return null;
   }
@@ -953,22 +912,19 @@ public class StableEnrichmentType extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
@@ -998,29 +954,25 @@ public class StableEnrichmentType extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
-      Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode, Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
   }
@@ -1079,29 +1031,25 @@ public class StableEnrichmentType extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
     // TODO Auto-generated method stub
     return null;
   }

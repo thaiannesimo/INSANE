@@ -184,6 +184,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected int mode;
 
   protected boolean removeCrackFunctionsEnrGlProblem;
+  
+  protected boolean writeOutputFile;
 
   // END GMF - Crack Propagation
 
@@ -886,6 +888,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setRemoveCrackFunctionsEnrGlProblem(boolean removeCrackFunctionsEnrGlProblem) {
     this.removeCrackFunctionsEnrGlProblem = removeCrackFunctionsEnrGlProblem;
+  }
+
+  public boolean isWriteOutputFile() {
+    return writeOutputFile;
+  }
+
+  public void setWriteOutputFile(boolean writeOutputFile) {
+    this.writeOutputFile = writeOutputFile;
   }
 
 

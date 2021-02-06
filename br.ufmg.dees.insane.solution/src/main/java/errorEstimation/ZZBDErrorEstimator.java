@@ -20,6 +20,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
@@ -46,7 +47,6 @@ import java.util.TreeSet;
  */
 /**
  * @author Gabriela Fonseca
- *
  */
 public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
@@ -162,6 +162,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   /**
    * Erases the degrees of freedom associated to the error calculation.
+   * 
    * @author Gabriela Fonseca
    */
   public void clearErrorDOFSEnrichedGlobalProblem() {
@@ -276,10 +277,10 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       double e = this.getEnergyNormError((GFemElement) element);
 
-      // Printing the error in each element:
-      // System.out.println("Estimated Error in element " + element.getLabel() +
-      // " = "
-      // + e);
+////       Printing the error in each element:
+//       System.out.println("Estimated Error in element " + element.getLabel() +
+//       " = "
+//       + e);
 
       double e2 = Math.pow(e, 2);
 
@@ -391,6 +392,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double energyNormError = Math.sqrt(energyError);
 
     element.setElementValues(GFemElement.ERROR_ZZBD, energyNormError);
+
+   DoublePointValues aux = new DoublePointValues();
+    
+    aux.addDoublePointValue(0, energyNormError);
+
+    for (ElementNode n : element.getIncidence()) {
+      n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM, aux);
+    }
 
     return energyNormError;
   }

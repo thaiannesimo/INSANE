@@ -87,10 +87,10 @@ public class LocalProblemParser {
    */
   public static GFemModel translateMeshToModel(HalfEdgeDataStructure localHeds, String localLabel, AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
       Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination, ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter,
-      double penaltyParameter, boolean isKappaCalculation, boolean lins2019) {
+      boolean isKappaCalculation, boolean lins2019) {
 
-    GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration, localConstitutiveModel, localEnrichmentsList, kappaParameter,
-        penaltyParameter, lins2019);
+    GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration, localConstitutiveModel, localEnrichmentsList, kappaParameter, lins2019,
+        isKappaCalculation);
 
     localModel.setLabel(localLabel);
 
@@ -105,10 +105,6 @@ public class LocalProblemParser {
     localModel.add(localDegeneration);
 
     localModel.add(localConstitutiveModel);
-
-    localModel.setKappaParameter(kappaParameter);
-
-    localModel.setPenaltyParameter(penaltyParameter);
 
     localModel.setKappaCalculation(isKappaCalculation);
 
@@ -152,7 +148,7 @@ public class LocalProblemParser {
    * @return A local Model.
    */
   public static GFemModel fillNodesAndElementsList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Degeneration localDegeneration,
-      ConstitutiveModel localConstitutiveModel, ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter, boolean lins2019) {
+      ConstitutiveModel localConstitutiveModel, ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, boolean lins2019, Boolean isKappaCalculation) {
 
     GFemModel localModel = new GFemModel();
 
@@ -319,8 +315,10 @@ public class LocalProblemParser {
       element.setMyProblemDriver(localProblemDriver);
       element.setConstitutiveModel(localConstitutiveModel);
       element.addDegeneration(localDegeneration);
-      element.setElementValues(GFemElement.KAPPA_PARAMETER, kappaParameter);
-      element.setElementValues(GFemElement.PENALTY_PARAMETER, penaltyParameter);
+
+//      if (!isKappaCalculation) {
+//        element.setElementValues(GFemElement.KAPPA_PARAMETER, kappaParameter);
+//      }
 
       incidence.clear();
       HalfEdge halfEdge;
@@ -362,50 +360,45 @@ public class LocalProblemParser {
             if (cont == 0) {
               point1 = n;
               cont++;
-            } 
-            else  {
+            } else {
               point2 = n;
-//              System.out.println("Elemento: " + element.getLabel() + " point1: " + point1.getX() + ", " + point1.getY() + "   point2: " + point2.getX() + ", " + point2.getY());
               boundaryElement = true;
               break;
-              
 
             }
 
           }
 
-          
         }
-        
-        if(boundaryElement) {
 
-        DoublePointValues dpv = new DoublePointValues();
-        dpv.addDoublePointValue(0, 0.0);
-        dpv.addDoublePointValue(1, 0.0);
+        if (boundaryElement) {
 
-        PointLoad pLoad1 = new PointLoad();
-        pLoad1.setCoord(point1);
-        pLoad1.addLoad(dpv);
+          DoublePointValues dpv = new DoublePointValues();
+          dpv.addDoublePointValue(0, 0.0);
+          dpv.addDoublePointValue(1, 0.0);
 
-        PointLoad pLoad2 = new PointLoad();
-        pLoad2.setCoord(point2);
-        pLoad2.addLoad(dpv);
+          PointLoad pLoad1 = new PointLoad();
+          pLoad1.setCoord(point1);
+          pLoad1.addLoad(dpv);
 
-        ArrayList<ElementLoad> dualVariables = new ArrayList<ElementLoad>();
+          PointLoad pLoad2 = new PointLoad();
+          pLoad2.setCoord(point2);
+          pLoad2.addLoad(dpv);
 
-        ElementLineLoad elLoad = new ElementLineLoad();
-        elLoad.setFunction(new L2());
-        elLoad.add(pLoad1);
-        elLoad.add(pLoad2);
+          ArrayList<ElementLoad> dualVariables = new ArrayList<ElementLoad>();
 
-        dualVariables.add(elLoad);
+          ElementLineLoad elLoad = new ElementLineLoad();
+          elLoad.setFunction(new L2());
+          elLoad.add(pLoad1);
+          elLoad.add(pLoad2);
 
-        element.setElementValues(Element.LINE_DUAL_VARIABLE, dualVariables);
-        int[] integrationOrderCrack = { 8, 8, 0 };
-        ((ParametricElement) element).setIntegrationOrder(integrationOrderCrack);
+          dualVariables.add(elLoad);
+
+          element.setElementValues(Element.LINE_DUAL_VARIABLE, dualVariables);
+          int[] integrationOrderCrack = { 8, 8, 0 };
+          ((ParametricElement) element).setIntegrationOrder(integrationOrderCrack);
         }
-        
-       
+
       }
 
       // Parametric Element inside GFemElement

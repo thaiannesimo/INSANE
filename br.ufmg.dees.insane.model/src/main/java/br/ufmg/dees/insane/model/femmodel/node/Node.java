@@ -202,6 +202,14 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * sigma_xy)//GMF
    */
   public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
+  
+  public ArrayList<ArrayList<Double>>  multSGFEM = new ArrayList<ArrayList<Double>>();
+  
+  
+  public ArrayList<ArrayList<Double>>  xDevmultSGFEM;
+  
+  public ArrayList<ArrayList<Double>>  yDevmultSGFEM;
+
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -690,6 +698,31 @@ public class Node extends IPoint3d implements java.io.Serializable {
    */
   private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
     stream.defaultReadObject();
+  }
+
+  public ArrayList<ArrayList<Double>> getMultSGFEM() {
+    return multSGFEM;
+  }
+
+  public void setMultSGFEM(ArrayList<ArrayList<Double>> multSGFEM_x) {
+    this.multSGFEM = multSGFEM_x;
+  }
+
+
+  public ArrayList<ArrayList<Double>> getxDevmultSGFEM() {
+    return xDevmultSGFEM;
+  }
+
+  public void setxDevmultSGFEM(ArrayList<ArrayList<Double>> xDevmultSGFEM) {
+    this.xDevmultSGFEM = xDevmultSGFEM;
+  }
+
+  public ArrayList<ArrayList<Double>> getyDevmultSGFEM() {
+    return yDevmultSGFEM;
+  }
+
+  public void setyDevmultSGFEM(ArrayList<ArrayList<Double>> yDevmultSGFEM) {
+    this.yDevmultSGFEM = yDevmultSGFEM;
   }
 
 }

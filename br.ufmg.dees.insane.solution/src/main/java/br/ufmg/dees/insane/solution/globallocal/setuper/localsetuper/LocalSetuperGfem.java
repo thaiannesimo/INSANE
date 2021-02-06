@@ -65,8 +65,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     GFemModel localModel = LocalProblemParser.translateMeshToModel(localProblemHeds, simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
         simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
-        simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaParameter(), simulationManager.getPenaltyParameter(),
-        simulationManager.isKappaCalculation(), simulationManager.isLins2019());
+        simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaParameter(), simulationManager.isKappaCalculation(),
+        simulationManager.isLins2019());
 
     if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumericalIntegrationDataManager() != null) {
       this.setUpNumericalIntegrationDataManager(localModel);
@@ -384,9 +384,9 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       for (int a = 0; a < localModel.getElementsList().size(); a++) {
 
-        ArrayList<Integer> boundaryInformation = new ArrayList<Integer>();
-
         Element localElement = localModel.getElementsList().get(a);
+
+        ArrayList<Boolean> boundaryInformation = new ArrayList<Boolean>(localElement.getIncidence().size());
 
         // 1) Setting the GLOBAL_ELEMENT:
 
@@ -408,7 +408,7 @@ public class LocalSetuperGfem extends LocalSetuper {
           }
 
           if (cont == 0) {
-            localElement.setElementValues("GLOBAL_ELEMENT", globalElement);
+            localElement.setElementValues(GFemElement.GLOBAL_ELEMENT, globalElement);
             break;
 
           }
@@ -431,7 +431,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
           if (!isLocalBoundaryEdge) {
             // Not a boundary edge in the local model
-            boundaryInformation.add(0);
+            boundaryInformation.add(false);
 
           } else {
 
@@ -457,13 +457,22 @@ public class LocalSetuperGfem extends LocalSetuper {
 
               // If the local edge belongs to the global boundary, the boundary
               // conditions will not be imposed:
-              boundaryInformation.add(0);
+              boundaryInformation.add(false);
 
             } else if (!isOuterEdge) {
 
               // If the local edge does not belongs to the global boundary, the
               // boundary conditions will be imposed:
-              boundaryInformation.add(simulationManager.getBoundaryInformationNumber());
+              boundaryInformation.add(true);
+              
+//              Setting the kappa parameter (if pre-defined):
+              if(!this.simulationManager.isKappaCalculation()) {
+                double kappa = this.simulationManager.getKappaParameter();
+                localElement.setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
+              } else {
+                localElement.setElementValues(GFemElement.KAPPA_PARAMETER, 0.0);
+              }
+              
             }
 
           }

@@ -531,7 +531,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof GFemModel) {
       fillEnrichmentListFromFile(fileName);
       fillPenaltyParameterFromFile(fileName);
-      fillKappaCauchyFromFile(fileName);
+//      fillKappaCauchyFromFile(fileName); GMF
     }
     if (model instanceof HpCloudModel) {
       fillEnrichmentListFromFile(fileName);
@@ -7027,36 +7027,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method fill the kappa parameter for cauchy.
-   * 
-   * @param fileName the with data.
-   * @throws Exception The exception.
-   */
-  public void fillKappaCauchyFromFile(String fileName) throws Exception {
-    double kappa;
-    try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
-      String text;
-
-      // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-
-      // Read "<PenaltyParameter ...>"
-      OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "KappaParameter"));
-      if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        kappa = Double.parseDouble(text);
-        ((GFemModel) model).setKappaParameter(kappa);
-      } // end of if (!(xmlElement==null))
-    } catch (Exception e) {
-      System.out.println("Error fill Kappa Parameter!");
-      System.out.println(e.getLocalizedMessage());
-      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
-    }
-  }
-
-  /**
    * This method fill the enrichment type.
    * 
    * @param fileName the with data.
@@ -7583,15 +7553,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 text = xmlElement.getText().trim();
                 onlyOD = Boolean.parseBoolean(text);
               }
-              
-           // Read "<Lins2019 ...>"
+
+              // Read "<Lins2019 ...>"
               xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "Lins2019"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
                 lins2019 = Boolean.parseBoolean(text);
               }
-              
-           // Read "<GFEMAnalysis ...>"
+
+              // Read "<GFEMAnalysis ...>"
               xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "GFEMAnalysis"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
@@ -7880,8 +7850,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (text.equals(GFemModel.class.getSimpleName())) {
           ((RandomParticleDistributionModel) this.getModel()).setNumericalModel(new GFemModel());
           fillEnrichmentListFromFile(fileName);
-          fillPenaltyParameterFromFile(fileName);
-          fillKappaCauchyFromFile(fileName);
+//          fillPenaltyParameterFromFile(fileName);
+//          fillKappaCauchyFromFile(fileName); GMF
           // TODO GfemSetup
         }
         // etc.
@@ -12678,6 +12648,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
           }
           elmInternalValues.addChild(dualIntVarLabels);
+          
+//          GMF BEGIN
+          // Creating elements "ErrorLabels" 
+          OMElement errorLabels = fac.createOMElement("ErrorLabels", omNs);
+            String[] errorLabels2 = new String[1];
+            errorLabels2[0] = "ZZ_BD";
+            for (int i = 0; i < errorLabels2.length; i++) {
+              errorLabels.addChild(fac.createOMText(errorLabels2[i]));
+            }
+          elmInternalValues.addChild(errorLabels);
+//          GMF END
+          
+          
+          
 
           // - Pegar, em cada T3, a degenera��o de cada um de seus 3 n�s
           // - Persistir esssa degenera��o com seus valores inernos
@@ -13371,11 +13355,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             } else if (elm instanceof HpCloudMfreeCell) {
               enIter = ((HpCloudMfreeCell) elm).getParametricElm().getIncidence().iterator();
             } else {
-              enIter = elm.getIncidence().iterator();
+              enIter = elm.getIncidence().iterator(); 
             }
 
             while (enIter.hasNext()) {
-              ElementNode en = enIter.next();
+              ElementNode en = enIter.next(); 
               if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6Qp)) {
                 existsElementNodeValues = true;
                 OMElement elmNode = fac.createOMElement("ElmNode", omNs);
@@ -13469,6 +13453,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   }
                   elmNode.addChild(elmNodalConstVar);
                 }
+                
+                
+                
+//                GMF BEGIN
+                
+                if (elm instanceof GFemElement) {
+                  // Creating elements "NodalGeneralizedStress"
+                  OMElement elmNodalError = fac.createOMElement("NodalErrorEnergyNorm", omNs);
+                  fmt.applyPattern("0.000000000E00"); // rps
+                  
+                  ArrayList<Double> error  = en.getElementNodeValues(ElementNode.ERROR_ENERGY_NORM).getDoublePointValue();
+                      elmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(error.get(0)))));
+                  elmNode.addChild(elmNodalError);
+
+                }
+                
+//                GMF END
+                
+                
                 elmNodeValues.addChild(elmNode);
                 cont++;
               }
