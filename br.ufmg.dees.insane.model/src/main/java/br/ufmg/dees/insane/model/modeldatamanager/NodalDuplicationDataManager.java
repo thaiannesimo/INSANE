@@ -126,7 +126,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
                Element currentElm = referenceElementListIterator.next();
                IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
               //calculating the barycenter in the local system
-               barycenter = this.localBarycenter(barycenter);
+               barycenter = this.localBarycenter(barycenter, currentElm);
                //the elements which are on the left of the reference node do not suffer modifications
                //the elements which are on the left now has a new node in his incidence that replaces the reference node
                  if(barycenter.getX() > referenceNode.getX()) { 
@@ -167,33 +167,40 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * @param barycenter
    * @return
    */
-  public IPoint3d localBarycenter(IPoint3d barycenter) {
+  public IPoint3d localBarycenter(IPoint3d barycenter, Element currentElm) {
     IVector barycenterVector = new IVector(4);
     barycenterVector.setElement(0, barycenter.getX());
     barycenterVector.setElement(1, barycenter.getY());
     barycenterVector.setElement(2, barycenter.getZ());
     barycenterVector.setElement(3, 1.0);
     double angle = 0.0;
-    if(this.getModel().getConstitutiveModelsList().get(0).getLabel().equals("UcmSlfDamageStggPhaseFieldDeBorstPfMiehe")) {
-      UnifiedConstitutiveModel cm = ((UnifiedConstitutiveModel) this.getModel().getConstitutiveModelsList().get(0));
-      SlfoCmSoDamageDeBorstFilter filter = (SlfoCmSoDamageDeBorstFilter) cm.getFilter();
-      angle = filter.getAngle();
-      if(angle != 0.0) {
+    angle = this.rotationAngle(currentElm);
+    if(angle != 0.0) {
         System.out.println("angle = " + angle);
       }
-      /*IMatrix trans = (IMatrix) filter.getFilterValues(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX); 
-      angle = trans.getElement(0, 0);
-      angle = Math.abs(Math.sqrt(angle));
-      angle = Math.acos(angle);
-      angle = Math.toDegrees(angle);*/
-    }
     RotationInZ rotZ = new RotationInZ(angle);
-    IMatrix matrixRotZ = rotZ.getMatrix(); //pq é 4x4 e não 3x3?
+    IMatrix matrixRotZ = rotZ.getMatrix(); 
     barycenterVector = matrixRotZ.mul(barycenterVector);
     barycenter.setX(barycenterVector.getElement(0));
     barycenter.setY(barycenterVector.getElement(1));
     barycenter.setZ(barycenterVector.getElement(2));
     return barycenter;
+  }
+  
+  /** This method is responsible to obtain the rotation angle of an element degenartion
+ * @param currentElement
+ * @return angle 
+ */
+public double rotationAngle(Element currentElement) {
+	  double angle = 0.0;
+	  /*if(currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX) != null) {
+		  IMatrix trans = (IMatrix) currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX);
+		  angle = trans.getElement(0, 0);
+		  angle = Math.abs(Math.sqrt(angle));
+		  angle = Math.acos(angle);
+		  angle = Math.toDegrees(angle); //Problem: SparseMatrix.binarySearch - first step with nodal duplication ????????
+	  }*/
+	  return angle;
   }
   
   /**

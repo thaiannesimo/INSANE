@@ -63,22 +63,7 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
 
   public static final String IS_LOADING = "IS_LOADING";
   
-  public double angle;
-  
-  public double getAngle() {
-    return angle;
-  }
-
-  public void setAngle(double angle) {
-    this.angle = angle;
-  }
-
-  /* private HashMap<String, Object> filterValues;
-
-  public Object getFilterValues(String key) {
-    return this.filterValues.get(key);
-  }*/
-  
+ 
   /** Constructs this Constitutive Model. */
   public SlfoCmSoDamageDeBorstFilter() {
 
@@ -376,12 +361,6 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     previous.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, cv.get(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES));
     previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, cv.get(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN));
     previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
-    IMatrix trans = (IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX);
-    double angle = trans.getElement(0, 0);
-    angle = Math.abs(Math.sqrt(angle));
-    angle = Math.acos(angle);
-    angle = Math.toDegrees(angle);
-    this.setAngle(angle);
     previous.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, cv.get(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE));
     previous.put(SlfoCmSoDamageDeBorstFilter.SDAMAGE, cv.get(SlfoCmSoDamageDeBorstFilter.SDAMAGE));
     previous.put(SlfoCmSoDamageDeBorstFilter.TDAMAGE, cv.get(SlfoCmSoDamageDeBorstFilter.TDAMAGE));
