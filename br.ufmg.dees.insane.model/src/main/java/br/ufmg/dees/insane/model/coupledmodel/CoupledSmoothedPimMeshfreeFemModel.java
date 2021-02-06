@@ -213,19 +213,21 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     }
     
     if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
-//      this.getLocalizationDataManager().compute();
-//      if (this.getLocalizationDataManager().getElementList().size() != 0) {
-//        this.numberOfElementsChanged = this.getLocalizationDataManager().getElementList().size();
-//        this.detectedLocalization = true;
-//        
-//        // get the element list due the region previously determined
-//        this.elementList = this.getElementList(this.getLocalizationDataManager().getElementList());
-
-      this.elementList = this.trigger();
-      if (elementList.size() != 0) {
-        this.numberOfElementsChanged = elementList.size();
+      this.getLocalizationDataManager().compute();
+      if (this.getLocalizationDataManager().getElementList().size() != 0) {
+        this.numberOfElementsChanged = this.getLocalizationDataManager().getElementList().size();
         this.detectedLocalization = true;
-        this.elementList = this.getElementList(this.elementList);
+        
+        // get the element list due the region previously determined
+        HashSet<Element> sLElementList = this.getLocalizationDataManager().getElementList();
+        this.coupledMeshfreeFemDataManager.setFocalElements(sLElementList);
+        this.elementList = this.getElementList(sLElementList);
+
+//      this.elementList = this.trigger();
+//      if (elementList.size() != 0) {
+//        this.numberOfElementsChanged = elementList.size();
+//        this.detectedLocalization = true;
+//        this.elementList = this.getElementList(this.elementList);
       
         // update internal variables in the meshfree nodes
 //        this.updateInternalVariablesInMeshfreenodes();
@@ -233,7 +235,11 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         
         // extrapolate the internal variables to nodes of the element list
 //        this.extrapolateInternalVariablesToNodes();
-        this.extrapolateInternalVariablesToNodesByLeastSquares();        
+        this.extrapolateInternalVariablesToNodesByLeastSquares();   
+        
+        // clear the meshfree model information.
+        this.getIntegrationDomains().clear();
+        this.getIntegrationCellsVertices().clear();
         
         // modify the model creating the meshfree domain based on the element list
         this.coupledMeshfreeFemDataManager.modifyCoupledMeshfreeFemModel(elementList);

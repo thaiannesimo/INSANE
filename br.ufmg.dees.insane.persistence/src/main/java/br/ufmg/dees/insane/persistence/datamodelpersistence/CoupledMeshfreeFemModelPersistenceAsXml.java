@@ -61,9 +61,12 @@ import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.map.IHashMap;
 
 import java.io.File;
+import java.io.FileWriter;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -1037,6 +1040,10 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     if (this.getSolution() instanceof SteadyState) {
       step = "0";
       loadFactor = "1";
+
+      this.fillCsvConditionNumber();
+      this.fillCsvLinearSystem();
+
     } else if (this.getSolution() instanceof StaticEquilibriumPath) {
       step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
       loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
@@ -1047,8 +1054,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     		this.getDiscreteModel().getGlobalAnalysisModel(), step);
     
     this.fillCsvStepsInfo();
-    //this.fillCsvLinearSystem();
-
+    
     if (this.getPath().equals("")) {
       //      File newdir0 = new File("RESULTS");
       //      if (newdir0.mkdir()) {
@@ -1146,5 +1152,28 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     } // end of else
 
   }
+  
+  public void fillCsvConditionNumber() {
+
+    try {
+      //Creates the background cells list file
+      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-conditionNumber.csv");
+
+      //Setting the file writer 
+      FileWriter fileWriter = new FileWriter(file, false);
+
+      IMatrix cuu = this.getSolution().getAssembler().getCuu();
+
+      fileWriter.append(String.valueOf(cuu.cond2norm()));
+
+      fileWriter.flush();
+      fileWriter.close();
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+
+  }
+  
   
 }
