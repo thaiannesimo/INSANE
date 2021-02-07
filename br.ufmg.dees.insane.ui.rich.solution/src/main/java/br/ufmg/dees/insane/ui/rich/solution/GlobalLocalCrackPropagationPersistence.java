@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
+import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -52,6 +52,7 @@ public class GlobalLocalCrackPropagationPersistence {
    */
   public static void main(String[] args) throws Exception {
     // The class test
+
     GlobalLocalCrackPropagationPersistence smTest = new GlobalLocalCrackPropagationPersistence();
     smTest.prepareTest();
     smTest.simulationManager.addObserver(p);
@@ -85,36 +86,33 @@ public class GlobalLocalCrackPropagationPersistence {
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
     }
+    simulationManager.setWriteOutputFile(false);
+
+    // STABLE GLOBAL LOCAL ENRICHMENT:
+    simulationManager.setStableGlobalLocalEnrichment(false);
+    System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
+
+    // BOUNDARY CONDITIONS
+
+    simulationManager.setKappaCalculation(false);
+    simulationManager.setKappaParameter(1e10);
+    
+    
+    // RECOVERED SOLUTION
+    simulationManager.setTransferRecovSolution(false);
+
+    
+    // Printing the b.c. informations:
+
+    System.out.println("Kappa calculation: " + simulationManager.isKappaCalculation());
+    if (!simulationManager.isKappaCalculation()) {
+      System.out.println("Kappa =  " + simulationManager.getKappaParameter());
+    }
+    System.out.println("Recovered solution: " + simulationManager.isTransferRecovSolution());
 
     // SOLVER
     simulationManager.setLocalSolverType(201);
     simulationManager.setGlobalSolverType(201);
-
-    // BOUNDARY CONDITIONS
-
-    simulationManager.setBoundaryInformationNumber(5);
-    simulationManager.setPenaltyParameter(0);
-
-    simulationManager.setKappaCalculation(false);
-    simulationManager.setKappaParameter(1e2);
-    // CAUCHY + RECOVERED SOLUTION
-    simulationManager.setTransferRecovSolution(true);
-
-    // Printing the b.c. informations:
-
-    if (simulationManager.getBoundaryInformationNumber() == 5) {
-      System.out.println("BOUNDARY CONDITIONS: Cauchy");
-      System.out.println("Kappa calculation: " + simulationManager.isKappaCalculation());
-      if (!simulationManager.isKappaCalculation()) {
-        System.out.println("Kappa =  " + simulationManager.getKappaParameter());
-      }
-      System.out.println("Recovered solution: " + simulationManager.isTransferRecovSolution());
-    }
-
-    if (simulationManager.getBoundaryInformationNumber() == 3) {
-      System.out.println("BOUNDARY CONDITIONS: Dirichlet");
-      System.out.println("Penalty Parameter =  " + simulationManager.getPenaltyParameter());
-    }
 
     // LOCAL MESH
     simulationManager.setDivisionsNumber(3);
@@ -125,18 +123,14 @@ public class GlobalLocalCrackPropagationPersistence {
     // simulationManager.setLocalProblemHeight(0.4375);
     // simulationManager.setLocalProblemWidth(5.75);
 
-    // STABLE GLOBAL LOCAL ENRICHMENT:
-    simulationManager.setStableGlobalLocalEnrichment(false);
-    System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
-
     // TRUE FOR MIXED MODE
-    simulationManager.setConvergencekII(false);
+    simulationManager.setConvergencekII(true);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    AnalysisModel am = new GFemPlaneStress();
+    AnalysisModel am = new GFemPlaneStrain();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver
@@ -194,18 +188,22 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 10.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
+    System.out.println("FirstPoint = " + firstPoint.getX() + ", " + firstPoint.getY());
 
     double firstTheta = 0.0;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
+    System.out.println("FirstTheta = " + firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(0.835, 10.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
+    System.out.println("SecondPoint = " + secondPoint.getX() + ", " + secondPoint.getY());
 
     double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
+    System.out.println("FirstTheta = " + secondTheta);
 
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);

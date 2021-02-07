@@ -78,6 +78,8 @@ public class FillHedsFromElementsData {
     StringPointValues intDualVar = new StringPointValues();
     StringPointValues damageVar = new StringPointValues();
     StringPointValues constVar = new StringPointValues();
+    
+    StringPointValues errorVar = new StringPointValues();
     ProblemDriver prbDriver = ProblemDriver.createInstance((String) heModel.getValue("ProblemDriver"));
     try {
       String text;
@@ -1284,6 +1286,7 @@ public class FillHedsFromElementsData {
 
             intVar = new StringPointValues();
             intDualVar = new StringPointValues();
+            errorVar = new StringPointValues();
 
             // Read <ElementInternalValues>
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementInternalValues"));
@@ -1311,6 +1314,18 @@ public class FillHedsFromElementsData {
                     intDualVar.addPointValue(stk.nextToken());
                   }
                 } // End of <IntVarLabels>
+                
+//                GMF BEGIN
+             // Read <ErrorLabels>
+                if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("ErrorLabels"))) {
+                  text = elmIntVal.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    errorVar.addPointValue(stk.nextToken());
+                  }
+                } // End of <ErrorLabels>
+//                GNF END
 
                 // Read <DamageVarLabels>
                 if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("DamageVarLabels"))) {
@@ -1495,7 +1510,41 @@ public class FillHedsFromElementsData {
                       }
                     } // End of <NodalGeneralizedDamage>
 
-                  }
+//                  GMF BEGIN
+               // Read <NodalErroEnergyNorm>
+                  if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalErrorEnergyNorm"))) {
+                    text = elmNode.getText().trim();
+                    StringTokenizer stk = new StringTokenizer(text, " \t");
+                    int cont = stk.countTokens();
+                    for (int i = 0; i < cont; i++) {
+                      String key = errorVar.getPointValue(i);
+                      double token = Double.parseDouble(stk.nextToken());
+
+                      if (v.getValues().containsKey(key)) {
+                        double value = (Double) v.getValue(key) + token;
+                        v.setValue(key, value);
+                      } else {
+                        double value = token;
+                        v.setValue(key, value);
+                      }
+
+                      if (solid.getValues().containsKey(key)) {
+                        double value = token;
+                        ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+                        elmDualIntVar.add(value);
+                        solid.setValue(key, elmDualIntVar);
+                      } else {
+                        double value = token;
+                        ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+                        elmDualIntVar.add(value);
+                        solid.setValue(key, elmDualIntVar);
+                      }
+
+                    }
+                  } // End of <NodalGeneralizedStresses>
+                }
+//                  GMF END
+
                 } // End of <ElmNode>
 
                 // Read <Liberations>

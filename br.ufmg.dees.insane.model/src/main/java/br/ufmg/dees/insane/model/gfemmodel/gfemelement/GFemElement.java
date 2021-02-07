@@ -113,10 +113,10 @@ public class GFemElement extends ParametricElement {
    * something-->twins elements
    */
   public static final String LOCAL_TWINS = "LOCAL_TWINS";
-  
+
   /** Spring boundary conditions in global-local analysis */
   public static final String KAPPA_PARAMETER = "KAPPA_PARAMETER";
-  
+
   /** Dirichlet boundary conditions in global-local analysis */
   public static final String PENALTY_PARAMETER = "PENALTY_PARAMETER";
 
@@ -437,8 +437,9 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Return the traction in a provided point.
-   * This method is no longer used /GMF 28-01-21
+   * Return the traction in a provided point. This method is no longer used /GMF
+   * 28-01-21
+   * 
    * @param a The array containing the tree natural coordinates of point.
    * @param directionVector direction.
    * @return sigma The IVector containing the dual internal variables in a
@@ -490,9 +491,6 @@ public class GFemElement extends ParametricElement {
 
     return traction;
   }
- 
-
-  
 
   /**
    * Return the IMatrix containing the Internal Variables in all element nodes.
@@ -1502,17 +1500,16 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Getting penalty factor part from C Matrix.
-   * 
-   * @return penalty factor part from C Matrix
-   * @throws Exception An Exception can be thrown
+   * Returns the stiffness matrix related to the boundary conditions from the
+   * global model in global-local analysis.
    */
   public IMatrix getCpmCauchy() throws Exception {
     return this.elm.getProblemDriver().getCpmCauchy(this);
   }
 
   /**
-   * Getting penalty factor part from E (related with restraint, so Rpm) Matrix.
+   * Returns the equivalent nodal forces related to the boundary conditions from
+   * the global model in global-local analysis.
    * 
    * @return penalty factor part from e matrix
    */
@@ -1739,14 +1736,14 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Getting penalty factor part from E (related with restraint, so Rpm) Matrix.
+   * Returns the Mt matrix for kappa calculation in global-local analysis
    * 
-   * @author Lais Benevides
-   * @return penalty factor part from E matrix
+   * @author Lais Benevides, modified by Gabriela Fonseca
+   * 
    */
-  public IMatrix getRpmCauchyKappaCalculation() {
+  public IMatrix getKappaCalculation() {
     GFemParametric pd = (GFemParametric) this.getProblemDriver();
-    return pd.getRpmCauchyKappaCalculation(this);
+    return pd.getKappaCalculation(this);
   }
 
   /**

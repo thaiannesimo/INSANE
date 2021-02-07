@@ -118,7 +118,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (stepNumber == 0) {
 
           this.solveGlobalProblem();
-           sendMessage();
+          if(this.isWriteOutputFile()) {
+            sendMessage();
+          }
 
         }
 
@@ -174,17 +176,21 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-//     sendMessage();
+    if(this.isWriteOutputFile()) {
+      sendMessage();
+    }
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
     this.allkI.add(sifsFirstCycle.get(0));
     this.allkII.add(sifsFirstCycle.get(1));
-    System.out.println("kI (Cycle Number 1) = " + sifsFirstCycle.get(0) + "\n" + "kII (Cycle Number 1) = " + sifsFirstCycle.get(1));
+    System.out.println("\nkI (Cycle Number 1) = " + sifsFirstCycle.get(0) + "\n" + "kII (Cycle Number 1) = " + sifsFirstCycle.get(1));
 
     // SOLVES THE ENRICHED GLOBAL PROBLEM
     this.solveEnrichedGlobalProblem();
-//    sendMessage();
+    if(this.isWriteOutputFile()) {
+      sendMessage();
+    }
 
     // Updates the cycle number:
     this.cycleNumber = this.cycleNumber + 1;
@@ -211,17 +217,26 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE LOCAL PROBLEM
       this.solveLocalProblem();
-      // sendMessage();
+      if(this.isWriteOutputFile()) {
+        sendMessage();
+      }
 
       // Calculates the Stress Intensity Factors for the current Global-Local
       // Cycle
       ArrayList<Double> sifs = this.getStressIntensityFactors();
+   // Prints the current values of kI and kII
+      System.out.println("\nkI (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(0));
+      System.out.println("kII (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(1));
+      
+      
       this.allkI.add(sifs.get(0));
       this.allkII.add(sifs.get(1));
 
       // SOLVES THE ENRICHED GLOBAL PROBLEM
       this.solveEnrichedGlobalProblem();
-      // sendMessage();
+      if(this.isWriteOutputFile()) {
+        sendMessage();
+      }
 
       // Updates the last values of kI (for convergence analysis):
       double kICurrentCycle = 0.0;
@@ -256,9 +271,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       }
 
-      // Prints the current values of kI and kII
-      System.out.println("kI (Cycle Number " + (this.cycleNumber + 1) + ") = " + this.allkI.get(this.allkI.size() - 1));
-      System.out.println("kII (Cycle Number " + (this.cycleNumber + 1) + ") = " + this.allkII.get(this.allkII.size() - 1));
+      
 
       // Updates the cycle number:
       this.cycleNumber = this.cycleNumber + 1;
@@ -275,7 +288,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   @Override
   public void solveGlobalProblem() {
 
-    System.out.println("\nSolving Global Problem");
+    System.out.println("\n***** Solving Global Problem *****");
 
     this.setUpGlobalProblem();
 
@@ -295,9 +308,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       globalSolution.execute();
 
-       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+//       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
-      this.calculateGlobalProblemError();
+//      this.calculateGlobalProblemError();
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -312,7 +325,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   @Override
   public void solveLocalProblem() {
 
-    System.out.println("\nSolving Local Problem");
+    System.out.println("\n***** Solving Local Problem *****");
 
     // Considering only one local Model
     // this.setUpLocalProblem();
@@ -333,14 +346,16 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     try {
 
       localSolution.execute();
-      localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
+      
+      if(this.isWriteOutputFile()) {
+        localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
+      }
+      
 
-      IVector displacements = localAssembler.getXu();
-      // System.out.println("\nDisplacements: \n" + displacements);
-
-      IVector forc = localAssembler.getFp();
-      double strainEnergy = (displacements.dot(forc)) / 2;
-      System.out.println("Strain Energy Local (XuFp) = " + strainEnergy);
+//      IVector displacements = localAssembler.getXu();
+//      IVector forc = localAssembler.getFp();
+//      double strainEnergy = (displacements.dot(forc)) / 2;
+//      System.out.println("Strain Energy Local (XuFp) = " + strainEnergy);
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -356,7 +371,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   public void solveEnrichedGlobalProblem() {
 
-    System.out.println("\nSolving Enriched Global Problem");
+    System.out.println("\n***** Solving Enriched Global Problem *****");
 
     this.setUpEnrichedGlobalProblem();
 
@@ -371,13 +386,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     try {
       globalSolution.execute();
     } catch (Exception e) {
-      // TODO Auto-generated catch block
       e.printStackTrace();
     }
-
-//    globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
-
-    this.calculateEnrichedGlobalProblemError();
+    if(this.isWriteOutputFile()) {
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+    }
+    
+//    this.calculateEnrichedGlobalProblemError();
 
   }
 

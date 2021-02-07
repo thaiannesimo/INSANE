@@ -599,12 +599,12 @@ public class CrackErrorEstimation {
       // }
       // }
       // }
-      System.out.println("Nodes enriched with branch functions:");
+//      System.out.println("Nodes enriched with branch functions:");
       if (!nodesToBeEnrichedWithHeaviside.isEmpty()) {
         for (Node node : nodesToBeEnrichedWithHeaviside) {
           if (!this.nodesToBeEnriched.contains(node)) {
             this.nodesToBeEnriched.add(node);
-            System.out.println(node.getLabel());
+//            System.out.println(node.getLabel());
           }
         }
       }
@@ -613,7 +613,7 @@ public class CrackErrorEstimation {
         for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
           if (!this.nodesToBeEnriched.contains(node)) {
             this.nodesToBeEnriched.add(node);
-            System.out.println(node.getLabel());
+//            System.out.println(node.getLabel());
           }
         }
       }
@@ -622,7 +622,7 @@ public class CrackErrorEstimation {
         for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
           if (!this.nodesToBeEnriched.contains(node)) {
             this.nodesToBeEnriched.add(node);
-            System.out.println(node.getLabel());
+//            System.out.println(node.getLabel());
           }
         }
       }
@@ -676,12 +676,12 @@ public class CrackErrorEstimation {
         }
 
       }
-      System.out.println("Nodes enriched with branch functions:");
+//      System.out.println("Nodes enriched with branch functions:");
       if (!nodesToBeEnrichedWithHeaviside.isEmpty()) {
         for (Node node : nodesToBeEnrichedWithHeaviside) {
           if (!this.nodesToBeEnriched.contains(node)) {
             this.nodesToBeEnriched.add(node);
-            System.out.println(node.getLabel());
+//            System.out.println(node.getLabel());
           }
         }
       }
@@ -690,7 +690,7 @@ public class CrackErrorEstimation {
         for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
           if (!this.nodesToBeEnriched.contains(node)) {
             this.nodesToBeEnriched.add(node);
-            System.out.println(node.getLabel());
+//            System.out.println(node.getLabel());
           }
         }
       }
@@ -699,7 +699,7 @@ public class CrackErrorEstimation {
         for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
           if (!this.nodesToBeEnriched.contains(node)) {
             this.nodesToBeEnriched.add(node);
-            System.out.println(node.getLabel());
+//            System.out.println(node.getLabel());
           }
         }
       }

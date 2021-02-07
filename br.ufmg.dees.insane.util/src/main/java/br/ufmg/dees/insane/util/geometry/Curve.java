@@ -159,7 +159,7 @@ public class Curve implements Serializable, Cloneable {
     for (int i = 2; i < n; i++) {
       double iD = (double) i - 1;
       t += l1 + iD * dl;
-      System.out.println(t);
+//      System.out.println(t); GMF
       mapping[i] = this.getPoint(t);
     }
     t = 1.0;

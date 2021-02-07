@@ -37,8 +37,10 @@ import java.util.ListIterator;
 
 /**
  * GFemAssemblerFlameMatrix class.
+ * 
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Yuri Oselieri
- * @since May 2005, last modified 05 May 2014. Ramon P Silva, July 2015, libFlame
+ * @since May 2005, last modified 05 May 2014. Ramon P Silva, July 2015,
+ *        libFlame
  */
 
 public class GFemAssemblerFlameMatrix extends GFemAssembler {
@@ -59,13 +61,25 @@ public class GFemAssemblerFlameMatrix extends GFemAssembler {
       Element element = elements.next();
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
+
+      IMatrix cpmCauchy = new IMatrix();
+
+      // Global-local analysis
+      if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+        cpmCauchy = ((GFemElement) element).getCpmCauchy();
+      }
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int a = redEquations[i];
           int b = redEquations[j];
           if (a > 0 && b > 0) {
-            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+            // Global-local analysis
+            if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j) + cpmCauchy.getElement(i, j));
+            } else {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+            }
           }
         }
       }
@@ -83,47 +97,7 @@ public class GFemAssemblerFlameMatrix extends GFemAssembler {
         }
       }
     }
-    // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
-    if (penaltyFactor != 0) {
-      elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        int[] redEquations = this.getElementEquations(element);
-        IMatrix cpm = ((GFemElement) element).getCpm();
-        cpm.scale(penaltyFactor);
-        // Adding elements' stiffness matrix to model's stiffness matrix
-        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-            int a = redEquations[i];
-            int b = redEquations[j];
-            if (a > 0 && b > 0) {
-              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpm.getElement(i, j));
-            }
-          }
-        }
-      }
-    }
-    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking kappa - cauchy boundary condition
-    if (kappa != 0) {
-      elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        int[] redEquations = this.getElementEquations(element);
-        IMatrix cpmCauchy = ((GFemElement) element).getCpmCauchy();
-        cpmCauchy.scale(kappa);
-        // Adding elements' stiffness matrix to model's stiffness matrix
-        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-            int a = redEquations[i];
-            int b = redEquations[j];
-            if (a > 0 && b > 0) {
-              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpmCauchy.getElement(i, j));
-            }
-          }
-        }
-      }
-    }
+
     return (kr);
   }
 
@@ -160,7 +134,11 @@ public class GFemAssemblerFlameMatrix extends GFemAssembler {
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
+                                                                                // penalty
+                                                                                // factor
+                                                                                // from
+                                                                                // model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -216,7 +194,11 @@ public class GFemAssemblerFlameMatrix extends GFemAssembler {
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
+                                                                                // penalty
+                                                                                // factor
+                                                                                // from
+                                                                                // model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {

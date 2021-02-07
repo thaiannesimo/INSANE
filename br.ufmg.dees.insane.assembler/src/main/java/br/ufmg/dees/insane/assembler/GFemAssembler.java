@@ -148,13 +148,28 @@ public class GFemAssembler extends FemAssembler {
       Element element = elements.next();
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
+
+      IMatrix cpmCauchy = new IMatrix();
+
+      // Global-local analysis
+      if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+        cpmCauchy = ((GFemElement) element).getCpmCauchy();
+      }
+
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int a = redEquations[i];
           int b = redEquations[j];
           if (a > 0 && b > 0) {
-            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+
+            // Global-local analysis
+            if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j) + cpmCauchy.getElement(i, j));
+            } else {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+            }
+
           }
         }
       }
@@ -172,58 +187,6 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
-    // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
-    if (penaltyFactor != 0) {
-      elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        int[] redEquations = this.getElementEquations(element);
-        IMatrix cpm = ((GFemElement) element).getCpm();
-        cpm.scale(penaltyFactor);
-        // Adding elements' stiffness matrix to model's stiffness matrix
-        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-            int a = redEquations[i];
-            int b = redEquations[j];
-            if (a > 0 && b > 0) {
-              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpm.getElement(i, j));
-            }
-          }
-        }
-      }
-    }
-    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking
-                                                                      // kappa -
-                                                                      // cauchy
-                                                                      // boundary
-                                                                      // condition
-    if (kappa != 0) { // Aqui kappa é o valor calculado ou o definido pelo
-                      // usuário. Já está setado no elemento de qualquer
-                      // forma .
-                      // /GMF
-      elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        int[] redEquations = this.getElementEquations(element);
-        IMatrix cpmCauchy = ((GFemElement) element).getCpmCauchy();
-        cpmCauchy.scale(kappa);
-        // Adding elements' stiffness matrix to model's stiffness matrix
-        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-            int a = redEquations[i];
-            int b = redEquations[j];
-            if (a > 0 && b > 0) {
-              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpmCauchy.getElement(i, j));
-            }
-          }
-        }
-      }
-    }
     return (kr);
   }
 
@@ -235,13 +198,28 @@ public class GFemAssembler extends FemAssembler {
       Element element = elements.next();
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getIncrementalC();
+
+      IMatrix cpmCauchy = new IMatrix();
+
+      // Global-local analysis
+      if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+        cpmCauchy = ((GFemElement) element).getCpmCauchy();
+      }
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int a = redEquations[i];
           int b = redEquations[j];
           if (a > 0 && b > 0) {
-            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+
+            // Global-local analysis
+            if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j) + cpmCauchy.getElement(i, j));
+            }
+
+            else {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+            }
           }
         }
       }
@@ -255,55 +233,6 @@ public class GFemAssembler extends FemAssembler {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
             kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
-          }
-        }
-      }
-    }
-    // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
-    if (penaltyFactor != 0) {
-      elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        int[] redEquations = this.getElementEquations(element);
-        IMatrix cpm = ((GFemElement) element).getCpm();
-        cpm.scale(penaltyFactor);
-        // Adding elements' stiffness matrix to model's stiffness matrix
-        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-            int a = redEquations[i];
-            int b = redEquations[j];
-            if (a > 0 && b > 0) {
-              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpm.getElement(i, j));
-            }
-          }
-        }
-      }
-    }
-    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking
-                                                                      // kappa -
-                                                                      // cauchy
-                                                                      // boundary
-                                                                      // condition
-    if (kappa != 0) {
-      elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        int[] redEquations = this.getElementEquations(element);
-        IMatrix cpmCauchy = ((GFemElement) element).getCpmCauchy();
-        cpmCauchy.scale(kappa);
-        // Adding elements' stiffness matrix to model's stiffness matrix
-        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-            int a = redEquations[i];
-            int b = redEquations[j];
-            if (a > 0 && b > 0) {
-              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpmCauchy.getElement(i, j));
-            }
           }
         }
       }
@@ -319,13 +248,28 @@ public class GFemAssembler extends FemAssembler {
       Element element = elements.next();
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getTotalC();
+
+      IMatrix cpmCauchy = new IMatrix();
+
+      // Global-local analysis
+      if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+        cpmCauchy = ((GFemElement) element).getCpmCauchy();
+      }
+
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int a = redEquations[i];
           int b = redEquations[j];
           if (a > 0 && b > 0) {
-            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+
+            // Global-local analysis
+            if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j) + cpmCauchy.getElement(i, j));
+            } else {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+            }
+
           }
         }
       }
@@ -339,55 +283,6 @@ public class GFemAssembler extends FemAssembler {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
             kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
-          }
-        }
-      }
-    }
-    // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
-    if (penaltyFactor != 0) {
-      elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        int[] redEquations = this.getElementEquations(element);
-        IMatrix cpm = ((GFemElement) element).getCpm();
-        cpm.scale(penaltyFactor);
-        // Adding elements' stiffness matrix to model's stiffness matrix
-        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-            int a = redEquations[i];
-            int b = redEquations[j];
-            if (a > 0 && b > 0) {
-              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpm.getElement(i, j));
-            }
-          }
-        }
-      }
-    }
-    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking
-                                                                      // kappa -
-                                                                      // cauchy
-                                                                      // boundary
-                                                                      // condition
-    if (kappa != 0) {
-      elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        int[] redEquations = this.getElementEquations(element);
-        IMatrix cpmCauchy = ((GFemElement) element).getCpmCauchy();
-        cpmCauchy.scale(kappa);
-        // Adding elements' stiffness matrix to model's stiffness matrix
-        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-            int a = redEquations[i];
-            int b = redEquations[j];
-            if (a > 0 && b > 0) {
-              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpmCauchy.getElement(i, j));
-            }
           }
         }
       }
@@ -483,21 +378,33 @@ public class GFemAssembler extends FemAssembler {
       Element element = elements.next();
       int[] redEquations = this.getElementEquations(element);
       IVector e = element.getE();
+
+      IVector rpmCauchy = new IVector(element.getNumberOfDegreesOfFreedom());
+
+      // Global-local analysis with pre-defined kappa parameter:
+      if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER) && !((GFemModel) this.getModel()).isKappaCalculation()) {
+        rpmCauchy = ((GFemElement) element).getRpmCauchy();
+      }
+
       // Adding elements' equivalent DualVariable vector to model's
       // equivalent DualVariable vector
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];
         if (a > 0) {
-          efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
+
+          if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER) && !((GFemModel) this.getModel()).isKappaCalculation()) {
+            efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i) + rpmCauchy.getElement(i));
+          } else {
+            efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
+          }
+
         }
       }
     }
 
-    // Adding forces related with cauchy
+    // KAPPA CALCULATION IN GLOBAL-LOCAL ANALYSIS:
 
-    boolean kappaCalculation = ((GFemModel) this.getModel()).isKappaCalculation();
-
-    if (kappaCalculation == true) { // Kappa calculado, Lais Benevides /GMF
+    if (((GFemModel) this.getModel()).isKappaCalculation()) {
 
       IVector efv_aux = new IVector(this.getSizeOfXu());
       efv_aux.zero();
@@ -512,10 +419,15 @@ public class GFemAssembler extends FemAssembler {
       } else {
         sizevector = sizelocal;
       }
-      IVector eMT = new IVector(sizevector);
-      IVector eMD = new IVector(sizevector);
-      eMT.zero();
-      eMT.zero();
+
+      // The vectors to be assembled (see Eq. (13) from "Global-local
+      // enrichments in
+      // PUMA", by Birner and Schweitzer, 2019):
+
+      IVector mT = new IVector(sizevector);
+      IVector mD = new IVector(sizevector);
+      mT.zero();
+      mT.zero();
 
       elements = this.getModel().getElementsList().listIterator();
 
@@ -526,82 +438,112 @@ public class GFemAssembler extends FemAssembler {
 
         GFemElement masterElement = ((GFemElement) element.getElementValues("GLOBAL_ELEMENT"));
         int[] redEquationsofmaster = this.getElementEquations(masterElement);
-        IMatrix rpm = ((GFemElement) element).getRpmCauchyKappaCalculation();
-        // rpm.scale(kappaFactor);
-        // Adding elements' equivalent DualVariable vector to model's
-        // equivalent DualVariable vector
+        IMatrix kappaMatrix = ((GFemElement) element).getKappaCalculation();
+
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
           int a = redEquations[i];
           if (a > 0) {
 
-            efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(0, i));
-            efv_aux.setElement(a - 1, efv_aux.getElement(a - 1) + rpm.getElement(1, i));
+            // Getting the first row of kappaMatrix: N * traction
+            // This part is directly added to efv:
+            efv.setElement(a - 1, efv.getElement(a - 1) + kappaMatrix.getElement(0, i));
+
+            // Getting the second row of kappaMatrix: N * u_G, to be multiplied
+            // by kappa:
+            efv_aux.setElement(a - 1, efv_aux.getElement(a - 1) + kappaMatrix.getElement(1, i));
           }
         }
         for (int j = 0; j < masterElement.getNumberOfDegreesOfFreedom(); j++) {
           int b = redEquationsofmaster[j];
           if (b > 0) {
 
-            eMT.setElement(b - 1, eMT.getElement(b - 1) + rpm.getElement(2, j));
-            eMD.setElement(b - 1, eMD.getElement(b - 1) + rpm.getElement(3, j));
+            mT.setElement(b - 1, mT.getElement(b - 1) + kappaMatrix.getElement(2, j));
+            mD.setElement(b - 1, mD.getElement(b - 1) + kappaMatrix.getElement(3, j));
           }
         }
       }
 
-      double kappa = eMT.norm() / eMD.norm();
+      // Computing kappa:
+      double kappa = mT.norm() / mD.norm();
+      System.out.print("\nKappa parameter = " + kappa + "\n");
 
-      ((GFemModel) this.getModel()).setKappaParameter(kappa);
-      System.out.print("\nkappa parameter:" + kappa);
+      // Settin kappa in the appropriate local elements. Will be necessary in
+      // the stiffness matrix computation:
+      for (Element element : this.getModel().getElementsList()) {
+        if(((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+          ((GFemElement) element).setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
+        }
+        
+      }
 
+      // Scaling N*u_G by kappa and adding to efv:
       efv_aux.scale(kappa);
       efv.add(efv_aux);
 
+    }
+    return (efv);
+  }
+
+  public IVector getRpmKappaCalculation() {
+
+    IVector efv_aux = new IVector(this.getSizeOfXu());
+    efv_aux.zero();
+
+    int sizevector = 0;
+
+    int sizelocal = this.getSizeOfXu();
+    int sizeglobal = ((GFemModel) this.getModel()).getSizeOFGlobalXu();
+
+    if (sizeglobal > sizelocal) {
+      sizevector = sizeglobal;
     } else {
+      sizevector = sizelocal;
+    }
 
-      double kappaParameter = ((GFemModel) this.getModel()).getKappaParameter();
+    IVector eMT = new IVector(sizevector);
+    IVector eMD = new IVector(sizevector);
+    eMT.zero();
+    eMT.zero();
 
-      if (kappaParameter != 0) { // Cauchy com kapa definido pelo usuário //GMF
+    for (Element element : this.getModel().getElementsList()) {
 
-        elements = this.getModel().getElementsList().listIterator();
-        while (elements.hasNext()) {
-          Element element = elements.next();
-          int[] redEquations = this.getElementEquations(element);
-          IVector rpm = ((GFemElement) element).getRpmCauchy();
-          // rpm.scale(kappaFactor);
-          // Adding elements' equivalent DualVariable vector to model's
-          // equivalent DualVariable vector
-          for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-            int a = redEquations[i];
-            if (a > 0) {
-              efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(i));
-            }
-          }
+      int[] redEquations = this.getElementEquations(element);
+
+      GFemElement globalElement = ((GFemElement) element.getElementValues(GFemElement.GLOBAL_ELEMENT));
+      int[] redEquationsofmaster = this.getElementEquations(globalElement);
+
+      IMatrix mT_MD = ((GFemElement) element).getKappaCalculation();
+
+      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+        int a = redEquations[i];
+        if (a > 0) {
+
+          efv_aux.setElement(a - 1, efv_aux.getElement(a - 1) + mT_MD.getElement(1, i));
         }
+      }
+      for (int j = 0; j < globalElement.getNumberOfDegreesOfFreedom(); j++) {
+        int b = redEquationsofmaster[j];
+        if (b > 0) {
 
-      } else {
-
-        // Adding forces related with penalty method
-        double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter();
-        if (penaltyFactor != 0) {
-          elements = this.getModel().getElementsList().listIterator();
-          while (elements.hasNext()) {
-            Element element = elements.next();
-            int[] redEquations = this.getElementEquations(element);
-            IVector rpm = ((GFemElement) element).getRpm();
-            rpm.scale(penaltyFactor);
-            // Adding elements' equivalent DualVariable vector to model's
-            // equivalent DualVariable vector
-            for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-              int a = redEquations[i];
-              if (a > 0) {
-                efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(i));
-              }
-            }
-          }
+          eMT.setElement(b - 1, eMT.getElement(b - 1) + mT_MD.getElement(2, j));
+          eMD.setElement(b - 1, eMD.getElement(b - 1) + mT_MD.getElement(3, j));
         }
       }
     }
-    return (efv);
+
+    double kappa = eMT.norm() / eMD.norm();
+
+    System.out.print("\nKappa parameter = " + kappa);
+
+    // Setting kappa (will be used in the stiffness matrix)
+    for (Element elem : this.getModel().getElementsList()) {
+      ((GFemElement) elem).setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
+
+    }
+
+    efv_aux.scale(kappa);
+    return efv_aux;
+
   }
 
   public void addRestraints(ValueCombination vc) {
