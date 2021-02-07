@@ -520,6 +520,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
    * @return max(S)/min(S)
    */
   public double cond() {
+    System.out.println(s[0] + "," + s[Math.min(m, n) - 1]);
     return s[0] / s[Math.min(m, n) - 1];
   }
 

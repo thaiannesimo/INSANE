@@ -5899,6 +5899,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.fillCsvElementsListFromOutputData();
     this.fillCsvForLocalizationAnalysis();
     this.writeDisplacementAndEnergyError();
+    this.fillCsvConditionNumber();
     
     this.fillCsvStepsInfo();
     //this.fillCsvLinearSystem();
@@ -6309,6 +6310,27 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.csvBaseFileName = csvBaseFileName;
   }
 
+  public void fillCsvConditionNumber() {
+
+    try {
+      //Creates the background cells list file
+      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-conditionNumber.csv");
+
+      //Setting the file writer 
+      FileWriter fileWriter = new FileWriter(file, false);
+
+      IMatrix cuu = this.getSolution().getAssembler().getCuu();
+
+      fileWriter.append(String.valueOf(cuu.cond2norm()));
+
+      fileWriter.flush();
+      fileWriter.close();
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+
+  }
 
 
 
