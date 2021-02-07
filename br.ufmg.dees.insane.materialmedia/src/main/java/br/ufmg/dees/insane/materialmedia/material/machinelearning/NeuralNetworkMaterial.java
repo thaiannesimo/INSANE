@@ -18,6 +18,27 @@ import java.util.HashMap;
  */
 
 public class NeuralNetworkMaterial extends Material {
+  
+  /** The fracture energy of this Material . */
+  public static final String GF = "gf";
+
+  /** The characteristic length of this Material . */
+  public static final String H = "h";
+
+  /** The Retention Coeficient . */
+  public static final String BTH = "Bth";
+
+  /** The Concrete Fc. */
+  public static final String F_C = "Fc";
+
+  /** The tension resistance limit of this Material . */
+  public static final String F_T = "Ft";
+
+  /** The compression stretch limit of this Material. */
+  public static final String E_C = "ec";
+
+  /** The tension stretch limit of this Material. */
+  public static final String E_T = "et";
 
   // Estou copiando os métodos construtores do material FmbmCarreiraIgraffea até
   // entender como funciona e o que alterar aqui dentro
@@ -51,7 +72,7 @@ public class NeuralNetworkMaterial extends Material {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(8));
-    this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
+    this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);
     this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
