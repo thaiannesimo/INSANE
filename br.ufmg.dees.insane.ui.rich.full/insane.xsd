@@ -260,7 +260,7 @@
     <xs:complexType>
       <xs:all>
         <xs:element minOccurs="0" ref="NonLocalParameters" />
-        <xs:element minOccurs="0" ref="DiscreteCrackParameters" />
+        <xs:element minOccurs="0" ref="ContinuousDiscontinuousParameters" />
 		<xs:element minOccurs="0" ref="LocalizationAnalysis" />
         <xs:element ref="ProblemDriver" />
         <xs:element ref="GlobalAnalysisModel" />
@@ -354,9 +354,9 @@
   <xs:element name="Constant" type="xs:double" />
   
     <!-- ************************************************************************************************************************** -->
-  <!-- XML Schema for DISCRETE_CRACK_PARAMETERS -->
+  <!-- XML Schema for CONTINUOUS_DISCONTINUOUS_PARAMETERS -->
   <!-- ************************************************************************************************************************** -->
-  <xs:element name="DiscreteCrackParameters">
+  <xs:element name="ContinuousDiscontinuousParameters">
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="1" ref="CrackCriterion" />

@@ -6,29 +6,27 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 
 /**
- * This class represents a staggered assembler for a phase-field fem model with discrete crack.
+ * This class represents a non local staggered assembler for a phase-field fem model with discrete crack.
  * @author Livia Ramos
  * @since November, 2020
  *
  */
-public class DiscreteCrackFemAssemblerSparse extends PhaseFieldFemAssemblerSparse implements PhaseFieldAssembler {
+public class NonLocalFemAssemblerContinuousDiscontinuousPfApproach extends NonLocalPhaseFieldFemAssembler implements PhaseFieldAssembler {
 
 
   private static final long serialVersionUID = 1L;
-  
+
   /**
    * Constructs the assembler.
    */
-  public DiscreteCrackFemAssemblerSparse() {
+  public NonLocalFemAssemblerContinuousDiscontinuousPfApproach() {
   }
-
+  
   @Override
   public void update() throws Exception {
     super.update();
     this.updateEquationsPF();
     this.numberEquations();
-    this.setSparseDs();
-    this.setSparseDsPf();
   }
   
   /**
@@ -46,5 +44,6 @@ public void updateEquationsPF() {
       node.setNodeValues(Node.ADDITIONAL_EQUATIONS, ipv);
     }
   }
+  
 
 }

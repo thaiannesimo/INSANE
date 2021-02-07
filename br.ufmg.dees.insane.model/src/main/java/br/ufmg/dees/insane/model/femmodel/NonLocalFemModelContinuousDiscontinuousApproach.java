@@ -26,22 +26,22 @@
 
 package br.ufmg.dees.insane.model.femmodel;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.model.modeldatamanager.NodalElementsCloud;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalDuplicationDataManager;
 
-import java.io.Serializable;
-
 /**
- * A class representing a discrete crack FEM model.
+ * A class representing a NonLocal discrete crack FEM model.
  * @author Livia Ramos Santos Pereira
  * @since November 2020
- * @see FemModel
+ * @see NonLocalFemModel
  **/
 
-public class DiscreteCrackFemModel extends FemModel implements DiscreteCrackModel, Serializable {
+public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFemModel implements ContinuousDiscontinuousApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
-
+  
   /**
    * Data manager that informs which elements belong to which nodes;
    */
@@ -69,7 +69,7 @@ private int crackCriterion;
    * @see br.ufmg.dees.insane.model.femmodel.FemModel#init()
    */
   public void init() {
-    // initializing the model
+    // initializing the non local model
     super.init();
     // initializing the elements of a node data manager
     elementCloud = new NodalElementsCloud(this);
@@ -78,7 +78,7 @@ private int crackCriterion;
     nodalDuplication = new NodalDuplicationDataManager(this);//colocar no init
     this.setNodalDuplication(nodalDuplication);// colocar no init
     // calculating the elements barycenter and which node belongs to which elements
-    this.getElementCloud().init();    
+    this.getElementCloud().init();
   }
   
   @Override
@@ -104,12 +104,12 @@ public void setNodalDuplication(NodalDuplicationDataManager nodalDuplication) {
 }
 
 public double getCrackLimit() {
-  return crackLimit;
-}
+	  return crackLimit;
+	}
 
 public void setCrackLimit(double crackLimit) {
-  this.crackLimit = crackLimit;
-}
+	  this.crackLimit = crackLimit;
+	}
 
 public int getCrackCriterion() {
 	return crackCriterion;

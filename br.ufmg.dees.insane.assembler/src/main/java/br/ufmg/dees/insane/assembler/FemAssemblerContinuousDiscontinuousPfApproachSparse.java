@@ -11,22 +11,24 @@ import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
  * @since November, 2020
  *
  */
-public class DiscreteCrackFemAssembler extends PhaseFieldFemAssembler implements PhaseFieldAssembler {
+public class FemAssemblerContinuousDiscontinuousPfApproachSparse extends PhaseFieldFemAssemblerSparse implements PhaseFieldAssembler {
 
 
   private static final long serialVersionUID = 1L;
-
+  
   /**
    * Constructs the assembler.
    */
-  public DiscreteCrackFemAssembler() {
+  public FemAssemblerContinuousDiscontinuousPfApproachSparse() {
   }
-  
+
   @Override
   public void update() throws Exception {
     super.update();
     this.updateEquationsPF();
     this.numberEquations();
+    this.setSparseDs();
+    this.setSparseDsPf();
   }
   
   /**
@@ -44,6 +46,5 @@ public void updateEquationsPF() {
       node.setNodeValues(Node.ADDITIONAL_EQUATIONS, ipv);
     }
   }
-  
 
 }

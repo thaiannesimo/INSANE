@@ -11,7 +11,7 @@ import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
  * @since November, 2020
  *
  */
-public class NonLocalDiscreteCrackFemAssemblerSparse extends NonLocalPhaseFieldFemAssemblerSparse implements PhaseFieldAssembler {
+public class NonLocalFemAssemblerContinuousDiscontinuousPfApproachSparse extends NonLocalPhaseFieldFemAssemblerSparse implements PhaseFieldAssembler {
 
 
   private static final long serialVersionUID = 1L;
@@ -19,7 +19,7 @@ public class NonLocalDiscreteCrackFemAssemblerSparse extends NonLocalPhaseFieldF
   /**
    * Constructs the assembler.
    */
-  public NonLocalDiscreteCrackFemAssemblerSparse() {
+  public NonLocalFemAssemblerContinuousDiscontinuousPfApproachSparse() {
   }
 
   @Override

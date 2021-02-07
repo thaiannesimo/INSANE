@@ -26,14 +26,17 @@
 
 package br.ufmg.dees.insane.assembler;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.model.femmodel.DiscreteCrackFemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.NonLocalDiscreteCrackFemModel;
+import br.ufmg.dees.insane.model.femmodel.FemModelContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
@@ -43,8 +46,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-
-import java.util.ArrayList;
 
 /**
  * Assembler is the class responsible for assembling the matrix.
@@ -769,22 +770,32 @@ public interface Assembler {
      */
     public static Assembler createInstance(Model m, SolverType solverType, String solutionName) {
     	
-        if ((m instanceof NonLocalDiscreteCrackFemModel) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
+        if ((m instanceof NonLocalFemModelContinuousDiscontinuousApproach) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
             switch (solverType) {
               case SuiteSparse:
-                return new NonLocalDiscreteCrackFemAssemblerSparse();
+                return new NonLocalFemAssemblerContinuousDiscontinuousPfApproachSparse();
               default:
-                return new NonLocalDiscreteCrackFemAssembler(); 
+                return new NonLocalFemAssemblerContinuousDiscontinuousPfApproach(); 
             }
                     
           }
         
-        if ((m instanceof DiscreteCrackFemModel) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
+        if ((m instanceof NonLocalFemModelContinuousDiscontinuousApproach) && (m.getProblemDriver() instanceof PhysicallyNonLinear)) {
             switch (solverType) {
               case SuiteSparse:
-                return new DiscreteCrackFemAssemblerSparse();
+                return new NonLocalFemAssemblerContinuousDiscontinuousPfApproachSparse();
               default:
-                return new DiscreteCrackFemAssembler(); 
+                return new NonLocalFemAssemblerContinuousDiscontinuousPfApproach(); 
+            }
+                    
+          }
+        
+        if ((m instanceof FemModelContinuousDiscontinuousApproach) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
+            switch (solverType) {
+              case SuiteSparse:
+                return new FemAssemblerContinuousDiscontinuousPfApproachSparse();
+              default:
+                return new FemAssemblerContinuousDiscontinuousPfApproach(); 
             }
                     
           }

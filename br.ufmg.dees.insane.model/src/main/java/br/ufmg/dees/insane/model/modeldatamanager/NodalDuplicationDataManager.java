@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveMo
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.DiscreteCrackModel;
+import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -399,12 +399,16 @@ public double rotationAngle(Element currentElement) {
 
   public boolean isCracked(Node referenceNode) {
 	boolean isCracked = false;
-	if(((DiscreteCrackModel) this.getModel()).getCrackCriterion() == 1) {
-		double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
-		if(phaseField >= ((DiscreteCrackModel) this.getModel()).getCrackLimit()) {
-			isCracked = true;
+	if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 1) {
+		if(referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE) != null) {
+			double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+			if(phaseField >= ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit()) {
+				isCracked = true;
+			}
+		} else {
+			System.out.println("Phase-field is not an availabe crack criterion!");
 		}
-	} else if (((DiscreteCrackModel) this.getModel()).getCrackCriterion() == 2) {
+	} else if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
   	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_LIST);
   	  int elementListSize = referenceElementList.size();
         ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
@@ -416,7 +420,7 @@ public double rotationAngle(Element currentElement) {
             totalDamage = totalDamage + damage;
           }
         totalDamage = totalDamage / elementListSize;
-		if(totalDamage >= ((DiscreteCrackModel) this.getModel()).getCrackLimit()) {
+		if(totalDamage >= ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit()) {
 			isCracked = true;
 		} 
 	}

@@ -225,10 +225,10 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
-import br.ufmg.dees.insane.model.femmodel.DiscreteCrackFemModel;
-import br.ufmg.dees.insane.model.femmodel.DiscreteCrackModel;
+import br.ufmg.dees.insane.model.femmodel.FemModelContinuousDiscontinuousApproach;
+import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.NonLocalDiscreteCrackFemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
@@ -538,8 +538,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof NonLocalFemModel) {
       fillNonLocalParametersFromFile(fileName);
     }
-    if (model instanceof DiscreteCrackModel) {
-        fillDiscreteCrackParametersFromFile(fileName);
+    if (model instanceof ContinuousDiscontinuousApproach) {
+        fillContinuousDiscontinuousParametersFromFile(fileName);
       }
     if (model instanceof GFemModel) {
       fillEnrichmentListFromFile(fileName);
@@ -1872,10 +1872,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new FemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModel")) {
           model = new NonLocalFemModel();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("DiscreteCrackFemModel")) {
-            model = new DiscreteCrackFemModel();  
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalDiscreteCrackFemModel")) {
-            model = new NonLocalDiscreteCrackFemModel(); 
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelContinuousDiscontinuousApproach")) {
+            model = new FemModelContinuousDiscontinuousApproach();  
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModelContinuousDiscontinuousApproach")) {
+            model = new NonLocalFemModelContinuousDiscontinuousApproach(); 
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel") || (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
           if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
             model = new HpCloudModel();
@@ -2085,8 +2085,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @param fileName the with data.
    * @throws Exception The exception.
    */
-  public void fillDiscreteCrackParametersFromFile(String fileName) throws Exception {
-	    DiscreteCrackModel discreteCrackModel = (DiscreteCrackModel) this.getModel();
+  public void fillContinuousDiscontinuousParametersFromFile(String fileName) throws Exception {
+	    ContinuousDiscontinuousApproach continuousDiscontinuousModel = (ContinuousDiscontinuousApproach) this.getModel();
 
 	    try {
 	      String ns = elementRoot.getNamespace().getNamespaceURI();
@@ -2096,19 +2096,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
 	      // Read "<DisckreteCrackParameters ...>"
-	      OMElement dcpElement = modelElement.getFirstChildWithName(new QName(ns, "DiscreteCrackParameters"));
+	      OMElement dcpElement = modelElement.getFirstChildWithName(new QName(ns, "ContinuousDiscontinuousParameters"));
 	      if (!(dcpElement == null)) {
 	        // Read "<CrackCriterium ...>"
 	        OMElement ccElement = dcpElement.getFirstChildWithName(new QName(ns, "CrackCriterion"));
             if (!(ccElement == null)) {
 	              text = ccElement.getText().trim();
-	              discreteCrackModel.setCrackCriterion(Integer.parseInt(text));
+	              continuousDiscontinuousModel.setCrackCriterion(Integer.parseInt(text));
 	            }
 	        // Read "<CrackLimit ...>"
 	        OMElement clElement = dcpElement.getFirstChildWithName(new QName(ns, "CrackLimit"));
             if (!(clElement == null)) {
 	              text = clElement.getText().trim();
-	              discreteCrackModel.setCrackLimit(Double.parseDouble(text));
+	              continuousDiscontinuousModel.setCrackLimit(Double.parseDouble(text));
 	            }
 	      }
 	    } catch (Exception e) {
@@ -8528,8 +8528,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
     }
-    if (model instanceof DiscreteCrackModel) {
-        fillFileFromDiscreteCrackParameters();
+    if (model instanceof ContinuousDiscontinuousApproach) {
+        fillFileFromContinuousDiscontinuousParameters();
     }
     fillFileFromLocalizationAnalysis();
     fillFileFromProblemDriver();
@@ -8568,8 +8568,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
     }
-    if (model instanceof DiscreteCrackModel) {
-        fillFileFromDiscreteCrackParameters();
+    if (model instanceof ContinuousDiscontinuousApproach) {
+        fillFileFromContinuousDiscontinuousParameters();
     }
     fillFileFromLocalizationAnalysis();
     fillFileFromProblemDriver();
@@ -9170,23 +9170,23 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * This Method fill a xml file with model attributes data.
    */
-  public void fillFileFromDiscreteCrackParameters() {
+  public void fillFileFromContinuousDiscontinuousParameters() {
     try {
 
       // Creating element "CrackCriterion"
       OMElement elmCrackCriterion = fac.createOMElement("CrackCriterion", omNs);
-      elmCrackCriterion.addChild(fac.createOMText(String.valueOf(((DiscreteCrackModel) model).getCrackCriterion()))); 
+      elmCrackCriterion.addChild(fac.createOMText(String.valueOf(((ContinuousDiscontinuousApproach) model).getCrackCriterion()))); 
       
       // Creating element "CrackLimit"
       OMElement elmCrackLimit = fac.createOMElement("CrackLimit", omNs);
-   	  elmCrackLimit.addChild(fac.createOMText(String.valueOf(((DiscreteCrackModel) model).getCrackLimit()))); 
+   	  elmCrackLimit.addChild(fac.createOMText(String.valueOf(((ContinuousDiscontinuousApproach) model).getCrackLimit()))); 
 
-      // Creating element "DiscreteCrackParameters"
-      OMElement elmDiscreteCrackParameters = fac.createOMElement("DiscreteCrackParameters", omNs);
-      elmDiscreteCrackParameters.addChild(elmCrackCriterion);
-      elmDiscreteCrackParameters.addChild(elmCrackLimit);
+      // Creating element "ContinuousDiscontinuousParameters"
+      OMElement elmContinuousDiscontinuousParameters = fac.createOMElement("ContinuousDiscontinuousParameters", omNs);
+      elmContinuousDiscontinuousParameters.addChild(elmCrackCriterion);
+      elmContinuousDiscontinuousParameters.addChild(elmCrackLimit);
 
-      elmModel.addChild(elmDiscreteCrackParameters);
+      elmModel.addChild(elmContinuousDiscontinuousParameters);
 
       docOutput = root;
 

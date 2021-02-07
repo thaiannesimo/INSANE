@@ -6,7 +6,7 @@ package br.ufmg.dees.insane.model.femmodel;
  * @author Livia Ramos 28/01/2021
  *
  */
-public interface DiscreteCrackModel {
+public interface ContinuousDiscontinuousApproach {
 
 	public double getCrackLimit();
 

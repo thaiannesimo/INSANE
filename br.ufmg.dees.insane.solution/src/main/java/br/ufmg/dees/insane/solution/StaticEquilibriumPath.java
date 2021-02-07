@@ -47,11 +47,11 @@ import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.DiscreteCrackFemAssembler;
-import br.ufmg.dees.insane.assembler.DiscreteCrackFemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.FemAssemblerContinuousDiscontinuousPfApproach;
+import br.ufmg.dees.insane.assembler.FemAssemblerContinuousDiscontinuousPfApproachSparse;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.NonLocalDiscreteCrackFemAssembler;
-import br.ufmg.dees.insane.assembler.NonLocalDiscreteCrackFemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerContinuousDiscontinuousPfApproach;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerContinuousDiscontinuousPfApproachSparse;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
@@ -138,7 +138,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     this.step.setConstantLoad(this.getAssembler().setConstantLoad());
 
     do {
-      if (step.getAssembler() instanceof XFemAssembler || step.getAssembler() instanceof DiscreteCrackFemAssembler || step.getAssembler() instanceof NonLocalDiscreteCrackFemAssembler || step.getAssembler() instanceof DiscreteCrackFemAssemblerSparse || step.getAssembler() instanceof NonLocalDiscreteCrackFemAssemblerSparse) {//here i also need to include my new assembler
+      if (step.getAssembler() instanceof XFemAssembler || step.getAssembler() instanceof FemAssemblerContinuousDiscontinuousPfApproach || step.getAssembler() instanceof NonLocalFemAssemblerContinuousDiscontinuousPfApproach || step.getAssembler() instanceof FemAssemblerContinuousDiscontinuousPfApproachSparse || step.getAssembler() instanceof NonLocalFemAssemblerContinuousDiscontinuousPfApproachSparse) {//here i also need to include my new assembler
         this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
         this.step.setConstantLoad(this.getAssembler().setConstantLoad());
       } else if (step.getAssembler() instanceof GFemAssembler) {
