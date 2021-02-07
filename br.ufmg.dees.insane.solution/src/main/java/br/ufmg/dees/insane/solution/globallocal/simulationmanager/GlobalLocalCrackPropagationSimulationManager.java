@@ -310,7 +310,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
 //       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
-//      this.calculateGlobalProblemError();
+      this.calculateGlobalProblemError();
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -392,7 +392,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
     }
     
-//    this.calculateEnrichedGlobalProblemError();
+    this.calculateEnrichedGlobalProblemError();
 
   }
 
