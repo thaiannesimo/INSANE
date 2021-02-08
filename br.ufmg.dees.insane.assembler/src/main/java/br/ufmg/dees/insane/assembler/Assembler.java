@@ -783,9 +783,9 @@ public interface Assembler {
         if ((m instanceof NonLocalFemModelContinuousDiscontinuousApproach) && (m.getProblemDriver() instanceof PhysicallyNonLinear)) {
             switch (solverType) {
               case SuiteSparse:
-                return new NonLocalFemAssemblerContinuousDiscontinuousPfApproachSparse();
+                return new NonLocalFemAssemblerContinuousDiscontinuousApproachSparse();
               default:
-                return new NonLocalFemAssemblerContinuousDiscontinuousPfApproach(); 
+                return new NonLocalFemAssemblerContinuousDiscontinuousApproach(); 
             }
                     
           }
@@ -796,6 +796,16 @@ public interface Assembler {
                 return new FemAssemblerContinuousDiscontinuousPfApproachSparse();
               default:
                 return new FemAssemblerContinuousDiscontinuousPfApproach(); 
+            }
+                    
+          }
+        
+        if ((m instanceof FemModelContinuousDiscontinuousApproach) && (m.getProblemDriver() instanceof PhysicallyNonLinear)) {
+            switch (solverType) {
+              case SuiteSparse:
+                return new FemAssemblerContinuousDiscontinuousApproachSparse();
+              default:
+                return new FemAssemblerContinuousDiscontinuousApproach(); 
             }
                     
           }

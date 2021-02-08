@@ -304,16 +304,18 @@ public double rotationAngle(Element currentElement) {
         newElementNode.getNode().setNodeValues(Node.MFREE_NODAL_STRESSES, mfreeNodalStresses);
     }
     // Creating the additional keys from Phase-field problems
-    BooleanPointValues additionalRestrains = new BooleanPointValues((BooleanPointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_RESTRAINTS));
-    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_RESTRAINTS, additionalRestrains);
-    DoublePointValues additionalPreStateVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE));
-    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, additionalPreStateVar);
- 	DoublePointValues additionalStateVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE));
-    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, additionalStateVar);
-    StringPointValues additionalDofLabels = new StringPointValues((StringPointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_DOF_LABELS));
-    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_DOF_LABELS, additionalDofLabels);
-    IntPointValues additionalEquations = new IntPointValues((IntPointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_EQUATIONS));
-    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_EQUATIONS,  additionalEquations);
+    if(elementNode.getNode().getNodeValues(Node.ADDITIONAL_RESTRAINTS) != null) {
+	    BooleanPointValues additionalRestrains = new BooleanPointValues((BooleanPointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_RESTRAINTS));
+	    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_RESTRAINTS, additionalRestrains);
+	    DoublePointValues additionalPreStateVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE));
+	    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, additionalPreStateVar);
+	 	DoublePointValues additionalStateVar = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE));
+	    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, additionalStateVar);
+	    StringPointValues additionalDofLabels = new StringPointValues((StringPointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_DOF_LABELS));
+	    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_DOF_LABELS, additionalDofLabels);
+	    IntPointValues additionalEquations = new IntPointValues((IntPointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_EQUATIONS));
+	    newElementNode.getNode().setNodeValues(Node.ADDITIONAL_EQUATIONS,  additionalEquations);
+    }
     return newElementNode;
   }
   
