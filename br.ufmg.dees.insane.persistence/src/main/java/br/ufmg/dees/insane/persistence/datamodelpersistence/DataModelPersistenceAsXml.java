@@ -52,6 +52,8 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrateg
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.map.IHashMap;
+import br.ufmg.dees.insane.util.map.IObject;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.radialfunction.ExponentialRf;
@@ -386,7 +388,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 			OMElement supportNodesStrategiesList = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "SupportNodesStrategiesList"));
 			if (!(supportNodesStrategiesList == null)) {
 				
-				HashMap<String, SupportNodesStrategy> supportNodesStrategies = new HashMap<String, SupportNodesStrategy>();
+				IHashMap<String, SupportNodesStrategy> supportNodesStrategies = new IHashMap<String, SupportNodesStrategy>();
 				
 				Iterator<OMElement> supportNodesSchemeElementIterator = supportNodesStrategiesList.getChildElements();
 				while (supportNodesSchemeElementIterator.hasNext()) {
@@ -402,7 +404,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
 					if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
 
-						HashMap<String, InfluenceDomain> influenceDomainsList = new HashMap<>();
+						IHashMap<String, InfluenceDomain> influenceDomainsList = new IHashMap<>();
 						OMElement elmInfluenceDomainsList = supportNodesSchemeElement.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
 						Iterator<OMElement> iterator = elmInfluenceDomainsList.getChildElements();
 						while (iterator.hasNext()) {
@@ -437,7 +439,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 				}
 
 				//Iteration over the integrations orders of the restraints
-				HashMap<String, int[]> integrationOrders = new HashMap<>();
+				IHashMap<String, int[]> integrationOrders = new IHashMap<>();
 				Iterator<OMElement> intOrderIterator = restraintsTreatmentElement.getChildElements();
 				while (intOrderIterator.hasNext()) {
 					OMElement intOrderElement = intOrderIterator.next();
@@ -459,7 +461,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 			if (!(loadingsTreatmentElement == null)) {
 
 				//Iteration over the integrations orders of the loadings
-				HashMap<String, int[]> integrationOrders = new HashMap<>();
+				IHashMap<String, int[]> integrationOrders = new IHashMap<>();
 				Iterator<OMElement> intOrderIterator = loadingsTreatmentElement.getChildElements();
 				while (intOrderIterator.hasNext()) {
 					OMElement intOrderElement = intOrderIterator.next();
@@ -483,7 +485,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 				Iterator<OMElement> facesAttributesiterator = facesAttributesElement.getChildElements();
 				while (facesAttributesiterator.hasNext()) {
 					OMElement faceAttributes = facesAttributesiterator.next();
-					HashMap<String, Object> faceAttributesMap = new HashMap<>();
+					IHashMap<String, Object> faceAttributesMap = new IHashMap<>();
 					//The face label
 					String faceLabel = faceAttributes.getAttributeValue(new QName(null, "label"));
 
@@ -511,9 +513,10 @@ public class DataModelPersistenceAsXml extends Persistence {
 						}
 						//The support nodes strategy
 						String supportNodesStrategyLabel = faceAttributes.getFirstChildWithName(new QName(ns, "SupportNodesSelection")).getText().trim();
-						HashMap<String, SupportNodesStrategy> supportNodesStrategies = (HashMap<String, SupportNodesStrategy>) this.dataModel.
+						IHashMap<String, SupportNodesStrategy> supportNodesStrategies = (IHashMap<String, SupportNodesStrategy>) this.dataModel.
 								getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEMES_LIST);
-						for (Map.Entry<String, SupportNodesStrategy> auxSuppNodesStrategy : supportNodesStrategies.entrySet()) {
+//            for (Map.Entry<String, SupportNodesStrategy> auxSuppNodesStrategy : supportNodesStrategies.entrySet()) {
+            for (IObject<String, SupportNodesStrategy> auxSuppNodesStrategy : supportNodesStrategies.entrySet()) {
 							if (auxSuppNodesStrategy.getKey().equals(supportNodesStrategyLabel) ) {
 								faceAttributesMap.put(DataModel.SUPPORT_NODES_SCHEME, auxSuppNodesStrategy.getValue());
 								break;
@@ -550,10 +553,11 @@ public class DataModelPersistenceAsXml extends Persistence {
 						}
 						//The support nodes strategy
 						String supportNodesStrategyLabel = faceAttributes.getFirstChildWithName(new QName(ns, "SupportNodesSelection")).getText().trim();
-						HashMap<String, SupportNodesStrategy> supportNodesStrategies = (HashMap<String, SupportNodesStrategy>) this.dataModel.
+						IHashMap<String, SupportNodesStrategy> supportNodesStrategies = (IHashMap<String, SupportNodesStrategy>) this.dataModel.
 								getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEMES_LIST);
 						SupportNodesStrategy suppNodesStrategy = null;
-						for (Map.Entry<String, SupportNodesStrategy> auxSuppNodesStrategy : supportNodesStrategies.entrySet()) {
+//            for (Map.Entry<String, SupportNodesStrategy> auxSuppNodesStrategy : supportNodesStrategies.entrySet()) {
+            for (IObject<String, SupportNodesStrategy> auxSuppNodesStrategy : supportNodesStrategies.entrySet()) {
 							if (auxSuppNodesStrategy.getKey().equals(supportNodesStrategyLabel) ) {
 								suppNodesStrategy = auxSuppNodesStrategy.getValue();
 								break;
@@ -567,7 +571,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 							AnalysisModel am = AnalysisModel.createInstance(amLabel);
 							ConstitutiveModel cm = ConstitutiveModel.createInstance(cmLabel, amLabel);
 							Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
-							faceAttributesMap = new HashMap<>();
+							faceAttributesMap = new IHashMap<>();
 							faceAttributesMap.put(DataModel.ANALYSIS_MODEL, am);
 							faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, cm);
 							faceAttributesMap.put(DataModel.DEGENERATION, dg);
@@ -1068,7 +1072,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 								String verticesLabels = "";
 
 								//Initialization of the auxiliary map for the edge restraint
-								HashMap<String, Object> edgeValuesMap = new HashMap<>();
+								IHashMap<String, Object> edgeValuesMap = new IHashMap<>();
 
 								//Setting the ArrayList for the point loads
 								ArrayList<PointValue> pointValues = new ArrayList<>();

@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.map.IHashMap;
+import br.ufmg.dees.insane.util.map.IObject;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.DomainLineValue;
@@ -119,9 +120,11 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         }
 
         //Iteration over the vertex restraints
-        Iterator<Entry<String, DomainPointValue>> vertexRestraintsIt = values.getVertexValues().entrySet().iterator();
+//        Iterator<Entry<String, DomainPointValue>> vertexRestraintsIt = values.getVertexValues().entrySet().iterator();
+        Iterator<IObject<String, DomainPointValue>> vertexRestraintsIt = values.getVertexValues().entrySet().iterator();
         while (vertexRestraintsIt.hasNext()) {
-          Entry<String, DomainPointValue> pair = vertexRestraintsIt.next();
+//          Entry<String, DomainPointValue> pair = vertexRestraintsIt.next();
+          IObject<String, DomainPointValue> pair = vertexRestraintsIt.next();
           label = pair.getKey();
           pointValue = pair.getValue().getList().get(0);
           this.restraintsMap.put(label, pointValue);
@@ -180,9 +183,11 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
           }
 
           //Iteration over the edge restraints
-          Iterator<Entry<String, HashMap<String, Object>>> edgeRestIterator = values.getEdgeValues().entrySet().iterator();
+//          Iterator<Entry<String, HashMap<String, Object>>> edgeRestIterator = values.getEdgeValues().entrySet().iterator();
+          Iterator<IObject<String, IHashMap<String, Object>>> edgeRestIterator = values.getEdgeValues().entrySet().iterator();
           while (edgeRestIterator.hasNext()) {
-            Entry<String, HashMap<String, Object>> pair = edgeRestIterator.next();
+//            Entry<String, HashMap<String, Object>> pair = edgeRestIterator.next();
+            IObject<String, IHashMap<String, Object>> pair = edgeRestIterator.next();
             //The edge label
             label = (String) pair.getValue().get("EdgeLabel");
             //The edge and the curve

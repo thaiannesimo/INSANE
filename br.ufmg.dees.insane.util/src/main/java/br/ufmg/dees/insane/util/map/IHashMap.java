@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.util.map;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -154,5 +155,13 @@ public class IHashMap<K,V> {
       cK = o.getKey().equals(key);
     }
     return cK;
+  }
+  
+  public HashMap<K,V> convertToHashMap () {
+    HashMap<K, V> hm = new HashMap<>();
+    for (K key : this.keySet()) {
+      hm.put(key, this.get(key));
+    }
+    return hm;
   }
 }

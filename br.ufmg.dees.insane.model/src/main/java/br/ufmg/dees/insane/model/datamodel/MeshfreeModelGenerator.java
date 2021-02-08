@@ -220,8 +220,8 @@ public abstract class MeshfreeModelGenerator {
               isInside = edge.getMidPoint().isInsideWn(originalFace); 
 
               if (isInside) {
-                HashMap<String, Object> newValues = new HashMap<>();
-                HashMap<String, Object> previousValues = (HashMap<String, Object>) this.dataModel.getFacesAttributes().get(originalFace.getId());
+                IHashMap<String, Object> newValues = new IHashMap<>();
+                IHashMap<String, Object> previousValues = (IHashMap<String, Object>) this.dataModel.getFacesAttributes().get(originalFace.getId());
                 am = (AnalysisModel) previousValues.get(DataModel.ANALYSIS_MODEL);
                 cm = (ConstitutiveModel) previousValues.get(DataModel.CONSTITUTIVE_MODEL);
                 dg = (Degeneration) previousValues.get(DataModel.DEGENERATION);
@@ -232,7 +232,7 @@ public abstract class MeshfreeModelGenerator {
                 newValues.put(DataModel.DEGENERATION, dg);
                 newValues.put(DataModel.SHAPE_FUNCTION, shapeFunction);
                 newValues.put(DataModel.SUPPORT_NODES_SCHEME, supportNodesStrategy);
-                face.setValues(newValues);
+                face.setValues(newValues.convertToHashMap());
               }
 
             } //Cycle over the half-edges
@@ -251,8 +251,8 @@ public abstract class MeshfreeModelGenerator {
         //The current face
         face = faces.next();
         
-        HashMap<String, Object> newValues = new HashMap<>();
-        HashMap<String, Object> previousValues = (HashMap<String, Object>) this.dataModel.getFacesAttributes().get(face.getId());
+        IHashMap<String, Object> newValues = new IHashMap<>();
+        IHashMap<String, Object> previousValues = (IHashMap<String, Object>) this.dataModel.getFacesAttributes().get(face.getId());
         am = (AnalysisModel) previousValues.get(DataModel.ANALYSIS_MODEL);
         cm = (ConstitutiveModel) previousValues.get(DataModel.CONSTITUTIVE_MODEL);
         dg = (Degeneration) previousValues.get(DataModel.DEGENERATION);
@@ -263,7 +263,7 @@ public abstract class MeshfreeModelGenerator {
         newValues.put(DataModel.DEGENERATION, dg);
         newValues.put(DataModel.SHAPE_FUNCTION, shapeFunction);
         newValues.put(DataModel.SUPPORT_NODES_SCHEME, supportNodesStrategy);
-        face.setValues(newValues);
+        face.setValues(newValues.convertToHashMap());
         
       }
 
