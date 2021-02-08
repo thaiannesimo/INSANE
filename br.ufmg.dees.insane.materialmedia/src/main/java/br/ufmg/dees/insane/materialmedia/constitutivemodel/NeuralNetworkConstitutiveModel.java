@@ -4,10 +4,9 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.NeuralNetworkPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.machinelearning.NeuralNetworkMaterial;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -73,10 +72,10 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
     String analysisModel;
     analysisModel = am.getLabel();
 
-    if (cv.get(NeuralNetworkConstitutiveModel.stepCount).equals(0) & cv.get(NeuralNetworkConstitutiveModel.iterationCount).equals(0)) {
+    if (cv.get(NeuralNetworkPrescribedDegeneration.stepCount).equals(0) & cv.get(NeuralNetworkPrescribedDegeneration.iterationCount).equals(0)) {
 
-      double e0 = mat.getMaterialValues(Material.ELASTICITY);
-      double v = mat.getMaterialValues(Material.POISSON);
+      double e0 = mat.getMaterialValues(NeuralNetworkMaterial.ELASTICITY);
+      double v = mat.getMaterialValues(NeuralNetworkMaterial.POISSON);
 
       // Initiating the tangent stress-strain matrix
 
@@ -233,6 +232,8 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 
+    cv.put(NeuralNetworkPrescribedDegeneration.stepCount, -1);
+    cv.put(NeuralNetworkPrescribedDegeneration.iterationCount, 0);
     cv.put(DIVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(IVAR, new IVector(am.getNumberOfInternalVariables()));
     previous.put(lStresses, new IVector(am.getNumberOfInternalVariables()));
@@ -253,6 +254,7 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 
+    cv.put(NeuralNetworkPrescribedDegeneration.stepCount, ((int) cv.get(NeuralNetworkPrescribedDegeneration.stepCount))+1);
     previous.put(NeuralNetworkConstitutiveModel.pStresses, cv.get(NeuralNetworkConstitutiveModel.lStresses));
     previous.put(NeuralNetworkConstitutiveModel.pStrains, cv.get(NeuralNetworkConstitutiveModel.lStrains));
     previous.put(NeuralNetworkConstitutiveModel.lStresses, cv.get(NeuralNetworkConstitutiveModel.DIVAR));

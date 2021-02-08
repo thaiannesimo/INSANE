@@ -15,6 +15,14 @@ import java.util.HashMap;
  */
 
 public class NeuralNetworkPrescribedDegeneration extends PrescribedDegeneration {
+  
+  public static final String stepCount = "stepCount";
+  
+  public static final String iterationCount = "iterationCount";
+  
+  public int iteration = 0;
+  
+  public int step = -1;
 
   private static final long serialVersionUID = 1L;
 
@@ -28,6 +36,7 @@ public class NeuralNetworkPrescribedDegeneration extends PrescribedDegeneration 
     AnalysisModel am = repr.getAnalysisModel();
     IMatrix c = ((NeuralNetworkConstitutiveModel) repr.getCm()).mountCt(am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
     return am.modifyDualInternalVariablesOperator(c, this.getGeometricProperties());
+   
   }
   
   /**
@@ -42,6 +51,8 @@ public class NeuralNetworkPrescribedDegeneration extends PrescribedDegeneration 
     stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
+    this.getRepresentation().getConstitutiveVariables().put(NeuralNetworkPrescribedDegeneration.iterationCount, iteration++);
+    
   }
   
   @Override
@@ -62,8 +73,6 @@ public class NeuralNetworkPrescribedDegeneration extends PrescribedDegeneration 
     pdg.setThickness(this.getThickness());
     pdg.setMeshFreeValues((HashMap<String, Object>) this.getMeshFreeValues().clone());
     return pdg;
-  }
-  
-  
+  }  
   
 }

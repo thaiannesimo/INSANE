@@ -74,6 +74,7 @@ public abstract class Degeneration implements Serializable {
 
   public static final String J = "J";
 
+  
   /* The keys for mesh free data */
   /**
    * A key for the identification of the label of the 
@@ -595,4 +596,5 @@ public abstract class Degeneration implements Serializable {
     throw new UnsupportedOperationException("Operation not supported");
   }
   //END_CHANGE
+  
 }

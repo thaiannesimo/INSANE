@@ -74,13 +74,13 @@ public class NeuralNetworkMaterial extends Material {
     this.setMaterialValues(new HashMap<String, Double>(8));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
+    this.setMaterialValues(NeuralNetworkMaterial.H, lc);
+    this.setMaterialValues(NeuralNetworkMaterial.GF, gf);
+    this.setMaterialValues(NeuralNetworkMaterial.F_C, fc);
+    this.setMaterialValues(NeuralNetworkMaterial.F_T, ft);
+    this.setMaterialValues(NeuralNetworkMaterial.E_C, ec);
+    this.setMaterialValues(NeuralNetworkMaterial.E_T, et);
+    this.setMaterialValues(NeuralNetworkMaterial.BTH, bth);
   }
   
   @Override
@@ -101,12 +101,6 @@ public class NeuralNetworkMaterial extends Material {
       g = this.getMaterialValues(Material.SHEAR_MODULUS);
     } else {
       g = this.getShearModulus();
-    }
-    if (this.getMaterialValues().containsKey(PhaseFieldMaterial.LENGTH_SCALE)) {
-      l0 = this.getMaterialValues(PhaseFieldMaterial.LENGTH_SCALE);
-    }
-    if (this.getMaterialValues().containsKey(PhaseFieldMaterial.FRACTURE_ENERGY)) {
-      gf = this.getMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY);
     }
     
     /*
