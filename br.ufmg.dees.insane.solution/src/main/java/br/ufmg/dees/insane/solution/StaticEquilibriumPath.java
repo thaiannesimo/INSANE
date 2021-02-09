@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerContinuousDiscontinuous
 import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerContinuousDiscontinuousPfApproach;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerContinuousDiscontinuousPfApproachSparse;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
@@ -142,18 +143,17 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     this.step.setConstantLoad(this.getAssembler().setConstantLoad());
 
     do {
-      if (step.getAssembler() instanceof XFemAssembler 
-    		  || step.getAssembler() instanceof FemAssemblerContinuousDiscontinuousPfApproach || step.getAssembler() instanceof FemAssemblerContinuousDiscontinuousApproach
-    		  || step.getAssembler() instanceof NonLocalFemAssemblerContinuousDiscontinuousPfApproach ||  step.getAssembler() instanceof NonLocalFemAssemblerContinuousDiscontinuousApproach
-    		  || step.getAssembler() instanceof FemAssemblerContinuousDiscontinuousPfApproachSparse || step.getAssembler() instanceof FemAssemblerContinuousDiscontinuousApproachSparse
-    		  || step.getAssembler() instanceof NonLocalFemAssemblerContinuousDiscontinuousPfApproachSparse || step.getAssembler() instanceof NonLocalFemAssemblerContinuousDiscontinuousApproachSparse) {//here i also need to include my new assembler
-        this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
-        this.step.setConstantLoad(this.getAssembler().setConstantLoad());
+      if (step.getAssembler() instanceof XFemAssembler) {
+    	  this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
+          this.step.setConstantLoad(this.getAssembler().setConstantLoad());
       } else if (step.getAssembler() instanceof GFemAssembler) {
         if (((GFemModel) step.getAssembler().getModel()).isWithCrackPropagation()) {
           this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
           this.step.setConstantLoad(this.getAssembler().setConstantLoad());
         }
+      } else if (step.getAssembler().getModel() instanceof ContinuousDiscontinuousApproach) {
+    	  this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
+          this.step.setConstantLoad(this.getAssembler().setConstantLoad()); 
       }
 
       System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
