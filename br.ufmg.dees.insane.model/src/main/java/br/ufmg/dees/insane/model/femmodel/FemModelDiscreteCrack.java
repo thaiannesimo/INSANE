@@ -29,7 +29,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.SiDamage2;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -163,7 +162,7 @@ public class FemModelDiscreteCrack extends FemModel {
 
   }
 
-  public ElementNode nodalDuplication(ElementNode elmNode, String newlabel) {
+  public ElementNode nodalDuplication(ElementNode elmNode, String newlabel) throws CloneNotSupportedException {
 
     IPoint3d coords = (IPoint3d) elmNode.getNode().getPoint().clone();
 
@@ -211,6 +210,7 @@ public class FemModelDiscreteCrack extends FemModel {
       for (int i = 0; i < cloud.size(); i++) {
         newCloud.add(cloud.get(i));
       }
+      newNode.getNodeValues().put(Node.CLOUD,newCloud);
     }
     if (elmNode.getNode().getNodeValues().get(Node.DUAL_VARIABLE) != null) {
       DoublePointValues aux = (DoublePointValues) elmNode.getNode().getNodeValues().get(Node.DUAL_VARIABLE);
@@ -315,12 +315,8 @@ public class FemModelDiscreteCrack extends FemModel {
     if (elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION) != null) {
       PrescribedDegeneration newNodalDgn = new PrescribedDegeneration();
       PrescribedDegeneration nodalDgn = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-      try {
-        newNodalDgn = (PrescribedDegeneration) nodalDgn.clone();
-      } catch (CloneNotSupportedException e) {
-        // TODO Auto-generated catch block
-        e.printStackTrace();
-      }
+      newNodalDgn = (PrescribedDegeneration) nodalDgn.clone();
+      newElmnode.getElementNodeValues().put(Node.NODAL_DEGENERATION, newNodalDgn);
     }
 
     newElmnode.setDofLables((StringPointValues) elmNode.getDofLables().clone());
