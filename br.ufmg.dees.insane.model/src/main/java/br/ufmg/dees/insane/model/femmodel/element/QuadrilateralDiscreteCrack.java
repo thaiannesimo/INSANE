@@ -48,6 +48,7 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
   public void initDegenerations() {
    super.initDegenerations();
    
+   // Create the nodal degeneration and add the created degeneration in correspondent elmNode map
     Iterator<ElementNode> iterator = this.getIncidence().iterator();
     while (iterator.hasNext()) {
       ElementNode elmNode = iterator.next();
@@ -65,11 +66,8 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
       degeneration.setRepresentation(representation);
       degeneration.setMaterial(this.getDegenerations().get(0).getMaterial());
       degeneration.setLabel("ND-" + elmNode.getLabel());
-      //aPoint.getNode().getNodeValues().put(Node.NODAL_DEGENERATION, degeneration);
       elmNode.getElementNodeValues().put(Node.NODAL_DEGENERATION, degeneration);
     }
   }
-  
-
 
 }
