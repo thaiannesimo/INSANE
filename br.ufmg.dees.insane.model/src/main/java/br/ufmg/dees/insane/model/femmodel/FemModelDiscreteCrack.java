@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.SiDamage2;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -81,6 +82,8 @@ public class FemModelDiscreteCrack extends FemModel {
         }
       }
 
+      ElementNode newElmnode = null;
+
       if (isCrack && !isRestricted && nodalCloud.size() > 1) {
         nNewLabel++;
         String newlabel = String.valueOf(nNewLabel);
@@ -89,6 +92,8 @@ public class FemModelDiscreteCrack extends FemModel {
         int indexElement = 0;
 
         ArrayList<Element> cloudRedefinition = new ArrayList<Element>();
+        ArrayList<Element> newCloudRedefinition = new ArrayList<Element>();
+
         while (it.hasNext()) {
           Element element = it.next();
           ArrayList<ElementNode> incidence = element.getIncidence();
@@ -99,29 +104,36 @@ public class FemModelDiscreteCrack extends FemModel {
             ElementNode elmNode = incidence.get(k);
             if (elmNode.getNode() == node) {
               index = k;
+              break;
             }
           }
 
           ElementNode aux = incidence.get(index);
-          ElementNode newnode = nodalDuplication(aux, newlabel);
-          ArrayList<Element> newNodalCloud = (ArrayList<Element>) newnode.getNodeValues().get(Node.CLOUD);
+          newElmnode = nodalDuplication(aux, newlabel);
 
           double cx = 0.0;
+          double cy = 0.0;
+          double cz = 0.0;
+
           for (int i = 0; i < incidence.size(); i++) {
             cx = incidence.get(i).getX() + cx;
+            cy = incidence.get(i).getY() + cy;
+            cz = incidence.get(i).getZ() + cz;
           }
+
           cx = cx / incidence.size();
+          cy = cy / incidence.size();
+          cz = cz / incidence.size();
+
 
           if (cx > node.getX()) {
-            element.setNewNode(newnode, index);
-            // nodalCloud.remove(index);
-            newNodelsList.add(newnode.getNode());
-            // this.add(newnode.getNode());
+            element.setNewNode(newElmnode, index);
+            newNodelsList.add(newElmnode.getNode());
+            cloudRedefinition.add(element);
           } else if (cx < node.getX()) {
             // newNodalCloud.remove(index);
-            cloudRedefinition.add(element);
+            newCloudRedefinition.add(element);
           }
-
         }
 
         // redefinir as nuvens
@@ -133,8 +145,15 @@ public class FemModelDiscreteCrack extends FemModel {
           }
         }
 
-      }
+        ArrayList<Element> newCloud = (ArrayList<Element>) newElmnode.getNode().getNodeValues().get(Node.CLOUD);
+        for (int i = 0; i < newCloudRedefinition.size(); i++) {
+          Element aux = newCloudRedefinition.get(i);
+          if (newCloud.contains(aux)) {
+            newCloud.remove(aux);
+          }
+        }
 
+      }
     }
 
     // adicionando os novos nós no modelo
@@ -144,87 +163,168 @@ public class FemModelDiscreteCrack extends FemModel {
 
   }
 
-  public ElementNode nodalDuplication(ElementNode node, String newlabel) {
+  public ElementNode nodalDuplication(ElementNode elmNode, String newlabel) {
 
-    IPoint3d coords = (IPoint3d) node.getNode().getPoint().clone();
-    // clonar o nó dentro de elemento node
+    IPoint3d coords = (IPoint3d) elmNode.getNode().getPoint().clone();
 
-    Node newnode = new Node();
-    newnode.setPoint(coords);
-    newnode.setLabel(newlabel);
+    // clonagem do Node
+    Node newNode = new Node();
+    newNode.setPoint(coords);
+    newNode.setLabel(newlabel);
 
-    if (node.getNode().getNodeValues(Node.PRE_STATE_VARIABLE) != null) {
-      newnode.setNodeValues(Node.PRE_STATE_VARIABLE, (node.getNode().getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue()).clone());
+    if (elmNode.getNode().getAngle() != 0.0) {
+      newNode.setAngle(elmNode.getAngle());
     }
-    if (node.getNode().getNodeValues(Node.DOF_LABELS) != null) {
-      StringPointValues spv = (StringPointValues)node.getNode().getNodeValues(Node.DOF_LABELS);
-      StringPointValues spvClone = (StringPointValues) spv.clone();
-      newnode.setNodeValues(Node.DOF_LABELS,spvClone);
-    }
-    if (node.getNode().getNodeValues(Node.COEFFICIENTS_A) != null) {
-      newnode.setNodeValues(Node.COEFFICIENTS_A, node.getNode().getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue().clone());
-    }
-    if (node.getNode().getNodeValues(Node.COEFFICIENTS_B) != null) {
-      newnode.setNodeValues(Node.COEFFICIENTS_B, node.getNode().getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue().clone());
-    }
-    if (node.getNode().getNodeValues(Node.COEFFICIENTS_C) != null) {
-      DoublePointValues aux = (DoublePointValues)node.getNode().getNodeValues(Node.COEFFICIENTS_C);
+    if (elmNode.getNode().getNodeValues().get(Node.PRE_STATE_VARIABLE) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getNode().getNodeValues().get(Node.PRE_STATE_VARIABLE);
       DoublePointValues auxClone = (DoublePointValues) aux.clone();
-      newnode.setNodeValues(Node.COEFFICIENTS_C,auxClone);
+      newNode.setNodeValues(Node.PRE_STATE_VARIABLE, auxClone);
     }
-    if (node.getNode().getNodeValues(Node.DERIVED_STATE_VARIABLE) != null) {
-      newnode.setNodeValues(Node.DERIVED_STATE_VARIABLE, node.getNode().getNodeValues(Node.DERIVED_STATE_VARIABLE).getDoublePointValue().clone());
+    if (elmNode.getNode().getNodeValues().get(Node.DOF_LABELS) != null) {
+      StringPointValues spv = (StringPointValues) elmNode.getNode().getNodeValues().get(Node.DOF_LABELS);
+      StringPointValues spvClone = (StringPointValues) spv.clone();
+      newNode.setNodeValues(Node.DOF_LABELS, spvClone);
     }
-    if (node.getNode().getNodeValues().get(Node.CLOUD) != null) {
+    if (elmNode.getNode().getNodeValues().get(Node.COEFFICIENTS_A) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getNode().getNodeValues().get(Node.COEFFICIENTS_A);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newNode.setNodeValues(Node.COEFFICIENTS_A, auxClone);
+    }
+    if (elmNode.getNode().getNodeValues().get(Node.COEFFICIENTS_B) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getNode().getNodeValues().get(Node.COEFFICIENTS_B);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newNode.setNodeValues(Node.COEFFICIENTS_B, auxClone);
+    }
+    if (elmNode.getNode().getNodeValues().get(Node.COEFFICIENTS_C) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getNode().getNodeValues().get(Node.COEFFICIENTS_C);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newNode.setNodeValues(Node.COEFFICIENTS_C, auxClone);
+    }
+    if (elmNode.getNode().getNodeValues().get(Node.DERIVED_STATE_VARIABLE) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getNode().getNodeValues().get(Node.DERIVED_STATE_VARIABLE);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newNode.setNodeValues(Node.DERIVED_STATE_VARIABLE, auxClone);
+    }
+    if (elmNode.getNode().getNodeValues().get(Node.CLOUD) != null) {
       ArrayList<Element> newCloud = new ArrayList<Element>();
-      ArrayList<Element> cloud = (ArrayList<Element>) node.getNode().getNodeValues().get(Node.CLOUD);
+      ArrayList<Element> cloud = (ArrayList<Element>) elmNode.getNode().getNodeValues().get(Node.CLOUD);
       for (int i = 0; i < cloud.size(); i++) {
         newCloud.add(cloud.get(i));
       }
     }
-    if (node.getNode().getNodeValues(Node.DUAL_VARIABLE) != null) {
-      newnode.setNodeValues(Node.DUAL_VARIABLE, node.getNode().getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue().clone());
-    }
-    if (node.getNode().getNodeValues(Node.DUAL_VARIABLE) != null) {
-      newnode.setNodeValues(Node.DUAL_VARIABLE, node.getNode().getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue().clone());
-    }
-    if (node.getNode().getNodeValues(Node.DUAL_VARIABLE) != null) {
-      newnode.setNodeValues(Node.DUAL_VARIABLE, node.getNode().getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue().clone());
-    }
-    if (node.getNode().getNodeValues(Node.EQUATIONS) != null) {
-      IntPointValues ipv = (IntPointValues)node.getNode().getNodeValues(Node.EQUATIONS);
-      IntPointValues ipvClone = (IntPointValues) ipv.clone();
-      newnode.setNodeValues(Node.EQUATIONS,ipvClone);
-    }
-    if (node.getNode().getNodeValues(Node.STATE_VARIABLE) != null) {
-      DoublePointValues aux = (DoublePointValues)node.getNode().getNodeValues(Node.STATE_VARIABLE);
+    if (elmNode.getNode().getNodeValues().get(Node.DUAL_VARIABLE) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getNode().getNodeValues().get(Node.DUAL_VARIABLE);
       DoublePointValues auxClone = (DoublePointValues) aux.clone();
-      newnode.setNodeValues(Node.STATE_VARIABLE,auxClone);
+      newNode.setNodeValues(Node.DUAL_VARIABLE, auxClone);
     }
-    if (node.getNode().getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE) != null) {
-      newnode.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, node.getNode().getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).getDoublePointValue().clone());
+    if (elmNode.getNode().getNodeValues().get(Node.EQUATIONS) != null) {
+      IntPointValues ipv = (IntPointValues) elmNode.getNode().getNodeValues().get(Node.EQUATIONS);
+      IntPointValues ipvClone = (IntPointValues) ipv.clone();
+      newNode.setNodeValues(Node.EQUATIONS, ipvClone);
     }
-    if (node.getNode().getNodeValues(Node.RESTRAINTS).getBooleanPointValue() != null) {
-      BooleanPointValues bpv = (BooleanPointValues)node.getNode().getNodeValues(Node.RESTRAINTS);
+    if (elmNode.getNode().getNodeValues().get(Node.STATE_VARIABLE) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getNode().getNodeValues().get(Node.STATE_VARIABLE);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newNode.setNodeValues(Node.STATE_VARIABLE, auxClone);
+    }
+    if (elmNode.getNode().getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getNode().getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newNode.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, auxClone);
+    }
+    if (elmNode.getNode().getNodeValues().get(Node.RESTRAINTS) != null) {
+      BooleanPointValues bpv = (BooleanPointValues) elmNode.getNode().getNodeValues().get(Node.RESTRAINTS);
       BooleanPointValues bpvClone = (BooleanPointValues) bpv.clone();
-      newnode.setNodeValues(Node.RESTRAINTS,bpvClone);
+      newNode.setNodeValues(Node.RESTRAINTS, bpvClone);
     }
-    if (node.getNode().getNodeValues(Node.UNKNOWN_DUAL_VARIABLE) != null) {
-      newnode.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, node.getNode().getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue().clone());
+    if (elmNode.getNode().getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getNode().getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newNode.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, auxClone);
     }
 
+    // clonagem do ElementNode
     ElementNode newElmnode = new ElementNode();
-    newElmnode.setNode(newnode);
+    newElmnode.setNode(newNode);
     newElmnode.setPoint(coords);
     newElmnode.setLabel(newlabel);
 
-    newElmnode.setDofLables((StringPointValues) node.getDofLables().clone());
-    newElmnode.setGlobalDofIndexes((IntPointValues) node.getGlobalDofIndexes().clone());
-//     newElmnode.setElementNodeValues(Node.NODAL_DEGENERATION,node.getElementNodeValues(Node.NODAL_DEGENERATION).clone());
-
-    if (node.getAngle() != 0.0) {
-      newElmnode.setAngle(node.getAngle());
+    if (elmNode.getAngle() != 0.0) {
+      newElmnode.setAngle(elmNode.getAngle());
     }
+    if (elmNode.getElementNodeValues().get(Node.PRE_STATE_VARIABLE) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getElementNodeValues().get(Node.PRE_STATE_VARIABLE);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newElmnode.setElementNodeValues(Node.PRE_STATE_VARIABLE, auxClone);
+    }
+    if (elmNode.getElementNodeValues().get(Node.DOF_LABELS) != null) {
+      StringPointValues spv = (StringPointValues) elmNode.getElementNodeValues().get(Node.DOF_LABELS);
+      StringPointValues spvClone = (StringPointValues) spv.clone();
+      newElmnode.setElementNodeValues(Node.DOF_LABELS, spvClone);
+    }
+    if (elmNode.getElementNodeValues().get(Node.COEFFICIENTS_A) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getElementNodeValues().get(Node.COEFFICIENTS_A);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newElmnode.setElementNodeValues(Node.COEFFICIENTS_A, auxClone);
+    }
+    if (elmNode.getElementNodeValues().get(Node.COEFFICIENTS_B) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getElementNodeValues().get(Node.COEFFICIENTS_B);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newElmnode.setElementNodeValues(Node.COEFFICIENTS_B, auxClone);
+    }
+    if (elmNode.getElementNodeValues().get(Node.COEFFICIENTS_C) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getElementNodeValues().get(Node.COEFFICIENTS_C);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newElmnode.setElementNodeValues(Node.COEFFICIENTS_C, auxClone);
+    }
+    if (elmNode.getElementNodeValues().get(Node.DERIVED_STATE_VARIABLE) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getElementNodeValues().get(Node.DERIVED_STATE_VARIABLE);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newElmnode.setElementNodeValues(Node.DERIVED_STATE_VARIABLE, auxClone);
+    }
+    if (elmNode.getElementNodeValues().get(Node.DUAL_VARIABLE) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getElementNodeValues().get(Node.DUAL_VARIABLE);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newElmnode.setElementNodeValues(Node.DUAL_VARIABLE, auxClone);
+    }
+    if (elmNode.getElementNodeValues().get(Node.EQUATIONS) != null) {
+      IntPointValues ipv = (IntPointValues) elmNode.getElementNodeValues().get(Node.EQUATIONS);
+      IntPointValues ipvClone = (IntPointValues) ipv.clone();
+      newElmnode.setElementNodeValues(Node.EQUATIONS, ipvClone);
+    }
+    if (elmNode.getElementNodeValues().get(Node.STATE_VARIABLE) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getElementNodeValues().get(Node.STATE_VARIABLE);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newElmnode.setElementNodeValues(Node.STATE_VARIABLE, auxClone);
+    }
+    if (elmNode.getElementNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getElementNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newElmnode.setElementNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, auxClone);
+    }
+    if (elmNode.getElementNodeValues().get(Node.RESTRAINTS) != null) {
+      BooleanPointValues bpv = (BooleanPointValues) elmNode.getElementNodeValues().get(Node.RESTRAINTS);
+      BooleanPointValues bpvClone = (BooleanPointValues) bpv.clone();
+      newElmnode.setElementNodeValues(Node.RESTRAINTS, bpvClone);
+    }
+    if (elmNode.getElementNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE) != null) {
+      DoublePointValues aux = (DoublePointValues) elmNode.getElementNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE);
+      DoublePointValues auxClone = (DoublePointValues) aux.clone();
+      newElmnode.setElementNodeValues(Node.UNKNOWN_DUAL_VARIABLE, auxClone);
+    }
+    if (elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION) != null) {
+      PrescribedDegeneration newNodalDgn = new PrescribedDegeneration();
+      PrescribedDegeneration nodalDgn = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+      try {
+        newNodalDgn = (PrescribedDegeneration) nodalDgn.clone();
+      } catch (CloneNotSupportedException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+    }
+
+    newElmnode.setDofLables((StringPointValues) elmNode.getDofLables().clone());
+    newElmnode.setGlobalDofIndexes((IntPointValues) elmNode.getGlobalDofIndexes().clone());
 
     return newElmnode;
   }
