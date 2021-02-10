@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularIntCe
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 
@@ -158,13 +159,20 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 				}
 				node.setNodeValues(Node.RESTRAINTS, bpv);
 				
-				if (st.hasMoreElements()) {
-					if (st.nextToken().equals("MasterDOFs")) {
+				while (st.hasMoreElements()) {
+					String nextToken = st.nextToken();
+					if (nextToken.equals("MasterDOFs")) {
 						StringPointValues masterDofsSpv = new StringPointValues();
 						for (int i = 0; i < numberOfDofs; i++) {
 							masterDofsSpv.addPointValue(st.nextToken());
 						}
 						node.setNodeValues(Node.MASTER_SLAVE_DOF, masterDofsSpv);
+					} else if (nextToken.equals("PredefinedDisplacements")) {
+						DoublePointValues preDispDpv = new DoublePointValues();
+						for (int i = 0; i < numberOfDofs; i++) {
+							preDispDpv.addPointValue(Double.parseDouble(st.nextToken()));
+						}
+						node.setNodeValues(Node.PRE_STATE_VARIABLE, preDispDpv);
 					}
 				}
 
