@@ -44,6 +44,9 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  /** The strain eigenvalues matrix. */
+  public static final String STRAIN_EIGENVECTORS = "STRAIN_EIGENVECTORS";
 
   /** The transformation matrix. */
   public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";

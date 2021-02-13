@@ -26,8 +26,10 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInZ;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.model.Model;
@@ -44,10 +46,6 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.ListIterator;
 
 
 
@@ -150,11 +148,14 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
                  }
                }
                  else {
+                	 //the current element remains in the elements cloud of the current node
                 	 referenceElementListUpdated.add(currentElm);
                  }
              }
-             //updating the element list of a the new node
-             this.newNodeElementList(referenceElementList, referenceElementListUpdated, newElementNode.getNode());
+             //updating the element list of a the reference and the new node
+             if(newElementNode.getNode() != null) { //only get into here if there is a new node
+            	 this.newNodeElementList(referenceElementList, referenceElementListUpdated, newElementNode.getNode());
+             }             
              referenceNode.setNodeValues(Node.ELEMENTS_LIST, referenceElementListUpdated);             
           }
       }
@@ -167,23 +168,24 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * @param barycenter
    * @return
    */
-  public IPoint3d localBarycenter(IPoint3d barycenter, Element currentElm) {
+  public IPoint3d localBarycenter(IPoint3d barycenter, Element currentElement) {
     IVector barycenterVector = new IVector(4);
     barycenterVector.setElement(0, barycenter.getX());
     barycenterVector.setElement(1, barycenter.getY());
     barycenterVector.setElement(2, barycenter.getZ());
     barycenterVector.setElement(3, 1.0);
-    double angle = 0.0;
+    /*double angle = 0.0;
     angle = this.rotationAngle(currentElm);
     if(angle != 0.0) {
         System.out.println("angle = " + angle);
       }
-    RotationInZ rotZ = new RotationInZ(angle);
-    IMatrix matrixRotZ = rotZ.getMatrix(); 
+    RotationInZ rotZ = new RotationInZ(angle);//
+    IMatrix matrixRotZ = rotZ.getMatrix(); */
+    IMatrix matrixRotZ = this.rotationMatrix(currentElement);
     barycenterVector = matrixRotZ.mul(barycenterVector);
     barycenter.setX(barycenterVector.getElement(0));
     barycenter.setY(barycenterVector.getElement(1));
-    barycenter.setZ(barycenterVector.getElement(2));
+    barycenter.setZ(barycenterVector.getElement(2));// voltar para dentro do modelo constitutivo --> criar o hashmap angle
     return barycenter;
   }
   
@@ -191,7 +193,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
  * @param currentElement
  * @return angle 
  */
-public double rotationAngle(Element currentElement) {
+/*public double rotationAngle(Element currentElement) { //devolver a matriz pronta
 	  double angle = 0.0;
 	  /*if(currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX) != null) {
 		  IMatrix trans = (IMatrix) currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX);
@@ -200,8 +202,30 @@ public double rotationAngle(Element currentElement) {
 		  angle = Math.acos(angle);
 		  angle = Math.toDegrees(angle); //Problem: SparseMatrix.binarySearch - first step with nodal duplication ????????
 	  }*/
-	  return angle;
-  }
+	  /*return angle;
+  }*/
+
+/** This method is responsible to obtain the rotation matrix of an element degeneration
+* @param currentElement
+* @return angle 
+*/
+public IMatrix rotationMatrix(Element currentElement) {
+	  double cos = 1.0;
+	  double sin = 0.0;
+	  IMatrix rotationMatrix = new IMatrix(4, 4);
+	  if(currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.STRAIN_EIGENVECTORS) != null) {
+		  IMatrix eigenVectors = (IMatrix) currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.STRAIN_EIGENVECTORS);
+		  cos = eigenVectors.getElement(0, 0);
+		  sin = eigenVectors.getElement(0, 1);
+	  }
+	  rotationMatrix.setElement(0, 0, cos);
+	  rotationMatrix.setElement(0, 1, sin);
+	  rotationMatrix.setElement(1, 0, -sin);
+	  rotationMatrix.setElement(1, 1, cos);
+	  rotationMatrix.setElement(2, 2, 1.0);
+	  rotationMatrix.setElement(3, 3, 1.0);
+	  return rotationMatrix;
+}
   
   /**
    * This method is responsible to duplicate an ElementNode

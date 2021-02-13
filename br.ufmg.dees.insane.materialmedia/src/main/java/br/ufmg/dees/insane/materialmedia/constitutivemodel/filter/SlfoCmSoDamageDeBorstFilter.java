@@ -189,6 +189,7 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
       IMatrix ev = new IMatrix(ievd.getV());
       ev.transpose();
       IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
+      cv.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVECTORS, ev); //new lívia
 
       eqvStrain = this.getEquivalentStrain(strainEigenvalues);
       cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, eqvStrain);
@@ -326,6 +327,9 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL, 0.0);
     IMatrix itmp = new IMatrix(nIv, nIv);
     itmp.setIdentity();
+    IMatrix eingenvectorMatrix = new IMatrix(nIv, nIv);
+    eingenvectorMatrix.setIdentity();
+    previous.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVECTORS, eingenvectorMatrix);
     previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, itmp);
     previous.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, false);
     previous.put(SlfoCmSoDamageDeBorstFilter.SDAMAGE, 0.0);
@@ -342,6 +346,7 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, 0.0);
     IMatrix itmc = new IMatrix(nIv, nIv);
     itmc.setIdentity();
+    cv.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVECTORS, eingenvectorMatrix);
     cv.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, itmc);
     cv.put(SlfoCmSoDamageDeBorstFilter.SDAMAGE, 0.0);
     cv.put(SlfoCmSoDamageDeBorstFilter.TDAMAGE, 0.0);
@@ -359,6 +364,7 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, cv.get(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES));
+    previous.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVECTORS, cv.get(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVECTORS));
     previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, cv.get(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN));
     previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
     previous.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, cv.get(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE));
