@@ -5899,7 +5899,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.fillCsvElementsListFromOutputData();
     this.fillCsvForLocalizationAnalysis();
     this.writeDisplacementAndEnergyError();
+    System.out.println("----------------------------------------------------");
+    System.out.println("Performing condition number of stiffness matrix");
+    System.out.println("Total time:");
+    final long startTimeTot = System.currentTimeMillis();
     this.fillCsvConditionNumber();
+    long endTimeTot = System.currentTimeMillis();
+    System.out.println(endTimeTot - startTimeTot + " ms");
+    System.out.println("----------------------------------------------------");
     
     this.fillCsvStepsInfo();
     //this.fillCsvLinearSystem();
