@@ -40,10 +40,11 @@ public class TranscriptionGmshToMesh {
       String line = null; 
       
       while (!found) {
-        
+        System.out.println("start read line");
         line = fileReader.readLine();
         
         if (line.equals("$Nodes")) {
+          System.out.println("found nodes");
           boolean readed = FillingMeshFromGmsh.readNodes(fileReader, mesh);
           found = true;
           if (!readed) {
@@ -54,10 +55,12 @@ public class TranscriptionGmshToMesh {
     } catch (NullPointerException e) {
       String msg = "ERROR IN NODES READING\n" + e.getMessage();
       System.out.println(msg);
+      e.printStackTrace();
       return false;
     } catch (Exception e) {
       String msg = "ERROR IN NODES READING\n" + e.getMessage();
       System.out.println(msg);
+      e.printStackTrace();
       return false;
     }
     
@@ -71,6 +74,7 @@ public class TranscriptionGmshToMesh {
         line = fileReader.readLine();
         
         if (line.equals("$Elements")) {
+          System.out.println("found elements");
           boolean readed = FillingMeshFromGmsh.readElements(fileReader, mesh);
           found = true;
           if (!readed) {
@@ -82,10 +86,12 @@ public class TranscriptionGmshToMesh {
     } catch (NullPointerException e) {
       String msg = "ERROR IN ELEMENTS READING\n" + e.getMessage();
       System.out.println(msg);
+      e.printStackTrace();
       return false;
     } catch (Exception e) {
-      String msg = "ERROR IN NODES READING\n" + e.getMessage();
+      String msg = "ERROR IN ELEMENTS READING\n" + e.getMessage();
       System.out.println(msg);
+      e.printStackTrace();
       return false;
     }
     

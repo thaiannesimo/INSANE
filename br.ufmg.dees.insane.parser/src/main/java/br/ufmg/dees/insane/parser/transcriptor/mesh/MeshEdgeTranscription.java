@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.parser.transcriptor.mesh;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.HashMap;
 
@@ -20,7 +21,12 @@ public class MeshEdgeTranscription extends Edge implements MeshElementTranscript
   private int node1;
   private int node2;
   private String idGmsh;
+  private IPoint3d coord1;
+  private IPoint3d coord2;
+
+
   private EntityBlock block;
+  private double length;
 
   /**
    * The constructor of this class.
@@ -56,7 +62,6 @@ public class MeshEdgeTranscription extends Edge implements MeshElementTranscript
    */
   
   public MeshEdgeTranscription(int node1, int node2, EntityBlock block) {
-    // Nodes sorted in order to make a pattern for faces formation
     super();
     if (node2 >= node1) {
       this.node1 = node1;
@@ -164,7 +169,44 @@ public class MeshEdgeTranscription extends Edge implements MeshElementTranscript
   public void setDimTag(int dimTag) {
     this.block.setDimTag(dimTag);
   }
+  
+  
 
+  /**
+   * @return the coord1
+   */
+  public IPoint3d getCoord1() {
+    return coord1;
+  }
+
+  /**
+   * @return the coord2
+   */
+  public IPoint3d getCoord2() {
+    return coord2;
+  }
+
+  public void setCoords(IPoint3d coord1, IPoint3d coord2) {
+    this.coord1 = coord1;
+    this.coord2 = coord2;
+    this.setLenght(coord1, coord2);
+  }
+  public void setLenght(IPoint3d coord1, IPoint3d coord2) {
+    double dx = coord1.getX() - coord2.getX();
+    double dy = coord1.getY() - coord2.getY();
+    double dz = coord1.getZ() - coord2.getZ();
+    this.length = Math.sqrt(dx * dx + dy * dy + dz * dz);
+  }
+  
+ public void setLength(double length) {
+    this.length = length;
+  }
+  
+  @Override
+  public double getLength() {
+    return this.length;
+  }
+  
   public Edge toEdge(HashMap<String, Vertex> verticesMap) {
     Edge newEdge = new Edge(verticesMap.get(Integer.toString(node1)), verticesMap.get(Integer.toString(node2)));
     newEdge.setId(this.getId());

@@ -103,7 +103,7 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
   private ResourceBundle bundle;
 
   private static final int width = 300;
-  private static final Dimension dimTabPanels = new Dimension(width, 285);
+  private static final Dimension dimTabPanels = new Dimension(width, 310);
   private static final Dimension dimTabButtons = new Dimension(width, 40);
   private static final Dimension dimButtons = new Dimension(100, 25);
 
@@ -120,7 +120,7 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
         intFrame.getOwner().getLocale());
     init();
     this.enableSelectionButtons(false);
-    this.setDimensionComponent(this, new Dimension(width, 405));
+    this.setDimensionComponent(this, new Dimension(width, 430));
     this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
     this.setResizable(false);
     this.setModal(false);
@@ -285,7 +285,7 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
     this.btnElementsDistributedLoadsCmd.setText("Distributed Loads at Edge Element");
     this.makeTabCmdBtn(btnElementsDistributedLoadsCmd);
     this.btnElementsDistributedLoadsCmd.setCommand(new ElementsDistributedLoadsCommand(intFrame));
-    panelLoads.add(btnElementsConcentratedLoadsCmd);
+    panelLoads.add(btnElementsDistributedLoadsCmd);
     
     //Button Area Distributed Load
     this.btnElementsAreaLoadsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
@@ -487,9 +487,10 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
       HalfEdgeDataStructure heds = transcriptor.getMesh().getHalfEdgeDataStructure();
       this.intFrame.getOwner().addInternalFrame(intFrame);
       this.intFrame.getOwner().setActiveInternalFrame(intFrame);
+      this.intFrame.getView().getViewState().getGeneralVisualizable().setDrawUnit(10);
       if (checkGenerateGraphics.isSelected()) {
         intFrame.setModel(heds);
-        dispose();
+
       } else {
         Controller controller = intFrame.getView().getController();
         controller.setHalfEdgeDataStructure(heds);

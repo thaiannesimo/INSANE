@@ -21,6 +21,7 @@ public class MeshFaceTranscription extends Face implements MeshElementTranscript
    */
   private static final long serialVersionUID = 1L;
   private String[] edges;
+  private MeshEdgeTranscription[] faceEdges;
   private int idGmsh;
   private EntityBlock block;
   
@@ -28,6 +29,7 @@ public class MeshFaceTranscription extends Face implements MeshElementTranscript
    * The constructor of this class.
    * @param edges list of edges
    */
+  
   public MeshFaceTranscription(String[] edges, int id, EntityBlock block) {
     super();
     this.setIdGmsh(Integer.valueOf(id));

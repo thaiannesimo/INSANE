@@ -1,6 +1,5 @@
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
-import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -13,9 +12,6 @@ import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshEdgeTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshFaceTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.MeshNodeTranscription;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.ChooseConstitutiveModelCommand;
-
-import com.itextpdf.text.pdf.PdfStructTreeController.returnType;
 
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -25,17 +21,20 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.ResourceBundle;
 import java.util.Set;
 
 import javax.swing.BorderFactory;
-import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
@@ -46,6 +45,7 @@ import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+
 
 public class SelectionAssistent extends JDialog implements ActionListener, ChangeListener {
   
@@ -82,6 +82,9 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
   
   private JButton btnOk = new JButton("Select");
   private JButton btnCancel = new JButton("Cancel");
+  
+  private JFileChooser fileChooser = new JFileChooser();
+  private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "txt" }, "TXT file");
   
   Set<Vertex> vertexToSelect;
   Set<Edge> edgeToSelect;
@@ -123,6 +126,7 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     controller.setSelectedVerticesList(new ArrayList<Vertex>());
     controller.setSelectedEdgesList(new ArrayList<Edge>());
     controller.setSelectedFacesList(new ArrayList<Face>());
+    controller.setSelections(new ArrayList<Object>());
     
     container = getContentPane();
 //    private JPanel panelSelection;
@@ -133,6 +137,8 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     container.add(BorderLayout.NORTH, getEntityTypePanel());
     container.add(BorderLayout.CENTER, getSelectionPanel());
     container.add(BorderLayout.SOUTH, getButtonsPanel());
+    
+    fileChooser.setFileFilter(filter);
     
   }
   
@@ -414,9 +420,12 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
   }
   
   private void enableEdgeSelectionButtons(Boolean b) {
-    btnSelectFromFile.setEnabled(true);
     btnSelectFromGroup.setEnabled(true);
     comBoxBlocks.setEnabled(true);
+    btnSelectInXCoord.setEnabled(true);
+    txtXCoord.setEnabled(true);
+    btnSelectInYCoord.setEnabled(true);
+    txtYCoord.setEnabled(true);
     btnSelectAll.setEnabled(true);
   }
   
@@ -505,6 +514,52 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
   }
   @Override
   public void actionPerformed(ActionEvent e) {
+    if (e.getSource() == btnSelectFromFile) {
+      int option = fileChooser.showOpenDialog(intFrame.getOwner());
+      Boolean readed = true;
+      Set<Integer> elementTags = null;
+      if (option == 0) {
+        try {
+          elementTags = readFileContent(fileChooser.getSelectedFile());
+        } catch (IllegalArgumentException e1) {
+          readed = false;
+        } catch (FileNotFoundException e1) {
+          JOptionPane.showMessageDialog(this,
+              "File not found", "Error", JOptionPane.ERROR_MESSAGE);
+          e1.printStackTrace();
+          readed = false;
+        } catch (IOException e1) {
+          JOptionPane.showMessageDialog(this,
+              "Error in file reading", "Invalid File", JOptionPane.ERROR_MESSAGE);
+          e1.printStackTrace();
+          readed = false;
+        }
+        
+        if (readed) {
+          if (elementTags != null) {
+            if (rdoNode.isSelected()) {
+              ArrayList<Vertex> vertexToConfirm = new ArrayList<>();
+              for (MeshNodeTranscription node : transcriptor.getMesh().getNodes()) {
+                if(elementTags.contains(node.getIdGmsh())) {
+                  vertexToConfirm.add(node);
+                }
+              }
+              confirmVertex(vertexToConfirm);
+            } else if (rdoFace.isSelected()) {
+              ArrayList<Object> elementToConfirm = new ArrayList<>();
+              for (MeshFaceTranscription face : transcriptor.getMesh().getFace()) {
+                if(elementTags.contains(face.getIdGmsh())) {
+                  elementToConfirm.add((Face) face);
+                }
+              }
+              confirmElement(2, elementToConfirm);
+            }
+          }
+
+        }
+      }
+      
+    }
     if (e.getSource() == btnSelectFromGroup) {
       int dim;
       if (rdoNode.isSelected()){
@@ -553,7 +608,7 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
         }
       }
     } else if (e.getSource() == btnSelectInXCoord) {
-      ArrayList<Vertex> vertexToConfirm = new ArrayList<>();
+
       
       double xCoord = 0;
       Boolean numberOk;
@@ -563,19 +618,31 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
       } catch (NumberFormatException e1) {
         e1.printStackTrace();
         numberOk = false;
-        JOptionPane.showConfirmDialog(this,
-            "Invalid number.\nPlease use the following format: 123.456", "Invalid Entry", JOptionPane.OK_OPTION);
+        JOptionPane.showMessageDialog(this,
+            "Invalid number.\nPlease use the following format: 123.456", "Invalid Entry", JOptionPane.ERROR_MESSAGE);
       }
       if(numberOk) {
-        for (MeshNodeTranscription node : transcriptor.getMesh().getNodes()) {
-          if(node.getX() == xCoord) {
-            vertexToConfirm.add(node);
+        if (rdoNode.isSelected()) {
+          ArrayList<Vertex> vertexToConfirm = new ArrayList<>();
+          for (MeshNodeTranscription node : transcriptor.getMesh().getNodes()) {
+            if(node.getX() == xCoord) {
+              vertexToConfirm.add(node);
+            }
           }
+          confirmVertex(vertexToConfirm);
+        } else if (rdoEdge.isSelected()) {
+          ArrayList<Object> elementToConfirm = new ArrayList<>();
+          for (MeshEdgeTranscription edge : transcriptor.getMesh().getEdges()) {
+            if(edge.getCoord1().getX() == xCoord && edge.getCoord2().getX() == xCoord) {
+              elementToConfirm.add(edge);
+            }
+          }
+          confirmElement(1, elementToConfirm);
         }
-        confirmVertex(vertexToConfirm);
+
       }
     } else if (e.getSource() == btnSelectInYCoord) {
-      ArrayList<Vertex> vertexToConfirm = new ArrayList<>();
+
       
       double yCoord = 0;
       Boolean numberOk;
@@ -589,12 +656,25 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
             "Invalid number.\nPlease use the following format: 123.456", "Invalid Entry", JOptionPane.OK_OPTION);
       }
       if(numberOk) {
-        for (MeshNodeTranscription node : transcriptor.getMesh().getNodes()) {
-          if(node.getY() == yCoord) {
-            vertexToConfirm.add(node);
+        if(rdoNode.isSelected()) {
+          ArrayList<Vertex> vertexToConfirm = new ArrayList<>();
+          for (MeshNodeTranscription node : transcriptor.getMesh().getNodes()) {
+            if(node.getY() == yCoord) {
+              vertexToConfirm.add(node);
+            }
           }
+          confirmVertex(vertexToConfirm);
+          
+        } else if (rdoEdge.isSelected()) {
+          ArrayList<Object> elementToConfirm = new ArrayList<>();
+          for (MeshEdgeTranscription edge : transcriptor.getMesh().getEdges()) {
+            if(edge.getCoord1().getY() == yCoord && edge.getCoord2().getY() == yCoord) {
+              elementToConfirm.add(edge);
+            }
+          }
+          confirmElement(1, elementToConfirm);
         }
-        confirmVertex(vertexToConfirm);
+
       }
     } else if (e.getSource() == btnSelectInArea) {
       ArrayList<Vertex> vertexToConfirm = new ArrayList<>();
@@ -691,6 +771,36 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
         dispose();
       }
 
+    }
+    
+  }
+
+  private Set<Integer> readFileContent(File selectedFile) throws FileNotFoundException, IOException, IllegalArgumentException {
+    Set<Integer> fileElements = new HashSet<>();
+    try (BufferedReader fileReader = new BufferedReader(new FileReader(selectedFile))) {
+      String line = fileReader.readLine();
+      Boolean noBreak = true;
+      while(line != null) {
+        try {
+          fileElements.add(Integer.parseInt(line));
+        } catch(Exception e) {
+          JOptionPane.showMessageDialog(this,
+              "Invalid file.\n Format:\n"
+              + "- It must contain only the elements tag\n"
+              + "- It must have only one tag in each line", "Invalid File", JOptionPane.ERROR_MESSAGE);
+          noBreak = false; 
+          throw new IllegalArgumentException();
+        }
+        line = fileReader.readLine();
+      }
+      
+      if(noBreak) {
+        return fileElements;
+      } else {
+        return null;
+      }
+      
+      
     }
     
   }

@@ -91,8 +91,9 @@ public class ImportGmshMeshFileCommand implements Command {
     boolean transcripted = false;
     
     try {
+      System.out.println("start transcriptor");
       transcripted = transcriptor.fillMeshFromGmsh();
-      
+      System.out.println("finished transcriptor");
       // Check if transcription was successful. If Not return.
       if (!transcripted) {
         JOptionPane.showMessageDialog(owner,
