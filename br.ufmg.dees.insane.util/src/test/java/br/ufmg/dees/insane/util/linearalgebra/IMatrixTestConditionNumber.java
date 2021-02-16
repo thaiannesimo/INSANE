@@ -8,6 +8,7 @@ import org.junit.Test;
 public class IMatrixTestConditionNumber {
 
   private IMatrix mat;
+  private IMatrix inv;
 
   private double toll = 0.000000000001;
 
@@ -38,6 +39,19 @@ public class IMatrixTestConditionNumber {
     this.mat.setElement(3, 1, 10.0);
     this.mat.setElement(3, 2, 4.0);
     this.mat.setElement(3, 3, 1.0);
+    
+    this.inv = new IMatrix(3, 3);
+    this.inv.setElement(0, 0, 1.79663569328323);
+    this.inv.setElement(0, 1, 266.197762128505);
+    this.inv.setElement(0, 2, 656.255327541463);
+    
+    this.inv.setElement(1, 0, 266.197762128505);
+    this.inv.setElement(1, 1, 39957.8111972302);
+    this.inv.setElement(1, 2, 97458.1985923446);
+    
+    this.inv.setElement(2, 0, 656.255327541463);
+    this.inv.setElement(2, 1, 97458.1985923446);
+    this.inv.setElement(2, 2, 239807.184879057);
 
   }
 
@@ -82,6 +96,29 @@ public class IMatrixTestConditionNumber {
     kn.set(ke);
     
     System.out.println(kn.cond2norm());
+    
+    System.out.println("-------------------------------------------------");
+    System.out.println("Testing the inverse() method with the matrix: ");
+//    System.out.println(this.inv);
+    System.out.println("DeterminantCho: singular");
+//    System.out.println(this.inv.determinantCho());
+    System.out.println("DeterminantLu:");
+    System.out.println(this.inv.determinantLu());
+//    System.out.println("Inverse:");
+    System.out.println(this.inv.inverse());
+    
+    System.out.println("-------------------------------------------------");
+    System.out.println("Testing the inverseJama() method with the matrix: ");
+//    System.out.println(this.inv);
+//    System.out.println("Inverse:");
+    System.out.println(this.inv.inverseJama());
+    
+    System.out.println("-------------------------------------------------");
+    System.out.println("Testing the pseudoInverse() method with the matrix: ");
+//    System.out.println(this.inv);
+//    System.out.println("Inverse:");
+    System.out.println(this.inv.pseudoInverse());
+    
   }
 
 }

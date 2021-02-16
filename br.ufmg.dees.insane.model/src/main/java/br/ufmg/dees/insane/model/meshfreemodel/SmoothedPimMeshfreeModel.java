@@ -148,6 +148,11 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 			for (IntegrationCell integrationCell : integrationDomain.getIntegrationCells()) {
 				for (Degeneration degeneration : integrationCell.getDegenerations()) {
 					//Evaluates the shape functions at this integration point
+				  
+          System.out.println("****************************************************************************");
+          System.out.println(integrationDomain.getLabel() + " - Number of nodes - boundary: " + ((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList().size());
+          System.out.println("****************************************************************************");
+				  
 					IMatrix shapes = shapeFunction.getShapeFunction(degeneration.getRepresentation().getCartesianCoords(), 
 							((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
 					//Storing the shape functions values into the integration point
@@ -160,7 +165,12 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 			 */
 			Degeneration degeneration = ((SmoothingDomain) integrationDomain).getDg();
 			if (degeneration.getMeshFreeValues().containsKey(Degeneration.LOCAL_SUPPORT_DOMAIN)) {
-				IMatrix shapes = shapeFunction.getShapeFunction(degeneration.getRepresentation().getCartesianCoords(), 
+
+        System.out.println("****************************************************************************");
+        System.out.println("Number of nodes - central: " + ((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList().size());
+        System.out.println("****************************************************************************");
+
+			  IMatrix shapes = shapeFunction.getShapeFunction(degeneration.getRepresentation().getCartesianCoords(), 
 						((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.LOCAL_SUPPORT_DOMAIN)).getNodesList());
 
 				/*
