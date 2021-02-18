@@ -214,23 +214,33 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 		ArrayList<Double> dfDeta = new ArrayList<Double>();
 
 		// Derivatives related to ksi
-
-		double dr = ((a - x0) * cost + (b - y0) * sent) / r;
-		double dtheta = -(-(a - x0) * sent + (b - y0) * cost) / Math.pow(r, 2);
+		
+		double rAux = 0.0;
+		
+		//Preventing NaN
+		
+		if (r == 0) {
+			rAux = 1e-10;
+		} else {
+			rAux = r;
+		}
+		
+		double dr = ((a - x0) * cost + (b - y0) * sent) / rAux;
+		double dTheta = -(-(a - x0) * sent + (b - y0) * cost) / Math.pow(rAux, 2);
 
 		for (int i = 0; i < dfDr.size(); i++) {
-			dfDksi.add(dfDr.get(i) * dr + dfDtheta.get(i) * dtheta);
+			dfDksi.add(dfDr.get(i) * dr + dfDtheta.get(i) * dTheta);
 		}
 
 		dfDksi.trimToSize();
 
 		// Derivatives related to eta
-
-		dr = (-(a - x0) * sent + (b - y0) * cost) / r;
-		dtheta = ((a - x0) * cost + (b - y0) * sent) / Math.pow(r, 2);
+		
+		dr = (-(a - x0) * sent + (b - y0) * cost) / rAux;
+		dTheta = ((a - x0) * cost + (b - y0) * sent) / Math.pow(rAux, 2);
 
 		for (int i = 0; i < dfDr.size(); i++) {
-			dfDeta.add(dfDr.get(i) * dr + dfDtheta.get(i) * dtheta);
+			dfDeta.add(dfDr.get(i) * dr + dfDtheta.get(i) * dTheta);
 		}
 
 		dfDeta.trimToSize();
@@ -334,23 +344,33 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 		ArrayList<Double> dfDeta = new ArrayList<Double>();
 
 		// Derivatives related to ksi
+		
+		double rAux = 0.0;
+		
+		//Preventing NaN
+		
+				if (r == 0) {
+					rAux = 1e-10;
+				} else {
+					rAux = r;
+				}
 
-		double dr = ((a - x0) * cost + (b - y0) * sent) / r;
-		double dtheta = -(-(a - x0) * sent + (b - y0) * cost) / Math.pow(r, 2);
+		double dr = ((a - x0) * cost + (b - y0) * sent) / rAux;
+		double dTheta = -(-(a - x0) * sent + (b - y0) * cost) / Math.pow(rAux, 2);
 
 		for (int i = 0; i < dfDr.size(); i++) {
-			dfDksi.add(dfDr.get(i) * dr + dfDtheta.get(i) * dtheta);
+			dfDksi.add(dfDr.get(i) * dr + dfDtheta.get(i) * dTheta);
 		}
 
 		dfDksi.trimToSize();
 
 		// Derivatives related to eta
-
-		dr = (-(a - x0) * sent + (b - y0) * cost) / r;
-		dtheta = ((a - x0) * cost + (b - y0) * sent) / Math.pow(r, 2);
+		
+		dr = (-(a - x0) * sent + (b - y0) * cost) / rAux;
+		dTheta = ((a - x0) * cost + (b - y0) * sent) / Math.pow(rAux, 2);
 
 		for (int i = 0; i < dfDr.size(); i++) {
-			dfDeta.add(dfDr.get(i) * dr + dfDtheta.get(i) * dtheta);
+			dfDeta.add(dfDr.get(i) * dr + dfDtheta.get(i) * dTheta);
 		}
 
 		dfDeta.trimToSize();
