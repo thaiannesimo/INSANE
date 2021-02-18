@@ -36,6 +36,8 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -69,7 +71,7 @@ public class GFemElement extends ParametricElement {
 	private LinkedHashMap<String, ArrayList<Degeneration>> cracksIntegrationPoints = new LinkedHashMap<String, ArrayList<Degeneration>>();
 
 //	private HashMap<String, ArrayList<Degeneration>> cracksIntegrationPoints = new HashMap<String, ArrayList<Degeneration>>();
-	
+
 	private static final long serialVersionUID = 1L;
 
 	/**
@@ -633,6 +635,7 @@ public class GFemElement extends ParametricElement {
 			Degeneration dgn = dgs.next();
 			dgn.init();
 		}
+		this.initCrackTipDegeneration();
 		this.setDOFLabels();
 		this.setElementGlobalIndexes();
 		this.setProblemDriver();
@@ -1344,7 +1347,7 @@ public class GFemElement extends ParametricElement {
 	public LinkedHashMap<String, ArrayList<Degeneration>> getCracksIntegrationPoints() {
 		return cracksIntegrationPoints;
 	}
-	
+
 //	/**
 //	 * @return the cracksIntegrationPoints
 //	 */
@@ -1547,6 +1550,37 @@ public class GFemElement extends ParametricElement {
 			}
 		}
 		return nCrack;
+	}
+
+	public void initCrackTipDegeneration() {
+		if (!this.listOfCracks.isEmpty()) {
+			int size = this.listOfCracks.size();
+			ArrayList <IPoint3d> crackTip = new ArrayList<IPoint3d>();
+			if (this.listOfCracks.get(size - 1).isThisTheFirstCrackSegment()) {
+				crackTip.add(this.listOfCracks.get(size - 1).getFirstPoint());
+			} 
+			if (this.listOfCracks.get(size - 1).isThisTheLastCrackSegment()) {
+				crackTip.add(this.listOfCracks.get(size - 1).getLastPoint());
+			}
+			ListIterator<IPoint3d> crackTipPoints = crackTip.listIterator();
+			while (crackTipPoints.hasNext()) {
+			IPoint3d crackT = crackTipPoints.next();
+			Representation representation = new Representation();
+			INaturalCoords nc = this.getNaturalCoords2(crackT);
+			representation.setNaturalcoords(nc);
+			representation.setWeight(1.0);
+			representation.setAnalysisModel(this.getAnalysisModel());
+			representation.setCm(this.getDegenerations().get(0).getRepresentation().getCm());
+			PrescribedDegeneration pdg = new PrescribedDegeneration();
+			pdg.setLabel(this.listOfCracks.get(size - 1).getLabel() + "-IP-CrackTip");
+			pdg.setMaterial(this.getDegenerations().get(0).getMaterial());
+			double t = ((PrescribedDegeneration) this.getDegenerations().get(0)).getThickness();
+			pdg.setThickness(t);
+			pdg.setRepresentation(representation);
+			pdg.init();
+			this.getCrackTipIntegPoint().add(pdg);
+			}
+		}
 	}
 
 	public ArrayList<DiscontinuityByGfem> getListOfCracks() {

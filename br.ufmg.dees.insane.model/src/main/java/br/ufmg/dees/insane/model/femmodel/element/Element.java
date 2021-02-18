@@ -30,6 +30,8 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
@@ -225,6 +227,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	private boolean isRedefined = false;
 
 	private int integrationPointType = 0;
+
+	private ArrayList<Degeneration> crackTipIntegPoints = new ArrayList<Degeneration>();
 
 	/**
 	 * Returns the label of this Element.
@@ -2376,6 +2380,83 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	}
 
 	/**
+	 * Checks, by singularity of acoustical tensor, if the strain localization
+	 * phenomenon occurs in any Gauss point. Note: If the medium is linear isotropic
+	 * (ConcreteCohesiveCrack), checks by tensile strength.
+	 * 
+	 * @return True if the strain localization phenomenon occurs in any Gauss point.
+	 */
+	public boolean checksStrainLocalizationForPropagation(int pos) {
+		if (this.crackTipIntegPoints.get(pos).getMaterial() instanceof ConcreteCohesiveCrack) {
+			double ft = this.crackTipIntegPoints.get(pos).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+			IVector stress = null;
+			try {
+				stress = this.crackTipIntegPoints.get(pos)
+						.mountDualInternalVariableVector(this.getPointInternalVariables(this.crackTipIntegPoints.get(pos)));
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+			IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
+			IMatrix eigenvalues = ievd.getD();
+			for (int i = 0; i < eigenvalues.getNumRow(); i++) {
+				if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
+					return true;
+				}
+			}
+			return false;
+		} else {
+			try {
+				if (getAnalysisModel().checksStrainLocalization(this.crackTipIntegPoints.get(pos).mountCt())) {
+					return true;
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+				return false;
+			}
+		}
+		return false;
+	}
+
+	public void initCrackTipDegenerationForBuildCrack(IPoint3d crackTip, String crackLabel) {
+
+		Representation representation = new Representation();
+		INaturalCoords nc = this.getNaturalCoords2(crackTip);
+		representation.setNaturalcoords(nc);
+		representation.setWeight(1.0);
+		representation.setAnalysisModel(this.getAnalysisModel());
+		representation.setCm(this.getDegenerations().get(0).getRepresentation().getCm());
+		PrescribedDegeneration pdg = new PrescribedDegeneration();
+		pdg.setLabel(crackLabel + "-IP-CrackTip");
+		pdg.setMaterial(this.getDegenerations().get(0).getMaterial());
+		double t = ((PrescribedDegeneration) this.getDegenerations().get(0)).getThickness();
+		pdg.setThickness(t);
+		pdg.setRepresentation(representation);
+		pdg.init();
+		this.crackTipIntegPoints.add(pdg);
+	}
+	
+	public void initCrackTipDegenerationForUpdate(IPoint3d crackTip, String crackLabel) {
+
+		Representation representation = new Representation();
+		INaturalCoords nc = this.getNaturalCoords2(crackTip);
+		representation.setNaturalcoords(nc);
+		representation.setWeight(1.0);
+		representation.setAnalysisModel(this.getAnalysisModel());
+		representation.setCm(this.getDegenerations().get(0).getRepresentation().getCm());
+		PrescribedDegeneration pdg = new PrescribedDegeneration();
+		pdg.setLabel(crackLabel + "-IP-CrackTip");
+		pdg.setMaterial(this.getDegenerations().get(0).getMaterial());
+		double t = ((PrescribedDegeneration) this.getDegenerations().get(0)).getThickness();
+		pdg.setThickness(t);
+		pdg.setRepresentation(representation);
+		pdg.init();
+		ArrayList<Degeneration> crackTipIntegPointAux = new ArrayList<Degeneration>();
+		crackTipIntegPointAux.add(pdg);
+		this.setCrackTipIntegPoint(crackTipIntegPointAux);
+	}
+
+	/**
 	 * @return the isSplit
 	 */
 	public boolean isSplit() {
@@ -2467,6 +2548,14 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 */
 	public ArrayList<ElementNode> getCornerVertices() {
 		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	public ArrayList<Degeneration> getCrackTipIntegPoint() {
+		return crackTipIntegPoints;
+	}
+
+	public void setCrackTipIntegPoint(ArrayList<Degeneration> crackTipIntegPoints) {
+		this.crackTipIntegPoints = crackTipIntegPoints;
 	}
 
 }

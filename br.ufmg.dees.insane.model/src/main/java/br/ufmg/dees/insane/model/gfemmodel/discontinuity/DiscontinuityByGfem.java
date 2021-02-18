@@ -133,7 +133,7 @@ public class DiscontinuityByGfem {
 	 * Crack size increment, prescribed by the user
 	 */
 
-	private double increment = 30;
+	private double increment = 6;
 
 	/**
 	 * Next crack points/angles obtained by update method
@@ -1728,6 +1728,9 @@ public class DiscontinuityByGfem {
 		this.setNextFirstReferenceElement(this.firstElement);
 		this.setNextLastReferenceElement(this.lastElement);
 
+		this.firstElement.initCrackTipDegenerationForBuildCrack(this.firstPoint, this.label);
+		this.lastElement.initCrackTipDegenerationForBuildCrack(this.lastPoint, this.label);
+
 		// Finalize the build of this discontinuity through the propagation
 		// evaluated by the update method.
 		this.update();
@@ -1947,6 +1950,7 @@ public class DiscontinuityByGfem {
 					ArrayList<Degeneration> degenerations = this.getListOfDegenerationsForCrackPropagationCriteria(
 							currentElement, this.firstPoint, this.lastPoint);
 					if (currentElement.checksStrainLocalization(degenerations)) {
+//					if (this.firstElement.checksStrainLocalizationForPropagation()) {
 						currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
 						directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement,
 								this.getAllPoints().get(1), firstPoint);
@@ -2032,15 +2036,27 @@ public class DiscontinuityByGfem {
 						}
 					}
 				}
+				int position = 0;
+				if (!(currentElement == null)) {
+					if (currentElement.getCrackTipIntegPoint().isEmpty()) {
+						currentElement.initCrackTipDegenerationForUpdate(this.lastPoint, this.label);
+						if (currentElement.getCrackTipIntegPoint().size() > 1) {
+							position = 1;
+						}
+					}
+				}
 
 				if (currentElement == null) {
 					propagation = false;
 				} else {
-					ArrayList<Degeneration> degenerations = this.getListOfDegenerationsForCrackPropagationCriteria(
-							currentElement, this.lastPoint, this.firstPoint);
-					if (currentElement.checksStrainLocalization(degenerations)) {
+//					ArrayList<Degeneration> degenerations = this.getListOfDegenerationsForCrackPropagationCriteria(
+//							currentElement, this.lastPoint, this.firstPoint);
+//					if (currentElement.checksStrainLocalization(degenerations)) {
+					if (currentElement.checksStrainLocalizationForPropagation(position)) {
 						currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
-						directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement,
+//						directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement,
+//								this.getAllPoints().get(this.getAllPoints().size() - 2), lastPoint);
+						directionVector = this.getDiscontinuityDirectionByLocalPrincipalStress(currentElement, position,
 								this.getAllPoints().get(this.getAllPoints().size() - 2), lastPoint);
 						double norm = 1.0 / Math.sqrt(directionVector.getX() * directionVector.getX()
 								+ directionVector.getY() * directionVector.getY()
@@ -2910,7 +2926,8 @@ public class DiscontinuityByGfem {
 
 		if (!nodesToBeEnrichedWithHeaviside.isEmpty()) {
 			for (int i = 0; i < this.referenceElement.getIncidence().size(); i++) {
-				this.removeNodeFromList(this.referenceElement.getIncidence().get(i).getNode());
+//				this.removeNodeFromList(this.referenceElement.getIncidence().get(i).getNode());
+				this.changeRestraintsOfCohesiveEnrich(this.referenceElement.getIncidence().get(i).getNode());
 
 			}
 		}
@@ -3071,7 +3088,8 @@ public class DiscontinuityByGfem {
 					if (!nodesToBeEnrichedWithCohesiveCrackTipEnr
 							.contains(this.lastElement.getIncidence().get(i).getNode())) {
 						nodesToBeEnrichedWithCohesiveCrackTipEnr.add(this.lastElement.getIncidence().get(i).getNode());
-						this.removeNodeFromList(this.lastElement.getIncidence().get(i).getNode());
+//						this.removeNodeFromList(this.lastElement.getIncidence().get(i).getNode());
+						this.changeRestraintsOfCohesiveEnrich(this.lastElement.getIncidence().get(i).getNode());
 					}
 				}
 			} else if ((ComputationalGeometry.isPointOnPolygon(this.lastPoint, this.lastElement.getIncidence()))) {
@@ -3098,7 +3116,8 @@ public class DiscontinuityByGfem {
 								.contains(elementToEnrich.getIncidence().get(i).getNode())) {
 							nodesToBeEnrichedWithCohesiveCrackTipEnr
 									.add(elementToEnrich.getIncidence().get(i).getNode());
-							this.removeNodeFromList(elementToEnrich.getIncidence().get(i).getNode());
+//							this.removeNodeFromList(elementToEnrich.getIncidence().get(i).getNode());
+							this.changeRestraintsOfCohesiveEnrich(elementToEnrich.getIncidence().get(i).getNode());
 						}
 					}
 				}
@@ -3150,16 +3169,7 @@ public class DiscontinuityByGfem {
 
 //		int nPoints = element.getShape().getLineShape().getNumberOfNodes();
 
-		// Correcting approximation for other kinds of enrichment
-
-//				int nPoints;
-//		if (this.label.equals("D1")) {
-//			nPoints = 2;
-//			} else {
-//			nPoints = 1;
-//			}
-
-		int nPoints = 7;
+		int nPoints = 4;
 
 		IPoint3d pIni = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
 		IPoint3d pFin = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
@@ -3210,12 +3220,6 @@ public class DiscontinuityByGfem {
 		}
 
 		double jac = 0.5 * pIni.distance(pFin);
-//		double jac;
-//		if (this.label.equals("D1")) {
-//		jac = 0.5 * pIni.distance(pFin);
-//		} else {
-//		jac = pIni.distance(pFin);
-//		}
 
 		for (int i = 0; i < nPoints; i++) {
 			ipWeights.set(i, jac * ipWeights.get(i));
@@ -3271,13 +3275,8 @@ public class DiscontinuityByGfem {
 			} else {
 				bth = 0.05;
 			}
-//			if (this.label.equals("D1")) {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
-//			} else {
-//				dinit = bth * g / (2 * length);
-//			}
-
 		}
 
 		// The transformation matrix of the global system (XYZ) to the crack local
@@ -3326,6 +3325,42 @@ public class DiscontinuityByGfem {
 		}
 
 		((GFemElement) element).getCracksIntegrationPoints().put(label, crackIntegrationPoints);
+
+		if (this.isThisTheFirstCrackSegment) {
+			if (element == this.firstElement) {
+				Representation representation = new Representation();
+				INaturalCoords nc = element.getNaturalCoords2(this.firstPoint);
+				representation.setNaturalcoords(nc);
+				representation.setWeight(1.0);
+				representation.setAnalysisModel(element.getAnalysisModel());
+				representation.setCm(element.getDegenerations().get(0).getRepresentation().getCm());
+				PrescribedDegeneration pdg = new PrescribedDegeneration();
+				pdg.setLabel(this.label + "-IP-CrackTip");
+				pdg.setMaterial(element.getDegenerations().get(0).getMaterial());
+				pdg.setRepresentation(representation);
+				pdg.init();
+				ArrayList<Degeneration> crackTipIntegPointAux = new ArrayList<Degeneration>();
+				crackTipIntegPointAux.add(pdg);
+				element.setCrackTipIntegPoint(crackTipIntegPointAux);
+			}
+		} else if (this.isThisTheLastCrackSegment) {
+			if (element == this.lastElement) {
+				Representation representation = new Representation();
+				INaturalCoords nc = element.getNaturalCoords2(this.lastPoint);
+				representation.setNaturalcoords(nc);
+				representation.setWeight(1.0);
+				representation.setAnalysisModel(element.getAnalysisModel());
+				representation.setCm(element.getDegenerations().get(0).getRepresentation().getCm());
+				PrescribedDegeneration pdg = new PrescribedDegeneration();
+				pdg.setLabel(this.label + "-IP-CrackTip");
+				pdg.setMaterial(element.getDegenerations().get(0).getMaterial());
+				pdg.setRepresentation(representation);
+				pdg.init();
+				ArrayList<Degeneration> crackTipIntegPointAux = new ArrayList<Degeneration>();
+				crackTipIntegPointAux.add(pdg);
+				element.setCrackTipIntegPoint(crackTipIntegPointAux);
+			}
+		}
 
 	}
 
@@ -3380,9 +3415,15 @@ public class DiscontinuityByGfem {
 			// Includes restraint relating to enrichment.
 			if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
 				for (int j = 0; j < dOFLabels; j++) {
+					if (j % 2 == 0) {
 					((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(
 							((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS))
-									.getBooleanPointValue(j));
+									.getBooleanPointValue(0));
+					} else {
+						((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(
+								((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS))
+										.getBooleanPointValue(1));
+					}
 				}
 			}
 
@@ -3443,14 +3484,13 @@ public class DiscontinuityByGfem {
 			// Includes state variable relating to enrichment, if the node requires
 			// this information.
 			if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-				if (((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.STATE_VARIABLE))
-						.getSize() == 2) {
+//				if (!(nodesToBeEnriched.get(i).isCohesiveEnrichHasChanged())) {
 				for (int j = 0; j < dOFLabels; j++) {
-						((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.STATE_VARIABLE))
-								.addPointValue(0.0);
-					}
+					((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.STATE_VARIABLE))
+							.addPointValue(0.0);
 				}
 			}
+//			}
 
 			// Includes derived state variable relating to enrichment, if the node
 			// requires this information.
@@ -3526,24 +3566,26 @@ public class DiscontinuityByGfem {
 		int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
 
 		DoublePointValues stateVariable = new DoublePointValues();
+		if (!enrichmentArray.isEmpty()) {
+			if (numberOfEnrichTypes == 1) {
+				// This node has only one enrichment function, witch will be removed
+				if (this.checkIfItIsACohesiveCrackTipEnrichment(enrichmentArray.get(0))) {
+					StringPointValues newDofLabel = new StringPointValues();
+					String dof1 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
+					String dof2 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
+					newDofLabel.addPointValue(dof1);
+					newDofLabel.addPointValue(dof2);
+					currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+					BooleanPointValues newRestraints = new BooleanPointValues();
+					newRestraints.addPointValue(false);
+					newRestraints.addPointValue(false);
+					currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+					ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+					currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
 
-		if (numberOfEnrichTypes == 1) {
-			// This node has only one enrichment function, witch will be removed
-			if (this.checkIfItIsACohesiveCrackTipEnrichment(enrichmentArray.get(0))) {
-				StringPointValues newDofLabel = new StringPointValues();
-				String dof1 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
-				String dof2 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
-				newDofLabel.addPointValue(dof1);
-				newDofLabel.addPointValue(dof2);
-				currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-				BooleanPointValues newRestraints = new BooleanPointValues();
-				newRestraints.addPointValue(false);
-				newRestraints.addPointValue(false);
-				currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-				ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-				currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+					currentNode.setCohesiveEnrichHasChanged(true);
 
-				// State variables must not be overwritten
+					// State variables must not be overwritten
 
 //				// 1st dof
 //				double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
@@ -3554,45 +3596,45 @@ public class DiscontinuityByGfem {
 //				stateVariable.addDoublePointValue(1, stateVar);
 //
 //				currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-			}
-
-		} else {
-			// This node has more than one enrichment function
-
-			ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-			String enrichmentTypeLabel = "";
-
-			for (int k = 0; k < numberOfEnrichTypes; k++) {
-				if (!this.checkIfItIsACohesiveCrackTipEnrichment(enrichmentArray.get(k))) {
-					newEnrichmentArray.add(enrichmentArray.get(k));
-				} else {
-					enrichmentTypeLabel = enrichmentArray.get(k).getLabel();
 				}
-			}
-			currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
 
-			StringPointValues newDofLabel = new StringPointValues();
+			} else {
+				// This node has more than one enrichment function
 
-			String dof1 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
-			String dof2 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
-			newDofLabel.addPointValue(dof1);
-			newDofLabel.addPointValue(dof2);
+				ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+				String enrichmentTypeLabel = "";
 
-			for (int k = 2; k < numberOfNodalDofLabels; k++) {
-
-				if (enrichmentTypeLabel.contains(this.getReferenceCrackLabel())) {
-					if (!currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k)
-							.contains(this.getReferenceCrackLabel())) {
-						newDofLabel
-								.addPointValue(currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
+				for (int k = 0; k < numberOfEnrichTypes; k++) {
+					if (!this.checkIfItIsACohesiveCrackTipEnrichment(enrichmentArray.get(k))) {
+						newEnrichmentArray.add(enrichmentArray.get(k));
+					} else {
+						enrichmentTypeLabel = enrichmentArray.get(k).getLabel();
 					}
 				}
+				currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
 
-			}
+				StringPointValues newDofLabel = new StringPointValues();
 
-			currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+				String dof1 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
+				String dof2 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
+				newDofLabel.addPointValue(dof1);
+				newDofLabel.addPointValue(dof2);
 
-			// State variables must not be overwritten
+				for (int k = 2; k < numberOfNodalDofLabels; k++) {
+
+					if (enrichmentTypeLabel.contains(this.getReferenceCrackLabel())) {
+						if (!currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k)
+								.contains(this.getReferenceCrackLabel())) {
+							newDofLabel.addPointValue(
+									currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
+						}
+					}
+
+				}
+
+				currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+
+				// State variables must not be overwritten
 //
 //			for (int k = 0; k < newDofLabel.getSize(); k++) {
 //				stateVariable.addDoublePointValue(k,
@@ -3600,64 +3642,92 @@ public class DiscontinuityByGfem {
 //			}
 //			currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
 
+				BooleanPointValues newRestraints = new BooleanPointValues();
+				for (int k = 0; k < newDofLabel.getSize(); k++) {
+					newRestraints.addPointValue(false);
+				}
+				currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+				DoublePointValues newDoublePointValues = new DoublePointValues();
+				for (int j = 0; j < newDofLabel.getSize(); j++) {
+					newDoublePointValues.addPointValue(0.0);
+				}
+
+				// Includes mass if the node requires this information.
+				if (currentNode.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+					currentNode.setNodeValues(Node.COEFFICIENTS_A, newDoublePointValues);
+				}
+
+				// Includes damping if the node requires this information.
+				if (currentNode.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+					currentNode.setNodeValues(Node.COEFFICIENTS_B, newDoublePointValues);
+				}
+
+				// Includes spring if the node requires this information.
+				if (currentNode.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+					currentNode.setNodeValues(Node.COEFFICIENTS_C, newDoublePointValues);
+				}
+
+				// Includes pre state variable if the node requires this information.
+				if (currentNode.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+					currentNode.setNodeValues(Node.PRE_STATE_VARIABLE, newDoublePointValues);
+				}
+
+				// Includes element pre state variable if the node requires this
+				// information.
+				if (currentNode.nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+					currentNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, newDoublePointValues);
+				}
+
+				// Includes pre derived state variable if the node requires this
+				// information.
+				if (currentNode.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+					currentNode.setNodeValues(Node.PRE_DERIVED_STATE_VARIABLE, newDoublePointValues);
+				}
+
+				// Includes derived state variable if the node requires this information.
+				if (currentNode.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+					currentNode.setNodeValues(Node.DERIVED_STATE_VARIABLE, newDoublePointValues);
+				}
+
+				// Includes second derived state variable if the node requires this
+				// information.
+				if (currentNode.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+					currentNode.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, newDoublePointValues);
+				}
+
+				// Includes unknown dual variable if the node requires this information.
+				if (currentNode.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+					currentNode.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, newDoublePointValues);
+				}
+
+				currentNode.setCohesiveEnrichHasChanged(true);
+			}
+		}
+
+	}
+
+	public void changeRestraintsOfCohesiveEnrich(Node currentNode) {
+
+		ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+
+		if (!enrichmentArray.isEmpty()) {
+			
+			EnrichmentType enrich = enrichmentArray.get(enrichmentArray.size() - 1);
+			
+			int enrichDofs = enrich.getAddedDofs();
+
+			ArrayList<Boolean> restraints = currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
 			BooleanPointValues newRestraints = new BooleanPointValues();
-			for (int k = 0; k < newDofLabel.getSize(); k++) {
-				newRestraints.addPointValue(false);
+			for (int i = 0; i < restraints.size() - enrichDofs; i++) {
+				newRestraints.addPointValue(restraints.get(i));
 			}
+			
+			for (int i = 0; i < enrichDofs; i++) {
+			newRestraints.addPointValue(true);
+			}
+
 			currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-
-			DoublePointValues newDoublePointValues = new DoublePointValues();
-			for (int j = 0; j < newDofLabel.getSize(); j++) {
-				newDoublePointValues.addPointValue(0.0);
-			}
-
-			// Includes mass if the node requires this information.
-			if (currentNode.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
-				currentNode.setNodeValues(Node.COEFFICIENTS_A, newDoublePointValues);
-			}
-
-			// Includes damping if the node requires this information.
-			if (currentNode.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
-				currentNode.setNodeValues(Node.COEFFICIENTS_B, newDoublePointValues);
-			}
-
-			// Includes spring if the node requires this information.
-			if (currentNode.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-				currentNode.setNodeValues(Node.COEFFICIENTS_C, newDoublePointValues);
-			}
-
-			// Includes pre state variable if the node requires this information.
-			if (currentNode.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-				currentNode.setNodeValues(Node.PRE_STATE_VARIABLE, newDoublePointValues);
-			}
-
-			// Includes element pre state variable if the node requires this
-			// information.
-			if (currentNode.nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
-				currentNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, newDoublePointValues);
-			}
-
-			// Includes pre derived state variable if the node requires this
-			// information.
-			if (currentNode.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
-				currentNode.setNodeValues(Node.PRE_DERIVED_STATE_VARIABLE, newDoublePointValues);
-			}
-
-			// Includes derived state variable if the node requires this information.
-			if (currentNode.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
-				currentNode.setNodeValues(Node.DERIVED_STATE_VARIABLE, newDoublePointValues);
-			}
-
-			// Includes second derived state variable if the node requires this
-			// information.
-			if (currentNode.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
-				currentNode.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, newDoublePointValues);
-			}
-
-			// Includes unknown dual variable if the node requires this information.
-			if (currentNode.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
-				currentNode.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, newDoublePointValues);
-			}
 		}
 
 	}
@@ -3759,87 +3829,87 @@ public class DiscontinuityByGfem {
 	 */
 	public IPoint3d getDiscontinuityDirectionByNonLocalPrincipalStrain(Element currentElement, IPoint3d previousPoint,
 			IPoint3d tip) {
-		ArrayList<ElementLine> currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
-
-		IMatrix coordsVertices = new IMatrix(currentElementEdges.size() + 1, 2);
-		for (int i = 0; i < currentElementEdges.size(); i++) {
-			coordsVertices.addElement(i, 0, currentElementEdges.get(i).getNodes().get(0).getX());
-			coordsVertices.addElement(i, 1, currentElementEdges.get(i).getNodes().get(0).getY());
-		}
-		coordsVertices.addElement(currentElementEdges.size(), 0, currentElementEdges.get(0).getNodes().get(0).getX());
-		coordsVertices.addElement(currentElementEdges.size(), 1, currentElementEdges.get(0).getNodes().get(0).getY());
-
-		double principalDiagonal = 0.0;
-		double secundaryDiagonal = 0.0;
-		for (int i = 0; i < currentElementEdges.size(); i++) {
-			principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
-			secundaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
-		}
-
-		double area = Math.abs(principalDiagonal - secundaryDiagonal) / 2;
-
-		double lc = Math.sqrt(area);
-
-		double l = 1.5 * lc;
-
-		double radius = 2 * lc;
-
-		ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
-		ArrayList<Double> weights = new ArrayList<Double>();
-
-		ListIterator<Element> elms = this.elements.listIterator();
-		Element element;
-		ListIterator<Degeneration> mps;
-		IPoint3d p;
-		double r;
-		while (elms.hasNext()) {
-			element = elms.next();
-			mps = element.getDegenerations().listIterator();
-			while (mps.hasNext()) {
-				Degeneration degeneration = mps.next();
-				p = new IPoint3d(
-						element.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble())
-								.toDoubleArray());
-				r = tip.distance(p);
-				if (r <= radius) {
-					degenerations.add(degeneration);
-					weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0))
-							* (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
-				}
-			}
-		}
-
-		double sumW = 0.0;
-		for (int i = 0; i < weights.size(); i++) {
-			sumW += weights.get(i);
-		}
-
-		mps = degenerations.listIterator();
-		IVector eNonLocal = new IVector(currentElement.getAnalysisModel().getNumberOfInternalVariables());
-		IVector e;
-		while (mps.hasNext()) {
-			Degeneration degeneration = mps.next();
-			e = (IVector) degeneration.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
-			e.scale(weights.get(mps.previousIndex()) / sumW);
-			eNonLocal.add(e);
-		}
-
-		IMatrix nonLocalStrainTensor = currentElement.getAnalysisModel().getActiveInternalVariablesTensor(eNonLocal);
-		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(nonLocalStrainTensor);
-		IMatrix eigenvalues = ievd.getD();
-		IMatrix eigenvectors = ievd.getV();
-		IPoint3d discontinuityDirection;
-		if (eigenvalues.getElement(0, 0) >= eigenvalues.getElement(1, 1)) {
-			discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(1).toDoubleArray());
-		} else {
-			discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
-		}
+//		ArrayList<ElementLine> currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
+//
+//		IMatrix coordsVertices = new IMatrix(currentElementEdges.size() + 1, 2);
+//		for (int i = 0; i < currentElementEdges.size(); i++) {
+//			coordsVertices.addElement(i, 0, currentElementEdges.get(i).getNodes().get(0).getX());
+//			coordsVertices.addElement(i, 1, currentElementEdges.get(i).getNodes().get(0).getY());
+//		}
+//		coordsVertices.addElement(currentElementEdges.size(), 0, currentElementEdges.get(0).getNodes().get(0).getX());
+//		coordsVertices.addElement(currentElementEdges.size(), 1, currentElementEdges.get(0).getNodes().get(0).getY());
+//
+//		double principalDiagonal = 0.0;
+//		double secundaryDiagonal = 0.0;
+//		for (int i = 0; i < currentElementEdges.size(); i++) {
+//			principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
+//			secundaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
+//		}
+//
+//		double area = Math.abs(principalDiagonal - secundaryDiagonal) / 2;
+//
+//		double lc = Math.sqrt(area);
+//
+//		double l = 1.5 * lc;
+//
+//		double radius = 2 * lc;
+//
+//		ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+//		ArrayList<Double> weights = new ArrayList<Double>();
+//
+//		ListIterator<Element> elms = this.elements.listIterator();
+//		Element element;
+//		ListIterator<Degeneration> mps;
+//		IPoint3d p;
+//		double r;
+//		while (elms.hasNext()) {
+//			element = elms.next();
+//			mps = element.getDegenerations().listIterator();
+//			while (mps.hasNext()) {
+//				Degeneration degeneration = mps.next();
+//				p = new IPoint3d(
+//						element.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble())
+//								.toDoubleArray());
+//				r = tip.distance(p);
+//				if (r <= radius) {
+//					degenerations.add(degeneration);
+//					weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0))
+//							* (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
+//				}
+//			}
+//		}
+//
+//		double sumW = 0.0;
+//		for (int i = 0; i < weights.size(); i++) {
+//			sumW += weights.get(i);
+//		}
+//
+//		mps = degenerations.listIterator();
+//		IVector eNonLocal = new IVector(currentElement.getAnalysisModel().getNumberOfInternalVariables());
+//		IVector e;
+//		while (mps.hasNext()) {
+//			Degeneration degeneration = mps.next();
+//			e = (IVector) degeneration.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+//			e.scale(weights.get(mps.previousIndex()) / sumW);
+//			eNonLocal.add(e);
+//		}
+//
+//		IMatrix nonLocalStrainTensor = currentElement.getAnalysisModel().getActiveInternalVariablesTensor(eNonLocal);
+//		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(nonLocalStrainTensor);
+//		IMatrix eigenvalues = ievd.getD();
+//		IMatrix eigenvectors = ievd.getV();
+//		IPoint3d discontinuityDirection;
+//		if (eigenvalues.getElement(0, 0) >= eigenvalues.getElement(1, 1)) {
+//			discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(1).toDoubleArray());
+//		} else {
+//			discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
+//		}
 
 		// Test for Peterson Beam
 
-//		IPoint3d discontinuityDirection = new IPoint3d();
-//		discontinuityDirection.setX(0.0);
-//		discontinuityDirection.setY(-1.0);
+		IPoint3d discontinuityDirection = new IPoint3d();
+		discontinuityDirection.setX(0.0);
+		discontinuityDirection.setY(-1.0);
 
 		// The change in direction of the previous segment to the current segment is
 		// limited to 30 degrees.
@@ -3889,6 +3959,81 @@ public class DiscontinuityByGfem {
 		}
 
 		return discontinuityDirection;
+	}
+
+	public IPoint3d getDiscontinuityDirectionByLocalPrincipalStress(Element elm, int pos, IPoint3d previousPoint,
+			IPoint3d tip) {
+		IVector stress = null;
+//		IVector strain;
+//		strain = (IVector) elm.getCrackTipIntegPoint().get(pos).getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+//		IMatrix localStrainTensor = elm.getAnalysisModel().getActiveInternalVariablesTensor(strain);
+		try {
+			stress = elm.getCrackTipIntegPoint().get(pos).mountDualInternalVariableVector(
+					elm.getPointInternalVariables(elm.getCrackTipIntegPoint().get(pos)));
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
+//		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(localStrainTensor);
+		IMatrix eigenvalues = ievd.getD();
+		IMatrix eigenvectors = ievd.getV();
+		IPoint3d discontinuityDirection;
+		if (eigenvalues.getElement(0, 0) >= eigenvalues.getElement(1, 1)) {
+			discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(1).toDoubleArray());
+		} else {
+			discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
+		}
+
+		// The change in direction of the previous segment to the current segment is
+		// limited to 30 degrees.
+		IPoint3d previousDirection = new IPoint3d(tip.getX() - previousPoint.getX(), tip.getY() - previousPoint.getY(),
+				tip.getZ() - previousPoint.getZ());
+		double scale = 1.0 / (tip.distance(previousPoint));
+		previousDirection.scale(scale);
+
+		IMatrix t = new IMatrix(3, 3);
+		double cos = previousDirection.getX();
+		double sin = previousDirection.getY();
+		t.setElement(0, 0, cos);
+		t.setElement(0, 1, sin);
+		t.setElement(1, 0, -sin);
+		t.setElement(1, 1, cos);
+		t.setElement(2, 2, 1.0);
+
+		IMatrix tt = t.transpose3();
+
+		IVector globalCurrentDirection = new IVector(discontinuityDirection);
+		IVector localCurrentDirection = t.mul(globalCurrentDirection);
+
+		if (localCurrentDirection.getElement(0) < 0.0 || localCurrentDirection.getElement(1) == -1.0) {
+			localCurrentDirection.scale(-1.0);
+		}
+
+		double limit = Math.sqrt(3.0) / 2.0;
+		if (localCurrentDirection.getElement(0) < limit) {
+			localCurrentDirection.setElement(0, limit);
+			if (localCurrentDirection.getElement(1) >= 0.0) {
+				localCurrentDirection.setElement(1, 0.5);
+			} else {
+				localCurrentDirection.setElement(1, -0.5);
+			}
+
+			globalCurrentDirection = tt.mul(localCurrentDirection);
+			discontinuityDirection = new IPoint3d(globalCurrentDirection.getVector());
+		}
+
+		IPoint3d projection = ComputationalGeometry.getVectorProjection(discontinuityDirection, previousDirection);
+
+		IVector directionAux = new IVector(discontinuityDirection);
+
+		if (!(ComputationalGeometry.doTheseVectorsHaveTheSameOrientation(projection, previousDirection))) {
+			directionAux.scale(-1);
+			discontinuityDirection = new IPoint3d(directionAux);
+		}
+
+		return discontinuityDirection;
+
 	}
 
 	public ArrayList<Degeneration> getListOfDegenerationsForCrackPropagationCriteria(Element currentElement,
