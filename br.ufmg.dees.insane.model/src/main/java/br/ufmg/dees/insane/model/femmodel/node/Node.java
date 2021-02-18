@@ -175,6 +175,12 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * It is positive in the counter-clockwise way.
    */
   private double angle;
+  
+  /**
+   * Boolean to allow cohesive crack propagation simulation
+   */
+  
+  private boolean cohesiveEnrichHasChanged = false;
 
   /**
    * Constructs a Node and sets its Point and initalize the map.
@@ -582,4 +588,14 @@ public class Node extends IPoint3d implements java.io.Serializable {
   private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
     stream.defaultReadObject();
   }
+
+public boolean isCohesiveEnrichHasChanged() {
+	return cohesiveEnrichHasChanged;
+}
+
+public void setCohesiveEnrichHasChanged(boolean cohesiveEnrichHasChanged) {
+	this.cohesiveEnrichHasChanged = cohesiveEnrichHasChanged;
+}
+  
+  
 }
