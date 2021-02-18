@@ -157,9 +157,24 @@ public class GFemElement extends ParametricElement {
   public static final String ERROR_ZZBD = "ERROR_ZZBD";
 
   /**
-   * The key informing the estimated error by the ZZ-BD /GMF.
+   * The key informing the recovered solution transferring in global-local analysis /GMF.
    */
   public boolean transferRecovSolution;
+  
+  /**
+   * The key informing the discontinuous stresses transferring in global-local analysis /GMF.
+   */
+  public boolean transferDiscontinuousStresses;
+  
+  /**
+   * The key informing the average stresses transferring in global-local analysis /GMF.
+   */
+  public boolean transferAverageStresses;
+  
+  /**
+   * The key informing the neighbors of this element.
+   */
+  public static final String NEIGHBORS = "NEIGHBORS";
 
   /**
    * Return the Internal Variables in a provided point.
@@ -2022,6 +2037,22 @@ public class GFemElement extends ParametricElement {
 
   public void setMode(int mode) {
     this.mode = mode;
+  }
+
+  public boolean isTransferDiscontinuousStresses() {
+    return transferDiscontinuousStresses;
+  }
+
+  public void setTransferDiscontinuousStresses(boolean transferDiscontinuousStresses) {
+    this.transferDiscontinuousStresses = transferDiscontinuousStresses;
+  }
+
+  public boolean isTransferAverageStresses() {
+    return transferAverageStresses;
+  }
+
+  public void setTransferAverageStresses(boolean transferAverageStresses) {
+    this.transferAverageStresses = transferAverageStresses;
   }
 
 }

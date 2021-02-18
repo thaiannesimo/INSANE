@@ -170,6 +170,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean imposeAsymptoticSolution;
 
   protected boolean transferRecovSolution;
+  
+  public boolean transferDiscontinuousStresses;
+  
+  public boolean transferAverageStresses;
 
   protected boolean geometricalEnrichment;
 
@@ -896,6 +900,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setWriteOutputFile(boolean writeOutputFile) {
     this.writeOutputFile = writeOutputFile;
+  }
+
+  public boolean isTransferDiscontinuousStresses() {
+    return transferDiscontinuousStresses;
+  }
+
+  public void setTransferDiscontinuousStresses(boolean transferDiscontinuousStresses) {
+    this.transferDiscontinuousStresses = transferDiscontinuousStresses;
+  }
+
+  public boolean isTransferAverageStresses() {
+    return transferAverageStresses;
+  }
+
+  public void setTransferAverageStresses(boolean transferAverageStresses) {
+    this.transferAverageStresses = transferAverageStresses;
   }
 
 

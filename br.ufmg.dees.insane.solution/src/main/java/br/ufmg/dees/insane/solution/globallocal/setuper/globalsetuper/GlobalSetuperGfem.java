@@ -1,12 +1,15 @@
 package br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -28,6 +31,7 @@ import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ListIterator;
 
 /**
@@ -99,10 +103,28 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       localElements.add(globalElement);
       ((Element) globalElement).setElementValues("LOCAL_ELEMENTS", localElements);
 
+      // APROVEITANDO O LOOP
       if (simulationManager.isTransferRecovSolution()) {
         ((GFemElement) globalElement).setTransferRecovSolution(true);
       }
+      
+      if (simulationManager.isTransferDiscontinuousStresses()) {
+        ((GFemElement) globalElement).setTransferDiscontinuousStresses(true);
+      }
+      
+      if (simulationManager.isTransferAverageStresses()) {
+        ((GFemElement) globalElement).setTransferAverageStresses(true);
+        
+        ArrayList<Element> neighbors = this.getNeighbors(globalElement);
 
+        ((Element) globalElement).setElementValues(GFemElement.NEIGHBORS, neighbors);
+//        System.out.println("Elemento " + globalElement.getLabel());
+//        for(Element e: neighbors) {
+//          System.out.println( e.getLabel());
+//        }
+      }
+
+     
     }
 
   }
@@ -146,8 +168,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       }
 
+//      // APROVEITANDO O LOOP: Cauchy
+//      ArrayList<Element> neighbors = this.getNeighbors(global);
+//
+//      ((Element) global).setElementValues(GFemElement.NEIGHBORS, neighbors);
     }
-
   }
 
   /**
@@ -1309,5 +1334,77 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     // # END GLOBAL SETUPER METHODS #
   }
-}
-// end class
+
+  public ArrayList<Element> getNeighbors(Element element) {
+    ArrayList<Element> neighbors = new ArrayList<Element>();
+
+    ArrayList<ElementLine> elementEdgesList = element.getShape().getLines(element.getIncidence());
+
+    Model globalModel = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
+
+    // For each edge of the current element
+    for (ElementLine edge : elementEdgesList) {
+      // Loop over the elements list
+
+      for (Element auxElement : globalModel.getElementsList()) {
+
+        // Loop over the edges list:
+        ArrayList<ElementLine> auxElementEdgesList = auxElement.getShape().getLines(auxElement.getIncidence());
+        for (ElementLine auxEdge : auxElementEdgesList) {
+
+          if (edge.getNodes().get(0).equals(auxEdge.getNodes().get(0)) || edge.getNodes().get(0).equals(auxEdge.getNodes().get(1)) || edge.getNodes().get(1).equals(auxEdge.getNodes().get(0)) || edge.getNodes().get(1).equals(auxEdge.getNodes().get(1)) ) {
+            
+            if(!neighbors.contains(auxElement) && element.getLabel() != auxElement.getLabel()) {
+              neighbors.add(auxElement);
+              
+              break;
+            }
+            
+
+          }
+
+        
+
+      } 
+
+    }
+
+    // HalfEdgeDataStructure elementHeds =
+    // this.simulationManager.getGlobalLocalDataManager().getElementHalfEdgeDataStructure(element);
+    // LinkedList<Edge> elementEdgesList = elementHeds.getEdgesList();
+    //
+    // ArrayList<Element> elementNeighbors = new ArrayList<Element>();
+    // ArrayList<Face> faceNeighbors = new ArrayList<Face>();
+    //
+    //
+    // HalfEdgeDataStructure modelHeds =
+    // this.simulationManager.getGlobalLocalDataManager().getModelHalfEdgeDataStructure(this.simulationManager.getGlobalLocalDataManager().getGlobalModel());
+    //
+    // LinkedList<Face> facesList = modelHeds.getFacesList();
+    //
+    // for(Face face: facesList) {
+    //
+    // LinkedList<Edge> edgesList = modelHeds.getEdges(face);
+    //
+    // for(Edge edge: edgesList) {
+    //
+    // for(Edge elementEdge: elementEdgesList) {
+    //
+    // if( edge.isSimilarTo(elementEdge)) {
+    // if(!faceNeighbors.contains(face)) {
+    // faceNeighbors.add(face);
+    // }
+    //
+    // }
+    // }
+    // }
+    //
+    //
+    // }
+    }
+
+    return neighbors;
+  }
+    
+}// end class
+

@@ -1579,17 +1579,40 @@ public abstract class EquivalentNodalGeneralValue {
     IVector stresses = new IVector(3);
 
     // Transferring the recovered stresses:
+
     if (((GFemElement) globalElement).isTransferRecovSolution()) {
 
       stresses = ((GFemElement) globalElement).getRecoveredStressesAtGaussPoint(naturalCoordsInGlobalElement, cartesianCoords);
-    } else {
-      // Transferring the standard stresses:
+
+      // Transferring the Discontinuous stress field:
+    } else if (((GFemElement) globalElement).isTransferDiscontinuousStresses()) {
+
+      IVector currentElementStresses = null;
       try {
-        stresses = globalElement.getPointDualInternalVariables(naturalCoordsInGlobalElement);
+        currentElementStresses = globalElement.getPointDualInternalVariables(naturalCoordsInGlobalElement);
       } catch (Exception e) {
         e.printStackTrace();
       }
+      stresses = currentElementStresses;
+
+      // Transferring the Average stress field:
+    } else if (((GFemElement) globalElement).isTransferAverageStresses()) {
+
+      IVector currentElementStresses= null;
+      try {
+        currentElementStresses = globalElement.getPointDualInternalVariables(naturalCoordsInGlobalElement);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+      IVector neighborElementStresses = this.getNeighborStresses(globalElement, cartesianCoords);
+
+      IVector sum = currentElementStresses.add2(neighborElementStresses);
+
+      IVector meanStresses = sum.scale2(0.5);
+      stresses = meanStresses;
     }
+
     // Assembling the stress tensor at the integration point:
 
     IMatrix stressTensor = new IMatrix(2, 2);
@@ -2015,6 +2038,45 @@ public abstract class EquivalentNodalGeneralValue {
     mixedMode.add(modeI, modeII);
 
     return mixedMode;
+  }
+
+  public Element getNeighborElement(IVector cartesianCoords, ArrayList<Element> neighbors) {
+    Element neighbor = null;
+
+    IPoint3d cartesianPoint = new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2));
+
+    for (Element auxElement : neighbors) {
+
+      ArrayList<IPoint3d> incidence = auxElement.getVertices2();
+      if (ComputationalGeometry.isPointOnPolygon(cartesianPoint, incidence)) {
+
+        neighbor = auxElement;
+        break;
+      }
+    }
+
+    return neighbor;
+  }
+
+  public IVector getNeighborStresses(Element globalElement, IVector cartesianCoords) {
+    IVector neighborStresses = null;
+
+    ArrayList<Element> allNeighbors = (ArrayList<Element>) globalElement.getElementValues(GFemElement.NEIGHBORS);
+    Element neighborElement = this.getNeighborElement(cartesianCoords, allNeighbors);
+
+    // System.out.println("ELEMENTO: " + globalElement.getLabel() + " PONTO: " +
+    // cartesianCoords.getElement(0) + ", " + cartesianCoords.getElement(1) + "
+    // VIZINHO: " + neighborElement.getLabel());
+
+    double[] naturalCoordsInNeighborElement = neighborElement.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), 0.0)).getCoords();
+    try {
+
+      neighborStresses = neighborElement.getPointDualInternalVariables(naturalCoordsInNeighborElement);
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+    return neighborStresses;
   }
 
 } // end class

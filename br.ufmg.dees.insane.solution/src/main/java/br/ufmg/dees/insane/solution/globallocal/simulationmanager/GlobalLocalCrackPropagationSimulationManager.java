@@ -118,7 +118,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (stepNumber == 0) {
 
           this.solveGlobalProblem();
-          sendMessage();
+//          sendMessage();
 //          if(this.isWriteOutputFile()) {
 //            sendMessage();
 //          }

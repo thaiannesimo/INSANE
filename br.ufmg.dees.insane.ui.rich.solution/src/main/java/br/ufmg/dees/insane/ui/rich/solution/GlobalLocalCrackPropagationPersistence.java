@@ -86,7 +86,7 @@ public class GlobalLocalCrackPropagationPersistence {
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
     }
-    simulationManager.setWriteOutputFile(true);
+    simulationManager.setWriteOutputFile(false);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
@@ -98,8 +98,12 @@ public class GlobalLocalCrackPropagationPersistence {
 //    simulationManager.setKappaParameter(1e10);
     
     
-    // RECOVERED SOLUTION
-    simulationManager.setTransferRecovSolution(true);
+    // RECOVERED, DISCONTINUOUS OR AVERAGE SOLUTION
+    simulationManager.setTransferDiscontinuousStresses(false);
+    simulationManager.setTransferAverageStresses(true);
+    simulationManager.setTransferRecovSolution(false);
+    
+    
 
     
     // Printing the b.c. informations:
