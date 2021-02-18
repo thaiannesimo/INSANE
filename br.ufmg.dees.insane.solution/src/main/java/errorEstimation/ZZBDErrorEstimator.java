@@ -277,10 +277,10 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       double e = this.getEnergyNormError((GFemElement) element);
 
-////       Printing the error in each element:
-//       System.out.println("Estimated Error in element " + element.getLabel() +
-//       " = "
-//       + e);
+      //// Printing the error in each element:
+      // System.out.println("Estimated Error in element " + element.getLabel() +
+      // " = "
+      // + e);
 
       double e2 = Math.pow(e, 2);
 
@@ -393,8 +393,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     element.setElementValues(GFemElement.ERROR_ZZBD, energyNormError);
 
-   DoublePointValues aux = new DoublePointValues();
-    
+    DoublePointValues aux = new DoublePointValues();
+
     aux.addDoublePointValue(0, energyNormError);
 
     for (ElementNode n : element.getIncidence()) {
@@ -1699,6 +1699,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
 
     double energyNormError = Math.sqrt(energyError);
+    
+    DoublePointValues aux = new DoublePointValues();
+    
+    aux.addDoublePointValue(0, energyNormError);
+
+    for (ElementNode n : element.getIncidence()) {
+      n.setElementNodeValues(ElementNode.EXACT_ERROR, aux);
+    }
 
     return energyNormError;
   }

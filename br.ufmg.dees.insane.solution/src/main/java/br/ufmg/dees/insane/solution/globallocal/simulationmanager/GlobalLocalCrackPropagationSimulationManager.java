@@ -118,9 +118,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (stepNumber == 0) {
 
           this.solveGlobalProblem();
-          if(this.isWriteOutputFile()) {
-            sendMessage();
-          }
+          sendMessage();
+//          if(this.isWriteOutputFile()) {
+//            sendMessage();
+//          }
 
         }
 
@@ -176,9 +177,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-    if(this.isWriteOutputFile()) {
-      sendMessage();
-    }
+//    if(this.isWriteOutputFile()) {
+//      sendMessage();
+//    }
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
@@ -188,9 +189,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE ENRICHED GLOBAL PROBLEM
     this.solveEnrichedGlobalProblem();
-    if(this.isWriteOutputFile()) {
-      sendMessage();
-    }
+//    if(this.isWriteOutputFile()) {
+//      sendMessage();
+//    }
+    sendMessage();
 
     // Updates the cycle number:
     this.cycleNumber = this.cycleNumber + 1;
@@ -217,9 +219,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE LOCAL PROBLEM
       this.solveLocalProblem();
-      if(this.isWriteOutputFile()) {
-        sendMessage();
-      }
+//      if(this.isWriteOutputFile()) {
+//        sendMessage();
+//      }
 
       // Calculates the Stress Intensity Factors for the current Global-Local
       // Cycle
@@ -234,9 +236,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE ENRICHED GLOBAL PROBLEM
       this.solveEnrichedGlobalProblem();
-      if(this.isWriteOutputFile()) {
-        sendMessage();
-      }
+//      if(this.isWriteOutputFile()) {
+//        sendMessage();
+//      }
+      sendMessage();
 
       // Updates the last values of kI (for convergence analysis):
       double kICurrentCycle = 0.0;
@@ -308,7 +311,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       globalSolution.execute();
 
-//       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       this.calculateGlobalProblemError();
 
@@ -388,9 +391,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     } catch (Exception e) {
       e.printStackTrace();
     }
-    if(this.isWriteOutputFile()) {
-      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
-    }
+//    if(this.isWriteOutputFile()) {
+//      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+//    }
+    globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
     
     this.calculateEnrichedGlobalProblemError();
 

@@ -88,9 +88,9 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     // PROBLEMA ASSINTÓTICO:
-    if (!((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().isEmpty()) {
-      ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0).setLins2019(true);
-    }
+//    if (!((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().isEmpty()) {
+//      ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0).setLins2019(true);
+//    }
 
     // ERROR ESTIMATION:
     ((GFemModel) globalModel).setEnergyNormErrorEstimation(true);

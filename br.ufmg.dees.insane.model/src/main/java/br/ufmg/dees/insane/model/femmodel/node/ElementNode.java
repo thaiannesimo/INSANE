@@ -70,6 +70,8 @@ public class ElementNode extends Node implements java.io.Serializable {
   public static final String INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT = "INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT";
   
   public static final String ERROR_ENERGY_NORM = "ERROR_ENERGY_NORM";
+  
+  public static final String EXACT_ERROR = "EXACT_ERROR";
 
   /**
    * Constructs a ElementNode and sets its Node and initalize the values map.
