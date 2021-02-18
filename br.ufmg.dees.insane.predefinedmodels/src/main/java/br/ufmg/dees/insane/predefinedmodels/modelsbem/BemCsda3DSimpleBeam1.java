@@ -51,41 +51,43 @@ import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+
 import java.util.ArrayList;
 
 /** A class to represent a prismatic bar under traction and cell with embedded discontinuity. */
 
 public class BemCsda3DSimpleBeam1 extends BemModelInstance {
 
-  private static double dE = 100.0;
-  private static double dNu = 0.2;
-  private static double ft = 1.0;         
-  private static double gf = 0.02;
-  private static double chLength = 400.0;
+  private static double dE = 25000.0; //1000.0  30000
+  private static double dNu = 0.2;  //0.2
+  private static double ft = 3.0;   // 1.0   3.0         
+  private static double gf = 0.1;  //0.02  0.1
+  private static double chLength = 400.0; //400.0
   
   // ----------------------------------------------
 
-  private static Double lengthx = 6.0;
-  private static Double lengthy = 1.0;
-  private static Double lengthz = 1.0;
-  private static double strip = 0.10;  // -- central strip width, relative to total lenght (0 < strip < 1)
+  private static Double lengthx = 1000.0;
+  private static Double lengthy = 200.0;
+  private static Double lengthz = 100.0;
+  private static double strip = 0.05;  // -- central strip width, relative to total lenght (0 < strip < 1)
 
-  private static Double[] dispCtrlParameters = new Double[] { 9., 2., -0.5 };
+  private static Double[] dispCtrlParameters = new Double[] { 12., 2., -0.1 };  // { 9., 1., +1. }
   
   private static double[] matVonParams0 = new double[] { 2.0, +0.05 * dE};
 
   // ----------------------------------------------
 
-  private static boolean centralLoad = false; 
-  private static Double q1 = -100.0 / (strip * lengthx * lengthz);
+  private static boolean centralLoad = true;
+  private static Double q1 = -100.0 / ((strip * lengthx) * lengthz);
 
-  private static boolean distributedLoad = true;
-  private static Double q2 = -1000.0 / (lengthx * lengthz);
+  private static boolean distributedLoad = false;
+  private static Double q2 = -100.0 / (lengthx * lengthz);
   
   // ----------------------------------------------
 
-  private static int nunFactorlessElementsX = 1;
-  private static int nunFactorlessElementsY = 2;
+  private static int nunFactorlessElementsX = 3;
+  private static int nunFactorlessElementsY = 4;
   private static int nunFactorlessElementsZ = 2;
   private static int nunFactorlessElemAlongStrip = 1;
 
@@ -133,7 +135,7 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after the elastic regime and no bifurcation analysis is performed.
       boolean sd = true;
-      double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};
+      double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};    //{gf, (ft / Math.sqrt(dE)), 0.01, 0.9}
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;
     }
@@ -149,8 +151,8 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
 
     ArrayList<GeometryCorner> cornersGeometry = new ArrayList<GeometryCorner>();
 
-    GeometryCorner vrb1 = new GeometryCorner("vrb1", Mesh.BPV_TTT, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * +lengthz));
-    GeometryCorner vlb1 = new GeometryCorner("vlb1", Mesh.BPV_TTF, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * -lengthz));
+    GeometryCorner vrb1 = new GeometryCorner("vrb1", Mesh.BPV_FFF, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * +lengthz));  // TTT
+    GeometryCorner vlb1 = new GeometryCorner("vlb1", Mesh.BPV_FFF, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * -lengthz));  // TTF
     GeometryCorner vrt1 = new GeometryCorner("vrt1", Mesh.BPV_FFF, new IPoint3d(0.0, 0.5 * +lengthy, 0.5 * +lengthz));
     GeometryCorner vlt1 = new GeometryCorner("vlt1", Mesh.BPV_FFF, new IPoint3d(0.0, 0.5 * +lengthy, 0.5 * -lengthz));
 
@@ -172,8 +174,8 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
     GeometryCorner vlt3 = new GeometryCorner("vlt3", Mesh.BPV_FFF, new IPoint3d(
         0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * -lengthz));  
     
-    GeometryCorner vrb4 = new GeometryCorner("vrb4", Mesh.BPV_FTT, new IPoint3d(lengthx, 0.5 * -lengthy, 0.5 * +lengthz));
-    GeometryCorner vlb4 = new GeometryCorner("vlb4", Mesh.BPV_FTF, new IPoint3d(lengthx, 0.5 * -lengthy, 0.5 * -lengthz));
+    GeometryCorner vrb4 = new GeometryCorner("vrb4", Mesh.BPV_FFF, new IPoint3d(lengthx, 0.5 * -lengthy, 0.5 * +lengthz));
+    GeometryCorner vlb4 = new GeometryCorner("vlb4", Mesh.BPV_FFF, new IPoint3d(lengthx, 0.5 * -lengthy, 0.5 * -lengthz));
     GeometryCorner vrt4 = new GeometryCorner("vrt4", Mesh.BPV_FFF, new IPoint3d(lengthx, 0.5 * +lengthy, 0.5 * +lengthz));
     GeometryCorner vlt4 = new GeometryCorner("vlt4", Mesh.BPV_FFF, new IPoint3d(lengthx, 0.5 * +lengthy, 0.5 * -lengthz));
         
@@ -199,7 +201,7 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
     
     ArrayList<GeometryEdge> edgesGeometry = new ArrayList<GeometryEdge>();
 
-    GeometryEdge bedge1 = new GeometryLine("bedge1", Mesh.BPV_TTF, vrb1, vlb1, nunFactorlessElementsZ, Shapes.LINEAR);
+    GeometryEdge bedge1 = new GeometryLine("bedge1", Mesh.BPV_FFF, vrb1, vlb1, nunFactorlessElementsZ, Shapes.LINEAR);  // TTF
     GeometryEdge ledge1 = new GeometryLine("ledge1", Mesh.BPV_FFF, vlb1, vlt1, nunFactorlessElementsY, Shapes.LINEAR);
     GeometryEdge tedge1 = new GeometryLine("tedge1", Mesh.BPV_FFF, vlt1, vrt1, nunFactorlessElementsZ, Shapes.LINEAR);
     GeometryEdge redge1 = new GeometryLine("redge1", Mesh.BPV_FFF, vrt1, vrb1, nunFactorlessElementsY, Shapes.LINEAR);
@@ -214,7 +216,7 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
     GeometryEdge tedge3 = new GeometryLine("tedge3", Mesh.BPV_FFF, vlt3, vrt3, nunFactorlessElementsZ, Shapes.LINEAR);
     GeometryEdge redge3 = new GeometryLine("redge3", Mesh.BPV_FFF, vrt3, vrb3, nunFactorlessElementsY, Shapes.LINEAR);    
     
-    GeometryEdge bedge4 = new GeometryLine("bedge4", Mesh.BPV_FTF, vrb4, vlb4, nunFactorlessElementsZ, Shapes.LINEAR);
+    GeometryEdge bedge4 = new GeometryLine("bedge4", Mesh.BPV_FFF, vrb4, vlb4, nunFactorlessElementsZ, Shapes.LINEAR);  // FTF
     GeometryEdge ledge4 = new GeometryLine("ledge4", Mesh.BPV_FFF, vlb4, vlt4, nunFactorlessElementsY, Shapes.LINEAR);
     GeometryEdge tedge4 = new GeometryLine("tedge4", Mesh.BPV_FFF, vlt4, vrt4, nunFactorlessElementsZ, Shapes.LINEAR);
     GeometryEdge redge4 = new GeometryLine("redge4", Mesh.BPV_FFF, vrt4, vrb4, nunFactorlessElementsY, Shapes.LINEAR);
@@ -333,10 +335,10 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
       BemLoadings.applyConstantLoad(deadLoad2, Geometry.getGeometrySurface("faceT1", surfaceGeometry), model);
       BemLoadings.applyConstantLoad(deadLoad2, Geometry.getGeometrySurface("faceT2", surfaceGeometry), model);
       BemLoadings.applyConstantLoad(deadLoad2, Geometry.getGeometrySurface("faceT3", surfaceGeometry), model);
-//    } else {
+    } else {
 //      double[] deadLoad1 = new double[] { -q1, 0.0, 0.0 };
 //      BemLoadings.applyConstantLoad(deadLoad1, Geometry.getGeometrySurface("faceFront", surfaceGeometry), model);
-//      System.out.println("\n\n @----> Load type error, on BemCsda3DSimpleBeam1 ! \n\n");
+      System.out.println("\n\n @----> Load type error, on BemCsda3DSimpleBeam1 ! \n\n");
     }
   }  // ------------------------ end setUpLoadings
   
@@ -383,8 +385,7 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
         }
         //*********************************************************************************
             
-        
-        
+                
         for (int j = 0; j < elem.getIncidence().size(); j++) {
           
           IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
@@ -392,7 +393,6 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
 //            count++;
 //            initDiscontElemFace.add(elem.getIncidence().get(j));
 //          }
-
           
           // trecho temporário, que arbitra face de início de descontinuidade no fundo de cada célula. Esse procedimento
           //  é útil para ativação da descontinuidade em várias céluas simultaneamente, sem o mecanismo de propagação. 
@@ -403,9 +403,6 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
             initDiscontElemFace.add(elem.getIncidence().get(j));
           }
           // *****************************************************************************    
-          
-          
-          
           
           if (count > 3) {    // mín. 4 ptos para definir face de uma célula hexaedrica
 
@@ -422,13 +419,22 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
     }
   }
   
-//  @Override
-//  public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
-//
-//    BemModel model = mesh.get(0).getModel();
-//    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * -lengthz), Mesh.BPV_TTT);
-//    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * +lengthz), Mesh.BPV_TTT);
-//    
-//  }
+  @Override
+  public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
+
+    BemModel model = mesh.get(0).getModel();
+
+    BemMesh.setParticularNodeBoundaryConditionAlongArbitraryLine(model, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * -lengthz), 
+        new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * +lengthz), Mesh.BPV_TTF);
+    BemMesh.setParticularNodeBoundaryConditionAlongArbitraryLine(model, new IPoint3d(lengthx, 0.5 * -lengthy, 0.5 * -lengthz), 
+        new IPoint3d(lengthx, 0.5 * -lengthy, 0.5 * +lengthz), Mesh.BPV_FTF);    
+    
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * -lengthz), Mesh.BPV_TTF);
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * +lengthz), Mesh.BPV_TTT);
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(lengthx, 0.5 * -lengthy, 0.5 * +lengthz), Mesh.BPV_FTT);
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(lengthx, 0.5 * -lengthy, 0.5 * -lengthz), Mesh.BPV_FTF);
+    
+  }
+  
   
 }  // ======================================================================  end of class BemCsda3DSimpleBeam1

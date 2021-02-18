@@ -307,7 +307,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     do {
       j++;
       if (j > maxIter) {
-        System.out.print("\n Non-convergence during displacement jump evaluation. \n\n");
+        System.out.print("\n\n Non-convergence during displacement jump evaluation. \n\n");
         break;
       }
 
@@ -425,6 +425,12 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
       updateBandwidthFromInelasticLaw();
       this.updateDiplacementJump(strain);
+      
+      if (!this.getConvergence()) {     // this is used to force the analysis to be interrupted, imposing a hight strains
+        IVector aux = new IVector(strain.getSize());
+        aux.setAllElements(9.9e99);
+        strain.set(aux);
+      }
       IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
       IVector regStrain = new IVector(strain);
       IMatrix mdPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
@@ -528,6 +534,14 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
             this.setDiscontActiveStatus(true);
             this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
+            
+            // Temporário, apenas para o modelo de viga simples. Fixa direção da normal à descontinuidade. 
+            // Para retornar, apagar a sequencia abaixo
+            double[] vector1 = {1.0 , 0.0 , 0.0};
+            firstPrincipalDir.set(vector1);
+            this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
+            // ----------------------
+            
             this.updateBandwidthFromInelasticLaw();
 
           } else {
@@ -731,4 +745,5 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     }
 
   }
+  
 }

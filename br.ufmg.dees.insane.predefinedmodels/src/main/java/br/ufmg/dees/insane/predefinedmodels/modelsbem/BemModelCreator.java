@@ -202,6 +202,9 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_EX00)) {
       modI = new BEM_CSDA_ex00();
     }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLE_BEAM_1)) {
+      modI = new BemCsdaSimpleBeam1();
+    }
     
     // ----------------------------------------------------------------
 

@@ -106,9 +106,8 @@ public class BemMesh3D extends BemMesh {
     
     AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry);
     
-    setEdgesTractionPrescriptonStatusToElementNodes(model, edgesGeometry);
-    setCornersTractionPrescriptonStatusToElementNodes(model, cornersGeometry);
-
+    //setEdgesTractionPrescriptonStatusToElementNodes(model, edgesGeometry);
+    //setCornersTractionPrescriptonStatusToElementNodes(model, cornersGeometry);
     
   }
 

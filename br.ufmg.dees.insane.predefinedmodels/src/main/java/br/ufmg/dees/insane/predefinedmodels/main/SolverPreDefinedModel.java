@@ -57,13 +57,13 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;      // **
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BEAM_1;      // **
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
   private static int threadsToAssembly = 8;  //@ default = 8
 
-  private static String material = MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT;    // *
+  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // *
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -77,7 +77,7 @@ public class SolverPreDefinedModel {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 500;
+  private static int maxNumberOfIterations = 2000;
   private static double convergenceTolerance = 1E-4;
   private static int convergenceType = 1;
 
@@ -116,7 +116,7 @@ public class SolverPreDefinedModel {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.LINEAR;
+  private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;
   private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // *
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
@@ -125,7 +125,7 @@ public class SolverPreDefinedModel {
 
   private static boolean domainDiscretization = true;    // *
 
-  private static boolean progressiveCellActivation = false;
+  private static boolean progressiveCellActivation = false;    // *
 
   private static boolean allowStrayNodes = false;
   
@@ -1325,7 +1325,8 @@ public class SolverPreDefinedModel {
     BEM_CSDA_3D_RECTANGULAR_STRIP_8,
     BEM_CSDA_3D_BAR,
     BEM_CSDA_EX00,
-    BEM_CSDA_3D_SIMPLE_BEAM_1
+    BEM_CSDA_3D_SIMPLE_BEAM_1,
+    BEM_CSDA_SIMPLE_BEAM_1
 
   }
 
