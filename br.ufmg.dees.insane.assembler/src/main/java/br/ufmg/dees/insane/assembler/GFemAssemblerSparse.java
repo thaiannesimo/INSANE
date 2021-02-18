@@ -417,6 +417,13 @@ public class GFemAssemblerSparse extends GFemAssembler {
 
     long endTime = System.currentTimeMillis();
     System.out.println("Init GFemAssemblerSparse took " + (endTime - startTime) + "ms");
-
   }
+  
+  @Override
+  public void update() throws Exception {
+	    super.update();
+	    this.numberEquations();
+	    this.setSparseDS();
+	  }
+  
 }

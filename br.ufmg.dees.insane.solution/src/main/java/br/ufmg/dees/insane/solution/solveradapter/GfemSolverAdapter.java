@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.solution.solveradapter;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 
 /**
  * A class defining a solution form for Newton-Raphson Scheme.
@@ -41,6 +42,15 @@ public class GfemSolverAdapter extends SolverAdapter {
   @Override
   public IVector getXP(IMatrix c, IVector p) {
     LinearEquationSystems sel = new LinearEquationSystems();
+    
+    // For using Sparse solver
+    
+//    sel.setBVector(p);
+//    double[] w = new double[sel.getBVector().getSize()];
+//    w = ((SparseMatrix) c).sparseSolver2(sel.getBVector().getVector(), w);
+//    sel.setXVector(new IVector(w));
+//    IVector res = sel.getXVector();
+    
 //    IVector res = sel.croutSolver(c, p);
     // IVector res = sel.babuskaSolverWithPCCGDiag(c, p);
     // IVector res = sel.babuskaSolverWithPCCGCholInc(c, p);
@@ -54,6 +64,15 @@ public class GfemSolverAdapter extends SolverAdapter {
   @Override
   public IVector getXQ(IMatrix c, IVector q) {
     LinearEquationSystems sel = new LinearEquationSystems();
+    
+ // For using Sparse solver
+    
+//    sel.setBVector(q);
+//    double[] w = new double[sel.getBVector().getSize()];
+//    w = ((SparseMatrix) c).sparseSolver2(sel.getBVector().getVector(), w);
+//    sel.setXVector(new IVector(w));
+//    IVector res = sel.getXVector();
+    
 //     IVector res = sel.croutSolver(c, q);
     // IVector res = sel.babuskaSolverWithPCCGDiag(c, q);
     // IVector res = sel.babuskaSolverWithPCCGCholInc(c, q);
