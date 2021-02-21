@@ -85,7 +85,7 @@ public class RPimPolyReproductionShape extends MeshfreeShape {
     
     //Computing the matrix Sb = ( Pm^T Rq^(-1) Pm )^(-1) Pm^T Rq^(-1)
     IMatrix sb = aux1.mul2(pm);
-    sb = sb.pseudoInverse();
+    sb = sb.inverseJama();
     sb.mul(aux1);
     
     //Computing the matrix Sa = Rq^(-1) - Rq^(-1) Pm Sb
