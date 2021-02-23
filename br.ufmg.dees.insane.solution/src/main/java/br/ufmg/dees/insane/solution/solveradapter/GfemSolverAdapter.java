@@ -39,47 +39,47 @@ import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
  */
 public class GfemSolverAdapter extends SolverAdapter {
 
-  @Override
-  public IVector getXP(IMatrix c, IVector p) {
-    LinearEquationSystems sel = new LinearEquationSystems();
-    
-    // For using Sparse solver
-    
-//    sel.setBVector(p);
-//    double[] w = new double[sel.getBVector().getSize()];
-//    w = ((SparseMatrix) c).sparseSolver2(sel.getBVector().getVector(), w);
-//    sel.setXVector(new IVector(w));
-//    IVector res = sel.getXVector();
-    
-//    IVector res = sel.croutSolver(c, p);
-    // IVector res = sel.babuskaSolverWithPCCGDiag(c, p);
-    // IVector res = sel.babuskaSolverWithPCCGCholInc(c, p);
-    // IVector res = sel.babuskaSolverWithCholesky(c, p);
-//    IVector res = sel.babuskaSolverWithCrout(c, p);
-    IVector res = sel.babuskaSolverWithCroutWithSqrtAbsPreConditioner(c, p);
-    // IVector res = sel.preconditionedConjugateGradientsSolver(c, p);
-    return res;
-  }
+	@Override
+	public IVector getXP(IMatrix c, IVector p) {
+		LinearEquationSystems sel = new LinearEquationSystems();
 
-  @Override
-  public IVector getXQ(IMatrix c, IVector q) {
-    LinearEquationSystems sel = new LinearEquationSystems();
-    
- // For using Sparse solver
-    
-//    sel.setBVector(q);
-//    double[] w = new double[sel.getBVector().getSize()];
-//    w = ((SparseMatrix) c).sparseSolver2(sel.getBVector().getVector(), w);
-//    sel.setXVector(new IVector(w));
-//    IVector res = sel.getXVector();
-    
+		// For using Sparse solver
+
+//		sel.setBVector(p);
+//		double[] w = new double[sel.getBVector().getSize()];
+//		w = ((SparseMatrix) c).sparseSolver2(sel.getBVector().getVector(), w);
+//		sel.setXVector(new IVector(w));
+//		IVector res = sel.getXVector();
+
+//    IVector res = sel.croutSolver(c, p);
+		// IVector res = sel.babuskaSolverWithPCCGDiag(c, p);
+		// IVector res = sel.babuskaSolverWithPCCGCholInc(c, p);
+		// IVector res = sel.babuskaSolverWithCholesky(c, p);
+//    IVector res = sel.babuskaSolverWithCrout(c, p);
+		IVector res = sel.babuskaSolverWithCroutWithSqrtAbsPreConditioner(c, p);
+		// IVector res = sel.preconditionedConjugateGradientsSolver(c, p);
+		return res;
+	}
+
+	@Override
+	public IVector getXQ(IMatrix c, IVector q) {
+		LinearEquationSystems sel = new LinearEquationSystems();
+
+		// For using Sparse solver
+
+//		sel.setBVector(q);
+//		double[] w = new double[sel.getBVector().getSize()];
+//		w = ((SparseMatrix) c).sparseSolver2(sel.getBVector().getVector(), w);
+//		sel.setXVector(new IVector(w));
+//		IVector res = sel.getXVector();
+
 //     IVector res = sel.croutSolver(c, q);
-    // IVector res = sel.babuskaSolverWithPCCGDiag(c, q);
-    // IVector res = sel.babuskaSolverWithPCCGCholInc(c, q);
-    // IVector res = sel.babuskaSolverWithCholesky(c, q);
+		// IVector res = sel.babuskaSolverWithPCCGDiag(c, q);
+		// IVector res = sel.babuskaSolverWithPCCGCholInc(c, q);
+		// IVector res = sel.babuskaSolverWithCholesky(c, q);
 //    IVector res = sel.babuskaSolverWithCrout(c, q);
-    IVector res = sel.babuskaSolverWithCroutWithSqrtAbsPreConditioner(c, q);
-    // IVector res = sel.preconditionedConjugateGradientsSolver(c, q);
-    return res;
-  }
+		IVector res = sel.babuskaSolverWithCroutWithSqrtAbsPreConditioner(c, q);
+		// IVector res = sel.preconditionedConjugateGradientsSolver(c, q);
+		return res;
+	}
 }

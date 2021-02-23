@@ -133,7 +133,7 @@ public class DiscontinuityByGfem {
 	 * Crack size increment, prescribed by the user
 	 */
 
-	private double increment = 6;
+	private double increment = 15;
 
 	/**
 	 * Next crack points/angles obtained by update method
