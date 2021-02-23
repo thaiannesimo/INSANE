@@ -2936,17 +2936,6 @@ public class DiscontinuityByGfem {
 			((GFemElement) element).getListOfCracks().add(this);
 		}
 
-		// Trying to compute SIFs:
-
-//		IPoint3d crackTipPoint = new IPoint3d();
-//		if (this.isThisTheFirstCrackSegment) {
-//			crackTipPoint = this.firstPoint;
-//		} else if (isThisTheLastCrackSegment) {
-//			crackTipPoint = this.lastPoint;
-//		}
-//		this.model.setCrackTipPoint(crackTipPoint);
-//		this.model.setSifsComputationOn(true);
-
 		// Enriching the nodes.
 		this.enrichingNodes(nodesToBeEnrichedWithHeaviside, this.enrich);
 		this.enrichingNodes(nodesToBeEnrichedWithCohesiveCrackTipEnr, this.crackTipEnrich);
