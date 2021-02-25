@@ -561,7 +561,9 @@ public class MlfoCmRotationalScPlaneStrainFilter extends MlfConstitutiveModelFil
     cv.put(MlfoCmRotationalScPlaneStrainFilter.DW_3, 0.0);
 
     cv.put(MlfoCmRotationalScPlaneStrainFilter.STRAIN_EIGENVALUES, new Tensor(2));
-    cv.put(MlfoCmRotationalScPlaneStrainFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+    IMatrix identity = new IMatrix(3, 3);
+    identity.setIdentity();
+    cv.put(MlfoCmRotationalScPlaneStressFilter.TRANSFORMATION_MATRIX, identity);
 
     cv.put(MlfoCmRotationalScPlaneStrainFilter.KAPPA_1, 0.0);
     cv.put(MlfoCmRotationalScPlaneStrainFilter.KAPPA_2, 0.0);
@@ -578,7 +580,7 @@ public class MlfoCmRotationalScPlaneStrainFilter extends MlfConstitutiveModelFil
     previous.put(MlfoCmRotationalScPlaneStrainFilter.DW_3, 0.0);
 
     previous.put(MlfoCmRotationalScPlaneStrainFilter.STRAIN_EIGENVALUES, new Tensor(2));
-    previous.put(MlfoCmRotationalScPlaneStrainFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+    previous.put(MlfoCmRotationalScPlaneStrainFilter.TRANSFORMATION_MATRIX, identity);
 
     previous.put(MlfoCmRotationalScPlaneStrainFilter.KAPPA_1, 0.0);
     previous.put(MlfoCmRotationalScPlaneStrainFilter.KAPPA_2, 0.0);

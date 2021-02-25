@@ -863,7 +863,9 @@ public class MlfoCmKirchhoffPlateFilter extends MlfConstitutiveModelFilter imple
     cv.put(MlfoCmKirchhoffPlateFilter.DW_2, 0.0);
 
     cv.put(MlfoCmKirchhoffPlateFilter.STRAIN_EIGENVALUES, new Tensor(2));
-    cv.put(MlfoCmKirchhoffPlateFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+    IMatrix identity = new IMatrix(3, 3);
+    identity.setIdentity();
+    cv.put(MlfoCmRotationalScPlaneStressFilter.TRANSFORMATION_MATRIX, identity);
 
     cv.put(MlfoCmKirchhoffPlateFilter.IS_DAMAGE, false);
 
@@ -878,7 +880,7 @@ public class MlfoCmKirchhoffPlateFilter extends MlfConstitutiveModelFilter imple
     previous.put(MlfoCmKirchhoffPlateFilter.DW_2, 0.0);
 
     previous.put(MlfoCmKirchhoffPlateFilter.STRAIN_EIGENVALUES, new Tensor(2));
-    previous.put(MlfoCmKirchhoffPlateFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+    previous.put(MlfoCmKirchhoffPlateFilter.TRANSFORMATION_MATRIX, identity);
 
     previous.put(MlfoCmKirchhoffPlateFilter.IS_DAMAGE, false);
 

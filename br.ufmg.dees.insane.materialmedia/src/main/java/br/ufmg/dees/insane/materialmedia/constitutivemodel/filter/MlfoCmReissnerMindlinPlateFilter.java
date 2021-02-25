@@ -894,7 +894,9 @@ public class MlfoCmReissnerMindlinPlateFilter extends MlfConstitutiveModelFilter
     cv.put(MlfoCmReissnerMindlinPlateFilter.DW_2, 0.0);
 
     cv.put(MlfoCmReissnerMindlinPlateFilter.STRAIN_EIGENVALUES, new Tensor(2));
-    cv.put(MlfoCmReissnerMindlinPlateFilter.TRANSFORMATION_MATRIX, new IMatrix(5, 5));
+    IMatrix identity = new IMatrix(5, 5);
+    identity.setIdentity();
+    cv.put(MlfoCmRotationalScPlaneStressFilter.TRANSFORMATION_MATRIX, identity);
     cv.put(OnePointConstModel.STRAINS, new IVector(cpm.getNumberOfInternalVariables()));
 
     cv.put(MlfoCmReissnerMindlinPlateFilter.IS_DAMAGE, false);
@@ -913,7 +915,7 @@ public class MlfoCmReissnerMindlinPlateFilter extends MlfConstitutiveModelFilter
     previous.put(MlfoCmReissnerMindlinPlateFilter.DW_2, 0.0);
 
     previous.put(MlfoCmReissnerMindlinPlateFilter.STRAIN_EIGENVALUES, new Tensor(2));
-    previous.put(MlfoCmReissnerMindlinPlateFilter.TRANSFORMATION_MATRIX, new IMatrix(5, 5));
+    previous.put(MlfoCmReissnerMindlinPlateFilter.TRANSFORMATION_MATRIX, identity);
     previous.put(OnePointConstModel.STRAINS, new IVector(cpm.getNumberOfInternalVariables()));
 
     previous.put(MlfoCmReissnerMindlinPlateFilter.IS_DAMAGE, false);

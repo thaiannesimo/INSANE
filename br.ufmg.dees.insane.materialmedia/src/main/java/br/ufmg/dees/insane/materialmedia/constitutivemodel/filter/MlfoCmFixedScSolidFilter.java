@@ -720,7 +720,9 @@ public class MlfoCmFixedScSolidFilter extends MlfConstitutiveModelFilter impleme
     cv.put(MlfoCmFixedScSolidFilter.DW_3, 0.0);
 
     cv.put(MlfoCmFixedScSolidFilter.STRAIN_EIGENVALUES, new Tensor(2));
-    cv.put(MlfoCmFixedScSolidFilter.TRANSFORMATION_MATRIX, new IMatrix(6, 6));
+    IMatrix identity = new IMatrix(6, 6);
+    identity.setIdentity();
+    cv.put(MlfoCmRotationalScPlaneStressFilter.TRANSFORMATION_MATRIX, identity);
 
     cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, false);
 
@@ -739,7 +741,7 @@ public class MlfoCmFixedScSolidFilter extends MlfConstitutiveModelFilter impleme
     previous.put(MlfoCmFixedScSolidFilter.DW_3, 0.0);
 
     previous.put(MlfoCmFixedScSolidFilter.STRAIN_EIGENVALUES, new Tensor(2));
-    previous.put(MlfoCmFixedScSolidFilter.TRANSFORMATION_MATRIX, new IMatrix(6, 6));
+    previous.put(MlfoCmFixedScSolidFilter.TRANSFORMATION_MATRIX, identity);
 
     previous.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, false);
 

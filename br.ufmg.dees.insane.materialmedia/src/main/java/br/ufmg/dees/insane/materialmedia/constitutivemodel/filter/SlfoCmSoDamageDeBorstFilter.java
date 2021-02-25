@@ -325,11 +325,13 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     previous.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, sEVp);
     previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, 0.0);
     previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL, 0.0);
-    IMatrix itmp = new IMatrix(nIv, nIv);
-    itmp.setIdentity();
+
     IMatrix eingenvectorMatrix = new IMatrix(nIv, nIv);
     eingenvectorMatrix.setIdentity();
+    
     previous.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVECTORS, eingenvectorMatrix);
+    IMatrix itmp = new IMatrix(nIv, nIv);
+    itmp.setIdentity();
     previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, itmp);
     previous.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, false);
     previous.put(SlfoCmSoDamageDeBorstFilter.SDAMAGE, 0.0);
@@ -344,9 +346,11 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     cv.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, sEVc);
     cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL, 0.0);
     cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, 0.0);
+
+    cv.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVECTORS, eingenvectorMatrix);
+    
     IMatrix itmc = new IMatrix(nIv, nIv);
     itmc.setIdentity();
-    cv.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVECTORS, eingenvectorMatrix);
     cv.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, itmc);
     cv.put(SlfoCmSoDamageDeBorstFilter.SDAMAGE, 0.0);
     cv.put(SlfoCmSoDamageDeBorstFilter.TDAMAGE, 0.0);

@@ -485,7 +485,9 @@ public class MlfoCmFixedScPlaneStressCrackCsdaFilter extends MlfConstitutiveMode
     cv.put(MlfoCmFixedScPlaneStressCrackCsdaFilter.DW_2, 0.0);
 
     cv.put(MlfoCmFixedScPlaneStressCrackCsdaFilter.STRAIN_EIGENVALUES, new Tensor(2));
-    cv.put(MlfoCmFixedScPlaneStressCrackCsdaFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+    IMatrix identity = new IMatrix(3, 3);
+    identity.setIdentity();
+    cv.put(MlfoCmRotationalScPlaneStressFilter.TRANSFORMATION_MATRIX, identity);
 
     cv.put(MlfoCmFixedScPlaneStressCrackCsdaFilter.IS_DAMAGE, false);
 
@@ -500,7 +502,7 @@ public class MlfoCmFixedScPlaneStressCrackCsdaFilter extends MlfConstitutiveMode
     previous.put(MlfoCmFixedScPlaneStressCrackCsdaFilter.DW_2, 0.0);
 
     previous.put(MlfoCmFixedScPlaneStressCrackCsdaFilter.STRAIN_EIGENVALUES, new Tensor(2));
-    previous.put(MlfoCmFixedScPlaneStressCrackCsdaFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+    previous.put(MlfoCmFixedScPlaneStressCrackCsdaFilter.TRANSFORMATION_MATRIX, identity);
 
     previous.put(MlfoCmFixedScPlaneStressCrackCsdaFilter.IS_DAMAGE, false);
 
