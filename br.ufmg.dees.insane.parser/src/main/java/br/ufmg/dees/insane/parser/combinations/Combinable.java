@@ -414,6 +414,10 @@ public abstract class Combinable implements Serializable {
   public void setAnalysisModel(String s) {
     this.analysisModel = this.getAnalysisModel(s);
   }
+  
+  public void setAnalysisModel(AnalysisModel an) {
+    this.analysisModel = an;
+  }
 
   /**
    * The method gets all the analysis model types available for the Combinable.

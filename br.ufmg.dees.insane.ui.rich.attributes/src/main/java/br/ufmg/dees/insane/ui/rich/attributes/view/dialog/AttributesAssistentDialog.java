@@ -528,8 +528,9 @@ public class AttributesAssistentDialog extends JDialog implements ActionListener
       
       if (selection == null || selection.size() == 0) {
         selection = new ArrayList<Face>();
-        for (MeshFaceTranscription face : transcriptor.getMesh().getFace())
-        selection.add((Face) face);
+        for (MeshFaceTranscription face : transcriptor.getMesh().getFace()) {
+          selection.add((Face) face);
+        }
       }
         
       if (selection.get(0) instanceof Face) {

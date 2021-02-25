@@ -440,6 +440,8 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2));
     imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67));
     imats.add(new MazarsMisesDruckerPragerMaterial(20000.0, 0.2, 0.4));
+    imats.add(new PhaseFieldMaterial(0, 0, 0, 0, 0));
+    //Phase-field materials)
     return imats;
   }
 
