@@ -154,6 +154,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
       } else if (step.getAssembler().getModel() instanceof ContinuousDiscontinuousApproach) {
     	  this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
           this.step.setConstantLoad(this.getAssembler().setConstantLoad()); 
+          //testing push
       }
 
       System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
