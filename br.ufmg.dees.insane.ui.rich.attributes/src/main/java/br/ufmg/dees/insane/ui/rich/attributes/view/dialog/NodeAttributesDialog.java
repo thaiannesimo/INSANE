@@ -215,11 +215,17 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
     for (int i = 0; i < leftList.size(); i++) {
       try {
-        if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINTS-" + leftList.get(i))) {
+        if ((Boolean) vertexList.get(0).getValue("RESTRAINTS-" + leftList.get(i))) {
           tableRestraints.setComponentValue(i, true);
         } else {
           tableRestraints.setComponentValue(i, false);
         }
+        //Changed for importGmsh
+//        if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINTS-" + leftList.get(i))) {
+//          tableRestraints.setComponentValue(i, true);
+//        } else {
+//          tableRestraints.setComponentValue(i, false);
+//        }
       } catch (NullPointerException e) {
         tableRestraints.setComponentValue(i, false);
       }
@@ -247,13 +253,19 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     tableSprings.enable();
 
     for (int i = 0; i < leftList.size(); i++) {
-      if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i)) + "")
-          .equals("null")) {
-        tableSprings.setComponentValue(i, "0.0");
+      if (vertexList.get(0).valuesContainsKey("SPRING-" + leftList.get(i))) {
+        tableSprings.setComponentValue(i,vertexList.get(0).getValue("SPRING-" + leftList.get(i)));
       } else {
-        tableSprings.setComponentValue(i,
-            (dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i))));
+        tableSprings.setComponentValue(i, "0.0");
       }
+      //More clear code above
+//      if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i)) + "")
+//          .equals("null")) {
+//        tableSprings.setComponentValue(i, "0.0");
+//      } else {
+//        tableSprings.setComponentValue(i,
+//            (dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i))));
+//      }
     }
 
     return panelSprings;
@@ -278,13 +290,19 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     tablePre.enable();
 
     for (int i = 0; i < leftList.size(); i++) {
-      if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + leftList.get(i)) + "")
-          .equals("null")) {
-        tablePre.setComponentValue(i, "0.0");
+      if (vertexList.get(0).valuesContainsKey("PREDISPLACEMENT-" + leftList.get(i))) {
+        tablePre.setComponentValue(i,vertexList.get(0).getValue("PREDISPLACEMENT-" + leftList.get(i)));
       } else {
-        tablePre.setComponentValue(i,
-            (dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + leftList.get(i))));
+        tablePre.setComponentValue(i, "0.0");
       }
+      //More clear code above
+//      if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + leftList.get(i)) + "")
+//          .equals("null")) {
+//        tablePre.setComponentValue(i, "0.0");
+//      } else {
+//        tablePre.setComponentValue(i,
+//            (dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + leftList.get(i))));
+//      }
     }
 
     return panelPreDisp;
@@ -416,11 +434,18 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
     for (int i = 0; i < leftList.size(); i++) {
       try {
-        if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("ENRICHMENT-" + leftList.get(i))) {
-          tableEnrichment.setComponentValue(i, true);
+        
+        if ((Boolean) vertexList.get(0).getValue("ENRICHMENT-" + leftList.get(i))) {
+          tablePre.setComponentValue(i,true);
         } else {
-          tableEnrichment.setComponentValue(i, false);
+          tablePre.setComponentValue(i, false);
         }
+        //Changed for importGmsh
+//        if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("ENRICHMENT-" + leftList.get(i))) {
+//          tableEnrichment.setComponentValue(i, true);
+//        } else {
+//          tableEnrichment.setComponentValue(i, false);
+//        }
       } catch (NullPointerException e) {
         tableEnrichment.setComponentValue(i, false);
       }
