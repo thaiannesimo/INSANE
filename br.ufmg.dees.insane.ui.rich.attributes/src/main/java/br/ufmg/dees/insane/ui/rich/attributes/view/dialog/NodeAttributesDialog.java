@@ -215,7 +215,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
     for (int i = 0; i < leftList.size(); i++) {
       try {
-        if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINTS-" + leftList.get(i))) {
+        if ((Boolean) vertexList.get(0).getValue("RESTRAINTS-" + leftList.get(i))) {
+          tableRestraints.setComponentValue(i, true);
+        } else if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINTS-" + leftList.get(i))) {
           tableRestraints.setComponentValue(i, true);
         } else {
           tableRestraints.setComponentValue(i, false);

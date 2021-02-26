@@ -385,6 +385,7 @@ import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -14955,7 +14956,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           cont += printSteps;
 
           // Writing the CSV file
-           this.writeCsvFiles();
+          // this.writeCsvFiles();
+          
+          this.writeParaviewCSVFiles();
 
         }
       } else if (solution instanceof DynamicEquilibriumPath) {
@@ -14983,6 +14986,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * Write a csv file.
    */
+  
+  private void writeParaviewCSVFiles() {
+    File csvDirectory = new File(this.path + File.separator + "CSV_RESULTS");
+    csvDirectory.mkdir();
+    this.csvBaseFileName = this.fileName;
+    this.csvPath = csvDirectory.getAbsolutePath() + File.separator + this.csvBaseFileName;
+    File csvFilesDirectory = new File(this.csvPath);
+    csvFilesDirectory.mkdir();
+    
+    this.fillParaviewCSVFromOutputData();
+  }
+  
   private void writeCsvFiles() {
 	  
 	  File csvDirectory = new File(this.path + File.separator + "CSV_RESULTS");
@@ -15436,6 +15451,91 @@ public void fillCsvFiniteElementsListFromInputData() {
 	    }
 	  
   }
+
+private void fillParaviewCSVFromOutputData() {
+  
+  DecimalFormat fmt = new DecimalFormat();
+  DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+  fsym.setDecimalSeparator('.');
+  fmt.setDecimalFormatSymbols(fsym);
+  fmt.applyPattern("0.00000000000000E00");
+  File stepFileName = new File(this.csvPath + File.separator + this.fileName + ".csv." + 
+      String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()));
+  
+  try (BufferedWriter writer = new BufferedWriter(new FileWriter(stepFileName));) {
+    writer.write("X,Y,Z,id,load-factor");
+    
+    Node node;
+    String loadFactor = "1";
+
+    // Setting the step
+    if (this.getSolution() instanceof SteadyState) {
+      loadFactor = "1";
+    } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+      loadFactor = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal());
+    }
+    
+    StringPointValues spv = this.getModel().getGlobalAnalysisModel().getDofLabels();
+    ListIterator<String> dofsLabelsList = spv.getStringPointValue().listIterator();
+    while (dofsLabelsList.hasNext()) {
+      writer.write(this.COMMA_DELIMITER + dofsLabelsList.next());
+    }
+    
+    if (this.model.getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolver || 
+        this.model.getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolver) {
+      StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModel) model.getGlobalAnalysisModel()).getAdditionalDofLabels();
+      String additionalDofLabel = spv1.getStringPointValue(0);
+      writer.write(this.COMMA_DELIMITER + additionalDofLabel);
+    }
+    writer.newLine();
+    
+ // Loop over the nodes
+    ListIterator<Node> nodesList = this.getModel().getNodesList().listIterator();
+    while (nodesList.hasNext()) {
+      // This node
+      node = nodesList.next();
+
+      // Reading the coordinates
+      writer.write(String.valueOf(fmt.format(node.getPoint().getX())));
+      writer.write(this.COMMA_DELIMITER);
+      writer.write(String.valueOf(fmt.format(node.getPoint().getY())));
+      writer.write(this.COMMA_DELIMITER);
+      writer.write(String.valueOf(fmt.format(node.getPoint().getZ())));
+      writer.write(this.COMMA_DELIMITER);
+      
+      // The node name
+      writer.write(node.getLabel());
+      writer.write(this.COMMA_DELIMITER);
+      
+      // Appending the load factor
+      writer.write(String.valueOf(loadFactor));
+      writer.write(this.COMMA_DELIMITER);
+
+      // Reading the state variables
+      ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
+      for (int i = 0; i < stateVariables.size() - 1; i++) {
+        writer.write(String.valueOf(fmt.format(stateVariables.get(i))));
+        writer.write(this.COMMA_DELIMITER);
+      }
+      writer.write(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
+      
+    //Phase Field
+      if ((this.model.getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolver) 
+          || (this.model.getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolver)) {
+        writer.write(this.COMMA_DELIMITER);
+        double addStateVariables = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+        writer.write(String.valueOf(fmt.format(addStateVariables)));
+      } 
+      
+      writer.newLine();
+
+    } // End loop over the nodes
+    
+  } catch (IOException e) {
+    // TODO Auto-generated catch block
+    e.printStackTrace();
+  }
+}
 
   /**
    * Fill the csv file with the nodes output data.
