@@ -59,7 +59,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   @Override
   public void setUpGlobalProblem() {
 
-    // Setar isTransferRecov neste mÃ©todo para aproveitar o loop
+    // Setar isTransferRecov neste método para aproveitar o loop
     this.setLocalElementsStage1();
     this.setStep1();
 
@@ -103,7 +103,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       localElements.add(globalElement);
       ((Element) globalElement).setElementValues("LOCAL_ELEMENTS", localElements);
 
-      // APROVEITANDO O LOOP
+      // Cauchy b.c.:
       if (simulationManager.isTransferRecovSolution()) {
         ((GFemElement) globalElement).setTransferRecovSolution(true);
       }
@@ -1335,6 +1335,14 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     // # END GLOBAL SETUPER METHODS #
   }
 
+  /**
+   * Returns the elements around  the specified element.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @param element the desired element
+   * @return the elements that share one edge with the desired element
+   */
   public ArrayList<Element> getNeighbors(Element element) {
     ArrayList<Element> neighbors = new ArrayList<Element>();
 

@@ -59,7 +59,7 @@ import java.util.ListIterator;
  * A class to obtain the equivalent nodal values associated with a dual value
  * prescribed in an element.
  * 
- * @author FelÃ­cio Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felício Barros, Phillipe Alves, Roque Pitangueira
  * @since May 2011
  * @see Element
  * @see ElementValue
@@ -1598,7 +1598,7 @@ public abstract class EquivalentNodalGeneralValue {
       // Transferring the Average stress field:
     } else if (((GFemElement) globalElement).isTransferAverageStresses()) {
 
-      IVector currentElementStresses= null;
+      IVector currentElementStresses = null;
       try {
         currentElementStresses = globalElement.getPointDualInternalVariables(naturalCoordsInGlobalElement);
       } catch (Exception e) {
@@ -2040,6 +2040,14 @@ public abstract class EquivalentNodalGeneralValue {
     return mixedMode;
   }
 
+  /**
+   * Returns the element that shares the edge with the current element at the current integration point.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @param cartesianCoords the cartesian coordinates of the integration point
+   * @param neighbors a list with all the elements around the current element.
+   */
   public Element getNeighborElement(IVector cartesianCoords, ArrayList<Element> neighbors) {
     Element neighbor = null;
 
@@ -2058,6 +2066,15 @@ public abstract class EquivalentNodalGeneralValue {
     return neighbor;
   }
 
+  /**
+   * Returns the stresses at the specified point, calculated in the neighbor
+   * element (the element that shares the edge with the current element).
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @param globalElement The current element
+   * @param cartesianCoords Cartesian coordinates of the integration point
+   */
   public IVector getNeighborStresses(Element globalElement, IVector cartesianCoords) {
     IVector neighborStresses = null;
 

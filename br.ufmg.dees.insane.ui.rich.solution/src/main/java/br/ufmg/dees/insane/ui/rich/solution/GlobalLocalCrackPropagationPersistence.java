@@ -112,7 +112,9 @@ public class GlobalLocalCrackPropagationPersistence {
     if (!simulationManager.isKappaCalculation()) {
       System.out.println("Kappa =  " + simulationManager.getKappaParameter());
     }
-    System.out.println("Recovered solution: " + simulationManager.isTransferRecovSolution());
+    System.out.println("Recovered stresses: " + simulationManager.isTransferRecovSolution());
+    System.out.println("Average stresses: " + simulationManager.isTransferAverageStresses());
+    System.out.println("Discontinuous stresses: " + simulationManager.isTransferDiscontinuousStresses());
 
     // SOLVER
     simulationManager.setLocalSolverType(201);
