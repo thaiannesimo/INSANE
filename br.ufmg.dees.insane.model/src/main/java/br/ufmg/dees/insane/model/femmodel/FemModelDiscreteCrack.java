@@ -83,17 +83,17 @@ public class FemModelDiscreteCrack extends FemModel {
 
       ElementNode newElmnode = null;
 
-      if (isCrack && !isRestricted && nodalCloud.size() > 1) {
+      if (isCrack && !isRestricted && nodalCloud.size() > 1 && (!node.nodeValuesContainsKey("Duplicated"))) {
         nNewLabel++;
         String newlabel = String.valueOf(nNewLabel);
-
-        Iterator<Element> it = nodalCloud.iterator();
-        int indexElement = 0;
 
         ArrayList<Element> cloudRedefinition = new ArrayList<Element>();
         ArrayList<Element> newCloudRedefinition = new ArrayList<Element>();
 
+        int indexElement = 0;
+        Iterator<Element> it = nodalCloud.iterator();
         while (it.hasNext()) {
+          
           Element element = it.next();
           ArrayList<ElementNode> incidence = element.getIncidence();
 
@@ -108,8 +108,13 @@ public class FemModelDiscreteCrack extends FemModel {
           }
 
           ElementNode aux = incidence.get(index);
-          newElmnode = nodalDuplication(aux, newlabel);
-
+          
+          if((!node.nodeValuesContainsKey("Duplicated"))) {
+            newElmnode = nodalDuplication(aux, newlabel);
+            newElmnode.getNode().getNodeValues().put("Duplicated", true);
+            aux.getNode().getNodeValues().put("Duplicated", true);
+          }
+          
           double cx = 0.0;
           double cy = 0.0;
           double cz = 0.0;
@@ -143,13 +148,15 @@ public class FemModelDiscreteCrack extends FemModel {
             cloud.remove(aux);
           }
         }
-
+        
+        if(newElmnode!=null) {
         ArrayList<Element> newCloud = (ArrayList<Element>) newElmnode.getNode().getNodeValues().get(Node.CLOUD);
         for (int i = 0; i < newCloudRedefinition.size(); i++) {
           Element aux = newCloudRedefinition.get(i);
           if (newCloud.contains(aux)) {
             newCloud.remove(aux);
           }
+        }
         }
 
       }
