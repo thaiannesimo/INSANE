@@ -30,115 +30,108 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A problem drive for a physically non-linear smoothed PIM model.
+ * A problem driver for a physically nonlinear smoothed PIM model.
+ * 
+ * <p>
+ * //TODO This class should be generalized, since it currently works only for plane problems
+ * 
  * @author Lapo Gori
  * @since october 2017
  *
  */
 public class PhysicallyNonlinearSmoothedPim extends SmoothedPim {
 
-  private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-  /**
-   * Default constructor.
-   */
-  public PhysicallyNonlinearSmoothedPim() {
-  }
+	/**
+	 * Default constructor.
+	 */
+	public PhysicallyNonlinearSmoothedPim() {
+	}
 
-  @Override
-  public String getLabel() {
-    return "PhysicallyNonlinearSmoothedPim";
-  }
+	@Override
+	public String getLabel() {
+		return "PhysicallyNonlinearSmoothedPim";
+	}
 
-  @Override
-  public IMatrix getIncrementalC(SmoothingDomain smoothDom) throws Exception {
-    //The general support domain of the smoothing domain
-    SupportDomain generalSd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+	@Override
+	public IMatrix getIncrementalC(SmoothingDomain smoothingDomain) throws Exception {
 
-    //The smoothed internal variables operator
-    IMatrix smoothedB = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
+		//The general support domain of the smoothing domain
+		SupportDomain generalSupportDomain = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
 
-    //The smoothing area
-    double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+		//The shape functions associated to the central degeneration (evaluated for the local support domain)
+		IMatrix shapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
 
-    //The integration factor
-    IMatrix shape = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
-    double intFactor = generalSd.getAnalysisModel().getMeshfreeIntegrationFactor(shape, 
-        null, generalSd.getDegeneration().getGeometricProperties());
-    
-    //Mount the stiffnesss matrix
+		//The smoothed shape functions associated to the central degeneration (evaluated for the general support domain)
+		IMatrix smoothedShapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES);
 
-    //The constitutive matrix
-    IMatrix matrixC = generalSd.getDegeneration().mountCt();
-    IMatrix stiffnessMatrix = new IMatrix(generalSd.getNumberOfDegreesOfFreedom(), generalSd.getNumberOfDegreesOfFreedom());
+		//The coordinates of the nodes of the general support domain
+		IMatrix nodalCoordinates = generalSupportDomain.getLocalCartesianNodalCoordsMatrix();
 
-    IMatrix k1 = new IMatrix(generalSd.getNumberOfDegreesOfFreedom(), matrixC.getNumCol());
-    k1.mulTransposeLeft(smoothedB, matrixC);
-    stiffnessMatrix.mul(k1, smoothedB);
-    stiffnessMatrix.scale(smoothingArea * intFactor);
+		//The smoothed internal variables operator
+		IMatrix smoothedBMatrix = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(
+				shapeFunctions, smoothedShapeFunctions, nodalCoordinates);
 
-    return stiffnessMatrix;
-  }
+		//The smoothing area
+		double smoothingArea = (double) smoothingDomain.getValues().get(SmoothingDomain.SMOOTHING_AREA);
 
-  @Override
-  public IMatrix getTotalC(SmoothingDomain smoothDom) throws Exception {
-    //The general support domain of the smoothing domain
-    SupportDomain generalSd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+		//The integration factor
+		double intFactor = generalSupportDomain.getAnalysisModel().getMeshfreeIntegrationFactor(null, 
+				null, generalSupportDomain.getDegeneration().getGeometricProperties());
 
-    //The smoothed internal variables operator
-    IMatrix smoothedB = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
+		//The constitutive matrix
+		IMatrix matrixC = generalSupportDomain.getDegeneration().mountCt();
 
-    //The smoothing area
-    double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+		//The stiffness matrix
+		IMatrix stiffnessMatrix = new IMatrix(generalSupportDomain.getNumberOfDegreesOfFreedom(), generalSupportDomain.getNumberOfDegreesOfFreedom());
+		IMatrix k1 = new IMatrix(generalSupportDomain.getNumberOfDegreesOfFreedom(), matrixC.getNumCol());
+		k1.mulTransposeLeft(smoothedBMatrix, matrixC);
+		stiffnessMatrix.mul(k1, smoothedBMatrix);
+		stiffnessMatrix.scale(smoothingArea * intFactor);
 
-    //The integration factor
-    double intFactor = generalSd.getAnalysisModel().getMeshfreeIntegrationFactor(null, 
-        null, generalSd.getDegeneration().getGeometricProperties());
-    
-    //Mount the stiffnesss matrix
+		return stiffnessMatrix;
+	}
 
-    //The constitutive matrix
-    IMatrix matrixC = generalSd.getDegeneration().mountCs();
-    IMatrix stiffnessMatrix = new IMatrix(generalSd.getNumberOfDegreesOfFreedom(), generalSd.getNumberOfDegreesOfFreedom());
+	@Override
+	public IMatrix getTotalC(SmoothingDomain smoothingDomain) throws Exception {
+		//The general support domain of the smoothing domain
+		SupportDomain generalSupportDomain = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
 
-    IMatrix k1 = new IMatrix(generalSd.getNumberOfDegreesOfFreedom(), matrixC.getNumCol());
-    k1.mulTransposeLeft(smoothedB, matrixC);
-    stiffnessMatrix.mul(k1, smoothedB);
-    stiffnessMatrix.scale(smoothingArea * intFactor);
+		//The shape functions associated to the central degeneration (evaluated for the local support domain)
+		IMatrix shapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
 
-    return stiffnessMatrix;
-  }
+		//The smoothed shape functions associated to the central degeneration (evaluated for the general support domain)
+		IMatrix smoothedShapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES);
 
-  @Override
-  public IVector getF(SmoothingDomain smoothDom) throws Exception {
-    
-    //The general support domain of the smoothing domain
-    SupportDomain generalSd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+		//The coordinates of the nodes of the general support domain
+		IMatrix nodalCoordinates = generalSupportDomain.getLocalCartesianNodalCoordsMatrix();
 
-    //The smoothed internal variables operator
-    IMatrix smoothedB = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
-    IMatrix transposedSmoothedB = smoothedB.transpose3();
+		//The smoothed internal variables operator
+		IMatrix smoothedBMatrix = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(
+				shapeFunctions, smoothedShapeFunctions, nodalCoordinates);
 
-    //The smoothing area
-    double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
-    
-    //The integration factor
-    double intFactor = generalSd.getAnalysisModel().getMeshfreeIntegrationFactor(null, 
-        null, generalSd.getDegeneration().getGeometricProperties());
-    
-    //Initialization of the vector 
-    IVector internalForces = new IVector(generalSd.getNumberOfDegreesOfFreedom());
-    
-    //Filling the vector f with the product between the transpose of the matrix B and the stress vector
-    internalForces.mul(transposedSmoothedB, smoothDom.getPointDualInternalVariables());
-    
-    internalForces.scale(smoothingArea * intFactor);
-    
-    return internalForces;
-  }
+		//The smoothing area
+		double smoothingArea = (double) smoothingDomain.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+
+		//The integration factor
+		double intFactor = generalSupportDomain.getAnalysisModel().getMeshfreeIntegrationFactor(null, 
+				null, generalSupportDomain.getDegeneration().getGeometricProperties());
+
+		//The constitutive matrix
+		IMatrix matrixC = generalSupportDomain.getDegeneration().mountCs();
+
+		//The stiffness matrix
+		IMatrix stiffnessMatrix = new IMatrix(generalSupportDomain.getNumberOfDegreesOfFreedom(), generalSupportDomain.getNumberOfDegreesOfFreedom());
+		IMatrix k1 = new IMatrix(generalSupportDomain.getNumberOfDegreesOfFreedom(), matrixC.getNumCol());
+		k1.mulTransposeLeft(smoothedBMatrix, matrixC);
+		stiffnessMatrix.mul(k1, smoothedBMatrix);
+		stiffnessMatrix.scale(smoothingArea * intFactor);
+
+		return stiffnessMatrix;
+	}
 
 
 

@@ -427,7 +427,14 @@ public class NsPimMeshfreeModelTest {
     assertEquals(shape8.getElement(0, 1), 0.375, toll);
     assertEquals(shape8.getElement(0, 2), 0.125, toll);
     
-    IMatrix smoothedB = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
+    SupportDomain generalSupportDomain = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+    IMatrix shapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
+	IMatrix smoothedShapeFunctions = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES);
+	IMatrix nodalCoordinates = generalSupportDomain.getLocalCartesianNodalCoordsMatrix();
+	IMatrix smoothedB = generalSupportDomain.getAnalysisModel().getSmoothedInternalVariablesOperator(
+			shapeFunctions, smoothedShapeFunctions, nodalCoordinates);
+    
+//    IMatrix smoothedB = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
     assertEquals(smoothedB.getElement(0, 0), 0.0, toll);
     assertEquals(smoothedB.getElement(0, 1), 0.0, toll);
     assertEquals(smoothedB.getElement(0, 2), -0.50, toll);
