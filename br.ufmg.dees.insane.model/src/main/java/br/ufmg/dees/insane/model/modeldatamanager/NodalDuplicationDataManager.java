@@ -124,18 +124,21 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
                Element currentElm = referenceElementListIterator.next();
                IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
               //calculating the barycenter in the local system
-               barycenter = this.localBarycenter(barycenter, currentElm);
+               IPoint3d localBarycenter = this.localSystemNode(barycenter, currentElm);
+               //IPoint3d referenceNodePoint = new IPoint3d(referenceNode.getX(), referenceNode.getY(), referenceNode.getZ());
+               IPoint3d localReferenceNodePoint = this.localSystemNode(referenceNode, currentElm);
                //the elements which are on the left of the reference node do not suffer modifications
                //the elements which are on the left now has a new node in his incidence that replaces the reference node
-                 if(barycenter.getX() > referenceNode.getX()) { 
+               // if(barycenter.getX() > referenceNode.getX()) { 
+               if(localBarycenter.getX() > localReferenceNodePoint.getX()) { 
                 int i = this.getIncidencePosition(currentElm, referenceNode);
                  if (nodeDuplicated == false) {
                    //it informs that this node has already been duplicated
                    nodeDuplicated = true;
                    ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
                    newElementNode = this.duplicator(currentNode);
-                   System.out.println("Reference node - Label: " + currentNode.getLabel() + "; Code: " +  currentNode.getNode());
-                   System.out.println("New node - Label: " +  newElementNode.getLabel() + "; Code: " + newElementNode.getNode());
+                   //System.out.println("Reference node - Label: " + currentNode.getLabel() + "; Code: " +  currentNode.getNode());
+                   //System.out.println("New node - Label: " +  newElementNode.getLabel() + "; Code: " + newElementNode.getNode());
                    //updating incidence
                    currentElm.getIncidence().set(i, newElementNode);
                    //setting global indexes
@@ -168,12 +171,13 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * @param barycenter
    * @return
    */
-  public IPoint3d localBarycenter(IPoint3d barycenter, Element currentElement) {
-    IVector barycenterVector = new IVector(4);
-    barycenterVector.setElement(0, barycenter.getX());
-    barycenterVector.setElement(1, barycenter.getY());
-    barycenterVector.setElement(2, barycenter.getZ());
-    barycenterVector.setElement(3, 1.0);
+  public IPoint3d localSystemNode(IPoint3d globalNode, Element currentElement) {
+	IPoint3d localNode = new IPoint3d(globalNode.getX(), globalNode.getY(), globalNode.getZ());
+    IVector localNodeVector = new IVector(4);
+	localNodeVector.setElement(0, localNode.getX());
+	localNodeVector.setElement(1, localNode.getY());
+	localNodeVector.setElement(2, localNode.getZ());
+	localNodeVector.setElement(3, 1.0);
     /*double angle = 0.0;
     angle = this.rotationAngle(currentElm);
     if(angle != 0.0) {
@@ -182,11 +186,11 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     RotationInZ rotZ = new RotationInZ(angle);//
     IMatrix matrixRotZ = rotZ.getMatrix(); */
     IMatrix matrixRotZ = this.rotationMatrix(currentElement);
-    barycenterVector = matrixRotZ.mul(barycenterVector);
-    barycenter.setX(barycenterVector.getElement(0));
-    barycenter.setY(barycenterVector.getElement(1));
-    barycenter.setZ(barycenterVector.getElement(2));// voltar para dentro do modelo constitutivo --> criar o hashmap angle
-    return barycenter;
+    localNodeVector = matrixRotZ.mul(localNodeVector);
+    localNode.setX(localNodeVector.getElement(0));
+    localNode.setY(localNodeVector.getElement(1));
+    localNode.setZ(localNodeVector.getElement(2));// voltar para dentro do modelo constitutivo --> criar o hashmap angle
+    return localNode;
   }
   
   /** This method is responsible to obtain the rotation angle of an element degenartion
@@ -218,12 +222,15 @@ public IMatrix rotationMatrix(Element currentElement) {
 		  cos = eigenVectors.getElement(0, 0);
 		  sin = eigenVectors.getElement(0, 1);
 	  }
-	  rotationMatrix.setElement(0, 0, cos);
+	  rotationMatrix.setElement(0, 0, cos);//trocar sen e cos //o angulo é -90 ou +90
 	  rotationMatrix.setElement(0, 1, sin);
 	  rotationMatrix.setElement(1, 0, -sin);
 	  rotationMatrix.setElement(1, 1, cos);
 	  rotationMatrix.setElement(2, 2, 1.0);
 	  rotationMatrix.setElement(3, 3, 1.0);
+	  double angle = Math.acos(cos);
+	  angle = Math.toDegrees(angle);
+	  System.out.println("Angle: " + angle);
 	  return rotationMatrix;
 }
   
