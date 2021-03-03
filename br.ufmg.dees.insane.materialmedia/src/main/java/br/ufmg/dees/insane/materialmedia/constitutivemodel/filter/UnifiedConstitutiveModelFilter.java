@@ -45,8 +45,11 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 
   private static final long serialVersionUID = 1L;
   
-  /** The strain eigenvalues matrix. */
+  /** The strain eigenvectors matrix. */
   public static final String STRAIN_EIGENVECTORS = "STRAIN_EIGENVECTORS";
+  
+  /** The strain eigenvalues matrix. */
+  public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 
   /** The transformation matrix. */
   public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";

@@ -30,6 +30,8 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -174,6 +176,21 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     Tensor strainTensor = new Tensor(2);
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     cv.put(SlfiCmDeVree.STRAIN_TENSOR, strainTensor);
+    
+    //new livia start --> this is a provisional implementation just to test the nodal duplication
+    IMatrix aux = am.getActiveInternalVariablesTensor(e);
+    aux.trim(2, 2);
+    IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+    IMatrix values = ievd.getD();
+
+    Tensor strainEigenvalues = new Tensor(2);
+    strainEigenvalues.setTensor(values);
+    cv.put(SlfiCmDeVree.STRAIN_EIGENVALUES, strainEigenvalues);
+    IMatrix ev = new IMatrix(ievd.getV());
+    ev.transpose();
+    IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
+    cv.put(SlfiCmDeVree.STRAIN_EIGENVECTORS, ev); 
+    //new livia end
 
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
     cv.put(SlfiCmDeVree.EQUIVALENT_STRAIN, eqvs);
@@ -291,7 +308,21 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmDeVree.EQUIVALENT_STRAIN, 0.0);
+    //LIVIA START this is a provisional implementation just to test the nodal duplication
+	 int nIv = am.getNumberOfInternalVariables();
+	 Tensor sEVp = new Tensor(2);
+	 previous.put(SlfiCmDeVree.STRAIN_EIGENVALUES, sEVp);
+	 IMatrix itmp = new IMatrix(nIv, nIv);
+	 itmp.setIdentity();
+	 IMatrix eingenvectorMatrix = new IMatrix(nIv, nIv);
+	 eingenvectorMatrix.setIdentity();
+	 previous.put(SlfiCmDeVree.STRAIN_EIGENVECTORS, eingenvectorMatrix);
+	 
+	 Tensor sEVc = new Tensor(2);
+	 cv.put(SlfiCmDeVree.STRAIN_EIGENVALUES, sEVc);
+	 cv.put(SlfiCmDeVree.STRAIN_EIGENVECTORS, eingenvectorMatrix);
+	//LIVIA END
+	previous.put(SlfiCmDeVree.EQUIVALENT_STRAIN, 0.0);
     previous.put(SlfiCmDeVree.SDAMAGE, 0.0);
     previous.put(SlfiCmDeVree.TDAMAGE, 0.0);
 
@@ -319,6 +350,10 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+	//LIVIA START this is a provisional implementation just to test the nodal duplication
+	previous.put(SlfiCmDeVree.STRAIN_EIGENVALUES, cv.get(SlfiCmDeVree.STRAIN_EIGENVALUES));
+    previous.put(SlfiCmDeVree.STRAIN_EIGENVECTORS, cv.get(SlfiCmDeVree.STRAIN_EIGENVECTORS));
+	//LIVIA END
     previous.put(SlfiCmDeVree.EQUIVALENT_STRAIN, cv.get(SlfiCmDeVree.EQUIVALENT_STRAIN));
     previous.put(SlfiCmDeVree.SDAMAGE, cv.get(SlfiCmDeVree.SDAMAGE));
     previous.put(SlfiCmDeVree.TDAMAGE, cv.get(SlfiCmDeVree.TDAMAGE));
