@@ -1,10 +1,12 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 /**
  * This class calculates a step using the standard newton raphson method, for a phase field staggered solver.
@@ -196,6 +198,8 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       currentGlobalIteration++;
       if (bothConvergence) {
         currentGlobalIteration = 1;
+      //Node test = this.getAssembler().getModel().getNodesList().get(122);
+        //System.out.println(Math.abs(((DoublePointValues) test.getNodeValues(Node.STATE_VARIABLE)).getDoublePointValue(1)) + "   ;  "  + this.initialLoadFactor);
         return;
       }
       if (currentGlobalIteration >= numMaxIterations) {
@@ -238,7 +242,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     } else {
       bothConvergence = false;
     }
-    System.out.println("Current Global Iteration = " + currentGlobalIteration + ", GlobalError = " + conv.getError());
+    //System.out.println("Current Global Iteration = " + currentGlobalIteration + ", GlobalError = " + conv.getError());
   }
 
   /**
