@@ -531,7 +531,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof GFemModel) {
       fillEnrichmentListFromFile(fileName);
       fillPenaltyParameterFromFile(fileName);
-//      fillKappaCauchyFromFile(fileName); GMF
+      // fillKappaCauchyFromFile(fileName); GMF
     }
     if (model instanceof HpCloudModel) {
       fillEnrichmentListFromFile(fileName);
@@ -7850,8 +7850,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (text.equals(GFemModel.class.getSimpleName())) {
           ((RandomParticleDistributionModel) this.getModel()).setNumericalModel(new GFemModel());
           fillEnrichmentListFromFile(fileName);
-//          fillPenaltyParameterFromFile(fileName);
-//          fillKappaCauchyFromFile(fileName); GMF
+          // fillPenaltyParameterFromFile(fileName);
+          // fillKappaCauchyFromFile(fileName); GMF
           // TODO GfemSetup
         }
         // etc.
@@ -12648,33 +12648,32 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
           }
           elmInternalValues.addChild(dualIntVarLabels);
-          
-//          GMF BEGIN
-          // Creating elements "ErrorLabels" 
-          OMElement errorLabels = fac.createOMElement("ErrorLabels", omNs);
+
+          // GMF BEGIN
+          // Creating elements "ErrorLabels"
+          if (model instanceof GFemModel && ((GFemModel) model).isEnergyNormErrorEstimation()) {
+            OMElement errorLabels = fac.createOMElement("ErrorLabels", omNs);
             String[] errorLabels2 = new String[1];
             errorLabels2[0] = "ZZ_BD";
             for (int i = 0; i < errorLabels2.length; i++) {
               errorLabels.addChild(fac.createOMText(errorLabels2[i]));
             }
-          elmInternalValues.addChild(errorLabels);
-          
-       // Creating elements "ExactErrorLabels" 
-          
-          if(elm instanceof GFemElement && ((GFemElement) elm).isAsymptoticProblemBoundaryConditions()) {
-          OMElement exactErrorLabels = fac.createOMElement("ExactErrorLabels", omNs);
-          String[] ExactErrorLabels2 = new String[1];
-          ExactErrorLabels2[0] = "ExactError";
-          for (int i = 0; i < ExactErrorLabels2.length; i++) {
-            exactErrorLabels.addChild(fac.createOMText(ExactErrorLabels2[i]));
-          }
-        elmInternalValues.addChild(exactErrorLabels);
+            elmInternalValues.addChild(errorLabels);
+
+            // Creating elements "ExactErrorLabels"
+
+            if (elm instanceof GFemElement && ((GFemElement) elm).isAsymptoticProblemBoundaryConditions()) {
+              OMElement exactErrorLabels = fac.createOMElement("ExactErrorLabels", omNs);
+              String[] ExactErrorLabels2 = new String[1];
+              ExactErrorLabels2[0] = "ExactError";
+              for (int i = 0; i < ExactErrorLabels2.length; i++) {
+                exactErrorLabels.addChild(fac.createOMText(ExactErrorLabels2[i]));
+              }
+              elmInternalValues.addChild(exactErrorLabels);
+            }
           }
 
-//          GMF END
-          
-          
-          
+          // GMF END
 
           // - Pegar, em cada T3, a degenera��o de cada um de seus 3 n�s
           // - Persistir esssa degenera��o com seus valores inernos
@@ -13368,11 +13367,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             } else if (elm instanceof HpCloudMfreeCell) {
               enIter = ((HpCloudMfreeCell) elm).getParametricElm().getIncidence().iterator();
             } else {
-              enIter = elm.getIncidence().iterator(); 
+              enIter = elm.getIncidence().iterator();
             }
 
             while (enIter.hasNext()) {
-              ElementNode en = enIter.next(); 
+              ElementNode en = enIter.next();
               if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6Qp)) {
                 existsElementNodeValues = true;
                 OMElement elmNode = fac.createOMElement("ElmNode", omNs);
@@ -13466,33 +13465,32 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   }
                   elmNode.addChild(elmNodalConstVar);
                 }
-                
-                
-                
-//                GMF BEGIN
-                
-                if (elm instanceof GFemElement) {
+
+                // GMF BEGIN
+
+                if (elm instanceof GFemElement && ((GFemModel) model).isEnergyNormErrorEstimation()) {
                   // Creating elements "NodalErrorEnergyNorm"
                   OMElement elmNodalError = fac.createOMElement("NodalErrorEnergyNorm", omNs);
                   fmt.applyPattern("0.000000000E00"); // rps
-                  
-                  ArrayList<Double> error  = en.getElementNodeValues(ElementNode.ERROR_ENERGY_NORM).getDoublePointValue();
-                      elmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(error.get(0)))));
+
+                  ArrayList<Double> error = en.getElementNodeValues(ElementNode.ERROR_ENERGY_NORM).getDoublePointValue();
+                  elmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(error.get(0)))));
                   elmNode.addChild(elmNodalError);
-                  
-//               // Creating elements "ExactNodalErrorEnergyNorm"
-//                  OMElement exactElmNodalError = fac.createOMElement("ExactNodalErrorEnergyNorm", omNs);
-//                  fmt.applyPattern("0.000000000E00"); // rps
-//                  
-//                  ArrayList<Double> exactError  = en.getElementNodeValues(ElementNode.EXACT_ERROR).getDoublePointValue();
-//                  exactElmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(exactError.get(0)))));
-//                  elmNode.addChild(exactElmNodalError);
+
+                  if (((GFemModel) model).isAsymptoticProblem()) {
+                    // Creating elements "ExactNodalErrorEnergyNorm"
+                    OMElement exactElmNodalError = fac.createOMElement("ExactNodalErrorEnergyNorm", omNs);
+                    fmt.applyPattern("0.000000000E00"); // rps
+
+                    ArrayList<Double> exactError = en.getElementNodeValues(ElementNode.EXACT_ERROR).getDoublePointValue();
+                    exactElmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(exactError.get(0)))));
+                    elmNode.addChild(exactElmNodalError);
+                  }
 
                 }
-                
-//                GMF END
-                
-                
+
+                // GMF END
+
                 elmNodeValues.addChild(elmNode);
                 cont++;
               }
@@ -13832,31 +13830,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
           }
 
-          // GMF BEGIN
-
-          // if(model instanceof GFemModel ) {
-          //
-          // if(((GFemModel) model).isEnergyNormErrorEstimation()) {
-          //
-          // // Creating element "ErrorZZBD"
-          //// OMElement estimatedError = fac.createOMElement("EstimatedError",
-          // omNs);
-          ////
-          //// OMElement zzBd = fac.createOMElement("ZZBD", omNs);
-          ////
-          //// fmt.applyPattern("0.000000000E00"); // rps
-          ////
-          //// double error = (Double)
-          // elm.getElementValues(GFemElement.ERROR_ZZBD);
-          //// zzBd.addChild(fac.createOMText(String.valueOf(fmt.format(error))));
-          ////
-          //// estimatedError.addChild(zzBd);
-          ////
-          //// elmElement.addChild(estimatedError);
-          //
-          // // GMF END
-          // }
-          // }
 
         }
       } // End of creating elements "Element"

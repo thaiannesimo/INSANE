@@ -94,8 +94,8 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // BOUNDARY CONDITIONS
 
-    simulationManager.setKappaCalculation(true);
-//    simulationManager.setKappaParameter(1e10);
+    simulationManager.setKappaCalculation(false);
+    simulationManager.setKappaParameter(1e10);
 
     // RECOVERED, DISCONTINUOUS OR AVERAGE SOLUTION
     simulationManager.setTransferDiscontinuousStresses(false);
