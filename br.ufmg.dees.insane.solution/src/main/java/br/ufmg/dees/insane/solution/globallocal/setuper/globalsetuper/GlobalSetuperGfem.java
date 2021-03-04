@@ -80,6 +80,12 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
     this.setLocalElementsStage3();
     this.getAllEnrichedGlobalNodes();
+    
+    System.out.println("Nós globais enriquecidos:");
+    for (Node n : simulationManager.getGlobalEnrichedNodes()) {
+      System.out.println(n.getLabel());
+    }
+    
     this.createGlDofs();
     this.setGlobalLocalEnrichment();
     this.setStep3();
@@ -107,24 +113,23 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       if (simulationManager.isTransferRecovSolution()) {
         ((GFemElement) globalElement).setTransferRecovSolution(true);
       }
-      
+
       if (simulationManager.isTransferDiscontinuousStresses()) {
         ((GFemElement) globalElement).setTransferDiscontinuousStresses(true);
       }
-      
+
       if (simulationManager.isTransferAverageStresses()) {
         ((GFemElement) globalElement).setTransferAverageStresses(true);
-        
+
         ArrayList<Element> neighbors = this.getNeighbors(globalElement);
 
         ((Element) globalElement).setElementValues(GFemElement.NEIGHBORS, neighbors);
-//        System.out.println("Elemento " + globalElement.getLabel());
-//        for(Element e: neighbors) {
-//          System.out.println( e.getLabel());
-//        }
+        // System.out.println("Elemento " + globalElement.getLabel());
+        // for(Element e: neighbors) {
+        // System.out.println( e.getLabel());
+        // }
       }
 
-     
     }
 
   }
@@ -168,10 +173,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       }
 
-//      // APROVEITANDO O LOOP: Cauchy
-//      ArrayList<Element> neighbors = this.getNeighbors(global);
-//
-//      ((Element) global).setElementValues(GFemElement.NEIGHBORS, neighbors);
+      // // APROVEITANDO O LOOP: Cauchy
+      // ArrayList<Element> neighbors = this.getNeighbors(global);
+      //
+      // ((Element) global).setElementValues(GFemElement.NEIGHBORS, neighbors);
     }
   }
 
@@ -184,8 +189,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * @author Gabriela Fonseca
    */
   public void getAllEnrichedGlobalNodes() {
-
-    // System.out.println("Global enriched nodes:");
 
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
 
@@ -295,6 +298,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
           }
 
         }
+
         simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
       }
 
@@ -1336,10 +1340,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Returns the elements around  the specified element.
+   * Returns the elements around the specified element.
    * 
    * @author Gabriela Fonseca
-   * 
    * @param element the desired element
    * @return the elements that share one edge with the desired element
    */
@@ -1360,59 +1363,56 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         ArrayList<ElementLine> auxElementEdgesList = auxElement.getShape().getLines(auxElement.getIncidence());
         for (ElementLine auxEdge : auxElementEdgesList) {
 
-          if (edge.getNodes().get(0).equals(auxEdge.getNodes().get(0)) || edge.getNodes().get(0).equals(auxEdge.getNodes().get(1)) || edge.getNodes().get(1).equals(auxEdge.getNodes().get(0)) || edge.getNodes().get(1).equals(auxEdge.getNodes().get(1)) ) {
-            
-            if(!neighbors.contains(auxElement) && element.getLabel() != auxElement.getLabel()) {
+          if (edge.getNodes().get(0).equals(auxEdge.getNodes().get(0)) || edge.getNodes().get(0).equals(auxEdge.getNodes().get(1)) || edge.getNodes().get(1).equals(auxEdge.getNodes().get(0))
+              || edge.getNodes().get(1).equals(auxEdge.getNodes().get(1))) {
+
+            if (!neighbors.contains(auxElement) && element.getLabel() != auxElement.getLabel()) {
               neighbors.add(auxElement);
-              
+
               break;
             }
-            
 
           }
 
-        
+        }
 
-      } 
+      }
 
-    }
-
-    // HalfEdgeDataStructure elementHeds =
-    // this.simulationManager.getGlobalLocalDataManager().getElementHalfEdgeDataStructure(element);
-    // LinkedList<Edge> elementEdgesList = elementHeds.getEdgesList();
-    //
-    // ArrayList<Element> elementNeighbors = new ArrayList<Element>();
-    // ArrayList<Face> faceNeighbors = new ArrayList<Face>();
-    //
-    //
-    // HalfEdgeDataStructure modelHeds =
-    // this.simulationManager.getGlobalLocalDataManager().getModelHalfEdgeDataStructure(this.simulationManager.getGlobalLocalDataManager().getGlobalModel());
-    //
-    // LinkedList<Face> facesList = modelHeds.getFacesList();
-    //
-    // for(Face face: facesList) {
-    //
-    // LinkedList<Edge> edgesList = modelHeds.getEdges(face);
-    //
-    // for(Edge edge: edgesList) {
-    //
-    // for(Edge elementEdge: elementEdgesList) {
-    //
-    // if( edge.isSimilarTo(elementEdge)) {
-    // if(!faceNeighbors.contains(face)) {
-    // faceNeighbors.add(face);
-    // }
-    //
-    // }
-    // }
-    // }
-    //
-    //
-    // }
+      // HalfEdgeDataStructure elementHeds =
+      // this.simulationManager.getGlobalLocalDataManager().getElementHalfEdgeDataStructure(element);
+      // LinkedList<Edge> elementEdgesList = elementHeds.getEdgesList();
+      //
+      // ArrayList<Element> elementNeighbors = new ArrayList<Element>();
+      // ArrayList<Face> faceNeighbors = new ArrayList<Face>();
+      //
+      //
+      // HalfEdgeDataStructure modelHeds =
+      // this.simulationManager.getGlobalLocalDataManager().getModelHalfEdgeDataStructure(this.simulationManager.getGlobalLocalDataManager().getGlobalModel());
+      //
+      // LinkedList<Face> facesList = modelHeds.getFacesList();
+      //
+      // for(Face face: facesList) {
+      //
+      // LinkedList<Edge> edgesList = modelHeds.getEdges(face);
+      //
+      // for(Edge edge: edgesList) {
+      //
+      // for(Edge elementEdge: elementEdgesList) {
+      //
+      // if( edge.isSimilarTo(elementEdge)) {
+      // if(!faceNeighbors.contains(face)) {
+      // faceNeighbors.add(face);
+      // }
+      //
+      // }
+      // }
+      // }
+      //
+      //
+      // }
     }
 
     return neighbors;
   }
-    
-}// end class
 
+}// end class

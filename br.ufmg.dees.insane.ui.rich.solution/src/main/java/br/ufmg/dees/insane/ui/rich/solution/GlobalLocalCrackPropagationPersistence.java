@@ -81,12 +81,12 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // ASYMPTOTIC PROBLEM
 
-    simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(3);
+    simulationManager.setImposeAsymptoticSolution(false);
+    simulationManager.setMode(1);
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
     }
-    simulationManager.setWriteOutputFile(false);
+    simulationManager.setWriteOutputFile(true);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
@@ -96,16 +96,12 @@ public class GlobalLocalCrackPropagationPersistence {
 
     simulationManager.setKappaCalculation(true);
 //    simulationManager.setKappaParameter(1e10);
-    
-    
+
     // RECOVERED, DISCONTINUOUS OR AVERAGE SOLUTION
     simulationManager.setTransferDiscontinuousStresses(false);
-    simulationManager.setTransferAverageStresses(true);
-    simulationManager.setTransferRecovSolution(false);
-    
-    
+    simulationManager.setTransferAverageStresses(false);
+    simulationManager.setTransferRecovSolution(true);
 
-    
     // Printing the b.c. informations:
 
     System.out.println("Kappa calculation: " + simulationManager.isKappaCalculation());
@@ -124,10 +120,10 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setDivisionsNumber(3);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setAdaptiveLocalModel(true);
-    // simulationManager.setLocalProblemCenterPoint(new IPoint3d(5.0, 0.5,
-    // 0.0));
-    // simulationManager.setLocalProblemHeight(0.4375);
-    // simulationManager.setLocalProblemWidth(5.75);
+//     simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.0, 0.0,
+//     0.0));
+//     simulationManager.setLocalProblemHeight(2.7);
+//     simulationManager.setLocalProblemWidth(2.7);
 
     // TRUE FOR MIXED MODE
     simulationManager.setConvergencekII(true);
@@ -136,7 +132,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    AnalysisModel am = new GFemPlaneStrain();
+    AnalysisModel am = global.getGlobalAnalysisModel();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver
@@ -194,20 +190,20 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 0.5, 0.0);
+    IPoint3d firstPoint = new IPoint3d(-0.4330127, -0.25, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
     System.out.println("FirstPoint = " + firstPoint.getX() + ", " + firstPoint.getY());
 
-    double firstTheta = 0.0;
+    double firstTheta = 3.66519;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
     System.out.println("FirstTheta = " + firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(0.5, 0.5, 0.0);
+    IPoint3d secondPoint = new IPoint3d(0.4330127, 0.25, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
     System.out.println("SecondPoint = " + secondPoint.getX() + ", " + secondPoint.getY());
 
-    double secondTheta = 0.0;
+    double secondTheta = 0.523598;
     this.simulationManager.setInitialSecondTheta(secondTheta);
     System.out.println("FirstTheta = " + secondTheta);
 
@@ -217,7 +213,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double interactIntegRadiusMultiplier = 2.0;
     this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
-    int singleOrDoubleCrackTip = 1;
+    int singleOrDoubleCrackTip = 2;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
     double crackIncrement = 0.556;
@@ -235,20 +231,24 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setGeometricalEnrichment(geometricalEnrichment);
 
     // Enrichment radius
-    double enrichmentRadius = 0.2;
+    double enrichmentRadius = 0.0;
     this.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
     // Only OD enrichments
-    boolean onlyOD = true;
+    boolean onlyOD = false;
     this.simulationManager.setOnlyODenrichments(onlyOD);
 
     // Lins 2019
-    boolean lins2019 = true;
+    boolean lins2019 = false;
     this.simulationManager.setLins2019(lins2019);
 
     // GFEM Analysis
     boolean gfemAnalysis = false;
     this.simulationManager.setGfemAnalysis(gfemAnalysis);
+    
+    //    Lins 2019 with minimal enrichments
+    boolean linsMinimal = false;
+    this.simulationManager.setLinsMinimal(linsMinimal);
 
     // Remove the crack enrichments functions in the enrichedGlobalProblem
     boolean removeCrackEnr = true;

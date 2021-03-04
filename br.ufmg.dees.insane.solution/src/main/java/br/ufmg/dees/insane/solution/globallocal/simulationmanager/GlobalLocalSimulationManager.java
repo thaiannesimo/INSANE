@@ -94,18 +94,18 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   /**
    * Kappa parameter for transfer of boundary conditions from the global model.
    */
-  protected double kappaParameter = 1E4;
+  protected double kappaParameter;
 
   /**
    * Penalty parameter for transfer of boundary conditions from the global
    * model.
    */
-  protected double penaltyParameter = 3E10;
+  protected double penaltyParameter;
 
   /**
    * True for Lais Benevides's implementation
    */
-  protected boolean kappaCalculation = false;
+  protected boolean kappaCalculation;
 
   /** SolverType for the local model. */
   protected int localSolverType;
@@ -190,6 +190,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean removeCrackFunctionsEnrGlProblem;
   
   protected boolean writeOutputFile;
+  
+  protected boolean linsMinimal;
 
   // END GMF - Crack Propagation
 
@@ -916,6 +918,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setTransferAverageStresses(boolean transferAverageStresses) {
     this.transferAverageStresses = transferAverageStresses;
+  }
+
+  public boolean getLinsMinimal() {
+    return linsMinimal;
+  }
+
+  public void setLinsMinimal(boolean linsMinimal) {
+    this.linsMinimal = linsMinimal;
   }
 
 

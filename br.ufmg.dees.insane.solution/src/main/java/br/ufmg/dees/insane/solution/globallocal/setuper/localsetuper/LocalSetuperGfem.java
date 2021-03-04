@@ -204,6 +204,10 @@ public class LocalSetuperGfem extends LocalSetuper {
   public HalfEdgeDataStructure getLocalModelTfmHeds() {
 
     ArrayList<Element> globalElements = this.getGlobalElementsForLocalModel();
+    System.out.println("Elementos globais selecionados:");
+    for (Element e : globalElements) {
+      System.out.println(e.getLabel());
+    }
 
     HalfEdgeDataStructure globalElementsHeds = simulationManager.getGlobalLocalDataManager().getElementsListHalfEdgeDataStructure(globalElements);
 
@@ -464,15 +468,15 @@ public class LocalSetuperGfem extends LocalSetuper {
               // If the local edge does not belongs to the global boundary, the
               // boundary conditions will be imposed:
               boundaryInformation.add(true);
-              
-//              Setting the kappa parameter (if pre-defined):
-              if(!this.simulationManager.isKappaCalculation()) {
+
+              // Setting the kappa parameter (if pre-defined):
+              if (!this.simulationManager.isKappaCalculation()) {
                 double kappa = this.simulationManager.getKappaParameter();
                 localElement.setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
               } else {
                 localElement.setElementValues(GFemElement.KAPPA_PARAMETER, 0.0);
               }
-              
+
             }
 
           }
@@ -676,7 +680,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(), simulationManager.getInitialSecondPoint(), "D0", localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), simulationManager.isSubdivisionIntegration(), simulationManager.isGeometricalEnrichment(),
-        simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments(), simulationManager.isLins2019(), simulationManager.isGfemAnalysis());
+        simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments(), simulationManager.isLins2019(), simulationManager.isGfemAnalysis(), simulationManager.getLinsMinimal());
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());

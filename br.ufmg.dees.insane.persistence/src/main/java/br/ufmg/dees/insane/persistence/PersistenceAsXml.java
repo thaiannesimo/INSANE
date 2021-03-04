@@ -7569,10 +7569,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
 
               ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0, fracModes, integRadiusMult,
-                  singleOrDoubleCrackTip, crackIncrement, false, geometricalEnrichment, enrichmentRadius, onlyOD, lins2019, gfemAnalysis)); // sem
+                  singleOrDoubleCrackTip, crackIncrement, false, geometricalEnrichment, enrichmentRadius, onlyOD, lins2019, gfemAnalysis, false)); // sem
               // Integração
               // da
-              // Bruna
+              // Bruna e Lins Minimal
               // /GMF
               ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
             }
@@ -12660,13 +12660,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmInternalValues.addChild(errorLabels);
           
        // Creating elements "ExactErrorLabels" 
+          
+          if(elm instanceof GFemElement && ((GFemElement) elm).isAsymptoticProblemBoundaryConditions()) {
           OMElement exactErrorLabels = fac.createOMElement("ExactErrorLabels", omNs);
-            String[] ExactErrorLabels2 = new String[1];
-            ExactErrorLabels2[0] = "ExactError";
-            for (int i = 0; i < ExactErrorLabels2.length; i++) {
-              exactErrorLabels.addChild(fac.createOMText(ExactErrorLabels2[i]));
-            }
-          elmInternalValues.addChild(exactErrorLabels);
+          String[] ExactErrorLabels2 = new String[1];
+          ExactErrorLabels2[0] = "ExactError";
+          for (int i = 0; i < ExactErrorLabels2.length; i++) {
+            exactErrorLabels.addChild(fac.createOMText(ExactErrorLabels2[i]));
+          }
+        elmInternalValues.addChild(exactErrorLabels);
+          }
+
 //          GMF END
           
           
@@ -13476,13 +13480,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       elmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(error.get(0)))));
                   elmNode.addChild(elmNodalError);
                   
-               // Creating elements "ExactNodalErrorEnergyNorm"
-                  OMElement exactElmNodalError = fac.createOMElement("ExactNodalErrorEnergyNorm", omNs);
-                  fmt.applyPattern("0.000000000E00"); // rps
-                  
-                  ArrayList<Double> exactError  = en.getElementNodeValues(ElementNode.EXACT_ERROR).getDoublePointValue();
-                  exactElmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(exactError.get(0)))));
-                  elmNode.addChild(exactElmNodalError);
+//               // Creating elements "ExactNodalErrorEnergyNorm"
+//                  OMElement exactElmNodalError = fac.createOMElement("ExactNodalErrorEnergyNorm", omNs);
+//                  fmt.applyPattern("0.000000000E00"); // rps
+//                  
+//                  ArrayList<Double> exactError  = en.getElementNodeValues(ElementNode.EXACT_ERROR).getDoublePointValue();
+//                  exactElmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(exactError.get(0)))));
+//                  elmNode.addChild(exactElmNodalError);
 
                 }
                 

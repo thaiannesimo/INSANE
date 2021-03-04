@@ -193,13 +193,12 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // Calculating the nodal parameters:
 
-    System.out.println("Calculating nodal parameters for d=1");
+    System.out.println("Calculating nodal parameters...");
+    
     this.calculateNodalParameters(this.aD_xx, this.fd_xx, 1);
 
-    System.out.println("Calculating nodal parameters for d=2");
     this.calculateNodalParameters(this.aD_yy, this.fd_yy, 2);
 
-    System.out.println("Calculating nodal parameters for d=3");
     this.calculateNodalParameters(this.aD_xy, this.fd_xy, 3);
 
     // Calculating the global error in energy norm:
