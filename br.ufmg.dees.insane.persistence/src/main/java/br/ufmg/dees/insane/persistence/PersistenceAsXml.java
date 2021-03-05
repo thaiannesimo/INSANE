@@ -4230,13 +4230,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               GeometricCrackFunction alpha = GeometricCrackFunction.createInstance(text);
               ((PhaseFieldGeneralMaterial) mat).setAlpha(alpha);
             }
-            //This key defines with the model degradation is associated only with damage (null, false)
-            //or with damage and phase-field (true)
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CoupledDegradation"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              ((DamageableMaterial) mat).setCoupledDegradationKey(Boolean.parseBoolean(text));
-            }
             //LIVIA PHASE-FIELD END
             
             // Read "<Lambda ...>"
@@ -10125,13 +10118,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement elmMatPar = fac.createOMElement("PlasticEnergeticDegradationFunction", omNs);
           elmMatPar.addChild(fac.createOMText(((VonMisesPhaseField) material).getGp().getClass().getSimpleName()));
           elmMaterial.addChild(elmMatPar);
-        }
-        if (material instanceof DamageableMaterial) {
-            OMElement elmMatPar = fac.createOMElement("CoupledDegradation", omNs);
-            elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageableMaterial) material).isCoupledDegradationKey())));
-            elmMaterial.addChild(elmMatPar);
-          }
-        
+        }      
         //Phase-field end
 
         if (material instanceof LeukartRammMaterial) {
@@ -13421,12 +13408,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }*/
               elmIntVarLabels.addChild(fac.createOMText(" "));
               elmIntVarLabels.addChild(fac.createOMText(labels[0]));
-              if (elm.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial) {
-                if (((DamageableMaterial) elm.getDegenerations().get(0).getMaterial()).isCoupledDegradationKey() == true ) {
+              /*if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(PhaseFieldConstitutiveModelFilter.COUPLED_INTEGRITY) != null) {
                   elmIntVarLabels.addChild(fac.createOMText(" "));
                   elmIntVarLabels.addChild(fac.createOMText("COUPLED_INTEGRITY")); 
-              }
-              }
+              }*/
             }
           }
 
@@ -13707,14 +13692,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                             double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
                             elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((phi)))));
                           }
-                          if (dg.getMaterial() instanceof DamageableMaterial) {
-                            if (((DamageableMaterial) dg.getMaterial()).isCoupledDegradationKey() == true ) {
+                          /*if (dg.getRepresentation().getConstitutiveVariables().get(PhaseFieldConstitutiveModelFilter.COUPLED_INTEGRITY) != null) {
                               elmSectionStrain.addChild(fac.createOMText(" "));
                               HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
                               double coupledIntegrity = (Double) cv.get(PhaseFieldConstitutiveModelFilter.COUPLED_INTEGRITY);
                               elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format((coupledIntegrity))))); 
-                            }
-                          }
+                          }*/
                         }
 
                         elmElmDegeneration.addChild(elmSectionStrain);

@@ -51,18 +51,6 @@ public class DamageableMaterial extends Material implements Damageable, PhaseFie
   private static final long serialVersionUID = 1L;
 
   private InelasticLaw damageLaw;
-  
-  //new Livia - start
-  
-  private boolean coupledDegradationKey = false; //this key must be inside the constitutive model
-  
-  public boolean isCoupledDegradationKey() {
-	return coupledDegradationKey;
-}
-
-  public void setCoupledDegradationKey(boolean coupledDegradationKey) {
-	this.coupledDegradationKey = coupledDegradationKey;
-  }
 
 /**
    * The length scale parameter.

@@ -31,11 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.phasefield.IsotropicConstitutiveModelPhaseFieldFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.phasefield.PhaseFieldConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
@@ -59,30 +55,9 @@ public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFi
   public IsotropicConstitutiveModelFilter() {
 
   }
-   
-  public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-	Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-	double damage = (Double) cv.get(IsotropicConstitutiveModelFilter.SDAMAGE);
-	Tensor secantTensor = elasticTensor;
-	double aux = 0.0;
-	if ( ((DamageableMaterial)mat).isCoupledDegradationKey() == true) {
-		double phi = (Double) cv.get(PhaseFieldConstitutiveModelFilter.PHI);
-	    PhaseFieldGeneralMaterial material = (PhaseFieldGeneralMaterial) mat;
-	    double gPhi = material.getG().getFunctionValue(phi);
-	    if(gPhi > 1.0) {
-	    	gPhi = 1.0;
-	    }
-	    aux = Math.sqrt((gPhi)) * Math.sqrt((1.0-damage));
-	    cv.put(PhaseFieldConstitutiveModelFilter.COUPLED_INTEGRITY, aux);
-	} else {
-		aux = (1.0 - damage);
-	}
-	 secantTensor = secantTensor.scale(aux);
-    return secantTensor;
-  }
   
-  //@Override
-  public Tensor getSecantTensorOriginal(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  @Override
+  public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     double damage = (Double) cv.get(IsotropicConstitutiveModelFilter.SDAMAGE);
     Tensor secantTensor = new Tensor(elasticTensor.scale(1.0 - damage));
