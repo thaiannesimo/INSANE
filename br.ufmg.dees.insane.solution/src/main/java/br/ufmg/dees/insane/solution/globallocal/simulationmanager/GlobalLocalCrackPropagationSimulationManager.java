@@ -887,6 +887,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     try {
       if (this.isLins2019()) {
         zz.setAsymptoticProblem(true);
+        globalModel.setAsymptoticProblem(true);
       }
       zz.calculateError();
 
@@ -940,6 +941,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       if (this.isLins2019()) {
         zz.setAsymptoticProblem(true);
+        globalModel.setAsymptoticProblem(true);
       }
 
       zz.calculateError();
@@ -961,6 +963,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
         ((GFemElement) element).setMode(this.getMode());
+        ((GFemModel) globalLocalDataManager.getGlobalModel()).setAsymptoticProblem(true);
       }
     }
 

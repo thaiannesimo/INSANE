@@ -82,7 +82,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // ASYMPTOTIC PROBLEM
 
     simulationManager.setImposeAsymptoticSolution(false);
-    simulationManager.setMode(1);
+    simulationManager.setMode(3);
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
     }
@@ -95,7 +95,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // BOUNDARY CONDITIONS
 
     simulationManager.setKappaCalculation(false);
-    simulationManager.setKappaParameter(1e10);
+    simulationManager.setKappaParameter(1e4);
 
     // RECOVERED, DISCONTINUOUS OR AVERAGE SOLUTION
     simulationManager.setTransferDiscontinuousStresses(false);
@@ -190,20 +190,20 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(-0.4330127, -0.25, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
     System.out.println("FirstPoint = " + firstPoint.getX() + ", " + firstPoint.getY());
 
-    double firstTheta = 3.66519;
+    double firstTheta = 0.0;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
     System.out.println("FirstTheta = " + firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(0.4330127, 0.25, 0.0);
+    IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
     System.out.println("SecondPoint = " + secondPoint.getX() + ", " + secondPoint.getY());
 
-    double secondTheta = 0.523598;
+    double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
     System.out.println("FirstTheta = " + secondTheta);
 
@@ -213,7 +213,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double interactIntegRadiusMultiplier = 2.0;
     this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
-    int singleOrDoubleCrackTip = 2;
+    int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
     double crackIncrement = 0.556;
