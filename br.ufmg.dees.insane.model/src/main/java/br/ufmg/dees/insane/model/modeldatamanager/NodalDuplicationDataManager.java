@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInZ;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.model.Model;
@@ -71,12 +72,6 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   public NodalDuplicationDataManager(Model model) {
     this.setModel(model);
   }
-  
-  public boolean once = true;
-  public boolean once2 = true;
-  public boolean once3 = false;
-  
-  
 
   /**
    * Initialize.
@@ -103,15 +98,11 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       }
       if(this.isRestrainedNode() == false) {
     	  String referenceNodeLabel = referenceNode.getLabel();
-          //getting the phase field value associated with the reference node
-          //double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
           // this boolean marks that the reference node was not duplicated yet
           boolean nodeDuplicated = false;
           //possible new node (if the duplication is needed)
           ElementNode newElementNode = new ElementNode();
           // if the limit crack is reached, it starts the nodal duplication
-          //if (phaseField >= this.getLimitCrack() && referenceNodeLabel.equals("2") && once) { //copiar o if e alterar o label do nó
-          //if (phaseField >= this.getLimitCrack() && !referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0) && !this.thereAreNodeExceptions(referenceNode)) {
           if (this.isCracked(referenceNode) && !referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0) && !this.thereAreNodeExceptions(referenceNode)) {
           	  BooleanPointValues isCloned = new BooleanPointValues();
         	  isCloned.addPointValue(true);
@@ -125,7 +116,6 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
                IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
               //calculating the barycenter in the local system
                IPoint3d localBarycenter = this.localSystemNode(barycenter, currentElm);
-               //IPoint3d referenceNodePoint = new IPoint3d(referenceNode.getX(), referenceNode.getY(), referenceNode.getZ());
                IPoint3d localReferenceNodePoint = this.localSystemNode(referenceNode, currentElm);
                //the elements which are on the left of the reference node do not suffer modifications
                //the elements which are on the left now has a new node in his incidence that replaces the reference node
@@ -155,7 +145,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
                 	 referenceElementListUpdated.add(currentElm);
                  }
              }
-             //updating the element list of a the reference and the new node
+             //updating the element list of the reference and the new node
              if(newElementNode.getNode() != null) { //only get into here if there is a new node
             	 this.newNodeElementList(referenceElementList, referenceElementListUpdated, newElementNode.getNode());
              }             
@@ -178,42 +168,59 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 	localNodeVector.setElement(1, localNode.getY());
 	localNodeVector.setElement(2, localNode.getZ());
 	localNodeVector.setElement(3, 1.0);
-    /*double angle = 0.0;
-    angle = this.rotationAngle(currentElm);
-    if(angle != 0.0) {
-        System.out.println("angle = " + angle);
-      }
-    RotationInZ rotZ = new RotationInZ(angle);//
-    IMatrix matrixRotZ = rotZ.getMatrix(); */
     IMatrix matrixRotZ = this.rotationMatrix(currentElement);
     localNodeVector = matrixRotZ.mul(localNodeVector);
     localNode.setX(localNodeVector.getElement(0));
     localNode.setY(localNodeVector.getElement(1));
-    localNode.setZ(localNodeVector.getElement(2));// voltar para dentro do modelo constitutivo --> criar o hashmap angle
+    localNode.setZ(localNodeVector.getElement(2));
     return localNode;
   }
   
-  /** This method is responsible to obtain the rotation angle of an element degenartion
+  
+  /** This method is responsible to obtain the rotation matrix of an element degeneration
+  * @param currentElement
+  * @return rotationMatrix 
+  * 0 - the propagation direction is not controlled
+  * 1 - the propagation direction is based on the strain eigenvectors
+  * 2 - the propagation direction is based on the transformation matrix
+  */
+  public IMatrix rotationMatrix(Element currentElement) {
+	  IMatrix rotationMatrix = new IMatrix(4, 4);
+	  if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 0) {
+		  rotationMatrix.setIdentity();  
+	  }
+	  if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 1) {
+		  rotationMatrix = this.rotationMatrixStrainEigenVectors(currentElement);
+	  }
+	  if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 2) {
+		  rotationMatrix = this.rotationMatrixTransformation(currentElement); 
+	  }
+  	  return rotationMatrix;
+  }
+  
+  /** This method is responsible to obtain the rotation angle of an element degeneration
  * @param currentElement
  * @return angle 
  */
-/*public double rotationAngle(Element currentElement) { //devolver a matriz pronta
+public IMatrix rotationMatrixTransformation(Element currentElement) { 
 	  double angle = 0.0;
-	  /*if(currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX) != null) {
+	  if(currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX) != null) {
 		  IMatrix trans = (IMatrix) currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX);
 		  angle = trans.getElement(0, 0);
 		  angle = Math.abs(Math.sqrt(angle));
 		  angle = Math.acos(angle);
-		  angle = Math.toDegrees(angle); //Problem: SparseMatrix.binarySearch - first step with nodal duplication ????????
-	  }*/
-	  /*return angle;
-  }*/
+		  angle = Math.toDegrees(angle); 
+	  }
+	  RotationInZ rotZ = new RotationInZ(angle);
+	  IMatrix matrixRotZ = rotZ.getMatrix();
+	  return matrixRotZ;
+  }
 
 /** This method is responsible to obtain the rotation matrix of an element degeneration
 * @param currentElement
-* @return angle 
+* @return rotationMatrix 
 */
-public IMatrix rotationMatrix(Element currentElement) {
+public IMatrix rotationMatrixStrainEigenVectors(Element currentElement) {
 	  double cos = 1.0;
 	  double sin = 0.0;
 	  IMatrix rotationMatrix = new IMatrix(4, 4);
@@ -222,7 +229,7 @@ public IMatrix rotationMatrix(Element currentElement) {
 		  cos = eigenVectors.getElement(0, 0);
 		  sin = eigenVectors.getElement(0, 1);
 	  }
-	  rotationMatrix.setElement(0, 0, cos);//trocar sen e cos //o angulo é -90 ou +90
+	  rotationMatrix.setElement(0, 0, cos);
 	  rotationMatrix.setElement(0, 1, sin);
 	  rotationMatrix.setElement(1, 0, -sin);
 	  rotationMatrix.setElement(1, 1, cos);

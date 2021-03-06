@@ -64,6 +64,14 @@ public class FemModelContinuousDiscontinuousApproach extends FemModel implements
  */
 private int crackCriterion;
 
+/**
+* This integer represents the propagation criterion adopted
+* 0 - the propagation direction is not controlled
+* 1 - the propagation direction is based on the strain eigenvectors
+* 2 - the propagation direction is based on the transformation matrix
+*/
+private int propagationCriterion;
+
   /**
    * (non-Javadoc).
    * @see br.ufmg.dees.insane.model.femmodel.FemModel#init()
@@ -117,6 +125,16 @@ public int getCrackCriterion() {
 
 public void setCrackCriterion(int crackCriterion) {
 	this.crackCriterion = crackCriterion;
+}
+
+public int getPropagationCriterion() {
+	return propagationCriterion;
+}
+
+public void setPropagationCriterion(int propagationCriterion) {
+	this.propagationCriterion = propagationCriterion;
 }  
+
+
 
 }

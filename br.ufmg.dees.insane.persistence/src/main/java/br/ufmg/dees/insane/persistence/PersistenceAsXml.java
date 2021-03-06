@@ -2098,7 +2098,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	      // Read "<DisckreteCrackParameters ...>"
 	      OMElement dcpElement = modelElement.getFirstChildWithName(new QName(ns, "ContinuousDiscontinuousParameters"));
 	      if (!(dcpElement == null)) {
-	        // Read "<CrackCriterium ...>"
+	        // Read "<CrackCriterion ...>"
 	        OMElement ccElement = dcpElement.getFirstChildWithName(new QName(ns, "CrackCriterion"));
             if (!(ccElement == null)) {
 	              text = ccElement.getText().trim();
@@ -2110,9 +2110,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	              text = clElement.getText().trim();
 	              continuousDiscontinuousModel.setCrackLimit(Double.parseDouble(text));
 	            }
+         // Read "<PropagationCriterion ...>"
+	        OMElement pcElement = dcpElement.getFirstChildWithName(new QName(ns, "PropagationCriterion"));
+            if (!(pcElement == null)) {
+	              text = pcElement.getText().trim();
+	              continuousDiscontinuousModel.setPropagationCriterion(Integer.parseInt(text));
+	            }
 	      }
 	    } catch (Exception e) {
-	      System.out.println("Error fill Discrete Crack Parameters");
+	      System.out.println("Error fill Continuous Discontinuous Parameters");
 	    }
   }
 
@@ -9173,12 +9179,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // Creating element "CrackLimit"
       OMElement elmCrackLimit = fac.createOMElement("CrackLimit", omNs);
    	  elmCrackLimit.addChild(fac.createOMText(String.valueOf(((ContinuousDiscontinuousApproach) model).getCrackLimit()))); 
+   	  
+   // Creating element "PropagationCriterion"
+      OMElement elmPropagationCriterion = fac.createOMElement("PropagationCriterion", omNs);
+      elmPropagationCriterion.addChild(fac.createOMText(String.valueOf(((ContinuousDiscontinuousApproach) model).getPropagationCriterion())));
 
       // Creating element "ContinuousDiscontinuousParameters"
       OMElement elmContinuousDiscontinuousParameters = fac.createOMElement("ContinuousDiscontinuousParameters", omNs);
       elmContinuousDiscontinuousParameters.addChild(elmCrackCriterion);
       elmContinuousDiscontinuousParameters.addChild(elmCrackLimit);
-
+      elmContinuousDiscontinuousParameters.addChild(elmPropagationCriterion);
+      
       elmModel.addChild(elmContinuousDiscontinuousParameters);
 
       docOutput = root;

@@ -16,4 +16,8 @@ public interface ContinuousDiscontinuousApproach {
 
 	public void setCrackCriterion(int crackCriterion);  
 	
+	public int getPropagationCriterion();
+
+	public void setPropagationCriterion(int propagationCretirion);
+	
 }
