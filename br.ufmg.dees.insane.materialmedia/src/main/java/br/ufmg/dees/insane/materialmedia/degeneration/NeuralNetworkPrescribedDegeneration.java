@@ -44,7 +44,8 @@ public class NeuralNetworkPrescribedDegeneration extends PrescribedDegeneration 
    * @param v
    * @throws Exception
    */
-  public void updateDualInternalVariable(IVector v) throws Exception {
+  public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+    
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
     IVector stress = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
@@ -53,6 +54,7 @@ public class NeuralNetworkPrescribedDegeneration extends PrescribedDegeneration 
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
     this.getRepresentation().getConstitutiveVariables().put(NeuralNetworkPrescribedDegeneration.iterationCount, iteration++);
     
+    return stress;
   }
   
   @Override

@@ -158,6 +158,10 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       // this.getXPXQ();
       this.getXpAndXq();
       
+      
+      
+      
+      
       is.setIterationCounter(currentIteration);
       double lf;
       if (currentIteration == 1) {
