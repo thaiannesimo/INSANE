@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
@@ -37,6 +38,7 @@ import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlateStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -89,6 +91,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
   private TwoPanelsTable tableConstraints;
   private TwoPanelsTable tableAngles;
   private TwoPanelsTable tableEnrichment;
+  private TwoPanelsTable tableMasterSlaveDofs;
 
   private JComboBox<String> comboCs;
 
@@ -102,6 +105,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
   private LinkedList<Vertex> vertexList;
   private Combinable combinable;
   private ArrayList<String> leftList;
+  private ArrayList<String> leftList2;
 
   private static Dimension dimPanelImg = new Dimension(160, 190);
   private static Dimension dimButtons = new Dimension(100, 25);
@@ -120,6 +124,15 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     this.combinable = intFrame.getCombinable();
     this.dataStructure = ((IView) intFrame.getView()).getController().getModel();
     this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
+    
+    this.leftList2 = combinable.getAnalysisModelDofLabels().getPointValue();
+    if(combinable.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+      StringPointValues additionalDofs = ((PhaseFieldStaggeredAnalysisModel) combinable.getAnalysisModel()).
+                                            getAdditionalDofLabels();
+      for (String a : additionalDofs.getPointValue()) {
+        leftList2.add(a);
+      }
+    }
 
     this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
@@ -164,6 +177,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
     if (combinable instanceof PlaneStaticAnalysis) {
       tabbedPane.add("GFEM Enrichment", getTabGfemEnrichment());
+      tabbedPane.add("Master-Slave Dofs", getTabMasterSlaveDofs());
     }
 
     container = getContentPane();
@@ -171,6 +185,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     container.add(BorderLayout.CENTER, getAnalysisPanel());
     container.add(BorderLayout.SOUTH, this.getPanelButtons());
   }
+
 
   /**
    * Returns the analysis model panel.
@@ -207,15 +222,15 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
     ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
     panelRestraints.add(getImagePanel(img));
-
-    tableRestraints = new TwoPanelsTable(panelRestraints, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX, 200);
+    
+    tableRestraints = new TwoPanelsTable(panelRestraints, leftList2, TwoPanelsTable.COMPONENT_JCHECKBOX, 200);
     tableRestraints.setHeader(bundle2.getString("dlgNodeAttRestraintDirection"), bundle2.getString("value"));
     tableRestraints.setColors(Color.BLACK, Color.GREEN);
     tableRestraints.enable();
 
-    for (int i = 0; i < leftList.size(); i++) {
+    for (int i = 0; i < leftList2.size(); i++) {
       try {
-        if ((Boolean) vertexList.get(0).getValue("RESTRAINTS-" + leftList.get(i))) {
+        if ((Boolean) vertexList.get(0).getValue("RESTRAINTS-" + leftList2.get(i))) {
           tableRestraints.setComponentValue(i, true);
         } else {
           tableRestraints.setComponentValue(i, false);
@@ -270,6 +285,29 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
     return panelSprings;
   }
+  
+  private JPanel getTabMasterSlaveDofs() {
+    JPanel panelMasterSlaveDofs = new JPanel();
+    panelMasterSlaveDofs.setLayout(new BoxLayout(panelMasterSlaveDofs, BoxLayout.X_AXIS));
+    this.setDimensionComponent(panelMasterSlaveDofs, new Dimension(w, 190));
+
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
+    panelMasterSlaveDofs.add(getImagePanel(img));
+    
+    tableMasterSlaveDofs = new TwoPanelsTable(panelMasterSlaveDofs, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 200);
+    tableMasterSlaveDofs.setHeader("Relation direction", "Master Id");
+    tableMasterSlaveDofs.setColors(Color.BLACK, Color.GREEN);
+    tableMasterSlaveDofs.enable();
+    
+    for (int i = 0; i < leftList.size(); i++) {
+      if (vertexList.get(0).valuesContainsKey("MASTER_SLAVE_DOF-" + leftList.get(i))) {
+        tableMasterSlaveDofs.setComponentValue(i,vertexList.get(0).getValue("MASTER_SLAVE_DOF-" + leftList.get(i)));
+      } else {
+        tableMasterSlaveDofs.setComponentValue(i, "false");
+      }
+    }
+    return panelMasterSlaveDofs;
+  }
 
   /**
    * Return the tab PreDisp.
@@ -284,14 +322,14 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreDisp-NOVO.gif"));
     panelPreDisp.add(getImagePanel(img));
 
-    tablePre = new TwoPanelsTable(panelPreDisp, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 200);
+    tablePre = new TwoPanelsTable(panelPreDisp, leftList2, TwoPanelsTable.COMPONENT_JTEXTFIELD, 200);
     tablePre.setHeader(bundle2.getString("dlgNodeAttPreDispDirection"), bundle2.getString("value"));
     tablePre.setColors(Color.BLACK, Color.GREEN);
     tablePre.enable();
 
-    for (int i = 0; i < leftList.size(); i++) {
-      if (vertexList.get(0).valuesContainsKey("PREDISPLACEMENT-" + leftList.get(i))) {
-        tablePre.setComponentValue(i,vertexList.get(0).getValue("PREDISPLACEMENT-" + leftList.get(i)));
+    for (int i = 0; i < leftList2.size(); i++) {
+      if (vertexList.get(0).valuesContainsKey("PREDISPLACEMENT-" + leftList2.get(i))) {
+        tablePre.setComponentValue(i,vertexList.get(0).getValue("PREDISPLACEMENT-" + leftList2.get(i)));
       } else {
         tablePre.setComponentValue(i, "0.0");
       }
@@ -630,6 +668,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
             Double valueP = (Double) tablePre.getComponentValue(j);
             this.vertexList.get(i).setValue("PREDISPLACEMENT-" + direction, valueP);
+            
+            String valueMS = (String) tableMasterSlaveDofs.getComponentValueAsString(j);
+            this.vertexList.get(i).setValue("MASTER_SLAVE_DOF-" + direction, valueMS);
 
             if (!(combinable instanceof FramedStaticLinearAnalysis) && !(combinable instanceof PlaneStaticAnalysis)
                 && !(combinable instanceof PlateStaticLinearAnalysis)) {
@@ -642,6 +683,19 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
               Boolean valueE = (Boolean) tableEnrichment.getComponentValue(j);
               this.vertexList.get(i).setValue("ENRICHMENT-" + direction, valueE);
             }
+            
+          }
+          
+          if(combinable.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+            for (int j = leftList.size(); j < leftList2.size(); j++) {
+              
+              Boolean valueR = (Boolean) tableRestraints.getComponentValue(j);
+              this.vertexList.get(i).setValue("RESTRAINTS-" + leftList2.get(j), valueR);
+              
+              Double valueP = (Double) tablePre.getComponentValue(j);
+              this.vertexList.get(i).setValue("PREDISPLACEMENT-" + leftList2.get(j), valueP);
+            }
+            
           }
 
           if (combinable.getAnalysisModelLabel().equalsIgnoreCase("PlaneFrame")
@@ -655,7 +709,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
             Double valueAz = (Double) tableAngles.getComponentValue(2);
             this.vertexList.get(i).setValue("ANGLE-Z", valueAz);
           }
-
+          
+          
         }
 
         ((IView) intFrame.getView()).getDrawingArea().recompose();

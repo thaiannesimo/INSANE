@@ -11938,6 +11938,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
           elmNodeValues.addChild(elmRestraints);
         }
+        
+        if (node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
+          OMElement elmMasterSlaveDofs = fac.createOMElement("MasterDOFs", omNs);
+          for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
+            elmMasterSlaveDofs.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(positionsOfInterest.get(i)))));
+            if (i != numberOfDegreesOfFreedom - 1) {
+              elmMasterSlaveDofs.addChild(fac.createOMText(" "));
+            }
+          }
+          elmNodeValues.addChild(elmMasterSlaveDofs);
+        }
 
         // Creating element "Stiffness"
         if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {

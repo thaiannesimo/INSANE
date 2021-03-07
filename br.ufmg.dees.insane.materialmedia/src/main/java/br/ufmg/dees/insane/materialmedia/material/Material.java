@@ -86,6 +86,9 @@ import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzBili
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzIngraffea;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzIngraffeaPsSecant;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -1309,6 +1312,24 @@ public abstract class Material implements Serializable, Documentable {
   public void setDamageLaw(InelasticLaw damageLaw) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  public EnergeticDegradationFunction getEnergeticDegradationFunction() {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  public void setEnergeticDegradationFunction(EnergeticDegradationFunction energDegFunc) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  public GeometricCrackFunction getGeometricCrackFunction() {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  public void setGeometricCrackFunction(GeometricCrackFunction geoCrackFunc) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  
 
   /**
    * Return the bulk modulus of this material according to the analysis model.
@@ -1340,4 +1361,19 @@ public abstract class Material implements Serializable, Documentable {
     this.microcontinuumGeometry = microcontinuumGeometry;
   }
 
+  public static boolean requiresEnergeticDegradationFunction(Material mat) {
+    if (mat instanceof PhaseFieldGeneralMaterial) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  
+  public static boolean requiresGeometricCrackFunction(Material mat) {
+    if (mat instanceof PhaseFieldGeneralMaterial) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 }

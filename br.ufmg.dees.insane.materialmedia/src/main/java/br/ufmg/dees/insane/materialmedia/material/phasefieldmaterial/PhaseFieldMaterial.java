@@ -192,5 +192,21 @@ public class PhaseFieldMaterial extends Material implements PhaseFieldGeneralMat
     }
     return false;
   }
+  
+  public EnergeticDegradationFunction getEnergeticDegradationFunction() {
+    return g;
+  }
+  
+  public void setEnergeticDegradationFunction(EnergeticDegradationFunction energDegFunc) {
+    this.g = energDegFunc;
+  }
+  
+  public GeometricCrackFunction getGeometricCrackFunction() {
+    return alpha;
+  }
+  
+  public void setGeometricCrackFunction(GeometricCrackFunction geoCrackFunc) {
+    this.alpha = geoCrackFunc;
+  }
 
 }
