@@ -228,10 +228,11 @@ public class FemAssembler implements Assembler, Serializable {
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int a = redEquations[i];
-          int b = redEquations[j];
+          int b = redEquations[j];           
           if (a > 0 && b < 0) {
             k.setElement(a - 1, (-b) - 1, k.getElement(a - 1, (-b) - 1) + c.getElement(i, j));
           }
+          
         }
       }
     }
@@ -266,16 +267,36 @@ public class FemAssembler implements Assembler, Serializable {
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
+   //   if (element.getLabel().equals("E10") || element.getLabel().equals("E20") || element.getLabel().equals("E30") || element.getLabel().equals("E40")) {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];
+    //    if (a != 281) {
+     //     if (a != 282) {
+     //       if (a != 283) {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int b = redEquations[j];
+    //      if (b != 281) {
+    //        if (b != 282) {
+  //            if (b != 283) {
+                    
           if (a > 0 && b > 0) {
+            
+     //       if (a < 281 && b < 281) {
             kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+    //        } if (a > 283 && b < 281) {
+    //          kr.setElement(a - 4, b - 1, kr.getElement(a - 4, b - 1) + c.getElement(i, j));
+    //        } if (a < 281 && b > 283) {
+    //          kr.setElement(a - 1, b - 4, kr.getElement(a - 1, b - 4) + c.getElement(i, j));
+    //        } if (a > 283 && b > 283) {
+     //         kr.setElement(a - 4, b - 4, kr.getElement(a - 4, b - 4) + c.getElement(i, j));
+     //       }
+            
           }
+     //   }
+     //             }}}}}}
         }
       }
     }
@@ -294,6 +315,9 @@ public class FemAssembler implements Assembler, Serializable {
     }
     return (kr);
   }
+  
+  
+  
 
   @Override
   public IVector getX() {
@@ -417,8 +441,8 @@ public class FemAssembler implements Assembler, Serializable {
           if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
             pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
                 pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
-          }
         }
+      }
       }
     }
     return (pr);
@@ -498,7 +522,7 @@ public class FemAssembler implements Assembler, Serializable {
         int a = redEquations[i];
         if (a > 0) {
           efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
-        }
+          }
       }
     }
     return (efv);
