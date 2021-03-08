@@ -537,8 +537,8 @@ public class StableEnrichmentType extends EnrichmentType {
         } else {
           stableMultiplyFuncY.add(originalMultipliersY.get(i) - shapeIY.get(i));
         }
-        multipliers.add(stableMultiplyFuncY);
       }
+      multipliers.add(stableMultiplyFuncY);
     }
     if (problemDimension == 3) {
       for (int i = 0; i < originalMultipliersX.size(); i++) {
