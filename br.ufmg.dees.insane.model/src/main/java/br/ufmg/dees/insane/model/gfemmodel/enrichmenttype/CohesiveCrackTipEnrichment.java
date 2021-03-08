@@ -109,24 +109,24 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 			theta = theta + 2 * Math.PI;
 		}
 
-		IVector coordinates = new IVector(2);
-		coordinates.setElement(0, xi);
-		coordinates.setElement(1, yi);
-
-		double rI = this.geometricProperties(coordinates).get(0);
-		double thetaI = this.geometricProperties(coordinates).get(1);
-
-		thetaI = thetaI - this.theta0;
-		if (thetaI > Math.PI) {
-			thetaI = thetaI - 2 * Math.PI;
-		} else if (thetaI < (-Math.PI)) {
-			thetaI = thetaI + 2 * Math.PI;
-		}
-
+//		IVector coordinates = new IVector(2);
+//		coordinates.setElement(0, xi);
+//		coordinates.setElement(1, yi);
+//
+//		double rI = this.geometricProperties(coordinates).get(0);
+//		double thetaI = this.geometricProperties(coordinates).get(1);
+//
+//		thetaI = thetaI - this.theta0;
+//		if (thetaI > Math.PI) {
+//			thetaI = thetaI - 2 * Math.PI;
+//		} else if (thetaI < (-Math.PI)) {
+//			thetaI = thetaI + 2 * Math.PI;
+//		}
+//
 		ArrayList<Double> fI = new ArrayList<Double>();
 		this.fillEnrichmentFunctionsArray(fI, r, theta);
-		this.functionAtTheNode = new ArrayList<Double>();
-		this.setFunctionAtTheNode(rI, thetaI);
+//		this.functionAtTheNode = new ArrayList<Double>();
+//		this.setFunctionAtTheNode(rI, thetaI);
 
 		ArrayList<Double> phiI = new ArrayList<Double>();
 		ArrayList<Double> phiIAtTheNode = new ArrayList<Double>();
@@ -134,8 +134,8 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 		// X Direction
 
 		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, fI, phiI);
-		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, this.functionAtTheNode,
-				phiIAtTheNode);
+//		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, this.functionAtTheNode,
+//				phiIAtTheNode);
 
 		ArrayList<Double> multipliersX = new ArrayList<Double>();
 
@@ -147,8 +147,8 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 		phiIAtTheNode = new ArrayList<Double>();
 
 		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, fI, phiI);
-		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, this.functionAtTheNode,
-				phiIAtTheNode);
+//		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, this.functionAtTheNode,
+//				phiIAtTheNode);
 
 		ArrayList<Double> multipliersY = new ArrayList<Double>();
 
@@ -185,23 +185,23 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 			theta = theta + 2 * Math.PI;
 		}
 
-		IVector coordinates = new IVector(2);
-		coordinates.setElement(0, xi);
-		coordinates.setElement(1, yi);
-
-		double rI = this.geometricProperties(coordinates).get(0);
-		double thetaI = this.geometricProperties(coordinates).get(1);
-
-		thetaI = thetaI - this.theta0;
-		if (thetaI > Math.PI) {
-			thetaI = thetaI - 2 * Math.PI;
-		} else if (thetaI < (-Math.PI)) {
-			thetaI = thetaI + 2 * Math.PI;
-		}
-
-		this.functionAtTheNode = new ArrayList<Double>();
-		this.setFunctionAtTheNode(rI, thetaI);
-
+//		IVector coordinates = new IVector(2);
+//		coordinates.setElement(0, xi);
+//		coordinates.setElement(1, yi);
+//
+//		double rI = this.geometricProperties(coordinates).get(0);
+//		double thetaI = this.geometricProperties(coordinates).get(1);
+//
+//		thetaI = thetaI - this.theta0;
+//		if (thetaI > Math.PI) {
+//			thetaI = thetaI - 2 * Math.PI;
+//		} else if (thetaI < (-Math.PI)) {
+//			thetaI = thetaI + 2 * Math.PI;
+//		}
+//
+//		this.functionAtTheNode = new ArrayList<Double>();
+//		this.setFunctionAtTheNode(rI, thetaI);
+//
 		double a = naturalCoordsInGlobalCoords.getElement(0);
 		double b = naturalCoordsInGlobalCoords.getElement(1);
 
@@ -250,8 +250,8 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 
 		// X Direction
 
-		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, this.functionAtTheNode,
-				phiIAtTheNode);
+//		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, this.functionAtTheNode,
+//				phiIAtTheNode);
 
 		ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
 
@@ -262,15 +262,15 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 
 		dPhiIDx.trimToSize();
 
-		this.normalizeDerivatives(dPhiIDx, phiIAtTheNode, xDerivedMult1);
+//		this.normalizeDerivatives(dPhiIDx, phiIAtTheNode, xDerivedMult1);
 
 		// Y Direction
 
 		dPhiIDx = new ArrayList<Double>();
 		phiIAtTheNode = new ArrayList<Double>();
 
-		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, this.functionAtTheNode,
-				phiIAtTheNode);
+//		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, this.functionAtTheNode,
+//				phiIAtTheNode);
 
 		ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
 
@@ -281,7 +281,7 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 
 		dPhiIDx.trimToSize();
 
-		this.normalizeDerivatives(dPhiIDx, phiIAtTheNode, xDerivedMult2);
+//		this.normalizeDerivatives(dPhiIDx, phiIAtTheNode, xDerivedMult2);
 
 		ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
 
@@ -315,22 +315,22 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 			theta = theta + 2 * Math.PI;
 		}
 
-		IVector coordinates = new IVector(2);
-		coordinates.setElement(0, xi);
-		coordinates.setElement(1, yi);
-
-		double rI = this.geometricProperties(coordinates).get(0);
-		double thetaI = this.geometricProperties(coordinates).get(1);
-
-		thetaI = thetaI - this.theta0;
-		if (thetaI > Math.PI) {
-			thetaI = thetaI - 2 * Math.PI;
-		} else if (thetaI < (-Math.PI)) {
-			thetaI = thetaI + 2 * Math.PI;
-		}
-
-		this.functionAtTheNode = new ArrayList<Double>();
-		this.setFunctionAtTheNode(rI, thetaI);
+//		IVector coordinates = new IVector(2);
+//		coordinates.setElement(0, xi);
+//		coordinates.setElement(1, yi);
+//
+//		double rI = this.geometricProperties(coordinates).get(0);
+//		double thetaI = this.geometricProperties(coordinates).get(1);
+//
+//		thetaI = thetaI - this.theta0;
+//		if (thetaI > Math.PI) {
+//			thetaI = thetaI - 2 * Math.PI;
+//		} else if (thetaI < (-Math.PI)) {
+//			thetaI = thetaI + 2 * Math.PI;
+//		}
+//
+//		this.functionAtTheNode = new ArrayList<Double>();
+//		this.setFunctionAtTheNode(rI, thetaI);
 
 		double a = naturalCoordsInGlobalCoords.getElement(0);
 		double b = naturalCoordsInGlobalCoords.getElement(1);
@@ -380,8 +380,8 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 
 		// X Direction
 
-		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, this.functionAtTheNode,
-				phiIAtTheNode);
+//		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, this.functionAtTheNode,
+//				phiIAtTheNode);
 
 		ArrayList<Double> yDerivedMult1 = new ArrayList<Double>();
 
@@ -392,7 +392,7 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 
 		dPhiIDy.trimToSize();
 
-		this.normalizeDerivatives(dPhiIDy, phiIAtTheNode, yDerivedMult1);
+//		this.normalizeDerivatives(dPhiIDy, phiIAtTheNode, yDerivedMult1);
 
 		// Y Direction
 
@@ -401,8 +401,8 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 
 		// X Direction
 
-		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, this.functionAtTheNode,
-				phiIAtTheNode);
+//		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, this.functionAtTheNode,
+//				phiIAtTheNode);
 
 		ArrayList<Double> yDerivedMult2 = new ArrayList<Double>();
 
@@ -413,7 +413,7 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 
 		dPhiIDy.trimToSize();
 
-		this.normalizeDerivatives(dPhiIDy, phiIAtTheNode, yDerivedMult2);
+//		this.normalizeDerivatives(dPhiIDy, phiIAtTheNode, yDerivedMult2);
 
 		ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
 
@@ -542,9 +542,9 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 		// If you would like to use the whole base of functions, excluding the
 		// singular ones, uncomment the following lines
 
-		// fI.add(Math.pow(this.r, 2.0));
-		// fI.add(Math.pow(this.r, 2.0) * Math.sin(2 * this.theta));
-		// fI.add(Math.pow(this.r, 2.0) * Math.cos(2 * this.theta));
+//		 fI.add(Math.pow(r, 2.0));
+//		 fI.add(Math.pow(r, 2.0) * Math.sin(2 * theta));
+//		 fI.add(Math.pow(r, 2.0) * Math.cos(2 * theta));
 
 		fI.trimToSize();
 
@@ -579,12 +579,12 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 		// If you would like to use the whole base of functions, excluding the
 		// singular ones, uncomment the following lines
 
-		// dFdR.add(2 * this.r);
-		// dFdTheta.add(0.0);
-		// dFdR.add(2 *this. r * Math.sin(2 * this.theta));
-		// dFdTheta.add(2 * Math.pow(this.r, 2) * Math.cos(2 * this.theta));
-		// dFdR.add(2 * this.r * Math.cos(2 * this.theta));
-		// dFdTheta.add(- 2 * Math.pow(this.r, 2) * Math.sin(2 * this.theta));
+//		 dFdR.add(2 * r);
+//		 dFdTheta.add(0.0);
+//		 dFdR.add(2 * r * Math.sin(2 * theta));
+//		 dFdTheta.add(2 * Math.pow(r, 2) * Math.cos(2 * theta));
+//		 dFdR.add(2 * r * Math.cos(2 * theta));
+//		 dFdTheta.add(- 2 * Math.pow(r, 2) * Math.sin(2 * theta));
 
 		dFdR.trimToSize();
 		dFdTheta.trimToSize();
@@ -610,9 +610,9 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 		// If you would like to use the whole base of functions, excluding the
 		// singular ones, uncomment the following lines
 
-		// this.functionAtTheNode.add(Math.pow(rI, 2.0));
-		// this.functionAtTheNode.add(Math.pow(rI, 2.0) * Math.sin(2 * thetaI));
-		// this.functionAtTheNode.add(Math.pow(rI, 2.0) * Math.cos(2 * thetaI));
+//		 this.functionAtTheNode.add(Math.pow(rI, 2.0));
+//		 this.functionAtTheNode.add(Math.pow(rI, 2.0) * Math.sin(2 * thetaI));
+//		 this.functionAtTheNode.add(Math.pow(rI, 2.0) * Math.cos(2 * thetaI));
 
 		this.functionAtTheNode.trimToSize();
 
@@ -664,12 +664,13 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 
 		double phi = 0.0;
 		for (int i = 0; i < phiI.size(); i++) {
-			if (phiIAtTheNode.get(i) != 0) {
-				phi = (phiI.get(i) / phiIAtTheNode.get(i)) - 1;
-			} else {
-				phi = phiI.get(i);
-			}
-			multipliers.add(phi);
+//			if (phiIAtTheNode.get(i) != 0) {
+//				phi = (phiI.get(i) / phiIAtTheNode.get(i)) - 1;
+//			} else {
+//				phi = phiI.get(i);
+//			}
+//			multipliers.add(phi);
+			multipliers.add(phiI.get(i));
 		}
 	}
 
@@ -737,6 +738,7 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 
 	@Override
 	public int getAddedDofs() {
+//		return 18;
 		return 12;
 //		return 2;
 	}
@@ -750,32 +752,32 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 
 		double cost = Math.cos(this.theta0);
 		double sent = Math.sin(this.theta0);
+//
+//		IVector coordinates = new IVector(2);
+//		coordinates.setElement(0, xi);
+//		coordinates.setElement(1, yi);
+//
+//		double rI = this.geometricProperties(coordinates).get(0);
+//		double thetaI = this.geometricProperties(coordinates).get(1);
+//
+//		thetaI = thetaI - this.theta0;
+//		if (thetaI > Math.PI) {
+//			thetaI = thetaI - 2 * Math.PI;
+//		} else if (thetaI < (-Math.PI)) {
+//			thetaI = thetaI + 2 * Math.PI;
+//		}
+//
+//		this.functionAtTheNode = new ArrayList<Double>();
+//		this.setFunctionAtTheNode(rI, thetaI);
+//
+//		ArrayList<Double> phiIAtTheNodeX = new ArrayList<Double>();
+//		ArrayList<Double> phiIAtTheNodeY = new ArrayList<Double>();
 
-		IVector coordinates = new IVector(2);
-		coordinates.setElement(0, xi);
-		coordinates.setElement(1, yi);
-
-		double rI = this.geometricProperties(coordinates).get(0);
-		double thetaI = this.geometricProperties(coordinates).get(1);
-
-		thetaI = thetaI - this.theta0;
-		if (thetaI > Math.PI) {
-			thetaI = thetaI - 2 * Math.PI;
-		} else if (thetaI < (-Math.PI)) {
-			thetaI = thetaI + 2 * Math.PI;
-		}
-
-		this.functionAtTheNode = new ArrayList<Double>();
-		this.setFunctionAtTheNode(rI, thetaI);
-
-		ArrayList<Double> phiIAtTheNodeX = new ArrayList<Double>();
-		ArrayList<Double> phiIAtTheNodeY = new ArrayList<Double>();
-
-		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, this.functionAtTheNode,
-				phiIAtTheNodeX);
-
-		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, this.functionAtTheNode,
-				phiIAtTheNodeY);
+//		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(1, cost, sent, this.functionAtTheNode,
+//				phiIAtTheNodeX);
+//
+//		this.turnLocalValuesofEnrichmentFunctionsIntoGlobalCoordinates(2, cost, sent, this.functionAtTheNode,
+//				phiIAtTheNodeY);
 
 		double localJump = 2 * Math.pow(r, 1.5);
 
@@ -787,14 +789,23 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 		enrichmentJump.add(0.0);
 		enrichmentJump.add(0.0);
 		enrichmentJump.add(0.0);
-		enrichmentJump.add(globalJumpX / phiIAtTheNodeX.get(2));
-		enrichmentJump.add(globalJumpY / phiIAtTheNodeY.get(2));
+//		enrichmentJump.add(globalJumpX / phiIAtTheNodeX.get(2));
+//		enrichmentJump.add(globalJumpY / phiIAtTheNodeY.get(2));
+		enrichmentJump.add(globalJumpX);
+		enrichmentJump.add(globalJumpY);
 		enrichmentJump.add(0.0);
 		enrichmentJump.add(0.0);
 		enrichmentJump.add(0.0);
 		enrichmentJump.add(0.0);
 		enrichmentJump.add(0.0);
 		enrichmentJump.add(0.0);
+		
+//		enrichmentJump.add(0.0);
+//		enrichmentJump.add(0.0);
+//		enrichmentJump.add(0.0);
+//		enrichmentJump.add(0.0);
+//		enrichmentJump.add(0.0);
+//		enrichmentJump.add(0.0);
 		enrichmentJump.trimToSize();
 		return enrichmentJump;
 	}
