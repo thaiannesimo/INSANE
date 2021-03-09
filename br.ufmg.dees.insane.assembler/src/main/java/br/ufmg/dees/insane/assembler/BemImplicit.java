@@ -1139,13 +1139,13 @@ public class BemImplicit extends BemAssembler {
     setmQif(mQs);
 
     IMatrix mAdisp = matrices.get(this.mAdisp);
-    startSecondTimer("Inverting matrix Adisp...");
+    startSecondTimer("Inverting matrix Adisp..." + "|" + mAdisp.getNumRow() + " x " + mAdisp.getNumCol() +"|...");
     final IMatrix ai = mAdisp.inverse();
     endSecondTimer();
-
     setmAinv(ai);
-
+   
     startSecondTimer("Allocating boundary values' Nx matrix...");
+    print("|" + ai.getNumRow() + " x " + mBdisp.getNumCol() +"|...");
     IMatrix mNx = new IMatrix(ai.getNumRow(), ai.getNumCol());
     mNx.set(ai);
     mNx.mulInMultipleThreads(mBdisp);

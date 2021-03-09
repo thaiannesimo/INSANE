@@ -190,6 +190,12 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_RECTANGULAR_STRIP_4)) {
       modI = new BemCsdaRectangularStrip4();
     }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLE_BEAM_1)) {
+      modI = new BemCsdaSimpleBeam1();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_EX00)) {
+      modI = new BEM_CSDA_ex00();
+    }
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_RECTANGULAR_STRIP_8)) {
       modI = new BemCsda3DRectangularStrip8();
     }
@@ -199,13 +205,13 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1)) {
       modI = new BemCsda3DSimpleBeam1();
     }
-    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_EX00)) {
-      modI = new BEM_CSDA_ex00();
-    }
-    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLE_BEAM_1)) {
-      modI = new BemCsdaSimpleBeam1();
-    }
-    
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_PETERSSON_1)) {
+      modI = new BemCsda3DPetersson1();
+    }    
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_PETERSSON_2)) {
+      modI = new BemCsda3DPetersson2();
+    }    
+
     // ----------------------------------------------------------------
 
     if (modI == null) {

@@ -62,7 +62,7 @@ public class Bem3DBar extends BemModelInstance {
   private static Double lengthx = 1.0;  // 100.0
   private static Double lengthy = 1.0;   // 20.0
   private static Double lengthz = 1.0;   // 10.0
-  private static double strip = 0.3;  // -- central strip, relative to total lenght (0 < strip < 1)
+  private static double strip = 0.2;  // -- central strip, relative to total lenght (0 < strip < 1)
 
   private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.1 };
   
@@ -76,9 +76,9 @@ public class Bem3DBar extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static int nunFactorlessElementsX = 1;
-  private static int nunFactorlessElementsY = 1;
-  private static int nunFactorlessElementsZ = 1;
+  private static int nunFactorlessElementsX = 2;
+  private static int nunFactorlessElementsY = 2;
+  private static int nunFactorlessElementsZ = 2;
   private static int nunFactorlessElemAlongStrip = 1;
 
   // ----------------------------------------------

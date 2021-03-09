@@ -66,28 +66,28 @@ public class BemCsda3DBar extends BemModelInstance {
   
   // ----------------------------------------------
 
-  private static Double lengthx = 4.0;
+  private static Double lengthx = 1.0;
   private static Double lengthy = 1.0;
   private static Double lengthz = 1.0;
-  private static double strip = 0.10;  // -- central strip width, relative to total lenght (0 < strip < 1)
+  private static double strip = 0.20;  // -- central strip width, relative to total lenght (0 < strip < 1)
 
-  private static Double[] dispCtrlParameters = new Double[] { 13., 2., -1.0 };  //  { 13., 1., +0.1 }
+  private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.1 };   // { 13., 2., -1.0 };
   
   private static double[] matVonParams0 = new double[] { 2.0, +0.05 * dE};
   
   // ----------------------------------------------
 
-  private static boolean tensionLoad = false;
+  private static boolean tensionLoad = true;
   private static Double f1 = 1.0 / (lengthy * lengthz);
 
-  private static boolean shearLoad = true;              // *************** carga vertical na extremidade
+  private static boolean shearLoad = false;              // *************** carga vertical na extremidade
   private static Double f2 = -10.0 / (lengthy * lengthz);
 
   // ----------------------------------------------
 
-  private static int nunFactorlessElementsX = 2;
-  private static int nunFactorlessElementsY = 4;
-  private static int nunFactorlessElementsZ = 3;
+  private static int nunFactorlessElementsX = 1;
+  private static int nunFactorlessElementsY = 2;
+  private static int nunFactorlessElementsZ = 2;
   private static int nunFactorlessElemAlongStrip = 1;
 
   // ----------------------------------------------

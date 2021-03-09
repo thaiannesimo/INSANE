@@ -57,7 +57,7 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BEAM_1;      // **
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;      // **
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
@@ -77,7 +77,7 @@ public class SolverPreDefinedModel {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 2000;
+  private static int maxNumberOfIterations = 6000;
   private static double convergenceTolerance = 1E-4;
   private static int convergenceType = 1;
 
@@ -116,7 +116,7 @@ public class SolverPreDefinedModel {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;
+  private static String shapeType2D = ShapeTypeSelector.LINEAR;
   private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // *
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
@@ -1326,7 +1326,10 @@ public class SolverPreDefinedModel {
     BEM_CSDA_3D_BAR,
     BEM_CSDA_EX00,
     BEM_CSDA_3D_SIMPLE_BEAM_1,
-    BEM_CSDA_SIMPLE_BEAM_1
+    BEM_CSDA_SIMPLE_BEAM_1,
+    BEM_CSDA_3D_PETERSSON_1,
+    BEM_CSDA_3D_PETERSSON_2
+    
 
   }
 

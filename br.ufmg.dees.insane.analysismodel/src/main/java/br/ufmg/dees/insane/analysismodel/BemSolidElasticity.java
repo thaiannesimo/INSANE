@@ -519,7 +519,7 @@ public class BemSolidElasticity extends BemSolid {
     s.setElement(3, 0, tensor.getElement(0, 3));
     s.setElement(3, 1, tensor.getElement(1, 4));
     s.setElement(3, 2, tensor.getElement(2, 5));
-    s.setElement(3, 3, tensor.getElement(0, 4));
+    s.setElement(3, 3, tensor.getElement(0, 4) + tensor.getElement(4, 0));  //  s.setElement(3, 3, tensor.getElement(0, 4));
     s.setElement(3, 4, tensor.getElement(0, 5));
     s.setElement(3, 5, tensor.getElement(1, 5));
 
@@ -527,7 +527,7 @@ public class BemSolidElasticity extends BemSolid {
     s.setElement(4, 1, tensor.getElement(1, 7));
     s.setElement(4, 2, tensor.getElement(2, 8));
     s.setElement(4, 3, tensor.getElement(0, 7));
-    s.setElement(4, 4, tensor.getElement(0, 8));
+    s.setElement(4, 4, tensor.getElement(0, 8) + tensor.getElement(8, 0));  //  s.setElement(4, 4, tensor.getElement(0, 8)); 
     s.setElement(4, 5, tensor.getElement(1, 8));
 
     s.setElement(5, 0, tensor.getElement(3, 6));
@@ -535,7 +535,7 @@ public class BemSolidElasticity extends BemSolid {
     s.setElement(5, 2, tensor.getElement(5, 8));
     s.setElement(5, 3, tensor.getElement(3, 7));
     s.setElement(5, 4, tensor.getElement(3, 8));
-    s.setElement(5, 5, tensor.getElement(4, 8));
+    s.setElement(5, 5, tensor.getElement(4, 8) + tensor.getElement(8, 4));  //  s.setElement(5, 5, tensor.getElement(4, 8)); 
 
     return s;
 

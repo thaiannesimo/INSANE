@@ -512,12 +512,6 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
             IMatrix eigenvectors = new IMatrix(ievd.getV());
             IMatrix eigenvalues = new IMatrix(ievd.getD());
 
-//            int maxEingevaluePos = 0;
-//            if (eigenvalues.getElement(0, 0) < eigenvalues.getElement(1, 1)) {
-//                maxEingevaluePos = 1;
-//              }
-//            }
-
             int maxEingevaluePos = 0;
             
             if ((eigenvalues.getElement(1, 1)) > (eigenvalues.getElement(0, 0)) 

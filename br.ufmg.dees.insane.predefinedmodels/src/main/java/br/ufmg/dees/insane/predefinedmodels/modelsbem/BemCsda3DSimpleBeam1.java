@@ -59,40 +59,38 @@ import java.util.ArrayList;
 
 public class BemCsda3DSimpleBeam1 extends BemModelInstance {
 
-  private static double dE = 25000.0; //1000.0  30000
-  private static double dNu = 0.2;  //0.2
-  private static double ft = 3.0;   // 1.0   3.0         
-  private static double gf = 0.1;  //0.02  0.1
-  private static double chLength = 400.0; //400.0
+  private static double dE = 25000.0;
+  private static double dNu = 0.2;
+  private static double ft = 3.0;    
+  private static double gf = 0.10;
+  private static double chLength = 400.0;
+  private static double[] matVonParams0 = new double[] { 2.0, +0.05 * dE};
   
   // ----------------------------------------------
 
   private static Double lengthx = 1000.0;
   private static Double lengthy = 200.0;
   private static Double lengthz = 100.0;
-  private static double strip = 0.05;  // -- central strip width, relative to total lenght (0 < strip < 1)
+  private static double strip = 0.025;  // -- central strip width, relative to total lenght (0 < strip < 1)
 
-  private static Double[] dispCtrlParameters = new Double[] { 12., 2., -0.1 };  // { 9., 1., +1. }
-  
-  private static double[] matVonParams0 = new double[] { 2.0, +0.05 * dE};
-
-  // ----------------------------------------------
-
-  private static boolean centralLoad = true;
-  private static Double q1 = -100.0 / ((strip * lengthx) * lengthz);
-
-  private static boolean distributedLoad = false;
-  private static Double q2 = -100.0 / (lengthx * lengthz);
+  private static Double[] dispCtrlParameters = new Double[] { 13., 1., +1.0 };  //  { 12., 2., -0.5 }  
   
   // ----------------------------------------------
 
-  private static int nunFactorlessElementsX = 3;
-  private static int nunFactorlessElementsY = 4;
-  private static int nunFactorlessElementsZ = 2;
+  private static int nunFactorlessElementsX = 5;
+  private static int nunFactorlessElementsY = 8; 
+  private static int nunFactorlessElementsZ = 3; 
   private static int nunFactorlessElemAlongStrip = 1;
 
   // ----------------------------------------------
+  private static boolean centralLoad = true;
+  private static Double q1 = -1000.0 / ((strip * lengthx) * lengthz);
 
+  private static boolean distributedLoad = false;
+  private static Double q2 = -1000.0 / (lengthx * lengthz);
+  // ----------------------------------------------
+  
+  
   @Override
   public void setModelIdentification(BemModel model) {
 
@@ -310,7 +308,15 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
     ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
     
     //  GeometryVolume volumA = new GeometryVolume("volumA", faceInternal1, faceInternal2, faceL2, faceR2, faceT2, faceB2);   //wrong version
-    GeometryVolume volumA = new GeometryVolume("volumA", faceInternal2, faceInternal1, faceR2, faceL2, faceB2, faceT2);
+//    GeometryVolume volumA = new GeometryVolume("volumA", faceInternal2, faceInternal1, faceR2, faceL2, faceB2, faceT2);
+    
+//    GeometryVolume volumA = new GeometryVolume("volumA", faceR2, faceL2, faceB2, faceT2, faceInternal2, faceInternal1);
+//    GeometryVolume volumA = new GeometryVolume("volumA", faceL2, faceR2, faceT2, faceB2, faceInternal1, faceInternal2);
+    
+//    GeometryVolume volumA = new GeometryVolume("volumA", faceR2, faceL2, faceInternal2, faceInternal1, faceB2, faceT2);
+    GeometryVolume volumA = new GeometryVolume("volumA", faceL2, faceR2, faceInternal1, faceInternal2, faceT2, faceB2);
+    
+    
     volumeGeometry.add(volumA);
   
     // ------------------------- 
