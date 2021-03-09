@@ -78,9 +78,17 @@ public class ImportGmshMeshFileCommand implements Command {
   @Override
   public void execute() {
     fileChooser.showOpenDialog(owner);
+    
+    File gmshFile;
+    String gmshFilePath;
+    try {
+      gmshFile = fileChooser.getSelectedFile();
+      gmshFilePath = gmshFile.getPath();
+    } catch (NullPointerException e) {
+      System.out.println("No file selected, import gmsh interrupted");
+      return;
+    }
 
-    File gmshFile = fileChooser.getSelectedFile();
-    String gmshFilePath = gmshFile.getPath();
     
     String name = gmshFile.getName().split("\\.")[0];
     
@@ -91,9 +99,7 @@ public class ImportGmshMeshFileCommand implements Command {
     boolean transcripted = false;
     
     try {
-      System.out.println("start transcriptor");
       transcripted = transcriptor.fillMeshFromGmsh();
-      System.out.println("finished transcriptor");
       // Check if transcription was successful. If Not return.
       if (!transcripted) {
         JOptionPane.showMessageDialog(owner,
@@ -120,7 +126,14 @@ public class ImportGmshMeshFileCommand implements Command {
       this.parent.setOwner(owner);
       this.parent.setPath(gmshFile.getParent());
       this.parent.setModelName(meshFile.getName().replaceFirst(".imesh", ""));
-      newCombinable = Combinable.getInstance(newCombinable.getLabel(), newCombinable.getAnalysisModelLabel());
+      
+      try {
+        newCombinable = Combinable.getInstance(newCombinable.getLabel(), newCombinable.getAnalysisModelLabel());
+      } catch (NullPointerException e) {
+        System.out.println("No Analysis Model selected, import gmsh interrupted");
+        return;
+      }
+      
       ArrayList<Shape> shapeList = new ArrayList<>();
       shapeList.add(new T3());
       shapeList.add(new Q4());
@@ -131,13 +144,6 @@ public class ImportGmshMeshFileCommand implements Command {
       OpenAttributesAssistentCommand attrAssistent = new OpenAttributesAssistentCommand((InternalInterfaceAttributes) parent, transcriptor);
       attrAssistent.execute();
       
-      if (parent.getCombinable().getAnalysisModel() == null) {
-        JOptionPane.showMessageDialog(owner,
-            "Can't proceed without setting an Analysis Model", "Error Message",
-            JOptionPane.ERROR_MESSAGE);
-        return;
-      
-      }
     } else {
 
       heds = transcriptor.getMesh().getHalfEdgeDataStructure();

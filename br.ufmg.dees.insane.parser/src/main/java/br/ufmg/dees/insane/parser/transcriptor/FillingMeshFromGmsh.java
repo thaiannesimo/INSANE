@@ -131,7 +131,6 @@ public class FillingMeshFromGmsh {
         int dimTag = Integer.parseInt(splitLine[1]);
         int elementType = Integer.parseInt(splitLine[2]);
         int numElements = Integer.parseInt(splitLine[3]);
-        System.out.println("new block reading with " + numElements+" elements");
         if (nodesPerFace.containsKey(elementType)) {
           
           block = getBlock(ms, dimBlock, dimTag);
