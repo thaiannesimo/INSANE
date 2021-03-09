@@ -55,10 +55,6 @@ public abstract class EnergeticDegradationFunction {
     return new HashMap<String, Double>();
   }
   
-  public final void setParameters(HashMap<String, Double> parameters) {
-    //Current instances have no parameters, if your have, override this
-  }
-  
   /**
    * Creates a new Energetic Degradation Function.
    * @param description The description of the function to create.
@@ -123,7 +119,7 @@ public abstract class EnergeticDegradationFunction {
     
     for(EnergeticDegradationFunction a : instanciables) {
       if(description.equals(EnergeticDegradationFunction.getDescription(a))) {
-        a.setParameters(parameters);
+        a.setEnergDegFuncValues(parameters);
         function = a;
         break;
       }

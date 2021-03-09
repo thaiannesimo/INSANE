@@ -59,10 +59,6 @@ public abstract class GeometricCrackFunction {
     return new HashMap<String, Double>();
   }
   
-  public final void setParameters(HashMap<String, Double> parameters) {
-    //Current instances have no parameters, if your have, override this
-  }
-  
   /**
    * Creates a new Energetic Degradation Function.
    * @param description The description of the function to create.
@@ -132,7 +128,7 @@ public static ArrayList<GeometricCrackFunction> getInstanciablesClasses() {
     
     for(GeometricCrackFunction a : instanciables) {
       if(description.equals(GeometricCrackFunction.getDescription(a))) {
-        a.setParameters(parameters);
+        a.setGeoCrackFuncValues(parameters);
         function = a;
         break;
       }
