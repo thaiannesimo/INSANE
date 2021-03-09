@@ -9,25 +9,22 @@ import java.util.HashMap;
 
 /**
  * This class represents a neural network prescribed degeneration
+ * 
  * @author Álefe Freitas Figueiredo
  * @since February, 2021
- *
  */
 
 public class NeuralNetworkPrescribedDegeneration extends PrescribedDegeneration {
-  
+
   public static final String stepCount = "stepCount";
-  
+
   public static final String iterationCount = "iterationCount";
   
-  public int iteration = 0;
-  
-  public int step = -1;
-
   private static final long serialVersionUID = 1L;
 
   /**
    * This method mounts the neural network constitutive matrix.
+   * 
    * @return Neural network constitutive matrix.
    * @throws Exception
    */
@@ -36,27 +33,28 @@ public class NeuralNetworkPrescribedDegeneration extends PrescribedDegeneration 
     AnalysisModel am = repr.getAnalysisModel();
     IMatrix c = ((NeuralNetworkConstitutiveModel) repr.getCm()).mountCt(am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
     return am.modifyDualInternalVariablesOperator(c, this.getGeometricProperties());
-   
+
   }
-  
+
   /**
    * Updates the neural networks dual internal variables
+   * 
    * @param v
    * @throws Exception
    */
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-    
+
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
     IVector stress = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
     stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
-    this.getRepresentation().getConstitutiveVariables().put(NeuralNetworkPrescribedDegeneration.iterationCount, iteration++);
-    
+    this.getRepresentation().getConstitutiveVariables().put(NeuralNetworkPrescribedDegeneration.iterationCount,  ((int) this.getRepresentation().getConstitutiveVariables().get(NeuralNetworkPrescribedDegeneration.iterationCount)) + 1);
+
     return stress;
   }
-  
+
   @Override
   public Object clone() throws CloneNotSupportedException {
     NeuralNetworkPrescribedDegeneration pdg = new NeuralNetworkPrescribedDegeneration();
@@ -75,6 +73,6 @@ public class NeuralNetworkPrescribedDegeneration extends PrescribedDegeneration 
     pdg.setThickness(this.getThickness());
     pdg.setMeshFreeValues((HashMap<String, Object>) this.getMeshFreeValues().clone());
     return pdg;
-  }  
-  
+  }
+
 }

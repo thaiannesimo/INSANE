@@ -27,7 +27,6 @@ import jep.SharedInterpreter;
  */
 public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements Serializable {
 
-
   /**
    * 
    */
@@ -45,6 +44,10 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
   public static final String pStresses = "pStresses";
 
+  public static final String aStrains = "aStrains";
+
+  public static final String aStresses = "aStresses";
+
   public static final String dStrains = "dStrains";
 
   public static final String dStresses = "dStresses";
@@ -53,14 +56,6 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
   }
 
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-
-    // Calculation of the strain incremental vector
-
-    IVector dStrains = new IVector(3);
-
-    dStrains.setElement(0, ((IVector) cv.get(Degeneration.IVAR)).getElement(0) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(0));
-    dStrains.setElement(1, ((IVector) cv.get(Degeneration.IVAR)).getElement(1) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(1));
-    dStrains.setElement(2, ((IVector) cv.get(Degeneration.IVAR)).getElement(2) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(2));
 
     IMatrix aux = am.getDualInternalVariablesOperator(mat.getPs());
 
@@ -110,32 +105,38 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
       }
 
-    } else {
+    } else if (!(cv.get(NeuralNetworkPrescribedDegeneration.stepCount).equals(0)) & cv.get(NeuralNetworkPrescribedDegeneration.iterationCount).equals(0)) {
 
       // The stress strain matrix through the multilayer perceptron
+      
+      // Calculation of the strain incremental vector
+
+      IVector dStrains = new IVector(3);
+
+      dStrains.setElement(0, ((IVector) cv.get(Degeneration.IVAR)).getElement(0) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(0));
+      dStrains.setElement(1, ((IVector) cv.get(Degeneration.IVAR)).getElement(1) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(1));
+      dStrains.setElement(2, ((IVector) cv.get(Degeneration.IVAR)).getElement(2) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(2));
 
       for (int i = 0; i < aux.getNumRow(); i++) {
 
-        IVector dStresses = new IVector(3);
+        ArrayList<Double> elementVariables = new ArrayList<Double>();
+
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStresses)).getElement(0));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStresses)).getElement(1));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStresses)).getElement(2));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(0));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(1));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(2));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.aStresses)).getElement(0));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.aStresses)).getElement(1));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.aStresses)).getElement(2));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.aStrains)).getElement(0));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.aStrains)).getElement(1));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.aStrains)).getElement(2));
+
+        IVector cj = new IVector(3);
 
         for (int j = 0; j < aux.getNumCol(); j++) {
-          
-          ArrayList<Double> elementVariables = new ArrayList<Double>();
-
-          elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStresses)).getElement(0));
-          elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStresses)).getElement(1));
-          elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStresses)).getElement(2));
-          elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(0));
-          elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(1));
-          elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(2));
-          elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStresses)).getElement(0));
-          elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStresses)).getElement(1));
-          elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStresses)).getElement(2));
-          elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(0));
-          elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(1));
-          elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(2));
-          
-          IVector cj = new IVector(3);
 
           if (i == j) { // delta de kronecker
 
@@ -147,20 +148,32 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
           }
 
-          elementVariables.add(cj.getElement(0));
-          elementVariables.add(cj.getElement(1));
-          elementVariables.add(cj.getElement(2));
+        }
 
-          // Method that call the multilayer perceptron that predicts the
-          // incremental stresses
+        elementVariables.add(cj.getElement(0));
+        elementVariables.add(cj.getElement(1));
+        elementVariables.add(cj.getElement(2));
 
-          ArrayList<ArrayList<Double>> results = new ArrayList<ArrayList<Double>>();
+        // Method that call the multilayer perceptron that predicts the
+        // incremental stresses
 
-          results = getMlpRegressor(elementVariables);
+        ArrayList<ArrayList<Double>> results = new ArrayList<ArrayList<Double>>();
 
-          dStresses.setElement(0, results.get(0).get(0));
-          dStresses.setElement(1, results.get(0).get(1));
-          dStresses.setElement(2, results.get(0).get(2));
+        results = getMlpRegressor(elementVariables);
+        
+        IVector dStresses = new IVector(3);
+
+        dStresses.setElement(0, results.get(0).get(0));
+        dStresses.setElement(1, results.get(0).get(1));
+        dStresses.setElement(2, results.get(0).get(2));
+
+        if (dStrains.getElement(i) == 0) {
+
+          cij.setElement(0, i, 0.0);
+          cij.setElement(1, i, 0.0);
+          cij.setElement(2, i, 0.0);
+
+        } else {
 
           cij.setElement(0, i, dStresses.getElement(0) / dStrains.getElement(i));
           cij.setElement(1, i, dStresses.getElement(1) / dStrains.getElement(i));
@@ -170,6 +183,95 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
       }
 
+      // Symmetrizing the matrix
+
+      IMatrix cij_t = cij.transpose3();
+      cij.add(cij_t);
+      cij.scale(0.5);
+
+    } else {
+
+      // The stress strain matrix through the multilayer perceptron
+      
+      // Calculation of the strain incremental vector
+
+      IVector dStrains = new IVector(3);
+
+      dStrains.setElement(0, ((IVector) cv.get(Degeneration.IVAR)).getElement(0) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(0));
+      dStrains.setElement(1, ((IVector) cv.get(Degeneration.IVAR)).getElement(1) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(1));
+      dStrains.setElement(2, ((IVector) cv.get(Degeneration.IVAR)).getElement(2) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(2));
+
+      for (int i = 0; i < aux.getNumRow(); i++) {
+
+        ArrayList<Double> elementVariables = new ArrayList<Double>();
+
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStresses)).getElement(0));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStresses)).getElement(1));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStresses)).getElement(2));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(0));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(1));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(2));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStresses)).getElement(0));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStresses)).getElement(1));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStresses)).getElement(2));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(0));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(1));
+        elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(2));
+
+        IVector cj = new IVector(3);
+
+        for (int j = 0; j < aux.getNumCol(); j++) {
+
+          if (i == j) { // delta de kronecker
+
+            cj.setElement(j, 1 * dStrains.getElement(j));
+
+          } else if (i != j) {
+
+            cj.setElement(j, 0 * dStrains.getElement(j));
+
+          }
+
+        }
+
+        elementVariables.add(cj.getElement(0));
+        elementVariables.add(cj.getElement(1));
+        elementVariables.add(cj.getElement(2));
+
+        // Method that call the multilayer perceptron that predicts the
+        // incremental stresses
+
+        ArrayList<ArrayList<Double>> results = new ArrayList<ArrayList<Double>>();
+
+        results = getMlpRegressor(elementVariables);
+        
+        IVector dStresses = new IVector(3);
+
+        dStresses.setElement(0, results.get(0).get(0));
+        dStresses.setElement(1, results.get(0).get(1));
+        dStresses.setElement(2, results.get(0).get(2));
+
+        if (dStrains.getElement(i) == 0) {
+
+          cij.setElement(0, i, 0.0);
+          cij.setElement(1, i, 0.0);
+          cij.setElement(2, i, 0.0);
+
+        } else {
+
+          cij.setElement(0, i, dStresses.getElement(0) / dStrains.getElement(i));
+          cij.setElement(1, i, dStresses.getElement(1) / dStrains.getElement(i));
+          cij.setElement(2, i, dStresses.getElement(2) / dStrains.getElement(i));
+
+        }
+      }
+
+      // Symmetrizing the matrix
+
+      IMatrix cij_t = cij.transpose3();
+      cij.add(cij_t);
+      cij.scale(0.5);
+      
     }
 
     return cij;
@@ -193,28 +295,26 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 
-    IVector dStresses = new IVector(3);
-
     ArrayList<Double> elementVariables = new ArrayList<Double>();
 
-    elementVariables.add(((IVector) cv.get(NeuralNetworkConstitutiveModel.DIVAR)).getElement(0));
-    elementVariables.add(((IVector) cv.get(NeuralNetworkConstitutiveModel.DIVAR)).getElement(1));
-    elementVariables.add(((IVector) cv.get(NeuralNetworkConstitutiveModel.DIVAR)).getElement(2));
-    elementVariables.add(((IVector) cv.get(NeuralNetworkConstitutiveModel.IVAR)).getElement(0));
-    elementVariables.add(((IVector) cv.get(NeuralNetworkConstitutiveModel.IVAR)).getElement(1));
-    elementVariables.add(((IVector) cv.get(NeuralNetworkConstitutiveModel.IVAR)).getElement(2));
     elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStresses)).getElement(0));
     elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStresses)).getElement(1));
     elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStresses)).getElement(2));
     elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(0));
     elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(1));
     elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(2));
+    elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStresses)).getElement(0));
+    elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStresses)).getElement(1));
+    elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStresses)).getElement(2));
+    elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(0));
+    elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(1));
+    elementVariables.add(((IVector) previous.get(NeuralNetworkConstitutiveModel.pStrains)).getElement(2));
 
     IVector dStrains = new IVector(3);
 
     for (int i = 0; i < dStrains.getSize(); i++) {
 
-      dStrains.setElement(i, e.getElement(i) - ((IVector) cv.get(NeuralNetworkConstitutiveModel.IVAR)).getElement(i));
+      dStrains.setElement(i, e.getElement(i) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(i));
 
       elementVariables.add(dStrains.getElement(i));
 
@@ -226,6 +326,8 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
     ArrayList<ArrayList<Double>> results = new ArrayList<ArrayList<Double>>();
 
     results = getMlpRegressor(elementVariables);
+    
+    IVector dStresses = new IVector(3);
 
     dStresses.setElement(0, results.get(0).get(0));
     dStresses.setElement(1, results.get(0).get(1));
@@ -235,7 +337,7 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
     for (int i = 0; i < stresses.getSize(); i++) {
 
-      stresses.setElement(i, dStresses.getElement(i) + ((IVector) cv.get(NeuralNetworkConstitutiveModel.DIVAR)).getElement(i));
+      stresses.setElement(i, dStresses.getElement(i) + ((IVector) previous.get(NeuralNetworkConstitutiveModel.lStresses)).getElement(i));
 
     }
 
@@ -244,7 +346,7 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
   public static ArrayList<ArrayList<Double>> getMlpRegressor(ArrayList<Double> elementVariables) throws JepException {
 
-    ArrayList<ArrayList<Double>> dStresses = new  ArrayList<ArrayList<Double>>();
+    ArrayList<ArrayList<Double>> dStresses = new ArrayList<ArrayList<Double>>();
 
     try (Interpreter interp = new SharedInterpreter()) {
 
@@ -271,6 +373,8 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
     previous.put(lStrains, new IVector(am.getNumberOfInternalVariables()));
     previous.put(pStresses, new IVector(am.getNumberOfInternalVariables()));
     previous.put(pStrains, new IVector(am.getNumberOfInternalVariables()));
+    previous.put(aStresses, new IVector(am.getNumberOfInternalVariables()));
+    previous.put(aStrains, new IVector(am.getNumberOfInternalVariables()));
 
   }
 
@@ -286,6 +390,8 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 
     cv.put(NeuralNetworkPrescribedDegeneration.stepCount, ((int) cv.get(NeuralNetworkPrescribedDegeneration.stepCount)) + 1);
+    previous.put(NeuralNetworkConstitutiveModel.aStresses, previous.get(NeuralNetworkConstitutiveModel.pStresses));
+    previous.put(NeuralNetworkConstitutiveModel.aStrains, previous.get(NeuralNetworkConstitutiveModel.pStrains));
     previous.put(NeuralNetworkConstitutiveModel.pStresses, previous.get(NeuralNetworkConstitutiveModel.lStresses));
     previous.put(NeuralNetworkConstitutiveModel.pStrains, previous.get(NeuralNetworkConstitutiveModel.lStrains));
     previous.put(NeuralNetworkConstitutiveModel.lStresses, cv.get(Degeneration.DIVAR));
