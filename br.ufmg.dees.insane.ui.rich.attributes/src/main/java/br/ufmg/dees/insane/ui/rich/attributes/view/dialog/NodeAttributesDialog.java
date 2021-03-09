@@ -125,12 +125,11 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     this.dataStructure = ((IView) intFrame.getView()).getController().getModel();
     this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
     
-    this.leftList2 = combinable.getAnalysisModelDofLabels().getPointValue();
     if(combinable.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
       StringPointValues additionalDofs = ((PhaseFieldStaggeredAnalysisModel) combinable.getAnalysisModel()).
                                             getAdditionalDofLabels();
       for (String a : additionalDofs.getPointValue()) {
-        leftList2.add(a);
+        leftList.add(a);
       }
     }
 
@@ -223,14 +222,14 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
     panelRestraints.add(getImagePanel(img));
     
-    tableRestraints = new TwoPanelsTable(panelRestraints, leftList2, TwoPanelsTable.COMPONENT_JCHECKBOX, 200);
+    tableRestraints = new TwoPanelsTable(panelRestraints, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX, 200);
     tableRestraints.setHeader(bundle2.getString("dlgNodeAttRestraintDirection"), bundle2.getString("value"));
     tableRestraints.setColors(Color.BLACK, Color.GREEN);
     tableRestraints.enable();
 
-    for (int i = 0; i < leftList2.size(); i++) {
+    for (int i = 0; i < leftList.size(); i++) {
       try {
-        if ((Boolean) vertexList.get(0).getValue("RESTRAINTS-" + leftList2.get(i))) {
+        if ((Boolean) vertexList.get(0).getValue("RESTRAINTS-" + leftList.get(i))) {
           tableRestraints.setComponentValue(i, true);
         } else {
           tableRestraints.setComponentValue(i, false);
@@ -322,14 +321,14 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreDisp-NOVO.gif"));
     panelPreDisp.add(getImagePanel(img));
 
-    tablePre = new TwoPanelsTable(panelPreDisp, leftList2, TwoPanelsTable.COMPONENT_JTEXTFIELD, 200);
+    tablePre = new TwoPanelsTable(panelPreDisp, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 200);
     tablePre.setHeader(bundle2.getString("dlgNodeAttPreDispDirection"), bundle2.getString("value"));
     tablePre.setColors(Color.BLACK, Color.GREEN);
     tablePre.enable();
 
-    for (int i = 0; i < leftList2.size(); i++) {
-      if (vertexList.get(0).valuesContainsKey("PREDISPLACEMENT-" + leftList2.get(i))) {
-        tablePre.setComponentValue(i,vertexList.get(0).getValue("PREDISPLACEMENT-" + leftList2.get(i)));
+    for (int i = 0; i < leftList.size(); i++) {
+      if (vertexList.get(0).valuesContainsKey("PREDISPLACEMENT-" + leftList.get(i))) {
+        tablePre.setComponentValue(i,vertexList.get(0).getValue("PREDISPLACEMENT-" + leftList.get(i)));
       } else {
         tablePre.setComponentValue(i, "0.0");
       }
@@ -656,9 +655,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
         for (int i = 0; i < vertexList.size(); i++) {
 
-          for (int j = 0; j < this.combinable.getAnalysisModelDofLabels().getSize(); j++) {
+          for (int j = 0; j < this.leftList.size(); j++) {
 
-            String direction = this.combinable.getAnalysisModelDofLabels().getPointValue(j);
+            String direction = this.leftList.get(j);
 
             Boolean valueR = (Boolean) tableRestraints.getComponentValue(j);
             this.vertexList.get(i).setValue("RESTRAINTS-" + direction, valueR);
@@ -682,18 +681,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
               Boolean valueE = (Boolean) tableEnrichment.getComponentValue(j);
               this.vertexList.get(i).setValue("ENRICHMENT-" + direction, valueE);
-            }
-            
-          }
-          
-          if(combinable.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
-            for (int j = leftList.size(); j < leftList2.size(); j++) {
-              
-              Boolean valueR = (Boolean) tableRestraints.getComponentValue(j);
-              this.vertexList.get(i).setValue("RESTRAINTS-" + leftList2.get(j), valueR);
-              
-              Double valueP = (Double) tablePre.getComponentValue(j);
-              this.vertexList.get(i).setValue("PREDISPLACEMENT-" + leftList2.get(j), valueP);
             }
             
           }

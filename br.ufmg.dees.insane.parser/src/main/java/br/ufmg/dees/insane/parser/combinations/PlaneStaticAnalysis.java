@@ -115,6 +115,7 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
+import br.ufmg.dees.insane.solution.PhaseFieldStaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -403,6 +404,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       SteadyState sol = new SteadyState();
       return sol.getKeys();
+    } else if(this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel){
+      PhaseFieldStaticEquilibriumPath sol = new PhaseFieldStaticEquilibriumPath();
+      return sol.getKeys();
     } else {
       StaticEquilibriumPath sol = new StaticEquilibriumPath();
       return sol.getKeys();
@@ -444,6 +448,13 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       this.getSolutionMap().put(StaticEquilibriumPath.CONVERGENCE_TYPE, Byte.parseByte((String) (this.getSolutionMap().get(StaticEquilibriumPath.CONVERGENCE_TYPE))));
       this.getSolutionMap().put(StaticEquilibriumPath.TOLERANCE, Double.parseDouble((String) (this.getSolutionMap().get(StaticEquilibriumPath.TOLERANCE))));
 
+      if(this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+        PhaseFieldStaticEquilibriumPath sep = new PhaseFieldStaticEquilibriumPath();
+        this.getSolutionMap().put(PhaseFieldStaticEquilibriumPath.GLOBAL_TOLERANCE, Double.parseDouble((String) (this.getSolutionMap().get(PhaseFieldStaticEquilibriumPath.GLOBAL_TOLERANCE))));
+        sep.setStaticEquilibriumPath(this.getSolutionMap());
+        return sep;
+      }
+      
       StaticEquilibriumPath sep = new StaticEquilibriumPath();
       sep.setStaticEquilibriumPath(this.getSolutionMap());
       return sep;
@@ -454,6 +465,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   public String getSolutionName() {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       return "SteadyState";
+    } else if (this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel){
+      return "PhaseFieldStaticEquilibriumPath";
     } else {
       return "StaticEquilibriumPath";
     }
@@ -723,6 +736,16 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       model.setGlobalAnalysisModel(this.getAnalysisModel());
       model.add(this.getAnalysisModel());
 
+      ArrayList<String> dofLabelsWithAdditionals = new ArrayList<>();
+      dofLabelsWithAdditionals.addAll(dofLabels);
+      if(this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+        StringPointValues additionalDofs = ((PhaseFieldStaggeredAnalysisModel) this.getAnalysisModel()).
+            getAdditionalDofLabels();
+        for (int i = 0; i < additionalDofs.getSize() ; i++) {
+          dofLabelsWithAdditionals.add(additionalDofs.getPointValue(i));
+        }
+        
+      }
       // creating the nodes
       for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
         Vertex vertex = dataStructure.getVerticesList().get(i);
@@ -745,33 +768,33 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         
         StringPointValues masterSlaveDofs = new StringPointValues();
         masterSlaveDofs.setPoint(vertex.getCoords());
-
-        for (int j = 0; j < dofLabels.size(); j++) {
+        
+        for (int j = 0; j < dofLabelsWithAdditionals.size(); j++) {
           
-          availableDofs.addPointValue(dofLabels.get(j));
+          availableDofs.addPointValue(dofLabelsWithAdditionals.get(j));
           
           try {
-            restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dofLabels.get(j)));
+            restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dofLabelsWithAdditionals.get(j)));
           } catch (NullPointerException e) {
             restraints.addPointValue(false);
           }
 
           try {
-            springs.addPointValue((Double) vertex.getValue("SPRING-" + dofLabels.get(j)));
+            springs.addPointValue((Double) vertex.getValue("SPRING-" + dofLabelsWithAdditionals.get(j)));
           } catch (NullPointerException e) {
             springs.addPointValue(0.0);
           }
 
           try {
-            preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
+            preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dofLabelsWithAdditionals.get(j)));
           } catch (NullPointerException e) {
             preDisplacements.addPointValue(0.0);
           }
           
           
           try {
-            if (!((String) vertex.getValue("MASTER_SLAVE_DOF-" + dofLabels.get(j))).equals("null")) {
-              masterSlaveDofs.addPointValue((String) vertex.getValue("MASTER_SLAVE_DOF-" + dofLabels.get(j)));
+            if (!((String) vertex.getValue("MASTER_SLAVE_DOF-" + dofLabelsWithAdditionals.get(j))).equals("null")) {
+              masterSlaveDofs.addPointValue((String) vertex.getValue("MASTER_SLAVE_DOF-" + dofLabelsWithAdditionals.get(j)));
             } else {
               masterSlaveDofs.addPointValue("false");
             }
@@ -779,27 +802,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
              masterSlaveDofs.addPointValue("false");
           }
         }
-        
-        if(this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
-          StringPointValues additionalDofs = ((PhaseFieldStaggeredAnalysisModel) this.getAnalysisModel()).
-                                                getAdditionalDofLabels();
-          int counter = 0;
-          for (int k = 0; k < additionalDofs.getSize(); k++) {
-            availableDofs.addPointValue(additionalDofs.getPointValue(k));
-            counter = dofLabels.size() - 1 + k;
-            try {
-              restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dofLabels.get(counter)));
-            } catch (NullPointerException e) {
-              restraints.addPointValue(false);
-            }
-            try {
-              preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dofLabels.get(counter)));
-            } catch (NullPointerException e) {
-              preDisplacements.addPointValue(0.0);
-            }
-          }
-        }
-
+       
         node.setNodeValues(Node.DOF_LABELS, availableDofs);
         node.setNodeValues(Node.RESTRAINTS, restraints);
         node.setNodeValues(Node.COEFFICIENTS_C, springs);

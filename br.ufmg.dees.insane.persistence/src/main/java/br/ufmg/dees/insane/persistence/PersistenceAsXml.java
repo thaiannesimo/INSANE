@@ -306,6 +306,7 @@ import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
 import br.ufmg.dees.insane.solution.NewmarkBeta;
+import br.ufmg.dees.insane.solution.PhaseFieldStaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
 import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
@@ -8858,6 +8859,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmTolerance.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getTolerance())));
         elmStep.addChild(elmTolerance);
 
+        // Creating element "GlobalTolerance for Staggered Phase-field
+        if (solution instanceof PhaseFieldStaticEquilibriumPath) {
+          OMElement elmGlobalTolerance = fac.createOMElement("GlobalTolerance", omNs);
+          elmGlobalTolerance.addChild(fac.createOMText(
+              String.valueOf(((PhaseFieldStandardNewtonRaphsonStaggeredSolver)((StaticEquilibriumPath) solution).getStep()).getGlobalTolerance())));
+          elmStep.addChild(elmGlobalTolerance);
+        }
+        
         // Creating element "ConvergenceType"
         OMElement elmConvergenceType = fac.createOMElement("ConvergenceType", omNs);
         elmConvergenceType.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getConvType())));
@@ -10041,6 +10050,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (material instanceof VonMisesPhaseField) {
           OMElement elmMatPar = fac.createOMElement("PlasticEnergeticDegradationFunction", omNs);
           elmMatPar.addChild(fac.createOMText(((VonMisesPhaseField) material).getGp().getClass().getSimpleName()));
+          elmMaterial.addChild(elmMatPar);
+        }
+        
+        if (material.getMaterialValues().containsKey(PhaseFieldGeneralMaterial.FRACTURE_ENERGY)) {
+          OMElement elmMatPar = fac.createOMElement("FractureEnergy", omNs);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY))));
           elmMaterial.addChild(elmMatPar);
         }
         
@@ -11924,6 +11939,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmLabels.addChild(fac.createOMText(" "));
             }
           }
+          
+          //Additional Dof for PhaseField Staggered constitutive model
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_DOF_LABELS)) {
+            for (int i = 0; i < node.getNodeValues(Node.ADDITIONAL_DOF_LABELS).getSize(); i++) {
+              elmLabels.addChild(fac.createOMText(" "));
+              elmLabels.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_DOF_LABELS).getStringPointValue(i))));
+              positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
+            }
+            numberOfDegreesOfFreedom = positionsOfInterest.size();
+          }
+          
           elmNodeValues.addChild(elmLabels);
         }
 
@@ -11935,7 +11961,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (i != numberOfDegreesOfFreedom - 1) {
               elmRestraints.addChild(fac.createOMText(" "));
             }
-          }
+          }      
           elmNodeValues.addChild(elmRestraints);
         }
         
