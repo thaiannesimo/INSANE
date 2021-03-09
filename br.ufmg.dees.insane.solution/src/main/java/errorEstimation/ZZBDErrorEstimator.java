@@ -13,6 +13,7 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackErrorEstimation;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -36,17 +37,7 @@ import java.util.TreeSet;
  * Stable Generalized/Extended Finite Element Method" by Lins et al (2019).
  * 
  * @author Gabriela Fonseca
- * @since October 2020
- */
-/**
- * @author notebook
- *
- */
-/**
- * @author notebook
- */
-/**
- * @author Gabriela Fonseca
+ * @since October 2020 /**
  */
 public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
@@ -154,9 +145,25 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   @Override
   public void initError() {
+
+//    Clearing DOFs in the enriched global problem:
+    if (this.enrichedGlobalProblem) {
+      this.clearErrorDOFSEnrichedGlobalProblem();
+    }
+
+//    Branch functions enrichment:
     this.enrichWithBranchFunctions();
+    
+//    Polynomial enrichment:
+    this.enrichWithPolynomials();
+    
+//    Initializing DOF Labels:
     ((GFemModel) this.getModel()).initErrorZZBD();
+    
+//    Numbering equations:
     this.numberEquationsErrorZZBD();
+    
+//    Initializing the sparse matrices:
     this.setSparseDsError();
   }
 
@@ -181,9 +188,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     System.out.println("\n\n *** Starting the error calculation... *** \n");
 
     // Initializing the equations:
-    if (this.enrichedGlobalProblem) {
-      this.clearErrorDOFSEnrichedGlobalProblem();
-    }
+
     this.initError();
 
     // Assembling Ad and Fd for the 3 stress components:
@@ -194,7 +199,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Calculating the nodal parameters:
 
     System.out.println("Calculating nodal parameters...");
-    
+
     this.calculateNodalParameters(this.aD_xx, this.fd_xx, 1);
 
     this.calculateNodalParameters(this.aD_yy, this.fd_yy, 2);
@@ -570,47 +575,62 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           // PU of the current node in the current gauss point:
           double pU = shapePU.getElement(positionInCloudElement);
 
-          // Getting the branch functions:
+          // Initializing the enrichment functions:
 
           ArrayList<EnrichmentType> enrichmentArray = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
 
-          ArrayList<Double> g_xx = new ArrayList<Double>();
-          ArrayList<Double> g_yy = new ArrayList<Double>();
-          ArrayList<Double> g_xy = new ArrayList<Double>();
+          ArrayList<Double> enrichment_xx = new ArrayList<Double>();
+          ArrayList<Double> enrichment_yy = new ArrayList<Double>();
+          ArrayList<Double> enrichment_xy = new ArrayList<Double>();
 
           double g0 = 1.0;
-          g_xx.add(g0);
-          g_yy.add(g0);
-          g_xy.add(g0);
+          enrichment_xx.add(g0);
+          enrichment_yy.add(g0);
+          enrichment_xy.add(g0);
 
           if (enrichmentArray != null) {
-            for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
+            for (EnrichmentType enrich : enrichmentArray) {
 
-              if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
+              // Evaluating the branch functions at the integration point:
 
-                IVector gModeI = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(cartesianCoords, node);
-                IVector gModeII = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(cartesianCoords, node);
+              if (enrich instanceof BranchFunctionsEnrichment) {
 
-                g_xx.add(gModeI.getElement(0));
-                g_xx.add(gModeII.getElement(0));
+                IVector gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+                IVector gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
-                g_yy.add(gModeI.getElement(1));
-                g_yy.add(gModeII.getElement(1));
+                enrichment_xx.add(gModeI.getElement(0));
+                enrichment_xx.add(gModeII.getElement(0));
 
-                g_xy.add(gModeI.getElement(2));
-                g_xy.add(gModeII.getElement(2));
+                enrichment_yy.add(gModeI.getElement(1));
+                enrichment_yy.add(gModeII.getElement(1));
+
+                enrichment_xy.add(gModeI.getElement(2));
+                enrichment_xy.add(gModeII.getElement(2));
+
+                // Evaluating the polynomial functions at the integration point:
+              } else if (enrich instanceof PolynomialEnrichment) {
+
+                ArrayList<Double> polynomialMultipliers = this.getPolynomialEnrichmentMultipliers(cartesianCoords, node, enrich);
+
+                for (Double polyMult : polynomialMultipliers) {
+                  enrichment_xx.add(polyMult);
+                  enrichment_yy.add(polyMult);
+                  enrichment_xy.add(polyMult);
+                }
 
               }
             }
           }
+          // Same size:
+          int size = enrichment_xx.size();
 
           // Positioning in Ad:
-          for (int n = 0; n < g_xx.size(); n++) {
-            for (int m = 0; m < g_xx.size(); m++) {
+          for (int n = 0; n < size; n++) {
+            for (int m = 0; m < size; m++) {
 
-              double a_xx = pU * g_xx.get(n) * g_xx.get(m);
-              double a_yy = pU * g_yy.get(n) * g_yy.get(m);
-              double a_xy = pU * g_xy.get(n) * g_xy.get(m);
+              double a_xx = pU * enrichment_xx.get(n) * enrichment_xx.get(m);
+              double a_yy = pU * enrichment_yy.get(n) * enrichment_yy.get(m);
+              double a_xy = pU * enrichment_xy.get(n) * enrichment_xy.get(m);
 
               // integration considering the localCloudElement:
 
@@ -715,46 +735,61 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           // localCloudElement (the son)
           IVector stresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
 
-          // Getting the branch functions:
+          // Initializing the enrichment functions:
 
           ArrayList<EnrichmentType> enrichmentArray = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
 
-          ArrayList<Double> g_xx = new ArrayList<Double>();
-          ArrayList<Double> g_yy = new ArrayList<Double>();
-          ArrayList<Double> g_xy = new ArrayList<Double>();
+          ArrayList<Double> enrichment_xx = new ArrayList<Double>();
+          ArrayList<Double> enrichment_yy = new ArrayList<Double>();
+          ArrayList<Double> enrichment_xy = new ArrayList<Double>();
 
           double g0 = 1.0;
-          g_xx.add(g0);
-          g_yy.add(g0);
-          g_xy.add(g0);
+          enrichment_xx.add(g0);
+          enrichment_yy.add(g0);
+          enrichment_xy.add(g0);
 
           if (enrichmentArray != null) {
-            for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
+            for (EnrichmentType enrich : enrichmentArray) {
 
-              if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
+              // Evaluating the branch functions at the integration point:
 
-                IVector gModeI = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(cartesianCoords, node);
-                IVector gModeII = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(cartesianCoords, node);
+              if (enrich instanceof BranchFunctionsEnrichment) {
 
-                g_xx.add(gModeI.getElement(0));
-                g_xx.add(gModeII.getElement(0));
+                IVector gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+                IVector gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
-                g_yy.add(gModeI.getElement(1));
-                g_yy.add(gModeII.getElement(1));
+                enrichment_xx.add(gModeI.getElement(0));
+                enrichment_xx.add(gModeII.getElement(0));
 
-                g_xy.add(gModeI.getElement(2));
-                g_xy.add(gModeII.getElement(2));
+                enrichment_yy.add(gModeI.getElement(1));
+                enrichment_yy.add(gModeII.getElement(1));
+
+                enrichment_xy.add(gModeI.getElement(2));
+                enrichment_xy.add(gModeII.getElement(2));
+
+                // Evaluating the polynomial functions at the integration point:
+              } else if (enrich instanceof PolynomialEnrichment) {
+
+                ArrayList<Double> polynomialMultipliers = this.getPolynomialEnrichmentMultipliers(cartesianCoords, node, enrich);
+
+                for (Double polyMult : polynomialMultipliers) {
+                  enrichment_xx.add(polyMult);
+                  enrichment_yy.add(polyMult);
+                  enrichment_xy.add(polyMult);
+                }
 
               }
             }
           }
+          // Same size:
+          int size = enrichment_xx.size();
 
           // Positioning in Fd:
-          for (int m = 0; m < g_xx.size(); m++) {
+          for (int m = 0; m < size; m++) {
 
-            double f_xx = pU * stresses.getElement(0) * g_xx.get(m);
-            double f_yy = pU * stresses.getElement(1) * g_yy.get(m);
-            double f_xy = pU * stresses.getElement(2) * g_xy.get(m);
+            double f_xx = pU * stresses.getElement(0) * enrichment_xx.get(m);
+            double f_yy = pU * stresses.getElement(1) * enrichment_yy.get(m);
+            double f_xy = pU * stresses.getElement(2) * enrichment_xy.get(m);
 
             double integrationFactor = localCloudElement.getAnalysisModel().getIntegrationFactor(null, localCloudElement.getCartesianNodalCoordsMatrix(), degeneration.getGeometricProperties());
             double weight = degeneration.getRepresentation().getWeight();
@@ -861,47 +896,62 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       // PU of the current node in the current gauss point:
       pU = shapeFunctionAtGaussPoint.getElement(contNode);
 
-      // Getting the branch functions:
+      // Initializing the enrichment functions:
 
       ArrayList<EnrichmentType> enrichmentArray = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
 
-      ArrayList<Double> g_xx = new ArrayList<Double>();
-      ArrayList<Double> g_yy = new ArrayList<Double>();
-      ArrayList<Double> g_xy = new ArrayList<Double>();
+      ArrayList<Double> enrichment_xx = new ArrayList<Double>();
+      ArrayList<Double> enrichment_yy = new ArrayList<Double>();
+      ArrayList<Double> enrichment_xy = new ArrayList<Double>();
 
       double g0 = 1.0;
-      g_xx.add(g0);
-      g_yy.add(g0);
-      g_xy.add(g0);
+      enrichment_xx.add(g0);
+      enrichment_yy.add(g0);
+      enrichment_xy.add(g0);
 
       if (enrichmentArray != null) {
-        for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
+        for (EnrichmentType enrich : enrichmentArray) {
 
-          if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
+          // Evaluating the branch functions at the integration point:
 
-            IVector gModeI = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(cartesianCoords, node);
-            IVector gModeII = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(cartesianCoords, node);
+          if (enrich instanceof BranchFunctionsEnrichment) {
 
-            g_xx.add(gModeI.getElement(0));
-            g_xx.add(gModeII.getElement(0));
+            IVector gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+            IVector gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
-            g_yy.add(gModeI.getElement(1));
-            g_yy.add(gModeII.getElement(1));
+            enrichment_xx.add(gModeI.getElement(0));
+            enrichment_xx.add(gModeII.getElement(0));
 
-            g_xy.add(gModeI.getElement(2));
-            g_xy.add(gModeII.getElement(2));
+            enrichment_yy.add(gModeI.getElement(1));
+            enrichment_yy.add(gModeII.getElement(1));
+
+            enrichment_xy.add(gModeI.getElement(2));
+            enrichment_xy.add(gModeII.getElement(2));
+
+            // Evaluating the polynomial functions at the integration point:
+          } else if (enrich instanceof PolynomialEnrichment) {
+
+            ArrayList<Double> polynomialMultipliers = this.getPolynomialEnrichmentMultipliers(cartesianCoords, node, enrich);
+
+            for (Double polyMult : polynomialMultipliers) {
+              enrichment_xx.add(polyMult);
+              enrichment_yy.add(polyMult);
+              enrichment_xy.add(polyMult);
+            }
 
           }
         }
       }
+      // Same size:
+      int size = enrichment_xx.size();
 
-      // Storing pU*g in the shape function vectors:
+      // Storing pU*enrichments in the shape function vectors:
 
-      for (int m = 0; m < g_xx.size(); m++) { // g_xx, yy and xy have the same
-                                              // size
-        double auxShape_xx = pU * g_xx.get(m);
-        double auxShape_yy = pU * g_yy.get(m);
-        double auxShape_xy = pU * g_xy.get(m);
+      for (int m = 0; m < size; m++) {
+
+        double auxShape_xx = pU * enrichment_xx.get(m);
+        double auxShape_yy = pU * enrichment_yy.get(m);
+        double auxShape_xy = pU * enrichment_xy.get(m);
 
         shapeFunctionVector_xx.setElement(aux, auxShape_xx);
         shapeFunctionVector_yy.setElement(aux, auxShape_yy);
@@ -985,17 +1035,19 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
             node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
 
             // Includes DOFLabels
-            if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
-              ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
-              ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
-            } else {
-              StringPointValues spv = new StringPointValues();
-              spv.addPointValue("D0");
-              spv.addPointValue("D1");
-              spv.addPointValue("D2");
+            // if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
+            // ((StringPointValues)
+            // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
+            // ((StringPointValues)
+            // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
+            // } else {
+            StringPointValues spv = new StringPointValues();
+            spv.addPointValue("D0");
+            spv.addPointValue("D1");
+            spv.addPointValue("D2");
 
-              node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
-            }
+            node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+            // }
 
           }
         }
@@ -1051,6 +1103,126 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     }
 
+  }
+
+  /**
+   * Enriches the recovered solution space with polynomials of the same order as
+   * the displacement field's shape functions. 
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void enrichWithPolynomials() {
+
+    GFemModel model = (GFemModel) this.getModel();
+
+//    The enrichment list of the model:
+    ArrayList<EnrichmentType> modelEnrichList = model.getEnrichList();
+
+    if (modelEnrichList != null) {
+
+      for (Node node : model.getNodesList()) {
+
+        ArrayList<EnrichmentType> enrichmentList = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+
+        if (!enrichmentList.isEmpty()) {
+
+          for (EnrichmentType enrich : enrichmentList) {
+
+//            Looking for the polynomial enrichment:
+            if (enrich instanceof PolynomialEnrichment) {
+
+              // Adding the polynomial enrichment:
+              ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+              newEnrichment.add(enrich);
+
+              // Getting the previous enrichment (possibly branch functions)
+              ArrayList<EnrichmentType> previousEnrichment = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
+
+              // No previous enrichment:
+              if (previousEnrichment == null || previousEnrichment.isEmpty()) {
+                node.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
+
+                // Including DOFLabels:
+                int numberOfDofs = enrich.getNumberOfParameters();
+
+                StringPointValues spv = new StringPointValues();
+                spv.addPointValue("D0");
+                for (int i = 0; i < numberOfDofs; i++) {
+                  spv.addPointValue("E" + (i + 1));
+                }
+
+                node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+
+              } else {
+
+                // Node previously enriched with branch functions:
+                for (EnrichmentType enrichError_aux : previousEnrichment) {
+                  newEnrichment.add(enrichError_aux);
+                }
+
+                node.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
+
+                // Including DOFLabels:
+                int numberOfDofs = enrich.getNumberOfParameters();
+
+                for (int i = 0; i < numberOfDofs; i++) {
+
+                  ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("E" + (i + 1));
+                }
+              }
+            }
+
+          }
+
+          // System.out.println("Nó: " + node.getLabel());
+          // for(EnrichmentType enrichError_aux:
+          // node.getArrayNodeValues(Node.ENRICHMENT_ERROR)) {
+          // System.out.println(enrichError_aux.getClass().getName());
+          // }
+        }
+      }
+
+    }
+  }
+
+  /**
+   * Returns the polynomial enrichments evaluated at the integration point.
+   * Derived from the class PolynomialEnrichment.
+   * 
+   * @author Gabriela Fonseca
+   * @param cartesianCoords The cartesian coordinates of the integration point
+   * @param node The current node
+   * @param enrich An instance of PolynomialEnrichment
+   * @return The enrichment multipliers
+   */
+  public ArrayList<Double> getPolynomialEnrichmentMultipliers(IVector cartesianCoords, Node node, EnrichmentType enrich) {
+
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+
+    double x = cartesianCoords.getElement(0);
+    double y = cartesianCoords.getElement(1);
+    double z = cartesianCoords.getElement(2);
+
+    double xi = node.getX();
+    double yi = node.getY();
+    double zi = node.getZ();
+
+    PointValues scf = node.getNodeValues(Node.SCALING_FACTOR);
+    double h = scf.getDoublePointValue(0);
+
+    ArrayList<Integer> exponents_x = ((PolynomialEnrichment) enrich).getEnrichmentParametersX();
+    ArrayList<Integer> exponents_y = ((PolynomialEnrichment) enrich).getEnrichmentParametersY();
+    ArrayList<Integer> exponents_z = ((PolynomialEnrichment) enrich).getEnrichmentParametersZ();
+
+    // Same number of exponents:
+    for (int i = 0; i < exponents_x.size(); i++) {
+
+      double mult = Math.pow(((x - xi) / h), exponents_x.get(i)) * Math.pow(((y - yi) / h), exponents_y.get(i)) * Math.pow(((z - zi) / h), exponents_z.get(i));
+
+      multipliers.add(mult);
+    }
+
+    return multipliers;
   }
 
   /**
@@ -1698,9 +1870,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
 
     double energyNormError = Math.sqrt(energyError);
-    
+
     DoublePointValues aux = new DoublePointValues();
-    
+
     aux.addDoublePointValue(0, energyNormError);
 
     for (ElementNode n : element.getIncidence()) {

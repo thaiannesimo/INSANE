@@ -81,12 +81,12 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // ASYMPTOTIC PROBLEM
 
-    simulationManager.setImposeAsymptoticSolution(false);
+    simulationManager.setImposeAsymptoticSolution(true);
     simulationManager.setMode(3);
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
     }
-    simulationManager.setWriteOutputFile(true);
+    simulationManager.setWriteOutputFile(false);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
@@ -94,8 +94,8 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // BOUNDARY CONDITIONS
 
-    simulationManager.setKappaCalculation(false);
-    simulationManager.setKappaParameter(1e4);
+    simulationManager.setKappaCalculation(true);
+//    simulationManager.setKappaParameter(1e10);
 
     // RECOVERED, DISCONTINUOUS OR AVERAGE SOLUTION
     simulationManager.setTransferDiscontinuousStresses(false);
@@ -190,7 +190,7 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 0.5, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
     System.out.println("FirstPoint = " + firstPoint.getX() + ", " + firstPoint.getY());
 
@@ -199,7 +199,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setInitialFirstTheta(firstTheta);
     System.out.println("FirstTheta = " + firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(0.5, 0.5, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
     System.out.println("SecondPoint = " + secondPoint.getX() + ", " + secondPoint.getY());
 
@@ -239,7 +239,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setOnlyODenrichments(onlyOD);
 
     // Lins 2019
-    boolean lins2019 = false;
+    boolean lins2019 = true;
     this.simulationManager.setLins2019(lins2019);
 
     // GFEM Analysis

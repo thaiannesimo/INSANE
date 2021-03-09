@@ -140,69 +140,56 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
 
-//    if (simulationManager.isLins2019()) {
-//
-//      GlobalSetuperGfem gSetuper = (GlobalSetuperGfem) simulationManager.getGlobalProblemSetuper();
-//      gSetuper.getAllEnrichedGlobalNodes();
-//
-//      ArrayList<Node> enrichedNodes = simulationManager.getGlobalEnrichedNodes();
-//      // System.out.println("GlobalElements:");
-//      for (Node node : enrichedNodes) {
-//
-//        ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
-//        for (Element auxElem : cloud) {
-//          if (!globalElementsForLocalModel.contains(auxElem)) {
-//            globalElementsForLocalModel.add(auxElem);
-//            // System.out.println(auxElem.getLabel());
-//
-//          }
-//        }
-//
-//      }
-//
-//    } else {
-//
-//      if (simulationManager.isAdaptiveLocalModel()) {
-//
-//        globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
-//
-//      } else {
-//
-//        ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
-//
-//        ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
-//
-//        for (Element globalElement : globalElements) {
-//
-//          for (int i = 0; i < globalElement.getIncidence().size(); i++) {
-//
-//            // If the element has at least one node inside the polygon, it is
-//            // added to globalElementsForLocalModel.
-//
-//            if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
-//              globalElementsForLocalModel.add(globalElement);
-//              break;
-//            }
-//
-//          }
-//        }
-//      }
-//
-//    }
-    
- // MUDAR AQUI: Elementos globais que irão formar o modelo local. O índice "0" equivale ao 
-    //elemento global "E1" do arquivo de entrada, o índice "1" ao elemento global "E2", e assim por diante.
+    if (simulationManager.isLins2019()) {
 
-    // Escolhendo, por exemplo, os elementos 6,7,8,19, 20, 21, 32, 33 e 34, ficaria:
-    globalElementsForLocalModel.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(5));
-    globalElementsForLocalModel.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(6));
-    globalElementsForLocalModel.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(7));
-    globalElementsForLocalModel.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(18));
-    globalElementsForLocalModel.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(19));
-    globalElementsForLocalModel.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(20));
-    globalElementsForLocalModel.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(31));
-    globalElementsForLocalModel.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(32));
-    globalElementsForLocalModel.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(33));
+      GlobalSetuperGfem gSetuper = (GlobalSetuperGfem) simulationManager.getGlobalProblemSetuper();
+      gSetuper.getAllEnrichedGlobalNodes();
+
+      ArrayList<Node> enrichedNodes = simulationManager.getGlobalEnrichedNodes();
+      // System.out.println("GlobalElements:");
+      for (Node node : enrichedNodes) {
+
+        ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
+        for (Element auxElem : cloud) {
+          if (!globalElementsForLocalModel.contains(auxElem)) {
+            globalElementsForLocalModel.add(auxElem);
+            // System.out.println(auxElem.getLabel());
+
+          }
+        }
+
+      }
+
+    } else {
+
+      if (simulationManager.isAdaptiveLocalModel()) {
+
+        globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
+
+      } else {
+
+        ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
+
+        ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
+
+        for (Element globalElement : globalElements) {
+
+          for (int i = 0; i < globalElement.getIncidence().size(); i++) {
+
+            // If the element has at least one node inside the polygon, it is
+            // added to globalElementsForLocalModel.
+
+            if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
+              globalElementsForLocalModel.add(globalElement);
+              break;
+            }
+
+          }
+        }
+      }
+
+    }
+    
 
 
     return globalElementsForLocalModel;
@@ -219,10 +206,10 @@ public class LocalSetuperGfem extends LocalSetuper {
   public HalfEdgeDataStructure getLocalModelTfmHeds() {
 
     ArrayList<Element> globalElements = this.getGlobalElementsForLocalModel();
-    System.out.println("Elementos globais selecionados:");
-    for (Element e : globalElements) {
-      System.out.println(e.getLabel());
-    }
+//    System.out.println("Elementos globais selecionados:");
+//    for (Element e : globalElements) {
+//      System.out.println(e.getLabel());
+//    }
 
     HalfEdgeDataStructure globalElementsHeds = simulationManager.getGlobalLocalDataManager().getElementsListHalfEdgeDataStructure(globalElements);
 

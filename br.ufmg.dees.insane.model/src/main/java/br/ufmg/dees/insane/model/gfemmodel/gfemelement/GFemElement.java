@@ -45,6 +45,8 @@ import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.xfem.Segment;
@@ -794,12 +796,29 @@ public class GFemElement extends ParametricElement {
    * @author Gabriela Fonseca
    */
   public void clearErrorDofsZZBD() {
-    ListIterator<ElementNode> nodes = this.elm.getIncidence().listIterator();
+    ArrayList<ElementNode> incidence = this.getIncidence();
 
-    while (nodes.hasNext()) {
+    for(ElementNode elmNode: incidence) {
+      Node node = elmNode.getNode();
+      StringPointValues dofLabelsError = new StringPointValues();
 
-      ElementNode node = nodes.next();
-      node.clearErrorDofsZZBD();
+      node.setNodeValues(Node.DOF_LABELS_ERROR, dofLabelsError);
+
+      DoublePointValues nodalParam1 = new DoublePointValues();
+      DoublePointValues nodalParam2 = new DoublePointValues();
+      DoublePointValues nodalParam3 = new DoublePointValues();
+
+      IntPointValues equations = new IntPointValues();
+      node.setNodeValues(Node.EQUATIONS_ERROR, equations);
+      node.setNodeValues(Node.NODAL_PARAM_ZZBD_1, nodalParam1);
+      node.setNodeValues(Node.NODAL_PARAM_ZZBD_2, nodalParam2);
+      node.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam3);
+
+      
+//      Removes the branch functions in Node.ENRICHMENT_ERROR
+      ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+     node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+
 
     }
     ;
@@ -1110,6 +1129,7 @@ public class GFemElement extends ParametricElement {
       }
       i++;
     }
+    
   }
 
   /**

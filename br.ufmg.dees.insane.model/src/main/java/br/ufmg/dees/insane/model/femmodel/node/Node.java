@@ -202,14 +202,12 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * sigma_xy)//GMF
    */
   public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
-  
-  public ArrayList<ArrayList<Double>>  multSGFEM = new ArrayList<ArrayList<Double>>();
-  
-  
-  public ArrayList<ArrayList<Double>>  xDevmultSGFEM;
-  
-  public ArrayList<ArrayList<Double>>  yDevmultSGFEM;
 
+  public ArrayList<ArrayList<Double>> multSGFEM = new ArrayList<ArrayList<Double>>();
+
+  public ArrayList<ArrayList<Double>> xDevmultSGFEM;
+
+  public ArrayList<ArrayList<Double>> yDevmultSGFEM;
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -576,6 +574,10 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public void initErrorZZBD(PointValues dofLabelsError) {
 
     this.setNodeValues(DOF_LABELS_ERROR, dofLabelsError);
+    // System.out.println("Nó: " + this.getLabel());
+    // for(int i=0; i <dofLabelsError.getSize(); i++) {
+    // System.out.println(dofLabelsError.getStringPointValue(i));
+    // }
 
     DoublePointValues nodalParam1 = new DoublePointValues();
     DoublePointValues nodalParam2 = new DoublePointValues();
@@ -593,35 +595,6 @@ public class Node extends IPoint3d implements java.io.Serializable {
     this.setNodeValues(Node.NODAL_PARAM_ZZBD_2, nodalParam2);
     this.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam3);
   }
-
-  /**
-   * Erases the degrees of freedom associated to the error calculation.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public void clearErrorDofsZZBD() {
-    StringPointValues dofLabelsError = new StringPointValues();
-
-    this.setNodeValues(DOF_LABELS_ERROR, dofLabelsError);
-
-    DoublePointValues nodalParam1 = new DoublePointValues();
-    DoublePointValues nodalParam2 = new DoublePointValues();
-    DoublePointValues nodalParam3 = new DoublePointValues();
-
-    IntPointValues equations = new IntPointValues();
-    this.setNodeValues(Node.EQUATIONS_ERROR, equations);
-    this.setNodeValues(Node.NODAL_PARAM_ZZBD_1, nodalParam1);
-    this.setNodeValues(Node.NODAL_PARAM_ZZBD_2, nodalParam2);
-    this.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam3);
-
-    
-//    Removes the branch functions in Node.ENRICHMENT_ERROR
-    ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-
-    this.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
-
-  }
-
 
   /**
    * Assigns initial state.
@@ -707,7 +680,6 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public void setMultSGFEM(ArrayList<ArrayList<Double>> multSGFEM_x) {
     this.multSGFEM = multSGFEM_x;
   }
-
 
   public ArrayList<ArrayList<Double>> getxDevmultSGFEM() {
     return xDevmultSGFEM;
