@@ -5,7 +5,12 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import java.util.HashSet;
 import java.util.Set;
 
-public class EntityBlock {
+/**
+ * Entity block from Gmsh .msh file
+ * @author Rafael Bayao
+ * @since 2020
+ */
+public class GmshEntityBlock {
   
   private int dimBlock;
   private int dimTag;
@@ -19,14 +24,14 @@ public class EntityBlock {
    * @param blockDim
    * @param dimTag
    */
-  public EntityBlock(int dimBlock, int dimTag, int entityDimension) {
+  public GmshEntityBlock(int dimBlock, int dimTag, int entityDimension) {
     this.dimBlock = dimBlock;
     this.dimTag = dimTag;
     this.entityDimension = entityDimension;
       
     }
   
-  public EntityBlock(int dimBlock, int dimTag) {
+  public GmshEntityBlock(int dimBlock, int dimTag) {
     this.dimBlock = dimBlock;
     this.dimTag = dimTag;
       
@@ -117,7 +122,7 @@ public class EntityBlock {
     } else if (obj == null || this.getClass() != obj.getClass()) {
       return false;
     } else {
-      return this.getElementEntity().equals(((EntityBlock) obj).getElementEntity());
+      return this.getElementEntity().equals(((GmshEntityBlock) obj).getElementEntity());
     }
   }
 }

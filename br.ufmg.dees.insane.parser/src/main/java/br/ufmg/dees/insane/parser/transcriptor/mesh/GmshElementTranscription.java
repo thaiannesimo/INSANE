@@ -1,16 +1,16 @@
 package br.ufmg.dees.insane.parser.transcriptor.mesh;
 
-public interface MeshElementTranscription {
+public interface GmshElementTranscription {
 
   /**
    * @return the block
    */
-  public EntityBlock getBlock();
+  public GmshEntityBlock getBlock();
 
   /**
    * @param block the block to set
    */
-  public void setBlock(EntityBlock block);
+  public void setBlock(GmshEntityBlock block);
 
   /**
    * @return the id

@@ -30,15 +30,12 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
-import br.ufmg.dees.insane.parser.transcriptor.XmlWritterGmshToMesh;
-import br.ufmg.dees.insane.persistence.heds.HedsPersistence;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
@@ -52,11 +49,11 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
- * This class imports a Gmsh mesh file. It creates a .imesh file and opens it in the 
- * Insane "mesh" windows.
+ * This class imports a Gmsh mesh file. It creates a .imesh file and opens it in
+ * the Insane "mesh" windows.
+ * 
  * @author Lapo Gori & Rafael Bayao
  * @since august 2018
- *
  */
 public class ImportGmshMeshFileCommand implements Command {
   private InsaneInterface owner;
@@ -64,9 +61,10 @@ public class ImportGmshMeshFileCommand implements Command {
   private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "msh" }, "Gmsh mesh file");
   private HalfEdgeDataStructure heds;
   private InsaneInternalInterface parent;
-  
+
   /**
    * The constructor of this class.
+   * 
    * @param owner owner
    */
   public ImportGmshMeshFileCommand(InsaneInterface owner) {
@@ -74,11 +72,10 @@ public class ImportGmshMeshFileCommand implements Command {
     fileChooser.setFileFilter(filter);
   }
 
-
   @Override
   public void execute() {
     fileChooser.showOpenDialog(owner);
-    
+
     File gmshFile;
     String gmshFilePath;
     try {
@@ -89,61 +86,58 @@ public class ImportGmshMeshFileCommand implements Command {
       return;
     }
 
-    
     String name = gmshFile.getName().split("\\.")[0];
-    
+
     TranscriptionGmshToMesh transcriptor = new TranscriptionGmshToMesh(name);
-    
+
     transcriptor.setGmshFile(gmshFilePath);
-    
+
     boolean transcripted = false;
-    
+
     try {
       transcripted = transcriptor.fillMeshFromGmsh();
       // Check if transcription was successful. If Not return.
       if (!transcripted) {
-        JOptionPane.showMessageDialog(owner,
-            "Error in File Reading", "Error Message",
-            JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(owner, "Error in File Reading", "Error Message", JOptionPane.ERROR_MESSAGE);
         return;
       }
     } catch (IOException e1) {
       e1.printStackTrace();
     }
-    
+
     String fileName = gmshFile.getParent() + File.separator + name + ".imesh";
-    
+
     File meshFile = new File(fileName);
-    
+
     this.parent = new InternalInterfacePlaneMesh();
     this.parent.setOwner(owner);
-    
+
     if (this.isWithAssistent()) {
-      
+
       Combinable newCombinable = this.newAnalysisModel();
-      
+
       this.parent = new GeneralInternalInterfaceAttributes();
       this.parent.setOwner(owner);
       this.parent.setPath(gmshFile.getParent());
       this.parent.setModelName(meshFile.getName().replaceFirst(".imesh", ""));
-      
+
       try {
         newCombinable = Combinable.getInstance(newCombinable.getLabel(), newCombinable.getAnalysisModelLabel());
       } catch (NullPointerException e) {
         System.out.println("No Analysis Model selected, import gmsh interrupted");
         return;
       }
-      
+
       ArrayList<Shape> shapeList = new ArrayList<>();
       shapeList.add(new T3());
       shapeList.add(new Q4());
       newCombinable.setShapeList(shapeList);
       this.parent.setCombinable(newCombinable);
       this.parent.validate();
-      
-      OpenAttributesAssistentCommand attrAssistent = new OpenAttributesAssistentCommand((InternalInterfaceAttributes) parent, transcriptor);
+
+      OpenGmshAttributesAssistantCommand attrAssistent = new OpenGmshAttributesAssistantCommand((InternalInterfaceAttributes) parent, transcriptor);
       attrAssistent.execute();
-      
+
     } else {
 
       heds = transcriptor.getMesh().getHalfEdgeDataStructure();
@@ -156,14 +150,11 @@ public class ImportGmshMeshFileCommand implements Command {
 
   }
 
-
   private Boolean isWithAssistent() {
-    Object[] options = {"YES", "NO"};
-    
-    int option = JOptionPane.showOptionDialog(parent, "Open Attributes Assistent?", "Attributes Assistent",
-        JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE,
-            null, options, options[0]);
-    
+    Object[] options = { "YES", "NO" };
+
+    int option = JOptionPane.showOptionDialog(parent, "Open Attributes Assistent?", "Attributes Assistent", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, null, options, options[0]);
+
     if (option == 0) {
       return true;
     } else {
@@ -171,15 +162,12 @@ public class ImportGmshMeshFileCommand implements Command {
     }
   }
 
-
   private Combinable newAnalysisModel() {
     NewAnalysisModelDialog anDIalog = new NewAnalysisModelDialog(parent);
     anDIalog.setVisible(true);
     return anDIalog.getCombinable();
 
-    
   }
-
 
   @Override
   public void undo() {

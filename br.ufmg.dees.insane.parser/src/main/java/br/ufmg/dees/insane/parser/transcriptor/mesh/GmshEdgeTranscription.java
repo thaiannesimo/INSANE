@@ -12,7 +12,7 @@ import java.util.HashMap;
  * @since 23/11/2020
  */
 
-public class MeshEdgeTranscription extends Edge implements MeshElementTranscription{
+public class GmshEdgeTranscription extends Edge implements GmshElementTranscription{
 
   /**
    * 
@@ -25,7 +25,7 @@ public class MeshEdgeTranscription extends Edge implements MeshElementTranscript
   private IPoint3d coord2;
 
 
-  private EntityBlock block;
+  private GmshEntityBlock block;
   private double length;
 
   /**
@@ -35,7 +35,7 @@ public class MeshEdgeTranscription extends Edge implements MeshElementTranscript
    * @param node1 node 1
    * @param node2 node 2
    */
-  public MeshEdgeTranscription(String idGmsh, int node1, int node2, EntityBlock block) {
+  public GmshEdgeTranscription(String idGmsh, int node1, int node2, GmshEntityBlock block) {
     super();
     this.node1 = node1;
     this.node2 = node2;
@@ -50,7 +50,7 @@ public class MeshEdgeTranscription extends Edge implements MeshElementTranscript
    * @param idGmsh idGmsh
    */
   
-  public MeshEdgeTranscription(String idGmsh, EntityBlock block) {
+  public GmshEdgeTranscription(String idGmsh, GmshEntityBlock block) {
     this(idGmsh, Integer.parseInt(idGmsh.split("-")[0]),Integer.parseInt(idGmsh.split("-")[1]), block);
 
   }
@@ -61,7 +61,7 @@ public class MeshEdgeTranscription extends Edge implements MeshElementTranscript
    * @param node2 the int
    */
   
-  public MeshEdgeTranscription(int node1, int node2, EntityBlock block) {
+  public GmshEdgeTranscription(int node1, int node2, GmshEntityBlock block) {
     super();
     if (node2 >= node1) {
       this.node1 = node1;
@@ -75,7 +75,7 @@ public class MeshEdgeTranscription extends Edge implements MeshElementTranscript
     this.setId(idGmsh);
   }
 
-  public MeshEdgeTranscription() {
+  public GmshEdgeTranscription() {
     // just for fitting some methods
   }
 
@@ -119,7 +119,7 @@ public class MeshEdgeTranscription extends Edge implements MeshElementTranscript
     } else if (obj == null || getClass() != obj.getClass()) {
       return false;
     } else {
-      return this.getIdGmsh().equals(((MeshElementTranscription) obj).getIdGmsh());
+      return this.getIdGmsh().equals(((GmshElementTranscription) obj).getIdGmsh());
     }
   }
   
@@ -129,12 +129,12 @@ public class MeshEdgeTranscription extends Edge implements MeshElementTranscript
   }
 
   @Override
-  public EntityBlock getBlock() {
+  public GmshEntityBlock getBlock() {
     return this.block;
   }
 
   @Override
-  public void setBlock(EntityBlock block) {
+  public void setBlock(GmshEntityBlock block) {
     this.block = block;
     
   }

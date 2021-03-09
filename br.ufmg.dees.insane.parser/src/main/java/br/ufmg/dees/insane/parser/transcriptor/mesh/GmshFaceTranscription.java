@@ -14,23 +14,22 @@ import java.util.LinkedList;
  * @author Rafael Bayao
  * @since 23/11/2020
  */
-public class MeshFaceTranscription extends Face implements MeshElementTranscription{
+public class GmshFaceTranscription extends Face implements GmshElementTranscription{
   
   /**
    * 
    */
   private static final long serialVersionUID = 1L;
   private String[] edges;
-  private MeshEdgeTranscription[] faceEdges;
   private int idGmsh;
-  private EntityBlock block;
+  private GmshEntityBlock block;
   
   /**
    * The constructor of this class.
    * @param edges list of edges
    */
   
-  public MeshFaceTranscription(String[] edges, int id, EntityBlock block) {
+  public GmshFaceTranscription(String[] edges, int id, GmshEntityBlock block) {
     super();
     this.setIdGmsh(Integer.valueOf(id));
     this.edges = edges.clone();
@@ -38,7 +37,7 @@ public class MeshFaceTranscription extends Face implements MeshElementTranscript
     this.setId(Integer.toString(idGmsh));
   }
 
-  public MeshFaceTranscription() {
+  public GmshFaceTranscription() {
     // TODO Auto-generated constructor stub
   }
 
@@ -83,7 +82,7 @@ public class MeshFaceTranscription extends Face implements MeshElementTranscript
     } else if (obj == null || getClass() != obj.getClass()) {
       return false;
     } else {
-      return this.getIdGmsh().equals(((MeshElementTranscription) obj).getIdGmsh());
+      return this.getIdGmsh().equals(((GmshElementTranscription) obj).getIdGmsh());
     }
   }
   
@@ -93,12 +92,12 @@ public class MeshFaceTranscription extends Face implements MeshElementTranscript
   }
 
   @Override
-  public EntityBlock getBlock() {
+  public GmshEntityBlock getBlock() {
     return this.block;
   }
 
   @Override
-  public void setBlock(EntityBlock block) {
+  public void setBlock(GmshEntityBlock block) {
     this.block = block;
     
   }

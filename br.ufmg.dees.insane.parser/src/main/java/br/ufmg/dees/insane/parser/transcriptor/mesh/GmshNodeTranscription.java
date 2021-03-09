@@ -7,7 +7,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
  * @author Rafael Bayao
  * @since 23/11/2020
  */
-public class MeshNodeTranscription extends Vertex implements MeshElementTranscription{
+public class GmshNodeTranscription extends Vertex implements GmshElementTranscription{
   
   /**
    * 
@@ -18,7 +18,7 @@ public class MeshNodeTranscription extends Vertex implements MeshElementTranscri
   private double z;
   
   protected Object idGmsh;
-  private EntityBlock block;
+  private GmshEntityBlock block;
   
   /**
    * The constructor of this class.
@@ -27,7 +27,7 @@ public class MeshNodeTranscription extends Vertex implements MeshElementTranscri
    * @param y y
    * @param z z
    */
-  public MeshNodeTranscription(int id, double x, double y, double z) {
+  public GmshNodeTranscription(int id, double x, double y, double z) {
     super(Integer.toString(id), null);
     this.setIdGmsh(Integer.valueOf(id));
     this.x = x;
@@ -41,13 +41,13 @@ public class MeshNodeTranscription extends Vertex implements MeshElementTranscri
    * @param blockDim blockDim
    * @param dimTag dimTag
    */
-  public MeshNodeTranscription(int id, EntityBlock block) {
+  public GmshNodeTranscription(int id, GmshEntityBlock block) {
     super(Integer.toString(id), null);
     this.setIdGmsh(Integer.valueOf(id));
     this.setBlock(block);
   }
 
-  public MeshNodeTranscription() {
+  public GmshNodeTranscription() {
     // TODO Auto-generated constructor stub
   }
 
@@ -99,14 +99,14 @@ public class MeshNodeTranscription extends Vertex implements MeshElementTranscri
     this.z = z;
   }
   
-  public EntityBlock getBlock() {
+  public GmshEntityBlock getBlock() {
     return block;
   }
 
   /**
    * @param block the block to set
    */
-  public void setBlock(EntityBlock block) {
+  public void setBlock(GmshEntityBlock block) {
     this.block = block;
   }
 
@@ -159,7 +159,7 @@ public class MeshNodeTranscription extends Vertex implements MeshElementTranscri
     } else if (obj == null || getClass() != obj.getClass()) {
       return false;
     } else {
-      return this.getIdGmsh().equals(((MeshElementTranscription) obj).getIdGmsh());
+      return this.getIdGmsh().equals(((GmshElementTranscription) obj).getIdGmsh());
     }
   }
   
