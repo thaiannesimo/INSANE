@@ -79,8 +79,7 @@ public class MlfoCmTensorialDamageFilterRotationalSmearedCracking extends MlfoCm
   @Override
   public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     IVector e = new IVector(el);
-
-    cv.put("Material", mat); // to put this key inside the HashMap
+    
     IMatrix aux = am.getActiveInternalVariablesTensor(e);
     aux.trim(2, 2);
     IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
@@ -149,7 +148,6 @@ public class MlfoCmTensorialDamageFilterRotationalSmearedCracking extends MlfoCm
       } else {
         cv.put(MlfoCmRotationalScPlaneStressFilter.KAPPA_1, preMaxStrain);
       }
-
     } else {
       if (Math.abs(preMaxStrain) <= Math.abs(curEqvS)) {
         cv.put(MlfoCmRotationalScPlaneStressFilter.KAPPA_1, curEqvS);
@@ -338,6 +336,8 @@ public class MlfoCmTensorialDamageFilterRotationalSmearedCracking extends MlfoCm
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    cv.put("Material", mat); // to put this key inside the HashMap
+    
     cv.put(MlfoCmRotationalScPlaneStressFilter.W_1, 0.0);
     cv.put(MlfoCmRotationalScPlaneStressFilter.DW_1, 0.0);
     cv.put(MlfoCmRotationalScPlaneStressFilter.W_2, 0.0);

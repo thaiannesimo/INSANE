@@ -52,7 +52,7 @@ public abstract class MlfoCmTensorialDamageFilter extends MlfConstitutiveModelFi
     secantTensor = secantTensor.ijmndotklmn(damageEffectTensor); 
     if (mat instanceof FractureMechanicsBasedMaterials) {
       double g0 = mat.getShearModulus();
-      double betha = ((FractureMechanicsBasedMaterials) mat).getMaterialValues("Bth");
+      double betha = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.BTH);
       double aux = betha * g0;
       if (secantTensor.getValue(1, 2, 1, 2) < aux) {
         secantTensor.setValue(1, 2, 1, 2, aux);
@@ -72,8 +72,6 @@ public abstract class MlfoCmTensorialDamageFilter extends MlfConstitutiveModelFi
    * @return directionRateChangeStiffness.
    */
   public Tensor directionRateChangeStiffness(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    
-    
     Tensor directionRateChangeStiffness = new Tensor(5);
     Tensor derivedDamageEffectTensor = this.getDamageEffect().getDerivedDamageEffectTensor(cv); 
     Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv); 
@@ -99,15 +97,15 @@ public abstract class MlfoCmTensorialDamageFilter extends MlfConstitutiveModelFi
     //strain direction = m = M*strains
   }
   
-  /** Método para criar instancia de um modelo constitutivo baseado em tensores de efeito de dano.
-   * @param tipo1 string tipo de modelo constitutivo
-   * @return cm modelo constitutivo
-   */
-  public static MlfoCmTensorialDamageFilter createInstance(String tipo1) {
-    MlfoCmTensorialDamageFilter cm = null;
-    if (tipo1.equals("SCM")) {
-      cm = new MlfoCmTensorialDamageFilterSmearedCracking();
-    }
-    return cm;
-  }
+//  /** Método para criar instancia de um modelo constitutivo baseado em tensores de efeito de dano.
+//   * @param tipo1 string tipo de modelo constitutivo
+//   * @return cm modelo constitutivo
+//   */
+//  public static MlfoCmTensorialDamageFilter createInstance(String tipo1) {
+//    MlfoCmTensorialDamageFilter cm = null;
+//    if (tipo1.equals("SCM")) {
+//      cm = new MlfoCmTensorialDamageFilterSmearedCracking();
+//    }
+//    return cm;
+//  }
 }

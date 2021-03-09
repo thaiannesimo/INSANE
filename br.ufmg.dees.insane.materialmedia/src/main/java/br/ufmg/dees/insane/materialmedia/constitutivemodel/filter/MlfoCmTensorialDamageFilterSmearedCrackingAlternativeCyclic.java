@@ -22,13 +22,11 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic extends
   /** Constructs this Constitutive Model. */
   public MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic() {
     this.setSymmetrized(false); //this is the correct
-    //this.setSymmetrized(true); //testing
     //asymmetric model
   }
   
   @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) { 
-    
     Tensor secantTensor = new Tensor(4);
 
     Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv); 
@@ -36,18 +34,22 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic extends
     secantTensor = damageEffectTensor.ijmndotmnkl(constitutiveMatrix); 
     if (mat instanceof FractureMechanicsBasedMaterials) {
       double g0 = mat.getShearModulus();
-      double betha = ((FractureMechanicsBasedMaterials) mat).getMaterialValues("Bth");
+      double betha = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.BTH);
       double aux = betha * g0;
+      // ist's not correct!
+      // should be E1212 = G/4
+      //           E1221 = G/4
+      //           E2121 = G/4
+      //           E2112 = G/4
+      // Tau_12 = E1212*e12 + E1221*e21 + E2121*e21 + E2112*e12
+      // The analysis model should be changed too.
       if (secantTensor.getValue(1, 2, 1, 2) < aux) {
         secantTensor.setValue(1, 2, 1, 2, aux);
         secantTensor.setValue(1, 2, 2, 1, aux);
         secantTensor.setValue(2, 1, 1, 2, aux);
         secantTensor.setValue(2, 1, 2, 1, aux);
-
       }
-
     }
-
     return secantTensor;
   }
   
@@ -58,13 +60,11 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic extends
    * @return directionRateChangeStiffness.
    */
   public Tensor directionRateChangeStiffness(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    
     Tensor directionRateChangeStiffness = new Tensor(5);
     Tensor derivedDamageEffectTensor = this.getDamageEffect().getDerivedDamageEffectTensor(cv);
     Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
          
     directionRateChangeStiffness = derivedDamageEffectTensor.ijkpqdotpqlm(constitutiveMatrix);
-
     
     return directionRateChangeStiffness;
   }
