@@ -1088,7 +1088,7 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingCyclic extends MlfoCmTens
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-        
+    cv.put("Material", mat); // to put this key inside the HashMap
     cv.put(MlfoCmFixedScPlaneStressFilter.W_1, 0.0);
     cv.put(MlfoCmFixedScPlaneStressFilter.DW_1, 0.0);
     cv.put(MlfoCmFixedScPlaneStressFilter.W_2, 0.0);
