@@ -13620,17 +13620,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         
                         IVector intvar = new IVector(3);
 
-                        if (elm.getConstitutiveModel().getLabel().equals("NeuralNetworkConstitutiveModel")) {
+                       // if (elm.getConstitutiveModel().getLabel().equals("NeuralNetworkConstitutiveModel")) {
 
-                          intvar.setElement(0, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR)).getElement(0));
-                          intvar.setElement(1, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR)).getElement(1));
-                          intvar.setElement(2, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR)).getElement(2));
+                        //  intvar.setElement(0, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR)).getElement(0));
+                       //   intvar.setElement(1, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR)).getElement(1));
+                         // intvar.setElement(2, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR)).getElement(2));
                         
-                        } else {
+                      //  } else {
                           
                           intvar = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
                         
-                        }
+                       // }
 
                         if (elm instanceof CompositeElement) {
                           for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
@@ -13663,17 +13663,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         
                         IVector dualIntVar = new IVector(3);
 
-                        if (elm.getConstitutiveModel().getLabel().equals("NeuralNetworkConstitutiveModel")) {
+                        //if (elm.getConstitutiveModel().getLabel().equals("NeuralNetworkConstitutiveModel")) {
 
-                          dualIntVar.setElement(0, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR)).getElement(0));
-                          dualIntVar.setElement(1, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR)).getElement(1));
-                          dualIntVar.setElement(2, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR)).getElement(2));
+                        //  dualIntVar.setElement(0, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR)).getElement(0));
+                        //  dualIntVar.setElement(1, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR)).getElement(1));
+                         // dualIntVar.setElement(2, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR)).getElement(2));
                         
-                        } else {
+                      //  } else {
                           
                           dualIntVar = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);                      
                         
-                        }
+                      //  }
                         
                         if (elm instanceof CompositeElement) {
 

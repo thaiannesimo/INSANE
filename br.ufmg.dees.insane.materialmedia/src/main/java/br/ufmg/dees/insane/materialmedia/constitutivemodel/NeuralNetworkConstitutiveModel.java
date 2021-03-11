@@ -144,7 +144,7 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
           } else if (i != j) {
 
-            cj.setElement(j, 0 * dStrains.getElement(j));
+            cj.setElement(j, Math.abs(0 * dStrains.getElement(j)));
 
           }
 
@@ -228,7 +228,7 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
           } else if (i != j) {
 
-            cj.setElement(j, 0 * dStrains.getElement(j));
+            cj.setElement(j, Math.abs(0 * dStrains.getElement(j)));
 
           }
 
