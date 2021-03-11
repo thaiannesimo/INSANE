@@ -56,7 +56,10 @@ public class PhaseFieldPhysicallyNonLinearSmoothedPim extends PhysicallyNonlinea
     IMatrix shapefunction = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS); 
     
     //The smoothed internal variables operator
-    IMatrix smoothedB = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
+    //IMatrix smoothedB = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
+    
+    //The smoothed shape functions associated to the central degeneration (evaluated for the general support domain)
+    IMatrix smoothedShapeFunctions = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES);
     
     /*
      * The cartesian coordinates of the nodes of this support domain 
@@ -65,7 +68,7 @@ public class PhaseFieldPhysicallyNonLinearSmoothedPim extends PhysicallyNonlinea
 
     //The internal variables operator
     AnalysisModel analysisModel = generalSd.getAnalysisModel();
-    IMatrix matrixB = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getSmoothedMeshfreeAdditionalInternalVariablesOperator(shapefunction, smoothedB, 
+    IMatrix matrixB = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getSmoothedMeshfreeAdditionalInternalVariablesOperator(shapefunction, smoothedShapeFunctions, 
         cartesianNodalCoordsMatrix);
 
     //The constitutive matrix
@@ -123,7 +126,10 @@ public class PhaseFieldPhysicallyNonLinearSmoothedPim extends PhysicallyNonlinea
     IMatrix shape = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS); 
     
     //The smoothed internal variables operator
-    IMatrix smoothedB = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
+    //IMatrix smoothedB = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
+    
+    //The smoothed shape functions associated to the central degeneration (evaluated for the general support domain)
+    IMatrix smoothedShapeFunctions = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES);
     
     //The matrix of nodal coordinates
     IMatrix coords = generalSd.getLocalCartesianNodalCoordsMatrix();
@@ -136,7 +142,7 @@ public class PhaseFieldPhysicallyNonLinearSmoothedPim extends PhysicallyNonlinea
     //IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(shape, intCell.getGlobalCartesianVerticesCoordsMatrix());
     
     //Mounting the internal variables operator    
-    IMatrix matrixBred = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getSmoothedMeshfreeReduccedAdditionalInternalVariablesOperator(smoothedB, coords);
+    IMatrix matrixBred = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getSmoothedMeshfreeReduccedAdditionalInternalVariablesOperator(smoothedShapeFunctions, coords);
     
     EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
     GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
@@ -187,14 +193,17 @@ public class PhaseFieldPhysicallyNonLinearSmoothedPim extends PhysicallyNonlinea
     IMatrix shape = (IMatrix) sd.getDegeneration().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
     
     //The smoothed internal variables operator
-    IMatrix smoothedB = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
+    //IMatrix smoothedB = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
+    
+    //The smoothed shape functions associated to the central degeneration (evaluated for the general support domain)
+    IMatrix smoothedShapeFunctions = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES);
     
     //The matrix of nodal coordinates
     IMatrix coords = sd.getLocalCartesianNodalCoordsMatrix();
     
     //Mounting the internal variables operator
     AnalysisModel analysisModel = sd.getAnalysisModel();
-    IMatrix matrixB = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getSmoothedMeshfreeAdditionalInternalVariablesOperator(shape, smoothedB, coords);
+    IMatrix matrixB = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getSmoothedMeshfreeAdditionalInternalVariablesOperator(shape, smoothedShapeFunctions, coords);
     //matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
   
     //The nodal displacements vector 

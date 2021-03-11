@@ -179,6 +179,18 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 				}					
 				degeneration.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, expandedShapes);
 			}
+			
+			/*
+       * Computing the shape functions evaluated at the centre of the 
+       * smoothing domain.
+       */
+      //Degeneration degeneration = ((SmoothingDomain) integrationDomain).getDg();
+      //IMatrix centralShape = shapeFunction.getShapeFunction(
+         // degeneration.getRepresentation().getCartesianCoords(), 
+          //((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
+
+      //degeneration.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, centralShape);
+      
 		}
 
 		///////////////////////////////////////////////////////

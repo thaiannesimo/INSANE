@@ -157,8 +157,8 @@ public class PlaneStrainPhaseFieldStaggeredSolverMeshfree extends PlaneStrainMes
     // [ ni,y]
     for (int i = 0; i < columns; i++) {
       b.setElement(0, i, shape.getElement(0, i));
-      b.setElement(1, i, dg.getElement(0, 2 * i));
-      b.setElement(2, i, dg.getElement(1, 2 * i + 1));
+      b.setElement(1, i, dg.getElement(0, i));
+      b.setElement(2, i, dg.getElement(1, i));
     }
     
     return b;
@@ -168,7 +168,7 @@ public class PlaneStrainPhaseFieldStaggeredSolverMeshfree extends PlaneStrainMes
   public IMatrix getSmoothedMeshfreeReduccedAdditionalInternalVariablesOperator(IMatrix dg, IMatrix coords) {
     
     // Size
-    int columns = dg.getNumCol() / 2;
+    int columns = dg.getNumCol();
 
     // Initialization of the internal variables operator
     IMatrix b = new IMatrix(2, columns);
@@ -176,8 +176,8 @@ public class PlaneStrainPhaseFieldStaggeredSolverMeshfree extends PlaneStrainMes
     // [ ni,x]
     // [ ni,y]
     for (int i = 0; i < columns; i++) {
-      b.setElement(0, i, dg.getElement(0, 2 * i));
-      b.setElement(1, i, dg.getElement(1, 2 * i + 1));
+      b.setElement(0, i, dg.getElement(0, i));
+      b.setElement(1, i, dg.getElement(1, i));
     }
     
     return b;
