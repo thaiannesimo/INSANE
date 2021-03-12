@@ -26,6 +26,16 @@
 
 package br.ufmg.dees.insane.model.femmodel.element;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.TreeSet;
+
+import javax.naming.OperationNotSupportedException;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -73,14 +83,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.TreeSet;
 
 /**
  * A class representing an element.
@@ -1810,7 +1812,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * 
    * @param listOfSegments segments
    */
-  public abstract void setListOfSegments(List<Segment> listOfSegments);
+  public void setListOfSegments(List<Segment> listOfSegments) throws OperationNotSupportedException{
+    new OperationNotSupportedException("Operation Not Supported");
+  }
 
   /**
    * Finds this cell's support domain given an ArrayList of mesh free nodes.

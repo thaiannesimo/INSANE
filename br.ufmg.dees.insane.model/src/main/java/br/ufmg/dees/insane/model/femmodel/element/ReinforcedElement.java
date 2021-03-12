@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.model.femmodel.element;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
@@ -52,16 +55,11 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.ListIterator;
 
 /**
  * A class representing a Composite elemente with one layer.
- * @author Saulo Silvestre, Roque Pitangueira
- * @since January 2013
+ * @author Saulo Silvestre, Roque Pitangueira, Samuel Silva Penna
+ * @since January 2013, last modified March 2021
  */
 
 public class ReinforcedElement extends CompositeElement {
@@ -202,10 +200,6 @@ public class ReinforcedElement extends CompositeElement {
     return parentNaturalCoords;
   }
 
-  @Override
-  public void setListOfSegments(List<Segment> listOfSegments) {
-
-  }
 
   /**
    * Sets the bond analysis.

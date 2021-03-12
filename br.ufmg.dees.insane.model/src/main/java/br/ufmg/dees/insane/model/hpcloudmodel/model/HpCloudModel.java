@@ -63,6 +63,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 
+import javax.naming.OperationNotSupportedException;
+
 /**
  * Class representing a H-p Cloud model.
  * @author Hudson C. Reis Pereira, Fel�cio B. Barros, Roque Pitangueira
@@ -444,7 +446,12 @@ public class HpCloudModel extends MfreeModel {
       Element boundaryCell = jmr.next();
       boundaryCell.setMfreeShape(this.getMfreeShape());
       boundaryCell.setGlobalAnalysisModel(getGlobalAnalysisModel());
-      boundaryCell.setListOfSegments(listOfSegments);
+      try {
+        boundaryCell.setListOfSegments(listOfSegments);
+      } catch (OperationNotSupportedException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
       ((HpBarCell) boundaryCell).preInitDegenerations(); // 01/03/0215
       boundaryCell.setSupportDomain(boundaryCell.findCellSupportDomain(mfNodes, this.listOfSegments));
       boundaryCell.init();
@@ -454,7 +461,12 @@ public class HpCloudModel extends MfreeModel {
       Element boundaryCell = jmr.next();
       boundaryCell.setMfreeShape(this.getMfreeShape());
       boundaryCell.setGlobalAnalysisModel(getGlobalAnalysisModel());
-      boundaryCell.setListOfSegments(listOfSegments);
+      try {
+        boundaryCell.setListOfSegments(listOfSegments);
+      } catch (OperationNotSupportedException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
       ((HpBarCell) boundaryCell).preInitDegenerations(); // 01/03/0215
       boundaryCell.setSupportDomain(boundaryCell.findCellSupportDomain(mfNodes, this.listOfSegments));
       boundaryCell.init();

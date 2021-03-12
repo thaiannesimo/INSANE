@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichmen
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -1604,7 +1605,7 @@ public class CrackGrowthByGfem {
       crackIntegrationPoints.add(pdg);
     }
 
-    ((GFemElement) element).getCracksIntegrationPoints().put(label, crackIntegrationPoints);
+    ((GFemElementDiscreteCrack) element).getCracksIntegrationPoints().put(label, crackIntegrationPoints);
 
   }
 

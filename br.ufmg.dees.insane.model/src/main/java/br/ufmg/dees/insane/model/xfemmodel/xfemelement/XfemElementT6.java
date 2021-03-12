@@ -384,9 +384,4 @@ public class XfemElementT6 extends XfemTriangular {
     return false;
   }
 
-  @Override
-  public void setListOfSegments(List<Segment> listOfSegments) {
-    // TODO Auto-generated method stub
-  }
-
 }

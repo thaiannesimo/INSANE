@@ -99,6 +99,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModelDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
@@ -1328,18 +1329,18 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         IPoint3d secondPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap().get(super.getDiscontinuitiesKeys().get(i))).get(1).getCoords();
         String label = super.getDiscontinuitiesKeys().get(i);
 
-        if (((GFemModel) model).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
-          ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
-        } else if (((GFemModel) model).getDiscontinuityType().equals("crackGrowthByGFEM")) {
-          ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
+        if (((GFemModelDiscreteCrack) model).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
+          ((GFemModelDiscreteCrack) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
+        } else if (((GFemModelDiscreteCrack) model).getDiscontinuityType().equals("crackGrowthByGFEM")) {
+          ((GFemModelDiscreteCrack) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
         }
 
       }
     }
 
     if (withCrackPropagation) {
-      ((GFemModel) model).setWithCrackPropagation(true);
-      ((GFemModel) model).setOnlyOneCrack(onlyOneCrack);
+      ((GFemModelDiscreteCrack) model).setWithCrackPropagation(true);
+      ((GFemModelDiscreteCrack) model).setOnlyOneCrack(onlyOneCrack);
     }
 
     return model;

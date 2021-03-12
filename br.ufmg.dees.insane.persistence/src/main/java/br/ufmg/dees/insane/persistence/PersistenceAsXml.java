@@ -26,6 +26,40 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -240,7 +274,9 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentM
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModelDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -374,41 +410,6 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.OMXMLBuilderFactory;
-import org.apache.axiom.om.OMXMLParserWrapper;
-
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
@@ -1948,6 +1949,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new XFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModel")) {
           model = new GFemModel();
+        }else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModelDiscreteCrack")) {
+          model = new GFemModelDiscreteCrack();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
           model = new BemModel();
         } else {
@@ -8184,13 +8187,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               } // end of Read "<SecondPoint ...>"
 
               if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
-                ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
-                ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
-                ((GFemElement) this.element).setDiscontinuityType(DiscontinuityType);
+                ((GFemModelDiscreteCrack) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
+                ((GFemModelDiscreteCrack) model).setDiscontinuityType(DiscontinuityType);
+                ((GFemElementDiscreteCrack) this.element).setDiscontinuityType(DiscontinuityType);
               } else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
-                ((GFemModel) model).getDiscontinuities1().add(new CrackGrowthByGfem(firstPoint, secondPoint, label, model, this.qCrack, this.lambda, this.theta0));
-                ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
-                ((GFemElement) this.element).setDiscontinuityType(DiscontinuityType);
+                ((GFemModelDiscreteCrack) model).getDiscontinuities1().add(new CrackGrowthByGfem(firstPoint, secondPoint, label, model, this.qCrack, this.lambda, this.theta0));
+                ((GFemModelDiscreteCrack) model).setDiscontinuityType(DiscontinuityType);
+                ((GFemElementDiscreteCrack) this.element).setDiscontinuityType(DiscontinuityType);
 
               }
             }
@@ -8223,13 +8226,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       OMElement isWithCrackPropagationElement = modelElement.getFirstChildWithName(new QName(ns, "IsWithCrackPropagation"));
       if (!(isWithCrackPropagationElement == null)) {
         isWithCrackPropagation = (isWithCrackPropagationElement.getAttributeValue(new QName(null, "boolean"))).trim();
-        ((GFemModel) model).setWithCrackPropagation(Boolean.parseBoolean(isWithCrackPropagation));
+        ((GFemModelDiscreteCrack) model).setWithCrackPropagation(Boolean.parseBoolean(isWithCrackPropagation));
 
         // Read "<OnlyOneCrack ...>"
         OMElement xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "OnlyOneCrack"));
         if (!(xmlElement == null)) {
           onlyOneCrack = xmlElement.getText().trim();
-          ((GFemModel) model).setOnlyOneCrack(Boolean.parseBoolean(onlyOneCrack));
+          ((GFemModelDiscreteCrack) model).setOnlyOneCrack(Boolean.parseBoolean(onlyOneCrack));
         } // end of if (!(element==null))
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
@@ -8448,11 +8451,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
     fillFileFromElementsInputData();
 
-    if (model instanceof GFemModel) {
-      if (((GFemModel) model).getDiscontinuities().size() != 0) {
+    if (model instanceof GFemModelDiscreteCrack) {
+      if (((GFemModelDiscreteCrack) model).getDiscontinuities().size() != 0) {
         fillFileFromDiscontinuitiesByGfemInputData();
       }
-      if (((GFemModel) model).isWithCrackPropagation()) {
+      if (((GFemModelDiscreteCrack) model).isWithCrackPropagation()) {
         fillFileFromIsWithCrackPropagation();
       }
     }
@@ -8483,11 +8486,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     fillFileFromElementsOutputData();
 
-    if (model instanceof GFemModel) {
-      if (((GFemModel) model).getDiscontinuities().size() != 0) {
+    if (model instanceof GFemModelDiscreteCrack) {
+      if (((GFemModelDiscreteCrack) model).getDiscontinuities().size() != 0) {
         fillFileFromDiscontinuitiesByGfemOutputData();
       }
-      if (((GFemModel) model).isWithCrackPropagation()) {
+      if (((GFemModelDiscreteCrack) model).isWithCrackPropagation()) {
         fillFileFromIsWithCrackPropagation();
       }
     }
@@ -11530,7 +11533,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmModel.addChild(elmDiscontinuityList);
 
         // Creating DOM elements "Discontinuity"
-        ListIterator<DiscontinuityByGfem> discontinuities = ((GFemModel) model).getDiscontinuities().listIterator();
+        ListIterator<DiscontinuityByGfem> discontinuities = ((GFemModelDiscreteCrack) model).getDiscontinuities().listIterator();
         while (discontinuities.hasNext()) {
           discontinuity = discontinuities.next();
           // Creating element "Discontinuity"
@@ -11575,7 +11578,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmModel.addChild(elmDiscontinuityList);
 
         // Creating DOM elements "Discontinuity"
-        ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuities1().listIterator();
+        ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModelDiscreteCrack) model).getDiscontinuities1().listIterator();
         while (discontinuities.hasNext()) {
           discontinuity = discontinuities.next();
           // Creating element "Discontinuity"
@@ -11641,7 +11644,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmModel.addChild(elmDiscontinuityList);
 
         // Creating DOM elements "Discontinuity"
-        ListIterator<DiscontinuityByGfem> discontinuities = ((GFemModel) model).getDiscontinuities().listIterator();
+        ListIterator<DiscontinuityByGfem> discontinuities = ((GFemModelDiscreteCrack) model).getDiscontinuities().listIterator();
         ArrayList<IPoint3d> allPoints;
         while (discontinuities.hasNext()) {
           discontinuity = discontinuities.next();
@@ -11703,7 +11706,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmModel.addChild(elmDiscontinuityList);
 
         // Creating DOM elements "Discontinuity"
-        ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuities1().listIterator();
+        ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModelDiscreteCrack) model).getDiscontinuities1().listIterator();
         ArrayList<IPoint3d> allPoints;
         while (discontinuities.hasNext()) {
           discontinuity = discontinuities.next();
@@ -11770,11 +11773,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     try {
       // Creating element "IsWithCrackPropagation"
       OMElement elmIsWithCrackPropagation = fac.createOMElement("IsWithCrackPropagation", omNs);
-      elmIsWithCrackPropagation.addAttribute("boolean", "" + String.valueOf(((GFemModel) model).isWithCrackPropagation()), null);
+      elmIsWithCrackPropagation.addAttribute("boolean", "" + String.valueOf(((GFemModelDiscreteCrack) model).isWithCrackPropagation()), null);
 
       // Creating element "OnlyOneCrack"
       OMElement elmOnlyOneCrack = fac.createOMElement("OnlyOneCrack", omNs);
-      elmOnlyOneCrack.addChild(fac.createOMText(String.valueOf(((GFemModel) model).isOnlyOneCrack())));
+      elmOnlyOneCrack.addChild(fac.createOMText(String.valueOf(((GFemModelDiscreteCrack) model).isOnlyOneCrack())));
       elmIsWithCrackPropagation.addChild(elmOnlyOneCrack);
 
       elmModel.addChild(elmIsWithCrackPropagation);

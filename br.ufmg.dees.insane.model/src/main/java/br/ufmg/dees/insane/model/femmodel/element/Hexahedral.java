@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.femmodel.element;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
@@ -42,16 +44,12 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
-import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * A class representing a hexahedral parametric element.
- * @author Marcelo Lucas, Roque Pitangueira, Anderson Renato Vobornik Wolenski
+ * @author Marcelo Lucas, Roque Pitangueira, Anderson Renato Vobornik Wolenski, Samuel Silva Penna
  * @since September 2004
- * @version 18/09/2012, last modified September 2012
+ * @version 18/09/2012, last modified March
  */
 public class Hexahedral extends ParametricElement {
 
@@ -174,9 +172,5 @@ public class Hexahedral extends ParametricElement {
     return false;
   }
 
-  @Override
-  public void setListOfSegments(List<Segment> listOfSegments) {
-    // TODO Auto-generated method stub
-  }
 
 }

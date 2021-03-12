@@ -90,6 +90,7 @@ public class FemModel extends Model implements java.io.Serializable {
     }
   }
 
+  @SuppressWarnings("deprecation")
   @Override
   public void update() throws Exception {
     this.setChanged();

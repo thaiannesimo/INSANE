@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.femmodel.element;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Plane;
@@ -51,16 +53,12 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
-import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * A class representing a triangular parametric element.
- * @author Marcelo Lucas, Roque Pitangueira, Anderson Renato Vobornik Wolenski
+ * @author Marcelo Lucas, Roque Pitangueira, Anderson Renato Vobornik Wolenski, Samuel Silva Penna
  * @since June 2004
- * @version 18/09/2012, last modified September 2012
+ * @version 18/09/2012, last modified March 2021
  */
 public class Triangular extends ParametricElement {
 
@@ -221,11 +219,6 @@ public class Triangular extends ParametricElement {
       return true;
     }
     return false;
-  }
-
-  @Override
-  public void setListOfSegments(List<Segment> listOfSegments) {
-    // TODO Auto-generated method stub
   }
 
 }

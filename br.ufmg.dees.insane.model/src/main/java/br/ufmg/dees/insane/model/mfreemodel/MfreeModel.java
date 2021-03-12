@@ -26,6 +26,14 @@
 
 package br.ufmg.dees.insane.model.mfreemodel;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+
+import javax.naming.OperationNotSupportedException;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -54,12 +62,6 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
 
 /**
  * A class representing a Mesh Free model.
@@ -750,7 +752,11 @@ public class MfreeModel extends FemModel {
       Element boundaryCell = jmr.next();
       boundaryCell.setMfreeShape(this.getMfreeShape());
       boundaryCell.setGlobalAnalysisModel(getGlobalAnalysisModel());
-      boundaryCell.setListOfSegments(listOfSegments);
+      try {
+        boundaryCell.setListOfSegments(listOfSegments);
+      } catch (OperationNotSupportedException e) {
+        e.printStackTrace();
+      }
       ((BarCell) boundaryCell).preInitDegenerations();
       boundaryCell.setSupportDomain(boundaryCell.findCellSupportDomain(mfNodes, this.listOfSegments));
       boundaryCell.init();
@@ -760,7 +766,11 @@ public class MfreeModel extends FemModel {
       Element boundaryCell = jmr.next();
       boundaryCell.setMfreeShape(this.getMfreeShape());
       boundaryCell.setGlobalAnalysisModel(getGlobalAnalysisModel());
-      boundaryCell.setListOfSegments(listOfSegments);
+      try {
+        boundaryCell.setListOfSegments(listOfSegments);
+      } catch (OperationNotSupportedException e) {
+        e.printStackTrace();
+      }
       ((BarCell) boundaryCell).preInitDegenerations();
       boundaryCell.setSupportDomain(boundaryCell.findCellSupportDomain(mfNodes, this.listOfSegments));
       boundaryCell.init();

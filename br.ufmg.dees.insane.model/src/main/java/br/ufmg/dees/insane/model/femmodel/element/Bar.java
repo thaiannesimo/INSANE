@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.femmodel.element;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.ContactLinePlane;
 import br.ufmg.dees.insane.analysismodel.ContactLineSolid;
@@ -44,15 +46,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
-import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * A class representing a bar parametric element.
- * @author Marcelo Lucas, Roque Pitangueira
- * @since September 2004
+ * @author Marcelo Lucas, Roque Pitangueira, Samuel Silva Penna
+ * @since September 2004, last modified March 2021 
  */
 
 public class Bar extends ParametricElement {
@@ -224,11 +222,6 @@ public class Bar extends ParametricElement {
     IVector displ = new IVector(this.getStateVariables());
     IVector res = (matrixB.mul(t.mul(displ)));
     return res;
-  }
-
-  @Override
-  public void setListOfSegments(List<Segment> listOfSegments) {
-    // TODO Auto-generated method stub
   }
 
 }

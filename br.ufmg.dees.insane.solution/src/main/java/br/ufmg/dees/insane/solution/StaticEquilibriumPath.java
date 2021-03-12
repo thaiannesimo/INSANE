@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModelDiscreteCrack;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -138,7 +139,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
         this.step.setConstantLoad(this.getAssembler().setConstantLoad());
       } else if (step.getAssembler() instanceof GFemAssembler) {
-        if (((GFemModel) step.getAssembler().getModel()).isWithCrackPropagation()) {
+        if (((GFemModelDiscreteCrack) step.getAssembler().getModel()).isWithCrackPropagation()) {
           this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
           this.step.setConstantLoad(this.getAssembler().setConstantLoad());
         }

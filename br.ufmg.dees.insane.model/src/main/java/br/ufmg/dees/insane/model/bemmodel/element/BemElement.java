@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.model.bemmodel.element;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.BemPlateReissnerMindlin;
@@ -63,12 +67,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
-import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.ListIterator;
 
 /**
  * A class representing a BEM elements (Domain or boundary).
@@ -1799,12 +1797,6 @@ public class BemElement extends ParametricElement {
   public boolean isCombinable(AnalysisModel a) {
     // TODO Auto-generated method stub
     return false;
-  }
-
-  @Override
-  public void setListOfSegments(List<Segment> listOfSegments) {
-    // TODO Auto-generated method stub
-
   }
 
 }

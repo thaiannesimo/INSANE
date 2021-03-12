@@ -47,6 +47,10 @@ public abstract class ModelDataManager {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
+  public void update()throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }  
+  
   /**
    * Returns the model.
    * @return the model

@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.femmodel.element;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation2D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -34,15 +36,11 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
-import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * A class representing a thin plate element. (Used in analysis with analytical integration)
  * @author Samir Silva, Roque Pitangueira, Samuel Silva Penna
- * @since 13/09/2006, last modified 24/08/2012
+ * @since 13/09/2006, last modified March 2021
  */
 public class ThinPlateElementQuadrilateral extends ThinPlateElement {
 
@@ -97,9 +95,6 @@ public class ThinPlateElementQuadrilateral extends ThinPlateElement {
     return values;
   }
 
-  @Override
-  public void setListOfSegments(List<Segment> listOfSegments) {
-    // TODO Auto-generated method stub
-  }
+
 
 }

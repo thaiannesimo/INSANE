@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CrackingConstModel;
@@ -43,7 +47,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -54,10 +58,6 @@ import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.ListIterator;
 
 /**
  * A class representing a discontinuity by GFEM.
@@ -1450,7 +1450,7 @@ public class DiscontinuityByGfem {
       crackIntegrationPoints.add(pdg);
     }
 
-    ((GFemElement) element).getCracksIntegrationPoints().put(label, crackIntegrationPoints);
+    ((GFemElementDiscreteCrack) element).getCracksIntegrationPoints().put(label, crackIntegrationPoints);
 
   }
 

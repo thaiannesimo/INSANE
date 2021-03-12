@@ -26,22 +26,20 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.model;
 
-import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.util.values.ValueCombination;
-
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.util.values.ValueCombination;
+
 /**
  * Class representing a GFEM model.
- * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira, Samuel Silva Penna
  * @since March 2011
+ * @version March 2021
  */
 public class GFemModel extends FemModel {
 
@@ -61,25 +59,6 @@ public class GFemModel extends FemModel {
 
   /** This FemModel's restraints list. */
   private final ArrayList<FemValues> restraints = new ArrayList<FemValues>();
-
-  /** This FemModel's discontinuity by GFEM list. */
-  private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
-  private final ArrayList<CrackGrowthByGfem> discontinuities1 = new ArrayList<CrackGrowthByGfem>();
-
-  /** DiscontinuityType. */
-  private String discontinuityType;
-  GFemElement element;
-
-  /**
-   * Variable that sets if nucleation phenomena, introduction and propagation of cracks must be evaluated during the
-   * analysis.
-   */
-  private boolean withCrackPropagation = false;
-
-  /**
-   * Variable that sets, in the case of nucleation and crack propagation, if only one crack will be nucleated.
-   */
-  private boolean onlyOneCrack = false;
 
   /**
    * getEnrichList.
@@ -145,7 +124,6 @@ public class GFemModel extends FemModel {
   @Override
   public void init() {
     this.initKeys();
-
     ListIterator<Element> j = this.getElementsList().listIterator();
     while (j.hasNext()) {
       Element elem = j.next();
@@ -157,14 +135,6 @@ public class GFemModel extends FemModel {
   @Override
   public void update() throws Exception {
     super.update();
-    if (withCrackPropagation) {
-      this.evaluateCracksPropagation();
-      if (!onlyOneCrack) {
-        this.evaluateCracksNucleation();
-      } else if (this.discontinuities.size() == 0) {
-        this.evaluateCracksNucleation();
-      }
-    }
   }
 
   /**
@@ -311,101 +281,5 @@ public class GFemModel extends FemModel {
     this.penaltyParameter = penaltyParameter;
   }
 
-  // public AnalysisModel getAnalysisModel(String a) {
-  // AnalysisModel am;
-  // ListIterator<AnalysisModel> ams =
-  // super.getAnalysisModelsList().listIterator();
-  // while (ams.hasNext()) {
-  // am = ams.next();
-  // if (am.getLabel().equals(a)) {
-  // return (am);
-  // }
-  // }
-  // return (null);
-  // }
-
-  /**
-   * Returns the discontinuities.
-   * @return the discontinuities
-   */
-  public ArrayList<DiscontinuityByGfem> getDiscontinuities() {
-    return discontinuities;
-  }
-
-  /**
-   * Returns the discontinuities1.
-   * @return the discontinuities1
-   */
-  public ArrayList<CrackGrowthByGfem> getDiscontinuities1() {
-    return discontinuities1;
-  }
-
-  /**
-   * setWithCrackPropagation.
-   * @param withCrackPropagation the withCrackPropagation to set
-   */
-  public void setWithCrackPropagation(boolean withCrackPropagation) {
-    this.withCrackPropagation = withCrackPropagation;
-  }
-
-  /**
-   * isWithCrackPropagation.
-   * @return the withCrackPropagation
-   */
-  public boolean isWithCrackPropagation() {
-    return withCrackPropagation;
-  }
-
-  /**
-   * setOnlyOneCrack.
-   * @param onlyOneCrack the onlyOneCrack to set
-   */
-  public void setOnlyOneCrack(boolean onlyOneCrack) {
-    this.onlyOneCrack = onlyOneCrack;
-  }
-
-  /**
-   * isOnlyOneCrack.
-   * @return the onlyOneCrack
-   */
-  public boolean isOnlyOneCrack() {
-    return onlyOneCrack;
-  }
-
-  /**
-   * Method responsible for evaluating the cracks propagation.
-   */
-  private void evaluateCracksPropagation() {
-    for (int i = 0; i < discontinuities.size(); i++) {
-      discontinuities.get(i).update();
-    }
-  }
-
-  /**
-   * Method responsible for evaluating the cracks nucleation phenomenon.
-   */
-  private void evaluateCracksNucleation() {
-    ListIterator<Element> elements = this.getElementsList().listIterator();
-    while (elements.hasNext()) {
-      Element elm = elements.next();
-      if (!elm.isSplit()) {
-        if (elm.checksStrainLocalization()) {
-          this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm));
-          if (onlyOneCrack) {
-            break;
-          }
-        }
-      }
-    }
-  }
-
-  public String getDiscontinuityType() {
-    return discontinuityType;
-  }
-
-  public void setDiscontinuityType(String discontinuityType) {
-    this.discontinuityType = discontinuityType;
-    // this.element.setDiscontinuityType(discontinuityType);
-  }
-
+ 
 }

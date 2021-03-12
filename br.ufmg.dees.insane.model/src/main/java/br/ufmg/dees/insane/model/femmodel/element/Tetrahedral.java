@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.femmodel.element;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -36,15 +38,11 @@ import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.VolumeGaussPoint;
-import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * A class representing a tetrahedral parametric element.
- * @author Marcelo Lucas, Roque Pitangueira
- * @since June 2004
+ * @author Marcelo Lucas, Roque Pitangueira, Samuel Silva Penna
+ * @since June 2004, last modified March 2021
  */
 public class Tetrahedral extends ParametricElement {
 
@@ -113,9 +111,5 @@ public class Tetrahedral extends ParametricElement {
     return false;
   }
 
-  @Override
-  public void setListOfSegments(List<Segment> listOfSegments) {
-    // TODO Auto-generated method stub
-  }
 
 }
