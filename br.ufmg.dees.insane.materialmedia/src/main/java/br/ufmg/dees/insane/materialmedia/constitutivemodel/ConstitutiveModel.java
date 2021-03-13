@@ -87,6 +87,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropol
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarSimoJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedMazarsDoubleEqvStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedMazarsDruckerPrager;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmOliver;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmRmPlateSiDamageMazars;
@@ -543,6 +544,12 @@ public abstract class ConstitutiveModel {
       SlfiCmModifiedMazars filter = new SlfiCmModifiedMazars();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_Modified_MazarsDbEqvStrain")) {
+        cm = new UcmSingleLoadingFunction();
+        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Modified_MazarsDbEqvStrain");
+        SlfiCmModifiedMazarsDoubleEqvStrain filter = new SlfiCmModifiedMazarsDoubleEqvStrain();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      }
     if (constModel.equals("SLFICM_Micropolar_Mazars_A")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micropolar_Mazars_A");
