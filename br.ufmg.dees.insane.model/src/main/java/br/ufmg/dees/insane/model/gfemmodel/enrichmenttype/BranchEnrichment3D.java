@@ -375,6 +375,92 @@ public class BranchEnrichment3D extends EnrichmentType {
     
     return multipliers;
   }
+  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuity(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, double r) {
+    // TODO Auto-generated method stub
+    
+    //IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    //Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    //HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
+    
+    //double r = (double) rAndPhi.get("r");
+    
+    double b1 = 2.0 * Math.sqrt(r);
+    double b2 = 0.0;
+    double b3 = 0.0;
+    double b4 = 0.0;
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add(b1);
+    multipliersB1.add(b2);
+    multipliersB1.add(b3);
+    multipliersB1.add(b4);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add(b1);
+    multipliersB2.add(b2);
+    multipliersB2.add(b3);
+    multipliersB2.add(b4);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add(b1);
+    multipliersB3.add(b2);
+    multipliersB3.add(b3);
+    multipliersB3.add(b4);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
+  }
+  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuityTip(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, double r) {
+    // TODO Auto-generated method stub
+    
+    //IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    //Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    //HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
+    
+    //double r = (double) rAndPhi.get("r");
+    
+    double b1 = 0.0;
+    double b2 = 0.0;
+    double b3 = 0.0;
+    double b4 = 0.0;
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add(b1);
+    multipliersB1.add(b2);
+    multipliersB1.add(b3);
+    multipliersB1.add(b4);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add(b1);
+    multipliersB2.add(b2);
+    multipliersB2.add(b3);
+    multipliersB2.add(b4);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add(b1);
+    multipliersB3.add(b2);
+    multipliersB3.add(b3);
+    multipliersB3.add(b4);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
+  }
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getXDerivedEnrichmentMultipliers
@@ -743,6 +829,30 @@ public class BranchEnrichment3D extends EnrichmentType {
     
     return xDerivedMult;
   }
+  
+  /**
+   * Returns the x derived enrichment multipliers.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the x derived enrichment multipliers
+   */
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliersOnCohesiveSurfaceDiscontinuityTip(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+    ArrayList<Double> multipliersD1 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      multipliersD1.add(0.0);
+    }
+    
+    ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
+    xDerivedMult.add(multipliersD1);
+    xDerivedMult.add(multipliersD1);
+    xDerivedMult.add(multipliersD1);
+    
+    return xDerivedMult;
+  }
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getYDerivedEnrichmentMultipliers
@@ -869,6 +979,30 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     return yDerivedMult;
   }
+  
+  /**
+   * Returns the y derived enrichment multipliers.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the y derived enrichment multipliers
+   */
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliersOnCohesiveSurfaceDiscontinuityTip(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+    ArrayList<Double> multipliersD2 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      multipliersD2.add(0.0);
+    }
+    
+    ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
+    yDerivedMult.add(multipliersD2);
+    yDerivedMult.add(multipliersD2);
+    yDerivedMult.add(multipliersD2);
+    
+    return yDerivedMult;
+  }
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getZDerivedEnrichmentMultipliers
@@ -993,6 +1127,30 @@ public class BranchEnrichment3D extends EnrichmentType {
     zDerivedMult.add(multipliersD3);
     zDerivedMult.add(multipliersD3);
 
+    return zDerivedMult;
+  }
+  
+  /**
+   * Returns the z derived enrichment multipliers.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the z derived enrichment multipliers
+   */
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliersOnCohesiveSurfaceDiscontinuityTip(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+    ArrayList<Double> multipliersD3 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      multipliersD3.add(0.0);
+    }
+    
+    ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();
+    zDerivedMult.add(multipliersD3);
+    zDerivedMult.add(multipliersD3);
+    zDerivedMult.add(multipliersD3);
+    
     return zDerivedMult;
   }
 

@@ -687,6 +687,15 @@ public class GFemElement extends ParametricElement {
   public IVector getF() throws Exception {
     return this.getProblemDriver().getF(this);
   }
+  
+  /**
+   * Returns the cohesive vector F of this Element in the global coords.
+   * @return The cohesive vector F of this Element in the global coords.
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector getCohesiveF() throws Exception {
+    return this.getProblemDriver().getCohesiveF(this);
+  }
 
   /**
    * Returns the incremental form of matrix A of this Element in the global coords.
@@ -711,6 +720,15 @@ public class GFemElement extends ParametricElement {
    */
   public IMatrix getIncrementalC() throws Exception {
     return this.elm.getProblemDriver().getIncrementalC(this);
+  }
+  
+  /**
+   * Returns the cohesive incremental form of matrix C of this Element in the global coords.
+   * @return The cohesive incremental form of matrix C of this Element in the global coords.
+   * @throws Exception An Exception can be thrown
+   */
+  public IMatrix getCohesiveIncrementalC() throws Exception {
+    return this.elm.getProblemDriver().getCohesiveIncrementalC(this);
   }
 
   /**
@@ -1347,7 +1365,7 @@ public class GFemElement extends ParametricElement {
    * @param newCrackIPs the provided list of new crack integration points
    */
   public void addCohesiveCrackSurfaceIntegrationPoints(String key, List<Degeneration> newCrackIPs) {
-    if (this.cracksIntegrationPoints.containsKey(key)) {
+    /*if (this.cracksIntegrationPoints.containsKey(key)) {
       List<Degeneration> currentCrackIPs = this.cracksIntegrationPoints.get(key);
       List<Degeneration> updatedCrackIPs = new ArrayList<Degeneration>();
       updatedCrackIPs.addAll(currentCrackIPs);
@@ -1355,8 +1373,8 @@ public class GFemElement extends ParametricElement {
       this.cracksIntegrationPoints.replace(key, (ArrayList<Degeneration>) updatedCrackIPs);
     } else {
       this.cracksIntegrationPoints.put(key, (ArrayList<Degeneration>) newCrackIPs);
-    }
-    
+    }*/
+    this.cracksIntegrationPoints.put(key, (ArrayList<Degeneration>) newCrackIPs);
   }
   
   /**
@@ -1379,7 +1397,6 @@ public class GFemElement extends ParametricElement {
       continuousVariables.zero();
       discontinuousVariables.zero();
       int cont = 0;
-      int branchCounter = 0;
       for (int i = 0; i < this.getIncidence().size(); i++) {
         for (int j = 0; j < this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
           variables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
@@ -1388,18 +1405,41 @@ public class GFemElement extends ParametricElement {
             continuousVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
           } else if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
             discontinuousVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
-            if (dofLabel.startsWith("Branch")) {
-              branchCounter++;
-            }
           } 
           cont++;
         }
       }
-      if (branchCounter == 48) {
-        n.scale(r);
-        //System.out.println("Teste r");
-      }
       globalDisplacementJump = n.mul(discontinuousVariables);
+    }
+    return globalDisplacementJump;
+  }
+  
+  /**
+   * Computes the global displacement jump vector at provided point on surface discontinuity using the GXFEM approximation.
+   * The displacement jump is computed as the enriched part of displacement approximation. This method works only for discontinuities
+   * pertaining to the class SurfaceDiscontinuityByGfem.
+   * @param pointInLocalCoord The provided point on surface discontinuity (provided in local coordinates of this element).
+   * @param r the radius, in local system of the crack tip, measured from the provided point to the crack tip.
+   * @return The displacement jump vector at provided point.
+   */
+  public IVector getGlobalDisplacementJumpOnSurfaceDiscontinuity2(IPoint3d pointInLocalCoord, double r) {
+    IVector globalDisplacementJump = null;
+    if (this.getDiscontinuityType().equals("SurfaceDiscontinuityByGfem")) {
+      IMatrix shapeOnCrack = ((EnrichedShape3D) this.getShape()).getShapeFunctionOnSurfaceDiscontinuity(pointInLocalCoord.getCoords(), this, r);
+      IMatrix nOnCrack = this.getAnalysisModel().getStateVariablesOperator(null, shapeOnCrack, null);
+      IVector discontinuousVariables = new IVector(nOnCrack.getNumCol());
+      discontinuousVariables.zero();
+      int cont = 0;
+      for (int i = 0; i < this.getIncidence().size(); i++) {
+        for (int j = 0; j < this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
+          String dofLabel = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue(j);
+          if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
+            discontinuousVariables.setElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+          }
+          cont++;
+        }
+      }
+      globalDisplacementJump = nOnCrack.mul(discontinuousVariables); 
     }
     return globalDisplacementJump;
   }

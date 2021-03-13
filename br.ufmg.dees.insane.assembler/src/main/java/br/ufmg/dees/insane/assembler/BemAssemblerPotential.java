@@ -41,13 +41,14 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
 
 /**
  * A class representing an assembler for potential analysis with the BEM.
  * 
  * @author Rodrigo Peixoto
- * @since November 2016
+ * @since November 2016, last modified December 2020
  */
 public class BemAssemblerPotential extends BemAssembler {
   
@@ -628,7 +629,19 @@ public class BemAssemblerPotential extends BemAssembler {
   }
 
   @Override
-  public IVector getS() {
+  public List<IVector> getS() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IVector getCohesiveFp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IMatrix getCohesiveIncrementalCuu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }

@@ -1,6 +1,29 @@
-/**
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
  * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -34,7 +57,7 @@ import java.util.HashMap;
    https://doi.org/10.1016/j.compstruc.2014.01.029.
    (http://www.sciencedirect.com/science/article/pii/S0045794914000467)
  */
-public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
+public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
 
   private static final long serialVersionUID = 1L;
   
@@ -71,6 +94,11 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
    * The initial crack shear stiffness used in this constitutive model. Usually a multiple/fraction of shear modulus (G)
    */
   public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "dinit";
+  
+  /**
+   * The intermediate crack shear stiffness used in this constitutive model
+   */
+  public static final String INTERMEDIATE_CRACK_SHEAR_STIFFNESS = "dkappa1";
 
   /**
    * The default constructor of this class.
@@ -113,8 +141,9 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
     cv.put(CohesiveCrackConstitutiveModel3D.COHESIVE_CRACK_DISPLACEMENTS, new IVector(3));
     cv.put(CohesiveCrackConstitutiveModel3D.KAPPA, Double.valueOf(0));
     cv.put(CohesiveCrackConstitutiveModel3D.PROVIDED_KAPA, Double.valueOf(0));
-    cv.put(CohesiveCrackConstitutiveModel3D.PREVIOUS_KAPA, Double.valueOf(1.0e-15)); // -1.0e15
+    cv.put(CohesiveCrackConstitutiveModel3D.PREVIOUS_KAPA, Double.valueOf(0)); // -1.0e15
     cv.put(CohesiveCrackConstitutiveModel3D.INITIAL_CRACK_SHEAR_STIFFNESS, ((ConcreteCohesiveCrack) mat).getMaterialValues(CohesiveCrackConstitutiveModel3D.INITIAL_CRACK_SHEAR_STIFFNESS));
+    cv.put(CohesiveCrackConstitutiveModel3D.INTERMEDIATE_CRACK_SHEAR_STIFFNESS, ((ConcreteCohesiveCrack) mat).getMaterialValues(CohesiveCrackConstitutiveModel3D.INTERMEDIATE_CRACK_SHEAR_STIFFNESS));
     cv.put(CohesiveCrackConstitutiveModel3D.ISLOADING, Boolean.valueOf(true));
     cv.put(CohesiveCrackConstitutiveModel3D.ISUNLOADING, Boolean.valueOf(false));
     cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(false));
@@ -134,24 +163,23 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
     double kapa = this.getKapa(cv);
 
     double testHistoryKapa = providedKapa - kapa;
-
-    if (testHistoryKapa >= 0) {
-      this.setKapa(providedKapa, cv);
-    }
-
-    double loadingFunction = providedKapa - this.getKapa(cv);
-
-    if (loadingFunction >= 0) {
-      cv.put(CohesiveCrackConstitutiveModel3D.ISLOADING, Boolean.valueOf(true));
+    
+    if (providedKapa < 0) {
+      cv.put(CohesiveCrackConstitutiveModel3D.ISLOADING, Boolean.valueOf(false));
       cv.put(CohesiveCrackConstitutiveModel3D.ISUNLOADING, Boolean.valueOf(false));
-      cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(false));
-    } else if (loadingFunction < 0) {
+      cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(true));
+      System.out.println("THE FUNCTION INDICATES A CLOSED CRACK");
+    } else if (testHistoryKapa < 0) {
       cv.put(CohesiveCrackConstitutiveModel3D.ISLOADING, Boolean.valueOf(false));
       cv.put(CohesiveCrackConstitutiveModel3D.ISUNLOADING, Boolean.valueOf(true));
       cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(false));
-    }
-    if (providedKapa < 0) {
-      cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(true));
+      System.out.println("THE FUNCTION INDICATES UNLOADING");
+    } else {
+      cv.put(CohesiveCrackConstitutiveModel3D.ISLOADING, Boolean.valueOf(true));
+      cv.put(CohesiveCrackConstitutiveModel3D.ISUNLOADING, Boolean.valueOf(false));
+      cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(false));
+      System.out.println("THE FUNCTION INDICATES LOADING");
+      this.setKapa(providedKapa, cv);
     }
   }
 
@@ -247,6 +275,25 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
   public double getInitialCrackShearStiffness(HashMap<Object, Object> cv) {
     return (Double) cv.get(CohesiveCrackConstitutiveModel3D.INITIAL_CRACK_SHEAR_STIFFNESS);
   }
+  
+  /**
+   * Gets the the intermediate crack shear stiffness.
+   * @param cv The provided constitutive variables Map.
+   * @return The intermediate crack shear stiffness.
+   */
+  public double getIntermediateCrackShearStiffness(HashMap<Object, Object> cv) {
+    return (Double) cv.get(CohesiveCrackConstitutiveModel3D.INTERMEDIATE_CRACK_SHEAR_STIFFNESS);
+  }
+  
+  /**
+   * Sets the intermediate crack shear stiffness in provided cv Map.
+   * @param dinit The provided intermediate crack shear stiffness.
+   * @param cv The provided constitutive variables Map.
+   */
+  @SuppressWarnings({ "unchecked", "rawtypes" })
+  public void setIntermediateCrackShearStiffness(double dinit, HashMap cv) {
+    cv.put(CohesiveCrackConstitutiveModel3D.INTERMEDIATE_CRACK_SHEAR_STIFFNESS, dinit);
+  }
 
   /**
    * getIndexKapa.
@@ -300,9 +347,11 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
    * @param cv cv
    * @return IMatrix C
    */
-  public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  public IMatrix mountC(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    //this.setLoadFunction(e, cv);
+    this.mountDualInternalVariableVector(e, am, mat, cv, cv);
     if ((Boolean) cv.get(CohesiveCrackConstitutiveModel3D.ISLOADING)) {
-      return this.mountCt(am, mat, cv);
+      return this.mountCt(e, am, mat, cv);
     } else if ((Boolean) cv.get(CohesiveCrackConstitutiveModel3D.ISUNLOADING)) {
       return this.mountCs(am, mat, cv);
     } else if ((Boolean) cv.get(CohesiveCrackConstitutiveModel3D.ISCLOSED)) {
@@ -319,29 +368,45 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
    * @param cv cv
    * @return IMatrix Ct
    */
-  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  public IMatrix mountCt(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IMatrix t = new IMatrix(2, 2);
+    t.setZero();
     double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
     double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
     double kappa = this.getKapa(cv);
     double dinit = this.getInitialCrackShearStiffness(cv);
+    double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
+    double hs = Math.log(dkappa1 / dinit);
     double t11 = -(Math.pow(ft, 2.0) / gf) * Math.exp(-(ft / gf) * kappa);
-    double t22 = dinit;
+    double t22 = dinit * Math.exp(hs * kappa);
+    double u_s = e.getElement(1);
+    double t21 = hs * dinit * Math.exp(hs * kappa) * u_s;
+    if (dinit == 0 || dkappa1 == 0) {
+      t21 = 0.0;
+      t22 = 0.0;
+    }
     t.setElement(0, 0, t11);
     t.setElement(1, 1, t22);
-
+    t.setElement(1, 0, t21);
+    
     return t;
   }
   
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IMatrix t = new IMatrix(2, 2);
+    t.setZero();
     double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
     double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
     double kappa = this.getKapa(cv);
     double dinit = this.getInitialCrackShearStiffness(cv);
+    double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
+    double hs = Math.log(dkappa1 / dinit);
     double t11 = (ft / kappa) * Math.exp((-ft / gf) * kappa);
-    double t22 = dinit;
+    double t22 = dinit * Math.exp(hs * kappa);
+    if (dinit == 0 || dkappa1 == 0) {
+      t22 = 0.0;
+    }
     t.setElement(0, 0, t11);
     t.setElement(1, 1, t22);
     return t;
@@ -356,13 +421,12 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
    */
   public IMatrix mountCelastic(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IMatrix t = new IMatrix(2, 2);
-    // double a = Double.MAX_VALUE;
-    double a = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.ELASTICITY);
-    double dinit = this.getInitialCrackShearStiffness(cv);
+    double a = Double.MAX_VALUE;
     double t11 = a;
-    double t22 = dinit;
     t.setElement(0, 0, t11);
-    t.setElement(1, 1, t22);
+    t.setElement(0, 1, t11);
+    t.setElement(1, 0, t11);
+    t.setElement(1, 1, t11);
     return t;
   }
   
@@ -371,59 +435,31 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
     IVector t = new IVector(2);
     t.zero();
 
-    // double gf = ((ConcreteCohesiveCrack)
-    // mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
-    // double ft = ((ConcreteCohesiveCrack)
-    // mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+    double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
+    double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+    double dinit = this.getInitialCrackShearStiffness(cv);
+    double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
+    double hs = Math.log(dkappa1 / dinit);
     double t11 = 0.0;
+    double t22 = 0.0;
+    double u_n = e.getElement(0);
+    double u_s = e.getElement(1);
 
-    double providedKapa = e.getElement(0);
+    double providedKapa = u_n;
     double previousKapa = this.getPreviousKapa(cv);
 
     double function = providedKapa - previousKapa;
 
-    // if (providedKapa >= 0 && function > 0) {
-    // this.setKapa(providedKapa, cv);
-    // }
-
-    if (providedKapa < 0) {
-      cv.put(CohesiveCrackConstitutiveModel3D.ISLOADING, Boolean.valueOf(false));
-      cv.put(CohesiveCrackConstitutiveModel3D.ISUNLOADING, Boolean.valueOf(false));
-      cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(true));
-    } else if (providedKapa <= previousKapa) {
-      cv.put(CohesiveCrackConstitutiveModel3D.ISLOADING, Boolean.valueOf(false));
-      cv.put(CohesiveCrackConstitutiveModel3D.ISUNLOADING, Boolean.valueOf(true));
-      cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(false));
-    } else {
-      cv.put(CohesiveCrackConstitutiveModel3D.ISLOADING, Boolean.valueOf(true));
-      cv.put(CohesiveCrackConstitutiveModel3D.ISUNLOADING, Boolean.valueOf(false));
-      cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(false));
-    }
-
-    if (function > 0) {
+    if (providedKapa >= 0 && function > 0) {
       this.setKapa(providedKapa, cv);
-    } else {
-      this.setKapa(previousKapa, cv);
+    } 
+    
+    t11 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
+    t22 = dinit * Math.exp(hs * this.getKapa(cv)) * u_s;
+    
+    if (dinit == 0 || dkappa1 == 0) {
+      t22 = 0.0;
     }
-
-    // t11 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
-    if ((Boolean) cv.get(CohesiveCrackConstitutiveModel3D.ISCLOSED)) {
-      double a = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.ELASTICITY);
-      t11 = a * providedKapa;
-    } else if ((Boolean) cv.get(CohesiveCrackConstitutiveModel3D.ISUNLOADING)) {
-      double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
-      double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-      t11 = (ft / this.getKapa(cv)) * Math.exp((-ft / gf) * this.getKapa(cv)) * providedKapa;
-    } else {
-      double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
-      double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-      t11 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
-    }
-    // t22 = dinit;
-
-    double dinit = this.getInitialCrackShearStiffness(cv);
-    double t22 = 0.0;
-    t22 = dinit * e.getElement(1);
 
     DecimalFormat exp = new DecimalFormat("0.00E00");
     String result = "";
@@ -442,6 +478,51 @@ public class CohesiveCrackConstitutiveModel3D extends CrackingConstModel {
 
     return t;
   }
+  
+  /*@Override
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) {
+    IVector t = new IVector(2);
+    t.zero();
+
+    double gf = ((ConcreteCohesiveCrack)mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
+    double ft = ((ConcreteCohesiveCrack)mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+    double dinit = this.getInitialCrackShearStiffness(cv);
+    double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
+    double hs = Math.log(dkappa1 / dinit);
+    double t11 = 0.0;
+    double t22 = 0.0;
+    double u_n = e.getElement(0);
+    double u_s = e.getElement(1);
+
+    double providedKapa = u_n;
+    double previousKapa = this.getPreviousKapa(cv);
+
+    double function = providedKapa - previousKapa;
+
+    if (providedKapa >= 0 && function > 0) {
+      this.setKapa(providedKapa, cv);
+    }
+    
+    t11 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
+    t22 = dinit * Math.exp(hs * this.getKapa(cv)) * u_s;
+
+    DecimalFormat exp = new DecimalFormat("0.00E00");
+    String result = "";
+    result += " PROV ";
+    result += exp.format(providedKapa);
+    result += " PREV ";
+    result += exp.format(previousKapa);
+    result += " KAPA ";
+    result += exp.format(this.getKapa(cv));
+    System.out.print(result);
+
+    t.setElement(0, t11);
+    t.setElement(1, t22);
+    
+    this.setLocalCohesiveForces(t, cv);
+
+    return t;
+  }*/
   
   public IVector getLocalCohesiveForces(HashMap<Object, Object> cv) {
     return (IVector) cv.get(CohesiveCrackConstitutiveModel3D.LOCAL_COHESIVE_FORCES);

@@ -120,6 +120,60 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
 
     return generalMul;
   }
+  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuity(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
+    // the nodal dofs have the same multiplier)
+    
+    int counter = this.polynomialEnrichmentDegree - 1;
+
+    for (int contParameter = 0; contParameter < counter; contParameter++) {
+      double mult1 = 0.0;
+      double mult2 = 0.0;
+      double mult3 = 0.0;
+      multipliers.add(mult1);
+      multipliers.add(mult2);
+      multipliers.add(mult3);
+    }
+
+    // all nodal dofs have the same multiplier, then:
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+
+    return generalMul;
+  }
+  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuity(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
+    // the nodal dofs have the same multiplier)
+    
+    int counter = this.polynomialEnrichmentDegree - 1;
+
+    for (int contParameter = 0; contParameter < counter; contParameter++) {
+      double mult1 = 0.0;
+      double mult2 = 0.0;
+      double mult3 = 0.0;
+      multipliers.add(mult1);
+      multipliers.add(mult2);
+      multipliers.add(mult3);
+    }
+
+    // all nodal dofs have the same multiplier, then:
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+
+    return generalMul;
+  }
 
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {

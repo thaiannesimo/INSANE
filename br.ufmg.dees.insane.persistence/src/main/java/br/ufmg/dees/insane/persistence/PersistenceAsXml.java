@@ -330,6 +330,8 @@ import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonForCohesiveCracks;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonForCohesiveCracks2;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
@@ -1222,6 +1224,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step = new MfreeStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
           step = new StandardNewtonRaphsonMls();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks")) {
+          step = new StandardNewtonRaphsonForCohesiveCracks();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks2")) {
+          step = new StandardNewtonRaphsonForCohesiveCracks2();
         } else {
           throw new Exception("Invalid Step Class");
         }
@@ -4070,6 +4076,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               mat.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, Double.parseDouble(text));
+            }
+            // Read "<IntermediateCrackShearStiffness ...>" used in materials
+            // ConcreteCohesiveCrack
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "IntermediateCrackShearStiffness"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(ConcreteCohesiveCrack.INTERMEDIATE_CRACK_SHEAR_STIFFNESS, Double.parseDouble(text));
+            }
+            // Read "<CriticalOpening ...>" used in materials
+            // ConcreteCohesiveCrack
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CriticalOpening"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING, Double.parseDouble(text));
             }
             // Read "<Conductivity ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Conductivity"));
@@ -10284,6 +10304,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement elmInitialCrackShearStiffness = fac.createOMElement("InitialCrackShearStiffness", omNs);
           elmInitialCrackShearStiffness.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS))));
           elmMaterial.addChild(elmInitialCrackShearStiffness);
+        }
+        
+        if (material.getMaterialValues().containsKey(ConcreteCohesiveCrack.INTERMEDIATE_CRACK_SHEAR_STIFFNESS)) {
+          // Creating element "IntermediateCrackShearStiffness"
+          OMElement elmIntermediateCrackShearStiffness = fac.createOMElement("IntermediateCrackShearStiffness", omNs);
+          elmIntermediateCrackShearStiffness.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteCohesiveCrack.INTERMEDIATE_CRACK_SHEAR_STIFFNESS))));
+          elmMaterial.addChild(elmIntermediateCrackShearStiffness);
+        }
+        
+        if (material.getMaterialValues().containsKey(ConcreteCohesiveCrack.CRITICAL_OPENING)) {
+          // Creating element "CriticalOpening"
+          OMElement elmCriticalOpening = fac.createOMElement("CriticalOpening", omNs);
+          elmCriticalOpening.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING))));
+          elmMaterial.addChild(elmCriticalOpening);
         }
         
         // Micromorphic linear elastic isotropic material parameters

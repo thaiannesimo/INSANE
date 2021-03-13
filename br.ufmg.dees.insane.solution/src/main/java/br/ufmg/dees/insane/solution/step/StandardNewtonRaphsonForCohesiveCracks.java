@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
@@ -39,6 +40,12 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
  *
  */
 public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphson {
+  
+  protected IMatrix ccuu;
+  protected IMatrix cuut;
+  protected IVector fcoh;
+
+  private static final long serialVersionUID = 1L;
 
   @Override
   public void execute() throws Exception {
@@ -47,12 +54,16 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     dx = new IVector(x.getSize());
     dxp = new IVector(x.getSize());
     dxq = new IVector(x.getSize());
+    
+    cuut = new IMatrix(x.getSize(), x.getSize());
+    cuu = new IMatrix(x.getSize(), x.getSize());
 
     r = new IVector(getProportionalLoad());
     r.scale(loadFactorTotal);
     r.add(getConstantLoad());
 
     f = new IVector(r.getSize());
+    fcoh = new IVector(r.getSize());
     q = new IVector(r.getSize());
 
     solverAdapter.setAssembler(assembler);
@@ -68,7 +79,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
         tolerance = toleranceControl.getTolerance(tolerance, j);
       }
       
-      if (equilibriumType == (byte) 1) {
+      /*if (equilibriumType == (byte) 1) {
         this.cuu = assembler.getIncrementalCuu();
       } else if (equilibriumType == (byte) 2) {
         this.cuu = assembler.getTotalCuu();
@@ -76,8 +87,12 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
         this.cuu = assembler.getCuu();
       } else {
         this.cuu = assembler.getIncrementalCuu();
-      }
-
+      }*/
+      
+      IMatrix kuu = assembler.getIncrementalCuu();
+      this.ccuu = assembler.getCohesiveIncrementalCuu(); // ccuu = K_coh
+      this.cuu.sub(kuu, ccuu);
+      
       // this.getXPXQ();
       this.getXpAndXq();
       
@@ -94,9 +109,12 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
       }
       
       this.assignStepState(lf);
-
+      
       this.f = assembler.getFp();
 
+      this.fcoh = assembler.getCohesiveFp(); // f_coh
+      this.f.add(fcoh);
+      
       q.sub(r, this.f);
       
       setConvergence();
@@ -116,6 +134,19 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
   /**
    * Evaluates XP and XQ.
    **/
+  /*protected void getXpAndXq() {
+    LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
+    cuut.sub(cuu, ccuu); // cuut = K_T = K - K_coh
+    sel.setSystem(cuut, p);
+    sel.solveEquations();
+    dxp = sel.getXVector(); // dxp = q_e = (K_T)^(-1) * f_ext
+
+    sel.setBVector(r);
+    sel.solveEquations();
+    dxq = sel.getXVector();
+    dxq.negate(); // dxq = Delta_q_ = -(K_T)^(-1) * R
+  }*/
+  
   protected void getXpAndXq() {
     LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
     sel.setSystem(cuu, p);
@@ -126,6 +157,17 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     sel.solveEquations();
     dxq = sel.getXVector();
   }
+  
+  /*public void assignStepState(double lambda) {
+    solverAdapter.assignAndUpdateSolverVariables(lambda);
+    dx.add(dxp.scale2(lambda), dxq);
+    x.add(dx);
+    assembler.setXu(x);
+    IVector aux = new IVector(p.getSize());
+    aux.add(p.scale2(lambda), fcoh);
+    r.add(aux);
+    loadFactorTotal += lambda;
+  }*/
   
   @Override
   public void assignStepState(double lambda) {

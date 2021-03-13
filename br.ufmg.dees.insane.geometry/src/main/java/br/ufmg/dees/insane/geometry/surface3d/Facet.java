@@ -63,6 +63,16 @@ public class Facet {
   private IVector normalVector;
   
   /**
+   * The conormal vector of this planar facet.
+   */
+  private IVector conormalVector;
+  
+  /**
+   * The tangent vector of this planar facet.
+   */
+  private IVector tangentVector;
+  
+  /**
    * The list of facet neighbors of this facet.
    */
   private List<Facet> myNeighbors;
@@ -78,6 +88,8 @@ public class Facet {
   public Facet() {
     this.myEdges = new ArrayList<FacetEdge>();
     this.normalVector = new IVector(3);
+    this.conormalVector = new IVector(3);
+    this.tangentVector = new IVector(3);
     this.myNeighbors = new ArrayList<Facet>();
     this.myVertices = new ArrayList<Vertex>();
     this.isBoundaryFacet = false;
@@ -170,6 +182,38 @@ public class Facet {
   }
 
   /**
+   * Returns the conormal vector of this planar facet.
+   * @return the conormalVector
+   */
+  public IVector getConormalVector() {
+    return conormalVector;
+  }
+
+  /**
+   * Sets the conormal vector of this planar facet.
+   * @param conormalVector the conormalVector to set
+   */
+  public void setConormalVector(IVector conormalVector) {
+    this.conormalVector = conormalVector;
+  }
+
+  /**
+   * Returns the tangent vector of this planar facet.
+   * @return the tangentVector
+   */
+  public IVector getTangentVector() {
+    return tangentVector;
+  }
+
+  /**
+   * Sets the tangent vector of this planar facet.
+   * @param tangentVector the tangentlVector to set
+   */
+  public void setTangentlVector(IVector tangentVector) {
+    this.tangentVector = tangentVector;
+  }
+
+  /**
    * Returns the list of facet neighbors of this facet.
    * @return the myNeighbors
    */
@@ -233,7 +277,7 @@ public class Facet {
     if (this.getMyEdges().size() == 3) {
       IVector u = this.getFirstVector();
       IVector v = this.getSecondVector();
-      v.negate();
+      //v.negate();
       IVector crossProduct = u.cross(v);
       area = Math.abs(0.5 * (crossProduct.norm()));
     } else {
@@ -577,6 +621,81 @@ public class Facet {
     double area = this.getMyArea();
     double shapeQualityParameter = 4.0 * Math.sqrt(3) * area / (Math.pow(l0, 2.0) + Math.pow(l1, 2.0) + Math.pow(l2, 2.0));
     return shapeQualityParameter;
+  }
+  
+  /**
+   * Computes the normal, conormal and tangent vectors of this facet.
+   */
+  public void computeMyLocalVectors() {
+    // normal vector
+    IVector normal = this.getNormalVector();
+    Vertex tipVertex = this.getMyVertices().get(0);
+    ListIterator<Vertex> vertices = this.getMyVertices().listIterator();
+    boolean foundTipVertex = false;
+    while (vertices.hasNext() && !foundTipVertex) {
+      Vertex vertex = vertices.next();
+      if (vertex.isTipVertex()) {
+        tipVertex = vertex;
+        foundTipVertex = true;
+      }
+    }
+    IVector normalVertex = tipVertex.getNormalVector();
+    if (normal.dot(normalVertex) < 0) {
+      normal.negate();
+      this.setNormalVector(normal);
+    }
+    
+    // conormal vector
+    IVector u = tipVertex.getConormalVector();
+    IVector n = this.getNormalVector();
+    double un = u.dot(n);
+    double nn = Math.pow(n.norm(), 2.0);
+    IVector aux = new IVector(n);
+    aux.scale(un / nn);
+    IVector conormal = u.sub2(aux);
+    this.setConormalVector(conormal);
+    
+    // tangent vector
+    IVector tangent = normal.cross(conormal);
+    this.setTangentlVector(tangent);
+  }
+  
+  /**
+   * Computes the normal and tangent vectors of this facet when the global conormal vector is provided.
+   * @param globalConormal The provided global conormal vector
+   */
+  public void computeMyLocalVectors(IVector globalConormal) {
+    // normal vector
+    IVector normal = this.getNormalVector();
+    Vertex tipVertex = this.getMyVertices().get(0);
+    ListIterator<Vertex> vertices = this.getMyVertices().listIterator();
+    boolean foundTipVertex = false;
+    while (vertices.hasNext() && !foundTipVertex) {
+      Vertex vertex = vertices.next();
+      if (vertex.isTipVertex()) {
+        tipVertex = vertex;
+        foundTipVertex = true;
+      }
+    }
+    IVector normalVertex = tipVertex.getNormalVector();
+    if (normal.dot(normalVertex) < 0) {
+      normal.negate();
+      this.setNormalVector(normal);
+    }
+    
+    // conormal vector computed by the projection of the provided global conormal vector over the facet surface
+    IVector u = globalConormal;
+    IVector n = this.getNormalVector();
+    double un = u.dot(n);
+    double nn = Math.pow(n.norm(), 2.0);
+    IVector aux = new IVector(n);
+    aux.scale(un / nn);
+    IVector conormal = u.sub2(aux);
+    this.setConormalVector(conormal);
+    
+    // tangent vector
+    IVector tangent = normal.cross(conormal);
+    this.setTangentlVector(tangent);
   }
 
 }

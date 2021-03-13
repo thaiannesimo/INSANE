@@ -54,6 +54,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.Set;
 
@@ -64,7 +65,7 @@ import java.util.Set;
  * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--| <br>
  * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
  * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina, Guilherme Botelho
- * @since July 2005, last modified June 2015
+ * @since July 2005, last modified December 2020
  */
 public class FemAssembler implements Assembler, Serializable {
 
@@ -2771,7 +2772,19 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
   
-  public IVector getS() {
+  public List<IVector> getS() {
+    return null;
+  }
+
+  @Override
+  public IVector getCohesiveFp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IMatrix getCohesiveIncrementalCuu() throws Exception {
+    // TODO Auto-generated method stub
     return null;
   }
 }

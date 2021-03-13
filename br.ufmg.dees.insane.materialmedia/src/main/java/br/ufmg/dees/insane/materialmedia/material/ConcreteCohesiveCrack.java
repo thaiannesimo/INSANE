@@ -57,6 +57,16 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
    * The initial crack shear stiffness for this material.
    */
   public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "dinit";
+  
+  /**
+   * The intermediate crack shear stiffness for this material.
+   */
+  public static final String INTERMEDIATE_CRACK_SHEAR_STIFFNESS = "dkappa1";
+  
+  /**
+   * The critical opening for this material.
+   */
+  public static final String CRITICAL_OPENING = "wc";
 
   private List<Double> kapaList;
 
@@ -68,9 +78,32 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
   public ConcreteCohesiveCrack() {
     String label = ConcreteCohesiveCrack.class.getSimpleName();
     this.setLabel(label);
-    this.setMaterialValues(new HashMap<String, Double>(6));
+    this.setMaterialValues(new HashMap<String, Double>(8));
     this.kapaList = new ArrayList<Double>();
     this.maxKapa = 0.0;
+  }
+  
+  /**
+   * Constructor.
+   * @param elast E
+   * @param shearmod G
+   * @param ni v
+   * @param gf fracture energy
+   * @param ft resitence limit
+   * @param dint Initial Crack Shear Stiffness
+   * @param dkappa1 Intermediate Crack Shear Stiffness
+   */
+  public ConcreteCohesiveCrack (double elast, double shearmod, double ni, double gf, double ft, double dint, double dkappa1, double wc) {
+    // super(elast, shearmod, ni);
+    this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
+    this.setMaterialValues(ConcreteCohesiveCrack.SHEAR_MODULUS, shearmod);
+    this.setMaterialValues(ConcreteCohesiveCrack.POISSON, ni);
+    this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
+    this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
+    this.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dint);
+    this.setMaterialValues(ConcreteCohesiveCrack.INTERMEDIATE_CRACK_SHEAR_STIFFNESS, dkappa1);
+    this.setMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING, wc);
+    this.setLabel("ConcreteCohesiveCrack");
   }
 
   /**
@@ -102,8 +135,9 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
    * @param gf Gf
    * @param ft resistence limit
    * @param dint Initial Crack Shear Stiffness
+   * @param dkappa1 Intermediate Crack Shear Stiffness
    */
-  public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double thermalcoeff, double gf, double ft, double dint) {
+  public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double thermalcoeff, double gf, double ft, double dint, double dkappa1, double wc) {
     // super(elast, shearmod, ni, thermalcoeff);
     this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
     this.setMaterialValues(ConcreteCohesiveCrack.SHEAR_MODULUS, shearmod);
@@ -112,6 +146,8 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
     this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
     this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
     this.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dint);
+    this.setMaterialValues(ConcreteCohesiveCrack.INTERMEDIATE_CRACK_SHEAR_STIFFNESS, dkappa1);
+    this.setMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING, wc);
     this.setLabel("ConcreteCohesiveCrack");
   }
 

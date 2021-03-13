@@ -54,7 +54,7 @@ import java.util.ArrayList;
 /**
  * A class defining a problem driver. AX" + BX' + CX = R - F
  * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca
- * @since May 2005, last modified february 2017
+ * @since May 2005, last modified December 2020
  */
 public abstract class ProblemDriver implements Serializable {
 
@@ -181,6 +181,16 @@ public abstract class ProblemDriver implements Serializable {
    * @throws Exception An Exception can be thrown
    */
   public IVector getF(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation's cohesive matrix F.
+   * @param e The element for which the matrix will be mounted
+   * @return a matrix with the F values
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector getCohesiveF(Element e) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
   
@@ -370,6 +380,16 @@ public abstract class ProblemDriver implements Serializable {
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getIncrementalC(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation's cohesive incremental matrix C.
+   * @param e The element for which the matrix will be mounted
+   * @return a matrix with the C values
+   * @throws Exception An Exception can be thrown
+   */
+  public IMatrix getCohesiveIncrementalC(Element e) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
   

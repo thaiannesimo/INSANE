@@ -478,6 +478,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public IVector getF() throws Exception {
     return this.problemDriver.getF(this);
   }
+  
+  /**
+   * Returns the cohesive vector F of this Element in the global coords.
+   * @return The cohesive vector F of this Element in the global coords.
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector getCohesiveF() throws Exception {
+    return this.problemDriver.getCohesiveF(this);
+  }
 
   /**
    * Returns the incremental form of matrix A of this Element in the global coords.
@@ -502,6 +511,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public IMatrix getIncrementalC() throws Exception {
     return this.problemDriver.getIncrementalC(this);
+  }
+  
+  /**
+   * Returns the cohesive incremental form of matrix C of this Element in the global coords.
+   * @return The cohesive incremental form of matrix C of this Element in the global coords.
+   * @throws Exception An Exception can be thrown
+   */
+  public IMatrix getCohesiveIncrementalC() throws Exception {
+    return this.problemDriver.getCohesiveIncrementalC(this);
   }
 
   /**

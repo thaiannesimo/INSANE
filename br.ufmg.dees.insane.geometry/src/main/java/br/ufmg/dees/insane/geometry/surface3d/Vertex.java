@@ -536,5 +536,25 @@ public class Vertex {
   public void clearDcmPoints() {
     this.dcmPoints.clear();
   }
-
+  
+  /**
+   * Verifies if the provided vertex has the same coordinates of this vertex.
+   * @param providedVertex the provided vertex
+   * @return true if the provided vertex has the same coordinates of this vertex and false otherwise.
+   */
+  public boolean hasSameCoordinates (Vertex providedVertex) {
+    boolean result = false;
+    double epsilon = 0.0001;
+    double x0 = this.getCoords().getX();
+    double y0 = this.getCoords().getY();
+    double z0 = this.getCoords().getZ();
+    double x = providedVertex.getCoords().getX();
+    double y = providedVertex.getCoords().getY();
+    double z = providedVertex.getCoords().getZ();
+    if (Math.abs(x0 - x) < epsilon && Math.abs(y0 - y) < epsilon && Math.abs(z0 - z) < epsilon) {
+      result = true;
+    } 
+    return result;
+  }
+ 
 }

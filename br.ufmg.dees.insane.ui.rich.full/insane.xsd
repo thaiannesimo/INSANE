@@ -506,6 +506,8 @@
         <xs:element minOccurs="0" ref="FractureEnergy" />
         <xs:element minOccurs="0" ref="TensileStrength" />
         <xs:element minOccurs="0" ref="InitialCrackShearStiffness" />
+        <xs:element minOccurs="0" ref="IntermediateCrackShearStiffness" />
+        <xs:element minOccurs="0" ref="CriticalOpening" />
         <xs:element minOccurs="0" ref="at" />
         <xs:element minOccurs="0" ref="bt" />
         <xs:element minOccurs="0" ref="kat" />
@@ -721,6 +723,8 @@
   <xs:element name="FractureEnergy" type="xs:double" />
   <xs:element name="TensileStrength" type="xs:double" />
   <xs:element name="InitialCrackShearStiffness" type="xs:double" />
+  <xs:element name="IntermediateCrackShearStiffness" type="xs:double" />
+  <xs:element name="CriticalOpening" type="xs:double" />
   <xs:element name="at" type="xs:double" />
   <xs:element name="bt" type="xs:double" />
   <xs:element name="kat" type="xs:double" />
@@ -1539,6 +1543,7 @@
 	    <xs:element maxOccurs="1" minOccurs="0" ref="DisplacedMeshScaleFactor" />
 	    <xs:element maxOccurs="1" minOccurs="0" ref="PolynomialEnrichmentDegree" />
 	    <xs:element maxOccurs="1" minOccurs="0" ref="GlobalCrackFrontTangentVector" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="GlobalCrackFrontConormalVector" />
 	    <xs:element maxOccurs="1" minOccurs="0" ref="NumberOfStepsUsingAveragedStressesForCrackDirectionComputation" />
 	    <xs:element maxOccurs="1" minOccurs="0" ref="IsCohesiveCrack" />
       </xs:sequence>
@@ -1556,6 +1561,7 @@
   <xs:element name="DisplacedMeshScaleFactor" type="xs:string" />
   <xs:element name="PolynomialEnrichmentDegree" type="xs:string" />
   <xs:element name="GlobalCrackFrontTangentVector" type="xs:string" />
+  <xs:element name="GlobalCrackFrontConormalVector" type="xs:string" />
   <xs:element name="NumberOfStepsUsingAveragedStressesForCrackDirectionComputation" type="xs:string" />
   <xs:element name="IsCohesiveCrack" type="xs:string" />
 

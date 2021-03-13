@@ -304,8 +304,9 @@ public class DiscontinuityGeometryHandler3D {
    * Initializes the surface cut parameters of class DiscontinuityGeometryHandler3D.
    * @param surface the name of the vtk file containing the cutter surface
    * @param numAddBranchEnrLayers Number of additional  branch enriched layers to be applied on branch enrichment
+   * @param numberOfBranchFunctions the number of branch enriched functions
    */
-  public void initCut(String surface, int numAddBranchEnrLayers) throws IOException {
+  public void initCut(String surface, int numAddBranchEnrLayers, int numberOfBranchFunctions) throws IOException {
     
     this.setTreatGeometry1(false);
     this.setTreatGeometry2(false);
@@ -711,8 +712,8 @@ public class DiscontinuityGeometryHandler3D {
     }
     
     m_numberOfSignEnrichedNodes = m_signEnrichedObjectPoints.size();
-    m_numberOfBranchEnrichedNodes = 4 * m_branchEnrichedObjectPoints.size();
-    m_numberOfBlendBranchEnrichedNodes = 4 * m_blendBranchEnrichedObjectPoints.size();
+    m_numberOfBranchEnrichedNodes = numberOfBranchFunctions * m_branchEnrichedObjectPoints.size();
+    m_numberOfBlendBranchEnrichedNodes = numberOfBranchFunctions * m_blendBranchEnrichedObjectPoints.size();
 
     /* GET THE CONNECT WITH THE ENRICHED NODES*/
     if (m_objectConnectTetrahedraWithEnrichedNodes == null) {
@@ -738,8 +739,8 @@ public class DiscontinuityGeometryHandler3D {
         int objectPointId = objectConnectTetrahedra[objectTetrahedronId][nodeId];
         if (objectPointIsBranchEnriched[objectPointId]) {
           int id = getVectorIdOfIntEntry(objectPointId, m_branchEnrichedObjectPoints, -1);
-          for (int asymptoticCrackTipFunctionNumber = 0; asymptoticCrackTipFunctionNumber < 4; asymptoticCrackTipFunctionNumber++) {
-            currentConnect.add(asymptoticCrackTipFunctionNumber + 4 * id + numberOfObjectPoints + m_numberOfSignEnrichedNodes);
+          for (int asymptoticCrackTipFunctionNumber = 0; asymptoticCrackTipFunctionNumber < numberOfBranchFunctions; asymptoticCrackTipFunctionNumber++) {
+            currentConnect.add(asymptoticCrackTipFunctionNumber + numberOfBranchFunctions * id + numberOfObjectPoints + m_numberOfSignEnrichedNodes);
           }
         }
       }
@@ -2891,6 +2892,109 @@ public class DiscontinuityGeometryHandler3D {
   }
   
   /**
+   * Loads the provided Surface3d from the provided Polyhedron_3.
+   * @param surface the provided Surface3d to be loaded
+   * @param poly the provided Polyhedron_3
+   * @param crackTipVertices the provided crack tip vertices
+   */
+  public void loadSurface3dFromPolyhedron(Surface3d surface, Polyhedron_3 poly, List<Vertex> crackTipVertices) {
+    if (!surface.getMyVertices().isEmpty()) {
+      surface.clearAll();
+    }
+    
+    HashMap<String, Integer> vIndex = new HashMap<String, Integer>();
+    Iterator<Polyhedron_3_Vertex_handle> itVtx = poly.vertices().iterator();
+    Integer j = Integer.valueOf(0);
+    while (itVtx.hasNext()) {
+      Polyhedron_3_Vertex_handle vtx = itVtx.next();
+      double x = vtx.point().x();
+      double y = vtx.point().y();
+      double z = vtx.point().z();
+      Vertex vertex = new Vertex();
+      vertex.setLabel(j);
+      vertex.setCoords(new IPoint3d(x, y, z));
+      surface.addVertex(vertex);
+      vIndex.put(vtx.point().toString(), j);
+      j++;
+    }
+    
+    Iterator<Polyhedron_3_Facet_handle> itFacets = poly.facets().iterator();
+    int i = 0;
+    while (itFacets.hasNext()) {
+      Polyhedron_3_Facet_handle facetP = itFacets.next();
+      if (facetP.is_triangle()) {
+        Polyhedron_3_Halfedge_around_facet_circulator halfEdges = facetP.facet_begin();
+        Point_3 vtx0 = halfEdges.next().vertex().point();
+        String vtx0Coords = vtx0.toString();
+        int vtx0Number = vIndex.get(vtx0Coords);
+        Point_3 vtx1 = halfEdges.next().vertex().point();
+        String vtx1Coords = vtx1.toString();
+        int vtx1Number = vIndex.get(vtx1Coords);
+        Point_3 vtx2 = halfEdges.next().vertex().point();
+        String vtx2Coords = vtx2.toString();
+        int vtx2Number = vIndex.get(vtx2Coords);
+        
+        Facet facet = new Facet();
+        facet.setLabel(i);
+        Vertex a = surface.getMyVertices().get(vtx0Number);
+        Vertex b = surface.getMyVertices().get(vtx1Number);
+        Vertex c = surface.getMyVertices().get(vtx2Number);
+        facet.addVertex(a);
+        facet.addVertex(b);
+        facet.addVertex(c);
+        FacetEdge edgeAb = new FacetEdge();
+        edgeAb.addVertex(a);
+        edgeAb.addVertex(b);
+        FacetEdge edgeBc = new FacetEdge();
+        edgeBc.addVertex(b);
+        edgeBc.addVertex(c);
+        FacetEdge edgeCa = new FacetEdge();
+        edgeCa.addVertex(c);
+        edgeCa.addVertex(a);
+        facet.addEdge(edgeAb);
+        facet.addEdge(edgeBc);
+        facet.addEdge(edgeCa);
+        facet.computeNormalVector();
+        surface.addFacet(facet); 
+        if (!a.getFacetsIbelongTo().contains(facet)) {
+          a.addFacetIbelongTo(facet); 
+        }
+        if (!b.getFacetsIbelongTo().contains(facet)) {
+          b.addFacetIbelongTo(facet); 
+        }
+        if (!c.getFacetsIbelongTo().contains(facet)) {
+          c.addFacetIbelongTo(facet); 
+        }
+        i++;
+      } else {
+        System.out.println("Not triangle");
+      }
+    }
+    
+    // computes normal vector at vertices belonging to the surface tip
+    surface.computeOffsetQuadricNormalVectors(surface.getMyVertices()); 
+    // computes tangent vector at vertices belonging to the surface tip
+    surface.computeTangentVectors(surface.getMyVertices());
+    // computes conormal vector at vertices belonging to the surface tip
+    surface.computeConormalVectors(surface.getMyVertices());
+    
+    ListIterator<Vertex> surfaceVertices = surface.getMyVertices().listIterator();
+    while (surfaceVertices.hasNext()) {
+      Vertex surfaceVertex = surfaceVertices.next();
+      ListIterator<Vertex> providedTipVertices = crackTipVertices.listIterator();
+      boolean tipVertexWasFound = false;
+      while (providedTipVertices.hasNext() && !tipVertexWasFound) {
+        Vertex providedTipVertex = providedTipVertices.next();
+        if (surfaceVertex.hasSameCoordinates(providedTipVertex) && !providedTipVertex.isOnBoundary() && !providedTipVertex.isOutsideBoundaries()) {
+          surfaceVertex.setTipVertex(true);
+          tipVertexWasFound = true;
+        }
+      }
+    }
+    
+  }
+  
+  /**
    * Removes the imperfect triangles from the provided Surface3d.
    * @param surface the provided Surface3d
    * @param shapeQualityReference the shape quality reference used for the triangles
@@ -3275,10 +3379,10 @@ public class DiscontinuityGeometryHandler3D {
         Point_3 p2 = new Point_3(point2.getX(), point2.getY(), point2.getZ());
         Segment_3 tipSegment = new Segment_3(p1, p2);
         if (this.pointIsInsideTetrahedron(tetrahedron, p1)) {
-          pointsFromSegmentTipInsideOfElement.add(p1.clone());
+          pointsFromSegmentTipInsideOfElement.add(p1);
         }
         if (this.pointIsInsideTetrahedron(tetrahedron, p2)) {
-          pointsFromSegmentTipInsideOfElement.add(p2.clone());
+          pointsFromSegmentTipInsideOfElement.add(p2);
         }
         // constructs AABB tree
         Iterator<Polyhedron_3_Facet_handle> tetrahedronFacetsIt = tetrahedron.facets();
@@ -3299,11 +3403,21 @@ public class DiscontinuityGeometryHandler3D {
           }
         } 
       }
-      
-      resultList.addAll(pointsFromSegmentTipInsideOfElement);
+      removingDuplicatedPoints(elementAndSegmentTipIntersectionPoints, 1.0e-6);
+      removingDuplicatedPoints(pointsFromSegmentTipInsideOfElement, 1.0e-6);
+      /*if (elementAndSegmentTipIntersectionPoints.size() >= 2) {
+        if (pointsFromSegmentTipInsideOfElement.size() == 0) {
+          double x = (elementAndSegmentTipIntersectionPoints.get(0).x() + elementAndSegmentTipIntersectionPoints.get(1).x()) / 2;
+          double y = (elementAndSegmentTipIntersectionPoints.get(0).y() + elementAndSegmentTipIntersectionPoints.get(1).y()) / 2;
+          double z = (elementAndSegmentTipIntersectionPoints.get(0).z() + elementAndSegmentTipIntersectionPoints.get(1).z()) / 2;
+          Point_3 midPoint = new Point_3(x, y, z);
+          resultList.add(midPoint);
+        } else {
+          resultList.addAll(pointsFromSegmentTipInsideOfElement);
+        }
+      }*/
       resultList.addAll(elementAndSegmentTipIntersectionPoints);
-      removingDuplicatedPoints(resultList, 1.0e-6);
-      
+      resultList.addAll(pointsFromSegmentTipInsideOfElement);
     }
     return resultList;
   }
@@ -3487,6 +3601,29 @@ public class DiscontinuityGeometryHandler3D {
     CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.isotropic_remeshing(mesh.facets().iterator(), targetEdgeLength, mesh, nbIter, border.iterator(), true);*/
     CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.isotropic_remeshing(mesh.facets().iterator(), targetEdgeLength, mesh, nbIter);
     //System.out.println("Remeshing done.");  
+  }
+  
+  /**
+   * Returns the point of the provided list of vertices nearest from provided reference point.
+   * @param providedPoint the provided point
+   * @param listOfPoints the provided list of points
+   * @return the point of the provided list of points nearest from provided point
+   */
+  public Point_3 getPointNearestFromProvidedPoint(Point_3 providedPoint, List<Point_3> listOfPoints) {
+    double minDist = Double.MAX_VALUE;
+    Point_3 result = null;
+    if (listOfPoints.size() >= 1) {
+      ListIterator<Point_3> points = listOfPoints.listIterator();
+      while (points.hasNext()) {
+        Point_3 point = points.next();
+        double currentDist = CGAL.Kernel.CGAL_Kernel.squared_distance(providedPoint, point);
+        if (currentDist < minDist) {
+          result = point;
+          minDist = currentDist;
+        }
+      }
+    }
+    return result;
   }
   
 }
