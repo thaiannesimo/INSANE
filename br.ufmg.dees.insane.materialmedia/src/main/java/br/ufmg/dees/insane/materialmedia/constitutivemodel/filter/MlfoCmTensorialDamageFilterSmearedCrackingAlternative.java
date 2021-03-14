@@ -28,7 +28,6 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingAlternative extends MlfoC
   
   @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) { 
-    
     Tensor secantTensor = new Tensor(4);
 
     Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv); 
@@ -36,18 +35,15 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingAlternative extends MlfoC
     secantTensor = damageEffectTensor.ijmndotmnkl(constitutiveMatrix); 
     if (mat instanceof FractureMechanicsBasedMaterials) {
       double g0 = mat.getShearModulus();
-      double betha = ((FractureMechanicsBasedMaterials) mat).getMaterialValues("Bth");
+      double betha = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.BTH);
       double aux = betha * g0;
       if (secantTensor.getValue(1, 2, 1, 2) < aux) {
         secantTensor.setValue(1, 2, 1, 2, aux);
         secantTensor.setValue(1, 2, 2, 1, aux);
         secantTensor.setValue(2, 1, 1, 2, aux);
         secantTensor.setValue(2, 1, 2, 1, aux);
-
       }
-
     }
-
     return secantTensor;
   }
   
@@ -58,13 +54,11 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingAlternative extends MlfoC
    * @return directionRateChangeStiffness.
    */
   public Tensor directionRateChangeStiffness(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    
     Tensor directionRateChangeStiffness = new Tensor(5);
     Tensor derivedDamageEffectTensor = this.getDamageEffect().getDerivedDamageEffectTensor(cv);
     Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
          
     directionRateChangeStiffness = derivedDamageEffectTensor.ijkpqdotpqlm(constitutiveMatrix);
-
     
     return directionRateChangeStiffness;
   }
