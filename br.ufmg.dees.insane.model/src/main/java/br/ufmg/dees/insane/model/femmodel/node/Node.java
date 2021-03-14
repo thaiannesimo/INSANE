@@ -193,12 +193,17 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public static final String ADDITIONAL_STATE_VARIABLE = "ADDITIONAL_STATE_VARIABLE";
   
   /**
-   * The key used to set the elements list which this node belongs.
+   * The key is used to set the elements list which this node belongs.
    */
   public static final String ELEMENTS_LIST = "ELEMENTS_LIST"; //new Livia
   
   /**
-   * The key used to set if a node has already been cloned or not (or is product of a cloning process)
+   * The key is used to set the connected nodes to a reference node.
+   */
+  public static final String CONNECTED_NODES = "CONNECTED_NODES"; //new Livia
+  
+  /**
+   * The key is used to set if a node has already been cloned or not (or is product of a cloning process)
    */
   public static final String IS_CLONED = "IS_CLONED"; //new Livia
 
@@ -362,6 +367,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
   @SuppressWarnings("unchecked")
   public ArrayList<Element> getArrayNodeElementList(String key) { //new Livia
     return (ArrayList<Element>) this.nodeValues.get(key);
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<Node> getArrayConnectedNodesList(String key) { //new Livia
+    return (ArrayList<Node>) this.nodeValues.get(key);
   }
 
   /**

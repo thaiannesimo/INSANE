@@ -157,6 +157,83 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     this.removingFreeElements();
   }
 
+//@Override
+public void computeNew() throws Exception { //NEW TEST --> nodeCloud and Pf max
+  //finding the elements that a specific node belong
+  //list of all nodes of the model in the end of a step
+  ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
+  while (nodeList.hasNext()) {
+    this.setRestrainedNode(false);
+    Node referenceNode = nodeList.next();
+    //checking for nodal restriction (Restrained nodes must not be duplicated)
+    ArrayList<Boolean> nodeRestrains = referenceNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
+    for (int index = 0; index < nodeRestrains.size(); index++) {
+        boolean restrain = nodeRestrains.get(index);
+        if (restrain == true) {
+      	  this.setRestrainedNode(true);
+        }
+    }
+    if(this.isRestrainedNode() == false) {
+  	  String referenceNodeLabel = referenceNode.getLabel();
+        // this boolean marks that the reference node was not duplicated yet
+        boolean nodeDuplicated = false;
+        //possible new node (if the duplication is needed)
+        ElementNode newElementNode = new ElementNode();
+        // if the limit crack is reached, it starts the nodal duplication
+        if (this.isCracked(referenceNode) && !referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0) && !this.thereAreNodeExceptions(referenceNode)) {
+        	  BooleanPointValues isCloned = new BooleanPointValues();
+      	  isCloned.addPointValue(true);
+      	  referenceNode.setNodeValues(Node.IS_CLONED, isCloned);
+      	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_LIST);
+      	  ArrayList<Element> referenceElementListUpdated = new ArrayList<Element>();
+            ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
+           while (referenceElementListIterator.hasNext()) {
+             // elements that contain the reference node
+             Element currentElm = referenceElementListIterator.next();
+             IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
+            //calculating the barycenter in the local system
+             IPoint3d localBarycenter = this.localSystemNodeNew(barycenter, referenceNode, currentElm);
+             //IPoint3d localReferenceNodePoint = this.localSystemNode(referenceNode, currentElm);
+             //the elements which are on the left of the reference node do not suffer modifications
+             //the elements which are on the left now has a new node in his incidence that replaces the reference node
+             // if(barycenter.getX() > referenceNode.getX()) { 
+             if(localBarycenter.getX() > referenceNode.getX()) { 
+              int i = this.getIncidencePosition(currentElm, referenceNode);
+               if (nodeDuplicated == false) {
+                 //it informs that this node has already been duplicated
+                 nodeDuplicated = true;
+                 ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
+                 newElementNode = this.duplicator(currentNode);
+                 //System.out.println("Reference node - Label: " + currentNode.getLabel() + "; Code: " +  currentNode.getNode());
+                 //System.out.println("New node - Label: " +  newElementNode.getLabel() + "; Code: " + newElementNode.getNode());
+                 //updating incidence
+                 currentElm.getIncidence().set(i, newElementNode);
+                 //setting global indexes
+                 currentElm.setElementGlobalIndexes();
+                 this.getExtraNodeList().add(newElementNode.getNode());
+               } else if (nodeDuplicated == true) {
+                 /*if another element contains the reference node and its barycenter is on the right, 
+                  * this element must use the same duplicated node as the the other element in same situation*/
+                 currentElm.getIncidence().set(i, newElementNode);
+               }
+             }
+               else {
+              	 //the current element remains in the elements cloud of the current node
+              	 referenceElementListUpdated.add(currentElm);
+               }
+           }
+           //updating the element list of the reference and the new node
+           if(newElementNode.getNode() != null) { //only get into here if there is a new node
+          	 this.newNodeElementList(referenceElementList, referenceElementListUpdated, newElementNode.getNode());
+           }             
+           referenceNode.setNodeValues(Node.ELEMENTS_LIST, referenceElementListUpdated);             
+        }
+    }
+  }
+  this.newNodeList();
+  this.removingFreeElements();
+}
+
   /** This method informs the barycenter of an element in the crack local system
    * @param barycenter
    * @return
@@ -174,6 +251,54 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     localNode.setY(localNodeVector.getElement(1));
     localNode.setZ(localNodeVector.getElement(2));
     return localNode;
+  }
+  
+  /** This method informs the barycenter of an element in the crack local system
+   * @param barycenter
+   * @return
+   */
+  //NEW TEST --> nodeCloud and Pf max
+  public IPoint3d localSystemNodeNew(IPoint3d globalNode, Node referenceNode, Element currentElement) {
+	ArrayList<Node> nodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
+	Node nodeMaxPf = this.getNodeMaxPf(nodeCloud);
+	double deltaY = nodeMaxPf.getY() - referenceNode.getY();
+	double angle = 90.0;
+	if (deltaY != 0.0) {
+		double deltaX = nodeMaxPf.getX() - referenceNode.getX();
+		double tan = Math.abs(deltaX) / Math.abs(deltaY);
+		angle = Math.atan(tan);
+		angle = Math.toDegrees(angle);		
+	}
+	System.out.println("Angle: " + angle);
+	 RotationInZ rotZ = new RotationInZ(angle);
+	  IMatrix matrixRotZ = rotZ.getMatrix();
+		
+	IPoint3d localNode = new IPoint3d(globalNode.getX(), globalNode.getY(), globalNode.getZ());
+    IVector localNodeVector = new IVector(4);
+	localNodeVector.setElement(0, localNode.getX());
+	localNodeVector.setElement(1, localNode.getY());
+	localNodeVector.setElement(2, localNode.getZ());
+	localNodeVector.setElement(3, 1.0);
+    localNodeVector = matrixRotZ.mul(localNodeVector);
+    localNode.setX(localNodeVector.getElement(0));
+    localNode.setY(localNodeVector.getElement(1));
+    localNode.setZ(localNodeVector.getElement(2));
+    return localNode;
+  }
+  
+  public Node getNodeMaxPf(ArrayList<Node> nodeCloud) {
+	  ListIterator<Node> nodeCloudIterator = nodeCloud.listIterator();
+	  Node nodeMaxPf = nodeCloud.get(0);
+	  double pF = 0.0;
+	  while(nodeCloudIterator.hasNext()) {
+		Node currentNode = nodeCloudIterator.next();
+		double currentPf = (Double) currentNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+		if (currentPf > pF) {
+			pF = currentPf;
+			nodeMaxPf = currentNode;
+		}
+	  }
+	  return nodeMaxPf;
   }
   
   

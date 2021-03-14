@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -66,6 +67,7 @@ public class NodalElementsCloud extends ModelDataManager {
 	  this.getBarycenter();
 	//finding the elements that a specific node belong
 	  this.elementCloud();	  
+	  //this.nodeCloud( );
     }
   
   public void getBarycenter() {
@@ -125,6 +127,39 @@ public class NodalElementsCloud extends ModelDataManager {
 	    	 }
 	    	 System.out.println("Node " + referenceNodeLabel + aux);
 	    	 referenceNode.setNodeValues(Node.ELEMENTS_LIST, referenceElementList);
+	    }
+  }
+  
+  public void nodeCloud( ) {
+	  ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
+	 	    while (nodeList.hasNext()) {
+	    	Node referenceNode = nodeList.next();
+	    	ArrayList<ElementNode> nodeCloud = new ArrayList<ElementNode>();
+	    	ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_LIST);
+	    	 ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
+	    	 while (referenceElementListIterator.hasNext()) {
+	    		 Element currentElm = referenceElementListIterator.next();
+	    		 ArrayList<ElementNode> currentElmIncidence = currentElm.getIncidence();
+	    		nodeCloud.addAll(0, currentElmIncidence);
+	    	 }
+	    	 LinkedHashSet<ElementNode> hashSet = new LinkedHashSet<>(nodeCloud); //removing duplicated nodes	         
+	         ArrayList<ElementNode> nodeCloudWithoutDuplicates = new ArrayList<ElementNode>(hashSet);
+	    	 ListIterator<ElementNode> nodeCloudIterator = nodeCloudWithoutDuplicates.listIterator();
+	    	 ArrayList<ElementNode> auxNodeCloud =  new ArrayList<ElementNode>(nodeCloudWithoutDuplicates);
+	    	 int aux = 0;
+	    	 while (nodeCloudIterator.hasNext()) {
+	    		 ElementNode currentNode = nodeCloudIterator.next();
+	    		 if (currentNode.getLabel().equals(referenceNode.getLabel())) {
+	    			auxNodeCloud.remove(aux); 
+	    		 }
+	    		 aux = aux + 1 ;
+	    	 }
+	    	 String test = ": nodes associated --> ";
+	    	 for(int i = 0; i < auxNodeCloud.size(); i++) {
+	    		 test = test + auxNodeCloud.get(i).getLabel() + " ;";
+	    	 }
+	    	 System.out.println("Node " + referenceNode.getLabel() + test);
+	    	 referenceNode.setNodeValues(Node.CONNECTED_NODES, auxNodeCloud);
 	    }
   }
 
