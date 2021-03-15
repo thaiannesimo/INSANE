@@ -13491,9 +13491,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       // Creating elements "GeneralizedStrains"
                       OMElement elmSectionStrain = fac.createOMElement(this.getModel().getProblemDriver().getInternalVariableLabel(), omNs);
                       fmt.applyPattern("0.000000000E00");
-                      
+
                       IVector intvar = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
-                      
+
                       if (elm instanceof CompositeElement) {
                         for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
                           elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format(intvar.getElement(i)))));
@@ -13514,9 +13514,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       // Creating elements "GeneralizedStresses"
                       OMElement elmSectionStress = fac.createOMElement(this.getModel().getProblemDriver().getInternalDualVariableLabel(), omNs);
                       fmt.applyPattern("0.000000000E00");
-                      
-                      IVector dualintvar = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);                      
-                      
+
+                      IVector dualintvar = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
+
                       if (elm instanceof CompositeElement) {
                         for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables(); i++) {
                           elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualintvar.getElement(i)))));
@@ -13533,7 +13533,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         }
                       }
                       elmElmDegeneration.addChild(elmSectionStress);
-                      
+
                       // Creating elements "MPIntVarLabels"
                       OMElement elmMpIntVarLabels = fac.createOMElement("MPIntVarLabels", omNs);
                       String[] labels3 = dg.getMaterialPoint(0).getContinuousPointModel().getInternalVariablesLabels();
@@ -13591,10 +13591,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       }
 
                     } else {
-                      
-                    //Modified by Álefe F. Figueiredo in 2021.03.07
-                      //BEGIN
-                      
+
+                      // Modified by Álefe F. Figueiredo in 2021.03.07
+                      // BEGIN
+
                       if (!(model instanceof MfreeModel)) {
                         OMElement elmElmDegeneration = fac.createOMElement("ElmDegeneration", omNs);
                         elmElmDegeneration.addAttribute("label", "" + dg.getLabel(), null);
@@ -13617,20 +13617,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         // "GeneralizedStrains"
                         OMElement elmSectionStrain = fac.createOMElement(this.getModel().getProblemDriver().getInternalVariableLabel(), omNs);
                         fmt.applyPattern("0.000000000E00");
-                        
+
                         IVector intvar = new IVector(3);
 
-                       // if (elm.getConstitutiveModel().getLabel().equals("NeuralNetworkConstitutiveModel")) {
+                        if (elm.getConstitutiveModel().getLabel().equals("NeuralNetworkConstitutiveModel")) {
 
-                        //  intvar.setElement(0, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR)).getElement(0));
-                       //   intvar.setElement(1, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR)).getElement(1));
-                         // intvar.setElement(2, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR)).getElement(2));
-                        
-                      //  } else {
-                          
                           intvar = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
-                        
-                       // }
+
+                        } else {
+
+                          intvar = elm.getPointInternalVariables(dg);
+
+                        }
 
                         if (elm instanceof CompositeElement) {
                           for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
@@ -13660,21 +13658,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         // "GeneralizedStresses"
                         OMElement elmSectionStress = fac.createOMElement(this.getModel().getProblemDriver().getInternalDualVariableLabel(), omNs);
                         fmt.applyPattern("0.000000000E00");
-                        
+
                         IVector dualIntVar = new IVector(3);
 
-                        //if (elm.getConstitutiveModel().getLabel().equals("NeuralNetworkConstitutiveModel")) {
+                        if (elm.getConstitutiveModel().getLabel().equals("NeuralNetworkConstitutiveModel")) {
 
-                        //  dualIntVar.setElement(0, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR)).getElement(0));
-                        //  dualIntVar.setElement(1, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR)).getElement(1));
-                         // dualIntVar.setElement(2, ((IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR)).getElement(2));
-                        
-                      //  } else {
-                          
-                          dualIntVar = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);                      
-                        
-                      //  }
-                        
+                          dualIntVar = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
+
+                        } else {
+
+                          dualIntVar = dg.mountDualInternalVariableVector(intvar);
+
+                        }
+
                         if (elm instanceof CompositeElement) {
 
                           for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables(); i++) {
@@ -13694,9 +13690,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         }
 
                         elmElmDegeneration.addChild(elmSectionStress);
-                        
-                        //Modified by Álefe F. Figueiredo in 2021.03.07
-                        //END
+
+                        // Modified by Álefe F. Figueiredo in 2021.03.07
+                        // END
 
                         // BEGIN_CHANGE
                         // Creating elements "DiscontinuitySurface"
