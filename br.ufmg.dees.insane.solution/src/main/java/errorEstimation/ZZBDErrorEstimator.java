@@ -26,6 +26,8 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
@@ -113,6 +115,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   private CrackErrorEstimation crackInEnrichedGlobalProblem;
 
   private boolean asymptoticProblem = false;
+  
+  private double estError;
+  private double exactError;
 
   // END ATTRIBUTES
 
@@ -146,24 +151,24 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   @Override
   public void initError() {
 
-//    Clearing DOFs in the enriched global problem:
+    // Clearing DOFs in the enriched global problem:
     if (this.enrichedGlobalProblem) {
       this.clearErrorDOFSEnrichedGlobalProblem();
     }
 
-//    Branch functions enrichment:
+    // Branch functions enrichment:
     this.enrichWithBranchFunctions();
-    
-//    Polynomial enrichment:
+
+    // Polynomial enrichment:
     this.enrichWithPolynomials();
-    
-//    Initializing DOF Labels:
+
+    // Initializing DOF Labels:
     ((GFemModel) this.getModel()).initErrorZZBD();
-    
-//    Numbering equations:
+
+    // Numbering equations:
     this.numberEquationsErrorZZBD();
-    
-//    Initializing the sparse matrices:
+
+    // Initializing the sparse matrices:
     this.setSparseDsError();
   }
 
@@ -210,11 +215,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     double globalError = this.getGlobalEnergyNormError();
     System.out.println("\n GLOBAL ERROR = " + globalError);
+    this.setEstError(globalError);
 
     if (this.asymptoticProblem) {
 
       double exactGlobalError = this.getExactGlobalEnergyNormErrorAsymptoticSolution();
       System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
+      this.setExactError(exactGlobalError);
 
       // double recovStressError =
       // this.getRecoveredStressesErrorAysmptoticProblem(mode);
@@ -276,10 +283,17 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     double globalError = 0.0;
 
+    int numberOfElements = this.getModel().getElementsList().size();
+
+    // A list with the element's errors:
+    ArrayList<Double> errorList = new ArrayList<Double>(numberOfElements);
+
     // Calculating the error in each element:
     for (Element element : this.getModel().getElementsList()) {
 
       double e = this.getEnergyNormError((GFemElement) element);
+
+      errorList.add(e);
 
       //// Printing the error in each element:
       // System.out.println("Estimated Error in element " + element.getLabel() +
@@ -291,10 +305,34 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       // Adding the contribution of each element
       globalError += e2;
 
-      // Colocar o estimador dentro do elemento:
-
     }
+    // Average error:
+    double averageError = globalError / numberOfElements;
+    averageError = Math.sqrt(averageError);
+//    System.out.println("Average error = " + averageError);
 
+    // Minimum error
+    Collections.sort(errorList);
+    System.out.println("Maximum error = " + errorList.get(0));
+
+    // Maximum error
+//    System.out.println("Minimum error = " + errorList.get(numberOfElements - 1));
+    
+//    System.out.println("Max/Average = " + errorList.get(numberOfElements - 1)/averageError);
+
+//    System.out.println("Top 10:");
+//    System.out.println(errorList.get(numberOfElements - 1));
+//    System.out.println(errorList.get(numberOfElements - 2));
+//    System.out.println(errorList.get(numberOfElements - 3));
+//    System.out.println(errorList.get(numberOfElements - 4));
+//    System.out.println(errorList.get(numberOfElements - 5));
+//    System.out.println(errorList.get(numberOfElements - 6));
+//    System.out.println(errorList.get(numberOfElements - 7));
+//    System.out.println(errorList.get(numberOfElements - 8));
+//    System.out.println(errorList.get(numberOfElements - 9));
+//    System.out.println(errorList.get(numberOfElements - 10));
+    
+    // Error norm:
     double globalErrorNorm = Math.sqrt(globalError);
 
     return globalErrorNorm;
@@ -1107,7 +1145,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   /**
    * Enriches the recovered solution space with polynomials of the same order as
-   * the displacement field's shape functions. 
+   * the displacement field's shape functions.
    * 
    * @author Gabriela Fonseca
    */
@@ -1115,10 +1153,12 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     GFemModel model = (GFemModel) this.getModel();
 
-//    The enrichment list of the model:
+    // The enrichment list of the model:
     ArrayList<EnrichmentType> modelEnrichList = model.getEnrichList();
 
     if (modelEnrichList != null) {
+      System.out.println("Enriching with polynomials...");
+
 
       for (Node node : model.getNodesList()) {
 
@@ -1128,9 +1168,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
           for (EnrichmentType enrich : enrichmentList) {
 
-//            Looking for the polynomial enrichment:
+            // Looking for the polynomial enrichment:
             if (enrich instanceof PolynomialEnrichment) {
-
+              
               // Adding the polynomial enrichment:
               ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
               newEnrichment.add(enrich);
@@ -2248,6 +2288,22 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   public void setAsymptoticProblem(boolean asymptoticProblem) {
     this.asymptoticProblem = asymptoticProblem;
+  }
+
+  public double getEstError() {
+    return estError;
+  }
+
+  public void setEstError(double estError) {
+    this.estError = estError;
+  }
+
+  public double getExactError() {
+    return exactError;
+  }
+
+  public void setExactError(double exactError) {
+    this.exactError = exactError;
   }
 
 } // end class

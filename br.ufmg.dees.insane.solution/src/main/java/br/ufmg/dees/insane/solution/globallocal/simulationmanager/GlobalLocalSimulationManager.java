@@ -281,7 +281,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem.class.getSimpleName())) {
       globalSetuper = new GlobalSetuperGfem();
-      // globalAssembler = new GFemAssembler();
+//       globalAssembler = new GFemAssembler();
       globalAssembler = new GFemAssemblerSparse();
 
     }
@@ -296,7 +296,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     if (locSetuperType.equals(LocalSetuperGfem.class.getSimpleName())) {
       localSetuper = new LocalSetuperGfem();
       localAssembler = new GFemAssemblerSparse();
-      // localAssembler = new GFemAssembler();
+//       localAssembler = new GFemAssembler();
     }
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem2.class.getSimpleName())) {

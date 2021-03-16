@@ -26,7 +26,7 @@ public class GlobalLocalLinearTestePersistenceOriginal {
   static String globalSetUpType = "GlobalSetuperGfem";
 
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "D:\\usuarios\\Larissa\\Desktop\\ModelosLinearOriginal";
+  static final String ROOT_PATH = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada";
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -82,13 +82,13 @@ public class GlobalLocalLinearTestePersistenceOriginal {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(1000.0, 100.0, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(120);
-    simulationManager.setLocalProblemWidth(200);
-    simulationManager.setDivisionsNumber(2);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.0, 0.0, 0.0)); 
+    simulationManager.setLocalProblemHeight(3.2);
+    simulationManager.setLocalProblemWidth(1.2);
+    simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
-    simulationManager.setKappaParameter(1E4);
-    simulationManager.setPenaltyParameter(3E10);
+    simulationManager.setKappaParameter(1E10);
+//    simulationManager.setPenaltyParameter(3E10);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");

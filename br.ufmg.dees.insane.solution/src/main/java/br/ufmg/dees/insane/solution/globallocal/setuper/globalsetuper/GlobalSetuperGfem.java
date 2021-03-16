@@ -304,7 +304,36 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     }
     
-
+//    Model global = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
+//   
+//    Apenas ao redor da trinca: (D)
+//    
+//    globalEnrichedNodes.add(global.getNodesList().get(104));
+//    globalEnrichedNodes.add(global.getNodesList().get(120));
+//    globalEnrichedNodes.add(global.getNodesList().get(119));
+//    globalEnrichedNodes.add(global.getNodesList().get(103));
+//
+//    globalEnrichedNodes.add(global.getNodesList().get(136));
+//
+//    globalEnrichedNodes.add(global.getNodesList().get(135));
+//    globalEnrichedNodes.add(global.getNodesList().get(152));
+//    globalEnrichedNodes.add(global.getNodesList().get(151));
+// 
+//    Maior erro: (C)
+//    globalEnrichedNodes.add(global.getNodesList().get(153));
+//    globalEnrichedNodes.add(global.getNodesList().get(152));
+//    globalEnrichedNodes.add(global.getNodesList().get(151));
+//    globalEnrichedNodes.add(global.getNodesList().get(150));
+//    globalEnrichedNodes.add(global.getNodesList().get(137));
+//    globalEnrichedNodes.add(global.getNodesList().get(136));
+//    globalEnrichedNodes.add(global.getNodesList().get(135));
+//    globalEnrichedNodes.add(global.getNodesList().get(134));
+//    globalEnrichedNodes.add(global.getNodesList().get(121));
+//    globalEnrichedNodes.add(global.getNodesList().get(120));
+//    globalEnrichedNodes.add(global.getNodesList().get(119));
+//    globalEnrichedNodes.add(global.getNodesList().get(118));
+    
+//    simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
   }
 
   /**
@@ -1259,7 +1288,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
             EnrichmentType auxEnr = enrichmentArray.get(k);
 
-            if (!auxEnr.getClass().equals(CrackEnrichmentMode2.class)) {
+            if (!auxEnr.getClass().equals(CrackEnrichmentMode2.class) && !auxEnr.getClass().equals(CrackEnrichmentMode1.class) ) {
+              newEnrichmentArray.add(enrichmentArray.get(k));
             }
           }
           globalNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
@@ -1325,7 +1355,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
             EnrichmentType auxEnr = enrichmentArray.get(k);
 
-            if (!auxEnr.getClass().equals(DiscontinuousEnrichment.class)) {
+            if (!auxEnr.getClass().equals(DiscontinuousEnrichment.class) && !auxEnr.getClass().equals(CrackEnrichmentMode2.class) && !auxEnr.getClass().equals(CrackEnrichmentMode1.class)) {
               newEnrichmentArray.add(enrichmentArray.get(k));
             }
           }
@@ -1333,8 +1363,21 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
         }
 
+        
+       
       }
 
+//      System.out.println("Nó: " + globalNode.getLabel());
+//      ArrayList<EnrichmentType> e = globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+//      
+//      for(EnrichmentType enr: e) {
+//        System.out.println(enr.getClass().getName());
+//      }
+//      
+//      for(int a =0; a<globalNode.getNodeValues(Node.DOF_LABELS).getSize(); a++) {
+//        System.out.println(globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(a));
+//      }
+      
     }
 
     // # END GLOBAL SETUPER METHODS #

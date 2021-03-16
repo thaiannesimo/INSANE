@@ -25,7 +25,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
   static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\Arquivo";
+  static final String ROOT_PATH = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -80,25 +80,24 @@ public class GlobalLocalLinearWithCyclesPersistence {
     // Alterar aqui:
 
     // Local Model properties
-    simulationManager.setDivisionsNumber(2);
-    simulationManager.setBoundaryInformationNumber(3); // 5 = cauchy , 3 =
-                                                       // dirichlet
-    simulationManager.setLocalSolverType(1); // manter = 1
-    simulationManager.setGlobalSolverType(1); // manter = 1
+    simulationManager.setDivisionsNumber(3);
+    simulationManager.setBoundaryInformationNumber(3); // manter=3
+    simulationManager.setLocalSolverType(1); // manter = 201
+    simulationManager.setGlobalSolverType(1); // manter = 201
 
-//    simulationManager.setKappaParameter(1e5);
-    simulationManager.setPenaltyParameter(1E10); // via Dirichlet
+    simulationManager.setPenaltyParameter(1E10); //  Dirichlet
+//    simulationManager.setKappaParameter(0.0); //Manter = 0
 
     simulationManager.setMeshRefinementType("TransfiniteMapping"); // manter
 
     // MALHA LOCAL
     simulationManager.setAdaptiveLocalModel(false); // manter como false
 
-    // Polígono do problema local:
+    // Pol�gono do problema local:
 
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.0, 4.0, 0.0));
-    simulationManager.setLocalProblemHeight(1.0);
-    simulationManager.setLocalProblemWidth(1.0);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(3.5, 8.0, 0.0));
+    simulationManager.setLocalProblemHeight(3.0);
+    simulationManager.setLocalProblemWidth(2.0);
 
     // Número de ciclos:
 
