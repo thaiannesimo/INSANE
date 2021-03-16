@@ -2373,10 +2373,21 @@ public class DiscontinuityByGfem {
 //					}
 //				}
 //			}
+//			
+//			int position = 0;
+//			if (!(currentElement == null)) {
+//				if (currentElement.getCrackTipIntegPoint().isEmpty()) {
+//					currentElement.initCrackTipDegenerationForUpdate(this.lastPoint, this.label);
+//					if (currentElement.getCrackTipIntegPoint().size() > 1) {
+//						position = 1;
+//					}
+//				}
+//			}
 //
 //			if (currentElement == null) {
 //				propagation = false;
-//			} else if (currentElement.checksStrainLocalization()) {
+////			} else if (currentElement.checksStrainLocalization()) {
+//			} else if (currentElement.checksStrainLocalizationForPropagation(position)) {
 //				if (currentElement == lastElement) {
 //					currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
 //					firstElementPoint = (IPoint3d) currentElement
@@ -2464,7 +2475,9 @@ public class DiscontinuityByGfem {
 //
 //				} else {
 //					currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
-//					directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement,
+////					directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement,
+////							this.getAllPoints().get(this.getAllPoints().size() - 2), lastPoint);
+//					directionVector = this.getDiscontinuityDirectionByLocalPrincipalStress(currentElement, position,
 //							this.getAllPoints().get(this.getAllPoints().size() - 2), lastPoint);
 //					firstElementPoint = lastPoint;
 //					secondElementPoint = new IPoint3d(lastPoint.getX() + directionVector.getX(),
@@ -3267,6 +3280,13 @@ public class DiscontinuityByGfem {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
 		}
+		
+		double ft = 0.0;
+		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
+			ft = material.getMaterialValues(FractureMechanicsBasedMaterials.F_T);
+		} else if (material.materialValuesContainsKey(ConcreteCohesiveCrack.TENSILE_STRENGTH)) {
+			ft = material.getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+		}
 
 		// The transformation matrix of the global system (XYZ) to the crack local
 		// system (normal x tangential).
@@ -3295,12 +3315,12 @@ public class DiscontinuityByGfem {
 			representation.setAnalysisModel(element.getAnalysisModel());
 			representation.setCm(this.discreteConstitutiveModel);
 
-			double ft = l.mul2(this.getNonLocalStress(element, element.getCartesianPointCoords(nc.toDouble()))).mul2(lt)
-					.getElement(0, 0);
-
-			if (ft < 0.0) {
-				ft = 0.1 * Math.abs(ft);
-			}
+//			double ft = l.mul2(this.getNonLocalStress(element, element.getCartesianPointCoords(nc.toDouble()))).mul2(lt)
+//					.getElement(0, 0);
+//
+//			if (ft < 0.0) {
+//				ft = 0.1 * Math.abs(ft);
+//			}
 
 			PrescribedDegeneration pdg = new PrescribedDegeneration();
 			pdg.setLabel(this.label + "-IP-" + (i + 1));
