@@ -176,9 +176,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-//    if (this.isWriteOutputFile()) {
-//      sendMessage();
-//    }
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
@@ -217,9 +217,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE LOCAL PROBLEM
       this.solveLocalProblem();
-//      if (this.isWriteOutputFile()) {
-//        sendMessage();
-//      }
+      if (this.isWriteOutputFile()) {
+        sendMessage();
+      }
 
       // Calculates the Stress Intensity Factors for the current Global-Local
       // Cycle
@@ -344,9 +344,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       localSolution.execute();
 
-//      if (this.isWriteOutputFile()) {
-//        localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
-//      }
+      if (this.isWriteOutputFile()) {
+        localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
+      }
 
       // IVector displacements = localAssembler.getXu();
       // IVector forc = localAssembler.getFp();
@@ -887,7 +887,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     try {
       if (this.isLins2019()) {
         zz.setAsymptoticProblem(true);
-        globalModel.setAsymptoticProblem(true);
       }
       zz.calculateError();
 
@@ -941,7 +940,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       if (this.isLins2019()) {
         zz.setAsymptoticProblem(true);
-        globalModel.setAsymptoticProblem(true);
       }
 
       zz.calculateError();
@@ -963,7 +961,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
         ((GFemElement) element).setMode(this.getMode());
-        ((GFemModel) globalLocalDataManager.getGlobalModel()).setAsymptoticProblem(true);
       }
     }
 

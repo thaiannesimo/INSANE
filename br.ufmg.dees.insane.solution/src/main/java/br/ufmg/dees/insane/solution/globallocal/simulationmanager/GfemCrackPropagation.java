@@ -94,7 +94,11 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     // ERROR ESTIMATION:
     ((GFemModel) globalModel).setEnergyNormErrorEstimation(true);
-    ((GFemModel) globalModel).setAsymptoticProblem(true);
+    
+    if(this.isImposeAsymptoticSolution()) {
+      ((GFemModel) globalModel).setAsymptoticProblem(true);
+    }
+    
 
     try {
 

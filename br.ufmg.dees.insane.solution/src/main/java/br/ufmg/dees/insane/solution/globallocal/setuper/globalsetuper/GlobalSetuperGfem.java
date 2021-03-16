@@ -81,10 +81,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     this.setLocalElementsStage3();
     this.getAllEnrichedGlobalNodes();
     
-//    System.out.println("Nós globais enriquecidos:");
-//    for (Node n : simulationManager.getGlobalEnrichedNodes()) {
-//      System.out.println(n.getLabel());
-//    }
+    System.out.println("Nós globais enriquecidos:");
+    for (Node n : simulationManager.getGlobalEnrichedNodes()) {
+      System.out.println(n.getLabel());
+    }
     
     this.createGlDofs();
     this.setGlobalLocalEnrichment();
@@ -192,148 +192,130 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
 
-    if (simulationManager.isLins2019()) {
-
-      GFemModel globalModel = (GFemModel) simulationManager.getGlobalLocalDataManager().getGlobalModel();
-
-      Element elm = globalModel.getElementsList().get(0);
-
-      double h = elm.getIncidence().get(0).getNode().getY() - elm.getIncidence().get(2).getNode().getY();
-      h = Math.abs(h);
-
-      double xDir = 0.625;
-      double xEsq = 0.375;
-
-      double ySup = 0.625;
-      double yInf = 0.375;
-
-      for (Node node : globalModel.getNodesList()) {
-
-        double x = node.getX();
-        double y = node.getY();
-
-        double limInfY = 0.5 - h;
-        double limSupY = 0.5 + h;
-
-        double checkXSup = 0.5 - x;
-
-        double checkYInf = y - limInfY;
-        double checkYSup = limSupY - y;
-
-        // Atravessados pela trinca
-        if (x >= 0.0) {
-          if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
-            if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
-              if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
-                if (!globalEnrichedNodes.contains(node)) {
-                  globalEnrichedNodes.add(node);
-                  // System.out.println(node.getLabel());
-                }
-              }
-
-            }
-
-          }
-        }
-
-        if (x >= xEsq && x <= xDir) {
-          if (y >= yInf && y <= ySup) {
-
-            if (!globalEnrichedNodes.contains(node)) {
-              globalEnrichedNodes.add(node);
-              // System.out.println(node.getLabel());
-            }
-
-          }
-        }
-
-      }
-      simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
-
-    } else {
+//    if (simulationManager.isLins2019()) {
+//
+//      GFemModel globalModel = (GFemModel) simulationManager.getGlobalLocalDataManager().getGlobalModel();
+//
+//      Element elm = globalModel.getElementsList().get(0);
+//
+//      double h = elm.getIncidence().get(0).getNode().getY() - elm.getIncidence().get(2).getNode().getY();
+//      h = Math.abs(h);
+//
+//      double xDir = 0.625;
+//      double xEsq = 0.375;
+//
+//      double ySup = 0.625;
+//      double yInf = 0.375;
+//
+//      for (Node node : globalModel.getNodesList()) {
+//
+//        double x = node.getX();
+//        double y = node.getY();
+//
+//        double limInfY = 0.5 - h;
+//        double limSupY = 0.5 + h;
+//
+//        double checkXSup = 0.5 - x;
+//
+//        double checkYInf = y - limInfY;
+//        double checkYSup = limSupY - y;
+//
+//        // Atravessados pela trinca
+//        if (x >= 0.0) {
+//          if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
+//            if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
+//              if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
+//                if (!globalEnrichedNodes.contains(node)) {
+//                  globalEnrichedNodes.add(node);
+//                  // System.out.println(node.getLabel());
+//                }
+//              }
+//
+//            }
+//
+//          }
+//        }
+//
+//        if (x >= xEsq && x <= xDir) {
+//          if (y >= yInf && y <= ySup) {
+//
+//            if (!globalEnrichedNodes.contains(node)) {
+//              globalEnrichedNodes.add(node);
+//              // System.out.println(node.getLabel());
+//            }
+//
+//          }
+//        }
+//
+//      }
+//      simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
+//
+//    } else {
 
       // The global enriched nodes for the local adaptive model simulation are
       // defined
       // in the scope of getGlobalElementsForAdaptiveLocalModel() -
       // LocalSetuperGfem class.
-      if (!simulationManager.isAdaptiveLocalModel()) {
-
-        ArrayList<IPoint3d> polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
-
-        ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getGlobalElementsForLocalModel();
-
-        for (Element globalElement : globalElementsForLocalModel) {
-
-          for (int i = 0; i < globalElement.getIncidence().size(); i++) {
-
-            Node globalNode = globalElement.getIncidence().get(i).getNode();
-
-            // Select all nodes of globalElementsForGlobalModel located
-            // completely
-            // inside the polygon - clouds entirely within the local domain.
-
-            if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalNode)) {
-
-              if (!globalEnrichedNodes.contains(globalNode)) {
-                globalEnrichedNodes.add(globalNode);
-
-              }
-
-            }
-
-            ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(globalNode);
-            int cont = 0;
-            for (Element cloudGlobalElement : cloud) {
-              if (!globalElementsForLocalModel.contains(cloudGlobalElement)) {
-                cont++;
-              }
-            }
-            if (cont == 0) {
-              if (!globalEnrichedNodes.contains(globalNode)) {
-                globalEnrichedNodes.add(globalNode);
-
-              }
-            }
-
-          }
-
-        }
-
-        simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
-      }
-
-    }
-    
-//    Model global = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
-//   
-//    Apenas ao redor da trinca: (D)
-//    
-//    globalEnrichedNodes.add(global.getNodesList().get(104));
-//    globalEnrichedNodes.add(global.getNodesList().get(120));
-//    globalEnrichedNodes.add(global.getNodesList().get(119));
-//    globalEnrichedNodes.add(global.getNodesList().get(103));
+//      if (!simulationManager.isAdaptiveLocalModel()) {
 //
-//    globalEnrichedNodes.add(global.getNodesList().get(136));
+//        ArrayList<IPoint3d> polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
 //
-//    globalEnrichedNodes.add(global.getNodesList().get(135));
-//    globalEnrichedNodes.add(global.getNodesList().get(152));
-//    globalEnrichedNodes.add(global.getNodesList().get(151));
-// 
-//    Maior erro: (C)
-//    globalEnrichedNodes.add(global.getNodesList().get(153));
-//    globalEnrichedNodes.add(global.getNodesList().get(152));
-//    globalEnrichedNodes.add(global.getNodesList().get(151));
-//    globalEnrichedNodes.add(global.getNodesList().get(150));
-//    globalEnrichedNodes.add(global.getNodesList().get(137));
-//    globalEnrichedNodes.add(global.getNodesList().get(136));
-//    globalEnrichedNodes.add(global.getNodesList().get(135));
-//    globalEnrichedNodes.add(global.getNodesList().get(134));
-//    globalEnrichedNodes.add(global.getNodesList().get(121));
-//    globalEnrichedNodes.add(global.getNodesList().get(120));
-//    globalEnrichedNodes.add(global.getNodesList().get(119));
-//    globalEnrichedNodes.add(global.getNodesList().get(118));
+//        ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getGlobalElementsForLocalModel();
+//
+//        for (Element globalElement : globalElementsForLocalModel) {
+//
+//          for (int i = 0; i < globalElement.getIncidence().size(); i++) {
+//
+//            Node globalNode = globalElement.getIncidence().get(i).getNode();
+//
+//            // Select all nodes of globalElementsForGlobalModel located
+//            // completely
+//            // inside the polygon - clouds entirely within the local domain.
+//
+//            if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalNode)) {
+//
+//              if (!globalEnrichedNodes.contains(globalNode)) {
+//                globalEnrichedNodes.add(globalNode);
+//
+//              }
+//
+//            }
+//
+//            ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(globalNode);
+//            int cont = 0;
+//            for (Element cloudGlobalElement : cloud) {
+//              if (!globalElementsForLocalModel.contains(cloudGlobalElement)) {
+//                cont++;
+//              }
+//            }
+//            if (cont == 0) {
+//              if (!globalEnrichedNodes.contains(globalNode)) {
+//                globalEnrichedNodes.add(globalNode);
+//
+//              }
+//            }
+//
+//          }
+//
+//        }
+//
+//        simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
+//      }
+//
+//    }
     
-//    simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
+ // MUDAR AQUI: nós globais a serem enriquecidos. O índice
+    // "0" equivale ao nó global "1" do arquivo de entrada, o índice "1" ao nó global
+    // "2", e assim por diante.
+    
+    //Escolhendo, por exemplo, os nós 13, 14, 15 e 16 do arquivo de entrada, ficaria:
+    globalEnrichedNodes.add(this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(12));
+    globalEnrichedNodes.add(this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(13));
+    globalEnrichedNodes.add(this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(14));
+    globalEnrichedNodes.add(this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(15));
+
+    simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
+
   }
 
   /**
@@ -1288,8 +1270,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
             EnrichmentType auxEnr = enrichmentArray.get(k);
 
-            if (!auxEnr.getClass().equals(CrackEnrichmentMode2.class) && !auxEnr.getClass().equals(CrackEnrichmentMode1.class) ) {
-              newEnrichmentArray.add(enrichmentArray.get(k));
+            if (!auxEnr.getClass().equals(CrackEnrichmentMode2.class)) {
             }
           }
           globalNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
@@ -1355,7 +1336,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
             EnrichmentType auxEnr = enrichmentArray.get(k);
 
-            if (!auxEnr.getClass().equals(DiscontinuousEnrichment.class) && !auxEnr.getClass().equals(CrackEnrichmentMode2.class) && !auxEnr.getClass().equals(CrackEnrichmentMode1.class)) {
+            if (!auxEnr.getClass().equals(DiscontinuousEnrichment.class)) {
               newEnrichmentArray.add(enrichmentArray.get(k));
             }
           }
@@ -1363,21 +1344,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
         }
 
-        
-       
       }
 
-//      System.out.println("Nó: " + globalNode.getLabel());
-//      ArrayList<EnrichmentType> e = globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
-//      
-//      for(EnrichmentType enr: e) {
-//        System.out.println(enr.getClass().getName());
-//      }
-//      
-//      for(int a =0; a<globalNode.getNodeValues(Node.DOF_LABELS).getSize(); a++) {
-//        System.out.println(globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(a));
-//      }
-      
     }
 
     // # END GLOBAL SETUPER METHODS #
