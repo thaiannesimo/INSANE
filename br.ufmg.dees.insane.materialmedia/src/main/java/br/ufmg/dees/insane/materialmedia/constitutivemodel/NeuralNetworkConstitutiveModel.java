@@ -61,54 +61,14 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
     IMatrix cij = new IMatrix(3, 3);
 
-    String analysisModel;
-    analysisModel = am.getLabel();
-
     if (cv.get(NeuralNetworkPrescribedDegeneration.stepCount).equals(0) & cv.get(NeuralNetworkPrescribedDegeneration.iterationCount).equals(0)) {
 
-      double e0 = (Double) mat.getMaterialValues(NeuralNetworkMaterial.E0);
-      double v = (Double) mat.getMaterialValues(NeuralNetworkMaterial.POISSON);
-
-      // Initiating the tangent stress-strain matrix
-
-      if (analysisModel.equals("PlaneStress")) {
-
-        double k = e0 / (1 - Math.pow(v, 2));
-
-        cij.setElement(0, 0, 1);
-        cij.setElement(0, 1, v);
-        cij.setElement(0, 2, 0);
-        cij.setElement(1, 0, v);
-        cij.setElement(1, 1, 1);
-        cij.setElement(1, 2, 0);
-        cij.setElement(2, 0, 0);
-        cij.setElement(2, 1, 0);
-        cij.setElement(2, 2, (1 - v) / 2);
-
-        cij.scale(k);
-
-      } else if (analysisModel.equals("PlaneStrain")) {
-
-        double k = e0 / ((1 + v) * (1 - 2 * v));
-
-        cij.setElement(0, 0, 1 - v);
-        cij.setElement(0, 1, v);
-        cij.setElement(0, 2, 0);
-        cij.setElement(1, 0, v);
-        cij.setElement(1, 1, 1 - v);
-        cij.setElement(1, 2, 0);
-        cij.setElement(2, 0, 0);
-        cij.setElement(2, 1, 0);
-        cij.setElement(2, 2, (1 - 2 * v) / 2);
-
-        cij.scale(k);
-
-      }
+    cij = mountC(am, mat, cv);
 
     } else if (!(cv.get(NeuralNetworkPrescribedDegeneration.stepCount).equals(0)) & cv.get(NeuralNetworkPrescribedDegeneration.iterationCount).equals(0)) {
 
       // The stress strain matrix through the multilayer perceptron
-      
+
       // Calculation of the strain incremental vector
 
       IVector dStrains = new IVector(3);
@@ -160,24 +120,24 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
         ArrayList<ArrayList<Double>> results = new ArrayList<ArrayList<Double>>();
 
         results = getMlpRegressor(elementVariables);
-        
+
         IVector dStresses = new IVector(3);
 
         dStresses.setElement(0, results.get(0).get(0));
         dStresses.setElement(1, results.get(0).get(1));
         dStresses.setElement(2, results.get(0).get(2));
 
-        if (dStrains.getElement(i) == 0) {
+        for (int j = 0; j < dStresses.getSize(); j++) {
 
-          cij.setElement(0, i, 0.0);
-          cij.setElement(1, i, 0.0);
-          cij.setElement(2, i, 0.0);
+          if (dStresses.getElement(j) / dStrains.getElement(i) < 25000 & dStrains.getElement(i) != 0.0) {
 
-        } else {
+            cij.setElement(j, i, dStresses.getElement(j) / dStrains.getElement(i));
 
-          cij.setElement(0, i, dStresses.getElement(0) / dStrains.getElement(i));
-          cij.setElement(1, i, dStresses.getElement(1) / dStrains.getElement(i));
-          cij.setElement(2, i, dStresses.getElement(2) / dStrains.getElement(i));
+          } else {
+
+            cij.setElement(j, i, 0.0);
+
+          }
 
         }
 
@@ -192,7 +152,7 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
     } else {
 
       // The stress strain matrix through the multilayer perceptron
-      
+
       // Calculation of the strain incremental vector
 
       IVector dStrains = new IVector(3);
@@ -244,26 +204,27 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
         ArrayList<ArrayList<Double>> results = new ArrayList<ArrayList<Double>>();
 
         results = getMlpRegressor(elementVariables);
-        
+
         IVector dStresses = new IVector(3);
 
         dStresses.setElement(0, results.get(0).get(0));
         dStresses.setElement(1, results.get(0).get(1));
         dStresses.setElement(2, results.get(0).get(2));
 
-        if (dStrains.getElement(i) == 0) {
+        for (int j = 0; j < dStresses.getSize(); j++) {
 
-          cij.setElement(0, i, 0.0);
-          cij.setElement(1, i, 0.0);
-          cij.setElement(2, i, 0.0);
+          if (Math.abs(dStresses.getElement(j) / dStrains.getElement(i)) < 25000 & dStrains.getElement(i) != 0.0) {
 
-        } else {
+            cij.setElement(j, i, dStresses.getElement(j) / dStrains.getElement(i));
 
-          cij.setElement(0, i, dStresses.getElement(0) / dStrains.getElement(i));
-          cij.setElement(1, i, dStresses.getElement(1) / dStrains.getElement(i));
-          cij.setElement(2, i, dStresses.getElement(2) / dStrains.getElement(i));
+          } else {
+
+            cij.setElement(j, i, 0.0);
+
+          }
 
         }
+
       }
 
       // Symmetrizing the matrix
@@ -271,7 +232,7 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
       IMatrix cij_t = cij.transpose3();
       cij.add(cij_t);
       cij.scale(0.5);
-      
+
     }
 
     return cij;
@@ -280,9 +241,51 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 
-    IMatrix Ct = new IMatrix();
+    IMatrix cij = new IMatrix(3,3);
+    
+    String analysisModel;
+    analysisModel = am.getLabel();
+    
+    double e0 = (Double) mat.getMaterialValues(NeuralNetworkMaterial.E0);
+    double v = (Double) mat.getMaterialValues(NeuralNetworkMaterial.POISSON);
 
-    return Ct;
+    // Initiating the secant stress-strain matrix
+
+    if (analysisModel.equals("PlaneStress")) {
+
+      double k = e0 / (1 - Math.pow(v, 2));
+
+      cij.setElement(0, 0, 1);
+      cij.setElement(0, 1, v);
+      cij.setElement(0, 2, 0);
+      cij.setElement(1, 0, v);
+      cij.setElement(1, 1, 1);
+      cij.setElement(1, 2, 0);
+      cij.setElement(2, 0, 0);
+      cij.setElement(2, 1, 0);
+      cij.setElement(2, 2, (1 - v) / 2);
+
+      cij.scale(k);
+
+    } else if (analysisModel.equals("PlaneStrain")) {
+
+      double k = e0 / ((1 + v) * (1 - 2 * v));
+
+      cij.setElement(0, 0, 1 - v);
+      cij.setElement(0, 1, v);
+      cij.setElement(0, 2, 0);
+      cij.setElement(1, 0, v);
+      cij.setElement(1, 1, 1 - v);
+      cij.setElement(1, 2, 0);
+      cij.setElement(2, 0, 0);
+      cij.setElement(2, 1, 0);
+      cij.setElement(2, 2, (1 - 2 * v) / 2);
+
+      cij.scale(k);
+      
+    }
+
+    return cij;
   }
 
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
@@ -326,7 +329,7 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
     ArrayList<ArrayList<Double>> results = new ArrayList<ArrayList<Double>>();
 
     results = getMlpRegressor(elementVariables);
-    
+
     IVector dStresses = new IVector(3);
 
     dStresses.setElement(0, results.get(0).get(0));
