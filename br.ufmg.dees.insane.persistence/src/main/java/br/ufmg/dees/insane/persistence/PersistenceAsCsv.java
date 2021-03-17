@@ -72,6 +72,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   private void writeVtkFiles() {
     this.vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
     this.vtkWriter.SetNodesList(this.getModel().getNodesList());
+    this.vtkWriter.setFiniteElementsList(model.getElementsList());
     
     DecimalFormat fmt = new DecimalFormat();
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -87,7 +88,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
       step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
       loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
     }
-    this.vtkWriter.fillNodalResults(this.getModel().getNodesList(), this.getModel().getGlobalAnalysisModel(), step);
+    this.vtkWriter.fillFemNodalResults(this.getModel().getNodesList(), this.getModel().getGlobalAnalysisModel(), step);
   }
 
   
