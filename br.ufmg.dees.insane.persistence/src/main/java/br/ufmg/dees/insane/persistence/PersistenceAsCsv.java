@@ -11,6 +11,7 @@ import java.util.Observable;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStrainPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
@@ -59,7 +60,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     this.writeCsvFiles();
     
     //Writting vtk files
-    this.writeVtkFiles();
+    //this.writeVtkFiles();
     
     
     this.setChanged();
@@ -107,6 +108,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     this.fillCsvNodesListFromInputData();
     this.fillCsvFiniteElementsListFromInputData();
     this.fillCsvNodesListFromOutputData();
+    this.fillCsvIntegrationPointsListFromOutputData();
 
   }
 
@@ -535,6 +537,13 @@ public void fillCsvFiniteElementsListFromInputData() {
         for (int i = 0; i < spv.length; i++) {
           header += spv[i] + this.COMMA_DELIMITER;
         }
+        
+      //Phase Field
+        if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+          StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModel) model.getGlobalAnalysisModel()).getAdditionalDofLabels();
+          String additionalDofLabel = spv1.getStringPointValue(0);
+          header += additionalDofLabel + this.COMMA_DELIMITER;
+        }
 
         spv = this.getModel().getGlobalAnalysisModel().getDualInternalVariablesLabels();
         for (int i = 0; i < spv.length; i++) {
@@ -627,6 +636,13 @@ public void fillCsvFiniteElementsListFromInputData() {
               fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
             }
+          //Phase Field
+            if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+              fileWriter.append(this.COMMA_DELIMITER);
+              double addIntVariable = (double) dg.getRepresentation().
+                  getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
+              fileWriter.append(String.valueOf(fmt.format(addIntVariable)));
+            } 
 
             // Appending the dual internal variables
             IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
