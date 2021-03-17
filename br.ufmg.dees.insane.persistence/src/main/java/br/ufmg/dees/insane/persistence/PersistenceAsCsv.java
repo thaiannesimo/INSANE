@@ -7,7 +7,6 @@ import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.Observable;
-
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStrainPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
@@ -48,9 +47,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   final String NEW_LINE_SEPARATOR = "\n";
   final String COMMA_DELIMITER = ",";
   
-  
   private VtkWriter vtkWriter;
-  
 
   @Override
   public void update(Observable o, Object arg) {
@@ -60,8 +57,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     this.writeCsvFiles();
     
     //Writting vtk files
-    //this.writeVtkFiles();
-    
+    this.writeVtkFiles();
     
     this.setChanged();
     this.notifyObservers();
@@ -71,10 +67,6 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   * Write a vtk file.
   */
   private void writeVtkFiles() {
-    this.vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
-    this.vtkWriter.SetNodesList(this.getModel().getNodesList());
-    this.vtkWriter.setFiniteElementsList(model.getElementsList());
-    
     DecimalFormat fmt = new DecimalFormat();
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
@@ -91,25 +83,43 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     }
     this.vtkWriter.fillFemNodalResults(this.getModel().getNodesList(), this.getModel().getGlobalAnalysisModel(), step);
   }
-
   
    /**
    * Write a csv file.
    */
   private void writeCsvFiles() {
-    
+    this.fillCsvNodesListFromInputData();
+    this.fillCsvFiniteElementsListFromInputData();
+    this.fillCsvNodesListFromOutputData();
+    this.fillCsvIntegrationPointsListFromOutputData();
+  }
+  
+  /**
+   * Creates the directories necessary to save the csv files.
+   */
+  private void createCsvDirectories() {
     File csvDirectory = new File(this.path + File.separator + "CSV_RESULTS");
     csvDirectory.mkdir();
     this.csvBaseFileName = this.fileName;
     this.csvPath = csvDirectory.getAbsolutePath() + File.separator + this.csvBaseFileName;
     File csvFilesDirectory = new File(this.csvPath);
     csvFilesDirectory.mkdir();
-    
-    this.fillCsvNodesListFromInputData();
-    this.fillCsvFiniteElementsListFromInputData();
-    this.fillCsvNodesListFromOutputData();
-    this.fillCsvIntegrationPointsListFromOutputData();
-
+  }
+  
+  /**
+   * Initializes the VtkWriter
+   */
+  private void initVtkWriter() {
+    this.vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
+    this.vtkWriter.SetNodesList(this.getModel().getNodesList());
+    this.vtkWriter.setFiniteElementsList(model.getElementsList());
+  }
+  
+  @Override
+  public void fillInsaneFromFile(String fileName) throws Exception {
+    super.fillInsaneFromFile(fileName);
+    this.createCsvDirectories();
+    this.initVtkWriter();
   }
 
   /**
@@ -737,6 +747,7 @@ public void fillCsvFiniteElementsListFromInputData() {
   public void setModel(Model model) {
     this.model = model;
   }
+
 
 
 
