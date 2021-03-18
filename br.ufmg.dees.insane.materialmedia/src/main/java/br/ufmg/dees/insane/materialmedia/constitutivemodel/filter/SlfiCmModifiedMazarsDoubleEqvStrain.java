@@ -97,7 +97,13 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain extends IsotropicConstitutiveMo
 	  @Override
 	  public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 	    Tensor strainEigenvalues = (Tensor) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain.STRAIN_EIGENVALUES);
-	    Tensor pEv = this.getPositiveStrainsEigenvalues(strainEigenvalues);
+	    double fInvariant = this.getFirstInvariant(strainEigenvalues);
+	    Tensor pEv = null;
+	    if(fInvariant>=0) {
+	        pEv = this.getPositiveStrainsEigenvalues(strainEigenvalues);
+	    }else if(fInvariant<0) {
+	    	pEv = this.getNegativeStrainsEigenvalues(strainEigenvalues);
+	    }
 	    IMatrix eigenVectors = (IMatrix) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain.STRAIN_EIGENVECTORS);
 	    double eqvs = (Double) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain.EQUIVALENT_STRAIN);
 	    Tensor n;
@@ -141,7 +147,7 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain extends IsotropicConstitutiveMo
 		      }
 		      es += aux;
 		    }
-	    }else {
+	    }else if(fInvariant<0) {
 	    	for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
 			      double aux = strainTensor.getTensor().getElement(i, i);
 			      if (aux < 0) {
@@ -167,6 +173,24 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain extends IsotropicConstitutiveMo
 	      for (int j = 0; j < aux.getTensor().getNumCol(); j++) {
 	        double v = strainEigenvalues.getElement(i, j);
 	        if (v < 0) {
+	          aux.setElement(i, j, 0.0);
+	        }
+	      }
+	    }
+	    return aux;
+	  }
+	  
+	  /**
+	   * getNegativeStrainsEigenvalues.
+	   * @param strainEigenvalues strain.
+	   * @return tensor.
+	   */
+	  protected Tensor getNegativeStrainsEigenvalues(Tensor strainEigenvalues) {
+	    Tensor aux = new Tensor(strainEigenvalues);
+	    for (int i = 0; i < aux.getTensor().getNumRow(); i++) {
+	      for (int j = 0; j < aux.getTensor().getNumCol(); j++) {
+	        double v = strainEigenvalues.getElement(i, j);
+	        if (v > 0) {
 	          aux.setElement(i, j, 0.0);
 	        }
 	      }
