@@ -216,6 +216,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -7033,351 +7034,109 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @throws Exception The exception.
    */
   @SuppressWarnings("unchecked")
-  public void fillEnrichmentListFromFile(String fileName) throws Exception {
-    EnrichmentType enrich;
-    try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
-      String text;
+  public void fillEnrichmentListFromFile(String fileName) throws Exception {EnrichmentType enrich;
+  try {
+    OMElement root = readXmlFile(fileName);
+    String ns = root.getNamespace().getNamespaceURI();
+    String text;
 
-      // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-      OMElement xmlElement;
+    // Read "<Model ...>"
+    OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+    OMElement xmlElement;
 
-      // Read "<EnrichmentType ...>"
-      OMElement enrichListElement = modelElement.getFirstChildWithName(new QName(ns, "EnrichmentList"));
-      if (!(enrichListElement == null)) {
-        Iterator<OMElement> enrichListIter = enrichListElement.getChildElements();
-        while (enrichListIter.hasNext()) {
-          OMElement enrichNode = enrichListIter.next();
-          if (!(enrichNode == null) && (enrichNode.getLocalName().trim().equals("Enrichment"))) {
-            enrich = null;
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialEnrichment")) {
-              enrich = new PolynomialEnrichment();
-              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "X"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Integer> enrichX = new ArrayList<Integer>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  enrichX.add(Integer.parseInt(stk.nextToken()));
-                }
-                enrich.setEnrichmentParameterX(enrichX);
+    // Read "<EnrichmentType ...>"
+    OMElement enrichListElement = modelElement.getFirstChildWithName(new QName(ns, "EnrichmentList"));
+    if (!(enrichListElement == null)) {
+      Iterator<OMElement> enrichListIter = enrichListElement.getChildElements();
+      while (enrichListIter.hasNext()) {
+        OMElement enrichNode = enrichListIter.next();
+        if (!(enrichNode == null) && (enrichNode.getLocalName().trim().equals("Enrichment"))) {
+          enrich = null;
+          if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialEnrichment")) {
+            enrich = new PolynomialEnrichment();
+            enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+            xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "X"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ArrayList<Integer> enrichX = new ArrayList<Integer>();
+              StringTokenizer stk = new StringTokenizer(text, " ");
+              int cont = stk.countTokens();
+              for (int i = 0; i < cont; i++) {
+                enrichX.add(Integer.parseInt(stk.nextToken()));
               }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Y"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Integer> enrichY = new ArrayList<Integer>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  enrichY.add(Integer.parseInt(stk.nextToken()));
-                }
-                enrich.setEnrichmentParameterY(enrichY);
-              }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Z"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Integer> enrichZ = new ArrayList<Integer>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  enrichZ.add(Integer.parseInt(stk.nextToken()));
-                }
-                enrich.setEnrichmentParameterZ(enrichZ);
-              }
+              enrich.setEnrichmentParameterX(enrichX);
             }
-            // ---------------------------------------------------------
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StablePolynomialEnrichment")) {
-              enrich = new StablePolynomialEnrichment();
-              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "X"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Integer> enrichX = new ArrayList<Integer>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  enrichX.add(Integer.parseInt(stk.nextToken()));
-                }
-                enrich.setEnrichmentParameterX(enrichX);
+            xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Y"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ArrayList<Integer> enrichY = new ArrayList<Integer>();
+              StringTokenizer stk = new StringTokenizer(text, " ");
+              int cont = stk.countTokens();
+              for (int i = 0; i < cont; i++) {
+                enrichY.add(Integer.parseInt(stk.nextToken()));
               }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Y"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Integer> enrichY = new ArrayList<Integer>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  enrichY.add(Integer.parseInt(stk.nextToken()));
-                }
-                enrich.setEnrichmentParameterY(enrichY);
-              }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Z"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Integer> enrichZ = new ArrayList<Integer>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  enrichZ.add(Integer.parseInt(stk.nextToken()));
-                }
-                enrich.setEnrichmentParameterZ(enrichZ);
-              }
+              enrich.setEnrichmentParameterY(enrichY);
             }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableCrackEnrichmentModeI")) {
-              enrich = new StableCrackEnrichmentMode1();
-              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((StableCrackEnrichmentMode1) enrich).setInitialPoint(initialPointCoordinates);
+            xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Z"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ArrayList<Integer> enrichZ = new ArrayList<Integer>();
+              StringTokenizer stk = new StringTokenizer(text, " ");
+              int cont = stk.countTokens();
+              for (int i = 0; i < cont; i++) {
+                enrichZ.add(Integer.parseInt(stk.nextToken()));
               }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> q = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  q.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((StableCrackEnrichmentMode1) enrich).setLambda(q.get(0));
-              }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> q = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  q.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((StableCrackEnrichmentMode1) enrich).setQ(q.get(0));
-              }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> theta = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  theta.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((StableCrackEnrichmentMode1) enrich).setTheta0(theta.get(0));
-              }
+              enrich.setEnrichmentParameterZ(enrichZ);
             }
-            // ---------------------------------------------------------
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeI")) {
-              enrich = new CrackEnrichmentMode1();
-              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((CrackEnrichmentMode1) enrich).setCrackTip(initialPointCoordinates);
+          }
+          if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("TrigonometricEnrichment")) {
+            enrich = new TrigonometricEnrichment();
+            enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+            xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "AssociateFrequency"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ArrayList<Double> freq = new ArrayList<Double>();
+              StringTokenizer stk = new StringTokenizer(text, " ");
+              int cont = stk.countTokens();
+              for (int i = 0; i < cont; i++) {
+                freq.add(Double.parseDouble(stk.nextToken()));
               }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> q = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  q.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((CrackEnrichmentMode1) enrich).setLambda(q.get(0));
-                this.lambda = q.get(0);
-              }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> q = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  q.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((CrackEnrichmentMode1) enrich).setQ(q.get(0));
-                this.qCrack = q.get(0);
-              }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> theta = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  theta.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((CrackEnrichmentMode1) enrich).setTheta0(theta.get(0));
-                this.theta0 = theta.get(0);
-              }
+              ((TrigonometricEnrichment) enrich).setAssossiateFrequency(freq);
             }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeII")) {
-              enrich = new CrackEnrichmentMode2();
-              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((CrackEnrichmentMode2) enrich).setCrackTip(initialPointCoordinates);
+          }
+
+          // Provisory code to test implementation, will be erased after
+
+
+          if (model instanceof HpCloudModel) {
+            ((HpCloudModel) model).add(enrich);
+          } else {
+            xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Approach"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+              String approach = stk.nextToken();
+              if (approach.trim().equals("Stable")) {
+                enrich = new StableEnrichmentType(enrich);
+                ((GFemModel) model).add(enrich);
+              } else {
+                ((GFemModel) model).add(enrich);
               }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> q = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  q.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((CrackEnrichmentMode2) enrich).setLambda(q.get(0));
-              }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> q = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  q.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((CrackEnrichmentMode2) enrich).setQ(q.get(0));
-              }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> theta = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  theta.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((CrackEnrichmentMode2) enrich).setTheta0(theta.get(0));
-              }
-            }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableCrackEnrichmentModeII")) {
-              enrich = new StableCrackEnrichmentMode2();
-              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((StableCrackEnrichmentMode2) enrich).setInitialPoint(initialPointCoordinates);
-              }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> q = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  q.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((StableCrackEnrichmentMode2) enrich).setLambda(q.get(0));
-              }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> q = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  q.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((StableCrackEnrichmentMode2) enrich).setQ(q.get(0));
-              }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> theta = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  theta.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((StableCrackEnrichmentMode2) enrich).setTheta0(theta.get(0));
-              }
-            }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("TrigonometricEnrichment")) {
-              enrich = new TrigonometricEnrichment();
-              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "AssociateFrequency"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> freq = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  freq.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((TrigonometricEnrichment) enrich).setAssossiateFrequency(freq);
-              }
-            }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("NearTipEnrichment")) {
-              enrich = new NearTipEnrichment();
-              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((NearTipEnrichment) enrich).setInitialPoint(initialPointCoordinates);
-              }
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ArrayList<Double> theta = new ArrayList<Double>();
-                StringTokenizer stk = new StringTokenizer(text, " ");
-                int cont = stk.countTokens();
-                for (int i = 0; i < cont; i++) {
-                  theta.add(Double.parseDouble(stk.nextToken()));
-                }
-                ((NearTipEnrichment) enrich).setTheta0(theta.get(0));
-              }
-            }
-            if (model instanceof HpCloudModel) {
-              ((HpCloudModel) model).add(enrich);
             } else {
               ((GFemModel) model).add(enrich);
             }
+
           }
         }
       }
-    } catch (Exception e) {
-      System.out.println("Error fill Enrichment Type!");
-      System.out.println(e.getLocalizedMessage());
-      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
+  } catch (Exception e) {
+    System.out.println("Error fill Enrichment Type!");
+    System.out.println(e.getLocalizedMessage());
+    throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
   }
+}
+
 
   /**
    * This method fill the discontinuity by GFEM list.

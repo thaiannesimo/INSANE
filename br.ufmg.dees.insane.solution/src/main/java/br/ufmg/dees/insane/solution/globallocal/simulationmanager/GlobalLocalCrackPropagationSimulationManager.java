@@ -65,6 +65,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   /** The SIFs obtained after each Global-Local cycle. */
   ArrayList<Double> allkI = new ArrayList<Double>();
   ArrayList<Double> allkII = new ArrayList<Double>();
+  ArrayList<Double> estErrors = new ArrayList<Double>();
+  ArrayList<Double> exactErrors = new ArrayList<Double>();
+  
 
   // END ATTRIBUTES
 
@@ -133,6 +136,28 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       long parcialEndTime = System.currentTimeMillis();
       System.out.println("\n Time of Step " + (this.stepNumber + 1) + " (s) = " + (parcialEndTime - parcialStartTime) / 1000);
 
+    }
+    System.out.println("\nKI:");
+    for(int i =0; i <this.allkI.size(); i++) {
+      System.out.println(this.allkI.get(i));
+    }
+    
+    System.out.println("\nKII:");
+    for(int i =0; i <this.allkII.size(); i++) {
+      System.out.println(this.allkII.get(i));
+    }
+    
+    System.out.println("\n Estimated Error:");
+    for(int i =0; i <this.estErrors.size(); i++) {
+      System.out.println(this.estErrors.get(i));
+    }
+    
+    
+    if(this.isLins2019()) {
+    System.out.println("\n Exact Erros:");
+    for(int i =0; i <this.exactErrors.size(); i++) {
+      System.out.println(this.exactErrors.get(i));
+    }
     }
 
     long endTime = System.currentTimeMillis();
@@ -273,7 +298,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // Updates the cycle number:
       this.cycleNumber = this.cycleNumber + 1;
 
-    } while (Math.abs(tolerance) > 0.01);
+    } while (this.cycleNumber < 4);
 
   }
 
@@ -943,6 +968,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       }
 
       zz.calculateError();
+      
+      this.estErrors.add(zz.getEstError());
+      
+      if (this.isLins2019()) {
+        this.exactErrors.add(zz.getExactError());
+      }
+      
     } catch (Exception e) {
       e.printStackTrace();
     }

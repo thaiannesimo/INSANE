@@ -187,7 +187,7 @@ public class NewLefmCrackGrowthByGfem {
    * True if the enrichment functions are the stable versions of Heaviside and
    * Crack Enrichment functions.
    */
-  private boolean stableEnrichmentStrategy = false;
+  private boolean stableEnrichmentStrategy = true;
 
   /** Lists containing the SIFs - to be calculated later. */
   ArrayList<Double> sifsFirstCrackTip = new ArrayList<Double>();
