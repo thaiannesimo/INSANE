@@ -158,7 +158,8 @@ public class GFemModelDiscreteCrack extends GFemModel {
   public void init() {
     super.init();
     
-    //deve criar a estrutura de adjacencias das arestas, que pode ser via datamanager e elemento
+    manager = new DataManagerElementNeighborhood(this);
+    manager.init();
     
     
   }

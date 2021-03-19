@@ -102,6 +102,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /** The incidence of this Element. */
   private ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
+  
+  /**
+   * The cloud of this Element. 
+   * The cloud represents the elements in the Neighborhood connected by the edges composed of incidence orientation
+   */
+  protected ArrayList<Element> cloud ;
 
   /** The AnalysisModel of this Element. */
   private AnalysisModel analysisModel;
@@ -340,7 +346,30 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setIncidence(ArrayList<ElementNode> a) {
     incidence = a;
+//    
+//    //creating edgeselements
+//    for(int i = 0;i<incidence.size();i++) {
+//      String s1 = "";
+//      String s2 = "";
+//      if(i<(incidence.size()-1)) {
+//        Node n1 = incidence.get(i);
+//        Node n2 = incidence.get(i+1);
+//        s1 = n1.getLabel();
+//        s2 = n2.getLabel();
+//      }else {
+//        Node n1 = incidence.get(i);
+//        Node n2 = incidence.get(0);
+//        s1 = n1.getLabel();
+//        s2 = n2.getLabel();
+//      }
+//      
+//      String edge = s1+"-"+s2;
+//      edges.add(edge);
+//    }
+    
   }
+  
+  ArrayList<String> edges = new ArrayList<String>();
 
   /**
    * Returns the Node in the specified position of the incidence of this
@@ -458,7 +487,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     // points.add(n.getPoint());
     // }
     // double area = ComputationalGeometry.polygonArea(points);
-
+    
     this.initDegenerations();
     ListIterator<Degeneration> dgs = this.degenerations.listIterator();
     while (dgs.hasNext()) {
@@ -2192,6 +2221,14 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;
+  }
+
+  public ArrayList<Element> getCloud() {
+    return cloud;
+  }
+
+  public void setCloud(ArrayList<Element> cloud) {
+    this.cloud = cloud;
   }
 
 }

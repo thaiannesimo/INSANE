@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
@@ -60,6 +61,8 @@ public class GFemModel extends FemModel {
   /** This FemModel's restraints list. */
   private final ArrayList<FemValues> restraints = new ArrayList<FemValues>();
 
+  private DataManagerElementNeighborhood manager;
+  
   /**
    * getEnrichList.
    * @return Enrichment's list.
@@ -130,6 +133,11 @@ public class GFemModel extends FemModel {
       elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
       elem.init();
     }
+    
+    
+    manager = new DataManagerElementNeighborhood(this);
+    manager.init();
+    
   }
 
   @Override
