@@ -26,7 +26,7 @@ public class GlobalLocalLinearTestePersistence {
   static String globalSetUpType = "GlobalSetuperGfem2";
 
   static String localSetUpType = "LocalSetuperGfem2";
-  static final String ROOT_PATH = "D:\\usuarios\\Larissa\\Desktop\\ModelosLinear";
+  static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaGabi";
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #

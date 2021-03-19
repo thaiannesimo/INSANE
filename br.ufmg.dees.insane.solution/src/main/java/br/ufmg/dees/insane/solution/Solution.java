@@ -49,6 +49,10 @@ public abstract class Solution extends Observable implements Observer {
   private int LocalSolverType;
   private int GlobalLocalSolverType;
   private int GlobalLocalIterations;
+ 
+  //LORENA BEGIN
+  private boolean isGlobalAnalysis;
+  //LORENA END
   
   /** Instance who mail events to the classes who listen to this one. */
   protected EventNotifier eventNotifier = new EventNotifier(this);
@@ -250,5 +254,14 @@ public abstract class Solution extends Observable implements Observer {
   public void addPropertyChangeListener(PropertyChangeListener pcl) {
     eventNotifier.addPropertyChangeListener(pcl);
   }
+  
+  //Lorena BEGIN
+  public void setIsGlobalAnalysis(boolean isGlobalAnalysis) {
+    this.isGlobalAnalysis = isGlobalAnalysis;
+  }
+  public boolean getIsGlobalAnalysis() {
+    return this.isGlobalAnalysis;
+  }
+  //Lorena END
   
 }

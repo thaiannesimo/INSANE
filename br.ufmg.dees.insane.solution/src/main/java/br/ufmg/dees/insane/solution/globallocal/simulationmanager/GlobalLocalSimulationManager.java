@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -93,13 +94,18 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   /**
    * Kappa parameter for transfer of boundary conditions from the global model.
    */
-  protected double kappaParameter = 1E4;
+  protected double kappaParameter;
 
   /**
    * Penalty parameter for transfer of boundary conditions from the global
    * model.
    */
-  protected double penaltyParameter = 3E10;
+  protected double penaltyParameter;
+
+  /**
+   * True for Lais Benevides's implementation
+   */
+  protected boolean kappaCalculation;
 
   /** SolverType for the local model. */
   protected int localSolverType;
@@ -148,9 +154,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected double crackIncrement;
   protected int crackPropagationSteps;
   protected String evaluationModel;
-  protected boolean isAdaptiveLocalModel = true;
-  protected boolean convergencekII = false;
-
+  protected boolean isAdaptiveLocalModel = false;
+  protected boolean convergencekII;
+  protected boolean subdivisionIntegration;
   /**
    * The type of mesh refinement of the local model - Transfinite Mapping or
    * Point Based Mesh.
@@ -160,6 +166,32 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean stableGlobalLocalEnrichment;
 
   protected boolean irregularMesh;
+
+  protected boolean imposeAsymptoticSolution;
+
+  protected boolean transferRecovSolution;
+  
+  public boolean transferDiscontinuousStresses;
+  
+  public boolean transferAverageStresses;
+
+  protected boolean geometricalEnrichment;
+
+  protected double enrichmentRadius;
+
+  protected boolean onlyODenrichments;
+
+  protected boolean lins2019;
+
+  protected boolean gfemAnalysis;
+
+  protected int mode;
+
+  protected boolean removeCrackFunctionsEnrGlProblem;
+  
+  protected boolean writeOutputFile;
+  
+  protected boolean linsMinimal;
 
   // END GMF - Crack Propagation
 
@@ -171,6 +203,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * Triggers the solution of a Global-Local analysis.
    * 
    * @author Gabriela Fonseca
+   * @throws Exception
    */
   public abstract void execute();
 
@@ -248,7 +281,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem.class.getSimpleName())) {
       globalSetuper = new GlobalSetuperGfem();
-      globalAssembler = new GFemAssembler();
+       globalAssembler = new GFemAssembler();
+//      globalAssembler = new GFemAssemblerSparse();
+
     }
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem2.class.getSimpleName())) {
@@ -260,7 +295,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem.class.getSimpleName())) {
       localSetuper = new LocalSetuperGfem();
-      localAssembler = new GFemAssembler();
+//      localAssembler = new GFemAssemblerSparse();
+       localAssembler = new GFemAssembler();
     }
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem2.class.getSimpleName())) {
@@ -287,7 +323,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     }
 
     // GlobalLocalLinearSimulationManager
-    // "ESTE SIMULATION MANAGER É REDUNDANTE. POR ENQUANTO VAMOS MANTÊ-LO" - HM
+    // "ESTE SIMULATION MANAGER Ã‰ REDUNDANTE. POR ENQUANTO VAMOS MANTÃŠ-LO" -
+    // HM
     if (glsmType.equals(GlobalLocalLinearSimulationManager.class.getSimpleName())) {
       glSimulationManager = new GlobalLocalLinearSimulationManager();
       globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
@@ -368,7 +405,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setLocalAssembler(localAssembler);
       return glSimulationManager;
     }
-    
+
     if (glsmType.equals(GfemCrackPropagation.class.getSimpleName())) {
       glSimulationManager = new GfemCrackPropagation();
       globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
@@ -771,4 +808,126 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.convergencekII = convergencekII;
   }
 
+  public boolean isKappaCalculation() {
+    return kappaCalculation;
+  }
+
+  public void setKappaCalculation(boolean kappaCalculation) {
+    this.kappaCalculation = kappaCalculation;
+  }
+
+  public boolean isSubdivisionIntegration() {
+    return subdivisionIntegration;
+  }
+
+  public void setSubdivisionIntegration(boolean subdivisionIntegration) {
+    this.subdivisionIntegration = subdivisionIntegration;
+  }
+
+  public boolean isImposeAsymptoticSolution() {
+    return imposeAsymptoticSolution;
+  }
+
+  public void setImposeAsymptoticSolution(boolean imposeAsymptoticSolution) {
+    this.imposeAsymptoticSolution = imposeAsymptoticSolution;
+  }
+
+  public boolean isTransferRecovSolution() {
+    return transferRecovSolution;
+  }
+
+  public void setTransferRecovSolution(boolean transferRecovSolution) {
+    this.transferRecovSolution = transferRecovSolution;
+  }
+
+  public boolean isGeometricalEnrichment() {
+    return geometricalEnrichment;
+  }
+
+  public void setGeometricalEnrichment(boolean geometricalEnrichment) {
+    this.geometricalEnrichment = geometricalEnrichment;
+  }
+
+  public double getEnrichmentRadius() {
+    return enrichmentRadius;
+  }
+
+  public void setEnrichmentRadius(double enrichmentRadius) {
+    this.enrichmentRadius = enrichmentRadius;
+  }
+
+  public boolean isOnlyODenrichments() {
+    return onlyODenrichments;
+  }
+
+  public void setOnlyODenrichments(boolean onlyODenrichments) {
+    this.onlyODenrichments = onlyODenrichments;
+  }
+
+  public boolean isLins2019() {
+    return lins2019;
+  }
+
+  public void setLins2019(boolean lins2019) {
+    this.lins2019 = lins2019;
+  }
+
+  public boolean isGfemAnalysis() {
+    return gfemAnalysis;
+  }
+
+  public void setGfemAnalysis(boolean gfemAnalysis) {
+    this.gfemAnalysis = gfemAnalysis;
+  }
+
+  public int getMode() {
+    return mode;
+  }
+
+  public void setMode(int mode) {
+    this.mode = mode;
+  }
+
+  public boolean isRemoveCrackFunctionsEnrGlProblem() {
+    return removeCrackFunctionsEnrGlProblem;
+  }
+
+  public void setRemoveCrackFunctionsEnrGlProblem(boolean removeCrackFunctionsEnrGlProblem) {
+    this.removeCrackFunctionsEnrGlProblem = removeCrackFunctionsEnrGlProblem;
+  }
+
+  public boolean isWriteOutputFile() {
+    return writeOutputFile;
+  }
+
+  public void setWriteOutputFile(boolean writeOutputFile) {
+    this.writeOutputFile = writeOutputFile;
+  }
+
+  public boolean isTransferDiscontinuousStresses() {
+    return transferDiscontinuousStresses;
+  }
+
+  public void setTransferDiscontinuousStresses(boolean transferDiscontinuousStresses) {
+    this.transferDiscontinuousStresses = transferDiscontinuousStresses;
+  }
+
+  public boolean isTransferAverageStresses() {
+    return transferAverageStresses;
+  }
+
+  public void setTransferAverageStresses(boolean transferAverageStresses) {
+    this.transferAverageStresses = transferAverageStresses;
+  }
+
+  public boolean getLinsMinimal() {
+    return linsMinimal;
+  }
+
+  public void setLinsMinimal(boolean linsMinimal) {
+    this.linsMinimal = linsMinimal;
+  }
+
+
 } // end class
+
