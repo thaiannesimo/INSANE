@@ -2347,4 +2347,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
 		this.integrationPointType = integrationPointType;
 	}
 
+	public ArrayList<Element> getCloud() {
+		return cloud;
+	}
+
+	public void setCloud(ArrayList<Element> cloud) {
+		this.cloud = cloud;
+	}
+
 }

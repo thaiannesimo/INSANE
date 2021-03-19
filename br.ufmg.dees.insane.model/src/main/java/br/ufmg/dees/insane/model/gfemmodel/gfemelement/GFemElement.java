@@ -540,6 +540,8 @@ public class GFemElement extends ParametricElement {
    */
   public void init() {
 
+    this.cloud = new ArrayList<Element>();
+    
     int[] integrationOrder = this.element.getIntegrationOrder();
 
     // initializing integration order

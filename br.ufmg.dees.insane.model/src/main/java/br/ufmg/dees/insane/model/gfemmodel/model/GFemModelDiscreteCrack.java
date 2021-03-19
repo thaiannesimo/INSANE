@@ -95,6 +95,7 @@ public class GFemModelDiscreteCrack extends GFemModel {
 	 * to the model's discontinuities list.
 	 */
 
+<<<<<<< HEAD
 	private void evaluateCracksPropagation() {
 		boolean isFirstCrackSeg;
 		boolean isLastCrackSeg;
@@ -289,5 +290,37 @@ public class GFemModelDiscreteCrack extends GFemModel {
 			}
 		}
 	}
+=======
+  /**
+   * isOnlyOneCrack.
+   * @return the onlyOneCrack
+   */
+  public boolean isOnlyOneCrack() {
+    return onlyOneCrack;
+  }
+  
+  
+  public void init() {
+    super.init();
+    
+    manager = new DataManagerElementNeighborhood(this);
+    manager.init();
+    
+    
+  }
+  
+  public void update() throws Exception {
+    super.update();
+    if (withCrackPropagation) {
+      this.evaluateCracksPropagation();
+      if (!onlyOneCrack) {
+        this.evaluateCracksNucleation();
+      } else if (this.discontinuities.size() == 0) {
+        this.evaluateCracksNucleation();
+      }
+    }
+  }
+  
+>>>>>>> branch 'GFEM_CrackModelling' of https://git.insane.dees.ufmg.br/insane/insane.git
 
 }
