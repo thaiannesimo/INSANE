@@ -245,12 +245,12 @@ public class SlfiCmModifiedDeVree extends IsotropicConstitutiveModelFilter imple
 	    double fp = f - ((Double) previous.get(SlfiCmModifiedDeVree.LOADING_FUNCTION));
 	    if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
 	      // Elastic behavior
-	      curSDamage = ((DamageableMaterialBimodularBehavior) mat).getDamage(curEqvStrain);
-	      curTDamage = ((DamageableMaterialBimodularBehavior) mat).getInelasticModulus(curEqvStrain);
+	      curSDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionDamage(curEqvStrain));
+	      curTDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionInelasticModulus(curEqvStrain));
 	    } else if (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol || Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0) {
 	      // Loading with damage
-	      curSDamage = ((DamageableMaterialBimodularBehavior) mat).getDamage(curEqvStrain);
-	      curTDamage = ((DamageableMaterialBimodularBehavior) mat).getInelasticModulus(curEqvStrain);
+	      curSDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionDamage(curEqvStrain));
+		  curTDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionInelasticModulus(curEqvStrain));
 	    } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
 	      // Unloading
 	      curSDamage = prevSDamage;
@@ -260,8 +260,8 @@ public class SlfiCmModifiedDeVree extends IsotropicConstitutiveModelFilter imple
 	      curSDamage = prevSDamage;
 	      curTDamage = prevSDamage;
 	    } else {
-	      curSDamage = ((DamageableMaterialBimodularBehavior) mat).getDamage(curEqvStrain);
-	      curTDamage = ((DamageableMaterialBimodularBehavior) mat).getInelasticModulus(curEqvStrain);
+	      curSDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionDamage(curEqvStrain));
+		  curTDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionInelasticModulus(curEqvStrain));
 	    }
 	    cv.put(SlfiCmModifiedDeVree.LOADING_FUNCTION, f);
     }else {
@@ -274,12 +274,12 @@ public class SlfiCmModifiedDeVree extends IsotropicConstitutiveModelFilter imple
 	     double fp = f - ((Double) previous.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
 	     if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
 		      // Elastic behavior
-		      curSDamage = ((DamageableMaterialBimodularBehavior) mat).getDamage(curEqvStrain);
-		      curTDamage = ((DamageableMaterialBimodularBehavior) mat).getInelasticModulus(curEqvStrain);
+		      curSDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionDamage(curEqvStrain));
+		      curTDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionInelasticModulus(curEqvStrain));
 		    } else if (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol || Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0) {
 		      // Loading with damage
-		      curSDamage = ((DamageableMaterialBimodularBehavior) mat).getDamage(curEqvStrain);
-		      curTDamage = ((DamageableMaterialBimodularBehavior) mat).getInelasticModulus(curEqvStrain);
+		       curSDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionDamage(curEqvStrain));
+			   curTDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionInelasticModulus(curEqvStrain));
 		    } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
 		      // Unloading
 		      curSDamage = prevSDamage;
@@ -289,8 +289,8 @@ public class SlfiCmModifiedDeVree extends IsotropicConstitutiveModelFilter imple
 		      curSDamage = prevSDamage;
 		      curTDamage = prevSDamage;
 		    } else {
-		      curSDamage = ((DamageableMaterialBimodularBehavior) mat).getDamage(curEqvStrain);
-		      curTDamage = ((DamageableMaterialBimodularBehavior) mat).getInelasticModulus(curEqvStrain);
+		      curSDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionDamage(curEqvStrain));
+		      curTDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionInelasticModulus(curEqvStrain));
 		    }
 	     cv.put(SlfiCmModifiedDeVree.LOADING_FUNCTION, f);
   }
