@@ -747,7 +747,6 @@ public abstract class Material implements Serializable, Documentable {
     if (LinearExponentialDamage.class.getSimpleName().equals(mat)) {
     	material = new LinearExponentialDamage();
     }
-    
     if (DamageableMaterialBimodularBehavior.class.getSimpleName().equals(mat)) {
       material = new DamageableMaterialBimodularBehavior();
     }
