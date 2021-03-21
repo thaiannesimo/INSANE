@@ -8,10 +8,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainPhaseFieldStaggeredSolverMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
@@ -20,6 +24,8 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
 import vtk.vtkCellArray;
 import vtk.vtkDoubleArray;
 import vtk.vtkNativeLibrary;
@@ -188,6 +194,14 @@ public class VtkWriter {
 				otherFieldVariables.add(otherFieldVariable);
 			}
 		}
+		
+		// PhaseField
+		vtkDoubleArray phaseField = new vtkDoubleArray();
+		if (analysisModel instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || analysisModel instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
+		  phaseField.SetNumberOfComponents(1);
+		  phaseField.SetName("PF");
+		  phaseField.SetNumberOfTuples(nodesList.size());
+    }
 
 		ArrayList<String> fieldVarLabel = analysisModel.getDofLabels().getStringPointValue();
 		int nodeCounter = 0;
@@ -214,6 +228,13 @@ public class VtkWriter {
 				variableCounter++;
 			}
 			displacements.SetTuple3(nodeIndex, dx, dy, dz);
+			
+			// Phase Field
+			if (analysisModel instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || analysisModel instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
+			  double addStateVariables = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+			  phaseField.SetTuple1(nodeIndex, addStateVariables);
+	    }
+			
 			nodeCounter++;
 		}
 
@@ -224,6 +245,10 @@ public class VtkWriter {
 		for (vtkDoubleArray value : otherFieldVariables) {
 			polydata.GetPointData().AddArray(value);
 		}
+	  // Phase Field
+    if (analysisModel instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || analysisModel instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
+      polydata.GetPointData().AddArray(phaseField);
+    }
 
 		vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
 
@@ -255,6 +280,16 @@ public class VtkWriter {
 			variablesArray.SetName(variable);
 			smoothingDomainsVariables.put(variable, variablesArray);
 		}
+		
+	  // Phase Field
+    if (analysisModel instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || analysisModel instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
+      //String[] additionalInternalVariables = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getAdditionalInternalVariablesLabels();
+      //String pfInternalVariables = additionalInternalVariables[0];
+      vtkDoubleArray variablesArray = new vtkDoubleArray();
+      variablesArray.SetNumberOfTuples(integrationDomains.size());
+      variablesArray.SetName("phi");
+      smoothingDomainsVariables.put("phi", variablesArray);   
+    }
 
 		for (IntegrationDomain integrationDomain : integrationDomains) {
 			if (integrationDomain instanceof SmoothingDomain) {
@@ -290,6 +325,14 @@ public class VtkWriter {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
+				
+				// Appending the phase field
+				if (analysisModel instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || analysisModel instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
+				  double value = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
+				  smoothingDomainsVariables.get("phi")
+          .SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+              value);
+		    }
 				
 				
 				//Appending the constitutive variables
