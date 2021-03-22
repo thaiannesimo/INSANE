@@ -170,9 +170,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean imposeAsymptoticSolution;
 
   protected boolean transferRecovSolution;
-  
+
   public boolean transferDiscontinuousStresses;
-  
+
   public boolean transferAverageStresses;
 
   protected boolean geometricalEnrichment;
@@ -188,11 +188,17 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected int mode;
 
   protected boolean removeCrackFunctionsEnrGlProblem;
-  
+
   protected boolean writeOutputFile;
-  
+
   protected boolean linsMinimal;
 
+  protected String localDomainStrategy;
+  
+  protected boolean adaptiveLEFMAnalysis;
+
+  
+  
   // END GMF - Crack Propagation
 
   // # END ATTRIBUTES #
@@ -281,7 +287,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem.class.getSimpleName())) {
       globalSetuper = new GlobalSetuperGfem();
-//       globalAssembler = new GFemAssembler();
+      // globalAssembler = new GFemAssembler();
       globalAssembler = new GFemAssemblerSparse();
 
     }
@@ -296,7 +302,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     if (locSetuperType.equals(LocalSetuperGfem.class.getSimpleName())) {
       localSetuper = new LocalSetuperGfem();
       localAssembler = new GFemAssemblerSparse();
-//       localAssembler = new GFemAssembler();
+      // localAssembler = new GFemAssembler();
     }
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem2.class.getSimpleName())) {
@@ -928,5 +934,20 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.linsMinimal = linsMinimal;
   }
 
+  public String getLocalDomainStrategy() {
+    return localDomainStrategy;
+  }
+
+  public void setLocalDomainStrategy(String localDomainStrategy) {
+    this.localDomainStrategy = localDomainStrategy;
+  }
+
+  public boolean isAdaptiveLEFMAnalysis() {
+    return adaptiveLEFMAnalysis;
+  }
+
+  public void setAdaptiveLEFMAnalysis(boolean adaptiveLEFMAnalysis) {
+    this.adaptiveLEFMAnalysis = adaptiveLEFMAnalysis;
+  }
 
 } // end class

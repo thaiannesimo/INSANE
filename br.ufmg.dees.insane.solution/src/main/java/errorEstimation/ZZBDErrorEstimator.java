@@ -114,10 +114,20 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   private CrackErrorEstimation crackInEnrichedGlobalProblem;
 
+  /**
+   * Asymptotic problem from Lins (2019)
+   */
   private boolean asymptoticProblem = false;
-  
-  private double estError;
-  private double exactError;
+
+  /** The global errors */
+  private double globalEstError;
+  private double globalExactError;
+
+  /** A list with the estimated errors of each element */
+  private ArrayList<Double> errorList;
+
+  /** The mean element error */
+  private double averageError;
 
   // END ATTRIBUTES
 
@@ -190,6 +200,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void calculateError() throws Exception {
 
     // Measuring the time:
+    long startTime = System.currentTimeMillis();
     System.out.println("\n\n *** Starting the error calculation... *** \n");
 
     // Initializing the equations:
@@ -215,13 +226,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     double globalError = this.getGlobalEnergyNormError();
     System.out.println("\n GLOBAL ERROR = " + globalError);
-    this.setEstError(globalError);
+    this.setGlobalEstError(globalError);
 
     if (this.asymptoticProblem) {
 
       double exactGlobalError = this.getExactGlobalEnergyNormErrorAsymptoticSolution();
       System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
-      this.setExactError(exactGlobalError);
+      this.setGlobalExactError(exactGlobalError);
 
       // double recovStressError =
       // this.getRecoveredStressesErrorAysmptoticProblem(mode);
@@ -230,11 +241,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
     // Asymptotic Problem:
 
-    //
-    // // Printing the time spent in error calculation:
-    // long endTime = System.currentTimeMillis();
-    // System.out.printf("\nTotal time for error calculation: " + (endTime -
-    // startTime) + " ms \n");
+    // Printing the time spent in error calculation:
+    long endTime = System.currentTimeMillis();
+//    System.out.printf("\nTime spent in error calculation: " + (endTime - startTime) + " ms \n");
 
   }
 
@@ -283,6 +292,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     double globalError = 0.0;
 
+    double errorSum = 0.0;
+
     int numberOfElements = this.getModel().getElementsList().size();
 
     // A list with the element's errors:
@@ -295,6 +306,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       errorList.add(e);
 
+      errorSum += e;
+
       //// Printing the error in each element:
       // System.out.println("Estimated Error in element " + element.getLabel() +
       // " = "
@@ -306,32 +319,34 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       globalError += e2;
 
     }
-    // Average error:
-    double averageError = globalError / numberOfElements;
-    averageError = Math.sqrt(averageError);
-//    System.out.println("Average error = " + averageError);
-
-    // Minimum error
-    Collections.sort(errorList);
-    System.out.println("Maximum error = " + errorList.get(0));
-
-    // Maximum error
-//    System.out.println("Minimum error = " + errorList.get(numberOfElements - 1));
     
-//    System.out.println("Max/Average = " + errorList.get(numberOfElements - 1)/averageError);
-
-//    System.out.println("Top 10:");
-//    System.out.println(errorList.get(numberOfElements - 1));
-//    System.out.println(errorList.get(numberOfElements - 2));
-//    System.out.println(errorList.get(numberOfElements - 3));
-//    System.out.println(errorList.get(numberOfElements - 4));
-//    System.out.println(errorList.get(numberOfElements - 5));
-//    System.out.println(errorList.get(numberOfElements - 6));
-//    System.out.println(errorList.get(numberOfElements - 7));
-//    System.out.println(errorList.get(numberOfElements - 8));
-//    System.out.println(errorList.get(numberOfElements - 9));
-//    System.out.println(errorList.get(numberOfElements - 10));
+    // Minimum and Maximum errors:
     
+    ArrayList<Double> sortedErrorList = this.getSortedErrorList(errorList);
+    double minimumError = sortedErrorList.get(0);
+    double maximumError = errorList.get(numberOfElements - 1);
+    System.out.println("Min error = " + minimumError);
+    System.out.println("Max error = " + maximumError);
+    
+    
+    // Seting the average error:
+    double averageError = errorSum / numberOfElements;
+    this.setAverageError(averageError);
+    
+    System.out.println("\nTop 10:");
+    System.out.println(sortedErrorList.get(numberOfElements - 1));
+    System.out.println(sortedErrorList.get(numberOfElements - 2));
+    System.out.println(sortedErrorList.get(numberOfElements - 3));
+    System.out.println(sortedErrorList.get(numberOfElements - 4));
+    System.out.println(sortedErrorList.get(numberOfElements - 5));
+    System.out.println(sortedErrorList.get(numberOfElements - 6));
+    System.out.println(sortedErrorList.get(numberOfElements - 7));
+    System.out.println(sortedErrorList.get(numberOfElements - 8));
+    System.out.println(sortedErrorList.get(numberOfElements - 9));
+
+    // Seting the error list:
+    this.setErrorList(errorList);
+
     // Error norm:
     double globalErrorNorm = Math.sqrt(globalError);
 
@@ -1152,14 +1167,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void enrichWithPolynomials() {
 
     GFemModel model = (GFemModel) this.getModel();
+    
+    boolean polyEnr = false;
 
     // The enrichment list of the model:
     ArrayList<EnrichmentType> modelEnrichList = model.getEnrichList();
 
     if (modelEnrichList != null) {
-      System.out.println("Enriching with polynomials...");
-
-
+      
       for (Node node : model.getNodesList()) {
 
         ArrayList<EnrichmentType> enrichmentList = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
@@ -1170,7 +1185,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
             // Looking for the polynomial enrichment:
             if (enrich instanceof PolynomialEnrichment) {
-              
+              polyEnr = true;
               // Adding the polynomial enrichment:
               ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
               newEnrichment.add(enrich);
@@ -1222,6 +1237,10 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         }
       }
 
+    }
+    
+    if (polyEnr) {
+      System.out.println("Enriching with polynomials...");
     }
   }
 
@@ -2265,6 +2284,24 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     return globalErrorNorm;
   }
+  
+  /**
+   * Returns the sorted error list (ascending order)
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Double> getSortedErrorList(ArrayList<Double> errorList){
+    ArrayList<Double> sortedErrorList = new ArrayList<Double>();
+    
+    for(double aux: errorList) {
+      sortedErrorList.add(aux);
+    }
+    Collections.sort(sortedErrorList);
+    
+    return sortedErrorList;
+  }
+  
+//  BEGIN GETTERS AND SETTERS
 
   public boolean isEnrichedGlobalProblem() {
     return enrichedGlobalProblem;
@@ -2290,20 +2327,36 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     this.asymptoticProblem = asymptoticProblem;
   }
 
-  public double getEstError() {
-    return estError;
+  public double getGlobalEstError() {
+    return globalEstError;
   }
 
-  public void setEstError(double estError) {
-    this.estError = estError;
+  public void setGlobalEstError(double globalEstError) {
+    this.globalEstError = globalEstError;
   }
 
-  public double getExactError() {
-    return exactError;
+  public double getGlobalExactError() {
+    return globalExactError;
   }
 
-  public void setExactError(double exactError) {
-    this.exactError = exactError;
+  public void setGlobalExactError(double globalExactError) {
+    this.globalExactError = globalExactError;
+  }
+
+  public ArrayList<Double> getErrorList() {
+    return errorList;
+  }
+
+  public void setErrorList(ArrayList<Double> errorList) {
+    this.errorList = errorList;
+  }
+
+  public double getAverageError() {
+    return averageError;
+  }
+
+  public void setAverageError(double averageError) {
+    this.averageError = averageError;
   }
 
 } // end class

@@ -187,7 +187,7 @@ public class NewLefmCrackGrowthByGfem {
    * True if the enrichment functions are the stable versions of Heaviside and
    * Crack Enrichment functions.
    */
-  private boolean stableEnrichmentStrategy = true;
+  private boolean stableEnrichmentStrategy = false;
 
   /** Lists containing the SIFs - to be calculated later. */
   ArrayList<Double> sifsFirstCrackTip = new ArrayList<Double>();
@@ -332,7 +332,7 @@ public class NewLefmCrackGrowthByGfem {
 
   public void buildNotch() {
     // long startTime = System.currentTimeMillis();
-    System.out.println("Starting build notch");
+    System.out.println("\nStarting build notch");
 
     if (!this.isLins2019()) {
 

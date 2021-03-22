@@ -5,7 +5,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -25,8 +24,11 @@ import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCra
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.ListIterator;
+
+import errorEstimation.ZZBDErrorEstimator;
 
 /**
  * This class prepares (sets-up) a GFEM Model, known as local model, in the
@@ -140,54 +142,58 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
 
-    if (simulationManager.isLins2019()) {
+    // ADAPTIVE LEFM:
+    if (simulationManager.isAdaptiveLEFMAnalysis()) {
+      globalElementsForLocalModel = this.getGlobalElementsAdaptiveLEFMAnalysis();
+
+      // AUTOMATED LEFM:
+    } else if (simulationManager.isAdaptiveLocalModel()) {
+
+      globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
+    }
+
+    // AUTOMATED LINS 2019:
+    else if (simulationManager.isLins2019()) {
 
       GlobalSetuperGfem gSetuper = (GlobalSetuperGfem) simulationManager.getGlobalProblemSetuper();
       gSetuper.getAllEnrichedGlobalNodes();
 
       ArrayList<Node> enrichedNodes = simulationManager.getGlobalEnrichedNodes();
-      // System.out.println("GlobalElements:");
       for (Node node : enrichedNodes) {
 
         ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
         for (Element auxElem : cloud) {
           if (!globalElementsForLocalModel.contains(auxElem)) {
             globalElementsForLocalModel.add(auxElem);
-            // System.out.println(auxElem.getLabel());
 
           }
         }
 
       }
 
-    } else {
+    }
 
-      if (simulationManager.isAdaptiveLocalModel()) {
+    // PRESCRIBED LOCAL DOMAIN:
+    else {
 
-        globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
+      ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
 
-      } else {
+      ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
 
-        ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
+      for (Element globalElement : globalElements) {
 
-        ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
+        for (int i = 0; i < globalElement.getIncidence().size(); i++) {
 
-        for (Element globalElement : globalElements) {
+          // If the element has at least one node inside the polygon, it is
+          // added to globalElementsForLocalModel.
 
-          for (int i = 0; i < globalElement.getIncidence().size(); i++) {
-
-            // If the element has at least one node inside the polygon, it is
-            // added to globalElementsForLocalModel.
-
-            if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
-              globalElementsForLocalModel.add(globalElement);
-              break;
-            }
-
+          if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
+            globalElementsForLocalModel.add(globalElement);
+            break;
           }
+
         }
       }
-
     }
 
     return globalElementsForLocalModel;
@@ -204,10 +210,10 @@ public class LocalSetuperGfem extends LocalSetuper {
   public HalfEdgeDataStructure getLocalModelTfmHeds() {
 
     ArrayList<Element> globalElements = this.getGlobalElementsForLocalModel();
-//    System.out.println("Elementos globais selecionados:");
-//    for (Element e : globalElements) {
-//      System.out.println(e.getLabel());
-//    }
+    System.out.println("Elementos globais selecionados:");
+    for (Element e : globalElements) {
+      System.out.println(e.getLabel());
+    }
 
     HalfEdgeDataStructure globalElementsHeds = simulationManager.getGlobalLocalDataManager().getElementsListHalfEdgeDataStructure(globalElements);
 
@@ -792,14 +798,9 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
 
     }
-
-    simulationManager.setGlobalEnrichedNodes(globalCrackedNodes);
-
-    // for (int h = 0; h < globalElementsForLocalModel.size(); h++) {
-    // String s = globalElementsForLocalModel.get(h).getLabel();
-    // System.out.println("Elementos globais selecionados:");
-    // System.out.println(s);
-    // }
+    if (!simulationManager.isAdaptiveLEFMAnalysis()) {
+      simulationManager.setGlobalEnrichedNodes(globalCrackedNodes);
+    }
 
     return globalElementsForLocalModel;
 
@@ -1146,6 +1147,347 @@ public class LocalSetuperGfem extends LocalSetuper {
         }
       }
     }
+
+  }
+
+  /**
+   * Returns a list with global elements for the adaptive local domain.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Element> getGlobalElementsAdaptiveLEFMAnalysis() {
+
+    ArrayList<Element> selectedElements = new ArrayList<Element>();
+
+    ArrayList<Element> maxErrorElements = new ArrayList<Element>();
+
+    ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
+
+    ArrayList<Element> globalElements = this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList();
+
+    // Getting the initial global problem estimator:
+    ZZBDErrorEstimator zz_global = ((GlobalLocalCrackPropagationSimulationManager) this.simulationManager).getZz_GlobalProblem();
+
+    // Getting the error of each global element:
+    ArrayList<Double> errorList = zz_global.getErrorList();
+
+    // Minimum and Maximum errors:
+    ArrayList<Double> sortedErrorList = this.getSortedErrorList(errorList);
+
+    double maximumError = sortedErrorList.get(globalElements.size() - 1);
+
+    // A1 Strategy: enrichment zone by the error + buffer zone
+    if (this.simulationManager.getLocalDomainStrategy().equals(GlobalLocalCrackPropagationSimulationManager.A1)) {
+
+      // 1) Selecting the elements with the biggest errors:
+      for (int i = 0; i < errorList.size(); i++) {
+        double currentError = errorList.get(i);
+        if (currentError > (maximumError / 6.0)) {
+          maxErrorElements.add(globalElements.get(i));
+
+        }
+
+      }
+
+      // 2) Setting the global nodes to be enriched with global-local functions
+
+      for (Element globalElement : maxErrorElements) {
+
+        for (ElementNode globalElmNode : globalElement.getIncidence()) {
+
+          Node globalNode = globalElmNode.getNode();
+
+          if (!globalEnrichedNodes.contains(globalNode)) {
+            globalEnrichedNodes.add(globalNode);
+
+          }
+
+          // 3) Getting the cloud of each element belonging to maxErrorElements:
+
+          ArrayList<Element> cloud = this.simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(globalNode);
+
+          for (Element e : cloud) {
+
+            if (!selectedElements.contains(e)) {
+              selectedElements.add(e);
+            }
+          }
+        }
+      }
+
+    }
+
+    // Getting the elements intersected by the crack:
+    ArrayList<Node> crackNodes = this.getCrackNodes();
+
+    for (Node crackNode : crackNodes) {
+      if (!globalEnrichedNodes.contains(crackNode)) {
+        globalEnrichedNodes.add(crackNode);
+
+      }
+    }
+
+    // Getting elements and nodes intersecting the crack:
+
+    ArrayList<Element> crackElements = this.getCrackElements();
+
+    for (Element e : crackElements) {
+      if (!selectedElements.contains(e)) {
+        selectedElements.add(e);
+      }
+    }
+    this.simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
+
+    return selectedElements;
+
+  }
+
+  /**
+   * Returns the sorted error list (ascending order)
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Double> getSortedErrorList(ArrayList<Double> errorList) {
+    ArrayList<Double> sortedErrorList = new ArrayList<Double>();
+
+    for (double aux : errorList) {
+      sortedErrorList.add(aux);
+    }
+    Collections.sort(sortedErrorList);
+
+    return sortedErrorList;
+  }
+
+  /**
+   * Selects the elements and nodes intersecting the crack segment.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Element> getCrackElements() {
+
+    ArrayList<Element> crackElements = new ArrayList<Element>();
+
+    ArrayList<Node> globalCrackedNodes = new ArrayList<Node>();
+
+    
+//    LINS 2019:
+    if (simulationManager.isLins2019()) {
+
+      ArrayList<Node> crackNodes = this.getCrackNodes();
+      // System.out.println("GlobalElements:");
+      for (Node node : crackNodes) {
+
+        ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
+        for (Element auxElem : cloud) {
+          if (!crackElements.contains(auxElem)) {
+            crackElements.add(auxElem);
+            // System.out.println(auxElem.getLabel());
+
+          }
+        }
+
+      }
+
+    }
+
+    else {
+//   NOT LINS 2019:
+
+      ArrayList<IPoint3d> allFirstPoints = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfFirstPoints();
+
+      ArrayList<IPoint3d> allLastPoints = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfLastPoints();
+
+      for (int i = 0; i < allFirstPoints.size(); i++) {
+        IPoint3d auxFirstPoint = allFirstPoints.get(i);
+        IPoint3d auxLastPoint = allLastPoints.get(i);
+
+        for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+
+          boolean crackTipInsideElement = false;
+          boolean crackSegmentIntersectsElement = false;
+
+          ArrayList<IPoint3d> globalVertices = globalElement.getVertices2();
+
+          if (ComputationalGeometry.isPointInPolygon(auxFirstPoint, globalVertices) || ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxLastPoint)) {
+            crackTipInsideElement = true;
+          }
+
+          if (!crackTipInsideElement) {
+            ArrayList<ElementNode> incidence = globalElement.getIncidence();
+
+            for (int j = 0; j < incidence.size(); j++) {
+              if (j != incidence.size() - 1) {
+
+                if (ComputationalGeometry.intersects(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(j + 1))) {
+                  crackSegmentIntersectsElement = true;
+                  break;
+                }
+              } else {
+                if (ComputationalGeometry.intersects(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(0))) {
+                  crackSegmentIntersectsElement = true;
+                  break;
+                }
+              }
+            }
+          }
+
+          if (crackTipInsideElement || crackSegmentIntersectsElement) {
+            if (!crackElements.contains(globalElement)) {
+              crackElements.add(globalElement);
+
+            }
+
+            for (ElementNode auxElmNode : globalElement.getIncidence()) {
+              Node auxNode = auxElmNode.getNode();
+              if (!globalCrackedNodes.contains(auxNode)) {
+                globalCrackedNodes.add(auxNode);
+              }
+            }
+
+          }
+        }
+      }
+
+      for (Node node : globalCrackedNodes) {
+        ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
+
+        for (Element auxElement : cloud) {
+          if (!crackElements.contains(auxElement)) {
+            crackElements.add(auxElement);
+
+          }
+
+        }
+
+      }
+
+    }
+
+    return crackElements;
+
+  }
+
+  /**
+   * Selects the elements and nodes intersecting the crack segment.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Node> getCrackNodes() {
+
+    ArrayList<Node> globalCrackedNodes = new ArrayList<Node>();
+    
+//  LINS 2019:
+
+    if (simulationManager.isLins2019()) {
+
+      GFemModel globalModel = (GFemModel) simulationManager.getGlobalLocalDataManager().getGlobalModel();
+
+      Element elm = globalModel.getElementsList().get(0);
+
+      double h = elm.getIncidence().get(0).getNode().getY() - elm.getIncidence().get(2).getNode().getY();
+      h = Math.abs(h);
+
+      double xDir = 0.625;
+      double xEsq = 0.375;
+
+      double ySup = 0.625;
+      double yInf = 0.375;
+
+      for (Node node : globalModel.getNodesList()) {
+
+        double x = node.getX();
+        double y = node.getY();
+
+        double limInfY = 0.5 - h;
+        double limSupY = 0.5 + h;
+
+        double checkXSup = 0.5 - x;
+
+        double checkYInf = y - limInfY;
+        double checkYSup = limSupY - y;
+
+        // Atravessados pela trinca
+        if (x >= 0.0) {
+          if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
+            if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
+              if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
+                if (!globalCrackedNodes.contains(node)) {
+                  globalCrackedNodes.add(node);
+                }
+              }
+
+            }
+
+          }
+        }
+
+        if (x >= xEsq && x <= xDir) {
+          if (y >= yInf && y <= ySup) {
+
+            if (!globalCrackedNodes.contains(node)) {
+              globalCrackedNodes.add(node);
+            }
+
+          }
+        }
+
+      }
+    } else {
+//   NOT LINS 2019:
+
+      ArrayList<IPoint3d> allFirstPoints = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfFirstPoints();
+
+      ArrayList<IPoint3d> allLastPoints = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfLastPoints();
+
+      for (int i = 0; i < allFirstPoints.size(); i++) {
+        IPoint3d auxFirstPoint = allFirstPoints.get(i);
+        IPoint3d auxLastPoint = allLastPoints.get(i);
+
+        for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+
+          boolean crackTipInsideElement = false;
+          boolean crackSegmentIntersectsElement = false;
+
+          ArrayList<IPoint3d> globalVertices = globalElement.getVertices2();
+
+          if (ComputationalGeometry.isPointInPolygon(auxFirstPoint, globalVertices) || ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxLastPoint)) {
+            crackTipInsideElement = true;
+          }
+
+          if (!crackTipInsideElement) {
+            ArrayList<ElementNode> incidence = globalElement.getIncidence();
+
+            for (int j = 0; j < incidence.size(); j++) {
+              if (j != incidence.size() - 1) {
+
+                if (ComputationalGeometry.intersects(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(j + 1))) {
+                  crackSegmentIntersectsElement = true;
+                  break;
+                }
+              } else {
+                if (ComputationalGeometry.intersects(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(0))) {
+                  crackSegmentIntersectsElement = true;
+                  break;
+                }
+              }
+            }
+          }
+
+          if (crackTipInsideElement || crackSegmentIntersectsElement) {
+
+            for (ElementNode auxElmNode : globalElement.getIncidence()) {
+              Node auxNode = auxElmNode.getNode();
+              if (!globalCrackedNodes.contains(auxNode)) {
+                globalCrackedNodes.add(auxNode);
+              }
+            }
+
+          }
+        }
+      }
+    }
+
+    return globalCrackedNodes;
 
   }
   // # END LOCAL SETUPER METHODS #

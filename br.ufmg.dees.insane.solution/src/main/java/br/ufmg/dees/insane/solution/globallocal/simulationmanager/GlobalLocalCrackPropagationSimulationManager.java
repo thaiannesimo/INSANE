@@ -13,6 +13,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 import errorEstimation.ZZBDErrorEstimator;
 
@@ -62,16 +63,61 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   /** The current global-local cycle. */
   private int cycleNumber;
 
-  /** The SIFs obtained after each Global-Local cycle. */
-  ArrayList<Double> allkI = new ArrayList<Double>();
-  ArrayList<Double> allkII = new ArrayList<Double>();
-  ArrayList<Double> estErrors = new ArrayList<Double>();
-  ArrayList<Double> exactErrors = new ArrayList<Double>();
-  
+  /** The SIFs and errors obtained in each Global-Local cycle. */
+  private ArrayList<Double> allkI = new ArrayList<Double>();
+  private ArrayList<Double> allkII = new ArrayList<Double>();
+  private ArrayList<Double> estErrors = new ArrayList<Double>();
+  private ArrayList<Double> exactErrors = new ArrayList<Double>();
+
+  /** The ZZ-BD attribute of each G-L step */
+  private ZZBDErrorEstimator zz_GlobalProblem;
+  private ZZBDErrorEstimator zz_LocalProblem;
+  private ZZBDErrorEstimator zz_EnrichedGlobalProblem;
+
+  /** The keys for local domain selection */
+  public static final String A1 = "A1";
+  public static final String A2 = "A2";
+  public static final String B = "B";
 
   // END ATTRIBUTES
 
   // # BEGIN METHODS #
+
+  /**
+   * /** This method runs the 3 stages of an adaptive Global-Local analysis with
+   * a static crack.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void adaptiveExecute() {
+
+    // 1) SOLVING THE INITIAL GLOBAL PROBLEM
+    this.solveGlobalProblem();
+
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    // 2) SOLVING THELOCAL PROBLEM
+
+    localSetuper.buildLocalProblem();
+    this.setUpLocalProblem();
+
+    ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+    this.solveLocalProblem();
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    // 3) SOLVING THE ENRICHED GLOBAL PROBLEM
+    this.solveEnrichedGlobalProblem();
+
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+  }
 
   /**
    * This method runs the 3 stages of a Global-Local analysis with LEFM crack
@@ -83,87 +129,92 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   @Override
   public void execute() {
 
-    long startTime = System.currentTimeMillis();
+    if (this.adaptiveLEFMAnalysis) {
+      this.adaptiveExecute();
+    }
 
-    // // Solution considering a fixed local problem:
-    // if (!this.isAdaptiveLocalModel()) {
-    // this.execute2();
-    //
-    // // Solution considering an adaptive local problem:
-    // } else {
+    else {
+      long startTime = System.currentTimeMillis();
 
-    // Defines the initial crack tip(s) used to build the first local problem:
+      // // Solution considering a fixed local problem:
+      // if (!this.isAdaptiveLocalModel()) {
+      // this.execute2();
+      //
+      // // Solution considering an adaptive local problem:
+      // } else {
 
-    this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
-    this.listOfLastPoints.add(this.getInitialSecondPoint());
+      // Defines the initial crack tip(s) used to build the first local problem:
 
-    this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
-    this.listOfFirstPoints.add(this.getInitialFirstPoint());
+      this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
+      this.listOfLastPoints.add(this.getInitialSecondPoint());
 
-    // LOOP OVER CRACK PROPAGATION STEPS
+      this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
+      this.listOfFirstPoints.add(this.getInitialFirstPoint());
 
-    for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
+      // LOOP OVER CRACK PROPAGATION STEPS
 
-      this.allkI.clear();
-      this.allkII.clear();
+      for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
 
-      long parcialStartTime = System.currentTimeMillis();
+        this.allkI.clear();
+        this.allkII.clear();
 
-      this.stepNumber = stepNumber;
-      this.cycleNumber = 0;
+        long parcialStartTime = System.currentTimeMillis();
 
-      System.out.println("\n---------------------------------------------");
-      System.out.println("---- Crack Propagation Step Number " + (stepNumber + 1) + " ----");
-      System.out.println("---------------------------------------------");
+        this.stepNumber = stepNumber;
+        this.cycleNumber = 0;
 
-      // The initial global problem is solved only in the first step of crack
-      // propagation.
-      if (stepNumber == 0) {
+        System.out.println("\n---------------------------------------------");
+        System.out.println("---- Crack Propagation Step Number " + (stepNumber + 1) + " ----");
+        System.out.println("---------------------------------------------");
 
-        this.solveGlobalProblem();
-        if (this.isWriteOutputFile()) {
-          sendMessage();
+        // The initial global problem is solved only in the first step of crack
+        // propagation.
+        if (stepNumber == 0) {
+
+          this.solveGlobalProblem();
+          if (this.isWriteOutputFile()) {
+            sendMessage();
+          }
+
         }
 
+        // Solves the Global-Local Cycles (until kI convergence):
+        this.solveGlobalLocalCycles();
+
+        // Prepares the solution for the next propagation step:
+        this.afterLastCycle();
+
+        long parcialEndTime = System.currentTimeMillis();
+        System.out.println("\n Time of Step " + (this.stepNumber + 1) + " (s) = " + (parcialEndTime - parcialStartTime) / 1000);
+
+      }
+      System.out.println("\nKI:");
+      for (int i = 0; i < this.allkI.size(); i++) {
+        System.out.println(this.allkI.get(i));
       }
 
-      // Solves the Global-Local Cycles (until kI convergence):
-      this.solveGlobalLocalCycles();
+      System.out.println("\nKII:");
+      for (int i = 0; i < this.allkII.size(); i++) {
+        System.out.println(this.allkII.get(i));
+      }
 
-      // Prepares the solution for the next propagation step:
-      this.afterLastCycle();
+      System.out.println("\n Estimated Error:");
+      for (int i = 0; i < this.estErrors.size(); i++) {
+        System.out.println(this.estErrors.get(i));
+      }
 
-      long parcialEndTime = System.currentTimeMillis();
-      System.out.println("\n Time of Step " + (this.stepNumber + 1) + " (s) = " + (parcialEndTime - parcialStartTime) / 1000);
+      if (this.isLins2019()) {
+        System.out.println("\n Exact Erros:");
+        for (int i = 0; i < this.exactErrors.size(); i++) {
+          System.out.println(this.exactErrors.get(i));
+        }
+      }
 
-    }
-    System.out.println("\nKI:");
-    for(int i =0; i <this.allkI.size(); i++) {
-      System.out.println(this.allkI.get(i));
-    }
-    
-    System.out.println("\nKII:");
-    for(int i =0; i <this.allkII.size(); i++) {
-      System.out.println(this.allkII.get(i));
-    }
-    
-    System.out.println("\n Estimated Error:");
-    for(int i =0; i <this.estErrors.size(); i++) {
-      System.out.println(this.estErrors.get(i));
-    }
-    
-    
-    if(this.isLins2019()) {
-    System.out.println("\n Exact Erros:");
-    for(int i =0; i <this.exactErrors.size(); i++) {
-      System.out.println(this.exactErrors.get(i));
-    }
-    }
+      long endTime = System.currentTimeMillis();
 
-    long endTime = System.currentTimeMillis();
-
-    System.out.println("\nTotal time (s) = " + (endTime - startTime) / 1000);
-    // }
+      System.out.println("\nTotal time (s) = " + (endTime - startTime) / 1000);
+      // }
+    }
   }
 
   /**
@@ -353,7 +404,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // this.setUpLocalProblem();
 
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
-    localModel.setEnergyNormErrorEstimation(false); //usado na persistencia
+    localModel.setEnergyNormErrorEstimation(false); // usado na persistencia
     if (this.lins2019) {
       localModel.setAsymptoticProblem(true);
     }
@@ -906,14 +957,14 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
     globalModel.setEnergyNormErrorEstimation(true);
-    
-    ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
+
+    this.zz_GlobalProblem = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
 
     try {
       if (this.isLins2019()) {
-        zz.setAsymptoticProblem(true);
+        this.zz_GlobalProblem.setAsymptoticProblem(true);
       }
-      zz.calculateError();
+      this.zz_GlobalProblem.calculateError();
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -928,9 +979,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
 
-    ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) localModel, 201);
+    this.zz_LocalProblem = new ZZBDErrorEstimator((GFemModel) localModel, 201);
     try {
-      zz.calculateError();
+      this.zz_LocalProblem.calculateError();
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -944,7 +995,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
     globalModel.setEnergyNormErrorEstimation(true);
-    
+
     // Busco a trinca existente no problema local:
     // Por enquanto, apenas 1 segmento
     CrackErrorEstimation crackEnrGlobalProblem = new CrackErrorEstimation(((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().get(0),
@@ -955,26 +1006,26 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     crackslist.add(crackEnrGlobalProblem);
     ((GFemModel) globalModel).setCrackErrorEstimation(crackslist);
 
-    ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
+    this.zz_EnrichedGlobalProblem = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
 
-    zz.setEnrichedGlobalProblem(true);
+    this.zz_EnrichedGlobalProblem.setEnrichedGlobalProblem(true);
 
-    zz.setCrackInEnrichedGlobalProblem(crackEnrGlobalProblem);
+    this.zz_EnrichedGlobalProblem.setCrackInEnrichedGlobalProblem(crackEnrGlobalProblem);
 
     try {
 
       if (this.isLins2019()) {
-        zz.setAsymptoticProblem(true);
+        this.zz_EnrichedGlobalProblem.setAsymptoticProblem(true);
       }
 
-      zz.calculateError();
-      
-      this.estErrors.add(zz.getEstError());
-      
+      this.zz_EnrichedGlobalProblem.calculateError();
+
+      this.estErrors.add(this.zz_EnrichedGlobalProblem.getGlobalEstError());
+
       if (this.isLins2019()) {
-        this.exactErrors.add(zz.getExactError());
+        this.exactErrors.add(this.zz_EnrichedGlobalProblem.getGlobalExactError());
       }
-      
+
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -1094,6 +1145,30 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   public void setCurrentSecondCrackTip(IPoint3d currentSecondCrackTip) {
     this.currentSecondCrackTip = currentSecondCrackTip;
+  }
+
+  public ZZBDErrorEstimator getZz_GlobalProblem() {
+    return zz_GlobalProblem;
+  }
+
+  public void setZz_GlobalProblem(ZZBDErrorEstimator zz_GlobalProblem) {
+    this.zz_GlobalProblem = zz_GlobalProblem;
+  }
+
+  public ZZBDErrorEstimator getZz_LocalProblem() {
+    return zz_LocalProblem;
+  }
+
+  public void setZz_LocalProblem(ZZBDErrorEstimator zz_LocalProblem) {
+    this.zz_LocalProblem = zz_LocalProblem;
+  }
+
+  public ZZBDErrorEstimator getZz_EnrichedGlobalProblem() {
+    return zz_EnrichedGlobalProblem;
+  }
+
+  public void setZz_EnrichedGlobalProblem(ZZBDErrorEstimator zz_EnrichedGlobalProblem) {
+    this.zz_EnrichedGlobalProblem = zz_EnrichedGlobalProblem;
   }
 
   // # END METHODS #
