@@ -47,7 +47,6 @@ public class FemModelDiscreteCrack extends FemModel {
   private static final long serialVersionUID = 1L;
 
   public void update() throws Exception {
-
     super.update();
 
     Iterator<Node> iterator = this.getNodesList().iterator();
@@ -58,7 +57,6 @@ public class FemModelDiscreteCrack extends FemModel {
     // percorre a lista de nós do modelo e adiciona os nós trincados a
     // crackNodes
     while (iterator.hasNext()) {
-
       Node node = iterator.next();
       ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
       boolean isCrack = false;
@@ -70,7 +68,7 @@ public class FemModelDiscreteCrack extends FemModel {
           ElementNode elmNode = elmNodesList.get(j);
           if (elmNode.getNode() == node) {
             PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-            isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(BrittleCrackConstModel.IS_CRACK);
+            isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SiDamage2.IS_CRACK);
             break;
           }
         }
@@ -86,9 +84,7 @@ public class FemModelDiscreteCrack extends FemModel {
       if (isCrack && !isRestricted && nodalCloud.size() > 1 && (!node.nodeValuesContainsKey("Duplicated"))) {
         crackNodes.add(node);
       }
-
     }
-   
     
     // Percorre a lista de nós trincados (crackNodes)
     Iterator<Node> iterator2 = crackNodes.iterator();
@@ -101,7 +97,6 @@ public class FemModelDiscreteCrack extends FemModel {
       ArrayList<Element> cloudRedefinition = new ArrayList<Element>();
       ArrayList<Element> newCloudRedefinition = new ArrayList<Element>();
       ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
-
 
       Iterator<Element> it = nodalCloud.iterator();
       while (it.hasNext()) {
@@ -117,7 +112,6 @@ public class FemModelDiscreteCrack extends FemModel {
             break;
           }
         }
-
         
         ElementNode aux = incidence.get(index);
         
@@ -141,10 +135,11 @@ public class FemModelDiscreteCrack extends FemModel {
         cy = cy / incidence.size();
         cz = cz / incidence.size();
 
-
         if (cx > node.getX()) {
           element.setNewNode(newElmnode, index);
-          newNodelsList.add(newElmnode.getNode());
+          if(!contains(newNodelsList,newElmnode)) {
+            newNodelsList.add(newElmnode.getNode());
+          }
           cloudRedefinition.add(element);
         } else if (cx < node.getX()) {
           // newNodalCloud.remove(index);
@@ -160,9 +155,32 @@ public class FemModelDiscreteCrack extends FemModel {
     for (int i = 0; i < newNodelsList.size(); i++) {
       this.add(newNodelsList.get(i));
     }
+    
+//    if(newElmnode!=null) {
+//    ArrayList<Element> newCloud = (ArrayList<Element>) newElmnode.getNode().getNodeValues().get(Node.CLOUD);
+//    for (int i = 0; i < newCloudRedefinition.size(); i++) {
+//      Element aux = newCloudRedefinition.get(i);
+//      if (newCloud.contains(aux)) {
+//        newCloud.remove(aux);
+//      }
+//    }
+//    }
 
   }
 
+  
+  private boolean contains(ArrayList<Node> list, ElementNode elmNode) {
+    boolean contains = false;
+    for(int i=0;i<list.size();i++) {
+      Node aux = list.get(i);
+      if(aux.getLabel().equals(elmNode.getNode().getLabel())) {
+        contains = true;
+        break;
+      }
+    }
+    return contains;
+  }
+  
   public ElementNode nodalDuplication(ElementNode elmNode, String newlabel) throws CloneNotSupportedException {
 
     IPoint3d coords = (IPoint3d) elmNode.getNode().getPoint().clone();
