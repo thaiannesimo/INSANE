@@ -324,7 +324,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     
     ArrayList<Double> sortedErrorList = this.getSortedErrorList(errorList);
     double minimumError = sortedErrorList.get(0);
-    double maximumError = errorList.get(numberOfElements - 1);
+    double maximumError = sortedErrorList.get(numberOfElements - 1);
+    
     System.out.println("Min error = " + minimumError);
     System.out.println("Max error = " + maximumError);
     

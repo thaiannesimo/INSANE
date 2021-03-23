@@ -7217,7 +7217,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
               double firstTheta0 = 0, lastTheta0 = 0, integRadiusMult = 0, crackIncrement = 0, enrichmentRadius = 0.0;
               int fracModes = 0, singleOrDoubleCrackTip = 0;
-              Boolean geometricalEnrichment = false, onlyOD = false, lins2019 = false, gfemAnalysis = false;
+              Boolean geometricalEnrichment = false, onlyOD = false, lins2019 = false, gfemAnalysis = false, linsMinimal=false;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -7326,12 +7326,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 text = xmlElement.getText().trim();
                 gfemAnalysis = Boolean.parseBoolean(text);
               }
+              
+              // Read "<linsMinimal ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "LinsMinimal"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                linsMinimal = Boolean.parseBoolean(text);
+              }
 
               ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0, fracModes, integRadiusMult,
-                  singleOrDoubleCrackTip, crackIncrement, false, geometricalEnrichment, enrichmentRadius, onlyOD, lins2019, gfemAnalysis, false)); // sem
+                  singleOrDoubleCrackTip, crackIncrement, false, geometricalEnrichment, enrichmentRadius, onlyOD, lins2019, gfemAnalysis, linsMinimal)); // sem
               // Integração
               // da
-              // Bruna e Lins Minimal
+              // Bruna 
               // /GMF
               ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
             }

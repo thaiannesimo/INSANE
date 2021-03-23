@@ -1108,7 +1108,7 @@ public class NewLefmCrackGrowthByGfem {
 
         if (this.isLinsMinimal()) {
           // Apenas Atravessados pela trinca
-          if (x >= 0.0) {
+         
             if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
               if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
                 if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
@@ -1153,13 +1153,13 @@ public class NewLefmCrackGrowthByGfem {
 
             }
 
-          }
+          
         } else { 
           
 //          Lins 2019
 
           // Atravessados pela trinca
-          if (x >= 0.0) {
+          
             if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
               if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
                 if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
@@ -1204,7 +1204,7 @@ public class NewLefmCrackGrowthByGfem {
 
             }
 
-          }
+          
 
           if (x >= xEsq && x <= xDir) {
             if (y >= yInf && y <= ySup) {

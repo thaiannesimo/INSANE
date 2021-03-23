@@ -90,8 +90,11 @@ public class GlobalLocalCrackPropagationPersistence {
       
 //      ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
       
-      simulationManager.setAdaptiveLEFMAnalysis(true);
-      simulationManager.setAdaptiveLocalModel(false);
+      simulationManager.setAdaptiveLEFMAnalysis(false);
+      String localDomainStrategy = "EnrichmentZone";
+      this.simulationManager.setLocalDomainStrategy(localDomainStrategy);
+      
+      simulationManager.setAdaptiveLocalModel(true);
       
        simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.0, 0.0, 0.0));
        simulationManager.setLocalProblemHeight(4.0);
@@ -108,7 +111,7 @@ public class GlobalLocalCrackPropagationPersistence {
     }
     
 //    OUTPUT FILE:
-    simulationManager.setWriteOutputFile(false);
+    simulationManager.setWriteOutputFile(true);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
@@ -273,8 +276,7 @@ public class GlobalLocalCrackPropagationPersistence {
     System.out.println("Trinca apenas no global inicial = " + removeCrackEnr);
     this.simulationManager.setRemoveCrackFunctionsEnrGlProblem(removeCrackEnr);
     
-    String localDomainStrategy = "A1";
-    this.simulationManager.setLocalDomainStrategy(localDomainStrategy);
+ 
     
    
     

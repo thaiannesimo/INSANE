@@ -8,6 +8,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
@@ -192,7 +193,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
 
-    // AUTONATED LINS 2019:
+    // AUTOMATED LINS 2019:
     if (simulationManager.isLins2019()) {
 
       GFemModel globalModel = (GFemModel) simulationManager.getGlobalLocalDataManager().getGlobalModel();
@@ -221,30 +222,47 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         double checkYInf = y - limInfY;
         double checkYSup = limSupY - y;
 
-        // Atravessados pela trinca
-        if (x >= 0.0) {
+        if (simulationManager.getLinsMinimal()) {
+          // Apenas Atravessados pela trinca
+
           if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
             if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
               if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
                 if (!globalEnrichedNodes.contains(node)) {
                   globalEnrichedNodes.add(node);
-                  // System.out.println(node.getLabel());
-                }
-              }
 
+                }
+
+              }
             }
 
           }
-        }
 
-        if (x >= xEsq && x <= xDir) {
-          if (y >= yInf && y <= ySup) {
+        } else {
+          // Not Lins Minimal
+          // Atravessados pela trinca
+          if (x >= 0.0) {
+            if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
+              if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
+                if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
+                  if (!globalEnrichedNodes.contains(node)) {
+                    globalEnrichedNodes.add(node);
+                  }
+                }
 
-            if (!globalEnrichedNodes.contains(node)) {
-              globalEnrichedNodes.add(node);
-              // System.out.println(node.getLabel());
+              }
+
             }
+          }
 
+          if (x >= xEsq && x <= xDir) {
+            if (y >= yInf && y <= ySup) {
+
+              if (!globalEnrichedNodes.contains(node)) {
+                globalEnrichedNodes.add(node);
+              }
+
+            }
           }
         }
 

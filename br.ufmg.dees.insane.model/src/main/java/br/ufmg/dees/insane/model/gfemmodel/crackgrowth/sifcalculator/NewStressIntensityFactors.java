@@ -545,6 +545,7 @@ public class NewStressIntensityFactors {
   public double getRadius() {
 
     Element e = this.getCrackTipElement();
+    
 
     ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
 

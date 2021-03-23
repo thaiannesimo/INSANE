@@ -75,9 +75,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   private ZZBDErrorEstimator zz_EnrichedGlobalProblem;
 
   /** The keys for local domain selection */
-  public static final String A1 = "A1";
-  public static final String A2 = "A2";
-  public static final String B = "B";
+  public static final String EnrichmentZone = "EnrichmentZone";
+  public static final String EnrichmentZoneWithBuffer = "EnrichmentZoneWithBuffer";
 
   // END ATTRIBUTES
 
@@ -94,9 +93,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // 1) SOLVING THE INITIAL GLOBAL PROBLEM
     this.solveGlobalProblem();
 
-    if (this.isWriteOutputFile()) {
-      sendMessage();
-    }
+//    if (this.isWriteOutputFile()) {
+//      sendMessage();
+//    }
 
     // 2) SOLVING THELOCAL PROBLEM
 
@@ -106,6 +105,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     ((LocalSetuperGfem) localSetuper).addInitialNotch();
 
     this.solveLocalProblem();
+    
+    ArrayList<Double> sifs = this.getStressIntensityFactors();
+    System.out.println("\nKI = " + sifs.get(0));
+    System.out.println("KII = " + sifs.get(1));
     if (this.isWriteOutputFile()) {
       sendMessage();
     }
