@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.BrittleMaterial;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -58,7 +59,7 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
   
   @Override
   public String getLabel() {
-    return "BrittleCrackConstModel";
+    return this.getClass().getSimpleName();
   }
 
   @Override
@@ -81,7 +82,6 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
 
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) throws Exception {
-    this.check(am, mat);
     IVector s = new IVector(e.getSize());
     s.mul(this.mountCs(am, mat, cv), e);
 
@@ -96,7 +96,7 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
       principais.setElement(2, 0);
       cv.put(BrittleCrackConstModel.PRINCIPAL_STRESS, principais);
 
-      double ft = mat.getMaterialValues().get(ExponentialDamage.F_T);
+      double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
 
       if (principais.getElement(0) > 0) {
         if (principais.getElement(0) > ft) {
@@ -154,6 +154,7 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> vm) {
+    
   }
 
   @Override
