@@ -381,4 +381,11 @@ public class GFemAssemblerSparse extends GFemAssembler {
     this.initLoading();
   }
   
+  @Override
+  public void update() throws Exception {
+	super.update();
+	this.numberEquations();
+	this.setSparseDs();
+  }
+  
 }

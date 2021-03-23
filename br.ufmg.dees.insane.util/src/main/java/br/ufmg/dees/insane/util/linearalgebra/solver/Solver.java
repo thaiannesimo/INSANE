@@ -110,6 +110,8 @@ public abstract class Solver {
         return new BabuskaPccgDiag();
       case BabuskaCrout:
         return new BabuskaCrout();
+      case BabuskaCroutSqrtAbs:
+    	return new BabuskaCroutSqrtAbs();  
       case BabuskaCholesky:
         return new BabuskaCholesky();
       case BabuskaPccgIncompleteCholesky:
@@ -181,6 +183,7 @@ public abstract class Solver {
     ColtDenseQrDecomposition(19, "Dense QR Decomposition"),
     BabuskaPccgDiag(4,"Babuska Preconditioned Conjugate Gradient"),
     BabuskaCrout(5, "Babuska with Crout"),
+    BabuskaCroutSqrtAbs(501, "Babuska with Crout - SqrtAbs"),
     BabuskaCholesky(6, "Babuska with Cholesky"),
     BabuskaPccgIncompleteCholesky(7, "Babuska Preconditioned Conjugate Gradient with Cholesky"),
     PreConditionedConjugateGradient(8, "Preconditioned Conjugate Gradient"),

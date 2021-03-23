@@ -703,5 +703,24 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     // TODO Auto-generated method stub
 
   }
+  
+  @Override
+  public int getAddedDofs() {
+    return 1;
+  }
+
+
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
 
 }

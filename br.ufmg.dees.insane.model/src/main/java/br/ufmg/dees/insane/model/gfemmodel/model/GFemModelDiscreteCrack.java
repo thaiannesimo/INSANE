@@ -32,6 +32,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -95,7 +96,6 @@ public class GFemModelDiscreteCrack extends GFemModel {
 	 * to the model's discontinuities list.
 	 */
 
-<<<<<<< HEAD
 	private void evaluateCracksPropagation() {
 		boolean isFirstCrackSeg;
 		boolean isLastCrackSeg;
@@ -155,7 +155,7 @@ public class GFemModelDiscreteCrack extends GFemModel {
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element elm = elements.next();
-			if (!elm.isSplit()) {
+			if (!((GFemElementDiscreteCrack) elm).isSplit()) {
 				if (elm.checksStrainLocalization()) {
 					this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm,
 							cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach));
@@ -290,37 +290,6 @@ public class GFemModelDiscreteCrack extends GFemModel {
 			}
 		}
 	}
-=======
-  /**
-   * isOnlyOneCrack.
-   * @return the onlyOneCrack
-   */
-  public boolean isOnlyOneCrack() {
-    return onlyOneCrack;
-  }
-  
-  
-  public void init() {
-    super.init();
-    
-    manager = new DataManagerElementNeighborhood(this);
-    manager.init();
-    
-    
-  }
-  
-  public void update() throws Exception {
-    super.update();
-    if (withCrackPropagation) {
-      this.evaluateCracksPropagation();
-      if (!onlyOneCrack) {
-        this.evaluateCracksNucleation();
-      } else if (this.discontinuities.size() == 0) {
-        this.evaluateCracksNucleation();
-      }
-    }
-  }
-  
->>>>>>> branch 'GFEM_CrackModelling' of https://git.insane.dees.ufmg.br/insane/insane.git
+
 
 }

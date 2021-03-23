@@ -60,6 +60,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   private int[] ic;
   private List<Integer> jc;
   
+  private double scaledConditionNumber = 0.0; 
+  
   /**
    * Constructs a SparseMatrix from a data structure previously set.
    * @param ap The column pointer, size n+1.
@@ -273,13 +275,22 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   public void setInfo(double[] info) {
     this.info = info;
   }
+  
+  native double getSpectraConditionNumber(int[] ap, int[] ai, double[] ax);
 
   /**
    * Returns an estimate of the condition number of this matrix, after solving the system of equation.
    * @return the condition number of this matrix.
    */
   public double getConditionNumber() {
-    return info[67];
+//    return info[67];
+    long startTime = System.currentTimeMillis();
+    double condNum = getSpectraConditionNumber(this.ap, this.ai, this.ax);
+    long endTime = System.currentTimeMillis();
+    //System.out.printf("\ngetSpectraConditionNumber() took %d ms\n", (endTime - startTime));
+//    System.out.flush();
+    this.scaledConditionNumber = condNum;
+    return condNum;
   }
   
   /**
@@ -599,5 +610,13 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     }
     return vector;
   }
+  
+  public double getScaledConditionNumber() {
+		return scaledConditionNumber;
+	}
+
+	public void setScaledConditionNumber(double scaledConditionNumber) {
+		this.scaledConditionNumber = scaledConditionNumber;
+	}
   
 }

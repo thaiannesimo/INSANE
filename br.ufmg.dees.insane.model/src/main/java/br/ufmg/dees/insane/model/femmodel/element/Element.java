@@ -221,15 +221,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 */
 	public static final String LAMBDA = "LAMBDA";
 
-	/** Checker if this element is divided by a crack. */
-	private boolean isSplit = false;
-
-	/** Checker if the element is fully divided by a crack. */
-	private boolean isFullyDivided = false;
-
-	/** Checker if this element contains a crack tip. */
-	private boolean isCrackTipInside = false;
-
 	/** Check if this element has its numerical integration redefined. */
 	private boolean isRedefined = false;
 
@@ -2256,52 +2247,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 			}
 			return false;
 		}
-	}
-
-	/**
-	 * Returns if is Split.
-	 * 
-	 * @return the isSplit
-	 */
-	public boolean isSplit() {
-		return isSplit;
-	}
-
-	/**
-	 * Sets if is Split.
-	 * 
-	 * @param isSplit the isSplit to set
-	 */
-	public void setSplit(boolean isSplit) {
-		this.isSplit = isSplit;
-	}
-
-	/**
-	 * @return the isCrackTipInside
-	 */
-	public boolean isCrackTipInside() {
-		return isCrackTipInside;
-	}
-
-	/**
-	 * @param isSplit the isCrackTipInside to set
-	 */
-	public void setCrackTipInside(boolean isCrackTipInside) {
-		this.isCrackTipInside = isCrackTipInside;
-	}
-
-	/**
-	 * @return isFullyDivided
-	 */
-	public boolean isFullyDivided() {
-		return isFullyDivided;
-	}
-
-	/**
-	 * @param isFullyDivided the isFullyDivided to set
-	 */
-	public void setFullyDivided(boolean isFullyDivided) {
-		this.isFullyDivided = isFullyDivided;
 	}
 
 	/**

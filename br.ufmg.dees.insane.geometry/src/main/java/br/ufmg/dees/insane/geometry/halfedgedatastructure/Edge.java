@@ -26,12 +26,13 @@
 
 package br.ufmg.dees.insane.geometry.halfedgedatastructure;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
-
-import java.io.Serializable;
-import java.util.HashMap;
 
 
 /**
@@ -464,5 +465,33 @@ public class Edge implements Serializable, Comparable<Edge> {
 
     return intersec;
   }
+  
+  /**
+	 * Return the two half edges of this edge. Borrowed from
+	 * Humberto_GLPropagation_Bruna_Local branch
+	 * 
+	 * @return heList The list with the half edges.
+	 */
+	public ArrayList<HalfEdge> getHalfEdgesList() {
+		ArrayList<HalfEdge> heList = new ArrayList<>();
+		heList.add(this.leftHalfEdge);
+		heList.add(this.rightHalfEdge);
+		return heList;
+	}
+
+	/**
+	 * Return the two half edges of some edge. Borrowed from
+	 * Humberto_GLPropagation_Bruna_Local branch
+	 * 
+	 * 
+	 * @param edge The edge.
+	 * @return heList The list with the half edges.
+	 */
+	public ArrayList<HalfEdge> getHalfEdgesList(Edge edge) {
+		ArrayList<HalfEdge> heList = new ArrayList<>();
+		heList.add(edge.getLeftHalfEdge());
+		heList.add(edge.getRightHalfEdge());
+		return heList;
+	}
 
 }

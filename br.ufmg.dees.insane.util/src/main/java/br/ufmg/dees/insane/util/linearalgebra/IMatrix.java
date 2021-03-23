@@ -36,6 +36,7 @@ import java.util.ArrayList;
 import java.util.Map;
 
 import Jama.Matrix;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 
 /**
  * A double precision, general, dynamically re-sizable, two-dimensional matrix class. Row and column numbering begins with zero. The representation is
@@ -222,6 +223,19 @@ public class IMatrix implements Serializable, Cloneable {
       System.exit(0);
     }
   }
+  
+  /**
+   * This method defines the square root for absolute values of DIAGONAL
+   * matrices. Made to allow the determination of scaled condition number in
+   * non-linear analysis, when tangent stiffness is employed
+   */
+  public void sqrtAbs() {
+    int i = 0;
+    for (i = 0; i < this.getNumRow(); i++) {
+      this.getMatrix()[i][i] = Math.sqrt(Math.abs(this.getMatrix()[i][i]));
+    }
+  }
+
 
   /**
    * This method divides the current matrix by the matrix given as parameter, term by term.
@@ -2342,6 +2356,75 @@ public class IMatrix implements Serializable, Cloneable {
       }
     }    
     return cofactor;
+  }
+  
+  /**
+   * A method to compute the scaled condition number of a Matrix by eigenvalues
+   * decomposition
+   * 
+   * @param k
+   *          matrix where the condition number will be computed
+   * @return scaled condition number
+   */
+
+  public double getScaledConditionNumberMatrixByEigenValues() {
+
+    // Jacobi Preconditioner
+
+    IMatrix ke = new IMatrix(this.getNumRow(), this.getNumCol());
+    IVector tij = new IVector(this.getNumRow());
+    tij.setAllElements(1);
+
+    IMatrix kn = (IMatrix) this.clone();
+    kn.sqrtAbs();
+
+    tij.divideBy(kn);
+
+    ke.normPrincDiag(tij, this);
+    kn.set(ke);
+
+    // Computation of Condition Number by eigenvalues of a Matrix
+
+    return kn.getConditionNumberMatrixByEigenValues();
+  }
+
+  /**
+   * A method to compute the condition number of a Matrix by eigenvalues
+   * decomposition
+   * 
+   * @param k
+   *          matrix where the condition number will be computed
+   * @return condition number
+   */
+
+  public double getConditionNumberMatrixByEigenValues() {
+
+    IEigenvalueDecomposition iEigen = new IEigenvalueDecomposition(this);
+    IMatrix eigenvaluesMatrix = iEigen.getD();
+    IVector eigenvalues = new IVector(eigenvaluesMatrix.getNumRow());
+    for (int i = 0; i < eigenvaluesMatrix.getNumRow(); i++) {
+      for (int j = 0; j < eigenvaluesMatrix.getNumCol(); j++) {
+        if (i == j) {
+          eigenvalues.addElement(i, eigenvaluesMatrix.getElement(i, j));
+        }
+      }
+    }
+
+    double minorLambda = Math.abs(eigenvalues.getElement(0));
+    double majorLambda = Math.abs(eigenvalues.getElement(0));
+
+    // Searching for the smallest and the biggest eingenvalue
+
+    for (int i = 0; i < eigenvalues.getSize(); i++) {
+      if (Math.abs(minorLambda) > Math.abs(eigenvalues.getElement(i))) {
+        minorLambda = Math.abs(eigenvalues.getElement(i));
+      }
+      if (Math.abs(majorLambda) < Math.abs(eigenvalues.getElement(i))) {
+        majorLambda = Math.abs(eigenvalues.getElement(i));
+      }
+    }
+
+    return majorLambda / minorLambda;
   }
   
 }

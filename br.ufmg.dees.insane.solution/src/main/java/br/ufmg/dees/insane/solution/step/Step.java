@@ -312,4 +312,19 @@ public interface Step {
    * @return solver type an instance of SolverType
    */
   public SolverType getSolverType();
+  
+  /**
+   * Gets the condition number at the end of the step
+   * 
+   * @return the Cuu condition number
+   * 
+   */
+  public double getConditionNumber();
+
+  /**
+   * Sets the value of condition number of Cuu, at the end of the step
+   * 
+   * @param cN value of condition number.
+   */
+  public void setConditionNumber(double cN);
 }

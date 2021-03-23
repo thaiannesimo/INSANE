@@ -740,5 +740,17 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
     return this.solverType;
   }
 
+@Override
+public double getConditionNumber() {
+	// TODO Auto-generated method stub
+	return 0;
+}
+
+@Override
+public void setConditionNumber(double cN) {
+	// TODO Auto-generated method stub
+	
+}
+
 
 }

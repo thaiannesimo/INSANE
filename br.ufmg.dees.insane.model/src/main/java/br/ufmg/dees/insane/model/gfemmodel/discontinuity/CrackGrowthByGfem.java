@@ -280,7 +280,7 @@ public class CrackGrowthByGfem {
 
     // Stores in these elements the information relating to their split.
     for (int i = 0; i < elemDiscontinuity.size(); i++) {
-      elemDiscontinuity.get(i).setSplit(true);
+    	((GFemElementDiscreteCrack) elemDiscontinuity.get(i)).setSplit(true);
     }
 
     // Stores the first and last element that interact with this discontinuity.
@@ -914,7 +914,7 @@ public class CrackGrowthByGfem {
     elemDiscontinuity.add(firstElement);
 
     // Stores in this element the information relating to its split.
-    firstElement.setSplit(true);
+    ((GFemElementDiscreteCrack) firstElement).setSplit(true);
 
     // Sets the first and the second point of interaction of this discontinuity
     // with this intercepted element.
@@ -1178,7 +1178,7 @@ public class CrackGrowthByGfem {
               if (extendedIntersection != null) {
                 if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
                   elemDiscontinuity.add(currentElement);
-                  currentElement.setSplit(true);
+                  ((GFemElementDiscreteCrack) currentElement).setSplit(true);
                   currentElement.setElementValues(label + "-" + CrackGrowthByGfem.ELM_FIRST_POINT, extendedIntersection);
                   currentElement.setElementValues(label + "-" + CrackGrowthByGfem.ELM_SECOND_POINT, secondElementPoint);
                   firstPoint = extendedIntersection;
@@ -1376,7 +1376,7 @@ public class CrackGrowthByGfem {
               if (extendedIntersection != null) {
                 if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
                   elemDiscontinuity.add(currentElement);
-                  currentElement.setSplit(true);
+                  ((GFemElementDiscreteCrack) currentElement).setSplit(true);
                   currentElement.setElementValues(label + "-" + CrackGrowthByGfem.ELM_FIRST_POINT, firstElementPoint);
                   currentElement.setElementValues(label + "-" + CrackGrowthByGfem.ELM_SECOND_POINT, extendedIntersection);
                   lastPoint = extendedIntersection;

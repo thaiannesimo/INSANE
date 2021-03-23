@@ -833,4 +833,16 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     return this.solverType;
   }
 
+@Override
+public double getConditionNumber() {
+	// TODO Auto-generated method stub
+	return 0;
+}
+
+@Override
+public void setConditionNumber(double cN) {
+	// TODO Auto-generated method stub
+	
+}
+
 }
