@@ -63,7 +63,7 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
     if (cv.get(NeuralNetworkPrescribedDegeneration.stepCount).equals(0) & cv.get(NeuralNetworkPrescribedDegeneration.iterationCount).equals(0)) {
 
-    cij = mountC(am, mat, cv);
+      cij = mountC(am, mat, cv);
 
     } else if (!(cv.get(NeuralNetworkPrescribedDegeneration.stepCount).equals(0)) & cv.get(NeuralNetworkPrescribedDegeneration.iterationCount).equals(0)) {
 
@@ -241,11 +241,11 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 
-    IMatrix cij = new IMatrix(3,3);
-    
+    IMatrix cij = new IMatrix(3, 3);
+
     String analysisModel;
     analysisModel = am.getLabel();
-    
+
     double e0 = (Double) mat.getMaterialValues(NeuralNetworkMaterial.E0);
     double v = (Double) mat.getMaterialValues(NeuralNetworkMaterial.POISSON);
 
@@ -282,7 +282,7 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
       cij.setElement(2, 2, (1 - 2 * v) / 2);
 
       cij.scale(k);
-      
+
     }
 
     return cij;
@@ -317,7 +317,7 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
     for (int i = 0; i < dStrains.getSize(); i++) {
 
-      dStrains.setElement(i, e.getElement(i) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(i));
+      dStrains.setElement(i, (e.getElement(i) - ((IVector) previous.get(NeuralNetworkConstitutiveModel.lStrains)).getElement(i)));
 
       elementVariables.add(dStrains.getElement(i));
 

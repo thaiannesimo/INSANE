@@ -13,14 +13,16 @@ def getStressPredicted(element, regressor):
     previous_strain = element[['Strain_exx','Strain_eyy', 'Strain_exy']].values
     y_test = regressor.predict(x_test)
     
+    dstress = []
+    
     for i in range(len(y_test)):
-        stress_test.append([previous_stress[i][0]+y_test[i][0],
-                           previous_stress[i][1]+y_test[i][1],
-                           previous_stress[i][2]+y_test[i][2]])
+        dstress.append([y_test[i][0],
+                           y_test[i][1],
+                           y_test[i][2]])
 
-        strain_test.append([previous_strain[i][0]+incr_strain_test[i][0],
-                         previous_strain[i][1]+incr_strain_test[i][1],
-                         previous_strain[i][2]+incr_strain_test[i][2]])
+    #    strain_test.append([previous_strain[i][0]+incr_strain_test[i][0],
+    #                     previous_strain[i][1]+incr_strain_test[i][1],
+    #                     previous_strain[i][2]+incr_strain_test[i][2]])
     
     #stress_test_print = pd.DataFrame(data = np.array(stress_test),columns=('Stress_Sxx','Stress_Syy','Stress_Sxy'))
     #strain_test_print = pd.DataFrame(data = np.array(strain_test),columns=('Strain_exx','Strain_eyy','Strain_exy'))
@@ -28,5 +30,5 @@ def getStressPredicted(element, regressor):
     #PredictedValue = pd.concat([strain_test_print,stress_test_print], axis=1, sort=False) #Joining Tables
     #PredictedValue.to_csv(path_or_buf = 'C:/Users/LENOVO/OneDrive/Mestrado/DEFESA/MLP/JEP_Predictions.csv',index=False)
     
-    return stress_test
+    return dstress
 
