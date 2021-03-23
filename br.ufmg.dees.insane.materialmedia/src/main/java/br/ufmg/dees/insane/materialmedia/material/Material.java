@@ -176,6 +176,8 @@ public abstract class Material implements Serializable, Documentable {
 
   /** The emissivity of this Material. */
   public static final String EMISSIVITY = "EMISSIVITY";
+  
+  public static final String F_T = "F_T";
 
   /**
    * Returns a matrix with the tangent material properties at zero internal
@@ -742,6 +744,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (ExponentialDamage.class.getSimpleName().equals(mat)) {
     	material = new ExponentialDamage();
+    }
+    if (BrittleMaterial.class.getSimpleName().equals(mat)) {
+      material = new BrittleMaterial();
     }
     return material;
   }
