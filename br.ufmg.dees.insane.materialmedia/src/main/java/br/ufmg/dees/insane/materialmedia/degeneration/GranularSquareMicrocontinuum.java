@@ -26,8 +26,10 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
+import java.util.Locale;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
@@ -42,11 +44,13 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.mesh.mesostructure.MesoModelTags;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
+import br.ufmg.dees.insane.util.numericalintegration.TriangularAreaGaussPoint;
 
 /**
  * A class representing a square microcontinuum (RVE) assigned to a granular
@@ -80,10 +84,14 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
    * 
    * @param dgnMacro
    *          The (macro)degeneration that contains this microcontinuum.
-   * @param nFaceIPs
-   *          The number of integration points for each face
+   * @param nInternalIPs
+   *          The number of internal (micro)degenations (integration points) in
+   *          each direction for each face.
+   * @param nContourIPs
+   *          The number of contour (micro)degenations (integration points) in
+   *          each subcontour for each face.
    */
-  public GranularSquareMicrocontinuum(Degeneration dgnMacro, int nFaceIPs) {
+  public GranularSquareMicrocontinuum(Degeneration dgnMacro, int nInternalIPs, int nContourIPs) {
 
     // Build microcontinuum (macro)degeneration
     this.setHeight(0.0);
@@ -125,11 +133,17 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
     this.numberOfFaces = heds.getNumberOfFaces();
 
     IntegrationPoint ip = new GaussPoint();
+    IntegrationPoint ipTriangular = new TriangularAreaGaussPoint();
 
     // Build internal (micro)degeneration
-    int dgNumber = nFaceIPs * nFaceIPs;
+    int dgNumber = 0;
     for (Face face : heds.getFacesList()) {
-      ArrayList<Degeneration> faceDegenerations = new ArrayList<Degeneration>();
+      ArrayList<Degeneration> faceInternalDegenerations = new ArrayList<Degeneration>();
+      if (face.getVertices().size() == 4) {
+        dgNumber = nInternalIPs * nInternalIPs;
+      } else if (face.getVertices().size() == 3) {
+        dgNumber = nInternalIPs;
+      }
       for (int i = 0; i < dgNumber; i++) {
         PrescribedDegeneration dgn = new PrescribedDegeneration();
         dgn.setHeight(0.0);
@@ -142,39 +156,140 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
         } catch (Exception e) {
           dgn.setMaterial(matrixMat);
         }
-        faceDegenerations.add(dgn);
+        faceInternalDegenerations.add(dgn);
       }
-      face.setValue("faceDegList", faceDegenerations);
+      face.setValue("faceInternalDegList", faceInternalDegenerations);
+    }
+
+    for (Face face : heds.getFacesList()) {
+      if (face.getVertices().size() == 4) {
+        int k = 1;
+        for (int i = 0; i < nInternalIPs; i++) {
+          for (int j = 0; j < nInternalIPs; j++) {
+            Representation representation = new Representation();
+            INaturalCoords nc = new INaturalCoords();
+            nc.setCsi1(ip.getCoord(nInternalIPs - 1, i));
+            nc.setCsi2(ip.getCoord(nInternalIPs - 1, j));
+            representation.setNaturalcoords(nc);
+            representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble(), face)));
+            representation.setWeight(ip.getWeight(nInternalIPs - 1, i) * ip.getWeight(nInternalIPs - 1, j));
+            representation.setAnalysisModel(analysisModel);
+            representation.setCm(constModel);
+
+            ((ArrayList<Degeneration>) face.getValue("faceInternalDegList")).get(k - 1).setRepresentation(representation);
+            ((ArrayList<Degeneration>) face.getValue("faceInternalDegList")).get(k - 1).setLabel("iIP-" + k);
+            k++;
+          }
+        }
+      } else if (face.getVertices().size() == 3) {
+        int k = 1;
+        for (int i = 0; i < nInternalIPs; i++) {
+          Representation representation = new Representation();
+          INaturalCoords nc = new INaturalCoords();
+          nc.setCsi1(ipTriangular.getCoord(nInternalIPs - 1, 2 * i));
+          nc.setCsi2(ipTriangular.getCoord(nInternalIPs - 1, 2* i + 1));
+          representation.setNaturalcoords(nc);
+          representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble(), face)));
+          representation.setWeight(ipTriangular.getWeight(nInternalIPs - 1, i));
+          representation.setAnalysisModel(analysisModel);
+          representation.setCm(constModel);
+
+          ((ArrayList<Degeneration>) face.getValue("faceInternalDegList")).get(k - 1).setRepresentation(representation);
+          ((ArrayList<Degeneration>) face.getValue("faceInternalDegList")).get(k - 1).setLabel("iIP-" + k);
+          k++;
+
+        }
+      } 
+    }
+
+    for (Face face : heds.getFacesList()) {
+      ListIterator<Degeneration> dgs = ((ArrayList<Degeneration>) face.getValue("faceInternalDegList")).listIterator();
+      while (dgs.hasNext()) {
+        Degeneration dgn = dgs.next();
+        dgn.init();
+      }
+    }
+
+    // Build contour (micro)degenerations
+    dgNumber = this.getNumberOfSubcontours(heds.getFacesList().getFirst()) * nContourIPs;
+
+    for (Face face : heds.getFacesList()) {
+      ArrayList<Degeneration> faceContourDegenerations = new ArrayList<Degeneration>();
+      for (int i = 0; i < dgNumber; i++) {
+        PrescribedDegeneration dgn = new PrescribedDegeneration();
+        dgn.setHeight(0.0);
+        dgn.setThickness(0.0);
+        dgn.getDegenerationValues().clear();
+        try {
+          if ((boolean) face.getValues().get(MesoModelTags.IS_PARTICLE)) {
+            dgn.setMaterial(particleMat);
+          }
+        } catch (Exception e) {
+          dgn.setMaterial(matrixMat);
+        }
+        
+        
+        faceContourDegenerations.add(dgn);
+      }
+      face.setValue("faceContourDegList", faceContourDegenerations);
     }
 
     for (Face face : heds.getFacesList()) {
       int k = 1;
-      for (int i = 0; i < nFaceIPs; i++) {
-        for (int j = 0; j < nFaceIPs; j++) {
+      for (int i = 0; i < this.getNumberOfSubcontours(face); i++) {
+        for (int j = 0; j < nContourIPs; j++) {
           Representation representation = new Representation();
           INaturalCoords nc = new INaturalCoords();
-          nc.setCsi1(ip.getCoord(nFaceIPs - 1, i));
-          nc.setCsi2(ip.getCoord(nFaceIPs - 1, j));
+          nc.setCsi1(ip.getCoord(nContourIPs - 1, j));
           representation.setNaturalcoords(nc);
-          representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble(), face)));
-          representation.setWeight(ip.getWeight(nFaceIPs - 1, i) * ip.getWeight(nFaceIPs - 1, j));
+          representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble(), i, face)));
+          representation.setWeight(ip.getWeight(nContourIPs - 1, j));
           representation.setAnalysisModel(analysisModel);
           representation.setCm(constModel);
 
-          ((ArrayList<Degeneration>) face.getValue("faceDegList")).get(k -1).setRepresentation(representation);
-          ((ArrayList<Degeneration>) face.getValue("faceDegList")).get(k - 1).setLabel("iIP-" + k);
+          ((ArrayList<Degeneration>) face.getValue("faceContourDegList")).get(k - 1).setRepresentation(representation);
+          ((ArrayList<Degeneration>) face.getValue("faceContourDegList")).get(k - 1).setLabel("cIP-" + k);
           k++;
         }
       }
     }
 
     for (Face face : heds.getFacesList()) {
-      ListIterator<Degeneration> dgs = ((ArrayList<Degeneration>) face.getValue("faceDegList")).listIterator();
+      ListIterator<Degeneration> dgs = ((ArrayList<Degeneration>) face.getValue("faceContourDegList")).listIterator();
       while (dgs.hasNext()) {
         Degeneration dgn = dgs.next();
         dgn.init();
       }
     }
+
+    // Imprimir coordenadas dos nós e PIs
+//    NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+//    numberFormat.setMaximumFractionDigits(3);
+//    numberFormat.setMinimumFractionDigits(3);
+//    for (Face face : heds.getFacesList()) {
+//      System.out.println("\n FACE" + " " + face.getId());
+//      System.out.println("\n Vertices");
+//      
+//      for (int i = 0; i < face.getVertices().size(); i++) {
+//        double x = face.getLoopList().get(0).getHalfEdgeList().get(i).getVertex().getCoords().getX();
+//        double y = face.getLoopList().get(0).getHalfEdgeList().get(i).getVertex().getCoords().getY();
+//        System.out.println("\n " + numberFormat.format(x) + " " + numberFormat.format(y));
+//      }
+//      System.out.println("\n Degeneracoes dominio");
+//      for (int i = 0; i < ((ArrayList<Degeneration>) face.getValue("faceInternalDegList")).size(); i++) {
+//        Degeneration dgs = ((ArrayList<Degeneration>) face.getValue("faceInternalDegList")).get(i);
+//        double x = dgs.getRepresentation().getCartesianCoords().getX();
+//        double y = dgs.getRepresentation().getCartesianCoords().getY();
+//        System.out.println("\n " + numberFormat.format(x) + " " + numberFormat.format(y));
+//      }
+//      System.out.println("\n Degeneracoes contorno");
+//      for (int i = 0; i < ((ArrayList<Degeneration>) face.getValue("faceContourDegList")).size(); i++) {
+//        Degeneration dgs = ((ArrayList<Degeneration>) face.getValue("faceContourDegList")).get(i);
+//        double x = dgs.getRepresentation().getCartesianCoords().getX();
+//        double y = dgs.getRepresentation().getCartesianCoords().getY();
+//        System.out.println("\n " + numberFormat.format(x) + " " + numberFormat.format(y));
+//      }
+//    }
 
     ((PrescribedDegeneration) dgnMacro).setMaterial(((HomogenizedMaterial) homogenizedMat).getMacroscaleMat());
 
@@ -185,11 +300,11 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
    * for quadrilateral and triangular elements.
    * 
    * @param point
-   *          The natural coordinates of a point
+   *          The natural coordinates of a point.
    * @param face
-   *          The face that contains the point (quadrilateral or triangular)
+   *          The face that contains the point (quadrilateral or triangular).
    * 
-   * @return The IVector containing the (micro)cartesian coordinates of a point
+   * @return The IVector containing the (micro)cartesian coordinates of a point.
    */
   public double[] getCartesianPointCoords(double[] point, Face face) {
 
@@ -319,6 +434,81 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
   }
 
   /**
+   * Return the IVector containing the (micro)cartesian coordinates of a point
+   * considering each face of the microcontinuum.
+   * 
+   * @param point
+   *          The natural coordinates of the point.
+   * @param subcontour
+   *          The identifier of a given subcontour of the face that contains
+   *          this point.
+   * @param face
+   *          The face that contains the point and the subcontour.
+   * @return The IVector containing the (micro)cartesian coordinates of a point.
+   */
+  public double[] getCartesianPointCoords(double[] point, int subcontour, Face face) {
+    // this method considers each face of the microcontinuum
+    double a = point[0];
+
+    IVector n = new IVector(2);
+
+    double n0 = ((0.5) * (1 - a));
+    double n1 = ((0.5) * (1 + a));
+
+    n.setElement(0, n0);
+    n.setElement(1, n1);
+
+    IMatrix subcontourVertices = null;
+
+    ArrayList<Vertex> faceVerticesList = face.getVertices();
+
+    IMatrix faceVertices = null;
+
+    // quadrilateral
+    if (faceVerticesList.size() == 4) {
+
+      faceVertices = new IMatrix(4, 2);
+
+      faceVertices.setElement(0, 0, faceVerticesList.get(0).getCoords().getX());
+      faceVertices.setElement(0, 1, faceVerticesList.get(0).getCoords().getY());
+      faceVertices.setElement(1, 0, faceVerticesList.get(1).getCoords().getX());
+      faceVertices.setElement(1, 1, faceVerticesList.get(1).getCoords().getY());
+      faceVertices.setElement(2, 0, faceVerticesList.get(2).getCoords().getX());
+      faceVertices.setElement(2, 1, faceVerticesList.get(2).getCoords().getY());
+      faceVertices.setElement(3, 0, faceVerticesList.get(3).getCoords().getX());
+      faceVertices.setElement(3, 1, faceVerticesList.get(3).getCoords().getY());
+
+      // triangular
+    } else if (faceVerticesList.size() == 3) {
+
+      faceVertices = new IMatrix(3, 2);
+      faceVertices.setElement(0, 0, faceVerticesList.get(0).getCoords().getX());
+      faceVertices.setElement(0, 1, faceVerticesList.get(0).getCoords().getY());
+      faceVertices.setElement(1, 0, faceVerticesList.get(1).getCoords().getX());
+      faceVertices.setElement(1, 1, faceVerticesList.get(1).getCoords().getY());
+      faceVertices.setElement(2, 0, faceVerticesList.get(2).getCoords().getX());
+      faceVertices.setElement(2, 1, faceVerticesList.get(2).getCoords().getY());
+
+    }
+
+    subcontourVertices = new IMatrix(2, 2);
+    if (subcontour < (faceVertices.getNumRow() - 1)) {
+      faceVertices.copySubMatrix(subcontour, 0, 2, 2, 0, 0, subcontourVertices);
+    } else {
+      faceVertices.copySubMatrix(subcontour, 0, 1, 2, 0, 0, subcontourVertices);
+      faceVertices.copySubMatrix(0, 0, 1, 2, 1, 0, subcontourVertices);
+    }
+
+    double[] pointCoords = new double[2];
+
+    for (int i = 0; i < 2; i++) {
+      pointCoords[i] = n.dot(subcontourVertices.getColumn(i));
+    }
+
+    return pointCoords;
+  }
+
+  /**
    * Returns the jacobian transformation between domain's cartesian and natural
    * system.
    * 
@@ -358,12 +548,61 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
   }
 
   /**
+   * Returns the jacobian transformation between a given subcontour's
+   * cartesianand natural system.
+   * 
+   * @param point
+   *          The natural coordinates of the point.
+   * @param subcontour
+   *          The identifier of a given subcontour of the face.
+   * @param face
+   *          The face that contains the subcontour.
+   * @return The jacobian transformation between a given subcontour's
+   *         cartesianand natural system.
+   */
+  public double getContourJacobianTransformation(double[] point, int subcontour, Face face) {
+    // this method considers each face
+    double jac = 0.0;
+
+    // quadrilateral
+    if (face.getVertices().size() == 4) {
+      jac = 0.5 * lch / Math.sqrt(numberOfFaces);
+
+      // triangular
+    } else if (face.getVertices().size() == 3) {
+      ArrayList<Vertex> faceVerticesList = face.getVertices();
+
+      IMatrix faceVertices = new IMatrix(3, 2);
+      faceVertices.setElement(0, 0, faceVerticesList.get(0).getCoords().getX());
+      faceVertices.setElement(0, 1, faceVerticesList.get(0).getCoords().getY());
+      faceVertices.setElement(1, 0, faceVerticesList.get(1).getCoords().getX());
+      faceVertices.setElement(1, 1, faceVerticesList.get(1).getCoords().getY());
+      faceVertices.setElement(2, 0, faceVerticesList.get(2).getCoords().getX());
+      faceVertices.setElement(2, 1, faceVerticesList.get(2).getCoords().getY());
+
+      IMatrix subcontourVertices = new IMatrix(2, 2);
+      if (subcontour < (faceVertices.getNumRow() - 1)) {
+        faceVertices.copySubMatrix(subcontour, 0, 2, 2, 0, 0, subcontourVertices);
+      } else {
+        faceVertices.copySubMatrix(subcontour, 0, 1, 2, 0, 0, subcontourVertices);
+        faceVertices.copySubMatrix(0, 0, 1, 2, 1, 0, subcontourVertices);
+      }
+
+      double dx = subcontourVertices.getElement(1, 0) - subcontourVertices.getElement(0, 0);
+      double dy = subcontourVertices.getElement(1, 1) - subcontourVertices.getElement(0, 1);
+      double edgeLenght = Math.sqrt(Math.pow(dx, 2) + Math.pow(dy, 2));
+      jac = 0.5 * edgeLenght;
+    }
+    return jac;
+  }
+
+  /**
    * Return the microcontinuum integration coefficient. Note: For line
    * microcontinuum, returns 1 for quadrilateral or 1/2 for triangular for a
    * plane state.
    * 
    * @param face
-   *          The face that is being considered in the integration
+   *          The face that is being considered in the integration.
    * 
    * @return The microcontinuum integration coefficient.
    */
@@ -405,6 +644,73 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
   }
 
   /**
+   * Returns the normal vector to the point in a given subcontour contained by a
+   * face.
+   * 
+   * @param point
+   *          The natural coordinates of the point.
+   * @param subcontour
+   *          The identifier of a given subcontour of this microcontinuum.
+   * @param face
+   *          The face that contains the face.
+   * @return The normal vector to the point in a given subcontour.
+   */
+  public IVector getNormalVector(double[] point, int subcontour, Face face) {
+    // this method considers each face of the microcontinuum
+    IVector normal = new IVector(2);
+
+    IMatrix subcontourVertices = null;
+
+    ArrayList<Vertex> faceVerticesList = face.getVertices();
+
+    IMatrix faceVertices = null;
+
+    // quadrilateral
+    if (faceVerticesList.size() == 4) {
+
+      faceVertices = new IMatrix(4, 2);
+
+      faceVertices.setElement(0, 0, faceVerticesList.get(0).getCoords().getX());
+      faceVertices.setElement(0, 1, faceVerticesList.get(0).getCoords().getY());
+      faceVertices.setElement(1, 0, faceVerticesList.get(1).getCoords().getX());
+      faceVertices.setElement(1, 1, faceVerticesList.get(1).getCoords().getY());
+      faceVertices.setElement(2, 0, faceVerticesList.get(2).getCoords().getX());
+      faceVertices.setElement(2, 1, faceVerticesList.get(2).getCoords().getY());
+      faceVertices.setElement(3, 0, faceVerticesList.get(3).getCoords().getX());
+      faceVertices.setElement(3, 1, faceVerticesList.get(3).getCoords().getY());
+
+      // triangular
+    } else if (faceVerticesList.size() == 3) {
+
+      faceVertices = new IMatrix(3, 2);
+      faceVertices.setElement(0, 0, faceVerticesList.get(0).getCoords().getX());
+      faceVertices.setElement(0, 1, faceVerticesList.get(0).getCoords().getY());
+      faceVertices.setElement(1, 0, faceVerticesList.get(1).getCoords().getX());
+      faceVertices.setElement(1, 1, faceVerticesList.get(1).getCoords().getY());
+      faceVertices.setElement(2, 0, faceVerticesList.get(2).getCoords().getX());
+      faceVertices.setElement(2, 1, faceVerticesList.get(2).getCoords().getY());
+    }
+
+    subcontourVertices = new IMatrix(2, 2);
+    if (subcontour < (faceVertices.getNumRow() - 1)) {
+      faceVertices.copySubMatrix(subcontour, 0, 2, 2, 0, 0, subcontourVertices);
+    } else {
+      faceVertices.copySubMatrix(subcontour, 0, 1, 2, 0, 0, subcontourVertices);
+      faceVertices.copySubMatrix(0, 0, 1, 2, 1, 0, subcontourVertices);
+    }
+
+    double deltaX = subcontourVertices.getElement(1, 0) - subcontourVertices.getElement(0, 0);
+    double deltaY = subcontourVertices.getElement(1, 1) - subcontourVertices.getElement(0, 1);
+
+    double norm = Math.sqrt(Math.pow(deltaX, 2) + Math.pow(deltaY, 2));
+
+    normal.setElement(0, deltaY / norm);
+    normal.setElement(1, -1 * deltaX / norm);
+
+    return normal;
+  }
+
+  /**
    * Returns the geometric domain of this microcontinuum for the specified face.
    * 
    * @param face
@@ -437,6 +743,29 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
   public int getNumberOfSubcontours() {
     // this method considers the complete microcontinuum
     return 4;
+  }
+
+  /**
+   * Returns the number of subcontours for a specific face.
+   * 
+   * @param face
+   *          The face that is being considered.
+   * @return The number of subcontours of the face.
+   */
+  public int getNumberOfSubcontours(Face face) {
+    // this method considers each face of the microcontinuum
+    int nSubContours = 0;
+
+    // quadrilateral
+    if (face.getVertices().size() == 4) {
+      nSubContours = 4;
+
+      // triangular
+    } else if (face.getVertices().size() == 3) {
+      nSubContours = 3;
+    }
+
+    return nSubContours;
   }
 
   @Override // (2 x 2) integration points.
@@ -724,17 +1053,13 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
 
   //////////////////////////////////////////////////////////////////////////////////////
   /*
-   * Domain integrals
+   * Integrals
    */
   //////////////////////////////////////////////////////////////////////////////////////
 
-  /**
-   * @param v
-   * @param face
-   * @param equilibriumType
-   * @return
-   * @throws Exception
-   */
+
+  @Override
+  @SuppressWarnings("unchecked")
   protected IVector mountConstitutiveModuleColumnByHomogenization(IVector v, byte equilibriumType) throws Exception {
     Representation repr = this.getRepresentation();
     MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
@@ -754,9 +1079,10 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
     for (Face face : heds.getFacesList()) {
 
       // for a granular microcontinuum, the face contains a list of its
-      // degenerations
+      // internal and contour degenerations
 
-      ArrayList<Degeneration> internalDegenerationsFace = ((ArrayList<Degeneration>) face.getValue("faceDegList"));
+      ArrayList<Degeneration> internalDegenerationsFace = ((ArrayList<Degeneration>) face
+          .getValue("faceInternalDegList"));
       int nInternalDegenerations = internalDegenerationsFace.size();
       Tensor[] internalCauchyStress = new Tensor[nInternalDegenerations];
       for (int i = 0; i < nInternalDegenerations; i++) {
@@ -764,34 +1090,76 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
             equilibriumType);
       }
 
-      // area of each subdomain contained by this degeneration
-      double geometricDomain = this.getGeometricDomain(face);
+      ArrayList<Degeneration> contourDegenerationsFace = ((ArrayList<Degeneration>) face
+          .getValue("faceContourDegList"));
+      int nContourDegenerations = contourDegenerationsFace.size();
+      Tensor[] contourCauchyStress = new Tensor[nContourDegenerations];
+      for (int i = 0; i < nContourDegenerations; i++) {
+        contourCauchyStress[i] = this.getMicroDualInternalVariables(contourDegenerationsFace.get(i), v,
+            equilibriumType);
+      }
 
-      // t_kl integral for all the degenerations of the current face
+      int nSubcontour = this.getNumberOfSubcontours(face);
+      int nSubcontourIPs = nContourDegenerations / nSubcontour;
+
+      // area of each subdomain contained by this degeneration
+      double geometricDomain = this.getGeometricDomain();
+
+      // t_kl integral for all the contour degenerations of the current face
       for (int k = 1; k <= dimension; k++) {
         for (int l = 1; l <= dimension; l++) {
           double value = 0.0;
-          ListIterator<Degeneration> dgs = internalDegenerationsFace.listIterator();
+          ListIterator<Degeneration> dgs = contourDegenerationsFace.listIterator();
           while (dgs.hasNext()) {
             int index = dgs.nextIndex();
+            int subcontour = index / nSubcontourIPs;
             Degeneration dgn = dgs.next();
             double[] pointCoords = dgn.getRepresentation().getCartesianCoords().getCoords();
-            Tensor cauchyStress = internalCauchyStress[index];
+            Tensor cauchyStress = contourCauchyStress[index];
+            IVector n = this.getNormalVector(dgn.getRepresentation().getNaturalcoords().toDouble(), subcontour, face);
             double weight = dgn.getRepresentation().getWeight();
-            double jac = this.getDomainJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble(),
-                face);
-            double coeff = this.getMicrocontinuumCoefficient(face);
-            Tensor cauchyStressDiv = this.getMicroDualInternalVariablesDivergent(dgn, v, equilibriumType);
-
-            value += 1 / geometricDomain * (cauchyStress.getValue(k, l)
-                + pointCoords[k - 1] * cauchyStressDiv.getValue(l) * weight * jac * coeff);
+            double jac = this.getContourJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble(),
+                subcontour, face);
+            for (int i = 1; i <= dimension; i++) {
+              value += 1 / geometricDomain * pointCoords[k - 1] * cauchyStress.getValue(i, l) * n.getElement(i - 1)
+                  * weight * jac;
+            }
 
           }
           tkl.setValue(k, l, value);
         }
       }
 
-      // s_kl integral for all the degenerations of the current face
+      // // t_kl integral for all the domain degenerations of the current face
+      // for (int k = 1; k <= dimension; k++) {
+      // for (int l = 1; l <= dimension; l++) {
+      // double value = 0.0;
+      // ListIterator<Degeneration> dgs =
+      // internalDegenerationsFace.listIterator();
+      // while (dgs.hasNext()) {
+      // int index = dgs.nextIndex();
+      // Degeneration dgn = dgs.next();
+      // double[] pointCoords =
+      // dgn.getRepresentation().getCartesianCoords().getCoords();
+      // Tensor cauchyStress = internalCauchyStress[index];
+      // double weight = dgn.getRepresentation().getWeight();
+      // double jac =
+      // this.getDomainJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble(),
+      // face);
+      // double coeff = this.getMicrocontinuumCoefficient(face);
+      // Tensor cauchyStressDiv =
+      // this.getMicroDualInternalVariablesDivergent(dgn, v, equilibriumType);
+      //
+      // value += 1 / geometricDomain * (cauchyStress.getValue(k, l)
+      // + pointCoords[k - 1] * cauchyStressDiv.getValue(l) * weight * jac *
+      // coeff);
+      //
+      // }
+      // tkl.setValue(k, l, value);
+      // }
+      // }
+
+      // s_kl integral for all the internal degenerations of the current face
       for (int k = 1; k <= dimension; k++) {
         for (int l = 1; l <= dimension; l++) {
           double value = 0.0;
@@ -801,7 +1169,8 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
             Degeneration dgn = dgs.next();
             Tensor cauchyStress = internalCauchyStress[index];
             double weight = dgn.getRepresentation().getWeight();
-            double jac = this.getDomainJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble(), face);
+            double jac = this.getDomainJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble(),
+                face);
             double coeff = this.getMicrocontinuumCoefficient(face);
             value += 1 / geometricDomain * cauchyStress.getValue(k, l) * weight * jac * coeff;
           }
@@ -809,30 +1178,63 @@ public class GranularSquareMicrocontinuum extends Microcontinuum {
         }
       }
 
-      // m_klm integral for all the degenerations of the current face
+      // m_klm integral for all the contour degenerations of the current face
       for (int k = 1; k <= dimension; k++) {
         for (int l = 1; l <= dimension; l++) {
           for (int m = 1; m <= dimension; m++) {
             double value = 0.0;
-            ListIterator<Degeneration> dgs = internalDegenerationsFace.listIterator();
+            ListIterator<Degeneration> dgs = contourDegenerationsFace.listIterator();
             while (dgs.hasNext()) {
               int index = dgs.nextIndex();
+              int subcontour = index / nSubcontourIPs;
               Degeneration dgn = dgs.next();
               double[] pointCoords = dgn.getRepresentation().getCartesianCoords().getCoords();
-              Tensor cauchyStress = internalCauchyStress[index];
-              Tensor cauchyStressDiv = this.getMicroDualInternalVariablesDivergent(dgn, v, equilibriumType);
+              Tensor cauchyStress = contourCauchyStress[index];
+              IVector n = this.getNormalVector(dgn.getRepresentation().getNaturalcoords().toDouble(), subcontour, face);
               double weight = dgn.getRepresentation().getWeight();
-              double jac = this.getDomainJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble(), face);
-              double coeff = this.getMicrocontinuumCoefficient(face);
-              value += 1 / geometricDomain
-                  * (cauchyStress.getValue(k, l) * pointCoords[m - 1] + pointCoords[k - 1]
-                      * (cauchyStressDiv.getValue(l) * pointCoords[m - 1] + cauchyStress.getValue(m, l)) * weight * jac
-                      * coeff);
+              double jac = this.getContourJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble(),
+                  subcontour, face);
+              for (int i = 1; i <= dimension; i++) {
+                value += 1 / geometricDomain * pointCoords[k - 1] * cauchyStress.getValue(i, l) * pointCoords[m - 1]
+                    * n.getElement(i - 1) * weight * jac;
+              }
             }
             mklm.setValue(k, l, m, value);
           }
         }
       }
+
+      // // m_klm integral for all the domain degenerations of the current face
+      // for (int k = 1; k <= dimension; k++) {
+      // for (int l = 1; l <= dimension; l++) {
+      // for (int m = 1; m <= dimension; m++) {
+      // double value = 0.0;
+      // ListIterator<Degeneration> dgs =
+      // internalDegenerationsFace.listIterator();
+      // while (dgs.hasNext()) {
+      // int index = dgs.nextIndex();
+      // Degeneration dgn = dgs.next();
+      // double[] pointCoords =
+      // dgn.getRepresentation().getCartesianCoords().getCoords();
+      // Tensor cauchyStress = internalCauchyStress[index];
+      // Tensor cauchyStressDiv =
+      // this.getMicroDualInternalVariablesDivergent(dgn, v, equilibriumType);
+      // double weight = dgn.getRepresentation().getWeight();
+      // double jac =
+      // this.getDomainJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble(),
+      // face);
+      // double coeff = this.getMicrocontinuumCoefficient(face);
+      // value += 1 / geometricDomain
+      // * (cauchyStress.getValue(k, l) * pointCoords[m - 1] + pointCoords[k -
+      // 1]
+      // * (cauchyStressDiv.getValue(l) * pointCoords[m - 1] +
+      // cauchyStress.getValue(m, l)) * weight * jac
+      // * coeff);
+      // }
+      // mklm.setValue(k, l, m, value);
+      // }
+      // }
+      // }
 
       constitutiveColumn.add(am.getDualInternalVariablesVector(tkl, skl, mklm));
     }

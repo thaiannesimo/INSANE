@@ -28,6 +28,10 @@ package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
+import br.ufmg.dees.insane.materialmedia.material.GranularMaterial;
+import br.ufmg.dees.insane.materialmedia.material.HomogenizedMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.mesh.mesostructure.MesoModelTags;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -623,7 +627,13 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
       microcontinuum = new CubicMicrocontinuum(dgnMacro, 2, 3);
     }
     if (GranularSquareMicrocontinuum.DESCRIPTION.equals(description)) {
-      microcontinuum = new GranularSquareMicrocontinuum(dgnMacro, 1);
+      Material granularMat = ((HomogenizedMaterial) ((PrescribedDegeneration) dgnMacro).getMaterial()).getMicroscaleMat();
+      String mappingType = ((GranularMaterial) granularMat).getMappingType();
+      if (MesoModelTags.TRANSFINITE.equals(mappingType)) {
+        microcontinuum = new GranularSquareMicrocontinuum(dgnMacro, 2, 3);
+      } else if (MesoModelTags.RANDOM.equals(mappingType)) {
+        microcontinuum = new GranularSquareMicrocontinuum(dgnMacro, 3, 3);
+      }
     }
     return microcontinuum;
   }
