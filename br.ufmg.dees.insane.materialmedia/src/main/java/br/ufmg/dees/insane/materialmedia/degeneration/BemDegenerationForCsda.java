@@ -66,7 +66,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   private double tolerance = 0.0001;
 
-  private int maxIter = 1000;
+  private int maxIter = 2000;
 
   private boolean conv = false;
 

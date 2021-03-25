@@ -695,7 +695,8 @@ public abstract class BemAssembler implements Assembler {
     long end = System.currentTimeMillis();
     float seconds = (end - firstStartingTime) / 1000F;
     if (print) {
-      System.out.print(s + " [" + Float.toString(seconds) + " seconds]\n\n");
+//      System.out.print(s + " [" + Float.toString(seconds) + " seconds]\n\n");
+      System.out.print(s + " [" + Float.toString(seconds) + " seconds = " + Float.toString(seconds / 60F) + " minutes]\n\n");
     }
   }
 
