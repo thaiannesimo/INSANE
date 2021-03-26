@@ -368,7 +368,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     
 //    System.out.println("Condition Number by Spectra Lib is: " + kn.getConditionNumber());
     
-    this.scaledConditionNumber = kn.getConditionNumber();
+//    this.scaledConditionNumber = kn.getConditionNumber();
     
     // Perturbed matrix
     ke.addPerturbDiag(babuskaPerturb);

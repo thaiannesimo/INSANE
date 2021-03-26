@@ -2390,6 +2390,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
 		if (this.crackTipIntegPoints.get(pos).getMaterial() instanceof ConcreteCohesiveCrack) {
 			double ft = this.crackTipIntegPoints.get(pos).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
 			IVector stress = null;
+//			IVector strain;
+//			strain = (IVector) elm.getCrackTipIntegPoint().get(pos).getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+//			IMatrix localStrainTensor = elm.getAnalysisModel().getActiveInternalVariablesTensor(strain);
 			try {
 				stress = this.crackTipIntegPoints.get(pos)
 						.mountDualInternalVariableVector(this.getPointInternalVariables(this.crackTipIntegPoints.get(pos)));
@@ -2398,6 +2401,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 			}
 			IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
 			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
+//			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(localStrainTensor);
 			IMatrix eigenvalues = ievd.getD();
 			for (int i = 0; i < eigenvalues.getNumRow(); i++) {
 				if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
