@@ -330,11 +330,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     System.out.println("Max error = " + maximumError);
     
     
-    // Seting the average error:
+    // Setting the average error:
     double averageError = errorSum / numberOfElements;
     this.setAverageError(averageError);
     
-    System.out.println("\nTop 10:");
+    System.out.println("Average error = " + averageError);
+    
+    System.out.println("\nTop 20:");
     System.out.println(sortedErrorList.get(numberOfElements - 1));
     System.out.println(sortedErrorList.get(numberOfElements - 2));
     System.out.println(sortedErrorList.get(numberOfElements - 3));
@@ -344,6 +346,17 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     System.out.println(sortedErrorList.get(numberOfElements - 7));
     System.out.println(sortedErrorList.get(numberOfElements - 8));
     System.out.println(sortedErrorList.get(numberOfElements - 9));
+    System.out.println(sortedErrorList.get(numberOfElements - 10));
+    System.out.println(sortedErrorList.get(numberOfElements - 11));
+    System.out.println(sortedErrorList.get(numberOfElements - 12));
+    System.out.println(sortedErrorList.get(numberOfElements - 13));
+    System.out.println(sortedErrorList.get(numberOfElements - 14));
+    System.out.println(sortedErrorList.get(numberOfElements - 15));
+    System.out.println(sortedErrorList.get(numberOfElements - 16));
+    System.out.println(sortedErrorList.get(numberOfElements - 17));
+    System.out.println(sortedErrorList.get(numberOfElements - 18));
+    System.out.println(sortedErrorList.get(numberOfElements - 19));
+    System.out.println(sortedErrorList.get(numberOfElements - 20));
 
     // Seting the error list:
     this.setErrorList(errorList);

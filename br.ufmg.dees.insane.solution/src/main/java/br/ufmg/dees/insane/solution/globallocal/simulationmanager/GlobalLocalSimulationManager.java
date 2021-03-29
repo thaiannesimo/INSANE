@@ -187,7 +187,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected int mode;
 
-  protected boolean removeCrackFunctionsEnrGlProblem;
 
   protected boolean writeOutputFile;
 
@@ -196,6 +195,12 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected String localDomainStrategy;
   
   protected boolean adaptiveLEFMAnalysis;
+  
+  protected double enrichmentZoneParameter;
+  
+  protected double bufferZoneParameter;
+  
+  
 
   
   
@@ -894,13 +899,13 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.mode = mode;
   }
 
-  public boolean isRemoveCrackFunctionsEnrGlProblem() {
-    return removeCrackFunctionsEnrGlProblem;
-  }
-
-  public void setRemoveCrackFunctionsEnrGlProblem(boolean removeCrackFunctionsEnrGlProblem) {
-    this.removeCrackFunctionsEnrGlProblem = removeCrackFunctionsEnrGlProblem;
-  }
+//  public boolean isRemoveCrackFunctionsEnrGlProblem() {
+//    return removeCrackFunctionsEnrGlProblem;
+//  }
+//
+//  public void setRemoveCrackFunctionsEnrGlProblem(boolean removeCrackFunctionsEnrGlProblem) {
+//    this.removeCrackFunctionsEnrGlProblem = removeCrackFunctionsEnrGlProblem;
+//  }
 
   public boolean isWriteOutputFile() {
     return writeOutputFile;
@@ -948,6 +953,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setAdaptiveLEFMAnalysis(boolean adaptiveLEFMAnalysis) {
     this.adaptiveLEFMAnalysis = adaptiveLEFMAnalysis;
+  }
+
+  public double getEnrichmentZoneParameter() {
+    return enrichmentZoneParameter;
+  }
+
+  public void setEnrichmentZoneParameter(double enrichmentZoneParameter) {
+    this.enrichmentZoneParameter = enrichmentZoneParameter;
+  }
+
+  public double getBufferZoneParameter() {
+    return bufferZoneParameter;
+  }
+
+  public void setBufferZoneParameter(double bufferZoneParameter) {
+    this.bufferZoneParameter = bufferZoneParameter;
   }
 
 } // end class

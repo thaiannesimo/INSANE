@@ -83,34 +83,40 @@ public class GlobalLocalCrackPropagationPersistence {
 
     simulationManager.setImposeAsymptoticSolution(false);
     simulationManager.setMode(3);
-    
+
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
-    }  
-      
-//      ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
-      
-      simulationManager.setAdaptiveLEFMAnalysis(false);
-      String localDomainStrategy = "EnrichmentZone";
-      this.simulationManager.setLocalDomainStrategy(localDomainStrategy);
-      
-      simulationManager.setAdaptiveLocalModel(true);
-      
-       simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.0, 0.0, 0.0));
-       simulationManager.setLocalProblemHeight(4.0);
-       simulationManager.setLocalProblemWidth(4.0);
-       
-       if (simulationManager.isAdaptiveLEFMAnalysis()) {
-         System.out.println("\n**** ADAPTIVE LEFM ****");
     }
-       if (simulationManager.isAdaptiveLocalModel()) {
-         System.out.println("\n**** AUTOMATED LEFM ****");
-    }
-       if (!simulationManager.isAdaptiveLEFMAnalysis() && !simulationManager.isAdaptiveLocalModel()) {
-         System.out.println("\n**** PRESCRIBED LOCAL DOMAIN ****");
-    }
+
+    // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
+
+    simulationManager.setAdaptiveLEFMAnalysis(false);
+    String localDomainStrategy = "EnrichmentZoneWith3Buffer";
+    this.simulationManager.setLocalDomainStrategy(localDomainStrategy);
+    double enrichmentZoneParameter = 3.85;
+    double bufferZoneParameter = 0.02;
     
-//    OUTPUT FILE:
+    this.simulationManager.setEnrichmentZoneParameter(enrichmentZoneParameter);
+    this.simulationManager.setBufferZoneParameter(bufferZoneParameter);
+    
+// -----------------------------------------------------------------------------
+    simulationManager.setAdaptiveLocalModel(true);
+
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.0, 0.0, 0.0));
+    simulationManager.setLocalProblemHeight(4.0);
+    simulationManager.setLocalProblemWidth(4.0);
+
+    if (simulationManager.isAdaptiveLEFMAnalysis()) {
+      System.out.println("\n**** ADAPTIVE LEFM ****");
+    }
+    if (simulationManager.isAdaptiveLocalModel()) {
+      System.out.println("\n**** AUTOMATED LEFM ****");
+    }
+    if (!simulationManager.isAdaptiveLEFMAnalysis() && !simulationManager.isAdaptiveLocalModel()) {
+      System.out.println("\n**** PRESCRIBED LOCAL DOMAIN ****");
+    }
+
+    // OUTPUT FILE:
     simulationManager.setWriteOutputFile(true);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
@@ -142,8 +148,6 @@ public class GlobalLocalCrackPropagationPersistence {
     // LOCAL MESH
     simulationManager.setDivisionsNumber(3);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
-    
-
 
     // TRUE FOR MIXED MODE
     simulationManager.setConvergencekII(true);
@@ -255,7 +259,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
     // Only OD enrichments
-    boolean onlyOD = false;
+    boolean onlyOD = true;
     this.simulationManager.setOnlyODenrichments(onlyOD);
 
     // Lins 2019
@@ -265,21 +269,10 @@ public class GlobalLocalCrackPropagationPersistence {
     // GFEM Analysis
     boolean gfemAnalysis = false;
     this.simulationManager.setGfemAnalysis(gfemAnalysis);
-    
-    
-//    Lins 2019 with minimal enrichments
+
+    // Lins 2019 with minimal enrichments
     boolean linsMinimal = false;
     this.simulationManager.setLinsMinimal(linsMinimal);
-
-    // Remove the crack enrichments functions in the enrichedGlobalProblem
-    boolean removeCrackEnr = true;
-    System.out.println("Trinca apenas no global inicial = " + removeCrackEnr);
-    this.simulationManager.setRemoveCrackFunctionsEnrGlProblem(removeCrackEnr);
-    
- 
-    
-   
-    
 
   } // end setUp
 

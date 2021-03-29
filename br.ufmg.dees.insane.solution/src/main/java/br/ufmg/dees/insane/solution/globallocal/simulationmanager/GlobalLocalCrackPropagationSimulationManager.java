@@ -68,6 +68,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   private ArrayList<Double> allkII = new ArrayList<Double>();
   private ArrayList<Double> estErrors = new ArrayList<Double>();
   private ArrayList<Double> exactErrors = new ArrayList<Double>();
+  private ArrayList<Double> exactErrorsLocalProblem = new ArrayList<Double>();
 
   /** The ZZ-BD attribute of each G-L step */
   private ZZBDErrorEstimator zz_GlobalProblem;
@@ -93,9 +94,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // 1) SOLVING THE INITIAL GLOBAL PROBLEM
     this.solveGlobalProblem();
 
-//    if (this.isWriteOutputFile()) {
-//      sendMessage();
-//    }
+     if (this.isWriteOutputFile()) {
+     sendMessage();
+     }
 
     // 2) SOLVING THELOCAL PROBLEM
 
@@ -105,10 +106,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     ((LocalSetuperGfem) localSetuper).addInitialNotch();
 
     this.solveLocalProblem();
-    
+
     ArrayList<Double> sifs = this.getStressIntensityFactors();
     System.out.println("\nKI = " + sifs.get(0));
     System.out.println("KII = " + sifs.get(1));
+
+   
+
     if (this.isWriteOutputFile()) {
       sendMessage();
     }
@@ -210,6 +214,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         System.out.println("\n Exact Erros:");
         for (int i = 0; i < this.exactErrors.size(); i++) {
           System.out.println(this.exactErrors.get(i));
+        }
+        
+        System.out.println("\n Exact Erros - LOCAL PROBLEM:");
+        for (int i = 0; i < this.exactErrorsLocalProblem.size(); i++) {
+          System.out.println(this.exactErrorsLocalProblem.get(i));
         }
       }
 
@@ -434,6 +443,23 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     } catch (Exception e) {
       e.printStackTrace();
+    }
+    
+    if (this.isLins2019()) {
+      double exactError = 0.0;
+      ZZBDErrorEstimator zz_local = new ZZBDErrorEstimator();
+      zz_local.setModel((GFemModel) this.globalLocalDataManager.getLocalModelsList().get(0));
+      zz_local.setAsymptoticProblem(true);
+      try {
+        exactError = zz_local.getExactGlobalEnergyNormErrorAsymptoticSolution();
+        
+          this.exactErrorsLocalProblem.add(exactError);
+      } catch (Exception e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+
+      System.out.println("\nEXACT ERROR (LOCAL MODEL) = " + exactError);
     }
 
   }
@@ -1021,12 +1047,16 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         this.zz_EnrichedGlobalProblem.setAsymptoticProblem(true);
       }
 
-      this.zz_EnrichedGlobalProblem.calculateError();
-
-      this.estErrors.add(this.zz_EnrichedGlobalProblem.getGlobalEstError());
+//      this.zz_EnrichedGlobalProblem.calculateError();
+//
+//      this.estErrors.add(this.zz_EnrichedGlobalProblem.getGlobalEstError());
 
       if (this.isLins2019()) {
-        this.exactErrors.add(this.zz_EnrichedGlobalProblem.getGlobalExactError());
+        
+       double exactError = this.zz_EnrichedGlobalProblem.getExactGlobalEnergyNormErrorAsymptoticSolution();
+        System.out.println("Exact error = " + exactError);
+//        this.exactErrorsLocalProblem.add(exactError);
+//        this.exactErrors.add(this.zz_EnrichedGlobalProblem.getGlobalExactError());
       }
 
     } catch (Exception e) {

@@ -2671,23 +2671,23 @@ public class NewLefmCrackGrowthByGfem {
 
     // Prints the enriched nodes:
 
-//     System.out.println("\nNodes enriched with Heaviside function:");
-//     for (Node node : nodesToBeEnrichedWithHeaviside) {
-//     System.out.println(node.getLabel());
-//     }
-//     if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.size() != 0) {
-//     System.out.println("\nNodes enriched with Crack Enrichment functions -first crack tip point:");
-//     for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
-//     System.out.println(node.getLabel());
-//     }
-//     }
-//    
-//     if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.size() != 0) {
-//     System.out.println("\nNodes enriched with Crack Enrichment functions -last crack tip point:");
-//     for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
-//     System.out.println(node.getLabel());
-//     }
-//     }
+     System.out.println("\nNodes enriched with Heaviside function:");
+     for (Node node : nodesToBeEnrichedWithHeaviside) {
+     System.out.println(node.getLabel());
+     }
+     if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.size() != 0) {
+     System.out.println("\nNodes enriched with Crack Enrichment functions -first crack tip point:");
+     for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
+     System.out.println(node.getLabel());
+     }
+     }
+    
+     if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.size() != 0) {
+     System.out.println("\nNodes enriched with Crack Enrichment functions -last crack tip point:");
+     for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
+     System.out.println(node.getLabel());
+     }
+     }
 
     EnrichmentType enrichmentDiscontinuous = null;
     EnrichmentType enrichmentCrack1FirstPoint = null;

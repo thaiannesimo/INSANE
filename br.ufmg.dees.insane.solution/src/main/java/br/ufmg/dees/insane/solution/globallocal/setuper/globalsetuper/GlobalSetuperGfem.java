@@ -23,6 +23,7 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -76,16 +77,17 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   public void setUpEnrichedGlobalProblem() {
 
     // Removes the crack enrichment functions in the enriched global problem:
-    if (this.simulationManager.isRemoveCrackFunctionsEnrGlProblem()) {
+    
+    if(this.simulationManager.getLocalDomainStrategy().equals(GlobalLocalCrackPropagationSimulationManager.EnrichmentZone) || this.simulationManager.getLocalDomainStrategy().equals(GlobalLocalCrackPropagationSimulationManager.EnrichmentZoneWithBuffer)) {
       this.removeCrackEnrichments();
     }
     this.setLocalElementsStage3();
     this.getAllEnrichedGlobalNodes();
-
-    System.out.println("Nós globais enriquecidos:");
-    for (Node n : simulationManager.getGlobalEnrichedNodes()) {
-      System.out.println(n.getLabel());
-    }
+//
+//    System.out.println("Nós globais enriquecidos:");
+//    for (Node n : simulationManager.getGlobalEnrichedNodes()) {
+//      System.out.println(n.getLabel());
+//    }
 
     this.createGlDofs();
     this.setGlobalLocalEnrichment();
