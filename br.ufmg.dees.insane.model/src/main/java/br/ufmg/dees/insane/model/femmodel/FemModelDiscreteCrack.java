@@ -85,7 +85,7 @@ public class FemModelDiscreteCrack extends FemModel {
         crackNodes.add(node);
       }
     }
-    
+
     // Percorre a lista de nós trincados (crackNodes)
     Iterator<Node> iterator2 = crackNodes.iterator();
     while (iterator2.hasNext()) {
@@ -112,15 +112,15 @@ public class FemModelDiscreteCrack extends FemModel {
             break;
           }
         }
-        
+
         ElementNode aux = incidence.get(index);
-        
-        if((!node.nodeValuesContainsKey("Duplicated"))) {
+
+        if ((!node.nodeValuesContainsKey("Duplicated"))) {
           newElmnode = nodalDuplication(aux, newlabel);
           newElmnode.getNode().getNodeValues().put("Duplicated", true);
           aux.getNode().getNodeValues().put("Duplicated", true);
         }
-        
+
         double cx = 0.0;
         double cy = 0.0;
         double cz = 0.0;
@@ -137,50 +137,55 @@ public class FemModelDiscreteCrack extends FemModel {
 
         if (cx > node.getX()) {
           element.setNewNode(newElmnode, index);
-          if(!contains(newNodelsList,newElmnode)) {
+          if (!contains(newNodelsList, newElmnode)) {
             newNodelsList.add(newElmnode.getNode());
           }
           cloudRedefinition.add(element);
         } else if (cx < node.getX()) {
-          // newNodalCloud.remove(index);
           newCloudRedefinition.add(element);
         }
-        
       }
       // fim: percorre os elementos da nuvem do nó
+
+      // redefinição das nuvens
+      ArrayList<Element> cloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
+      for (int i = 0; i < cloudRedefinition.size(); i++) {
+        Element aux = cloudRedefinition.get(i);
+        if (cloud.contains(aux)) {
+          cloud.remove(aux);
+        }
+      }
+
+      if (newElmnode != null) {
+        ArrayList<Element> newCloud = (ArrayList<Element>) newElmnode.getNode().getNodeValues().get(Node.CLOUD);
+        for (int i = 0; i < newCloudRedefinition.size(); i++) {
+          Element aux = newCloudRedefinition.get(i);
+          if (newCloud.contains(aux)) {
+            newCloud.remove(aux);
+          }
+        }
+      }
+
     }
-    // fim do segundo loop
-    
+
     // adicionando os novos nós no modelo
     for (int i = 0; i < newNodelsList.size(); i++) {
       this.add(newNodelsList.get(i));
     }
-    
-//    if(newElmnode!=null) {
-//    ArrayList<Element> newCloud = (ArrayList<Element>) newElmnode.getNode().getNodeValues().get(Node.CLOUD);
-//    for (int i = 0; i < newCloudRedefinition.size(); i++) {
-//      Element aux = newCloudRedefinition.get(i);
-//      if (newCloud.contains(aux)) {
-//        newCloud.remove(aux);
-//      }
-//    }
-//    }
-
   }
 
-  
   private boolean contains(ArrayList<Node> list, ElementNode elmNode) {
     boolean contains = false;
-    for(int i=0;i<list.size();i++) {
+    for (int i = 0; i < list.size(); i++) {
       Node aux = list.get(i);
-      if(aux.getLabel().equals(elmNode.getNode().getLabel())) {
+      if (aux.getLabel().equals(elmNode.getNode().getLabel())) {
         contains = true;
         break;
       }
     }
     return contains;
   }
-  
+
   public ElementNode nodalDuplication(ElementNode elmNode, String newlabel) throws CloneNotSupportedException {
 
     IPoint3d coords = (IPoint3d) elmNode.getNode().getPoint().clone();
