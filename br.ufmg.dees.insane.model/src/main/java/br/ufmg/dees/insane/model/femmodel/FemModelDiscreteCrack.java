@@ -68,7 +68,7 @@ public class FemModelDiscreteCrack extends FemModel {
           ElementNode elmNode = elmNodesList.get(j);
           if (elmNode.getNode() == node) {
             PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-            isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SiDamage2.IS_CRACK);
+            isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(BrittleCrackConstModel.IS_CRACK);
             break;
           }
         }

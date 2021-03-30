@@ -153,12 +153,14 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
   }
 
   @Override
-  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> vm) {
-    
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+   
   }
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    cv.put(ScalarDamageConstitutiveModel.IS_CRACK, false);
+    
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
   }

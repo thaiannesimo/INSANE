@@ -120,6 +120,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegenerat
 import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.BondLaw;
 import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
+import br.ufmg.dees.insane.materialmedia.material.BrittleMaterial;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgEs;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgLs;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawXu;
@@ -3133,7 +3134,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               if (mat instanceof Concrete) {
                  mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
               } else if (mat instanceof ExponentialDamage) {
-                mat.setMaterialValues(ExponentialDamage.F_T, Double.parseDouble(text));;
+                mat.setMaterialValues(ExponentialDamage.F_T, Double.parseDouble(text));
+              } else if (mat instanceof BrittleMaterial) {
+                mat.setMaterialValues(BrittleMaterial.F_T, Double.parseDouble(text));
               }
             }
             // Read "<Ftr1 ...>"

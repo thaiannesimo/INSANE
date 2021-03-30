@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing LinearElasticIsotropic.
- * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
- * @since 04/05/2005, last modified June 2008
+ * @author Natalia
+ * @since 23/03/2021, last version 30/03/2021
  */
 public class BrittleMaterial extends LinearMaterial implements Serializable, Documentable {
 
@@ -63,16 +63,13 @@ public class BrittleMaterial extends LinearMaterial implements Serializable, Doc
    * @param thermalcoeff thermalcoeff
    * @param density density
    */
-  public BrittleMaterial(double elast, double shearmod, double ni, double shearfactor, double thermalcoeff, double density, double ft) {
+  public BrittleMaterial(double elast, double shearmod, double ni, double ft) {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
-    this.setMaterialValues(Material.ELASTICITY, elast);
+    this.setMaterialValues(Material.E0, elast);
     this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
     this.setMaterialValues(Material.POISSON, ni);
-    this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
-    this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
-    this.setMaterialValues(Material.DENSITY, density);
     this.setMaterialValues(BrittleMaterial.F_T, ft);
   }
 
@@ -84,9 +81,9 @@ public class BrittleMaterial extends LinearMaterial implements Serializable, Doc
     double elasticity = 0;
     double poisson = 0;
     double shearModulus = 0;
-    double shearFactor = 0;
-    if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
-      elasticity = this.getMaterialValues(Material.ELASTICITY);
+
+    if (this.getMaterialValues().containsKey(Material.E0)) {
+      elasticity = this.getMaterialValues(Material.E0);
     }
 
     if (this.getMaterialValues().containsKey(Material.POISSON)) {
@@ -98,15 +95,7 @@ public class BrittleMaterial extends LinearMaterial implements Serializable, Doc
     } else {
       shearModulus = elasticity / (2.0 * (1.0 + poisson));
     }
-
-    if (this.getMaterialValues().containsKey(Material.SHEAR_FACTOR)) {
-      shearFactor = this.getMaterialValues(Material.SHEAR_FACTOR);
-    }
-    if (this.getMaterialValues().containsKey(BrittleMaterial.F_T)) {
-      shearFactor = this.getMaterialValues(BrittleMaterial.F_T);
-    }
-    
-    
+        
     IMatrix pt = new IMatrix(6, 6);
     pt.setElement(0, 0, elasticity);
     pt.setElement(0, 1, poisson);
@@ -120,12 +109,7 @@ public class BrittleMaterial extends LinearMaterial implements Serializable, Doc
     pt.setElement(3, 3, shearModulus);
     pt.setElement(4, 4, shearModulus);
     pt.setElement(5, 5, shearModulus);
-    pt.setElement(3, 4, shearFactor);
-    pt.setElement(3, 5, shearFactor);
-    pt.setElement(4, 3, shearFactor);
-    pt.setElement(4, 5, shearFactor);
-    pt.setElement(5, 3, shearFactor);
-    pt.setElement(5, 4, shearFactor);
+
     return pt;
   }
 
