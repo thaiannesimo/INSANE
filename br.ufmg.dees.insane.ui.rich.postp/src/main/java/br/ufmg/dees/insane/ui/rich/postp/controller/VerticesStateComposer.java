@@ -65,6 +65,7 @@ public class VerticesStateComposer implements Composable {
   private LinkedList<Vertex> vertices;
   private VertexStateVisualizable vertexStateVisualizable;
   private VertexVisualizable vertexVisualizable;
+  private boolean isLabelOn;
   private MeshVisualizable meshVisualizable;
   private GLUT glut = new GLUT();
 
@@ -214,10 +215,10 @@ public class VerticesStateComposer implements Composable {
         pD.draw(gl);
       }
 
-//      if (this.getVisualizable().isLabelOn()) {
+      if (this.getVisualizable().isLabelOn()) {
         gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta), (float) (v.getCoords().getZ()));
         glut.glutBitmapString(vertexVisualizable.getFontOpenGl(), ((Vertex) pD.getRepresents()).getId());
-//      }
+      }
 
 //      if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
 //        float x = (float) (v.getCoords().getX());
