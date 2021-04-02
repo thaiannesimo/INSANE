@@ -21,6 +21,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   private int currentIterationFi;
   private int currentGlobalIteration;
   private IMatrix cuuFi;
+  private boolean convResultDisp;
   private boolean convResultFi;
   private boolean bothConvergence;
   private double globalTolerance;
@@ -98,11 +99,11 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   private void convergeDisplacements() throws Exception {
     for (int j = 0; j < numMaxIterations; j++) {
 
-      setConvergence();
+      setDispConvergence();
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
-      if (convResult) {
+      if (convResultDisp) {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         currentIteration = 1;
@@ -179,28 +180,34 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     this.setPredictorState();
     currentGlobalIteration = 1;
     for (int i = 0; i < numMaxIterations; i++) {
+      //Covnerge displacement
       this.convergeDisplacements();
-      if (currentIteration >= numMaxIterations) {
+      if (!convResultDisp) {
+        convResult = false;
         break;
       }
       
+      //Converge phase-field
       this.convergePhaseField();
-      if (currentIterationFi >= numMaxIterations) {
+      if (!convResultFi) {
+        convResult = false;
         break;
       }
       
+      //Verify the global convergence
       this.residue();
       this.getXpAndXq();
       this.assignStepState(is.getCorrector());
       this.setBothConvergence();
       currentGlobalIteration++;
       if (bothConvergence) {
+        convResult = true;
         currentGlobalIteration = 1;
         return;
       }
-      if (currentGlobalIteration >= numMaxIterations) {
-        break;
-      }
+    }
+    if (!bothConvergence) {
+      convResult = false;
     }
   }
   
@@ -214,6 +221,18 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     sel.setSystem(cuuFi, fFi);
     sel.solveEquations();
     dxFi = sel.getXVector();
+  }
+  
+  public void setDispConvergence() {
+    Convergence conv = new Convergence(tolerance);
+    if (convType == FORCE) {
+      convResultDisp = conv.checkConvergence(q, r);
+    } else if (convType == DISPLACEMENT) {
+      convResultDisp = conv.checkConvergence(dx, x);
+    } else if (convType == BOTH) {
+      convResultDisp = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
+    }
+    this.currentError = conv.getError();
   }
 
   /**
@@ -303,5 +322,13 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    */
   public void setGlobalTolerance(double globalTolerance) {
 	this.globalTolerance = globalTolerance;
+  }
+  
+  /**
+   * Verify if the displacement converged.
+   * @return boolean
+   */
+  public boolean isConvResultDisp() {
+    return convResultDisp;
   }
 }
