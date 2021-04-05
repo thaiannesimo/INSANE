@@ -1047,16 +1047,15 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         this.zz_EnrichedGlobalProblem.setAsymptoticProblem(true);
       }
 
-//      this.zz_EnrichedGlobalProblem.calculateError();
-//
-//      this.estErrors.add(this.zz_EnrichedGlobalProblem.getGlobalEstError());
+      this.zz_EnrichedGlobalProblem.calculateError();
+
+      this.estErrors.add(this.zz_EnrichedGlobalProblem.getGlobalEstError());
 
       if (this.isLins2019()) {
         
        double exactError = this.zz_EnrichedGlobalProblem.getExactGlobalEnergyNormErrorAsymptoticSolution();
         System.out.println("Exact error = " + exactError);
-//        this.exactErrorsLocalProblem.add(exactError);
-//        this.exactErrors.add(this.zz_EnrichedGlobalProblem.getGlobalExactError());
+        this.exactErrors.add(this.zz_EnrichedGlobalProblem.getGlobalExactError());
       }
 
     } catch (Exception e) {

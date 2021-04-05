@@ -126,8 +126,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   /** A list with the estimated errors of each element */
   private ArrayList<Double> errorList;
 
-  /** The mean element error */
-  private double averageError;
+  /** The maximum element error */
+  private double maxError;
+
+  /** The minimum element error */
+  private double minError;
 
   // END ATTRIBUTES
 
@@ -239,11 +242,19 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       // System.out.println("\n GLOBAL ERROR OF THE RECOVERED STRESSES = " +
       // recovStressError);
     }
-    // Asymptotic Problem:
 
+    double relativeError = this.getGlobalRelativeError();
+    System.out.println("\nRelative global error = " + relativeError);
+
+    if (this.asymptoticProblem) {
+      double exactRelativeError = this.getExactGlobalRelativeError();
+      System.out.println("\nExact Relative global error = " + exactRelativeError);
+    }
+    
     // Printing the time spent in error calculation:
     long endTime = System.currentTimeMillis();
-//    System.out.printf("\nTime spent in error calculation: " + (endTime - startTime) + " ms \n");
+     System.out.printf("\nTime spent in error calculation: " + (endTime -
+     startTime) + " ms \n");
 
   }
 
@@ -313,52 +324,56 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       // " = "
       // + e);
 
-      double e2 = Math.pow(e, 2);
+      double e2 = Math.pow(e, 2.0);
 
       // Adding the contribution of each element
       globalError += e2;
 
     }
-    
+
     // Minimum and Maximum errors:
-    
+
     ArrayList<Double> sortedErrorList = this.getSortedErrorList(errorList);
     double minimumError = sortedErrorList.get(0);
     double maximumError = sortedErrorList.get(numberOfElements - 1);
-    
-    System.out.println("Min error = " + minimumError);
-    System.out.println("Max error = " + maximumError);
-    
-    
-    // Setting the average error:
-    double averageError = errorSum / numberOfElements;
-    this.setAverageError(averageError);
-    
-    System.out.println("Average error = " + averageError);
-    
-    System.out.println("\nTop 20:");
-    System.out.println(sortedErrorList.get(numberOfElements - 1));
-    System.out.println(sortedErrorList.get(numberOfElements - 2));
-    System.out.println(sortedErrorList.get(numberOfElements - 3));
-    System.out.println(sortedErrorList.get(numberOfElements - 4));
-    System.out.println(sortedErrorList.get(numberOfElements - 5));
-    System.out.println(sortedErrorList.get(numberOfElements - 6));
-    System.out.println(sortedErrorList.get(numberOfElements - 7));
-    System.out.println(sortedErrorList.get(numberOfElements - 8));
-    System.out.println(sortedErrorList.get(numberOfElements - 9));
-    System.out.println(sortedErrorList.get(numberOfElements - 10));
-    System.out.println(sortedErrorList.get(numberOfElements - 11));
-    System.out.println(sortedErrorList.get(numberOfElements - 12));
-    System.out.println(sortedErrorList.get(numberOfElements - 13));
-    System.out.println(sortedErrorList.get(numberOfElements - 14));
-    System.out.println(sortedErrorList.get(numberOfElements - 15));
-    System.out.println(sortedErrorList.get(numberOfElements - 16));
-    System.out.println(sortedErrorList.get(numberOfElements - 17));
-    System.out.println(sortedErrorList.get(numberOfElements - 18));
-    System.out.println(sortedErrorList.get(numberOfElements - 19));
-    System.out.println(sortedErrorList.get(numberOfElements - 20));
 
-    // Seting the error list:
+    this.setMaxError(maximumError);
+    this.setMinError(minimumError);
+    //
+    // System.out.println("Min error = " + minimumError);
+    // System.out.println("Max error = " + maximumError);
+    //
+    // // Setting the average error:
+    // double averageError = errorSum / numberOfElements;
+    // System.out.println("Average error = " + averageError);
+    //
+    // System.out.println("\nTop 20:");
+    // System.out.println(sortedErrorList.get(numberOfElements - 1));
+    // System.out.println(sortedErrorList.get(numberOfElements - 2));
+    // System.out.println(sortedErrorList.get(numberOfElements - 3));
+    // System.out.println(sortedErrorList.get(numberOfElements - 4));
+    // System.out.println(sortedErrorList.get(numberOfElements - 5));
+    // System.out.println(sortedErrorList.get(numberOfElements - 6));
+    // System.out.println(sortedErrorList.get(numberOfElements - 7));
+    // System.out.println(sortedErrorList.get(numberOfElements - 8));
+    // System.out.println(sortedErrorList.get(numberOfElements - 9));
+    // System.out.println(sortedErrorList.get(numberOfElements - 10));
+    // System.out.println(sortedErrorList.get(numberOfElements - 11));
+    // System.out.println(sortedErrorList.get(numberOfElements - 12));
+    // System.out.println(sortedErrorList.get(numberOfElements - 13));
+    // System.out.println(sortedErrorList.get(numberOfElements - 14));
+    // System.out.println(sortedErrorList.get(numberOfElements - 15));
+    // System.out.println(sortedErrorList.get(numberOfElements - 16));
+    // System.out.println(sortedErrorList.get(numberOfElements - 17));
+    // System.out.println(sortedErrorList.get(numberOfElements - 18));
+    // System.out.println(sortedErrorList.get(numberOfElements - 19));
+    // System.out.println(sortedErrorList.get(numberOfElements - 20));
+
+    // for(int i = 0; i < sortedErrorList.size(); i++) {
+    // System.out.println(sortedErrorList.get(i));
+    // }
+
+    // Setting the error list:
     this.setErrorList(errorList);
 
     // Error norm:
@@ -1181,14 +1196,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void enrichWithPolynomials() {
 
     GFemModel model = (GFemModel) this.getModel();
-    
+
     boolean polyEnr = false;
 
     // The enrichment list of the model:
     ArrayList<EnrichmentType> modelEnrichList = model.getEnrichList();
 
     if (modelEnrichList != null) {
-      
+
       for (Node node : model.getNodesList()) {
 
         ArrayList<EnrichmentType> enrichmentList = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
@@ -1199,6 +1214,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
             // Looking for the polynomial enrichment:
             if (enrich instanceof PolynomialEnrichment) {
+
               polyEnr = true;
               // Adding the polynomial enrichment:
               ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
@@ -1252,7 +1268,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       }
 
     }
-    
+
     if (polyEnr) {
       System.out.println("Enriching with polynomials...");
     }
@@ -1700,7 +1716,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       // System.out.println("\n Exact Error in element " + element.getLabel() +
       // " = " + e);
 
-      double e2 = Math.pow(e, 2);
+      double e2 = Math.pow(e, 2.0);
 
       // Adding the contribution of each element
       globalError += e2;
@@ -1833,7 +1849,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       // System.out.println("\n Exact Error in element " + element.getLabel() +
       // " = " + e);
 
-      double e2 = Math.pow(e, 2);
+      double e2 = Math.pow(e, 2.0);
 
       // Adding the contribution of each element
       globalError += e2;
@@ -2099,7 +2115,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // 2) Polar coordinates r and theta from local coordinates x and y:
 
-    double r = Math.sqrt(Math.pow(xp, 2) + Math.pow(yp, 2));
+    double r = Math.sqrt(Math.pow(xp, 2.0) + Math.pow(yp, 2.0));
 
     double theta;
 
@@ -2153,7 +2169,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       // System.out.println(" Exact Error in element " + element.getLabel() +
       // " = " + e);
 
-      double e2 = Math.pow(e, 2);
+      double e2 = Math.pow(e, 2.0);
 
       // Adding the contribution of each element
       globalError += e2;
@@ -2287,7 +2303,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       // System.out.println("\n Exact Error in element " + element.getLabel() +
       // " = " + e);
 
-      double e2 = Math.pow(e, 2);
+      double e2 = Math.pow(e, 2.0);
 
       // Adding the contribution of each element
       globalError += e2;
@@ -2298,24 +2314,326 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     return globalErrorNorm;
   }
-  
+
   /**
    * Returns the sorted error list (ascending order)
    * 
    * @author Gabriela Fonseca
    */
-  public ArrayList<Double> getSortedErrorList(ArrayList<Double> errorList){
+  public ArrayList<Double> getSortedErrorList(ArrayList<Double> errorList) {
     ArrayList<Double> sortedErrorList = new ArrayList<Double>();
-    
-    for(double aux: errorList) {
+
+    for (double aux : errorList) {
       sortedErrorList.add(aux);
     }
     Collections.sort(sortedErrorList);
-    
+
     return sortedErrorList;
   }
-  
-//  BEGIN GETTERS AND SETTERS
+
+  /**
+   * Returns the global relative error.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getGlobalRelativeError() {
+
+    double solutionEnergyNorm = 0.0;
+
+    double errorEnergyNorm = 0.0;
+    try {
+      solutionEnergyNorm = this.getAproxSolutionEnergyNorm();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    try {
+      errorEnergyNorm = this.getGlobalEnergyNormError();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    double aux = Math.pow(solutionEnergyNorm, 2.0) + Math.pow(errorEnergyNorm, 2.0);
+    aux = Math.sqrt(aux);
+
+    double relativeError = errorEnergyNorm / aux;
+
+    return relativeError;
+  }
+
+  /**
+   * Returns the energy norm of the approximated solution.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getAproxSolutionEnergyNorm() throws Exception {
+
+    double globalEnergyNorm = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : this.getModel().getElementsList()) {
+
+      double e = this.getAproxSolutionEnergyNorm((GFemElement) element);
+
+      double e2 = Math.pow(e, 2.0);
+
+      // Adding the contribution of each element
+      globalEnergyNorm += e2;
+
+    }
+
+    // Error norm:
+    double globalErrorNorm = Math.sqrt(globalEnergyNorm);
+
+    return globalErrorNorm;
+  }
+
+  /**
+   * Returns the energy norm of the approximated solution of the desired
+   * element.
+   * 
+   * @author Gabriela Fonseca
+   */
+
+  public double getAproxSolutionEnergyNorm(GFemElement element) throws Exception {
+
+    double energyNorm_aux = 0.0;
+
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+
+      GFemElement sonElement = le.next();
+
+      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+
+      while (gns.hasNext()) { // Loop over the integration points
+
+        Degeneration degeneration = gns.next();
+
+        // Natural coordinates in localCloudElement (son):
+        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // 1) Getting the GFEM stresses:
+        // The local element must call this method, with its natural
+        // coordinates.
+        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
+
+        // 3) Getting the C matrix (Compliance matrix: {strains} = [C]
+        // {Stresses})
+        IMatrix C = null;
+
+        if (analysisModel instanceof GFemPlaneStress) {
+          PlaneStress auxAnalysisModel = new PlaneStress();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        } else if (analysisModel instanceof GFemPlaneStrain) {
+
+          PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        }
+
+        // 4) Multiplying by C
+
+        IVector sigmaxD = new IVector(stresses.getSize());
+        sigmaxD.mul(stresses, C); // Stores the multiplication in diffxD
+
+        // Computing the energy norm:
+
+        double tempEnergyNorm = IVector.mul(sigmaxD, stresses);
+
+        // Getting the integration factors
+
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+            sonElement.getLocalCartesianNodalCoordsMatrix());
+        if (element.isRedefined()) {
+          jac = 1.0;
+        }
+        double coeff = element.getElmCoefficient();
+
+        tempEnergyNorm = tempEnergyNorm * weight * jac * integrationFactor * coeff;
+
+        energyNorm_aux += tempEnergyNorm;
+
+      }
+
+    }
+
+    double energyNorm = Math.sqrt(energyNorm_aux);
+
+    return energyNorm;
+  }
+
+  /**
+   * Returns the energy norm of the approximated solution.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getExactSolutionEnergyNorm() throws Exception {
+
+    double globalEnergyNorm = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : this.getModel().getElementsList()) {
+
+      double e = this.getExactSolutionEnergyNorm((GFemElement) element);
+
+      double e2 = Math.pow(e, 2.0);
+
+      // Adding the contribution of each element
+      globalEnergyNorm += e2;
+
+    }
+
+    // Error norm:
+    double globalErrorNorm = Math.sqrt(globalEnergyNorm);
+
+    return globalErrorNorm;
+  }
+
+  /**
+   * Returns the energy norm of the approximated solution of the desired
+   * element.
+   * 
+   * @author Gabriela Fonseca
+   */
+
+  public double getExactSolutionEnergyNorm(GFemElement element) throws Exception {
+
+    double energyError = 0.0;
+
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+
+      GFemElement sonElement = le.next();
+
+      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+
+      while (gns.hasNext()) { // Loop over the integration points
+
+        Degeneration degeneration = gns.next();
+
+        // Natural coordinates in localCloudElement (son):
+        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // 2) Getting the exact stresses:
+
+        IVector exactStresses = new IVector(3);
+
+        int mode = ((GFemElement) element).getMode();
+
+        if (mode == 1) {
+          exactStresses = this.getAsymptoticSolutionMode1(naturalCoordsSon, sonElement);
+        } else if (mode == 2) {
+          exactStresses = this.getAsymptoticSolutionMode2(naturalCoordsSon, sonElement);
+        } else if (mode == 3) {
+          exactStresses = this.getAsymptoticSolutionMixedMode(naturalCoordsSon, sonElement);
+        }
+
+        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
+        IMatrix C = null;
+
+        if (analysisModel instanceof GFemPlaneStress) {
+          PlaneStress auxAnalysisModel = new PlaneStress();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        } else if (analysisModel instanceof GFemPlaneStrain) {
+
+          PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        }
+
+        // 4) Multiplying by C
+
+        IVector exactStressesxD = new IVector(exactStresses.getSize());
+        exactStressesxD.mul(exactStresses, C); // Stores the multiplication in
+                                               // diffxD
+
+        // Computing the error in energy norm:
+
+        double tempEnergyNormError = IVector.mul(exactStressesxD, exactStresses);
+
+        // Getting the integration factors
+
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+            sonElement.getLocalCartesianNodalCoordsMatrix());
+        if (element.isRedefined()) {
+          jac = 1.0;
+        }
+        double coeff = element.getElmCoefficient();
+
+        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
+
+        energyError += tempEnergyNormError;
+
+      }
+
+    }
+
+    double energyNormError = Math.sqrt(energyError);
+
+    return energyNormError;
+  }
+
+  /**
+   * Returns the global relative error.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getExactGlobalRelativeError() {
+
+    double exactSolutionEnergyNorm = 0.0;
+    double aproxSolutionEnergyNorm = 0.0;
+    double exactErrorEnergyNorm = 0.0;
+
+    try {
+      exactSolutionEnergyNorm = this.getExactSolutionEnergyNorm();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    try {
+      exactErrorEnergyNorm = this.getExactGlobalEnergyNormErrorAsymptoticSolution();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    try {
+      aproxSolutionEnergyNorm = this.getAproxSolutionEnergyNorm();
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+
+    double aux = Math.pow(aproxSolutionEnergyNorm, 2.0) + Math.pow(exactErrorEnergyNorm, 2.0);
+    aux = Math.sqrt(aux);
+    System.out.println("Norma energia exata da solução");
+    System.out.println("Calculo direto = " + exactSolutionEnergyNorm);
+    System.out.println("Somando erro = " + aux);
+
+    double relativeError = exactErrorEnergyNorm / exactSolutionEnergyNorm;
+
+    return relativeError;
+  }
+
+  // BEGIN GETTERS AND SETTERS
 
   public boolean isEnrichedGlobalProblem() {
     return enrichedGlobalProblem;
@@ -2365,12 +2683,20 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     this.errorList = errorList;
   }
 
-  public double getAverageError() {
-    return averageError;
+  public double getMaxError() {
+    return maxError;
   }
 
-  public void setAverageError(double averageError) {
-    this.averageError = averageError;
+  public void setMaxError(double maxError) {
+    this.maxError = maxError;
+  }
+
+  public double getMinError() {
+    return minError;
+  }
+
+  public void setMinError(double minError) {
+    this.minError = minError;
   }
 
 } // end class
