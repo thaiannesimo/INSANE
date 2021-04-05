@@ -23,5 +23,5 @@ import pickle
 java_features =[]
 
 #Load the model from disk
-filename = 'C:/Users/alefe/git/insane/br.ufmg.dees.insane.ui.rich.full/src/pythoncodes/NNCM.sav'
+filename = 'C:/Users/alefe/git/insane/br.ufmg.dees.insane.ui.rich.full/src/pythoncodes/NNCM-MSDM-EDL.sav'
 regressor = pickle.load(open(filename, 'rb'))

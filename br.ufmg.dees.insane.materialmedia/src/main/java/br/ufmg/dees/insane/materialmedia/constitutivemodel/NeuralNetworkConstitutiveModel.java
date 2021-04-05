@@ -63,82 +63,82 @@ public class NeuralNetworkConstitutiveModel extends ConstitutiveModel implements
 
     if (cv.get(NeuralNetworkPrescribedDegeneration.stepCount).equals(0) & cv.get(NeuralNetworkPrescribedDegeneration.iterationCount).equals(0)) {
 
-      //cij = mountC(am, mat, cv);
+      cij = mountC(am, mat, cv);
       
-      // The stress strain matrix through the multilayer perceptron
+      //The stress strain matrix through the multilayer perceptron
 
-      // Calculation of the strain incremental vector
+      //Calculation of the strain incremental vector
 
-      IVector dStrains = new IVector(3);
-
-      dStrains.setElement(0, 5e-6);
-      dStrains.setElement(1, -5e-8);
-      dStrains.setElement(2, 0.0);
-     
-      for (int i = 0; i < aux.getNumRow(); i++) {
-
-        ArrayList<Double> elementVariables = new ArrayList<Double>();
-        
-        for (int j=0; j < 12;j++ ) {
-          
-          elementVariables.add(0.0);
-          
-        }
-
-        IVector cj = new IVector(3);
-
-        for (int j = 0; j < aux.getNumCol(); j++) {
-
-          if (i == j) { // delta de kronecker
-
-            cj.setElement(j, 1 * dStrains.getElement(j));
-
-          } else if (i != j) {
-
-            cj.setElement(j, Math.abs(0 * dStrains.getElement(j)));
-
-          }
-
-        }
-
-        elementVariables.add(cj.getElement(0));
-        elementVariables.add(cj.getElement(1));
-        elementVariables.add(cj.getElement(2));
-
-        // Method that call the multilayer perceptron that predicts the
-        // incremental stresses
-
-        ArrayList<ArrayList<Double>> results = new ArrayList<ArrayList<Double>>();
-
-        results = getMlpRegressor(elementVariables);
-
-        IVector dStresses = new IVector(3);
-
-        dStresses.setElement(0, results.get(0).get(0));
-        dStresses.setElement(1, results.get(0).get(1));
-        dStresses.setElement(2, results.get(0).get(2));
-
-        for (int j = 0; j < dStresses.getSize(); j++) {
-
-          if (dStresses.getElement(j) / dStrains.getElement(i) < 25000 & dStrains.getElement(i) != 0.0) {
-
-            cij.setElement(j, i, dStresses.getElement(j) / dStrains.getElement(i));
-
-          } else {
-
-            cij.setElement(j, i, 0.0);
-
-          }
-
-        }
-
-      }
-
-      // Symmetrizing the matrix
-
-      IMatrix cij_t = cij.transpose3();
-      cij.add(cij_t);
-      cij.scale(0.5);
+//      IVector dStrains = new IVector(3);
+//
+//      dStrains.setElement(0, 5e-6);
+//      dStrains.setElement(1, -5e-8);
+//      dStrains.setElement(2, 0.0);
+//     
+//      for (int i = 0; i < aux.getNumRow(); i++) {
+//
+//        ArrayList<Double> elementVariables = new ArrayList<Double>();
+//        
+//        for (int j=0; j < 12;j++ ) {
+//          
+//          elementVariables.add(0.0);
+//          
+//        }
+//
+//        IVector cj = new IVector(3);
+//
+//        for (int j = 0; j < aux.getNumCol(); j++) {
+//
+//          if (i == j) { // delta de kronecker
+//
+//            cj.setElement(j, 1 * dStrains.getElement(j));
+//
+//          } else if (i != j) {
+//
+//            cj.setElement(j, Math.abs(0 * dStrains.getElement(j)));
+//
+//          }
+//
+//        }
+//
+//        elementVariables.add(cj.getElement(0));
+//        elementVariables.add(cj.getElement(1));
+//        elementVariables.add(cj.getElement(2));
+//
+//        // Method that call the multilayer perceptron that predicts the
+//        // incremental stresses
+//
+//        ArrayList<ArrayList<Double>> results = new ArrayList<ArrayList<Double>>();
+//
+//        results = getMlpRegressor(elementVariables);
+//
+//        IVector dStresses = new IVector(3);
+//
+//        dStresses.setElement(0, results.get(0).get(0));
+//        dStresses.setElement(1, results.get(0).get(1));
+//        dStresses.setElement(2, results.get(0).get(2));
+//
+//        for (int j = 0; j < dStresses.getSize(); j++) {
+//
+//          if (dStresses.getElement(j) / dStrains.getElement(i) < 25000 & dStrains.getElement(i) != 0.0) {
+//
+//            cij.setElement(j, i, dStresses.getElement(j) / dStrains.getElement(i));
+//
+//          } else {
+//
+//            cij.setElement(j, i, 0.0);
+//
+//          }
+//
+//        }
+//
+//      }
+//
+//      // Symmetrizing the matrix
+//
+//      IMatrix cij_t = cij.transpose3();
+//      cij.add(cij_t);
+//      cij.scale(0.5);
 
     } else if (!(cv.get(NeuralNetworkPrescribedDegeneration.stepCount).equals(0)) & cv.get(NeuralNetworkPrescribedDegeneration.iterationCount).equals(0)) {
 
