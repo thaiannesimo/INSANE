@@ -25,7 +25,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
   static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaCompleto";
+  static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaCompletoQ4Enr";
   //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaGabi";
 
   static final String SUB_PATH = File.separator + "";
@@ -81,7 +81,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
     // Alterar aqui:
 
     // Local Model properties
-    simulationManager.setDivisionsNumber(1);
+    simulationManager.setDivisionsNumber(2);
     simulationManager.setBoundaryInformationNumber(3); // manter=3
     simulationManager.setLocalSolverType(1); // manter = 201
     simulationManager.setGlobalSolverType(1); // manter = 201
@@ -96,9 +96,9 @@ public class GlobalLocalLinearWithCyclesPersistence {
 
     // Polígono do problema local:
 
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(150.0, 0.0, 0.0));
-    simulationManager.setLocalProblemHeight(12.0);
-    simulationManager.setLocalProblemWidth(12.0);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(150.0, 20.0, 0.0));
+    simulationManager.setLocalProblemHeight(24.0);
+    simulationManager.setLocalProblemWidth(70.0);
 
     // NÃºmero de ciclos:
 
