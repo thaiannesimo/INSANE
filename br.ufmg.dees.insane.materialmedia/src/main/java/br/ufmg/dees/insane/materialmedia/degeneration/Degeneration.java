@@ -483,6 +483,7 @@ public abstract class Degeneration implements Serializable {
     idgs.add(new PrescribedDegeneration());
     idgs.add(new Solid());
     idgs.add(new Thickness());
+    idgs.add(new PhaseFieldPrescribedDegeneration());
     return idgs;
   }
 

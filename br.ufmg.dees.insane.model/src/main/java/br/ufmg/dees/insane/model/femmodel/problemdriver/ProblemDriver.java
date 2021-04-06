@@ -652,6 +652,7 @@ public abstract class ProblemDriver implements Serializable {
       return new PhaseFieldPhysicallyNonLinearMeshfree();
     }
     if (s.equals(PhaseFieldPhysicallyNonLinearSmoothedPim.class.getSimpleName())) {
+<<<<<<< HEAD
       return new PhaseFieldPhysicallyNonLinearSmoothedPim();
     }
     if (s.equals(GeometricallyNonlinearTotalLagrangianSmoothedPim.class.getSimpleName())) {
@@ -660,6 +661,10 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals(GeometricallyNonlinearTotalLagragianSolidPlaneFem.class.getSimpleName())) {
         return new GeometricallyNonlinearTotalLagragianSolidPlaneFem();
     }
+=======
+      return new PhaseFieldPhysicallyNonLinearSmoothedPim();
+    }
+>>>>>>> refs/heads/PhaseFieldModelingForFracture_rafael
     if (s.equals("FlatShell")) {
       FlatShell probDriver = new FlatShell();
       probDriver.setBendingProblemDriver(new Parametric());

@@ -1,5 +1,8 @@
 package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 /**
  * An abstract class that represents the Energetic Degradation Function of phase-field theory.
  * @author Hugo Mouro Leão
@@ -8,6 +11,22 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  */
 public abstract class EnergeticDegradationFunction {
   
+  private HashMap<String, Double> energDegFuncValues;
+  
+  /**
+   * @return the energDegFuncValues
+   */
+  public HashMap<String, Double> getEnergDegFuncValues() {
+    return energDegFuncValues;
+  }
+
+  /**
+   * @param energDegFuncValues the energDegFuncValues to set
+   */
+  public void setEnergDegFuncValues(HashMap<String, Double> energDegFuncValues) {
+    this.energDegFuncValues = energDegFuncValues;
+  }
+
   public static final double ZERO = 0.00000000001;
   
   /**
@@ -31,6 +50,11 @@ public abstract class EnergeticDegradationFunction {
    */
   public abstract double getSecondDerivative(double fi);
   
+  public final HashMap<String, Double> getParametersDefault() {
+    //Current instances have no parameters, if your have, override this
+    return new HashMap<String, Double>();
+  }
+  
   /**
    * Creates a new Energetic Degradation Function.
    * @param description The description of the function to create.
@@ -50,6 +74,23 @@ public abstract class EnergeticDegradationFunction {
     return g;
   }
   
+  public static ArrayList<EnergeticDegradationFunction> getInstanciablesClasses() {
+    
+    ArrayList<EnergeticDegradationFunction> instanciables = new ArrayList<>();
+    instanciables.add(new BourdinQuadraticEnergeticFunction());
+    instanciables.add(new KarmaCubicEnergeticFunction());
+    instanciables.add(new KuhnQuarticEnergeticFunction());
+    
+    return instanciables;
+  }
+  
+  public static ArrayList<String> getInstanciables() {
+    ArrayList<String> instanciables = new ArrayList<>();
+    for(EnergeticDegradationFunction a : EnergeticDegradationFunction.getInstanciablesClasses()) {
+      instanciables.add(EnergeticDegradationFunction.getDescription(a));
+    }
+    return instanciables;
+  }
   /**
    * Returns the description of the instance of EnergeticDegradationFunction.
    * @param g The instance of the EnergeticDegradationFunction whose the description is required.
@@ -58,6 +99,32 @@ public abstract class EnergeticDegradationFunction {
   public static String getDescription(EnergeticDegradationFunction g) {
     String description = g.getClass().getSimpleName();
     return description;
+  }
+
+  public static HashMap<String, Double> getParameters(String description) {
+    ArrayList<EnergeticDegradationFunction> instanciables = getInstanciablesClasses();
+    
+    for(EnergeticDegradationFunction a : instanciables) {
+      if(description.equals(EnergeticDegradationFunction.getDescription(a))) {
+        return a.getParametersDefault();
+      }
+    }
+    
+    return new HashMap<String, Double>();
+  }
+
+  public static EnergeticDegradationFunction createInstance(String description, HashMap<String, Double> parameters) {
+    ArrayList<EnergeticDegradationFunction> instanciables = getInstanciablesClasses();
+    EnergeticDegradationFunction function = null;
+    
+    for(EnergeticDegradationFunction a : instanciables) {
+      if(description.equals(EnergeticDegradationFunction.getDescription(a))) {
+        a.setEnergDegFuncValues(parameters);
+        function = a;
+        break;
+      }
+    }
+    return function;
   }
 
 }

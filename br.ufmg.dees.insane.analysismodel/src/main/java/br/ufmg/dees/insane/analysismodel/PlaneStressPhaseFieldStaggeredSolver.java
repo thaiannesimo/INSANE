@@ -26,6 +26,7 @@ public class PlaneStressPhaseFieldStaggeredSolver extends PlaneStress implements
     return spv;
   }
   
+
   /**
    * This method is used to get the number of additionals degrees of freedom.
    * @param n integer
