@@ -6059,6 +6059,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
                 }
               }
+              
               if (cm != null) {
                 model.add(cm);
               } else {

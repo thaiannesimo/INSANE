@@ -41,6 +41,8 @@ import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 public class FemModelDiscreteCrack extends FemModel {
+  
+  
   /**
    * 
    */
@@ -50,7 +52,7 @@ public class FemModelDiscreteCrack extends FemModel {
     super.update();
 
     Iterator<Node> iterator = this.getNodesList().iterator();
-    int nNewLabel = this.getNumberOfNodes();
+    int nNewLabel = this.getNodesList().size();
     ArrayList<Node> newNodelsList = new ArrayList<Node>();
     ArrayList<Node> crackNodes = new ArrayList<Node>();
 
@@ -69,29 +71,29 @@ public class FemModelDiscreteCrack extends FemModel {
           if (elmNode.getNode() == node) {
             PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
             isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(BrittleCrackConstModel.IS_CRACK);
+            
+            boolean isRestricted = false;
+            for (int m = 0; m < node.getNumberOfDegreesOfFreedom(); m++) {
+              if (node.nodeValuesContainsKey(Node.RESTRAINTS) && node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(m) == true) {
+                isRestricted = true;
+              }
+            }
+
+            if (isCrack && !isRestricted && nodalCloud.size() > 1 && (!node.nodeValuesContainsKey("Duplicated"))) {
+              crackNodes.add(node);
+            }
+            
             break;
           }
         }
       }
-
-      boolean isRestricted = false;
-      for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
-        if (node.nodeValuesContainsKey(Node.RESTRAINTS) && node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j) == true) {
-          isRestricted = true;
-        }
-      }
-
-      if (isCrack && !isRestricted && nodalCloud.size() > 1 && (!node.nodeValuesContainsKey("Duplicated"))) {
-        crackNodes.add(node);
-      }
+      
     }
 
     // Percorre a lista de nós trincados (crackNodes)
     Iterator<Node> iterator2 = crackNodes.iterator();
     while (iterator2.hasNext()) {
       Node node = iterator2.next();
-      nNewLabel++;
-      String newlabel = String.valueOf(nNewLabel);
       ElementNode newElmnode = null;
 
       ArrayList<Element> cloudRedefinition = new ArrayList<Element>();
@@ -116,6 +118,9 @@ public class FemModelDiscreteCrack extends FemModel {
         ElementNode aux = incidence.get(index);
 
         if ((!node.nodeValuesContainsKey("Duplicated"))) {
+          nNewLabel+=1;
+          String newlabel = String.valueOf(nNewLabel);
+          
           newElmnode = nodalDuplication(aux, newlabel);
           newElmnode.getNode().getNodeValues().put("Duplicated", true);
           aux.getNode().getNodeValues().put("Duplicated", true);
@@ -170,7 +175,7 @@ public class FemModelDiscreteCrack extends FemModel {
 
     // adicionando os novos nós no modelo
     for (int i = 0; i < newNodelsList.size(); i++) {
-      this.add(newNodelsList.get(i));
+      this.getNodesList().add(newNodelsList.get(i));
     }
   }
 

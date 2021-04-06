@@ -1,4 +1,4 @@
-package strengthcriteria;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel.stregthcriteria;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.BrittleCrackConstModel;
@@ -6,9 +6,10 @@ import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.awt.Image;
 import java.util.HashMap;
 
-public class PrincipalStress {
+public class PrincipalStress extends StrengthCriteria{
 
   private IVector principais;
   private double maiorT;
@@ -51,10 +52,14 @@ public class PrincipalStress {
     principais.setElement(1, (aux1 + aux2) / 2 - Math.pow((Math.pow((aux1 - aux2) / 2, 2) + Math.pow(aux3, 2)), 0.5));
     principais.setElement(2, 0);
 
-    IEigenvalueDecomposition autov = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(stress));
+    
+    
+    IMatrix aux = am.getActiveInternalVariablesTensor(stress);
+    aux.trim(am.getNumberOfDualInternalVariables()-1, am.getNumberOfDualInternalVariables()-1);
+    IEigenvalueDecomposition autov = new IEigenvalueDecomposition(aux);
     IMatrix avetor = autov.getV();
     IMatrix avalor = autov.getD();
-
+    
     return principais;
 
   }
@@ -73,4 +78,13 @@ public class PrincipalStress {
 
     return maiorT;
   }
+
+  @Override
+  public double computeCriterion() {
+    IVector stress = this.getStress();
+    AnalysisModel am = this.getAnlModel();
+    double res = higherStress(stress, am);
+    return res;
+  }
+  
 }
