@@ -37,11 +37,13 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import strengthcriteria.PrincipalStress;
+
 /**
  * Class representing LinearElasticConstModel.
  * 
- * @author 
- * @since 
+ * @author
+ * @since
  */
 public class BrittleCrackConstModel extends ConstitutiveModel implements Serializable {
 
@@ -54,9 +56,9 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
   }
 
   public static final String IS_CRACK = "IS_CRACK";
-  
+
   public static final String PRINCIPAL_STRESS = "PRINCIPAL_STRESS";
-  
+
   @Override
   public String getLabel() {
     return this.getClass().getSimpleName();
@@ -86,29 +88,40 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
     s.mul(this.mountCs(am, mat, cv), e);
 
     if (cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
-      IVector principais = new IVector(3);
-      double aux1 = s.getElement(0);
-      double aux2 = s.getElement(1);
-      double aux3 = s.getElement(2);
+      // IVector principais = new IVector(3);
+      // double aux1 = s.getElement(0);
+      // double aux2 = s.getElement(1);
+      // double aux3 = s.getElement(2);
 
-      principais.setElement(0, (aux1 + aux2) / 2 + Math.pow((Math.pow((aux1 - aux2) / 2, 2) + Math.pow(aux3, 2)), 0.5));
-      principais.setElement(1, (aux1 + aux2) / 2 - Math.pow((Math.pow((aux1 - aux2) / 2, 2) + Math.pow(aux3, 2)), 0.5));
-      principais.setElement(2, 0);
-      cv.put(BrittleCrackConstModel.PRINCIPAL_STRESS, principais);
+      // principais.setElement(0, (aux1 + aux2) / 2 + Math.pow((Math.pow((aux1 -
+      // aux2) / 2, 2) + Math.pow(aux3, 2)), 0.5));
+      // principais.setElement(1, (aux1 + aux2) / 2 - Math.pow((Math.pow((aux1 -
+      // aux2) / 2, 2) + Math.pow(aux3, 2)), 0.5));
+      // principais.setElement(2, 0);
+      // cv.put(BrittleCrackConstModel.PRINCIPAL_STRESS, principais);
+
+      // if (principais.getElement(0) > 0) {
+      // if (principais.getElement(0) > ft) {
+      // cv.put(BrittleCrackConstModel.IS_CRACK, true);
+      // }
+      // }
+
+      // if (principais.getElement(1) > 0) {
+      // if (principais.getElement(1) > ft) {
+      // cv.put(BrittleCrackConstModel.IS_CRACK, true);
+      // }
+      // }
+
+      PrincipalStress tensoesPrincipais = new PrincipalStress();
+      tensoesPrincipais.setStress(s);
 
       double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
 
-      if (principais.getElement(0) > 0) {
-        if (principais.getElement(0) > ft) {
-          cv.put(BrittleCrackConstModel.IS_CRACK, true);
-        }
+      if (tensoesPrincipais.higherStress(s, am) > ft) {
+        cv.put(BrittleCrackConstModel.IS_CRACK, true);
       }
 
-      if (principais.getElement(1) > 0) {
-        if (principais.getElement(1) > ft) {
-          cv.put(BrittleCrackConstModel.IS_CRACK, true);
-        }
-      }
+      cv.put(BrittleCrackConstModel.PRINCIPAL_STRESS, tensoesPrincipais.getPrincipais());
 
     }
 
@@ -154,13 +167,13 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-   
+
   }
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     cv.put(ScalarDamageConstitutiveModel.IS_CRACK, false);
-    
+
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
   }
