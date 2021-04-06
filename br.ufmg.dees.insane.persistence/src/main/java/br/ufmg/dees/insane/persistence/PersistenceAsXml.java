@@ -450,7 +450,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /** The Solution of this persistence. */
   protected Solution solution;
 
-  private ReturnMappingAlgorithm returnMappingAlgorithm;
+  protected ReturnMappingAlgorithm returnMappingAlgorithm;
 
   protected String path = "";
 
@@ -467,7 +467,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /** Creating root element "Insane". */
   private static OMElement root;
 
-  private static OMElement elementRoot;
+  protected static OMElement elementRoot;
 
   /** Creating root element "Model". */
   private static OMElement elmModel;
