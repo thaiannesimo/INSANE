@@ -32,6 +32,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
  * A class representing a homogenized heterogeneous biphasic material.
@@ -48,6 +49,9 @@ public class HomogenizedMaterial extends Material {
   
   /** Granular microscale material (stores the properties of the heterogeneous structure). */
   private GranularMaterial microscaleMat;
+  
+  /** Elastic tensor obtained after homogenization. */
+  private Tensor elasticTensorHomogenized;
   
   /**
    * Constructs a homogenized biphasic material.
@@ -116,7 +120,22 @@ public class HomogenizedMaterial extends Material {
     return this.macroscaleMat.getDamageLaw();
   }
 
-  
+  /**
+   * Return the elastic tensor obtained by homogenization of the microcontinuum.
+   * @return the homogenized elastic tensor.
+   */
+  public Tensor getElasticTensorHomogenized() {
+    return elasticTensorHomogenized;
+  }
+
+  /**
+   * Set the elastic tensor obtained by homogenization of the microcontinuum.
+   * @param elasticTensorHomogenized the homogenized elastic tensor.
+   */
+  public void setElasticTensorHomogenized(Tensor elasticTensorHomogenized) {
+    this.elasticTensorHomogenized = elasticTensorHomogenized;
+  }
+
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
     // TODO Auto-generated method stub

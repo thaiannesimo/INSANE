@@ -32,6 +32,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.HomogenizedMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
@@ -70,6 +72,7 @@ import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.xfem.Segment;
@@ -1550,14 +1553,40 @@ public abstract class Element implements Serializable, Comparable<Element> {
         Microcontinuum microcontinuum;
         for (int i = 0; i < this.degenerations.size(); i++) {
           dgn = this.degenerations.get(i);
-          dgn.getRepresentation().setCm(microConstModel);
-          microcontinuum = Microcontinuum.createInstance(description, dgn);
-          dgn.getRepresentation().setCm(this.getConstitutiveModel());
-          try {
-            dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR, dgn.getRepresentation().getAnalysisModel().getDualInternalVariablesOperatorTensor(microcontinuum.mountC()));
-          } catch (Exception e) {
-            e.printStackTrace();
-          } 
+          if (dgn.getMaterial() instanceof HomogenizedMaterial ) {
+            Tensor elasticTensorHomogenized = ((HomogenizedMaterial) dgn.getMaterial()).getElasticTensorHomogenized();
+            if (elasticTensorHomogenized != null) {
+              dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR, elasticTensorHomogenized);
+              dgn.getRepresentation().setCm(microConstModel);
+              microcontinuum = Microcontinuum.createInstance(description, dgn);
+              dgn.getRepresentation().setCm(this.getConstitutiveModel());
+            } else {
+              Material homogenizedMaterial = dgn.getMaterial();
+              dgn.getRepresentation().setCm(microConstModel);
+              microcontinuum = Microcontinuum.createInstance(description, dgn);
+              dgn.getRepresentation().setCm(this.getConstitutiveModel());
+
+              try {
+                Tensor elasticTensor = dgn.getRepresentation().getAnalysisModel().getDualInternalVariablesOperatorTensor(microcontinuum.mountC());
+                dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR, elasticTensor);
+                ((HomogenizedMaterial) homogenizedMaterial).setElasticTensorHomogenized(elasticTensor);
+              } catch (Exception e) {
+                e.printStackTrace();
+              }
+
+            }
+          } else {
+
+            dgn.getRepresentation().setCm(microConstModel);
+            microcontinuum = Microcontinuum.createInstance(description, dgn);
+            dgn.getRepresentation().setCm(this.getConstitutiveModel());
+
+            try {
+              dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR,dgn.getRepresentation().getAnalysisModel().getDualInternalVariablesOperatorTensor(microcontinuum.mountC()));
+            } catch (Exception e) {
+              e.printStackTrace();
+            }
+          }
         }        
       }
     }
