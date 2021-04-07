@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -81,7 +80,6 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuu
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.BourdinQuadraticEnergeticFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
@@ -212,15 +210,13 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   public static final String SLFICM_SIMO_JU_CRACK_CSDA = "Isotropic Damage - SLFICM_SimoJu_CrackCSDA";
   // DamageMazarsCrackCSDA
   public static final String SLFICM_SI_DAMAGE_MAZARS_CRACK_CSDA = "Isotropic Damage - SLFICM_SIDamage_Mazars_CrackCSDA";
-  //Phase-field models
+  // Phase-field models
   public static final String MON_PF_ISOTROPIC = "Monolithic Phase Field - MON_PF_Isotropic";
   public static final String STG_PF_ISOTROPIC = "Staggered Phase Field - STG_PF_Isotropic";
   public static final String STG_PF_ISOTROPIC_KAPPA0 = "Staggered Phase Field - STG_PF_Isotropic_Kappa0";
   public static final String STG_PF_LANCIONI = "Staggered Phase Field - STG_PF_Lancioni";
   public static final String STG_PF_MIEHE = "Staggered Phase Field - STG_PF_Miehe";
-  public static final String STG_PF_WU_2018 = "Staggered Phase Field - STG_PF_Wu_2018";
   public static final String STG_PF_AMOR = "Staggered Phase Field - STG_PF_Amor";
-      
 
   /**
    * Default constructor.
@@ -287,7 +283,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
   @Override
   public String[] getConstitutiveModelTypes() {
-    String[] types = new String[34];
+    String[] types = new String[33];
     types[0] = PlaneStaticAnalysis.LINEAR_ANALYSIS;
     types[1] = PlaneStaticAnalysis.FIXED_SMEARED_CRACKING;
     types[2] = PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING;
@@ -322,8 +318,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     types[29] = PlaneStaticAnalysis.STG_PF_ISOTROPIC_KAPPA0;
     types[30] = PlaneStaticAnalysis.STG_PF_LANCIONI;
     types[31] = PlaneStaticAnalysis.STG_PF_MIEHE;
-    types[32] = PlaneStaticAnalysis.STG_PF_WU_2018;
-    types[33] = PlaneStaticAnalysis.STG_PF_AMOR;
+    types[32] = PlaneStaticAnalysis.STG_PF_AMOR;
     return types;
   }
 
@@ -373,7 +368,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       String[] keys = new String[1];
       keys[0] = "Not Supported";
       return keys;
-    } else if(this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+    } else if (this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
       String[] keys = new String[1];
       keys[0] = "PhaseFieldStandardNewtonRaphsonStaggeredSolver";
       return keys;
@@ -404,7 +399,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       SteadyState sol = new SteadyState();
       return sol.getKeys();
-    } else if(this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel){
+    } else if (this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
       PhaseFieldStaticEquilibriumPath sol = new PhaseFieldStaticEquilibriumPath();
       return sol.getKeys();
     } else {
@@ -448,13 +443,13 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       this.getSolutionMap().put(StaticEquilibriumPath.CONVERGENCE_TYPE, Byte.parseByte((String) (this.getSolutionMap().get(StaticEquilibriumPath.CONVERGENCE_TYPE))));
       this.getSolutionMap().put(StaticEquilibriumPath.TOLERANCE, Double.parseDouble((String) (this.getSolutionMap().get(StaticEquilibriumPath.TOLERANCE))));
 
-      if(this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+      if (this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
         PhaseFieldStaticEquilibriumPath sep = new PhaseFieldStaticEquilibriumPath();
         this.getSolutionMap().put(PhaseFieldStaticEquilibriumPath.GLOBAL_TOLERANCE, Double.parseDouble((String) (this.getSolutionMap().get(PhaseFieldStaticEquilibriumPath.GLOBAL_TOLERANCE))));
         sep.setStaticEquilibriumPath(this.getSolutionMap());
         return sep;
       }
-      
+
       StaticEquilibriumPath sep = new StaticEquilibriumPath();
       sep.setStaticEquilibriumPath(this.getSolutionMap());
       return sep;
@@ -465,7 +460,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   public String getSolutionName() {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       return "SteadyState";
-    } else if (this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel){
+    } else if (this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
       return "PhaseFieldStaticEquilibriumPath";
     } else {
       return "StaticEquilibriumPath";
@@ -495,7 +490,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromInsane();
     Degeneration deg = null;
     for (int i = 0; i < degenerationList.size(); i++) {
-      //TODO change ".getName().substring(47);" to ".getSimpleName();" and check errors
+      // TODO change ".getName().substring(47);" to ".getSimpleName();" and
+      // check errors
       String aux = degenerationList.get(i).getClass().getName().substring(47);
       if (aux.equals(s)) {
         deg = degenerationList.get(i);
@@ -524,7 +520,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       deg.setHeight(0.0);
       deg.setDegenerationValues2((HashMap<String, Double>) values);
       this.getDegenerationsMap().put(label, deg);
-    } else if (instance.equals("PhaseFieldPrescribedDegeneration")){
+    } else if (instance.equals("PhaseFieldPrescribedDegeneration")) {
       PrescribedDegeneration deg = new PhaseFieldPrescribedDegeneration();
       deg.setOriginalLabel(label);
       deg.setHeight(0.0);
@@ -550,7 +546,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
     }
   }
-  
+
   @Override
   public void addMaterial(String label, String instance, HashMap<String, Double> map) {
     if (this.getAnalysisModel() instanceof MicromorphicMediaPlane && !instance.equals(MicromorphicLinearElasticIsotropic.class.getSimpleName())) {
@@ -677,15 +673,13 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       text = "Stg_Pf_Lancioni";
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_MIEHE)) {
       text = "Stg_Pf_Miehe";
-    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_WU_2018)) {
-      text = "Stg_Pf_Wu_2018";
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_AMOR)) {
       text = "Stg_Pf_Amor";
     }
 
     this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
-    //TODO: check it for PF
+    // TODO: check it for PF
     // Checks whether the analysis is by FEM or GFEM
     if (withCrackPropagation) {
       isGfem = true;
@@ -700,7 +694,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       }
     }
 
-    //TODO: check it for PF
+    // TODO: check it for PF
     if (!isGfem) {
       // The model
       model = new FemModel();
@@ -728,7 +722,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           super.setProblemDriver(new PhysicallyNonLinear());
         } else {
           super.setProblemDriver(new MicromorphicMediaPhysicallyNonLinear());
-        }      
+        }
       }
       model.setProblemDriver(this.getProblemDriver());
 
@@ -738,13 +732,12 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
       ArrayList<String> dofLabelsWithAdditionals = new ArrayList<>();
       dofLabelsWithAdditionals.addAll(dofLabels);
-      if(this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
-        StringPointValues additionalDofs = ((PhaseFieldStaggeredAnalysisModel) this.getAnalysisModel()).
-            getAdditionalDofLabels();
-        for (int i = 0; i < additionalDofs.getSize() ; i++) {
+      if (this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+        StringPointValues additionalDofs = ((PhaseFieldStaggeredAnalysisModel) this.getAnalysisModel()).getAdditionalDofLabels();
+        for (int i = 0; i < additionalDofs.getSize(); i++) {
           dofLabelsWithAdditionals.add(additionalDofs.getPointValue(i));
         }
-        
+
       }
       // creating the nodes
       for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
@@ -753,7 +746,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
         node.setLabel(vertex.getId());
         node.setPoint(vertex.getCoords());
-        
+
         StringPointValues availableDofs = new StringPointValues();
         availableDofs.setPoint(vertex.getCoords());
 
@@ -765,14 +758,14 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
         DoublePointValues preDisplacements = new DoublePointValues();
         preDisplacements.setPoint(vertex.getCoords());
-        
+
         StringPointValues masterSlaveDofs = new StringPointValues();
         masterSlaveDofs.setPoint(vertex.getCoords());
-        
+
         for (int j = 0; j < dofLabelsWithAdditionals.size(); j++) {
-          
+
           availableDofs.addPointValue(dofLabelsWithAdditionals.get(j));
-          
+
           try {
             restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dofLabelsWithAdditionals.get(j)));
           } catch (NullPointerException e) {
@@ -790,8 +783,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           } catch (NullPointerException e) {
             preDisplacements.addPointValue(0.0);
           }
-          
-          
+
           try {
             if (!((String) vertex.getValue("MASTER_SLAVE_DOF-" + dofLabelsWithAdditionals.get(j))).equals("null")) {
               masterSlaveDofs.addPointValue((String) vertex.getValue("MASTER_SLAVE_DOF-" + dofLabelsWithAdditionals.get(j)));
@@ -799,10 +791,10 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
               masterSlaveDofs.addPointValue("false");
             }
           } catch (NullPointerException e) {
-             masterSlaveDofs.addPointValue("false");
+            masterSlaveDofs.addPointValue("false");
           }
         }
-       
+
         node.setNodeValues(Node.DOF_LABELS, availableDofs);
         node.setNodeValues(Node.RESTRAINTS, restraints);
         node.setNodeValues(Node.COEFFICIENTS_C, springs);
@@ -1604,7 +1596,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     if (m != 0) {
       msg += "This analysis model by GFEM is in development!\n";
     }
-    
+
     if (n != 0) {
       msg += "The adopted material parameters imply in negative strain energy!\n";
     }
@@ -1636,24 +1628,22 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   public void setConstitutiveModelLabel(String constitutiveModelLabel) {
 
     super.setConstitutiveModelLabel(constitutiveModelLabel);
-    
-    if(constitutiveModelLabel.startsWith("Monolithic Phase Field")) {
+
+    if (constitutiveModelLabel.startsWith("Monolithic Phase Field")) {
       if (this.getAnalysisModel() instanceof PlaneStress) {
         this.setAnalysisModel(new PlaneStressPhaseFieldMonolithicSolver());
-      } else if (this.getAnalysisModel() instanceof PlaneStrain){
+      } else if (this.getAnalysisModel() instanceof PlaneStrain) {
         this.setAnalysisModel(new PlaneStrainPhaseFieldMonolithicSolver());
       }
     } else if (constitutiveModelLabel.startsWith("Staggered Phase Field")) {
       if (this.getAnalysisModel() instanceof PlaneStress) {
         this.setAnalysisModel(new PlaneStressPhaseFieldStaggeredSolver());
-      } else if (this.getAnalysisModel() instanceof PlaneStrain){
+      } else if (this.getAnalysisModel() instanceof PlaneStrain) {
         this.setAnalysisModel(new PlaneStrainPhaseFieldStaggeredSolver());
       }
-    } else if (this.getAnalysisModel() instanceof PlaneStressPhaseFieldMonolithicSolver
-        || this.getAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolver){
+    } else if (this.getAnalysisModel() instanceof PlaneStressPhaseFieldMonolithicSolver || this.getAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolver) {
       this.setAnalysisModel(new PlaneStress());
-    } else if (this.getAnalysisModel() instanceof PlaneStrainPhaseFieldMonolithicSolver
-        || this.getAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolver){
+    } else if (this.getAnalysisModel() instanceof PlaneStrainPhaseFieldMonolithicSolver || this.getAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolver) {
       this.setAnalysisModel(new PlaneStrain());
     }
 
@@ -1662,8 +1652,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     ArrayList<String> aux = new ArrayList<String>();
 
     aux = this.getDegenerationsKeys();
-    
-    if(this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+
+    if (this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
       if (!(this.getDegenerationsMap().get(this.getDegenerationsKeys().get(0)) instanceof PhaseFieldPrescribedDegeneration)) {
         this.getDegenerationsMap().clear();
         this.addDegeneration("Section", "PhaseFieldPrescribedDegeneration", this.getValidDegenerationMap("PhaseFieldPrescribedDegeneration"));
@@ -1695,7 +1685,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         this.addMaterial("Material", "ConcreteCohesiveCrack", this.getValidMaterialMap("ConcreteCohesiveCrack"));
       } else {
         this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
-        this.addMaterial("Material2", "MicromorphicLinearElasticIsotropic", this.getValidMaterialMap("MicromorphicLinearElasticIsotropic"));        
+        this.addMaterial("Material2", "MicromorphicLinearElasticIsotropic", this.getValidMaterialMap("MicromorphicLinearElasticIsotropic"));
       }
 
       // setting the default Material at default Degeneration
@@ -2042,109 +2032,83 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MON_PF_ISOTROPIC)) {
-      
+
       text = "Mon_Pf_Isotropic";
-      
+
       this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-      
+
       // setting the default Material
       this.addMaterial("Material", PhaseFieldMaterial.class.getSimpleName(), this.getValidMaterialMap(PhaseFieldMaterial.class.getSimpleName()));
-      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(
-          EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
-      this.getMaterialsMap().get("Material").setGeometricCrackFunction(
-          GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));;
-      
+      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
+      this.getMaterialsMap().get("Material").setGeometricCrackFunction(GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
+      ;
+
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
-      
+
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_ISOTROPIC)) {
-      
+
       text = "Stg_Pf_Isotropic";
-      
+
       this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-      
+
       // setting the default Material
       this.addMaterial("Material", PhaseFieldMaterial.class.getSimpleName(), this.getValidMaterialMap(PhaseFieldMaterial.class.getSimpleName()));
-      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(
-          EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
-      this.getMaterialsMap().get("Material").setGeometricCrackFunction(
-          GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
-      
+      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
+      this.getMaterialsMap().get("Material").setGeometricCrackFunction(GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
+
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PhaseFieldPrescribedDegeneration", "Material");
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_ISOTROPIC_KAPPA0)) {
-      
+
       text = "Stg_Pf_Isotropic_Kappa0";
-      
+
       this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-      
+
       // setting the default Material
       this.addMaterial("Material", PhaseFieldMaterial.class.getSimpleName(), this.getValidMaterialMap(PhaseFieldMaterial.class.getSimpleName()));
-      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(
-          EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
-      this.getMaterialsMap().get("Material").setGeometricCrackFunction(
-          GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
-      
+      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
+      this.getMaterialsMap().get("Material").setGeometricCrackFunction(GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
+
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PhaseFieldPrescribedDegeneration", "Material");
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_LANCIONI)) {
-      
+
       text = "Stg_Pf_Lancioni";
-      
+
       this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-      
+
       // setting the default Material
       this.addMaterial("Material", PhaseFieldMaterial.class.getSimpleName(), this.getValidMaterialMap(PhaseFieldMaterial.class.getSimpleName()));
-      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(
-          EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
-      this.getMaterialsMap().get("Material").setGeometricCrackFunction(
-          GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
-      
+      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
+      this.getMaterialsMap().get("Material").setGeometricCrackFunction(GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
+
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PhaseFieldPrescribedDegeneration", "Material");
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_MIEHE)) {
-      
+
       text = "Stg_Pf_Miehe";
-      
+
       this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-      
+
       // setting the default Material
       this.addMaterial("Material", PhaseFieldMaterial.class.getSimpleName(), this.getValidMaterialMap(PhaseFieldMaterial.class.getSimpleName()));
-      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(
-          EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
-      this.getMaterialsMap().get("Material").setGeometricCrackFunction(
-          GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
-      
-      // setting the default Material at default Degeneration
-      this.setMaterialAtDegeneration("Section", "PhaseFieldPrescribedDegeneration", "Material");
-    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_WU_2018)) {
-      
-      text = "Stg_Pf_Wu_2018";
-      
-      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-      
-      // setting the default Material
-      this.addMaterial("Material", PhaseFieldMaterial.class.getSimpleName(), this.getValidMaterialMap(PhaseFieldMaterial.class.getSimpleName()));
-      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(
-          EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
-      this.getMaterialsMap().get("Material").setGeometricCrackFunction(
-          GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
-      
+      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
+      this.getMaterialsMap().get("Material").setGeometricCrackFunction(GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
+
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PhaseFieldPrescribedDegeneration", "Material");
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_AMOR)) {
-      
+
       text = "Stg_Pf_Amor";
-      
+
       this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-      
+
       // setting the default Material
       this.addMaterial("Material", PhaseFieldMaterial.class.getSimpleName(), this.getValidMaterialMap(PhaseFieldMaterial.class.getSimpleName()));
-      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(
-          EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
-      this.getMaterialsMap().get("Material").setGeometricCrackFunction(
-          GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
-      
+      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
+      this.getMaterialsMap().get("Material").setGeometricCrackFunction(GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
+
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PhaseFieldPrescribedDegeneration", "Material");
     }
