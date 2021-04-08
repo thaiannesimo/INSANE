@@ -133,7 +133,7 @@ public class DiscontinuityByGfem {
 	 * Crack size increment, prescribed by the user
 	 */
 
-	private double increment = 15;
+	private double increment = 10;
 
 	/**
 	 * Next crack points/angles obtained by update method
@@ -1944,15 +1944,25 @@ public class DiscontinuityByGfem {
 					}
 				}
 
+				int position = 0;
+				if (!(currentElement == null)) {
+					if (currentElement.getCrackTipIntegPoint().isEmpty()) {
+						currentElement.initCrackTipDegenerationForUpdate(this.firstPoint, this.label);
+					}
+				}
+
 				if (currentElement == null) {
 					propagation = false;
 				} else {
 					ArrayList<Degeneration> degenerations = this.getListOfDegenerationsForCrackPropagationCriteria(
 							currentElement, this.firstPoint, this.lastPoint);
-					if (currentElement.checksStrainLocalization(degenerations)) {
+//					if (currentElement.checksStrainLocalization(degenerations)) {
+					if (currentElement.checksStrainLocalizationForPropagation(position)) {
 //					if (this.firstElement.checksStrainLocalizationForPropagation()) {
 						currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
-						directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement,
+//						directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement,
+//								this.getAllPoints().get(1), firstPoint);
+						directionVector = this.getDiscontinuityDirectionByLocalPrincipalStress(currentElement, position,
 								this.getAllPoints().get(1), firstPoint);
 						double norm = 1.0 / Math.sqrt(directionVector.getX() * directionVector.getX()
 								+ directionVector.getY() * directionVector.getY()
@@ -3048,7 +3058,8 @@ public class DiscontinuityByGfem {
 					if (!nodesToBeEnrichedWithCohesiveCrackTipEnr
 							.contains(this.firstElement.getIncidence().get(i).getNode())) {
 						nodesToBeEnrichedWithCohesiveCrackTipEnr.add(this.firstElement.getIncidence().get(i).getNode());
-						this.removeNodeFromList(this.firstElement.getIncidence().get(i).getNode());
+//						this.removeNodeFromList(this.firstElement.getIncidence().get(i).getNode());
+						this.changeRestraintsOfCohesiveEnrich(this.firstElement.getIncidence().get(i).getNode());
 					}
 				}
 			} else if ((ComputationalGeometry.isPointOnPolygon(this.firstPoint, this.firstElement.getIncidence()))) {
@@ -3075,7 +3086,8 @@ public class DiscontinuityByGfem {
 								.contains(elementToEnrich.getIncidence().get(i).getNode())) {
 							nodesToBeEnrichedWithCohesiveCrackTipEnr
 									.add(elementToEnrich.getIncidence().get(i).getNode());
-							this.removeNodeFromList(elementToEnrich.getIncidence().get(i).getNode());
+//							this.removeNodeFromList(elementToEnrich.getIncidence().get(i).getNode());
+							this.changeRestraintsOfCohesiveEnrich(elementToEnrich.getIncidence().get(i).getNode());
 						}
 					}
 				}
@@ -3280,7 +3292,7 @@ public class DiscontinuityByGfem {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
 		}
-		
+
 		double ft = 0.0;
 		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
 			ft = material.getMaterialValues(FractureMechanicsBasedMaterials.F_T);
@@ -3425,13 +3437,13 @@ public class DiscontinuityByGfem {
 			if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
 				for (int j = 0; j < dOFLabels; j++) {
 					if (j % 2 == 0) {
-					((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(
-							((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS))
-									.getBooleanPointValue(0));
+						((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS))
+								.addPointValue(((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues()
+										.get(Node.RESTRAINTS)).getBooleanPointValue(0));
 					} else {
-						((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(
-								((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS))
-										.getBooleanPointValue(1));
+						((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS))
+								.addPointValue(((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues()
+										.get(Node.RESTRAINTS)).getBooleanPointValue(1));
 					}
 				}
 			}
@@ -3721,9 +3733,9 @@ public class DiscontinuityByGfem {
 		ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
 
 		if (!enrichmentArray.isEmpty()) {
-			
+
 			EnrichmentType enrich = enrichmentArray.get(enrichmentArray.size() - 1);
-			
+
 			int enrichDofs = enrich.getAddedDofs();
 
 			ArrayList<Boolean> restraints = currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
@@ -3731,9 +3743,9 @@ public class DiscontinuityByGfem {
 			for (int i = 0; i < restraints.size() - enrichDofs; i++) {
 				newRestraints.addPointValue(restraints.get(i));
 			}
-			
+
 			for (int i = 0; i < enrichDofs; i++) {
-			newRestraints.addPointValue(true);
+				newRestraints.addPointValue(true);
 			}
 
 			currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
