@@ -395,6 +395,9 @@ public abstract class EnrichmentType {
 		if (enr instanceof TrigonometricEnrichment) {
 			return TrigonometricEnrichment.class.getSimpleName();
 		}
+		if (enr instanceof NearTipEnrichment) {
+			return NearTipEnrichment.class.getSimpleName();
+		}
 		return null;
 	}
 

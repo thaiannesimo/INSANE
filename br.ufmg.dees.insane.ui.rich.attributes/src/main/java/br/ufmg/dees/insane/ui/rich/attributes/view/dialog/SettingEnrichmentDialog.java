@@ -26,18 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
-import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -58,6 +46,7 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
@@ -69,6 +58,21 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+
+import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 
 /**
  * This class allows the user to create new enrichments.
@@ -108,6 +112,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
   private int enrIndex;
   private String[] enrichmentNames;
   private JComboBox<String> cmbEnrType;
+  private JCheckBox isStable;
   private ArrayList<String> header;
   private int numMon;
   private int dominion;
@@ -135,7 +140,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
     this.w = 500;
     init();
     this.setTitle(bundle.getString("dlgEnrichment_msg3"));
-    this.setDimensionComponent(this, new Dimension(w, 355));
+    this.setDimensionComponent(this, new Dimension(w, 405));
     this.setLocationRelativeTo(frame);
     this.setResizable(false);
     this.setModal(true);
@@ -154,6 +159,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
     container = getContentPane();
     container.add(BorderLayout.NORTH, getEnrichmentPanel());
+    container.add(BorderLayout.CENTER, getCheckStableApproach());
     container.add(BorderLayout.SOUTH, getButtonsPanel());
   }
 
@@ -307,7 +313,40 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
       table.setComponentValue(0, (dominion + 1), q);
       table.setComponentValue(0, (dominion + 2), theta0);
 
-    } else if (enrichment instanceof GlobalLocalEnrichment) {
+    } else if (enrichment instanceof NearTipEnrichment) {
+
+        int numRows = 1;
+        int numColumns = dominion + 1;
+
+        table = new GeneralPanelsTable(parametersPanel, GeneralPanelsTable.COMPONENT_JTEXTFIELD, dimCrackColumn, numRows,
+            numColumns);
+        header = new ArrayList<String>();
+        for (int i = 0; i < dominion; i++) {
+          header.add(" CrackTip " + coordsLabel.get(i) + "");
+        }
+        header.add(" Theta ");
+        table.setHeader(header);
+        table.setColors(Color.BLACK, Color.GREEN);
+        table.enable();
+        table.setEnabled(false);
+
+        table.setZero();
+
+        ArrayList<Double> initialPoint = ((NearTipEnrichment) enrichment).getInitialPoint();
+        if (initialPoint.size() == 3) {
+          for (int i = 0; i < dominion; i++) {
+            table.setComponentValue(0, i, initialPoint.get(i));
+          }
+        } else {
+          for (int i = 0; i < dominion; i++) {
+            table.setComponentValue(0, i, 0.0);
+          }
+        }
+
+        double theta0 = ((NearTipEnrichment) enrichment).getTheta0();
+        table.setComponentValue(0, (dominion + 1), theta0);
+    }
+    else if (enrichment instanceof GlobalLocalEnrichment) {
       // does nothing
     } else if (enrichment instanceof PolynomialEnrichment) {
       ArrayList<Integer> parametersX = ((PolynomialEnrichment) enrichment).getEnrichmentParametersX();
@@ -507,6 +546,23 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
     return propertiesPanel;
   }
+  
+  private JPanel getCheckStableApproach() {
+	    Dimension dimCheckIsStablePanel = new Dimension(w, 50);
+
+	    JPanel checkIsStablePanel = new JPanel();
+	    checkIsStablePanel.setLayout(new BoxLayout(checkIsStablePanel, BoxLayout.X_AXIS));
+	    checkIsStablePanel.setBorder(BorderFactory.createTitledBorder("Enrichment Approach Adopted"));
+	    this.setDimensionComponent(checkIsStablePanel, dimCheckIsStablePanel);
+
+	    isStable = new JCheckBox();
+	    isStable.setText("Stable Analysis On / Off");
+	    isStable.setSelected(((PlaneStaticAnalysis) combinable).isApproachStable());
+
+	    checkIsStablePanel.add(isStable);
+
+	    return checkIsStablePanel;
+	  }
 
   /**
    * Returns panelButtons.
@@ -629,7 +685,38 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
       textMon.setText("");
 
-    } else if (enrichment instanceof GlobalLocalEnrichment) {
+    } else if (enrichment instanceof NearTipEnrichment) {
+
+
+        header = new ArrayList<String>();
+        for (int i = 0; i < dominion; i++) {
+          header.add(" CrackTip " + coordsLabel.get(i) + "");
+        }
+        header.add(" Theta ");
+
+        int numRows = 1;
+        int numColumns = dominion + 1;
+        table.updateTable(dimCrackColumn, numRows, numColumns, header);
+
+        table.setZero();
+
+        ArrayList<Double> initialPoint = ((NearTipEnrichment) enrichment).getInitialPoint();
+        if (initialPoint.size() == 3) {
+          for (int i = 0; i < dominion; i++) {
+            table.setComponentValue(0, i, initialPoint.get(i));
+          }
+        } else {
+          for (int i = 0; i < dominion; i++) {
+            table.setComponentValue(0, i, 0.0);
+          }
+        }
+
+        double theta0 = ((NearTipEnrichment) enrichment).getTheta0();
+        table.setComponentValue(0, (dominion + 1), theta0);
+
+        textMon.setText("");
+
+     } else if (enrichment instanceof GlobalLocalEnrichment) {
       //does nothing
     } else if (enrichment instanceof PolynomialEnrichment) {
       ArrayList<Integer> parametersX = ((PolynomialEnrichment) enrichment).getEnrichmentParametersX();
@@ -876,6 +963,20 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
           ((CrackEnrichmentMode1) enrichment).setQ(q);
           ((CrackEnrichmentMode1) enrichment).setTheta0(theta0);
 
+        } else if (enrichment instanceof NearTipEnrichment) {
+
+            ArrayList<Double> initialPoint = new ArrayList<Double>();
+
+            for (int i = 0; i < dominion; i++) {
+              initialPoint.add((Double) table.getComponentValue(0, i));
+            }
+            for (int i = 0; i < (3 - dominion); i++) {
+              initialPoint.add(0.0);
+            }
+            double theta0 = (Double) table.getComponentValue(0, (dominion + 1));
+
+            ((NearTipEnrichment) enrichment).setInitialPoint(initialPoint);
+            ((NearTipEnrichment) enrichment).setTheta0(theta0);
         } else if (enrichment instanceof GlobalLocalEnrichment) {
           //does nothing
         } else if (enrichment instanceof PolynomialEnrichment) {
@@ -909,6 +1010,14 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
           ((TrigonometricEnrichment) enrichment).setAssossiateFrequency(associateFrequency);
         }
+        
+        if (((PlaneStaticAnalysis) combinable).isApproachStable()){
+            String enrichLabel = enrichment.getLabel();
+            combinable.removeEnrichment(enrichLabel);
+            combinable.addEnrichment(enrichLabel, "StableEnrichmentType");
+            EnrichmentType enrichmentAux = combinable.getEnrichmentMap().get(enrichmentList.get(enrIndex));
+            ((StableEnrichmentType) enrichmentAux).setEnrich(enrichment);
+          }
 
         table.setEnabled(false);
 
