@@ -24,6 +24,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.TriangulationDataStructure3D;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.FacetBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
@@ -176,48 +177,10 @@ public class VtkWriter {
 				 * cell. If an integration cell is on the boundary of the problem domain, the 
 				 * corresponding tetrahedron is not built.
 				 */
-//				this.intDomainsTetrahedraCounter.put(((NodeBasedSmoothingDomain) integrationDomain).getNode().getLabel(), 
-//						integrationDomain.getIntegrationCells().size());
 				Node node = ((NodeBasedSmoothingDomain) integrationDomain).getNode();
 				String nodeVerdexId = "n-" + node.getLabel(); 
 				for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
 					if (intCell instanceof TriangularIntCell) {
-						//Build a CGAL tetrahedron with the 3 vertices of the cell and the node, and 
-						//check if it is degenerate, i.e. if its 4 vertices are coplanar
-//						Point_3 p = new Point_3(intCell.getIncidence().get(0).getPoint().getX(), 
-//								intCell.getIncidence().get(0).getPoint().getY(), 
-//								intCell.getIncidence().get(0).getPoint().getZ());
-//						Point_3 q = new Point_3(intCell.getIncidence().get(1).getPoint().getX(), 
-//								intCell.getIncidence().get(1).getPoint().getY(), 
-//								intCell.getIncidence().get(1).getPoint().getZ());
-//						Point_3 r = new Point_3(intCell.getIncidence().get(2).getPoint().getX(), 
-//								intCell.getIncidence().get(2).getPoint().getY(), 
-//								intCell.getIncidence().get(2).getPoint().getZ());
-//						Point_3 s = new Point_3(node.getPoint().getX(), node.getPoint().getY(), node.getPoint().getZ());
-//						Tetrahedron_3 cgalTetrahedron = new Tetrahedron_3(p, q, r, s);
-//						
-//						if (!cgalTetrahedron.is_degenerate()) {
-//							vtkTetra tetrahedron = new vtkTetra();
-//							int v0 = this.verticesIndices.get(intCell.getIncidence().get(0).getLabel());
-//							int v1 = this.verticesIndices.get(intCell.getIncidence().get(1).getLabel());
-//							int v2 = this.verticesIndices.get(intCell.getIncidence().get(2).getLabel());
-//							int v3;
-//							if (!this.verticesIndices.containsKey(nodeVerdexId)) {
-//								v3 = this.verticesIndices.size();
-//								this.verticesIndices.put(nodeVerdexId, v3);
-//								this.verticesList.InsertNextPoint(node.getPoint().getX(), 
-//										node.getPoint().getY(), node.getPoint().getZ());
-//							} else {
-//								v3 = this.verticesIndices.get(nodeVerdexId);
-//							}
-//							tetrahedron.GetPointIds().SetId(0, v0);
-//							tetrahedron.GetPointIds().SetId(1, v1);
-//							tetrahedron.GetPointIds().SetId(2, v2);
-//							tetrahedron.GetPointIds().SetId(3, v3);
-//							this.integrationDomainsList.InsertNextCell(tetrahedron);
-//							this.integrationDomainsIndices.put(integrationDomain.getLabel() + "-" + intCell.getLabel(), tetrahedronCounter);
-//							tetrahedronCounter++;
-//						}
 						
 						if (!intCell.getDegenerations().get(0).getMeshFreeValues().containsKey(Degeneration.FACE)) {
 							vtkTetra tetrahedron = new vtkTetra();
@@ -243,10 +206,17 @@ public class VtkWriter {
 						throw new OperationNotSupportedException("Operation not supported");
 					}
 				}
-
+			} else if (integrationDomain instanceof FacetBasedSmoothingDomain) {
+				if (integrationDomain.getIntegrationCells().size() == 4) {
+					//TODO
+				} else if (integrationDomain.getIntegrationCells().size() == 6) {
+					//TODO
+				} else {
+					throw new OperationNotSupportedException("Invalid Facet Based Smoothing Domain");
+				}
 			} else {
 				throw new OperationNotSupportedException("Operation not supported");
-			}
+			}//End of check of SD type
 		}
 
 	}

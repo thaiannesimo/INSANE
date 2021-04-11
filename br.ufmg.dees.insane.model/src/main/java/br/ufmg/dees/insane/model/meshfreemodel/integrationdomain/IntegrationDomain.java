@@ -450,6 +450,9 @@ public class IntegrationDomain {
 		if (st.equals(CellBasedSmoothingDomain.class.getSimpleName())) {
 			return new CellBasedSmoothingDomain();
 		}
+		if (st.equals(FacetBasedSmoothingDomain.class.getSimpleName())) {
+			return new FacetBasedSmoothingDomain();
+		}
 		return null;
 	}
 

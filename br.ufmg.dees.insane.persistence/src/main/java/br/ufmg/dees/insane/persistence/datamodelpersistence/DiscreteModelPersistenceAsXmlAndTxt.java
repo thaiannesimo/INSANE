@@ -24,6 +24,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel_3D;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.FacetBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
@@ -275,6 +276,8 @@ public class DiscreteModelPersistenceAsXmlAndTxt extends DiscreteModelPersistenc
 					String sdCentralObjetc = st.nextToken();
 					if (sd instanceof NodeBasedSmoothingDomain) {
 						((NodeBasedSmoothingDomain) sd).setNode((MeshfreeNode) this.getDiscreteModel().getNode(sdCentralObjetc));
+					} else if (sd instanceof FacetBasedSmoothingDomain) {
+						((FacetBasedSmoothingDomain) sd).setFacet(sdCentralObjetc);
 					} else {
 						br.close();//Closing the buffered reader
 						throw new IOException("The informed type of Smoothing Domain is not supported");
