@@ -58,12 +58,12 @@ public abstract class SmoothingDomain extends IntegrationDomain {
 	private ConstitutiveModel constitutiveModel;
 	/**
 	 * The string for the map values associated to the area of the 
-	 * integration cell.
+	 * smoothing domain.
 	 */
 	public static final String SMOOTHING_AREA = "SMOOTHING_AREA";
 	/**
 	 * The string for the map values associated to the volume of the 
-	 * integration cell.
+	 * smoothing domain.
 	 */
 	public static final String SMOOTHING_VOLUME = "SMOOTHING_VOLUME";
 
