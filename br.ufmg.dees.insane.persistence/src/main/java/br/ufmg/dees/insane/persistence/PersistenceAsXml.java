@@ -434,7 +434,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private String id;
 
   /** The Model of this persistence. */
-  private Model model;
+  protected Model model;
 
   private int q = 0;
 
@@ -450,9 +450,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   private ReturnMappingAlgorithm returnMappingAlgorithm;
 
-  private String path = "";
+  protected String path = "";
 
-  private String fileName = "model";
+  protected String fileName = "model";
 
   private String subPath = null;
 
