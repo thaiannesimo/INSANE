@@ -42,11 +42,11 @@ public interface RecoveryBasedErrorEstimator {
   /**
    * Returns the estimated error in the energy norm for Element "e"
    */
-  public abstract double getEnergyNormError(GFemElement e) throws Exception;
+  public abstract double getElementEstimatedEnergyNormError(GFemElement e) throws Exception;
 
   /**
    * Returns the estimated error in the energy norm of the model
    */
-  public abstract double getGlobalEnergyNormError() throws Exception;
+  public abstract double getGlobalEstimatedEnergyNormError() throws Exception;
 
 }

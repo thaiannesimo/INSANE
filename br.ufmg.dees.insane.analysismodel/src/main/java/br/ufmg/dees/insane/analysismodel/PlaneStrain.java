@@ -73,8 +73,8 @@ public class PlaneStrain extends Plane implements Serializable {
     double gxy = e.getElement(3, 3);
 
     double a = 1.0 - vyz * vzy;
-    double b = vxy - vxz * vzy;
-    double c = vyx - vyz * vzx;
+    double b = vxy + vxz * vzy; //Era subtração e o correto é adição GMF
+    double c = vyx + vyz * vzx; //Era subtração e o correto é adição GMF
     double d = 1.0 - vxz * vzx;
 
     cpl.setElement(0, 0, d / ex);

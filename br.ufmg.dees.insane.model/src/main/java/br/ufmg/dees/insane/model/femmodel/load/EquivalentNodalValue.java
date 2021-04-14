@@ -388,7 +388,7 @@ public abstract class EquivalentNodalValue {
                                                   // interpolation of the load
                                                   // function
       }
-
+//cHECAR! GMF
       double j = this.getTransformationFactor(naturalCoords); // The
                                                               // transformation
                                                               // factor between

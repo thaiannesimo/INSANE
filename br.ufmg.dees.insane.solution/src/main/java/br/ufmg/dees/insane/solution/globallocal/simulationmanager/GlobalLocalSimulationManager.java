@@ -200,6 +200,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   
   protected double bufferZoneParameter;
   
+  protected boolean adaptiveTest = false;
+  
   
 
   
@@ -969,6 +971,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setBufferZoneParameter(double bufferZoneParameter) {
     this.bufferZoneParameter = bufferZoneParameter;
+  }
+
+  public boolean isAdaptiveTest() {
+    return adaptiveTest;
+  }
+
+  public void setAdaptiveTest(boolean adaptiveTest) {
+    this.adaptiveTest = adaptiveTest;
   }
 
 } // end class

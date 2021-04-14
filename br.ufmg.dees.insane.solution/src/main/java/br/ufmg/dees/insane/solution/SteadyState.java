@@ -231,6 +231,32 @@ public class SteadyState extends Solution implements Observer, Serializable {
       assembler.setXp();
       assembler.update();
 
+//      if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
+//        IVector desl = null;
+//        IVector desl1 = null;
+//        if (this.assembler.getModel() instanceof HpCloudModel) {
+//          desl = xuEn;
+//          IConsole.println("Displacement parameter = [" + xuEn + "]");
+//          desl1 = assembler.getX();
+//          IConsole.println("Displacement = [" + desl1 + "]");
+//        } else {
+//          desl = assembler.getX();
+//        }
+//
+//        // IVector forc = assembler.getE();
+//
+//        IVector forc = this.getEVector(ep, eu);
+//
+//        forc.add(assembler.getN());
+//        double strainEnergy = (desl.dot(forc)) / 2;
+//        this.setStrainEnergy(strainEnergy);
+//        int ngl = forc.getSize();
+//        System.out.println("\nStrain Energy = " + strainEnergy);
+//        System.out.println("Degrees of freedom = " + ngl);
+      
+      
+      
+//      DO MASTER: BEGIN
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
         IVector desl = null;
         IVector desl1 = null;
@@ -242,17 +268,17 @@ public class SteadyState extends Solution implements Observer, Serializable {
         } else {
           desl = assembler.getX();
         }
-
-        // IVector forc = assembler.getE();
-
-        IVector forc = this.getEVector(ep, eu);
+        IVector forc = assembler.getE();
+        IConsole.println("Force = [" + forc + "]");
 
         forc.add(assembler.getN());
         double strainEnergy = (desl.dot(forc)) / 2;
-        this.setStrainEnergy(strainEnergy);
         int ngl = forc.getSize();
-        System.out.println("\nStrain Energy = " + strainEnergy);
+        System.out.println("Strain Energy = " + strainEnergy);
         System.out.println("Degrees of freedom = " + ngl);
+      }
+//DO MASTER: END
+      
 
         // double strainEnergy2 = 0.0;
         // IMatrix originalDerivedShapeFunction = new IMatrix();
@@ -294,7 +320,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         // System.out.println(strainEnergyElement);
         // }
         // System.out.println("Strain Energy new = " + strainEnergy2);
-      }
+//      }
 
     } else {
 

@@ -361,7 +361,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // Updates the cycle number:
       this.cycleNumber = this.cycleNumber + 1;
 
-    } while (this.cycleNumber < 4);
+    } while (tolerance > 0.01);
 
   }
 
@@ -436,10 +436,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
       }
 
-      // IVector displacements = localAssembler.getXu();
-      // IVector forc = localAssembler.getFp();
-      // double strainEnergy = (displacements.dot(forc)) / 2;
-      // System.out.println("Strain Energy Local (XuFp) = " + strainEnergy);
+       IVector displacements = localAssembler.getXu();
+       IVector forc = localAssembler.getFp();
+       double strainEnergy = (displacements.dot(forc)) / 2;
+       System.out.println("Strain Energy Local (XuFp) = " + strainEnergy);
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -447,11 +447,14 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     
     if (this.isLins2019()) {
       double exactError = 0.0;
+      double exactRelativeErorr = 0.0;
+      
       ZZBDErrorEstimator zz_local = new ZZBDErrorEstimator();
       zz_local.setModel((GFemModel) this.globalLocalDataManager.getLocalModelsList().get(0));
       zz_local.setAsymptoticProblem(true);
       try {
-        exactError = zz_local.getExactGlobalEnergyNormErrorAsymptoticSolution();
+        exactError = zz_local.getGlobalExactEnergyNormError();
+        exactRelativeErorr = zz_local.getGlobalExactRelativeError();
         
           this.exactErrorsLocalProblem.add(exactError);
       } catch (Exception e) {
@@ -460,6 +463,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       }
 
       System.out.println("\nEXACT ERROR (LOCAL MODEL) = " + exactError);
+      System.out.println("Exact relative error (LOCAL MODEL) = " + exactRelativeErorr);
+      
+      double exactStrainEnergy = zz_local.getExactStrainEnergy();
+      System.out.println("Exact strain energy (LOCAL MODEL) = " + exactStrainEnergy);
     }
 
   }
@@ -994,7 +1001,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         this.zz_GlobalProblem.setAsymptoticProblem(true);
       }
       this.zz_GlobalProblem.calculateError();
-
+      
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -1053,9 +1060,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       if (this.isLins2019()) {
         
-       double exactError = this.zz_EnrichedGlobalProblem.getExactGlobalEnergyNormErrorAsymptoticSolution();
-        System.out.println("Exact error = " + exactError);
         this.exactErrors.add(this.zz_EnrichedGlobalProblem.getGlobalExactError());
+        
       }
 
     } catch (Exception e) {

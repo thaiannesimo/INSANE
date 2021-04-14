@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfe
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -231,7 +232,9 @@ public class GFemElement extends ParametricElement {
     matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
     matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 
+//    Displacements of the global element:
     IVector displ = new IVector(e.getStateVariables());
+    
     return (matrixB.mul(t.mul(displ)));
   }
 
@@ -1906,7 +1909,7 @@ public class GFemElement extends ParametricElement {
    *         d=1, d=2 and d=3, respectively.
    * @author Gabriela Fonseca
    */
-  public ArrayList<IVector> getShapeFunctionRecoveredStresses(double[] naturalCoordsFather, IVector cartesianCoords) {
+  public ArrayList<IVector> getShapeFunctionRecoveredStresses( double[] naturalCoordsFather, IVector cartesianCoords) {
 
     ArrayList<IVector> shapeFunctionsList = new ArrayList<IVector>(3);
 
@@ -1937,47 +1940,62 @@ public class GFemElement extends ParametricElement {
       // PU of the current node in the current gauss point:
       pU = shapeFunctionAtGaussPoint.getElement(contNode);
 
-      // Getting the branch functions:
+      // Initializing the enrichment functions:
 
       ArrayList<EnrichmentType> enrichmentArray = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
 
-      ArrayList<Double> g_xx = new ArrayList<Double>();
-      ArrayList<Double> g_yy = new ArrayList<Double>();
-      ArrayList<Double> g_xy = new ArrayList<Double>();
+      ArrayList<Double> enrichment_xx = new ArrayList<Double>();
+      ArrayList<Double> enrichment_yy = new ArrayList<Double>();
+      ArrayList<Double> enrichment_xy = new ArrayList<Double>();
 
       double g0 = 1.0;
-      g_xx.add(g0);
-      g_yy.add(g0);
-      g_xy.add(g0);
+      enrichment_xx.add(g0);
+      enrichment_yy.add(g0);
+      enrichment_xy.add(g0);
 
       if (enrichmentArray != null) {
-        for (int contEnrich = 0; contEnrich < enrichmentArray.size(); contEnrich++) {
+        for (EnrichmentType enrich : enrichmentArray) {
 
-          if (enrichmentArray.get(contEnrich) instanceof BranchFunctionsEnrichment) {
+          // Evaluating the branch functions at the integration point:
 
-            IVector gModeI = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG1(cartesianCoords, node);
-            IVector gModeII = ((BranchFunctionsEnrichment) enrichmentArray.get(contEnrich)).getG2(cartesianCoords, node);
+          if (enrich instanceof BranchFunctionsEnrichment) {
 
-            g_xx.add(gModeI.getElement(0));
-            g_xx.add(gModeII.getElement(0));
+            IVector gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+            IVector gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
-            g_yy.add(gModeI.getElement(1));
-            g_yy.add(gModeII.getElement(1));
+            enrichment_xx.add(gModeI.getElement(0));
+            enrichment_xx.add(gModeII.getElement(0));
 
-            g_xy.add(gModeI.getElement(2));
-            g_xy.add(gModeII.getElement(2));
+            enrichment_yy.add(gModeI.getElement(1));
+            enrichment_yy.add(gModeII.getElement(1));
+
+            enrichment_xy.add(gModeI.getElement(2));
+            enrichment_xy.add(gModeII.getElement(2));
+
+            // Evaluating the polynomial functions at the integration point:
+          } else if (enrich instanceof PolynomialEnrichment) {
+
+            ArrayList<Double> polynomialMultipliers = this.getPolynomialEnrichmentMultipliers(cartesianCoords, node, enrich);
+
+            for (Double polyMult : polynomialMultipliers) {
+              enrichment_xx.add(polyMult);
+              enrichment_yy.add(polyMult);
+              enrichment_xy.add(polyMult);
+            }
 
           }
         }
       }
+      // Same size:
+      int size = enrichment_xx.size();
 
-      // Storing pU*g in the shape function vectors:
+      // Storing pU*enrichments in the shape function vectors:
 
-      for (int m = 0; m < g_xx.size(); m++) { // g_xx, yy and xy have the same
-                                              // size
-        double auxShape_xx = pU * g_xx.get(m);
-        double auxShape_yy = pU * g_yy.get(m);
-        double auxShape_xy = pU * g_xy.get(m);
+      for (int m = 0; m < size; m++) {
+
+        double auxShape_xx = pU * enrichment_xx.get(m);
+        double auxShape_yy = pU * enrichment_yy.get(m);
+        double auxShape_xy = pU * enrichment_xy.get(m);
 
         shapeFunctionVector_xx.setElement(aux, auxShape_xx);
         shapeFunctionVector_yy.setElement(aux, auxShape_yy);
@@ -1994,6 +2012,46 @@ public class GFemElement extends ParametricElement {
     shapeFunctionsList.add(shapeFunctionVector_xy);
 
     return shapeFunctionsList;
+  }
+  
+  /**
+   * Returns the polynomial enrichments evaluated at the integration point.
+   * Derived from the class PolynomialEnrichment.
+   * 
+   * @author Gabriela Fonseca
+   * @param cartesianCoords The cartesian coordinates of the integration point
+   * @param node The current node
+   * @param enrich An instance of PolynomialEnrichment
+   * @return The enrichment multipliers
+   */
+  public ArrayList<Double> getPolynomialEnrichmentMultipliers(IVector cartesianCoords, Node node, EnrichmentType enrich) {
+
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+
+    double x = cartesianCoords.getElement(0);
+    double y = cartesianCoords.getElement(1);
+    double z = cartesianCoords.getElement(2);
+
+    double xi = node.getX();
+    double yi = node.getY();
+    double zi = node.getZ();
+
+    PointValues scf = node.getNodeValues(Node.SCALING_FACTOR);
+    double h = scf.getDoublePointValue(0);
+
+    ArrayList<Integer> exponents_x = ((PolynomialEnrichment) enrich).getEnrichmentParametersX();
+    ArrayList<Integer> exponents_y = ((PolynomialEnrichment) enrich).getEnrichmentParametersY();
+    ArrayList<Integer> exponents_z = ((PolynomialEnrichment) enrich).getEnrichmentParametersZ();
+
+    // Same number of exponents:
+    for (int i = 0; i < exponents_x.size(); i++) {
+
+      double mult = Math.pow(((x - xi) / h), exponents_x.get(i)) * Math.pow(((y - yi) / h), exponents_y.get(i)) * Math.pow(((z - zi) / h), exponents_z.get(i));
+
+      multipliers.add(mult);
+    }
+
+    return multipliers;
   }
 
   public String getDiscontTypeLabel() {

@@ -16,6 +16,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -27,7 +28,6 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
@@ -227,34 +227,40 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // Calculating the global error in energy norm:
 
-    double globalError = this.getGlobalEnergyNormError();
-    System.out.println("\n GLOBAL ERROR = " + globalError);
+    double globalError = this.getGlobalEstimatedEnergyNormError();
+    System.out.println("\n GLOBAL ESTIMATED ERROR = " + globalError);
     this.setGlobalEstError(globalError);
 
     if (this.asymptoticProblem) {
 
-      double exactGlobalError = this.getExactGlobalEnergyNormErrorAsymptoticSolution();
+      // Exact global error:
+      double exactGlobalError = this.getGlobalExactEnergyNormError();
       System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
       this.setGlobalExactError(exactGlobalError);
 
-      // double recovStressError =
-      // this.getRecoveredStressesErrorAysmptoticProblem(mode);
-      // System.out.println("\n GLOBAL ERROR OF THE RECOVERED STRESSES = " +
-      // recovStressError);
     }
 
-    double relativeError = this.getGlobalRelativeError();
-    System.out.println("\nRelative global error = " + relativeError);
+    // Relative error:
+    double relativeError = this.getGlobalEstimatedRelativeError();
+    System.out.println("\nRelative global error (estimated) = " + relativeError);
 
     if (this.asymptoticProblem) {
-      double exactRelativeError = this.getExactGlobalRelativeError();
-      System.out.println("\nExact Relative global error = " + exactRelativeError);
+
+      // Exact relative error:
+      double exactRelativeError = this.getGlobalExactRelativeError();
+      System.out.println("\nRelative global error (exact) = " + exactRelativeError);
+
+      // Exact strain energy:
+      double exactStrainEnergy = this.getExactStrainEnergy();
+      System.out.println("\nExact Strain Energy = " + exactStrainEnergy);
+//
+//      double aproxStrainEnergy = this.getAproximatedStrainEnergy();
+//      System.out.println("\nAprox. Strain Energy = " + aproxStrainEnergy);
     }
-    
+
     // Printing the time spent in error calculation:
     long endTime = System.currentTimeMillis();
-     System.out.printf("\nTime spent in error calculation: " + (endTime -
-     startTime) + " ms \n");
+    System.out.printf("\nTime spent in error calculation: " + (endTime - startTime) + " ms \n");
 
   }
 
@@ -299,7 +305,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    * @author Gabriela Fonseca
    */
   @Override
-  public double getGlobalEnergyNormError() throws Exception {
+  public double getGlobalEstimatedEnergyNormError() throws Exception {
 
     double globalError = 0.0;
 
@@ -313,7 +319,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Calculating the error in each element:
     for (Element element : this.getModel().getElementsList()) {
 
-      double e = this.getEnergyNormError((GFemElement) element);
+      double e = this.getElementEstimatedEnergyNormError((GFemElement) element);
 
       errorList.add(e);
 
@@ -388,7 +394,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    * @author Gabriela Fonseca
    */
   @Override
-  public double getEnergyNormError(GFemElement element) throws Exception {
+  public double getElementEstimatedEnergyNormError(GFemElement element) throws Exception {
 
     double energyError = 0.0;
 
@@ -449,12 +455,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
         // 4) Multiplying by C
 
-        IVector diffxD = new IVector(diff.getSize());
-        diffxD.mul(diff, C); // Stores the multiplication in diffxD
+        IVector cxDiff = C.mul(diff);
 
         // Computing the error in energy norm:
 
-        double tempEnergyNormError = IVector.mul(diffxD, diff);
+        double tempEnergyNormError = IVector.mul(diff, cxDiff);
 
         // Getting the integration factors
 
@@ -462,9 +467,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         double weight = degeneration.getRepresentation().getWeight();
         double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
             sonElement.getLocalCartesianNodalCoordsMatrix());
-        if (element.isRedefined()) {
-          jac = 1.0;
-        }
+//        if (element.isRedefined()) {
+//          jac = 1.0;
+//        }
         double coeff = element.getElmCoefficient();
 
         tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
@@ -488,6 +493,790 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
 
     return energyNormError;
+  }
+
+  /**
+   * Exact global error for the aysmptotic problem of Lins et al. (2019).
+   * 
+   * @author Gabriela Fonseca
+   * @throws Exception
+   */
+  public double getGlobalExactEnergyNormError() throws Exception {
+
+    double globalError = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : this.getModel().getElementsList()) {
+
+      double e = this.getElementExactEnergyNormError((GFemElement) element);
+
+      // Printing the error in each element:
+      // System.out.println(" Exact Error in element " + element.getLabel() +
+      // " = " + e);
+
+      double e2 = Math.pow(e, 2.0);
+
+      // Adding the contribution of each element
+      globalError += e2;
+
+    }
+
+    double globalErrorNorm = Math.sqrt(globalError);
+
+    return globalErrorNorm;
+  }
+
+  /**
+   * Returns the exact error in energy norm of the element. Cantilever beam:
+   * Lins et al. 2019
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getElementExactEnergyNormError(GFemElement element) throws Exception {
+
+    double energyError = 0.0;
+
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+
+      GFemElement sonElement = le.next();
+
+      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+
+      while (gns.hasNext()) { // Loop over the integration points
+
+        Degeneration degeneration = gns.next();
+
+        // Natural coordinates in localCloudElement (son):
+        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // Cartesian coordinates:
+        IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
+
+        // Natural coordinates in cloudElement (father):
+        double[] naturalCoordsFather = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+        // 1) Getting the GFEM stresses:
+
+        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon); // filho
+
+        // 2) Getting the exact stresses:
+
+        IVector exactStresses = new IVector(3);
+
+        int mode = ((GFemElement) element).getMode();
+
+        if (mode == 1) {
+          exactStresses = this.getAsymptoticSolutionMode1(naturalCoordsFather, element);
+        } else if (mode == 2) {
+          exactStresses = this.getAsymptoticSolutionMode2(naturalCoordsFather, element);
+        } else if (mode == 3) {
+          exactStresses = this.getAsymptoticSolutionMixedMode(naturalCoordsFather, element);
+        }
+
+        // 3) Subtracting Sigma* - Sigma
+
+        IVector diff = exactStresses.sub2(stresses);
+
+        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
+        IMatrix C = null;
+
+        if (analysisModel instanceof GFemPlaneStress) {
+          PlaneStress auxAnalysisModel = new PlaneStress();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        } else if (analysisModel instanceof GFemPlaneStrain) {
+
+          PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        }
+
+        // 4) Multiplying by C
+
+        IVector cxDiff = C.mul(diff);
+
+        // Computing the error in energy norm:
+
+        double tempEnergyNormError = IVector.mul(diff, cxDiff);
+
+        // Getting the integration factors
+
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+            sonElement.getLocalCartesianNodalCoordsMatrix());
+//        if (element.isRedefined()) {
+//          jac = 1.0;
+//        }
+        double coeff = element.getElmCoefficient();
+
+        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
+
+        energyError += tempEnergyNormError;
+
+      }
+
+    }
+
+    double energyNormError = Math.sqrt(energyError);
+
+    DoublePointValues aux = new DoublePointValues();
+
+    aux.addDoublePointValue(0, energyNormError);
+
+    for (ElementNode n : element.getIncidence()) {
+      n.setElementNodeValues(ElementNode.EXACT_ERROR, aux);
+    }
+
+    return energyNormError;
+  }
+
+  /**
+   * Returns the Asymptotic Solution in the gauss point. See Section 6.2 of
+   * "Efficient and Accurate Stress Recovery Procedure and A-Posteriori Error
+   * Estimator for the Stable Generalized/Extended Finite Element Method" by
+   * Lins et al. (2019).
+   * 
+   * @author Gabriela Fonseca
+   */
+  public IVector getAsymptoticSolutionMixedMode(double[] naturalCoords, GFemElement element) {
+
+    IVector modeI = this.getAsymptoticSolutionMode1(naturalCoords, element);
+    IVector modeII = this.getAsymptoticSolutionMode2(naturalCoords, element);
+
+    IVector mixedMode = new IVector(3);
+    mixedMode.add(modeI, modeII);
+
+    return mixedMode;
+  }
+
+  /**
+   * Returns the Asymptotic Solution for mode I in the gauss point. See Section
+   * 6.2 of "Efficient and Accurate Stress Recovery Procedure and A-Posteriori
+   * Error Estimator for the Stable Generalized/Extended Finite Element Method"
+   * by Lins et al. (2019).
+   * 
+   * @author Gabriela Fonseca
+   */
+  public IVector getAsymptoticSolutionMode1(double[] naturalCoords, GFemElement element) {
+
+    // Cartesian coordinates:
+    IVector cartesianCoordinates = element.getCartesianPointCoords(naturalCoords);
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoordinates);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    // Stress components for mode I:
+
+    double sigma_xx_1 = (1.0 / (4.0 * Math.sqrt(r))) * (3.0 * Math.cos(0.5 * theta) + Math.cos(2.5 * theta));
+    double sigma_yy_1 = (1.0 / (4.0 * Math.sqrt(r))) * (5.0 * Math.cos(0.5 * theta) - Math.cos(2.5 * theta));
+    double sigma_xy_1 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.sin(2.5 * theta) - Math.sin(0.5 * theta));
+
+    IVector exactStresses = new IVector(3);
+
+    exactStresses.setElement(0, sigma_xx_1);
+    exactStresses.setElement(1, sigma_yy_1);
+    exactStresses.setElement(2, sigma_xy_1);
+
+    return exactStresses;
+  }
+
+  /**
+   * Returns the Asymptotic Solution for mode II in the gauss point. See Section
+   * 6.2 of "Efficient and Accurate Stress Recovery Procedure and A-Posteriori
+   * Error Estimator for the Stable Generalized/Extended Finite Element Method"
+   * by Lins et al. (2019).
+   * 
+   * @author Gabriela Fonseca
+   */
+  public IVector getAsymptoticSolutionMode2(double[] naturalCoords, GFemElement element) {
+
+    // Cartesian coordinates:
+    IVector cartesianCoordinates = element.getCartesianPointCoords(naturalCoords);
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoordinates);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    // Stress components for mode II:
+
+    double sigma_xx_2 = (-1.0 / (4.0 * Math.sqrt(r))) * (7.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
+    double sigma_yy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (-1.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
+    double sigma_xy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.cos(2.5 * theta) + 3.0 * Math.cos(0.5 * theta));
+
+    IVector exactStresses = new IVector(3);
+
+    exactStresses.setElement(0, sigma_xx_2);
+    exactStresses.setElement(1, sigma_yy_2);
+    exactStresses.setElement(2, sigma_xy_2);
+
+    return exactStresses;
+  }
+
+  /**
+   * Returns the global estimated relative error.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getGlobalEstimatedRelativeError() {
+
+    double solutionEnergyNorm = 0.0;
+
+    double errorEnergyNorm = 0.0;
+    try {
+      solutionEnergyNorm = this.getGlobalAproxSolutionEnergyNorm();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    try {
+      errorEnergyNorm = this.getGlobalEstimatedEnergyNormError();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    double aux = Math.pow(solutionEnergyNorm, 2.0) + Math.pow(errorEnergyNorm, 2.0);
+    aux = Math.sqrt(aux);
+
+    double relativeError = errorEnergyNorm / aux;
+
+    return relativeError;
+  }
+
+  /**
+   * Returns the global relative error.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getGlobalExactRelativeError() {
+
+    double exactSolutionEnergyNorm = 0.0;
+    double aproxSolutionEnergyNorm = 0.0;
+    double exactErrorEnergyNorm = 0.0;
+
+    try {
+      exactSolutionEnergyNorm = this.getGlobalExactSolutionEnergyNorm();
+      System.out.println("Norma da soluÁ„o exata = " + exactSolutionEnergyNorm);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    try {
+      exactErrorEnergyNorm = this.getGlobalExactEnergyNormError();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    try {
+      aproxSolutionEnergyNorm = this.getGlobalAproxSolutionEnergyNorm();
+      System.out.println("Norma energia da soluÁ„o aproximada = " + aproxSolutionEnergyNorm);
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+
+//    double aux = Math.pow(aproxSolutionEnergyNorm, 2.0) + Math.pow(exactErrorEnergyNorm, 2.0);
+//    aux = Math.sqrt(aux);
+//    System.out.println("Norma energia exata da soluÁ„o");
+//    System.out.println("Calculo direto = " + exactSolutionEnergyNorm);
+//    System.out.println("Somando erro = " + aux);
+
+    double relativeError = exactErrorEnergyNorm / exactSolutionEnergyNorm;
+
+    return relativeError;
+  }
+
+  /**
+   * Returns the energy norm of the approximated solution.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getGlobalAproxSolutionEnergyNorm() throws Exception {
+
+    double globalEnergyNorm = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : this.getModel().getElementsList()) {
+
+      double e = this.getElementAproxSolutionEnergyNorm((GFemElement) element);
+
+      double e2 = Math.pow(e, 2.0);
+
+      // Adding the contribution of each element
+      globalEnergyNorm += e2;
+
+    }
+
+    // Error norm:
+    double globalErrorNorm = Math.sqrt(globalEnergyNorm);
+
+    return globalErrorNorm;
+  }
+
+  /**
+   * Returns the energy norm of the approximated solution of the desired
+   * element.
+   * 
+   * @author Gabriela Fonseca
+   */
+
+  public double getElementAproxSolutionEnergyNorm(GFemElement element) throws Exception {
+
+    double energyNorm_aux = 0.0;
+
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+
+      GFemElement sonElement = le.next();
+
+      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+
+      while (gns.hasNext()) { // Loop over the integration points
+
+        Degeneration degeneration = gns.next();
+
+        // Natural coordinates in localCloudElement (son):
+        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // 1) Getting the GFEM stresses:
+        // The local element must call this method, with its natural
+        // coordinates.
+        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
+
+        // 3) Getting the C matrix (Compliance matrix: {strains} = [C]
+        // {Stresses})
+        IMatrix C = null;
+
+        if (analysisModel instanceof GFemPlaneStress) {
+          PlaneStress auxAnalysisModel = new PlaneStress();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        } else if (analysisModel instanceof GFemPlaneStrain) {
+
+          PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        }
+
+        // 4) Multiplying by C
+
+        IVector cxSigma = C.mul(stresses);
+
+        // Computing the energy norm:
+
+        double tempEnergyNorm = IVector.mul(stresses, cxSigma);
+
+        // Getting the integration factors
+
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+            sonElement.getLocalCartesianNodalCoordsMatrix());
+//        if (element.isRedefined()) {
+//          jac = 1.0;
+//        }
+        double coeff = element.getElmCoefficient();
+
+        tempEnergyNorm = tempEnergyNorm * weight * jac * integrationFactor * coeff;
+
+        energyNorm_aux += tempEnergyNorm;
+
+      }
+
+    }
+
+    double energyNorm = Math.sqrt(energyNorm_aux);
+
+    return energyNorm;
+  }
+
+  /**
+   * Returns the energy norm of the approximated solution.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getGlobalExactSolutionEnergyNorm() throws Exception {
+
+    double globalEnergyNorm = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : this.getModel().getElementsList()) {
+
+      double e = this.getElementExactSolutionEnergyNorm((GFemElement) element);
+
+      double e2 = Math.pow(e, 2.0);
+
+      // Adding the contribution of each element
+      globalEnergyNorm += e2;
+
+    }
+
+    // Error norm:
+    double globalErrorNorm = Math.sqrt(globalEnergyNorm);
+
+    return globalErrorNorm;
+  }
+
+  /**
+   * Returns the energy norm of the approximated solution of the desired
+   * element.
+   * 
+   * @author Gabriela Fonseca
+   */
+
+  public double getElementExactSolutionEnergyNorm(GFemElement element) {
+
+    double energyError = 0.0;
+
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+
+      GFemElement sonElement = le.next();
+
+      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+
+      while (gns.hasNext()) { // Loop over the integration points
+
+        Degeneration degeneration = gns.next();
+
+        // Natural coordinates in localCloudElement (son):
+        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // Cartesian coordinates:
+        IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
+
+        // Natural coordinates in cloudElement (father):
+        double[] naturalCoordsFather = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+
+        // 2) Getting the exact stresses:
+
+        IVector exactStresses = new IVector(3);
+
+        int mode = ((GFemElement) element).getMode();
+
+        if (mode == 1) {
+          exactStresses = this.getAsymptoticSolutionMode1(naturalCoordsFather, element);
+        } else if (mode == 2) {
+          exactStresses = this.getAsymptoticSolutionMode2(naturalCoordsFather, element);
+        } else if (mode == 3) {
+          exactStresses = this.getAsymptoticSolutionMixedMode(naturalCoordsFather, element);
+        }
+
+        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
+        IMatrix C = null;
+
+        if (analysisModel instanceof GFemPlaneStress) {
+          PlaneStress auxAnalysisModel = new PlaneStress();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        } else if (analysisModel instanceof GFemPlaneStrain) {
+
+          PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        }
+
+        // 4) Multiplying by C
+
+        IVector cxStresses = C.mul(exactStresses);
+
+        // Computing the error in energy norm:
+
+        double tempEnergyNormError = IVector.mul(exactStresses, cxStresses);
+
+        // Getting the integration factors
+
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+            sonElement.getLocalCartesianNodalCoordsMatrix());
+//        if (element.isRedefined()) {
+//          jac = 1.0;
+//        }
+        double coeff = element.getElmCoefficient();
+
+        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
+
+        energyError += tempEnergyNormError;
+
+      }
+
+    }
+
+    double energyNormError = Math.sqrt(energyError);
+
+    return energyNormError;
+  }
+
+  /**
+   * Returns the exact strain energy of this model.
+   * 
+   * @author Gabriela Fonseca
+   * @return
+   */
+  public double getExactStrainEnergy() {
+
+    double strainEnergy = 0.0;
+
+    for (int i = 0; i < this.getModel().getElementsList().size(); i++) {
+
+      Element element = this.getModel().getElementsList().get(i);
+
+      GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+      IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+      ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+      while (le.hasNext()) {
+
+        GFemElement sonElement = le.next();
+
+        ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+
+        while (gns.hasNext()) { // Loop over the integration points
+
+          Degeneration degeneration = gns.next();
+
+          // Natural coordinates in localCloudElement (son):
+          double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+          // Cartesian coordinates:
+          IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
+
+          // Natural coordinates in cloudElement (father):
+          double[] naturalCoordsFather = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+
+          // 2) Getting the exact stresses:
+
+          IVector exactStresses = new IVector(3);
+
+          int mode = ((GFemElement) element).getMode();
+
+          if (mode == 1) {
+            exactStresses = this.getAsymptoticSolutionMode1(naturalCoordsFather, (GFemElement) element);
+          } else if (mode == 2) {
+            exactStresses = this.getAsymptoticSolutionMode2(naturalCoordsFather, (GFemElement) element);
+          } else if (mode == 3) {
+            exactStresses = this.getAsymptoticSolutionMixedMode(naturalCoordsFather, (GFemElement) element);
+          }
+
+          // 3) Getting the C matrix (Compliance matrix: {strain} = [C]
+          // {Stress})
+          IMatrix C = null;
+
+          if (analysisModel instanceof GFemPlaneStress) {
+            PlaneStress auxAnalysisModel = new PlaneStress();
+
+            C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+          } else if (analysisModel instanceof GFemPlaneStrain) {
+
+            PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+            C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+          }
+
+          // 4) Multiplying by C
+
+          IVector cxStresses = C.mul(exactStresses);
+
+          // Computing the error in energy norm:
+
+          double strainEnergy_temp = IVector.mul(exactStresses, cxStresses);
+
+          // Getting the integration factors
+
+          double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+          double weight = degeneration.getRepresentation().getWeight();
+          double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+              sonElement.getLocalCartesianNodalCoordsMatrix());
+//          if (element.isRedefined()) {
+//            jac = 1.0;
+//          }
+          double coeff = element.getElmCoefficient();
+
+          double strainEnergy_temp2 = 0.5 * strainEnergy_temp * weight * jac * integrationFactor * coeff;
+
+          strainEnergy += strainEnergy_temp2;
+
+        }
+
+      }
+    }
+
+    return strainEnergy;
+  }
+
+  public double getAproximatedStrainEnergy() {
+//     C·lculo igual ao da norma: sigmaCsigma
+     double globalEnergyNorm = 0.0;
+    
+     // Calculating the error in each element:
+     for (Element element : this.getModel().getElementsList()) {
+    
+    
+     GFemAnalysisModel analysisModel = (GFemAnalysisModel)
+     element.getAnalysisModel();
+    
+     IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+    
+     ListIterator<GFemElement> le = ((ArrayList<GFemElement>)
+     element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+     while (le.hasNext()) {
+    
+     GFemElement sonElement = le.next();
+    
+     ListIterator<Degeneration> gns =
+     sonElement.getDegenerations().listIterator();
+    
+     while (gns.hasNext()) { // Loop over the integration points
+    
+     Degeneration degeneration = gns.next();
+    
+     // Natural coordinates in localCloudElement (son):
+     double[] naturalCoordsSon =
+     degeneration.getRepresentation().getNaturalcoords().toDouble();
+    
+     // 1) Getting the GFEM stresses:
+     // The local element must call this method, with its natural
+     // coordinates.
+     IVector stresses=null;;
+     try {
+     stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
+     } catch (Exception e) {
+     // TODO Auto-generated catch block
+     e.printStackTrace();
+     }
+    
+     // 3) Getting the C matrix (Compliance matrix: {strains} = [C]
+     // {Stresses})
+     IMatrix C = null;
+    
+     if (analysisModel instanceof GFemPlaneStress) {
+     PlaneStress auxAnalysisModel = new PlaneStress();
+    
+     C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+    
+     } else if (analysisModel instanceof GFemPlaneStrain) {
+    
+     PlaneStrain auxAnalysisModel = new PlaneStrain();
+    
+     C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+    
+     }
+    
+     // 4) Multiplying by C
+    
+     IVector cxSigma = C.mul(stresses);
+    
+     // Computing the energy norm:
+    
+     double tempEnergyNorm = IVector.mul(stresses, cxSigma);
+    
+     // Getting the integration factors
+    
+     double integrationFactor = analysisModel.getIntegrationFactor(null, cN,
+     degeneration.getGeometricProperties());
+     double weight = degeneration.getRepresentation().getWeight();
+     double jac =
+     analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon,
+     sonElement.getLocalCartesianNodalCoordsMatrix()),
+     sonElement.getLocalCartesianNodalCoordsMatrix());
+    // if (element.isRedefined()) {
+    // jac = 1.0;
+    // }
+     double coeff = element.getElmCoefficient();
+    
+     tempEnergyNorm = 0.5*tempEnergyNorm * weight * jac * integrationFactor *
+     coeff;
+    
+     globalEnergyNorm += tempEnergyNorm;
+    
+     }
+    
+     }
+    
+    
+     }
+    
+     // Error norm:
+    
+     return globalEnergyNorm;
+
+//    // c·lculo Thaianne
+//    double strainEnergy2 = 0.0;
+//    IMatrix originalDerivedShapeFunction = new IMatrix();
+//    for (int i = 0; i < this.getModel().getElementsList().size(); i++) {
+//      Element aux = this.getModel().getElementsList().get(i);
+//      ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+//      GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
+//      IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
+//      EnrichedShape shape = (EnrichedShape) aux.getShape();
+//      double strainEnergyElement = 0;
+//      while (gns.hasNext()) {
+//        Degeneration degeneration = gns.next();
+//        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+//        originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+//        double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+//        double weight = degeneration.getRepresentation().getWeight();
+//        double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+//        double coeff = aux.getElmCoefficient();
+//        IVector stresses = null;
+//        try {
+//          stresses = aux.getPointDualInternalVariables(naturalCoords);
+//        } catch (Exception e) {
+//          // TODO Auto-generated catch block
+//          e.printStackTrace();
+//        }
+//        IVector strains = aux.getPointInternalVariables(naturalCoords);
+//        double u = stresses.getElement(0) * strains.getElement(0) + stresses.getElement(1) * strains.getElement(1) + stresses.getElement(2) * strains.getElement(2);
+//        u = u * 0.5 * jac * weight * coeff * integrationFactor;
+//        strainEnergy2 += u;
+//        strainEnergyElement += u;
+//      }
+//      // System.out.println(strainEnergyElement);
+//    }
+//    //// System.out.println("Strain Energy new = " + strainEnergy2);
+//
+//    return strainEnergy2;
   }
 
   /**
@@ -721,9 +1510,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
               double jac = localCloudElement.getAnalysisModel().getJacobianTransformation(
                   localCloudElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, localCloudElement.getLocalCartesianNodalCoordsMatrix()),
                   localCloudElement.getLocalCartesianNodalCoordsMatrix());
-              if (localCloudElement.isRedefined()) {
-                jac = 1.0;
-              }
+//              if (localCloudElement.isRedefined()) {
+//                jac = 1.0;
+//              }
               double coeff = localCloudElement.getElmCoefficient();
 
               a_xx = a_xx * weight * jac * integrationFactor * coeff;
@@ -878,9 +1667,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
             double jac = localCloudElement.getAnalysisModel().getJacobianTransformation(
                 localCloudElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, localCloudElement.getLocalCartesianNodalCoordsMatrix()),
                 localCloudElement.getLocalCartesianNodalCoordsMatrix());
-            if (localCloudElement.isRedefined()) {
-              jac = 1.0;
-            }
+//            if (localCloudElement.isRedefined()) {
+//              jac = 1.0;
+//            }
             double coeff = localCloudElement.getElmCoefficient();
 
             f_xx = f_xx * weight * jac * integrationFactor * coeff;
@@ -1270,7 +2059,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
 
     if (polyEnr) {
-      System.out.println("Enriching with polynomials...");
+      System.out.println("\nEnriching with polynomials...");
     }
   }
 
@@ -1478,6 +2267,100 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     return cloud;
   }
 
+  /**
+   * Returns the polar coordinates of the point. See Appendix A of the phd
+   * thesis of Rafael Marques Lins.
+   * 
+   * @author Gabriela Fonseca
+   * @param cartesianCoordinates vector in global cartesian coordinates
+   */
+  public ArrayList<Double> getPolarCoordinates(IVector cartesianCoordinates) {
+
+    double theta0 = 0.0;
+    double XcrackTip = 0.5;
+    double YcrackTip = 0.5;
+
+    if (this.enrichedGlobalProblem) {
+
+      CrackErrorEstimation crackEnrichedGlP = model.getCrackErrorEstimation().get(0);
+
+      theta0 = crackEnrichedGlP.getLastTheta0();
+      XcrackTip = crackEnrichedGlP.getLastPoint().getX();
+      YcrackTip = crackEnrichedGlP.getLastPoint().getY();
+
+    } else {
+
+      NewLefmCrackGrowthByGfem crack = this.getModel().getDiscontinuitiesNewLefmCrack().get(0);
+
+      theta0 = crack.getLastTheta0();
+      XcrackTip = crack.getLastPoint().getX();
+      YcrackTip = crack.getLastPoint().getY();
+    }
+
+    double Xp = cartesianCoordinates.getElement(0);
+    double Yp = cartesianCoordinates.getElement(1);
+
+    double cosTheta0 = Math.cos(theta0);
+    double sinTheta0 = Math.sin(theta0);
+
+    // 1) Local coordinates x and y from global coordinates X and Y:
+
+    double xp = (Xp - XcrackTip) * cosTheta0 + (Yp - YcrackTip) * sinTheta0;
+    double yp = -(Xp - XcrackTip) * sinTheta0 + (Yp - YcrackTip) * cosTheta0;
+
+    // 2) Polar coordinates r and theta from local coordinates x and y:
+
+    double r = Math.sqrt(Math.pow(xp, 2.0) + Math.pow(yp, 2.0));
+
+    double theta;
+
+    if (Math.abs(xp) < 1E-6) {
+      theta = 0.0;
+    } else {
+
+      theta = Math.acos(xp / r);
+
+    }
+
+    // Correcting theta in the 3rd and 4th quadrants:
+
+    if (xp < 0 & yp < 0) { // 3rd quadrant
+
+      theta = 2.0 * Math.PI - theta;
+
+    } else if (xp > 0 & yp < 0) { // 4th quadrant
+
+      theta = 2.0 * Math.PI - theta;
+
+    } else if (Math.abs(xp) < 1E-9 & yp < 0) {
+
+      theta = 3.0 * Math.PI / 2.0;
+    }
+
+    // Storing r and theta
+    ArrayList<Double> polarCoords = new ArrayList<Double>();
+    polarCoords.add(r);
+    polarCoords.add(theta);
+
+    return polarCoords;
+  }
+
+  /**
+   * Returns the sorted error list (ascending order)
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Double> getSortedErrorList(ArrayList<Double> errorList) {
+    ArrayList<Double> sortedErrorList = new ArrayList<Double>();
+
+    for (double aux : errorList) {
+      sortedErrorList.add(aux);
+    }
+    Collections.sort(sortedErrorList);
+
+    return sortedErrorList;
+  }
+
   // END METHODS
 
   // BEGIN METHODS FROM SUPERCLASS
@@ -1593,1047 +2476,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void setFd_xx(IVector fd_xx) {
     this.fd_xx = fd_xx;
   }
-  // END GETTERS AND SETTERS
-
-  /**
-   * Returns the exact error in energy norm of the element. Cantilever beam:
-   * Lins et al. 2019
-   * 
-   * @author Gabriela Fonseca
-   */
-  public double getExactEnergyNormErrorCantileverBeam(GFemElement element) throws Exception {
-
-    double energyError = 0.0;
-
-    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
-
-    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-
-    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    while (le.hasNext()) {
-
-      GFemElement sonElement = le.next();
-
-      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
-
-      while (gns.hasNext()) { // Loop over the integration points
-
-        Degeneration degeneration = gns.next();
-
-        // Natural coordinates in localCloudElement (son):
-        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
-
-        // Cartesian coordinates:
-        IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
-
-        // 1) Getting the GFEM stresses:
-
-        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon); // filho
-
-        // 2) Getting the exact stresses:
-
-        // Corrigindo o eixo y para a equa√ß√£o das tens√µes:
-        double x = cartesianCoords.getElement(0);
-        double y = cartesianCoords.getElement(1) - 0.5;
-
-        double sigma_xx = 12.0 * x * y;
-        double sigma_yy = 0.0;
-        double sigma_xy = 1.5 - 6 * y * y;
-
-        IVector exactStresses = new IVector(3);
-        exactStresses.setElement(0, sigma_xx);
-        exactStresses.setElement(1, sigma_yy);
-        exactStresses.setElement(2, sigma_xy);
-
-        // 3) Subtracting Sigma* - Sigma
-
-        IVector diff = exactStresses.sub2(stresses);
-
-        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
-        IMatrix C = null;
-
-        if (analysisModel instanceof GFemPlaneStress) {
-          PlaneStress auxAnalysisModel = new PlaneStress();
-
-          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-
-        } else if (analysisModel instanceof GFemPlaneStrain) {
-
-          PlaneStrain auxAnalysisModel = new PlaneStrain();
-
-          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-
-        }
-
-        // 4) Multiplying by C
-
-        IVector diffxD = new IVector(diff.getSize());
-        diffxD.mul(diff, C); // Stores the multiplication in diffxD
-
-        // Computing the error in energy norm:
-
-        double tempEnergyNormError = IVector.mul(diffxD, diff);
-
-        // Getting the integration factors
-
-        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
-        double weight = degeneration.getRepresentation().getWeight();
-        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
-            sonElement.getLocalCartesianNodalCoordsMatrix());
-        if (element.isRedefined()) {
-          jac = 1.0;
-        }
-        double coeff = element.getElmCoefficient();
-
-        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
-
-        energyError += tempEnergyNormError;
-
-      }
-
-    }
-
-    double energyNormError = Math.sqrt(energyError);
-
-    return energyNormError;
-  }
-
-  /**
-   * Exact global error for the cantilever beam.
-   * 
-   * @throws Exception
-   */
-  public double getExactGlobalEnergyNormErrorCantileverBeam() throws Exception {
-
-    double globalError = 0.0;
-
-    // Calculating the error in each element:
-    for (Element element : this.getModel().getElementsList()) {
-
-      double e = this.getExactEnergyNormErrorCantileverBeam((GFemElement) element);
-
-      // Printing the error in each element:
-      // System.out.println("\n Exact Error in element " + element.getLabel() +
-      // " = " + e);
-
-      double e2 = Math.pow(e, 2.0);
-
-      // Adding the contribution of each element
-      globalError += e2;
-
-    }
-
-    double globalErrorNorm = Math.sqrt(globalError);
-
-    return globalErrorNorm;
-  }
-
-  /**
-   * Returns the exact error of the recovered stresses.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public double getRecoveredStressesErrorCantileverBeam(GFemElement element) throws Exception {
-
-    double energyError = 0.0;
-
-    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
-
-    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-
-    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    while (le.hasNext()) {
-
-      GFemElement sonElement = le.next();
-
-      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
-
-      while (gns.hasNext()) { // Loop over the integration points
-
-        Degeneration degeneration = gns.next();
-
-        // Natural coordinates in localCloudElement (son):
-        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
-
-        // Cartesian coordinates:
-        IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
-
-        // Natural coordinates in cloudElement (father):
-        double[] naturalCoordsFather = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
-
-        // 2) Getting the recovered stresses:
-
-        IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(element, naturalCoordsFather, cartesianCoords);
-
-        // 2) Getting the exact stresses:
-
-        // Corrigindo o eixo y para a equa√ß√£o das tens√µes:
-        double x = cartesianCoords.getElement(0);
-        double y = cartesianCoords.getElement(1) - 0.5;
-
-        double sigma_xx = 12.0 * x * y;
-        double sigma_yy = 0.0;
-        double sigma_xy = 1.5 - 6 * y * y;
-
-        IVector exactStresses = new IVector(3);
-        exactStresses.setElement(0, sigma_xx);
-        exactStresses.setElement(1, sigma_yy);
-        exactStresses.setElement(2, sigma_xy);
-
-        // 3) Subtracting Sigma* - Sigma
-
-        IVector diff = exactStresses.sub2(recoveredStresses);
-
-        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
-        IMatrix C = null;
-
-        if (analysisModel instanceof GFemPlaneStress) {
-          PlaneStress auxAnalysisModel = new PlaneStress();
-
-          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-
-        } else if (analysisModel instanceof GFemPlaneStrain) {
-
-          PlaneStrain auxAnalysisModel = new PlaneStrain();
-
-          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-
-        }
-
-        // 4) Multiplying by C
-
-        IVector diffxD = new IVector(diff.getSize());
-        diffxD.mul(diff, C); // Stores the multiplication in diffxD
-
-        // Computing the error in energy norm:
-
-        double tempEnergyNormError = IVector.mul(diffxD, diff);
-
-        // Getting the integration factors
-
-        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
-        double weight = degeneration.getRepresentation().getWeight();
-        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
-            sonElement.getLocalCartesianNodalCoordsMatrix());
-        if (element.isRedefined()) {
-          jac = 1.0;
-        }
-        double coeff = element.getElmCoefficient();
-
-        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
-
-        energyError += tempEnergyNormError;
-
-      }
-
-    }
-
-    double energyNormError = Math.sqrt(energyError);
-
-    return energyNormError;
-  }
-
-  /**
-   * Global error of the recovered stresses. See Lins et al (2019).
-   */
-  public double getRecoveredStressesErrorCantileverBeam() throws Exception {
-
-    double globalError = 0.0;
-
-    // Calculating the error in each element:
-    for (Element element : this.getModel().getElementsList()) {
-
-      double e = this.getRecoveredStressesErrorCantileverBeam((GFemElement) element);
-
-      // Printing the error in each element:
-      // System.out.println("\n Exact Error in element " + element.getLabel() +
-      // " = " + e);
-
-      double e2 = Math.pow(e, 2.0);
-
-      // Adding the contribution of each element
-      globalError += e2;
-
-    }
-
-    double globalErrorNorm = Math.sqrt(globalError);
-
-    // Printing the global error
-    System.out.println("\n GLOBAL ERROR OF THE RECOVERED STRESSES  = " + globalErrorNorm);
-
-    return globalErrorNorm;
-  }
-
-  /**
-   * Returns the exact error in energy norm of the element. Cantilever beam:
-   * Lins et al. 2019
-   * 
-   * @author Gabriela Fonseca
-   */
-  public double getExactEnergyNormErrorAsymptoticSolution(GFemElement element) throws Exception {
-
-    double energyError = 0.0;
-
-    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
-
-    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-
-    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    while (le.hasNext()) {
-
-      GFemElement sonElement = le.next();
-
-      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
-
-      while (gns.hasNext()) { // Loop over the integration points
-
-        Degeneration degeneration = gns.next();
-
-        // Natural coordinates in localCloudElement (son):
-        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
-
-        // 1) Getting the GFEM stresses:
-
-        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon); // filho
-
-        // 2) Getting the exact stresses:
-
-        IVector exactStresses = new IVector(3);
-
-        int mode = ((GFemElement) element).getMode();
-
-        if (mode == 1) {
-          exactStresses = this.getAsymptoticSolutionMode1(naturalCoordsSon, sonElement);
-        } else if (mode == 2) {
-          exactStresses = this.getAsymptoticSolutionMode2(naturalCoordsSon, sonElement);
-        } else if (mode == 3) {
-          exactStresses = this.getAsymptoticSolutionMixedMode(naturalCoordsSon, sonElement);
-        }
-
-        // 3) Subtracting Sigma* - Sigma
-
-        IVector diff = exactStresses.sub2(stresses);
-
-        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
-        IMatrix C = null;
-
-        if (analysisModel instanceof GFemPlaneStress) {
-          PlaneStress auxAnalysisModel = new PlaneStress();
-
-          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-
-        } else if (analysisModel instanceof GFemPlaneStrain) {
-
-          PlaneStrain auxAnalysisModel = new PlaneStrain();
-
-          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-
-        }
-
-        // 4) Multiplying by C
-
-        IVector diffxD = new IVector(diff.getSize());
-        diffxD.mul(diff, C); // Stores the multiplication in diffxD
-
-        // Computing the error in energy norm:
-
-        double tempEnergyNormError = IVector.mul(diffxD, diff);
-
-        // Getting the integration factors
-
-        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
-        double weight = degeneration.getRepresentation().getWeight();
-        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
-            sonElement.getLocalCartesianNodalCoordsMatrix());
-        if (element.isRedefined()) {
-          jac = 1.0;
-        }
-        double coeff = element.getElmCoefficient();
-
-        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
-
-        energyError += tempEnergyNormError;
-
-      }
-
-    }
-
-    double energyNormError = Math.sqrt(energyError);
-
-    DoublePointValues aux = new DoublePointValues();
-
-    aux.addDoublePointValue(0, energyNormError);
-
-    for (ElementNode n : element.getIncidence()) {
-      n.setElementNodeValues(ElementNode.EXACT_ERROR, aux);
-    }
-
-    return energyNormError;
-  }
-
-  /**
-   * Returns the Asymptotic Solution in the gauss point. See Section 6.2 of
-   * "Efficient and Accurate Stress Recovery Procedure and A-Posteriori Error
-   * Estimator for the Stable Generalized/Extended Finite Element Method" by
-   * Lins et al. (2019).
-   * 
-   * @author Gabriela Fonseca
-   */
-  public IVector getAsymptoticSolutionMixedMode(double[] naturalCoords, GFemElement element) {
-
-    IVector modeI = this.getAsymptoticSolutionMode1(naturalCoords, element);
-    IVector modeII = this.getAsymptoticSolutionMode2(naturalCoords, element);
-
-    IVector mixedMode = new IVector(3);
-    mixedMode.add(modeI, modeII);
-
-    return mixedMode;
-  }
-
-  /**
-   * Returns the Asymptotic Solution for mode I in the gauss point. See Section
-   * 6.2 of "Efficient and Accurate Stress Recovery Procedure and A-Posteriori
-   * Error Estimator for the Stable Generalized/Extended Finite Element Method"
-   * by Lins et al. (2019).
-   * 
-   * @author Gabriela Fonseca
-   */
-  public IVector getAsymptoticSolutionMode1(double[] naturalCoords, GFemElement element) {
-
-    // Cartesian coordinates:
-    IVector cartesianCoordinates = element.getCartesianPointCoords(naturalCoords);
-
-    // Polar coordinates:
-    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoordinates);
-
-    double r = polarCoordinates.get(0);
-
-    double theta = polarCoordinates.get(1);
-
-    if (theta > Math.PI) {
-      theta = theta - 2.0 * Math.PI;
-    } else if (theta < -Math.PI) {
-      theta = theta + 2.0 * Math.PI;
-    }
-
-    // Stress components for mode I:
-
-    double sigma_xx_1 = (1.0 / (4.0 * Math.sqrt(r))) * (3.0 * Math.cos(0.5 * theta) + Math.cos(2.5 * theta));
-    double sigma_yy_1 = (1.0 / (4.0 * Math.sqrt(r))) * (5.0 * Math.cos(0.5 * theta) - Math.cos(2.5 * theta));
-    double sigma_xy_1 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.sin(2.5 * theta) - Math.sin(0.5 * theta));
-
-    IVector exactStresses = new IVector(3);
-
-    exactStresses.setElement(0, sigma_xx_1);
-    exactStresses.setElement(1, sigma_yy_1);
-    exactStresses.setElement(2, sigma_xy_1);
-
-    return exactStresses;
-  }
-
-  /**
-   * Returns the Asymptotic Solution for mode II in the gauss point. See Section
-   * 6.2 of "Efficient and Accurate Stress Recovery Procedure and A-Posteriori
-   * Error Estimator for the Stable Generalized/Extended Finite Element Method"
-   * by Lins et al. (2019).
-   * 
-   * @author Gabriela Fonseca
-   */
-  public IVector getAsymptoticSolutionMode2(double[] naturalCoords, GFemElement element) {
-
-    // Cartesian coordinates:
-    IVector cartesianCoordinates = element.getCartesianPointCoords(naturalCoords);
-
-    // Polar coordinates:
-    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoordinates);
-
-    double r = polarCoordinates.get(0);
-
-    double theta = polarCoordinates.get(1);
-
-    if (theta > Math.PI) {
-      theta = theta - 2.0 * Math.PI;
-    } else if (theta < -Math.PI) {
-      theta = theta + 2.0 * Math.PI;
-    }
-
-    // Stress components for mode II:
-
-    double sigma_xx_2 = (-1.0 / (4.0 * Math.sqrt(r))) * (7.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
-    double sigma_yy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (-1.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
-    double sigma_xy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.cos(2.5 * theta) + 3.0 * Math.cos(0.5 * theta));
-
-    IVector exactStresses = new IVector(3);
-
-    exactStresses.setElement(0, sigma_xx_2);
-    exactStresses.setElement(1, sigma_yy_2);
-    exactStresses.setElement(2, sigma_xy_2);
-
-    return exactStresses;
-  }
-
-  /**
-   * Returns the polar coordinates of the point. See Appendix A of the phd
-   * thesis of Rafael Marques Lins.
-   * 
-   * @author Gabriela Fonseca
-   * @param cartesianCoordinates vector in global cartesian coordinates
-   */
-  public ArrayList<Double> getPolarCoordinates(IVector cartesianCoordinates) {
-
-    double theta0 = 0.0;
-    double XcrackTip = 0.5;
-    double YcrackTip = 0.5;
-
-    if (this.enrichedGlobalProblem) {
-
-      CrackErrorEstimation crackEnrichedGlP = model.getCrackErrorEstimation().get(0);
-
-      theta0 = crackEnrichedGlP.getLastTheta0();
-      XcrackTip = crackEnrichedGlP.getLastPoint().getX();
-      YcrackTip = crackEnrichedGlP.getLastPoint().getY();
-
-    } else {
-
-      NewLefmCrackGrowthByGfem crack = this.getModel().getDiscontinuitiesNewLefmCrack().get(0);
-
-      theta0 = crack.getLastTheta0();
-      XcrackTip = crack.getLastPoint().getX();
-      YcrackTip = crack.getLastPoint().getY();
-    }
-
-    double Xp = cartesianCoordinates.getElement(0);
-    double Yp = cartesianCoordinates.getElement(1);
-
-    double cosTheta0 = Math.cos(theta0);
-    double sinTheta0 = Math.sin(theta0);
-
-    // 1) Local coordinates x and y from global coordinates X and Y:
-
-    double xp = (Xp - XcrackTip) * cosTheta0 + (Yp - YcrackTip) * sinTheta0;
-    double yp = -(Xp - XcrackTip) * sinTheta0 + (Yp - YcrackTip) * cosTheta0;
-
-    // 2) Polar coordinates r and theta from local coordinates x and y:
-
-    double r = Math.sqrt(Math.pow(xp, 2.0) + Math.pow(yp, 2.0));
-
-    double theta;
-
-    if (Math.abs(xp) < 1E-6) {
-      theta = 0.0;
-    } else {
-
-      theta = Math.acos(xp / r);
-
-    }
-
-    // Correcting theta in the 3rd and 4th quadrants:
-
-    if (xp < 0 & yp < 0) { // 3rd quadrant
-
-      theta = 2.0 * Math.PI - theta;
-
-    } else if (xp > 0 & yp < 0) { // 4th quadrant
-
-      theta = 2.0 * Math.PI - theta;
-
-    } else if (Math.abs(xp) < 1E-9 & yp < 0) {
-
-      theta = 3.0 * Math.PI / 2.0;
-    }
-
-    // Storing r and theta
-    ArrayList<Double> polarCoords = new ArrayList<Double>();
-    polarCoords.add(r);
-    polarCoords.add(theta);
-
-    return polarCoords;
-  }
-
-  /**
-   * Exact global error for the aysmptotic problem of Lins et al. (2019).
-   * 
-   * @author Gabriela Fonseca
-   * @throws Exception
-   */
-  public double getExactGlobalEnergyNormErrorAsymptoticSolution() throws Exception {
-
-    double globalError = 0.0;
-
-    // Calculating the error in each element:
-    for (Element element : this.getModel().getElementsList()) {
-
-      double e = this.getExactEnergyNormErrorAsymptoticSolution((GFemElement) element);
-
-      // Printing the error in each element:
-      // System.out.println(" Exact Error in element " + element.getLabel() +
-      // " = " + e);
-
-      double e2 = Math.pow(e, 2.0);
-
-      // Adding the contribution of each element
-      globalError += e2;
-
-    }
-
-    double globalErrorNorm = Math.sqrt(globalError);
-
-    return globalErrorNorm;
-  }
-
-  /**
-   * Returns the exact error of the recovered stresses for the asymptotic
-   * problem of Lins et al. (2019).
-   * 
-   * @author Gabriela Fonseca
-   */
-  public double getRecoveredStressesErrorAsymptoticProblem(GFemElement element, int mode) throws Exception {
-
-    double energyError = 0.0;
-
-    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
-
-    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-
-    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    while (le.hasNext()) {
-
-      GFemElement sonElement = le.next();
-
-      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
-
-      while (gns.hasNext()) { // Loop over the integration points
-
-        Degeneration degeneration = gns.next();
-
-        // Natural coordinates in localCloudElement (son):
-        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
-
-        // Cartesian coordinates:
-        IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
-
-        // Natural coordinates in cloudElement (father):
-        double[] naturalCoordsFather = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
-
-        // 2) Getting the recovered stresses:
-
-        IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(element, naturalCoordsFather, cartesianCoords);
-
-        // 2) Getting the exact stresses:
-
-        IVector exactStresses = new IVector(3);
-
-        if (mode == 1) {
-          exactStresses = this.getAsymptoticSolutionMode1(naturalCoordsSon, sonElement);
-        } else if (mode == 2) {
-          exactStresses = this.getAsymptoticSolutionMode2(naturalCoordsSon, sonElement);
-        } else if (mode == 3) {
-          exactStresses = this.getAsymptoticSolutionMixedMode(naturalCoordsSon, sonElement);
-        }
-
-        // 3) Subtracting Sigma* - Sigma
-
-        IVector diff = exactStresses.sub2(recoveredStresses);
-
-        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
-        IMatrix C = null;
-
-        if (analysisModel instanceof GFemPlaneStress) {
-          PlaneStress auxAnalysisModel = new PlaneStress();
-
-          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-
-        } else if (analysisModel instanceof GFemPlaneStrain) {
-
-          PlaneStrain auxAnalysisModel = new PlaneStrain();
-
-          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-
-        }
-
-        // 4) Multiplying by C
-
-        IVector diffxD = new IVector(diff.getSize());
-        diffxD.mul(diff, C); // Stores the multiplication in diffxD
-
-        // Computing the error in energy norm:
-
-        double tempEnergyNormError = IVector.mul(diffxD, diff);
-
-        // Getting the integration factors
-
-        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
-        double weight = degeneration.getRepresentation().getWeight();
-        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
-            sonElement.getLocalCartesianNodalCoordsMatrix());
-        if (element.isRedefined()) {
-          jac = 1.0;
-        }
-        double coeff = element.getElmCoefficient();
-
-        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
-
-        energyError += tempEnergyNormError;
-
-      }
-
-    }
-
-    double energyNormError = Math.sqrt(energyError);
-
-    return energyNormError;
-  }
-
-  /**
-   * Global error of the recovered stresses for the asymptotic problem of Lins
-   * et al. (2019).
-   * 
-   * @author Gabriela Fonseca
-   */
-  public double getRecoveredStressesErrorAysmptoticProblem(int mode) throws Exception {
-
-    double globalError = 0.0;
-
-    // Calculating the error in each element:
-    for (Element element : this.getModel().getElementsList()) {
-
-      double e = this.getRecoveredStressesErrorAsymptoticProblem((GFemElement) element, mode);
-
-      // Printing the error in each element:
-      // System.out.println("\n Exact Error in element " + element.getLabel() +
-      // " = " + e);
-
-      double e2 = Math.pow(e, 2.0);
-
-      // Adding the contribution of each element
-      globalError += e2;
-
-    }
-
-    double globalErrorNorm = Math.sqrt(globalError);
-
-    return globalErrorNorm;
-  }
-
-  /**
-   * Returns the sorted error list (ascending order)
-   * 
-   * @author Gabriela Fonseca
-   */
-  public ArrayList<Double> getSortedErrorList(ArrayList<Double> errorList) {
-    ArrayList<Double> sortedErrorList = new ArrayList<Double>();
-
-    for (double aux : errorList) {
-      sortedErrorList.add(aux);
-    }
-    Collections.sort(sortedErrorList);
-
-    return sortedErrorList;
-  }
-
-  /**
-   * Returns the global relative error.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public double getGlobalRelativeError() {
-
-    double solutionEnergyNorm = 0.0;
-
-    double errorEnergyNorm = 0.0;
-    try {
-      solutionEnergyNorm = this.getAproxSolutionEnergyNorm();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-
-    try {
-      errorEnergyNorm = this.getGlobalEnergyNormError();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-
-    double aux = Math.pow(solutionEnergyNorm, 2.0) + Math.pow(errorEnergyNorm, 2.0);
-    aux = Math.sqrt(aux);
-
-    double relativeError = errorEnergyNorm / aux;
-
-    return relativeError;
-  }
-
-  /**
-   * Returns the energy norm of the approximated solution.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public double getAproxSolutionEnergyNorm() throws Exception {
-
-    double globalEnergyNorm = 0.0;
-
-    // Calculating the error in each element:
-    for (Element element : this.getModel().getElementsList()) {
-
-      double e = this.getAproxSolutionEnergyNorm((GFemElement) element);
-
-      double e2 = Math.pow(e, 2.0);
-
-      // Adding the contribution of each element
-      globalEnergyNorm += e2;
-
-    }
-
-    // Error norm:
-    double globalErrorNorm = Math.sqrt(globalEnergyNorm);
-
-    return globalErrorNorm;
-  }
-
-  /**
-   * Returns the energy norm of the approximated solution of the desired
-   * element.
-   * 
-   * @author Gabriela Fonseca
-   */
-
-  public double getAproxSolutionEnergyNorm(GFemElement element) throws Exception {
-
-    double energyNorm_aux = 0.0;
-
-    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
-
-    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-
-    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    while (le.hasNext()) {
-
-      GFemElement sonElement = le.next();
-
-      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
-
-      while (gns.hasNext()) { // Loop over the integration points
-
-        Degeneration degeneration = gns.next();
-
-        // Natural coordinates in localCloudElement (son):
-        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
-
-        // 1) Getting the GFEM stresses:
-        // The local element must call this method, with its natural
-        // coordinates.
-        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
-
-        // 3) Getting the C matrix (Compliance matrix: {strains} = [C]
-        // {Stresses})
-        IMatrix C = null;
-
-        if (analysisModel instanceof GFemPlaneStress) {
-          PlaneStress auxAnalysisModel = new PlaneStress();
-
-          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-
-        } else if (analysisModel instanceof GFemPlaneStrain) {
-
-          PlaneStrain auxAnalysisModel = new PlaneStrain();
-
-          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-
-        }
-
-        // 4) Multiplying by C
-
-        IVector sigmaxD = new IVector(stresses.getSize());
-        sigmaxD.mul(stresses, C); // Stores the multiplication in diffxD
-
-        // Computing the energy norm:
-
-        double tempEnergyNorm = IVector.mul(sigmaxD, stresses);
-
-        // Getting the integration factors
-
-        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
-        double weight = degeneration.getRepresentation().getWeight();
-        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
-            sonElement.getLocalCartesianNodalCoordsMatrix());
-        if (element.isRedefined()) {
-          jac = 1.0;
-        }
-        double coeff = element.getElmCoefficient();
-
-        tempEnergyNorm = tempEnergyNorm * weight * jac * integrationFactor * coeff;
-
-        energyNorm_aux += tempEnergyNorm;
-
-      }
-
-    }
-
-    double energyNorm = Math.sqrt(energyNorm_aux);
-
-    return energyNorm;
-  }
-
-  /**
-   * Returns the energy norm of the approximated solution.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public double getExactSolutionEnergyNorm() throws Exception {
-
-    double globalEnergyNorm = 0.0;
-
-    // Calculating the error in each element:
-    for (Element element : this.getModel().getElementsList()) {
-
-      double e = this.getExactSolutionEnergyNorm((GFemElement) element);
-
-      double e2 = Math.pow(e, 2.0);
-
-      // Adding the contribution of each element
-      globalEnergyNorm += e2;
-
-    }
-
-    // Error norm:
-    double globalErrorNorm = Math.sqrt(globalEnergyNorm);
-
-    return globalErrorNorm;
-  }
-
-  /**
-   * Returns the energy norm of the approximated solution of the desired
-   * element.
-   * 
-   * @author Gabriela Fonseca
-   */
-
-  public double getExactSolutionEnergyNorm(GFemElement element) throws Exception {
-
-    double energyError = 0.0;
-
-    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
-
-    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-
-    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    while (le.hasNext()) {
-
-      GFemElement sonElement = le.next();
-
-      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
-
-      while (gns.hasNext()) { // Loop over the integration points
-
-        Degeneration degeneration = gns.next();
-
-        // Natural coordinates in localCloudElement (son):
-        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
-
-        // 2) Getting the exact stresses:
-
-        IVector exactStresses = new IVector(3);
-
-        int mode = ((GFemElement) element).getMode();
-
-        if (mode == 1) {
-          exactStresses = this.getAsymptoticSolutionMode1(naturalCoordsSon, sonElement);
-        } else if (mode == 2) {
-          exactStresses = this.getAsymptoticSolutionMode2(naturalCoordsSon, sonElement);
-        } else if (mode == 3) {
-          exactStresses = this.getAsymptoticSolutionMixedMode(naturalCoordsSon, sonElement);
-        }
-
-        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
-        IMatrix C = null;
-
-        if (analysisModel instanceof GFemPlaneStress) {
-          PlaneStress auxAnalysisModel = new PlaneStress();
-
-          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-
-        } else if (analysisModel instanceof GFemPlaneStrain) {
-
-          PlaneStrain auxAnalysisModel = new PlaneStrain();
-
-          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-
-        }
-
-        // 4) Multiplying by C
-
-        IVector exactStressesxD = new IVector(exactStresses.getSize());
-        exactStressesxD.mul(exactStresses, C); // Stores the multiplication in
-                                               // diffxD
-
-        // Computing the error in energy norm:
-
-        double tempEnergyNormError = IVector.mul(exactStressesxD, exactStresses);
-
-        // Getting the integration factors
-
-        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
-        double weight = degeneration.getRepresentation().getWeight();
-        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
-            sonElement.getLocalCartesianNodalCoordsMatrix());
-        if (element.isRedefined()) {
-          jac = 1.0;
-        }
-        double coeff = element.getElmCoefficient();
-
-        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
-
-        energyError += tempEnergyNormError;
-
-      }
-
-    }
-
-    double energyNormError = Math.sqrt(energyError);
-
-    return energyNormError;
-  }
-
-  /**
-   * Returns the global relative error.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public double getExactGlobalRelativeError() {
-
-    double exactSolutionEnergyNorm = 0.0;
-    double aproxSolutionEnergyNorm = 0.0;
-    double exactErrorEnergyNorm = 0.0;
-
-    try {
-      exactSolutionEnergyNorm = this.getExactSolutionEnergyNorm();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-
-    try {
-      exactErrorEnergyNorm = this.getExactGlobalEnergyNormErrorAsymptoticSolution();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-
-    try {
-      aproxSolutionEnergyNorm = this.getAproxSolutionEnergyNorm();
-    } catch (Exception e) {
-      // TODO Auto-generated catch block
-      e.printStackTrace();
-    }
-
-    double aux = Math.pow(aproxSolutionEnergyNorm, 2.0) + Math.pow(exactErrorEnergyNorm, 2.0);
-    aux = Math.sqrt(aux);
-    System.out.println("Norma energia exata da soluÁ„o");
-    System.out.println("Calculo direto = " + exactSolutionEnergyNorm);
-    System.out.println("Somando erro = " + aux);
-
-    double relativeError = exactErrorEnergyNorm / exactSolutionEnergyNorm;
-
-    return relativeError;
-  }
-
-  // BEGIN GETTERS AND SETTERS
 
   public boolean isEnrichedGlobalProblem() {
     return enrichedGlobalProblem;
@@ -2698,5 +2540,159 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void setMinError(double minError) {
     this.minError = minError;
   }
+
+  // END GETTERS AND SETTERS
+
+  /// **
+  // * Returns the exact error of the recovered stresses for the asymptotic
+  // * problem of Lins et al. (2019).
+  // *
+  // * @author Gabriela Fonseca
+  // */
+  // public double getRecoveredStressesErrorAsymptoticProblem(GFemElement
+  /// element, int mode) throws Exception {
+  //
+  // double energyError = 0.0;
+  //
+  // GFemAnalysisModel analysisModel = (GFemAnalysisModel)
+  /// element.getAnalysisModel();
+  //
+  // IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+  //
+  // ListIterator<GFemElement> le = ((ArrayList<GFemElement>)
+  /// element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+  // while (le.hasNext()) {
+  //
+  // GFemElement sonElement = le.next();
+  //
+  // ListIterator<Degeneration> gns =
+  /// sonElement.getDegenerations().listIterator();
+  //
+  // while (gns.hasNext()) { // Loop over the integration points
+  //
+  // Degeneration degeneration = gns.next();
+  //
+  // // Natural coordinates in localCloudElement (son):
+  // double[] naturalCoordsSon =
+  /// degeneration.getRepresentation().getNaturalcoords().toDouble();
+  //
+  // // Cartesian coordinates:
+  // IVector cartesianCoords =
+  /// sonElement.getCartesianPointCoords(naturalCoordsSon);
+  //
+  // // Natural coordinates in cloudElement (father):
+  // double[] naturalCoordsFather = element.getNaturalCoords(new
+  /// IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1),
+  /// cartesianCoords.getElement(2))).getCoords();
+  //
+  // // 2) Getting the recovered stresses:
+  //
+  // IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(element,
+  /// naturalCoordsFather, cartesianCoords);
+  //
+  // // 2) Getting the exact stresses:
+  //
+  // IVector exactStresses = new IVector(3);
+  //
+  // if (mode == 1) {
+  // exactStresses = this.getAsymptoticSolutionMode1(naturalCoordsSon,
+  /// sonElement);
+  // } else if (mode == 2) {
+  // exactStresses = this.getAsymptoticSolutionMode2(naturalCoordsSon,
+  /// sonElement);
+  // } else if (mode == 3) {
+  // exactStresses = this.getAsymptoticSolutionMixedMode(naturalCoordsSon,
+  /// sonElement);
+  // }
+  //
+  // // 3) Subtracting Sigma* - Sigma
+  //
+  // IVector diff = exactStresses.sub2(recoveredStresses);
+  //
+  // // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
+  // IMatrix C = null;
+  //
+  // if (analysisModel instanceof GFemPlaneStress) {
+  // PlaneStress auxAnalysisModel = new PlaneStress();
+  //
+  // C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+  //
+  // } else if (analysisModel instanceof GFemPlaneStrain) {
+  //
+  // PlaneStrain auxAnalysisModel = new PlaneStrain();
+  //
+  // C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+  //
+  // }
+  //
+  // // 4) Multiplying by C
+  //
+  // IVector diffxD = new IVector(diff.getSize());
+  // diffxD.mul(diff, C); // Stores the multiplication in diffxD
+  //
+  // // Computing the error in energy norm:
+  //
+  // double tempEnergyNormError = IVector.mul(diffxD, diff);
+  //
+  // // Getting the integration factors
+  //
+  // double integrationFactor = analysisModel.getIntegrationFactor(null, cN,
+  /// degeneration.getGeometricProperties());
+  // double weight = degeneration.getRepresentation().getWeight();
+  // double jac =
+  /// analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon,
+  /// sonElement.getLocalCartesianNodalCoordsMatrix()),
+  // sonElement.getLocalCartesianNodalCoordsMatrix());
+  // if (element.isRedefined()) {
+  // jac = 1.0;
+  // }
+  // double coeff = element.getElmCoefficient();
+  //
+  // tempEnergyNormError = tempEnergyNormError * weight * jac *
+  /// integrationFactor * coeff;
+  //
+  // energyError += tempEnergyNormError;
+  //
+  // }
+  //
+  // }
+  //
+  // double energyNormError = Math.sqrt(energyError);
+  //
+  // return energyNormError;
+  // }
+  //
+  /// **
+  // * Global error of the recovered stresses for the asymptotic problem of Lins
+  // * et al. (2019).
+  // *
+  // * @author Gabriela Fonseca
+  // */
+  // public double getRecoveredStressesErrorAysmptoticProblem(int mode) throws
+  /// Exception {
+  //
+  // double globalError = 0.0;
+  //
+  // // Calculating the error in each element:
+  // for (Element element : this.getModel().getElementsList()) {
+  //
+  // double e = this.getRecoveredStressesErrorAsymptoticProblem((GFemElement)
+  /// element, mode);
+  //
+  // // Printing the error in each element:
+  // // System.out.println("\n Exact Error in element " + element.getLabel() +
+  // // " = " + e);
+  //
+  // double e2 = Math.pow(e, 2.0);
+  //
+  // // Adding the contribution of each element
+  // globalError += e2;
+  //
+  // }
+  //
+  // double globalErrorNorm = Math.sqrt(globalError);
+  //
+  // return globalErrorNorm;
+  // }
 
 } // end class

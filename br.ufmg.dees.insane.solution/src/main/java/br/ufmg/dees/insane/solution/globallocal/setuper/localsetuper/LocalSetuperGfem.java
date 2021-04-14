@@ -156,9 +156,14 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // ADAPTIVE LEFM:
     if (simulationManager.isAdaptiveLEFMAnalysis()) {
-      globalElementsForLocalModel = this.getLocalDomainAdaptiveLEFM();
-      // globalElementsForLocalModel =
-      // this.getGlobalElementsAdaptiveLEFMAnalysis();
+      
+      if(simulationManager.isAdaptiveTest()) {
+        globalElementsForLocalModel =
+            this.getGlobalElementsAdaptiveTest();
+      } else {
+        globalElementsForLocalModel = this.getLocalDomainAdaptiveLEFM();
+      }
+       
 
       // AUTOMATED LEFM:
     } else if (simulationManager.isAdaptiveLocalModel()) {
@@ -1245,7 +1250,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     // The ratio between the boundary and enrichment zone errors: adaptivity
     // criterion
     double ratio = initialBoundaryError / enrZoneError;
-    System.out.println("\nStep " + (step + 1) + " : Enr. Zone error = " + enrZoneError + ", Boundary error (" + initialboundaryLayer.size() + ") = " + initialBoundaryError + ", ratio = " + ratio);
+    System.out.println("\nStep " + (step + 1) + " : Boundary error (" + initialboundaryLayer.size() + ") = " + initialBoundaryError + ", ratio = " + ratio);
     double relativeErrorB = this.getRelativeError(initialboundaryLayer);
     System.out.println("Relative error in the boundary = " + relativeErrorB);
     // The current local domain:
@@ -1854,7 +1859,7 @@ public class LocalSetuperGfem extends LocalSetuper {
    * 
    * @author Gabriela Fonseca
    */
-  public ArrayList<Element> getGlobalElementsAdaptiveLEFMAnalysis() {
+  public ArrayList<Element> getGlobalElementsAdaptiveTest() {
 
     // Selecting the enrichment zone:
 
@@ -1905,7 +1910,13 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Element> globalElements = this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList();
 
-    double enrichmentZoneParam = this.simulationManager.getEnrichmentZoneParameter();
+    ZZBDErrorEstimator zz_globalProblem = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getZz_GlobalProblem();
+
+    double minError = zz_globalProblem.getMinError();
+    double maxError = zz_globalProblem.getMaxError();
+
+    double enrichmentZoneParam = 0.25 * (maxError - minError);
+//    double enrichmentZoneParam = this.simulationManager.getEnrichmentZoneParameter();
 
     // 1)GETTING THE CRACKED ELEMENTS:
     // Getting the elements intersected by the crack:
@@ -1937,12 +1948,12 @@ public class LocalSetuperGfem extends LocalSetuper {
     // Minimum and Maximum errors:
     ArrayList<Double> sortedErrorList = this.getSortedErrorList(errorList);
 
-    double maximumError = sortedErrorList.get(globalElements.size() - 1);
 
     // 1) Selecting the elements with the highest errors:
     for (int i = 0; i < errorList.size(); i++) {
       double currentError = errorList.get(i);
-      if (currentError > (maximumError / enrichmentZoneParam)) {
+//      if (currentError > (maximumError / enrichmentZoneParam)) {
+      if (currentError > enrichmentZoneParam) {
         maxErrorElements.add(globalElements.get(i));
 
       }
@@ -2001,6 +2012,11 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
 
     this.simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
+    System.out.println("\nEnr. zone elements: " + this.enrichmentZoneElements.size());
+    System.out.println("Enr. zone error = " + this.getErrorSum(this.enrichmentZoneElements));
+//    for(Element e: this.enrichmentZoneElements) {
+//      System.out.println(e.getLabel());
+//    }
 
     return selectedElements;
 
