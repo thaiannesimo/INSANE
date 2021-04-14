@@ -1215,14 +1215,15 @@ public class IMatrix implements Serializable, Cloneable {
    * @param column the column number to be added (zero indexed)
    * @param value to be added
    */
-  public final void addElement(int row, int column, double value) {
+  //public final void addElement(int row, int column, double value) {
+  public void addElement(int row, int column, double value) {
     this.matrix[row][column] += value;
   }
 
   /**
    * Sets this IMatrix to the identity matrix.
    */
-  public final void setIdentity() {
+  public void setIdentity() {
     for (int i = 0; i < this.numRow; i++) {
       for (int j = 0; j < this.numCol; j++) {
         if (i == j) {
@@ -1368,7 +1369,7 @@ public class IMatrix implements Serializable, Cloneable {
    * @param m2 the second matrix
    * @return aux.
    */
-  public final IMatrix sub2(IMatrix m2) {
+  public IMatrix sub2(IMatrix m2) {
 
     if (this.getNumRow() != m2.getNumRow() || this.getNumCol() != m2.getNumCol()) {
       throw (new MismatchedSizeException());

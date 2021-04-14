@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.assembler.BemAssemblerPotential;
 import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.assembler.NonLocalBemImplicit;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterFlame;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterMukherjee;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterStandard;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -52,15 +53,16 @@ public class SolverPreDefinedModel {
 
   // -------------------------------------------------------------------------------
 
-  public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
+  //public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
+  public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;      // **
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2; //BEM_CSDA_3D_PETERSSON_2; // BEM_CSDA_3D_BAR    // **
   private static MethodSelector method = MethodSelector.AUTO;
 
-  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
+  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;
   private static int threadsToAssembly = 8;  //@ default = 8
 
   private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // *
@@ -73,7 +75,7 @@ public class SolverPreDefinedModel {
   
   private static String analysis = AnalysisSelector.AUTO;
 
-  private static String solverType = AnalysisSelector.CROUT;
+  private static String solverType = AnalysisSelector.FLAME;
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
@@ -1195,7 +1197,7 @@ public class SolverPreDefinedModel {
    */
   public enum AssemblerSelector {
 
-    POTENTIAL,EXPLICIT, IMPLICIT, IMPLICITR, NONLOCAL_IMPLICIT;
+    POTENTIAL, EXPLICIT, IMPLICIT, IMPLICITR, NONLOCAL_IMPLICIT, IMPLICIT_FLAME;
 
     /**
      * create.
@@ -1211,6 +1213,9 @@ public class SolverPreDefinedModel {
       }
       if (SolverPreDefinedModel.getBemAssembler().equals(IMPLICIT)) {
         return new BemImplicit(new BemImplicitAdapterStandard());
+      }
+      if (SolverPreDefinedModel.getBemAssembler().equals(IMPLICIT_FLAME)) {
+        return new BemImplicit(new BemImplicitAdapterFlame());
       }
       if (SolverPreDefinedModel.getBemAssembler().equals(IMPLICITR)) {
         return new BemImplicit(new BemImplicitAdapterMukherjee());

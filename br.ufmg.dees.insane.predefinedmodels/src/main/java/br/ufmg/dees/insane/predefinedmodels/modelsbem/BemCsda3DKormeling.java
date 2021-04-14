@@ -49,8 +49,8 @@ public class BemCsda3DKormeling extends BemModelInstance {
 
   private static int nunFactlessElemXborder = 2; 
   private static int nunFactlessElemXcenter = 2;  
-  private static int nunFactorlessElementsY = 14;   // -- num cells direction Y
-  private static int nunFactorlessElementsZ = 10;  
+  private static int nunFactorlessElementsY = 7;   // -- num cells direction Y
+  private static int nunFactorlessElementsZ = 5;  
   private static int nunFactorlessElemAlongW = 1;
   private static int nunFactorlessElementsA = 2;
   private static double lengthYdiv = lengthy * nunFactorlessElementsA / (nunFactorlessElementsA + nunFactorlessElementsY);

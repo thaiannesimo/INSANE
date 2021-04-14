@@ -813,7 +813,12 @@ public interface Assembler {
         if (solutionName.equals("Bem Steady State")) {
           return new BemExplicit();
         } else {
-          return new BemImplicit();
+          switch (solverType) {
+            case Flame:
+              return new BemImplicitFlameMatrix();
+            default:
+              return new BemImplicit();
+          }
         }
       } else if (m instanceof FemModel) {
         switch (solverType) {

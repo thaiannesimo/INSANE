@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -57,17 +58,17 @@ import java.util.ListIterator;
  */
 public class BemImplicit extends BemAssembler {
 
-  private final String mAdisp = "mAdisp";
-  private final String mBdisp = "mBdisp";
-  private final String mQdisp = "mQdisp";
+  protected final String mAdisp = "mAdisp";
+  protected final String mBdisp = "mBdisp";
+  protected final String mQdisp = "mQdisp";
 
-  private final String mAidisp = "mAidisp";
-  private final String mBidisp = "mBidisp";
-  private final String mQidisp = "mQidisp";
+  protected final String mAidisp = "mAidisp";
+  protected final String mBidisp = "mBidisp";
+  protected final String mQidisp = "mQidisp";
 
-  private final String mAs = "mAs";
-  private final String mBs = "mBs";
-  private final String mQs = "mQs";
+  protected final String mAs = "mAs";
+  protected final String mBs = "mBs";
+  protected final String mQs = "mQs";
 
   /** The size of the vector S. */
   private int sizeOfS;
@@ -802,6 +803,7 @@ public class BemImplicit extends BemAssembler {
 
     // print(" - Getting [Ms] matrix. \n");
     IMatrix mMs = new IMatrix(getmMs());
+//    IMatrix mMs = new FlameMatrix(getmMs());
 
     if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
@@ -821,7 +823,8 @@ public class BemImplicit extends BemAssembler {
       IMatrix aux = specialMatrixReducedMultiplicationFullByDiagonal(mMs, mCdSdE, getModel().getGlobalAnalysisModel().getNumberOfInternalVariables());
 
       // print("pII, ");
-      IMatrix mI = new IMatrix(aux.getNumRow(), aux.getNumCol());
+//      IMatrix mI = new IMatrix(aux.getNumRow(), aux.getNumCol());
+      IMatrix mI = new FlameMatrix(aux.getNumRow(), aux.getNumCol());
       mI.setIdentity();
 
       // print("pIII). \n");
@@ -949,6 +952,7 @@ public class BemImplicit extends BemAssembler {
     BemModel model = ((BemModel) getModel());
 
     IMatrix mCdSde = new IMatrix(getSizeOfS(), getSizeOfS());
+//    IMatrix mCdSde = new FlameMatrix(getSizeOfS(), getSizeOfS());
 
     try {
 
@@ -979,7 +983,8 @@ public class BemImplicit extends BemAssembler {
 
     BemModel model = ((BemModel) getModel());
 
-    IMatrix mC = new IMatrix(getSizeOfS(), getSizeOfS());
+//    IMatrix mC = new IMatrix(getSizeOfS(), getSizeOfS());
+    IMatrix mC = new FlameMatrix(getSizeOfS(), getSizeOfS());
 
     for (Node n : getModel().getNodesList()) {
       BemNode bn = (BemNode) n;
@@ -1006,7 +1011,7 @@ public class BemImplicit extends BemAssembler {
    */
   public IVector evaluateBoundarySolutionVectorDueToQ(IVector deq) {
     // print(" - Evaluating {mM * vS} vector. \n");
-    return this.evaluateSolutionVector(mMxmMsinv, getmC().mul(deq));
+    return this.evaluateSolutionVector(getmMxmMsinv(), getmC().mul(deq));
     // return this.evaluateSolutionVector(mMx, getmC().mul(deq));
     // return this.evaluateSolutionVector(mMx.mul2(getmCdSde()), deq);
   }
@@ -1018,7 +1023,7 @@ public class BemImplicit extends BemAssembler {
    */
   public IVector evaluateInternalDisplacementSolutionVectorDueToQ(IVector deq) {
     // print(" - Evaluating {mM * vS} vector. \n");
-    return this.evaluateSolutionVector(mMuimMsinv, getmC().mul(deq));
+    return this.evaluateSolutionVector(getmMuimMsinv(), getmC().mul(deq));
     // return this.evaluateSolutionVector(mMui, getmC().mul(deq));
     // return this.evaluateSolutionVector(mMui.mul2(getmCdSde()), deq);
   }
@@ -1030,7 +1035,7 @@ public class BemImplicit extends BemAssembler {
    * @return A IVector.
    */
   public IVector evaluateBoundarySolutionVectorDueToP(IMatrix iCuu, IVector ep) {
-    return this.evaluateSolutionVector(mNx, getXp(), mMxmMsinv, getInitalStressDueToP(iCuu, ep));
+    return this.evaluateSolutionVector(mNx, getXp(), getmMxmMsinv(), getInitalStressDueToP(iCuu, ep));
     // return this.evaluateSolutionVector(mNx, getXp(), mMx, getInitalStressDueToP(iCuu, ep));
     // return this.evaluateSolutionVector(mNx, getXp(), mMx.mul2(getmCdSde()), ep);
   }
@@ -1042,7 +1047,7 @@ public class BemImplicit extends BemAssembler {
    * @return A IVector.
    */
   public IVector evaluateInternalDisplacementSolutionVectorDueToP(IMatrix iCuu, IVector ep) {
-    return this.evaluateSolutionVector(mNui, getXp(), mMuimMsinv, getInitalStressDueToP(iCuu, ep));
+    return this.evaluateSolutionVector(mNui, getXp(), getmMuimMsinv(), getInitalStressDueToP(iCuu, ep));
     // return this.evaluateSolutionVector(mNui, getXp(), mMui, getInitalStressDueToP(iCuu, ep));
     // return this.evaluateSolutionVector(mNui, getXp(), mMui.mul2(getmCdSde()), ep);
   }
@@ -1101,25 +1106,37 @@ public class BemImplicit extends BemAssembler {
 
     HashMap<String, IMatrix> matrices = new HashMap<String, IMatrix>();
 
-    matrices.put(mAdisp, new IMatrix(getiSizeEqBoundaryDoF(), getiSizeEqBoundaryDoF()));
-    matrices.put(mBdisp, new IMatrix(getiSizeEqBoundaryDoF(), getiSizeExpEqElementNodesDoF()));
-    matrices.put(mQdisp, new IMatrix(getiSizeEqBoundaryDoF(), getSizeOfS()));
+//    matrices.put(mAdisp, new IMatrix(getiSizeEqBoundaryDoF(), getiSizeEqBoundaryDoF()));
+//    matrices.put(mBdisp, new IMatrix(getiSizeEqBoundaryDoF(), getiSizeExpEqElementNodesDoF()));
+//    matrices.put(mQdisp, new IMatrix(getiSizeEqBoundaryDoF(), getSizeOfS()));
+//
+//    matrices.put(mAidisp, new IMatrix(getiSizeEqInternalDoF(), getiSizeEqBoundaryDoF()));
+//    matrices.put(mBidisp, new IMatrix(getiSizeEqInternalDoF(), getiSizeExpEqElementNodesDoF()));
+//    matrices.put(mQidisp, new IMatrix(getiSizeEqInternalDoF(), getSizeOfS()));
+//
+//    matrices.put(mAs, new IMatrix(getSizeOfS(), getiSizeEqBoundaryDoF()));
+//    matrices.put(mBs, new IMatrix(getSizeOfS(), getiSizeExpEqElementNodesDoF()));
+//    matrices.put(mQs, new IMatrix(getSizeOfS(), getSizeOfS()));
+    matrices.put(mAdisp, new FlameMatrix(getiSizeEqBoundaryDoF(), getiSizeEqBoundaryDoF()));
+    matrices.put(mBdisp, new FlameMatrix(getiSizeEqBoundaryDoF(), getiSizeExpEqElementNodesDoF()));
+    matrices.put(mQdisp, new FlameMatrix(getiSizeEqBoundaryDoF(), getSizeOfS()));
 
-    matrices.put(mAidisp, new IMatrix(getiSizeEqInternalDoF(), getiSizeEqBoundaryDoF()));
-    matrices.put(mBidisp, new IMatrix(getiSizeEqInternalDoF(), getiSizeExpEqElementNodesDoF()));
-    matrices.put(mQidisp, new IMatrix(getiSizeEqInternalDoF(), getSizeOfS()));
+    matrices.put(mAidisp, new FlameMatrix(getiSizeEqInternalDoF(), getiSizeEqBoundaryDoF()));
+    matrices.put(mBidisp, new FlameMatrix(getiSizeEqInternalDoF(), getiSizeExpEqElementNodesDoF()));
+    matrices.put(mQidisp, new FlameMatrix(getiSizeEqInternalDoF(), getSizeOfS()));
 
-    matrices.put(mAs, new IMatrix(getSizeOfS(), getiSizeEqBoundaryDoF()));
-    matrices.put(mBs, new IMatrix(getSizeOfS(), getiSizeExpEqElementNodesDoF()));
-    matrices.put(mQs, new IMatrix(getSizeOfS(), getSizeOfS()));
-
+    matrices.put(mAs, new FlameMatrix(getSizeOfS(), getiSizeEqBoundaryDoF()));
+    matrices.put(mBs, new FlameMatrix(getSizeOfS(), getiSizeExpEqElementNodesDoF()));
+    matrices.put(mQs, new FlameMatrix(getSizeOfS(), getSizeOfS()));
     return matrices;
 
   }
 
   @Override
   public void prepareMatrices(HashMap<String, IMatrix> matrices) {
-
+    System.out.println("Inside BemImplicitFlameMatrix::prepareMatrices()");
+    System.out.flush();
+    
     final IMatrix mBdisp = matrices.get(this.mBdisp);
     final IMatrix mQdisp = matrices.get(this.mQdisp);
     final IMatrix mAidisp = matrices.get(this.mAidisp);
@@ -1138,65 +1155,82 @@ public class BemImplicit extends BemAssembler {
     setmBif(mBs);
     setmQif(mQs);
 
-    IMatrix mAdisp = matrices.get(this.mAdisp);
-    startSecondTimer("Inverting matrix Adisp  " + "|" + mAdisp.getNumRow() + " x " + mAdisp.getNumCol() +"|...");
-    final IMatrix ai = mAdisp.inverse();
+    final IMatrix mAdisp = matrices.get(this.mAdisp);
+    
+    // Auxiliary variables m: # rows / n: # columns
+    final int md = mAdisp.getNumRow();
+    final int mi = mBidisp.getNumRow();
+    final int ms = mQs.getNumRow();
+    final int nd = mAdisp.getNumCol();
+    final int ni = mBdisp.getNumCol();
+    final int ns = mQdisp.getNumCol();
+        
+    startSecondTimer("Inverting matrix Adisp  " + "|" + md + " x " + nd +"|...");
+    final IMatrix ai = new FlameMatrix(getiSizeEqBoundaryDoF(), getiSizeEqBoundaryDoF());  
+    final int err = insaneflame.FlameJni.flameLUinv(((FlameMatrix) mAdisp).getFlameVector(), ((FlameMatrix) ai).getFlameVector(), md);
+    if (err == -2) {
+      System.out.println(" *** Error in flameLUinv ***");
+    }
+    else {
+      System.out.println(" *** ok in flameLUinv ***");
+    }
     endSecondTimer();
+    
     setmAinv(ai);
-   
-    startSecondTimer("Allocating boundary values' Nx matrix  ");
-    print("|" + ai.getNumRow() + " x " + mBdisp.getNumCol() +"|...");
-    IMatrix mNx = new IMatrix(ai.getNumRow(), ai.getNumCol());
-    mNx.set(ai);
-    mNx.mulInMultipleThreads(mBdisp);
+
+    startSecondTimer("Allocating boundary values' Nx matrix ");
+    print("|" + md + " x " + ni +"|...");
+    IMatrix mNx = new FlameMatrix(md, ni);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) ai).getFlameVector(), ((FlameMatrix) mBdisp).getFlameVector(), ((FlameMatrix) mNx).getFlameVector(), md, nd, ni);
     setmNx(mNx);
     endSecondTimer();
 
     startSecondTimer("Allocating boundary values' Mx matrix...");
-    IMatrix mMx = new IMatrix(ai.getNumRow(), ai.getNumCol());
-    mMx.set(ai);
-    mMx.mulInMultipleThreads(mQdisp);
+    print("|" + md + " x " + ns +"|...");
+    IMatrix mMx = new FlameMatrix(md, ns);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) ai).getFlameVector(), ((FlameMatrix) mQdisp).getFlameVector(), ((FlameMatrix) mMx).getFlameVector(), md, nd, ns);
     setmMx(mMx);
     endSecondTimer();
 
     startSecondTimer("Allocating internal displacements' Nui matrix...");
-    IMatrix mNui = new IMatrix(mAidisp.getNumRow(), mAidisp.getNumCol());
-    mNui.set(mAidisp);
-    mNui.mulInMultipleThreads(ai);
-    mNui.mulInMultipleThreads(mBdisp);
-    mNui.add(mBidisp);
+    print("|" + mi + " x " + nd +"|...");
+    IMatrix mAux = new FlameMatrix(mi, nd);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAidisp).getFlameVector(), ((FlameMatrix) ai).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), mi, nd, nd);
+    print("|" + mi + " x " + ni +"|...");
+    IMatrix mNui = new FlameMatrix(mBidisp);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAux).getFlameVector(), ((FlameMatrix) mBdisp).getFlameVector(), ((FlameMatrix) mNui).getFlameVector(), mi, nd, ni);
     setmNui(mNui);
     endSecondTimer();
 
     startSecondTimer("Allocating internal displacements' Mui matrix...");
-    IMatrix mMui = new IMatrix(mAidisp.getNumRow(), mAidisp.getNumCol());
-    mMui.set(mAidisp);
-    mMui.mulInMultipleThreads(ai);
-    mMui.mulInMultipleThreads(mQdisp);
-    mMui.add(mQidisp);
+    print("|" + mi + " x " + ns +"|...");
+    IMatrix mMui = new FlameMatrix(mQidisp);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAux).getFlameVector(), ((FlameMatrix) mQdisp).getFlameVector(), ((FlameMatrix) mMui).getFlameVector(), mi, nd, ns);
     setmMui(mMui);
     endSecondTimer();
-
+    mAux = null;
+    
     startSecondTimer("Allocating second BIE variables' Ns matrix...");
-    IMatrix mNs = new IMatrix(mAs.getNumRow(), mAs.getNumCol());
-    mNs.set(mAs);
-    mNs.mulInMultipleThreads(ai);
-    mNs.mulInMultipleThreads(mBdisp);
-    mNs.add(mBs);
+    print("|" + ms + " x " + nd +"|...");
+    mAux = new FlameMatrix(ms, nd);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAs).getFlameVector(), ((FlameMatrix) ai).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), ms, nd, nd);
+    print("|" + ms + " x " + ni +"|...");
+    IMatrix mNs = new FlameMatrix(mBs);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAux).getFlameVector(), ((FlameMatrix) mBdisp).getFlameVector(), ((FlameMatrix) mNs).getFlameVector(), ms, nd, ni);
     setmNs(mNs);
     endSecondTimer();
 
     startSecondTimer("Allocating second BIE variables' Ms matrix...");
-    IMatrix mMs = new IMatrix(mAs.getNumRow(), mAs.getNumCol());
-    mMs.set(mAs);
-    mMs.mulInMultipleThreads(ai);
-    mMs.mulInMultipleThreads(mQdisp);
-    mMs.add(mQs);
+    print("|" + ms + " x " + ns +"|...");
+    IMatrix mMs = new FlameMatrix(mQs);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAux).getFlameVector(), ((FlameMatrix) mQdisp).getFlameVector(), ((FlameMatrix) mMs).getFlameVector(), ms, nd, ns);
     setmMs(mMs);
     endSecondTimer();
-
+    mAux = null;
+    
     startSecondTimer("Evaluating [mMsinv] matrix... ");
-    IMatrix mMsinv = new IMatrix(mMs.getNumRow(), mMs.getNumCol());
+    print("|" + ms + " x " + ns +"|...");
+    IMatrix mMsinv = new FlameMatrix(mMs.getNumRow(), mMs.getNumCol());
     int[] nullRows = mMs.searchForNullRows();
     int[] nullCols = mMs.searchForNullCols();
     //double det = mMs.determinantLU();
@@ -1219,50 +1253,230 @@ public class BemImplicit extends BemAssembler {
       print("\n\n");
       mMsinv.setIdentity();
     } else {
-      mMsinv.set(mMs.inverse());
+      insaneflame.FlameJni.flameLUinv(((FlameMatrix) mMs).getFlameVector(), ((FlameMatrix) mMsinv).getFlameVector(), ms);
     }
     endSecondTimer();
 
-    mMxmMsinv = new IMatrix(mMx);
-    mMxmMsinv.mulInMultipleThreads(mMsinv);
-
-    mMuimMsinv = new IMatrix(mMui);
-    mMuimMsinv.mulInMultipleThreads(mMsinv);
+    startSecondTimer("Evaluating [mMxmMsinv] matrix... ");
+    print("|" + ms + " x " + ns +"|...");
+    IMatrix mMxmMsinv = new FlameMatrix(new FlameMatrix(ms, ns));
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mMx).getFlameVector(), ((FlameMatrix) mMsinv).getFlameVector(), ((FlameMatrix) mMxmMsinv).getFlameVector(), ms, ns, ns);
+    setmMxmMsinv(mMxmMsinv);
+    endSecondTimer();
+    
+    startSecondTimer("Evaluating [mMuimMsinv] matrix... ");
+    print("|" + mi + " x " + ns +"|...");
+    IMatrix mMuimMsinv = new FlameMatrix(mi, ns);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mMui).getFlameVector(), ((FlameMatrix) mMsinv).getFlameVector(), ((FlameMatrix) mMuimMsinv).getFlameVector(), mi, ns, ns);
+    setmMuimMsinv(mMuimMsinv);
+    endSecondTimer();
+    
+    System.out.println("** Entering if ***");
+    System.out.flush();
 
     if (((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel() != null && ((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)) {
 
       print("\n");
 
       startSecondTimer("Evaluating [C-1] matrix... (IVAR as initial field)");
-      IMatrix ic = getmC().inverse();
+      print("|" + ms + " x " + ns +"|...");
+      IMatrix ic = new FlameMatrix(ms, ns);
+      insaneflame.FlameJni.flameLUinv(((FlameMatrix) getmC()).getFlameVector(), ((FlameMatrix) ic).getFlameVector(), ms);
       endSecondTimer();
-
       setmCinv(ic);
 
       startSecondTimer("Evaluating [Mx.C-1] matrix... (IVAR as initial field)");
-      mMx.mulInMultipleThreads(ic);
+      print("|" + md + " x " + ns +"|...");
+      mAux = new FlameMatrix(md, ns);
+      insaneflame.FlameJni.flameGemm(((FlameMatrix) mMx).getFlameVector(), ((FlameMatrix) ic).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), md, ns, ns);
+      setmMx(mAux);
+      mAux = null;
       endSecondTimer();
 
       startSecondTimer("Evaluating [Mui.C-1] matrix... (IVAR as initial field)");
-      mMui.mulInMultipleThreads(ic);
+      print("|" + mi + " x " + ns +"|...");
+      mAux = new FlameMatrix(mi, ns);
+      insaneflame.FlameJni.flameGemm(((FlameMatrix) mMui).getFlameVector(), ((FlameMatrix) ic).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), mi, ns, ns);
+      setmMui(mAux);
+      mAux = null;
       endSecondTimer();
 
       startSecondTimer("Evaluating [Ms.C-1] matrix... (IVAR as initial field)");
-      mMs.mulInMultipleThreads(ic);
+      print("|" + ms + " x " + ns +"|...");
+      mAux = new FlameMatrix(ms, ns);
+      insaneflame.FlameJni.flameGemm(((FlameMatrix) mMs).getFlameVector(), ((FlameMatrix) ic).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), ms, ns, ns);
+      setmMs(mAux);
+      mAux = null;
       endSecondTimer();
 
       startSecondTimer("Evaluating [mMx.mMs-1.C-1] matrix... (IVAR as initial field)");
-      mMxmMsinv.mulInMultipleThreads(ic);
+      print("|" + ms + " x " + ns +"|...");
+      mAux = new FlameMatrix(ms, ns);
+      insaneflame.FlameJni.flameGemm(((FlameMatrix) mMxmMsinv).getFlameVector(), ((FlameMatrix) ic).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), ms, ns, ns);
+      setmMxmMsinv(mAux);
+      mAux = null;
       endSecondTimer();
 
       startSecondTimer("Evaluating [mMui.mMs-1.C-1] matrix... (IVAR as initial field)");
-      mMuimMsinv.mulInMultipleThreads(ic);
+      print("|" + mi + " x " + ns +"|...");
+      mAux = new FlameMatrix(mi, ns);
+      insaneflame.FlameJni.flameGemm(((FlameMatrix) mMuimMsinv).getFlameVector(), ((FlameMatrix) ic).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), mi, ns, ns);
+      setmMuimMsinv(mAux);
+      mAux = null;      
       endSecondTimer();
 
     }
 
     print("\n");
-
+//
+// rps
+//
+//    final IMatrix mBdisp = matrices.get(this.mBdisp);
+//    final IMatrix mQdisp = matrices.get(this.mQdisp);
+//    final IMatrix mAidisp = matrices.get(this.mAidisp);
+//    final IMatrix mBidisp = matrices.get(this.mBidisp);
+//    final IMatrix mQidisp = matrices.get(this.mQidisp);
+//    final IMatrix mAs = matrices.get(this.mAs);
+//    final IMatrix mBs = matrices.get(this.mBs);
+//    final IMatrix mQs = matrices.get(this.mQs);
+//
+//    setmB(mBdisp);
+//    setmQ(mQdisp);
+//    setmAu(mAidisp);
+//    setmBu(mBidisp);
+//    setmQu(mQidisp);
+//    setmAif(mAs);
+//    setmBif(mBs);
+//    setmQif(mQs);
+//
+//    IMatrix mAdisp = matrices.get(this.mAdisp);
+//    startSecondTimer("Inverting matrix Adisp  " + "|" + mAdisp.getNumRow() + " x " + mAdisp.getNumCol() +"|...");
+//    final IMatrix ai = mAdisp.inverse();
+//    endSecondTimer();
+//    
+//    setmAinv(ai);
+//
+//    startSecondTimer("Allocating boundary values' Nx matrix  ");
+//    print("|" + ai.getNumRow() + " x " + mBdisp.getNumCol() +"|...");
+//    IMatrix mNx = new IMatrix(ai.getNumRow(), ai.getNumCol());
+//    mNx.set(ai);
+//    mNx.mulInMultipleThreads(mBdisp);
+//    setmNx(mNx);
+//    endSecondTimer();
+//
+//    startSecondTimer("Allocating boundary values' Mx matrix...");
+//    IMatrix mMx = new IMatrix(ai.getNumRow(), ai.getNumCol());
+//    mMx.set(ai);
+//    mMx.mulInMultipleThreads(mQdisp);
+//    setmMx(mMx);
+//    endSecondTimer();
+//
+//    startSecondTimer("Allocating internal displacements' Nui matrix...");
+//    IMatrix mNui = new IMatrix(mAidisp.getNumRow(), mAidisp.getNumCol());
+//    mNui.set(mAidisp);
+//    mNui.mulInMultipleThreads(ai);
+//    mNui.mulInMultipleThreads(mBdisp);
+//    mNui.add(mBidisp);
+//    setmNui(mNui);
+//    endSecondTimer();
+//
+//    startSecondTimer("Allocating internal displacements' Mui matrix...");
+//    IMatrix mMui = new IMatrix(mAidisp.getNumRow(), mAidisp.getNumCol());
+//    mMui.set(mAidisp);
+//    mMui.mulInMultipleThreads(ai);
+//    mMui.mulInMultipleThreads(mQdisp);
+//    mMui.add(mQidisp);
+//    setmMui(mMui);
+//    endSecondTimer();
+//
+//    startSecondTimer("Allocating second BIE variables' Ns matrix...");
+//    IMatrix mNs = new IMatrix(mAs.getNumRow(), mAs.getNumCol());
+//    mNs.set(mAs);
+//    mNs.mulInMultipleThreads(ai);
+//    mNs.mulInMultipleThreads(mBdisp);
+//    mNs.add(mBs);
+//    setmNs(mNs);
+//    endSecondTimer();
+//
+//    startSecondTimer("Allocating second BIE variables' Ms matrix...");
+//    IMatrix mMs = new IMatrix(mAs.getNumRow(), mAs.getNumCol());
+//    mMs.set(mAs);
+//    mMs.mulInMultipleThreads(ai);
+//    mMs.mulInMultipleThreads(mQdisp);
+//    mMs.add(mQs);
+//    setmMs(mMs);
+//    endSecondTimer();
+//
+//    startSecondTimer("Evaluating [mMsinv] matrix... ");
+//    IMatrix mMsinv = new IMatrix(mMs.getNumRow(), mMs.getNumCol());
+//    int[] nullRows = mMs.searchForNullRows();
+//    int[] nullCols = mMs.searchForNullCols();
+//    //double det = mMs.determinantLU();
+//    //print("\n\n Determinant of [mMs] = " + det);
+//    if (nullRows.length != 0 || nullCols.length != 0) {
+//      double det = mMs.determinantLu();
+//      print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
+//          + "       Its inverse was setted as identity (det = " + det + ").\n" 
+//          + "       Displacement results should not be considered. \n\n");
+//      print("       Null rows:\n"
+//          + "       ");
+//      for (int i = 0; i < nullRows.length; i++) {
+//        print(nullRows[i] + " ");
+//      }
+//      print("\n       Null columns:\n"
+//          + "       ");
+//      for (int i = 0; i < nullCols.length; i++) {
+//        print(nullCols[i] + " ");
+//      }
+//      print("\n\n");
+//      mMsinv.setIdentity();
+//    } else {
+//      mMsinv.set(mMs.inverse());
+//    }
+//    endSecondTimer();
+//
+//    setmMxmMsinv(new IMatrix(mMx));
+//    getmMxmMsinv().mulInMultipleThreads(mMsinv);
+//
+//    setmMuimMsinv(new IMatrix(mMui));
+//    getmMuimMsinv().mulInMultipleThreads(mMsinv);
+//
+//    if (((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel() != null && ((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)) {
+//
+//      print("\n");
+//
+//      startSecondTimer("Evaluating [C-1] matrix... (IVAR as initial field)");
+//      IMatrix ic = getmC().inverse();
+//      endSecondTimer();
+//
+//      setmCinv(ic);
+//
+//      startSecondTimer("Evaluating [Mx.C-1] matrix... (IVAR as initial field)");
+//      mMx.mulInMultipleThreads(ic);
+//      endSecondTimer();
+//
+//      startSecondTimer("Evaluating [Mui.C-1] matrix... (IVAR as initial field)");
+//      mMui.mulInMultipleThreads(ic);
+//      endSecondTimer();
+//
+//      startSecondTimer("Evaluating [Ms.C-1] matrix... (IVAR as initial field)");
+//      mMs.mulInMultipleThreads(ic);
+//      endSecondTimer();
+//
+//      startSecondTimer("Evaluating [mMx.mMs-1.C-1] matrix... (IVAR as initial field)");
+//      getmMxmMsinv().mulInMultipleThreads(ic);
+//      endSecondTimer();
+//
+//      startSecondTimer("Evaluating [mMui.mMs-1.C-1] matrix... (IVAR as initial field)");
+//      getmMuimMsinv().mulInMultipleThreads(ic);
+//      endSecondTimer();
+//
+//    }
+//
+//    print("\n");
+//
+// rps
+//
   }
 
   @Override
@@ -2398,14 +2612,14 @@ public class BemImplicit extends BemAssembler {
     mMx.mulInMultipleThreads(mQdispOld);
     // --------------
     //IMatrix mMsinv = mMsLocal.inverse();
-    mMxmMsinv = new IMatrix(mMx);
-    mMxmMsinv.followedByAtRight(mx);
-    mMxmMsinv.mulInMultipleThreads(mMsinv);
+    setmMxmMsinv(new IMatrix(mMx));
+    getmMxmMsinv().followedByAtRight(mx);
+    getmMxmMsinv().mulInMultipleThreads(mMsinv);
     // --------------
     if (isStrainInitialField) {
       mx.mulInMultipleThreads(iSubCnodesNew);
       mMx.mulInMultipleThreads(iSubCnodesOld);
-      mMxmMsinv.mulInMultipleThreads(getmCinv());
+      getmMxmMsinv().mulInMultipleThreads(getmCinv());
     }
     mMx.followedByAtRight(mx);
     setmMx(mMx);
@@ -2455,19 +2669,19 @@ public class BemImplicit extends BemAssembler {
     IMatrix mQuOld = mQidisp.getMatrix(0, 0, quRInitRow, quCInitCol);
     mMui.add(mQuOld);
     // --------------
-    mMuimMsinv = new IMatrix(mMui);
-    mMuimMsinv.followedByBottom(muiR);
+    setmMuimMsinv(new IMatrix(mMui));
+    getmMuimMsinv().followedByBottom(muiR);
     IMatrix muiCLocal = new IMatrix(muiC);
     muiCLocal.followedByBottom(muiRc);
-    mMuimMsinv.followedByAtRight(muiCLocal);
-    mMuimMsinv.mulInMultipleThreads(mMsinv);
+    getmMuimMsinv().followedByAtRight(muiCLocal);
+    getmMuimMsinv().mulInMultipleThreads(mMsinv);
     // --------------
     if (isStrainInitialField) {
       muiR.mulInMultipleThreads(iSubCnodesOld);
       muiC.mulInMultipleThreads(iSubCnodesNew);
       muiRc.mulInMultipleThreads(iSubCnodesNew);
       mMui.mulInMultipleThreads(iSubCnodesOld);
-      mMuimMsinv.mulInMultipleThreads(getmCinv());
+      getmMuimMsinv().mulInMultipleThreads(getmCinv());
     }
     mMui.followedByBottom(muiR);
     muiC.followedByBottom(muiRc);
@@ -2804,7 +3018,8 @@ public class BemImplicit extends BemAssembler {
   public IMatrix specialMatrixReducedMultiplicationFullByDiagonal(IMatrix full, IMatrix diagonal, int blockSize) {
 
     IMatrix toReturn = new IMatrix(full.getNumRow(), diagonal.getNumCol());
-
+//    IMatrix toReturn = new FlameMatrix(full.getNumRow(), diagonal.getNumCol());
+    startSecondTimer("specialMatrixReducedMultiplicationFullByDiagonal(" + full.getNumRow() + " x " + diagonal.getNumCol() + ")...");
     for (int i1 = 0; i1 < full.getNumRow(); i1++) {
       for (int n = 0; n < diagonal.getNumRow() / blockSize; n++) {
         for (int i = 0; i < blockSize; i++) {
@@ -2816,9 +3031,37 @@ public class BemImplicit extends BemAssembler {
         }
       }
     }
+    endSecondTimer();
+    return new FlameMatrix(toReturn);
+//    return toReturn;
+  }
 
-    return toReturn;
+  /**
+   * @return the mMxmMsinv
+   */
+  public IMatrix getmMxmMsinv() {
+    return mMxmMsinv;
+  }
 
+  /**
+   * @param mMxmMsinv the mMuimMsinv to set
+   */
+  public void setmMxmMsinv(IMatrix mMxmMsinv) {
+    this.mMxmMsinv = mMxmMsinv;
+  }
+
+  /**
+   * @return the mMuimMsinv
+   */
+  public IMatrix getmMuimMsinv() {
+    return mMuimMsinv;
+  }
+
+  /**
+   * @param mMuimMsinv the mMuimMsinv to set
+   */
+  public void setmMuimMsinv(IMatrix mMuimMsinv) {
+    this.mMuimMsinv = mMuimMsinv;
   }
 
 }

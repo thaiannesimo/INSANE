@@ -36,21 +36,21 @@ public class BemCsda3DPetersson2 extends BemModelInstance {
   private static double ft = 3.33;
   private static double gf = 0.124;
 
-  private static Double lengthx = 2000.0;  // -- total length of beam
+  private static Double lengthx = 1000.0;  // -- total length of beam 2000
   private static Double lengthy = 200.0;    // -- hight
   private static Double lengthz = 50.0;    // -- thickness
-  private static double notchW = 10.0;     // -- central notch width
-  private static double notchA = 100.0;    // -- notch hight
-  private static double notchToDiv = 110.0;    // -- horizontal distance from notch to divisions
+  private static double notchW = 5.0;     // -- central notch width 10
+  private static double notchA = 50.0;    // -- notch hight 50
+  private static double notchToDiv = 50.0;    // -- horizontal distance from notch to divisions 50
 
   private static Double[] dispCtrlParameters = new Double[] { 22., 2., -1.0 };
 
   private static Double q = 1000.0;
 
   private static int nunFactlessElemXborder = 6;  
-  private static int nunFactlessElemXcenter = 3;  
-  private static int nunFactorlessElementsY = 16;   // -- num cells direction Y
-  private static int nunFactorlessElementsZ = 5;  
+  private static int nunFactlessElemXcenter = 3; // 2  
+  private static int nunFactorlessElementsY = 32; // 32  // -- num cells direction Y
+  private static int nunFactorlessElementsZ = 6; // 6  
   private static int nunFactorlessElemAlongW = 1;
   private static int nunFactorlessElementsA = 3;
   private static double lengthYdiv = lengthy * nunFactorlessElementsA / (nunFactorlessElementsA + nunFactorlessElementsY);

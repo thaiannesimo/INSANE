@@ -80,6 +80,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
     q = new IVector(r.getSize());
 
     solverAdapter.setAssembler(assembler);
+    solverAdapter.setSolverType(this.solverType);
     solverAdapter.initIterationSolverVariables();
 
     stepCount++;
@@ -104,8 +105,8 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
         this.cuu = assembler.getIncrementalCuu();
       }
 
-      this.getXpXq();
-      // this.getXPandXQ();
+//      this.getXpXq();
+      this.getXpAndXq();
 
       double lf;
       if (currentIteration == 1) {

@@ -53,6 +53,7 @@ public abstract class AnalysisSelector {
   public static final String CHOLESKY = "CHOLESKY";
   public static final String PRE_CONDITIONED_CONJUGATE_GRADIENTS = "PCCG";
   public static final String BABUSKA = "BABUSKA";
+  public static final String FLAME = "Flame";
 
   /**
    * create method.
@@ -84,7 +85,7 @@ public abstract class AnalysisSelector {
       step.setTolerance(SolverPreDefinedModel.getConvergenceTolerance());
       step.setConvType((byte) SolverPreDefinedModel.getConvergenceType());
       step.setNumMaxIterations(SolverPreDefinedModel.getMaxNumberOfIterations());
-
+            
       if (SolverPreDefinedModel.getToleranceControl()) {
         step.getToleranceControl().setCurrentTolerance(SolverPreDefinedModel.getConvergenceTolerance());
         step.getToleranceControl().setControled(SolverPreDefinedModel.getToleranceControl());
@@ -101,9 +102,10 @@ public abstract class AnalysisSelector {
       }
 
       StaticEquilibriumPath solution = new StaticEquilibriumPath();
+      solution.setSolverType(selectSolver());
       solution.setStep(step);
       solution.setNumMaxSteps(currentNumberOfSteps);
-
+                  
       return solution;
 
     }
@@ -134,7 +136,9 @@ public abstract class AnalysisSelector {
       //TODO: verify if BABUSKA refers to BabuskaPccgDiag
       solverType = SolverType.BabuskaPccgDiag;
     }
-
+    if (SolverPreDefinedModel.getSolverType().equals(FLAME)) {
+      solverType = SolverType.Flame;
+    }
     return solverType;
 
   }

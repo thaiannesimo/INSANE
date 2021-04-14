@@ -62,7 +62,7 @@ import java.util.Set;
 public abstract class BemAssembler implements Assembler {
 
   /** The BemModel of this Assembler. */
-  private BemModel bemmodel;
+  protected BemModel bemmodel;
 
   /** The number of EqBoundaryDoF. */
   private int iSizeEqBoundaryDoF;
@@ -224,7 +224,7 @@ public abstract class BemAssembler implements Assembler {
   public void setiSizeExpEqElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) {
     this.iSizeExpEqBoundaryElementNodesDoF = iSizeExpEqBoundaryElementNodesDoF;
   }
-
+  
   @Override
   public void init() {
 
@@ -652,7 +652,7 @@ public abstract class BemAssembler implements Assembler {
   public abstract void evaluateVariables(double f1, double f2);
 
   /** Instantiate the diagonal term of this assembler. */
-  private void setDiagonalTerms() {
+  protected void setDiagonalTerms() {
 
     BemProblemDriver pd = (BemProblemDriver) bemmodel.getProblemDriver();
 
@@ -696,7 +696,9 @@ public abstract class BemAssembler implements Assembler {
     float seconds = (end - firstStartingTime) / 1000F;
     if (print) {
 //      System.out.print(s + " [" + Float.toString(seconds) + " seconds]\n\n");
-      System.out.print(s + " [" + Float.toString(seconds) + " seconds = " + Float.toString(seconds / 60F) + " minutes]\n\n");
+//      System.out.print(s + " [" + Float.toString(seconds) + " seconds = " + Float.toString(seconds / 60F) + " minutes]\n\n");
+      System.out.print(s + " [" + String.valueOf(seconds) + " seconds = " + String.valueOf(seconds / 60F) + " minutes]\n\n");
+      System.out.flush();
     }
   }
 
@@ -708,6 +710,7 @@ public abstract class BemAssembler implements Assembler {
     secondStartingTime = System.currentTimeMillis();
     if (print) {
       System.out.print(s);
+      System.out.flush();
     }
   }
 
@@ -718,7 +721,9 @@ public abstract class BemAssembler implements Assembler {
     long end = System.currentTimeMillis();
     float seconds = (end - secondStartingTime) / 1000F;
     if (print) {
-      System.out.print(" [" + Float.toString(seconds) + " seconds]\n");
+//      System.out.print(" [" + Float.toString(seconds) + " seconds]\n");
+      System.out.print(" [" + String.valueOf(seconds) + " seconds]\n");
+      System.out.flush();
     }
   }
 
@@ -729,6 +734,7 @@ public abstract class BemAssembler implements Assembler {
   public void print(String s) {
     if (print) {
       System.out.print(s);
+      System.out.flush();
     }
   }
 

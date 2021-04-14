@@ -158,4 +158,62 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
       }
     }
   }
+  
+//
+// rps
+//
+  /**
+   * Adds the value at the specified row and column of this matrix.
+   * 
+   * @param row the row number to be added (zero indexed)
+   * @param column the column number to be added (zero indexed)
+   * @param value to be added
+   */
+  public void addElement(int row, int column, double value) {
+    this.setElement(row, column, this.getElement(row,column) + value);
+  }
+  
+  /**
+   * Sets this IMatrix to the identity matrix.
+   */
+  @Override
+  public void setIdentity() {
+    for (int i = 0; i < getNumRow(); i++) {
+      for (int j = 0; j < getNumCol(); j++) {
+        if (i == j) {
+          this.setElement(i, j, 1);
+        } else {
+          this.setElement(i, j, 0);
+        }
+      }
+    }
+  }
+  
+  /**
+   * Subtraction of this <b>Flame matrix</b> by m2 such as return = this - m2.
+   * 
+   * @param m2 the second <b>Flame matrix</b>
+   * @return aux of type <b>FlameMatrix</b>.
+   */
+  @Override
+  public IMatrix sub2(IMatrix m2) {
+
+    if (this.getNumRow() != m2.getNumRow() || this.getNumCol() != m2.getNumCol()) {
+      throw (new MismatchedSizeException());
+    }
+
+    IMatrix aux = new FlameMatrix(this.getNumRow(), this.getNumCol());
+
+    for (int i = 0; i < this.getNumRow(); i++) {
+      for (int j = 0; j < this.getNumCol(); j++) {
+        aux.setElement(i, j, this.getElement(i, j) - m2.getElement(i, j));
+      }
+    }
+
+    return aux;
+
+  }
+//
+// rps
+//
 }
