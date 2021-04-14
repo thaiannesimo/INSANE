@@ -193,31 +193,31 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
    * Evaluates XP and XQ.
    **/
   protected void getXpXq() {
-    Thread[] threads = new Thread[2];
-    threads[0] = new Thread() {
-      @Override
-      public void run() {
+//    Thread[] threads = new Thread[2];
+//    threads[0] = new Thread() {
+//      @Override
+//      public void run() {
         dxp = solverAdapter.getXp(cuu, p);
-      }
-    };
-
-    threads[1] = new Thread() {
-      @Override
-      public void run() {
+//      }
+//    };
+//
+//    threads[1] = new Thread() {
+//      @Override
+//      public void run() {
         dxq = solverAdapter.getXq(cuu, q);
-      }
-    };
-
-    try {
-      for (int i = 0; i < 2; i++) {
-        threads[i].start();
-      }
-      for (int i = 0; i < 2; i++) {
-        threads[i].join();
-      }
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
+//      }
+//    };
+//
+//    try {
+//      for (int i = 0; i < 2; i++) {
+//        threads[i].start();
+//      }
+//      for (int i = 0; i < 2; i++) {
+//        threads[i].join();
+//      }
+//    } catch (Exception e) {
+//      e.printStackTrace();
+//    }
 
   }
 

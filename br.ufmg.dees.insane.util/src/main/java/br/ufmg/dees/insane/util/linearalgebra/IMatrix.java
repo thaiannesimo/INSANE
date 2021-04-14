@@ -1332,7 +1332,7 @@ public class IMatrix implements Serializable, Cloneable {
    * 
    * @param m1 the other matrix
    */
-  public final void sub(IMatrix m1) {
+  public void sub(IMatrix m1) {
     if (m1.getNumRow() != this.numRow || m1.getNumCol() != this.numCol) {
       throw (new MismatchedSizeException());
     }

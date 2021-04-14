@@ -213,6 +213,41 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     return aux;
 
   }
+  
+  /**
+   * Sets the value of this <b>Flame</b> matrix to the matrix difference of itself and matrix m1 (this = this - m1).
+   * 
+   * @param m1 the other matrix
+   */
+  @Override
+  public void sub(IMatrix m1) {
+    if (m1.getNumRow() != this.getNumRow() || m1.getNumCol() != this.getNumCol()) {
+      throw (new MismatchedSizeException());
+    }
+    for (int i = 0; i < this.getNumRow(); i++) {
+      for (int j = 0; j < this.getNumCol(); j++) {
+        this.setElement(i, j, this.getElement(i, j) - m1.getElement(i, j));
+      }
+    }
+  }
+
+  /**
+   * Evaluates the multiplication of this <b>Flame matrix</b> with an IVector, returning a new vector without changing the matrix or the vector used for
+   * calculation.
+   * 
+   * @param v1 the given vector.
+   * @return The result in a new IVector (new IVector toReturn = this * v1).
+   */
+  @Override
+  public IVector mul(IVector v1) {
+    if (this.getNumCol() != v1.getSize()) {
+      throw (new MismatchedSizeException());
+    }
+    IVector aux = new IVector(this.getNumRow());
+    insaneflame.FlameJni.flameGemv(this.getFlameVector(), v1.getVector(), aux.getVector(), this.getNumRow(), this.getNumCol());
+    
+    return aux;
+  }
 //
 // rps
 //

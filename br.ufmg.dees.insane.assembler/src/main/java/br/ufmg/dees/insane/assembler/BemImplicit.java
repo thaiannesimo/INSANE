@@ -1137,6 +1137,7 @@ public class BemImplicit extends BemAssembler {
     System.out.println("Inside BemImplicitFlameMatrix::prepareMatrices()");
     System.out.flush();
     
+    final IMatrix mAdisp = matrices.get(this.mAdisp);
     final IMatrix mBdisp = matrices.get(this.mBdisp);
     final IMatrix mQdisp = matrices.get(this.mQdisp);
     final IMatrix mAidisp = matrices.get(this.mAidisp);
@@ -1155,82 +1156,80 @@ public class BemImplicit extends BemAssembler {
     setmBif(mBs);
     setmQif(mQs);
 
-    final IMatrix mAdisp = matrices.get(this.mAdisp);
-    
     // Auxiliary variables m: # rows / n: # columns
-    final int md = mAdisp.getNumRow();
-    final int mi = mBidisp.getNumRow();
-    final int ms = mQs.getNumRow();
-    final int nd = mAdisp.getNumCol();
-    final int ni = mBdisp.getNumCol();
-    final int ns = mQdisp.getNumCol();
+    final int mb = getiSizeEqBoundaryDoF();
+    final int mi = getiSizeEqInternalDoF();
+    final int ms = getSizeOfS();
+    final int nb = getiSizeEqBoundaryDoF();
+    final int ne = getiSizeExpEqElementNodesDoF();
+    final int ns = getSizeOfS();
         
-    startSecondTimer("Inverting matrix Adisp  " + "|" + md + " x " + nd +"|...");
-    final IMatrix ai = new FlameMatrix(getiSizeEqBoundaryDoF(), getiSizeEqBoundaryDoF());  
-    final int err = insaneflame.FlameJni.flameLUinv(((FlameMatrix) mAdisp).getFlameVector(), ((FlameMatrix) ai).getFlameVector(), md);
+    startSecondTimer("Inverting matrix Adisp  ");
+    print("|" + mb + " x " + nb +"|...");
+    final IMatrix ai = new FlameMatrix(mb, nb);  
+    final int err = insaneflame.FlameJni.flameLUinv(((FlameMatrix) mAdisp).getFlameVector(), ((FlameMatrix) ai).getFlameVector(), mb);
     if (err == -2) {
       System.out.println(" *** Error in flameLUinv ***");
     }
     else {
       System.out.println(" *** ok in flameLUinv ***");
     }
-    endSecondTimer();
-    
     setmAinv(ai);
+    endSecondTimer();
 
     startSecondTimer("Allocating boundary values' Nx matrix ");
-    print("|" + md + " x " + ni +"|...");
-    IMatrix mNx = new FlameMatrix(md, ni);
-    insaneflame.FlameJni.flameGemm(((FlameMatrix) ai).getFlameVector(), ((FlameMatrix) mBdisp).getFlameVector(), ((FlameMatrix) mNx).getFlameVector(), md, nd, ni);
+    print("|" + mb + " x " + ne +"|...");
+    IMatrix mNx = new FlameMatrix(mb, ne);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) ai).getFlameVector(), ((FlameMatrix) mBdisp).getFlameVector(), ((FlameMatrix) mNx).getFlameVector(), mb, nb, ne);
     setmNx(mNx);
     endSecondTimer();
 
     startSecondTimer("Allocating boundary values' Mx matrix...");
-    print("|" + md + " x " + ns +"|...");
-    IMatrix mMx = new FlameMatrix(md, ns);
-    insaneflame.FlameJni.flameGemm(((FlameMatrix) ai).getFlameVector(), ((FlameMatrix) mQdisp).getFlameVector(), ((FlameMatrix) mMx).getFlameVector(), md, nd, ns);
+    print("|" + mb + " x " + ns +"|...");
+    IMatrix mMx = new FlameMatrix(mb, ns);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) ai).getFlameVector(), ((FlameMatrix) mQdisp).getFlameVector(), ((FlameMatrix) mMx).getFlameVector(), mb, nb, ns);
     setmMx(mMx);
     endSecondTimer();
 
     startSecondTimer("Allocating internal displacements' Nui matrix...");
-    print("|" + mi + " x " + nd +"|...");
-    IMatrix mAux = new FlameMatrix(mi, nd);
-    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAidisp).getFlameVector(), ((FlameMatrix) ai).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), mi, nd, nd);
-    print("|" + mi + " x " + ni +"|...");
+    print("|" + mi + " x " + nb +"|...");
+    IMatrix mAux = new FlameMatrix(mi, nb);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAidisp).getFlameVector(), ((FlameMatrix) ai).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), mi, nb, nb);
+    print("|" + mi + " x " + ne +"|...");
     IMatrix mNui = new FlameMatrix(mBidisp);
-    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAux).getFlameVector(), ((FlameMatrix) mBdisp).getFlameVector(), ((FlameMatrix) mNui).getFlameVector(), mi, nd, ni);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAux).getFlameVector(), ((FlameMatrix) mBdisp).getFlameVector(), ((FlameMatrix) mNui).getFlameVector(), mi, nb, ne);
     setmNui(mNui);
     endSecondTimer();
 
     startSecondTimer("Allocating internal displacements' Mui matrix...");
     print("|" + mi + " x " + ns +"|...");
     IMatrix mMui = new FlameMatrix(mQidisp);
-    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAux).getFlameVector(), ((FlameMatrix) mQdisp).getFlameVector(), ((FlameMatrix) mMui).getFlameVector(), mi, nd, ns);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAux).getFlameVector(), ((FlameMatrix) mQdisp).getFlameVector(), ((FlameMatrix) mMui).getFlameVector(), mi, nb, ns);
     setmMui(mMui);
     endSecondTimer();
     mAux = null;
     
     startSecondTimer("Allocating second BIE variables' Ns matrix...");
-    print("|" + ms + " x " + nd +"|...");
-    mAux = new FlameMatrix(ms, nd);
-    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAs).getFlameVector(), ((FlameMatrix) ai).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), ms, nd, nd);
-    print("|" + ms + " x " + ni +"|...");
+    print("|" + ms + " x " + nb +"|...");
+    mAux = new FlameMatrix(ms, nb);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAs).getFlameVector(), ((FlameMatrix) ai).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), ms, nb, nb);
+    print("|" + ms + " x " + ne +"|...");
     IMatrix mNs = new FlameMatrix(mBs);
-    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAux).getFlameVector(), ((FlameMatrix) mBdisp).getFlameVector(), ((FlameMatrix) mNs).getFlameVector(), ms, nd, ni);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAux).getFlameVector(), ((FlameMatrix) mBdisp).getFlameVector(), ((FlameMatrix) mNs).getFlameVector(), ms, nb, ne);
     setmNs(mNs);
     endSecondTimer();
 
     startSecondTimer("Allocating second BIE variables' Ms matrix...");
     print("|" + ms + " x " + ns +"|...");
     IMatrix mMs = new FlameMatrix(mQs);
-    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAux).getFlameVector(), ((FlameMatrix) mQdisp).getFlameVector(), ((FlameMatrix) mMs).getFlameVector(), ms, nd, ns);
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mAux).getFlameVector(), ((FlameMatrix) mQdisp).getFlameVector(), ((FlameMatrix) mMs).getFlameVector(), ms, nb, ns);
     setmMs(mMs);
     endSecondTimer();
     mAux = null;
     
     startSecondTimer("Evaluating [mMsinv] matrix... ");
     print("|" + ms + " x " + ns +"|...");
-    IMatrix mMsinv = new FlameMatrix(mMs.getNumRow(), mMs.getNumCol());
+    IMatrix mMsinv = new FlameMatrix(ms, ns);
     int[] nullRows = mMs.searchForNullRows();
     int[] nullCols = mMs.searchForNullCols();
     //double det = mMs.determinantLU();
@@ -1258,9 +1257,9 @@ public class BemImplicit extends BemAssembler {
     endSecondTimer();
 
     startSecondTimer("Evaluating [mMxmMsinv] matrix... ");
-    print("|" + ms + " x " + ns +"|...");
-    IMatrix mMxmMsinv = new FlameMatrix(new FlameMatrix(ms, ns));
-    insaneflame.FlameJni.flameGemm(((FlameMatrix) mMx).getFlameVector(), ((FlameMatrix) mMsinv).getFlameVector(), ((FlameMatrix) mMxmMsinv).getFlameVector(), ms, ns, ns);
+    print("|" + mb + " x " + ns +"|...");
+    IMatrix mMxmMsinv = new FlameMatrix(new FlameMatrix(mb, ns));
+    insaneflame.FlameJni.flameGemm(((FlameMatrix) mMx).getFlameVector(), ((FlameMatrix) mMsinv).getFlameVector(), ((FlameMatrix) mMxmMsinv).getFlameVector(), mb, ns, ns);
     setmMxmMsinv(mMxmMsinv);
     endSecondTimer();
     
@@ -1286,9 +1285,9 @@ public class BemImplicit extends BemAssembler {
       setmCinv(ic);
 
       startSecondTimer("Evaluating [Mx.C-1] matrix... (IVAR as initial field)");
-      print("|" + md + " x " + ns +"|...");
-      mAux = new FlameMatrix(md, ns);
-      insaneflame.FlameJni.flameGemm(((FlameMatrix) mMx).getFlameVector(), ((FlameMatrix) ic).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), md, ns, ns);
+      print("|" + mb + " x " + ns +"|...");
+      mAux = new FlameMatrix(mb, ns);
+      insaneflame.FlameJni.flameGemm(((FlameMatrix) mMx).getFlameVector(), ((FlameMatrix) ic).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), mb, ns, ns);
       setmMx(mAux);
       mAux = null;
       endSecondTimer();
@@ -1310,9 +1309,9 @@ public class BemImplicit extends BemAssembler {
       endSecondTimer();
 
       startSecondTimer("Evaluating [mMx.mMs-1.C-1] matrix... (IVAR as initial field)");
-      print("|" + ms + " x " + ns +"|...");
-      mAux = new FlameMatrix(ms, ns);
-      insaneflame.FlameJni.flameGemm(((FlameMatrix) mMxmMsinv).getFlameVector(), ((FlameMatrix) ic).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), ms, ns, ns);
+      print("|" + mb + " x " + ns +"|...");
+      mAux = new FlameMatrix(mb, ns);
+      insaneflame.FlameJni.flameGemm(((FlameMatrix) mMxmMsinv).getFlameVector(), ((FlameMatrix) ic).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), mb, ns, ns);
       setmMxmMsinv(mAux);
       mAux = null;
       endSecondTimer();
@@ -3019,7 +3018,7 @@ public class BemImplicit extends BemAssembler {
 
     IMatrix toReturn = new IMatrix(full.getNumRow(), diagonal.getNumCol());
 //    IMatrix toReturn = new FlameMatrix(full.getNumRow(), diagonal.getNumCol());
-    startSecondTimer("specialMatrixReducedMultiplicationFullByDiagonal(" + full.getNumRow() + " x " + diagonal.getNumCol() + ")...");
+    
     for (int i1 = 0; i1 < full.getNumRow(); i1++) {
       for (int n = 0; n < diagonal.getNumRow() / blockSize; n++) {
         for (int i = 0; i < blockSize; i++) {
@@ -3031,7 +3030,7 @@ public class BemImplicit extends BemAssembler {
         }
       }
     }
-    endSecondTimer();
+    
     return new FlameMatrix(toReturn);
 //    return toReturn;
   }

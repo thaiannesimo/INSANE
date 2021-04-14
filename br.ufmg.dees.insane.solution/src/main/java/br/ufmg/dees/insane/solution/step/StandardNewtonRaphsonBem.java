@@ -105,8 +105,8 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
         this.cuu = assembler.getIncrementalCuu();
       }
 
-//      this.getXpXq();
-      this.getXpAndXq();
+      this.getXpXq();
+//      this.getXpAndXq();
 
       double lf;
       if (currentIteration == 1) {
