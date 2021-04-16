@@ -104,10 +104,7 @@ public class BemMesh3D extends BemMesh {
 
     ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
     
-    AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry);
-    
-    //setEdgesTractionPrescriptonStatusToElementNodes(model, edgesGeometry);
-    //setCornersTractionPrescriptonStatusToElementNodes(model, cornersGeometry);
+    AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, Geometry.BOUNDARY);
     
   }
 
@@ -125,8 +122,11 @@ public class BemMesh3D extends BemMesh {
     LineMeshing.createCornersNodes(model, cornersGeometry, edgesGeometry, Geometry.DOMAIN);
     LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor, Geometry.DOMAIN);
     LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor, Geometry.DOMAIN);
-
-    setAllNodesOnSurfacesNodeLists();   // -- associate created nodes to correspondent surfaces
+    
+    ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
+    AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, Geometry.DOMAIN);
+    
+    setAllNodesOnSurfacesNodeLists();   // -- associate all created nodes to correspondent surfaces
     
     ArrayList<GeometryVolume> volumeGeometry = getVolumeGeometry();
 
@@ -163,8 +163,7 @@ public class BemMesh3D extends BemMesh {
     boolean insert = true;
     
     for (int i = 0; i < surfaceGeometry.size(); i++) {  // -------------------------------------- each surface i
-      surfaceGeometry.get(i).getNodesList().add(
-          surfaceGeometry.get(i).getElementsList().get(0).getIncidence().get(0).getNode());
+      surfaceGeometry.get(i).getNodesList().add(surfaceGeometry.get(i).getElementsList().get(0).getIncidence().get(0).getNode());
 
       for (int j = 0; j < surfaceGeometry.get(i).getElementsList().size(); j++) {   // ---------- each element j
 

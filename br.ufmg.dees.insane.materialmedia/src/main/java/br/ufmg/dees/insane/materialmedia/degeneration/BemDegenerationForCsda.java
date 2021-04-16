@@ -431,6 +431,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         aux.setAllElements(9.9e99);
         strain.set(aux);
       }
+      
       IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
       IVector regStrain = new IVector(strain);
       IMatrix mdPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
@@ -529,12 +530,17 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
             this.setDiscontActiveStatus(true);
             this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
             
+            
+            
+            
             // Temporário, apenas para o modelo de viga simples. Fixa direção da normal à descontinuidade. 
             // Para retornar, apagar a sequencia abaixo
             double[] vector1 = {1.0 , 0.0 , 0.0};
             firstPrincipalDir.set(vector1);
             this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
             // ----------------------
+            
+            
             
             this.updateBandwidthFromInelasticLaw();
 
@@ -712,10 +718,13 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     double n1 = (firstPrincipalStrainDir.getElement(0) * Math.cos(theta)) - (firstPrincipalStrainDir.getElement(1) * Math.sin(theta));
 
     double n2 = (firstPrincipalStrainDir.getElement(1) * Math.cos(theta)) + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
+    
+    double n3 = firstPrincipalStrainDir.getElement(2);    //@****** revise for 3D analysis, if DirectStrongDiscontRegime = false.
 
     IVector normal = new IVector(am.getDominion());
     normal.setElement(0, n1);
     normal.setElement(1, n2);
+    normal.setElement(2, n3);       //@ ***** included to contemplate 3D analysis
 
     normal.scale(1.0 / normal.norm());
 

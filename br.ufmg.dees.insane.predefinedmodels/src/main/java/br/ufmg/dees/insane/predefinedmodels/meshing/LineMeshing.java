@@ -152,6 +152,13 @@ public abstract class LineMeshing {
           }
           if (g.isInternal()) {
             n.setInternal(true);
+            
+            BooleanPointValues aux = new BooleanPointValues();    //@ inserida condição de restrição nula em ponto interno, para
+            aux.addPointValue(false);                             //@ tentar eliminar problema na extrapolação de valores para os
+            aux.addPointValue(false);                             //@ nós geométricos em elem. constantes (10abr21)
+            aux.addPointValue(false);
+            n.setNodeValues(Node.RESTRAINTS, aux);
+            
           }
 
         }

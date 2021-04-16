@@ -89,8 +89,7 @@ public class VolumeMeshing {
     
     
     //@ poe os nós das faces inicial e final em ordem
-    this.orderInitAndFinalFacesBemNodesList(model, initFace, finalFace, leftFace, rightFace,  
-        bottonFace, topFace, bemNodesOfVolume);
+    this.orderInitAndFinalFacesBemNodesList(model, initFace, finalFace, leftFace, rightFace, bottonFace, topFace, bemNodesOfVolume);
     
     
     // para cada camanda no plano de leftFace (direção de size3)
@@ -155,7 +154,8 @@ public class VolumeMeshing {
     
     // create cells from the nodes at the array of nodes of current volume:
     
-    int cellCount = model.getElementsList().size() - numBoundElems;
+//    int cellCount = model.getElementsList().size() - numBoundElems;
+    int cellCount = model.getNumberOfActiveElements() - numBoundElems;
 
     // para cada camanda no plano de leftFace (direção de size3)
     for (int k = 0; k < size3 - 1; k++) {
