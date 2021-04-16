@@ -46,6 +46,9 @@ import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ShapeTypeSelector;
 
+import java.util.Date;
+import java.util.concurrent.TimeUnit;
+
 /**
  * Class Solver.
  */
@@ -156,6 +159,15 @@ public class SolverPreDefinedModel {
    */
   public static void main(String[] args) {
 
+    try {
+      System.out.println("Start..." + new Date());
+      TimeUnit.MINUTES.sleep(1);
+      System.out.println("End....." + new Date());
+    } catch (InterruptedException ie) {
+      //Thread.currentThread().interrupt();
+      System.err.format("IOException: %s%n", ie);
+    }
+    
     SolverPreDefinedModel.execute();
 
   }
