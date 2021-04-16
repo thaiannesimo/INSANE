@@ -50,6 +50,8 @@ import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
 
+import javax.management.RuntimeErrorException;
+
 /**
  * Class representing Model.
  * @author Flavio Fonseca, Roque Pitangueira
@@ -677,15 +679,22 @@ public abstract class Model extends Observable {
    * @return The Node with the specified coords.
    */
   public Node getNode(double x, double y, double z) {
+	double tolerance = 1.0e-12;
     Node node;
     ListIterator<Node> nds = nodes.listIterator();
     while (nds.hasNext()) {
       node = nds.next();
-      if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == z) {
-        return (node);
+      if ((Math.abs(node.getPoint().getX() - x) <= tolerance) && 
+    		  (Math.abs(node.getPoint().getY() - y) <= tolerance) &&
+    		  (Math.abs(node.getPoint().getZ() - z) <= tolerance)) {
+    	  return (node);
       }
+//      if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == z) {
+//        return (node);
+//      }
     }
-    return (null);
+    throw new RuntimeException("The node has not been found");
+//    return (null);
   }
 
   /**
