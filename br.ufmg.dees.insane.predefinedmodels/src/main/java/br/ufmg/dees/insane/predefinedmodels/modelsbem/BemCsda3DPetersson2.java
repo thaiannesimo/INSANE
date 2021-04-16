@@ -47,12 +47,12 @@ public class BemCsda3DPetersson2 extends BemModelInstance {
 
   private static Double q = 1000.0;
 
-  private static int nunFactlessElemXborder = 6;  
-  private static int nunFactlessElemXcenter = 3; // 2  
-  private static int nunFactorlessElementsY = 32; // 32  // -- num cells direction Y
-  private static int nunFactorlessElementsZ = 6; // 6  
+  private static int nunFactlessElemXborder = 1;  //6
+  private static int nunFactlessElemXcenter = 1;  //3
+  private static int nunFactorlessElementsY = 3;   // -- num cells direction Y
+  private static int nunFactorlessElementsZ = 1;  //5  
   private static int nunFactorlessElemAlongW = 1;
-  private static int nunFactorlessElementsA = 3;
+  private static int nunFactorlessElementsA = 1;  //3
   private static double lengthYdiv = lengthy * nunFactorlessElementsA / (nunFactorlessElementsA + nunFactorlessElementsY);
 
   // ----------------------------------------------

@@ -131,7 +131,7 @@ public abstract class BemSolid extends BemAnalysisModel {
     
     mSymGrad.setElement(0, 0, v1);
     mSymGrad.setElement(1, 1, v2);
-    mSymGrad.setElement(2, 1, v3);
+    mSymGrad.setElement(2, 2, v3);
     mSymGrad.setElement(3, 0, 0.5 * v2);
     mSymGrad.setElement(3, 1, 0.5 * v1);    
     mSymGrad.setElement(4, 0, 0.5 * v3);

@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ8;
 import br.ufmg.dees.insane.model.femmodel.shape.BT3;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
@@ -99,22 +100,26 @@ public abstract class AreaMeshing {
    * @param model A BemModel
    * @param surfaceGeometry An ArrayList of GeometrySurface
    */
-  public static void createSurfaceMesh(Model model, ArrayList<GeometrySurface> surfaceGeometry) {
-
-    boolean nodesinternal = false;
-    boolean nodesactive = true;
-    boolean elementsinternal = false;
-    boolean elementsactive = true;
-    
+  public static void createSurfaceMesh(Model model, ArrayList<GeometrySurface> surfaceGeometry, String location) {
+            
     for (int i = 0; i < surfaceGeometry.size(); i++) {
+
+      boolean nodesinternal = false;
+      boolean nodesactive = true;
+      boolean elementsinternal = false;
+      boolean elementsactive = true;
+      
       GeometrySurface s = surfaceGeometry.get(i);
       
-      if (s.isInternal()) {     //-- no boundary conditions for these temporary elements
-        elementsinternal = true;
-        nodesinternal = true;
+      if ((!s.isInternal() && location == Geometry.BOUNDARY) || (s.isInternal() && location == Geometry.DOMAIN)) {
+
+        if (s.isInternal()) {     //-- no boundary conditions for these temporary elements
+          elementsinternal = true;
+          nodesinternal = true;
+        }
+        s.getSurfaceAreaMeshing().createSurfaceMesh(model, s, nodesinternal, nodesactive, elementsinternal, elementsactive);
       }
-  
-      s.getSurfaceAreaMeshing().createSurfaceMesh(model, s, nodesinternal, nodesactive, elementsinternal, elementsactive);
+      
     }
 
   }
