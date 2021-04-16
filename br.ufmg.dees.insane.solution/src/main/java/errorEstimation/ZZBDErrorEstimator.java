@@ -251,8 +251,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       System.out.println("\nRelative global error (exact) = " + exactRelativeError);
 
       // Exact strain energy:
-      double exactStrainEnergy = this.getExactStrainEnergy();
-      System.out.println("\nExact Strain Energy = " + exactStrainEnergy);
+//      double exactStrainEnergy = this.getExactStrainEnergy();
+//      System.out.println("\nExact Strain Energy = " + exactStrainEnergy);
 //
 //      double aproxStrainEnergy = this.getAproximatedStrainEnergy();
 //      System.out.println("\nAprox. Strain Energy = " + aproxStrainEnergy);
@@ -776,12 +776,12 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public double getGlobalExactRelativeError() {
 
     double exactSolutionEnergyNorm = 0.0;
-    double aproxSolutionEnergyNorm = 0.0;
+//    double aproxSolutionEnergyNorm = 0.0;
     double exactErrorEnergyNorm = 0.0;
 
     try {
       exactSolutionEnergyNorm = this.getGlobalExactSolutionEnergyNorm();
-      System.out.println("Norma da solução exata = " + exactSolutionEnergyNorm);
+//      System.out.println("Norma da solução exata = " + exactSolutionEnergyNorm);
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -792,13 +792,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       e.printStackTrace();
     }
 
-    try {
-      aproxSolutionEnergyNorm = this.getGlobalAproxSolutionEnergyNorm();
-      System.out.println("Norma energia da solução aproximada = " + aproxSolutionEnergyNorm);
-    } catch (Exception e) {
-      // TODO Auto-generated catch block
-      e.printStackTrace();
-    }
+//    try {
+//      aproxSolutionEnergyNorm = this.getGlobalAproxSolutionEnergyNorm();
+//      System.out.println("Norma energia da solução aproximada = " + aproxSolutionEnergyNorm);
+//    } catch (Exception e) {
+//      // TODO Auto-generated catch block
+//      e.printStackTrace();
+//    }
 
 //    double aux = Math.pow(aproxSolutionEnergyNorm, 2.0) + Math.pow(exactErrorEnergyNorm, 2.0);
 //    aux = Math.sqrt(aux);

@@ -30,6 +30,11 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.HeatTransferAxisymmetric;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Hexahedral;
@@ -52,6 +57,7 @@ import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.VolumeGaussPoint;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ListIterator;
 
 /**
@@ -388,7 +394,7 @@ public abstract class EquivalentNodalValue {
                                                   // interpolation of the load
                                                   // function
       }
-//cHECAR! GMF
+      // cHECAR! GMF
       double j = this.getTransformationFactor(naturalCoords); // The
                                                               // transformation
                                                               // factor between
@@ -576,7 +582,8 @@ public abstract class EquivalentNodalValue {
         nodalDisplacement.setElement(b, 1, nodalDisplacementOnDouble[2 * b + 1]);
       }
 
-      // multiplica o N do elemento pelo deslocamento nodal, utilizando variável
+      // multiplica o N do elemento pelo deslocamento nodal, utilizando
+      // variável
       // no N o ponto encontrado acima
       Shape masterShape = masterElement.getShape();
       IVector natCoordsInGlobCoords = masterElement.getCartesianPointCoords(naturalCoords);
@@ -1122,7 +1129,7 @@ public abstract class EquivalentNodalValue {
     stressTensor.setElement(1, 0, sigma_xy_1);
 
     // Calculating the traction vector:
-    IVector normal = this.getNormal();
+    IVector normal = this.getNormal(new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2)), this.element);
     IVector t = stressTensor.mul(normal);
 
     return t;
@@ -1172,7 +1179,7 @@ public abstract class EquivalentNodalValue {
     stressTensor.setElement(1, 0, sigma_xy_2);
 
     // Calculating the traction vector:
-    IVector normal = this.getNormal();
+    IVector normal = this.getNormal(new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2)), this.element);
     IVector t = stressTensor.mul(normal);
 
     return t;
@@ -1255,42 +1262,122 @@ public abstract class EquivalentNodalValue {
   }
 
   /**
-   * Returns the normal vector for the asymptotic problem of Lins et al. (2019).
-   * Valid only for the 1x1 plate with vertices at (0,0), (1,0), (1,1) and
-   * (0,1).
+   * Returns the value of the outward normal of the element in the desired
+   * point. NOTE: Works only for regular meshes.
    * 
    * @author Gabriela Fonseca
-   * @return
+   * @param point the desired point.
+   * @param element the desired element
+   * @return A IVector containing the values of the outward normal.
    */
-  private IVector getNormal() {
+  public IVector getNormal(IPoint3d currentPoint, Element globalElement) {
 
-    IVector normal = new IVector(2);
+    IVector vNormal = new IVector(2);
 
-    PointLoad pL1 = elmLoad.getPointLoadsList().get(0);
-    IPoint3d initialPoint = pL1.getCoord();
+    HalfEdgeDataStructure globalElementHeds = this.getElementHalfEdgeDataStructure(globalElement);
 
-    PointLoad pL2 = elmLoad.getPointLoadsList().get(1);
-    IPoint3d finalPoint = pL2.getCoord();
+    LinkedList<Edge> edgesList = globalElementHeds.getEdgesList();
 
-    // Aresta vertical:
-    if (initialPoint.getX() == finalPoint.getX()) {
+    for (Edge edge : edgesList) {
+      Vertex v1 = edge.getVStart();
+      Vertex v2 = edge.getVEnd();
 
-      if (initialPoint.getX() < 1e-6) {
-        normal.setElement(0, -1.0);
-      } else {
-        normal.setElement(0, 1.0);
+      IPoint3d p1 = v1.getCoords();
+      IPoint3d p2 = v2.getCoords();
+
+      if (ComputationalGeometry.isPointOnStraightLine(currentPoint, p1, p2)) {
+
+        // Check if the edge is horizontal:
+
+        if (Math.abs(p1.getY() - p2.getY()) < 1e-6) {
+
+          // Check if it is the bottom edge:
+
+          HalfEdge leftHalfEdge = edge.getLeftHalfEdge();
+
+          Vertex aux = leftHalfEdge.getVertex();
+
+          if (aux.getCoords().getX() >= p1.getX() && aux.getCoords().getX() >= p2.getX()) {
+            // Bottom edge
+            vNormal.setElement(0, 0.0);
+            vNormal.setElement(1, -1.0);
+            break;
+          } else {
+            // Top edge
+            vNormal.setElement(0, 0.0);
+            vNormal.setElement(1, 1.0);
+            break;
+
+          }
+
+        } else {
+          // Vertical edge
+
+          // Check if it is the left edge:
+
+          HalfEdge leftHalfEdge = edge.getLeftHalfEdge();
+
+          Vertex aux = leftHalfEdge.getVertex();
+
+          if (aux.getCoords().getY() <= p1.getY() && aux.getCoords().getY() <= p2.getY()) {
+            // Left edge
+            vNormal.setElement(0, -1.0);
+            vNormal.setElement(1, 0.0);
+            break;
+          } else {
+            // Right edge
+            vNormal.setElement(0, 1.0);
+            vNormal.setElement(1, 0.0);
+            break;
+
+          }
+
+        }
       }
 
-    } else if (initialPoint.getY() == finalPoint.getY()) {
-
-      if (initialPoint.getY() < 1e-6) {
-        normal.setElement(1, -1.0);
-      } else {
-        normal.setElement(1, 1.0);
-      }
     }
 
-//    System.out.println("Elemento " + this.element.getLabel() + " normal: " + normal);
-    return normal;
+    vNormal.scale(1 / vNormal.norm());
+    return vNormal;
+
+  }
+
+  /**
+   * Returns a Half Edge Data Structure (HEDS) of an Elment. This HEDS can be
+   * used to perform geometric operations more easily. For example: get the
+   * boundary of the domain.
+   * <p>
+   * *NOTE*: Works for FEM based Insane models. The filling of the HEDS here
+   * might fail for other models (not sure).
+   * 
+   * @author Humberto Monteiro and Gabriela Fonseca
+   * @return A Half Edge Data Structure of the inputed Element.
+   */
+  public HalfEdgeDataStructure getElementHalfEdgeDataStructure(Element element) {
+    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
+
+    // Fill vertices list
+
+    int numNodes = element.getIncidence().size();
+    for (int i = 0; i < numNodes; i++) {
+      String id = element.getIncidence().get(i).getLabel();
+      double[] coordsVector = element.getIncidence().get(i).getCoords();
+      IPoint3d coordsIpoint = new IPoint3d(coordsVector);
+      Vertex vertex = new Vertex(id, coordsIpoint);
+      heds.getVerticesList().add(i, vertex);
+    }
+
+    // Fill edge, loop and face lists
+
+    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+    ArrayList<ElementNode> incidence = element.getIncidence();
+    for (int j = 0; j < incidence.size(); j++) {
+
+      Vertex vertex = heds.getVerticesList().get(j);
+      vertices.add(vertex);
+    }
+    heds.fillHalfEdgeDataStructureFromFace(vertices, element.getLabel());
+
+    return heds;
   }
 }

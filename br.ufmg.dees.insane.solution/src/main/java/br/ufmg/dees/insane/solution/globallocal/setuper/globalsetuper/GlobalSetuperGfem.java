@@ -107,10 +107,14 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   public void setLocalElementsStage1() {
 
     for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
-      ArrayList<Element> localElements = new ArrayList<Element>();
 
-      localElements.add(globalElement);
-      ((Element) globalElement).setElementValues("LOCAL_ELEMENTS", localElements);
+      // Por enquanto, seta true em todos os elementos globais. Para evitar de
+      // procurar quais elementos est√£o no contorno.
+      if (this.simulationManager.isImposeAsymptoticSolution()) {
+
+        ((GFemElement) globalElement).setAsymptoticProblemBoundaryConditions(true);
+        ((GFemElement) globalElement).setMode(this.simulationManager.getMode());
+      }
 
       // Cauchy b.c.:
       if (simulationManager.isTransferRecovSolution()) {
@@ -123,15 +127,16 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       if (simulationManager.isTransferAverageStresses()) {
         ((GFemElement) globalElement).setTransferAverageStresses(true);
-
         ArrayList<Element> neighbors = this.getNeighbors(globalElement);
-
         ((Element) globalElement).setElementValues(GFemElement.NEIGHBORS, neighbors);
-        // System.out.println("Elemento " + globalElement.getLabel());
-        // for(Element e: neighbors) {
-        // System.out.println( e.getLabel());
-        // }
       }
+
+      
+//      Setting the local elements:
+      ArrayList<Element> localElements = new ArrayList<Element>();
+
+      localElements.add(globalElement);
+      ((Element) globalElement).setElementValues("LOCAL_ELEMENTS", localElements);
 
     }
 
@@ -1099,7 +1104,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
             if (!globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-crackEnrModeILastP")
                 && !globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-crackEnrModeIFirstP")) {
-              
+
               newDofLabel.addPointValue(globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
             }
           }
@@ -1127,9 +1132,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
           for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
             newRestraints.addPointValue(globalNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
           }
-          
+
           globalNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-          
+
           ArrayList<EnrichmentType> enrichmentArray2 = globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
 
           ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
@@ -1171,7 +1176,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
             if (!globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-crackEnrModeIILastP")
                 && !globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-crackEnrModeIIFirstP")) {
-              
+
               newDofLabel.addPointValue(globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
             }
           }
@@ -1285,18 +1290,17 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         }
 
       }
-      
-//      System.out.println("N” " + globalNode.getLabel());
-      
 
-      
-//      for(EnrichmentType e :globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE)) {
-//        System.out.println(e.getLabel());
-//        
-//      }
-//      
-//      
-//      System.out.println(globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue());
+      // System.out.println("N” " + globalNode.getLabel());
+
+      // for(EnrichmentType e
+      // :globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE)) {
+      // System.out.println(e.getLabel());
+      //
+      // }
+      //
+      //
+      // System.out.println(globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue());
 
     }
 

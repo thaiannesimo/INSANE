@@ -465,8 +465,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       System.out.println("\nEXACT ERROR (LOCAL MODEL) = " + exactError);
       System.out.println("Exact relative error (LOCAL MODEL) = " + exactRelativeErorr);
       
-      double exactStrainEnergy = zz_local.getExactStrainEnergy();
-      System.out.println("Exact strain energy (LOCAL MODEL) = " + exactStrainEnergy);
+//      double exactStrainEnergy = zz_local.getExactStrainEnergy();
+//      System.out.println("Exact strain energy (LOCAL MODEL) = " + exactStrainEnergy);
     }
 
   }
@@ -1074,16 +1074,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();
 
-    // Por enquanto, seta true em todos os elementos globais. Para evitar de
-    // procurar quais elementos estão no contorno.
-    if (this.isImposeAsymptoticSolution()) {
-
-      for (Element element : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
-
-        ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
-        ((GFemElement) element).setMode(this.getMode());
-      }
-    }
+  
 
     manageGlobalListening();
   }
