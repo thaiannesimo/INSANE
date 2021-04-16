@@ -152,8 +152,11 @@ public class GFemAssembler extends FemAssembler {
       IMatrix cpmCauchy = new IMatrix();
 
       // Global-local analysis
-      if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+      if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER) && !((GFemElement) element).isTransferExactStresses()) {
+//      if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER) ) {
+
         cpmCauchy = ((GFemElement) element).getCpmCauchy();
+
       }
 
       // Adding elements' stiffness matrix to model's stiffness matrix
@@ -163,8 +166,10 @@ public class GFemAssembler extends FemAssembler {
           int b = redEquations[j];
           if (a > 0 && b > 0) {
 
-            // Global-local analysis
-            if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+         // Global-local analysis
+            if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER) && !((GFemElement) element).isTransferExactStresses()) {
+//            if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER) ) {
+            
               kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j) + cpmCauchy.getElement(i, j));
             } else {
               kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));

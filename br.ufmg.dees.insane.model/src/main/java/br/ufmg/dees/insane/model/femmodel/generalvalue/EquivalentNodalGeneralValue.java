@@ -218,7 +218,7 @@ public abstract class EquivalentNodalGeneralValue {
           IVector globalDisplacementOnPoint = this.getGlobalDisplacement(naturalCoordsInGlobalElement, globalElement);
 
           // Multiplying the global displacements by the spring stiffness
-          // Kappa:
+
           globalDisplacementOnPoint.scale((Double) this.element.getElementValues(GFemElement.KAPPA_PARAMETER));
 
           // 2) Calculating the traction vector from the global element
@@ -234,9 +234,19 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix n = this.getStateVariableFunctionMatrix(edgeIntegrationPoint, this.element.getIncidence());
           n.transpose();
 
-          // F_eq = N(local) * (traction + u (global)*kappa):
-          IVector feqi = n.mul(traction.add2(globalDisplacementOnPoint));
+          IVector feqi = null;
 
+           if (!((GFemElement) this.element).isTransferExactStresses()) {
+           // F_eq = N(local) * (traction + u (global)*kappa):
+          
+           feqi = n.mul(traction.add2(globalDisplacementOnPoint));
+           } else {
+           // F_eq = N(local) * (traction )
+          
+           feqi = n.mul(traction);
+           }
+
+//          feqi = n.mul(traction.add2(globalDisplacementOnPoint));
           feqi.scale(weights.getElement(i) * (j));
           feq.add(feqi); // adds the contribution of each Gauss point and
                          // edge
@@ -1577,6 +1587,8 @@ public abstract class EquivalentNodalGeneralValue {
   public IVector getTractionFromGlobalElement(IVector cartesianCoords, double[] naturalCoordsInGlobalElement, Element globalElement) {
 
     IVector stresses = new IVector(3);
+    IVector traction = null;
+    IVector traction_exact = null;
 
     // Transferring the recovered stresses:
 
@@ -1604,29 +1616,50 @@ public abstract class EquivalentNodalGeneralValue {
       } catch (Exception e) {
         e.printStackTrace();
       }
-
       IVector neighborElementStresses = this.getNeighborStresses(globalElement, cartesianCoords);
-
       IVector sum = currentElementStresses.add2(neighborElementStresses);
-
       IVector meanStresses = sum.scale2(0.5);
       stresses = meanStresses;
+
+      // Transferring the exact stress field:
+    } else if (((GFemElement) globalElement).isTransferExactStresses()) {
+
+      if (((GFemElement) globalElement).getMode() == 1) {
+        traction_exact = this.getAsymptoticSolutionMode1(cartesianCoords);
+
+      } else if (((GFemElement) globalElement).getMode() == 2) {
+        traction_exact = this.getAsymptoticSolutionMode2(cartesianCoords);
+
+      } else if (((GFemElement) globalElement).getMode() == 3) {
+
+        traction_exact = this.getAsymptoticSolutionMixedMode(cartesianCoords);
+      }
+
     }
+
+    // System.out.println(stresses);
 
     // Assembling the stress tensor at the integration point:
 
-    IMatrix stressTensor = new IMatrix(2, 2);
-    stressTensor.setElement(0, 0, stresses.getElement(0)); // sigma_xx
-    stressTensor.setElement(0, 1, stresses.getElement(2)); // sigma_xy
-    stressTensor.setElement(1, 0, stresses.getElement(2)); // sigma_xy
-    stressTensor.setElement(1, 1, stresses.getElement(1)); // sigma_yy
+    if (!((GFemElement) globalElement).isTransferExactStresses()) {
+      IMatrix stressTensor = new IMatrix(2, 2);
+      stressTensor.setElement(0, 0, stresses.getElement(0)); // sigma_xx
+      stressTensor.setElement(0, 1, stresses.getElement(2)); // sigma_xy
+      stressTensor.setElement(1, 0, stresses.getElement(2)); // sigma_xy
+      stressTensor.setElement(1, 1, stresses.getElement(1)); // sigma_yy
 
-    // The outward normal vector:
-    IVector normal = this.getNormal(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), 0.0), globalElement);
+      // The outward normal vector:
+      IVector normal = this.getNormal(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), 0.0), globalElement);
 
-    // Calculating the traction vector:
+      // System.out.println(normal);
+      // Calculating the traction vector:
 
-    IVector traction = stressTensor.mul(normal);
+      traction = stressTensor.mul(normal);
+    }
+
+    else {
+      traction = traction_exact;
+    }
 
     return traction;
   }
@@ -2041,10 +2074,10 @@ public abstract class EquivalentNodalGeneralValue {
   }
 
   /**
-   * Returns the element that shares the edge with the current element at the current integration point.
+   * Returns the element that shares the edge with the current element at the
+   * current integration point.
    * 
    * @author Gabriela Fonseca
-   * 
    * @param cartesianCoords the cartesian coordinates of the integration point
    * @param neighbors a list with all the elements around the current element.
    */
@@ -2071,7 +2104,6 @@ public abstract class EquivalentNodalGeneralValue {
    * element (the element that shares the edge with the current element).
    * 
    * @author Gabriela Fonseca
-   * 
    * @param globalElement The current element
    * @param cartesianCoords Cartesian coordinates of the integration point
    */
@@ -2094,6 +2126,181 @@ public abstract class EquivalentNodalGeneralValue {
       e.printStackTrace();
     }
     return neighborStresses;
+  }
+
+  /**
+   * Returns the Asymptotic Solution for mode I in the gauss point. See Section
+   * 6.2 of "Efficient and Accurate Stress Recovery Procedure and A-Posteriori
+   * Error Estimator for the Stable Generalized/Extended Finite Element Method"
+   * by Lins et al. (2019).
+   * 
+   * @author Gabriela Fonseca
+   */
+  public IVector getAsymptoticSolutionMode1(IVector cartesianCoordinates) {
+
+    double theta0 = 0.0;
+    double XcrackTip = 0.5;
+    double YcrackTip = 0.5;
+
+    // Cartesian coordinates:
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoordinates, theta0, XcrackTip, YcrackTip);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    // Stress components for mode I:
+
+    double sigma_xx_1 = (1.0 / (4.0 * Math.sqrt(r))) * (3.0 * Math.cos(0.5 * theta) + Math.cos(2.5 * theta));
+    double sigma_yy_1 = (1.0 / (4.0 * Math.sqrt(r))) * (5.0 * Math.cos(0.5 * theta) - Math.cos(2.5 * theta));
+    double sigma_xy_1 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.sin(2.5 * theta) - Math.sin(0.5 * theta));
+
+    // Assembling the Cauchy tensor
+    IMatrix stressTensor = new IMatrix(2, 2);
+    stressTensor.setElement(0, 0, sigma_xx_1);
+    stressTensor.setElement(1, 1, sigma_yy_1);
+    stressTensor.setElement(0, 1, sigma_xy_1);
+    stressTensor.setElement(1, 0, sigma_xy_1);
+
+    // Calculating the traction vector:
+    IVector normal = this.getNormal(new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2)), this.element);
+    IVector t = stressTensor.mul(normal);
+
+    return t;
+  }
+
+  /**
+   * Returns the Asymptotic Solution for mode II in the gauss point. See Section
+   * 6.2 of "Efficient and Accurate Stress Recovery Procedure and A-Posteriori
+   * Error Estimator for the Stable Generalized/Extended Finite Element Method"
+   * by Lins et al. (2019).
+   * 
+   * @author Gabriela Fonseca
+   */
+  public IVector getAsymptoticSolutionMode2(IVector cartesianCoordinates) {
+
+    double theta0 = 0.0;
+    double XcrackTip = 0.5;
+    double YcrackTip = 0.5;
+
+    // Cartesian coordinates:
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoordinates, theta0, XcrackTip, YcrackTip);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    // Stress components for mode II:
+
+    double sigma_xx_2 = (-1.0 / (4.0 * Math.sqrt(r))) * (7.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
+    double sigma_yy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (-1.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
+    double sigma_xy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.cos(2.5 * theta) + 3.0 * Math.cos(0.5 * theta));
+
+    // Assembling the Cauchy tensor
+    IMatrix stressTensor = new IMatrix(2, 2);
+    stressTensor.setElement(0, 0, sigma_xx_2);
+    stressTensor.setElement(1, 1, sigma_yy_2);
+    stressTensor.setElement(0, 1, sigma_xy_2);
+    stressTensor.setElement(1, 0, sigma_xy_2);
+
+    // Calculating the traction vector:
+    IVector normal = this.getNormal(new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2)), this.element);
+    IVector t = stressTensor.mul(normal);
+
+    return t;
+
+  }
+
+  /**
+   * Returns the Asymptotic Solution for mixed mode in the gauss point. See
+   * Section 6.2 of "Efficient and Accurate Stress Recovery Procedure and
+   * A-Posteriori Error Estimator for the Stable Generalized/Extended Finite
+   * Element Method" by Lins et al. (2019).
+   * 
+   * @author Gabriela Fonseca
+   */
+  public IVector getAsymptoticSolutionMixedMode(IVector cartesianCoordinates) {
+
+    IVector modeI = this.getAsymptoticSolutionMode1(cartesianCoordinates);
+    IVector modeII = this.getAsymptoticSolutionMode2(cartesianCoordinates);
+
+    IVector mixedMode = new IVector(2);
+    mixedMode.add(modeI, modeII);
+
+    return mixedMode;
+  }
+
+  /**
+   * Returns the polar coordinates of the point. See Appendix A of the phd
+   * thesis of Rafael Marques Lins.
+   * 
+   * @author Gabriela Fonseca
+   * @param cartesianCoordinates vector in global cartesian coordinates
+   */
+  public ArrayList<Double> getPolarCoordinates(IVector cartesianCoordinates, double theta0, double XcrackTip, double YcrackTip) {
+
+    double Xp = cartesianCoordinates.getElement(0);
+    double Yp = cartesianCoordinates.getElement(1);
+
+    double cosTheta0 = Math.cos(theta0);
+    double sinTheta0 = Math.sin(theta0);
+
+    // 1) Local coordinates x and y from global coordinates X and Y:
+
+    double xp = (Xp - XcrackTip) * cosTheta0 + (Yp - YcrackTip) * sinTheta0;
+    double yp = -(Xp - XcrackTip) * sinTheta0 + (Yp - YcrackTip) * cosTheta0;
+
+    // 2) Polar coordinates r and theta from local coordinates x and y:
+
+    double r = Math.sqrt(Math.pow(xp, 2) + Math.pow(yp, 2));
+
+    double theta;
+
+    if (Math.abs(xp) < 1E-6) {
+      theta = 0.0;
+    } else {
+
+      theta = Math.acos(xp / r);
+
+    }
+
+    // Correcting theta in the 3rd and 4th quadrants:
+
+    if (xp < 0 & yp < 0) { // 3rd quadrant
+
+      theta = 2.0 * Math.PI - theta;
+
+    } else if (xp > 0 & yp < 0) { // 4th quadrant
+
+      theta = 2.0 * Math.PI - theta;
+
+    } else if (Math.abs(xp) < 1E-9 & yp < 0) {
+
+      theta = 3.0 * Math.PI / 2.0;
+    }
+
+    // Storing r and theta
+    ArrayList<Double> polarCoords = new ArrayList<Double>();
+    polarCoords.add(r);
+    polarCoords.add(theta);
+
+    return polarCoords;
   }
 
 } // end class

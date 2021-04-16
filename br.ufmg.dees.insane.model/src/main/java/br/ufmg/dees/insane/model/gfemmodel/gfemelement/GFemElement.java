@@ -160,20 +160,28 @@ public class GFemElement extends ParametricElement {
   public static final String ERROR_ZZBD = "ERROR_ZZBD";
 
   /**
-   * The key informing the recovered solution transferring in global-local analysis /GMF.
+   * The key informing the recovered solution transferring in global-local
+   * analysis /GMF.
    */
   public boolean transferRecovSolution;
-  
+
   /**
-   * The key informing the discontinuous stresses transferring in global-local analysis /GMF.
+   * The key informing the discontinuous stresses transferring in global-local
+   * analysis /GMF.
    */
   public boolean transferDiscontinuousStresses;
-  
+
   /**
-   * The key informing the average stresses transferring in global-local analysis /GMF.
+   * The key informing the average stresses transferring in global-local
+   * analysis /GMF.
    */
   public boolean transferAverageStresses;
-  
+
+  /**
+   * The key informing the exact stresses transferring in global-local analysis
+   * /GMF.
+   */
+  public boolean transferExactStresses;
   /**
    * The key informing the neighbors of this element.
    */
@@ -232,9 +240,9 @@ public class GFemElement extends ParametricElement {
     matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
     matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 
-//    Displacements of the global element:
+    // Displacements of the global element:
     IVector displ = new IVector(e.getStateVariables());
-    
+
     return (matrixB.mul(t.mul(displ)));
   }
 
@@ -801,7 +809,7 @@ public class GFemElement extends ParametricElement {
   public void clearErrorDofsZZBD() {
     ArrayList<ElementNode> incidence = this.getIncidence();
 
-    for(ElementNode elmNode: incidence) {
+    for (ElementNode elmNode : incidence) {
       Node node = elmNode.getNode();
       StringPointValues dofLabelsError = new StringPointValues();
 
@@ -817,11 +825,9 @@ public class GFemElement extends ParametricElement {
       node.setNodeValues(Node.NODAL_PARAM_ZZBD_2, nodalParam2);
       node.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam3);
 
-      
-//      Removes the branch functions in Node.ENRICHMENT_ERROR
+      // Removes the branch functions in Node.ENRICHMENT_ERROR
       ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-     node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
-
+      node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
 
     }
     ;
@@ -1132,7 +1138,7 @@ public class GFemElement extends ParametricElement {
       }
       i++;
     }
-    
+
   }
 
   /**
@@ -1777,7 +1783,6 @@ public class GFemElement extends ParametricElement {
    * Returns the Mt matrix for kappa calculation in global-local analysis
    * 
    * @author Lais Benevides, modified by Gabriela Fonseca
-   * 
    */
   public IMatrix getKappaCalculation() {
     GFemParametric pd = (GFemParametric) this.getProblemDriver();
@@ -1909,7 +1914,7 @@ public class GFemElement extends ParametricElement {
    *         d=1, d=2 and d=3, respectively.
    * @author Gabriela Fonseca
    */
-  public ArrayList<IVector> getShapeFunctionRecoveredStresses( double[] naturalCoordsFather, IVector cartesianCoords) {
+  public ArrayList<IVector> getShapeFunctionRecoveredStresses(double[] naturalCoordsFather, IVector cartesianCoords) {
 
     ArrayList<IVector> shapeFunctionsList = new ArrayList<IVector>(3);
 
@@ -2013,7 +2018,7 @@ public class GFemElement extends ParametricElement {
 
     return shapeFunctionsList;
   }
-  
+
   /**
    * Returns the polynomial enrichments evaluated at the integration point.
    * Derived from the class PolynomialEnrichment.
@@ -2131,6 +2136,14 @@ public class GFemElement extends ParametricElement {
 
   public void setTransferAverageStresses(boolean transferAverageStresses) {
     this.transferAverageStresses = transferAverageStresses;
+  }
+
+  public boolean isTransferExactStresses() {
+    return transferExactStresses;
+  }
+
+  public void setTransferExactStresses(boolean transferExactStresses) {
+    this.transferExactStresses = transferExactStresses;
   }
 
 }

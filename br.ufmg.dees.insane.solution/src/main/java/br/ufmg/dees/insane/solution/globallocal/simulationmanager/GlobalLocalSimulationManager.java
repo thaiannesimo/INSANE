@@ -174,6 +174,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   public boolean transferDiscontinuousStresses;
 
   public boolean transferAverageStresses;
+  
+  public boolean transferExactStresses;
 
   protected boolean geometricalEnrichment;
 
@@ -979,6 +981,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setAdaptiveTest(boolean adaptiveTest) {
     this.adaptiveTest = adaptiveTest;
+  }
+
+  public boolean isTransferExactStresses() {
+    return transferExactStresses;
+  }
+
+  public void setTransferExactStresses(boolean transferExactStresses) {
+    this.transferExactStresses = transferExactStresses;
   }
 
 } // end class

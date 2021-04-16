@@ -83,7 +83,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // ASYMPTOTIC PROBLEM
 
     simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(3);
+    simulationManager.setMode(1);
 
     // -----------------------------------------------------------------------------
 
@@ -116,7 +116,8 @@ public class GlobalLocalCrackPropagationPersistence {
 
     simulationManager.setTransferDiscontinuousStresses(false);
     simulationManager.setTransferAverageStresses(false);
-    simulationManager.setTransferRecovSolution(true);
+    simulationManager.setTransferRecovSolution(false);
+    simulationManager.setTransferExactStresses(true);
 
     // -----------------------------------------------------------------------------
 
@@ -196,7 +197,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setGfemAnalysis(gfemAnalysis);
 
     // Lins 2019 with minimal enrichments
-    boolean linsMinimal = false;
+    boolean linsMinimal = true;
     this.simulationManager.setLinsMinimal(linsMinimal);
 
     // -----------------------------------------------------------------------------
@@ -243,24 +244,24 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    EnrichmentType enrich = new PolynomialEnrichment();
-    enrich.setLabel("Poly1");
-    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-    enrichmentParametersX.add(1);
-    enrichmentParametersX.add(0);
-
-    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-    enrichmentParametersY.add(0);
-    enrichmentParametersY.add(1);
-
-    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-    enrichmentParametersZ.add(0);
-    enrichmentParametersZ.add(0);
-
-    enrich.setEnrichmentParameterX(enrichmentParametersX);
-    enrich.setEnrichmentParameterY(enrichmentParametersY);
-    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-    enrichList.add(enrich);
+//    EnrichmentType enrich = new PolynomialEnrichment();
+//    enrich.setLabel("Poly1");
+//    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+//    enrichmentParametersX.add(1);
+//    enrichmentParametersX.add(0);
+//
+//    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+//    enrichmentParametersY.add(0);
+//    enrichmentParametersY.add(1);
+//
+//    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+//    enrichmentParametersZ.add(0);
+//    enrichmentParametersZ.add(0);
+//
+//    enrich.setEnrichmentParameterX(enrichmentParametersX);
+//    enrich.setEnrichmentParameterY(enrichmentParametersY);
+//    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+//    enrichList.add(enrich);
 
     simulationManager.setLocalEnrichmentsList(enrichList);
     

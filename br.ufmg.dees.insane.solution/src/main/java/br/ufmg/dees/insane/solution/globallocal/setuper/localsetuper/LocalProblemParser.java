@@ -276,16 +276,21 @@ public class LocalProblemParser {
         int[] defaultIntegrationOrder = element.getShape().getDerivedIntegrationOrder();
         int[] integrationOrder = new int[3];
 
-        if (localEnrichmentsList != null) {
-          for (int j = 0; j < defaultIntegrationOrder.length; j++) {
-            integrationOrder[j] = 2 * defaultIntegrationOrder[j] + 1;
-          }
-        } else {
-          integrationOrder[0] = defaultIntegrationOrder[0];
-          integrationOrder[1] = 0;
-          integrationOrder[2] = 0;
+        // if (localEnrichmentsList != null) {
+        // for (int j = 0; j < defaultIntegrationOrder.length; j++) {
+        // integrationOrder[j] = 2 * defaultIntegrationOrder[j] + 1;
+        // }
+        // } else {
+        // integrationOrder[0] = defaultIntegrationOrder[0];
+        // integrationOrder[1] = 0;
+        // integrationOrder[2] = 0;
+        //
+        // }
 
-        }
+        integrationOrder[0] = 8;
+        integrationOrder[1] = 8;
+        integrationOrder[2] = 0;
+        //
 
         element.setIntegrationOrder(integrationOrder);
 
@@ -316,9 +321,9 @@ public class LocalProblemParser {
       element.setConstitutiveModel(localConstitutiveModel);
       element.addDegeneration(localDegeneration);
 
-//      if (!isKappaCalculation) {
-//        element.setElementValues(GFemElement.KAPPA_PARAMETER, kappaParameter);
-//      }
+      // if (!isKappaCalculation) {
+      // element.setElementValues(GFemElement.KAPPA_PARAMETER, kappaParameter);
+      // }
 
       incidence.clear();
       HalfEdge halfEdge;

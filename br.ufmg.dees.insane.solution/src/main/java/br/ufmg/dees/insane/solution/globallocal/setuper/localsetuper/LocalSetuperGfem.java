@@ -156,14 +156,12 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // ADAPTIVE LEFM:
     if (simulationManager.isAdaptiveLEFMAnalysis()) {
-      
-      if(simulationManager.isAdaptiveTest()) {
-        globalElementsForLocalModel =
-            this.getGlobalElementsAdaptiveTest();
+
+      if (simulationManager.isAdaptiveTest()) {
+        globalElementsForLocalModel = this.getGlobalElementsAdaptiveTest();
       } else {
         globalElementsForLocalModel = this.getLocalDomainAdaptiveLEFM();
       }
-       
 
       // AUTOMATED LEFM:
     } else if (simulationManager.isAdaptiveLocalModel()) {
@@ -422,6 +420,14 @@ public class LocalSetuperGfem extends LocalSetuper {
 
         Element localElement = localModel.getElementsList().get(a);
 
+        // Setting the kappa parameter (if pre-defined):
+        if (!this.simulationManager.isKappaCalculation()) {
+          double kappa = this.simulationManager.getKappaParameter();
+          localElement.setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
+        } else {
+          localElement.setElementValues(GFemElement.KAPPA_PARAMETER, 0.0);
+        }
+
         ArrayList<Boolean> boundaryInformation = new ArrayList<Boolean>(localElement.getIncidence().size());
 
         // 1) Setting the GLOBAL_ELEMENT:
@@ -458,6 +464,9 @@ public class LocalSetuperGfem extends LocalSetuper {
         LinkedList<Edge> localElementEdges = localHeds.getEdges(localHeds.getFacesList().get(a));
 
         for (Edge localEdge : localElementEdges) {
+
+          // Select the local edges outside the global boundary:
+
           Boolean isLocalBoundaryEdge = false;
           for (int j = 0; j < localEdge.getHalfEdgesList().size(); j++) {
             HalfEdge halfEdge = localEdge.getHalfEdgesList().get(j);
@@ -474,50 +483,50 @@ public class LocalSetuperGfem extends LocalSetuper {
 
           } else {
 
-            // The current edge is a boundary edge in the local model.
-            // Check if it also belongs to the global boundary
-
-            IPoint3d localPIni = localEdge.getVerticesList().get(0).getCoords();
-            IPoint3d localPFin = localEdge.getVerticesList().get(1).getCoords();
-
-            boolean isOuterEdge = false;
-            for (Edge globalBoundaryEdge : allGlobalModelBoundaryEdges) {
-
-              IPoint3d globalPIni = globalBoundaryEdge.getVerticesList().get(0).getCoords();
-              IPoint3d globalPFin = globalBoundaryEdge.getVerticesList().get(1).getCoords();
-
-              if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIni, globalPFin) && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIni, globalPFin)) {
-                isOuterEdge = true;
-                break;
-              }
-            }
-
-            if (isOuterEdge) {
-
-              // If the local edge belongs to the global boundary, the boundary
-              // conditions will not be imposed:
-              boundaryInformation.add(false);
-
-            } else if (!isOuterEdge) {
-
-              // If the local edge does not belongs to the global boundary, the
-              // boundary conditions will be imposed:
+            // Transferring the exact solution: all the local boundary edges:
+            if (this.simulationManager.isTransferExactStresses()) {
               boundaryInformation.add(true);
+            }
 
-              // Setting the kappa parameter (if pre-defined):
-              if (!this.simulationManager.isKappaCalculation()) {
-                double kappa = this.simulationManager.getKappaParameter();
-                localElement.setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
-              } else {
-                localElement.setElementValues(GFemElement.KAPPA_PARAMETER, 0.0);
+            else {
+
+              // The current edge is a boundary edge in the local model.
+              // Check if it also belongs to the global boundary
+
+              IPoint3d localPIni = localEdge.getVerticesList().get(0).getCoords();
+              IPoint3d localPFin = localEdge.getVerticesList().get(1).getCoords();
+
+              boolean isOuterEdge = false;
+              for (Edge globalBoundaryEdge : allGlobalModelBoundaryEdges) {
+
+                IPoint3d globalPIni = globalBoundaryEdge.getVerticesList().get(0).getCoords();
+                IPoint3d globalPFin = globalBoundaryEdge.getVerticesList().get(1).getCoords();
+
+                if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIni, globalPFin) && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIni, globalPFin)) {
+                  isOuterEdge = true;
+                  break;
+                }
+              }
+
+              if (isOuterEdge) {
+
+                // If the local edge belongs to the global boundary, the
+                // boundary
+                // conditions will not be imposed:
+                boundaryInformation.add(false);
+
+              } else if (!isOuterEdge) {
+
+                // If the local edge does not belongs to the global boundary,
+                // the
+                // boundary conditions will be imposed:
+                boundaryInformation.add(true);
+
               }
 
             }
-
           }
-
         }
-
         localElement.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation);
 
         // System.out.println(localElement.getLabel() + " BI = " +
@@ -540,6 +549,12 @@ public class LocalSetuperGfem extends LocalSetuper {
     for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
 
       for (Element localElement : localModel.getElementsList()) {
+        
+        if (simulationManager.isTransferExactStresses()) {
+          ((GFemElement) localElement).setTransferExactStresses(true);
+        }
+        
+        
         ArrayList<Element> localElements = new ArrayList<Element>();
         localElements.add(localElement);
         ((Element) localElement).setElementValues("LOCAL_ELEMENTS", localElements);
@@ -1228,7 +1243,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // The total error in the enrichment zone:
     double enrZoneError = this.getErrorSum(enrichmentZone);
-    
+
     double relativeErrorEZ = this.getRelativeError(enrichmentZone);
     System.out.println("\nRelative error in the enrichment zone = " + relativeErrorEZ);
 
@@ -1237,15 +1252,11 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // The total error in the boundary layer:
     double initialBoundaryError = this.getErrorSum(initialboundaryLayer);
-    
-    
 
     // The initial local domain: the smallest one:
     ArrayList<Element> initialLocalDomain = new ArrayList<Element>();
     initialLocalDomain.addAll(enrichmentZone);
     initialLocalDomain.addAll(initialboundaryLayer);
-    
-    
 
     // The ratio between the boundary and enrichment zone errors: adaptivity
     // criterion
@@ -1270,17 +1281,15 @@ public class LocalSetuperGfem extends LocalSetuper {
 
         // Calculating the new boundary error:
         double newBoundaryError = this.getErrorSum(extraBoundaryLayer);
-        
-        
 
         // Calculating the new ratio:
         ratio = newBoundaryError / enrZoneError;
 
         System.out.println("\nStep " + (step + 1) + " : Enr. Zone error = " + enrZoneError + ", Boundary error (" + extraBoundaryLayer.size() + ") = " + newBoundaryError + ", ratio = " + ratio);
-        
+
         double relativeErrorB2 = this.getRelativeError(extraBoundaryLayer);
         System.out.println("Relative error in the boundary = " + relativeErrorB2);
-        
+
         // Updating the local domain:
         ArrayList<Element> aux_LocalDomain = new ArrayList<Element>();
         aux_LocalDomain.addAll(localDomain);
@@ -1759,14 +1768,13 @@ public class LocalSetuperGfem extends LocalSetuper {
       solutionEnergyNormSum2 += u2;
 
     }
-    
-    double correctedEnergyNorm = Math.sqrt(solutionEnergyNormSum2 + errorSum2);
-    
-    double errorSum = Math.sqrt(errorSum2);
-    
-    double relativeError = errorSum /correctedEnergyNorm;
 
-    
+    double correctedEnergyNorm = Math.sqrt(solutionEnergyNormSum2 + errorSum2);
+
+    double errorSum = Math.sqrt(errorSum2);
+
+    double relativeError = errorSum / correctedEnergyNorm;
+
     return relativeError;
   }
 
@@ -1797,7 +1805,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
         // Natural coordinates in localCloudElement (son):
         double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
-
 
         // 1) Getting the GFEM stresses:
         // The local element must call this method, with its natural
@@ -1916,7 +1923,8 @@ public class LocalSetuperGfem extends LocalSetuper {
     double maxError = zz_globalProblem.getMaxError();
 
     double enrichmentZoneParam = 0.25 * (maxError - minError);
-//    double enrichmentZoneParam = this.simulationManager.getEnrichmentZoneParameter();
+    // double enrichmentZoneParam =
+    // this.simulationManager.getEnrichmentZoneParameter();
 
     // 1)GETTING THE CRACKED ELEMENTS:
     // Getting the elements intersected by the crack:
@@ -1948,11 +1956,10 @@ public class LocalSetuperGfem extends LocalSetuper {
     // Minimum and Maximum errors:
     ArrayList<Double> sortedErrorList = this.getSortedErrorList(errorList);
 
-
     // 1) Selecting the elements with the highest errors:
     for (int i = 0; i < errorList.size(); i++) {
       double currentError = errorList.get(i);
-//      if (currentError > (maximumError / enrichmentZoneParam)) {
+      // if (currentError > (maximumError / enrichmentZoneParam)) {
       if (currentError > enrichmentZoneParam) {
         maxErrorElements.add(globalElements.get(i));
 
@@ -2014,9 +2021,9 @@ public class LocalSetuperGfem extends LocalSetuper {
     this.simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
     System.out.println("\nEnr. zone elements: " + this.enrichmentZoneElements.size());
     System.out.println("Enr. zone error = " + this.getErrorSum(this.enrichmentZoneElements));
-//    for(Element e: this.enrichmentZoneElements) {
-//      System.out.println(e.getLabel());
-//    }
+    // for(Element e: this.enrichmentZoneElements) {
+    // System.out.println(e.getLabel());
+    // }
 
     return selectedElements;
 

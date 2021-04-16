@@ -130,6 +130,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         ArrayList<Element> neighbors = this.getNeighbors(globalElement);
         ((Element) globalElement).setElementValues(GFemElement.NEIGHBORS, neighbors);
       }
+      
+      if (simulationManager.isTransferExactStresses()) {
+        ((GFemElement) globalElement).setTransferExactStresses(true);
+      }
 
       
 //      Setting the local elements:
