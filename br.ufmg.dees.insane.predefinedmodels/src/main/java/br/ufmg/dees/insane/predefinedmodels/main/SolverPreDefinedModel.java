@@ -57,7 +57,7 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
-  //public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
+//  public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
 
   // -------------------------------------------------------------------------------
 
@@ -164,14 +164,17 @@ public class SolverPreDefinedModel {
    */
   public static void main(String[] args) {
 
-    try {
-      System.out.println("Start..." + new Date());
-      TimeUnit.MINUTES.sleep(1);
-      System.out.println("End....." + new Date());
-    } catch (InterruptedException ie) {
-      //Thread.currentThread().interrupt();
-      System.err.format("IOException: %s%n", ie);
-    }
+//
+// Wait 1 minute until I get ready to setup the profiling tool
+//
+//    try {
+//      System.out.println("Start..." + new Date());
+//      TimeUnit.MINUTES.sleep(1);
+//      System.out.println("End....." + new Date());
+//    } catch (InterruptedException ie) {
+//      //Thread.currentThread().interrupt();
+//      System.err.format("IOException: %s%n", ie);
+//    }
     
     SolverPreDefinedModel.execute();
 
