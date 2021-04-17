@@ -56,14 +56,14 @@ public class SolverPreDefinedModel {
 
   // -------------------------------------------------------------------------------
 
-  public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
+  public static final String MAIN_FOLDER = "K:\\Insane\\files\\";
 //  public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
   
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR; //BEM_CSDA_3D_PETERSSON_2; // BEM_CSDA_3D_BAR    // **
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING; //BEM_CSDA_3D_PETERSSON_2; // BEM_CSDA_3D_BAR    // **
 
 //  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2;      // **
 
@@ -135,7 +135,7 @@ public class SolverPreDefinedModel {
 
   private static boolean domainDiscretization = true;    // *
 
-  private static boolean progressiveCellActivation = false;    // *
+  private static boolean progressiveCellActivation = true;    // *
 
   private static boolean allowStrayNodes = false;
   

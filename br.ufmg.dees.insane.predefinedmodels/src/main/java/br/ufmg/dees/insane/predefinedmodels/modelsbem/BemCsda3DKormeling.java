@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.element.CellActivatorCriteria;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -49,8 +50,8 @@ public class BemCsda3DKormeling extends BemModelInstance {
 
   private static int nunFactlessElemXborder = 2; 
   private static int nunFactlessElemXcenter = 2;  
-  private static int nunFactorlessElementsY = 7;   // -- num cells direction Y
-  private static int nunFactorlessElementsZ = 5;  
+  private static int nunFactorlessElementsY = 5;   // -- num cells direction Y
+  private static int nunFactorlessElementsZ = 4;  
   private static int nunFactorlessElemAlongW = 1;
   private static int nunFactorlessElementsA = 2;
   private static double lengthYdiv = lengthy * nunFactorlessElementsA / (nunFactorlessElementsA + nunFactorlessElementsY);
@@ -71,6 +72,7 @@ public class BemCsda3DKormeling extends BemModelInstance {
     pd.setFundamentalSolution(new Kelvin3D());
     model.setGlobalAnalysisModel(new BemSolidElasticity());
     model.setLabel(this.getClass().getSimpleName());
+    model.setCellGenCrit(new CellActivatorCriteria());
   }
 
   @Override
@@ -476,8 +478,8 @@ public class BemCsda3DKormeling extends BemModelInstance {
     double tol = 0.001;
     double x1 = 0.5 * lengthx - 0.5 * notchW - tol;
     double x2 = 0.5 * lengthx + 0.5 * notchW + tol;
-    double y1 = 0.0 - tol;
-    double y2 = 0.0 + tol;
+    double y1 = notchA - tol;
+    double y2 = notchA + tol;
     double z1 = 0.5 * -lengthz - tol;
     double z2 = 0.5 * +lengthz + tol;
 
@@ -490,31 +492,31 @@ public class BemCsda3DKormeling extends BemModelInstance {
 
 
         //******************** trecho temporário, a apagar *********************************
-        double bottonZCoord = 1E+100;
-        for (int j = 0; j < elem.getIncidence().size(); j++) {
-          if (elem.getIncidence().get(j).getNode().getPoint().getY() < bottonZCoord) {
-            bottonZCoord = elem.getIncidence().get(j).getNode().getPoint().getY();
-          }
-        }
+//        double bottonZCoord = 1E+100;
+//        for (int j = 0; j < elem.getIncidence().size(); j++) {
+//          if (elem.getIncidence().get(j).getNode().getPoint().getY() < bottonZCoord) {
+//            bottonZCoord = elem.getIncidence().get(j).getNode().getPoint().getY();
+//          }
+//        }
         //*********************************************************************************
 
 
         for (int j = 0; j < elem.getIncidence().size(); j++) {
           IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
-//          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
-//            count++;
-//            initDiscontElemFace.add(elem.getIncidence().get(j));
-//          }
+          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
+            count++;
+            initDiscontElemFace.add(elem.getIncidence().get(j));
+          }
 
 
           // trecho temporário, que arbitra face de início de descontinuidade no fundo de cada célula. Esse procedimento
           //  é útil para ativação da descontinuidade em várias céluas simultaneamente, sem o mecanismo de propagação.
           //  Deve ser apagado, quando o tal mecanismo for implementado!
           // *****************************************************************************
-          if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001) ) {
-            count++;
-            initDiscontElemFace.add(elem.getIncidence().get(j));
-          }
+//          if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001) ) {
+//            count++;
+//            initDiscontElemFace.add(elem.getIncidence().get(j));
+//          }
           // *****************************************************************************
 
 
