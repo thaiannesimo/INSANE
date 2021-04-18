@@ -150,7 +150,8 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
    * Update the equation values of the new nodes
    */
   private void updateNewNodes() {
-    if (((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isDetectedLocalization()) {
+    if (((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isDetectedLocalization()
+        || ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isRefined()) {
       int numberOfNewEquations = 0;
       int eqValue = this.assembler.getSizeOfXu();
       Iterator<Node> nodeIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).getNewNodesList().iterator();

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.geometry.halfedgedatastructure;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
+import br.ufmg.dees.insane.util.map.IHashMap;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -55,12 +56,14 @@ public class Face implements Serializable {
   private ArrayList<Edge> oldEdgesVizinhas = new ArrayList<Edge>();
   private ArrayList<Edge> newEdgesVizinhas = new ArrayList<Edge>();
   private ArrayList<Edge> oldOldEdgesVizinhas = new ArrayList<Edge>();
+  private IHashMap<String, Object> iValues;
 
   /**
    * The constructor of this class.
    */
   public Face() {
     this.values = new HashMap<String, Object>();
+    this.iValues = new IHashMap<>();
     this.keys = new ArrayList<String>();
   }
 
@@ -75,6 +78,7 @@ public class Face implements Serializable {
     this.loopList.add(loop);
     loop.setFace(this);
     this.values = new HashMap<String, Object>();
+    this.iValues = new IHashMap<>();
     this.keys = new ArrayList<String>();
   }
 
@@ -327,4 +331,32 @@ public class Face implements Serializable {
     return new IPolygon(points);
   }
 
+  /**
+   * Returns a value of this face.
+   * 
+   * @param key The key of the value.
+   * @return The face value.
+   */
+  public Object getIValue(String key) {
+    return this.iValues.get(key);
+  }
+
+  /**
+   * The method set a value at a key of the face values.
+   * 
+   * @param key The key of the value.
+   * @param value The value.
+   */
+  public void setIValue(String key, Object value) {
+    this.iValues.put(key, value);
+  }
+
+  /**
+   * The method return the values.
+   * 
+   * @return Returns The values.
+   */
+  public IHashMap<String, Object> getIValues() {
+    return this.iValues;
+  }  
 }

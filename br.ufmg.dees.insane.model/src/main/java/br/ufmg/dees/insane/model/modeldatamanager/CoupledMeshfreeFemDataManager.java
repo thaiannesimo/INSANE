@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -57,6 +58,15 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * This class is responsible to modify the coupled meshfree-FEM models, 
+ * it manages the meshfree regions and converts the FEM elements to integration domains.
+ * 
+ * @author Samir Silva Saliba
+ * @since September 2019
+ *
+ */
+
 public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   
   private HalfEdgeDataStructure boundaryHE;
@@ -64,20 +74,20 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   private IHashMap<String, Node> newNodesList;
   private HashSet<Element> complementaryList = new HashSet<Element>();
   private double angle = 120.0;
-  private HashSet<Element> focalElements;
-  private HashSet<Node> focalNodes;
-
+  
+  private IHashMap<String, LinkedList<Edge>> edgeBoundary;
+  
   public CoupledMeshfreeFemDataManager() {
-    this.regions  = new IHashMap<Integer, ArrayList<Face>>();
+    this.regions = new IHashMap<Integer, ArrayList<Face>>();
     this.newNodesList = new IHashMap<String, Node>();
-    this.focalNodes = new HashSet<>();
+    this.edgeBoundary = new IHashMap<>();
   }
   
   public CoupledMeshfreeFemDataManager(Model model) {
     this.setModel(model);
-    this.regions  = new IHashMap<Integer, ArrayList<Face>>();
+    this.regions = new IHashMap<Integer, ArrayList<Face>>();
     this.newNodesList = new IHashMap<String, Node>();
-    this.focalNodes = new HashSet<>();
+    this.edgeBoundary = new IHashMap<>();
   }
   
   @Override
@@ -93,11 +103,8 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     // put elements received from list in the appropriate region
     this.determineRegions(elem);
     
-//    // clear the integration domains
-//    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomains().clear();
-//    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationCellsVertices().clear();
-    
     // set the meshfree regions
+    this.edgeBoundary.clear();
     for (int i = 1; i <= this.regions.size(); i++) {
       ArrayList<Face> faceList = (ArrayList<Face>) this.regions.get(i); 
       this.updateRegions(faceList, i);
@@ -105,9 +112,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       // create the meshfree integration domains
       this.createIntegrationDomains(i);
     }
-    
-    this.focalNodes.clear();
-    this.focalElements.clear();
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getValues().put(CoupledSmoothedPimMeshfreeFemModel.EDGE_BOUNDARY, this.edgeBoundary);
   }
   
   /**
@@ -127,27 +132,31 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
         pList.add(node.getPoint());
       }
       
-      // tranform the integration point in a node
-      this.transformIntegrationPointToNode(element);
-      
       // get the face of the element and set the attributes
       Face f = femHeds.getFace(element.getLabel());
       if (f == null) {
         f = this.findFaceByPoints(femHeds, pList);
       }
-      
+
+      // set the attributes from element to face
       this.setFaceAttributes(f, element);
+
+      // convert the integration point in a node
+      this.convertIntegrationPointToNode(element, f);
       
       if (regions.isEmpty()) {
         regions.put(1, new ArrayList<Face>());
         regions.get(1).add(f);
+        
       } else {
         ArrayList<Integer> fMapId = findAdjacentFaces(f, regions); 
         if (fMapId.size() == 0) {
           regions.put(regions.size() + 1, new ArrayList<Face>());
           regions.get(regions.size()).add(f);
+
         } else if (fMapId.size() == 1) {
           regions.get(fMapId.get(0)).add(f);
+        
         } else {
           this.mergeRegions(f, fMapId, regions);
         }
@@ -264,7 +273,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   private void mergeRegions(Face f, ArrayList<Integer> fMapId, IHashMap<Integer, ArrayList<Face>> regions) {
     IHashMap<Integer, ArrayList<Face>> newRegions = new IHashMap<Integer, ArrayList<Face>>();
     IHashMap<Integer, HalfEdgeDataStructure> newHeds = new IHashMap<Integer, HalfEdgeDataStructure>();
-    //int auxRenumber = regions.size();
     ArrayList<Face> mergeList = new ArrayList<Face>();
     mergeList.add(f);
     Iterator<Integer> fMapIdIterator = fMapId.iterator();
@@ -296,8 +304,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       regions.put(auxNewId, mergeList);
     }
   }
-  
-  
+
   @SuppressWarnings("unchecked")
   private LinkedList<Vertex> sortTheVerticesCounterClockwise(LinkedList<Edge> edgeBoundaryList) {
     LinkedList<Edge> eList = (LinkedList<Edge>) edgeBoundaryList.clone();
@@ -441,24 +448,31 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
    * @param faceList ArrayList of faces that represent a new meshfree region
    * @param key key of the meshfree halfedge data structure
    */
-  private void updateRegions(ArrayList<Face> faceList, Integer key) {
+  public void updateRegions(ArrayList<Face> faceList, Integer key) {
     List<Face> replacedFaceList = new LinkedList<Face>();
     Iterator<Face> faceListIterator = faceList.iterator();
     HashSet<Vertex> vertexList = new HashSet<Vertex>();
     LinkedList<Edge> edgeBoundaryList = new LinkedList<Edge>();
+    
     while (faceListIterator.hasNext()) {
       Face f = (Face) faceListIterator.next();
       
+      // add to vertex list the vertex from the face
       for (Vertex vertex : f.getVertices()) {
         vertex.setValue(MeshfreeModel.NODE, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getNode(vertex.getId()));
         vertexList.add(vertex);
       }
       
-     this.addNewVertex(vertexList, f.getId());
+      // add to vertex list the vertex created from the integration point conversion
+      vertexList.add((Vertex) f.getIValue("VERTEX_CENTROID"));
+      
+//     this.updateVertexListWithNewNodes(vertexList, f.getId());
       
       this.findEdgeBoundaryMeshfreeRegion(f, edgeBoundaryList);
       replacedFaceList.add(f);
     }
+    
+    this.edgeBoundary.put(String.valueOf(key), edgeBoundaryList);
     
     // create the meshfree heds
     int numFaces = 0;
@@ -468,25 +482,18 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       } 
     }
     this.createMeshfreeHalfedgeDataStructure(key, vertexList, edgeBoundaryList, numFaces);
-    
-    
-    this.refineMeshfreeRegion(key, vertexList, edgeBoundaryList);
-    
 
-    // face attibutes
+    // set face attributes to new faces created
     this.setNewFaceAttributes(key, replacedFaceList);
-    
-//    // create the meshfree integration domains
-//    this.createIntegrationDomains(key);
   }
   
   
   /**
-   * This method transform the integration point in a meshfree node.
-   * @param element element of the model that will be translate to meshfree region
+   * This method converts the integration point of triangular element in a meshfree node.
+   * @param element triangular element of the model that will be translate to meshfree region
    * @param pList list of points
    */
-  private void transformIntegrationPointToNode(Element element) {
+  private void convertIntegrationPointToNode(Element element, Face f) {
     Node node = new MeshfreeNode();
     node.setPoint(element.getDegenerations().get(0).getRepresentation().getCartesianCoords());
     node.init(this.getModel().getGlobalAnalysisModel().getDofLabels());
@@ -494,6 +501,8 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     node.setLabel(String.valueOf(label));
     node.setNodeValues(Node.PREVIOUS_VARIABLE, element.getDegenerations().get(0).getRepresentation().getPreviousVariables());
     node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, element.getDegenerations().get(0).getRepresentation().getConstitutiveVariables());
+    
+    // Necessary when the analysis is performed using the influence domain
     if (! ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getInfluenceDomainsList().isEmpty()) {
       Set<String> keyList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getInfluenceDomainsList().keySet();
       for (String key : keyList) {
@@ -504,14 +513,14 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       }
     }
     
-    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).add(node);
+    this.getModel().add(node);
+    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).addExtrapolateNodesList(node);
     
-    for (Element elem : focalElements) {
-      if (elem.equals(element)) {
-        this.focalNodes.add(node);
-        break;
-      }
-    }
+    Vertex vertex = new Vertex(node.getLabel(), node.getPoint());
+    vertex.setValue(MeshfreeModel.NODE, node); 
+    f.setIValue("VERTEX_CENTROID", vertex);     
+    
+    ((MeshfreeNode) node).setVertex(vertex);
     
     this.newNodesList.put(element.getLabel(), node);
   }
@@ -546,17 +555,17 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     return f;
   }
   
-  /**
-   * This method add the new node into the vertex list to create the new half-edge data structure.
-   * @param vertexList list of vertex that will be used to create the meshfree half-edge data structure
-   * @param faceID id of face that contain the new node
-   */
-  private void addNewVertex(HashSet<Vertex> vertexList, String faceID) {
-    Node node = this.newNodesList.get(faceID);
-    Vertex vertex = new Vertex(node.getLabel(), node.getPoint());
-    vertex.setValue(MeshfreeModel.NODE, node); 
-    vertexList.add(vertex);
-  }
+//  /**
+//   * This method add the new node into the vertex list to create the new half-edge data structure.
+//   * @param vertexList list of vertex that will be used to create the meshfree half-edge data structure
+//   * @param faceID id of face that contain the new node
+//   */
+//  private void updateVertexListWithNewNodes(HashSet<Vertex> vertexList, String faceID) {
+//    Node node = this.newNodesList.get(faceID);
+//    Vertex vertex = new Vertex(node.getLabel(), node.getPoint());
+//    vertex.setValue(MeshfreeModel.NODE, node); 
+//    vertexList.add(vertex);
+//  }
   
   
   /**
@@ -589,7 +598,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   }
   
   private void setNewFaceAttributes(Integer key, List<Face> fList) {
-    //Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopology().getFacesList().iterator();
     Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key)).getFacesList().iterator(); 
     while (faceIterator.hasNext()) {
       Face face = (Face) faceIterator.next();
@@ -608,42 +616,6 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
       }
     }
   }
-  
-  
-  private void refineMeshfreeRegion(Integer key, HashSet<Vertex> vertexList, LinkedList<Edge> edgeBoundaryList) {
-    for (Node node : focalNodes) {
-      HalfEdgeDataStructure heds = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key)); 
-      Vertex v = heds.getVertex(node.getLabel());
-      LinkedList<Face> faces = heds.getFaces(v);
-      for (Face face : faces) {
-        for (Edge edge : heds.getEdges(face)) {
-          if (edge.isOuter()) {
-            HalfEdgeDataStructure femHeds = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds();
-            if (femHeds.getEdge(edge.getId()) == null) {
-              Vertex vStart = edge.getVStart();
-              Vertex vMid = edge.getMidPoint();
-              Vertex vEnd = edge.getVEnd();
-              
-              Edge eSM = new Edge(vStart, vMid);
-              Edge eME = new Edge(vMid, vEnd);
-              
-              Vertex vSM = eSM.getMidPoint();
-              Vertex vME = eME.getMidPoint();
-              
-              // criar os nós para cada um dos vértices vMid, vSM e vME e adicioná-los na lista de vétices.
-              
-              
-              
-            }
-          }
-        }
-      }
-      
-    }
-  }
-  
-  
-  
   
   /**
    * This method is responsible to create the integration domains.
@@ -712,9 +684,9 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   public void setNewNodesList(IHashMap<String, Node> newNodesList) {
     this.newNodesList = newNodesList;
   }
-
-  public void setFocalElements(HashSet<Element> focalElements) {
-    this.focalElements = focalElements;
-  }
-  
 }
+
+
+
+
+
