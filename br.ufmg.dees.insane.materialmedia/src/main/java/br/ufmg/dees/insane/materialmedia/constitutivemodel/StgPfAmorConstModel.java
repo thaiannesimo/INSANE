@@ -31,7 +31,7 @@ public class StgPfAmorConstModel extends PhaseFieldStaggeredConstitutiveModel {
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
     Tensor c = this.mountTensorCt(am, mat, cv);
-    IMatrix resp = ((PhaseFieldStaggeredAnalysisModel) am).reduceSolidToMatrix(c);
+    IMatrix resp = ((PhaseFieldStaggeredAnalysisModel) am).reduceToVoigtMatrix(c);
     return resp;
   }
   
