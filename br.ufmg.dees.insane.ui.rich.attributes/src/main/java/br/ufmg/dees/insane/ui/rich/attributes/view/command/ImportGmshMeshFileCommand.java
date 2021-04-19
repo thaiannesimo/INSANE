@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
+import br.ufmg.dees.insane.parser.transcriptor.XmlWritterGmshToImesh;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
@@ -139,7 +140,16 @@ public class ImportGmshMeshFileCommand implements Command {
       attrAssistent.execute();
 
     } else {
+      
+      XmlWritterGmshToImesh writer = new XmlWritterGmshToImesh(fileName);
+      writer.setModel(transcriptor.getMesh());
 
+      try {
+        writer.fillXmlFromMesh();
+      } catch (IOException e) {
+        e.printStackTrace();
+      }
+      
       heds = transcriptor.getMesh().getHalfEdgeDataStructure();
       this.owner.addInternalFrame(parent);
       this.parent.setPath(meshFile.getParent());
