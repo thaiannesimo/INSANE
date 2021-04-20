@@ -74,6 +74,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMaterial
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsCyclic;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsHamonGrange;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsMisesDruckerPrager;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicromorphicMazarsLemaitre;
@@ -533,6 +534,12 @@ public abstract class ConstitutiveModel {
       SlfiCmMazars filter = new SlfiCmMazars();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_MazarsHamonGrange")) {
+       cm = new UcmSingleLoadingFunction();
+       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsHamonGrange");
+       SlfiCmMazarsHamonGrange filter = new SlfiCmMazarsHamonGrange();
+       ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     if (constModel.equals("SLFICM_Mazars_Cyclic")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Mazars_Cyclic");
@@ -554,6 +561,12 @@ public abstract class ConstitutiveModel {
     if (constModel.equals("SLFICM_Modified_MazarsDbEqvStrain")) {
         cm = new UcmSingleLoadingFunction();
         ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Modified_MazarsDbEqvStrain");
+        SlfiCmModifiedMazarsDoubleEqvStrain filter = new SlfiCmModifiedMazarsDoubleEqvStrain();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_Modified_MazarsDbEqvStrain2")) {
+        cm = new UcmSingleLoadingFunction();
+        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Modified_MazarsDbEqvStrain2");
         SlfiCmModifiedMazarsDoubleEqvStrain filter = new SlfiCmModifiedMazarsDoubleEqvStrain();
         ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }

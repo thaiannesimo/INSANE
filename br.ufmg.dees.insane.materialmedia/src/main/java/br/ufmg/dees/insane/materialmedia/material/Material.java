@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMat
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamageElastic;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamageLinearFocus;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsHamonGrangeDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsHamonGrangeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
@@ -648,6 +650,9 @@ public abstract class Material implements Serializable, Documentable {
     if (MazarsDamage.class.getSimpleName().equals(mat)) {
       material = new MazarsDamage();
     }
+    if (MazarsHamonGrangeDamage.class.getSimpleName().equals(mat)) {
+        material = new MazarsHamonGrangeDamage();
+      }
     if (MazarsDamageElastic.class.getSimpleName().equals(mat)) {
       material = new MazarsDamageElastic();
     }
@@ -693,6 +698,9 @@ public abstract class Material implements Serializable, Documentable {
     if (MazarsMaterial.class.getSimpleName().equals(mat)) {
       material = new MazarsMaterial();
     }
+    if (MazarsHamonGrangeDamage.class.getSimpleName().equals(mat)) {
+      material = new MazarsHamonGrangeDamage();
+    }
     if (MazarsMicropolarMaterial.class.getSimpleName().equals(mat)) {
       material = new MazarsMicropolarMaterial();
     }
@@ -710,6 +718,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (DeVreeMaterial.class.getSimpleName().equals(mat)) {
       material = new DeVreeMaterial();
+    }
+    if (MazarsHamonGrangeMaterial.class.getSimpleName().equals(mat)) {
+        material = new MazarsHamonGrangeMaterial();
     }
     if (DeVreeMicropolarMaterial.class.getSimpleName().equals(mat)) {
       material = new DeVreeMicropolarMaterial();

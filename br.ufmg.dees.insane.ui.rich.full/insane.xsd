@@ -1092,9 +1092,16 @@
     <xs:complexType>
       <xs:all>
         <xs:element minOccurs="0" ref="ALPHA" />
+        <xs:element minOccurs="0" ref="ALPHA_T" />
+        <xs:element minOccurs="0" ref="ALPHA_C" />
+        <xs:element minOccurs="0" ref="Aph_C" />
         <xs:element minOccurs="0" ref="BETHA" />
+        <xs:element minOccurs="0" ref="BETHA_T" />
+        <xs:element minOccurs="0" ref="BETHA_C" />
         <xs:element minOccurs="0" ref="KAPPA" />
         <xs:element minOccurs="0" ref="KAPPA_0" />
+        <xs:element minOccurs="0" ref="KAPPA_0_T" />
+        <xs:element minOccurs="0" ref="KAPPA_0_C" />
         <xs:element minOccurs="0" ref="KAPPA_F" />
         <xs:element minOccurs="0" ref="TLim" />
         <xs:element minOccurs="0" ref="DLim" />
@@ -1124,7 +1131,11 @@
   </xs:element>
 
   <xs:element name="ALPHA" type="xs:double" />
+  <xs:element name="ALPHA_T" type="xs:double" />
+  <xs:element name="ALPHA_C" type="xs:double" />
   <xs:element name="BETHA" type="xs:double" />
+  <xs:element name="BETHA_T" type="xs:double" />
+  <xs:element name="BETHA_C" type="xs:double" />
   <xs:element name="KAPPA" type="xs:double" />
   <xs:element name="TLim" type="xs:double" />
   <xs:element name="DLim" type="xs:double" />
