@@ -45,7 +45,7 @@ public class GfemSolverAdapter extends SolverAdapter {
 
 		// For using Sparse solver
 
-		sel.setBVector(p);
+//		sel.setBVector(p);
 //		double[] w = new double[sel.getBVector().getSize()];
 //		w = ((SparseMatrix) c).sparseSolver2(sel.getBVector().getVector(), w);
 //		w = ((SparseMatrix) c).babuskaSparseSolver(sel.getBVector().getVector(), w);
