@@ -1,9 +1,11 @@
 package br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -38,6 +40,7 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 
 /**
  * This class creates an adaptive Local GFEM Model from its
@@ -87,10 +90,10 @@ public class LocalProblemParser {
    */
   public static GFemModel translateMeshToModel(HalfEdgeDataStructure localHeds, String localLabel, AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
       Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination, ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter,
-      boolean isKappaCalculation, boolean lins2019) {
+      boolean isKappaCalculation, boolean lins2019, boolean transferExactStresses) {
 
     GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration, localConstitutiveModel, localEnrichmentsList, kappaParameter, lins2019,
-        isKappaCalculation);
+        isKappaCalculation, transferExactStresses);
 
     localModel.setLabel(localLabel);
 
@@ -148,7 +151,7 @@ public class LocalProblemParser {
    * @return A local Model.
    */
   public static GFemModel fillNodesAndElementsList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Degeneration localDegeneration,
-      ConstitutiveModel localConstitutiveModel, ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, boolean lins2019, Boolean isKappaCalculation) {
+      ConstitutiveModel localConstitutiveModel, ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, boolean lins2019, Boolean isKappaCalculation, Boolean transferExactStresses) {
 
     GFemModel localModel = new GFemModel();
 
@@ -265,6 +268,9 @@ public class LocalProblemParser {
     ArrayList<Vertex> incidence = new ArrayList<Vertex>();
 
     for (int i = 0; i < localHeds.getFacesList().size(); i++) {
+
+      ArrayList<ElementLoad> elemDualVariablesList = new ArrayList<ElementLoad>();
+
       Face face = localHeds.getFacesList().get(i);
       ParametricElement element = null;
 
@@ -276,21 +282,18 @@ public class LocalProblemParser {
         int[] defaultIntegrationOrder = element.getShape().getDerivedIntegrationOrder();
         int[] integrationOrder = new int[3];
 
-        // if (localEnrichmentsList != null) {
-        // for (int j = 0; j < defaultIntegrationOrder.length; j++) {
-        // integrationOrder[j] = 2 * defaultIntegrationOrder[j] + 1;
-        // }
-        // } else {
-        // integrationOrder[0] = defaultIntegrationOrder[0];
-        // integrationOrder[1] = 0;
-        // integrationOrder[2] = 0;
-        //
-        // }
+        if (localEnrichmentsList != null) {
+          for (int j = 0; j < defaultIntegrationOrder.length; j++) {
+            integrationOrder[j] = 2 * defaultIntegrationOrder[j] + 1;
+          }
+        } else {
+          integrationOrder[0] = defaultIntegrationOrder[0];
+          integrationOrder[1] = 0;
+          integrationOrder[2] = 0;
 
-        integrationOrder[0] = 8;
-        integrationOrder[1] = 8;
-        integrationOrder[2] = 0;
-        //
+        }
+
+      
 
         element.setIntegrationOrder(integrationOrder);
 
@@ -311,6 +314,11 @@ public class LocalProblemParser {
           integrationOrder[2] = 0;
 
         }
+        
+//         integrationOrder[0] = 8;
+//         integrationOrder[1] = 8;
+//         integrationOrder[2] = 0;
+        
 
         element.setIntegrationOrder(integrationOrder);
       }
@@ -346,64 +354,121 @@ public class LocalProblemParser {
       element.setIncidence(elementNodesList);
 
       if (lins2019) {
+        if (!transferExactStresses) {
 
-        // Asymptotic Problem
+          // Asymptotic Problem
 
-        // Se o elemento tiver aresta em x=0,0: criar pointLoads com os nós
-        // dessa
-        // aresta
-        IPoint3d point1 = new IPoint3d();
-        IPoint3d point2 = new IPoint3d();
+          // Se o elemento tiver aresta em x=0,0: criar pointLoads com os nós
+          // dessa
+          // aresta
+          IPoint3d point1 = new IPoint3d();
+          IPoint3d point2 = new IPoint3d();
 
-        int cont = 0;
-        boolean boundaryElement = false;
-        for (int a = 0; a < element.getIncidence().size(); a++) {
-          IPoint3d n = element.getIncidence().get(a).getNode().getPoint();
+          int cont = 0;
+          boolean boundaryElement = false;
+          for (int a = 0; a < element.getIncidence().size(); a++) {
+            IPoint3d n = element.getIncidence().get(a).getNode().getPoint();
 
-          if (n.getX() < 1e-6) {
+            if (n.getX() < 1e-6) {
 
-            if (cont == 0) {
-              point1 = n;
-              cont++;
-            } else {
-              point2 = n;
-              boundaryElement = true;
-              break;
+              if (cont == 0) {
+                point1 = n;
+                cont++;
+              } else {
+                point2 = n;
+                boundaryElement = true;
+                break;
+
+              }
 
             }
 
           }
 
-        }
+          if (boundaryElement) {
 
-        if (boundaryElement) {
+            DoublePointValues dpv = new DoublePointValues();
+            dpv.addDoublePointValue(0, 0.0);
+            dpv.addDoublePointValue(1, 0.0);
 
-          DoublePointValues dpv = new DoublePointValues();
-          dpv.addDoublePointValue(0, 0.0);
-          dpv.addDoublePointValue(1, 0.0);
+            PointLoad pLoad1 = new PointLoad();
+            pLoad1.setCoord(point1);
+            pLoad1.addLoad(dpv);
 
-          PointLoad pLoad1 = new PointLoad();
-          pLoad1.setCoord(point1);
-          pLoad1.addLoad(dpv);
+            PointLoad pLoad2 = new PointLoad();
+            pLoad2.setCoord(point2);
+            pLoad2.addLoad(dpv);
 
-          PointLoad pLoad2 = new PointLoad();
-          pLoad2.setCoord(point2);
-          pLoad2.addLoad(dpv);
+            ArrayList<ElementLoad> dualVariables = new ArrayList<ElementLoad>();
 
-          ArrayList<ElementLoad> dualVariables = new ArrayList<ElementLoad>();
+            ElementLineLoad elLoad = new ElementLineLoad();
+            elLoad.setFunction(new L2());
+            elLoad.add(pLoad1);
+            elLoad.add(pLoad2);
 
-          ElementLineLoad elLoad = new ElementLineLoad();
-          elLoad.setFunction(new L2());
-          elLoad.add(pLoad1);
-          elLoad.add(pLoad2);
+            dualVariables.add(elLoad);
 
-          dualVariables.add(elLoad);
+            element.setElementValues(Element.LINE_DUAL_VARIABLE, dualVariables);
+            int[] integrationOrderCrack = { 8, 8, 0 };
+            ((ParametricElement) element).setIntegrationOrder(integrationOrderCrack);
+          }
 
-          element.setElementValues(Element.LINE_DUAL_VARIABLE, dualVariables);
+        } else if (transferExactStresses) {
+          // System.out.println("Face " + i);
+          // checar se pertence ao contorno local
+
+          LinkedList<Edge> localElementEdges = localHeds.getEdges(localHeds.getFacesList().get(i));
+
+          for (Edge localEdge : localElementEdges) {
+
+            // Select the local edges outside the global boundary:
+
+            Boolean isLocalBoundaryEdge = false;
+            for (int j = 0; j < localEdge.getHalfEdgesList().size(); j++) {
+              HalfEdge hEdge = localEdge.getHalfEdgesList().get(j);
+              Loop loop = hEdge.getLoop();
+              if (loop == null) {
+                isLocalBoundaryEdge = true;
+                break;
+              }
+            }
+
+            if (isLocalBoundaryEdge) {
+              Vertex vStart = localEdge.getVStart();
+              Vertex vEnd = localEdge.getVEnd();
+
+              IPoint3d point1 = vStart.getCoords();
+              IPoint3d point2 = vEnd.getCoords();
+
+              DoublePointValues dpv = new DoublePointValues();
+              dpv.addDoublePointValue(0, 0.0);
+              dpv.addDoublePointValue(1, 0.0);
+
+              PointLoad pLoad1 = new PointLoad();
+              pLoad1.setCoord(point1);
+              pLoad1.addLoad(dpv);
+
+              PointLoad pLoad2 = new PointLoad();
+              pLoad2.setCoord(point2);
+              pLoad2.addLoad(dpv);
+
+              ElementLineLoad elLoad = new ElementLineLoad();
+              // colocar varias ElementLineLoad e setar uma unica
+              // ArrayList<ElementLoad> dualVariables
+              elLoad.setFunction(new L2());
+              elLoad.add(pLoad1);
+              elLoad.add(pLoad2);
+
+              elemDualVariablesList.add(elLoad);
+
+              // System.out.println("1 load");
+            }
+          }
+          element.setElementValues(Element.LINE_DUAL_VARIABLE, elemDualVariablesList);
           int[] integrationOrderCrack = { 8, 8, 0 };
           ((ParametricElement) element).setIntegrationOrder(integrationOrderCrack);
-        }
 
+        }
       }
 
       // Parametric Element inside GFemElement

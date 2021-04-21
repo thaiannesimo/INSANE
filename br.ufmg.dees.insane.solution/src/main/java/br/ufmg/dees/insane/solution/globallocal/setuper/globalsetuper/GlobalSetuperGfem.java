@@ -131,9 +131,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         ((Element) globalElement).setElementValues(GFemElement.NEIGHBORS, neighbors);
       }
       
-      if (simulationManager.isTransferExactStresses()) {
-        ((GFemElement) globalElement).setTransferExactStresses(true);
-      }
+//      if (simulationManager.isTransferExactStresses()) {
+//        ((GFemElement) globalElement).setTransferExactStresses(true);
+//      }
 
       
 //      Setting the local elements:
@@ -161,6 +161,12 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     for (Element global : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
+      if (this.simulationManager.isImposeAsymptoticSolution()) {
+
+        ((GFemElement) global).setAsymptoticProblemBoundaryConditions(true);
+        ((GFemElement) global).setMode(this.simulationManager.getMode());
+      }
+      
       ArrayList<Element> localElements = new ArrayList<Element>();
       int cont = 0;
 

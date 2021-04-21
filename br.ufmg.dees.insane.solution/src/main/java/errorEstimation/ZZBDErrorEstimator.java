@@ -254,8 +254,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 //      double exactStrainEnergy = this.getExactStrainEnergy();
 //      System.out.println("\nExact Strain Energy = " + exactStrainEnergy);
 //
-//      double aproxStrainEnergy = this.getAproximatedStrainEnergy();
-//      System.out.println("\nAprox. Strain Energy = " + aproxStrainEnergy);
+      double aproxStrainEnergy = this.getAproximatedStrainEnergy();
+      System.out.println("\nAprox. Strain Energy = " + aproxStrainEnergy);
     }
 
     // Printing the time spent in error calculation:
@@ -776,12 +776,12 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public double getGlobalExactRelativeError() {
 
     double exactSolutionEnergyNorm = 0.0;
-//    double aproxSolutionEnergyNorm = 0.0;
+    double aproxSolutionEnergyNorm = 0.0;
     double exactErrorEnergyNorm = 0.0;
 
     try {
       exactSolutionEnergyNorm = this.getGlobalExactSolutionEnergyNorm();
-//      System.out.println("Norma da solução exata = " + exactSolutionEnergyNorm);
+      System.out.println("Norma da solução exata = " + exactSolutionEnergyNorm);
     } catch (Exception e) {
       e.printStackTrace();
     }

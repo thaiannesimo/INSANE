@@ -204,6 +204,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   
   protected boolean adaptiveTest = false;
   
+  protected boolean a1Strategy = false;
+  
+  protected boolean a2Strategy = false;
+  
   
 
   
@@ -989,6 +993,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setTransferExactStresses(boolean transferExactStresses) {
     this.transferExactStresses = transferExactStresses;
+  }
+
+  public boolean isA1Strategy() {
+    return a1Strategy;
+  }
+
+  public void setA1Strategy(boolean a1Strategy) {
+    this.a1Strategy = a1Strategy;
+  }
+
+  public boolean isA2Strategy() {
+    return a2Strategy;
+  }
+
+  public void setA2Strategy(boolean a2Strategy) {
+    this.a2Strategy = a2Strategy;
   }
 
 } // end class

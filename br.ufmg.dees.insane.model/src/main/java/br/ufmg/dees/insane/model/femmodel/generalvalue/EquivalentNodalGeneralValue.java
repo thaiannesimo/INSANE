@@ -236,17 +236,11 @@ public abstract class EquivalentNodalGeneralValue {
 
           IVector feqi = null;
 
-           if (!((GFemElement) this.element).isTransferExactStresses()) {
-           // F_eq = N(local) * (traction + u (global)*kappa):
-          
-           feqi = n.mul(traction.add2(globalDisplacementOnPoint));
-           } else {
-           // F_eq = N(local) * (traction )
-          
-           feqi = n.mul(traction);
-           }
+          // F_eq = N(local) * (traction + u (global)*kappa):
 
-//          feqi = n.mul(traction.add2(globalDisplacementOnPoint));
+          feqi = n.mul(traction.add2(globalDisplacementOnPoint));
+
+          // feqi = n.mul(traction.add2(globalDisplacementOnPoint));
           feqi.scale(weights.getElement(i) * (j));
           feq.add(feqi); // adds the contribution of each Gauss point and
                          // edge
@@ -1620,46 +1614,22 @@ public abstract class EquivalentNodalGeneralValue {
       IVector sum = currentElementStresses.add2(neighborElementStresses);
       IVector meanStresses = sum.scale2(0.5);
       stresses = meanStresses;
-
-      // Transferring the exact stress field:
-    } else if (((GFemElement) globalElement).isTransferExactStresses()) {
-
-      if (((GFemElement) globalElement).getMode() == 1) {
-        traction_exact = this.getAsymptoticSolutionMode1(cartesianCoords);
-
-      } else if (((GFemElement) globalElement).getMode() == 2) {
-        traction_exact = this.getAsymptoticSolutionMode2(cartesianCoords);
-
-      } else if (((GFemElement) globalElement).getMode() == 3) {
-
-        traction_exact = this.getAsymptoticSolutionMixedMode(cartesianCoords);
-      }
-
     }
-
-    // System.out.println(stresses);
 
     // Assembling the stress tensor at the integration point:
 
-    if (!((GFemElement) globalElement).isTransferExactStresses()) {
-      IMatrix stressTensor = new IMatrix(2, 2);
-      stressTensor.setElement(0, 0, stresses.getElement(0)); // sigma_xx
-      stressTensor.setElement(0, 1, stresses.getElement(2)); // sigma_xy
-      stressTensor.setElement(1, 0, stresses.getElement(2)); // sigma_xy
-      stressTensor.setElement(1, 1, stresses.getElement(1)); // sigma_yy
+    IMatrix stressTensor = new IMatrix(2, 2);
+    stressTensor.setElement(0, 0, stresses.getElement(0)); // sigma_xx
+    stressTensor.setElement(0, 1, stresses.getElement(2)); // sigma_xy
+    stressTensor.setElement(1, 0, stresses.getElement(2)); // sigma_xy
+    stressTensor.setElement(1, 1, stresses.getElement(1)); // sigma_yy
 
-      // The outward normal vector:
-      IVector normal = this.getNormal(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), 0.0), globalElement);
+    // The outward normal vector:
+    IVector normal = this.getNormal(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), 0.0), globalElement);
 
-      // System.out.println(normal);
-      // Calculating the traction vector:
+    // Calculating the traction vector:
 
-      traction = stressTensor.mul(normal);
-    }
-
-    else {
-      traction = traction_exact;
-    }
+    traction = stressTensor.mul(normal);
 
     return traction;
   }

@@ -201,17 +201,19 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.setXVector(new IVector(w));
         solverName = "SuiteSparse/umfpack";
 
-      } else if (this.getSolverType() == 201) { // SuiteSparse + Babuska
+      } else if (this.getSolverType() == 201) {
+        solverName = "SuiteSparse/umfpack (Babuska)";// SuiteSparse + Babuska
+        System.out.println("\nSolver type: " + solverName);
         double[] w = new double[sel.getBVector().getSize()];
         w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
         sel.setXVector(new IVector(w));
-        solverName = "SuiteSparse/umfpack (Babuska)";
+        
 
       } else {
         sel.croutSolver(cuu, sel.getBVector());
         solverName = "Default (Crout)";
       }
-      System.out.println("\nSolver type: " + solverName);
+//      System.out.println("\nSolver type: " + solverName);
       sel.setAMatrix(cuu);
 
       IVector xuEn = sel.getXVector();

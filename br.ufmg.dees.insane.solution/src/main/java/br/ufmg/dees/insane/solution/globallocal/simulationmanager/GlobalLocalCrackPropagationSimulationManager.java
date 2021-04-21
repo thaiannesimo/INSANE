@@ -465,8 +465,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       System.out.println("\nEXACT ERROR (LOCAL MODEL) = " + exactError);
       System.out.println("Exact relative error (LOCAL MODEL) = " + exactRelativeErorr);
       
-//      double exactStrainEnergy = zz_local.getExactStrainEnergy();
-//      System.out.println("Exact strain energy (LOCAL MODEL) = " + exactStrainEnergy);
+      double exactStrainEnergy = zz_local.getExactStrainEnergy();
+      System.out.println("Exact strain energy (LOCAL MODEL) = " + exactStrainEnergy);
     }
 
   }

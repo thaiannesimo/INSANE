@@ -83,7 +83,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // ASYMPTOTIC PROBLEM
 
     simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(1);
+    simulationManager.setMode(3);
 
     // -----------------------------------------------------------------------------
 
@@ -94,14 +94,20 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
 
-    simulationManager.setAdaptiveLEFMAnalysis(false);
+    simulationManager.setAdaptiveLEFMAnalysis(true);
+    simulationManager.setA1Strategy(true);
+    simulationManager.setA2Strategy(false);
 
-    simulationManager.setAdaptiveTest(false);
+    simulationManager.setAdaptiveTest(true);
     this.simulationManager.setLocalDomainStrategy("EnrichmentZone");
-    this.simulationManager.setBufferZoneParameter(0.1);
+//    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
+//    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
+//    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
+    
+    this.simulationManager.setBufferZoneParameter(0.01);
 
     // -----------------
-    simulationManager.setAdaptiveLocalModel(true);
+    simulationManager.setAdaptiveLocalModel(false);
 
     simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.0, 0.0, 0.0));
     simulationManager.setLocalProblemHeight(4.0);
@@ -111,13 +117,15 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // BOUNDARY CONDITIONS
 
+//    simulationManager.setKappaCalculation(true);
+
     simulationManager.setKappaCalculation(false);
     simulationManager.setKappaParameter(1e10);
 
     simulationManager.setTransferDiscontinuousStresses(false);
     simulationManager.setTransferAverageStresses(false);
-    simulationManager.setTransferRecovSolution(false);
-    simulationManager.setTransferExactStresses(true);
+    simulationManager.setTransferRecovSolution(true);
+    simulationManager.setTransferExactStresses(false);
 
     // -----------------------------------------------------------------------------
 
@@ -126,7 +134,6 @@ public class GlobalLocalCrackPropagationPersistence {
     System.out.println("\nStable GL: " + simulationManager.isStableGlobalLocalEnrichment() + "\n");
 
     // -----------------------------------------------------------------------------
-
 
     // CRACK PROPAGATION
 
@@ -201,10 +208,10 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setLinsMinimal(linsMinimal);
 
     // -----------------------------------------------------------------------------
-    
-//    GENERAL INFORMATIONS:
-    
- // SOLVER
+
+    // GENERAL INFORMATIONS:
+
+    // SOLVER
     simulationManager.setLocalSolverType(201);
     simulationManager.setGlobalSolverType(201);
 
@@ -244,28 +251,28 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-//    EnrichmentType enrich = new PolynomialEnrichment();
-//    enrich.setLabel("Poly1");
-//    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-//    enrichmentParametersX.add(1);
-//    enrichmentParametersX.add(0);
-//
-//    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-//    enrichmentParametersY.add(0);
-//    enrichmentParametersY.add(1);
-//
-//    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-//    enrichmentParametersZ.add(0);
-//    enrichmentParametersZ.add(0);
-//
-//    enrich.setEnrichmentParameterX(enrichmentParametersX);
-//    enrich.setEnrichmentParameterY(enrichmentParametersY);
-//    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-//    enrichList.add(enrich);
+    EnrichmentType enrich = new PolynomialEnrichment();
+    enrich.setLabel("Poly1");
+    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+    enrichmentParametersX.add(1);
+    enrichmentParametersX.add(0);
+
+    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+    enrichmentParametersY.add(0);
+    enrichmentParametersY.add(1);
+
+    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+    enrichmentParametersZ.add(0);
+    enrichmentParametersZ.add(0);
+
+    enrich.setEnrichmentParameterX(enrichmentParametersX);
+    enrich.setEnrichmentParameterY(enrichmentParametersY);
+    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+    enrichList.add(enrich);
 
     simulationManager.setLocalEnrichmentsList(enrichList);
-    
- // -----------------------------------------------------------------------------
+
+    // -----------------------------------------------------------------------------
 
     // Printing informations:
     if (simulationManager.isAdaptiveLEFMAnalysis()) {
