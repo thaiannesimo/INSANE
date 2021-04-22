@@ -61,6 +61,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   private String csvPath;
   private String csvBaseFileName;
   private ArrayList<String> nodalHead = new ArrayList<String>();
+  private ArrayList<String> elementHead = new ArrayList<String>();
 
   private File csvNodesOutputFile;
   private File csvIntPointsOutputFile;
@@ -271,15 +272,18 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     BufferedReader br = new BufferedReader(new FileReader(path + File.separator + nodesListFileName));
     String curLine;
     String head = br.readLine();
+    StringTokenizer stkHead = new StringTokenizer(head, ",");
+    while (stkHead.hasMoreTokens()) {
+      this.elementHead.add(stkHead.nextToken());
+    }
     
     //Filling the map
     HashMap<String,String> map;
     while ((curLine = br.readLine()) != null) {
       map = new HashMap<>();
-      StringTokenizer stkHead = new StringTokenizer(head, ",");
       StringTokenizer stkValues = new StringTokenizer(curLine, ",");
-      while (stkHead.hasMoreElements()) {
-        map.put(stkHead.nextToken(), stkValues.nextToken());
+      for (int i = 0; i < elementHead.size(); i++) {
+        map.put(elementHead.get(i), stkValues.nextToken());
       }
       
       //Creating element
@@ -300,55 +304,65 @@ public class PersistenceAsCsv extends PersistenceAsXml {
       elm.setLabel(map.get("Element"));
       
       //Set incidence
-      String incidence = map.get("Incidence");
-      String text = incidence.trim();
-      StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-      while (stk.hasMoreTokens()) {
-        elm.addNode(model.getNode(stk.nextToken()));
-      }
-      
-      //Set integration order
-      String integrationOrder = map.get("IntegrationOrder");
-      text = integrationOrder.trim();
-      stk = new StringTokenizer(text, " ");
-      int[] io = new int[stk.countTokens()];
-      int i = 0;
-      while (stk.hasMoreTokens()) {
-        io[i] = Integer.parseInt(stk.nextToken());
-        i++;
-      }
-      ((ParametricElement) elm).setIntegrationOrder(io);
-      
-      //Set constitutive model
-      String constModel = map.get("ConstitutiveModel");
-      text = constModel.trim();
-      String anlModel = model.getGlobalAnalysisModel().getLabel();
-      cm = ConstitutiveModel.createInstance(text, anlModel);
-      if (cm instanceof UnifiedConstitutiveModel) {
-        if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
-          ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
+      if (elementHead.contains("Incidence")) {
+        String incidence = map.get("Incidence");
+        String text = incidence.trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        while (stk.hasMoreTokens()) {
+          elm.addNode(model.getNode(stk.nextToken()));
         }
       }
-      if (cm != null) {
-        model.add(cm);
-      } else {
-        throw new Exception("Invalid ConstitutiveModel");
+            
+      //Set integration order
+      if (elementHead.contains("IntegrationOrder")) {
+        String integrationOrder = map.get("IntegrationOrder");
+        String text = integrationOrder.trim();
+        StringTokenizer stk = new StringTokenizer(text, " ");
+        int[] io = new int[stk.countTokens()];
+        int i = 0;
+        while (stk.hasMoreTokens()) {
+          io[i] = Integer.parseInt(stk.nextToken());
+          i++;
+        }
+        ((ParametricElement) elm).setIntegrationOrder(io);
       }
-      cm = model.getConstitutiveModel(text);
-      elm.setConstitutiveModel(cm);
+      
+      //Set constitutive model
+      if (elementHead.contains("ConstitutiveModel")) {
+        String constModel = map.get("ConstitutiveModel");
+        String text = constModel.trim();
+        String anlModel = model.getGlobalAnalysisModel().getLabel();
+        cm = ConstitutiveModel.createInstance(text, anlModel);
+        if (cm instanceof UnifiedConstitutiveModel) {
+          if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
+            ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
+          }
+        }
+        if (cm != null) {
+          model.add(cm);
+        } else {
+          throw new Exception("Invalid ConstitutiveModel");
+        }
+        cm = model.getConstitutiveModel(text);
+        elm.setConstitutiveModel(cm);
+      }
       
       //Set degeneration
-      String degeneration = map.get("ElmDegenerations");
-      text = degeneration.trim();
-      elm.addDegeneration(model.getDegeneration(text));
+      if (elementHead.contains("ElmDegenerations")) {
+        String degeneration = map.get("ElmDegenerations");
+        String text = degeneration.trim();
+        elm.addDegeneration(model.getDegeneration(text));
+      }
       
       //Set analysis model
-      String analysisModel = map.get("AnalysisModel");
-      text = analysisModel.trim();
-      if (model.getAnalysisModel(text) == null) {
-        model.add(AnalysisModel.createInstance(text));
+      if (elementHead.contains("AnalysisModel")) {
+        String analysisModel = map.get("AnalysisModel");
+        String text = analysisModel.trim();
+        if (model.getAnalysisModel(text) == null) {
+          model.add(AnalysisModel.createInstance(text));
+        }
+        elm.setAnalysisModel(model.getAnalysisModel(text));
       }
-      elm.setAnalysisModel(model.getAnalysisModel(text));
       
       //Add element to model
       model.add(elm);
@@ -490,72 +504,87 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
         fmt.setDecimalFormatSymbols(fsym);
         fmt.applyPattern("0.00000000000000E00");
 
-        //Creates the file
+        //Creates the elements list file
         File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-finiteelements.csv");
 
+        // Setting the header of the file
+        String header = "";
+        for (int i = 0; i < elementHead.size(); i++) {
+          header += elementHead.get(i) + this.COMMA_DELIMITER;
+        }
+        header = header.substring(0, header.length() - 1);
+        header += this.NEW_LINE_SEPARATOR;
+        
         //Setting the file writer 
         FileWriter fileWriter = new FileWriter(file, false);
 
-        //Setting the header of the file
-        String header = "";
-        header += "element" + this.COMMA_DELIMITER;
-        header += "class" + this.COMMA_DELIMITER;
-        header += "incidence" + this.COMMA_DELIMITER;
-        header += "analisys-model" + this.COMMA_DELIMITER;
-        header += "integration-order" + this.COMMA_DELIMITER;
-        header += "constitutive-model" + this.COMMA_DELIMITER;
-        header += "degeneration" + this.NEW_LINE_SEPARATOR;
-        
         //Append the header
         fileWriter.append(header);
         
         //Loop over the elements
-        for (Element element : this.model.getElementsList()) {
-            //Element Label
-            fileWriter.append(element.getLabel());
-            fileWriter.append(this.COMMA_DELIMITER);
-            //Class
-            String elmClass = element.getClass().getSuperclass().getSimpleName();
-            elmClass += ".";
-            elmClass += element.getClass().getSimpleName();
-            elmClass += ".";
-            elmClass += element.getShape().getClass().getSimpleName();
-            fileWriter.append(elmClass);
-            fileWriter.append(this.COMMA_DELIMITER);
-            //Incidence
-            String incidence = "";
-            for (Node node : element.getIncidence()) {
-              incidence += node.getLabel() + " ";
-            }
-            incidence = incidence.substring(0, incidence.length() - 1);
-            fileWriter.append(incidence);
-            fileWriter.append(this.COMMA_DELIMITER);
-            //Analysis Model
-            fileWriter.append(element.getAnalysisModel().getLabel());
-            fileWriter.append(this.COMMA_DELIMITER);
-            //Integration Order
-            String intOrder = "";
-            if (element instanceof ParametricElement) {
-              int[] io = ((ParametricElement) element).getIntegrationOrder();
-              if (io[0] != 0) {
-                for (int i = 0; i < io.length; i++) {
-                  intOrder += io[i];
-                  if (i != io.length - 1) {
-                    intOrder += " ";
-                  }
-                }
-                fileWriter.append(intOrder);
+        ListIterator<Element> elementList= this.getModel().getElementsList().listIterator();
+        while (elementList.hasNext()) {
+          //This element
+          Element element = elementList.next();
+          String text = "";
+          
+          //Element label
+          text += element.getLabel() + this.COMMA_DELIMITER;
+          
+          //Element class
+          String elmClass = element.getClass().getSuperclass().getSimpleName();
+          elmClass += ".";
+          elmClass += element.getClass().getSimpleName();
+          elmClass += ".";
+          elmClass += element.getShape().getClass().getSimpleName();
+          text += elmClass + this.COMMA_DELIMITER;
+          
+          for (int j = 2; j < elementHead.size(); j++) {
+            if (elementHead.get(j).equals("Incidence")) {
+              //Fill incidence
+              String incidence = "";
+              for (Node node : element.getIncidence()) {
+                incidence += node.getLabel() + " ";
               }
-            }
-            fileWriter.append(this.COMMA_DELIMITER);
-            //Constitutive Model
-            fileWriter.append(element.getConstitutiveModel().getLabel());
-            fileWriter.append(this.COMMA_DELIMITER);
-            //Degeneration
-            fileWriter.append(element.getDegenerations().get(0).getOriginalLabel());
-            fileWriter.append(this.NEW_LINE_SEPARATOR);
-        }
-
+              incidence = incidence.substring(0, incidence.length() - 1);
+              text += incidence + this.COMMA_DELIMITER;
+            } else if (elementHead.get(j).equals("AnalysisModel")) {
+              //Fill analysis model
+              text += element.getAnalysisModel().getLabel() + this.COMMA_DELIMITER;
+            } else if (elementHead.get(j).equals("IntegrationOrder")) {
+              //Fill integration order
+              String intOrder = "";
+              if (element instanceof ParametricElement) {
+                int[] io = ((ParametricElement) element).getIntegrationOrder();
+                if (io[0] != 0) {
+                  for (int i = 0; i < io.length; i++) {
+                    intOrder += io[i];
+                    if (i != io.length - 1) {
+                      intOrder += " ";
+                    }
+                  }
+                  text += intOrder;
+                }
+              }
+              text += this.COMMA_DELIMITER;
+            } else if (elementHead.get(j).equals("ConstitutiveModel")) {
+              //Fill constitutive model
+              text += element.getConstitutiveModel().getLabel() + this.COMMA_DELIMITER;
+            } else if (elementHead.get(j).equals("ElmDegenerations")) {
+              //Fill degeneration
+              text += element.getDegenerations().get(0).getOriginalLabel() + this.COMMA_DELIMITER;
+            } else {
+              new UnsupportedOperationException("Error in filling element list from input data");
+            }        
+          }
+          
+          //Writing the element data in csv file
+          text = text.substring(0, text.length() - 1);
+          fileWriter.append(text);
+          fileWriter.append(this.NEW_LINE_SEPARATOR);
+          
+        } // End of loop over the elements
+        
         fileWriter.flush();
         fileWriter.close();
 
