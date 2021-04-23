@@ -754,6 +754,7 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
         String header = "";
         header += "step" + this.COMMA_DELIMITER;
         header += "load-factor" + this.COMMA_DELIMITER;
+        header += "element" + this.COMMA_DELIMITER;
         header += "x" + this.COMMA_DELIMITER;
         header += "y" + this.COMMA_DELIMITER;
         header += "z" + this.COMMA_DELIMITER;
@@ -826,6 +827,10 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
 
           // Appending the load factor
           fileWriter.append(loadFactor);
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the element label
+          fileWriter.append(element.getLabel());
           fileWriter.append(this.COMMA_DELIMITER);
 
           // Appending the coordinates
