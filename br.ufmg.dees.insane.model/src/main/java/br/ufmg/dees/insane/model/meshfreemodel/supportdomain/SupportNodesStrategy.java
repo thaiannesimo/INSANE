@@ -70,6 +70,9 @@ public abstract class SupportNodesStrategy {
    */
   public static SupportNodesStrategy createInstance(String st) {
     
+    if (st.equals(L2Scheme.class.getSimpleName())) {
+      return new L2Scheme();
+    }
     if (st.equals(T3Scheme.class.getSimpleName())) {
       return new T3Scheme();
     }
