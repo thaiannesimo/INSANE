@@ -61,14 +61,15 @@ public class L2Scheme extends SupportNodesStrategy {
       throw new UnsupportedOperationException("The support domain doesn't have an associated edge");
     }
     //Getting the vertices of the edge. In this case the edge is coincident with the background cell
-    ArrayList<Vertex> vertices = new ArrayList<>();
-    vertices.add(edge.getVStart());
-    vertices.add(edge.getVEnd());
+  //  ArrayList<Vertex> vertices = new ArrayList<>();
+   // vertices.add(edge.getLeftHalfEdge().getVertex());
+   // vertices.add(edge.getRightHalfEdge().getVertex());
+   
+   //Getting the vertices of the edge and adding the vertices of the current edge to the 
+    //support domain. In this case the edge is coincident with the background cell
+     sd.addNode((MeshfreeNode) edge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+     sd.addNode((MeshfreeNode) edge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
     
-    //Adding the vertices of the current edge to the support domain
-    for (Vertex edgeVertex : vertices) {
-      sd.addNode((MeshfreeNode) edgeVertex.getValue(MeshfreeModel.NODE));
-    }
     
   }//End of method findSupportDomain
 
