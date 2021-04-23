@@ -1,0 +1,95 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.analysismodel.meshfree;
+
+import br.ufmg.dees.insane.analysismodel.Beam;
+import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+
+/**
+ * A class representing a Timoshenko beam for the node-based smoothing point
+ * interpolation method (SPIM)
+ * @author Felipe Pereira
+ * @since april 2021
+ * @version april 2021
+ */
+public class TimoshenkoBeamSPIM extends Beam {
+
+  private static final long serialVersionUID = 1L;
+
+  /**
+   * Construct a new Timoshenko (SPIM) beam 
+   */
+  public TimoshenkoBeamSPIM() {
+
+  }
+
+  // This method returns the label of this class (TimoshenkoBeamSPIM)
+  public String getLabal() {
+
+    return "TimoshenkoBeamSPIM";
+  }
+
+  /**
+   * Defining the matrix B. This matrix is used to create the stiffness matrix
+   * of a smoothing domain
+   */
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix smoothedShapes, IMatrix coords) {
+
+    // Initialization of the internal variables operator
+    IMatrix b = new IMatrix(2, 2 * smoothedShapes.getNumCol());
+
+    // Do I need a loop here? Who exactly are shape and smoothedShapes?
+    for (int i = 0; i < smoothedShapes.getNumCol(); i++) {
+
+      b.setElement(0, 2 * i + 1, smoothedShapes.getElement(0, i));
+      b.setElement(1, 0 + 2 * i, smoothedShapes.getElement(0, i));
+      b.setElement(1, 1 + 2 * i, shape.getElement(0, i));
+
+    }
+
+    return b;
+  }
+
+  /**
+   * Setting the labels of the degrees of freedom of this model
+   * @return spv degrees of freedom of the model
+   */
+  public StringPointValues getDofLabels() {
+    StringPointValues spv = new StringPointValues();
+    spv.addPointValue("Dy");
+    spv.addPointValue("Rz");
+    return spv;
+  }
+
+}
