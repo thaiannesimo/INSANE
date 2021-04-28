@@ -83,11 +83,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
     this.setLocalElementsStage3();
     this.getAllEnrichedGlobalNodes();
-    //
-    // System.out.println("Nós globais enriquecidos:");
-    // for (Node n : simulationManager.getGlobalEnrichedNodes()) {
-    // System.out.println(n.getLabel());
-    // }
+    
+//     System.out.println("Nós globais enriquecidos:");
+//     for (Node n : simulationManager.getGlobalEnrichedNodes()) {
+//     System.out.println(n.getLabel());
+//     }
 
     this.createGlDofs();
     this.setGlobalLocalEnrichment();

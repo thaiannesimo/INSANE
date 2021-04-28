@@ -208,6 +208,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   
   protected boolean a2Strategy = false;
   
+  protected boolean adaptiveCycles = false;
+  
   
 
   
@@ -1009,6 +1011,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setA2Strategy(boolean a2Strategy) {
     this.a2Strategy = a2Strategy;
+  }
+
+  public boolean isAdaptiveCycles() {
+    return adaptiveCycles;
+  }
+
+  public void setAdaptiveCycles(boolean adaptiveCycles) {
+    this.adaptiveCycles = adaptiveCycles;
   }
 
 } // end class

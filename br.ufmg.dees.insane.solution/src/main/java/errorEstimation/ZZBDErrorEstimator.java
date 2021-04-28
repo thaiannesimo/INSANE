@@ -122,6 +122,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   /** The global errors */
   private double globalEstError;
   private double globalExactError;
+  private double relativeExactError;
 
   /** A list with the estimated errors of each element */
   private ArrayList<Double> errorList;
@@ -248,6 +249,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       // Exact relative error:
       double exactRelativeError = this.getGlobalExactRelativeError();
+      this.setRelativeExactError(relativeError);
       System.out.println("\nRelative global error (exact) = " + exactRelativeError);
 
       // Exact strain energy:
@@ -2539,6 +2541,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   public void setMinError(double minError) {
     this.minError = minError;
+  }
+
+  public double getRelativeExactError() {
+    return relativeExactError;
+  }
+
+  public void setRelativeExactError(double relativeExactError) {
+    this.relativeExactError = relativeExactError;
   }
 
   // END GETTERS AND SETTERS

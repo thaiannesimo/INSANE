@@ -50,6 +50,9 @@ public class GlobalLocalDataManager extends ModelDataManager {
   
   /** A list of global elements corresponding to the local domain. */
   private ArrayList<Element> localDomain;
+  
+  /** A list of global elements corresponding to the boundary of the local domain. */
+  private ArrayList<Element> boundaryElements;
 
   // # END ATTRIBUTES #
 
@@ -959,6 +962,14 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   public void setLocalDomain(ArrayList<Element> localDomain) {
     this.localDomain = localDomain;
+  }
+
+  public ArrayList<Element> getBoundaryElements() {
+    return boundaryElements;
+  }
+
+  public void setBoundaryElements(ArrayList<Element> boundaryElements) {
+    this.boundaryElements = boundaryElements;
   }
 
 } // end class

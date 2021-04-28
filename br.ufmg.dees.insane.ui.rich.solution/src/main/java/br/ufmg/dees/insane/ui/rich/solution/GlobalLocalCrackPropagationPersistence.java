@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -83,7 +82,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // ASYMPTOTIC PROBLEM
 
     simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(3);
+    simulationManager.setMode(1);
 
     // -----------------------------------------------------------------------------
 
@@ -95,14 +94,15 @@ public class GlobalLocalCrackPropagationPersistence {
     // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
 
     simulationManager.setAdaptiveLEFMAnalysis(true);
-    simulationManager.setA1Strategy(true);
+    simulationManager.setA1Strategy(false);
     simulationManager.setA2Strategy(false);
+    simulationManager.setAdaptiveCycles(true);
 
-    simulationManager.setAdaptiveTest(true);
-    this.simulationManager.setLocalDomainStrategy("EnrichmentZone");
+    simulationManager.setAdaptiveTest(false);
+//    this.simulationManager.setLocalDomainStrategy("EnrichmentZone");
 //    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
 //    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
-//    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
+    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
     
     this.simulationManager.setBufferZoneParameter(0.01);
 
@@ -117,10 +117,10 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // BOUNDARY CONDITIONS
 
-//    simulationManager.setKappaCalculation(true);
+    simulationManager.setKappaCalculation(true);
 
-    simulationManager.setKappaCalculation(false);
-    simulationManager.setKappaParameter(1e10);
+//    simulationManager.setKappaCalculation(false);
+//    simulationManager.setKappaParameter(1e10);
 
     simulationManager.setTransferDiscontinuousStresses(false);
     simulationManager.setTransferAverageStresses(false);
