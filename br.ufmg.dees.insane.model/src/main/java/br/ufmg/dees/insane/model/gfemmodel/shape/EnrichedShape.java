@@ -567,20 +567,20 @@ public class EnrichedShape extends Shape implements Serializable {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
 							incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-							incidence.get(contNode));
+							incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-							incidence.get(contNode));
+							incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-							incidence.get(contNode));
+							incidence.get(contNode), elementSon);
 				} else if (enrichmentArray.get(contEnrich) instanceof LinearDiscontinuousEnrichment) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
 							incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-							incidence.get(contNode));
+							incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-							incidence.get(contNode));
+							incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-							incidence.get(contNode));
+							incidence.get(contNode), elementSon);
 				} else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
 							incidence.get(contNode), elementSon);
