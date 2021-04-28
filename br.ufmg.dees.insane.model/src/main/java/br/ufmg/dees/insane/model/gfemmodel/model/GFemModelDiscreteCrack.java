@@ -156,7 +156,7 @@ public class GFemModelDiscreteCrack extends GFemModel {
 		while (elements.hasNext()) {
 			Element elm = elements.next();
 			if (!((GFemElementDiscreteCrack) elm).isSplit()) {
-				if (elm.checksStrainLocalization()) {
+				if (((GFemElementDiscreteCrack) elm).checksStrainLocalization()) {
 					this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm,
 							cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach));
 					if (onlyOneCrack) {

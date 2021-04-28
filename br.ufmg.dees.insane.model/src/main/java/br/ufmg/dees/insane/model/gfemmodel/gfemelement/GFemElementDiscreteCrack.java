@@ -107,6 +107,52 @@ public class GFemElementDiscreteCrack extends GFemElement {
 	public LinkedHashMap<String, ArrayList<Degeneration>> getCracksIntegrationPoints() {
 		return cracksIntegrationPoints;
 	}
+	
+	/**
+	 * Checks, by singularity of acoustical tensor, if the strain localization
+	 * phenomenon occurs in any Gauss point. Note: If the medium is linear isotropic
+	 * (ConcreteCohesiveCrack), checks by tensile strength.
+	 * 
+	 * @return True if the strain localization phenomenon occurs in any Gauss point.
+	 */
+	public boolean checksStrainLocalization() {
+		ListIterator<Degeneration> mps = getDegenerations().listIterator();
+		if (this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack) {
+			double ft = this.getDegenerations().get(0).getMaterial()
+					.getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+			while (mps.hasNext()) {
+				Degeneration degeneration = mps.next();
+				IVector stress = null;
+				try {
+					stress = degeneration.mountDualInternalVariableVector(this.getPointInternalVariables(degeneration));
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+				IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+				IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
+				IMatrix eigenvalues = ievd.getD();
+				for (int i = 0; i < eigenvalues.getNumRow(); i++) {
+					if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
+						return true;
+					}
+				}
+			}
+			return false;
+		} else {
+			while (mps.hasNext()) {
+				Degeneration degeneration = mps.next();
+				try {
+					if (getAnalysisModel().checksStrainLocalization(degeneration.mountCt())) {
+						return true;
+					}
+				} catch (Exception e) {
+					e.printStackTrace();
+					return false;
+				}
+			}
+			return false;
+		}
+	}
 
 	/**
 	 * Checks, by singularity of acoustical tensor, if the strain localization

@@ -835,7 +835,7 @@ public class CrackGrowthByGfem {
                   break outerloop;
                 }
               }
-            } while (currentElement.checksStrainLocalization());
+            } while (((GFemElementDiscreteCrack) currentElement).checksStrainLocalization());
 
             currentElement = element;
             foundIntersections++;
@@ -1089,7 +1089,7 @@ public class CrackGrowthByGfem {
 
       if (currentElement == null) {
         propagation = false;
-      } else if (currentElement.checksStrainLocalization()) {
+      } else if (((GFemElementDiscreteCrack) currentElement).checksStrainLocalization()) {
         if (currentElement == firstElement) {
           currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
           firstElementPoint = firstPoint;
@@ -1287,7 +1287,7 @@ public class CrackGrowthByGfem {
 
       if (currentElement == null) {
         propagation = false;
-      } else if (currentElement.checksStrainLocalization()) {
+      } else if (((GFemElementDiscreteCrack) currentElement).checksStrainLocalization()) {
         if (currentElement == lastElement) {
           currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
           firstElementPoint = (IPoint3d) currentElement.getElementValues(label + "-discEnr-" + CrackGrowthByGfem.ELM_FIRST_POINT);

@@ -1832,7 +1832,7 @@ public class DiscontinuityByGfem {
 									break outerloop;
 								}
 							}
-						} while (currentElement.checksStrainLocalization());
+						} while (((GFemElementDiscreteCrack) currentElement).checksStrainLocalization());
 
 						currentElement = element;
 						foundIntersections++;

@@ -66,6 +66,7 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.MicromorphicMediaPhysica
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinearDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudNodalIntegrationCell;
@@ -1605,7 +1606,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 */
 	public void setProblemDriver() {
 		if (this.problemDriver.getLabel().equals("GFemParametric")
-				|| this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear")) {
+				|| this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear")
+				|| this.problemDriver.getLabel().equals(GFemPhysicallyNonLinearDiscreteCrack.class.getSimpleName())) {
 			// changing simple shape to enriched shape
 			Shape oldShape = this.getShape(); // store the old shape
 			Shape newShape = new EnrichedShape(); // make the new shape (now the shape is enriched)
@@ -2201,52 +2203,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 */
 	public void setInfo(String info) {
 		this.info = info;
-	}
-
-	/**
-	 * Checks, by singularity of acoustical tensor, if the strain localization
-	 * phenomenon occurs in any Gauss point. Note: If the medium is linear isotropic
-	 * (ConcreteCohesiveCrack), checks by tensile strength.
-	 * 
-	 * @return True if the strain localization phenomenon occurs in any Gauss point.
-	 */
-	public boolean checksStrainLocalization() {
-		ListIterator<Degeneration> mps = getDegenerations().listIterator();
-		if (this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack) {
-			double ft = this.getDegenerations().get(0).getMaterial()
-					.getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-			while (mps.hasNext()) {
-				Degeneration degeneration = mps.next();
-				IVector stress = null;
-				try {
-					stress = degeneration.mountDualInternalVariableVector(this.getPointInternalVariables(degeneration));
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-				IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
-				IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
-				IMatrix eigenvalues = ievd.getD();
-				for (int i = 0; i < eigenvalues.getNumRow(); i++) {
-					if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
-						return true;
-					}
-				}
-			}
-			return false;
-		} else {
-			while (mps.hasNext()) {
-				Degeneration degeneration = mps.next();
-				try {
-					if (getAnalysisModel().checksStrainLocalization(degeneration.mountCt())) {
-						return true;
-					}
-				} catch (Exception e) {
-					e.printStackTrace();
-					return false;
-				}
-			}
-			return false;
-		}
 	}
 
 	/**
