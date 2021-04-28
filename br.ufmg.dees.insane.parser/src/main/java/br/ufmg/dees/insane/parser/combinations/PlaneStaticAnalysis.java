@@ -97,18 +97,17 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.LinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModelDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinearDiscreteCrack;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -835,6 +834,10 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 			// setting problemDriver
 			if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
 				super.setProblemDriver(new GFemParametric());
+			} else if (withCrackPropagation) {
+				model = new GFemModelDiscreteCrack();
+				model.setLabel(dataStructure.getId());
+				super.setProblemDriver(new GFemPhysicallyNonLinearDiscreteCrack());
 			} else {
 				super.setProblemDriver(new GFemPhysicallyNonLinear());
 			}
@@ -1053,8 +1056,12 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				element.setIntegrationOrder(integrationOrder);
 
 				GFemElement elm = new GFemElement();
+				if (isWithCrackPropagation()) {
+					elm = new GFemElementDiscreteCrack();
+				}
+				
 				elm.setParametricElm(element);
-
+				
 				model.add(elm);
 			}
 		}
