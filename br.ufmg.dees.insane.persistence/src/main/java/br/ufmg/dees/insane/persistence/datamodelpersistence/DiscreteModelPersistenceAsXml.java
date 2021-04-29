@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
+import br.ufmg.dees.insane.analysismodel.meshfree.TimoshenkoBeamSPIM;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
@@ -5301,13 +5302,19 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
       //Set the number of cells and number of points depending on the model
       if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
-        if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2) {
+        if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2
+            && !(this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM)) {
           //Set two points for each cell
           header += "v1" + this.COMMA_DELIMITER;
           header += "v2" + this.COMMA_DELIMITER;
           header += "nx" + this.COMMA_DELIMITER;
           header += "ny" + this.NEW_LINE_SEPARATOR;
+        }else if(this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM){
+          //Set a point for the integration cell (which is a point)
+          header += "v1" + this.COMMA_DELIMITER;
+          header += "nx" + this.NEW_LINE_SEPARATOR;
         }
+        
       } else {
         if (this.getDiscreteModel().getIntegrationDomains().get(0).getIntegrationCells().get(0).getIncidence().size() == 3) {
           //Set three points for each cell
@@ -5377,12 +5384,17 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
           //Appending the outward normal
           if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
-            if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2) {
+            if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2 
+                && !(this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM)) {
               double[] outwardNormal = (double[]) intCell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
               fileWriter.append(String.valueOf(fmt.format(outwardNormal[0])));
               fileWriter.append(this.COMMA_DELIMITER);
               fileWriter.append(String.valueOf(fmt.format(outwardNormal[1])));
               fileWriter.append(this.NEW_LINE_SEPARATOR);
+            }else if(this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM) {
+              double[] outwardNormal = (double[]) intCell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
+              fileWriter.append(String.valueOf(fmt.format(outwardNormal[0])));
+              fileWriter.append(this.NEW_LINE_SEPARATOR); //Break the line in the csv file
             }
           } else {
             fileWriter.append(this.NEW_LINE_SEPARATOR);
