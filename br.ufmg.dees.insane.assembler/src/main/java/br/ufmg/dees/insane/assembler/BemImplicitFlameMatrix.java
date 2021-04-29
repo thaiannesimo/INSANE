@@ -103,7 +103,7 @@ public class BemImplicitFlameMatrix extends BemImplicit {
     final int ni = mBdisp.getNumCol();
     final int ns = mQdisp.getNumCol();
         
-    startSecondTimer("Inverting matrix Adisp  " + "|" + md + " x " + nd +"|...");
+    startSecondTimer("Inverting matrix Adisp  " + "|" + md + " x " + nd + "|...");
     final IMatrix ai = new FlameMatrix(getiSizeEqBoundaryDoF(), getiSizeEqBoundaryDoF());  
     final int err = insaneflame.FlameJni.flameLUinv(((FlameMatrix) mAdisp).getFlameVector(), ((FlameMatrix) ai).getFlameVector(), md);
     if (err == -2) {

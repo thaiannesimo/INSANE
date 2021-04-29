@@ -47,7 +47,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -695,8 +694,8 @@ public abstract class BemAssembler implements Assembler {
     long end = System.currentTimeMillis();
     float seconds = (end - firstStartingTime) / 1000F;
     if (print) {
-//      System.out.print(s + " [" + Float.toString(seconds) + " seconds]\n\n");
-//      System.out.print(s + " [" + Float.toString(seconds) + " seconds = " + Float.toString(seconds / 60F) + " minutes]\n\n");
+      //System.out.print(s + " [" + Float.toString(seconds) + " seconds]\n\n");
+      //System.out.print(s + " [" + Float.toString(seconds) + " seconds = " + Float.toString(seconds / 60F) + " minutes]\n\n");
       System.out.print(s + " [" + String.valueOf(seconds) + " seconds = " + String.valueOf(seconds / 60F) + " minutes]\n\n");
       System.out.flush();
     }
@@ -721,7 +720,7 @@ public abstract class BemAssembler implements Assembler {
     long end = System.currentTimeMillis();
     float seconds = (end - secondStartingTime) / 1000F;
     if (print) {
-//      System.out.print(" [" + Float.toString(seconds) + " seconds]\n");
+      // System.out.print(" [" + Float.toString(seconds) + " seconds]\n");
       System.out.print(" [" + String.valueOf(seconds) + " seconds]\n");
       System.out.flush();
     }

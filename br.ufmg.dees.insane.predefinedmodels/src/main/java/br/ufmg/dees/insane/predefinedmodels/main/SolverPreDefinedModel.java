@@ -46,9 +46,6 @@ import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ShapeTypeSelector;
 
-import java.util.Date;
-import java.util.concurrent.TimeUnit;
-
 /**
  * Class Solver.
  */
@@ -56,16 +53,16 @@ public class SolverPreDefinedModel {
 
   // -------------------------------------------------------------------------------
 
-  public static final String MAIN_FOLDER = "K:\\Insane\\files\\";
-//  public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
+  //  public static final String MAIN_FOLDER = "K:\\Insane\\files\\";
+  public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
   
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING; //BEM_CSDA_3D_PETERSSON_2; // BEM_CSDA_3D_BAR    // **
-
-//  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2;      // **
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;
 
   private static MethodSelector method = MethodSelector.AUTO;
 
@@ -164,17 +161,17 @@ public class SolverPreDefinedModel {
    */
   public static void main(String[] args) {
 
-//
-// Wait 1 minute until I get ready to setup the profiling tool
-//
-//    try {
-//      System.out.println("Start..." + new Date());
-//      TimeUnit.MINUTES.sleep(1);
-//      System.out.println("End....." + new Date());
-//    } catch (InterruptedException ie) {
-//      //Thread.currentThread().interrupt();
-//      System.err.format("IOException: %s%n", ie);
-//    }
+
+    //Wait 1 minute until I get ready to setup the profiling tool
+
+    //try {
+    //  System.out.println("Start..." + new Date());
+    //  TimeUnit.MINUTES.sleep(1);
+    //  System.out.println("End....." + new Date());
+    //} catch (InterruptedException ie) {
+    //Thread.currentThread().interrupt();
+    //System.err.format("IOException: %s%n", ie);
+    //}
     
     SolverPreDefinedModel.execute();
 
@@ -1257,7 +1254,7 @@ public class SolverPreDefinedModel {
   public enum ConstModelType {
 
     LOCAL,
-    NON_LOCAL,
+    NON_LOCAL;
 
   }
   
@@ -1271,7 +1268,7 @@ public class SolverPreDefinedModel {
     GAUSSIAN,
     LINEAR,
     STEP,
-    NONE,
+    NONE;
 
   }
 
@@ -1355,7 +1352,7 @@ public class SolverPreDefinedModel {
     BEM_CSDA_SIMPLE_BEAM_1,
     BEM_CSDA_3D_PETERSSON_2,
     BEM_CSDA_3D_KORMELING,
-    BEM_CSDA_3D_CORNER_CRACK_2
+    BEM_CSDA_3D_CORNER_CRACK_2;
     
 
   }

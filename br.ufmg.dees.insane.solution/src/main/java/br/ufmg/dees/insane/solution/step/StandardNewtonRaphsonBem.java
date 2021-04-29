@@ -106,7 +106,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       }
 
       this.getXpXq();
-//      this.getXpAndXq();
+      // this.getXpAndXq();
 
       double lf;
       if (currentIteration == 1) {

@@ -76,8 +76,8 @@ public class BemCsda3DBar extends BemModelInstance {
   // ----------------------------------------------
   
   private static int nunFactorlessElementsX = 1;
-  private static int nunFactorlessElementsY = 2;
-  private static int nunFactorlessElementsZ = 2;
+  private static int nunFactorlessElementsY = 5;
+  private static int nunFactorlessElementsZ = 5;
   private static int nunFactorlessElemAlongStrip = 1;
   // ----------------------------------------------
   
@@ -354,13 +354,13 @@ public class BemCsda3DBar extends BemModelInstance {
   @Override
   public void activateParticularCells(BemModel model) {
 
-    double tol = 0.001;
-    double x1 = 0.5 * lengthx - 0.5 * strip * lengthx - tol;
-    double x2 = 0.5 * lengthx + 0.5 * strip * lengthx + tol;
-    double y1 = 0.5 * -lengthy - tol;
-    double y2 = 0.5 * -lengthy + tol;
-    double z1 = 0.5 * -lengthz - tol;
-    double z2 = 0.5 * +lengthz + tol;
+    //double tol = 0.001;
+    //double x1 = 0.5 * lengthx - 0.5 * strip * lengthx - tol;
+    //double x2 = 0.5 * lengthx + 0.5 * strip * lengthx + tol;
+    //double y1 = 0.5 * -lengthy - tol;
+    //double y2 = 0.5 * -lengthy + tol;
+    //double z1 = 0.5 * -lengthz - tol;
+    //double z2 = 0.5 * +lengthz + tol;
         
     for (int i = 0; i < model.getElementsList().size(); i++) {
 
@@ -387,17 +387,17 @@ public class BemCsda3DBar extends BemModelInstance {
         for (int j = 0; j < elem.getIncidence().size(); j++) {
           
           IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
-//          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
-//            count++;
-//            initDiscontElemFace.add(elem.getIncidence().get(j));
-//          }
+          //if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
+          //  count++;
+          //  initDiscontElemFace.add(elem.getIncidence().get(j));
+          //}
 
           
           // trecho temporário, que arbitra face de início de descontinuidade no fundo de cada célula. Esse procedimento
           //  é útil para ativação da descontinuidade em várias céluas simultaneamente, sem o mecanismo de propagação. 
           //  Deve ser apagado, quando o tal mecanismo for implementado!
           // *****************************************************************************
-          if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001) ){
+          if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001)) {
             count++;
             initDiscontElemFace.add(elem.getIncidence().get(j));
           }

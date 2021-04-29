@@ -47,12 +47,12 @@ public class BemCsda3DPetersson2 extends BemModelInstance {
 
   private static Double q = 1000.0;
 
-  private static int nunFactlessElemXborder = 1;  //6
-  private static int nunFactlessElemXcenter = 1;  //3
+  private static int nunFactlessElemXborder = 6;  //6
+  private static int nunFactlessElemXcenter = 3;  //3
   private static int nunFactorlessElementsY = 3;   // -- num cells direction Y
-  private static int nunFactorlessElementsZ = 1;  //5  
+  private static int nunFactorlessElementsZ = 5;  //5  
   private static int nunFactorlessElemAlongW = 1;
-  private static int nunFactorlessElementsA = 1;  //3
+  private static int nunFactorlessElementsA = 3;  //3
   private static double lengthYdiv = lengthy * nunFactorlessElementsA / (nunFactorlessElementsA + nunFactorlessElementsY);
 
   // ----------------------------------------------
@@ -430,8 +430,8 @@ public class BemCsda3DPetersson2 extends BemModelInstance {
     // ------------------------- volumes (to be discretized in cells) : in order: a surface and its opposite surfface
 
     ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
-//    GeometryVolume volumA = new GeometryVolume("volumA", sRT34, sLT34, sM34, sT34, s3T, s4T);   v1
-//    GeometryVolume volumA = new GeometryVolume("volumA", s3T, s4T, sRT34, sLT34, sM34, sT34);   v2
+    //GeometryVolume volumA = new GeometryVolume("volumA", sRT34, sLT34, sM34, sT34, s3T, s4T);   v1
+    //GeometryVolume volumA = new GeometryVolume("volumA", s3T, s4T, sRT34, sLT34, sM34, sT34);   v2
     GeometryVolume volumA = new GeometryVolume("volumA", sLT34, sRT34, sT34, sM34, s4T, s3T);
     volumeGeometry.add(volumA);
     // -------------------------
@@ -473,13 +473,13 @@ public class BemCsda3DPetersson2 extends BemModelInstance {
   @Override
   public void activateParticularCells(BemModel model) {
 
-    double tol = 0.001;
-    double x1 = 0.5 * lengthx - 0.5 * notchW - tol;
-    double x2 = 0.5 * lengthx + 0.5 * notchW + tol;
-    double y1 = 0.0 - tol;
-    double y2 = 0.0 + tol;
-    double z1 = 0.5 * -lengthz - tol;
-    double z2 = 0.5 * +lengthz + tol;
+    //double tol = 0.001;
+    //double x1 = 0.5 * lengthx - 0.5 * notchW - tol;
+    //double x2 = 0.5 * lengthx + 0.5 * notchW + tol;
+    //double y1 = 0.0 - tol;
+    //double y2 = 0.0 + tol;
+    //double z1 = 0.5 * -lengthz - tol;
+    //double z2 = 0.5 * +lengthz + tol;
 
     for (int i = 0; i < model.getElementsList().size(); i++) {
       BemElement elem = (BemElement) model.getElementsList().get(i);
@@ -501,17 +501,17 @@ public class BemCsda3DPetersson2 extends BemModelInstance {
 
         for (int j = 0; j < elem.getIncidence().size(); j++) {
           IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
-//          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
-//            count++;
-//            initDiscontElemFace.add(elem.getIncidence().get(j));
-//          }
+          //if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
+          //  count++;
+          //  initDiscontElemFace.add(elem.getIncidence().get(j));
+          //}
 
 
           // trecho temporário, que arbitra face de início de descontinuidade no fundo de cada célula. Esse procedimento
           //  é útil para ativação da descontinuidade em várias céluas simultaneamente, sem o mecanismo de propagação.
           //  Deve ser apagado, quando o tal mecanismo for implementado!
           // *****************************************************************************
-          if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001) ) {
+          if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001)) {
             count++;
             initDiscontElemFace.add(elem.getIncidence().get(j));
           }

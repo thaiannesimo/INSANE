@@ -432,8 +432,8 @@ public class BemCsda3DKormeling extends BemModelInstance {
     // ------------------------- volumes (to be discretized in cells) : in order: a surface and its opposite surfface
 
     ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
-//    GeometryVolume volumA = new GeometryVolume("volumA", sRT34, sLT34, sM34, sT34, s3T, s4T);   v1
-//    GeometryVolume volumA = new GeometryVolume("volumA", s3T, s4T, sRT34, sLT34, sM34, sT34);   v2
+    //GeometryVolume volumA = new GeometryVolume("volumA", sRT34, sLT34, sM34, sT34, s3T, s4T);   v1
+    //GeometryVolume volumA = new GeometryVolume("volumA", s3T, s4T, sRT34, sLT34, sM34, sT34);   v2
     GeometryVolume volumA = new GeometryVolume("volumA", sLT34, sRT34, sT34, sM34, s4T, s3T);
     volumeGeometry.add(volumA);
     // -------------------------
@@ -492,12 +492,12 @@ public class BemCsda3DKormeling extends BemModelInstance {
 
 
         //******************** trecho temporário, a apagar *********************************
-//        double bottonZCoord = 1E+100;
-//        for (int j = 0; j < elem.getIncidence().size(); j++) {
-//          if (elem.getIncidence().get(j).getNode().getPoint().getY() < bottonZCoord) {
-//            bottonZCoord = elem.getIncidence().get(j).getNode().getPoint().getY();
-//          }
-//        }
+        //double bottonZCoord = 1E+100;
+        //for (int j = 0; j < elem.getIncidence().size(); j++) {
+        //  if (elem.getIncidence().get(j).getNode().getPoint().getY() < bottonZCoord) {
+        //    bottonZCoord = elem.getIncidence().get(j).getNode().getPoint().getY();
+        //  }
+        //}
         //*********************************************************************************
 
 
@@ -513,10 +513,10 @@ public class BemCsda3DKormeling extends BemModelInstance {
           //  é útil para ativação da descontinuidade em várias céluas simultaneamente, sem o mecanismo de propagação.
           //  Deve ser apagado, quando o tal mecanismo for implementado!
           // *****************************************************************************
-//          if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001) ) {
-//            count++;
-//            initDiscontElemFace.add(elem.getIncidence().get(j));
-//          }
+          // if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001) ) {
+          //  count++;
+          //  initDiscontElemFace.add(elem.getIncidence().get(j));
+          //}
           // *****************************************************************************
 
 
