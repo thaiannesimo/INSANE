@@ -310,8 +310,11 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 					double weight = supportDomain.getDegeneration().getRepresentation().getWeight();
 
 					//The Jacobian of transformation of the integration cell
-					double jac = integrationCell.getJacobianTransformation(supportDomain.getDegeneration());
+					double jac = 1.0;
 
+					if(integrationCell.getAnalysisModel().getLabel() != "TimoshenkoBeamSPIM") {				  
+					  jac = integrationCell.getJacobianTransformation(supportDomain.getDegeneration());
+					}
 					/*
 					 * The integration factor associated to the kind of integration cell. 
 					 * Is different from one only for triangular (1/2) and tetrahedral (1/6)
