@@ -157,6 +157,7 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 
 			/*
 			 * Compute the shape functions at the central degeneration of each smoothing domain. 
+			 * //TODO See how to treat the LOCAL_SUPPORT_DOMAIN
 			 */
 			Degeneration degeneration = ((SmoothingDomain) integrationDomain).getDg();
 			if (degeneration.getMeshFreeValues().containsKey(Degeneration.LOCAL_SUPPORT_DOMAIN)) {
@@ -178,7 +179,16 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 					nodesCounter++;
 				}					
 				degeneration.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, expandedShapes);
+			} else {
+				IMatrix centralShape = shapeFunction.getShapeFunction(
+						degeneration.getRepresentation().getCartesianCoords(), 
+						((SupportDomain) degeneration.getMeshFreeValues().get(
+								Degeneration.SUPPORT_DOMAIN)).getNodesList());
+
+				degeneration.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, centralShape);
 			}
+
+
 		}
 
 		///////////////////////////////////////////////////////
