@@ -53,17 +53,24 @@ public class TimoshenkoBeamSPIM extends Beam {
   public TimoshenkoBeamSPIM() {
 
   }
-
+  
   // This method returns the label of this class (TimoshenkoBeamSPIM)
-  public String getLabal() {
+  @Override
+  public String getLabel() {
 
     return "TimoshenkoBeamSPIM";
+  }
+  
+  @Override
+ public int getDominion() {
+    return 1;
   }
 
   /**
    * Defining the matrix B. This matrix is used to create the stiffness matrix
    * of a smoothing domain
    */
+  @Override
   public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix smoothedShapes, IMatrix coords) {
 
     // Initialization of the internal variables operator
@@ -72,19 +79,30 @@ public class TimoshenkoBeamSPIM extends Beam {
     // Do I need a loop here? Who exactly are shape and smoothedShapes?
     for (int i = 0; i < smoothedShapes.getNumCol(); i++) {
 
-      b.setElement(0, 2 * i + 1, smoothedShapes.getElement(0, i));
-      b.setElement(1, 0 + 2 * i, smoothedShapes.getElement(0, i));
-      b.setElement(1, 1 + 2 * i, shape.getElement(0, i));
+      b.setElement(0, (2 * i) + 1, smoothedShapes.getElement(0, i));
+      b.setElement(1, (2 * i), smoothedShapes.getElement(0, i));
+      b.setElement(1, (2 * i) + 1, -shape.getElement(0, i));
 
     }
 
     return b;
   }
 
+  @Override
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, IMatrix coords, 
+      IVector nodalFieldVariables) {
+    return this.getSmoothedInternalVariablesOperator(shapes, smoothedShapes, coords);
+  }
+
+  @Override
+  public double getMeshfreeIntegrationFactor(IMatrix shape, IMatrix cartesianNodalCoordsMatrix, GeometricProperties gps) {
+    return (gps.getThickness());
+  }
   /**
-   * Setting the labels of the degrees of freedom of this model
+   * Getting the labels of the degrees of freedom of this model
    * @return spv degrees of freedom of the model
    */
+  @Override
   public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dy");
