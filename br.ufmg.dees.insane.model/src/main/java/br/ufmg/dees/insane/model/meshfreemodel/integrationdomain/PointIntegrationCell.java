@@ -28,7 +28,10 @@ package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a point integration cell. This is to be 
@@ -65,6 +68,7 @@ public class PointIntegrationCell extends IntegrationCell {
     //Set the cartesian coordinates of this representations
     //The following is necessary? TODO
     //representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).getVector()));
+    representation.setCartesianCoords(new IPoint3d(this.getIncidence().get(0).getPoint()));
     //Set the weight of the integration point
     representation.setWeight(1.0);
     //Set the analysis model and the constitutive model of the representation 
