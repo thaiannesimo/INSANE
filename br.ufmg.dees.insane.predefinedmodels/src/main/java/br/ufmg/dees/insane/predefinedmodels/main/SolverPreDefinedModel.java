@@ -1352,8 +1352,8 @@ public class SolverPreDefinedModel {
     BEM_CSDA_SIMPLE_BEAM_1,
     BEM_CSDA_3D_PETERSSON_2,
     BEM_CSDA_3D_KORMELING,
-    BEM_CSDA_3D_CORNER_CRACK_2;
-    
+    BEM_CSDA_3D_CORNER_CRACK_2,
+    BEM_CSDA_3D_BAR2;
 
   }
 
