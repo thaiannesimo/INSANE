@@ -57,7 +57,7 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2;      // **
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;      // **
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;      // implicit
@@ -117,7 +117,7 @@ public class SolverPreDefinedModel {
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
   private static String shapeType2D = ShapeTypeSelector.LINEAR;
-  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // *
+  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // **
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 
@@ -1330,7 +1330,8 @@ public class SolverPreDefinedModel {
     BEM_CSDA_SIMPLE_BEAM_1,
     BEM_CSDA_3D_PETERSSON_2,
     BEM_CSDA_3D_KORMELING,
-    BEM_CSDA_3D_CORNER_CRACK_2
+    BEM_CSDA_3D_CORNER_CRACK_2,
+    BEM_CSDA_3D_BAR2
     
 
   }
