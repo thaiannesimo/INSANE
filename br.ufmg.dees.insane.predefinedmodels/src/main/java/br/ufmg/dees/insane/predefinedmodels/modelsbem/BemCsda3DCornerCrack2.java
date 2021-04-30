@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.element.CellActivatorCriteria;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -98,6 +99,7 @@ public class BemCsda3DCornerCrack2 extends BemModelInstance {
     pd.setFundamentalSolution(new Kelvin3D());
     model.setGlobalAnalysisModel(new BemSolidElasticity());
     model.setLabel(this.getClass().getSimpleName());
+    model.setCellGenCrit(new CellActivatorCriteria());
   }
 
   @Override
@@ -243,7 +245,6 @@ public class BemCsda3DCornerCrack2 extends BemModelInstance {
     GeometryEdge edB2c1 = new GeometryLine("edB2c1", Mesh.BPV_FFF, c2B, cc1B, nunDivRadial, Shapes.LINEAR);
     GeometryEdge edB8c1 = new GeometryLine("edB8c1", Mesh.BPV_FFF, c8B, cc1B, nunDivRadial, Shapes.LINEAR);
     GeometryEdge edBc1c2 = new GeometryLine("edBc1c2", Mesh.BPV_FFF, cc1B, cc2B, nunDivRadial, Shapes.LINEAR);
-//    GeometryEdge edB5c2 = new GeometryLine("edB5c2", Mesh.BPV_FFF, c5B, cc2B, nunDivNotchToCorner, Shapes.LINEAR);
     GeometryEdge edB5c2 = new GeometryLine("edB5c2", c5B, cc2B, nunDivNotchToCorner, Shapes.LINEAR);
     GeometryEdge edB3c2 = new GeometryCircle("edB3c2", Mesh.BPV_FFF, c3B, cc2B, notchA, centerB, 0.0, Math.PI / 4.0, nunDivRadial, Shapes.LINEAR);
     GeometryEdge edB7c2 = new GeometryCircle("edB7c2", Mesh.BPV_FFF, c7B, cc2B, notchA, centerB, Math.PI / 2.0, Math.PI / 4.0, nunDivRadial, Shapes.LINEAR);
@@ -258,7 +259,6 @@ public class BemCsda3DCornerCrack2 extends BemModelInstance {
     GeometryEdge edC2c1 = new GeometryLine("edC2c1", Mesh.BPV_FFF, c2C, cc1C, nunDivRadial, Shapes.LINEAR);
     GeometryEdge edC8c1 = new GeometryLine("edC8c1", Mesh.BPV_FFF, c8C, cc1C, nunDivRadial, Shapes.LINEAR);
     GeometryEdge edCc1c2 = new GeometryLine("edCc1c2", Mesh.BPV_FFF, cc1C, cc2C, nunDivRadial, Shapes.LINEAR);
-//    GeometryEdge edC5c2 = new GeometryLine("edC5c2", Mesh.BPV_FFF, c5C, cc2C, nunDivNotchToCorner, Shapes.LINEAR);
     GeometryEdge edC5c2 = new GeometryLine("edC5c2", c5C, cc2C, nunDivNotchToCorner, Shapes.LINEAR);
     GeometryEdge edC3c2 = new GeometryCircle("edC3c2", Mesh.BPV_FFF, c3C, cc2C, notchA, centerC, 0.0, Math.PI / 4.0, nunDivRadial, Shapes.LINEAR);
     GeometryEdge edC7c2 = new GeometryCircle("edC7c2", Mesh.BPV_FFF, c7C, cc2C, notchA, centerC, Math.PI / 2.0, Math.PI / 4.0, nunDivRadial, Shapes.LINEAR);
@@ -484,8 +484,8 @@ public class BemCsda3DCornerCrack2 extends BemModelInstance {
     
     GeometryVolume volumA = new GeometryVolume("volumA", gsBC9, gsBC4, gsC3i, gsB3i, gsBCdiag, gsBC3);
     GeometryVolume volumB = new GeometryVolume("volumB", gsBC10, gsBC5, gsBCdiag, gsBC6, gsC4i, gsB4i);
-//    GeometryVolume volumB = new GeometryVolume("volumB", gsBC10, gsBC5, gsC4i, gsB4i, gsBCdiag, gsBC6);
-//    GeometryVolume volumB = new GeometryVolume("volumB", gsBC5, gsBC10, gsB4i, gsC4i, gsBC6, gsBCdiag);
+    //GeometryVolume volumB = new GeometryVolume("volumB", gsBC10, gsBC5, gsC4i, gsB4i, gsBCdiag, gsBC6);
+    //GeometryVolume volumB = new GeometryVolume("volumB", gsBC5, gsBC10, gsB4i, gsC4i, gsBC6, gsBCdiag);
     volumeGeometry.add(volumA);
     volumeGeometry.add(volumB);
     
@@ -551,52 +551,48 @@ public class BemCsda3DCornerCrack2 extends BemModelInstance {
             initDiscontElemFace.add(elem.getIncidence().get(j));
           }
           
-          if (count > 3) {    // mín. 4 ptos para definir face de uma célula hexaedrica
+          if (count > 3) {    // mín. 4 points to compose a face of hexahedral cell
             elem.setActive(true);
             for (int k = 0; k < elem.getIncidence().size(); k++) {
               ((BemNode) elem.getIncidence().get(k).getNode()).setActive(true);
             }
-
             ((Bem3dCellWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialFace(initDiscontElemFace);
             initDiscontElemFace.clear();
           }
         }  //-- loop for each element incidence
         
         
-        if (!elem.isActive() && i != 0) {
-          elem.setActive(true);
-          count = 0;
-          BemElement elemPrev = (BemElement) model.getElementsList().get(i - 1);
-          ArrayList<ElementNode> oppositeInitDiscontElemFace = new ArrayList<ElementNode>();
-          for (int j = 0; j < elemPrev.getIncidence().size(); j++) {
-            ElementNode nodeRef = elemPrev.getIncidence().get(j);
-            if (!((Bem3dCellWithEmbeddedDiscont) elemPrev).getGeomIncOfDiscontInitialFace().get(0).equals(nodeRef)) {
-              if (!((Bem3dCellWithEmbeddedDiscont) elemPrev).getGeomIncOfDiscontInitialFace().get(1).equals(nodeRef)) {
-                if (!((Bem3dCellWithEmbeddedDiscont) elemPrev).getGeomIncOfDiscontInitialFace().get(2).equals(nodeRef)) {
-                  if (!((Bem3dCellWithEmbeddedDiscont) elemPrev).getGeomIncOfDiscontInitialFace().get(3).equals(nodeRef)) {
-                    oppositeInitDiscontElemFace.add(nodeRef);
+        if (!SolverPreDefinedModel.getProgressiveCellActivation()) {     //-- for activation of all cells non progressively
+          if (!elem.isActive() && i != 0) {
+            elem.setActive(true);
+            count = 0;
+            BemElement elemPrev = (BemElement) model.getElementsList().get(i - 1);
+            ArrayList<ElementNode> oppositeInitDiscontElemFace = new ArrayList<ElementNode>();
+            for (int j = 0; j < elemPrev.getIncidence().size(); j++) {
+              ElementNode nodeRef = elemPrev.getIncidence().get(j);
+              if (!((Bem3dCellWithEmbeddedDiscont) elemPrev).getGeomIncOfDiscontInitialFace().get(0).equals(nodeRef)) {
+                if (!((Bem3dCellWithEmbeddedDiscont) elemPrev).getGeomIncOfDiscontInitialFace().get(1).equals(nodeRef)) {
+                  if (!((Bem3dCellWithEmbeddedDiscont) elemPrev).getGeomIncOfDiscontInitialFace().get(2).equals(nodeRef)) {
+                    if (!((Bem3dCellWithEmbeddedDiscont) elemPrev).getGeomIncOfDiscontInitialFace().get(3).equals(nodeRef)) {
+                      oppositeInitDiscontElemFace.add(nodeRef);
+                    }
                   }
                 }
               }
             }
-//            for (int k = 0; k < elem.getIncidence().size(); k++) {
-//              if (!elemPrev.getIncidence().get(k).equals(nodeRef)) {
-//                oppositeInitDiscontElemFace.add(elemPrev.getIncidence().get(k));
-//              }
-//            }
-          }
-          for (int j = 0; j < oppositeInitDiscontElemFace.size(); j++) {
-            ElementNode nodeRef = oppositeInitDiscontElemFace.get(j);
-            for (int k = 0; k < elem.getIncidence().size(); k++) {
-              if (elem.getIncidence().get(k).equals(nodeRef)) {
-                initDiscontElemFace.add(elem.getIncidence().get(k));
+            for (int j = 0; j < oppositeInitDiscontElemFace.size(); j++) {
+              ElementNode nodeRef = oppositeInitDiscontElemFace.get(j);
+              for (int k = 0; k < elem.getIncidence().size(); k++) {
+                if (elem.getIncidence().get(k).equals(nodeRef)) {
+                  initDiscontElemFace.add(elem.getIncidence().get(k));
+                }
               }
             }
-          }
-          ((Bem3dCellWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialFace(initDiscontElemFace);
-          oppositeInitDiscontElemFace.clear();
-          initDiscontElemFace.clear();
-        }  // if : se o elemento ainda não foi ativado (definido pto inicial)
+            ((Bem3dCellWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialFace(initDiscontElemFace);
+            oppositeInitDiscontElemFace.clear();
+            initDiscontElemFace.clear();
+          }  //--  end if
+        }
       }
     }   //-- loop for each element of the model 
   }

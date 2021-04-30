@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.element.CellActivatorCriteria;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -41,7 +42,6 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
-//import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
@@ -58,9 +58,9 @@ import java.util.ArrayList;
 
 public class BemCsda3DBar extends BemModelInstance {
 
-  private static double dE = 100.0;
+  private static double dE = 100.0;  //* 100
   private static double dNu = 0.0;
-  private static double ft = 1.0;         
+  private static double ft = 1.0;      //* 1.0   
   private static double gf = 0.02;
   private static double chLength = 400.0;
   // ----------------------------------------------
@@ -68,16 +68,16 @@ public class BemCsda3DBar extends BemModelInstance {
   private static Double lengthx = 1.0;
   private static Double lengthy = 1.0;
   private static Double lengthz = 1.0;
-  private static double strip = 0.2;  // -- central strip width, relative to total lenght (0 < strip < 1)
+  private static double strip = 0.20;  // -- central strip width, relative to total lenght (0 < strip < 1)
 
-  private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.1 };   // { 13., 2., -1.0 };
+  private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.20 };   // { 13., 1., +0.1 };
   
   private static double[] matVonParams0 = new double[] { 2.0, +0.05 * dE};
   // ----------------------------------------------
   
   private static int nunFactorlessElementsX = 1;
-  private static int nunFactorlessElementsY = 5;
-  private static int nunFactorlessElementsZ = 5;
+  private static int nunFactorlessElementsY = 2;
+  private static int nunFactorlessElementsZ = 2;
   private static int nunFactorlessElemAlongStrip = 1;
   // ----------------------------------------------
   
@@ -103,6 +103,7 @@ public class BemCsda3DBar extends BemModelInstance {
     pd.setFundamentalSolution(new Kelvin3D());
     model.setGlobalAnalysisModel(new BemSolidElasticity());
     model.setLabel(this.getClass().getSimpleName());
+    model.setCellGenCrit(new CellActivatorCriteria());
   }
 
   @Override
@@ -114,7 +115,7 @@ public class BemCsda3DBar extends BemModelInstance {
       return true;
     }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS)) {
-      MaterialSelector.setMazars(model, 0, dE, dNu, new double[] { 0.00001, 0.95, 100000.0, 1.0, 30000.0 }); //0.0001, 0.95, 10000.0, 1.0, 3000.0
+      MaterialSelector.setMazars(model, 0, dE, dNu, new double[] { 0.0001, 0.95, 10.0, 1.0, 3.0 });  //* { 0.0001, 0.95, 10000.0, 1.0, 3000.0 }
       return true;
     }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
@@ -192,7 +193,6 @@ public class BemCsda3DBar extends BemModelInstance {
     cornersGeometry.add(vlt4);
     cornersGeometry.add(vrt4);
 
-    
     // ------------------------- edges lines
     
     ArrayList<GeometryEdge> edgesGeometry = new ArrayList<GeometryEdge>();
@@ -353,73 +353,85 @@ public class BemCsda3DBar extends BemModelInstance {
   
   @Override
   public void activateParticularCells(BemModel model) {
+    
+    if (SolverPreDefinedModel.getProgressiveCellActivation()) {      //-- for progressive activation of cells
 
-    //double tol = 0.001;
-    //double x1 = 0.5 * lengthx - 0.5 * strip * lengthx - tol;
-    //double x2 = 0.5 * lengthx + 0.5 * strip * lengthx + tol;
-    //double y1 = 0.5 * -lengthy - tol;
-    //double y2 = 0.5 * -lengthy + tol;
-    //double z1 = 0.5 * -lengthz - tol;
-    //double z2 = 0.5 * +lengthz + tol;
-        
-    for (int i = 0; i < model.getElementsList().size(); i++) {
+      double tol = 0.001;
+      double x1 = 0.5 * lengthx - 0.5 * strip * lengthx - tol;
+      double x2 = 0.5 * lengthx + 0.5 * strip * lengthx + tol;
+      double y1 = 0.5 * -lengthy - tol;
+      double y2 = 0.5 * -lengthy + tol;
+      double z1 = 0.5 * -lengthz - tol;
+      double z2 = 0.5 * +lengthz + tol;
+          
+      for (int i = 0; i < model.getElementsList().size(); i++) {
+        BemElement elem = (BemElement) model.getElementsList().get(i);
+        if (elem.isInternal() && elem instanceof Bem3dCellWithEmbeddedDiscont) {
 
-      BemElement elem = (BemElement) model.getElementsList().get(i);
-
-      if (elem.isInternal() && elem instanceof Bem3dCellWithEmbeddedDiscont) {
-
-        int count = 0;
-        ArrayList<ElementNode> initDiscontElemFace = new ArrayList<ElementNode>();
-        
-        
-        
-        //******************** trecho temporário, a apagar *********************************
-        double bottonZCoord = 1E+100;
-        for (int j = 0; j < elem.getIncidence().size(); j++) {
-          if (elem.getIncidence().get(j).getNode().getPoint().getY() < bottonZCoord) {
-            bottonZCoord = elem.getIncidence().get(j).getNode().getPoint().getY();
-          }
-        }
-        //*********************************************************************************
-            
-        
-        
-        for (int j = 0; j < elem.getIncidence().size(); j++) {
+          int count = 0;
+          ArrayList<ElementNode> initDiscontElemFace = new ArrayList<ElementNode>();
           
-          IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
-          //if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
-          //  count++;
-          //  initDiscontElemFace.add(elem.getIncidence().get(j));
-          //}
-
-          
-          // trecho temporário, que arbitra face de início de descontinuidade no fundo de cada célula. Esse procedimento
-          //  é útil para ativação da descontinuidade em várias céluas simultaneamente, sem o mecanismo de propagação. 
-          //  Deve ser apagado, quando o tal mecanismo for implementado!
-          // *****************************************************************************
-          if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001)) {
-            count++;
-            initDiscontElemFace.add(elem.getIncidence().get(j));
-          }
-          // *****************************************************************************    
-          
-          
-          
-          
-          if (count > 3) {    // mín. 4 ptos para definir face de uma célula hexaedrica
-
-            elem.setActive(true);
-            for (int k = 0; k < elem.getIncidence().size(); k++) {
-              ((BemNode) elem.getIncidence().get(k).getNode()).setActive(true);
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
+            if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
+              count++;
+              initDiscontElemFace.add(elem.getIncidence().get(j));
             }
+            
+            if (count > 3) {    // mín. 4 points to compose a face of hexahedral cell
 
-            ((Bem3dCellWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialFace(initDiscontElemFace);
-            initDiscontElemFace.clear();
+              elem.setActive(true);
+              for (int k = 0; k < elem.getIncidence().size(); k++) {
+                ((BemNode) elem.getIncidence().get(k).getNode()).setActive(true);
+              }
+
+              ((Bem3dCellWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialFace(initDiscontElemFace);
+              initDiscontElemFace.clear();
+            }
           }
         }
       }
-    }
-  }
+      
+    } else {
+      
+      for (int i = 0; i < model.getElementsList().size(); i++) {
+        BemElement elem = (BemElement) model.getElementsList().get(i);
+        if (elem.isInternal() && elem instanceof Bem3dCellWithEmbeddedDiscont) {
+          int count = 0;
+          ArrayList<ElementNode> initDiscontElemFace = new ArrayList<ElementNode>();
+
+          double bottonZCoord = 1E+100;
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            if (elem.getIncidence().get(j).getNode().getPoint().getY() < bottonZCoord) {
+              bottonZCoord = elem.getIncidence().get(j).getNode().getPoint().getY();
+            }
+          }
+          
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            
+            IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
+           
+            if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001)) {
+              count++;
+              initDiscontElemFace.add(elem.getIncidence().get(j));
+            }
+            
+            if (count > 3) {    // mín. 4 points to compose a face of hexahedral cell
+
+              elem.setActive(true);
+              for (int k = 0; k < elem.getIncidence().size(); k++) {
+                ((BemNode) elem.getIncidence().get(k).getNode()).setActive(true);
+              }
+
+              ((Bem3dCellWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialFace(initDiscontElemFace);
+              initDiscontElemFace.clear();
+            }
+          }
+        }
+      }
+    }  // -- end if-else
+    
+  }  // ------------------------- end activateParticularCells
   
   
   

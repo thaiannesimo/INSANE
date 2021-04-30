@@ -50,8 +50,8 @@ public class BemCsda3DKormeling extends BemModelInstance {
 
   private static int nunFactlessElemXborder = 2; 
   private static int nunFactlessElemXcenter = 2;  
-  private static int nunFactorlessElementsY = 5;   // -- num cells direction Y
-  private static int nunFactorlessElementsZ = 4;  
+  private static int nunFactorlessElementsY = 8;   // -- num cells direction Y
+  private static int nunFactorlessElementsZ = 10;  
   private static int nunFactorlessElemAlongW = 1;
   private static int nunFactorlessElementsA = 2;
   private static double lengthYdiv = lengthy * nunFactorlessElementsA / (nunFactorlessElementsA + nunFactorlessElementsY);
@@ -475,62 +475,80 @@ public class BemCsda3DKormeling extends BemModelInstance {
   @Override
   public void activateParticularCells(BemModel model) {
 
-    double tol = 0.001;
-    double x1 = 0.5 * lengthx - 0.5 * notchW - tol;
-    double x2 = 0.5 * lengthx + 0.5 * notchW + tol;
-    double y1 = notchA - tol;
-    double y2 = notchA + tol;
-    double z1 = 0.5 * -lengthz - tol;
-    double z2 = 0.5 * +lengthz + tol;
+    if (SolverPreDefinedModel.getProgressiveCellActivation()) {      //-- for progressive activation of cells
+      
+      //-- start region
+      double tol = 0.001;
+      double x1 = 0.5 * lengthx - 0.5 * notchW - tol;
+      double x2 = 0.5 * lengthx + 0.5 * notchW + tol;
+      double y1 = notchA - tol;
+      double y2 = notchA + tol;
+      double z1 = 0.5 * -lengthz - tol;
+      double z2 = 0.5 * +lengthz + tol;
 
-    for (int i = 0; i < model.getElementsList().size(); i++) {
-      BemElement elem = (BemElement) model.getElementsList().get(i);
+      for (int i = 0; i < model.getElementsList().size(); i++) {
+        BemElement elem = (BemElement) model.getElementsList().get(i);
 
-      if (elem.isInternal() && elem instanceof Bem3dCellWithEmbeddedDiscont) {
-        int count = 0;
-        ArrayList<ElementNode> initDiscontElemFace = new ArrayList<ElementNode>();
+        if (elem.isInternal() && elem instanceof Bem3dCellWithEmbeddedDiscont) {
+          int count = 0;
+          ArrayList<ElementNode> initDiscontElemFace = new ArrayList<ElementNode>();
 
-
-        //******************** trecho temporário, a apagar *********************************
-        //double bottonZCoord = 1E+100;
-        //for (int j = 0; j < elem.getIncidence().size(); j++) {
-        //  if (elem.getIncidence().get(j).getNode().getPoint().getY() < bottonZCoord) {
-        //    bottonZCoord = elem.getIncidence().get(j).getNode().getPoint().getY();
-        //  }
-        //}
-        //*********************************************************************************
-
-
-        for (int j = 0; j < elem.getIncidence().size(); j++) {
-          IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
-          if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
-            count++;
-            initDiscontElemFace.add(elem.getIncidence().get(j));
-          }
-
-
-          // trecho temporário, que arbitra face de início de descontinuidade no fundo de cada célula. Esse procedimento
-          //  é útil para ativação da descontinuidade em várias céluas simultaneamente, sem o mecanismo de propagação.
-          //  Deve ser apagado, quando o tal mecanismo for implementado!
-          // *****************************************************************************
-          // if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001) ) {
-          //  count++;
-          //  initDiscontElemFace.add(elem.getIncidence().get(j));
-          //}
-          // *****************************************************************************
-
-
-          if (count > 3) {    // mín. 4 ptos para definir face de uma célula hexaedrica
-            elem.setActive(true);
-            for (int k = 0; k < elem.getIncidence().size(); k++) {
-              ((BemNode) elem.getIncidence().get(k).getNode()).setActive(true);
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
+            if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
+              count++;
+              initDiscontElemFace.add(elem.getIncidence().get(j));
             }
-            ((Bem3dCellWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialFace(initDiscontElemFace);
-            initDiscontElemFace.clear();
+
+            if (count > 3) {    // mín. 4 points to compose a face of hexahedral cell
+              elem.setActive(true);
+              for (int k = 0; k < elem.getIncidence().size(); k++) {
+                ((BemNode) elem.getIncidence().get(k).getNode()).setActive(true);
+              }
+              ((Bem3dCellWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialFace(initDiscontElemFace);
+              initDiscontElemFace.clear();
+            }
           }
         }
       }
-    }
+      
+    } else {         //-- for activation of all cells non progressively
+      
+      for (int i = 0; i < model.getElementsList().size(); i++) {
+        BemElement elem = (BemElement) model.getElementsList().get(i);
+
+        if (elem.isInternal() && elem instanceof Bem3dCellWithEmbeddedDiscont) {
+          int count = 0;
+          ArrayList<ElementNode> initDiscontElemFace = new ArrayList<ElementNode>();
+
+          double bottonZCoord = 1E+100;
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            if (elem.getIncidence().get(j).getNode().getPoint().getY() < bottonZCoord) {
+              bottonZCoord = elem.getIncidence().get(j).getNode().getPoint().getY();
+            }
+          }
+
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
+            IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
+
+            if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001)) {
+              count++;
+              initDiscontElemFace.add(elem.getIncidence().get(j));
+            }
+
+            if (count > 3) {    // mín. 4 points to compose a face of hexahedral cell
+              elem.setActive(true);
+              for (int k = 0; k < elem.getIncidence().size(); k++) {
+                ((BemNode) elem.getIncidence().get(k).getNode()).setActive(true);
+              }
+              ((Bem3dCellWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialFace(initDiscontElemFace);
+              initDiscontElemFace.clear();
+            }
+          }
+        }
+      }
+    }  // -- end if-else
+    
   }  // ------------------------- end activateParticularCells
 
 
