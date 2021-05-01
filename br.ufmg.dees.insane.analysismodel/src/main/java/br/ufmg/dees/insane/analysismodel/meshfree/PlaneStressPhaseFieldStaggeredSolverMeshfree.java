@@ -184,7 +184,7 @@ public class PlaneStressPhaseFieldStaggeredSolverMeshfree extends PlaneStressMes
   }
   
   @Override
-  public IMatrix reduceSolidToMatrix(Tensor tensor) {
+  public IMatrix reduceToVoigtMatrix(Tensor tensor) {
     IMatrix c = new IMatrix(3,3);
     double c11 = tensor.getValue(1, 1, 1, 1) - (tensor.getValue(1, 1, 3, 3) * tensor.getValue(3, 3, 1, 1)) / tensor.getValue(3, 3, 3, 3);
     double c12 = tensor.getValue(1, 1, 2, 2) - (tensor.getValue(1, 1, 3, 3) * tensor.getValue(3, 3, 2, 2)) / tensor.getValue(3, 3, 3, 3);

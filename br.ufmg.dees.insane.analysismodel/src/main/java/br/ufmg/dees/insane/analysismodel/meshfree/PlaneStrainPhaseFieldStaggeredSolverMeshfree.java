@@ -193,7 +193,7 @@ public class PlaneStrainPhaseFieldStaggeredSolverMeshfree extends PlaneStrainMes
   }
   
   @Override
-  public IMatrix reduceSolidToMatrix(Tensor tensor) {
+  public IMatrix reduceToVoigtMatrix(Tensor tensor) {
     IMatrix c = new IMatrix(3,3);
     double c11 = tensor.getValue(1, 1, 1, 1);
     double c12 = tensor.getValue(1, 1, 2, 2);
