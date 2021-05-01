@@ -501,19 +501,14 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 				@Override
 				public void run() {
 					//Initialization of a new support domain
-					SupportDomain sd = new SupportDomain();
 					//Computes the nodes in the general support domain
 					SupportDomain generalSupportDomain = new SupportDomain();
+				  //Set the analysis model, problem driver and constitutive model
 					generalSupportDomain.setAnalysisModel(currentSmoothingDomain.getAnalysisModel());
 					generalSupportDomain.setGlobalAnalysisModel(model.getGlobalAnalysisModel());
 					generalSupportDomain.setProblemDriver(model.getProblemDriver());
 					generalSupportDomain.setConstitutiveModel(currentSmoothingDomain.getConstitutiveModel());
 
-					//Set the analysis model, problem driver and constitutive model
-					sd.setAnalysisModel(currentSmoothingDomain.getAnalysisModel());
-					sd.setGlobalAnalysisModel(model.getGlobalAnalysisModel());
-					sd.setProblemDriver(model.getProblemDriver());
-					sd.setConstitutiveModel(currentSmoothingDomain.getConstitutiveModel());
 					//Fill the nodes list using the support domains of the cells integration points
 					for (IntegrationCell integrationCell : currentSmoothingDomain.getIntegrationCells()) {
 						for (Degeneration degeneration : integrationCell.getDegenerations()) {
@@ -524,20 +519,14 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 							} //End loop nodes of support domain 
 						} //End loop degenerations
 					} //End loop integration cells
+					
+				  //Set the degeneration
 					generalSupportDomain.setDegeneration(currentSmoothingDomain.getDg());
+				  //Set the support node inside the degeneration
 					currentSmoothingDomain.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, generalSupportDomain); 
-					//					generalSupportDomain.init();//The init method is already called in the super class
+					generalSupportDomain.init();
+					//The init method is already called in the super class
 
-					//Fill the nodes list using the support domains of the cells integration points
-					for (IntegrationCell integrationCell : currentSmoothingDomain.getIntegrationCells()) {
-						for (Degeneration degeneration : integrationCell.getDegenerations()) {
-							for (MeshfreeNode node : ((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList()) {
-								if (!(sd.getNodesList().contains(node))) {
-									sd.addNode(node);
-								}
-							} //End loop nodes of support domain 
-						} //End loop degenerations
-					} //End loop integration cells
 					/////////////////////////////////////////////
 					//Computes the nodes in the local support domain
 					//TODO 
@@ -550,13 +539,6 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 					//					localSupportDomain.setDegeneration(currentSmoothingDomain.getDg());
 					//					currentSmoothingDomain.getDg().addMeshFreeValue(Degeneration.LOCAL_SUPPORT_DOMAIN, localSupportDomain);
 					///////////////////////////////////////////
-
-					//Set the degeneration
-					sd.setDegeneration(currentSmoothingDomain.getDg());
-					//Set the support node inside the degeneration
-					currentSmoothingDomain.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd); 
-
-					sd.init();
 				
 				}//End run method
 

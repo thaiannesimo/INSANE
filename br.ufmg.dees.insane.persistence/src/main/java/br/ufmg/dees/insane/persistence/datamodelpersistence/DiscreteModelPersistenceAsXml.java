@@ -192,7 +192,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   /**
    * The discrete model.
    */
-  private MeshfreeModel discreteModel;
+  protected MeshfreeModel discreteModel;
 
   /**
    * A list of loadings.

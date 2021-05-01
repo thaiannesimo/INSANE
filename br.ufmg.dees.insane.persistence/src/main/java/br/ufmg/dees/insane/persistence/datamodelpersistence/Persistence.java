@@ -261,12 +261,12 @@ public abstract class Persistence extends Observable implements Observer {
   /**
    * The file path.
    */
-  private String path = "";
+  protected String path = "";
 
   /**
    * The file name.
    */
-  private String fileName = "model";
+  protected String fileName = "model";
 
   /**
    * The sub-path.
