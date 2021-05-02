@@ -130,8 +130,9 @@ public class BernesteinBasis1D extends NcsUnidimensional implements IgaShape {
 
 	@Override
 	public int getNumberOfNodes() {
-		// TODO Auto-generated method stub
-		return 0;
+    int degree = this.getPoly();
+    int numberOfNodes = (degree+1);
+    return numberOfNodes;
 	}
 
 	@Override

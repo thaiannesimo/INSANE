@@ -2323,7 +2323,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     return naturalCoords;
   }
 
-  //Karla doutorado início
+  //Karla doutorado inï¿½cio
   
 	public IVector getWeightElement() {
 		return null;
@@ -2340,6 +2340,78 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	public void setcE(IMatrix cE) {
 	
 	}
+	
+	/**
+   * Get the value of the outward normal.
+   * @param derivedShapeFunction The derivative of the shape function at the desired point.
+   * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in Cartesian system.
+   * @return A IVector containing the values of the outward normal.
+   */
+  public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
+
+    int numNaturalCoords = getShape().getNumberOfNaturalCoords();
+    int dominion = getAnalysisModel().getDominion();
+
+    switch (numNaturalCoords) {
+
+      case 0:
+        switch (dominion) {
+          case 2:
+            return new IVector(2);
+          case 3:
+            return new IVector(3);
+          default:
+            throw new UnsupportedOperationException("\nUndefined dominion for outward normal evaluation. \n\n");
+        }
+      case 1:
+        switch (dominion) {
+          case 2:
+
+            IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
+            IVector vNormal = new IVector(2);
+            vNormal.setElement(0, tangentVectors.getElement(0, 1));
+            vNormal.setElement(1, -tangentVectors.getElement(0, 0));
+            vNormal.scale(1 / vNormal.norm());
+            return vNormal;
+
+          case 3:
+            return new IVector(3);
+          default:
+            throw new UnsupportedOperationException("\nUndefined dominion for outward normal evaluation. \n\n");
+        }
+      case 2:
+        switch (dominion) {
+          case 2:
+            return new IVector(2);
+          case 3:
+
+            IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
+            IVector vNormal = new IVector(3);
+            IVector tg1 = new IVector(3);
+            tangentVectors.getRow(0, tg1);
+            IVector tg2 = new IVector(3);
+            tangentVectors.getRow(1, tg2);
+            vNormal.cross(tg1, tg2);
+            vNormal.scale(1 / vNormal.norm());
+            return vNormal;
+
+          default:
+            throw new UnsupportedOperationException("\nUndefined dominion for outward normal evaluation. \n\n");
+        }
+      case 3:
+        switch (dominion) {
+          case 2:
+            return new IVector(2);
+          case 3:
+            return new IVector(3);
+          default:
+            throw new UnsupportedOperationException("\nUndefined dominion for outward normal evaluation. \n\n");
+        }
+      default:
+        throw new UnsupportedOperationException("\nUndefined number of natural coordinates for outward normal evaluation. \n\n");
+    }
+
+  }
   
   //Karla doutorado fim
   

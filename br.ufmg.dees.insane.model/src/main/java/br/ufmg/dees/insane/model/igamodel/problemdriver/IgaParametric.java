@@ -261,9 +261,38 @@ public class IgaParametric extends SolidMech {
   }
 
   @Override
-  public IVector getRNmComplementary(Element e) throws Exception {
+  public IVector getRNmComplementary(Element elm) throws Exception {
     // TODO Auto-generated method stub
-    return null;
+    QuadrilateralIga e = (QuadrilateralIga) elm;
+
+    IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
+
+    // add Point Equivalent Node Values
+    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
+      ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+      Iterator<PointLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        PointLoad el = it.next();
+        EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e, el);
+        e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+      }
+    }
+
+    // add Line Equivalent Node Values
+    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
+      Iterator<ElementValue> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        ElementValue el = it.next();
+
+        // EquivalentNodalValueIga equivalenteNodalValues = new
+        // LineEquivalentNodalValueIga(e, el);
+        LineEquivalentNodalGeneralValueIga equivalenteNodalValues = new LineEquivalentNodalGeneralValueIga(e, el);
+        e1.add(equivalenteNodalValues.getEquivalentNodalValuesNitsche());
+
+      }
+    }
+    return e1;
   }
 
   @Override
@@ -312,9 +341,36 @@ public class IgaParametric extends SolidMech {
   }
 
   @Override
-  public IMatrix getCnm(Element e) throws Exception {
+  public IMatrix getCnm(Element elm) throws Exception {
     // TODO Auto-generated method stub
-    return null;
+    QuadrilateralIga e = (QuadrilateralIga) elm;
+
+    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+    IMatrix finalStiffnessMatrixNm = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+
+    // add Point Equivalent Node Values
+    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
+      ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
+      Iterator<PointValue> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        PointValue el = it.next();
+        EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
+        finalStiffnessMatrixNm.add(equivalenteNodalValues.getStiffnessMatrixPm());
+      }
+    }
+
+    // add Line Equivalent Node Values
+    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
+      Iterator<ElementValue> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        ElementValue el = it.next();
+        EquivalentNodalGeneralValueIga equivalenteNodalValues = new LineEquivalentNodalGeneralValueIga(e, el);
+        finalStiffnessMatrixNm.add(equivalenteNodalValues.getStiffnessMatrixNm());
+      }
+    }
+
+    return finalStiffnessMatrixNm;
   }
 
   @Override
@@ -330,9 +386,36 @@ public class IgaParametric extends SolidMech {
   }
 
   @Override
-  public IMatrix getCpn(Element e) throws Exception {
+  public IMatrix getCpn(Element elm) throws Exception {
     // TODO Auto-generated method stub
-    return null;
+    QuadrilateralIga e = (QuadrilateralIga) elm;
+
+    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+    IMatrix finalStiffnessMatrixPn = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+
+    // add Point Equivalent Node Values
+    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
+      ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
+      Iterator<PointValue> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        PointValue el = it.next();
+        EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
+        finalStiffnessMatrixPn.add(equivalenteNodalValues.getStiffnessMatrixPm());
+      }
+    }
+
+    // add Line Equivalent Node Values
+    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
+      Iterator<ElementValue> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        ElementValue el = it.next();
+        EquivalentNodalGeneralValueIga equivalenteNodalValues = new LineEquivalentNodalGeneralValueIga(e, el);
+        finalStiffnessMatrixPn.add(equivalenteNodalValues.getStiffnessMatrixPn());
+      }
+    }
+
+    return finalStiffnessMatrixPn;
   }
 
   @Override

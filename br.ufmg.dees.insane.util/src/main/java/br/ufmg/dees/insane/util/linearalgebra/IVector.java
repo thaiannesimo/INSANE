@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.Serializable;
 import java.text.DecimalFormat;
+import java.util.Arrays;
 import java.util.Map;
 
 /**
@@ -1242,4 +1243,51 @@ public class IVector implements Serializable, Cloneable {
       System.out.println();
     }
   }
+  
+  //Karla doutorado
+  
+  public IVector sort(IVector old) {
+    double[] numbers = new double[old.getSize()];
+    // double[] numbersNew = new double[this.getSize()];
+
+    numbers = this.toDoubleArray();
+
+    Arrays.sort(numbers);
+    IVector vectorSorted = new IVector(old.getSize());
+
+    vectorSorted.set(numbers);
+
+    return vectorSorted;
+  }
+
+  /**
+   * Expands this vector adding the given vector at its end.
+   * 
+   * @param v A given double to be add at the end of this vector
+   */
+  public void expands(double v) {
+    int initialSize = this.getSize();
+    int finalSize = initialSize + 1;
+    IVector fVector = new IVector(finalSize);
+    for (int i = 0; i < this.getSize(); i++) {
+      fVector.setElement(i, this.getElement(i));
+    }
+
+    fVector.setElement(finalSize - 1, v);
+
+    this.setSize(finalSize);
+    this.vector = fVector.getVector();
+  }
+
+  public int findIndex(IVector v, double value) {
+
+    double[] numbers = new double[v.getSize()];
+
+    numbers = this.toDoubleArray();
+
+    int i = Arrays.binarySearch(numbers, value);
+
+    return i;
+  }
+  //Karla doutorado
 }

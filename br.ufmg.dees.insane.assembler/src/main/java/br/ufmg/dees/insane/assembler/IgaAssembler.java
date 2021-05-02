@@ -85,18 +85,15 @@ public class IgaAssembler extends FemAssembler {
       }
     }
     // Adding nodal stiffness to model's stiffness matrix
-   /* ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
-    while (nodes.hasNext()) {
-      Node node = nodes.next();
-      if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-          if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
-          }
-        }
-      }
-    }*/
+    /*
+     * ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+     * while (nodes.hasNext()) { Node node = nodes.next(); if
+     * (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) { for (int i = 0; i <
+     * node.getNumberOfDegreesOfFreedom(); i++) { int pos =
+     * node.getNodeValues(Node.EQUATIONS).getIntPointValue(i); if (pos > 0) {
+     * kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) +
+     * node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i)); } } } }
+     */
 
     /*
      * if
@@ -106,8 +103,11 @@ public class IgaAssembler extends FemAssembler {
      * }
      */
 
-
-    double penaltyFactor = ((IgaModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
+    double penaltyFactor = ((IgaModel) this.getModel()).getPenaltyParameter(); // taking
+                                                                               // penalty
+                                                                               // factor
+                                                                               // from
+                                                                               // model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -127,8 +127,33 @@ public class IgaAssembler extends FemAssembler {
         }
       }
     }
-     
+
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
+
+      elements = this.getModel().getElementsList().listIterator();
+      while (elements.hasNext()) {
+        Element element = elements.next();
+        int[] redEquations = this.getElementEquations(element);
+        IMatrix cpn = element.getCpn();
+        IMatrix cnm = element.getCnm();
+        // cpm.scale(penaltyFactor);
+        // Adding elements' stiffness matrix to model's stiffness matrix
+        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+            int a = redEquations[i];
+            int b = redEquations[j];
+            if (a > 0 && b > 0) {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) - cpn.getElement(i, j) - cnm.getElement(i, j));
+            }
+          }
+        }
+      }
+
+      // System.out.println("kr (Nitsche) condition number = " + kr.cond2norm());
+    }
+
     return (kr);
+
   }
 
   @Override
@@ -584,37 +609,23 @@ public class IgaAssembler extends FemAssembler {
    * @return The matrix C from Penalty method.
    * @throws Exception An exception can be thrown
    */
- /* protected IMatrix getCpm() throws Exception {
-    double penaltyFactor = ((IgaModel) this.getModel()).getPenaltyParameter();
-
-    IMatrix kpm = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-
-    // ListIterator<Element> boundaryElements = ((MfreeModel)
-    // getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
-    ListIterator<Element> elements = ((IgaModel) this.getModel()).getElementsList().listIterator();
-    while (elements.hasNext()) {
-
-      // while (boundaryElements.hasNext()) {
-      // Element element = boundaryElements.next();
-
-      Element element = elements.next();
-      int nDof = element.getNumberOfDegreesOfFreedom();
-      int[] redEquations = this.getElementEquations(element);
-      IMatrix cpm = element.getCpm();
-      for (int i = 0; i < nDof; i++) {
-        int a = redEquations[i];
-        for (int j = 0; j < nDof; j++) {
-          int b = redEquations[j];
-          if (a > 0 && b > 0) {
-            kpm.setElement(a - 1, b - 1, kpm.getElement(a - 1, b - 1) + cpm.getElement(i, j));
-          }
-        }
-      }
-    }
-    kpm.scale(penaltyFactor);
-    kpm.write("M Penalty");
-    return kpm;
-  }*/
+  /*
+   * protected IMatrix getCpm() throws Exception { double penaltyFactor =
+   * ((IgaModel) this.getModel()).getPenaltyParameter(); IMatrix kpm = new
+   * IMatrix(this.getSizeOfXu(), this.getSizeOfXu()); // ListIterator<Element>
+   * boundaryElements = ((MfreeModel) //
+   * getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).
+   * listIterator(); ListIterator<Element> elements = ((IgaModel)
+   * this.getModel()).getElementsList().listIterator(); while
+   * (elements.hasNext()) { // while (boundaryElements.hasNext()) { // Element
+   * element = boundaryElements.next(); Element element = elements.next(); int
+   * nDof = element.getNumberOfDegreesOfFreedom(); int[] redEquations =
+   * this.getElementEquations(element); IMatrix cpm = element.getCpm(); for (int
+   * i = 0; i < nDof; i++) { int a = redEquations[i]; for (int j = 0; j < nDof;
+   * j++) { int b = redEquations[j]; if (a > 0 && b > 0) { kpm.setElement(a - 1,
+   * b - 1, kpm.getElement(a - 1, b - 1) + cpm.getElement(i, j)); } } } }
+   * kpm.scale(penaltyFactor); kpm.write("M Penalty"); return kpm; }
+   */
 
   public IVector getRpm() throws Exception {
 
@@ -680,6 +691,29 @@ public class IgaAssembler extends FemAssembler {
       }
     }
 
+  }
+
+  public IVector getRNmComplementary() throws Exception {
+
+    IVector rN = new IVector(this.getSizeOfXu());
+    rN.zero();
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    // boolean[] freeDof = this.getMfreeDof();
+
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int[] redEquations = this.getElementEquations(element);
+      IVector rpm = element.getRNmComplementary();
+      // Adding elements' equivalent DualVariable vector to model's
+      // equivalent DualVariable vector
+      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+        int a = redEquations[i];
+        if (a > 0) {
+          rN.setElement(a - 1, rN.getElement(a - 1) - rpm.getElement(i));
+        }
+      }
+    }
+    return (rN);
   }
 
 }

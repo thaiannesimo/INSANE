@@ -22,12 +22,15 @@
 package br.ufmg.dees.insane.model.femmodel.generalvalue;
 
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Hexahedral;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
+import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralIga;
 import br.ufmg.dees.insane.model.femmodel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -118,6 +121,92 @@ public abstract class EquivalentNodalGeneralValue {
     }
     return feq;
   }
+
+  // Karla doutorado
+
+  /**
+   * Obtains the equivalent nodal values based on the integration of the state
+   * variable shape function matrix times the prescribed dual value vector.
+   * 
+   * @return A vector with the Equivalent Nodal value
+   * @throws Exception
+   */
+  public IVector getEquivalentNodalValuesNitsche() throws Exception {
+
+    IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
+    feq.zero();
+
+    IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) this.elmValue.getShape()).getIntegrationPointsNaturalCoords();
+    IVector integrationPointsWeights = ((NaturalCoordsShape) this.elmValue.getShape()).getIntegrationPointsWeights();
+
+    for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+      double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural
+                                                                   // coordinates
+                                                                   // in the
+                                                                   // parent
+                                                                   // element
+                                                                   // system
+
+      IMatrix n = this.getStateVariableFunctionMatrix(rst);
+
+      /*
+       * IVector shapeFunction = shape.getShapeFunction(naturalCoords,
+       * cartesianNodalCoordsMatrix, cE, wE); IMatrix derivedShapeFunction =
+       * shape.getDerivedShapeFunction(naturalCoords,
+       * cartesianNodalCoordsMatrix, cE, wE); IMatrix secondDerivedShapeFunction
+       * = shape.getSecondDerivedShapeFunction(naturalCoords,
+       * cartesianNodalCoordsMatrix); IMatrix matrixB =
+       * analysisModel.getInternalVariablesOperator(derivedShapeFunction,
+       * secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+       * matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+       * IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(),
+       * matrixB.getNumCol()); IMatrix matrixC = degeneration.mountC();
+       */
+
+      IMatrix b = this.getInternalVariablesOperatorMatrix(rst);
+
+      Degeneration gns = this.element.getDegenerations().get(0);
+      IMatrix matrixC = gns.mountC();
+      IVector normal = this.getNormal(rst);
+
+      IMatrix normalMatrix = new IMatrix(2, 3);
+      System.out.println("Ver se vai ficar assim");
+      normalMatrix.setElement(0, 0, normal.getElement(0));
+      normalMatrix.setElement(1, 1, normal.getElement(1));
+      normalMatrix.setElement(0, 2, normal.getElement(1));
+      normalMatrix.setElement(1, 2, normal.getElement(0));
+
+      IMatrix db = matrixC.mul2(b);
+      IMatrix ndb = normalMatrix.mul2(db);
+
+      IVector value = this.getValueVector(naturalCoords); // Value vector as an
+                                                          // interpolation of
+                                                          // the
+                                                          // value function
+
+      double j = this.getTransformationFactor(naturalCoords); // The
+                                                              // transformation
+                                                              // factor between
+                                                              // global and
+                                                              // value natural
+                                                              // system
+
+      if (element.getAnalysisModel() instanceof Axisymmetric) {
+        j *= this.getAxisymmetricFactor(naturalCoords);
+      }
+      // n.transpose();
+      // IVector feqi = n.mul(value);
+      ndb.transpose();
+      IVector feqi = ndb.mul(value);
+      feqi.scale(integrationPointsWeights.getElement(i) * (j));
+      feq.add(feqi); // adds the contribution of each Gauss point
+    }
+    return feq;
+  }
+
+  // Karla doutorado
 
   /**
    * Obtains the equivalent nodal values based on the integration of the state
@@ -3082,6 +3171,32 @@ public abstract class EquivalentNodalGeneralValue {
     return n;
   }
 
+  // Karla doutorado
+  public IMatrix getInternalVariablesOperatorMatrix(double[] naturalCoords) {
+
+    IMatrix cN = this.getElement().getCartesianNodalCoordsMatrix();
+    IMatrix d2 = null;
+    // IMatrix cE = ((QuadrilateralIga) this.getElement()).getcE();
+    // IVector wE = ((QuadrilateralIga) this.getElement()).getWeightElement();
+
+    IMatrix localDerivates = this.getElement().getShape().getDerivedShapeFunction(naturalCoords, cN);
+    IVector shape = this.getElement().getShape().getShapeFunction(naturalCoords, cN);
+    IMatrix b = this.getElement().getAnalysisModel().getInternalVariablesOperator(localDerivates, d2, shape, cN);
+
+    /*
+     * int nNos = localDerivates.getNumCol()/2; IMatrix dG = new IMatrix(2,
+     * localDerivates.getNumCol()); IMatrix b = new IMatrix(3, (2 * nNos));
+     * IMatrix j1 = this.invertJacobian(this.getJacobian(d, c)); dG.mul(j1, d);
+     * for (int i = 0; i < nNos; i++) { b.setElement(0, (2 * i),
+     * dG.getElement(0, i)); b.setElement(1, ((2 * i) + 1), dG.getElement(1,
+     * i)); b.setElement(2, (2 * i), dG.getElement(1, i)); b.setElement(2, ((2 *
+     * i) + 1), dG.getElement(0, i)); }
+     */
+    return b;
+  }
+
+  // Karla doutorado
+
   /**
    * getStateVariableFunctionMatrix.
    * 
@@ -3164,14 +3279,15 @@ public abstract class EquivalentNodalGeneralValue {
     // nloads = loadFunction.getSize();
     // }
 
-    // Karla doutorado
-    boolean indicador = true;
-    // Karla doutorado
-
     int ngdl = this.element.getIncidence().get(0).getDofLables().getSize();
     IVector t = new IVector(ngdl);
     for (int i = 0; i < ngdl; i++) { // for all degrees of freedom (DOF)
       IVector tnodal = new IVector(nvalues); // for each DOF, stores the
+
+      // Karla doutorado
+      boolean indicador = true;
+      // Karla doutorado
+
       // values of all point
       // values
       ListIterator<PointValue> pfs = this.elmValue.getPointValuesList().listIterator();
@@ -3213,8 +3329,8 @@ public abstract class EquivalentNodalGeneralValue {
         t.setElement(i, ti);
       }
     }
-    
-    //Karla doutorado
+
+    // Karla doutorado
     return t;
   }
 
@@ -3283,6 +3399,109 @@ public abstract class EquivalentNodalGeneralValue {
    */
   public void setElmValue(ElementValue elmValue) {
     this.elmValue = elmValue;
+  }
+
+  // karla doutorado
+
+  /**
+   * Get the value of the outward normal.
+   * 
+   * @param derivedShapeFunction The derivative of the shape function at the
+   *          desired point.
+   * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates
+   *          in Cartesian system.
+   * @return A IVector containing the values of the outward normal.
+   */
+  public IVector getNormal(double[] naturalCoords) {
+
+    IVector valueFunction = (this.elmValue.getShape()).getShapeFunction(naturalCoords, null);
+    IMatrix cNValue = this.getCartesianNodalCoordsMatrixForElementValue();
+    IMatrix localValuesDerivates = this.elmValue.getShape().getDerivedShapeFunction(naturalCoords, cNValue);
+    int nvalues = valueFunction.getSize();
+
+    // IMatrix cN =
+    // IMatrix d2 = null;
+    // IMatrix cE = ((QuadrilateralIga) this.getElement()).getcE();
+    // IVector wE = ((QuadrilateralIga) this.getElement()).getWeightElement();
+
+    // IMatrix localDerivates =
+    // this.getElement().getShape().getDerivedShapeFunction(naturalCoords, cN);
+    // IVector shape =
+    // this.getElement().getShape().getShapeFunction(naturalCoords, cN);
+    // IMatrix b =
+    // this.getElement().getAnalysisModel().getInternalVariablesOperator(localDerivates,
+    // d2, shape, cN);
+
+    IMatrix tangentVectors = localValuesDerivates.mul2(cNValue);
+
+    IVector vNormal = new IVector(3);
+    vNormal.setElement(0, tangentVectors.getElement(0, 1));
+    vNormal.setElement(1, -tangentVectors.getElement(0, 0));
+    vNormal.scale(1 / vNormal.norm());
+    return vNormal;
+
+    /*
+     * int numNaturalCoords =
+     * this.elmValue.getShape().getNumberOfNaturalCoords(); int dominion = 1;
+     * switch (numNaturalCoords) { case 0: switch (dominion) { case 2: return
+     * new IVector(2); case 3: return new IVector(3); default: throw new
+     * UnsupportedOperationException("\nUndefined dominion for outward normal evaluation. \n\n"
+     * ); } case 1: switch (dominion) { case 2: IMatrix tangentVectors =
+     * derivedShapeFunction.mul2(cartesianNodalCoordsMatrix); IVector vNormal =
+     * new IVector(2); vNormal.setElement(0, tangentVectors.getElement(0, 1));
+     * vNormal.setElement(1, -tangentVectors.getElement(0, 0)); vNormal.scale(1
+     * / vNormal.norm()); return vNormal; case 3: return new IVector(3);
+     * default: throw new
+     * UnsupportedOperationException("\nUndefined dominion for outward normal evaluation. \n\n"
+     * ); } case 2: switch (dominion) { case 2: return new IVector(2); case 3:
+     * IMatrix tangentVectors =
+     * derivedShapeFunction.mul2(cartesianNodalCoordsMatrix); IVector vNormal =
+     * new IVector(3); IVector tg1 = new IVector(3); tangentVectors.getRow(0,
+     * tg1); IVector tg2 = new IVector(3); tangentVectors.getRow(1, tg2);
+     * vNormal.cross(tg1, tg2); vNormal.scale(1 / vNormal.norm()); return
+     * vNormal; default: throw new
+     * UnsupportedOperationException("\nUndefined dominion for outward normal evaluation. \n\n"
+     * ); } case 3: switch (dominion) { case 2: return new IVector(2); case 3:
+     * return new IVector(3); default: throw new
+     * UnsupportedOperationException("\nUndefined dominion for outward normal evaluation. \n\n"
+     * ); } default: throw new
+     * UnsupportedOperationException("\nUndefined number of natural coordinates for outward normal evaluation. \n\n"
+     * ); }
+     */
+
+  }
+
+  /**
+   * Returns the cartesian nodal coordinates matrix of this Element.
+   * 
+   * @return The cartesian nodal coordinates matrix.
+   */
+  public IMatrix getCartesianNodalCoordsMatrixForElementValue() {
+    int domain = this.getElement().getNumberOfDegreesOfFreedom() / this.getElement().getIncidence().size();
+    IMatrix cN = new IMatrix(this.getElmValue().getShape().getNumberOfNodes(), domain);
+    ListIterator<PointValue> nds = this.getElmValue().getPointValuesList().listIterator();
+    int position = 0;
+    while (nds.hasNext()) {
+      PointValue node = nds.next();
+      cN.setElement(position, 0, node.getCoord().getX());
+      //cN.setElement(position, 0, node.getValues().getPointValue(0));
+     cN.setElement(position, 1, node.getCoord().getY());
+     // cN.setElement(position, 1, node.getValues().getPointValue(1));
+      // cN.setElement(2, i, node.getCoord().getZ());
+
+      position++;
+    }
+    return (cN);
+  }
+  // Karla doutorado fim
+
+  public IMatrix getStiffnessMatrixPn() throws Exception {
+    // todo
+    return null;
+  }
+  public IMatrix getStiffnessMatrixNm() throws Exception {
+    // todo
+    return null;
   }
 
 }

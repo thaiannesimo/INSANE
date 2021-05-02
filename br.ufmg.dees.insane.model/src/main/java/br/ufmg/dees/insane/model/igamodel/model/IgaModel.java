@@ -89,7 +89,30 @@ public class IgaModel extends FemModel {
 	
 	private ArrayList<IMatrix> cEs;
 	
-	public IVector createKnotVectorX(ArrayList<Double> knots) {
+	private int pRefinament;
+	
+	private IVector knotsToBeInsertedX;
+	private IVector knotsToBeInsertedY;
+	
+	
+	
+	public IVector getKnotsToBeInsertedX() {
+    return knotsToBeInsertedX;
+  }
+
+  public void setKnotsToBeInsertedX(IVector knotsToBeInsertedX) {
+    this.knotsToBeInsertedX = knotsToBeInsertedX;
+  }
+
+  public IVector getKnotsToBeInsertedY() {
+    return knotsToBeInsertedY;
+  }
+
+  public void setKnotsToBeInsertedY(IVector knotsToBeInsertedY) {
+    this.knotsToBeInsertedY = knotsToBeInsertedY;
+  }
+
+  public IVector createKnotVectorX(ArrayList<Double> knots) {
 		
 		int size = knots.size();
 				
@@ -103,6 +126,36 @@ public class IgaModel extends FemModel {
 		
 		return this.knotVectorX;
 	}
+  
+  public IVector createKnotsToBeInsertedX(ArrayList<Double> knots) {
+    
+    int size = knots.size();
+        
+    this.knotsToBeInsertedX = new IVector(size); 
+    
+    for(int i=0; i<size; i++)
+    {
+      double knot = knots.get(i);
+      this.knotsToBeInsertedX.addElement(i, knot);
+    }
+    
+    return this.knotsToBeInsertedX;
+  }
+  
+  public IVector createKnotsToBeInsertedY(ArrayList<Double> knots) {
+    
+    int size = knots.size();
+        
+    this.knotsToBeInsertedY = new IVector(size); 
+    
+    for(int i=0; i<size; i++)
+    {
+      double knot = knots.get(i);
+      this.knotsToBeInsertedY.addElement(i, knot);
+    }
+    
+    return this.knotsToBeInsertedY;
+  }
 	
 	public IVector createKnotVectorY(ArrayList<Double> knots) {
 		
@@ -1440,6 +1493,16 @@ public class IgaModel extends FemModel {
     }
     return (null);
   }
+
+    public int getpRefinament() {
+      return pRefinament;
+    }
+
+    public void setpRefinament(int pRefinament) {
+      this.pRefinament = pRefinament;
+    }
+  
+  
 
 
 }
