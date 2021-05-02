@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.Map;
 
@@ -604,6 +605,26 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     return aux;
   }
   
+  /**
+   * Returns the inverse of a general square <b>Flame matrix</b>.
+   * Evaluate the inverse of a (flame) matrix using the LU decomposition and partial pivoting
+   * within a native method from <b>libFlame</b>.
+   * Throws a <em><b>SingularMatrixException</b></em> in case of any error occurred in the native method. 
+   * @return The inverse matrix of this <b>Flame matrix</b>
+   */
+  @Override
+  public IMatrix inverse() {
+    if (this.getNumRow() != this.getNumCol()) {
+      throw (new MismatchedSizeException("FlameMatrix.inverse() demands a square matrix."));
+    }
+
+    IMatrix inverse = new FlameMatrix(this.getNumRow(), this.getNumCol());
+    int err = insaneflame.FlameJni.flameLUinv(this.getFlameVector(), ((FlameMatrix) inverse).getFlameVector(), this.getNumCol());
+    if (err != -1) {
+      throw (new SingularMatrixException(" *** Error(" + err + " in flameLUinv. Aborting! ***\n"));
+    }
+    return inverse;
+  }
   //
   // rps
   //

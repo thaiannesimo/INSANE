@@ -374,7 +374,7 @@ public class BemCsda3DBar2 extends BemModelInstance {
           for (int j = 0; j < elem.getIncidence().size(); j++) {
             IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
            
-            if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001) ){
+            if ((pt.getY() > bottonZCoord - 0.00001) && (pt.getY() < bottonZCoord + 0.00001)) {
               count++;
               initDiscontElemFace.add(elem.getIncidence().get(j));
             }

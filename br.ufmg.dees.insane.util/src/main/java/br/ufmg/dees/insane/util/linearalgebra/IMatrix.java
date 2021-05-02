@@ -898,7 +898,6 @@ public class IMatrix implements Serializable, Cloneable {
    * @param m1 the other matrix
    */
   public final void mulInMultipleThreads(IMatrix m1) {
-
     if (this.getNumCol() != m1.getNumRow()) {
       throw (new MismatchedSizeException());
     }
@@ -1577,7 +1576,7 @@ public class IMatrix implements Serializable, Cloneable {
    * 
    * @return The inverse matrix of this matrix
    */
-  public final IMatrix inverse() {
+  public IMatrix inverse() {
     if (this.numRow != this.numCol) {
       throw (new MismatchedSizeException("IMatrix.inverse() demands a square matrix."));
     }

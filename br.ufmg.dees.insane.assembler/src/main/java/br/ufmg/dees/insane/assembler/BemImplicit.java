@@ -1140,23 +1140,9 @@ public class BemImplicit extends BemAssembler {
     setmAif(mAs);
     setmBif(mBs);
     setmQif(mQs);
-
-    // Auxiliary variables m: # rows / n: # columns
-    final int mb = getiSizeEqBoundaryDoF();
-    final int mi = getiSizeEqInternalDoF();
-    final int ms = getSizeOfS();
-    final int nb = getiSizeEqBoundaryDoF();
-    final int ne = getiSizeExpEqElementNodesDoF();
-    final int ns = getSizeOfS();
-    int err = 0;
     
     startSecondTimer("Inverting matrix Adisp  ");
-    final IMatrix ai = new FlameMatrix(mb, nb);
-    err = insaneflame.FlameJni.flameLUinv(((FlameMatrix) mAdisp).getFlameVector(), ((FlameMatrix) ai).getFlameVector(), mb);
-    if (err == -2) {
-      System.out.println(" *** Error in flameLUinv. Aborting! ***");
-      System.exit(err);
-    }
+    final IMatrix ai = mAdisp.inverse();
     setmAinv(ai);
     endSecondTimer();
 
@@ -1218,11 +1204,7 @@ public class BemImplicit extends BemAssembler {
       print("\n\n");
       mMsinv.setIdentity();
     } else {
-      err = insaneflame.FlameJni.flameLUinv(((FlameMatrix) mMs).getFlameVector(), ((FlameMatrix) mMsinv).getFlameVector(), ms);
-      if (err == -2) {
-        System.out.println(" *** Error in flameLUinv. Aborting! ***");
-        System.exit(err);
-      }
+      mMsinv = mMs.inverse();
     }
     endSecondTimer();
 
@@ -1239,12 +1221,7 @@ public class BemImplicit extends BemAssembler {
       print("\n");
 
       startSecondTimer("Evaluating [C-1] matrix... (IVAR as initial field)");
-      IMatrix ic = new FlameMatrix(ms, ns);
-      err = insaneflame.FlameJni.flameLUinv(((FlameMatrix) getmC()).getFlameVector(), ((FlameMatrix) ic).getFlameVector(), ms);
-      if (err == -2) {
-        System.out.println(" *** Error in flameLUinv. Aborting! ***");
-        System.exit(err);
-      }
+      IMatrix ic = getmC().inverse();
       endSecondTimer();
       setmCinv(ic);
 
@@ -2222,7 +2199,6 @@ public class BemImplicit extends BemAssembler {
   public void updateMatrices(HashMap<String, IMatrix> matrices) {
 
     boolean isStrainInitialField = false;
-    int err = 0; // return code for flameLUinv
     IMatrix iSubCnodesNew = null;
     IMatrix iSubCnodesOld = null;
     
@@ -2235,12 +2211,7 @@ public class BemImplicit extends BemAssembler {
       iSubCnodesOld = getmCinv();
       IMatrix subCnodesNew = c.getMatrix(getSizeOfS() - getiAddsizeOfS(), getSizeOfS() - getiAddsizeOfS(), getSizeOfS(), getSizeOfS());
       startSecondTimer("\n\nEvaluating [C-1] submatrix for new nodes... (IVAR as initial field)");
-      iSubCnodesNew = new FlameMatrix(subCnodesNew.getNumRow(), subCnodesNew.getNumCol());
-      err = insaneflame.FlameJni.flameLUinv(((FlameMatrix) subCnodesNew).getFlameVector(), ((FlameMatrix) iSubCnodesNew).getFlameVector(), subCnodesNew.getNumRow());
-      if (err == -2) {
-        System.out.println(" *** Error in flameLUinv. Aborting! ***");
-        System.exit(err);
-      }
+      iSubCnodesNew = subCnodesNew.inverse();
       endSecondTimer();
 
       IMatrix ic = new FlameMatrix(iSubCnodesOld);
@@ -2343,11 +2314,7 @@ public class BemImplicit extends BemAssembler {
       print("\n\n");
       mMsinv.setIdentity();
     } else {
-      err = insaneflame.FlameJni.flameLUinv(((FlameMatrix) mMsLocal).getFlameVector(), ((FlameMatrix) mMsinv).getFlameVector(), mMsLocal.getNumRow());
-      if (err == -2) {
-        System.out.println(" *** Error in flameLUinv. Aborting! ***");
-        System.exit(err);
-      }
+      mMsinv = mMsLocal.inverse();
     }
     // --------------
     if (isStrainInitialField) {

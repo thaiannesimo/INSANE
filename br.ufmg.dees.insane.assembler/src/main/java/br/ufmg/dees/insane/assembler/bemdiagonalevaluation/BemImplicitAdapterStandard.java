@@ -41,7 +41,10 @@ public class BemImplicitAdapterStandard extends BemImplicitAdapter {
 
   @Override
   public IVector evaluateStrainSolutionVectorDueToP(BemImplicit assembler, IMatrix c, IVector p) {
-    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
+    //LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
+    System.out.println("evaluateStrainSolutionVectorDueToP\n");
+    System.exit(-1);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Flame);
     sel.setSystem(c, p);
     sel.solveEquations();
     return sel.getXVector();
@@ -49,7 +52,10 @@ public class BemImplicitAdapterStandard extends BemImplicitAdapter {
 
   @Override
   public IVector evaluateStrainSolutionVectorDueToQ(BemImplicit assembler, IMatrix c, IVector q) {
-    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
+    //LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
+    System.out.println("evaluateStrainSolutionVectorDueToQ\n");
+    System.exit(-1);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Flame);
     sel.setSystem(c, q);
     sel.solveEquations();
     return sel.getXVector();
@@ -72,7 +78,9 @@ public class BemImplicitAdapterStandard extends BemImplicitAdapter {
       // print(" - IVAR Evaluating [c] matrix. \n");
       IMatrix mI = new IMatrix(assembler.getSizeOfS(), assembler.getSizeOfS());
       mI.setIdentity();
-      c.mulInMultipleThreads(mI.sub2(iCuu));
+      c.mul(mI.sub2(iCuu));
+      System.out.println("getInitalStressDueToP: c(" + c.getNumRow() + "x" + c.getNumCol() + ") * m1(" + iCuu.getNumRow() + "x" + iCuu.getNumCol() + ")");
+      //c.mulInMultipleThreads(mI.sub2(iCuu));
 
     }
 

@@ -60,12 +60,12 @@ public class SolverPreDefinedModel {
 
   private static boolean solve = true;
   
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;
-
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;
+  
   private static MethodSelector method = MethodSelector.AUTO;
-
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;
 
   private static int threadsToAssembly = 8;  //@ default = 8

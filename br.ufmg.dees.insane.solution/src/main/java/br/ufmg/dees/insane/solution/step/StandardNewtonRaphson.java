@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
-
 import java.io.Serializable;
 import java.util.Observable;
 
@@ -193,16 +192,16 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
    * Evaluates XP and XQ.
    **/
   protected void getXpXq() {
-    // Thread[] threads = new Thread[2];
-    // threads[0] = new Thread() {
+    //Thread[] threads = new Thread[2];
+    //threads[0] = new Thread() {
     //  @Override
     //  public void run() {
     dxp = solverAdapter.getXp(cuu, p);
     //  }
     //};
 
-    // threads[1] = new Thread() {
-    //  @Override
+    //threads[1] = new Thread() {
+    // @Override
     //  public void run() {
     dxq = solverAdapter.getXq(cuu, q);
     //  }
