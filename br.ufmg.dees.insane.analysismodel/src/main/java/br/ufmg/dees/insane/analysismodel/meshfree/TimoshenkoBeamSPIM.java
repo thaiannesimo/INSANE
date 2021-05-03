@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.analysismodel.meshfree;
 
 import br.ufmg.dees.insane.analysismodel.Beam;
+import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -89,6 +90,23 @@ public class TimoshenkoBeamSPIM extends Beam {
   }
 
   @Override
+  public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+    IMatrix d = new IMatrix(2, 2);
+    d.setIdentity();
+    d.setElement(0, 0, e.getElement(3, 3));
+    d.setElement(1, 1, e.getElement(0, 0));
+    return d;
+  }
+  @Override
+  public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
+    IMatrix eAux = new IMatrix(2, 2);
+    eAux.setIdentity();
+    eAux.setElement(0, 0, e.getElement(1, 1) * gps.getInertiaZ());
+    eAux.setElement(1, 1, e.getElement(0, 0) * (gps.getArea()*gps.getFormFactorY()));
+    return eAux;
+  }
+  
+  @Override
   public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, IMatrix coords, 
       IVector nodalFieldVariables) {
     return this.getSmoothedInternalVariablesOperator(shapes, smoothedShapes, coords);
@@ -96,8 +114,10 @@ public class TimoshenkoBeamSPIM extends Beam {
 
   @Override
   public double getMeshfreeIntegrationFactor(IMatrix shape, IMatrix cartesianNodalCoordsMatrix, GeometricProperties gps) {
-    return (gps.getThickness());
+    return (1.0);
   }
+  
+  
   /**
    * Getting the labels of the degrees of freedom of this model
    * @return spv degrees of freedom of the model
