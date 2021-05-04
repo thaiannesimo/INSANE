@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.coupledmodel;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -35,6 +36,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
@@ -49,7 +51,8 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmooth
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemDataManager;
-import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeModelRefinement;
+import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemModification;
+import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemRefinement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -79,37 +82,43 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    */
   private HalfEdgeDataStructure femHeds, initialFemHeds;
   private IntegrationDomainStrategy intDomainStrategy;
-//  private HashMap<String, HalfEdgeDataStructure> meshfreeHE;
-  private CoupledMeshfreeFemDataManager coupledMeshfreeFemDataManager;
-  private MeshfreeModelRefinement meshfreeModelRefinement;
+//  private CoupledMeshfreeFemDataManager coupledMeshfreeFemDataManager;
+  private CoupledMeshfreeFemModification coupledMeshfreeFemModification;
+  private CoupledMeshfreeFemRefinement coupledMeshfreeFemRefinement;
   private boolean detectedLocalization = false;
-  private boolean refined = false;
-  private int numberOfElementsChanged = 0;
+  private boolean refined = false; // StandardNewtonRapshon solution use this attribute to update the matrix and vector
+//  private int numberOfElementsChanged = 0;
   private IHashMap<String, Object> values;
   private ArrayList<Node> newNodesList;
   private HashSet<Node> nodesList;
   private HashSet<Node> extrapolateNodesList;
   private HashSet<Node> meshfreeNodesList;
-  private double scale = 2.0; 
-  private int numberOfMonomials = 3;
+
+  private LinkedList<Edge> outerDomainEdgeBoundaryList; // list of outer domain edges
   private HashSet<Element> elementList;
+
+//  public static final String EDGE_BOUNDARY = "EDGE_BOUNDARY";
   
+  // This parameters can be tranformed to user parameters
   private int numberOfRefinements = 0;  
-  
+  private int maxNumberOfRefinements = 100;
+  private double scale = 2.0; // increase the area used to replace the elements for meshfree region 
+  private int numberOfMonomials = 3; // number of monomials used to extrapolate the values using the least square method
+    
   private ArrayList<Double> strainEnergyList;
   private ArrayList<Double> nodalStrainEnergyList;
   private ArrayList<Double> nodalStrainList;
- 
-  public static final String EDGE_BOUNDARY = "EDGE_BOUNDARY";
   
   public CoupledSmoothedPimMeshfreeFemModel() {
     super();
 //    this.meshfreeHE = new HashMap<String, HalfEdgeDataStructure>();
-    this.coupledMeshfreeFemDataManager = new CoupledMeshfreeFemDataManager(this);
-    this.meshfreeModelRefinement = new MeshfreeModelRefinement(this);
+//    this.coupledMeshfreeFemDataManager = new CoupledMeshfreeFemDataManager(this);
+    this.coupledMeshfreeFemModification = new CoupledMeshfreeFemModification(this);
+    this.coupledMeshfreeFemRefinement = new CoupledMeshfreeFemRefinement(this);
     this.values = new IHashMap<String, Object>();
     this.meshfreeNodesList = new HashSet<Node>();
     this.extrapolateNodesList = new HashSet<Node>();
+    this.outerDomainEdgeBoundaryList = new LinkedList<>();
   }
   
   /**
@@ -176,18 +185,18 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   
   /**
    * Get the coupled meshfree-fem data manager.
-   * @return CoupledMeshfreeFemDataManager
+   * @return coupledMeshfreeFemModification
    */
-  public CoupledMeshfreeFemDataManager getCoupledMeshfreeFemDataManager() {
-    return coupledMeshfreeFemDataManager;
+  public CoupledMeshfreeFemModification getCoupledMeshfreeFemModification() {
+    return coupledMeshfreeFemModification;
   }
 
   /**
-   * Set the CoupledMeshfreeFemDataManager.
-   * @param coupledMeshfreeFemDataManager coupled meshfree-fem model
+   * Set the CoupledMeshfreeFemModification.
+   * @param coupledMeshfreeFemModification coupled meshfree-fem model
    */
-  public void setCoupledMeshfreeFemDataManager(CoupledMeshfreeFemDataManager coupledMeshfreeFemDataManager) {
-    this.coupledMeshfreeFemDataManager = coupledMeshfreeFemDataManager;
+  public void setCoupledMeshfreeFemModification(CoupledMeshfreeFemModification coupledMeshfreeFemModification) {
+    this.coupledMeshfreeFemModification = coupledMeshfreeFemModification;
   }
 
 
@@ -228,135 +237,133 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
       this.getLocalizationDataManager().compute();
       if (this.getLocalizationDataManager().getElementList().size() != 0) {
-        this.numberOfElementsChanged = this.getLocalizationDataManager().getElementList().size();
+        
+        System.out.println("#####################################################################################");
+        System.out.println("Substituição FEM -> MESHFREE");
+        System.out.println("#####################################################################################");
+        
+        
+//        this.numberOfElementsChanged = this.getLocalizationDataManager().getElementList().size();
         this.detectedLocalization = true;
         
         this.numberOfRefinements = 0;
         
-        // get the element list due the region previously determined
+        // get the element list due the region previously determined.
         HashSet<Element> sLElementList = this.getLocalizationDataManager().getElementList();
-        
-//        this.strainEnergyList = new ArrayList<>();
-//        this.nodalStrainEnergyList = new ArrayList<>();
-//        this.nodalStrainList = new ArrayList<>();
-//        
-//        double eArea = this.localCriticalValue(this.getElementsList());
-//        List<Double> sortedList = this.strainEnergyList.stream().sorted().collect(Collectors.toList());
-        
-        this.elementList = this.getElementList(sLElementList);
+//        this.elementList = this.getElementListBySquare(sLElementList);
+        this.elementList = this.getElementListByCircle(sLElementList);
 
-//      this.elementList = this.trigger();
-//      if (elementList.size() != 0) {
-//        this.numberOfElementsChanged = elementList.size();
-//        this.detectedLocalization = true;
-//        this.elementList = this.getElementList(this.elementList);
-      
-        // update internal variables in the meshfree nodes
-//        this.updateInternalVariablesInMeshfreenodes();
-//        this.updateInternalVariablesInMeshfreenodesByLeastSquares();
-        
-        // extrapolate the internal variables to nodes of the element list
-//        this.extrapolateInternalVariablesToNodes();
+        // extrapolate the internal variables to nodes of the element list.
         this.extrapolateInternalVariablesToNodesByLeastSquares(this.extrapolateNodesList);   
-        
-//        ArrayList<Element> teste = new ArrayList<>(this.elementList);
-//        double eArea2 = this.nodalLocalCriticalValue(teste);
-//        List<Double> nodalSortedList = this.nodalStrainEnergyList.stream().sorted().collect(Collectors.toList());
-//        
-//        double eArea3 = this.nodalLocalCriticalValueStrain(teste);
-//        List<Double> nodalSortedList3 = this.nodalStrainList.stream().sorted().collect(Collectors.toList());
         
         // clear the meshfree model information.
         this.getIntegrationDomains().clear();
         this.getIntegrationCellsVertices().clear();
         
-        // modify the model creating the meshfree domain based on the element list
-        this.coupledMeshfreeFemDataManager.modifyCoupledMeshfreeFemModel(elementList);
+        // modify the model creating the meshfree domain based on the element list.
+        this.coupledMeshfreeFemModification.modifyCoupledMeshfreeFemModel(elementList);
 
-        // initializes the integration domains
+        // initializes the integration domains.
         this.initIntegrationDomains();
         
-        // initializes the support domains of the model at each integration point, and find their support nodes
+        // initializes the support domains of the model at each integration point, and find their support nodes.
         this.initSupportDomains();
         
         // evaluates the shape functions at each integration points.
         this.computeShapeFunctions();
         
-        // set the state variable to new nodes and remove the elements replaced to meshfree from the model
-        IHashMap<String, Node> newNodesList = this.coupledMeshfreeFemDataManager.getNewNodesList();
+        // set the state variable to new nodes and remove the elements replaced to meshfree from the model.
+        IHashMap<String, Node> newNodesList = this.coupledMeshfreeFemModification.getNewNodesList();
         this.setStateVariableToNewNodesAndRemoveElementsFromModel(elementList, newNodesList);
         
-        // set the internal variables to meshfree domain
+        // set the internal variables to meshfree domain.
         this.setInternalVariablesToMeshfreeDomains();
         
-        // update the recurrence number of the nodes
+        // update the recurrence number of the nodes.
         this.updateRecurrenceNumber();
         
-        // update the meshfree nodes list
+        // update the meshfree nodes list.
         this.updateMeshfreeNodesList();
         
-        // clear the fem element list substituted by meshfree
+        // update outer domain edges boundary list
+        this.updateMeshfreeBoundaryRegions(this.coupledMeshfreeFemModification.getEdgeBoundary());
+        
+        // clear the fem element list substituted by meshfree.
         this.getLocalizationDataManager().getElementList().clear();
       } 
       
-      
-      // Senão ocorrer singularidade no tensor acústico o sistema irá refinar o domínio de meshfree caso atenda
-      // aos requisitos de refinamento
-      else if (this.getDomainTopologies().size() > 0 && this.numberOfRefinements < 1) {
+      // this code is responsible to perform the refinement process.
+      else if (this.getDomainTopologies().size() > 0 && this.numberOfRefinements < maxNumberOfRefinements) {
+        // auxiliary
+        boolean wasRefined = false;
         
-        this.numberOfRefinements++;
-        
-        // extrapolate the internal variables to nodes
-        this.extrapolateInternalVariablesToNodesByLeastSquares(this.meshfreeNodesList);
-        
+        // scrolls through the list of topological domains.
         Set<String> keyList = this.getDomainTopologies().keySet();
         Iterator<String> keyListIterator = keyList.iterator();
-        // clear the meshfree model information.
-
-        this.getIntegrationDomains().clear();
-        this.getIntegrationCellsVertices().clear();
-
         while (keyListIterator.hasNext()) {
           String key = (String) keyListIterator.next();
 
-//          if (this.getDomainTopologies().get(key).getFacesList().size() > 3) {
-            
+          // find the faces (background cells) that meet the requirements for refinement. 
+          List<Face> facesList = this.findCriticalFaces(this.getDomainTopologies().get(key).getFacesList());
+
+          if (!facesList.isEmpty()) {
+            // auxiliary to perform the refinement.
             this.refined = true;
+            wasRefined = true;
+
+            // number of refinements realized.
+            this.numberOfRefinements++;
             
-            //***************************************************************************************************
-            // find the cells
-            List<Face> facesList = this.findCriticalFaces(this.getDomainTopologies().get(key).getFacesList());
-            //***************************************************************************************************
-  
-            //***************************************************************************************************
-            // refine the model
-            this.meshfreeModelRefinement.refineModelByListOfFaces(facesList, key);
-            //***************************************************************************************************
+            // update extrapolate nodes list
+            this.updateExtrapolateNodesList(this.meshfreeNodesList);        
             
-            // initializes the integration domains
-            this.initIntegrationDomains();
+            // extrapolate the internal variables to nodes
+            this.extrapolateInternalVariablesToNodesByLeastSquares(this.extrapolateNodesList);
             
-            // initializes the support domains of the model at each integration point, and find their support nodes
-            this.initSupportDomains();
+            // clear the meshfree model information.
+            this.getIntegrationDomains().clear();
+            this.getIntegrationCellsVertices().clear();
+
+            // set the edge boundary in the CoupledMeshfreeFemRefinement
+            this.coupledMeshfreeFemRefinement.setEdgeBoundary(this.coupledMeshfreeFemModification.getEdgeBoundary());
             
-            // evaluates the shape functions at each integration points.
-            this.computeShapeFunctions();
+            System.out.println("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
+            System.out.println("Refinamento n.o: " + (this.numberOfRefinements + 1));
+            System.out.println("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
             
-            //***************************************************************************************************
-            // Corrigir a transferência para os nós que são acrescentados na aresta
+            // refine the faces (background cells) of the model
+            this.coupledMeshfreeFemRefinement.refineModelByListOfFaces(facesList, key);
+
+            // set the state and internal variables to new nodes
             this.setStateAndInternalVariableToNewNodes(facesList);                        
-            //***************************************************************************************************
+          }
+        }
+        
+        if (wasRefined) {
+          // initializes the integration domains
+          this.initIntegrationDomains();
+          
+          // initializes the support domains of the model at each integration point, and find their support nodes
+          this.initSupportDomains();
+          
+          // evaluates the shape functions at each integration points.
+          this.computeShapeFunctions();
             
-            // set the internal variables to meshfree domain
-            this.setInternalVariablesToMeshfreeDomains();
+  //          // set the state and internal variables to new nodes
+  //          this.setStateAndInternalVariableToNewNodes(facesList);                        
             
-            // update the recurrence number of the nodes
-            this.updateRecurrenceNumber();
-            
-            // update the meshfree nodes list
-            this.updateMeshfreeNodesList();
-            
-//          }          
+          // set the internal variables to meshfree domain
+          this.setInternalVariablesToMeshfreeDomains();
+          
+          // update the recurrence number of the nodes
+          this.updateRecurrenceNumber();
+          
+          // update outer domain edges boundary list
+          this.updateMeshfreeBoundaryRegions(this.coupledMeshfreeFemRefinement.getEdgeBoundary());
+          this.coupledMeshfreeFemModification.setEdgeBoundary(this.coupledMeshfreeFemRefinement.getEdgeBoundary());        
+          
+          // update the meshfree nodes list
+          this.updateMeshfreeNodesList();
         }
       }
     } 
@@ -415,9 +422,9 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
 
 
-  public int getNumberOfElementsChanged() {
-    return numberOfElementsChanged;
-  }
+//  public int getNumberOfElementsChanged() {
+//    return numberOfElementsChanged;
+//  }
 
   /**
    * Update the meshfree nodes internal variables.
@@ -518,7 +525,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    * @param elemList reference elements
    * @return list of elements
    */
-  private HashSet<Element> getElementList(HashSet<Element> elemList) {
+  private HashSet<Element> getElementListBySquare(HashSet<Element> elemList) {
     HashSet<Element> newElementList = new HashSet<>();
     this.nodesList = new HashSet<Node>();
     Iterator<Element> elemListIterator = elemList.iterator();
@@ -551,6 +558,57 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         boolean isInsideRegion = false;
         Element elem = (Element) eListIterator.next();
         IPoint3d ipCoord = elem.getDegenerations().get(0).getRepresentation().getCartesianCoords();
+        isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(ipCoord, region);
+        if (isInsideRegion && elem.getShape() instanceof T3) {
+          newElementList.add(elem);
+          Iterator<ElementNode> insideNodesIterator = elem.getVertices().iterator();
+          while (insideNodesIterator.hasNext()) {
+            ElementNode elementNode = (ElementNode) insideNodesIterator.next();
+            this.nodesList.add(elementNode.getNode());
+            this.meshfreeNodesList.add(elementNode.getNode());
+            for (Edge e : this.femHeds.getEdges(this.femHeds.getVertex((elementNode.getNode().getLabel())))) {
+              this.extrapolateNodesList.add(this.getNode(e.getVStart().getId()));
+              this.extrapolateNodesList.add(this.getNode(e.getVEnd().getId()));
+            }
+          }
+        }
+      }
+    }
+    return newElementList;
+  }
+  
+  /**
+   * Return a list of elements that are inside a circle created from the centroid of the reference elements.
+   * @param elemList reference elements
+   * @return list of elements
+   */
+  private HashSet<Element> getElementListByCircle(HashSet<Element> elemList) {
+    HashSet<Element> newElementList = new HashSet<>();
+    this.nodesList = new HashSet<Node>();
+    Iterator<Element> elemListIterator = elemList.iterator();
+    while (elemListIterator.hasNext()) {
+      Element element = (Element) elemListIterator.next();
+      IMatrix coord = element.getCartesianNodalCoordsMatrix();
+      double area = 0.5 * ((coord.getElement(1, 0) - coord.getElement(0, 0)) * (coord.getElement(2, 1) - coord.getElement(0, 1)) 
+                         - (coord.getElement(2, 0) - coord.getElement(0, 0)) * (coord.getElement(1, 1) - coord.getElement(0, 1)));
+      double radius = Math.sqrt(area) * this.scale;
+
+      List<IPoint3d> region = new ArrayList<IPoint3d>();
+      IPoint3d centerPoint = element.getDegenerations().get(0).getRepresentation().getCartesianCoords();
+      double angle = 0;
+      for (int i = 0; i < 18; i++) {
+        double x = centerPoint.getX() + radius * Math.cos(angle);
+        double y = centerPoint.getY() + radius * Math.sin(angle);
+        region.add(new IPoint3d(x, y));
+        angle = angle + (20 * Math.PI / 180);
+      }
+      
+      Iterator<Element> eListIterator = this.getElementsList().iterator();
+      while (eListIterator.hasNext()) {
+        boolean isInsideRegion = false;
+        Element elem = (Element) eListIterator.next();
+        IPoint3d ipCoord = elem.getDegenerations().get(0).getRepresentation().getCartesianCoords();
+        
         isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(ipCoord, region);
         if (isInsideRegion && elem.getShape() instanceof T3) {
           newElementList.add(elem);
@@ -648,7 +706,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
 //      System.out.println("******************************************************************************************************");
 //      System.out.println("Nó: " + node.getLabel());
 //      System.out.println("******************************************************************************************************");
-      
+//      
       // get the fem vertex
       Vertex femVertex = this.getFemHeds().getVertex(node.getLabel());
       if (femVertex != null) {
@@ -715,6 +773,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, meshfreeConstitutiveVariables);
       } else {
+        System.out.println("Node" + node.getLabel());
         node.setNodeValues(Node.PREVIOUS_VARIABLE, degenerationList.get(0).getRepresentation().getPreviousVariables());
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, degenerationList.get(0).getRepresentation().getConstitutiveVariables());
       }
@@ -1038,16 +1097,30 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     ArrayList<Node> newNodesArrayList = new ArrayList<Node>();
     for (Element element : elementList) {
       Node node = newNodesList.get(element.getLabel());
-      double svx = 0.0;
-      double svy = 0.0;
+      
+      // get natural coordinates
+      IPoint3d naturalCoords = element.getNaturalCoords(node.getPoint());
+      IVector shapeFunctions = element.getShape().getShapeFunction(naturalCoords.getCoords(), null);
+      
+      // vectors with the nodal values
+      IVector svxVector = new IVector(element.getIncidence().size());
+      IVector svyVector = new IVector(element.getIncidence().size());
+
+      // fill the vectors with the nodal values
       DoublePointValues doublePointValue = new DoublePointValues();
+      int i = 0;
       for (ElementNode elemNode : element.getIncidence()) {
         DoublePointValues dpv = (DoublePointValues) elemNode.getNode().getNodeValues().get(Node.STATE_VARIABLE);
-        svx += dpv.getDoublePointValue(0);
-        svy += dpv.getDoublePointValue(1);
+        svxVector.setElement(i, dpv.getDoublePointValue(0));
+        svyVector.setElement(i, dpv.getDoublePointValue(1));
+        i++;
       }
-      doublePointValue.addDoublePointValue(0, svx/3.0);
-      doublePointValue.addDoublePointValue(1, svy/3.0);
+      
+      // interpolate the values to the specified point
+      doublePointValue.addDoublePointValue(0, shapeFunctions.dot(svxVector));
+      doublePointValue.addDoublePointValue(1, shapeFunctions.dot(svyVector));
+      
+      // save the state variable on the node
       node.setNodeValues(Node.STATE_VARIABLE, doublePointValue);
       newNodesArrayList.add(node);
       this.getElementsList().remove(element);
@@ -1167,6 +1240,66 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private void updateMeshfreeNodesList() {
     for (Node node : this.newNodesList) {
       this.meshfreeNodesList.add(node);
+    }
+  }
+  
+  
+  private void updateMeshfreeBoundaryRegions(IHashMap<String, LinkedList<Edge>> edgeBoundaryListMap) {
+    // list of the keys
+    Set<String> keyList = edgeBoundaryListMap.keySet();
+    Iterator<String> keyListIterator = keyList.iterator();
+    while (keyListIterator.hasNext()) {
+      String key = (String) keyListIterator.next();
+      List<Edge> updatedEdgeBoundaryList = new LinkedList<>();
+      // current edge boundary list
+      LinkedList<Edge> edgeBoundaryList = edgeBoundaryListMap.get(key);
+      Iterator<Edge> edgeBoundaryListIterator = edgeBoundaryList.iterator();
+      while (edgeBoundaryListIterator.hasNext()) {
+        // edge of current list        
+        Edge edge = (Edge) edgeBoundaryListIterator.next();
+        ArrayList<Face> faceList = new ArrayList<>();
+        boolean aux = false;
+        Edge femEdge = null;
+        LinkedList<Edge> femEdgeList = this.getFemHeds().getEdgesList();
+        Iterator<Edge> femEdgeListIterator = femEdgeList.iterator();
+        while (femEdgeListIterator.hasNext() && !aux) {
+          Edge fEdge = (Edge) femEdgeListIterator.next();
+          if (fEdge.isSimilarTo(edge)) {
+            femEdge = fEdge;
+            aux = true;
+          }
+        }
+        
+        // verify if there are faces attached to the edge
+        if (femEdge != null) {
+          faceList = this.femHeds.getFaces(femEdge);
+        }
+        
+        // update the edge 
+        aux = false;
+        LinkedList<Edge> edgeList = this.getDomainTopologies().get(key).getEdgesList();
+        Iterator<Edge> edgeListIterator = edgeList.iterator();
+        while (edgeListIterator.hasNext() && !aux) {
+          Edge updatedEdge = (Edge) edgeListIterator.next();
+          if (updatedEdge.isSimilarTo(edge)) {
+            updatedEdgeBoundaryList.add(updatedEdge);
+            aux = true;
+            edge = updatedEdge;
+          }
+        }
+        edge.setOuterEdge(false);
+        edge.setTransitionEdge(false);
+        
+        // if face list is empty the edge is outer if not the edge is transition
+        if (faceList.isEmpty()) {
+          edge.setOuterEdge(true);
+          this.outerDomainEdgeBoundaryList.add(edge);
+        } else {
+          edge.setTransitionEdge(true);
+        }
+      }
+      edgeBoundaryList.clear();
+      edgeBoundaryList.addAll(updatedEdgeBoundaryList);
     }
   }
   
@@ -1299,7 +1432,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     Iterator<Face> keyListIterator = keyList.iterator();
     while (keyListIterator.hasNext()) {
       Face face = (Face) keyListIterator.next();
-      if (cellsErrorIndicator.get(face) >= localCriticalValue) {
+      if (cellsErrorIndicator.get(face) >= localCriticalValue * 1.0) {
         criticalFacesList.add(face);
       }
     }
@@ -1314,40 +1447,73 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     for (Face face : facesList) {
       String id = "";
       Vertex vertex;
+      boolean isMid = false;
       if (face.getIValue("VERTEX_CENTROID") != null) {
         vertex = (Vertex) face.getIValue("VERTEX_CENTROID");
         id = vertex.getId();
       } else if (face.getIValue("VERTEX_MID_POINT") != null) {
         vertex = (Vertex) face.getIValue("VERTEX_MID_POINT");
         id = vertex.getId();
+        isMid = true;
       }
       
       if (id != "") {
+        // new node
         Node node = this.getNode(id);
-        double svx = 0.0;
-        double svy = 0.0;
+
+        // create auxiliary element to interpolate value
+        Element element = new Triangular();
+        for (Vertex v : face.getVertices()) {
+          Node n = this.getNode(v.getId());
+          element.addNode(n);
+        }
+        element.setAnalysisModel((AnalysisModel) face.getValue("AnalysisModel"));
+        element.setShape(new T3());
+        
+        // get natural coordinates
+        IPoint3d naturalCoords = element.getNaturalCoords(node.getPoint());
+        IVector shapeFunctions = element.getShape().getShapeFunction(naturalCoords.getCoords(), null);
+        
+        // vectors with the nodal values
+        IVector svxVector = new IVector(element.getIncidence().size());
+        IVector svyVector = new IVector(element.getIncidence().size());
+        
         DoublePointValues doublePointValue = new DoublePointValues();
         HashMap<Object, Object> setPreviousVariables = new HashMap<>();
         HashMap<Object, Object> setConstitutiveVariables = new HashMap<>();
         boolean isFirst = true;
         int numVertex = face.getVertices().size();
+        int i = 0;
         for (Vertex v : face.getVertices()) {
           Node n = this.getNode(v.getId());
           
           // state variable
           DoublePointValues dpv = (DoublePointValues) n.getNodeValues().get(Node.STATE_VARIABLE);
-          svx += dpv.getDoublePointValue(0);
-          svy += dpv.getDoublePointValue(1);
+          svxVector.setElement(i, dpv.getDoublePointValue(0));
+          svyVector.setElement(i, dpv.getDoublePointValue(1));
+          i++;
           
           // internal variable
-          HashMap<Object, Object> getPreviousVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.PREVIOUS_VARIABLE);
-          HashMap<Object, Object> getConstitutiveVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-          this.averageInternalVariables(setPreviousVariables, getPreviousVariables, numVertex, isFirst);
-          this.averageInternalVariables(setConstitutiveVariables, getConstitutiveVariables, numVertex, isFirst);
-          isFirst = false;
+          if (isMid) {
+            if (((List<Vertex>) face.getIValue("VERTEX_END_POINTS")).contains(v)) {
+              HashMap<Object, Object> getPreviousVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+              HashMap<Object, Object> getConstitutiveVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
+              this.averageInternalVariables(setPreviousVariables, getPreviousVariables, numVertex, isFirst);
+              this.averageInternalVariables(setConstitutiveVariables, getConstitutiveVariables, numVertex, isFirst);
+              isFirst = false;
+            }
+          } else {
+            HashMap<Object, Object> getPreviousVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+            HashMap<Object, Object> getConstitutiveVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
+            this.averageInternalVariables(setPreviousVariables, getPreviousVariables, numVertex, isFirst);
+            this.averageInternalVariables(setConstitutiveVariables, getConstitutiveVariables, numVertex, isFirst);
+            isFirst = false;
+          }
         }
-        doublePointValue.addDoublePointValue(0, svx/3.0);
-        doublePointValue.addDoublePointValue(1, svy/3.0);
+        
+        doublePointValue.addDoublePointValue(0, shapeFunctions.dot(svxVector));
+        doublePointValue.addDoublePointValue(1, shapeFunctions.dot(svyVector));
+        
         node.setNodeValues(Node.STATE_VARIABLE, doublePointValue);
         node.setNodeValues(Node.PREVIOUS_VARIABLE, setPreviousVariables);
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, setConstitutiveVariables);
@@ -1474,6 +1640,16 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   
   public void addExtrapolateNodesList(Node node) {
     this.extrapolateNodesList.add(node);
+  }
+  
+  private void updateExtrapolateNodesList(HashSet<Node> nodesList) {
+    for (Node node : nodesList) {
+      this.addExtrapolateNodesList(node);
+    }
+  }
+
+  public LinkedList<Edge> getOuterDomainEdgeBoundaryList() {
+    return outerDomainEdgeBoundaryList;
   }
   
   
