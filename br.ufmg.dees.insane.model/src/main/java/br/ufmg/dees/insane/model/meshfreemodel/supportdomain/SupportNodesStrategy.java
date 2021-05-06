@@ -73,6 +73,12 @@ public abstract class SupportNodesStrategy {
     if (st.equals(L2Scheme.class.getSimpleName())) {
       return new L2Scheme();
     }
+    if (st.equals(L4_2Scheme.class.getSimpleName())) {
+      return new L4_2Scheme();
+    }
+    if (st.equals(L4_3Scheme.class.getSimpleName())) {
+      return new L4_3Scheme();
+    }
     if (st.equals(T3Scheme.class.getSimpleName())) {
       return new T3Scheme();
     }
