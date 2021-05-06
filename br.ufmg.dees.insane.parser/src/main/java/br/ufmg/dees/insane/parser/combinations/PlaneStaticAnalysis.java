@@ -1392,15 +1392,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				} else {
 					heavisideMethodApproach = "GFEM";
 				}
-//				if (((GFemModelDiscreteCrack) model).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
 				((GFemModelDiscreteCrack) model).getDiscontinuities()
 						.add(new DiscontinuityByGfem(firstPoint, secondPoint, label, (GFemModelDiscreteCrack) model,
 								heavisideMethodApproach, heavisideApproach));
-//				} else if (((GFemModelDiscreteCrack) model).getDiscontinuityType().equals("crackGrowthByGFEM")) {
-//					((GFemModelDiscreteCrack) model).getDiscontinuities()
-//							.add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
-//				}
-
 			}
 		}
 
