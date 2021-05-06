@@ -6129,8 +6129,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 							// end a Read "<IntegrationPointType>"
 						}
 
-						if (this.getModel().getProblemDriver() instanceof GFemParametric
-								|| this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear) {
+						if ((this.getModel().getProblemDriver() instanceof GFemParametric
+								|| this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear)
+								&& !(this.getModel() instanceof GFemModelDiscreteCrack)) {
 							Element oldElm = elm;
 							elm = new GFemElement();
 							elm.setParametricElm(oldElm);
@@ -8547,27 +8548,27 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 									secondPoint.setZ(Double.parseDouble(stk.nextToken()));
 								}
 							} // end of Read "<SecondPoint ...>"
-				              // Read "<MethodApproach ... >"
-				              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "MethodApproach"));
-				              String methodApproach = "";
-				              if (!(xmlElement == null)) {
-				                text = xmlElement.getText().trim();
-				                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-				                methodApproach = stk.nextToken();
-				              } // end of Read "<MethodApproach ... >
-				              // Read "<HeavisideApproach ... >"
-				              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "HeavisideApproach"));
-				              String heavisideApproach = "";
-				              if (!(xmlElement == null)) {
-				                text = xmlElement.getText().trim();
-				                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-				                heavisideApproach = stk.nextToken();
-				              } // end of Read "<HeavisideApproach ... >
+								// Read "<MethodApproach ... >"
+							xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "MethodApproach"));
+							String methodApproach = "";
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+								methodApproach = stk.nextToken();
+							} // end of Read "<MethodApproach ... >
+								// Read "<HeavisideApproach ... >"
+							xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "HeavisideApproach"));
+							String heavisideApproach = "";
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+								heavisideApproach = stk.nextToken();
+							} // end of Read "<HeavisideApproach ... >
 							if (DiscontinuityType.equals(DiscontinuityByGfem.class.getSimpleName())) {
 								((GFemModelDiscreteCrack) model).getDiscontinuities()
-										.add(new DiscontinuityByGfem(firstPoint, secondPoint, label, (GFemModelDiscreteCrack) model, methodApproach, heavisideApproach));
+										.add(new DiscontinuityByGfem(firstPoint, secondPoint, label,
+												(GFemModelDiscreteCrack) model, methodApproach, heavisideApproach));
 								((GFemModelDiscreteCrack) model).setDiscontinuityType(DiscontinuityType);
-								((GFemElementDiscreteCrack) this.element).setDiscontinuityType(DiscontinuityType);
 							} else if (DiscontinuityType.equals(CrackGrowthByGfem.class.getSimpleName())) {
 								((GFemModelDiscreteCrack) model).getDiscontinuities1().add(new CrackGrowthByGfem(
 										firstPoint, secondPoint, label, model, this.qCrack, this.lambda, this.theta0));
@@ -8598,8 +8599,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 			String isWithCrackPropagation;
 			String onlyOneCrack;
 			String crackPropagationType;
-		    String methodApproach;
-		    String heavisideApproach;
+			String methodApproach;
+			String heavisideApproach;
 
 			// Read "<Model ...>"
 			OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
@@ -8619,25 +8620,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 					onlyOneCrack = xmlElement.getText().trim();
 					((GFemModelDiscreteCrack) model).setOnlyOneCrack(Boolean.parseBoolean(onlyOneCrack));
 				} // end of if (!(element==null))
-				// Read "<crackPropagationType ...>"
-		        xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "crackPropagationType"));
-		        if (!(xmlElement == null)) {
-		          crackPropagationType = xmlElement.getText().trim();
-		          ((GFemModelDiscreteCrack) model).setDiscontinuityType(crackPropagationType);
-		        }
-		        // Read "<EnrichmentMethod ... >"
-		        xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "EnrichmentMethod"));
-		        if (!(xmlElement == null)) {
-		          methodApproach = xmlElement.getText().trim();
-		          ((GFemModelDiscreteCrack) model).setCohesiveCrackMethodApproach(methodApproach);
-		        } // end of Read "<EnrichmentMethod ... >
+					// Read "<crackPropagationType ...>"
+				xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "crackPropagationType"));
+				if (!(xmlElement == null)) {
+					crackPropagationType = xmlElement.getText().trim();
+					((GFemModelDiscreteCrack) model).setDiscontinuityType(crackPropagationType);
+				}
+				// Read "<EnrichmentMethod ... >"
+				xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "EnrichmentMethod"));
+				if (!(xmlElement == null)) {
+					methodApproach = xmlElement.getText().trim();
+					((GFemModelDiscreteCrack) model).setCohesiveCrackMethodApproach(methodApproach);
+				} // end of Read "<EnrichmentMethod ... >
 
-		        // Read "<HeavisideType ... >"
-		        xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "HeavisideType"));
-		        if (!(xmlElement == null)) {
-		          heavisideApproach = xmlElement.getText().trim();
-		          ((GFemModelDiscreteCrack) model).setCohesiveCrackHeavisideApproach(heavisideApproach);
-		        } // end of Read "<HeavisideType ... >
+				// Read "<HeavisideType ... >"
+				xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "HeavisideType"));
+				if (!(xmlElement == null)) {
+					heavisideApproach = xmlElement.getText().trim();
+					((GFemModelDiscreteCrack) model).setCohesiveCrackHeavisideApproach(heavisideApproach);
+				} // end of Read "<HeavisideType ... >
 			} // end of if (!(xmlElement==null))
 		} catch (Exception e) {
 			System.out.println("Error fill Is With Crack Propagation!");
@@ -8645,75 +8646,73 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
 		}
 	}
-	
-	  /**
-	   * This method fill the parameters for SIFs computation.
-	   * 
-	   * @param fileName
-	   *          the with data.
-	   * @throws Exception
-	   *           The exception.
-	   * @by Thaianne Oliveira
-	   */
-	  @SuppressWarnings("unchecked")
-	  public void fillSifsParametersFromFile(String fileName) throws Exception {
-	    try {
-	      OMElement root = readXmlFile(fileName);
-	      String ns = root.getNamespace().getNamespaceURI();
-	      String text;
 
-	      // Read "<Model ...>"
-	      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-	      OMElement xmlElement;
+	/**
+	 * This method fill the parameters for SIFs computation.
+	 * 
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 * @by Thaianne Oliveira
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillSifsParametersFromFile(String fileName) throws Exception {
+		try {
+			OMElement root = readXmlFile(fileName);
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
 
-	      // Read "<EnrichmentType ...>"
-	      xmlElement = modelElement.getFirstChildWithName(new QName(ns, "SifsParametersList"));
-	      if (!(xmlElement == null)) {
-	        Iterator<OMElement> sifsListIter = xmlElement.getChildElements();
-	        this.model.setSifsComputationOn(true);
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
 
-	        while (sifsListIter.hasNext()) {
-	          OMElement sifParameter = sifsListIter.next();
-	          if (!(sifParameter == null) && (sifParameter.getLocalName().trim().equals("SifsParameters"))) {
-	            IPoint3d crackTipPoint = null;
-	            double theta0 = 0.0;
+			// Read "<EnrichmentType ...>"
+			xmlElement = modelElement.getFirstChildWithName(new QName(ns, "SifsParametersList"));
+			if (!(xmlElement == null)) {
+				Iterator<OMElement> sifsListIter = xmlElement.getChildElements();
+				this.model.setSifsComputationOn(true);
 
-	            // Read "<crackTipPoint ...>"
-	            xmlElement = sifParameter.getFirstChildWithName(new QName(ns, "CrackTipPoint"));
-	            if (!(xmlElement == null)) {
-	              text = xmlElement.getText().trim();
-	              crackTipPoint = new IPoint3d();
-	              StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-	              crackTipPoint.setX(Double.parseDouble(stk.nextToken()));
-	              crackTipPoint.setY(Double.parseDouble(stk.nextToken()));
-	              if (stk.hasMoreTokens()) {
-	                crackTipPoint.setZ(Double.parseDouble(stk.nextToken()));
-	              }
-	            } // end of Read "<crackTipPoint ...>"
+				while (sifsListIter.hasNext()) {
+					OMElement sifParameter = sifsListIter.next();
+					if (!(sifParameter == null) && (sifParameter.getLocalName().trim().equals("SifsParameters"))) {
+						IPoint3d crackTipPoint = null;
+						double theta0 = 0.0;
 
-	            xmlElement = sifParameter.getFirstChildWithName(new QName(ns, "Theta0"));
-	            if (!(xmlElement == null)) {
-	              text = xmlElement.getText().trim();
-	              ArrayList<Double> theta = new ArrayList<Double>();
-	              StringTokenizer stk = new StringTokenizer(text, " ");
-	              int cont = stk.countTokens();
-	              for (int i = 0; i < cont; i++) {
-	                theta.add(Double.parseDouble(stk.nextToken()));
-	              }
-	              theta0 = theta.get(0);
-	            }
-	            this.model.setCrackTipPoint(crackTipPoint);
-	            this.model.setTheta0(theta0);
+						// Read "<crackTipPoint ...>"
+						xmlElement = sifParameter.getFirstChildWithName(new QName(ns, "CrackTipPoint"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							crackTipPoint = new IPoint3d();
+							StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+							crackTipPoint.setX(Double.parseDouble(stk.nextToken()));
+							crackTipPoint.setY(Double.parseDouble(stk.nextToken()));
+							if (stk.hasMoreTokens()) {
+								crackTipPoint.setZ(Double.parseDouble(stk.nextToken()));
+							}
+						} // end of Read "<crackTipPoint ...>"
 
-	          }
-	        }
-	      }
-	    } catch (Exception e) {
-	      System.out.println("Error fill SIFs parameters!");
-	      System.out.println(e.getLocalizedMessage());
-	      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
-	    }
-	  }
+						xmlElement = sifParameter.getFirstChildWithName(new QName(ns, "Theta0"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							ArrayList<Double> theta = new ArrayList<Double>();
+							StringTokenizer stk = new StringTokenizer(text, " ");
+							int cont = stk.countTokens();
+							for (int i = 0; i < cont; i++) {
+								theta.add(Double.parseDouble(stk.nextToken()));
+							}
+							theta0 = theta.get(0);
+						}
+						this.model.setCrackTipPoint(crackTipPoint);
+						this.model.setTheta0(theta0);
+
+					}
+				}
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill SIFs parameters!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
 
 	/**
 	 * This method fill the Crack Growth Direction Law to XFEM Model.
@@ -9394,12 +9393,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 				elmFinalLoadFactor.addChild(fac.createOMText(
 						String.valueOf((((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal()))));
 				elmSolution.addChild(elmFinalLoadFactor);
-				
-		        // Creating element "ConditionNumber"
-		        OMElement elmConditionNumber = fac.createOMElement("ConditionNumber", omNs);
-		        elmConditionNumber.addChild(
-		            fac.createOMText(String.valueOf((((StaticEquilibriumPath) solution).getStep().getConditionNumber()))));
-		        elmSolution.addChild(elmConditionNumber);
+
+				// Creating element "ConditionNumber"
+				OMElement elmConditionNumber = fac.createOMElement("ConditionNumber", omNs);
+				elmConditionNumber.addChild(fac.createOMText(
+						String.valueOf((((StaticEquilibriumPath) solution).getStep().getConditionNumber()))));
+				elmSolution.addChild(elmConditionNumber);
 
 			} else if (solution instanceof DynamicEquilibriumPath) {
 				// Creating element "StepStartTime"
@@ -12005,8 +12004,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 			// All the objects which will be serializes are referenced here
 
 			EnrichmentType enr;
-		    EnrichmentType enrichAux;
-		    String approach = "Standard";
+			EnrichmentType enrichAux;
+			String approach = "Standard";
 
 			// ***ENRICHMENTS TREE***
 
@@ -12023,14 +12022,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 				elmEnrichment.addAttribute("class", "" + enr.getClass().getSimpleName(), null);
 				elmEnrichment.addAttribute("label", "" + enr.getLabel(), null);
 				elmEnrichmentList.addChild(elmEnrichment);
-				
-		        if (enr instanceof StableEnrichmentType) {
-		            enrichAux = enr;
-		            enr = ((StableEnrichmentType) enrichAux).getEnrich();
-		            approach = ((StableEnrichmentType) enrichAux).getApproach();				
-		          } 
-		        
-		        if (enr instanceof CrackEnrichmentMode1) {			// Creating element "initialPoint"
+
+				if (enr instanceof StableEnrichmentType) {
+					enrichAux = enr;
+					enr = ((StableEnrichmentType) enrichAux).getEnrich();
+					approach = ((StableEnrichmentType) enrichAux).getApproach();
+				}
+
+				if (enr instanceof CrackEnrichmentMode1) { // Creating element "initialPoint"
 					if (((CrackEnrichmentMode1) enr).getInitialPoint() != null) {
 						OMElement elmInitialPoint = fac.createOMElement("InitialPoint", omNs);
 						fmt.applyPattern("###0.000000");
@@ -12270,11 +12269,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 						elmEnrichment.addChild(elmAssociateFrequency);
 					}
 				}
-		        
-		     // Writing enrichment's approach
-		        OMElement approachTitle = fac.createOMElement("Approach", omNs);
-		        approachTitle.addChild(fac.createOMText(approach.trim()));
-		        elmEnrichment.addChild(approachTitle);
+
+				// Writing enrichment's approach
+				OMElement approachTitle = fac.createOMElement("Approach", omNs);
+				approachTitle.addChild(fac.createOMText(approach.trim()));
+				elmEnrichment.addChild(approachTitle);
 			} // End of creating elements "Enrichment"
 
 			docOutput = root;
@@ -12295,11 +12294,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 			fsym.setDecimalSeparator('.');
 			fmt.setDecimalFormatSymbols(fsym);
-
-			if (DiscontinuityType.equals("DiscontinuityByGfem")) {
+			
 				// All the objects which will be serializes are referenced here
 				DiscontinuityByGfem discontinuity;
-
+				DiscontinuityType = DiscontinuityByGfem.class.getSimpleName();
 				// ***DISCONTINUITIES TREE***
 
 				// Creating element "DiscontinuityList"
@@ -12346,70 +12344,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 								fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
 						elmDiscontinuity.addChild(elmSecondPoint);
 					}
-					
+
 					// Writing discontinuities approach
-			        OMElement approachMethodTitle = fac.createOMElement("MethodApproach", omNs);
-			        approachMethodTitle.addChild(fac.createOMText(discontinuity.getMethodApproach().trim()));
-			        elmDiscontinuity.addChild(approachMethodTitle);
-							   
-			        OMElement heavisideApproachTitle = fac.createOMElement("HeavisideApproach", omNs);
-			        heavisideApproachTitle.addChild(fac.createOMText(discontinuity.getHeavisideApproach().trim()));
-			        elmDiscontinuity.addChild(heavisideApproachTitle);
+					OMElement approachMethodTitle = fac.createOMElement("MethodApproach", omNs);
+					approachMethodTitle.addChild(fac.createOMText(discontinuity.getMethodApproach().trim()));
+					elmDiscontinuity.addChild(approachMethodTitle);
+
+					OMElement heavisideApproachTitle = fac.createOMElement("HeavisideApproach", omNs);
+					heavisideApproachTitle.addChild(fac.createOMText(discontinuity.getHeavisideApproach().trim()));
+					elmDiscontinuity.addChild(heavisideApproachTitle);
 
 				} // End of creating elements "Discontinuity"
-			} else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
-				// All the objects which will be serializes are referenced here
-				CrackGrowthByGfem discontinuity;
-
-				// ***DISCONTINUITIES TREE***
-
-				// Creating element "DiscontinuityList"
-				OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", omNs);
-				elmModel.addChild(elmDiscontinuityList);
-
-				// Creating DOM elements "Discontinuity"
-				ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModelDiscreteCrack) model).getDiscontinuities1()
-						.listIterator();
-				while (discontinuities.hasNext()) {
-					discontinuity = discontinuities.next();
-					// Creating element "Discontinuity"
-					OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", omNs);
-					elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
-					elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
-					elmDiscontinuityList.addChild(elmDiscontinuity);
-
-					// Creating element "firstPoint"
-					if (discontinuity.getFirstPoint() != null) {
-						OMElement elmFirstPoint = fac.createOMElement("FirstPoint", omNs);
-						fmt.applyPattern("###0.000000");
-						elmFirstPoint.addChild(
-								fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
-						elmFirstPoint.addChild(fac.createOMText(" "));
-						elmFirstPoint.addChild(
-								fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
-						elmFirstPoint.addChild(fac.createOMText(" "));
-						elmFirstPoint.addChild(
-								fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
-						elmDiscontinuity.addChild(elmFirstPoint);
-					}
-
-					// Creating element "secondPoint"
-					if (discontinuity.getLastPoint() != null) {
-						OMElement elmSecondPoint = fac.createOMElement("SecondPoint", omNs);
-						fmt.applyPattern("###0.000000");
-						elmSecondPoint.addChild(
-								fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
-						elmSecondPoint.addChild(fac.createOMText(" "));
-						elmSecondPoint.addChild(
-								fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
-						elmSecondPoint.addChild(fac.createOMText(" "));
-						elmSecondPoint.addChild(
-								fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
-						elmDiscontinuity.addChild(elmSecondPoint);
-					}
-
-				} // End of creating elements "Discontinuity"
-			}
 
 			docOutput = root;
 
@@ -12481,13 +12426,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 								fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
 						elmDiscontinuity.addChild(elmSecondPoint);
 					}
-					
-			        OMElement approachMethodTitle = fac.createOMElement("MethodApproach", omNs);
-			        approachMethodTitle.addChild(fac.createOMText(discontinuity.getMethodApproach().trim()));																   
-			        elmDiscontinuity.addChild(approachMethodTitle);
-			        OMElement heavisideApproachTitle = fac.createOMElement("HeavisideApproach", omNs);
-			        heavisideApproachTitle.addChild(fac.createOMText(discontinuity.getHeavisideApproach().trim()));
-			        elmDiscontinuity.addChild(heavisideApproachTitle);
+
+					OMElement approachMethodTitle = fac.createOMElement("MethodApproach", omNs);
+					approachMethodTitle.addChild(fac.createOMText(discontinuity.getMethodApproach().trim()));
+					elmDiscontinuity.addChild(approachMethodTitle);
+					OMElement heavisideApproachTitle = fac.createOMElement("HeavisideApproach", omNs);
+					heavisideApproachTitle.addChild(fac.createOMText(discontinuity.getHeavisideApproach().trim()));
+					elmDiscontinuity.addChild(heavisideApproachTitle);
 
 					// Creating elements "pathPoint"
 					allPoints = discontinuity.getAllPoints();
@@ -12605,14 +12550,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 			elmOnlyOneCrack
 					.addChild(fac.createOMText(String.valueOf(((GFemModelDiscreteCrack) model).isOnlyOneCrack())));
 			elmIsWithCrackPropagation.addChild(elmOnlyOneCrack);
-			
-		    OMElement approachMethodTitle = fac.createOMElement("EnrichmentMethod", omNs);
-		    approachMethodTitle.addChild(fac.createOMText(((GFemModelDiscreteCrack) model).getCohesiveCrackMethodApproach().trim()));
-		    elmIsWithCrackPropagation.addChild(approachMethodTitle);
 
-		    OMElement heavisideApproachTitle = fac.createOMElement("HeavisideType", omNs);
-		    heavisideApproachTitle.addChild(fac.createOMText(((GFemModelDiscreteCrack) model).getCohesiveCrackHeavisideApproach().trim()));
-		    elmIsWithCrackPropagation.addChild(heavisideApproachTitle);
+			OMElement approachMethodTitle = fac.createOMElement("EnrichmentMethod", omNs);
+			approachMethodTitle.addChild(
+					fac.createOMText(((GFemModelDiscreteCrack) model).getCohesiveCrackMethodApproach().trim()));
+			elmIsWithCrackPropagation.addChild(approachMethodTitle);
+
+			OMElement heavisideApproachTitle = fac.createOMElement("HeavisideType", omNs);
+			heavisideApproachTitle.addChild(
+					fac.createOMText(((GFemModelDiscreteCrack) model).getCohesiveCrackHeavisideApproach().trim()));
+			elmIsWithCrackPropagation.addChild(heavisideApproachTitle);
 
 			elmModel.addChild(elmIsWithCrackPropagation);
 			docOutput = root;
@@ -12676,8 +12623,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 					StringPointValues spvDofLabels = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
 					positionsOfInterest.clear();
 					for (int i = 0; i < spvDofLabels.getSize(); i++) {
-						if (!spvDofLabels.getPointValue(i).contains("DiscontinuityByGFEM")
-								|| !spvDofLabels.getPointValue(i).contains("crackGrowthByGFEM")) {
+						if (!spvDofLabels.getPointValue(i).contains("Heaviside")
+								&& !spvDofLabels.getPointValue(i).contains("CrackTipEnr")
+								&& !spvDofLabels.getPointValue(i).contains("crackGrowthByGFEM")) {
 							positionsOfInterest.add(i);
 						}
 					}
@@ -13821,6 +13769,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
 					}
 					String s = elm.getClass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
+					if (model instanceof GFemModelDiscreteCrack) {
+						s = elm.getClass().getSuperclass().getSuperclass().getSimpleName() + "." + auxElm + "."
+								+ auxShape;
+					}
 					if (model instanceof BemModel && ((BemElement) elm).isInternal()) {
 						s = elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" + "." + auxShape;
 					}
@@ -14021,6 +13973,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 							auxElm = elm.getClass().getSuperclass().getSimpleName();
 						}
 						String s = elm.getClass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
+						if (model instanceof GFemModelDiscreteCrack) {
+							s = elm.getClass().getSuperclass().getSuperclass().getSimpleName() + "." + auxElm + "."
+									+ auxShape;
+						}
 						if (model instanceof BemModel && ((BemElement) elm).isInternal()) {
 							s = elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" + "." + auxShape;
 						}
