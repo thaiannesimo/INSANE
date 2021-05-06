@@ -40,6 +40,7 @@
         <xs:element minOccurs="0" ref="ReturnMappingAlgorithm" />
         <xs:element minOccurs="0" ref="StepNumber" />
         <xs:element minOccurs="0" ref="FinalLoadFactor" />
+		<xs:element minOccurs="0" ref="ConditionNumber" />											
         <xs:element minOccurs="0" ref="ModalProblem" />
         <xs:element minOccurs="0" ref="StepStartTime" />
         <xs:element minOccurs="0" ref="StepEndTime" />
@@ -197,6 +198,7 @@
   <xs:element name="DirectionControl" type="xs:string" />
   <xs:element name="StepNumber" type="xs:integer" />
   <xs:element name="FinalLoadFactor" type="xs:double" />
+  <xs:element name="ConditionNumber" type="xs:double" />														
   <xs:element name="ReturnMappingAlgorithm" type="xs:string" />
 
   <xs:element name="ModalProblem">
@@ -1468,10 +1470,12 @@
         <xs:element minOccurs="0" ref="Y" />
         <xs:element minOccurs="0" ref="Z" />
         <xs:element minOccurs="0" ref="InitialPoint" />
+		<xs:element minOccurs="0" ref="CrackIntersectionPoint" />														 
         <xs:element minOccurs="0" ref="Lambda" />
         <xs:element minOccurs="0" ref="Q" />
         <xs:element minOccurs="0" ref="Theta" />
         <xs:element minOccurs="0" ref="AssociateFrequency" />
+		<xs:element minOccurs="1" ref="Approach" />									 
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="required" />
@@ -1482,10 +1486,12 @@
   <xs:element name="Y" type="xs:string" />
   <xs:element name="Z" type="xs:string" />
   <xs:element name="InitialPoint" type="xs:string" />
+  <xs:element name="CrackIntersectionPoint" type="xs:string" />															   
   <xs:element name="Lambda" type="xs:string" />
   <xs:element name="Q" type="xs:string" />
   <xs:element name="Theta" type="xs:string" />
   <xs:element name="AssociateFrequency" type="xs:string" />
+  <xs:element name="Approach" type="xs:string" />												 
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for DISCONTINUITY_LIST -->
@@ -1503,6 +1509,8 @@
       <xs:sequence>
         <xs:element maxOccurs="1" minOccurs="1" ref="FirstPoint" />
         <xs:element maxOccurs="1" minOccurs="1" ref="SecondPoint" />
+		<xs:element maxOccurs="1" minOccurs="1" ref="MethodApproach" />
+		<xs:element maxOccurs="1" minOccurs="1" ref="HeavisideApproach" />														 
         <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="PathPoint" />
       </xs:sequence>
@@ -1514,6 +1522,8 @@
   <xs:element name="FirstPoint" type="xs:string" />
   <xs:element name="SecondPoint" type="xs:string" />
   <xs:element name="PathPoint" type="xs:string" />
+  <xs:element name="MethodApproach" type="xs:string" />
+  <xs:element name="HeavisideApproach" type="xs:string" />									   
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->
@@ -1522,12 +1532,18 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" ref="OnlyOneCrack" />
+		<xs:element minOccurs="0" ref="crackPropagationType"/>
+		<xs:element minOccurs="0" ref="EnrichmentMethod" />
+		<xs:element minOccurs="0" ref="HeavisideType" />												
       </xs:sequence>
       <xs:attribute name="boolean" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="OnlyOneCrack" type="xs:string" />
+  <xs:element name="crackPropagationType" type="xs:string"/>
+  <xs:element name="EnrichmentMethod" type="xs:string" />  
+  <xs:element name="HeavisideType" type="xs:string" /> 													   
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for NODE_LIST -->
