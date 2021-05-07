@@ -44,8 +44,8 @@ import java.util.ListIterator;
  * that should be used in combination with (1D) PIM models based on line 
  * background cells. For boundary edges, the support domain is build using the nodes lying on 
  * the vertices of the background cell (edge) where the integration points is 
- * contained in. For interior node, in addition to the vertices of the host cell, the left vertix
- * of the left edge and the right vertix of the right edge are also added to the support domain.
+ * contained in. For interior edges, in addition to the vertices of the host cell, the left vertix
+ * of the left neighbour edge and the right vertix of the right neighbour edge are also added to the support domain.
  * Each integration point (a point inside the background cell) is a vertex of a (1D) smoothing domain 
 * @author Felipe Pereira
 * @since may 2021
@@ -82,48 +82,31 @@ public class L4_2Scheme extends SupportNodesStrategy  {
          }
          break; //Stop the loop when reach the current edge inside the edge's list
        }
-       countAux++;
+       //Search for the position of the current edge in the list of edges
+       //of the model
+       countAux++; 
        
-     }
+     }//End of the loop over the edge's list
      
      
      /*
-      * If the background cell is not a boundary cell, the three additional 
-      * nodes of the three cells that share an edge with this cell are added to the 
+      * If the background cell is not a boundary cell, the two additional 
+      * nodes of the two cells that share a node with this cell are added to the 
       * support domain. 
       */
      if (!isOuter) {
        Edge edgeLeft = new Edge();
        Edge edgeRight = new Edge();
        
-       int count1 = 0;
-       //Search for the position of the current edge in the list of edges
-       //of the model
-      for(Edge edgeAux : domainTopology.getEdgesList()){
-        if(edgeAux.getId().equals(edge.getId())) {
-          break;       
-        }    
-        count1++;
-      }
-      int count2 = 0;
-      for(Edge edgeAux : domainTopology.getEdgesList()){
-      //Getting the edge on the left of the current edge
-      if(count2 == (count1 - 1)) {
-      edgeLeft = edgeAux;      
-     }
-      if(count2 == (count1 + 1)) {
-      //Getting the edge on the right of the current edge
-      edgeRight = edgeAux;
-      break;
-     }
-      count2++;
-     }
-      
-    //Getting the left vertix of the left edge and the right vertix of the right edge and
-     //adding both to the support domain 
-     sd.addNode((MeshfreeNode) edgeLeft.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
-     sd.addNode((MeshfreeNode) edgeRight.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
-      
+       //Getting the edges on the left and on the right based
+       //on the current edge
+       edgeLeft = domainTopology.getEdgesList().get(countAux - 1);
+       edgeRight = domainTopology.getEdgesList().get(countAux + 1); 
+       
+     //Getting the left vertix of the left edge and the right vertix of the right edge and
+      //adding both to the support domain 
+      sd.addNode((MeshfreeNode) edgeLeft.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+      sd.addNode((MeshfreeNode) edgeRight.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
    }
  
      
