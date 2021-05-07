@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -63,12 +64,25 @@ public class NodalElementsCloud extends ModelDataManager {
    * Initialize.
    */
   public void init() {
+	  this.getNodeLabel();
     // computing the barycenter
 	  this.getBarycenter();
 	//finding the elements that a specific node belong
 	  this.elementCloud();	  
 	  //this.nodeCloud( );
     }
+  
+  public void getNodeLabel() {
+	  ListIterator<Node> nodesIterator = this.getModel().getNodesList().listIterator();
+	  int nodeListSize = this.getModel().getNodesList().size();
+	  ((ContinuousDiscontinuousApproach) this.getModel()).setNodeListInitialSize(nodeListSize);     	  
+	  int label = 1; 
+	  while (nodesIterator.hasNext()) {
+		  Node currentNode = nodesIterator.next();
+		  currentNode.setLabel(Integer.toString(label));
+		  label = label + 1;
+	  }
+  }
   
   public void getBarycenter() {
 	    // computing the barycenter
@@ -126,7 +140,7 @@ public class NodalElementsCloud extends ModelDataManager {
 	    		 aux = aux + referenceElementList.get(i).getLabel() + " ;";
 	    	 }
 	    	 System.out.println("Node " + referenceNodeLabel + aux);
-	    	 referenceNode.setNodeValues(Node.ELEMENTS_LIST, referenceElementList);
+	    	 referenceNode.setNodeValues(Node.ELEMENTS_CLOUD, referenceElementList);
 	    }
   }
   
@@ -135,7 +149,7 @@ public class NodalElementsCloud extends ModelDataManager {
 	 	    while (nodeList.hasNext()) {
 	    	Node referenceNode = nodeList.next();
 	    	ArrayList<ElementNode> nodeCloud = new ArrayList<ElementNode>();
-	    	ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_LIST);
+	    	ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_CLOUD);
 	    	 ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
 	    	 while (referenceElementListIterator.hasNext()) {
 	    		 Element currentElm = referenceElementListIterator.next();

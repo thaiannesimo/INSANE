@@ -195,7 +195,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
   /**
    * The key is used to set the elements list which this node belongs.
    */
-  public static final String ELEMENTS_LIST = "ELEMENTS_LIST"; //new Livia
+  public static final String ELEMENTS_CLOUD = "ELEMENTS_CLOUD"; //new Livia
   
   /**
    * The key is used to set the connected nodes to a reference node.
