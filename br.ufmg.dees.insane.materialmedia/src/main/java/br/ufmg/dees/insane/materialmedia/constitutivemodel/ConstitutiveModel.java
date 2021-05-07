@@ -752,6 +752,26 @@ public abstract class ConstitutiveModel {
         //setting the phase field filter inside the composite filter
         compositeFilter.setFilterPf(filterPhaseField);
       }
+    if ((constModel).equals("MLFOCM_SCM_FD_PS_PF_Miehe")) {
+    		//creating the constitutive model
+          cm = new UcmMlfDamageStggPhaseField();
+          ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD_PS_PF_Miehe");
+          UnifiedConstitutiveModelCompoundFilter compositeFilter = new UnifiedConstitutiveModelCompoundFilter();
+          //setting the composite filter inside the constitutive model
+          ((UnifiedCompoundConstitutiveModel) cm).setCompositeFilter(compositeFilter);
+          //creating the traditional filter
+          MlfoCmFixedScPlaneStressFilter filter = new MlfoCmFixedScPlaneStressFilter();
+        //setting the traditional filter inside the constitutive model
+          ((UnifiedConstitutiveModel) cm).setFilter(filter);
+          //creating the phase field filter
+          MieheConstitutiveModelPhaseFieldFilter filterPhaseField = new MieheConstitutiveModelPhaseFieldFilter();
+          //setting the phase field filter inside the constitutive model
+          ((UnifiedCompoundConstitutiveModel) cm).setFilterPf(filterPhaseField);
+          //setting the traditional filter inside the composite filter
+          compositeFilter.setFilter(filter);      
+          //setting the phase field filter inside the composite filter
+          compositeFilter.setFilterPf(filterPhaseField);
+        }
     
     // SLFICM: Single Loading Function Isotropic Constitutive Model
     // SLFGICM: Single Loading Function Generali Isotropic Constitutive Model
