@@ -20,4 +20,8 @@ public interface ContinuousDiscontinuousApproach {
 
 	public void setPropagationCriterion(int propagationCretirion);
 	
+	public int getNodeListInitialSize();
+
+	public void setNodeListInitialSize(int nodeListInitialSize);
+	
 }

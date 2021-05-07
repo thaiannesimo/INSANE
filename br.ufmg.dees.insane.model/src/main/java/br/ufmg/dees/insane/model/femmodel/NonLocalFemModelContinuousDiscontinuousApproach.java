@@ -43,6 +43,11 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
   private static final long serialVersionUID = 1L;
   
   /**
+   * This integer informs the initial size of the node list;
+   */
+  private int nodeListInitialSize;
+  
+  /**
    * Data manager that informs which elements belong to which nodes;
    */
   private NodalElementsCloud elementCloud;
@@ -134,6 +139,16 @@ public int getPropagationCriterion() {
 public void setPropagationCriterion(int propagationCriterion) {
 	this.propagationCriterion = propagationCriterion;
 }  
+
+public int getNodeListInitialSize() {
+	return nodeListInitialSize;
+}
+
+public void setNodeListInitialSize(int nodeListInitialSize) {
+	this.nodeListInitialSize = nodeListInitialSize;
+}  
+
+
 
 
 }
