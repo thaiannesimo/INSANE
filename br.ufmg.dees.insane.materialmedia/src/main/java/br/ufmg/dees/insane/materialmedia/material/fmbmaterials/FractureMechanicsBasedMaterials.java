@@ -43,6 +43,9 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotation
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
@@ -53,11 +56,31 @@ import java.util.ArrayList;
  * @author Samuel Silva Penna
  * @since 08/07/2008
  */
-public abstract class FractureMechanicsBasedMaterials extends Material implements Damageable {
+public abstract class FractureMechanicsBasedMaterials extends Material implements Damageable, PhaseFieldGeneralMaterial {
 
   private static final long serialVersionUID = 1L;
 
   /* The keys for the Map. */
+  
+  /**
+   * The length scale parameter.
+   */
+  public static final String LENGTH_SCALE = "LENGTH_SCALE";
+  
+  /**
+   * The energy fracture.
+   */
+  public static final String FRACTURE_ENERGY = "FRACTURE_ENERGY";
+
+  /**
+   * Energetic degradation function.
+   */
+  private EnergeticDegradationFunction g;
+  
+  /**
+   * Geometric crack function.
+   */
+  private GeometricCrackFunction alpha;
 
   /** The initial modulus of elasticity of this Material. */
   public static final String E0 = "E0";
@@ -662,4 +685,35 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
     this.shearProperties = shearProperties;
   }
 
+  /**
+   * Get Energetic Degradation Function of this phase-field material.
+   * @return The Energetic Degradation Function.
+   */
+  public EnergeticDegradationFunction getG() {
+    return g;
+  }
+
+  /**
+   * Modify Energetic Degradation Function of this phase-field material.
+   * @param g The new energetic degradation function.
+   */
+  public void setG(EnergeticDegradationFunction g) {
+    this.g = g;
+  }
+
+  /**
+   * Get Geometric Crack Function of this phase-field material.
+   * @return The geometric crack function.
+   */
+  public GeometricCrackFunction getAlpha() {
+    return alpha;
+  }
+
+  /**
+   * Modify geometric crack function of this phase-field material.
+   * @param alpha The new geometric crack function.
+   */
+  public void setAlpha(GeometricCrackFunction alpha) {
+    this.alpha = alpha;
+  }
 }
