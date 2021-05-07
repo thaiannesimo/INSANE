@@ -15054,7 +15054,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           cont += printSteps;
 
           // Writing the CSV file
-           this.writeCsvFiles();//se não quiser cvs comentar aqui
+           //this.writeCsvFiles();// comment this line to avoid the csv file written
 
         }
       } else if (solution instanceof DynamicEquilibriumPath) {
