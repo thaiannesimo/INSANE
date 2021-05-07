@@ -531,14 +531,16 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
             this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
             
             
+
             
-            
+            // ********************************************************************************************
             // Temporário, apenas para o modelo de viga simples. Fixa direção da normal à descontinuidade. 
             // Para retornar, apagar a sequencia abaixo
-            double[] vector1 = {1.0 , 0.0 , 0.0};
-            firstPrincipalDir.set(vector1);
-            this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
-            // ----------------------
+//            double[] vector1 = {1.0 , 0.0 , 0.0};
+//            firstPrincipalDir.set(vector1);
+//            this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
+            // ********************************************************************************************
+            
             
             
             

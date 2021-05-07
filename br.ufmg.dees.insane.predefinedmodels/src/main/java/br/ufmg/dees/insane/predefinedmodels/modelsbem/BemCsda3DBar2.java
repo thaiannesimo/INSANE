@@ -69,22 +69,22 @@ public class BemCsda3DBar2 extends BemModelInstance {
   private static Double lx = 1.0;
   private static Double ly = 1.0;
   private static Double lz = 1.0;
-  private static double strip = 0.20;
-  private static Double gapYt = 0.1;
-  private static Double gapYb = 0.1;
-  private static Double gapZl = 0.1;
-  private static Double gapZr = 0.1;
+  private static Double strip = 0.16;
+  private static Double gapYt = 0.005;
+  private static Double gapYb = 0.005;
+  private static Double gapZl = 0.005;
+  private static Double gapZr = 0.005;
   
-  private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.10 };
+  private static Double[] dispCtrlParameters = new Double[] { 5., 1., +0.10 };
   
   private static double[] matVonParams0 = new double[] { 2.0, +0.05 * dE};
   // ----------------------------------------------
 
-  private static int nBElemX = 2;
-  private static int nBElemY = 2;
-  private static int nBElemZ = 2;
-  private static int nCellsY = 1;
-  private static int nCellsZ = 1;
+  private static int nBElemX = 6;
+  private static int nBElemY = 6;
+  private static int nBElemZ = 6;
+  private static int nCellsY = 6;
+  private static int nCellsZ = 6;
   // ----------------------------------------------
   
   private static boolean tensionLoad = true;

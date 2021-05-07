@@ -201,26 +201,56 @@ public class CellActivatorCriteria extends CellGenerationCriteria {
     if (node.isActive() && node.getDgn() instanceof BemDegenerationForCsda) {
 
       for (BemElement be : ne) {
+        
+        if (be instanceof BemElementWithEmbeddedDiscont) {
+          
+          ArrayList<ElementNode> beFinalEdge = ((BemElementWithEmbeddedDiscont) be).getGeomIncOfDiscontFinalEdge();
+          BemNode n1 = (BemNode) beFinalEdge.get(0).getNode();
+          BemNode n2 = (BemNode) beFinalEdge.get(1).getNode();
+          
+          for (BemElement iie : inactiveCells) {
 
-        ArrayList<ElementNode> beFinalEdge = ((BemElementWithEmbeddedDiscont) be).getGeomIncOfDiscontFinalEdge();
-        BemNode n1 = (BemNode) beFinalEdge.get(0).getNode();
-        BemNode n2 = (BemNode) beFinalEdge.get(1).getNode();
+            if (iie.coincidesWithAnElementBoundaryPoint(n1) && iie.coincidesWithAnElementBoundaryPoint(n2)) {
 
-        for (BemElement iie : inactiveCells) {
+              ArrayList<ElementNode> iieInitialEdge = new ArrayList<ElementNode>();
+              iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n2)));
+              iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n1)));
+              ((BemElementWithEmbeddedDiscont) iie).setGeomIncOfDiscontInitialEdge(iieInitialEdge);
+              ((BemElementWithEmbeddedDiscont) iie).setInitDiscontPos(1.0 - ((BemElementWithEmbeddedDiscont) be).getFinalDiscontPos());
+              aiiElems.add(iie);
 
-          if (iie.coincidesWithAnElementBoundaryPoint(n1) && iie.coincidesWithAnElementBoundaryPoint(n2)) {
+            }
+          }
+        }
+          
+        if (be instanceof Bem3dCellWithEmbeddedDiscont) {
 
-            ArrayList<ElementNode> iieInitialEdge = new ArrayList<ElementNode>();
-            iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n2)));
-            iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n1)));
-            ((BemElementWithEmbeddedDiscont) iie).setGeomIncOfDiscontInitialEdge(iieInitialEdge);
-            ((BemElementWithEmbeddedDiscont) iie).setInitDiscontPos(1.0 - ((BemElementWithEmbeddedDiscont) be).getFinalDiscontPos());
-            aiiElems.add(iie);
+          ArrayList<ElementNode> beFinalEdge = ((Bem3dCellWithEmbeddedDiscont) be).getGeomIncOfDiscontFinalFace();
+          BemNode n1 = (BemNode) beFinalEdge.get(0).getNode();
+          BemNode n2 = (BemNode) beFinalEdge.get(1).getNode();
+          BemNode n3 = (BemNode) beFinalEdge.get(2).getNode();
+          BemNode n4 = (BemNode) beFinalEdge.get(3).getNode();
+
+          for (BemElement iie : inactiveCells) {
+
+            if (iie.coincidesWithAnElementBoundaryPoint(n1) && iie.coincidesWithAnElementBoundaryPoint(n2)
+                && iie.coincidesWithAnElementBoundaryPoint(n3) && iie.coincidesWithAnElementBoundaryPoint(n4)) {
+
+              ArrayList<ElementNode> iieInitialEdge = new ArrayList<ElementNode>();
+              iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n4)));
+              iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n3)));
+              iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n2)));
+              iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n1)));
+              ((Bem3dCellWithEmbeddedDiscont) iie).setGeomIncOfDiscontInitialFace(iieInitialEdge);
+              ((Bem3dCellWithEmbeddedDiscont) iie).setInitDiscontPos(0.5);
+              aiiElems.add(iie);
+
+            }
 
           }
-
+        
         }
-
+          
       }
 
     }

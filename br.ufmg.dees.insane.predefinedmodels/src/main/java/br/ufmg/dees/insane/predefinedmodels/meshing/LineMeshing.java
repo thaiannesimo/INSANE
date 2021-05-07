@@ -82,9 +82,19 @@ public abstract class LineMeshing {
 
         referenceCornerNodeToEdges(c, edges);
 
+//        if (!c.isInternal()) {
+//          n.setNodeValues(Node.RESTRAINTS, c.displacementPrescribed());
+//        }
         if (!c.isInternal()) {
           n.setNodeValues(Node.RESTRAINTS, c.displacementPrescribed());
+        } else if (c.isInternal()) {
+          BooleanPointValues aux = new BooleanPointValues();    //@ inserida condição de restrição nula em ponto interno, para
+          aux.addPointValue(false);                             //@ tentar eliminar problema na extrapolação de valores para os
+          aux.addPointValue(false);                             //@ nós geométricos em elem. constantes (10abr21)
+          aux.addPointValue(false);
+          n.setNodeValues(Node.RESTRAINTS, aux);
         }
+        
         if (c.isInternal()) {
           n.setInternal(true);
         }
