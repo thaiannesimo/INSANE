@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
-import java.io.IOException;
 import java.io.Serializable;
 import java.util.Map;
 
@@ -581,6 +580,7 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     if (this.getNumCol() != v1.getSize()) {
       throw (new MismatchedSizeException("FlameMatrix.mul(IVector) # of columns of this matrix does not match the # of rows of v1.\n"));
     }
+
     IVector aux = new IVector(this.getNumRow());
     insaneflame.FlameJni.flameGemv(this.getFlameVector(), v1.getVector(), aux.getVector(), this.getNumRow(), this.getNumCol());
     
@@ -598,7 +598,7 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     if (this.getNumCol() != m1.getNumRow()) {
       throw (new MismatchedSizeException("FlameMatrix.mul2(IMatrix) this # number of columns does not match m1's number of rows."));
     }
-    
+
     IMatrix aux = new FlameMatrix(this.getNumRow(), m1.getNumCol());
     insaneflame.FlameJni.flameGemm(this.getFlameVector(), ((FlameMatrix) m1).getFlameVector(), ((FlameMatrix) aux).getFlameVector(), this.getNumRow(), this.getNumCol(), m1.getNumCol());
     
@@ -619,7 +619,7 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     }
 
     IMatrix inverse = new FlameMatrix(this.getNumRow(), this.getNumCol());
-    int err = insaneflame.FlameJni.flameLUinv(this.getFlameVector(), ((FlameMatrix) inverse).getFlameVector(), this.getNumCol());
+    int err = insaneflame.FlameJni.flameLUinv2(this.getFlameVector(), ((FlameMatrix) inverse).getFlameVector(), this.getNumCol());
     if (err != -1) {
       throw (new SingularMatrixException(" *** Error(" + err + " in flameLUinv. Aborting! ***\n"));
     }
