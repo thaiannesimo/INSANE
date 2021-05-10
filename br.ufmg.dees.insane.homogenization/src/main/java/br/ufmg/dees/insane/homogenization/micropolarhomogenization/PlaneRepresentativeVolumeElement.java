@@ -27,7 +27,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    */
   public PlaneRepresentativeVolumeElement(FemModel fm) {
     super(fm);
-    
+
     //Setting the IVector with the macroscopic strain components
     this.getMacroscopicStrainComponents().setElement(0, 1);
     this.getMacroscopicStrainComponents().setElement(1, 1);
@@ -275,7 +275,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
       double x = n.getX();
       double y = n.getY();
       double k23 = this.getMacroscopicStrainComponents().getElement(4);
-      
+
       double u1 = k23 * - (1.0 / 2.0) * Math.pow(y, 2);
       double u2 = k23 * (x * y);
 
@@ -328,24 +328,24 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     double mu13 = 0.0;
     double mu23 = 0.0;
     double sigmaAssym12 = 0.0;
-    
+
     //Strain Energy per Unit Volume (Strain Energy Density)
     double defEnergy = 0.0;
 
     ListIterator<Element> elements = this.getFemModel().getElementsList().listIterator();
-    
+
     //Percorrendo elemento a elemento do modelo
     while (elements.hasNext()) {
 
       Element e = elements.next();
 
       AnalysisModel analysisModel = e.getAnalysisModel();
-      
+
       //Matrix containing the element's nodal coordinates matrix.
       IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 
       ListIterator<Degeneration> degenerations = e.getDegenerations().listIterator();
-      
+
       //Percorrendo as degenerações de um elemento específico
       while (degenerations.hasNext()) {
 
@@ -379,11 +379,11 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
         mu23 += (s22 * x) * jac * weight * intFactor * coeff;
 
         sigmaAssym12 += (x * y * (s22 - s11) + s12 * (y * y - x * x)) * jac * weight * intFactor * coeff;
-        
+
         double e11 = ((ParametricElement) e).getDegenerationInternalVariables(degeneration).getElement(0);
         double e22 = ((ParametricElement) e).getDegenerationInternalVariables(degeneration).getElement(1);
         double e12 = ((ParametricElement) e).getDegenerationInternalVariables(degeneration).getElement(2);
-        
+
         defEnergy += s11 * e11 + s22 * e22 + s12 * e12; 
       }
 
@@ -463,6 +463,11 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
         solution.execute();
         System.out.println("SUCCESS");
 
+        //*********************************************************************************
+        // Comment our uncomment the line below in order to generate (or not) the XML files
+        // related to the states 1 to 6
+        //*********************************************************************************
+
         //super.writeFemModelToXml(this.getFemModel(), i);
 
         for (int j = 0; j < 6; j++) {
@@ -479,11 +484,11 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
        */
 
       for (int j = 0; j < 6; j++) {
-        
+
         for (int i = 0; i < 6; i++) {
 
           double multiplier = 1.0 / (this.getMacroscopicStrainComponents().getElement(i)); 
-          
+
           constMatrix.setElement(j, i, multiplier * constMatrix.getElement(j, i));        
         }
       } 
