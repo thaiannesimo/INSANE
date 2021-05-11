@@ -124,15 +124,19 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
 //      PrincipalStress tensoesPrincipais = new PrincipalStress();
 //      tensoesPrincipais.setStress(s);
       
+      double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
+      
       StrengthCriteria criterion = this.getCriterion();
       criterion.setStress(s);
       criterion.setAnlModel(am);
-
+      criterion.setMaterialResistance(ft);
       double v = criterion.computeCriterion();
+      double materialResistance = criterion.materialResistanceCalc();
       
-      double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
+      //colocar método de cálculo do angulo na classe mãe
+      //cv.put("PrincipalDirection", criterion.principalDirection() );
 
-      if (v > ft) {
+      if (v > materialResistance) {
         cv.put(BrittleCrackConstModel.IS_CRACK, true);
       }
 

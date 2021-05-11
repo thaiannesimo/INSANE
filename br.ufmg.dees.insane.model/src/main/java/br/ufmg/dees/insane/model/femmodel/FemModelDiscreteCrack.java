@@ -71,6 +71,7 @@ public class FemModelDiscreteCrack extends FemModel {
           if (elmNode.getNode() == node) {
             PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
             isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(BrittleCrackConstModel.IS_CRACK);
+                     
             
             boolean isRestricted = false;
             for (int m = 0; m < node.getNumberOfDegreesOfFreedom(); m++) {
@@ -81,6 +82,9 @@ public class FemModelDiscreteCrack extends FemModel {
 
             if (isCrack && !isRestricted && nodalCloud.size() > 1 && (!node.nodeValuesContainsKey("Duplicated"))) {
               crackNodes.add(node);
+              //double alfa = (double) dg.getRepresentation().getConstitutiveVariables().get("PrincipalDirection");
+              //node.getNodeValues().put("PrincipalDirection", alfa);
+              
             }
             
             break;
@@ -139,6 +143,13 @@ public class FemModelDiscreteCrack extends FemModel {
         cx = cx / incidence.size();
         cy = cy / incidence.size();
         cz = cz / incidence.size();
+        
+        double alfa = (double) node.getNodeValues().get("PrincipalDirection");
+        //double cx_rot= cx*Math.cos(alfa) - cy*Math.sin(alfa);
+        //double cy_rot= cx *Math.sin(alfa) + cy*Math.cos(alfa);
+        
+        //double coordX_node = node.getX()*Math.cos(alfa) - node.getY()*Math.sin(alfa);
+        //double coordY_node = node.getX() *Math.sin(alfa) + node.getY()*Math.cos(alfa);
 
         if (cx > node.getX()) {
           element.setNewNode(newElmnode, index);

@@ -125,6 +125,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiC
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSimoJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfoCmNonLocalSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.stregthcriteria.PrincipalStress;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.stregthcriteria.RankineCriterion;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.stregthcriteria.TrescaCriterion;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.stregthcriteria.VonMisesCriterion;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.EquivalentStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.JuVdEquivStrain;
@@ -481,7 +483,16 @@ public abstract class ConstitutiveModel {
       ((BrittleCrackConstModel)cm).setLabel("BrittleCrackConstModel_VonMises");
       ((BrittleCrackConstModel)cm).setCriterion(new VonMisesCriterion());
     }
-    
+    if (constModel.equals("BrittleCrackConstModel_Tresca")) {
+      cm = new BrittleCrackConstModel();
+      ((BrittleCrackConstModel)cm).setLabel("BrittleCrackConstModel_Tresca");
+      ((BrittleCrackConstModel)cm).setCriterion(new TrescaCriterion());
+    }
+    if (constModel.equals("BrittleCrackConstModel_Rankine")) {
+      cm = new BrittleCrackConstModel();
+      ((BrittleCrackConstModel)cm).setLabel("BrittleCrackConstModel_Rankine");
+      ((BrittleCrackConstModel)cm).setCriterion(new RankineCriterion());
+    }
     if (LinearHeatTransferConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new LinearHeatTransferConstitutiveModel();
     }

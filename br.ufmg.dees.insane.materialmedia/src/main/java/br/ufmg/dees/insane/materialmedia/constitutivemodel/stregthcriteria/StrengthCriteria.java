@@ -7,9 +7,16 @@ public abstract class StrengthCriteria {
   
   private AnalysisModel anlModel;
   private IVector stress;
+  private double materialResistance;
   
   
+
+
   public abstract double computeCriterion();
+  
+  public abstract double materialResistanceCalc();
+  
+  public abstract double principalDirection();
 
 
   public AnalysisModel getAnlModel() {
@@ -31,5 +38,12 @@ public abstract class StrengthCriteria {
     this.stress = stress;
   }
   
+  public double getMaterialResistance() {
+    return materialResistance;
+  }
+
+  public void setMaterialResistance(double materialResistance) {
+    this.materialResistance = materialResistance;
+  }
   
 }
