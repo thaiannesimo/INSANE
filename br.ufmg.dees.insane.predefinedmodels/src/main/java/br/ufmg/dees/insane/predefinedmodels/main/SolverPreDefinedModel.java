@@ -57,11 +57,11 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SURFACE_CRACK_1;      // **
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING3;      // **
   private static MethodSelector method = MethodSelector.AUTO;
 
-  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;      // implicit
-  private static int threadsToAssembly = 8;  //@ default = 8
+  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;      // **
+  private static int threadsToAssembly = 4;  //@ default = 8
 
   private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // **
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
