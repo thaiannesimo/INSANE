@@ -1,15 +1,12 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.ConstrainedDelaunay;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
-import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -21,6 +18,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.map.IHashMap;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -47,14 +45,14 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
 //    this.setModel(model);
     this.newNodesList = new ArrayList<>();
     this.edgesSplitedList = new ArrayList<>();
-    this.edgeBoundary = new IHashMap<>();
+//    this.edgeBoundary = new IHashMap<>();
   }
   
   public CoupledMeshfreeFemRefinement() {
     super();
     this.newNodesList = new ArrayList<>();
     this.edgesSplitedList = new ArrayList<>();
-    this.edgeBoundary = new IHashMap<>();
+//    this.edgeBoundary = new IHashMap<>();
   }
   
   
@@ -68,31 +66,15 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
     // list of all faces of the domain topology number "key"
     List<Face> completeFaceList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(key).getFacesList();
     
-    //IHashMap<String, LinkedList<Edge>> edgeBoundaryLists = (IHashMap<String, LinkedList<Edge>>) ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getValues().get(CoupledSmoothedPimMeshfreeFemModel.EDGE_BOUNDARY);
-    //LinkedList<Edge> edgeBoundaryList = edgeBoundaryLists.get(key);
-    
-//    // find boundary of the meshfree region
-//    LinkedList<Edge> edgeBoundaryList = new LinkedList<>();
-//    for (Face face : completeFaceList) {
-//      this.findEdgeBoundaryMeshfreeRegion(face, edgeBoundaryList);
-//    }
-    
     // split the edges of the boundary list
     LinkedList<Edge> edgeBoundaryList = this.getEdgeBoundary().get(key);
     if (!edgesSplitedList.isEmpty()) {
       this.editEdgeBoundaryList(edgeBoundaryList, edgesSplitedList);
     }
 
-//    // update the edge boundary
-//    this.getEdgeBoundary().get(key).clear();
-//    this.getEdgeBoundary().get(key).addAll(edgeBoundaryList);
-    
     // create a new halfedge data structure
     this.createNewHalfEdgeDataStructure(completeFaceList, Integer.valueOf(key), edgeBoundaryList);
         
-//    // verify if the boundary is the same before the new halfedge
-//    this.verifyBoundaryRegion(key, edgeBoundaryList);
-    
     // create and add the new nodes in the model
     this.createAndAddNewNodesToModel(newVerticesList);
     
@@ -105,23 +87,13 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
   public void addVerticesMeshfreeRegion(List<Face> faceList, String key) {
     int auxId = this.getModel().getNodesList().size() + 1;
     IHashMap<String, LinkedList<Edge>> edgeBoundaryLists = this.getEdgeBoundary();
-//    IHashMap<String, LinkedList<Edge>> edgeBoundaryLists = (IHashMap<String, LinkedList<Edge>>) ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getValues().get(CoupledSmoothedPimMeshfreeFemModel.EDGE_BOUNDARY);
     LinkedList<Edge> edgeBoundaryList = edgeBoundaryLists.get(key);
     Set<Edge> edgeList = new HashSet<>();
-//    Edge edge = null;
     Set<Vertex> vertexList = new HashSet<Vertex>();
-    if (faceList.size() > 3) {
+//    if (faceList.size() > 3) {
       for (Face face : faceList) {
-        boolean auxRefine = false;
-        for (Vertex v : face.getVertices()) {
-          if (v.getValue("VERTEX_REFINED") == null) {
-            auxRefine = true;
-          }
-        }
-        
         boolean isOuter = false;
         boolean isTransition = false;
-        if (auxRefine) {
           Iterator<Loop> loopList = face.getLoopList().iterator();
           while (loopList.hasNext() && !isOuter && !isTransition) {
             Loop loop = (Loop) loopList.next();
@@ -139,69 +111,30 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
               }
             }
           }
-        }
-//        if (auxRefine) {
-//          Iterator<Loop> loopList = face.getLoopList().iterator();
-//          while (loopList.hasNext() && !isOuter && !isTransition) {
-//            Loop loop = (Loop) loopList.next();
-//            Iterator<HalfEdge> halfEdgeList = loop.getHalfEdgeList().iterator();
-//            while (halfEdgeList.hasNext() && !isOuter && !isTransition) {
-//              HalfEdge halfEdge = (HalfEdge) halfEdgeList.next();
-//              Edge e = halfEdge.getEdge();
-//              e.setOuterEdge(false);
-//              e.setTransitionEdge(false);
-//              Iterator<Edge> edgeBoundaryListIterator = edgeBoundaryList.iterator();
-//              while (edgeBoundaryListIterator.hasNext() && !isOuter && !isTransition) {
-//                Edge edgeBoundary = (Edge) edgeBoundaryListIterator.next();
-//                if (e.isSimilarTo(edgeBoundary)) {
-//                  if (edgeBoundary.isOuterEdge()) {
-//                    isOuter = true;
-//                    e.setOuterEdge(true);
-//                    edge = e;
-//                    edgeList.add(e);
-//                  } else if (edgeBoundary.isTransitionEdge()) {
-//                    isTransition = true;
-//                    e.setTransitionEdge(true);
-//                  }
-//                }
-//              }
-//            }
-//          }
-//
-//        }
-
-        if (!isOuter && !isTransition && auxRefine) {
-          face.setIValue("VERTEX_CENTROID", this.addVertexToCentroidOfFace(face, String.valueOf(auxId)));
+        if (!isOuter && !isTransition) {
+          face.setIValue(VERTEX_CENTROID, this.addVertexToCentroidOfFace(face, String.valueOf(auxId)));
           auxId ++;
           for (Vertex v : face.getVertices()) {
             vertexList.add(v);
           }
-          vertexList.add((Vertex) face.getIValue("VERTEX_CENTROID"));
+          vertexList.add((Vertex) face.getIValue(VERTEX_CENTROID));
         }
-//        else if (isOuter && auxRefine) {
-//          face.setIValue("VERTEX_MID_POINT", this.addVertexToMidPointOfEdge(edge, String.valueOf(auxId)));
-//          this.edgesSplitedList.add(edge);
-//          auxId ++;
-//          for (Vertex v : face.getVertices()) {
-//            vertexList.add(v);
-//          }
-//          vertexList.add((Vertex) face.getIValue("VERTEX_MID_POINT"));
-//        }
       }
     
       // add new vertex on the edge
       if (edgeList.size() > 0) {
-        List<Face> newFaceList =  this.addVertexToMidPointOfEdge(vertexList, edgeList, edgeBoundaryList, key, auxId);
+//        List<Face> newFaceList =  this.addVertexToMidPointOfEdge(vertexList, edgeList, edgeBoundaryList, key, auxId);
+        List<Face> newFaceList =  this.addVertexToMidPointOfEdge(vertexList, edgeBoundaryList, key, auxId);
         
         // add new faces due to split boundary domain
         if (newFaceList.size() > 0) {
           this.updateFaceList(faceList, newFaceList);   
         }
       }
-    }
+//    }
     
     for (Vertex vertex : vertexList) {
-      vertex.getValues().put("VERTEX_REFINED", true);
+      vertex.getValues().put(VERTEX_REFINED, true);
     }
     
   }
@@ -227,10 +160,10 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
       }
       
       // add to vertex list the vertex created from the integration point conversion
-      if (f.getIValue("VERTEX_CENTROID") != null) {
-        vertexList.add((Vertex) f.getIValue("VERTEX_CENTROID"));
-      } else if (f.getIValue("VERTEX_MID_POINT") != null) {
-        vertexList.add((Vertex) f.getIValue("VERTEX_MID_POINT"));
+      if (f.getIValue(VERTEX_CENTROID) != null) {
+        vertexList.add((Vertex) f.getIValue(VERTEX_CENTROID));
+      } else if (f.getIValue(VERTEX_MID_POINT) != null) {
+        vertexList.add((Vertex) f.getIValue(VERTEX_MID_POINT));
       }
       
       replacedFaceList.add(f);
@@ -267,39 +200,159 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
     return vertex;
   }
 
-  public List<Face> addVertexToMidPointOfEdge(Set<Vertex> vertexList, Set<Edge> edgeList, LinkedList<Edge> edgeBoundaryList, String key, int auxId) {
+  public List<Face> addVertexToMidPointOfEdge(Set<Vertex> vertexList, LinkedList<Edge> edgeBoundaryList, String key, int auxId) {
+    List<Edge> updatedRefineEdgeList = new ArrayList<>();
+    
     HalfEdgeDataStructure heds = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key));
-    this.updateEdgeList(edgeList, edgeBoundaryList, heds);
-    List<Face> fList = new ArrayList<>();
-    for (Edge edge : edgeList) {
-      // this face list must contain only one face, because the edge is a domain boundary
-      List<Face> faceList = heds.getFaces(edge);
-      if (faceList.size() == 1) {
-        for (Face face : faceList) {
-          List<Vertex> vList = new ArrayList<>();
-          vList.add(edge.getVStart());
-          vList.add(edge.getVEnd());
-          face.setIValue("VERTEX_MID_POINT", this.addVertexToMidPointOfEdge(edge, String.valueOf(auxId)));
-          face.setIValue("VERTEX_END_POINTS", vList);
-          fList.add(face);
-          this.edgesSplitedList.add(edge);
-          auxId ++;
-          for (Vertex v : face.getVertices()) {
-            vertexList.add(v);
+    List<Edge> edgeList = heds.getEdgesList();
+    
+    for (Edge edgeBoundary : edgeBoundaryList) {
+      if (edgeBoundary.isOuterEdge()) {
+        boolean aux = true;
+        Iterator<Edge> edgeListIterator = edgeList.iterator();
+        while (edgeListIterator.hasNext() && aux) {
+          Edge edge = (Edge) edgeListIterator.next();
+          if (edgeBoundary.isSimilarTo(edge)) {
+            updatedRefineEdgeList.add(edgeBoundary);
+            aux = false;
           }
-          vertexList.add((Vertex) face.getIValue("VERTEX_MID_POINT"));
+        }
+      }
+    }
+
+    List<Face> fList = new ArrayList<>();
+    for (Edge edge : updatedRefineEdgeList) {
+      
+      // verify if both nodes of edge has boundary conditions
+      Vertex vStart = edge.getVStart();
+      Vertex vEnd = edge.getVEnd();
+      
+      Node nStart = this.getModel().getNode(vStart.getId());
+      Node nEnd = this.getModel().getNode(vEnd.getId());
+      
+      PointValues nSRest = nStart.getNodeValues(Node.RESTRAINTS);
+      PointValues nERest = nEnd.getNodeValues(Node.RESTRAINTS);
+      
+      boolean nodeRestraint = false;
+      if (nSRest != null && nERest != null) {
+        boolean auxStart = false;
+        List<Boolean> nSStatus = nSRest.getBooleanPointValue();
+        List<Boolean> nEStatus = nERest.getBooleanPointValue();
+        for (Boolean sStatus : nSStatus) {
+          if (sStatus) {
+            auxStart = true;
+            vStart.getValues().put(VERTEX_REFINED, true);
+          }
+        }
+        if (auxStart) {
+          for (Boolean eStatus : nEStatus) {
+            if (eStatus) {
+              nodeRestraint = true;
+              vEnd.getValues().put(VERTEX_REFINED, true);
+            }
+          }
+        }
+      }
+      
+      // this face list must contain only one face, because the edge is a domain boundary
+      if (!nodeRestraint) {
+        List<Face> faceList = heds.getFaces(edge);
+        if (faceList.size() == 1) {
+          boolean aux = false;
+          for (Face face : faceList) {
+            Iterator<Vertex> vertexListIterator = face.getVertices().iterator();
+            while (vertexListIterator.hasNext() && !aux) {
+              Vertex vertex = (Vertex) vertexListIterator.next();
+              if ((Boolean) vertex.getValue(VERTEX_REFINED) == null) {
+                aux = true;
+              }
+            }
+            
+            if (aux) {
+              List<Vertex> vList = new ArrayList<>();
+              vList.add(edge.getVStart());
+              vList.add(edge.getVEnd());
+              face.setIValue(VERTEX_MID_POINT, this.addVertexToMidPointOfEdge(edge, String.valueOf(auxId)));
+              face.setIValue(VERTEX_END_POINTS, vList);
+              fList.add(face);
+              this.edgesSplitedList.add(edge);
+              auxId ++;
+              for (Vertex v : face.getVertices()) {
+                vertexList.add(v);
+              }
+              vertexList.add((Vertex) face.getIValue(VERTEX_MID_POINT));
+            }
+          }
         }
       }
     }
     return fList;
   }
   
-  private void updateEdgeList(Set<Edge> edgeList, LinkedList<Edge> edgeBoundaryList, HalfEdgeDataStructure heds) {
-    List<Edge> outerDomainEdgeList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getOuterDomainEdgeBoundaryList();
-    
-    
-    
-    edgeList.addAll(outerDomainEdgeList);
+//  public List<Face> addVertexToMidPointOfEdge(Set<Vertex> vertexList, Set<Edge> edgeList, LinkedList<Edge> edgeBoundaryList, String key, int auxId) {
+//    HalfEdgeDataStructure heds = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key));
+//    this.updateEdgeList(edgeList, edgeBoundaryList, heds);
+//    List<Face> fList = new ArrayList<>();
+//    for (Edge edge : edgeList) {
+//      
+//      // verify if both nodes of edge has boundary conditions
+//      Node nStart = this.getModel().getNode(edge.getVStart().getId());
+//      Node nEnd = this.getModel().getNode(edge.getVEnd().getId());
+//      
+//      PointValues nSRest = nStart.getNodeValues(Node.RESTRAINTS);
+//      PointValues nERest = nEnd.getNodeValues(Node.RESTRAINTS);
+//      
+//      boolean nodeRestraint = false;
+//      if (nSRest != null && nERest != null) {
+//        boolean auxStart = false;
+//        List<Boolean> nSStatus = nSRest.getBooleanPointValue();
+//        List<Boolean> nEStatus = nERest.getBooleanPointValue();
+//        for (Boolean sStatus : nSStatus) {
+//          if (sStatus) {
+//            auxStart = true;
+//          }
+//        }
+//        if (auxStart) {
+//          for (Boolean eStatus : nEStatus) {
+//            if (eStatus) {
+//              nodeRestraint = true;
+//            }
+//          }
+//        }
+//      }
+//      
+//      // this face list must contain only one face, because the edge is a domain boundary
+//      if (!nodeRestraint) {
+//        List<Face> faceList = heds.getFaces(edge);
+//        if (faceList.size() == 1) {
+//          for (Face face : faceList) {
+//            List<Vertex> vList = new ArrayList<>();
+//            vList.add(edge.getVStart());
+//            vList.add(edge.getVEnd());
+//            face.setIValue(CoupledMeshfreeFemDataManager.VERTEX_MID_POINT, this.addVertexToMidPointOfEdge(edge, String.valueOf(auxId)));
+//            face.setIValue(CoupledMeshfreeFemDataManager.VERTEX_END_POINTS, vList);
+//            fList.add(face);
+//            this.edgesSplitedList.add(edge);
+//            auxId ++;
+//            for (Vertex v : face.getVertices()) {
+//              vertexList.add(v);
+//            }
+//            vertexList.add((Vertex) face.getIValue(CoupledMeshfreeFemDataManager.VERTEX_MID_POINT));
+//          }
+//        }
+//      }
+//    }
+//    return fList;
+//  }
+  
+  
+  
+//  private void updateEdgeList(Set<Edge> edgeList, LinkedList<Edge> edgeBoundaryList, HalfEdgeDataStructure heds) {
+//    List<Edge> outerDomainEdgeList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getOuterDomainEdgeBoundaryList();
+//    
+//    
+//    
+//    edgeList.addAll(outerDomainEdgeList);
     
 //    Set<Edge> aux = new HashSet<>();
 //    for (Edge edge : edgeList) {
@@ -321,7 +374,7 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
 //      }
 //    }
 //    edgeList.addAll(aux);
-  }
+//  }
   
   public Vertex addVertexToMidPointOfEdge(Edge edge) {
     return edge.getMidPoint();
@@ -331,7 +384,7 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
     Vertex vertex = edge.getMidPoint(); 
     vertex.setId(id);
     this.newVerticesList.add(vertex);
-    edge.setValue("VERTEX_MID_POINT", vertex);
+    edge.setValue(VERTEX_MID_POINT, vertex);
     return vertex;
   }
 
@@ -404,7 +457,7 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
         while (edgeBoundaryListIterator.hasNext() && !aux) {
           Edge edgeBoundary = (Edge) edgeBoundaryListIterator.next();
           if (edge.isSimilarTo(edgeBoundary)) {
-            Vertex vertex = (Vertex) edgeBoundary.getValue("VERTEX_MID_POINT");
+            Vertex vertex = (Vertex) edgeBoundary.getValue(VERTEX_MID_POINT);
             Vertex vStart = edgeBoundary.getVStart();
             Vertex vEnd = edgeBoundary.getVEnd();
             Edge edgeA = new Edge(vStart.getId() + "-" + vertex.getId(), vStart, vertex);

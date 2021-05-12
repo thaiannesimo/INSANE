@@ -21,7 +21,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 
-public class CoupledMeshfreeFemDataManager extends ModelDataManager {
+public abstract class CoupledMeshfreeFemDataManager extends ModelDataManager {
 
   // attributes for CoupledMeshfreeFemModification
   protected HalfEdgeDataStructure boundaryHE;
@@ -29,12 +29,17 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   protected IHashMap<String, Node> newNodesList;
   protected HashSet<Element> complementaryList = new HashSet<Element>();
   protected double angle = 120.0;
-  protected IHashMap<String, LinkedList<Edge>> edgeBoundary;
-  
+  protected static IHashMap<String, LinkedList<Edge>> edgeBoundary = new IHashMap<>();
   // attributes for CoupledMeshfreeFemRefinement  
 //  protected List<Node> newNodesList;
   protected List<Vertex> newVerticesList;
   protected List<Edge> edgesSplitedList;
+  
+  public static final String VERTEX_CENTROID = "VERTEX_CENTROID";
+  public static final String VERTEX_MID_POINT = "VERTEX_MID_POINT";
+  public static final String VERTEX_END_POINTS = "VERTEX_END_POINTS";
+  public static final String VERTEX_REFINED = "VERTEX_REFINED";
+  
   
   public CoupledMeshfreeFemDataManager(Model model) {
     this.setModel(model);
@@ -128,7 +133,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   /**
    * This method is responsible to create the integration domains.
    */
-  protected void createIntegrationDomains(Integer key) {
+  public void createIntegrationDomains(Integer key) {
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().setDomainDataStructure(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key)));
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().setModel(((CoupledSmoothedPimMeshfreeFemModel) this.getModel()));
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().generateIntegrationDomains();
@@ -138,8 +143,8 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
     return edgeBoundary;
   }
 
-  public void setEdgeBoundary(IHashMap<String, LinkedList<Edge>> edgeBoundary) {
-    this.edgeBoundary = edgeBoundary;
-  }
+//  public void setEdgeBoundary(IHashMap<String, LinkedList<Edge>> edgeBoundary) {
+//    this.edgeBoundary = edgeBoundary;
+//  }
   
 }

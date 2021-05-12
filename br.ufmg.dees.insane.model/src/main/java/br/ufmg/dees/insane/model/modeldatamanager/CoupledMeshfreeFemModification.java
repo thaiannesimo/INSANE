@@ -77,7 +77,7 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     super();
     this.regions = new IHashMap<Integer, ArrayList<Face>>();
     this.newNodesList = new IHashMap<String, Node>();
-    this.edgeBoundary = new IHashMap<>();
+//    this.edgeBoundary = new IHashMap<>();
   }
   
   public CoupledMeshfreeFemModification(Model model) {
@@ -85,7 +85,7 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     this.setModel(model);
     this.regions = new IHashMap<Integer, ArrayList<Face>>();
     this.newNodesList = new IHashMap<String, Node>();
-    this.edgeBoundary = new IHashMap<>();
+//    this.edgeBoundary = new IHashMap<>();
   }
   
   /**
@@ -107,7 +107,7 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     this.determineRegions(elem);
     
     // set the meshfree regions
-    this.edgeBoundary.clear();
+    CoupledMeshfreeFemDataManager.edgeBoundary.clear();
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().clear();
     for (int i = 1; i <= this.regions.size(); i++) {
       ArrayList<Face> faceList = (ArrayList<Face>) this.regions.get(i); 
@@ -437,7 +437,8 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
    */
   private HashSet<Face> getCommonFace(Vertex pointA, Edge edgeAB, Edge edgeAC) {
     HashSet<Face> commonFaces = new HashSet<>();
-    ArrayList<String> aFacesId = pointA.getFacesId();
+//    ArrayList<String> aFacesId = pointA.getFacesId();
+    ArrayList<String> aFacesId = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getVertex(pointA.getId()).getFacesId();
     for (String faceId : aFacesId) {
       Face face = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getFemHeds().getFace(faceId);
       if (face != null) {
@@ -479,8 +480,8 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
       }
       
       // verify if exist vertex inside the face and add it to the list of vertex
-      if (f.getIValue("VERTEX_CENTROID") != null) {
-        vertexList.add((Vertex) f.getIValue("VERTEX_CENTROID"));
+      if (f.getIValue(CoupledMeshfreeFemDataManager.VERTEX_CENTROID) != null) {
+        vertexList.add((Vertex) f.getIValue(CoupledMeshfreeFemDataManager.VERTEX_CENTROID));
       }
       
 //     this.updateVertexListWithNewNodes(vertexList, f.getId());
@@ -492,7 +493,7 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     // sort the edges boundary in the counter clockwise order
     LinkedList<Vertex> vl = this.sortTheVerticesCounterClockwise(edgeBoundaryList);
     
-    this.edgeBoundary.put(String.valueOf(key), edgeBoundaryList);
+    CoupledMeshfreeFemDataManager.edgeBoundary.put(String.valueOf(key), edgeBoundaryList);
     
     // create the meshfree heds
     int numFaces = 0;
@@ -538,7 +539,7 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     
     Vertex vertex = new Vertex(node.getLabel(), node.getPoint());
     vertex.setValue(MeshfreeModel.NODE, node); 
-    f.setIValue("VERTEX_CENTROID", vertex);     
+    f.setIValue(CoupledMeshfreeFemDataManager.VERTEX_CENTROID, vertex);     
     
     ((MeshfreeNode) node).setVertex(vertex);
     
@@ -709,9 +710,9 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     this.newNodesList = newNodesList;
   }
 
-  public IHashMap<String, LinkedList<Edge>> getEdgeBoundary() {
-    return edgeBoundary;
-  }
+//  public IHashMap<String, LinkedList<Edge>> getEdgeBoundary() {
+//    return edgeBoundary;
+//  }
   
   
 }

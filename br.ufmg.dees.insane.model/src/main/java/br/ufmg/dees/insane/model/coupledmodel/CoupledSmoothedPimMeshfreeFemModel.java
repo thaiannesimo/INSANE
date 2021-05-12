@@ -50,7 +50,6 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
-import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemModification;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemRefinement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -68,6 +67,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Set;
+
+import CGAL.Polygon_mesh_processing.Halfedge_pair;
 
 /**
  * This class represent a coupled model that use a SPIM family.
@@ -102,7 +103,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   // This parameters can be tranformed to user parameters
   private int numberOfRefinements = 0;  
   private int maxNumberOfRefinements = 100;
-  private double scale = 2.0; // increase the area used to replace the elements for meshfree region 
+  private double scale = 2.0; // increase the area used to replace the elements for meshfree region
+  private double factorCriticalValue = 1.00; //
   private int numberOfMonomials = 3; // number of monomials used to extrapolate the values using the least square method
     
   private ArrayList<Double> strainEnergyList;
@@ -286,6 +288,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         this.updateMeshfreeNodesList();
         
         // update outer domain edges boundary list
+        this.outerDomainEdgeBoundaryList.clear();
         this.updateMeshfreeBoundaryRegions(this.coupledMeshfreeFemModification.getEdgeBoundary());
         
         // clear the fem element list substituted by meshfree.
@@ -294,52 +297,84 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       
       // this code is responsible to perform the refinement process.
       else if (this.getDomainTopologies().size() > 0 && this.numberOfRefinements < maxNumberOfRefinements) {
-        // auxiliary
-        boolean wasRefined = false;
-        
+//        // auxiliary
+//        boolean wasRefined = false;
+
         // scrolls through the list of topological domains.
+        IHashMap<String, List<Face>> faceMap = new IHashMap<String, List<Face>>();
         Set<String> keyList = this.getDomainTopologies().keySet();
         Iterator<String> keyListIterator = keyList.iterator();
         while (keyListIterator.hasNext()) {
           String key = (String) keyListIterator.next();
-
-          // find the faces (background cells) that meet the requirements for refinement. 
-          List<Face> facesList = this.findCriticalFaces(this.getDomainTopologies().get(key).getFacesList());
-
-          if (!facesList.isEmpty()) {
-            // auxiliary to perform the refinement.
-            this.refined = true;
-            wasRefined = true;
-
-            // number of refinements realized.
-            this.numberOfRefinements++;
-            
-            // update extrapolate nodes list
-            this.updateExtrapolateNodesList(this.meshfreeNodesList);        
-            
-            // extrapolate the internal variables to nodes
-            this.extrapolateInternalVariablesToNodesByLeastSquares(this.extrapolateNodesList);
-            
-            // clear the meshfree model information.
-            this.getIntegrationDomains().clear();
-            this.getIntegrationCellsVertices().clear();
-
-            // set the edge boundary in the CoupledMeshfreeFemRefinement
-            this.coupledMeshfreeFemRefinement.setEdgeBoundary(this.coupledMeshfreeFemModification.getEdgeBoundary());
-            
-            System.out.println("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
-            System.out.println("Refinamento n.o: " + (this.numberOfRefinements + 1));
-            System.out.println("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
-            
-            // refine the faces (background cells) of the model
-            this.coupledMeshfreeFemRefinement.refineModelByListOfFaces(facesList, key);
-
-            // set the state and internal variables to new nodes
-            this.setStateAndInternalVariableToNewNodes(facesList);                        
+          
+          // find the faces (background cells) that meet the requirements for refinement
+          List<Face> faceList = this.findCriticalFaces(this.getDomainTopologies().get(key).getFacesList());
+          
+          // remove from the list the faces that was refined
+          this.updateFaceList(faceList);
+          
+          // add the face list to the map
+          if (!faceList.isEmpty()) {
+            faceMap.put(key, faceList);
           }
         }
         
-        if (wasRefined) {
+        if (!faceMap.isEmpty()) {
+          
+          // update extrapolate nodes list
+          this.updateExtrapolateNodesList(this.meshfreeNodesList);        
+          
+          // extrapolate the internal variables to nodes
+          this.extrapolateInternalVariablesToNodesByLeastSquares(this.extrapolateNodesList);
+          
+          this.getIntegrationDomains().clear();
+          this.getIntegrationCellsVertices().clear();
+
+          // scrolls through the face map
+          Set<String> keyFaceMap = faceMap.keySet();
+          
+          // recreates unrefined meshfree domains 
+          if (faceMap.size() != this.getDomainTopologies().size()) {
+            Set<String> keyDomainTopologies = this.getDomainTopologies().keySet();
+            for (String key : keyDomainTopologies) {
+              for (String keyFaceList : keyFaceMap) {
+                if (!key.equals(keyFaceList)) {
+                  this.coupledMeshfreeFemRefinement.createIntegrationDomains(Integer.valueOf(key));
+                }
+              }
+            }
+          }
+          
+          Iterator<String> keyFaceMapIterator = keyFaceMap.iterator();
+          while (keyFaceMapIterator.hasNext()) {
+            String key = (String) keyFaceMapIterator.next();
+            List<Face> faceList = faceMap.get(key);
+            if (!faceList.isEmpty()) {
+              // auxiliary to perform the refinement
+              this.refined = true;
+//              wasRefined = true;
+  
+              // number of refinements realized
+              this.numberOfRefinements++;
+  
+//              // set the edge boundary in the CoupledMeshfreeFemRefinement
+//              this.coupledMeshfreeFemRefinement.setEdgeBoundary(this.coupledMeshfreeFemModification.getEdgeBoundary());
+              
+              // refine the faces (background cells) of the model
+              this.coupledMeshfreeFemRefinement.refineModelByListOfFaces(faceList, key);
+
+              System.out.println("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
+              System.out.println("Refinamento n.o: " + (this.numberOfRefinements));
+              System.out.println("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
+              
+              // set the state and internal variables to new nodes
+              this.setStateAndInternalVariableToNewNodes(faceList);                        
+            }
+          }
+
+          
+//        }
+//        if (wasRefined) {
           // initializes the integration domains
           this.initIntegrationDomains();
           
@@ -349,9 +384,6 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           // evaluates the shape functions at each integration points.
           this.computeShapeFunctions();
             
-  //          // set the state and internal variables to new nodes
-  //          this.setStateAndInternalVariableToNewNodes(facesList);                        
-            
           // set the internal variables to meshfree domain
           this.setInternalVariablesToMeshfreeDomains();
           
@@ -359,8 +391,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           this.updateRecurrenceNumber();
           
           // update outer domain edges boundary list
+          this.outerDomainEdgeBoundaryList.clear();
           this.updateMeshfreeBoundaryRegions(this.coupledMeshfreeFemRefinement.getEdgeBoundary());
-          this.coupledMeshfreeFemModification.setEdgeBoundary(this.coupledMeshfreeFemRefinement.getEdgeBoundary());        
           
           // update the meshfree nodes list
           this.updateMeshfreeNodesList();
@@ -420,7 +452,6 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   public void setRefined(boolean refined) {
     this.detectedLocalization = refined;
   }
-
 
 //  public int getNumberOfElementsChanged() {
 //    return numberOfElementsChanged;
@@ -593,15 +624,15 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
                          - (coord.getElement(2, 0) - coord.getElement(0, 0)) * (coord.getElement(1, 1) - coord.getElement(0, 1)));
       double radius = Math.sqrt(area) * this.scale;
 
-      List<IPoint3d> region = new ArrayList<IPoint3d>();
       IPoint3d centerPoint = element.getDegenerations().get(0).getRepresentation().getCartesianCoords();
-      double angle = 0;
-      for (int i = 0; i < 18; i++) {
-        double x = centerPoint.getX() + radius * Math.cos(angle);
-        double y = centerPoint.getY() + radius * Math.sin(angle);
-        region.add(new IPoint3d(x, y));
-        angle = angle + (20 * Math.PI / 180);
-      }
+//      List<IPoint3d> region = new ArrayList<IPoint3d>();
+//      double angle = 0;
+//      for (int i = 0; i < 18; i++) {
+//        double x = centerPoint.getX() + radius * Math.cos(angle);
+//        double y = centerPoint.getY() + radius * Math.sin(angle);
+//        region.add(new IPoint3d(x, y));
+//        angle = angle + (20 * Math.PI / 180);
+//      }
       
       Iterator<Element> eListIterator = this.getElementsList().iterator();
       while (eListIterator.hasNext()) {
@@ -609,7 +640,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         Element elem = (Element) eListIterator.next();
         IPoint3d ipCoord = elem.getDegenerations().get(0).getRepresentation().getCartesianCoords();
         
-        isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(ipCoord, region);
+//        isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(ipCoord, region);
+        isInsideRegion = centerPoint.distance(ipCoord) <= radius;
         if (isInsideRegion && elem.getShape() instanceof T3) {
           newElementList.add(elem);
           Iterator<ElementNode> insideNodesIterator = elem.getVertices().iterator();
@@ -706,7 +738,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
 //      System.out.println("******************************************************************************************************");
 //      System.out.println("Nó: " + node.getLabel());
 //      System.out.println("******************************************************************************************************");
-//      
+      
       // get the fem vertex
       Vertex femVertex = this.getFemHeds().getVertex(node.getLabel());
       if (femVertex != null) {
@@ -1407,14 +1439,14 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
   
 
-  private List<Face> findCriticalFaces(List<Face> facesList) {
+  private List<Face> findCriticalFaces(List<Face> faceList) {
     IHashMap<Face, Double> cellsErrorIndicator = new IHashMap<>();
     List<Face> criticalFacesList = new ArrayList<>();
     List<Node> nodeList;
     double localCriticalValue = 0.0;
     double totalArea = 0.0;
     
-    for (Face face : facesList) {
+    for (Face face : faceList) {
       double area = face.faceToPolygon().getArea();
       totalArea = totalArea + area;
       nodeList = new ArrayList<>();
@@ -1432,7 +1464,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     Iterator<Face> keyListIterator = keyList.iterator();
     while (keyListIterator.hasNext()) {
       Face face = (Face) keyListIterator.next();
-      if (cellsErrorIndicator.get(face) >= localCriticalValue * 1.0) {
+      if (cellsErrorIndicator.get(face) >= localCriticalValue * this.factorCriticalValue) {
         criticalFacesList.add(face);
       }
     }
@@ -1440,6 +1472,50 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     return criticalFacesList;
   }
   
+  private void updateFaceList(List<Face> faceList) {
+    List<Face> aux = new ArrayList<>();
+    
+    for (Face face : faceList) {
+      boolean refine = false;
+      
+      Iterator<Vertex> vertexListIterator = face.getVertices().iterator();
+      while (vertexListIterator.hasNext() && !refine) {
+        Vertex vertex = (Vertex) vertexListIterator.next();
+        if (vertex.getValue("VERTEX_REFINED") == null) {
+          refine = true;
+        }
+      }
+      
+//      for (Vertex v : face.getVertices()) {
+//        if (v.getValue("VERTEX_REFINED") == null) {
+//          refine = true;
+//        }
+//      }
+      
+      if (refine) {
+        boolean isTransition = false;
+        Iterator<Loop> loopListIterator = face.getLoopList().iterator();
+        while (loopListIterator.hasNext() && !isTransition) {
+          Loop loop = (Loop) loopListIterator.next();
+          Iterator<HalfEdge> halfEdgeIterator = loop.getHalfEdgeList().iterator();
+          while (halfEdgeIterator.hasNext() && !isTransition) {
+            HalfEdge halfEdge = (HalfEdge) halfEdgeIterator.next();
+            Edge edge = halfEdge.getEdge();
+            if (edge.isTransitionEdge()) {
+              isTransition = true;
+            }
+          }
+        }
+        
+        if (!isTransition) {
+          aux.add(face);
+        }
+      }
+    }
+    
+    faceList.clear();
+    faceList.addAll(aux);
+  }
   
   @SuppressWarnings("unchecked")
   private void setStateAndInternalVariableToNewNodes(List<Face> facesList) {
