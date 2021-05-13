@@ -73,8 +73,7 @@ public class BemImplicitAdapterFlame extends BemImplicitAdapterStandard {
       // print(" - IVAR Evaluating [c] matrix. \n");
       IMatrix mI = new FlameMatrix(assembler.getSizeOfS(), assembler.getSizeOfS());
       mI.setIdentity();
-      IMatrix mAux = new FlameMatrix(assembler.getSizeOfS(), assembler.getSizeOfS());
-      insaneflame.FlameJni.flameGemm(((FlameMatrix) c).getFlameVector(), ((FlameMatrix) mI.sub2(iCuu)).getFlameVector(), ((FlameMatrix) mAux).getFlameVector(), c.getNumRow(), c.getNumCol(), assembler.getSizeOfS());   
+      c.mul(mI.sub2(iCuu)); 
 
     }
 

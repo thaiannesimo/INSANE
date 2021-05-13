@@ -63,7 +63,10 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING2;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING3;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SURFACE_CRACK_1;
   
   private static MethodSelector method = MethodSelector.AUTO;
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;
@@ -84,7 +87,7 @@ public class SolverPreDefinedModel {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 5000;
+  private static int maxNumberOfIterations = 7000;
   private static double convergenceTolerance = 1E-4;
   private static int convergenceType = 1;
 
@@ -1353,8 +1356,10 @@ public class SolverPreDefinedModel {
     BEM_CSDA_3D_PETERSSON_2,
     BEM_CSDA_3D_KORMELING,
     BEM_CSDA_3D_CORNER_CRACK_2,
-    BEM_CSDA_3D_BAR2;
-
+    BEM_CSDA_3D_BAR2,
+    BEM_CSDA_3D_KORMELING2,
+    BEM_CSDA_3D_KORMELING3,
+    BEM_CSDA_3D_SURFACE_CRACK_1
   }
 
 }

@@ -216,12 +216,20 @@ public class BemModelCreator {
     }
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_KORMELING)) {
       modI = new BemCsda3DKormeling();
-    }    
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_KORMELING2)) {
+      modI = new BemCsda3DKormeling2();
+    } 
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_KORMELING3)) {
+      modI = new BemCsda3DKormeling3();
+    }
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2)) {
       modI = new BemCsda3DCornerCrack2();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_SURFACE_CRACK_1)) {
+      modI = new BemCsda3DSurfaceCrack1();
     }    
-      
-
+    
     // ----------------------------------------------------------------
 
     if (modI == null) {
