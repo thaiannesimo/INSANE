@@ -94,7 +94,7 @@ public class FemModel extends Model implements java.io.Serializable {
   public void update() throws Exception {
     this.setChanged();
     this.hasChanged();
-    this.notifyObservers(this);
+    this.notifyObservers(this); //here the observers are call - output files written (maybe put this in my model after the update elemeSnt)
     ListIterator<Element> elements = this.getElementsList().listIterator();
     while (elements.hasNext()) {
       Element elm = elements.next();
