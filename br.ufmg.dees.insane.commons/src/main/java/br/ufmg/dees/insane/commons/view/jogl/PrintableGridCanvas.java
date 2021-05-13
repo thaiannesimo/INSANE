@@ -94,7 +94,11 @@ public abstract class PrintableGridCanvas extends GLCanvas
   private double gridIncX = 1;
   private double gridIncY = 1;
   private double gridIncZ = 1;
-
+  
+  
+  //Scale - to fill the whole frame
+  private double scaleX; 
+  private double scaleY; 
   /**
    * The constructor of this class.
    * 
@@ -947,4 +951,22 @@ public abstract class PrintableGridCanvas extends GLCanvas
     this.distort = distort;
   }
 
+
+  public double getScaleX() {
+    return scaleX;
+  }
+
+  public void setScaleX(double scale) {
+    this.scaleX = scale;
+  }
+  
+  public double getScaleY() {
+    return scaleY;
+  }
+
+  public void setScaleY(double scale) {
+    this.scaleY = scale;
+  }
+  
+  
 }

@@ -39,6 +39,7 @@ import com.jogamp.opengl.glu.GLU;
 
 import java.awt.Color;
 import java.awt.Cursor;
+import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
@@ -1042,11 +1043,11 @@ public class DrawingArea extends PrintableGridCanvas {
     gl.glPointSize(5);
     gl.glBegin(GL.GL_POINTS);
     gl.glColor3d(255, 0, 0);
-    IPoint3d po = this.getWorldPoint();
+    IPoint3d po = this.getWorldPoint(); //(draw the red point)
     gl.glVertex3d(po.getX(), po.getY(), po.getZ());
     gl.glEnd();
 
-    capturing(gl, glu);
+    capturing(gl, glu); //maybe the distance problem between the mouse and the red point is here
     if (pick) {
       picking(gl, glu, dr);
       pick = false;
@@ -1087,6 +1088,17 @@ public class DrawingArea extends PrintableGridCanvas {
   @Override
   public void init(GLAutoDrawable dr) {
     gl = dr.getGL().getGL2();
+    //testing
+    int width = this.getBounds().width;
+    int height = this.getBounds().height;
+    double dpiScalingFactorX = ((Graphics2D) getGraphics()).getTransform().getScaleX();
+    this.setScaleX(dpiScalingFactorX);
+    double dpiScalingFactorY = ((Graphics2D) getGraphics()).getTransform().getScaleY();
+    this.setScaleY(dpiScalingFactorY);
+    width = (int) (width * dpiScalingFactorX);
+    height = (int) (height * dpiScalingFactorY);
+    gl.glViewport(0, 0, width, height);
+    //testing
 
     // initializing the shade aspect, shade style, and zbuffer (depth test).
     gl.glEnable(GL.GL_DEPTH_TEST);
@@ -1105,7 +1117,7 @@ public class DrawingArea extends PrintableGridCanvas {
 
     // initializing the matrices of viewport (view), modelView (world),
     // projection (model).
-    gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
+    //gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
     gl.glMatrixMode(GL2.GL_PROJECTION);
     gl.glLoadIdentity();
 
@@ -1232,7 +1244,7 @@ public class DrawingArea extends PrintableGridCanvas {
    * @param glu utilities
    * @param dr drawable
    */
-  public void picking(GL2 gl, GLU glu, GLAutoDrawable dr) {
+  public void picking(GL2 gl, GLU glu, GLAutoDrawable dr) { //debug here
 
     int x = 0;
     int y = 0;
@@ -1292,7 +1304,7 @@ public class DrawingArea extends PrintableGridCanvas {
     // create 15x15 pixel picking region near cursor location
     int winX = x;
     int winY = realY;
-    glu.gluPickMatrix((double) winX, (double) (winY), 5.0, 5.0, viewport, 0);
+    glu.gluPickMatrix((double) winX, (double) (winY), 5.0, 5.0, viewport, 0); // 5 pixels of size (influence area)
 
     this.setUpLimits(gl, glu);
 
