@@ -135,7 +135,7 @@ public class DiscontinuityByGfem {
 	 * Crack size increment, prescribed by the user
 	 */
 
-	private double increment = 15;
+	private double increment = 30;
 
 	/**
 	 * Next crack points/angles obtained by update method
@@ -1730,10 +1730,10 @@ public class DiscontinuityByGfem {
 		this.setNextFirstReferenceElement(this.firstElement);
 		this.setNextLastReferenceElement(this.lastElement);
 
-//		((GFemElementDiscreteCrack) this.firstElement).initCrackTipDegenerationForBuildCrack(this.firstPoint,
-//				this.label);
-//		((GFemElementDiscreteCrack) this.lastElement).initCrackTipDegenerationForBuildCrack(this.lastPoint, this.label);
-		((GFemElementDiscreteCrack) this.lastElement).initCrackTipDegeneration();
+		((GFemElementDiscreteCrack) this.firstElement).initCrackTipDegenerationForBuildCrack(this.firstPoint,
+				this.label);
+		((GFemElementDiscreteCrack) this.lastElement).initCrackTipDegenerationForBuildCrack(this.lastPoint, this.label);
+//		((GFemElementDiscreteCrack) this.lastElement).initCrackTipDegeneration();
 
 		// Finalize the build of this discontinuity through the propagation
 		// evaluated by the update method.
@@ -2823,6 +2823,7 @@ public class DiscontinuityByGfem {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
 		}
+		dinit = 0.0;
 
 		double ft = 0.0;
 		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
@@ -2878,23 +2879,59 @@ public class DiscontinuityByGfem {
 
 		((GFemElementDiscreteCrack) element).getCracksIntegrationPoints().put(label, crackIntegrationPoints);
 
+//		if (this.isThisTheFirstCrackSegment) {
+//			if (element == this.firstElement) {
+//				INaturalCoords nc = element.getNaturalCoords2(this.firstPoint);
+//				((GFemElementDiscreteCrack) element).getCrackTipIntegPoints().get(0).getRepresentation().setNaturalcoords(nc);
+//				((GFemElementDiscreteCrack) element).getCrackTipIntegPoints().get(0).setLabel(this.label + "-IP-CrackTip");
+//			}
+//		} else if (this.isThisTheLastCrackSegment) {
+//			if (element == this.lastElement) {
+//				INaturalCoords nc = element.getNaturalCoords2(this.lastPoint);
+//				int position = 0;
+//				if (!(((GFemElementDiscreteCrack) element).getCrackTipIntegPoints().isEmpty())) {
+//					if (((GFemElementDiscreteCrack) element).getCrackTipIntegPoints().size() > 1) {
+//						position = 1;
+//					}
+//				}
+//				((GFemElementDiscreteCrack) element).getCrackTipIntegPoints().get(position).getRepresentation().setNaturalcoords(nc);
+//				((GFemElementDiscreteCrack) element).getCrackTipIntegPoints().get(position).setLabel(this.label + "-IP-CrackTip");
+//			}
+//		}
+		
 		if (this.isThisTheFirstCrackSegment) {
 			if (element == this.firstElement) {
+				Representation representation = new Representation();
 				INaturalCoords nc = element.getNaturalCoords2(this.firstPoint);
-				((GFemElementDiscreteCrack) element).getCrackTipIntegPoints().get(0).getRepresentation().setNaturalcoords(nc);
-				((GFemElementDiscreteCrack) element).getCrackTipIntegPoints().get(0).setLabel(this.label + "-IP-CrackTip");
+				representation.setNaturalcoords(nc);
+				representation.setWeight(1.0);
+				representation.setAnalysisModel(element.getAnalysisModel());
+				representation.setCm(element.getDegenerations().get(0).getRepresentation().getCm());
+				PrescribedDegeneration pdg = new PrescribedDegeneration();
+				pdg.setLabel(this.label + "-IP-CrackTip");
+				pdg.setMaterial(element.getDegenerations().get(0).getMaterial());
+				pdg.setRepresentation(representation);
+				pdg.init();
+				ArrayList<Degeneration> crackTipIntegPointAux = new ArrayList<Degeneration>();
+				crackTipIntegPointAux.add(pdg);
+				((GFemElementDiscreteCrack) element).setCrackTipIntegPoints(crackTipIntegPointAux);
 			}
 		} else if (this.isThisTheLastCrackSegment) {
 			if (element == this.lastElement) {
+				Representation representation = new Representation();
 				INaturalCoords nc = element.getNaturalCoords2(this.lastPoint);
-				int position = 0;
-				if (!(((GFemElementDiscreteCrack) element).getCrackTipIntegPoints().isEmpty())) {
-					if (((GFemElementDiscreteCrack) element).getCrackTipIntegPoints().size() > 1) {
-						position = 1;
-					}
-				}
-				((GFemElementDiscreteCrack) element).getCrackTipIntegPoints().get(position).getRepresentation().setNaturalcoords(nc);
-				((GFemElementDiscreteCrack) element).getCrackTipIntegPoints().get(position).setLabel(this.label + "-IP-CrackTip");
+				representation.setNaturalcoords(nc);
+				representation.setWeight(1.0);
+				representation.setAnalysisModel(element.getAnalysisModel());
+				representation.setCm(element.getDegenerations().get(0).getRepresentation().getCm());
+				PrescribedDegeneration pdg = new PrescribedDegeneration();
+				pdg.setLabel(this.label + "-IP-CrackTip");
+				pdg.setMaterial(element.getDegenerations().get(0).getMaterial());
+				pdg.setRepresentation(representation);
+				pdg.init();
+				ArrayList<Degeneration> crackTipIntegPointAux = new ArrayList<Degeneration>();
+				crackTipIntegPointAux.add(pdg);
+				((GFemElementDiscreteCrack) element).setCrackTipIntegPoints(crackTipIntegPointAux);
 			}
 		}
 
