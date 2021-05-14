@@ -8601,6 +8601,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 			String crackPropagationType;
 			String methodApproach;
 			String heavisideApproach;
+			
+			DiscontinuityType = DiscontinuityByGfem.class.getSimpleName();
 
 			// Read "<Model ...>"
 			OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
@@ -12540,6 +12542,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	 */
 	public void fillFileFromIsWithCrackPropagation() {
 		try {
+			DiscontinuityType = DiscontinuityByGfem.class.getSimpleName();
 			// Creating element "IsWithCrackPropagation"
 			OMElement elmIsWithCrackPropagation = fac.createOMElement("IsWithCrackPropagation", omNs);
 			elmIsWithCrackPropagation.addAttribute("boolean",
