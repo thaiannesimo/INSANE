@@ -55,7 +55,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
       Degeneration degeneration = gns.next();
       
       //Update Values
-      IVector def = this.calculatesPfDeformations(e, degeneration, analysisModel);
+      IVector def = this.calculatesPfGradients(e, degeneration, analysisModel);
       Representation repr = degeneration.getRepresentation();
       Material mat = degeneration.getMaterial();
       HashMap<Object, Object> cv = degeneration.getRepresentation().getConstitutiveVariables();
@@ -142,7 +142,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
    * @return
    * @throws Exception
    */
-  private IVector calculatesPfDeformations(Element e, Degeneration dgn, AnalysisModel am) throws Exception {
+  private IVector calculatesPfGradients(Element e, Degeneration dgn, AnalysisModel am) throws Exception {
     Representation repr = dgn.getRepresentation();
     Shape shp = e.getShape();
     IMatrix c = e.getCartesianNodalCoordsMatrix();

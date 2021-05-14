@@ -57,7 +57,7 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     c.add(pNeg.scale2(2 * mi));
     c.add(this.identityProductKronecker().scale2(lambda * this.heaviside(-1 * tr)));
     
-    IMatrix resp = ((PhaseFieldStaggeredAnalysisModel) am).reduceSolidToMatrix(c);
+    IMatrix resp = ((PhaseFieldStaggeredAnalysisModel) am).reduceToVoigtMatrix(c);
     return resp;
   }
   
