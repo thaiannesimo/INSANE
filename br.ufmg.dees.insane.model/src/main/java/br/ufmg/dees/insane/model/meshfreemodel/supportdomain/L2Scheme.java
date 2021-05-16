@@ -48,7 +48,7 @@ import java.util.ListIterator;
  * is a vertex of a (1D) smoothing domain 
  * @author Felipe Pereira
  * @since april 2021
- * @version april 2021
+ * @version may 2021
  */
 public class L2Scheme extends SupportNodesStrategy {
 //L2Scheme stands for line cell-based scheme
@@ -60,13 +60,8 @@ public class L2Scheme extends SupportNodesStrategy {
     if (edge == null) {
       throw new UnsupportedOperationException("The support domain doesn't have an associated edge");
     }
-    //Getting the vertices of the edge. In this case the edge is coincident with the background cell
-  //  ArrayList<Vertex> vertices = new ArrayList<>();
-   // vertices.add(edge.getLeftHalfEdge().getVertex());
-   // vertices.add(edge.getRightHalfEdge().getVertex());
    
-   //Getting the vertices of the edge and adding the vertices of the current edge to the 
-    //support domain. In this case the edge is coincident with the background cell
+   //Getting the vertices of the edge and adding them to the support domain. 
      sd.addNode((MeshfreeNode) edge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
      sd.addNode((MeshfreeNode) edge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
     
