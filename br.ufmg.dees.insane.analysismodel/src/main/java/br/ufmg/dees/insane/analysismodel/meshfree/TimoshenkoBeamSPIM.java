@@ -93,16 +93,16 @@ public class TimoshenkoBeamSPIM extends Beam {
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(2, 2);
     d.setIdentity();
-    d.setElement(0, 0, e.getElement(3, 3));
-    d.setElement(1, 1, e.getElement(0, 0));
+    d.setElement(0, 0, e.getElement(3, 3)); //Getting the shear modulus
+    d.setElement(1, 1, e.getElement(0, 0)); //Getting the Young modulus
     return d;
   }
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     IMatrix eAux = new IMatrix(2, 2);
     eAux.setIdentity();
-    eAux.setElement(0, 0, e.getElement(1, 1) * gps.getInertiaZ());
-    eAux.setElement(1, 1, e.getElement(0, 0) * (gps.getArea()*gps.getFormFactorY()));
+    eAux.setElement(0, 0, e.getElement(1, 1) * gps.getInertiaZ()); //E*Iz product 
+    eAux.setElement(1, 1, e.getElement(0, 0) * (gps.getArea()*gps.getFormFactorY())); //G*A*shearfactor product
     return eAux;
   }
   
