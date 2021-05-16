@@ -85,6 +85,8 @@ public abstract class Degeneration implements Serializable {
   
   public static final String EDGE = "EDGE";
   
+  public static final String VERTEX = "VERTEX";
+  
   /**
    * A key for the identification of the support nodes searching strategy 
    * of this degeneration. 
