@@ -1339,7 +1339,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                     text = xmlElement.getText().trim();
                     Edge edge = this.getDiscreteModel().getDomainTopology().getEdge(text);
                     intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.EDGE, edge);
-                  } //End of the <Face>
+                  } //End of the <Edge>
+                 //The <Vertex>
+                  xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Vertex"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    //Getting the vertex with the label 'text'
+                    Vertex vertex = this.discreteModel.getDomainTopology().getVertex(text);
+                    intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.VERTEX, vertex);                    
+                  } //End of the <Vertex>
 
                   //The <Incidence>
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Incidence"));
