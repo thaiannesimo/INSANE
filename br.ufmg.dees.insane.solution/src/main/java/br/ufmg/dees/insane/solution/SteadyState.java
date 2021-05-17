@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -153,8 +154,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
     //fazendo o cálculo MPC com a matriz de transformaçao
       
       if (getIsGlobalAnalysis() == true) {
-        IMatrix transform = this.getTMpc();
-        IVector tchapeu = new IVector (assembler.getSizeOfXu()-6);
+        int dofsEliminate = this.getDofsEliminate();
+        IMatrix transform = this.getMfcMatrix();
+    //    IMatrix transform = this.getTMpc();       
+        IVector tchapeu = new IVector (assembler.getSizeOfXu()-dofsEliminate);
         //IVector tchapeu = new IVector (assembler.getSizeOfXu());
         
         //double[] tchapeu1 = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00624201105546,-0.00001730348476,0.00624700664555,-0.00002676611911,0,0,0,0,0,0,0,0,0,0,-0.00000001065841,0.00000027494084,0,0,0,0,0,0,0,0,0,0,-0.00624702768983,-0.00002676631938,0,0,0,0,0,0,0,0,0,0,-0.00624202131324,-0.00001730353948,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01873873771088,0.00002228022002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00626598408556,0.00001970897806,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.00626602658377,0.00001970885304,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.01873877925956,0.00002228007998,0,0};
@@ -162,8 +165,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
         
         tchapeu.mul(transform.transpose3(), sel.getBVector());
         sel.setBVector(tchapeu);
-        IMatrix cuuChapeu1 = new IMatrix (assembler.getSizeOfXu()-6,assembler.getSizeOfXu());
-        IMatrix cuuChapeu = new IMatrix (assembler.getSizeOfXu()-6,assembler.getSizeOfXu()-6);
+        IMatrix cuuChapeu1 = new IMatrix (assembler.getSizeOfXu()-dofsEliminate,assembler.getSizeOfXu());
+        IMatrix cuuChapeu = new IMatrix (assembler.getSizeOfXu()-dofsEliminate,assembler.getSizeOfXu()-dofsEliminate);
         cuuChapeu1.mulTransposeLeft(transform, cuu);
         cuuChapeu.mul(cuuChapeu1, transform);
         sel.setAMatrix(cuuChapeu);
@@ -238,7 +241,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
       
       if (getIsGlobalAnalysis() == true) {
         
-        IMatrix transform = this.getTMpc();        
+        //IMatrix transform = this.getTMpc();
+        IMatrix transform = this.getMfcMatrix();
         IVector xuEn1 = new IVector(assembler.getSizeOfXu());
         xuEn1.mul(transform, xuEn);
         assembler.setXu(xuEn1);
@@ -435,6 +439,79 @@ public class SteadyState extends Solution implements Observer, Serializable {
   //BRUNA END
   
   //Lorena BEGIN - transform matrix
+  
+  public int getDofsEliminate() {
+    
+    int count = 0;   
+    Node node;
+    ListIterator<Node> nodes = assembler.getModel().getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      if (node.nodeValuesContainsKey(Node.SLAVE_DOF_REST)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          if (node.getNodeValues(Node.SLAVE_DOF_REST).getBooleanPointValue(i)) {
+            count++;
+          }
+        }
+      } 
+    }   
+    return count;
+  }
+  
+  public IMatrix getMfcMatrix() throws Exception {
+    
+    int dofsEliminate = this.getDofsEliminate();
+    IMatrix t = new IMatrix(assembler.getSizeOfXu(), assembler.getSizeOfXu()-dofsEliminate);
+    Node node;
+    int count = 0;
+    ListIterator<Node> nodes = assembler.getModel().getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      if (!node.nodeValuesContainsKey(Node.SLAVE_DOF_REST)) {
+        for(int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          int k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (k > 0) {
+            t.setElement(k - 1, k - 1 - count, 1.0);
+          }
+        }
+      } else {
+        Node node2;        
+        int labelNode = Integer.parseInt(node.getLabel()); //transformo em integer o nome do node anterior
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) { //loop nos graus de liberdade do node anterior
+          int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i); //equation do grau de liberdade do node anterior
+          if (a > 0) { //se equation for positiva (se nao tiver restrito)
+            ListIterator<Node> nodes2 = assembler.getModel().getNodesList().listIterator();
+            while (nodes2.hasNext()) {
+              node2 = nodes2.next(); //pego cada nó novamente
+              //se o node2 tiver a key SlaveDofs (se tem nó slave) e se o label do nó registrado como slave é o mesmo do node anterior
+              if (node2.nodeValuesContainsKey(Node.SLAVE_DOF) && node2.getNodeValues(Node.SLAVE_DOF).getIntPointValue(0)==labelNode) {
+            
+                IVector constMfc = new IVector(node2.getNumberOfDegreesOfFreedom()); //vetor com os valores das constantes relacionadas a force i
+                int constMfcPosition = 0;
+                for (int k = 0; k < node2.getNodeValues(Node.MASTER_DOF_FORCE).getSize(); k++) {
+                  int dofsForce = node2.getNodeValues(Node.MASTER_DOF_FORCE).getIntPointValue(k); //pego os valores registrados em MasterDofsForce
+                  if (i == (dofsForce-1)) { //se o valor em masterDofsForce for igual ao grau de liberdade em node                     
+                    constMfc.setElement(constMfcPosition, node2.getNodeValues(Node.MASTER_DOF_CONST).getDoublePointValue(k)); //adiciono o valor da constante no vetor
+                    constMfcPosition++; //faço somatorio para montar o vetor sem loop
+                  }
+                }                
+                for (int j = 0; j < node2.getNumberOfDegreesOfFreedom(); j++) {
+                  int b = node2.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
+                  if (b > 0) {
+                    t.setElement(a-1, b-1, constMfc.getElement(j));
+                  }
+                }
+              }
+            }
+            count++; //uma coluna a mais para ser eliminada da matriz t (valor final = dofs
+          }
+        }
+      }
+    }
+  
+    return (t);
+  }
+  
   public IMatrix getTMpc() throws Exception {
     IMatrix t = new IMatrix(assembler.getSizeOfXu(), assembler.getSizeOfXu()-6);
     

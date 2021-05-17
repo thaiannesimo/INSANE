@@ -374,6 +374,7 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
@@ -2059,6 +2060,76 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   }
                   node.setNodeValues(Node.MASTER_SLAVE_DOF, spv);
                 } // end of Read "<MasterDOFs ...>"
+                
+             // Read "<MasterDOFsFx ...>"
+                /*
+                 * String for the assignment of master-slave relation between degrees of freedom.
+                 * The number of input values is the same of the restraints. A false value means
+                 * that no master-slave relation exists for the considered DOF. Otherwise, the name
+                 * of the master node related to this one must be informed. Ex: <MasterDOFs>false
+                 * 3</MasterDOFs> indicates that the first dof has no master-slave relation, while
+                 * the second dof is related to the same of the node "3". Works only for linear and
+                 * omogeneous relations, with no multiple slave relations.
+                 */
+                // TODO eventually generalize the approach
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "MasterDOFsConst"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  DoublePointValues dpv = new DoublePointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  double tokenValue;
+                  for (int i = 0; i < cont; i++) {
+                    tokenValue = Double.parseDouble(stk.nextToken());
+                    dpv.addPointValue(tokenValue);
+                  }
+                  node.setNodeValues(Node.MASTER_DOF_CONST, dpv);
+                } 
+                
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "MasterDOFsForce"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  IntPointValues ipv = new IntPointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  double tokenValue;
+                  for (int i = 0; i < cont; i++) {
+                    tokenValue = Integer.parseInt(stk.nextToken());
+                    ipv.addPointValue(tokenValue);
+                  }
+                  node.setNodeValues(Node.MASTER_DOF_FORCE, ipv);
+                }
+                               
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "SlaveDOFsRest"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  BooleanPointValues bpv = new BooleanPointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    if (stk.nextToken().toLowerCase().equals("true")) {
+                      bpv.addPointValue(true);
+                    } else {
+                      bpv.addPointValue(false);
+                    }
+                  }
+                  node.setNodeValues(Node.SLAVE_DOF_REST, bpv);
+                }
+                               
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "SlaveDOFs"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  IntPointValues ipv = new IntPointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  double tokenValue;
+                  for (int i = 0; i < cont; i++) {
+                    tokenValue = Integer.parseInt(stk.nextToken());
+                    ipv.addPointValue(tokenValue);
+                  }
+                  node.setNodeValues(Node.SLAVE_DOF, ipv);
+                } // end of Read "<MasterDOFs ...>"
+
 
                 // Read "<Stiffness ...>"
                 xmlElement = nodeValuesElement

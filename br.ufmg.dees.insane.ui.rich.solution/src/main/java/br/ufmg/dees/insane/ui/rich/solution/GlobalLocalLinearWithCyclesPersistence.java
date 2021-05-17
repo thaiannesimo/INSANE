@@ -25,7 +25,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
   static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaCompletoQ4Enr";
+  static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaCompletoQ4EnrNovo";
   //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaGabi";
 
   static final String SUB_PATH = File.separator + "";
