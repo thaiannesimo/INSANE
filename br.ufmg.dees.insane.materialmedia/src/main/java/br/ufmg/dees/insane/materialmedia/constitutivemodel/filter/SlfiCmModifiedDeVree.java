@@ -54,6 +54,7 @@ public class SlfiCmModifiedDeVree extends IsotropicConstitutiveModelFilter imple
   public static final String KAPPA_C = "KAPPA_C";
   public static final String KAPPA_T = "KAPPA_T";
   private double tol = 0.000000001;
+  
   /** Constructs this Constitutive Model. */
   public SlfiCmModifiedDeVree() {
 
@@ -380,7 +381,7 @@ public class SlfiCmModifiedDeVree extends IsotropicConstitutiveModelFilter imple
     previous.put(SlfiCmModifiedDeVree.LOADING_FUNCTION, cv.get(SlfiCmModifiedDeVree.LOADING_FUNCTION));
     previous.put(SlfiCmModifiedDeVree.KAPPA_T, cv.get(SlfiCmModifiedDeVree.KAPPA_T));
     previous.put(SlfiCmModifiedDeVree.KAPPA_C, cv.get(SlfiCmModifiedDeVree.KAPPA_C));
-    previous.put(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL)); ///////
+    previous.put(SlfiCmModifiedDeVree.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmModifiedDeVree.HARDENING_SOFTENING_POTENTIAL));
   }
 
 }

@@ -78,7 +78,7 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain extends IsotropicConstitutiveMo
 	  
 	  public static final String KAPPA_T = "KAPPA_T";
 
-	  private double tol = 0.000000001;
+	  protected double tol = 0.000000001;
 	  
 	  /** Constructs this Constitutive Model. */
 	  public SlfiCmModifiedMazarsDoubleEqvStrain() {
