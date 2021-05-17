@@ -110,8 +110,8 @@ public class SlfiCmMazarsHamonGrange extends IsotropicConstitutiveModelFilter im
 	  public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 	    double fInvariant = ((Double) cv.get(SlfiCmMazarsHamonGrange.FIRST_INVARIANT));
 	    Tensor n = new Tensor(2);
-	    Tensor strainTensor = (Tensor) cv.get(SlfiCmModifiedDeVree.STRAIN_TENSOR);
-	    double v = ((MazarsHamonGrangeDamage) mat).getMaterialValues(Material.POISSON);
+	    Tensor strainTensor = (Tensor) cv.get(SlfiCmMazarsHamonGrange.STRAIN_TENSOR);
+	    double v = ((DamageableMaterial) mat).getMaterialValues(Material.POISSON);
 	    double tre = strainTensor.getValue(1, 1) + strainTensor.getValue(2, 2) + strainTensor.getValue(3, 3);
 
 	    Tensor delta = new Tensor(2);
@@ -199,7 +199,7 @@ public class SlfiCmMazarsHamonGrange extends IsotropicConstitutiveModelFilter im
 	    double fInvariant = this.getFirstInvariant(strainTensor);
 	    double sInvariant = this.getSecondInvariantDeviatoric(strainTensor);
 		double v = ((DamageableMaterial) mat).getMaterialValues(Material.POISSON);
-	    double es = fInvariant / (1 - 2 * v) + Math.pow(sInvariant, 0.5) / (2 * (1 + v));
+	    double es = fInvariant /(2 * (1 - 2 * v)) + Math.pow(sInvariant, 0.5) / (2 * (1 + v));
 	    
 	    return es;
 	  }

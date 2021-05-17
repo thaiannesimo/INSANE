@@ -134,6 +134,8 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemai
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsHamonGrangeDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsHamonGrangeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsModifiedDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
@@ -154,6 +156,8 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponent
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialGeers;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialJirasek;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialLinearFocus;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialMazarsHamonGrange;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialMazarsHamonGrange2;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawLinearElastic;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawLinearGeneral;
@@ -3973,6 +3977,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               fillInelasticLaw(ns, xmlElement, mat, dl);
               ((MazarsMaterial) mat).setDamageLaw(dl);
             }
+            // Read "<MazarsHamonGrangeDamageLaw ...>" used in materials DamageLaw
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsHamonGrangeDamage"));
+            if (!(xmlElement == null)) {
+              InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+              fillInelasticLaw(ns, xmlElement, mat, dl);
+              ((MazarsHamonGrangeDamage) mat).setDamageLaw(dl);
+            }
             // Read "<MazarsMicropolarDamageLaw ...>" used in materials
             // DamageLaw
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsMicropolarDamageLaw"));
@@ -4669,8 +4680,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       inelasticLaw = new DamageLawExponentialJirasek();
     } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawLinearJirasek")) {
       inelasticLaw = new DamageLawLinearJirasek();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponentialMazarsHamonGrange")) {
+      inelasticLaw = new DamageLawExponentialMazarsHamonGrange();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponentialMazarsHamonGrange2")) {
+      inelasticLaw = new DamageLawExponentialMazarsHamonGrange2();
     }
-
+    
     return inelasticLaw;
   }
 
@@ -4779,6 +4794,59 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       ((DamageLawExponentialElastic) inl).setE0(mat.getMaterialValues(Material.ELASTICITY)); 
     }
     // BRUNA END
+    if (inl instanceof DamageLawExponentialMazarsHamonGrange) {
+        internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "ALPHA_T"));
+        if (!(internalXmlElement == null)) {
+          text = internalXmlElement.getText().trim();
+          ((DamageLawExponentialMazarsHamonGrange) inl).setAt(Double.parseDouble(text));
+        }
+        internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "ALPHA_C"));
+        if (!(internalXmlElement == null)) {
+          text = internalXmlElement.getText().trim();
+          ((DamageLawExponentialMazarsHamonGrange) inl).setAc(Double.parseDouble(text));
+        }
+        internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "BETHA_T"));
+        if (!(internalXmlElement == null)) {
+          text = internalXmlElement.getText().trim();
+          ((DamageLawExponentialMazarsHamonGrange) inl).setBt(Double.parseDouble(text));
+        }
+        internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "BETHA_C"));
+        if (!(internalXmlElement == null)) {
+          text = internalXmlElement.getText().trim();
+          ((DamageLawExponentialMazarsHamonGrange) inl).setBc(Double.parseDouble(text));
+        }
+        internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KAPPA_0_T"));
+        if (!(internalXmlElement == null)) {
+          text = internalXmlElement.getText().trim();
+          double kappaT = Double.parseDouble(text);
+          ((DamageLawExponentialMazarsHamonGrange) inl).setKappa_t(kappaT);
+        }
+        internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KAPPA_0_C"));
+        if (!(internalXmlElement == null)) {
+          text = internalXmlElement.getText().trim();
+          double kappaC = Double.parseDouble(text);
+          ((DamageLawExponentialMazarsHamonGrange) inl).setKappa_c(kappaC);
+        }
+      }
+    if (inl instanceof DamageLawExponentialMazarsHamonGrange2) {
+        internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "ALPHA"));
+        if (!(internalXmlElement == null)) {
+          text = internalXmlElement.getText().trim();
+          ((DamageLawExponentialMazarsHamonGrange2) inl).setAlpha(Double.parseDouble(text));
+        }
+        internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "BETHA"));
+        if (!(internalXmlElement == null)) {
+          text = internalXmlElement.getText().trim();
+          ((DamageLawExponentialMazarsHamonGrange2) inl).setBetha(Double.parseDouble(text));
+        }
+        internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KAPPA"));
+        if (!(internalXmlElement == null)) {
+          text = internalXmlElement.getText().trim();
+          double kappa0 = Double.parseDouble(text);
+          ((DamageLawExponentialMazarsHamonGrange2) inl).setKappa(kappa0);
+          inl.setKappa0(kappa0);
+        }
+      }
     if (inl instanceof DamageLawExponentialGeers) {
       internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "n"));
       if (!(internalXmlElement == null)) {
@@ -9515,7 +9583,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.BETHA_C))));
           elmMaterial.addChild(elmgf);
         }
+        
+        if (material.getMaterialValues().containsKey(MazarsHamonGrangeDamage.KAPPA_0_T)) {
+           OMElement elmgf = fac.createOMElement("KAPPA_0_T", omNs);
+           elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsHamonGrangeDamage.KAPPA_0_T))));
+           elmMaterial.addChild(elmgf);
+        }
 
+    	if (material.getMaterialValues().containsKey(MazarsHamonGrangeDamage.KAPPA_0_C)) {
+    	   OMElement elmgf = fac.createOMElement("KAPPA_0_C", omNs);
+		   elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsHamonGrangeDamage.KAPPA_0_C))));
+		   elmMaterial.addChild(elmgf);
+	    }
+                  
         if (material.getMaterialValues().containsKey(ExponentialDamage.KAPPA_0)) {
           OMElement elmgf = fac.createOMElement("KAPPA_0", omNs);
           elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ExponentialDamage.KAPPA_0))));
@@ -10152,6 +10232,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
         }
 
+        if (material instanceof MazarsHamonGrangeDamage) {
+            OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
+            elmTagDamLaw.addAttribute("class", "" + ((MazarsHamonGrangeDamage) material).getDamageLaw().getClass().getSimpleName(), null);
+            elmMaterial.addChild(elmTagDamLaw);
+
+            InelasticLaw damLaw = ((MazarsHamonGrangeDamage) material).getDamageLaw();
+            fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+        
         if (material instanceof MazarsLemaitreMaterial) {
           OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((MazarsLemaitreMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
@@ -10186,6 +10275,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
           InelasticLaw damLaw = ((DeVreeMaterial) material).getDamageLaw();
           fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+        
+        if (material instanceof MazarsHamonGrangeMaterial) {
+            OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
+            elmTagDamLaw.addAttribute("class", "" + ((MazarsHamonGrangeMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+            elmMaterial.addChild(elmTagDamLaw);
+
+            InelasticLaw damLaw = ((MazarsHamonGrangeMaterial) material).getDamageLaw();
+            fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
         }
 
         if (material instanceof LemaitreChabocheMaterial) {
@@ -10507,6 +10605,44 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
       elmMatPar = fac.createOMElement("KAPPA", omNs);
       elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) inelasticLaw).getKappa())));
+      elmIlv.addChild(elmMatPar);
+    }
+    if (inelasticLaw instanceof DamageLawExponentialMazarsHamonGrange) {
+      OMElement elmMatPar = fac.createOMElement("ALPHA_T", omNs);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialMazarsHamonGrange) inelasticLaw).getAt())));
+      elmIlv.addChild(elmMatPar);
+      
+      elmMatPar = fac.createOMElement("ALPHA_C", omNs);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialMazarsHamonGrange) inelasticLaw).getAc())));
+      elmIlv.addChild(elmMatPar);
+      
+      elmMatPar = fac.createOMElement("BETHA_T", omNs);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialMazarsHamonGrange) inelasticLaw).getBt())));
+      elmIlv.addChild(elmMatPar);
+      
+      elmMatPar = fac.createOMElement("BETHA_C", omNs);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialMazarsHamonGrange) inelasticLaw).getBc())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("KAPPA_0_T", omNs);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialMazarsHamonGrange) inelasticLaw).getKappa_t())));
+      elmIlv.addChild(elmMatPar);
+      
+      elmMatPar = fac.createOMElement("KAPPA_0_C", omNs);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialMazarsHamonGrange) inelasticLaw).getKappa_c())));
+      elmIlv.addChild(elmMatPar);
+    }  
+    if (inelasticLaw instanceof DamageLawExponentialMazarsHamonGrange2) {
+      OMElement elmMatPar = fac.createOMElement("ALPHA", omNs);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialMazarsHamonGrange2) inelasticLaw).getAlpha())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("BETHA", omNs);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialMazarsHamonGrange2) inelasticLaw).getBetha())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("KAPPA", omNs);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialMazarsHamonGrange2) inelasticLaw).getKappa())));
       elmIlv.addChild(elmMatPar);
     }
     if (inelasticLaw instanceof DamageLawExponentialGeers) {

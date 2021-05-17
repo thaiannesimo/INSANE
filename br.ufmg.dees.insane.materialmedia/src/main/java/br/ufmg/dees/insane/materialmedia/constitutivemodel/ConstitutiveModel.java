@@ -87,10 +87,14 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropol
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarMazarsB;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarSimoJu;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedDeVree;
+/*import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedDeVree;*/
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedLemaitreChaboche;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedLemaitreChabocheDbEqvStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedMazarsDoubleEqvStrain;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedMazarsDoubleEqvStrain2;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedMazarsDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedMazarsHamonGrange;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmOliver;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmRmPlateSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
@@ -546,10 +550,22 @@ public abstract class ConstitutiveModel {
       SlfiCmMazarsCyclic filter = new SlfiCmMazarsCyclic();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
-    if (constModel.equals("SLFICM_Modified_DeVree")) {
+    /*if (constModel.equals("SLFICM_Modified_DeVree")) {
         cm = new UcmSingleLoadingFunction();
         ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Modified_DeVree");
         SlfiCmModifiedDeVree filter = new SlfiCmModifiedDeVree();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }*/
+    if (constModel.equals("SLFICM_Modified_LemaitreChaboche")) {
+        cm = new UcmSingleLoadingFunction();
+        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Modified_LemaitreChaboche");
+        SlfiCmModifiedLemaitreChaboche filter = new SlfiCmModifiedLemaitreChaboche();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_Modified_LemaitreChabocheDbEqvStrain")) {
+        cm = new UcmSingleLoadingFunction();
+        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Modified_LemaitreChabocheDbEqvStrain");
+        SlfiCmModifiedLemaitreChabocheDbEqvStrain filter = new SlfiCmModifiedLemaitreChabocheDbEqvStrain();
         ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Modified_Mazars")) {
@@ -567,8 +583,20 @@ public abstract class ConstitutiveModel {
     if (constModel.equals("SLFICM_Modified_MazarsDbEqvStrain2")) {
         cm = new UcmSingleLoadingFunction();
         ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Modified_MazarsDbEqvStrain2");
-        SlfiCmModifiedMazarsDoubleEqvStrain filter = new SlfiCmModifiedMazarsDoubleEqvStrain();
+        SlfiCmModifiedMazarsDoubleEqvStrain2 filter = new SlfiCmModifiedMazarsDoubleEqvStrain2();
         ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_Modified_MazarsHamonGrange")) {
+        cm = new UcmSingleLoadingFunction();
+        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Modified_MazarsHamonGrange");
+        SlfiCmModifiedMazarsHamonGrange filter = new SlfiCmModifiedMazarsHamonGrange();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_MazarsHamonGrange")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsHamonGrange");
+      SlfiCmMazarsHamonGrange filter = new SlfiCmMazarsHamonGrange();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Micropolar_Mazars_A")) {
       cm = new UcmSingleLoadingFunction();
