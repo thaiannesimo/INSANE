@@ -97,32 +97,7 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
     s.mul(this.mountCs(am, mat, cv), e);
 
     if (cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
-      // IVector principais = new IVector(3);
-      // double aux1 = s.getElement(0);
-      // double aux2 = s.getElement(1);
-      // double aux3 = s.getElement(2);
 
-      // principais.setElement(0, (aux1 + aux2) / 2 + Math.pow((Math.pow((aux1 -
-      // aux2) / 2, 2) + Math.pow(aux3, 2)), 0.5));
-      // principais.setElement(1, (aux1 + aux2) / 2 - Math.pow((Math.pow((aux1 -
-      // aux2) / 2, 2) + Math.pow(aux3, 2)), 0.5));
-      // principais.setElement(2, 0);
-      // cv.put(BrittleCrackConstModel.PRINCIPAL_STRESS, principais);
-
-      // if (principais.getElement(0) > 0) {
-      // if (principais.getElement(0) > ft) {
-      // cv.put(BrittleCrackConstModel.IS_CRACK, true);
-      // }
-      // }
-
-      // if (principais.getElement(1) > 0) {
-      // if (principais.getElement(1) > ft) {
-      // cv.put(BrittleCrackConstModel.IS_CRACK, true);
-      // }
-      // }
-
-//      PrincipalStress tensoesPrincipais = new PrincipalStress();
-//      tensoesPrincipais.setStress(s);
       
       double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
       
@@ -133,15 +108,13 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
       double v = criterion.computeCriterion();
       double materialResistance = criterion.materialResistanceCalc();
       
-      //colocar método de cálculo do angulo na classe mãe
       //cv.put("PrincipalDirection", criterion.principalDirection() );
 
       if (v > materialResistance) {
         cv.put(BrittleCrackConstModel.IS_CRACK, true);
       }
 
-      //cv.put(BrittleCrackConstModel.PRINCIPAL_STRESS, tensoesPrincipais.getPrincipais());
-
+      
     }
 
     return s;

@@ -150,7 +150,8 @@ public class FemModelDiscreteCrack extends FemModel {
         
         //double coordX_node = node.getX()*Math.cos(alfa) - node.getY()*Math.sin(alfa);
         //double coordY_node = node.getX() *Math.sin(alfa) + node.getY()*Math.cos(alfa);
-
+        
+        //if (cx_rot>coordX_node) {
         if (cx > node.getX()) {
           element.setNewNode(newElmnode, index);
           if (!contains(newNodelsList, newElmnode)) {
