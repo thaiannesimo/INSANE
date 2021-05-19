@@ -53,6 +53,9 @@ public class GlobalLocalDataManager extends ModelDataManager {
   
   /** A list of global elements corresponding to the boundary of the local domain. */
   private ArrayList<Element> boundaryElements;
+  
+  /** A list of global elements corresponding to the enrichment zone in the global problem. */
+  private ArrayList<Element> enrichmentZone;
 
   // # END ATTRIBUTES #
 
@@ -970,6 +973,14 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   public void setBoundaryElements(ArrayList<Element> boundaryElements) {
     this.boundaryElements = boundaryElements;
+  }
+
+  public ArrayList<Element> getEnrichmentZone() {
+    return enrichmentZone;
+  }
+
+  public void setEnrichmentZone(ArrayList<Element> enrichmentZone) {
+    this.enrichmentZone = enrichmentZone;
   }
 
 } // end class

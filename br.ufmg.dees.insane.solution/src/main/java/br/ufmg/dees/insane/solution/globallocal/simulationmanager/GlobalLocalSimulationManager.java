@@ -192,7 +192,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean writeOutputFile;
 
-  protected boolean linsMinimal;
+  protected boolean linsMinimal3Edges;
 
   protected String localDomainStrategy;
   
@@ -209,6 +209,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean a2Strategy = false;
   
   protected boolean adaptiveCycles = false;
+  
+  protected boolean linsMinimal1Edge = false;
+  
+  protected boolean includeEnrichmentRadius= false;
   
   
 
@@ -941,12 +945,12 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.transferAverageStresses = transferAverageStresses;
   }
 
-  public boolean getLinsMinimal() {
-    return linsMinimal;
+  public boolean getLinsMinimal3Edges() {
+    return linsMinimal3Edges;
   }
 
-  public void setLinsMinimal(boolean linsMinimal) {
-    this.linsMinimal = linsMinimal;
+  public void setLinsMinimal3Edges(boolean linsMinimal) {
+    this.linsMinimal3Edges = linsMinimal;
   }
 
   public String getLocalDomainStrategy() {
@@ -1020,5 +1024,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   public void setAdaptiveCycles(boolean adaptiveCycles) {
     this.adaptiveCycles = adaptiveCycles;
   }
+
+  public boolean getLinsMinimal1Edge() {
+    return linsMinimal1Edge;
+  }
+
+  public void setLinsMinimal1Edge(boolean linsMinimal1Edge) {
+    this.linsMinimal1Edge = linsMinimal1Edge;
+  }
+
+  public boolean isIncludeEnrichmentRadius() {
+    return includeEnrichmentRadius;
+  }
+
+  public void setIncludeEnrichmentRadius(boolean includeEnrichmentRadius) {
+    this.includeEnrichmentRadius = includeEnrichmentRadius;
+  }
+
 
 } // end class

@@ -82,7 +82,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // ASYMPTOTIC PROBLEM
 
     simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(1);
+    simulationManager.setMode(3);
 
     // -----------------------------------------------------------------------------
 
@@ -95,15 +95,18 @@ public class GlobalLocalCrackPropagationPersistence {
 
     simulationManager.setAdaptiveLEFMAnalysis(true);
     simulationManager.setA1Strategy(false);
-    simulationManager.setA2Strategy(false);
-    simulationManager.setAdaptiveCycles(true);
+    simulationManager.setA2Strategy(true);
+    simulationManager.setAdaptiveCycles(false);
+    
+    simulationManager.setIncludeEnrichmentRadius(true);
 
     simulationManager.setAdaptiveTest(false);
-//    this.simulationManager.setLocalDomainStrategy("EnrichmentZone");
-//    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
-//    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
-    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
-    
+//     this.simulationManager.setLocalDomainStrategy("EnrichmentZone");
+//     this.simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
+//     this.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
+//     this.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
+    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_4Layers");
+
     this.simulationManager.setBufferZoneParameter(0.01);
 
     // -----------------
@@ -117,10 +120,10 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // BOUNDARY CONDITIONS
 
-    simulationManager.setKappaCalculation(true);
+    // simulationManager.setKappaCalculation(true);
 
-//    simulationManager.setKappaCalculation(false);
-//    simulationManager.setKappaParameter(1e10);
+    simulationManager.setKappaCalculation(false);
+    simulationManager.setKappaParameter(1e10);
 
     simulationManager.setTransferDiscontinuousStresses(false);
     simulationManager.setTransferAverageStresses(false);
@@ -204,8 +207,8 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setGfemAnalysis(gfemAnalysis);
 
     // Lins 2019 with minimal enrichments
-    boolean linsMinimal = true;
-    this.simulationManager.setLinsMinimal(linsMinimal);
+    boolean linsMinimal = false;
+    this.simulationManager.setLinsMinimal3Edges(linsMinimal);
 
     // -----------------------------------------------------------------------------
 
@@ -216,7 +219,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setGlobalSolverType(201);
 
     // LOCAL MESH
-    simulationManager.setDivisionsNumber(3);
+    simulationManager.setDivisionsNumber(2);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
 
     // TRUE FOR MIXED MODE
