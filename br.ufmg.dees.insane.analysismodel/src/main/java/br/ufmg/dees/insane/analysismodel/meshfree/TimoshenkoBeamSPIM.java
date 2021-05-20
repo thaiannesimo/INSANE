@@ -38,7 +38,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing a Timoshenko beam for the node-based smoothing point
+ * A class representing a Timoshenko beam for the smoothing point
  * interpolation method (SPIM)
  * @author Felipe Pereira
  * @since april 2021
@@ -77,7 +77,6 @@ public class TimoshenkoBeamSPIM extends Beam {
     // Initialization of the internal variables operator
     IMatrix b = new IMatrix(2, 2 * smoothedShapes.getNumCol());
 
-    // Do I need a loop here? Who exactly are shape and smoothedShapes?
     for (int i = 0; i < smoothedShapes.getNumCol(); i++) {
 
       b.setElement(0, (2 * i) + 1, smoothedShapes.getElement(0, i));
@@ -88,15 +87,18 @@ public class TimoshenkoBeamSPIM extends Beam {
 
     return b;
   }
-
+  
+//Returning the terms of the constitutive matrix
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(2, 2);
     d.setIdentity();
-    d.setElement(0, 0, e.getElement(3, 3)); //Getting the shear modulus
-    d.setElement(1, 1, e.getElement(0, 0)); //Getting the Young modulus
+    d.setElement(0, 0, e.getElement(3, 3)); //Getting the shear modulus (G)
+    d.setElement(1, 1, e.getElement(0, 0)); //Getting the Young modulus (E)
     return d;
   }
+  
+//Returning the terms of the constitutive matrix modified by the geometric properties
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     IMatrix eAux = new IMatrix(2, 2);
