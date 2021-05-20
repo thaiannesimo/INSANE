@@ -1403,6 +1403,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(StretchPolarPlaneStressMicroplane.class.getSimpleName())) {
       return new StretchPolarPlaneStressMicroplane();
     }
+    if (s.equals(TimoshenkoBeam.class.getSimpleName())) {
+      return new TimoshenkoBeam();
+    }
     if (s.equals(TimoshenkoBeamSPIM.class.getSimpleName())) {
       return new TimoshenkoBeamSPIM();
     }
