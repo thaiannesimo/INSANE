@@ -133,7 +133,7 @@ public class DiscontinuityByGfem {
 	 * Crack size increment, prescribed by the user
 	 */
 
-	private double increment = 20;
+	private double increment = 30;
 
 	/**
 	 * Next crack points/angles obtained by update method
@@ -3275,7 +3275,6 @@ public class DiscontinuityByGfem {
 
 			gf = f.dot(d) / (t * length);
 		}
-		gf = 0.065;
 
 		double dinit;
 		if (material.materialValuesContainsKey(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS)) {
@@ -3301,7 +3300,6 @@ public class DiscontinuityByGfem {
 		} else if (material.materialValuesContainsKey(ConcreteCohesiveCrack.TENSILE_STRENGTH)) {
 			ft = material.getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
 		}
-		ft = 2.7;
 
 		// The transformation matrix of the global system (XYZ) to the crack local
 		// system (normal x tangential).
