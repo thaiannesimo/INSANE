@@ -81,6 +81,7 @@ public class FillHedsFromElementsData {
 //    GMF BEGIN
     StringPointValues errorVar = new StringPointValues();
     StringPointValues exactErrorVar = new StringPointValues();
+    StringPointValues localEffectivityVar = new StringPointValues();
     
 //    GMF END
     ProblemDriver prbDriver = ProblemDriver.createInstance((String) heModel.getValue("ProblemDriver"));
@@ -1290,7 +1291,8 @@ public class FillHedsFromElementsData {
             intVar = new StringPointValues();
             intDualVar = new StringPointValues();
             errorVar = new StringPointValues();
-
+            localEffectivityVar = new StringPointValues();
+            
             // Read <ElementInternalValues>
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementInternalValues"));
             if (!(xmlElement == null)) {
@@ -1337,6 +1339,16 @@ public class FillHedsFromElementsData {
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
                     exactErrorVar.addPointValue(stk.nextToken());
+                  }
+                } // End of <ExactErrorLabels>
+                
+             // Read <LocalEffectivity>
+                if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("LocalEffectivityLabels"))) {
+                  text = elmIntVal.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    localEffectivityVar.addPointValue(stk.nextToken());
                   }
                 } // End of <ExactErrorLabels>
 //                GMF END
@@ -1588,6 +1600,38 @@ public class FillHedsFromElementsData {
 
                     }
                   } // End of <ExactNodalErrorEnergyNorm>
+                  
+               // Read <NodalLocalEffectivityIndex>
+                  if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalLocalEffectivityIndex"))) {
+                    text = elmNode.getText().trim();
+                    StringTokenizer stk = new StringTokenizer(text, " \t");
+                    int cont = stk.countTokens();
+                    for (int i = 0; i < cont; i++) {
+                      String key = localEffectivityVar.getPointValue(i);
+                      double token = Double.parseDouble(stk.nextToken());
+
+                      if (v.getValues().containsKey(key)) {
+                        double value = (Double) v.getValue(key) + token;
+                        v.setValue(key, value);
+                      } else {
+                        double value = token;
+                        v.setValue(key, value);
+                      }
+
+                      if (solid.getValues().containsKey(key)) {
+                        double value = token;
+                        ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+                        elmDualIntVar.add(value);
+                        solid.setValue(key, elmDualIntVar);
+                      } else {
+                        double value = token;
+                        ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+                        elmDualIntVar.add(value);
+                        solid.setValue(key, elmDualIntVar);
+                      }
+
+                    }
+                  } 
                 }
 //                  GMF END
 

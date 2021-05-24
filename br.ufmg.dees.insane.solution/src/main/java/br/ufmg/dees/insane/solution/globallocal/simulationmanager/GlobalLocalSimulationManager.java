@@ -214,6 +214,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   
   protected boolean includeEnrichmentRadius= false;
   
+  protected boolean testsBC = false;
+  
   
 
   
@@ -1039,6 +1041,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setIncludeEnrichmentRadius(boolean includeEnrichmentRadius) {
     this.includeEnrichmentRadius = includeEnrichmentRadius;
+  }
+
+  public boolean isTestsBC() {
+    return testsBC;
+  }
+
+  public void setTestsBC(boolean testsBC) {
+    this.testsBC = testsBC;
   }
 
 

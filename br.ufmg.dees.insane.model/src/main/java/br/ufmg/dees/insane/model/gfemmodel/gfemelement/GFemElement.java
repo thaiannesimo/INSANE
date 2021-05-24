@@ -158,6 +158,17 @@ public class GFemElement extends ParametricElement {
    * The key informing the estimated error by the ZZ-BD /GMF.
    */
   public static final String ERROR_ZZBD = "ERROR_ZZBD";
+  
+  /**
+   * The key informing the exact error in the asymptotic problem /GMF.
+   */
+  public static final String EXACT_ERROR = "EXACT_ERROR";
+  
+  /**
+   * The key informing the exact error in the asymptotic problem /GMF.
+   */
+  public static final String LOCAL_EFFECTIVITY = "LOCAL_EFFECTIVITY";
+
 
   /**
    * The key informing the recovered solution transferring in global-local

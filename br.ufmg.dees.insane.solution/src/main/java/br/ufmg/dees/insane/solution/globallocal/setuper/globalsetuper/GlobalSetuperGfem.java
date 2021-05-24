@@ -85,44 +85,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
     this.setLocalElementsStage3();
 
-    // BEGIN MUDAR DE LUGAR GMF
-
-    // Finding the local elements belonging to the enrichment zone:
-    ArrayList<Element> enrZoneLocal = new ArrayList<Element>();
-//System.out.println("Local elemenns in the enr. zone:");
-    ArrayList<Element> enrZoneGlobal = this.simulationManager.getGlobalLocalDataManager().getEnrichmentZone();
-    for (Element globalElement : enrZoneGlobal) {
-
-      ArrayList<Element> localElements = (ArrayList<Element>) globalElement.getElementValues(GFemElement.LOCAL_ELEMENTS);
-      for (Element localElement : localElements) {
-//        System.out.println(localElement.getLabel());
-        enrZoneLocal.add(localElement);
-      }
-    }
-    // Calculating the exact error in the local elements:
-
-    ZZBDErrorEstimator zz_local = new ZZBDErrorEstimator();
-    zz_local.setModel((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0));
-    zz_local.setAsymptoticProblem(true);
-    
-    double relativeExact_ZE = zz_local.getExactRelativeError(enrZoneLocal);
-    System.out.println("\nRelative (exact) error in the enrichment domain = " + relativeExact_ZE);
-    
-    double errorZE  = 0.0;
-    try {
-       errorZE = zz_local.getExactEnergyNormError(enrZoneLocal);
-    } catch (Exception e) {
-      // TODO Auto-generated catch block
-      e.printStackTrace();
-    }
-    System.out.println("Exact error in the enrichment domain = " + errorZE);
-    
-    
-    double aproxStrainEnergy_ZE = zz_local.getAproximatedStrainEnergy(enrZoneLocal);
-    System.out.println("Aproximated strain energy in the enrichment domain = " + aproxStrainEnergy_ZE);
-
-    // END MUDAR DE LUGAR GMF
-
     this.getAllEnrichedGlobalNodes();
 
     // System.out.println("Nós globais enriquecidos:");

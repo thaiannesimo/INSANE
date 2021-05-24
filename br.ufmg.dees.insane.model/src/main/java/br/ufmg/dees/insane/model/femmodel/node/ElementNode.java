@@ -69,9 +69,15 @@ public class ElementNode extends Node implements java.io.Serializable {
   public static final String INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE = "INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE";
   public static final String INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT = "INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT";
   
+//  GMF BEGIN
   public static final String ERROR_ENERGY_NORM = "ERROR_ENERGY_NORM";
   
   public static final String EXACT_ERROR = "EXACT_ERROR";
+  
+  
+  public static final String LOCAL_EFFECTIVITY = "LOCAL_EFFECTIVITY";
+  
+//  GMF END
 
   /**
    * Constructs a ElementNode and sets its Node and initalize the values map.

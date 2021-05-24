@@ -293,8 +293,6 @@ public class LocalProblemParser {
 
         }
 
-      
-
         element.setIntegrationOrder(integrationOrder);
 
       } else {
@@ -304,21 +302,22 @@ public class LocalProblemParser {
         int[] defaultIntegrationOrder = element.getShape().getDerivedIntegrationOrder();
         int[] integrationOrder = new int[3];
 
-//        if (localEnrichmentsList != null) {
-//          for (int j = 0; j < defaultIntegrationOrder.length; j++) {
-//            integrationOrder[j] = 2 * defaultIntegrationOrder[j];
-//          }
-//        } else {
-//          integrationOrder[0] = defaultIntegrationOrder[0];
-//          integrationOrder[1] = defaultIntegrationOrder[0];
-//          integrationOrder[2] = 0;
-//
-//        }
-        
-         integrationOrder[0] = 8;
-         integrationOrder[1] = 8;
+         if (localEnrichmentsList != null) {
+         for (int j = 0; j < defaultIntegrationOrder.length; j++) {
+         integrationOrder[j] = 2 * defaultIntegrationOrder[j];
+         }
+         } else {
+         integrationOrder[0] = defaultIntegrationOrder[0];
+         integrationOrder[1] = defaultIntegrationOrder[0];
          integrationOrder[2] = 0;
         
+         }
+
+        if (lins2019) {
+          integrationOrder[0] = 8;
+          integrationOrder[1] = 8;
+          integrationOrder[2] = 0;
+        }
 
         element.setIntegrationOrder(integrationOrder);
       }
@@ -414,7 +413,7 @@ public class LocalProblemParser {
           }
 
         } else if (transferExactStresses) {
-//           System.out.println("Face " + i);
+          // System.out.println("Face " + i);
           // checar se pertence ao contorno local
 
           LinkedList<Edge> localElementEdges = localHeds.getEdges(localHeds.getFacesList().get(i));
@@ -439,8 +438,8 @@ public class LocalProblemParser {
 
               IPoint3d point1 = vStart.getCoords();
               IPoint3d point2 = vEnd.getCoords();
-//              System.out.println(point1.getX() + ", " + point1.getY());
-//              System.out.println(point2.getX() + ", " + point2.getY());
+              // System.out.println(point1.getX() + ", " + point1.getY());
+              // System.out.println(point2.getX() + ", " + point2.getY());
 
               DoublePointValues dpv = new DoublePointValues();
               dpv.addDoublePointValue(0, 0.0);

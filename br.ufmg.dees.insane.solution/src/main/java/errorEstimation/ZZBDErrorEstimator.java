@@ -242,6 +242,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
       this.setGlobalExactError(exactGlobalError);
 
+      // Local effectivity index:
+      this.calculateDIndex();
+
     }
 
     // Relative error:
@@ -489,6 +492,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     element.setElementValues(GFemElement.ERROR_ZZBD, energyNormError);
 
+    // Used in the post processor:
+
     DoublePointValues aux = new DoublePointValues();
 
     aux.addDoublePointValue(0, energyNormError);
@@ -669,6 +674,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     for (ElementNode n : element.getIncidence()) {
       n.setElementNodeValues(ElementNode.EXACT_ERROR, aux);
     }
+
+    element.setElementValues(GFemElement.EXACT_ERROR, energyNormError);
 
     return energyNormError;
   }
@@ -2567,6 +2574,43 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     Collections.sort(sortedErrorList);
 
     return sortedErrorList;
+  }
+
+  /**
+   * This method calculates the local effectivity index of each element. See
+   * Ródenas et al. (2008): A recovery-type error estimator for the extended
+   * finite element method based on singular + smooth stress field splitting.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void calculateDIndex() {
+
+    double d = 0;
+
+    for (Element element : this.getModel().getElementsList()) {
+
+      double estimatedError = (Double) ((GFemElement) element).getElementValues(GFemElement.ERROR_ZZBD);
+      double exactError = (Double) ((GFemElement) element).getElementValues(GFemElement.EXACT_ERROR);
+
+      double effectivityIndex = estimatedError / exactError;
+      if (effectivityIndex >= 1.0) {
+        d = effectivityIndex - 1.0;
+      } else {
+        d = 1 - (1 / effectivityIndex);
+      }
+
+      ((GFemElement) element).setElementValues(GFemElement.LOCAL_EFFECTIVITY, d);
+
+      // Used in the post processor:
+
+      DoublePointValues aux = new DoublePointValues();
+
+      aux.addDoublePointValue(0, d);
+
+      for (ElementNode n : element.getIncidence()) {
+        n.setElementNodeValues(ElementNode.LOCAL_EFFECTIVITY, aux);
+      }
+    }
   }
 
   // END METHODS

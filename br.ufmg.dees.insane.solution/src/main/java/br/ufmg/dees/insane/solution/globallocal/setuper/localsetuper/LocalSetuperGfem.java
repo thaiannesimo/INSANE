@@ -2364,6 +2364,9 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     System.out.println("\nStarting the local domain calculation...");
 
+    
+    ArrayList<Double> boundaryRelativeEstimatedErrors = new ArrayList<Double>();
+    ArrayList<Double> boundaryAbsEstimatedErrors = new ArrayList<Double>();
     int step = 0;
     // A list of global elements corresponding to the local domain:
     ArrayList<Element> localDomain = new ArrayList<Element>();
@@ -2390,6 +2393,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // The total error in the boundary layer:
     double initialBoundaryError = this.getErrorSum(initialboundaryLayer);
+    boundaryAbsEstimatedErrors.add(initialBoundaryError);
 
     // The initial local domain: the smallest one:
     ArrayList<Element> initialLocalDomain = new ArrayList<Element>();
@@ -2402,6 +2406,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     System.out.println("\nStep " + (step + 1) + " : Boundary error (" + initialboundaryLayer.size() + ") = " + initialBoundaryError + ", ratio = " + ratio);
 
     double relativeErrorB = zz.getEstimatedRelativeError(initialboundaryLayer);
+    boundaryRelativeEstimatedErrors.add(relativeErrorB);
     System.out.println("Relative error (estimated) in the boundary = " + relativeErrorB);
 
     double relativeErrorBExact = zz.getExactRelativeError(initialboundaryLayer);
@@ -2424,6 +2429,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
         // Calculating the new boundary error:
         double newBoundaryError = this.getErrorSum(extraBoundaryLayer);
+        boundaryAbsEstimatedErrors.add(newBoundaryError);
 
         // Calculating the new ratio:
         ratio = newBoundaryError / enrZoneError;
@@ -2431,6 +2437,7 @@ public class LocalSetuperGfem extends LocalSetuper {
         System.out.println("\nStep " + (step + 1) + " : Boundary error (" + extraBoundaryLayer.size() + ") = " + newBoundaryError + ", ratio = " + ratio);
 
         double relativeErrorB2 = zz.getEstimatedRelativeError(extraBoundaryLayer);
+        boundaryRelativeEstimatedErrors.add(relativeErrorB2);
         System.out.println("Relative error (estimated) in the boundary = " + relativeErrorB2);
 
         double relativeErrorBExact2 = zz.getExactRelativeError(extraBoundaryLayer);
@@ -2444,6 +2451,18 @@ public class LocalSetuperGfem extends LocalSetuper {
         localDomain = aux_LocalDomain;
 
       } while (ratio > this.simulationManager.getBufferZoneParameter());
+    }
+    
+    System.out.println("\n------------- RELATIVE BOUNDARY ERRORS (ESTIMATED): -------------");
+    for(int a = 0; a< boundaryRelativeEstimatedErrors.size(); a++) {
+      System.out.println(boundaryRelativeEstimatedErrors.get(a));
+      
+    }
+    
+    System.out.println("\n------------- ABSOLUTE BOUNDARY ERRORS (ESTIMATED): -------------");
+    for(int a = 0; a< boundaryAbsEstimatedErrors.size(); a++) {
+      System.out.println(boundaryAbsEstimatedErrors.get(a));
+      
     }
 
     return localDomain;
@@ -2618,10 +2637,10 @@ public class LocalSetuperGfem extends LocalSetuper {
     if (simulationManager.getLocalDomainStrategy().equals(GlobalLocalCrackPropagationSimulationManager.EnrichmentZone)) {
       ArrayList<Element> enrZone = this.getCrackedElements();
       
-      ArrayList<Element> crackedElem = this.getCrackedElementsWithoutRadius();
+//      ArrayList<Element> crackedElem = this.getCrackedElementsWithoutRadius();
 
       // Storing the enrichment zone in the data manager:
-      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(crackedElem);
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(enrZone);
 
       ZZBDErrorEstimator zz = new ZZBDErrorEstimator();
       zz.setModel((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel());
@@ -2642,6 +2661,16 @@ public class LocalSetuperGfem extends LocalSetuper {
       simulationManager.setGlobalEnrichedNodes(nodesToBeEnriched);
 
       ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
+      System.out.println("Elementos no contorno global:");
+      for(Element e: boundary) {
+        System.out.println(e.getLabel());
+      }
+      
+      System.out.println("Erros exatos:");
+      for(Element e: boundary) {
+        System.out.println(((GFemElement) e).getElementValues(GFemElement.EXACT_ERROR));
+      }
+      
       localDomain.addAll(enrZone);
       localDomain.addAll(boundary);
 
@@ -2650,10 +2679,10 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       ArrayList<Element> enrZone = this.getCrackedElements();
 
-      ArrayList<Element> crackedElem = this.getCrackedElementsWithoutRadius();
+//      ArrayList<Element> crackedElem = this.getCrackedElementsWithoutRadius();
 
       // Storing the enrichment zone in the data manager:
-      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(crackedElem);
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(enrZone);
 
       ZZBDErrorEstimator zz = new ZZBDErrorEstimator();
       zz.setModel((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel());
@@ -2689,10 +2718,10 @@ public class LocalSetuperGfem extends LocalSetuper {
     } else if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZone_2Layers")) {
       ArrayList<Element> enrZone = this.getCrackedElements();
 
-      ArrayList<Element> crackedElem = this.getCrackedElementsWithoutRadius();
+//      ArrayList<Element> crackedElem = this.getCrackedElementsWithoutRadius();
 
       // Storing the enrichment zone in the data manager:
-      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(crackedElem);
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(enrZone);
 
       ZZBDErrorEstimator zz = new ZZBDErrorEstimator();
       zz.setModel((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel());
@@ -2736,10 +2765,10 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       ArrayList<Element> enrZone = this.getCrackedElements();
 
-      ArrayList<Element> crackedElem = this.getCrackedElementsWithoutRadius();
+//      ArrayList<Element> crackedElem = this.getCrackedElementsWithoutRadius();
 
       // Storing the enrichment zone in the data manager:
-      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(crackedElem);
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(enrZone);
 
       ZZBDErrorEstimator zz = new ZZBDErrorEstimator();
       zz.setModel((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel());
@@ -2790,10 +2819,10 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       ArrayList<Element> enrZone = this.getCrackedElements();
 
-      ArrayList<Element> crackedElem = this.getCrackedElementsWithoutRadius();
+//      ArrayList<Element> crackedElem = this.getCrackedElementsWithoutRadius();
 
       // Storing the enrichment zone in the data manager:
-      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(crackedElem);
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(enrZone);
 
       ZZBDErrorEstimator zz = new ZZBDErrorEstimator();
       zz.setModel((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel());
@@ -2921,6 +2950,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     return localDomain;
   }
+  
+  
   // # END LOCAL SETUPER METHODS #
 
 }// end class

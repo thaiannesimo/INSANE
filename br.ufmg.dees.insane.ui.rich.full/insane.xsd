@@ -1516,6 +1516,7 @@
         <xs:element minOccurs="0" ref="DualIntVarLabels" />
         <xs:element minOccurs="0" ref="ErrorLabels" />
         <xs:element minOccurs="0" ref="ExactErrorLabels" />
+        <xs:element minOccurs="0" ref="LocalEffectivityLabels" />
         <xs:element minOccurs="0" ref="ConstitutiveVariablesLabels" />
         <xs:element minOccurs="0" ref="DamageVarLabels" />
         <xs:element minOccurs="0" ref="EquivalentStrainLabels" />
@@ -1527,6 +1528,7 @@
   <xs:element name="DualIntVarLabels" type="xs:string" />
   <xs:element name="ErrorLabels" type="xs:string" />
   <xs:element name="ExactErrorLabels" type="xs:string" />
+  <xs:element name="LocalEffectivityLabels" type="xs:string" />
   <xs:element name="ConstitutiveVariablesLabels" type="xs:string" />
   <xs:element name="DamageVarLabels" type="xs:string" />
   <xs:element name="EquivalentStrainLabels" type="xs:string" />
@@ -1708,6 +1710,7 @@
         <xs:element minOccurs="0" ref="NodalThermalFlux" />
         <xs:element minOccurs="0" ref="NodalErrorEnergyNorm" />
         <xs:element minOccurs="0" ref="ExactNodalErrorEnergyNorm" />
+         <xs:element minOccurs="0" ref="NodalLocalEffectivityIndex" />
       </xs:all>
       <xs:attribute name="label" type="xs:string" use="required" />
     </xs:complexType>
@@ -1722,6 +1725,7 @@
   <xs:element name="NodalThermalFlux" type="xs:string" />
   <xs:element name="NodalErrorEnergyNorm" type="xs:string" />
   <xs:element name="ExactNodalErrorEnergyNorm" type="xs:string" />
+   <xs:element name="NodalLocalEffectivityIndex" type="xs:string" />
 
   <xs:element name="Liberations">
     <xs:complexType mixed="true">
